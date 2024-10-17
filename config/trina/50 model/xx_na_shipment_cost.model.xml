@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="xx_na_shipment_cost" managed="false" verboseName="运费查看">
+    <fields>
+        <integer  	name="rn" nullable="false" primaryKey="true" verboseName="rownum"/>
+        <string 	name ="shipment_xid"   	 length="300" 	verboseName = "运单号"/>
+        <string 	name ="attribute12"	  	 length="300" 	verboseName = "托书号/订舱号"/>
+        <string 	name ="servprov_gid"		     length="300" 	verboseName = "承运商"/>
+        <string 	name ="source_location_gid"	  	 length="300" 	verboseName = "始发地点"/>
+        <string 	name ="dest_location_gid"		     length="300" 	verboseName = "目的地点"/>
+        <string 	name ="parcel_zone"      length="300" 	verboseName = "业务类型"/>
+        <string 	name ="first_equipment_group_gid" 		   length="300" 	verboseName = "车型"/>
+        <string 	name ="accessorial_code_gid" 		   length="300" 	verboseName = "费用类型"/>
+        <string 	name ="cost_gid" 		     length="300" 	verboseName = "币种"/>
+        <decimal 	name ="cost" 			       length="300" 	verboseName = "金额" decimalPlaces="3" maxDigits="10"/>
+        <dateTime name ="cost_date" 						          verboseName = "费用创建日期"/>
+        <dateTime name ="attribute_date10" 						        verboseName = "运单确认日期"/>
+        <dateTime name ="attribute_date8" 						        verboseName = "ETA"/>
+        <dateTime name ="on_board_time" 						        verboseName = "ON board日期"/>
+        <string 	name ="attribute2" 		           length="700" 	verboseName = "PI号"/>
+        <string 	name ="shipment_status"   length="300" 	verboseName = "结算状态"/>
+        <string   name ="attribute17"        length="300"   verboseName="销售区域"  />
+        <string   name ="attribute3" length="300"   verboseName="结算公司" />
+        <string   name ="attribute4"      length="300"   verboseName="成本中心" />
+        <string   name ="inco_term_gid"      length="300"   verboseName="贸易条款" />
+        <string 	name ="ship_sale_type"      length="300" 	verboseName = "销售类型"/>
+        <decimal decimalPlaces="6" maxDigits="20"	name ="attribute_number7" 	   	verboseName = "总功率"/>
+        <choice choicesCategory="报价方式" length="200" 	name ="attribute_number3" 		   	verboseName = "报价形式"/>
+        <dateTime name ="insert_date" 						        verboseName = "运单创建日期"/>
+
+    </fields>
+</model>

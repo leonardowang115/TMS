@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="xx_statistical_table" name="statistical_table_query" verboseName="statistical_table_query"  orderBy="ac_set" ASC="true">
+</query>

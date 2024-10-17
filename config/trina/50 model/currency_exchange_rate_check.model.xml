@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="currency_exchange_rate_check" includeAuditFields="true" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" verboseName="汇率">
+  <fields>
+    <string decimalPlaces="0" length="400" name="currency_exchange_rate_id" nullable="false" primaryKey="true" verboseName="currency_exchange_rate_id"/>
+    <string decimalPlaces="0" length="400" name="exchange_rate_gid" nullable="false" primaryKey="false" verboseName="exchange_rate_gid"/>
+    <dateTime name="effective_date" nullable="true" primaryKey="false" verboseName="有效日期"/>
+    <string decimalPlaces="0" length="400" name="from_currency_gid" nullable="false" primaryKey="false" verboseName="from_currency_gid"/>
+    <string decimalPlaces="0" length="400" name="to_currency_gid" nullable="false" primaryKey="false" verboseName="to_currency_gid"/>
+    <decimal decimalPlaces="3" maxDigits="10" name="exchange_rate" nullable="false" primaryKey="false" verboseName="exchange_rate"/>
+    <dateTime name="creation_date" nullable="true" primaryKey="false" verboseName="ERP创建日期"/>
+    <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+    <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+    <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+    <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+  </fields>
+</model>

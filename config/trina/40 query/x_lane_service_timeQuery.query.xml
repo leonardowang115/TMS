@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="x_lane" name="x_lane_service_timeQuery" verboseName="线路" sql="x_lane_service_timeQuery.source_zone1 = '时效基础数据'"   >
+    <join fetch="location_xid,location_name" localKey="source_location_gid" model="location" name="source_location_gid" referKey="location_gid" title="始发地gid"/>
+    <join fetch="location_xid,location_name" localKey="dest_location_gid" model="location" name="dest_location_gid" referKey="location_gid" title="目的地gid"/>
+    <join fetch="location_xid,location_name" localKey="source_zone3" model="location" name="source_zone3" referKey="location_gid" title="船公司"/>
+</query>

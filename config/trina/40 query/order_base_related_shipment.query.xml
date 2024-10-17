@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="order_base_related_shipment" model="shipment"  includeFields="shipment_xid,total_trans_cost,total_trans_cost_currency_gid" >
+    <join fetch="shipment_gid,order_release_gid" localKey="shipment_gid" model="order_movement" name="om" referKey="shipment_gid" />
+    <join fetch="order_release_gid,ob_gid" relation="om" localKey="order_release_gid" model="order_release" name="orr" referKey="ob_gid" />
+</query>

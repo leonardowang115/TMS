@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="shipment_teQuerySearch" title="运输跟踪和运输事件" titleCode="layout.shipment_tracking_trace" use="lw-search-layout" pageLayout="shipment_teQueryPage" query="shipment_teQuery" keyFields="shipment_gid,attribute12,attribute1,attribute2,attribute6" afterPagingRawEvents="check_update_btn.click" >
+  <toolbar use="lw-search-form" keyPlaceholder="" templateTrigger="edit" >
+    <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/shipment_teQuery/new" /> -->
+    <button title="事件导入" event="action" action="adaptAction" titleCode="button.Import"  noSelection="true" queryFields="code,action" queryFieldsFrom="\shipment_te_event_input,\shipment_te_event_input" dialogSize="small" use="lw-button" afterActionEvent="shipment_teQuerySearch.refresh">
+      <form use="lw-form">
+          <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
+      </form>
+    </button>
+    <button title="下载模板"  event="export" action="adaptExportTmp"  titleCode="button.Dowmload_template"  noSelection="true" queryFields="code,filename" queryFieldsFrom="\shipment_te_event_input,\提单事件导入模板" use="lw-button"/>
+    <button title="直达运输" use="lw-button-group" titleCode="button.local_transport" permission="" actionTarget="selected" actionSingleSelection="false" >
+      <button        title="出发"    titleCode="button.local_depart"    event="action"        action="local_depart"        use="lw-button-group-item"        permission="query/shipment_teQuery/direct_depart"        actionTarget="selected"        actionSingleSelection="false">
+        <form use="lw-form">
+          <field name="datetime" title="Local Departure Date" titleCode="layout.date"  use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }  else {
+            $.selection.forEach(function(row) {
+              if (row.attribute_number4 !='1') {
+                ret = false
+              }
+            })
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+      <button        title="到达"     titleCode="button.local_arrive"   event="action"        action="local_arrive"        use="lw-button-group-item"        permission="query/shipment_teQuery/direct_arrive"        actionTarget="selected"        actionSingleSelection="false">
+        <form use="lw-form">
+          <field name="datetime" title="Local Arrival Date" titleCode="layout.date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }  else {
+            $.selection.forEach(function(row) {
+              if (row.attribute_number4 !='1') {
+                ret = false
+              }
+            })
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+    </button>
+    <button title="水路运输" use="lw-button-group" titleCode="button.oversea_transport"  permission="" actionTarget="selected" actionSingleSelection="true" >
+      <button        title="拖车提货"    titleCode="button.trailor_depart"    event="action"        action="local_depart"        use="lw-button-group-item"        permission="query/shipment_teQuery/trailor_depart"        actionTarget="selected"        actionSingleSelection="true">
+        <form use="lw-form">
+          <field name="datetime" title="Local Departure Date" titleCode="layout.date"  use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }  else {
+            $.selection.forEach(function(row) {
+              if (row.attribute_number4 !='3') {
+                ret = false
+              }
+            })
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+      <button        title="拖车到达"     titleCode="button.trailor_arrive"   event="action"        action="local_arrive"        use="lw-button-group-item"        permission="query/shipment_teQuery/trailor_arrive"        actionTarget="selected"        actionSingleSelection="true">
+        <form use="lw-form">
+          <field name="datetime" title="Local Arrival Date" titleCode="layout.date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }  else {
+            $.selection.forEach(function(row) {
+              if (row.attribute_number4 !='3') {
+                ret = false
+              }
+            })
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+
+
+
+
+      <button        title="船舶出港"      titleCode="button.oversea_depart"   event="action"        action="oversea_depart"        use="lw-button-group-item"        permission="query/shipment_teQuery/vessel_depart"        actionTarget="selected"        actionSingleSelection="true">
+        <form use="lw-form">
+          <field name="datetime" title="Oversea Departure Date" titleCode="layout.date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }  else {
+            $.selection.forEach(function(row) {
+              if (row.attribute_number4 !='3') {
+                ret = false
+              }
+            })
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+      <button        title="船舶进港"   titleCode="button.oversea_arrive"      event="action"        action="oversea_arrive"        use="lw-button-group-item"        permission="query/shipment_teQuery/vessel_arrive"        actionTarget="selected"        actionSingleSelection="true">
+        <form use="lw-form">
+          <!-- <dateset>
+            <default datetime='$.now()' />
+          </dateset> -->
+          <field name="datetime" title="Oversea Arrival Date" titleCode="layout.date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }  else {
+            $.selection.forEach(function(row) {
+              if (row.attribute_number4 !='3') {
+                ret = false
+              }
+            })
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+    </button>
+
+    <button name="check_update_btn" title="是否更新中英文显示" use="lw-button" showJs="false">
+      <attribute name="onClickJs">
+        <![CDATA[
+          var rows = $$.shipment_teQuerySearch.rows;
+          for(var i=0; i < rows.length; i++){
+            if(rows[i].attribute_number4_label=='Local' || rows[i].attribute_number4_label=='Pickup' || rows[i].attribute_number4_label=='Oversea' || rows[i].attribute_number4_label=='Delivery'){
+              if(rows[i].is_update == '已更新'){
+                rows[i].is_update = 'Updated'
+              }else{
+                rows[i].is_update = 'Not updated'
+              }
+            }
+          }
+        ]]>
+      </attribute>
+    </button>
+
+    <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }
+          ret
+        ]]>
+      </attribute>
+    </button>
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="true">
+      <attribute name="rowStyleJs">
+          <![CDATA[
+            var style = {}
+            if ($.is_update == 'Updated' || $.is_update == '已更新') {
+              style= { background: '#FFFF00'};
+            }
+            style
+          ]]>
+      </attribute>
+
+    <field name="shipment_xid" title="运单号"  use="lw-list-label" titleCode="model.shipment.shipment_xid" width="100" />
+    <field name="attribute_number4_label" title="运单类型" titleCode="model.shipment.attribute_number4" use="lw-list-label" width="80"/>
+    <!-- <field name="user_defined2_icon_gid_label" title="运输状态" use="lw-list-label" titleCode="model.shipment.user_defined2_icon_gid"  width="120"/> -->
+    <field name="delayed" title="延误状态" use="lw-list-label" titleCode="model.shipment.db.delayed"  width="70"/>
+
+    <field name="is_update" title="是否更新" titleCode="query.shipment_teQuery.is_update" use="lw-list-label" width="70"/>
+    <field name="hw_last_event_update" title="更新时间" titleCode="model.shipment.hw_last_event_update" use="lw-list-label" type="datetime" width="130"/>
+    <field name="attribute2" title="PI" use="lw-list-label" titleCode="model.shipment.attribute2" width="200"/>
+    <field name="attribute6" title="客户/项目" use="lw-list-label" titleCode="model.shipment.attribute6" width="100"/>
+
+    <field name="attribute12" title="托书号/订舱号" titleCode="model.shipment.attribute12" use="lw-list-label" width="150"/>
+    <!-- <field name="shipment_name" title="线路名称" titleCode="model.shipment.shipment_name" use="lw-list-label" width="200" /> -->
+    <field name="sale_type" title="销售类型" titleCode="model.shipment.sale_type" use="lw-list-label" width="150"/>
+    <field name="shipment_name" title="线路名称" titleCode="model.shipment.shipment_name" use="lw-list-label" width="150" />
+    <field name="source_location_gid__location_name" title="始发地" titleCode="query.slocation.location_name" use="lw-list-label" width="150" />
+    <field name="dest_location_gid__location_name" title="目的地" titleCode="query.dlocation.location_name" use="lw-list-label" width="150" />
+    <field name="m_pol" title="M POL" titleCode="model.shipment.m_pol" use="lw-list-label" width="150"/>
+    <field name="servprov_gid__location_name" title="承运商" titleCode="query.servprov.location_name" use="lw-list-label" width="150" />
+    <field name="attribute1" title="提单号" titleCode="model.shipment.attribute1" use="lw-list-label" width="150"/>
+    <field name="f_vsl_voy" title="F VSL/VOY" titleCode="model.shipment.f_vsl_voy" use="lw-list-label" width="150"/>
+    <field name="attribute8" title="母船船名航次" titleCode="model.shipment.attribute8" use="lw-list-label" width="150"/>
+    <field name="attribute11" title="车牌号" titleCode="model.shipment.attribute11" use="lw-list-label" width="150"/>
+    <field name="ssl" title="船公司" titleCode="model.shipment.attribute15" use="lw-list-label" width="150"/>
+    <field name="attribute13" title="箱号" titleCode="model.shipment.attribute13" use="lw-list-label" width="150"/>
+    <field name="attribute16" title="封号" titleCode="model.shipment.attribute16" use="lw-list-label" width="150"/>
+
+    <field name="attribute_date2" title="计划提货" titleCode="model.shipment.attribute_date2" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date3" title="实际提货日期" titleCode="model.shipment.attribute_date3" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date4" title="计划进港" titleCode="model.shipment.attribute_date4" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date5" title="实际进港时间" titleCode="model.shipment.attribute_date5" use="lw-list-label" width="130" type="datetime"/>
+    <field name="cy_exp_date" title="截港时间" titleCode="model.shipment.cy_exp_date" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date6" title="驳船计划出港" titleCode="model.shipment.attribute_date6" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date7" title="驳船实际出港" titleCode="model.shipment.attribute_date7" use="lw-list-label" width="130" type="datetime"/>
+    <field name="f_eta" title="F ETA" titleCode="model.shipment.f_eta" use="lw-list-label" width="130" type="datetime"/>
+    <field name="f_ata" title="F ATA" titleCode="model.shipment.f_ata" use="lw-list-label" width="130" type="datetime"/>
+    <field name="m_etd" title="M ETD" titleCode="model.shipment.m_etd" use="lw-list-label" width="130" type="datetime"/>
+    <field name="m_atd" title="M ATD" titleCode="model.shipment.m_atd" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date8" title="母船计划抵港" titleCode="model.shipment.attribute_date8" use="lw-list-label" width="130" type="datetime"/>
+    <field name="m_ata" title="M ATA" titleCode="model.shipment.m_ata" use="lw-list-label" width="130" type="datetime"/>
+    <!-- <field name="attribute_date9" title="实际抵港日期" titleCode="model.shipment.attribute_date9" use="lw-list-label" width="130" type="datetime"/> -->
+
+    <!-- <field name="dest_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-list-label"/>
+    <field name="source_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-list-label"/> -->
+
+  </list>
+  <paging use="lw-paging" pagingOptions="20,50,100,200,500"/>
+
+</layout>

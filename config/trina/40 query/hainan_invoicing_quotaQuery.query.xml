@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="hainan_invoicing_quota" name="hainan_invoicing_quotaQuery" verboseName="费用类型" orderBy="-used_quota,-year_month"/>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="rate_geo_inlandSearch" title="内陆物流费率" use="lw-search-layout" pageLayout="rate_geo_inlandPage" query="rate_geo_inlandQuery" keyFields="内陆物流费">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/rate_geo_inlandQuery/new" />
+        <button title="内陆物流费率接口" titleCode="" event="action" use="lw-button" permission="" action="inland_logistics_rate_send"/>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+        <field name="rate_geo_xid" title="RATE_GEO_XID" titleCode="model.rate_geo.rate_geo_xid" use="lw-list-label"/>
+        <field name="rate_offering_gid" title="RATE_OFFERING_GID" titleCode="model.rate_geo.rate_offering_gid" use="lw-list-label" width="150"/>
+        <field name="x_lane_gid" title="X_LANE_GID" titleCode="model.rate_geo.x_lane_gid" use="lw-list-label" width="150"/>
+        <field name="rate_geo_seq" title="RATE_GEO_SEQ" titleCode="model.rate_geo.rate_geo_seq" use="lw-list-label" width="150"/>
+        <field name="rate_geo_desc" title="RATE_GEO_DESC" titleCode="model.rate_geo.rate_geo_desc" use="lw-list-label" width="150"/>
+        <field name="attribute1" title="ATTRIBUTE1" titleCode="model.rate_geo.attribute1" use="lw-list-label" width="150"/>
+        <field name="attribute2" title="ATTRIBUTE2" titleCode="model.rate_geo.attribute2" use="lw-list-label" width="150"/>
+        <field name="attribute3" title="ATTRIBUTE3" titleCode="model.rate_geo.attribute3" use="lw-list-label" width="150"/>
+        <field name="attribute4" title="ATTRIBUTE4" titleCode="model.rate_geo.attribute4" use="lw-list-label" width="150"/>
+        <field name="attribute5" title="ATTRIBUTE5" titleCode="model.rate_geo.attribute5" use="lw-list-label" width="150"/>
+        <field name="attribute6" title="ATTRIBUTE6" titleCode="model.rate_geo.attribute6" use="lw-list-label" width="150"/>
+        <field name="attribute7" title="ATTRIBUTE7" titleCode="model.rate_geo.attribute7" use="lw-list-label" width="150"/>
+        <field name="attribute8" title="ATTRIBUTE8" titleCode="model.rate_geo.attribute8" use="lw-list-label" width="150"/>
+        <field name="attribute9" title="ATTRIBUTE9" titleCode="model.rate_geo.attribute9" use="lw-list-label" width="150"/>
+        <field name="attribute10" title="ATTRIBUTE10" titleCode="model.rate_geo.attribute10" use="lw-list-label" width="150"/>
+        <field name="attribute11" title="ATTRIBUTE11" titleCode="model.rate_geo.attribute11" use="lw-list-label" width="150"/>
+        <field name="attribute12" title="ATTRIBUTE12" titleCode="model.rate_geo.attribute12" use="lw-list-label" width="150"/>
+        <field name="attribute13" title="ATTRIBUTE13" titleCode="model.rate_geo.attribute13" use="lw-list-label" width="150"/>
+        <field name="attribute14" title="ATTRIBUTE14" titleCode="model.rate_geo.attribute14" use="lw-list-label" width="150"/>
+        <field name="attribute15" title="ATTRIBUTE15" titleCode="model.rate_geo.attribute15" use="lw-list-label" width="150"/>
+        <field name="attribute16" title="ATTRIBUTE16" titleCode="model.rate_geo.attribute16" use="lw-list-label" width="150"/>
+        <field name="attribute17" title="ATTRIBUTE17" titleCode="model.rate_geo.attribute17" use="lw-list-label" width="150"/>
+        <field name="attribute18" title="ATTRIBUTE18" titleCode="model.rate_geo.attribute18" use="lw-list-label" width="150"/>
+        <field name="attribute19" title="ATTRIBUTE19" titleCode="model.rate_geo.attribute19" use="lw-list-label" width="150"/>
+        <field name="attribute20" title="ATTRIBUTE20" titleCode="model.rate_geo.attribute20" use="lw-list-label" width="150"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

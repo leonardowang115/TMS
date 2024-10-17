@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tms_port_search" title="交通港管理" use="lw-search-layout" query="tms_port_query" pageLayout="tms_port_page" keyFields="location_xid,location_name,province,city" loadData="true">
+    <toolbar use="lw-search-form">
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tms_port_query/new"/>
+        <button title="批量更新" use="lw-button" event="action" action="portUpdateOpenPanel" dialogSize="tiny" afterActionEvents="" permission="portUpdateOpenPanel">
+          <attribute name="enabledJs">
+              <![CDATA[
+                var ena = true;
+                var rows = $.selection;
+                if(rows.length == 0){
+                  ena = false;
+                }
+                ena;
+              ]]>
+          </attribute>
+        </button>
+    </toolbar>
+    <list use="lw-list" name="DeliveryPlanData" index="true" multiple="true" editColumn="true" viewColumn="true">
+        <field use="lw-list-label" width="150" name="location_xid" title="地点标识"/>
+        <field use="lw-list-label" width="150" name="location_name" title="地点名称"/>
+        <field use="lw-list-label" width="50" name="province" title="省份"/>
+        <field use="lw-list-label" width="50" name="city" title="城市"/>
+        <field use="lw-list-label" width="50" name="zone1" title="航线"/>
+        <field use="lw-list-label" width="100" name="description" title="详细地址"/>
+        <field use="lw-list-label" width="60" name="attribute2" title="联系人"/>
+        <field use="lw-list-label" width="100" name="attribute3" title="联系人电话"/>
+        <field use="lw-list-label" width="150" name="attribute4" title="联系人邮箱"/>
+        <field name="attribute7" title="港口国际代码" titleCode="" use="lw-list-label" width="150"/>
+        <field use="lw-list-label" width="70" name="attribute5" title="地点类型"/>
+        <field use="lw-list-label" width="70" name="is_active" title="是否启用"/>
+        <field use="lw-list-label" width="90" name="is_tbu_label" title="是否支架地址"/>
+        <field use="lw-list-label" width="90" name="is_zujian_label" title="是否组件地址"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户"/>
+        <field use="lw-list-label" width="100" name="update_user" title="更新用户"/>
+    </list>
+    <paging use="lw-paging" />
+    <lw-panel name="portUpdatePanel" use="lw-panel" dialogTitle="批量更新" isPanel="true" isDialog="true" query="tms_port_query" dialogSize="tiny" datasetName="portUpdatePanel">
+        <dataset name="portUpdatePanel" create="true"/>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="portUpdatePanel" height="400" rowSpanNames="id">
+                <lw-text name="location_xid" title="运输地点标识" colspan="24" enabled="false" required="false" ignoreNameCheck="true"/>
+                <lw-text name="province" title="省份" colspan="24" enabled="true" required="false" ignoreNameCheck="true"/>
+                <lw-text name="city" title="城市" colspan="24" enabled="true" required="false" ignoreNameCheck="true" />
+                <lw-text name="description" title="详细地址" colspan="24" enabled="true" required="false" ignoreNameCheck="true" />
+                <lw-text name="zone1" title="航线" colspan="24" enabled="true" required="false" ignoreNameCheck="true" />
+                <lw-text name="attribute3" title="电话" colspan="24" enabled="true" required="false" ignoreNameCheck="true" />
+                <lw-text name="attribute4" title="邮箱" colspan="24" enabled="true" required="false" ignoreNameCheck="true"/>
+                <lw-text name="supplier_gid" title="所属供应商" colspan="24" enabled="true" required="false" ignoreNameCheck="true" />
+                <lw-select name="is_active" title="是否激活" colspan="24" category="是否激活" enabled="true" required="true" ignoreNameCheck="true"/>
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="transportationUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="portUpdatePanelSubmit" afterActionEvents="portUpdatePanel.hidePanel,tms_port_search.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                     var aux = {
+                       portUpdatePanel:$$.portUpdatePanel,
+                       rows:$$.tms_port_search.selection
+                     }
+                     aux;
+                   ]]>
+                    </attribute>
+                </button>
+                <button name="portUpdatePanelCancel" title="取消" use="lw-button" rawEvent="portUpdatePanel.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-card>
+    </lw-panel>
+
+</layout>

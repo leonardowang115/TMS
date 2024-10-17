@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="lw_port_info" name="lw_port_infoQuery" verboseName="口岸信息头">
+  <item name="line" model="lw_port_info_line" localKey="id" referKey="header_id">
+  </item>
+</query>

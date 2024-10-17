@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" dbTable='shipment_cabin' includeDomainField="true" includeVersionField="false" managed="true" verboseName="舱保配额" >
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string length="100" name="shipping_company" nullable="true" primaryKey="false" verboseName="船公司"/>
+        <string length="100" name="approx" nullable="true" primaryKey="false" verboseName="约号"/>
+        <string length="100" name="route" nullable="true" primaryKey="false" verboseName="航线"/>
+        <string length="100" name="pol" nullable="true" primaryKey="false" verboseName="POL"/>
+        <string length="100" name="pod" nullable="true" primaryKey="false" verboseName="POD"/>
+        <string length="100" name="hold_capacity" nullable="true" primaryKey="false" verboseName="舱保量"/>
+        <date name="start_time" nullable="true" primaryKey="false" verboseName="开始时间"/>
+        <date name="end_time" nullable="true" primaryKey="false" verboseName="结束时间"/>
+        <string length="100" name="free_box_at_the_starting_port" nullable="true" primaryKey="false" verboseName="起始港免用箱"/>
+        <string length="100" name="free_box_at_destination_port" nullable="true" primaryKey="false" verboseName="目的港免用箱"/>
+        <string length="100" name="remark" nullable="true" primaryKey="false" verboseName="备注"/>
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+    </fields>
+</model>

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="line" title="基础订单明细" use="lw-search-layout" query="order_base_line_query" keyFields="order_base_line_xid" loadData="true" aggregationFields="qty||sum,unreleased_qty||sum,pallets||sum">
+  <div use="lw-tabs" colspan="24">
+    <lw-inner-search name="line1" title="明细行" query="order_base_line_query" keyFields="" loadData="true">
+      <dataset name="line1" query="order_base_line_query" master="true" dynamic="true">
+        <restriction order_base_gid.in.1="!console.log('1=====');var a= $$.order_base_inland_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.order_base_gid}else{b=b+','+row.order_base_gid}});console.log('b=====',b);b;"/>
+      </dataset>
+      <toolbar use="lw-search-form">
+        <button title="批量更新明细" use="lw-button" event="action" action="oblBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
+          <attribute name="enabledJs">
+            <![CDATA[
+          var ena = true;
+          var rows = $.selection;
+          if(rows.length == 0){
+            ena = false;
+          }
+          ena;
+        ]]>
+          </attribute>
+        </button>
+        <button title="回退发货通知明细" use="lw-button" event="action" action="back_shipment_advice_lines" afterActionEvents="line1.refresh,order_base_inland_search_main.refresh"/>
+        <button title="批量更新结算公司" use="lw-button" event="action" action="batch_update_sp_lines_open" afterActionEvents="">
+          <attribute name="auxJs">
+            <![CDATA[
+              var aux = {
+                ob_list:$$.order_base_inland_search_head.selection,
+                selectAll:$$.line1.selectAll
+              }
+              aux;
+            ]]>
+          </attribute>
+          <!--<attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.order_base_inland_search_head.selection;
+              rows.forEach(function(row){
+                  if(row.push_cms=='1'){
+                    ena = false;
+                  }else if(row.status == 'partial_released' || row.status == 'released'){
+                    ena = false;
+                  }
+              })
+              ena;
+            ]]>
+          </attribute>-->
+        </button>
+        <button title="添加至运单" use="lw-button" event="action" action="add_to_shipment_open" afterActionEvents="">
+        </button>
+      </toolbar>
+      <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_gid">
+        <field use="lw-list-label" width="120" name="order_base_line_xid" title="基础订单行号"/>
+        <field use="lw-list-label" width="120" name="sa__shipping_advice_xid" title="发货通知行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sal__shipping_advice_line_xid" title="发货通知明细行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="scp_deleted_label" title="改单标识" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="reservoir_area" title="库区" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="type" title="产品" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="power" title="功率" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="lot_no" title="柜号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="200" name="gpi_no" title="GPI NO." ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="qty" title="Qty" ignoreNameCheck="true"/>
+        <field use="lw-list-number" width="120" name="unreleased_qty" title="发放数量" ignoreNameCheck="true" enabledJs="true" required="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+        var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+        style;
+        ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" width="120" name="released_qty" title="已发放数量" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="free_qty" title="免费片数" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="ac_set" title="结算公司" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="new_ac_set" title="账套" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="bu" title="BU" ignoreNameCheck="true"/>
+        <!-- <field use="lw-list-label" width="120" name="destination_port" title="目的港" ignoreNameCheck="true"/> -->
+        <field use="lw-list-label" width="120" name="inco_term_gid" title="贸易条款" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="customer_inco_term_gid" title="客户贸易条款" ignoreNameCheck="true"/>
+
+        <field use="lw-list-label" width="120" name="ori_receiving_warehouse" title="原始收货仓库" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="out_so" title="外部SO" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="out_so_line_no" title="外部SO行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="so" title="SO" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="so_line_no" title="内部SO行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sales_path" title="交易路径" ignoreNameCheck="true"/>
+        <!-- <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" ignoreNameCheck="true"/> -->
+        <field use="lw-list-label" width="120" name="acid" title="ACID" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="fob" title="FOB代理" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" ignoreNameCheck="true" type="datetime"/>
+        <field use="lw-list-label" width="120" name="sign" title="签收人" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="tel" title="联系方式" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="max_model" title="最大车型" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="arrival_quantity" title="每天到货量" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="is_mixed" title="能否混装" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="bonded_status" title="保税状态" ignoreNameCheck="true"/>
+        <!--
+            <field use="lw-list-label" width="120" name="customer_pi_number" title="Customer PI No." ignoreNameCheck="true"/>
+        -->
+        <!-- <field use="lw-list-label" width="120" name="ctr" title="CTR" ignoreNameCheck="true"/> -->
+        <field use="lw-list-label" width="120" name="actual_source_location" title="实际发货区域" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="busbar" title="Busbar" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="color" title="Color" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="current_grading" title="电流分档" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="terminal" title="端子" ignoreNameCheck="true"/>
+        <!--
+            <field use="lw-list-label" width="120" name="terminal_customer" title="终端客户" ignoreNameCheck="true"/>
+        -->
+        <field use="lw-list-label" width="120" name="pcs_source" title="片源" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="remark" title="备注" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="inbound_pi" title="入区PI" ignoreNameCheck="true"/>
+        <!-- <field use="lw-list-label" width="120" name="receiving_province" title="收货省份" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="receiving_city" title="收货城市" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="destination" title="收货详细地址" ignoreNameCheck="true"/> -->
+        <field use="lw-list-label" width="120" name="qty_per_pallet" title="每托片数(单托数量)" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="pallets" title="托盘数" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="unreleased_pallets" title="未发放托盘数" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="released_pallets" title="已发放托盘数" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="package" title="大小包装" ignoreNameCheck="true"/>
+        <!-- 23-02-09 gaoyang 始发地目的地始发港目的港移入基础订单明细 -->
+        <field use="lw-list-label" width="120" name="sour__location_xid" title="始发地" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__province_code" title="发货省份" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__city" title="发货城市" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__description" title="发货详细地址" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__attribute2" title="发货联系人" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__attribute3" title="发货联系电话" ignoreNameCheck="true"/>
+
+        <field use="lw-list-label" width="120" name="dest__location_xid" title="目的地" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__province_code" title="收货省份" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__city" title="收货城市" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__description" title="收货详细地址" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__attribute2" title="收货联系人" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__attribute3" title="收货联系电话" ignoreNameCheck="true"/>
+
+        <field use="lw-list-label" width="120" name="portofl__location_xid" title="起运港" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="portofd__location_xid" title="目的港" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="portofd__zone1" title="航线" ignoreNameCheck="true"/>
+      </list>
+      <lw-list-footer selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计发放数量=${unreleased_qty},合计托盘数=${pallets}" summaryFields="qty,unreleased_qty,pallets" aggregationFields="qty||sum,unreleased_qty||sum,pallets||sum"/>
+      <!-- <paging use="lw-paging" /> -->
+      <lw-list-footer pagingOptions="50,100,200" pagination="true" selection="true" />
+    </lw-inner-search>
+    <lw-inner-search name="line2" title="删除行" query="order_base_line_query2" keyFields="" loadData="true">
+      <dataset name="line2" query="order_base_line_query2" master="true" dynamic="true">
+        <restriction order_base_gid.in.1="!console.log('1=====');var a= $$.order_base_inland_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.order_base_gid}else{b=b+','+row.order_base_gid}});console.log('b=====',b);b;"/>
+      </dataset>
+      <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_gid">
+        <field use="lw-list-label" width="120" name="order_base_line_xid" title="基础订单行号"/>
+        <field use="lw-list-label" width="120" name="sa__shipping_advice_xid" title="发货通知行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sal__shipping_advice_line_xid" title="发货通知明细行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="shipment_xid" title="运单号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="scp_deleted_label" title="改单标识" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="reservoir_area" title="库区" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="type" title="产品" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="power" title="功率" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="lot_no" title="柜号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="qty" title="Qty" ignoreNameCheck="true"/>
+        <field use="lw-list-number" width="120" name="unreleased_qty" title="发放数量" ignoreNameCheck="true" enabledJs="true" required="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+        var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+        style;
+        ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" width="120" name="released_qty" title="已发放数量" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="free_qty" title="免费片数" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="ac_set" title="结算公司" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="new_ac_set" title="账套" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="bu" title="BU" ignoreNameCheck="true"/>
+        <!-- <field use="lw-list-label" width="120" name="destination_port" title="目的港" ignoreNameCheck="true"/> -->
+        <field use="lw-list-label" width="120" name="inco_term_gid" title="贸易条款" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="customer_inco_term_gid" title="客户贸易条款" ignoreNameCheck="true"/>
+
+        <field use="lw-list-label" width="120" name="ori_receiving_warehouse" title="原始收货仓库" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="out_so" title="外部SO" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="out_so_line_no" title="外部SO行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="so" title="SO" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="so_line_no" title="内部SO行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sales_path" title="交易路径" ignoreNameCheck="true"/>
+        <!-- <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" ignoreNameCheck="true"/> -->
+        <field use="lw-list-label" width="120" name="acid" title="ACID" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="fob" title="FOB代理" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" ignoreNameCheck="true" type="datetime"/>
+        <field use="lw-list-label" width="120" name="sign" title="签收人" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="tel" title="联系方式" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="max_model" title="最大车型" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="arrival_quantity" title="每天到货量" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="is_mixed" title="能否混装" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="bonded_status" title="保税状态" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="gpi_no" title="GPI NO." ignoreNameCheck="true"/>
+        <!--
+            <field use="lw-list-label" width="120" name="customer_pi_number" title="Customer PI No." ignoreNameCheck="true"/>
+        -->
+        <!-- <field use="lw-list-label" width="120" name="ctr" title="CTR" ignoreNameCheck="true"/> -->
+        <field use="lw-list-label" width="120" name="actual_source_location" title="实际发货区域" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="busbar" title="Busbar" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="color" title="Color" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="current_grading" title="电流分档" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="terminal" title="端子" ignoreNameCheck="true"/>
+        <!--
+            <field use="lw-list-label" width="120" name="terminal_customer" title="终端客户" ignoreNameCheck="true"/>
+        -->
+        <field use="lw-list-label" width="120" name="pcs_source" title="片源" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="remark" title="备注" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="inbound_pi" title="入区PI" ignoreNameCheck="true"/>
+        <!-- <field use="lw-list-label" width="120" name="receiving_province" title="收货省份" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="receiving_city" title="收货城市" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="destination" title="收货详细地址" ignoreNameCheck="true"/> -->
+        <field use="lw-list-label" width="120" name="qty_per_pallet" title="每托片数(单托数量)" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="pallets" title="托盘数" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="unreleased_pallets" title="未发放托盘数" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="released_pallets" title="已发放托盘数" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="package" title="大小包装" ignoreNameCheck="true"/>
+        <!-- 23-02-09 gaoyang 始发地目的地始发港目的港移入基础订单明细 -->
+        <field use="lw-list-label" width="120" name="sour__location_xid" title="始发地" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__province_code" title="发货省份" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__city" title="发货城市" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__description" title="发货详细地址" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__attribute2" title="发货联系人" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sour__attribute3" title="发货联系电话" ignoreNameCheck="true"/>
+
+        <field use="lw-list-label" width="120" name="dest__location_xid" title="目的地" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__province_code" title="收货省份" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__city" title="收货城市" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__description" title="收货详细地址" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__attribute2" title="收货联系人" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="dest__attribute3" title="收货联系电话" ignoreNameCheck="true"/>
+
+        <field use="lw-list-label" width="120" name="portofl__location_xid" title="起运港" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="portofd__location_xid" title="目的港" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="portofd__zone1" title="航线" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="supplier" title="供应商" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="sizes" title="尺寸" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="weight" title="重量" ignoreNameCheck="true"/>
+      </list>
+      <lw-list-footer selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计发放数量=${unreleased_qty},合计托盘数=${pallets}" summaryFields="qty,unreleased_qty,pallets" aggregationFields="qty||sum,unreleased_qty||sum,pallets||sum"/>
+      <!-- <paging use="lw-paging" /> -->
+      <lw-list-footer pagingOptions="50,100,200" pagination="true" selection="true" />
+    </lw-inner-search>
+
+  </div>
+
+</layout>

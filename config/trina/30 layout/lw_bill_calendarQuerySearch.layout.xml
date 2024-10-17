@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="lw_bill_calendarQuerySearch" title="" use="lw-search-layout" pageLayout="lw_bill_calendarQueryPage" query="lw_bill_calendarQuery" keyFields="">
+  <toolbar use="lw-search-form" keyPlaceholder="">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/lw_bill_calendarQuery/new" />
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+    <field name="business_type" title="业务类型" titleCode="model.lw_bill_calendar.business_type" use="lw-list-label" width="150"/>
+    <field name="dis_label" title="时间段" titleCode="model.lw_bill_calendar.dis_label" use="lw-list-label" width="150"/>
+    <field name="start_date" title="开始时间" titleCode="model.lw_bill_calendar.start_date" use="lw-list-label" width="150" type="date"/>
+    <field name="end_date" title="结束时间" titleCode="model.lw_bill_calendar.end_date" use="lw-list-label" width="150" type="date"/>
+    <field name="flag" title="flag" titleCode="model.lw_bill_calendar.flag" use="lw-list-label" width="150"/>
+    <field name="bill_status" title="账单状态" titleCode="model.lw_bill_calendar.bill_status" use="lw-list-label" width="150"/>
+    <!-- <field name="accrued_status" title="预提状态" titleCode="model.lw_bill_calendar.accrued_status" use="lw-list-label" width="150"/> -->
+    <field name="domain_name" title="Domain Name" titleCode="model.domain_name" use="lw-list-label" width="150"/>
+    <field name="version" title="version" titleCode="model.version" use="lw-list-label" width="150"/>
+    <field name="insert_user" title="Insert User" titleCode="model.insert_user" use="lw-list-label" width="150"/>
+    <field name="insert_date" title="Insert Date" titleCode="model.insert_date" use="lw-list-label" width="150" type="datetime"/>
+    <field name="update_user" title="Update User" titleCode="model.update_user" use="lw-list-label" width="150"/>
+    <field name="update_date" title="Update Date" titleCode="model.update_date" use="lw-list-label" width="150" type="datetime"/>
+  </list>
+  <paging use="lw-paging" />
+</layout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tms_settlement_cost_query" model="tms_settlement_cost" sql="execute_bu='支架'" orderBy="shipment_xid" asc="true">
+    <string length="150" name="shipment_xid" dbColumn= "(case when tms_settlement_cost_query.shipment_gid is null then '' else REPLACE(tms_settlement_cost_query.shipment_gid,'TRINA.','') end)"  verboseName="结算单号"/>
+</query>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="delivery_plan_search" title="发货计划" use="lw-search-layout" query="delivery_plan_query" pageLayout="delivery_plan_page" keyFields="delivery_plan_xid,delivery_plan_id,transport_type,pi_number,customer_name" loadData="true">
+  <dataset name="lines" create="true" multiRows="true"/>
+  <toolbar use="lw-search-form">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission=""/>
+    <button title="作废"  use="lw-button" event="action" action="delivery_plan_cancel" permission="" afterActionEvents="delivery_plan_search.refresh"/>
+    <button title="添加运力信息" use="lw-button" event="action" action="deliveryPlanOpenPanel" dialogSize="small" afterActionEvents="">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var rows = $$.delivery_plan_search.selection;
+          if(rows.length > 1 || rows.length <= 0){
+            ena = false;
+          }
+          ena;
+        ]]>
+      </attribute>
+    </button>
+    <button title="反馈"  use="lw-button" event="action" action="delivery_plan_feedback" permission="" afterActionEvents="delivery_plan_search.refresh"/>
+    <!--<lw-button-group title="导入" >
+      <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\delivery_plan_import" noSelection="true"/>
+      <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\delivery_plan_import" noSelection="true" afterActionEvents="delivery_plan_search.refresh">
+        <lw-form colspan="10">
+          <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+        </lw-form>
+      </item>
+    </lw-button-group>-->
+    <lw-button-group title="导入"  permission ="" >
+      <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+            queryFieldsFrom="\delivery_plan_import" noSelection="true" permission =""/>
+      <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+            queryFieldsFrom="\delivery_plan_import,\delivery_plan_batch_import" noSelection="true"
+            afterActionEvents="delivery_plan_search.refresh"  permission ="">
+        <lw-form colspan="10">
+          <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+        </lw-form>
+      </item>
+    </lw-button-group>
+    <button title="工作组变更"  use="lw-button" event="action" action="open_dp_work_group_panel" permission="" afterActionEvents="" dialogSize="tiny">
+    </button>
+    <button title="修改历史记录" use="lw-button" event="action" action="changeHistoryOpenPanel" dialogSize="small" afterActionEvents=""  noSelection="true" showJs="true">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var rows = $$.delivery_plan_search.selection;
+          if(rows.length > 1 || rows.length <= 0){
+            ena = false;
+          }
+          ena;
+        ]]>
+      </attribute>
+    </button>
+  </toolbar>
+  <list use="lw-list" name="DeliveryPlanData" index="true" multiple="true" editColumn="true" viewColumn="false">
+    <field use="lw-list-label" width="135" name="delivery_plan_xid" title="行号ID"/>
+    <field use="lw-list-label" width="150" name="delivery_plan_id" title="SCP发货计划号"/>
+    <field use="lw-list-label" width="60" name="form_status_label" title="状态"/>
+    <field use="lw-list-label" width="80" name="sales_area" title="销售区域"/>
+    <field use="lw-list-label" width="80" name="source_type_label" title="来源类型"/>
+    <field use="lw-list-label" width="80" name="sale_channel" title="销售渠道"/>
+    <field use="lw-list-label" width="80" name="transport_type_label" title="运输方式"/>
+    <field use="lw-list-label" width="150" name="customer_name" title="客户名称"/>
+    <field use="lw-list-label" width="150" name="pi_number" title="PI号"/>
+    <field use="lw-list-label" width="120" name="fob" title="FOB货代"/>
+    <field use="lw-list-label" width="120" name="origin_name" title="排产地"/>
+    <field use="lw-list-label" width="120" name="source_location_gid" title="货源地"/>
+    <field use="lw-list-label" width="120" name="destination_port" title="目的港"/>
+    <field use="lw-list-label" width="120" name="dest_location_gid" title="目的地"/>
+    <field use="lw-list-label" width="120" name="product_family" title="产品族"/>
+    <field use="lw-list-label" width="70" name="is_odm_label" title="是否ODM"/>
+    <field use="lw-list-label" width="120" name="product_range" title="产品系列"/>
+    <field use="lw-list-label" width="120" name="packing_specification" title="包装规格"/>
+    <field use="lw-list-label" width="80" name="power" title="功率"/>
+    <field use="lw-list-label" width="80" name="total_mw" title="总功率"/>
+    <field use="lw-list-label" width="120" name="customer_inco_term_gid" title="客户贸易条款"/>
+    <field use="lw-list-label" width="120" name="plan_shipment_quantity" title="计划发运数量"/>
+    <field use="lw-list-label" width="150" name="plan_inbound_date" title="计划完工入库日期" type="date"/>
+    <field use="lw-list-label" width="120" name="plan_release_date" title="计划放货日期" type="date"/>
+    <field use="lw-list-label" width="120" name="count_sales_month" title="统计销售月份"/>
+    <field use="lw-list-label" width="120" name="plan_deliver_date" title="合同交付日期" type="date"/>
+    <field use="lw-list-label" width="120" name="delivery_place" title="合同要求交货地点"/>
+    <field use="lw-list-label" width="120" name="log_work_group" title="物流工作组"/>
+    <field use="lw-list-label" width="120" name="remark" title="备注"/>
+    <field use="lw-list-label" width="120" name="data_source_label" title="数据来源"/>
+
+
+    <!--<field use="lw-list-label" width="120" name="module_type" title="货物类型"/>
+    <field use="lw-list-label" width="120" name="material_category" title="物料大类"/>
+    <field use="lw-list-label" width="80" name="qty" title="Qty(PCS)"/>
+    <field use="lw-list-label" width="120" name="payment_term" title="付款期限" type="date"/>
+    <field use="lw-list-label" width="120" name="plan_deliver_date" title="要求交付日期" type="date"/>
+    <field use="lw-list-label" width="120" name="latest_cancel_date" title="最晚取消日期" type="date"/>
+    <field use="lw-list-label" width="120" name="latest_release_date" title="最晚放货日期" type="date"/>
+    <field use="lw-list-label" width="120" name="latest_packing_date" title="最晚装箱日期" type="date"/>
+    <field use="lw-list-label" width="120" name="etd_barge" title="ETD barge" type="date"/>
+    <field use="lw-list-label" width="120" name="etd_seaport" title="ETD seaport" type="date"/>
+    <field use="lw-list-label" width="120" name="eta" title="ETA" type="date"/>-->
+
+    <field use="lw-list-label" width="130" name="insert_date" title="创建时间" type="datetime"/>
+    <field use="lw-list-label" width="130" name="update_date" title="更新时间" type="datetime"/>
+    <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户"/>
+    <field use="lw-list-label" width="100" name="update_user_label" title="更新用户"/>
+
+  </list>
+  <paging use="lw-paging" />
+
+  <lw-panel name="testData" use="lw-panel" isDialog="true" query="delivery_plan_containers" dialogSize="large" datasetName="testData">
+    <dataset name="testData" create="true" multiRows="true"/>
+    <dataset name="dateData" create="true"/>
+    <lw-form title="海外添加运力" colspan="24">
+      <toolbar use="lw-toolbar">
+        <button title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+          <attribute name="onClickJs">
+            <![CDATA[
+                var resultSize1 = $$.testData.rows.length;
+                var newId1 = resultSize1 + 1;
+                this.$store.dispatch('datasetListAddItem', {
+                  name: 'testData',
+                  value: {
+                    seq_id: newId1,
+                    container_mode:'',
+                    container_quantity:0,
+                    _TX_CODE:'I',
+                    latest_cancel_date:'',
+                    latest_release_date:'',
+                    latest_packing_date:'',
+                    port_of_load_location_gid:'',
+                    etd_barge:'',
+                    etd_seaport:'',
+                    eta:'',
+                    ft:'',
+                    remark:''
+                  }
+                })
+              ]]>
+          </attribute>
+        </button>
+        <button use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
+          <attribute name="onClickJs">
+            <![CDATA[
+                var selectRows = $$.testData.selection;
+                var selectstart = 0;
+                var currNewSeq = 0;
+                var rows = $$.testData.rows;
+                var i = 0;
+
+                selectRows.forEach(function(row){
+                  var row_seq_id = row.seq_id;
+                  if (i==0){
+                    selectstart = row.seq_id;
+                    currNewSeq = row.seq_id;
+                  }
+                  i++;
+                  var delPos = row_seq_id - i;
+                  rows.splice(delPos,1);
+                })
+
+                rows.forEach(function(row){
+                  if (row.seq_id >= selectstart){
+                   row.seq_id = currNewSeq;
+                   currNewSeq++;
+                  }
+                })
+              ]]>
+          </attribute>
+        </button>
+      </toolbar>
+      <list use="lw-list" index="true" multiple="true" name="containers" datasetName="testData" height="150">
+<!--
+        <field width="150" name="container_mode" title="箱型" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="container_type_maintenance/auto" valueField="name" matchFields="name"  copyFrom="name" copyTo="container_mode" template="${name}"/>
+-->
+        <field width="150" name="container_mode" title="箱型" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="equipment_groupQuery/auto" valueField="equipment_group_xid" matchFields="equipment_group_xid"  copyFrom="equipment_group_xid" copyTo="container_mode" template="${equipment_group_xid}"/>
+        <field width="150" name="container_quantity" title="箱量" use="lw-list-number" ignoreNameCheck="true" required="true" enabledJs="true"/>
+        <field width="150" name="etd_barge" title="ETD barge" use="lw-list-date" ignoreNameCheck="true"  enabledJs="true"/>
+        <field width="150" name="etd_seaport" title="ETD seaport" use="lw-list-date" ignoreNameCheck="true"  enabledJs="true"/>
+        <field width="150" name="eta" title="ETA" use="lw-list-date" ignoreNameCheck="true" enabledJs="true"/>
+        <field width="150" name="latest_cancel_date" title="最晚取消日期" use="lw-list-date" ignoreNameCheck="true" required="true" enabledJs="true"/>
+        <field width="150" name="latest_release_date" title="最晚放货日期" use="lw-list-date" ignoreNameCheck="true" required="true" enabledJs="true"/>
+        <field width="150" name="latest_packing_date" title="最晚装箱日期" use="lw-list-date" ignoreNameCheck="true" required="true" enabledJs="true"/>
+        <field width="150" name="port_of_load_location_gid" title="起运港" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="portQuery/auto" valueField="location_xid" matchFields="location_xid"  copyFrom="location_xid" copyTo="port_of_load_location_gid" template="${location_xid}"/>
+        <field width="150" name="carrier" title="carrier" use="lw-list-text" ignoreNameCheck="true"  enabledJs="true"/>
+        <field width="150" name="ft" title="FT" use="lw-list-text" ignoreNameCheck="true"  enabledJs="true"/>
+        <field width="150" name="remark" title="备注" use="lw-list-text" ignoreNameCheck="true"  enabledJs="true"/>
+      </list>
+    </lw-form>
+    <lw-form title="确认取消" colspan="24">
+      <toolbar use="lw-toolbar">
+        <button name="testDataSubmit" title="确认" use="lw-button" event="action" action="deliveryPlanFeedback" afterActionEvents="testData.hidePanel,delivery_plan_search.refresh" fixed="right" noSelection="true" checkRequired = "true">
+          <attribute name="auxJs">
+            <![CDATA[
+                var aux = {
+                  testData:$$.testData,
+                  rows:$$.delivery_plan_search.selection,
+                  dateData:$$.dateData
+                }
+                aux;
+              ]]>
+          </attribute>
+        </button>
+        <button name="testDataCancel" title="取消" use="lw-button" rawEvent="testData.hidePanel" fixed="right"/>
+        <button name="feedback" title="反馈" use="lw-button" event="action" action="add_cotainer_delivery_plan_feedback" fixed="right" noSelection="true" checkRequired = "true" afterActionEvents="testData.hidePanel,delivery_plan_search.refresh">
+          <attribute name="auxJs">
+            <![CDATA[
+                var aux = {
+                  testData:$$.testData,
+                  rows:$$.delivery_plan_search.selection,
+                }
+                aux;
+              ]]>
+          </attribute>
+        </button>
+      </toolbar>
+    </lw-form>
+  </lw-panel>
+  <lw-panel name="domesticData" use="lw-panel" isDialog="true" query="delivery_plan_containers" dialogSize="small" datasetName="domesticData">
+    <dataset name="domesticData" create="true" multiRows="true"/>
+    <lw-form title="国内添加运力" colspan="24">
+      <toolbar use="lw-toolbar">
+        <button title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+          <attribute name="onClickJs">
+            <![CDATA[
+                var resultSize1 = $$.domesticData.rows.length;
+                var newId1 = resultSize1 + 1;
+                this.$store.dispatch('datasetListAddItem', {
+                  name: 'domesticData',
+                  value: {
+                    seq_id: newId1,
+                    _TX_CODE:'I',
+                    bidding_status:'',
+                    remark:''
+                  }
+                })
+              ]]>
+          </attribute>
+        </button>
+        <button use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
+          <attribute name="onClickJs">
+            <![CDATA[
+                var selectRows = $$.domesticData.selection;
+                var selectstart = 0;
+                var currNewSeq = 0;
+                var rows = $$.domesticData.rows;
+                var i = 0;
+
+                selectRows.forEach(function(row){
+                  var row_seq_id = row.seq_id;
+                  if (i==0){
+                    selectstart = row.seq_id;
+                    currNewSeq = row.seq_id;
+                  }
+                  i++;
+                  var delPos = row_seq_id - i;
+                  rows.splice(delPos,1);
+                })
+
+                rows.forEach(function(row){
+                  if (row.seq_id >= selectstart){
+                   row.seq_id = currNewSeq;
+                   currNewSeq++;
+                  }
+                })
+              ]]>
+          </attribute>
+        </button>
+      </toolbar>
+      <list use="lw-list" index="true" multiple="true" name="containers" datasetName="domesticData" height="150">
+<!--
+        <field width="150" name="delivery_plan_gid" title="发货计划id" use="lw-list-text" ignoreNameCheck="true"  enabledJs="true"/>
+-->
+        <field width="150" name="bidding_status" title="招标状态" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" category="bidding_status"/>
+        <field width="500" name="remark" title="备注" use="lw-list-text" ignoreNameCheck="true"  enabledJs="true"/>
+      </list>
+    </lw-form>
+    <lw-form title="确认取消" colspan="24">
+      <toolbar use="lw-toolbar">
+        <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="deliveryPlanFeedback" afterActionEvents="domesticData.hidePanel,delivery_plan_search.refresh" fixed="right" noSelection="true" checkRequired = "true">
+          <attribute name="auxJs">
+            <![CDATA[
+                var aux = {
+                  testData:$$.domesticData,
+                  rows:$$.delivery_plan_search.selection,
+                }
+                aux;
+              ]]>
+          </attribute>
+        </button>
+        <button name="domesticDataCancel" title="取消" use="lw-button" rawEvent="domesticData.hidePanel" fixed="right"/>
+        <button name="feedback" title="反馈" use="lw-button" event="action" action="add_cotainer_delivery_plan_feedback" fixed="right" noSelection="true" checkRequired = "true" afterActionEvents="domesticData.hidePanel,delivery_plan_search.refresh">
+          <attribute name="auxJs">
+            <![CDATA[
+                var aux = {
+                  testData:$$.domesticData,
+                  rows:$$.delivery_plan_search.selection,
+                }
+                aux;
+              ]]>
+          </attribute>
+        </button>
+      </toolbar>
+    </lw-form>
+  </lw-panel>
+  <lw-panel name="work_group_data" use="lw-panel" isDialog="true" query="delivery_plan" dialogSize="tiny" datasetName="work_group_data">
+    <dataset name="work_group_data" create="true" multiRows="true"/>
+    <lw-form title="物流工作组" colspan="24" >
+      <!--<list use="lw-list"  name="work_group_list" datasetName="work_group_data" height="50">
+        <field width="300" name="log_work_group" title="物流工作组" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="basemodel_work_group/auto" valueField="des" matchFields="des"  copyFrom="des" copyTo="log_work_group" template="${des}"/>
+      </list>-->
+      <field width="300" name="log_work_group" title="物流工作组" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="basemodel_work_group/auto" valueField="des" matchFields="des"  copyFrom="des" copyTo="log_work_group" template="${des}"/>
+
+    </lw-form>
+    <lw-form title="确认取消" colspan="24">
+      <toolbar use="lw-toolbar">
+        <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="update_dp_work_group" afterActionEvents="work_group_data.hidePanel,delivery_plan_search.refresh" fixed="right" noSelection="true">
+          <attribute name="auxJs">
+            <![CDATA[
+                var aux = {
+                  work_group_data:$$.work_group_data,
+                  rows:$$.delivery_plan_search.selection,
+                }
+                aux;
+              ]]>
+          </attribute>
+        </button>
+        <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="work_group_data.hidePanel" fixed="right"/>
+      </toolbar>
+    </lw-form>
+  </lw-panel>
+  <lw-panel name="changeHistoryOpenPanel" use="lw-panel" dialogTitle="关键字段修改历史记录列表" isPanel="true" isDialog="true" query="" dialogSize="large" datasetName="changeHistoryOpenPanel">
+    <dataset name="changeHistoryOpenPanel" create="true"/>
+    <lw-card title="" colspan="24">
+      <list height="250" datasetName="changeHistoryOpenPanel" use="lw-list" index="true" editColumn="false" multiple="false" viewColumn="false" >
+        <field use="lw-list-label" width="120" name="delivery_plan_xid" title="发货计划行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="860" name="change_detail" title="关键字段修改记录" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="insert_user" title="修改人" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="140" name="insert_date" title="修改时间" ignoreNameCheck="true" type="datetime"/>
+      </list>
+    </lw-card>
+  </lw-panel>
+</layout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="implementation_vQuerySearch" title="实施跟踪报表" use="lw-search-layout" pageLayout="" query="implementation_vQuery" keyFields="">
+  <toolbar use="lw-search-form" keyPlaceholder="">
+    <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/implementation_vQuery/new" /> -->
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+    <field name="yyyymmdd" title="日期" titleCode="model.implementation_v.yyyymmdd" use="lw-list-label" width="100"/>
+    <field name="total_or_count" title="总订单数量" titleCode="model.implementation_v.total_or_count" use="lw-list-label" width="100"/>
+    <field name="or_with_rate_count" title="已选费率订单" titleCode="model.implementation_v.or_with_rate_count" use="lw-list-label" width="100"/>
+    <field name="or_planned_count" title="已计划订单" titleCode="model.implementation_v.or_planned_count" use="lw-list-label" width="100"/>
+    <field name="total_shipment_count" title="总运单数量" titleCode="model.implementation_v.total_shipment_count" use="lw-list-label" width="100"/>
+    <field name="shipment_confirmed_count" title="已确认运单" titleCode="model.implementation_v.shipment_confirmed_count" use="lw-list-label" width="100"/>
+    <field name="log_confirmed_count" title="物流已审运单" titleCode="model.implementation_v.log_confirmed_count" use="lw-list-label" width="100"/>
+    <field name="fin_confirmed_count" title="采购已审运单" titleCode="model.implementation_v.fin_confirmed_count" use="lw-list-label" width="100"/>
+  </list>
+  <paging use="lw-paging" />
+</layout>

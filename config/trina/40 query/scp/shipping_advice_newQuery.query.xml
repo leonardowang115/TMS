@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="shipping_advice" name="shipping_advice_newQuery" verboseName="shipping_advice_newQuery" sql="(shipping_advice_newQuery.status = 'new' or shipping_advice_newQuery.status = 'release_cancel')">
+</query>

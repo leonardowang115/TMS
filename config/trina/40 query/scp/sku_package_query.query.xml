@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="sku_package_query" model="order_base_line"  includeFields="order_base_gid,pallets,ac_set,qty,type">
+    <join fetch="sku,per_width,per_length,per_height,per_weight" localKey="type" model="sku_package_v" name="sk" referKey="sku" title=""/>
+</query>

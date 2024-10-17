@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false"  dbTable="accessorial_code_cn" verboseName="国内费用录入视图">
+  <fields>
+    <string name="accessorial_code_gid" verboseName="对账单号" primaryKey="true" length="100"/>
+    <string name="accessorial_code_xid" verboseName="PO号" length="200"/>
+  </fields>
+</model>

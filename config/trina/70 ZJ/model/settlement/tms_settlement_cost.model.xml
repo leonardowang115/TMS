@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="支架结算单费用明细表">
+    <fields>
+        <!-- 表主键及关联字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <!-- <foreignKey decimalPlaces="0" length="200" name="shipment_gid" nullable="true" otherModel="tms_shipment" primaryKey="false" verboseName="运单号"/> -->
+        <string length="100" name="shipment_gid" nullable="true" primaryKey="false" verboseName="运单号"/>
+        <!-- <string length="100" name="cost_type" nullable="true" primaryKey="false" verboseName="费用类型"/> -->
+        <string length="200" name="rate_item" nullable="true" primaryKey="false" verboseName="费用类型"/>
+        <string length="100" name="tax_rate" nullable="true" primaryKey="false" verboseName="税率"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="cost" nullable="true" primaryKey="false" verboseName="金额"/>
+        <choice choicesCategory="币种" decimalPlaces="0" length="400" name="cost_gid" nullable="true" primaryKey="false" verboseName="币种"/>
+        <string length="300" name="cost_remark" nullable="true" primaryKey="false" verboseName="费用备注"/>
+        <string decimalPlaces="0" length="500" name="remark" nullable="true" primaryKey="false" verboseName="审批意见"/>
+        <choice choicesCategory="user_id" length="100" name="responsible_person" nullable="true" primaryKey="false" verboseName="责任人"/>
+        <string length="200" name="accounting_subject" nullable="true" primaryKey="false" verboseName="会计科目"/>
+        <string length="200" name="erp_cost_type" nullable="true" primaryKey="false" verboseName="erp费用类型"/>
+        <choice choicesCategory="support_cost_classification" length="100" name="cost_classification" nullable="true" primaryKey="false" verboseName="费用分类"/>
+        <choice choicesCategory="settlement_status" decimalPlaces="0" length="200" name="user_defined4_icon_gid" nullable="true" primaryKey="false" verboseName="审批状态" defaultValue="TRINA.SH_FIN_NEW"/>
+        <choice choicesCategory="settlement_stage" decimalPlaces="0" length="200" name="user_defined6_icon_gid" nullable="true" primaryKey="false" verboseName="结算单处理阶段" defaultValue="TRINA.SER_AUDIT"/>
+
+        <string length="150" name="checkbook" nullable="true" primaryKey="false"  verboseName="是否已经生成对账单"/>
+        <string length="150" name="checkbook_id" nullable="true" primaryKey="false"  verboseName="对账单号"/>
+        <string length="2000" name="shipment_bill_id" nullable="true" primaryKey="false" verboseName="账期"/>
+
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="serv_audit_user" nullable="true" primaryKey="false" verboseName="承运商审核人"/>
+        <dateTime name="serv_audit_time" nullable="true" primaryKey="false" verboseName="承运商审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="log_audit_user" nullable="true" primaryKey="false" verboseName="物流审核人"/>
+        <dateTime name="log_audit_time" nullable="true" primaryKey="false" verboseName="物流审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="customs_audit_user" nullable="true" primaryKey="false" verboseName="单证/关务审核人"/>
+        <dateTime name="customs_audit_time" nullable="true" primaryKey="false" verboseName="单证/关务时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="fin1_audit_user" nullable="true" primaryKey="false" verboseName="一级财务审核人"/>
+        <dateTime name="fin1_audit_time" nullable="true" primaryKey="false" verboseName="一级财务审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="pur_audit_user" nullable="true" primaryKey="false" verboseName="采购审核人"/>
+        <dateTime name="pur_audit_time" nullable="true" primaryKey="false" verboseName="采购审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="fin2_audit_user" nullable="true" primaryKey="false" verboseName="二级财务审核人"/>
+        <dateTime name="fin2_audit_time" nullable="true" primaryKey="false" verboseName="二级财务审核时间"/>
+        <string decimalPlaces="0" length="200" name="execute_bu" nullable="true" primaryKey="false" verboseName="执行bu" defaultValue="支架"/>
+        <string length="200" name="is_can_deleted" nullable="true" primaryKey="false" verboseName="是否可人工删除" defaultValue="1"/>
+        <decimal decimalPlaces="5" maxDigits="10" name="exchange_rate" primaryKey="false" verboseName="汇率"/>
+        <string decimalPlaces="0" length="200" name="person_responsible" nullable="true" primaryKey="false" verboseName="责任人"/>
+        <string decimalPlaces="0" length="200" name="cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
+        <string decimalPlaces="0" length="4000" name="cost_file" nullable="true" primaryKey="false" verboseName="上传文件"/>
+        <dateTime name="cost_upload_time" nullable="true" primaryKey="false" verboseName="上传时间"/>
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory="user_id" length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory="user_id" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    </fields>
+</model>

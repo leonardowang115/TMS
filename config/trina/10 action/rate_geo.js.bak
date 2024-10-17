@@ -1,0 +1,142 @@
+// 测试
+actions.chosenBuyRate = function($, namespace, request, response) {
+
+
+    var queryName = namespace;
+    var actionData = request.body
+    var query = $.query(queryName);
+    var queryService = $.queryService
+    var rows = actionData.selectedRows
+    var aux= actionData.aux
+    var or_gid  = aux.or_gid
+    // var header = actionData.aux.header
+    var id = rows[0].rate_geo_gid
+    var row = rows[0]
+
+    // print('----------------------------------------------------------------?')
+    // print('--------request.body-----------------------------------------------??')
+    // print (request.body)
+    // print('----------------------------------------------------------------??')
+    // print('-----selectedRows--------------------------------')
+    // print (rows)
+    // print('-----------------row------------------------------------------??')
+    // print(row)
+    // print('----------rate_geo_id--------------------------------------------------??')
+    // print (id)
+    // print('--------------row.order_release_gid--------------------------------------------------??')
+    // print (row.order_release_gid)
+    // print('--------------aux--------------------------------------------------??')
+    // print (aux)
+    // print('--------------aux.or_gid--------------------------------------------------??')
+    // print (or_gid)
+    // print('--------------row.order_release_gid--------------------------------------------------??')
+    // print (row.order_release_gid)
+    // print('----------------------------------------------------------------------??')
+    // throw '123213'
+    // print('----------aux.order_release_gid--------------------------------------------------??')
+    // print (aux.order_release_gid)
+
+    var order_release = $.queryService.select("order_releaseQuery")    //构建空query
+     // .eq('order_release_gid',row.order_release_gid)
+     .eq('order_release_gid',or_gid)
+     .find()
+     // print('--------or_release--------------------------------------------------------?')
+     // print (order_release)
+     // print('--------or_release--------------------------------------------------------?')
+
+
+
+     if (_isNullOrEmpty(row.order_release_gid)) {
+        //替换逻辑， 重新匹配手选合同是否合规       throw '无法匹配订单，请使用"自动筛选有效合同"'   // 如果不需要判断是否自动晒徐艳合同， 则注释该句
+        switch (row.attribute20) {
+          case '国内大表格城市-城市':
+          print ("******************************************")
+          print (row.x_lane_gid__source_city != order_release.source_location_gid__city)
+          print (row.x_lane_gid__dest_city   != order_release.dest_location_gid__city )
+          print (row.effective_date.isAfter(order_release.early_pickup_date)  )
+          print (row.expiration_date.isBefore(order_release.early_pickup_date))
+          print ('row.x_lane_gid__source_city  =    '+row.x_lane_gid__source_city )
+          print ('row.x_lane_gid__dest_city  =    '+row.x_lane_gid__dest_city )
+          print ('order_release.source_location_gid__city  =    '+order_release.source_location_gid__city )
+          print ('order_release.dest_location_gid__city  =    '+order_release.dest_location_gid__city )
+          print ('or_gid   =='+or_gid)
+          print ("******************************************")
+
+
+              if (row.x_lane_gid__source_city != order_release.source_location_gid__city   ||
+                  row.x_lane_gid__dest_city   != order_release.dest_location_gid__city     ||
+                  row.effective_date.isAfter(order_release.early_pickup_date)              ||
+                  row.expiration_date.isBefore(order_release.early_pickup_date)) {
+              throw '手选费率无法和订单匹配，请重新选择'  }
+            break;
+          case '国内大表格点-点': case '国内招标':  case '国内询价':
+          // case '国内大表格点-点': case '国内招标':  case '国内询价':
+              if (row.x_lane_gid__source_location_gid != order_release.source_location_gid   ||
+                  row.x_lane_gid__dest_location_gid   != order_release.dest_location_gid     ||
+                  row.effective_date.isAfter(order_release.early_pickup_date)                ||
+                  row.expiration_date.isBefore(order_release.early_pickup_date)) {
+              throw '手选费率无法和订单匹配，请重新选择'  }
+            break;
+          case '海外海运询价': case '海外海运约价': case '海外海运操作费':
+              if (row.x_lane_gid__source_location_gid != order_release.port_of_load_location_gid   ||
+                  row.x_lane_gid__dest_location_gid   != order_release.port_of_dis_location_gid    ||
+                  row.effective_date.isAfter(order_release.early_pickup_date)                      ||
+                  row.expiration_date.isBefore(order_release.early_pickup_date)                    ||
+                  row.attribute19 != order_release.equipment_group_gid.substring(6)   ) {
+              throw '手选费率无法和订单匹配，请重新选择'  }
+            break;
+          default:
+            throw '费率类型不明，请联系IT服务台';
+        }
+     }
+
+
+     var orRateColumn  // 合同费率 rate_geo_gid 更新到 order_release的列名
+     if  (row.attribute20 == '海外海运操作费'){
+       orRateColumn  = 'sell_rate_geo_gid'
+     } else if (row.attribute20 == '海外国内陆运标准费率'){
+       orRateColumn  = 'attribute20'
+     } else {
+       orRateColumn  = 'rate_geo_gid'
+     }
+
+//更新合同费率
+     if (!(_isNullOrEmpty(orRateColumn)))  {
+       order_release.put(orRateColumn,id)
+           if (!queryService.update("order_release", order_release, orRateColumn)) {
+               throw '数据不存在或已修改，请刷新后重试';
+           }
+     }
+
+//如果更新费率为主运费合同， 则同时更新订单承运商
+
+    // if (row.attribute20 != '海外海运约价'){
+      if (orRateColumn == 'rate_geo_gid'  ||  orRateColumn == 'sell_rate_geo_gid' ) {
+        order_release.put('servprov_gid',row.rate_offering_gid__servprov_gid)
+		order_release.put('sell_servprov_gid',row.rate_offering_gid__servprov_gid)
+         // throw  (row.rate_offering_gid__servprov_gid)
+        if (!queryService.update("order_release", order_release,'servprov_gid','sell_servprov_gid')) {
+            throw '数据不存在或已修改，请刷新后重试';
+        }
+      }
+    // }
+	//更新起运港
+	
+	if (order_release.equipment_group_gid =='TRINA.AIR' || order_release.equipment_group_gid == 'TRINA.LCL'){
+		order_release.put('port_of_load_location_gid',row.x_lane_gid__source_location_gid)
+		order_release.put('plan_from_location_gid',row.x_lane_gid__source_location_gid)
+		
+		
+		queryService.update("order_release",order_release,'port_of_load_location_gid','plan_from_location_gid')
+	}
+	
+var responseMessage = "【"+row.rate_geo_xid+"】 "+"费率已选中！"
+response.message = responseMessage
+
+}
+actions.chosenBuyRate.namespace = '*'
+actions.chosenBuyRate.action = 'chosenBuyRate'
+
+
+
+// 国内大表格-城市到城市

@@ -1,0 +1,474 @@
+common.log_confirm_row = function($, row, auxValues) {
+  var queryService = $.queryService
+  var settlement_status ='user_defined4_icon_gid' //  'attribute_number2'
+  var initial_status_value='TRINA.SH_FIN_NEW' //'0'
+  var log_pass_value='TRINA.SH_LOG_APPROVED'  // '1'
+  var fin_pass_value='TRINA.SH_FIN_APPROVED' //'2'
+  var result = auxValues.status
+  var row_data = $.queryService.select("shipment")
+    .eq("shipment_gid",row.shipment_gid)
+    .find()
+  if (result == '1'){
+    switch (row_data.get(settlement_status)) {
+        case fin_pass_value:
+          throw '运单采购已审核，请刷新后重试'
+          break;
+        case log_pass_value:
+          throw '运单物流已审核，请刷新后重试'
+          break;
+        case initial_status_value:
+          row_data.put(settlement_status,log_pass_value)
+          row_data.put('log_audit_user' ,$.userName)
+          row_data.put('log_audit_date',$.now())
+          if (!queryService.update("shipment", row_data, settlement_status,'log_audit_user','log_audit_date')) {
+           throw '数据不存在或已修改，请刷新后重试';
+          }
+          break;
+        default:
+          throw 'Unknown setttlement status, pls contact IT help desk';
+      }
+   //待处理更新
+ } else {
+   switch (row_data.get(settlement_status)) {
+       case fin_pass_value:
+         throw '运单采购已审核，请刷新后重试'
+         break;
+       case log_pass_value:
+         row_data.put(settlement_status,initial_status_value)
+         row_data.put('log_audit_user' ,$.userName)
+         row_data.put('log_audit_date',$.now())
+         if (!queryService.update("shipment", row_data, settlement_status,'log_audit_user','log_audit_date')) {
+          throw '数据不存在或已修改，请刷新后重试';
+         }
+         break;
+       case initial_status_value:
+          throw '物流未审核，请刷新后重试';
+         break;
+       default:
+         throw 'Unknown setttlement status, pls contact IT help desk';
+     }
+ }
+}
+
+
+
+
+actions.log_confirm = function($, namespace, request, response) {
+
+    var taskResult = _oneKeyAduit2($, namespace, request, response, "log_confirm", true)
+    if (taskResult.goTask) {
+      response.message = '已提交后台审核，请稍后查看'
+    } else {
+      response.message = '审核通过'
+    }
+    response.code = "refresh"
+  }
+
+
+    // var queryName = namespace;
+    // var actionData = request.body
+    // var query = $.query(queryName);
+    // var rows = actionData.selectedRows
+    // var result = actionData.aux.status
+    // var queryService = $.queryService
+    // var selectedForm = request.body.selectedForm
+    // var settlement_status ='user_defined4_icon_gid' //  'attribute_number2'
+    // var initial_status_value='TRINA.SH_FIN_NEW' //'0'
+    // var log_pass_value='TRINA.SH_LOG_APPROVED'  // '1'
+    // var fin_pass_value='TRINA.SH_FIN_APPROVED' //'2'
+    //
+    //
+    // if (selectedForm) {
+    //   // throw  '请选中当前页面显示的运单后重新审核'
+    //   var ctx = $.newTaskContext("batch_log_confirm")
+    //   $.task(ctx, common.objectArray(selectedForm,'batch_log_confirm',result))
+    //   response.message = '正在提交后台批量处理全选运单审核状态，请稍后查询'
+    //   response.code = "refresh"
+    // } else {
+    //   if (result == '1'){
+    //     rows.forEach(function(row){
+    //
+    //       var row_data = $.queryService.select("shipment")
+    //         .eq("shipment_gid",row.shipment_gid)
+    //         .find()
+    //
+    //       switch (row_data.get(settlement_status)) {
+    //           case fin_pass_value:
+    //             throw '运单采购已审核，请刷新后重试'
+    //             break;
+    //           case log_pass_value:
+    //             throw '运单物流已审核，请刷新后重试'
+    //             break;
+    //           case initial_status_value:
+    //             row_data.put(settlement_status,log_pass_value)
+    //             row_data.put('log_audit_user' ,$.userName)
+    //             row_data.put('log_audit_date',$.now())
+    //             if (!queryService.update("shipment", row_data, settlement_status,'log_audit_user','log_audit_date')) {
+    //              throw '数据不存在或已修改，请刷新后重试';
+    //             }
+    //             // if (!(_iu_settle_confirm($,row_data.shipment_gid,'log'))) {
+    //             //   throw 'insert or update audit info failed'
+    //             // }
+    //             break;
+    //           default:
+    //             throw 'Unknown setttlement status, pls contact IT help desk';
+    //         }
+    //       })
+    //   } else {
+    //     rows.forEach(function(row){
+    //
+    //       var row_data = $.queryService.select("shipment")
+    //         .eq("shipment_gid",row.shipment_gid)
+    //         .find()
+    //
+    //       switch (row_data.get(settlement_status)) {
+    //           case fin_pass_value:
+    //             throw '运单采购已审核，请刷新后重试'
+    //             break;
+    //           case log_pass_value:
+    //             row_data.put(settlement_status,initial_status_value)
+    //             row_data.put('log_audit_user' ,$.userName)
+    //             row_data.put('log_audit_date',$.now())
+    //             if (!queryService.update("shipment", row_data, settlement_status,'log_audit_user','log_audit_date')) {
+    //              throw '数据不存在或已修改，请刷新后重试';
+    //             }
+    //             // if (!(_iu_settle_confirm($,row_data.shipment_gid,'log'))) {
+    //             //   throw 'insert or update audit info failed'
+    //             // }
+    //             break;
+    //           case initial_status_value:
+    //              throw '物流未审核，请刷新后重试';
+    //             break;
+    //           default:
+    //             throw 'Unknown setttlement status, pls contact IT help desk';
+    //         }
+    //     })
+    //   }
+    //
+    //   var responseMessage = '审核成功'  //($.getProject().getMessageSourceAccessor().getMessage("response.trackingEvent"))
+    //   response.message = responseMessage
+
+//     }
+//
+// }
+actions.log_confirm.namespace = 'shipment_with_costCnQuery'
+actions.log_confirm.action = 'log_confirm'
+
+
+
+
+
+common.fin_confirm_row = function($, row, auxValues) {
+  var queryService = $.queryService
+  var settlement_status ='user_defined4_icon_gid' //  'attribute_number2'
+  var initial_status_value='TRINA.SH_FIN_NEW' //'0'
+  var log_pass_value='TRINA.SH_LOG_APPROVED'  // '1'
+  var fin_pass_value='TRINA.SH_FIN_APPROVED' //'2'
+  var result = auxValues.status
+  var row_data = $.queryService.select("shipment")
+    .eq("shipment_gid",row.shipment_gid)
+    .find()
+  if (result == '1'){
+    switch (row_data.get(settlement_status)) {
+        case fin_pass_value:
+          throw '运单采购已审核，无法重复操作'
+          break;
+        case log_pass_value:
+          row_data.put(settlement_status,fin_pass_value)
+          row_data.put('fin_audit_user' ,$.userName)
+          row_data.put('fin_audit_date',$.now())
+          if (!queryService.update("shipment", row_data, settlement_status,'fin_audit_user','fin_audit_date')) {
+           throw '数据不存在或已修改，请刷新后重试';
+          }
+          // if (!(_iu_settle_confirm($,row_data.shipment_gid,'fin'))) {
+          //   throw 'insert of update audit nfo failed'
+          // }
+          break;
+        case initial_status_value:
+          throw '运单物流未审核，无法继续操作'
+          break;
+        default:
+          throw 'Unknown setttlement status, pls contact IT help desk';
+      }
+ } else {
+     switch (row_data.get(settlement_status)) {
+         case fin_pass_value:
+           row_data.put(settlement_status,log_pass_value)
+           row_data.put('fin_audit_user' ,$.userName)
+           row_data.put('fin_audit_date',$.now())
+           if (!queryService.update("shipment", row_data, settlement_status,'fin_audit_user','fin_audit_date')) {
+            throw '数据不存在或已修改，请刷新后重试';
+           }
+           // if (!(_iu_settle_confirm($,row_data.shipment_gid,'fin'))) {
+           //   throw 'insert of update audit nfo failed'
+           // }
+         break;
+         case log_pass_value:
+           throw '运单采购未审核，无法取消审核'
+           break;
+         case initial_status_value:
+            throw '物流未审核，无法继续操作';
+           break;
+         default:
+           throw 'Unknown setttlement status, pls contact IT help desk';
+       }
+ }
+}
+
+
+
+
+actions.fin_confirm = function($, namespace, request, response) {
+
+  var taskResult = _oneKeyAduit2($, namespace, request, response, "fin_confirm", true)
+  if (taskResult.goTask) {
+    response.message = '已提交后台审核，请稍后查看'
+  } else {
+    response.message = '审核通过'
+  }
+  response.code = "refresh"
+}
+
+
+//     var queryName = namespace;
+//     var actionData = request.body
+//     var query = $.query(queryName);
+//     var rows = actionData.selectedRows
+//     var result = actionData.aux.status
+//     var queryService = $.queryService
+//     var settlement_status ='user_defined4_icon_gid' //  'attribute_number2'
+//     var initial_status_value='TRINA.SH_FIN_NEW' //'0'
+//     var log_pass_value='TRINA.SH_LOG_APPROVED'  // '1'
+//     var fin_pass_value='TRINA.SH_FIN_APPROVED' //'2'
+//
+//
+//
+//     if (result == '1'){
+//       rows.forEach(function(row){
+//
+//         var row_data = $.queryService.select("shipment")
+//           .eq("shipment_gid",row.shipment_gid)
+//           .find()
+//
+//         switch (row_data.get(settlement_status)) {
+//             case fin_pass_value:
+//               throw '运单采购已审核，无法重复操作'
+//               break;
+//             case log_pass_value:
+//               row_data.put(settlement_status,fin_pass_value)
+//               row_data.put('fin_audit_user' ,$.userName)
+//               row_data.put('fin_audit_date',$.now())
+//               if (!queryService.update("shipment", row_data, settlement_status,'fin_audit_user','fin_audit_date')) {
+//                throw '数据不存在或已修改，请刷新后重试';
+//               }
+//               // if (!(_iu_settle_confirm($,row_data.shipment_gid,'fin'))) {
+//               //   throw 'insert of update audit nfo failed'
+//               // }
+//               break;
+//             case initial_status_value:
+//               throw '运单物流未审核，无法继续操作'
+//               break;
+//             default:
+//               throw 'Unknown setttlement status, pls contact IT help desk';
+//           }
+//         })
+//     } else {
+//       rows.forEach(function(row){
+//
+//         var row_data = $.queryService.select("shipment")
+//           .eq("shipment_gid",row.shipment_gid)
+//           .find()
+//
+//         switch (row_data.get(settlement_status)) {
+//             case fin_pass_value:
+//               row_data.put(settlement_status,log_pass_value)
+//               row_data.put('fin_audit_user' ,$.userName)
+//               row_data.put('fin_audit_date',$.now())
+//               if (!queryService.update("shipment", row_data, settlement_status,'fin_audit_user','fin_audit_date')) {
+//                throw '数据不存在或已修改，请刷新后重试';
+//               }
+//               // if (!(_iu_settle_confirm($,row_data.shipment_gid,'fin'))) {
+//               //   throw 'insert of update audit nfo failed'
+//               // }
+//             break;
+//             case log_pass_value:
+//               throw '运单采购未审核，无法取消审核'
+//               break;
+//             case initial_status_value:
+//                throw '物流未审核，无法继续操作';
+//               break;
+//             default:
+//               throw 'Unknown setttlement status, pls contact IT help desk';
+//           }
+//       })
+//     }
+//
+//
+//   var responseMessage = '审核成功'     //  ($.getProject().getMessageSourceAccessor().getMessage("response.trackingEvent"))
+//
+//   response.message = responseMessage
+//
+// }
+actions.fin_confirm.namespace = 'shipment_with_costCnQuery'
+actions.fin_confirm.action = 'fin_confirm'
+
+
+
+
+
+
+
+
+actions.clearAccCost = function($, namespace, request, response) {
+
+    var queryName = namespace;
+    var actionData = request.body
+    var query = $.query(queryName);
+    var rows = actionData.selectedRows
+    var row = rows[0]
+    var queryService = $.queryService
+
+    var CallableStatementCreator = Java.type('org.springframework.jdbc.core.CallableStatementCreator')
+    var CallableStatementCallback = Java.type('org.springframework.jdbc.core.CallableStatementCallback')
+
+    var settlement_status ='user_defined4_icon_gid' //  'attribute_number2'
+
+    // function _runProcedureClearCost($,shipment_gid) {
+    //   try {
+    //     //调用存储过程，参数为固定值'DEL'和shipent_gid
+    //     var connection = $.jdbcTemplate.dataSource.getConnection();
+    //     var postNo = connection.prepareCall("{call glogowner.xx_d_shipment_cost_del (?,?,?)}")
+    //     postNo.setString(1, 'DEL');
+    //     postNo.setString(2, shipment_gid);
+    //     postNo.setString(3, '$.userName')
+    //     postNo.execute();
+    //     connection.close();
+    //   } catch (SQLException) {
+    //     logger.warn("清除费用失败")
+    //     throw "清除费用失败"
+    //   } finally {
+    //     return '清除费用成功'
+    //   }
+    // }
+
+
+    function _runProcedureClearCost($,type,shipment_gid) {
+      return $.queryService.jdbcTemplate.execute(
+        new CallableStatementCreator({
+          createCallableStatement: function (con) {
+            cs = con.prepareCall('{call glogowner.xx_d_shipment_cost_del(?,?,?)}')
+            cs.setString(1, type)
+            cs.setString(2, shipment_gid)
+            // cs.setString(3, '')
+            cs.setString(3, $.userName)
+            return cs
+          }
+        }),
+        new CallableStatementCallback({
+          doInCallableStatement: function (cs) {
+            cs.executeUpdate()
+          }
+        })
+      )
+    }
+
+
+    var responseMessage = "清除费用成功"
+
+    _runProcedureClearCost ($,'DEL',row.shipment_gid)
+    //_runProcedureClearCost ($,'SUM',row.shipment_gid)
+    // try {
+    //   _runProcedureClearCost ($,'DEL',row.shipment_gid)
+    //   _runProcedureClearCost ($,'SUM',row.shipment_gid)
+    // }catch (SQLException) {
+    //   logger.warn("清除费用失败")
+    //   responseMessage  = "清除费用失败"
+    // }
+
+    response.message = responseMessage
+
+}
+actions.clearAccCost.namespace = 'shipment_with_costCnQuery'
+actions.clearAccCost.action = 'clearAccCost'
+
+
+
+
+// //批量采购驳回
+// tasks.batch_log_confirm = function ($,type,result) {
+//   var selectedForm = args[0];
+//   var type = args[1];
+//   var result = args[2];
+// throw '123'
+//   var settlement_status ='user_defined4_icon_gid' //  'attribute_number2'
+//   var initial_status_value='TRINA.SH_FIN_NEW' //'0'
+//   var log_pass_value='TRINA.SH_LOG_APPROVED'  // '1'
+//   var fin_pass_value='TRINA.SH_FIN_APPROVED' //'2'
+//
+//   if (_isNullOrEmpty(selectedForm)) _insertErrorLog($,'batch_log_confirm','ALL','SELECT ALL ERROR',true);
+//   var redissonClient = $.taskService.redissonClient;
+//   var lock = redissonClient.getLock("batch_log_confirm.lock");
+//   var lockOn = lock.tryLock(0, -1, java.util.concurrent.TimeUnit.SECONDS);
+//   if (!lockOn) _insertErrorLog($,'batch_log_confirm','ALL','failed to get lock',true)
+//   var target
+//   try {
+//     $.queryService.selectWithQueryForm('shipment_with_costCnQuery', selectedForm).execute(function(row) {
+//         try {
+//           target = row.shipment_gid
+//           var row_data = $.queryService.select("shipment")
+//             .eq("shipment_gid",target)
+//             .find()
+//           if (result == '1'){
+//             switch (row_data.get(settlement_status)) {
+//                 case fin_pass_value:
+//                   throw '运单采购已审核，请刷新后重试'
+//                   break;
+//                 case log_pass_value:
+//                   throw '运单物流已审核，请刷新后重试'
+//                   break;
+//                 case initial_status_value:
+//                   row_data.put(settlement_status,log_pass_value)
+//                   row_data.put('log_audit_user' ,$.userName)
+//                   row_data.put('log_audit_date',$.now())
+//                   if (!queryService.update("shipment", row_data, settlement_status,'log_audit_user','log_audit_date')) {
+//                    throw '数据不存在或已修改，请刷新后重试';
+//                   }
+//                   break;
+//                 default:
+//                   throw 'Unknown setttlement status, pls contact IT help desk';
+//               }
+//          } else {
+//            switch (row_data.get(settlement_status)) {
+//                case fin_pass_value:
+//                  throw '运单采购已审核，请刷新后重试'
+//                  break;
+//                case log_pass_value:
+//                  row_data.put(settlement_status,initial_status_value)
+//                  row_data.put('log_audit_user' ,$.userName)
+//                  row_data.put('log_audit_date',$.now())
+//                  if (!queryService.update("shipment", row_data, settlement_status,'log_audit_user','log_audit_date')) {
+//                   throw '数据不存在或已修改，请刷新后重试';
+//                  }
+//                  break;
+//                case initial_status_value:
+//                   throw '物流未审核，请刷新后重试';
+//                  break;
+//                default:
+//                  throw 'Unknown setttlement status, pls contact IT help desk';
+//              }
+//          }
+//
+//         }
+//         catch (e) {
+//           _insertErrorLog($,'batch_log_confirm ' , target , common.throwable(e).toString() ,false)
+//         }
+//       })
+//   }
+//   catch (e) {
+//     _insertErrorLog($,'batch_log_confirm ' ,target ,common.throwable(e).toString(),false)
+//   }
+//   finally {
+//     lock.unlock()
+//     logger.debug("unlocked")
+//   }
+// }

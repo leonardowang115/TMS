@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="基础订单换单备注表">
+  <fields>
+    <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+
+    <foreignKey decimalPlaces="0" length="200" name="order_base_gid" nullable="true" otherModel="order_base" primaryKey="false" verboseName="基础订单"/>
+
+    <choice choicesCategory="scp_change_code" decimalPlaces="0" length="100" name="scp_change_code" nullable="false" primaryKey="false" verboseName="换单备注类型" defaultValue="new"/>
+    <string decimalPlaces="0" length="1000" name="remark" nullable="true" primaryKey="false" verboseName="换单备注"/>
+  </fields>
+</model>

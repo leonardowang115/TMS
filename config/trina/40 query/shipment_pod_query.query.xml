@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment" name="shipment_pod_query" verboseName="POD预警"
+  sql=" trunc(sysdate) - trunc(ATTRIBUTE_DATE4+1/3) = 211
+  and attribute20='HQ'
+  and user_defined1_icon_gid='TRINA.BS_CONFIRMED'
+  and (attribute_number10 =1 or (shipment_warning_model.etd is null and attribute_number10 is null ))
+  and lw_pod.shipment_gid is not null
+  and lw_pod.image_group is null" >
+<join name="shipment_warning_model" model="shipment_warning_model" localKey="shipment_gid" referKey="shipment_gid" fetch="pod" />
+<join name="lw_pod" model="lw_pod" localKey="shipment_gid" referKey="shipment_gid" fetch="shipment_gid,image_group" />
+</query>

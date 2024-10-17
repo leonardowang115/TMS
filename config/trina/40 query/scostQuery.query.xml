@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment_cost" name="scostQuery" verboseName="运费明细" joinAsScalarSubquery="true" >
+  <join fetch="shipment_xid,shipment_name,attribute8,attribute11,attribute12,attribute15,attribute_date2,attribute_date3,attribute_date4,attribute_date5,attribute_number4" localKey="shipment_gid" model="shipment" name="shipment_gid" referKey="shipment_gid" title="运单gid"/>
+  <join fetch="location_xid" localKey="servprov_gid" model="location" name="servprov_gid" referKey="location_gid" relation="shipment_gid" title="承运商"/>
+  <join fetch="accessorial_code_xid,accessorial_desc" localKey="accessorial_code_gid" model="accessorial_code" name="accessorial_code_gid" referKey="accessorial_code_gid"  title="费用类型"/>
+  <join fetch="location_name" localKey="dest_location_gid" model="location" name="dlocation_gid" referKey="location_gid" relation="shipment_gid" title="目的地编码"/>
+  <join fetch="location_name" localKey="source_location_gid" model="location" name="slocation_gid" referKey="location_gid" relation="shipment_gid" title="始发地编码"/>
+</query>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="lw_sc_vQuerySearch" title="" use="lw-search-layout" pageLayout="lw_sc_vQueryPage" query="lw_sc_vQuery" keyFields="primary_shipment_gid,shipment_gid">
+  <toolbar use="lw-search-form" keyPlaceholder="">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/lw_sc_vQuery/new" />
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+    <field name="shipment_cost_seqno" title="运费明细id" titleCode="model.lw_shipment_cost_v.shipment_cost_seqno" use="lw-list-label" width="150"/>
+    <field name="cost_type" title="费用otm类型" titleCode="model.lw_shipment_cost_v.cost_type" use="lw-list-label" width="150"/>
+    <field name="accessorial_code_gid" title="费用类型"  use="lw-list-label" width="150"/>
+    <field name="cost" title="费用金额" titleCode="model.lw_shipment_cost_v.cost" use="lw-list-label" width="150"/>
+    <field name="cost_gid" title="币种" titleCode="model.lw_shipment_cost_v.cost_gid" use="lw-list-label" width="150"/>
+    <!-- <field name="cost_base" title="费用base" titleCode="model.lw_shipment_cost_v.cost_base" use="lw-list-label" width="150"/> -->
+    <field name="tracking_number" title="费用说明" titleCode="model.lw_shipment_cost_v.tracking_number" use="lw-list-label" width="150"/>
+    <field name="business_type" title="业务类型" titleCode="model.lw_shipment_cost_v.business_type" use="lw-list-label" width="150"/>
+    <field name="early_pickup_date" title="订单提货时间" titleCode="model.lw_shipment_cost_v.early_pickup_date" use="lw-list-label" width="150" type="datetime"/>
+
+    <field name="shipment_gid" title="运单号" use="lw-list-label" width="150"/>
+    <field name="primary_shipment_gid" title="主段运单号" use="lw-list-label" width="150"/>
+    <field name="shipment_bill_id" title="账单（运单费用）" use="lw-list-label" width="150"/>
+    <field name="bill_calendar_id" title="bill_calendar_id" use="lw-list-label" width="150"/>
+    <field name="t_actual_cost_currency_gid" title="primary shipment currency" use="lw-list-label" width="150"/>
+    <field name="user_defined4_icon_gid_label" title="运单审核状态" use="lw-list-label" width="150"/>
+
+
+
+  </list>
+  <paging use="lw-paging" />
+</layout>

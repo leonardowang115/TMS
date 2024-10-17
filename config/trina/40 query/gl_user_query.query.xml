@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="gl_user" name="gl_user_query" verboseName="otm用户query" orderBy="gl_user_xid">
+</query>

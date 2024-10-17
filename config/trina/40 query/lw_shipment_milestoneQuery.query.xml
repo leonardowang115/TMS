@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="lw_shipment_milestone" name="lw_shipment_milestoneQuery" verboseName="海运关键事件" orderBy="-eventdate">
+
+
+</query>

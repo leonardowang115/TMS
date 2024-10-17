@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="lw_bill_calendar" name="lw_bill_calendarQuery" verboseName="账期"/>

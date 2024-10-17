@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="currency_exchange_rate" name="currency_exchange_rateQuery" verboseName="汇率"/>

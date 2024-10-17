@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="ie_shipmentstatus"
+  name="test_query" verboseName="test_api" sql= "test_query.description = '77'" >
+</query>

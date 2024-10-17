@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="inland_transport_rateQuery" model="inland_transport_rate" sql="inland_transport_rateQuery.execute_bu='支架'">
+  <item name="line" model="inland_transport_rate_line" localKey="rate_geo_gid" referKey="rate_geo_gid" title="费率明细"/>
+</query>

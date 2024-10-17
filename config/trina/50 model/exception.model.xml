@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="异常信息表">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <foreignKey decimalPlaces="0" length="200" name="order_base_gid" nullable="true" otherModel="order_base" primaryKey="false" verboseName="基础订单明细gid"/>
+        <foreignKey decimalPlaces="0" length="200" name="shipment_gid" nullable="true" otherModel="shipment" primaryKey="false" verboseName="运单gid"/>
+        <string decimalPlaces="0" length="200" name="bl_event_code_simple" nullable="true" primaryKey="false" verboseName="节点类型代码"/>
+        <choice choicesCategory="bl_event_code" decimalPlaces="0" length="101" name="bl_event_code" nullable="true" primaryKey="false" verboseName="节点类型"/>
+        <dateTime name="event_date" nullable="true" primaryKey="false" verboseName="节点时间"/>
+        <choice choicesCategory="exception_type" decimalPlaces="0" length="100" name="exception_type" nullable="true" primaryKey="false" verboseName="异常类型"/>
+        <string decimalPlaces="0" length="200" name="exception_description" nullable="true" primaryKey="false" verboseName="异常描述"/>
+        <string decimalPlaces="0" length="4000" name="exception_image_addr" nullable="true" primaryKey="false" verboseName="异常图片地址"/>
+    </fields>
+</model>

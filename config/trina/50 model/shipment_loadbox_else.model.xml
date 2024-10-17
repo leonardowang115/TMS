@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" dbTable="shipment_loadbox_else" verboseName="WMS无shipmentid装箱装车信息">
+  <fields>
+    <string name="shipmentid" verboseName="运单号"  length="50"/>
+    <string name="bl" verboseName="提单号"  length="50"/>
+    <string name="lotno" verboseName="柜号"  length="50"/>
+    <string name="pi" verboseName="合同号"  length="50"/>
+    <string name="type" verboseName="销售料号"  length="50"/>
+    <decimal name="power" verboseName="组件功率"  decimalPlaces="3" maxDigits="18"/>
+    <integer name="qty" verboseName="数量" />
+    <string name="partno" verboseName="生产料号"  length="50"/>
+    <decimal name="totalvol" verboseName="瓦数"   decimalPlaces="3" maxDigits="18"/>
+    <string name="warehouse" verboseName="发货仓库"  length="50"/>
+    <!-- <string name="warehouse_type" verboseName="库区"  length="50"/> -->
+    <string name="containerno" verboseName="集装箱号"  length="50"/>
+    <string name="sealno" verboseName="封号"  length="50"/>
+    <decimal name="tareweight" verboseName="空箱重"   decimalPlaces="3" maxDigits="18"/>
+    <string name="truckno" verboseName="车牌号"  length="50"/>
+    <date name="loadtime" verboseName="装载开始时间"  />
+    <date name="leavetime" verboseName="装载结束时间" />
+    <integer name="pkgs" verboseName="托数" />
+    <decimal name="gw" verboseName="毛重"  decimalPlaces="3" maxDigits="18"/>
+    <decimal name="mea" verboseName="体积" decimalPlaces="3" maxDigits="18"/>
+    <string name="remark" verboseName="备注"  length="100"/>
+    <string name="destlocation" verboseName="目的地"  length="100"/>
+    <string name="podno" verboseName="货单编号"  length="50"/>
+    <string name="parcel_zone" verboseName="区域"  length="50"/>
+    <string name="clearing_company" verboseName="结算公司简称"  length="20"/>
+    <integer name="clearing_company_erpid" verboseName="结算公司erp代码" />
+    <string name="clearing_company_name" verboseName="结算公司全称"  length="100"/>
+    <string name="so" verboseName="so号"  length="20"/>
+    <string name="so_line" verboseName="so行号"  length="20"/>
+    <string name="bill_type" verboseName="发货单类型"  length="10"/>
+    <string name="creat_team" verboseName="成本中心"  length="100"/>
+    <string name="create_user" verboseName="创建人"  length="100"/>
+    <string name="c_company" verboseName="c_company"  length="100"/>
+    <!-- shipment_loadbox没有数据，则插入该表 -->
+  </fields>
+</model>

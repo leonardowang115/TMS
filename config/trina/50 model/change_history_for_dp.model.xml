@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="发货计划更新记录表">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string name="delivery_plan_gid" verboseName="发货计划gid"  length="100"/>
+        <string name="delivery_plan_xid" verboseName="发货计划行号"  length="100"/>
+        <text name="change_detail" verboseName="关键字段修改记录" />
+    </fields>
+</model>

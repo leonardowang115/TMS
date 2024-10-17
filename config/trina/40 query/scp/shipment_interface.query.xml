@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="shipment_interface" model="shipment"  includeFields="shipment_gid,shipment_xid,current_node,attribute9,attribute10,attribute11,attribute13,attribute14,user_defined1_icon_gid,order_base_gid,attribute_number4,query_id" >
+    <join fetch="location_xid,attribute7" localKey="source_location_gid" model="location" name="sour" referKey="location_gid" title=""/>
+    <join fetch="location_xid,attribute7" localKey="dest_location_gid" model="location" name="dest" referKey="location_gid" title=""/>
+    <join fetch="location_xid,attribute7" localKey="transit_port" model="location" name="port" referKey="location_xid" title=""/>
+</query>

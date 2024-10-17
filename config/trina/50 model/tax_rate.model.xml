@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="true" verboseName="税率表">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <decimal decimalPlaces="2" maxDigits="10" name="tax_rate_id" nullable="true" primaryKey="false" verboseName="税id"/>
+        <decimal decimalPlaces="2" maxDigits="10" name="percentage_rate" nullable="true" primaryKey="false" verboseName="税率"/>
+        <string decimalPlaces="0" length="200" name="tax_rate_code" nullable="true" primaryKey="false" verboseName="税代码"/>
+    </fields>
+</model>

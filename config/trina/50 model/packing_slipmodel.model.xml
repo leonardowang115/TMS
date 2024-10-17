@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false"
+  managed="true" dbTable="packing_slip"  verboseName="做箱资料">
+  <fields>
+    <string name="lot_no" verboseName="Lot No."  length="50" />
+    <date name="plandate" verboseName="销售计划日期"  />
+    <string name="gpi_no" verboseName="GPI No."  length="100" />
+    <string name="pkgs" verboseName="PKGS"  length="50" />
+    <string name="gw" verboseName="GW"  length="50" />
+    <string name="mea" verboseName="MEA"  length="50" />
+    <string name="command" verboseName="command"  length="2" />
+    <string name="repeated" verboseName="repeated"  length="50" />
+  </fields>
+</model>

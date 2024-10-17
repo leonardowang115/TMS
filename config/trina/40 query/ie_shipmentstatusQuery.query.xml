@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="ie_shipmentstatus" name="ie_shipmentstatusQuery" verboseName="运单事件" orderBy="-eventdate" >
+	<string name = "event_address" dbColumn = "attribute3||attribute4||attribute5||attribute6" />
+  <!--  <string name="event_type_cn" dbColumn="SELECT nvl(tc.uf1,tc.label) FROM ie_shipmentstatus iess LEFT JOIN tri_choice tc
+   ON iess.status_code_gid = tc.value AND tc.category='事件类型' where iess.i_transaction_no = ie_shipmentstatusQuery.i_transaction_no" />
+
+  <string name="event_type_en" dbColumn="SELECT nvl(tc.uf2,tc.label) FROM ie_shipmentstatus iess LEFT JOIN tri_choice tc
+    ON iess.status_code_gid = tc.value AND tc.category='事件类型' where iess.i_transaction_no = ie_shipmentstatusQuery.i_transaction_no" />  -->
+
+
+</query>

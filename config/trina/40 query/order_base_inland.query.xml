@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="order_base" name="order_base_inland" verboseName="order_base_inland" sql="order_base_inland.domain_name = 'TRINA'">
+
+    <join fetch="location_xid" localKey="source_location_gid" model="location" name="sour" referKey="location_gid" title="始发地GID"/>
+    <join fetch="location_xid" localKey="dest_location_gid" model="location" name="dest" referKey="location_gid" title="目的地GID"/>
+    <join fetch="location_xid" localKey="port_of_load_location_gid" model="location" name="portofl" referKey="location_gid" title="起运港GID"/>
+    <join fetch="location_xid,zone1" localKey="port_of_dis_location_gid" model="location" name="portofd" referKey="location_gid" title="到货港GID"/>
+    <join fetch="location_xid" localKey="stuff_location_gid" model="location" name="stuff" referKey="location_gid" title="提货仓库GID"/>
+
+    <join fetch="location_xid" localKey="servprov_gid" model="location" name="serv" referKey="location_gid" title="承运商GID"/>
+    <join fetch="equipment_group_xid" localKey="equipment_group_gid" model="equipment_group" name="equipment" referKey="equipment_group_gid" title="车厢车型"/>
+
+
+    <join fetch="shipping_advice_xid" localKey="shipping_advice_gid" model="shipping_advice" name="sa" referKey="shipping_advice_gid" title="发货通知单号"/>
+    <item name="line" model="order_base_line" localKey="order_base_gid" referKey="order_base_gid">
+        <join fetch="location_xid,attribute2,attribute3,description,province_code,city" localKey="source_location_gid" model="location" name="oblsour" referKey="location_gid"   title="始发地GID"/>
+        <join fetch="location_xid,attribute2,attribute3,description,province_code,city" localKey="dest_location_gid" model="location" name="obldest" referKey="location_gid"   title="目的地GID"/>
+        <join fetch="location_xid" localKey="port_of_load_location_gid" model="location" name="oblportofl" referKey="location_gid"  title="起运港GID"/>
+        <join fetch="location_xid,zone1" localKey="port_of_dis_location_gid" model="location" name="oblportofd" referKey="location_gid"   title="到货港GID"/>
+    </item>
+</query>

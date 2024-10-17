@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="email_group_search" title="邮件组维护" use="lw-search-layout" pageLayout="email_group_page" query="email_group_query" loadData="true" keyFields="">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+        <lw-button-group title="导入" >
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\email_group_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\email_group_import" noSelection="true" afterActionEvents="email_group_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission=""/>
+        <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" afterActionEvents="email_group_search.refresh"/>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+        <field use="lw-list-select" width="120" name="classification" title="分类"/>
+        <field use="lw-list-label" width="120" name="classification_one" title="分类一"/>
+        <field use="lw-list-label" width="120" name="email" title="邮件"/>
+        <field use="lw-list-label" width="240" name="remark" title="备注"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

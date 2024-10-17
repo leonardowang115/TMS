@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<groupQuery model="xx_report_inland_tender_kpi" name="tender_kpi_group_Query" verboseName="tender_kpi_group_Query" sql = "to_char(insert_date,'yymmdd')>'190101'">
+	<sum name = "tender_num" refer = "tender_num" verboseName = "投标总数"/>
+	<sum name = "win_num" refer = "win_num"  verboseName = "中标数"/>
+	<custom name = "win_kpi" type = "decimal" customSql = "sum(win_num)/sum(tender_num)*100" verboseName = "中标率"/>
+	<group refer = "rate_offering_gid"  />
+</groupQuery>

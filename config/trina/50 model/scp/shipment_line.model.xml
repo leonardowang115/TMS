@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="运单货物明细">
+  <fields>
+    <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+    <foreignKey decimalPlaces="0" length="200" name="order_base_line_gid" nullable="true" otherModel="order_base_line" primaryKey="false" verboseName="基础订单明细gid"/>
+    <foreignKey decimalPlaces="0" length="200" name="shipment_gid" nullable="true" otherModel="shipment" primaryKey="false" verboseName="运单gid"/>
+
+    <dateTime name="early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
+    <dateTime name="actual_pickup_date" nullable="true" primaryKey="false" verboseName="实际提货(到厂)时间"/>
+    <dateTime name="estimated_delivery_time" nullable="true" primaryKey="false" verboseName="预计到达时间"/>
+
+    <foreignKey decimalPlaces="0" length="200" name="source_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="始发地GID"/>
+    <foreignKey decimalPlaces="0" length="200" name="dest_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="目的地GID"/>
+
+    <string decimalPlaces="0" length="200" name="attribute1" nullable="true" primaryKey="false" verboseName="扩展字段1"/>
+    <string decimalPlaces="0" length="200" name="attribute2" nullable="true" primaryKey="false" verboseName="扩展字段2"/>
+    <string decimalPlaces="0" length="200" name="attribute3" nullable="true" primaryKey="false" verboseName="扩展字段3"/>
+    <string decimalPlaces="0" length="200" name="attribute4" nullable="true" primaryKey="false" verboseName="扩展字段4"/>
+    <string decimalPlaces="0" length="200" name="attribute5" nullable="true" primaryKey="false" verboseName="扩展字段5"/>
+    <string length="100" name="so" nullable="true" primaryKey="false" verboseName="内部so"/>
+    <string  length="200" name="so_line_no" nullable="true" primaryKey="false" verboseName="SO行号"/>
+    <string  length="200" name="customer" nullable="true" primaryKey="false" verboseName="客户名称"/>
+    <string  length="200" name="gpi_no" nullable="true" primaryKey="false" verboseName="GPI NO."/>
+    <string  length="200" name="customer_pi_number" nullable="true" primaryKey="false" verboseName="Customer PI No."/>
+    <string  length="200" name="whse_id" nullable="true" primaryKey="false" verboseName="仓库编码"/>
+    <string  length="200" name="put_away_zone" nullable="true" primaryKey="false" verboseName="库区编码"/>
+    <string  length="200" name="warehouse" nullable="true" primaryKey="false" verboseName="发货仓库"/>
+    <string  length="200" name="ship_to_detailed_address" nullable="true" primaryKey="false" verboseName="发货地详细地址"/>
+    <dateTime name="actual_arrival_time" nullable="true" primaryKey="false" verboseName="实际到达时间"/>
+    <string  length="200" name="lot_no" nullable="true" primaryKey="false" verboseName="Lot No."/>
+    <decimal decimalPlaces="0" maxDigits="15" name="qty" nullable="true" primaryKey="false" verboseName="片数"/>
+    <decimal decimalPlaces="0" maxDigits="15" name="pallets" nullable="true" primaryKey="false" verboseName="托盘数"/>
+    <string length="100" name="packaged_item_gid" nullable="true" primaryKey="false" verboseName="产品gid"/>
+    <string length="200" name="packaged_item_xid" nullable="true" primaryKey="false" verboseName="产品"/>
+    <string length="200" name="type_specifications" nullable="true" primaryKey="false" verboseName="产品规格"/>
+    <decimal decimalPlaces="0" maxDigits="15" name="weight" nullable="true" primaryKey="false" verboseName="重量"/>
+    <decimal decimalPlaces="0" maxDigits="15" name="volume" nullable="true" primaryKey="false" verboseName="体积"/>
+    <string  length="400" name="remark" nullable="true" primaryKey="false" verboseName="备注"/>
+    <string  length="10" name="pol_td" nullable="true" primaryKey="false" verboseName="始发地TD标识（1表示离开始发地）" defaultValue="0"/>
+
+    <string  length="200" name="pol_code" nullable="true" primaryKey="false" verboseName="亿海蓝起始地编码"/>
+    <string  length="200" name="pod_code" nullable="true" primaryKey="false" verboseName="亿海蓝目的地编码"/>
+    <decimal decimalPlaces="0" maxDigits="15" name="power" nullable="true" primaryKey="false" verboseName="功率"/>
+    <string decimalPlaces="0" length="200" name="current_grading" nullable="true" primaryKey="false" verboseName="电流分档"/>
+    <decimal decimalPlaces="0" maxDigits="15" name="free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
+    <string decimalPlaces="0" length="200" name="package" nullable="true" primaryKey="false" verboseName="大小包装"/>
+    <choice choicesCategory="改单标识" decimalPlaces="0" length="100" name="scp_deleted" nullable="true" primaryKey="false" verboseName="改单标识" defaultValue= "I"/>
+    <dateTime name="required_delivery_date" nullable="true" primaryKey="false" verboseName="要求交货日期"/>
+    <string decimalPlaces="0" length="200" name="supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
+    <string decimalPlaces="0" length="200" name="sizes" nullable="true" primaryKey="false" verboseName="尺寸"/>
+    <string decimalPlaces="0" length="200" name="scp_weight" nullable="true" primaryKey="false" verboseName="重量"/>
+
+  </fields>
+</model>

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="lw_pod_lotline" name="lw_pod_lotlineQuery_closed" verboseName="lw_pod_lotlineQuery_closed" sql="lw_pod_lotlineQuery_closed.domain_name = 'TRINA' and lw_pod_lotlineQuery_closed.pod_status='closed'"  orderBy="insert_date" asc="false">
+</query>

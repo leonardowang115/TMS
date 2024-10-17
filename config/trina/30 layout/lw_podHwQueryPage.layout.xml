@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="lw_podHwQueryPage" use="lw-page-layout" query="lw_podhwQuery" searchLayout="lw_podHwQuerySearch" title="回单管理" titleCode="layout.pod_mgt" >
+  <toolbar use="lw-toolbar">
+    <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+  </toolbar>
+  <form use="lw-form-card"  title="基本信息"  titleCode="layout.basic_info" >
+    <field name="pod_no" title="回单号." titleCode="model.lw_pod.pod_no" use="lw-text" colspan="6" enabled="false" />
+    <field name="pod_type_label" title="回单类型" titleCode="model.lw_pod.pod_type" use="lw-text" colspan="6"  enabled="false" />
+    <field name="pod_count" title="回单数量" titleCode="model.lw_pod.pod_count" use="lw-text" type="IntegerField" colspan="6" enabled="false" />
+    <field name="pod_status" title="回单状态" titleCode="model.lw_pod.pod_status" use="lw-select" colspan="6" category="POD收集状态" enabled="false" />
+    <field name="source_location_name" title="始发地" titleCode="query.slocation.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="dest_location_name" title="目的地" titleCode="query.dlocation.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="servprov_name" title="承运商"  titleCode="query.servprov.location_name" use="lw-text" colspan="6"  enabled ="false" />
+    <!-- <field name="orr__total_item_package_count" title="应签收数量" titleCode="query.order_release.total_item_package_count" use="lw-text" colspan="0" visibleJs="false"/> -->
+    <field name="shipment_loadbox_qty" title="应签收数量" colspan="0" visibleJs="false"/>
+  </form>
+  <form use="lw-form-card" title="本地/拖车段" titleCode="layout.trailer_info"  visibleJs="$.pod_type == '1' " >
+    <field name="shipment_gid" title="运单号" titleCode="model.shipment.shipment_xid" use="lw-text" enabled="false" colspan="6"/>
+    <field name="shipment_gid__attribute11" title="车牌" titleCode="model.shipment.attribute11" use="lw-text" enabled="false" colspan="6"/>
+    <field name="shipment_gid__attribute12" title="托书号" titleCode="model.shipment.attribute12" use="lw-text" enabled="false" colspan="6"/>
+    <field use="lw-empty" colspan="6" />
+    <!-- <field name="shipment_gid__attribute8" title="船名航次" titleCode="model.shipment.attribute8" use="lw-text" enabled="false" colspan="6"/> -->
+    <field name="shipment_gid__attribute_date2" title="计划出发"  titleCode="model.shipment.attribute_date2" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+    <field name="shipment_gid__attribute_date3" title="实际出发"  titleCode="model.shipment.attribute_date3" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+    <field name="shipment_gid__attribute_date4" title="计划到达"  titleCode="model.shipment.attribute_date4" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+    <field name="shipment_gid__attribute_date5" title="实际到达"  titleCode="model.shipment.attribute_date5" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+    <!-- <field name="shipment_gid__attribute_number4" title="运单类型" titleCode="model.shipment.attribute_number4" use="lw-text" width="150" colspan="6" enabled="false" /> -->
+  </form>
+  <form use="lw-form" visibleJs="$.pod_type == '2'" >
+    <list name="shipment"  use="lw-item-list" height="100" multiple="false" index="true" title="集装箱信息" titleCode="layout.Container_info"  addJs="false" removeJs="false" >
+      <field name="attribute1" title="B/L"  titleCode="model.shipment.attribute1" use="lw-list-label" width="150" />
+      <field name="attribute12" title="订舱号"  titleCode="model.shipment.attribute12" use="lw-list-label" width="150" />
+      <field name="shipment_xid" title="运单号" titleCode="model.shipment.shipment_xid" use="lw-list-label" width="150"/>
+      <field name="attribute11" title="拖车车牌"  titleCode="model.shipment.attribute11" use="lw-list-label" width="150"/>
+      <field name="attribute13" title="集装箱号"  titleCode="model.shipment.attribute13" use="lw-list-label" width="150" />
+      <field name="attribute8" title="船名航次"  titleCode="model.shipment.attribute8" use="lw-list-label" width="150"/>
+      <field name="attribute15" title="船公司"  titleCode="model.shipment.attribute15" use="lw-list-label" width="150" />
+
+    </list>
+  </form>
+
+  <div use="lw-tabs" >
+    <form use="lw-form" title="回单信息" titleCode="layout.pod_info"  >
+      <div use="lw-row">
+        <layout name="ie_shipmentstatus_search" use="lw-inner-search" query="ie_shipmentstatusQuery" relationField="attribute13" colspan="16" searchEditEvent="ie_shipmentstatus_page.edit" keyFields="" >
+          <list name="ie_shipmentstatus" use="lw-list" multiple="false" index="true" title="POD照片" viewColumn="false" editColumn="true" height="300">
+<!--
+            <field name="attribute12" title="文件" titleCode="model.ie_shipmentstatus.attribute12"  use="lw-list-upload-file" width="100"/>
+-->
+            <field name="attribute12" title="图片" titleCode="model.ie_shipmentstatus.attribute12"  use="lw-list-images" width="100"/>
+            <field name="eventdate" title="回单时间" titleCode="model.ie_shipmentstatus.pod.eventdate" use="lw-list-label" type="datetime" width="150"/>
+            <field name="attribute_number1" title="签收数量" titleCode="model.ie_shipmentstatus.pod.attribute_number1" use="lw-list-label" width="80"/>
+            <field name="insert_user" title="上传人" titleCode="model.ie_shipmentstatus.insert_user" use="lw-list-text" width="150" />
+            <field name="insert_date" title="上传时间" titleCode="model.ie_shipmentstatus.insert_date" use="lw-list-label" type="datetime" width="150"/>
+          </list>
+          <paging use="lw-paging" />
+        </layout>
+        <layout name="ie_shipmentstatus_page" use="lw-inner-page" colspan="8" query="ie_shipmentstatusQuery" relationField="attribute13" afterSaveEvent="ie_shipmentstatus_search.page,lw_podHwQueryPage.refresh"    >
+          <dataset name="ie_shipmentstatus_page" query="ie_shipmentstatusQuery">
+            <default              status_code_gid="\TRINA.POD_MANUAL"              shipment_gid="!$$.lw_podHwQueryPage.shipment_gid"    domain_name="TRINA"       />
+          </dataset>
+          <toolbar use="lw-toolbar">
+            <button title="新建" titleCode="layout.new" labelWidth="90px" event="new" use="lw-button" permission="query/ie_shipmentstatusQuery/newPod" />
+            <button title="保存" titleCode="layout.save" labelWidth="90px" event="save" use="lw-button" enabledByStatus="new" permission="query/ie_shipmentstatusQuery/savePod" checkValidate="true"/>
+            <button title="删除" titleCode="layout.delete" labelWidth="90px" event="action" action="delete" use="lw-button" enabledByStatus="edit" afterActionEvent="ie_shipmentstatus_search.page,lw_podHwQueryPage.refresh" permission="query/ie_shipmentstatusQuery/DeletePod" />
+          </toolbar>
+          <form use="lw-form">
+            <!-- <field name="shipment_gid" title="gid" use="lw-text" colspan="24"  enabled="false"/>
+            <field name="attribute13" title="货单编号" use="lw-text" colspan="24"  enabled="false"/>
+            <field name="status_code_gid" title="code" use="lw-text" colspan="24"  enabled="false"/> -->
+            <field name="eventdate" title="签收日期"  titleCode="model.ie_shipmentstatus.pod.eventdate" use="lw-date" type="datetime" colspan="24"  enabledByStatus="new"  required="true" >
+              <attribute name="validateJs">
+                <![CDATA[
+                  var msg = ''
+                  var eventtime = new Date($$.ie_shipmentstatus_page.eventdate).getTime();
+                  var nowtime = new Date().getTime();
+                  console.log('======eventtime======',eventtime);
+                  console.log('======nowtime======',nowtime);
+                  if($$.ie_shipmentstatus_page.eventdate && nowtime < eventtime){
+                    msg = '签收时间不能晚于当前时间'
+                  }
+                  msg;
+                ]]>
+              </attribute>
+            </field>
+            <field name="shipment_loadbox_qty" title="应签收数量" use="lw-text" enabled="false" colspan="24" ignoreNameCheck="true" dynamic="true">
+              <attribute name="defaultJs">
+                <![CDATA[
+                  var ss = $$.lw_podHwQueryPage.shipment_loadbox_qty;
+                  ss;
+                ]]>
+              </attribute>
+            </field>
+            <field name="attribute_number1" title="签收数量" use="lw-text" colspan="24" required="true" >
+              <attribute name="validateJs">
+                <![CDATA[
+                  var msg = ''
+                  var attribute_number1 = $$.ie_shipmentstatus_page.attribute_number1;
+                  if(attribute_number1 == 0 || attribute_number1 == undefined || attribute_number1 == '' || attribute_number1 == null){
+                    msg = '签收数量不能为空'
+                  }
+                  msg;
+                ]]>
+              </attribute>
+            </field>
+<!--
+            <field name="attribute12" title="文件" titleCode="model.ie_shipmentstatus.attribute12" use="lw-upload-file" colspan="24" enabledByStatus="new" required="true"/>
+-->
+            <field name="attribute12" title="图片" titleCode="model.ie_shipmentstatus.attribute12" use="lw-upload-image" colspan="24" enabledByStatus="new" required="true"/>
+            <field name="insert_user" title="上传人" titleCode="model.ie_shipmentstatus.insert_user" use="lw-text"  enabled="false" colspan="24" />
+            <field name="eventdate" title="上传时间" titleCode="model.ie_shipmentstatus.eventdate" use="lw-date" type="datetime"  enabled="false" colspan="24"  />
+          </form>
+        </layout>
+      </div>
+    </form>
+  </div>
+
+</layout>

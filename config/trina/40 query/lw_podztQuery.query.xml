@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="lw_pod" name="lw_podztQuery" verboseName="回单"
+  orderBy="insert_date" asc="false" joinAsScalarSubquery="true" sql = "lw_podztQuery.pod_type = '0'">
+  <join fetch="shipment_xid,shipment_name,attribute8,attribute11,attribute12,attribute15,attribute_date2,attribute_date3,attribute_date4,attribute_date5,attribute_number4" localKey="shipment_gid" model="shipment" name="shipment_gid" referKey="shipment_gid" title="运单gid"/>
+  <join fetch="shipment_gid,order_release_gid" localKey="shipment_gid" model="order_movement" name="om" referKey="shipment_gid" title="OM" relation="shipment_gid"/>
+  <join fetch="order_release_gid,total_item_package_count" localKey="order_release_gid" model="order_release" name="orr" referKey="order_release_gid" title="OR" relation="om"/>
+  <string name="shipment_loadbox_qty" dbColumn="(select sum(qty) from tri_shipment_loadbox shipmlo left join shipment ship on ship.shipment_xid = shipmlo.shipmentid WHERE ship.shipment_gid = lw_podztQuery.shipment_gid and shipmlo.podno = lw_podztQuery.pod_no) "/>
+  <join fetch="location_xid" localKey="servprov_gid" model="location" name="servprov_gid" referKey="location_gid" relation="shipment_gid" title="承运商"/>
+  <join fetch="location_name,location_xid" localKey="dest_location_gid" model="location" name="dlocation_gid" referKey="location_gid" relation="shipment_gid" title="目的地编码"/>
+  <join fetch="location_name,location_xid" localKey="source_location_gid" model="location" name="slocation_gid" referKey="location_gid" relation="shipment_gid" title="始发地编码"/>
+  <join fetch="location_name,location_xid" localKey="container_pickup_loc_gid" model="location" name="cplocation_gid" referKey="location_gid" relation="shipment_gid" title="始发地编码"/>
+  <item localKey="pod_no" model="shipment" name="shipment" referKey="attribute1" title="运单">
+  </item>
+</query>

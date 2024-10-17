@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="order_releaseQuerySearch" title="" use="lw-search-layout" pageLayout="order_releaseQueryPage" query="order_releaseQuery" keyFields="order_release_gid,order_release_xid">
+  <toolbar use="lw-search-form" keyPlaceholder="">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/order_releaseQuery/new" />
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+    <field name="order_release_xid" title="OR_XID" titleCode="model.order_release.order_release_xid" use="lw-list-label"/>
+    <field name="order_release_type_gid" title="系统订单类型" titleCode="model.order_release.order_release_type_gid" use="lw-list-label" width="150"/>
+    <field name="rate_geo_gid" title="rate_geo_gid" titleCode="" use="lw-list-label" width="150"/>
+
+    <field name="early_pickup_date" title="预计提货日期" titleCode="model.order_release.early_pickup_date" use="lw-list-label" width="150" type="datetime"/>
+    <field name="late_delivery_date" title="预计交货日期" titleCode="model.order_release.late_delivery_date" use="lw-list-label" width="150" type="datetime"/>
+    <field name="inco_term_gid" title="贸易条跨" titleCode="model.order_release.inco_term_gid" use="lw-list-label" width="150"/>
+    <field name="attribute_number3" title="报价方式（1/2/3)" titleCode="model.order_release.attribute_number3" use="lw-list-label" width="150"/>
+    <field name="port_of_load_location_gid__location_xid" title="地点XID"  titleCode="model.location.location_xid" use="lw-list-checkox"/>
+    <field name="port_of_load_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-list-label"/>
+    <field name="plan_to_location_gid__location_xid" title="地点XID"  titleCode="model.location.location_xid" use="lw-list-checkox"/>
+    <field name="plan_to_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-list-label"/>
+    <field name="dest_location_gid__location_xid" title="地点XID"  titleCode="model.location.location_xid" use="lw-list-checkox"/>
+    <field name="dest_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-list-label"/>
+    <field name="port_of_dis_location_gid__location_xid" title="地点XID"  titleCode="model.location.location_xid" use="lw-list-checkox"/>
+    <field name="port_of_dis_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-list-label"/>
+    <field name="source_location_gid__location_xid" title="地点XID"  titleCode="model.location.location_xid" use="lw-list-checkox"/>
+    <field name="source_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-list-label"/>
+  </list>
+  <paging use="lw-paging" />
+</layout>

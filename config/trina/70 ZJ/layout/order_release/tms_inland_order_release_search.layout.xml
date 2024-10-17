@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tms_inland_order_release_search" title="国内支架订单" use="lw-search-layout" query="tms_inland_order_release" pageLayout="tms_inland_order_release_page" keyFields="order_release_xid,bl_no,pi_number" loadData="false">
+    <toolbar use="lw-search-form">
+        <lw-button-group title="导入"  permission="tbu_or_inland_import_group" >
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\tms_inland_order_release_import" noSelection="true" permission="tbu_or_inland_import_export"/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\tms_inland_order_release_import,\tms_inland_order_release_import" noSelection="true"
+                  afterActionEvents="tms_inland_order_release_search.refresh"  permission="tbu_or_inland_import">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+        <button title="订单确认" use="lw-button" event="action" permission="support_or_confirm" action="support_or_confirm" dialogSize="tiny" afterActionEvents="tms_inland_order_release_search.refresh" confirmMessage="确认操作？">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_order_release_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.user_defined1_icon_gid == 'TRINA.OR_CONFIRMED'){
+                    ena = false;
+                  }
+                  if(row.user_defined2_icon_gid == 'TRINA.OR_PLANNED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
+        <button title="取消确认" use="lw-button" event="action" permission="support_or_confirm_cancel" action="support_or_confirm_cancel" dialogSize="tiny" afterActionEvents="tms_inland_order_release_search.refresh" confirmMessage="确认取消？">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_order_release_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.user_defined1_icon_gid != 'TRINA.OR_CONFIRMED'){
+                    ena = false;
+                  }
+                  if(row.user_defined2_icon_gid == 'TRINA.OR_PLANNED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
+        <button title="批量调度" use="lw-button" event="action" permission="inland_batch_scheduling" action="inland_batch_scheduling" dialogSize="tiny" afterActionEvents="tms_inland_order_release_search.refresh" confirmMessage="是否确认调度?">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_order_release_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.user_defined1_icon_gid != 'TRINA.OR_CONFIRMED'){
+                    ena = false;
+                  }
+                  if(row.user_defined2_icon_gid == 'TRINA.OR_PLANNED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
+        <button title="取消调度" use="lw-button" event="action" permission="order_release_batch_schedule_cancel" action="order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tms_inland_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  rows.forEach(function(row){
+                      if(row.user_defined2_icon_gid!='TRINA.OR_PLANNED'){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="信息更新" use="lw-button" event="action" permission="tms_inland_or_BatchUpdateOpenPanel" action="tms_inland_or_BatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  if(rows.length < 1){
+                    ena=false
+                  }
+                  rows.forEach(function(row){
+                      if(row.user_defined1_icon_gid=='TRINA.OR_CONFIRMED'){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                var aux={
+                    selectAll:$$.tms_inland_order_release_search.selectAll
+                }
+                aux;
+                ]]>
+            </attribute>
+        </button>
+        <button title="筛选费率" use="lw-button" event="action" permission="tms_inland_filter_rate_openPanel" action="tms_inland_filter_rate_openPanel" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  var first=rows[0];
+                  rows.forEach(function(row){
+                      console.log("时间为"+row.early_pickup_date)
+                      if(row.source_location_xid!=first.source_location_xid  || row.dest_location_xid!=first.dest_location_xid ||
+                      row.source_location_city!=first.source_location_city || row.dest_location_city!=first.dest_location_city || row.equipment_group_xid!=first.equipment_group_xid || row.early_pickup_date.toString().substring(0,10)!=first.early_pickup_date.toString().substring(0,10)){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                var aux={
+                    selectAll:$$.tms_inland_order_release_search.selectAll
+                }
+                aux;
+                ]]>
+            </attribute>
+        </button>
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tms_inland_order_release_search_export">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+        <button title="删除" titleCode="layout.delete" event="action" permission="query/tms_inland_order_release/delete" action="delete" use="lw-button" afterActionEvents="tms_inland_order_release_search.refresh" confirmMessage="确定要删除吗？" dialogSize="tiny">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows=$.selection
+                  if(rows.length<1){
+                    ena=false
+                  }
+                  rows.forEach(function(row) {
+                    if (row.user_defined1_icon_gid == 'TRINA.OR_CONFIRMED' || row.user_defined2_icon_gid=='TRINA.OR_PLANNED') {
+                      ena = false;
+                    }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+            date1;
+          ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date2 = new Date(d.getTime() + 1000*60*60*24);
+            date2;
+          ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="DeliveryPlanData" index="true" multiple="true" editColumn="true" viewColumn="false" enableSelectAll="true">
+        <field use="lw-list-label" width="135" name="order_release_xid" title="订单号"/>
+        <field use="lw-list-label" width="135" name="user_defined1_icon_gid_label" title="确认状态"/>
+        <field use="lw-list-label" width="120" name="user_defined2_icon_gid_label" title="调度状态"/>
+        <field use="lw-list-label" width="150" name="channel_label" title="销售类型"/>
+        <field use="lw-list-label" width="80" name="clearing_company" title="结算公司"/>
+        <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式"/>
+        <field use="lw-list-label" width="80" name="rr_quarter" title="Quarter"/>
+        <field use="lw-list-label" width="130" name="arrange_date" title="放货日期" type="date"/>
+        <field use="lw-list-label" width="130" name="delivery_time" title="货好日期" type="date"/>
+        <field use="lw-list-label" width="80" name="project_id" title="项目编号"/>
+        <field use="lw-list-label" width="80" name="project_name" title="项目名称"/>
+        <field use="lw-list-label" width="150" name="total_mw" title="项目容量"/>
+        <field use="lw-list-label" width="150" name="pi_number" title="PI号"/>
+        <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式"/>
+        <field use="lw-list-label" width="120" name="supplier" title="产品供应商"/>
+        <field use="lw-list-label" width="120" name="source_location_xid" title="提货地点"/>
+        <field use="lw-list-label" width="120" name="source_location_address" title="提货详细地址"/>
+        <field use="lw-list-label" width="120" name="source_location_contact" title="提货联系人"/>
+        <field use="lw-list-label" width="120" name="source_location_phone" title="提货联系人电话"/>
+        <field use="lw-list-label" width="135" name="early_pickup_date" title="预计提货时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="eta" title="预计到达时间" type="datetime"/>
+        <field use="lw-list-label" width="120" name="dest_location_xid" title="收货地点"/>
+        <field use="lw-list-label" width="80" name="dest_location_address" title="收货地址"/>
+        <field use="lw-list-label" width="80" name="dest_location_contact" title="收货联系人"/>
+        <field use="lw-list-label" width="120" name="dest_location_phone" title="收货联系人电话"/>
+        <field use="lw-list-label" width="120" name="bl_no" title="委托书号"/>
+        <field use="lw-list-label" width="150" name="cost_center" title="成本中心"/>
+        <field use="lw-list-label" width="120" name="eflow" title="EFLOW号"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型"/>
+        <field use="lw-list-label" width="120" name="business_type" title="业务类型"/>
+        <field use="lw-list-label" width="120" name="budget_number" title="预算号"/>
+        <field use="lw-list-label" width="120" name="servprov_xid" title="承运商"/>
+        <field use="lw-list-label" width="120" name="goods_info" title="货物信息"/>
+        <field use="lw-list-label" width="120" name="pallets" title="托数"/>
+        <field use="lw-list-label" width="120" name="weight_per_pallets" title="单拖重量(kg)"/>
+        <field use="lw-list-label" width="120" name="volume_per_pallets" title="单拖体积(m³)"/>
+        <field use="lw-list-label" width="120" name="lwh_per_pallets" title="单拖长宽高(mm)"/>
+        <field use="lw-list-label" width="120" name="total_gross_weight" title="货物总毛重(kg)"/>
+        <field use="lw-list-label" width="120" name="total_gross_volume" title="货物总体积(m³)"/>
+        <field use="lw-list-label" width="120" name="vehicle_demand" title="车辆需求数"/>
+        <field use="lw-list-label" width="120" name="equipment_group_xid" title="车型"/>
+        <field use="lw-list-label" width="120" name="project_manager_label" title="项目经理"/>
+        <field use="lw-list-label" width="150" name="remark" title="订单备注"/>
+        <field use="lw-list-label" width="120" name="land_rate_xid" title="国内陆运费率"/>
+        <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号"/>
+        <field use="lw-list-label" width="120" name="fixed_itinerary_gid" title="线路"/>
+
+
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户"/>
+    </list>
+    <paging use="lw-paging" />
+    <lw-panel name="InlandORBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新国内订单" isPanel="true" isDialog="true" query="tms_inland_order_release" dialogSize="large" datasetName="InlandORBatchUpdatePanel">
+        <dataset name="InlandORBatchUpdatePanel" create="true"/>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="InlandORBatchUpdatePanel" height="400" rowSpanNames="id">
+                <field name="clearing_company" title="结算公司" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="erp_id/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="code"/>
+                    <attribute name="copyTo" value="clearing_company"/>
+                </field>
+                <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" required="true" ignoreNameCheck="true" colspan="6" labelWidth="90px" api="tms_base_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="sou1"/>
+                    <attribute name="copyFrom" value="sou1"/>
+                    <attribute name="copyTo" value="cost_center"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                        tms_base_query.query_type = 'COST_CENTER_TO_CC_TYPE'
+                    ]]>
+                    </attribute>
+                </field>
+                <field name="project_id" title="项目编码" use="lw-auto" valueField="project_code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="project/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="project_code"/>
+                    <attribute name="copyFrom" value="project_code,description"/>
+                    <attribute name="copyTo" value="project_id,project_name"/>
+                </field>
+                <field name="project_name" title="项目名称" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="supplier" title="供应商" use="lw-auto" valueField="location_xid" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="tms_supplier_query/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="location_xid"/>
+                    <attribute name="copyFrom" value="location_xid,location_gid"/>
+                    <attribute name="copyTo" value="supplier,supplier_gid"/>
+                </field>
+                <field name="supplier_gid" title="供应商gid" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="source_location_xid" title="提货地" use="lw-auto" valueField="location_xid" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="location/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="location_xid"/>
+                    <attribute name="copyFrom" value="location_xid,location_gid"/>
+                    <attribute name="copyTo" value="source_location_xid,source_location_gid"/>
+                </field>
+                <field name="source_location_gid" title="提货地gid" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="dest_location_xid" title="收货地" use="lw-auto" valueField="location_xid" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="location/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="location_xid"/>
+                    <attribute name="copyFrom" value="location_xid,location_gid"/>
+                    <attribute name="copyTo" value="dest_location_xid,dest_location_gid"/>
+                </field>
+                <field name="dest_location_gid" title="收货地gid" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="transport_mode" title="运输方式" use="lw-select" category="support_transport_type" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                </field>
+                <field name="equipment_group_xid" title="车型" use="lw-auto" valueField="equipment_group_xid" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="equipment_groupQuery/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="equipment_group_xid"/>
+                    <attribute name="copyFrom" value="equipment_group_xid,equipment_group_gid"/>
+                    <attribute name="copyTo" value="equipment_group_xid,equipment_group_gid"/>
+                </field>
+                <field name="equipment_group_gid" title="箱型gid" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="early_pickup_date" title="预计提货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field name="arrange_date" title="放货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field name="goods_info" title="货物信息" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field use="lw-text" width="120" name="remark" title="备注" colspan="6" labelWidth="90px" ignoreNameCheck="true"/>
+                <field name="pi_number" title="PI" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field name="sub_pi_number" title="SUB_PI" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="InlandORBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="InlandORBatchUpdatePanelSubmit" afterActionEvents="InlandORBatchUpdatePanel.hidePanel,tms_inland_order_release_search.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                         var aux = {
+                           InlandORBatchUpdatePanel:$$.InlandORBatchUpdatePanel,
+                           rows:$$.tms_inland_order_release_search.selection
+                         }
+                         aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button name="InlandORBatchUpdatePanelSubmitCancel" title="取消" use="lw-button" rawEvent="InlandORBatchUpdatePanel.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-card>
+    </lw-panel>
+    <lw-panel name="inland_rate_data" use="lw-panel" isDialog="true" query="inland_transport_rate_line" dialogSize="small" datasetName="inland_rate_data">
+        <dataset name="inland_rate_data" create="true" multiRows="true"/>
+        <lw-form title="筛选费率" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button title="自动筛选费率" event="action" use="lw-button" type="primary" name="automatically_select_button" action="inland_auto_select_contracts" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var aux = {
+                              rows:$$.tms_inland_order_release_search.selection
+                            }
+                            aux;
+                        ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+            <list use="lw-list" index="true" multiple="true" name="inland_rate_data" datasetName="inland_rate_data" height="150">
+                <field use="lw-list-label" width="120" name="rate_geo_xid" title="费率标识" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="servprov_xid" title="承运商标识" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="rate_geo_desc" title="标号" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="effective_date" title="生效时间" required="true" ignoreNameCheck="true" enabledJs="false" type="date"/>
+                <field use="lw-list-label" width="120" name="expiration_date" title="失效时间" required="true" ignoreNameCheck="true" enabledJs="false" type="date"/>
+                <field use="lw-list-label" width="120" name="source_location_xid" title="始发地" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="source_location_city" title="始发地城市" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="dest_location_xid" title="目的地" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="dest_location_city" title="目的地城市" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="4m2_flat" title="4M2平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="6m8_flat" title="6M8平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="9m6_flat" title="9M6平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="13m_flat" title="13M平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="17m5_flat" title="17M5平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="4m2_box" title="4M2厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="6m8_box" title="6M8厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="9m6_box" title="9M6厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="13m_box" title="13M厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="16m5_box" title="16M5厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="17m5_box" title="17M5厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="6m8_wing" title="6M8飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="9m6_wing" title="9M6飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="13m_wing" title="13M飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="16m5_wing" title="16M5飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="17m5_wing" title="17M5飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="lcl" title="配载" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="is_highspeed_label" title="是否高速" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="is_transit_label" title="是否中转" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="goods_description" title="货物说明" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="quotation_escription" title="报价说明" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="120" name="remark" title="备注" required="true" ignoreNameCheck="true" enabledJs="false"/>
+            </list>
+        </lw-form>
+        <lw-form title="确认取消" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button name="inland_rate_dataSubmit" title="确认" use="lw-button" event="action" action="inland_rate_dataSubmit" afterActionEvents="inland_rate_data.hidePanel,tms_inland_order_release_search.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var aux = {
+                              inland_rate_data:$$.inland_rate_data,
+                              rows:$$.tms_inland_order_release_search.selection
+                            }
+                            aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button name="inland_rate_data_cancel" title="取消" use="lw-button" rawEvent="inland_rate_data.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-form>
+    </lw-panel>
+
+</layout>

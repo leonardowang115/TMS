@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="邮件组维护">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <choice choicesCategory="email_type" name="classification" verboseName="分类" length="100"/>
+        <string name="classification_one" verboseName="分类一" length="100"/>
+        <string name="email" verboseName="邮件" length="100"/>
+        <string name="remark" verboseName="备注" length="100"/>
+    </fields>
+</model>

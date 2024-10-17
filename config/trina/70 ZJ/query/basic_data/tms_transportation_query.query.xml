@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="location" name="tms_transportation_query" verboseName="运输地点" sql="attribute5 in ('客商','仓库','仓库工厂','交通港')" >
+
+</query>

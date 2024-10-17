@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="CMS获取数据中间表" dbTable="oversea_ted_log">
+    <fields>
+        <string name="shipment_gid" length="101" primaryKey="true"  verboseName="GID"/>
+        <!-- <string name="shipment_gid2" length="200" verboseName="第二段gid"/>
+        <string name="shipment_gid3" length="200" verboseName="第三段gid"/> -->
+        <string decimalPlaces="0" length="150" name="t_actual_cost_currency_gid1" nullable="true" primaryKey="false" verboseName="Cost Base Currency1"/>
+        <choice choicesCategory="clearingcompany" decimalPlaces="0" length="150" name="ATTRIBUTE31" nullable="true" primaryKey="false" verboseName="原始ERP结算公司"/>
+        <choice choicesCategory="clearingcompany" decimalPlaces="0" length="150" name="ATTRIBUTE311" nullable="true" primaryKey="false" verboseName="修改后ERP结算公司"/>
+
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE21" nullable="true" primaryKey="false" verboseName="原始PI No."/>
+
+        <string decimalPlaces="0" length="150" name="x_ted_flag" nullable="true" primaryKey="false" verboseName="ERP返回结果1"/>
+        <string decimalPlaces="0" length="150" name="x_lc_flag" nullable="true" primaryKey="false" verboseName="ERP返回结果2"/>
+        <string decimalPlaces="0" length="500" name="x_path_name" nullable="true" primaryKey="false" verboseName="ERP返回结果3"/>
+        <string decimalPlaces="0" length="150" name="x_return_status" nullable="true" primaryKey="false" verboseName="ERP返回结果4"/>
+        <string decimalPlaces="0" length="150" name="x_msg_data" nullable="true" primaryKey="false" verboseName="ERP返回结果5"/>
+
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE1" nullable="true" primaryKey="false" verboseName="ATTRIBUTE1"/>
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE2" nullable="true" primaryKey="false" verboseName="ATTRIBUTE2"/>
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE3" nullable="true" primaryKey="false" verboseName="ATTRIBUTE3"/>
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE4" nullable="true" primaryKey="false" verboseName="ATTRIBUTE4"/>
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE5" nullable="true" primaryKey="false" verboseName="ATTRIBUTE5"/>
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE6" nullable="true" primaryKey="false" verboseName="ATTRIBUTE6"/>
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE7" nullable="true" primaryKey="false" verboseName="ATTRIBUTE7"/>
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE8" nullable="true" primaryKey="false" verboseName="ATTRIBUTE8"/>
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE9" nullable="true" primaryKey="false" verboseName="ATTRIBUTE9"/>
+        <string decimalPlaces="0" length="150" name="ATTRIBUTE10" nullable="true" primaryKey="false" verboseName="ATTRIBUTE10"/>
+
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE1" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE1"/>
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE2" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE2"/>
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE3" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE3"/>
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE4" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE4"/>
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE5" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE5"/>
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE6" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE6"/>
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE7" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE7"/>
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE8" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE8"/>
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE9" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE9"/>
+        <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE10" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE10"/>
+    </fields>
+</model>

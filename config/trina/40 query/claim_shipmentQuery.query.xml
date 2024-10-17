@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="claim" name="claim_shipmentQuery" verboseName="海外装箱明细" sql= "ship.parcel_zone like '海外%'" orderBy="insert_date" asc="false">
+  <join fetch="shipment_xid" localKey="shipment_gid" model="shipment" name="ship" referKey="shipment_gid" title="运单"/>
+</query>

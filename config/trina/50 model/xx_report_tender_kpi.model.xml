@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="xx_report_tender_kpi" managed="false" verboseName="tender_kpi">
+  <fields>
+    <integer  	name ="rn" nullable="false" primaryKey="true" verboseName="rownum"/>
+	<string 	name ="servprov" 	length="255" 	verboseName = "承运商"/>
+	<string 	name ="tender_no"	length="255" 	verboseName = "标号"/>
+	<string 	name ="tender_type" length="255" 	verboseName = "报价类型"/>
+	<integer 	name ="tender_num" 	length="255" 	verboseName = "投标数"/>
+	<integer 	name ="win_num" 	length="255" 	verboseName = "中标"/>
+	<dateTime 	name ="insert_date" 				verboseName = "创建日期"/> 
+  </fields>
+</model>

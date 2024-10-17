@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<groupQuery model="order_base_line" name="obl_groupQuery" verboseName="根据库区统计总片数托数" sql="obl_groupQuery.domain_name = 'TRINA'" >
+    <sum name="total_qty" type="decimal" refer="qty"/>
+    <sum name="total_pallets" type="decimal" refer="pallets"/>
+    <group refer="reservoir_area"/>
+    <group refer="reservoir_area_gid"/>
+    <group refer="power"/>
+    <group refer="type"/>
+    <group refer="current_grading"/>
+</groupQuery>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="shipment_te_enQueryPage" use="lw-page-layout" query="shipment_teQuery" searchLayout="shipment_te_enQuerySearch" title= "Track and Trace" >
+  <toolbar use="lw-toolbar">
+    <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/shipment_teQuery/new"/>
+    <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/shipment_teQuery/insert,query/shipment_teQuery/update"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/shipment_teQuery/delete"/> -->
+    <button title="Return" titleCode="layout.back" event="back" use="lw-button" />
+    <button title="Local" use="lw-button-group" permission=""  >
+      <button        title="Departure"        event="action"        action="local_depart"        use="lw-button-group-item"        permission=""   afterActionEvent="iess_search.page,shipment_te_enQueryPage.refresh" >
+        <form use="lw-form">
+          <field name="datetime" title="Local Departure Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+      <button        title="Arrival"        event="action"        action="local_arrive"        use="lw-button-group-item"        permission=""    afterActionEvent="iess_search.page,shipment_te_enQueryPage.refresh"    >
+        <form use="lw-form">
+          <field name="datetime" title="Local Arrival Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+    </button>
+    <button title="Oversea" use="lw-button-group" permission=""  enabledJs="$.attribute_number4 == '3' ">
+      <button        title="Departure"        event="action"        action="oversea_depart"        use="lw-button-group-item"        permission=""    enabledJs="$.attribute_number4 == '3' " afterActionEvent="iess_search.page,shipment_te_enQueryPage.refresh" >
+        <form use="lw-form">
+          <field name="datetime" title="Oversea Departure Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+      <button        title="Arrival"        event="action"        action="oversea_arrive"        use="lw-button-group-item"        permission=""   enabledJs="$.attribute_number4 == '3' " afterActionEvent="iess_search.page,shipment_te_enQueryPage.refresh" >
+        <form use="lw-form">
+        <field name="datetime" title="Oversea Arrival Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+    </button>
+  </toolbar>
+  <form use="lw-form">
+    <field name="shipment_xid" title="Shipment No." titleCode="model.shipment.shipment_xid" use="lw-text" colspan="6" required="true"/>
+    <field name="shipment_name" title="Shipment Name" titleCode="model.shipment.shipment_name" use="lw-text" colspan="6" required="true"/>
+    <field name="servprov_gid__location_name" title="Carrier" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field use="lw-empty" colspan="6"/>
+    <field name="source_location_gid__location_name" title="Source" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="dest_location_gid__location_name" title="Destnation" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="attribute_number4" category="运单类型" title="Shipment Type" titleCode="model.shipment.attribute_number4" use="lw-select"  colspan="6" />
+    <field use="lw-empty" colspan="6"/>
+    <field name="attribute11" title="Vehicle no." titleCode="model.shipment.attribute11" use="lw-text" colspan="6" />
+    <field name="attribute8" title="Shipping Line" titleCode="model.shipment.attribute8" use="lw-text" colspan="6" />
+    <field name="attribute12" title="Booking No." titleCode="model.shipment.attribute12" use="lw-text" colspan="6" />
+    <field name="attribute15" title="Container No." titleCode="model.shipment.attribute15" use="lw-text" colspan="6" />
+
+    <field name="attribute_date2" title="Est. Local Departure" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date3" title="Act. Local Departure" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date4" title="Est. Local Arrival" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date5" title="Act. Local Arrival" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date6" title="Est. Oversea Departure" titleCode="model.shipment.attribute_date6" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date7" title="Act. Oversea Departure" titleCode="model.shipment.attribute_date7" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date8" title="Est. Oversea Arrival" titleCode="model.shipment.attribute_date8" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date9" title="Act. Oversea Arrival" titleCode="model.shipment.attribute_date9" use="lw-date" colspan="6" type="datetime"/>
+
+    <!-- <field name="otm_attribute_date2" title="Est. Local Departure" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"/>
+    <field name="otm_attribute_date3" title="Act. Local Departure" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"/>
+    <field name="otm_attribute_date4" title="Est. Local Arrival" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"/>
+    <field name="otm_attribute_date5" title="Act. Local Arrival" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"/>
+    <field name="otm_attribute_date6" title="Est. Oversea Departure" titleCode="model.shipment.attribute_date6" use="lw-date" colspan="6" type="datetime"/>
+    <field name="otm_attribute_date7" title="Act. Oversea Departure" titleCode="model.shipment.attribute_date7" use="lw-date" colspan="6" type="datetime"/>
+    <field name="otm_attribute_date8" title="Est. Oversea Arrival" titleCode="model.shipment.attribute_date8" use="lw-date" colspan="6" type="datetime"/>
+    <field name="otm_attribute_date9" title="Act. Oversea Arrival" titleCode="model.shipment.attribute_date9" use="lw-date" colspan="6" type="datetime"/> -->
+
+
+  </form>
+  <!-- <list name="ie_shipmentstatus" titleCode="query.shipment_teQuery.ie_shipmentstatus" use="lw-item-list" multiple="false" addJs="false"  removeJs="false" index="true" title="运单事件">
+  <field name="i_transaction_no" title="事件号"  titleCode="model.ie_shipmentstatus.i_transaction_no" use="lw-list-text" required="true"/>
+  <field name="status_code_gid" title="事件类型" titleCode="model.ie_shipmentstatus.status_code_gid" use="lw-list-text" category="事件类型" />
+  <field name="attribute10" title="APP异常类型" titleCode="model.ie_shipmentstatus.attribute10" use="lw-list-select" category="APP异常上报类型" />
+  <field name="description" title="上报内容" titleCode="model.ie_shipmentstatus.description" use="lw-list-text" rows="3" width="300" />
+  <field name="attribute12" title="上报照片" imagesTitle="点击显示图片内容" use="lw-list-images" width="150"/>
+  <field name="attribute6" title="上报地点"  titleCode="model.ie_shipmentstatus.attribute6" use="lw-list-text" />
+  <field name="event_received_date" title="上报时间" titleCode="model.ie_shipmentstatus.event_received_date" use="lw-list-label" type="datetime" />
+  <field name="attribute1" title="维度" titleCode="model.ie_shipmentstatus.attribute1" use="lw-list-text" type="DecimalField" />
+  <field name="attribute2" title="经度" titleCode="model.ie_shipmentstatus.attribute2" use="lw-list-text" type="DecimalField" />
+  <field name="attribute3" title="省"  titleCode="model.ie_shipmentstatus.attribute3" use="lw-list-text" />
+  <field name="attribute4" title="市"  titleCode="model.ie_shipmentstatus.attribute4" use="lw-list-text" />
+  <field name="attribute5" title="区/县"  titleCode="model.ie_shipmentstatus.attribute5" use="lw-list-text" />
+</list> -->
+<div use="lw-tabs" >
+  <form use="lw-form" title="Tracking Event" >
+    <div use="lw-row">
+      <layout name="iess_search" use="lw-inner-search" query="ie_shipmentstatusQuery" relationField="shipment_gid" colspan="18" searchEditEvent="iess_page.edit">
+        <list name="ie_shipmentstatus" use="lw-list" multiple="false" index="true" title="Tracking Event" viewColumn="false" editColumn="false" height="500">
+          <!-- <field name="i_transaction_no" title="i_transaction_no" titleCode="model.ie_shipmentstatus.i_transaction_no" use="lw-list-label" category="事件类型"  width="80" /> -->
+
+          <!-- <field name="status_code_gid_label" title="Event Type" titleCode="model.ie_shipmentstatus.status_code_gid" use="lw-list-label" category="事件类型"  width="170" /> -->
+          <field name="event_type_en" title="Event Type" titleCode="model.ie_shipmentstatus.description" use="lw-list-label" rows="3" width="170" />
+
+          <!-- <field name="attribute10" title="异常类型" titleCode="model.ie_shipmentstatus.attribute10" use="lw-list-label" category="APP异常上报类型" width="80"  /> -->
+          <field name="description" title="Content" titleCode="model.ie_shipmentstatus.description" use="lw-list-label" rows="3" width="150" />
+          <field name="attribute12" title="Image" imagesTitle="Click to View" use="lw-list-images" width="80"/>
+          <field name="eventdate" title="Event Date" titleCode="model.ie_shipmentstatus.insert_date" use="lw-list-label" type="datetime" width="150" />
+          <field name="insert_user" title="Reporter"  titleCode="model.ie_shipmentstatus.insert_user" use="lw-list-label" width="100"  />
+          <field name="attribute6" title="Location"  titleCode="model.ie_shipmentstatus.attribute6" use="lw-list-label" width="150"  />
+          <!-- <field name="event_received_date" title="上报时间" titleCode="model.ie_shipmentstatus.event_received_date" use="lw-list-label" type="datetime" width="100" /> -->
+        </list>
+        <paging use="lw-paging" />
+      </layout>
+      <layout name="iess_page" use="lw-inner-page" colspan="6" query="ie_shipmentstatusQuery" relationField="shipment_gid" afterSaveEvent="iess_search.page,shipment_te_enQueryPage.refresh">
+        <!-- <dataset name="iess_page" query="ie_shipmentstatusQuery">
+          <default              status_code_gid="\TRINA.IRREGULAR_MANUAL"            />
+        </dataset> -->
+        <toolbar use="lw-toolbar">
+          <button title="New" labelWidth="90px" event="new" use="lw-button" permission="query/ie_shipmentstatusQuery/new"   />
+          <!-- <button title="保存" labelWidth="90px" event="save" use="lw-button" enabledByStatus="new" /> -->
+          <button title="Save" labelWidth="90px" event="action" action="batchSaveIeShipmentstatus" permission="query/ie_shipmentstatusQuery/batchSave" use="lw-button" enabledByStatus="new"  enabledJs="$.i_transaction_no == ''" afterActionEvent="iess_search.page,iess_page.refresh" />
+        </toolbar>
+        <form use="lw-form">
+          <field name="status_code_gid" title="Event type" titleCode="model.ie_shipmentstatus.status_code_gid" use="lw-select" category="事件上报类型" colspan="24" enabledByStatus="new" required="true" />
+          <!-- <field name="attribute10" title="异常类型" titleCode="model.ie_shipmentstatus.attribute10" use="lw-select" category="APP异常上报类型" colspan="24" enabledByStatus="new" required="true" /> -->
+          <field name="attribute6" title="Location"  titleCode="model.ie_shipmentstatus.attribute6" use="lw-text" colspan="24" enabledByStatus="new"  />
+          <field name="eventdate" title="Event Date" titleCode="model.ie_shipmentstatus.eventdate" use="lw-date" type="datetime" colspan="24" enabledByStatus="new" required="true"  />
+          <field name="description" title="Content" titleCode="model.ie_shipmentstatus.description" use="lw-textarea" rows="4" colspan="24" enabledByStatus="new" />
+          <field name="attribute12" title="Image" imagesTitle="Click to view" use="lw-upload-image" colspan="24" enabledByStatus="new" />
+        </form>
+      </layout>
+    </div>
+  </form>
+</div>
+</layout>

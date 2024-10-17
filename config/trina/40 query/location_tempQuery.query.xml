@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="location_temp" name="location_tempQuery"
+  sql = "location = '0'" verboseName="需要发送OTM的location">
+</query>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="始发地更新记录表">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string name="order_base_line_xid" verboseName="基础订单明细xid"  length="100"/>
+        <string name="order_base_xid" verboseName="基础订单xid"  length="100"/>
+        <string name="shipping_advice_xid" verboseName="发货通知单号"  length="100"/>
+        <string name="shipping_advice_line_xid" verboseName="发货通知行号"  length="100"/>
+        <string name="before_source_location_gid" verboseName="更新之前始发地gid"  length="100"/>
+        <string name="after_source_location_gid" verboseName="更新之后始发地gid"  length="100"/>
+    </fields>
+</model>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="email_log_page" use="lw-page-layout" title="邮件发送日志查询" titleCode="" searchLayout="email_log_search" query="email_log">
+    <lw-toolbar>
+        <button title="返回" titleCode="layout.back" event="back" use="lw-button"/>
+    </lw-toolbar>
+    <lw-form title="邮件发送日志查询">
+        <lw-text name="email_type" title="邮件类型" colspan="11"   enabledByStatus="new"/>
+        <lw-text name="email_from" title="发件人邮箱" colspan="11"   enabledByStatus="new"/>
+
+<!--
+        <lw-text name="email_copy" title="抄送人邮箱" colspan="11"   enabledByStatus="new"/>
+-->
+        <lw-text name="email_title" title="邮件主题" colspan="11"   enabledByStatus="new"/>
+        <!--<lw-text name="email_text" title="邮件正文" colspan="11"  enabledByStatus="new"/>-->
+
+
+        <lw-date name="insert_date" title="发送时间" colspan="11" type="datetime"  enabledByStatus="new"/>
+        <lw-text name="insert_user" title="创建人" colspan="11"   enabledByStatus="new"/>
+        <lw-textarea name="email_to" title="收件人邮箱" colspan="22"   enabledByStatus="new"/>
+        <lw-textarea name="email_text" title="邮件正文" colspan="22" rows="20"  enabledByStatus="new"/>
+    </lw-form >
+</layout>

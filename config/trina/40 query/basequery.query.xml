@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="basemodel" name="basequery" verboseName="不同系统基础数据对应规则">
+  <item name="line" model="basemodel_line" localKey="id" referKey="basemodel_id"/>
+</query>

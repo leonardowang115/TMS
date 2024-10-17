@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="lw_shipment_bill" name="lw_shipment_bill_dQuery" verboseName="账单-运单费用"
+  sql = "lw_shipment_bill_dQuery.business_type = '国内'">
+    <join fetch="source_location_gid,dest_location_gid,port_of_load_location_gid,port_of_dis_location_gid,order_release_type_gid,servprov_gid,inco_term_gid,early_pickup_date" localKey="order_release_gid" model="order_release" name="or_gid" referKey="order_release_gid" title="订单id"/>
+
+
+
+    <join fetch="location_xid" localKey="servprov_gid" model="location" name="servprov_gid" referKey="location_gid" relation="or_gid" title="承运商"/>
+    <join fetch="location_xid" localKey="dest_location_gid" model="location" name="dlocation_gid" referKey="location_gid" relation="or_gid" title="目的地编码"/>
+    <join fetch="location_xid" localKey="source_location_gid" model="location" name="slocation_gid" referKey="location_gid" relation="or_gid" title="始发地编码"/>
+    <join fetch="location_xid" localKey="port_of_load_location_gid" model="location" name="pol_gid" referKey="location_gid" relation="or_gid" title="目的地编码"/>
+    <join fetch="location_xid" localKey="port_of_dis_location_gid" model="location" name="pod_gid" referKey="location_gid" relation="or_gid" title="始发地编码"/>
+
+
+    <join fetch="source_location_gid,dest_location_gid,shipment_xid" localKey="shipment_gid" model="shipment" name="shipment_gid" referKey="shipment_gid" title="运单id"/>
+    <join fetch="dis_label,bill_status,start_date,end_date,flag" localKey="bill_calendar_id" model="lw_bill_calendar" name="bill_calendar_id" referKey="bill_calendar_id" title="账期id"/>
+
+    <join fetch="id,base_cost,other_cost,acc_cost001,acc_cost002,acc_cost003,acc_cost004,acc_cost005,acc_cost006,acc_cost007,acc_cost008,acc_cost009,acc_cost010,acc_cost011,acc_cost012,acc_cost013,acc_cost014,acc_cost015,acc_cost016,acc_cost017,acc_cost018,acc_cost019,acc_cost020,acc_cost021,acc_cost022,acc_cost023,acc_cost024,acc_cost025,acc_cost026,acc_cost027,acc_cost028,acc_cost029,acc_cost030,acc_cost031,acc_cost032,acc_cost033,acc_cost034,acc_cost035,acc_cost036,acc_cost037,acc_cost038,acc_cost039,acc_cost040,acc_cost041,acc_cost042,acc_cost043,acc_cost044,acc_cost045,acc_cost046,acc_cost047,acc_cost048,acc_cost049,acc_cost050" localKey="shipment_bill_id" model="lw_cus_bill_display" name="bill_display" referKey="shipment_bill_id" title="账单客制化显示"/>
+
+
+
+
+
+
+
+</query>

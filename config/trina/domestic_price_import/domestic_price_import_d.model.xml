@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="大表格明细">
+   <fields>
+
+      <auto name="id" verboseName="id" primaryKey="true"/>
+      <integer name="h_id" verboseName="h_id" />
+      <string name="import_type" verboseName="导入类型" length="225" />
+      <string name="bid_no" verboseName="标号" length="125" />
+      <string name="source_zone" verboseName="起始城市" length="125" />
+      <string name="dest_zone" verboseName="目的城市" length="125" />
+      <string name="highway" verboseName="是否高速" length="50" />
+      <string name="servprov" verboseName="供应商" length="225" />
+
+      <string name="amount1" verboseName="4M2平板" length="100" />
+      <string name="amount2" verboseName="6M8平板" length="100" />
+      <string name="amount3" verboseName="9M6平板" length="100" />
+      <string name="amount4" verboseName="13M平板" length="100" />
+      <string name="amount5" verboseName="17M5平板" length="100" />
+      <string name="amount6" verboseName="13M厢车" length="100" />
+      <string name="amount7" verboseName="9M6厢车" length="100" />
+      <string name="amount8" verboseName="6M8厢车" length="100" />
+      <string name="amount9" verboseName="4M2厢车" length="100" />
+      <string name="amount10" verboseName="6M8飞翼" length="100" />
+      <string name="amount11" verboseName="9M6飞翼" length="100" />
+      <string name="amount12" verboseName="13M飞翼" length="100" />
+      <string name="amount13" verboseName="13M75平板" length="100" />
+
+      <string name="allocate" verboseName="配载" length="100" />
+      <string name="version" verboseName="版本" length="100" />
+
+      <dateTime name="effective_date" verboseName="生效日期" />
+      <dateTime name="expiration_date" verboseName="失效日期" />
+
+      <string name="remark" verboseName="remark" length="300" />
+
+      <string name="attribute1" verboseName="attribute1" length="125" />
+      <string name="attribute2" verboseName="attribute2" length="125" />
+      <string name="attribute3" verboseName="attribute3" length="125" />
+      <string name="attribute4" verboseName="attribute4" length="125" />
+      <string name="attribute5" verboseName="attribute5" length="125" />
+
+      <dateTime name="attribute_date1" verboseName="attribute_date1" />
+      <dateTime name="attribute_date2" verboseName="attribute_date2" />
+      <dateTime name="attribute_date3" verboseName="attribute_date3" />
+      <dateTime name="attribute_date4" verboseName="attribute_date4" />
+      <dateTime name="attribute_date5" verboseName="attribute_date5" />
+
+
+      <decimal name="attribute_number1" verboseName="attribute_number1" maxDigits="18" decimalPlaces="6" />
+      <decimal name="attribute_number2" verboseName="attribute_number2" maxDigits="18" decimalPlaces="6" />
+      <decimal name="attribute_number3" verboseName="attribute_number3" maxDigits="18" decimalPlaces="6" />
+      <decimal name="attribute_number4" verboseName="attribute_number4" maxDigits="18" decimalPlaces="6" />
+      <decimal name="attribute_number5" verboseName="attribute_number5" maxDigits="18" decimalPlaces="6" />
+
+      <string name="result1" verboseName="校验结果" length="225" />
+      <string name="result2" verboseName="集成结果" length="225" />
+
+      <string name="status1" verboseName="处理状态" length="50" defaultValue="新建" />
+
+      <string name="cost_type" verboseName="费率类型（标准费率、分销费率）" length="100" />
+
+   </fields>
+</model>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="shipment_with_cost_enQueryPage" use="lw-page-layout" query="shipment_with_costQuery" searchLayout="shipment_with_costQuerySearch" >
+  <!-- <layout name="shipment_with_cost_enQueryPage" use="lw-page-layout" query="shipment_with_costQuery" searchLayout="shipment_with_costQuerySearch"  editDataAction="load_shipment_with_costQuery" > -->
+  <toolbar use="lw-toolbar">
+    <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/shipment_with_costQuery/new"/>
+    <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/shipment_with_costQuery/insert,query/shipment_with_costQuery/update"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/shipment_with_costQuery/delete"/>
+    <button title="返回" titleCode="layout.back" event="back" use="lw-button" /> -->
+  </toolbar>
+  <form use="lw-form" title="基本信息" >
+    <field name="shipment_xid" title="Shpment No." titleCode="model.shipment.shipment_xid" use="lw-text" colspan="6" enabled="false" />
+    <field name="shipment_name" title="Lane" titleCode="model.shipment.shipment_name" use="lw-text" colspan="6"  enabled="false" />
+    <field name="servprov_gid__location_name" title="Carrier" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field  use="lw-empty" colspan="6"/>
+  </form>
+  <form use="lw-form" title="Local"  visibleJs="$.attribute_number4 == '1'" >
+    <field name="source_location_gid__location_name" title="Source" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="dest_location_gid__location_name" title="Dest" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="attribute11" title="Vehicle No." titleCode="model.shipment.attribute11" use="lw-text" colspan="6"  enabled="false" />
+    <field name="attribute12" title="Booking No." titleCode="model.shipment.attribute12" use="lw-text" colspan="6"  enabled="false" />
+
+    <field name="attribute_date2" title="ETD" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date3" title="ATD" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date4" title="ETA" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date5" title="ATA" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+
+    <!-- <field name="otm_attribute_date2" title="计划出发" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date3" title="实际出发" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date4" title="计划到达" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date5" title="实际到达" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"  enabled="false" /> -->
+
+  </form>
+  <form use="lw-form" title="Oversea"  visibleJs="$.attribute_number4 == '3'" >
+    <field name="cplocation_gid__location_name" title="Pick" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="source_location_gid__location_name" title="Source" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="dest_location_gid__location_name" title="Dest" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="attribute12" title="Booking No." titleCode="model.shipment.attribute12" use="lw-text" colspan="6"  enabled="false" />
+    <!-- <field use="lw-empty" colspan="6" /> -->
+    <field name="attribute11" title="Vehicle No." titleCode="model.shipment.attribute11" use="lw-text" colspan="6"  enabled="false" />
+    <field name="attribute8" title="Shipping Line" titleCode="model.shipment.attribute8" use="lw-text" colspan="6"  enabled="false" />
+    <field name="attribute15" title="Container No." titleCode="model.shipment.attribute15" use="lw-text" colspan="6"  enabled="false" />
+    <field name="attribute1" title="B/L" titleCode="model.shipment.attribute15" use="lw-text" colspan="6"  enabled="false" />
+
+    <field name="attribute_date2" title="Local ETD" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date3" title="Local ATD" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date4" title="Local ETA" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date5" title="Local ATA" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date2" title="Oversea ETD" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date3" title="Oversea ATD" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date4" title="Oversea ETA" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="attribute_date5" title="Oversea ATA" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+
+    <!-- <field name="otm_attribute_date2" title="计划出发" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date3" title="实际出发" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date4" title="计划到达" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date5" title="实际到达" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date2" title="计划开航" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date3" title="实际开航" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date4" title="计划抵港" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+    <field name="otm_attribute_date5" title="实际抵港" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"  enabled="false" /> -->
+
+  </form>
+  <!-- <field name="attribute_number4" title="运输模式" titleCode="model.shipment.attribute_number4" use="lw-text" type="IntegerField" colspan="6" /> -->
+  <form use="lw-form" title="费用明细" >
+    <layout name="费用明细" use="lw-inner-search" query="shipment_costQuery" relationField="shipment_gid" colspan="24" >
+      <list name="shipment_cost"  use="lw-list" multiple="false" index="true" title="运费明细"  viewColumn="false" editColumn="false" height="500" >
+        <!-- <field name="shipment_cost_seqno" title="运费明细ID"  titleCode="model.shipment_cost.shipment_cost_seqno" use="lw-list-label" width="80" /> -->
+        <field name="cost_type_label" title="Category" titleCode="model.shipment_cost.cost_type" use="lw-list-label" width="70"/>
+        <field name="accessorial_code_gid__accessorial_code_xid" title="Cost type" titleCode="model.accessorial_code.accessorial_code_xid" use="lw-list-label" width="120" />
+        <field name="cost" title="Cost Amout" titleCode="model.shipment_cost.cost" use="lw-list-label" type="DecimalField" width="150" />
+        <field name="cost_gid" title="Currency"  titleCode="model.shipment_cost.cost_gid" use="lw-list-label" width="100" />
+        <field name="tracking_number" title="Description"  titleCode="model.shipment_cost.tracking_number" use="lw-list-label" width="200"/>
+        <field name="insert_user" title="Insert User"  titleCode="model.shipment_cost.tracking_number" use="lw-list-label" width="100"/>
+        <field name="insert_date" title="Insert Date"  titleCode="model.shipment_cost.tracking_number" use="lw-list-label" type ="datetime" width="100"/>
+        <!-- <field name="otm_insert_date" title="创建时间"  titleCode="model.shipment_cost.tracking_number" use="lw-list-label" type ="datetime" width="100"/> -->
+        <field name="update_user" title="Update User"  titleCode="model.shipment_cost.tracking_number" use="lw-list-label" width="100"/>
+        <field name="update_date" title="Update Date"  titleCode="model.shipment_cost.tracking_number" use="lw-list-label" type ="datetime" width="100"/>
+        <!-- <field name="otm_update_date" title="更新时间"  titleCode="model.shipment_cost.tracking_number" use="lw-list-label" type ="datetime" width="100"/> -->
+        <!-- <field name="cost_type" title="费用otm类型"  titleCode="model.shipment_cost.cost_type" use="lw-list-label" />
+        <field name="cost_base" title="费用base" titleCode="model.shipment_cost.cost_base" use="lw-list-label" type="DecimalField" /> -->
+      </list>
+      <paging use="lw-paging" />
+    </layout>
+  </form>
+</layout>

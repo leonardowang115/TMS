@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<groupQuery xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/group-query.xsd" model="shipment" name="shipment_with_costCnSumGroupQuery" verboseName="运单"
+  joinAsScalarSubquery="true"
+  sql= "shipment_with_costCnSumGroupQuery.attribute_number4 in ('1','2','3','4')
+   and shipment_with_costCnSumGroupQuery.attribute20='HQ'
+  and user_defined1_icon_gid in ('TRINA.BS_CONFIRMED','TRINA.BS_CANCEL') and to_char(insert_date,'yymmdd')>='190501' and (FIRST_EQUIPMENT_GROUP_GID != 'TRINA.按托' or attribute_currency2 != 0 )  and shipment_with_costCnSumGroupQuery.parcel_zone like '国内%' " >
+
+  <!-- <string length="100" name="ship_attribute_currency3" dbColumn="case when count(decode(shipment_with_costCnSumGroupQuery.ATTRIBUTE_CURRENCY3, 1, 1, null)) = count(1) then '已生成' when count(decode(shipment_with_costCnSumGroupQuery.ATTRIBUTE_CURRENCY3, 1, 1, null)) != count(1) and count(decode(shipment_with_costCnSumGroupQuery.ATTRIBUTE_CURRENCY3, 1, 1, null)) != 0 then '部分生成' else '未生成' end "  verboseName="ship_attribute_currency3"/> -->
+
+  <group refer="attribute12"></group>
+  <!-- <group refer="attribute_number4"></group> -->
+</groupQuery>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="change_dispatch_information" title="派车信息修改查看" use="lw-search-layout"  query="change_dispatch_information"  keyFields="shipment_xid,lo__location_xid,insert_user" loadData="true">
+    <toolbar use="lw-search-form" >
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="运单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+            date1;
+          ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date2 = new Date(d.getTime() + 1000*60*60*24);
+            date2;
+          ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+        <field name = "shipment_xid" title = "运单号"  width="100" use="lw-list-label" />
+        <field name = "sp__attribute1" title = "提单号"  width="150" use="lw-list-label" />
+        <field name = "sp__attribute12" title = "托书号/订舱号"  width="150" use="lw-list-label" />
+        <field name = "attribute11" title = "车牌号" width="100" use="lw-list-label" />
+        <field name = "attribute9" title = "司机" width="100"	 use="lw-list-label" />
+        <field name = "attribute10" title = "司机电话" width="100" use="lw-list-label" />
+        <field name = "attribute13" title = "集装箱号" width="100"	use="lw-list-label" />
+        <field name = "attribute16" title = "铅封号" 	width="100"	use="lw-list-label" />
+        <field name = "total_ship_unit_count"  title = "托盘数" 	width="80"	use="lw-list-label" />
+        <field name = "empty_container_finish_time" title = "实际提箱时间" width="120" use="lw-list-label" type="datetime" />
+        <field name = "empty_container_address" title = "实际提箱地点"  width="120" use="lw-list-label"  />
+        <field name = "lo__location_xid" title = "承运商"  width="150" use="lw-list-label" />
+        <field name = "insert_user" title = "操作人"  width="80" use="lw-list-label" />
+        <field name = "insert_date" title = "操作时间"  width="150" use="lw-list-label"  type="datetime" />
+    </list>
+    <paging use="lw-paging" />
+</layout>

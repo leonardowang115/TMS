@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="trina_ser_transport_log" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="承运商事件接口日志">
+    <fields>
+      <auto decimalPlaces="0" length="9" name="id" nullable="false" primaryKey="true" verboseName="id"/>
+      <string length="200" name="type" nullable="true" primaryKey="false" verboseName="type" />
+      <string length="200" name="pod_no" nullable="false" primaryKey="false" verboseName="WMS编号" />
+      <string length="200" name="shipment_gid" nullable="true" primaryKey="false" verboseName="运单gid" />
+      <string length="200" name="servprov_gid" nullable="true" primaryKey="false" verboseName="供应商gid" />
+      <string length="200" name="servprov" nullable="true" primaryKey="false" verboseName="供应商xid" />
+
+      <string length="200" name="driver_name" nullable="true" primaryKey="false" verboseName="司机姓名" />
+      <string length="200" name="driver_id" nullable="true" primaryKey="false" verboseName="司机身份证号码" />
+      <string length="200" name="phone" nullable="true" primaryKey="false" verboseName="手机号" />
+      <string length="200" name="license" nullable="true" primaryKey="false" verboseName="车牌号" />
+
+      <dateTime name="delivery_time" nullable="true" primaryKey="false" verboseName="发货时间"/>
+      <string length="200" name="delivery_place" nullable="true" primaryKey="false" verboseName="发货地点" />
+
+      <dateTime name="onload_time" nullable="true" primaryKey="false" verboseName="在途上报时间"/>
+      <string length="200" name="onload_place" nullable="true" primaryKey="false" verboseName="上报地点" />
+      <string length="200" name="lon" nullable="true" primaryKey="false" verboseName="经度" />
+      <string length="200" name="lat" nullable="true" primaryKey="false" verboseName="纬度" />
+
+      <dateTime name="arrival_time" nullable="true" primaryKey="false" verboseName="到货时间"/>
+      <string length="200" name="arrival_place" nullable="true" primaryKey="false" verboseName="到货地点" />
+
+      <dateTime name="sign_time" nullable="true" primaryKey="false" verboseName="签收上报时间"/>
+      <string length="200" name="sign_place" nullable="true" primaryKey="false" verboseName="签收上报地点" />
+      <string length="200" name="wms_qty" nullable="true" primaryKey="false" verboseName="应签收数量" />
+      <string length="200" name="qty" nullable="true" primaryKey="false" verboseName="实际签收数量" />
+      <string length="200" name="signer" nullable="true" primaryKey="false" verboseName="签收人" />
+      <dateTime name="actual_signing_time" nullable="true" primaryKey="false" verboseName="实际签收时间"/>
+      <string decimalPlaces="0" length="4000" name="imgs_address" nullable="true" primaryKey="false" verboseName="图片地址"/>
+
+      <string length="200" name="code" nullable="true" primaryKey="false" verboseName="code" />
+      <string length="2000" name="msg" nullable="true" primaryKey="false" verboseName="msg" />
+
+      <string decimalPlaces="0" length="4000" name="pod" nullable="true" primaryKey="false" verboseName="图片地址"/>
+
+      <string length="200" name="attribute1" nullable="true" primaryKey="false" verboseName="扩展字段1" />
+      <string length="200" name="attribute2" nullable="true" primaryKey="false" verboseName="扩展字段2" />
+      <string length="200" name="attribute3" nullable="true" primaryKey="false" verboseName="扩展字段3" />
+      <string length="200" name="attribute4" nullable="true" primaryKey="false" verboseName="扩展字段4" />
+      <string length="200" name="attribute5" nullable="true" primaryKey="false" verboseName="扩展字段5" />
+      <dateTime name="attribute_date1" nullable="true" primaryKey="false" verboseName="扩展时间字段1"/>
+      <dateTime name="attribute_date2" nullable="true" primaryKey="false" verboseName="扩展时间字段2"/>
+      <dateTime name="attribute_date3" nullable="true" primaryKey="false" verboseName="扩展时间字段3"/>
+      <dateTime name="attribute_date4" nullable="true" primaryKey="false" verboseName="扩展时间字段4"/>
+      <dateTime name="attribute_date5" nullable="true" primaryKey="false" verboseName="扩展时间字段5"/>
+
+      <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+      <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+      <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+      <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+      <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+
+    </fields>
+</model>

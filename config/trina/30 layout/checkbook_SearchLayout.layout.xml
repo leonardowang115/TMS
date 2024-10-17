@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="checkbook_SearchLayout" title="对账单" use="lw-search-layout" query="checkbook_Query" pageLayout="checkbook_PageLayout"
+        keyFields ="checkbook_id,servprov_id,clearing_company,user_defined4_icon_gid,business_type" loadData="true">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+        <!-- <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                  <![CDATA[
+                    var ret = true
+                    if ($.selection.length == 0) {
+                      ret = false
+                    }
+                    ret
+                ]]>
+            </attribute>
+        </button> -->
+        <button title="导出EXCEL" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\checkbook_export" >
+            <attribute name="enabledJs">
+                <![CDATA[
+					var ret = true
+					if ($.selection.length == 0) {
+					  ret = false
+					}
+					ret
+				]]>
+            </attribute>
+        </button>
+        <button title="查看费用明细" use="lw-button" event="action" permission="checkbookSearchOpenPanel" action="checkbookSearchOpenPanel" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+            var ret = true
+            if ($.selection.length <= 0 || $.selection.length > 1) {
+              ret = false;
+            }
+            ret;
+        ]]>
+            </attribute>
+        </button>
+        <button title="一级财务审核" use="lw-button" event="action" permission="checkbook_fin1_audit" action="checkbook_fin1_audit" dialogSize = "small"  afterActionEvents="checkbook_SearchLayout.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true
+                    if ($.selection.length == 0) {
+                      ret = false
+                    }
+                    else {
+                        $.selection.forEach(function(row) {
+                          if (row.user_defined4_icon_gid_label != null) {
+                              if (row.user_defined4_icon_gid_label !="未审核") {
+                                ret = false
+                              }
+                          }
+                        })
+                      }
+                    ret
+                ]]>
+            </attribute>
+            <form use="lw-form" checkRequired = "true">
+                <field name="status" title="Confirm"  use="lw-select"  category="是否" colspan="12" required="true" ignoreNameCheck="true" />
+                <field use="lw-empty" colspan="24"/>
+                <field name="Remark" title="Remark"  use="lw-text"   colspan="12"  ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+            </form>
+        </button>
+
+        <button title="二级财务审核" use="lw-button" event="action"  permission="checkbook_fin_audit" action="checkbook_fin_audit" dialogSize = "small"  checkRequired="true" afterActionEvents="checkbook_SearchLayout.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true
+                    if ($.selection.length == 0) {
+                      ret = false
+                    }
+                    else {
+                        $.selection.forEach(function(row) {
+                          if (row.user_defined4_icon_gid_label != null) {
+                              if (row.user_defined4_icon_gid_label !="一级财务通过") {
+                                ret = false
+                              }
+                          }
+                        })
+                      }
+                    ret
+                ]]>
+            </attribute>
+            <form use="lw-form" checkRequired = "true">
+                <field name="status" title="Confirm"  use="lw-select"  category="是否" colspan="12" required="true" ignoreNameCheck="true" />
+                <field use="lw-empty" colspan="24"/>
+                <field name="Remark" title="Remark"  use="lw-text"   colspan="12"  ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+            </form>
+        </button>
+        <!-- <button title="对账完成" use="lw-button" event="action"  permission="checkbook_end" action="erp_po" dialogSize = "small" afterActionEvents="checkbook_SearchLayout.refresh" confirmMessage = "确认提交">
+          <attribute name="enabledJs">
+                    <![CDATA[
+                      var ret = true
+                      if ($.selection.length == 0) {
+                        ret = false
+                      }
+                      else {
+                          $.selection.forEach(function(row) {
+                            if (row.user_defined4_icon_gid_label != null) {
+                                if (row.user_defined4_icon_gid_label != "发送失败" &&row.user_defined4_icon_gid_label != "二级财务通过" && !(row.user_defined4_icon_gid_label == "初始状态" &&  row.cost_true == "0" ) ) {
+                                  ret = false
+                                }
+                            }
+                          })
+                        }
+                      ret
+                  ]]>
+                </attribute> -->
+        <!--  <form use="lw-form" checkRequired = "true">
+           <field name="status" title="Confirm"  use="lw-select"  category="是否" colspan="12" required="true" ignoreNameCheck="true" />
+           <field use="lw-empty" colspan="24"/>
+           <field name="Remark" title="Remark"  use="lw-text"   colspan="12"  ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+         </form> -->
+        <!-- </button> -->
+        <button title="对账完成" use="lw-button" event="action"  permission="checkbook_end1" action="erp_po1" dialogSize = "small" afterActionEvents="checkbook_SearchLayout.refresh" confirmMessage = "确认提交">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true
+                    if ($.selection.length == 0) {
+                      ret = false
+                    }
+                    else {
+                        $.selection.forEach(function(row) {
+                          if (row.user_defined4_icon_gid_label != null) {
+                              if (row.user_defined4_icon_gid_label != "发送失败" &&row.user_defined4_icon_gid_label != "二级财务通过" && !(row.user_defined4_icon_gid_label == "初始状态" &&  row.cost_true == "0" ) ) {
+                                ret = false
+                              }
+                              else if(row.is_need_adjustment == '2' || row.is_need_adjustment == '3' ){
+                               ret = false
+                              }
+                          }
+                        })
+                      }
+                    ret
+                ]]>
+            </attribute>
+            <!--  <form use="lw-form" checkRequired = "true">
+               <field name="status" title="Confirm"  use="lw-select"  category="是否" colspan="12" required="true" ignoreNameCheck="true" />
+               <field use="lw-empty" colspan="24"/>
+               <field name="Remark" title="Remark"  use="lw-text"   colspan="12"  ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+             </form> -->
+        </button>
+        <button title="异步导出" titleCode="layout.export" event="export" action="export" use="lw-button"
+                auxJs="new Object({ format: 'excelx',asyn: true  })"  />
+        <button title="查看下载列表" event="action" action="asyn_export_open" use="lw-button" noSelection="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+					var ret = true
+					if ($.selection.length > 0) {
+						ret = false
+					}
+					ret
+				]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <list use="lw-list" index="true" enableSelectAll="true" editColumn="true" height="450" multiple="true" viewColumn="false" showSummery = "true" >
+        <attribute name="selectedJs">
+            <![CDATA[
+                EventBus.$emit('line.refresh');
+            ]]>
+        </attribute>
+        <field name="checkbook_id" title="对账单号" use="lw-list-label" width="130" />
+        <field name="servprov_id" title="承运商" use="lw-list-label" width="130" />
+        <field name="clearing_company" title="结算公司" use="lw-list-label" width="130" />
+        <field name="user_defined4_icon_gid_label" title="审批状态"  use="lw-list-label"  width="110" />
+        <field name="business_type" title="业务类型" use="lw-list-label"  width="110" />
+        <field name="cost" title="不含税总金额" use="lw-list-label" width="130" />
+        <field name="cost_true" title="调整金额" use="lw-list-label" width="130" />
+        <field name="currency" title="币种" use="lw-list-label"  width="110" />
+        <field name="pur_audit_user" title="采购业务员" use="lw-list-label"  width="110" />
+        <field name="checkbook_fin1_audit_user" title="一级财务审核人员" use="lw-list-label"  width="110" />
+        <field name="checkbook_fin1_audit_date" title="一级财务审核时间" use="lw-list-label"  width="110" type="datetime"/>
+        <field name="checkbook_fin_audit_user" title="二级财务审核人员" use="lw-list-label"  width="110" />
+        <field name="checkbook_fin_audit_date" title="二级财务审核时间" use="lw-list-label"  width="110" type="datetime"/>
+        <field name="checkbook_end_user" title="对账完成人员" use="lw-list-label"  width="110" />
+        <field name="checkbook_end_date" title="对账发送时间" use="lw-list-label"  width="110" type="datetime"/>
+        <field name="remark" title="审批意见" use="lw-list-label" width="130" />
+        <field name="erp_return" title="发送反馈" use="lw-list-text" width="300" enabledJs="false">
+            <attribute name="tmplJs">
+                <![CDATA[
+    		  var erp_return = _.escape($.erp_return);
+    		  var dom = "<div>" + erp_return + "</div>";
+    		  dom;
+    	  ]]>
+            </attribute>
+        </field>
+        <field name="positive_cost" title="被调整金额" use="lw-list-label" width="100" />
+        <field name="is_need_adjustment_label" title="被调整状态" use="lw-list-select" width="120" quickFilterOperator="eq" quickFilterField="is_need_adjustment" choicesJs="var choices=[{label: '已调整', value: '3'},{label: '部分调整', value: '2'},{label: '未调整', value: '1'},{label: '无需调整', value: '0'},{label: '无需调整', value: ''}];choices;" enabled="false"/>
+        <field name="bu" title="BU" use="lw-list-label" width="100" />
+    </list>
+    <paging use="lw-paging" />
+    <div use="lw-tabs" colspan="24">
+        <lw-inner-search name="line" title="对账单明细" query="checkbookmodel_line" keyFields="" loadData="true" >
+        <dataset name="line" query="checkbookmodel_line" master="true" dynamic="true">
+                <restriction checkbook_id.in.1="!var a= $$.checkbook_SearchLayout.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.checkbook_id}else{b=b+','+row.checkbook_id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+                <button title="批量更新税率" use="lw-button" event="action" action="tax_rate_BatchUpdateOpenPanel" dialogSize="small" afterActionEvents="" >
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux={
+                            selection:$$.checkbook_SearchLayout.selection
+                        }
+                        aux;
+                        ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false"  enableSelectAll="true">
+                <field name="shipment_id" title="运单号" use="lw-list-label" editable="false" width="150"  enabled="false" />
+                <field name="cost_type_label" title="分类" use="lw-list-label" editable="false" width="90"  enabled="false" />
+                <field name="accessorial_code_gid" title="费用类型" use="lw-list-label" editable="false" width="90"  enabled="false" />
+                <field name="tax_rate" title="税率" use="lw-list-label" editable="false" width="90"  enabled="false" />
+                <field name="remark" title="税率修改备注" use="lw-list-label" editable="false" width="200"  enabled="false" />
+                <field name="cost" title="金额" use="lw-list-label" editable="false" width="80"  enabled="false" />
+                <field name="alter_cost" title="对账调整金额"  use="lw-list-label"  width="100"  enabled="false"/>
+                <field name="remark_cost" title="费用说明"  use="lw-list-label" editable="false" width="100"  enabled="false" />
+                <field name="erp_type" title="ERP类型"  use="lw-list-label" editable="false" width="100"  enabled="false" />
+                <field name="accessorial_code" title="会计科目" use="lw-list-label" editable="false" width="100"  enabled="false" />
+                <field name="center_cost" title="成本中心" use="lw-list-label" editable="false" width="120"  enabled="false" />
+                <field name="budget_id" title="预算号" use="lw-list-label" editable="false" width="90"  enabled="false" />
+                <field name="order_no" title="订舱号" use="lw-list-label" editable="false" width="90"  enabled="false" />
+                <field name="b_l" title="提单号" use="lw-list-label" editable="false" width="90"  enabled="false" />
+                <field name="trunc_no" title="车牌" use="lw-list-label" editable="false" width="80"  enabled="false" />
+                <field name="container_no" title="集装箱号"  use="lw-list-label" editable="false" width="100"  enabled="false" />
+                <field name="vessel_id" title="船公司"  use="lw-list-label" editable="false" width="100"  enabled="false" />
+                <field name="pi" title="PI号"  use="lw-list-label" editable="false" width="100"  enabled="false" />
+                <field name="zone" title="销售区域" use="lw-list-label" editable="false" width="100"  enabled="false" />
+
+            </list>
+            <paging use="lw-paging" />
+        </lw-inner-search>
+    </div>
+    <lw-panel name="testData" use="lw-panel" isDialog="true" query="checkbookmodel_line" dialogSize="large" datasetName="testData">
+        <dataset name="testData" create="true" multiRows="true"/>
+        <lw-form>
+            <list use="lw-list" index="true" multiple="false" name="containers" datasetName="testData" height="300">
+                <field name="shipment_id" title="运单号" use="lw-list-label" editable="false" width="150" ignoreNameCheck="true" enabled="false" />
+                <field name="cost_type_label" title="分类" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false" />
+                <field name="accessorial_code_gid" title="费用类型" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false" />
+                <field name="tax_rate" title="税率" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false" />
+                <field name="cost" title="金额" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false" />
+                <field name="alter_cost" title="对账调整金额"  use="lw-list-label"  width="100" ignoreNameCheck="true" enabled="false"/>
+                <field name="remark_cost" title="费用说明"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false" />
+                <field name="erp_type" title="ERP类型"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false" />
+                <field name="accessorial_code" title="会计科目" use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false" />
+                <field name="center_cost" title="成本中心" use="lw-list-label" editable="false" width="120" ignoreNameCheck="true" enabled="false" />
+                <field name="budget_id" title="预算号" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false" />
+                <field name="order_no" title="订舱号" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false" />
+                <field name="b_l" title="提单号" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false" />
+                <field name="trunc_no" title="车牌" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false" />
+                <field name="container_no" title="集装箱号"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false" />
+                <field name="vessel_id" title="船公司"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false" />
+                <field name="pi" title="PI号"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false" />
+                <field name="zone" title="销售区域" use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false" />
+            </list>
+        </lw-form>
+    </lw-panel>
+    <lw-panel name="asyc_export_data" use="lw-panel" isDialog="true" query="notification" dialogSize="medium" datasetName="asyc_export_data">
+        <dataset name="asyc_export_data" create="true" multiRows="true"/>
+        <lw-form title="下载列表" colspan="24">
+            <list use="lw-list" index="true" multiple="true" name="abnormal_fees" datasetName="asyc_export_data" height="150">
+                <lw-list-label name="title" title="标题" titleCode="" width="100" editable="false" align="center" ignoreNameCheck="true"/>
+                <lw-list-label name="type_label" title="类型" titleCode="" width="100" editable="false"  align="center" ignoreNameCheck="true"/>
+                <lw-list-label name="insert_user" title="创建人" titleCode="" width="120" editable="false" align="center" ignoreNameCheck="true"/>
+                <lw-list-label name="insert_date" title="创建时间" titleCode="" width="150" editable="false" type="datetime" align="center" ignoreNameCheck="true"/>
+                <button use="lw-list-button" width="120" name="task_key" title="下载链接" event="action" action="go_downloadFile"/>
+            </list>
+        </lw-form>
+    </lw-panel>
+    <lw-panel name="BatchUpdateTaxRatePanel" use="lw-panel" dialogTitle="批量更新税率" isPanel="true" isDialog="true" query="checkbookmodel_line" dialogSize="tiny" datasetName="BatchUpdateTaxRatePanel">
+        <dataset name="BatchUpdateTaxRatePanel" create="true"/>
+        <lw-form datasetName="BatchUpdateTaxRatePanel" height="400" rowSpanNames="id">
+<!--            <field use="lw-text" width="120" name="tax_rate" title="税率" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>-->
+            <field name="tax_rate" title="税率" use="lw-auto" valueField="tax_rate_code" labelWidth="90px" colspan="20" api="tax_rate_query/auto" dynamic="true" selectionOnly="true"  ignoreNameCheck="true">
+                <attribute name="matchFields" value="tax_rate_code"/>
+                <attribute name="copyFrom" value="tax_rate_code"/>
+                <attribute name="copyTo" value="tax_rate"/>
+            </field>
+            <field use="lw-text" width="120" name="remark" title="备注" colspan="20" labelWidth="90px" ignoreNameCheck="true"/>
+
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="BatchUpdateTaxRateSubmit" title="确认" use="lw-button" event="action" action="BatchUpdateTaxRateSubmit" afterActionEvents="BatchUpdateTaxRatePanel.hidePanel,line.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                         var aux = {
+                           SpBatchUpdatePanel:$$.BatchUpdateTaxRatePanel,
+                           rows:$$.line.selection
+                         }
+                         aux;
+                        ]]>
+                </attribute>
+            </button>
+            <button name="BatchUpdateTaxRatePanelCancel" title="取消" use="lw-button" rawEvent="BatchUpdateTaxRatePanel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
+</layout>

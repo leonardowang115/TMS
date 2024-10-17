@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../core/xsd/query.xsd"
+       model="document"
+       name="docQuery" verboseName="文件批量下载" 
+       includeFields="filename">
+    <join fetch="data" localKey="external_code" model="document_storage" name="storage" referKey="code" title="文件存储"/>
+</query>

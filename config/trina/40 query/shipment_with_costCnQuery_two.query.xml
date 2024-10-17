@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment_two" name="shipment_with_costCnQuery_two" verboseName="运单"
+  joinAsScalarSubquery="false"
+  sql= "shipment_with_costCnQuery_two.attribute_number4 in ('1','2','3','4')  and shipment_with_costCnQuery_two.attribute20='HQ'
+  and shipment_with_costCnQuery_two.user_defined1_icon_gid in ('TRINA.BS_CONFIRMED','TRINA.BS_CANCEL') and to_char(shipment_with_costCnQuery_two.insert_date,'yymmdd')>='190501' " >
+  <!-- <string name="sumcost" dbColumn = "select total_actual_cost from shipment where  shipment_gid = shipment_with_costCnQuery_two.shipment_gid"/> -->
+  <string name="sumcostdetail" dbColumn = "(select case when shipment_with_costCnQuery_two.t_actual_cost_currency_gid  = 'USD' then round(sum(cost_base),2) else round(sum(cost_base)*6.5,2) end from shipment_cost where cost_type='A' and IS_WEIGHTED= 'N' and shipment_gid = shipment_with_costCnQuery_two.shipment_gid)"/>
+  <!-- <string name="sumcostdetail" dbColumn = "(select round(sum(cost_base)*6.5,2) from shipment_cost where cost_type='A' and IS_WEIGHTED= 'N' and shipment_gid = shipment_with_costCnQuery_two.shipment_gid)"/> -->
+  <!-- <string name="sumcostbase" dbColumn = "select round(sum(cost_base)*6.5,2) from shipment_cost where cost_type='B' and IS_WEIGHTED= 'N' and shipment_gid = shipment_with_costCnQuery_two.shipment_gid"/> -->
+  <join fetch="location_xid,location_name,city" localKey="container_pickup_loc_gid" model="location" name="cplocation_gid" referKey="location_gid" title="提货地编码"/>
+  <join fetch="location_name" localKey="source_location_gid" model="location" name="source_location_gid" referKey="location_gid" title="始发地编码"/>
+  <join fetch="location_name,zone1" localKey="dest_location_gid" model="location" name="dest_location_gid" referKey="location_gid" title="目的地编码"/>
+  <join fetch="location_name,location_xid" localKey="servprov_gid" model="location" name="servprov_gid" referKey="location_gid" title="承运商"/>
+  <!-- <join fetch="vessel_gid,vessel_xid,vessel_name" localKey="attribute15" model="vessel" name="vessel" referKey="official_number" title="船公司"/> -->
+  <string length="150" name="vessel_xid_detail" dbColumn= "(case when shipment_with_costCnQuery_two.attribute15 is null then '' else (select vessel_xid from vessel ves where ves.official_number = shipment_with_costCnQuery_two.attribute15) end)"  verboseName="vessel_xid_detail"/>
+
+  <string length="150" name="sale_type" dbColumn= "(SELECT SHIPMENT_REFNUM_VALUE FROM SHIPMENT_REFNUM WHERE SHIPMENT_GID = shipment_with_costCnQuery_two.shipment_gid AND SHIPMENT_REFNUM_QUAL_GID  = 'TRINA.SALE_TYPE')"  verboseName="SALE_TYPE"   />
+
+<!--
+  <string name= "budget_id" dbColumn = "(select des from tri_basemodel where query_type = 'ERP_CO_TO_BUDGET_NO' AND sou1 = shipment_with_costCnQuery_two.attribute3 and case when shipment_with_costCnQuery_two.attribute4='S0505' then shipment_with_costCnQuery_two.attribute4 else substr(shipment_with_costCnQuery_two.parcel_zone,3)end =sou2 )" />
+-->
+
+
+  <!-- <item localKey="shipment_gid" model="shipment_cost" name="shipment_cost" referKey="shipment_gid" title="运费明细">
+    <join fetch="accessorial_code_xid,accessorial_desc" localKey="accessorial_code_gid" model="accessorial_code" name="accessorial_code_gid" referKey="accessorial_code_gid"   title="费用类型"/>
+  </item> -->
+
+
+  <!-- <dateTime name="otm_ATTRIBUTE_DATE2" dbColumn= "SELECT ATTRIBUTE_DATE2 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE3" dbColumn= "SELECT ATTRIBUTE_DATE3 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE4" dbColumn= "SELECT ATTRIBUTE_DATE4 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE5" dbColumn= "SELECT ATTRIBUTE_DATE5 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE6" dbColumn= "SELECT ATTRIBUTE_DATE6 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE7" dbColumn= "SELECT ATTRIBUTE_DATE7 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE8" dbColumn= "SELECT ATTRIBUTE_DATE8 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE9" dbColumn= "SELECT ATTRIBUTE_DATE9 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    /> -->
+
+  <!-- <decimal decimalPlaces="3" maxDigits="8" name="display_total_cost" dbColumn="SELECT round(total_actual_cost_base *  NVL((SELECT EXCHANGE_RATE FROM CURRENCY_EXCHANGE_RATE  WHERE TO_CURRENCY_GID = 'CNY'  AND FROM_CURRENCY_GID = 'USD'),'0') ,3) FROM SHIPMENT WHERE SHIPMENT_GID = shipment_with_costCnQuery_two.shipment_gid" verboseName="Cost"/>
+
+  <decimal decimalPlaces="3" maxDigits="8" name="display_adjustment_cost" dbColumn="SELECT  round(attribute_currency1 *  NVL((SELECT EXCHANGE_RATE FROM CURRENCY_EXCHANGE_RATE  WHERE TO_CURRENCY_GID = 'CNY'  AND FROM_CURRENCY_GID = 'USD'),'0') ,3) FROM SHIPMENT WHERE SHIPMENT_GID = shipment_with_costCnQuery_two.shipment_gid" verboseName="Cost"/>
+
+
+  <string length="100" name="display_currency" dbColumn= "SELECT 'CNY'  FROM DUAL"  verboseName="Currency"   /> -->
+
+
+  <!-- <string length="150" name="log_audit_user" dbColumn= "SELECT SHIPMENT_REFNUM_VALUE  FROM SHIPMENT_REFNUM WHERE SHIPMENT_GID = shipment_with_costCnQuery_two.shipment_gid AND SHIPMENT_REFNUM_QUAL_GID  = 'TRINA.BS_LOG_APPROVED'"  verboseName="Log Audit User"   />
+
+  <dateTime name="log_audit_date" dbColumn= "SELECT INSERT_DATE  FROM SHIPMENT_REFNUM WHERE SHIPMENT_GID = shipment_with_costCnQuery_two.shipment_gid AND SHIPMENT_REFNUM_QUAL_GID  = 'TRINA.BS_LOG_APPROVED'"  verboseName="Log Audit Date"   />
+
+  <string length="150" name="fin_audit_user" dbColumn= "SELECT SHIPMENT_REFNUM_VALUE  FROM SHIPMENT_REFNUM WHERE SHIPMENT_GID = shipment_with_costCnQuery_two.shipment_gid AND SHIPMENT_REFNUM_QUAL_GID  = 'TRINA.BS_FIN_APPROVED'"  verboseName="FIN Audit User"   />
+
+  <dateTime name="fin_audit_date" dbColumn= "SELECT INSERT_DATE  FROM SHIPMENT_REFNUM WHERE SHIPMENT_GID = shipment_with_costCnQuery_two.shipment_gid AND SHIPMENT_REFNUM_QUAL_GID  = 'TRINA.BS_FIN_APPROVED'"  verboseName="FIN Audit Date"   /> -->
+
+  <string length="100" name="ship_attribute_currency3" dbColumn= "(case when shipment_with_costCnQuery_two.ATTRIBUTE_CURRENCY3 = 1 then '已生成' end)"  verboseName="ship_attribute_currency3"/>
+
+  <string length="100" name="ship_pod_count" dbColumn="(select count(1) from tri_lw_pod pod where pod.shipment_gid = shipment_with_costCnQuery_two.shipment_gid and pod.image_group is not null)" verboseName="ship_pod_count"/>
+
+  <string length="100" name="ship_checkbook_id" dbColumn="(select regexp_replace((listagg(tcb.checkbook_id, '/' ) within group (order by tcb.checkbook_id)), '([^/]+)(/\1)+', '\1') from tri_checkbook tcb left join tri_checkbook_line tcbl on tcb.checkbook_id = tcbl.checkbook_id where tcbl.shipment_id = shipment_with_costCnQuery_two.shipment_gid)" verboseName="ship_checkbook_id"/>
+  <string length="100" name="ship_erp_return" dbColumn="(select regexp_replace((listagg(tcb.erp_return, '/' ) within group (order by tcb.erp_return)), '([^/]+)(/\1)+', '\1') from tri_checkbook tcb left join tri_checkbook_line tcbl on tcb.checkbook_id = tcbl.checkbook_id where tcbl.shipment_id = shipment_with_costCnQuery_two.shipment_gid)" verboseName="ship_erp_return"/>
+
+  <join fetch="shipment_gid,order_release_gid" localKey="shipment_gid" model="order_movement" name="om" referKey="shipment_gid" title="OM"/>
+  <join fetch="order_release_gid,port_of_load_location_gid" localKey="order_release_gid" model="order_release" name="orr" referKey="order_release_gid" title="订单" relation="om"/>
+  <join fetch="location_xid" localKey="port_of_load_location_gid" model="location" name="port_of_load_location_gid" referKey="location_gid" title="起运港GID" relation="orr"/>
+  <string name="truck_count" dbColumn = "(select count(1) from order_release where attribute2 = shipment_with_costCnQuery_two.attribute2)"/>
+</query>

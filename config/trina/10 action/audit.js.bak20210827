@@ -1,0 +1,1405 @@
+var OffsetDateTime = Java.type("java.time.OffsetDateTime");
+var StringBuilder = Java.type("java.lang.StringBuilder");
+var HSSFSheet = Java.type("org.apache.poi.hssf.usermodel.HSSFSheet");
+var HSSFRow =Java.type("org.apache.poi.hssf.usermodel.HSSFRow");
+var HSSFRichTextString =Java.type("org.apache.poi.hssf.usermodel.HSSFRichTextString");
+var HSSFFont =Java.type("org.apache.poi.hssf.usermodel.HSSFFont");
+var HSSFDataFormat =Java.type("org.apache.poi.hssf.usermodel.HSSFDataFormat");
+var HSSFCellStyle =Java.type("org.apache.poi.hssf.usermodel.HSSFCellStyle");
+var HSSFCell =Java.type("org.apache.poi.hssf.usermodel.HSSFCell");
+var HSSFWorkbook =Java.type("org.apache.poi.hssf.usermodel.HSSFWorkbook");
+var CellRangeAddress =Java.type("org.apache.poi.ss.util.CellRangeAddress");
+var RegionUtil = Java.type("org.apache.poi.ss.util.RegionUtil");
+var BorderStyle = Java.type("org.apache.poi.ss.usermodel.BorderStyle");
+var HorizontalAlignment=Java.type("org.apache.poi.ss.usermodel.HorizontalAlignment");
+var VerticalAlignment= Java.type("org.apache.poi.ss.usermodel.VerticalAlignment");
+var FillPatternType=Java.type("org.apache.poi.ss.usermodel.FillPatternType")
+var Font=Java.type("org.apache.poi.ss.usermodel.Font")
+var IndexedColors=Java.type("org.apache.poi.ss.usermodel.IndexedColors")
+var File = Java.type("java.io.File");
+var FileInputStream = Java.type("java.io.FileInputStream");
+var InputStream = Java.type("java.io.InputStream");
+var FileOutputStream = Java.type("java.io.FileOutputStream");
+var OutputStream = Java.type("java.io.OutputStream");
+var Color = Java.type("java.awt.Color");
+var XSSFWorkbook = Java.type("org.apache.poi.xssf.usermodel.XSSFWorkbook");
+var XSSFSheet = Java.type("org.apache.poi.xssf.usermodel.XSSFSheet");
+var Workbook = Java.type("org.apache.poi.ss.usermodel.Workbook");
+var HSSFClientAnchor = Java.type("org.apache.poi.hssf.usermodel.HSSFClientAnchor");
+var XSSFClientAnchor = Java.type("org.apache.poi.xssf.usermodel.XSSFClientAnchor");
+var HSSFPatriarch = Java.type("org.apache.poi.hssf.usermodel.HSSFPatriarch");
+var HSSFShapeGroup = Java.type("org.apache.poi.hssf.usermodel.HSSFShapeGroup");
+var EscherGraphics = Java.type("org.apache.poi.hssf.usermodel.EscherGraphics");
+var EscherGraphics2d = Java.type("org.apache.poi.hssf.usermodel.EscherGraphics2d");
+var HSSFColor = Java.type("org.apache.poi.hssf.util.HSSFColor");
+var CellStyle = Java.type("org.apache.poi.ss.usermodel.CellStyle");
+var HSSFSimpleShape = Java.type("org.apache.poi.hssf.usermodel.HSSFSimpleShape");
+var HSSFShape = Java.type("org.apache.poi.hssf.usermodel.HSSFShape");
+var CellReference = Java.type("org.apache.poi.ss.util.CellReference");
+var JRMapArrayDataSource = Java.type("net.sf.jasperreports.engine.data.JRMapArrayDataSource")
+var JRXmlLoader = Java.type("net.sf.jasperreports.engine.xml.JRXmlLoader")
+var JasperCompileManager = Java.type("net.sf.jasperreports.engine.JasperCompileManager")
+var JasperFillManager = Java.type("net.sf.jasperreports.engine.JasperFillManager")
+var JRExporterParameter = Java.type("net.sf.jasperreports.engine.JRExporterParameter")
+var JRPdfExporter = Java.type("net.sf.jasperreports.engine.export.JRPdfExporter")
+var ByteArrayInputStream =Java.type("java.io.ByteArrayInputStream")
+var ByteArrayOutputStream=Java.type("java.io.ByteArrayOutputStream")
+var Document = Java.type("logwire.web.service.document.Document")
+
+function logmsg(msg) {
+  common.getLogger("audit.js").info(msg);
+}
+
+function hwAutoApproved($,row,shipment_gid,aux,nowdate,user,remark,user_defined6_icon_gid_label) {
+  //1、如果运单有费用为[国内查验费]，则不跳过关务审核，否则跳过
+  var shipment_costQuery = $.queryService.select("shipment_costQuery").eq("shipment_gid",shipment_gid).findAll();
+  var cus = true;
+  var doc = true;
+  for (var j = 0; j < shipment_costQuery.length; j++) {
+    if (shipment_costQuery[j].accessorial_code_gid__accessorial_code_xid == '查验费' || shipment_costQuery[j].accessorial_code_gid__accessorial_code_xid == '国内查验费') {
+      cus = false;
+      break;
+    }
+  }
+  if (cus) {
+    //2、如果运输计划的费项含改单/电放时需要审核,否则自动通过
+    for (var k = 0; k < shipment_costQuery.length; k++) {
+      if (shipment_costQuery[k].accessorial_code_gid__accessorial_code_xid == '改单费' || shipment_costQuery[k].accessorial_code_gid__accessorial_code_xid == '电放费') {
+        if (row.orr__attribute14.toString().match("备货") != null || row.orr__attribute14.toString().match("TJP") != null || row.orr__attribute14.toString().match("TAU") != null || row.orr__attribute14.toString().match("TSW") != null || row.orr__attribute14.toString().match("TUS") != null || row.orr__attribute14.toString().match("TSA") != null || row.orr__attribute14.toString().match("TEDC") != null || row.orr__attribute14.toString().match("TVN") != null || row.orr__attribute14.toString().match("TTL") != null || row.orr__attribute14.toString().match("TIGER") != null || row.orr__attribute14.toString().match("泰国") != null || row.orr__attribute14.toString().match("越南") != null) {
+          // 收货人含这是个字符串的，进入关务审核中，其他的为单证审核
+          cus = false;
+        }else {
+          // 若有改单费/电放费进入单证审核，则判断pi号第一段是否为:TAU/TJP/TMX,是则自动跳过，否则需要审核
+          var pi_check = row.attribute2.toString().split("-")[0];
+          logmsg("=========attribute2=========" + row.attribute2)
+          logmsg("=========shipment_gid=========" + shipment_gid)
+          logmsg("=========pi_check=========" + pi_check)
+          if (pi_check != "TAU" && pi_check != "TJP" && pi_check != "TMX") {
+            doc = false;
+          }
+        }
+        break;
+      }
+    }
+    if (!cus) {
+      //海外物流通过--处理人关务
+      if (user_defined6_icon_gid_label == "物流") {
+        $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+        $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+        return '关务'
+      }else if (user_defined6_icon_gid_label == "承运商") {
+        $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user","TIRNA.ADMIN").set("log_audit_date",nowdate).update()
+        $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user","TIRNA.ADMIN").set("log_audit_date",nowdate).update()
+        return '关务'
+      }
+    }else {
+      if (doc) {
+        //单证通过、处理人-一级财务
+        if (user_defined6_icon_gid_label == "物流") {
+          $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).set("doc_audit_user","TRINA.ADMIN").set("doc_audit_date",nowdate).update()
+          $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).set("doc_audit_user","TRINA.ADMIN").set("doc_audit_date",nowdate).update()
+          return '一级财务'
+        }else if (user_defined6_icon_gid_label == "承运商") {
+          $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT").set("remark",remark).set("log_audit_user","TRINA.ADMIN").set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).set("doc_audit_user","TRINA.ADMIN").set("doc_audit_date",nowdate).update()
+          $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT").set("remark",remark).set("log_audit_user","TRINA.ADMIN").set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).set("doc_audit_user","TRINA.ADMIN").set("doc_audit_date",nowdate).update()
+          return '一级财务'
+        }
+      }else {
+        //仅关务通过-处理人单证
+        if (user_defined6_icon_gid_label == "物流") {
+          $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_CUS_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.DOC_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).update()
+          $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_CUS_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.DOC_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).update()
+          return '单证'
+        }else if (user_defined6_icon_gid_label == "承运商") {
+          $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_CUS_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.DOC_AUDIT").set("remark",remark).set("log_audit_user","TRINA.ADMIN").set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).update()
+          $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_CUS_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.DOC_AUDIT").set("remark",remark).set("log_audit_user","TRINA.ADMIN").set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).update()
+          return '单证'
+        }
+      }
+    }
+  }else {
+    //海外物流通过--处理人关务
+    if (user_defined6_icon_gid_label == "物流") {
+      $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+      .set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+      $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+      .set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+      return '关务'
+    }else if (user_defined6_icon_gid_label == "承运商") {
+      $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+      .set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user","TRINA.ADMIN").set("log_audit_date",nowdate).update()
+      $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+      .set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user","TRINA.ADMIN").set("log_audit_date",nowdate).update()
+      return '关务'
+    }
+  }
+}
+//承运商审批
+actions.ser_audit = function($,namespace,request,response){
+  var queryName = namespace;
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+  var aux = actionData.aux;
+  var user = $.userName;
+  var flag = aux.flag;
+  logmsg("=========aux=========" + aux);
+  var user = $.userName;
+  var nowdate = $.now();
+  var maillist = common.arrayList();
+  for(var i =0 ;i<rows.length;i++){
+    var shipment_gid  = rows[i].shipment_gid
+   // 如果没有附加费用，且user_defined3_icon_gid 不为标记，则物流不审核
+   // 2021-04-22 gaoyang 国内承运商确认不再跳过物流审核 海外仍跳过
+   var shipment_defined3 = $.queryService.select("shipment").eq("shipment_gid",shipment_gid).findAll()
+   var user_defined3_icon_gid = shipment_defined3[0].user_defined3_icon_gid
+   var cost_type_n = $.queryService.select("shipment_cost").eq("shipment_gid", shipment_gid).eq("cost_type","A").findAll()
+   logmsg("--------ddd-----"+cost_type_n.size())
+   logmsg("--------user_defined3_icon_gid-----"+user_defined3_icon_gid)
+    // if(cost_type_n.size()==0 && user_defined3_icon_gid =='TRINA.BS_NORMAL'){
+    //   $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+    //   .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED").update()
+    //   $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+    //   .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED").update()
+    // }
+    // else {
+    //   $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+    //   .set("user_defined4_icon_gid", "TRINA.SH_SERV_APPROVED").update()
+    //   $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+    //   .set("user_defined4_icon_gid", "TRINA.SH_SERV_APPROVED").update()
+    // }
+
+   if (flag == "国内") {
+     //2021-04-27 GAOYANG 国内新增校验是否有POD图片，无则承运商不能审核
+     if (rows[i].ship_pod_count <= 0 && rows[i].user_defined1_icon_gid != 'TRINA.BS_CANCEL') {
+       throw "运单：【" + rows[i].shipment_gid + "】尚未上传POD图片，不能审核！";
+     }
+     // 2021-06-28 颜琳要求，国内承运商通过，仍需自动通过物流
+     if(cost_type_n.size()==0 && user_defined3_icon_gid =='TRINA.BS_NORMAL'){
+       $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+       .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+       .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT")
+       .set("log_audit_user","TRINA.ADMIN").set("log_audit_date",nowdate).update()
+       $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+       .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+       .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT")
+       .set("log_audit_user","TRINA.ADMIN").set("log_audit_date",nowdate).update()
+     }else {
+       //2021-04-22 gaoyang 国内承运商确认不再跳过物流审核，更新下一个处理人字段
+       $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+       .set("user_defined4_icon_gid", "TRINA.SH_SERV_APPROVED")
+       .set("user_defined6_icon_gid", "TRINA.LOG_AUDIT").update()
+       $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+       .set("user_defined4_icon_gid", "TRINA.SH_SERV_APPROVED")
+       .set("user_defined6_icon_gid", "TRINA.LOG_AUDIT").update()
+       // 2021-06-28 颜琳要求，国内承运商通过，不再发送邮件
+       // maillist.add(rows[i])
+     }
+   }else {
+     //2021-04-22 gaoyang 海外承运商确认，跳过物流审核，更新下一个处理人字段，并将物流审核人和审核时间同步承运商确认信息
+     var remark = shipment_defined3[0].remark;
+      if(cost_type_n.size()==0 && user_defined3_icon_gid =='TRINA.BS_NORMAL'){
+        aux.put("attribute3",shipment_defined3[0].attribute3);
+        hwAutoApproved($,rows[i],shipment_gid,aux,nowdate,user,remark,"承运商");
+      }else {
+        // 如果没有附加费用，且user_defined3_icon_gid 不为标记，则物流不审核,否则不跳过
+        $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_SERV_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.LOG_AUDIT").update()
+        $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_SERV_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.LOG_AUDIT").update()
+        // var maillist = common.arrayList();
+        maillist.add(rows[i])
+        // serApprovedSendMailToLog($,maillist)
+      }
+   }
+  }
+  serApprovedSendMailToLog($,maillist)
+}
+//物流审批
+actions.log_audit = function($,namespace,request,response){
+  var queryName = namespace;
+  var flag = '';
+  if (queryName == 'shipment_with_costCn_hwQuery' || queryName == 'shipment_with_costCn_hw_log' || queryName == 'shipment_costHwQuery_op') {
+    flag = '海外'
+  }else if (queryName == 'shipment_with_costCnQuery' || queryName == 'shipment_with_costCnQuery_log' || queryName == 'shipment_costCnQuery_op') {
+    flag = '国内'
+  }
+  var actionData = request.body;
+  var aux = actionData.aux;
+  logmsg("===========aux=========" + aux)
+  var status = aux.status
+  var cus_audit_user_before = aux.cus_audit_user_before
+  var doc_audit_user_before = aux.doc_audit_user_before
+  var cus_audit_list = common.arrayList();
+  var doc_audit_list = common.arrayList();
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var rows =actionData.selectedRows;
+  var user = $.userName;
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+            logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }
+  else{
+    var user1 = user
+  }
+  var nowdate = $.now();
+  for(var i=0;i<rows.length;i++){
+    var remark = aux.Remark
+    var shipment_gid  = rows[i].shipment_gid
+    //新增校验
+    if (flag == '海外' && status == 1) {
+      // var shipment_costQuery = $.queryService.select("shipment_costQuery").eq("shipment_gid",shipment_gid).findAll();
+      //1、如果有查验费/国内查验费则关务处理人不能为空
+      // for (var j = 0; j < shipment_costQuery.length; j++) {
+        // if (shipment_costQuery[j].accessorial_code_gid__accessorial_code_xid == '查验费' || shipment_costQuery[j].accessorial_code_gid__accessorial_code_xid == '国内查验费') {
+        if (rows[i].cus_check == 'cus' || aux.cus_check == 'cus') {
+          if (!cus_audit_user_before) {
+            throw '关务处理人不能为空'
+          }
+        }
+      // }
+      //2、如果有电放费/改单费则单证处理人不能为空
+      // for (var k = 0; k < shipment_costQuery.length; k++) {
+      //   if (shipment_costQuery[k].accessorial_code_gid__accessorial_code_xid == '改单费' || shipment_costQuery[k].accessorial_code_gid__accessorial_code_xid == '电放费') {
+      //     if (!doc_audit_user_before) {
+      //       throw '费用中包含改单费或电放费时，单证处理人不能为空'
+      //     }
+      //   }
+      // }
+    }
+    // var shipment_remark = $.queryService.select("shipment").eq("shipment_gid", shipment_gid).findAll()
+    if(remark != null && remark != ""){
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark+'\n'+user1+":"+remark
+      }else {
+        remark = user1+":"+remark
+      }
+    }else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+    if(status == 1){
+      //2021-04-26 gaoyang 海外物流审核新增关务审核和单证审核
+      if (flag == '海外') {
+        aux.put("attribute3",rows[i].attribute3);
+        var appr_return = hwAutoApproved($,rows[i],shipment_gid,aux,nowdate,user,remark,"物流");
+        logmsg("=======log====appr_return=====" + appr_return)
+        if (appr_return == '单证') {
+          doc_audit_list.add(rows[i])
+        }else if (appr_return == '关务') {
+          if (rows[i].cus_check == 'cus' || aux.cus_check == 'cus') {
+            cus_audit_list.add(rows[i])
+          }
+        }
+      }else {
+        //国内
+        //2021-04-22 gaoyang 物流审核确认，更新下一个处理人字段--一级财务
+        $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT")
+        .set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+        $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT")
+        .set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+      }
+    }else{
+      //2021-04-22 gaoyang 物流审核驳回，更新下一个处理人字段 备注不能为空
+      if (aux.Remark == null || aux.Remark == '' || aux.Remark == undefined) {
+        throw '驳回时，请填写备注'
+      }
+      $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_LOG_REJECT")
+      .set("user_defined6_icon_gid", "TRINA.SER_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+      $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_LOG_REJECT")
+      .set("user_defined6_icon_gid", "TRINA.SER_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+    }
+  }
+  var msg = ''
+  if (status != 1 || status == 0) {
+    //2021-05-08 gaoyang 物流驳回时发送邮件通知承运商
+    msg = rejectSendEmail($,rows,"TRINA.SER_AUDIT","物流");
+  }
+  //2021-6-22 给关务和单证发送邮件
+  var msg1 = '';
+  if (doc_audit_list.size() > 0) {
+    //单证有固定邮箱群组
+    logApprovedSendMailTocus($,doc_audit_list,doc_audit_user_before,'单证')
+  }
+  if (cus_audit_list.size() > 0) {
+    logApprovedSendMailTocus($,cus_audit_list,cus_audit_user_before,'关务')
+  }
+  if (msg != '') {
+    response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+  }else {
+    response.message = "操作成功"
+  }
+}
+//补差物流审批
+actions.log_audit_c = function($,namespace,request,respones){
+  var queryName = namespace;
+  var actionData = request.body;
+  var aux = actionData.aux;
+  var status = aux.status
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var rows =actionData.selectedRows;
+  var user = $.userName;
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+            logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }
+  else{
+    var user1  =user
+  }
+  var nowdate = $.now();
+  for(var i=0;i<rows.length;i++){
+    var remark = aux.Remark
+    var shipment_cost_seqno  = rows[i].shipment_cost_seqno
+    // var shipment_remark = $.queryService.select("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).findAll()
+    if(remark != null && remark != ""){
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark+'\n'+user1+":"+remark
+      }else {
+        remark = user1+":"+remark
+      }
+    }else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+    if(status == 1){
+      // 2021-07-27 新增关务/单证环节
+      var cus = true;
+      var doc = true;
+      if (rows[i].accessorial_code_gid__accessorial_code_xid == '查验费' || rows[i].accessorial_code_gid__accessorial_code_xid == '国内查验费') {
+        cus = false;
+        //关务审核
+      }
+      if (cus) {
+        if (rows[i].accessorial_code_gid__accessorial_code_xid == '改单费' || rows[i].accessorial_code_gid__accessorial_code_xid == '电放费') {
+          if (rows[i].orr__attribute14.toString().match("备货") != null && rows[i].orr__attribute14.toString().match("TJP") != null && rows[i].orr__attribute14.toString().match("TAU") != null && rows[i].orr__attribute14.toString().match("TSW") != null && rows[i].orr__attribute14.toString().match("TUS") != null && rows[i].orr__attribute14.toString().match("TSA") != null && rows[i].orr__attribute14.toString().match("TEDC") != null && rows[i].orr__attribute14.toString().match("TVN") != null && rows[i].orr__attribute14.toString().match("TTL") != null && rows[i].orr__attribute14.toString().match("TIGER") != null && rows[i].orr__attribute14.toString().match("泰国") != null && rows[i].orr__attribute14.toString().match("越南") != null) {
+            cus = false;
+          }else {
+            // 收货人不含这十个字符串的，则进入单证
+            // 若有改单费/电放费进入单证审核，则判断pi号第一段是否为:TAU/TJP/TMX,是则自动跳过，否则需要审核
+            var pi_check = rows[i].shipment_gid__attribute2.toString().split("-")[0];
+            logmsg("=========shipment_gid__attribute2=========" + rows[i].shipment_gid__attribute2)
+            // logmsg("=========shipment_gid=========" + shipment_gid)
+            logmsg("=========pi_check=========" + pi_check)
+            if (pi_check != "TAU" && pi_check != "TJP" && pi_check != "TMX") {
+              doc = false;
+            }
+          }
+        }
+        if (!cus) {
+          //cus == false 关务审核
+          $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED").set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+        }else {
+          if (doc) {
+            // 跳过单证
+            $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED").set("user_defined6_icon_gid", "TRINA.PUR_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).set("doc_audit_user","TRINA.ADMIN").set("doc_audit_date",nowdate).update()
+          }else {
+            //进入单证
+            $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).set("user_defined4_icon_gid", "TRINA.SH_CUS_APPROVED").set("user_defined6_icon_gid", "TRINA.DOC_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).set("cus_audit_user","TRINA.ADMIN").set("cus_audit_date",nowdate).update()
+          }
+        }
+      }else {
+        //cus == false 关务审核
+        $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED").set("user_defined6_icon_gid", "TRINA.CUS_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+      }
+      // $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).set("user_defined4_icon_gid", "TRINA.SH_LOG_APPROVED").set("user_defined6_icon_gid", "TRINA.PUR_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+    }else{
+      $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).set("user_defined4_icon_gid", "TRINA.SH_LOG_REJECT").set("user_defined6_icon_gid", "TRINA.SER_AUDIT").set("remark",remark).set("log_audit_user",user).set("log_audit_date",nowdate).update()
+    }
+  }
+}
+//采购审批
+actions.pur_audit = function($,namespace,request,response){
+  // logmsg("-------------------------wmstms_action start");
+  var queryName = namespace;
+  var actionData = request.body;
+  var aux = actionData.aux;
+  logmsg("============aux============"+aux)
+  var status = aux.status
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var rows =actionData.selectedRows;
+  var user = $.userName;
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+  logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }else {
+    var user1 = user
+  }
+  var nowdate = $.now();
+  for(var i=0;i<rows.length;i++){
+    var remark = aux.Remark
+    var shipment_gid  = rows[i].shipment_gid
+    // var shipment_remark = $.queryService.select("shipment").eq("shipment_gid", shipment_gid).findAll()
+    if(remark != null && remark != ""){
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark+'\n'+user1+":"+remark
+      }else {
+        remark = user1+":"+remark
+      }
+    }else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+    if(status == 1){
+      //2021-04-22 gaoyang 采购确认，更新下一个处理人字段
+      $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_PUR_APPROVED").set("user_defined6_icon_gid", "TRINA.FIN_AUDIT").set("remark",remark).set("pur_audit_user",user).set("pur_audit_date",nowdate).update()
+      $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_PUR_APPROVED").set("user_defined6_icon_gid", "TRINA.FIN_AUDIT").set("remark",remark).set("pur_audit_user",user).set("pur_audit_date",nowdate).update()
+
+    }else{
+      //2021-04-22 gaoyang 采购驳回，更新下一个处理人字段 备注不能为空
+      if (aux.Remark == null || aux.Remark == '' || aux.Remark == undefined) {
+        throw '驳回时，请填写备注'
+      }
+      if (aux.reject == null || aux.reject == '' || aux.reject == undefined) {
+        throw '驳回时，请选择驳回对象'
+      }
+      $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_PUR_REJECT").set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("pur_audit_user",user).set("pur_audit_date",nowdate).update()
+      $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_PUR_REJECT").set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("pur_audit_user",user).set("pur_audit_date",nowdate).update()
+
+    }
+  }
+  var msg = ''
+  if (status != 1 || status == 0) {
+    //2021-05-08 gaoyang 采购驳回时发送邮件通知给被驳回人
+    msg = rejectSendEmail($,rows,aux.reject,"采购");
+  }
+  if (msg != '') {
+    response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+  }else {
+    response.message = "操作成功"
+  }
+}
+//补差采购审批
+actions.pur_audit_c = function($,namespace,request,response){
+  // logmsg("-------------------------wmstms_action start");
+  var queryName = namespace;
+  var actionData = request.body;
+  var aux = actionData.aux;
+  var status = aux.status
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var rows =actionData.selectedRows;
+  var user = $.userName;
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+            logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }
+  else{
+    var user1  =user
+  }
+  var nowdate = $.now();
+  for(var i=0;i<rows.length;i++){
+    var remark = aux.Remark
+    var shipment_cost_seqno  = rows[i].shipment_cost_seqno
+    // var shipment_remark = $.queryService.select("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).findAll()
+    if(remark != null && remark != ""){
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark+'\n'+user1+":"+remark
+      }else {
+        remark = user1+":"+remark
+      }
+    }else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+    if(status == 1){
+        $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno)
+      .set("user_defined4_icon_gid", "TRINA.SH_PUR_APPROVED").set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT").set("remark",remark).set("pur_audit_user",user).set("pur_audit_date",nowdate).update()
+    }else{
+      //采购驳回，更新下一个处理人字段 备注不能为空
+      if (aux.Remark == null || aux.Remark == '' || aux.Remark == undefined) {
+        throw '驳回时，请填写备注'
+      }
+      if (aux.reject == null || aux.reject == '' || aux.reject == undefined) {
+        throw '驳回时，请选择驳回对象'
+      }
+      $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).set("user_defined4_icon_gid", "TRINA.SH_PUR_REJECT").set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("pur_audit_user",user).set("pur_audit_date",nowdate).update()
+    }
+  }
+}
+//一级财务审批
+actions.fin1_audit = function($,namespace,request,response){
+  // logmsg("-------------------------wmstms_action start");
+  var queryName = namespace;
+  var actionData = request.body;
+  var aux = actionData.aux;
+  logmsg("============aux============"+aux)
+  var status = aux.status
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var rows =actionData.selectedRows;
+  var user = $.userName;
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+            logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }
+  else {
+    var user1 = user
+  }
+  var nowdate = $.now();
+
+  for(var i=0;i<rows.length;i++){
+    var remark = aux.Remark
+    var shipment_gid  = rows[i].shipment_gid
+    // var shipment_remark = $.queryService.select("shipment").eq("shipment_gid", shipment_gid).findAll()
+    if(remark != null && remark != ""){
+    if(rows[i].remark != null && rows[i].remark != ""){
+      remark = rows[i].remark+'\n'+user1+":"+remark
+    }
+    else {
+      remark = user1+":"+remark
+    }
+    }
+    else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+	  if(status == 1){
+      //2021-04-28 gaoyang 新增校验[成本中心，预算号，明细的ERP类别，会计科目]
+      var attribute4 = rows[i].attribute4;
+      var budget_id = rows[i].budget_id;
+      var shipment_costQuery = $.queryService.select("shipment_costQuery").eq("shipment_gid",rows[i].shipment_gid).findAll();
+      logmsg("============shipment_costQuery============"+shipment_costQuery)
+      //校验成本中心和预算号
+      if (attribute4 == null || attribute4 == '' || attribute4 == undefined) {
+        throw "运单：【" + rows[i].shipment_gid + "】成本中心不能为空"
+      }
+      if (budget_id == null || budget_id == '' || budget_id == undefined) {
+        throw "运单：【" + rows[i].shipment_gid + "】预算号不能为空"
+      }
+      for (var j = 0; j < shipment_costQuery.length; j++) {
+        if (shipment_costQuery[j].accessorial == null || shipment_costQuery[j].accessorial == '' || shipment_costQuery[j].accessorial == undefined) {
+          throw "运单：【" + rows[i].shipment_gid + "】的明细的会计科目不能为空"
+        }
+        if (shipment_costQuery[j].erp_type1 == null || shipment_costQuery[j].erp_type1 == '' || shipment_costQuery[j].erp_type1 == undefined) {
+          throw "运单：【" + rows[i].shipment_gid + "】的明细的ERP类别不能为空"
+        }
+      }
+      //2021-04-22 gaoyang 一级财务确认，更新下一个处理人字段
+		  var clear_company = rows[i].attribute3
+		  if (clear_company =='TCZ[N]'){
+			  clear_company = "TCZ"
+		  }
+		  if(clear_company =='TST[N]'){
+			  clear_company = "TST"
+		  }
+		  var check_num_list = $.jdbcTemplate.queryForList("select count(1) num from tri_erp_id where code='" + clear_company + "'")
+		  if(check_num_list[0].num > 0){
+			  var erp_id_list = $.jdbcTemplate.queryForList("select id from tri_erp_id where code='"+clear_company+"'")
+			  logmsg("===="+"select id from tri_erp_id where code='"+clear_company+"'"+"=====")
+			  var erp_id = erp_id_list[0].id
+			  logmsg("======="+erp_id+"======")
+			  $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+				.set("user_defined4_icon_gid", "TRINA.SH_FIN1_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.PUR_AUDIT")
+				.set("remark",remark)
+				.set("fin1_audit_user",user)
+				.set("fin1_audit_date",nowdate)
+				.update()
+			  $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+				.set("user_defined4_icon_gid", "TRINA.SH_FIN1_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.PUR_AUDIT")
+				.set("remark",remark)
+				.set("fin1_audit_user",user)
+				.set("fin1_audit_date",nowdate)
+				.set("attribute_number9",erp_id)
+				.update()
+		  }else{
+			  throw("结算公司"+clear_company+"找不到对应的ERP ID ，请联系IT人员")
+		  }
+	  }else{
+      //2021-04-22 gaoyang 一级财务驳回，更新下一个处理人字段 备注不能为空
+      if (aux.Remark == null || aux.Remark == '' || aux.Remark == undefined) {
+        throw '驳回时，请填写备注'
+      }
+      if (aux.reject == null || aux.reject == '' || aux.reject == undefined) {
+        throw '驳回时，请选择驳回对象'
+      }
+      $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_REJECT")
+      .set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("fin1_audit_user",user).set("fin1_audit_date",nowdate).update()
+      $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_REJECT")
+      .set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("fin1_audit_user",user).set("fin1_audit_date",nowdate).update()
+
+    }
+  }
+  var msg = ''
+  if (status != 1 || status == 0) {
+    //2021-05-08 gaoyang 一级财务驳回时发送邮件通知给被驳回人
+    msg = rejectSendEmail($,rows,aux.reject,"财务");
+  }
+  if (msg != '') {
+    response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+  }else {
+    response.message = "操作成功"
+  }
+}
+//补差一级财务审批
+actions.fin1_audit_c = function($,namespace,request,response){
+  // logmsg("-------------------------wmstms_action start");
+  var queryName = namespace;
+  var actionData = request.body;
+  var aux = actionData.aux;
+  var status = aux.status
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var rows =actionData.selectedRows;
+  var user = $.userName;
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+            logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }
+  else {
+    var user1=user
+  }
+  var nowdate = $.now();
+  for(var i=0;i<rows.length;i++){
+    var remark = aux.Remark
+    var shipment_cost_seqno  = rows[i].shipment_cost_seqno
+    // var shipment_remark = $.queryService.select("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).findAll()
+    if(remark != null && remark != ""){
+    if(rows[i].remark != null && rows[i].remark != ""){
+      remark = rows[i].remark+'\n'+user1+":"+remark
+    }
+    else {
+      remark = user1+":"+remark
+    }
+    }
+    else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+  if(status == 1){
+  $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno)
+    .set("user_defined4_icon_gid", "TRINA.SH_FIN1_APPROVED").set("user_defined6_icon_gid", "TRINA.FIN_AUDIT").set("remark",remark).set("fin1_audit_user",user).set("fin1_audit_date",nowdate).update()
+  }
+else{
+  //一级财务驳回，更新下一个处理人字段 备注不能为空
+  if (aux.Remark == null || aux.Remark == '' || aux.Remark == undefined) {
+    throw '驳回时，请填写备注'
+  }
+  if (aux.reject == null || aux.reject == '' || aux.reject == undefined) {
+    throw '驳回时，请选择驳回对象'
+  }
+    // $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno)
+  // .set("user_defined4_icon_gid", "TRINA.SH_REJECT").set("remark",remark).set("fin1_audit_user",user).set("fin1_audit_date",nowdate).update()
+    $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).set("user_defined4_icon_gid", "TRINA.SH_REJECT").set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("pur_audit_user",user).set("pur_audit_date",nowdate).update()
+}
+}
+}
+// ERP类型  COST_TYPE_TO_ERP_TYPE   cost.accessorial_code_gid费用类型+成本中心类型(COST_CENTER_TO_CC_TYPE 的源字段1) == erp类型
+// 会计科目 COST_TYPE_TO_ACCESSORIAL_CODE  费用类型+成本中心类型  == erp 会计科目
+// 预算号  COST_CENTER_TO_BUDGET_NO    ATTRIBUTE4成本中心  == erp预算号
+//
+// 1、结算管理增加显示字段：结算公司ATTRIBUTE3、ATTRIBUTE4成本中心、or.attribute10销售区域、 erp 预算号(根据成本中心maping)、
+// cost_type=A and IS_WEIGHTED= N明细附加费总和、cost_type=B and IS_WEIGHTED= N基础费用总和
+// 2、page也加
+//  item增加 会计科目 和 ERP类型
+// 3、结算管理审批二级财务审批 把当前预算号更新到sp.att18,会计科目更新到COST.accessorial_code  ,ERP类型更新到cost.erp_type
+// 4、补差费用的二级财务审批 会计科目更新到COST.accessorial_code  ,ERP类型更新到cost.erp_type
+// 5、对账单字段修改
+//二级财务审批
+actions.fin_audit = function($,namespace,request,response){
+  // logmsg("-------------------------wmstms_action start");
+  var queryName = namespace;
+  var actionData = request.body;
+  var aux = actionData.aux;
+  logmsg("============aux============"+aux)
+  var status = aux.status
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var rows =actionData.selectedRows;
+  var user = $.userName;
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+            logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }
+  else {
+    var user1 = user
+  }
+  var nowdate = $.now();
+  for(var i=0;i<rows.length;i++){
+    //2021-04-22 gaoyang 二级财务确认，更新下一个处理人字段
+    var remark = aux.Remark
+    var shipment_gid  = rows[i].shipment_gid
+    var erpbudget  = rows[i].budget_id
+    // var shipment_remark = $.queryService.select("shipment").eq("shipment_gid", shipment_gid).findAll()
+    if(remark != null && remark != ""){
+    if(rows[i].remark != null ){
+      remark = rows[i].remark+'\n'+user1+":"+remark
+    }
+    else {
+      remark = user1+":"+remark
+    }
+    }
+    else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+  if(status == 1){
+    logmsg("=====erpbudget=="+erpbudget)
+    logmsg("=====remark=="+remark)
+    $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+    .set("user_defined4_icon_gid", "TRINA.SH_FIN_APPROVED").set("user_defined6_icon_gid", "TRINA.SH_FIN_APPROVED").set("remark",remark).set("fin_audit_user",user).set("fin_audit_date",nowdate).update()
+    //更新会计科目更新到COST.accessorial_code  ,ERP类型更新到cost.erp_type
+    var shipment_cost_data = $.queryService.select("shipment_costQuery").eq("shipment_gid", shipment_gid).findAll()
+    if(shipment_cost_data.length>0){
+      for(var j=0 ;j<shipment_cost_data.length; j++){
+        var shipment_cost_seqno = shipment_cost_data[j].shipment_cost_seqno
+     var accessorial = shipment_cost_data[j].accessorial
+     var erp_type1 = shipment_cost_data[j].erp_type1
+     if(accessorial != null){
+       $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno)
+      .set("accessorial_code", accessorial).update()
+     }
+     if(erp_type1 != null){
+          $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno)
+         .set("erp_type",erp_type1).update()
+     }
+      }
+    }
+    //把当前预算号更新到sp.att18.//测试案例TRINA.S18041800039
+    $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+    .set("user_defined4_icon_gid", "TRINA.SH_FIN_APPROVED")
+    .set("user_defined6_icon_gid", "TRINA.SH_FIN_APPROVED")
+    .set("remark",remark).set("fin_audit_user",user)
+    .set("fin_audit_date",nowdate)
+    .update()
+    if(erpbudget != null){
+      $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+      .set("attribute18",erpbudget)
+      .update()
+    }
+  }else{
+    //2021-04-22 gaoyang 二级财务驳回，更新下一个处理人字段 备注不能为空
+    if (aux.Remark == null || aux.Remark == '' || aux.Remark == undefined) {
+      throw '驳回时，请填写备注'
+    }
+    if (aux.reject == null || aux.reject == '' || aux.reject == undefined) {
+      throw '驳回时，请选择驳回对象'
+    }
+    $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+    .set("user_defined4_icon_gid", "TRINA.SH_REJECT").set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("fin_audit_user",user).set("fin_audit_date",nowdate).update()
+    $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+    .set("user_defined4_icon_gid", "TRINA.SH_REJECT").set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("fin_audit_user",user).set("fin_audit_date",nowdate).update()
+
+  }
+  }
+  var msg = ''
+  if (status != 1 || status == 0) {
+    //2021-05-08 gaoyang 二级财务驳回时发送邮件通知给被驳回人
+    msg = rejectSendEmail($,rows,aux.reject,"财务");
+  }
+  if (msg != '') {
+    response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+  }else {
+    response.message = "操作成功"
+  }
+}
+//补差二级财务审批
+actions.fin_audit_c = function($,namespace,request,response){
+  // logmsg("-------------------------wmstms_action start");
+  var queryName = namespace;
+  var actionData = request.body;
+  var aux = actionData.aux;
+  var status = aux.status
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var rows =actionData.selectedRows;
+  var user = $.userName;
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+            logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }
+  else {
+    var user1 = user
+  }
+  var nowdate = $.now();
+  for(var i=0;i<rows.length;i++){
+    var remark = aux.Remark
+    var shipment_cost_seqno  = rows[i].shipment_cost_seqno
+    // var shipment_remark = $.queryService.select("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).findAll()
+    if(remark != null && remark != ""){
+    if(rows[i].remark != null ){
+      remark = rows[i].remark+'\n'+user1+":"+remark
+    }
+    else {
+      remark = user1+":"+remark
+    }
+    }
+    else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+  if(status == 1){
+  $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno)
+    .set("user_defined4_icon_gid", "TRINA.SH_FIN_APPROVED").set("user_defined6_icon_gid", "TRINA.SH_FIN_APPROVED").set("remark",remark).set("fin_audit_user",user).set("fin_audit_date",nowdate).update()
+    //更新会计科目更新到COST.accessorial_code  ,ERP类型更新到cost.erp_type
+    var shipment_cost_data = $.queryService.select("shipment_costQuery").eq("shipment_cost_seqno", shipment_cost_seqno).findAll()
+     var accessorial = shipment_cost_data[0].accessorial
+     var erp_type1 = shipment_cost_data[0].erp_type1
+     if(accessorial != null){
+       $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno)
+      .set("accessorial_code", accessorial).update()
+     }
+     if(erp_type1 != null){
+          $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno)
+         .set("erp_type",erp_type1).update()
+     }
+  }
+else{
+// $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno)
+//   .set("user_defined4_icon_gid", "TRINA.SH_REJECT").set("remark",remark).set("fin_audit_user",user).set("fin_audit_date",nowdate).update()
+    //一级财务驳回，更新下一个处理人字段 备注不能为空
+    if (aux.Remark == null || aux.Remark == '' || aux.Remark == undefined) {
+      throw '驳回时，请填写备注'
+    }
+    if (aux.reject == null || aux.reject == '' || aux.reject == undefined) {
+      throw '驳回时，请选择驳回对象'
+    }
+      $.queryService.createUpdate("shipment_cost").eq("shipment_cost_seqno", shipment_cost_seqno).set("user_defined4_icon_gid", "TRINA.SH_REJECT").set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("pur_audit_user",user).set("pur_audit_date",nowdate).update()
+}
+}
+}
+// 结算管理：
+// 待审核 TRINA.SH_FIN_NEW
+// 承运商通过 TRINA.SH_SERV_APPROVED
+// 财务驳回 TRINA.SH_REJECT
+// 物流审核 TRINA.SH_LOG_APPROVED
+// 物流驳回 TRINA.SH_LOG_REJECT
+// 采购审核 TRINA.SH_PUR_APPROVED
+// 采购驳回 TRINA.SH_PUR_REJECT
+// 一级财务通过 TRINA.SH_FIN1_APPROVED
+// 二级财务通过 TRINA.SH_FIN_APPROVED
+
+//海外关务审批
+actions.cus_audit = function($,namespace,request,response){
+  var queryName = namespace;
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+  var aux = actionData.aux;
+  var status = aux.status
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var user = $.userName;
+  logmsg("=========aux=========" + aux);
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+            logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }
+  else {
+    var user1 = user
+  }
+  var nowdate = $.now();
+  for(var i =0 ;i<rows.length;i++){
+    var remark = aux.Remark
+    var shipment_gid  = rows[i].shipment_gid
+    // var shipment_remark = $.queryService.select("shipment").eq("shipment_gid", shipment_gid).findAll()
+    if(remark != null && remark != ""){
+      if(rows[i].remark != null ){
+        remark = rows[i].remark+'\n'+user1+":"+remark
+      }else {
+        remark = user1+":"+remark
+      }
+    }else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+    if(status == 1){
+      //2021-04-28 gaoyang 海外关务确认，更新下一个处理人
+      var shipment_costQuery = $.queryService.select("shipment_costQuery").eq("shipment_gid",shipment_gid).findAll();
+      var doc = true;
+      for (var j = 0; j < shipment_costQuery.length; j++) {
+        // if (shipment_costQuery[j].accessorial_code_gid__accessorial_code_xid == '改单费' || shipment_costQuery[j].accessorial_code_gid__accessorial_code_xid == '电放费') {
+        //   doc = false;
+        //   break;
+        // }
+        if (shipment_costQuery[j].accessorial_code_gid__accessorial_code_xid == '改单费' || shipment_costQuery[j].accessorial_code_gid__accessorial_code_xid == '电放费') {
+          if (rows[i].orr__attribute14.toString().match("备货") == null && rows[i].orr__attribute14.toString().match("TJP") == null && rows[i].orr__attribute14.toString().match("TAU") == null && rows[i].orr__attribute14.toString().match("TSW") == null && rows[i].orr__attribute14.toString().match("TUS") == null && rows[i].orr__attribute14.toString().match("TSA") == null && rows[i].orr__attribute14.toString().match("TEDC") == null && rows[i].orr__attribute14.toString().match("TVN") == null && rows[i].orr__attribute14.toString().match("TTL") == null && rows[i].orr__attribute14.toString().match("TIGER") == null && rows[i].orr__attribute14.toString().match("泰国") == null && rows[i].orr__attribute14.toString().match("越南") == null) {
+            // 收货人不含这十个字符串的，则进入单证
+            // 若有改单费/电放费进入单证审核，则判断pi号第一段是否为:TAU/TJP/TMX,是则自动跳过，否则需要审核
+            var pi_check = rows[i].attribute2.toString().split("-")[0];
+            logmsg("=========attribute2=========" + rows[i].attribute2)
+            logmsg("=========shipment_gid=========" + shipment_gid)
+            logmsg("=========pi_check=========" + pi_check)
+            if (pi_check != "TAU" && pi_check != "TJP" && pi_check != "TMX") {
+              doc = false;
+            }
+            break;
+          }
+        }
+      }
+      logmsg("=========orr__attribute14=======" + rows[i].orr__attribute14)
+      // logmsg("=========备货=======" + rows[i].orr__attribute14.toString().match("备货"))
+      // logmsg("=========TJP========" + rows[i].orr__attribute14.toString().match("TJP"))
+      if (doc) {
+        //跳过单证
+        $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT").set("remark",remark).set("cus_audit_user",user).set("cus_audit_date",nowdate).set("doc_audit_user","TRINA.ADMIN").set("doc_audit_date",nowdate).update()
+        $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT").set("remark",remark).set("cus_audit_user",user).set("cus_audit_date",nowdate).set("doc_audit_user","TRINA.ADMIN").set("doc_audit_date",nowdate).update()
+      }else {
+        // if (rows[i].orr__attribute14.toString().match("备货") != null || rows[i].orr__attribute14.toString().match("TJP") != null || rows[i].orr__attribute14.toString().match("TAU") != null || rows[i].orr__attribute14.toString().match("TSW") != null || rows[i].orr__attribute14.toString().match("TUS") != null || rows[i].orr__attribute14.toString().match("TSP") != null) {
+        //   // 2021-06-28 单证提出结算公司为TAU的，自动通过单证
+        //   //订单收货人包含备货或TJP的自动通过单证
+        //   $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+        //   .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+        //   .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT").set("remark",remark).set("cus_audit_user",user).set("cus_audit_date",nowdate).set("doc_audit_user",user).set("doc_audit_date",nowdate).update()
+        //   $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+        //   .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+        //   .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT").set("remark",remark).set("cus_audit_user",user).set("cus_audit_date",nowdate).set("doc_audit_user",user).set("doc_audit_date",nowdate).update()
+        // }else {
+          //不跳过单证
+          $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_CUS_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.DOC_AUDIT").set("remark",remark).set("cus_audit_user",user).set("cus_audit_date",nowdate).update()
+          $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+          .set("user_defined4_icon_gid", "TRINA.SH_CUS_APPROVED")
+          .set("user_defined6_icon_gid", "TRINA.DOC_AUDIT").set("remark",remark).set("cus_audit_user",user).set("cus_audit_date",nowdate).update()
+        // }
+      }
+    }else {
+      //驳回
+      //2021-04-22 gaoyang 关务驳回，更新下一个处理人字段 备注不能为空
+      if (aux.Remark == null || aux.Remark == '' || aux.Remark == undefined) {
+        throw '驳回时，请填写备注'
+      }
+      if (aux.reject == null || aux.reject == '' || aux.reject == undefined) {
+        throw '驳回时，请选择驳回对象'
+      }
+      $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_CUS_REJECT").set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("cus_audit_user",user).set("cus_audit_date",nowdate).update()
+      $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_CUS_REJECT").set("user_defined6_icon_gid", aux.reject).set("remark",remark).set("cus_audit_user",user).set("cus_audit_date",nowdate).update()
+    }
+  }
+  var msg = ''
+  if (status != 1 || status == 0) {
+    //2021-05-08 gaoyang 关务驳回时发送邮件通知给被驳回人
+    msg = rejectSendEmail($,rows,aux.reject,"关务");
+  }
+  if (msg != '') {
+    response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+  }else {
+    response.message = "操作成功"
+  }
+}
+
+//海外单证审批
+actions.doc_audit = function($,namespace,request,response){
+  var queryName = namespace;
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+  var aux = actionData.aux;
+  var status = aux.status
+  if (!status) {
+    throw '请选择Confirm'
+  }
+  var user = $.userName;
+  logmsg("=========aux=========" + aux);
+  var sql  = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
+            logmsg("============sql++++++"+sql)
+  var user_num = $.jdbcTemplate.queryForList(sql);
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+    var user1  = user_num[0].label
+  }
+  else {
+    var user1 = user
+  }
+  var nowdate = $.now();
+  for(var i =0 ;i<rows.length;i++){
+    var remark = aux.Remark
+    var shipment_gid  = rows[i].shipment_gid
+    // var shipment_remark = $.queryService.select("shipment").eq("shipment_gid", shipment_gid).findAll()
+    if(remark != null && remark != ""){
+      if(rows[i].remark != null ){
+        remark = rows[i].remark+'\n'+user1+":"+remark
+      }else {
+        remark = user1+":"+remark
+      }
+    }else {
+      if(rows[i].remark != null && rows[i].remark != ""){
+        remark = rows[i].remark
+      }
+    }
+    if(status == 1){
+      //2021-04-28 gaoyang 海外单证确认，更新下一个处理人--一级财务
+        $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT")
+        .set("remark",remark).set("doc_audit_user",user).set("doc_audit_date",nowdate).update()
+        $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+        .set("user_defined4_icon_gid", "TRINA.SH_DOC_APPROVED")
+        .set("user_defined6_icon_gid", "TRINA.FIN1_AUDIT")
+        .set("remark",remark).set("doc_audit_user",user).set("doc_audit_date",nowdate).update()
+    }else {
+      //驳回
+      //2021-04-22 gaoyang 单证驳回，更新下一个处理人字段 备注不能为空
+      if (aux.Remark == null || aux.Remark == '' || aux.Remark == undefined) {
+        throw '驳回时，请填写备注'
+      }
+      if (aux.reject == null || aux.reject == '' || aux.reject == undefined) {
+        throw '驳回时，请选择驳回对象'
+      }
+      $.queryService.createUpdate("shipment_cost").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_DOC_REJECT")
+      .set("user_defined6_icon_gid", aux.reject)
+      .set("remark",remark).set("doc_audit_user",user).set("doc_audit_date",nowdate).update()
+      $.queryService.createUpdate("shipment").eq("shipment_gid", shipment_gid)
+      .set("user_defined4_icon_gid", "TRINA.SH_DOC_REJECT")
+      .set("user_defined6_icon_gid", aux.reject)
+      .set("remark",remark).set("doc_audit_user",user).set("doc_audit_date",nowdate).update()
+    }
+  }
+  var msg = ''
+  if (status != 1 || status == 0) {
+    //2021-05-08 gaoyang 单证驳回时发送邮件通知给被驳回人
+    msg = rejectSendEmail($,rows,aux.reject,"单证");
+  }
+  if (msg != '') {
+    response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+  }else {
+    response.message = "操作成功"
+  }
+}
+
+common.sendRejectShipmentMail = function(title, content, emailList, emailCopyList, filesList, code){
+	//发送邮件
+  messageEmailService.send(title, content, emailList, emailCopyList, filesList, code);
+}
+
+function rejectSendEmail($,rows,reject,examine) {//被驳回数据，驳回阶段，当前处理阶段
+  var rejectUser = rejectUsers(reject)
+  //驳回时，对结算单根据被驳回人分组，并发送提醒邮件
+  //1、分组
+  var group_by_rejected = common.hashMap();
+  for (var j = 0; j < rows.length; j++) {
+    if (!group_by_rejected[rows[j].get(rejectUser)]) {
+      var list = common.arrayList();
+      list.add(rows[j]);
+      group_by_rejected[rows[j].get(rejectUser)] = list;
+    }else {
+      group_by_rejected[rows[j].get(rejectUser)].add(rows[j])
+    }
+  }
+  logmsg("=========group_by_rejected=========" + group_by_rejected);
+  var msg = '';
+  //2、遍历group_by_rejected分别给被驳回人发送邮件;
+  for (var key in group_by_rejected) {
+    var null_flag = false;
+    //2.1遍历，获取运单号
+    logmsg("=========key=========" + key);
+    var list1 = group_by_rejected.get(key)
+    var title="结算单审核"+ examine +"驳回提醒";
+    // var content = "您好！\n\t        您有以下结算单在审核中，被"+ examine +"驳回，请及时处理：\n\t http://otm.trinasolar.com/ \n\t"
+    // for (var k = 0; k < list1.length; k++) {
+    //   content = content + "            " + list1[k].shipment_xid + "\n\t"
+    // }
+    var content = "您好！您有以下结算单在审核中，被"+ examine +"驳回，请及时处理(处理地址:http://otm.trinasolar.com/)：\n\t"
+    content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>提单号</th><th>订舱/托书号</th><th>运单号</th><th>PI号</th><th>承运商简称</th><th>目的地</th></tr>"
+    for (var k = 0; k < list1.length; k++) {
+      content = content + "<tr><td>"+ list1[k].attribute1 +"</td><td>"+ list1[k].attribute12 +"</td><td>"+ list1[k].shipment_xid +"</td><td>"+ list1[k].attribute2 +"</td><td>"+ list1[k].servprov_gid__location_xid +"</td><td>"+ list1[k].dest_location_gid__location_name +"</td></tr>"
+    }
+    content = content + "</table>"
+    content = content + "谢谢！"
+    //2.2获取承运商邮箱列表
+    var emailList = common.arrayList();//接收邮箱列表
+    var emailListSql = "";
+    if (reject == 'TRINA.SER_AUDIT') {
+      emailListSql = "select * from location where location_xid = '"+ key +"'"
+    }else {
+      emailListSql = "select * from CONTACT where (contact_xid = 'TRINA-"+ key +"' or contact_xid = '"+ key +"' or contact_gid = '"+ key +"') and email_address is not null";
+    }
+    logmsg("=========emailListSql=========" + emailListSql);
+    var emailListSqlList = $.queryService.jdbcTemplate.queryForList(emailListSql);
+    logmsg("=========emailListSqlList=========" + emailListSqlList);
+    for (var l = 0; l < emailListSqlList.length; l++) {
+      if (reject == 'TRINA.SER_AUDIT') {
+        if (emailListSqlList[l].attribute4 == null || emailListSqlList[l].attribute4 == undefined || emailListSqlList[l].attribute4 == "") {
+          null_flag = true;
+        }else {
+          var ser_address_list = emailListSqlList[l].attribute4.toString().split(",");
+          logmsg("=========ser_address_list=========" + ser_address_list);
+          for (var m = 0; m < ser_address_list.length; m++) {
+            emailList.add(ser_address_list[m]);
+            // emailList.add(emailListSqlList[l].attribute4);
+          }
+        }
+      }else {
+        emailList.add(emailListSqlList[l].email_address);
+        if (emailListSqlList[l].email_address == null || emailListSqlList[l].email_address == undefined || emailListSqlList[l].email_address == "") {
+          null_flag = true;
+        }
+      }
+    }
+    logmsg("=========emailList=========" + emailList);
+    //2.3其他-抄送列表、附件列表
+    var emailCopyList = common.arrayList();//抄送邮箱列表
+
+    // var filesList = common.arrayList();//附件列表
+    // var file_return = common.ducExcelReturnCode($,list1);//生成excel文件
+    // var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
+    // var code1 = $.documentService.save(document)
+    // filesList.add(code1);
+    // var code = "examineEmailMassage";//邮件配置code
+    // common.sendRejectShipmentMail(title, content, emailList, emailCopyList, filesList, code);
+
+    var fileName = "被驳回结算单.xls"
+    common.sendEmail($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, "", title, content, list1, fileName);
+    if (emailListSqlList.size() <= 0 || null_flag) {
+      if (msg == '') {
+        msg = msg + key
+      }else {
+        msg = msg + ',' + key
+      }
+    }
+  }
+  return msg
+}
+
+function rejectUsers(reject) {
+  if (reject == 'TRINA.CUS_AUDIT') {//关务
+    return 'cus_audit_user'
+  }else if (reject == 'TRINA.DOC_AUDIT') {//单证
+    return 'doc_audit_user'
+  }else if (reject == 'TRINA.FIN1_AUDIT') {//一级财务
+    return 'fin1_audit_user'
+  }else if (reject == 'TRINA.FIN_AUDIT') {//二级财务
+    return 'fin_audit_user'
+  }else if (reject == 'TRINA.LOG_AUDIT') {//物流
+    return 'log_audit_user'
+  }else if (reject == 'TRINA.PUR_AUDIT') {//采购
+    return 'pur_audit_user'
+  }else if (reject == 'TRINA.SER_AUDIT') {//承运商
+    return 'servprov_gid__location_xid'
+  }
+}
+
+function serApprovedSendMailToLog($,rows){
+  logmsg("=========rows=======" + rows)
+  logmsg("===========承运商发送邮件============")
+  //1、分组
+  var group_by_insert_user = common.hashMap();
+  for (var j = 0; j < rows.length; j++) {
+    if (!group_by_insert_user[rows[j].insert_user]) {
+      var list = common.arrayList();
+      list.add(rows[j]);
+      group_by_insert_user[rows[j].insert_user] = list;
+    }else {
+      group_by_insert_user[rows[j].insert_user].add(rows[j])
+    }
+  }
+  logmsg("=========group_by_insert_user=========" + group_by_insert_user);
+  var msg = '';
+  //2、遍历group_by_insert_user分别给创建人发送邮件;
+  for (var key in group_by_insert_user) {
+    //2.1遍历，获取运单号
+    logmsg("=========key=========" + key);
+    var list1 = group_by_insert_user.get(key)
+    logmsg("=========list1=========" + list1);
+    var title="结算单审核物流待审核提醒";
+
+    // var content = "您好！\n\t        您有以下结算单已通过承运商审核，请及时处理：\n\t http://otm.trinasolar.com/ \n\t"
+    // for (var k = 0; k < list1.length; k++) {
+    //   content = content + "            " + list1[k].shipment_xid + "\n\t"
+    // }
+    // content = content + "谢谢！"
+
+    var content = "您好！您有以下结算单已通过承运商审核，请及时处理(处理地址:http://otm.trinasolar.com/)：\n\t"
+    content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>提单号</th><th>订舱/托书号</th><th>运单号</th><th>PI号</th><th>承运商简称</th><th>目的地</th></tr>"
+    for (var k = 0; k < list1.length; k++) {
+      content = content + "<tr><td>"+ list1[k].attribute1 +"</td><td>"+ list1[k].attribute12 +"</td><td>"+ list1[k].shipment_xid +"</td><td>"+ list1[k].attribute2 +"</td><td>"+ list1[k].servprov_gid__location_xid +"</td><td>"+ list1[k].dest_location_gid__location_name +"</td></tr>"
+    }
+    content = content + "</table>"
+    content = content + "谢谢！"
+    //2.2获取承运商邮箱列表
+    var emailList = common.arrayList();//接收邮箱列表
+    // var emailListSql = "select * from CONTACT where (contact_xid = 'TRINA-"+ key +"' or contact_xid = '"+ key +"' or contact_gid = '"+ key +"') and email_address is not null";
+    var emailListSql = "select * from CONTACT where gl_user_gid = '"+ key +"' and email_address is not null";
+    logmsg("=========emailListSql=========" + emailListSql);
+    var emailListSqlList = $.queryService.jdbcTemplate.queryForList(emailListSql);
+    logmsg("=========emailListSqlList=========" + emailListSqlList);
+    for (var l = 0; l < emailListSqlList.length; l++) {
+      emailList.add(emailListSqlList[l].email_address);
+    }
+    // emailList.add("ian.gao@greaconsulting.com");//gaoyang测试账号
+    logmsg("=========emailList=========" + emailList);
+    //2.3其他-抄送列表、附件列表
+    var emailCopyList = common.arrayList();//抄送邮箱列表
+
+    // var filesList = common.arrayList();//附件列表
+    // var file_return = common.ducExcelReturnCode($,list1);//生成excel文件
+    // var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
+    // var code1 = $.documentService.save(document)
+    // filesList.add(code1);
+    // var code = "examineEmailMassage";//邮件配置code
+    // common.sendRejectShipmentMail(title, content, emailList, emailCopyList, filesList, code);
+
+    var fileName = "物流待审核结算单.xls"
+    common.sendEmail($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, "", title, content, list1, fileName);
+  }
+}
+
+function logApprovedSendMailTocus($,rows,user,flag){
+    var msg = '';
+    var title="结算单审核待审核提醒";
+    var fileName = '';
+
+    // var content = "您好！\n\t        您有以下结算单已通过物流审核，请及时处理：\n\t http://otm.trinasolar.com/ \n\t"
+    // for (var k = 0; k < rows.length; k++) {
+    //   content = content + "            " + rows[k].shipment_xid + "\n\t"
+    // }
+    // content = content + "谢谢！"
+
+    var content = "您好！您有以下结算单已通过物流审核，请及时处理(处理地址:http://otm.trinasolar.com/)：\n\t"
+    content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>提单号</th><th>订舱/托书号</th><th>运单号</th><th>PI号</th><th>承运商简称</th><th>目的地</th></tr>"
+    for (var k = 0; k < rows.length; k++) {
+      content = content + "<tr><td>"+ rows[k].attribute1 +"</td><td>"+ rows[k].attribute12 +"</td><td>"+ rows[k].shipment_xid +"</td><td>"+ rows[k].attribute2 +"</td><td>"+ rows[k].servprov_gid__location_xid +"</td><td>"+ rows[k].dest_location_gid__location_name +"</td></tr>"
+    }
+    content = content + "</table>"
+    content = content + "谢谢！"
+
+    var emailList = common.arrayList();//接收邮箱列表
+    if (flag == '关务') {
+      fileName = "关务待审核结算单.xls"
+      var gl_user_cus = $.queryService.select("gl_user_cus").eq("gl_user_gid",$.userName).findAll();
+      logmsg("=========gl_user_cus=========" + gl_user_cus);
+      if (gl_user_cus.size() > 0) {
+        if (gl_user_cus[0].cus_last_name != user) {
+          var update_cus_sql = "update tri_gl_user_cus set cus_last_name = '"+ user +"' where gl_user_gid = '"+ $.userName +"'";
+          $.queryService.jdbcTemplate.update(update_cus_sql)
+        }
+      }else {
+        var insert_cus_map = common.hashMap();
+        insert_cus_map.put("gl_user_gid",$.userName);
+        insert_cus_map.put("cus_last_name",user);
+        $.queryService.insert("gl_user_cus",insert_cus_map);
+      }
+      var emailListSql = "select * from CONTACT where last_name = '"+ user +"' and email_address is not null";
+      logmsg("=========emailListSql=========" + emailListSql);
+      var emailListSqlList = $.queryService.jdbcTemplate.queryForList(emailListSql);
+      logmsg("=========emailListSqlList=========" + emailListSqlList);
+      for (var l = 0; l < emailListSqlList.length; l++) {
+        emailList.add(emailListSqlList[l].email_address);
+      }
+    }else if (flag == '单证') {
+      fileName = "单证待审核结算单.xls"
+      // var emailListSql = "select * from CONTACT where last_name = '单证组' and email_address is not null";
+      // var emailListSqlList = $.queryService.jdbcTemplate.queryForList(emailListSql);
+      // 2021-08-12 gaoyang 单证审核人邮箱，基础数据维护中取
+      var emailListSql = "select id,sou1,sou2,des from tri_basemodel where query_type = 'doc_email'";
+      var emailListSqlList = $.queryService.jdbcTemplate.queryForList(emailListSql);
+      logmsg("=========emailListSqlList=========" + emailListSqlList);
+      for (var l = 0; l < emailListSqlList.length; l++) {
+        emailList.add(emailListSqlList[l].email_address);
+      }
+    }
+    logmsg("=========emailList=========" + emailList);
+    //2.3其他-抄送列表、附件列表
+    var emailCopyList = common.arrayList();//抄送邮箱列表
+
+    // var filesList = common.arrayList();//附件列表
+    // var file_return = common.ducExcelReturnCode($,rows);//生成excel文件
+    // var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
+    // var code1 = $.documentService.save(document)
+    // filesList.add(code1);
+    // var code = "examineEmailMassage";//邮件配置code
+    // common.sendRejectShipmentMail(title, content, emailList, emailCopyList, filesList, code);
+
+    common.sendEmail($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, "", title, content, rows, fileName);
+
+    if (emailListSqlList.size() <= 0) {
+      msg = user
+    }
+  return msg
+}

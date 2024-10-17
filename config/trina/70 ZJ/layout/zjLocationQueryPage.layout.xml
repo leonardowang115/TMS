@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="zjLocationQueryPage" use="lw-page-layout" query="zjLocationQuery" searchLayout="zjLocationQuerySearch">
+  <toolbar use="lw-toolbar">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/zjLocationQuery/new"/>
+    <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/zjLocationQuery/insert,query/zjLocationQuery/update"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/zjLocationQuery/delete"/>
+    <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+  </toolbar>
+  <form use="lw-form">
+    <field name="location_xid" title="地点XID" titleCode="model.location.location_xid" use="lw-text" colspan="6" required="true"/>
+    <field name="location_name" title="地点名称" titleCode="model.location.location_name" use="lw-text" colspan="6" />
+  </form>
+</layout>

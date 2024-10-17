@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="location" name="locQuery" verboseName="locQuery" sql="locQuery.is_active = 'Y'" orderBy="location_xid" asc ="true">
+</query>

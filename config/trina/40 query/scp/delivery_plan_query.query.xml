@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="delivery_plan" name="delivery_plan_query" verboseName="delivery_plan_query" sql="delivery_plan_query.domain_name = 'TRINA'">
+  <item name="containers" model="delivery_plan_containers" localKey="delivery_plan_gid" referKey="delivery_plan_gid"/>
+</query>

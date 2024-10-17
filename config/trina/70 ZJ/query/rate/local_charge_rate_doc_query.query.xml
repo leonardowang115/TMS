@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="local_charge_rate_doc_query" model="local_charge_rate_line" sql="head.execute_bu='支架' and local_charge_rate_doc_query.rate_item = '文件费'">
+  <join fetch="rate_geo_gid,rate_geo_xid,servprov_gid,servprov_xid,rate_geo_desc,effective_date,expiration_date,is_highspeed,is_transit,goods_description,number,quotation_escription,remark,customs_charges,thc,booking_fees,doc_fees,seal_fees,vgm,manifest_fees,security_fees,equipment_group_gid" localKey="rate_geo_gid" model="local_charge_rate" name="head" referKey="rate_geo_gid" title="费率头"/>
+</query>

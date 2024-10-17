@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="shipment_loadboxLayout" title="海外装箱装车信息" use="lw-search-layout"  query="shipment_loadboxQuery" keyFields="shipmentid,bl,lotno,pi,containerno">
+  <toolbar use="lw-search-form">
+      <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+      <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+          </button>
+    </toolbar>
+  <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+    <field name="shipmentid" title="运单号" use="lw-list-label" width="120"/>
+    <field name="bl" title="提单号" use="lw-list-label" width="150" />
+    <field name="lotno" title="柜号" use="lw-list-label"/>
+    <field name="pi" title="合同号" use="lw-list-label"/>
+    <field name="type" title="销售料号" use="lw-list-label" width="100" />
+    <field name="servprov_gid__location_xid" title="承运商简称" titleCode="model.shipment.servprov_gid" use="lw-list-label" width="80" />
+    <field name="shipment__attribute17" title="销售区域" titleCode="model.shipment.attribute17" use="lw-list-label" width="70" />
+    <field name="shipment__attribute6" title="客户名称" titleCode="model.shipment.attribute6" use="lw-list-label" width="80" />
+    <field name="sale_type" title="销售类型" use="lw-list-label" width="80" />
+    <field name="shipment__attribute2" title="PI号" titleCode="model.shipment.attribute2" use="lw-list-label" width="100" />
+    <field name="shipment__attribute3" title="结算公司" titleCode="model.shipment.attribute3" use="lw-list-label" width="70" />
+    <field name="orr__attribute_date1" title="放货时间" titleCode="model.order_release.attribute_date1" use="lw-list-label" width="85" type="date"/>
+    <field name="orr__attribute_number3_label" title="报价形式" titleCode="model.order_release.attribute_number3" use="lw-list-label" width="70" />
+    <field name="shipment__first_equipment_group_gid" title="车辆箱型" titleCode="model.shipment.first_equipment_group_gid" use="lw-list-label" width="80" />
+    <field name="shipment__inco_term_gid" title="贸易条款" titleCode="model.shipment.inco_term_gid" use="lw-list-label" width="70" />
+    <field name="vessel_xid_detail" title="船公司" titleCode="model.shipment.attribute15" use="lw-list-label" width="70" />
+    <field name="port_of_load__location_xid" title="起运港" titleCode="model.order_release.port_of_load_location_gid" use="lw-list-label" width="100" />
+    <field name="port_of_dis__location_xid" title="到货港" titleCode="model.order_release.port_of_dis_location_gid" use="lw-list-label" width="100" />
+    <field name="shipment__attribute12" title="订仓/托书" titleCode="model.shipment.attribute12" use="lw-list-label" width="100" />
+    <field name="shipment__f_vsl_voy" title="驳船船名航次" titleCode="model.shipment.f_vsl_voy" use="lw-list-label" width="100" />
+    <field name="shipment__attribute8" title="大船船名航次" titleCode="model.shipment.attribute8" use="lw-list-label" width="100" />
+    <field name="shipment__m_pol" title="大船起运港" titleCode="model.shipment.m_pol" use="lw-list-label" width="100" />
+    <field name="shipment__attribute_number5_label" title="运输方式" titleCode="model.shipment.attribute_number5" use="lw-list-label" width="70" />
+    <field name="shipment__attribute4" title="成本中心" titleCode="model.shipment.attribute4" use="lw-list-label" width="70" />
+    <field name="power" title="组件功率" use="lw-list-label" width="70" />
+    <field name="parcel_zone" title="订单类型" use="lw-list-label" width="70" />
+    <field name="qty" title="数量" use="lw-list-label" width="40"/>
+    <field name="partno" title="生产料号" use="lw-list-label"/>
+    <field name="totalvol" title="瓦数" use="lw-list-label" width="70" />
+    <field name="warehouse" title="发货仓库" use="lw-list-label" width="120" />
+    <field name="containerno" title="集装箱号" use="lw-list-label"/>
+    <field name="sealno" title="封号" use="lw-list-label"/>
+    <field name="tareweight" title="空箱重" use="lw-list-label" width="60" />
+    <field name="truckno" title="车牌号" use="lw-list-label" width="70" />
+    <field name="loadtime" title="装载开始时间" use="lw-list-label" type="datetime" width="130"/>
+    <field name="leavetime" title="装载结束时间" use="lw-list-label" type="datetime" width="130"/>
+    <field name="shipment__attribute_date6" title="驳船计划出港" titleCode="model.shipment.attribute_date6" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__attribute_date7" title="驳船实际出港" titleCode="model.shipment.attribute_date7" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__f_eta" title="F ETA" titleCode="model.shipment.f_eta" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__f_ata" title="F ATA" titleCode="model.shipment.f_ata" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__m_etd" title="M ETD" titleCode="model.shipment.m_etd" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__m_atd" title="M ATD" titleCode="model.shipment.m_atd" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__attribute_date8" title="母船计划抵港" titleCode="model.shipment.attribute_date8" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__m_ata" title="M ATA" titleCode="model.shipment.m_ata" use="lw-list-label" width="130" type="datetime"/>
+    <field name="pkgs" title="托数" use="lw-list-label" width="40"/>
+    <field name="gw" title="毛重" use="lw-list-label" width="40" />
+    <field name="mea" title="体积" use="lw-list-label" width="40" />
+    <field name="destlocation" title="目的地" use="lw-list-label"/>
+    <field name="podno" title="货单编号" use="lw-list-label"/>
+  </list>
+  <paging use="lw-paging" />
+</layout>

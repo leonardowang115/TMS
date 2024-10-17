@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="order_base" name="booking_order_query" verboseName="booking_order_query" sql="booking_order_query.domain_name='TRINA' and booking_order_query.servprov_gid is not null and booking_order_query.booking_status!='unbooking'"
+       includeFields="order_base_gid,order_base_xid,status,order_type,servprov_gid,rr_quarter,channel,region,sales_area,customer,pi_number,inco_term_gid,customer_inco_term_gid,plan_arrange_date,saler,total_mw,qty,current_node,inspection_number,bl_no,ship_name,voyage_number,estimated_pack_time,actual_pack_time,actual_arrival_time,actual_shipment_time,actual_sail_time,actual_arrive_port_time,actual_clearance_time,estimated_pickup_time,estimated_return_box_time,customs_clearance_time,etd,eta,epo,epc,insert_date,update_date,insert_user,update_user,required_shipping_date,booking_remark,booking_status,require_etd,require_eta,destination_port_free_date,booking_no,early_pickup_date,m_vsl_voy,f_vsl_voy,image_group,destination_port_free_date2,opi_number,f_etd,f_eta,f_atd">
+
+  <join fetch="location_xid" localKey="source_location_gid" model="location" name="sour" referKey="location_gid" title="始发地GID"/>
+  <join fetch="location_xid" localKey="dest_location_gid" model="location" name="dest" referKey="location_gid" title="目的地GID"/>
+  <join fetch="location_xid" localKey="port_of_load_location_gid" model="location" name="portofl" referKey="location_gid" title="起运港GID"/>
+  <join fetch="location_xid" localKey="port_of_dis_location_gid" model="location" name="portofd" referKey="location_gid" title="到货港GID"/>
+
+  <join fetch="location_xid" localKey="servprov_gid" model="location" name="serv" referKey="location_gid" title="承运商GID"/>
+  <join fetch="equipment_group_xid" localKey="equipment_group_gid" model="equipment_group" name="equipment" referKey="equipment_group_gid" title="车厢车型"/>
+
+  <item name="line" model="order_base_line" localKey="order_base_gid" referKey="order_base_gid"/>
+</query>

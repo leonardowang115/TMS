@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="发邮件任务">
+    <fields>
+        <integer decimalPlaces="0" length="0" name="process_control_request_id" nullable="true" primaryKey="true"/>
+        <string decimalPlaces="0" length="2000" name="topic_class_name" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="2000" name="topic_parameters" nullable="true" primaryKey="false"/>
+        <date decimalPlaces="0" length="0" name="next_process_time" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="2000" name="time_window_gid" nullable="true" primaryKey="false"/>
+        <integer decimalPlaces="0" length="0" name="num_of_cycles" nullable="true" primaryKey="false"/>
+        <integer decimalPlaces="0" length="0" name="cycle_duration" nullable="true" primaryKey="false"/>
+        <integer decimalPlaces="0" length="0" name="cycle_duration_base" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="2000" name="cycle_duration_gid" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="2000" name="app_server_gid" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="2000" name="is_transient" nullable="true" primaryKey="false"/>
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    </fields>
+</model>

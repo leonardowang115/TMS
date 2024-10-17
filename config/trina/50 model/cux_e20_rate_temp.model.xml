@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true"   verboseName="费率">
+  <fields>
+    <string decimalPlaces="0" length="200" name="from_currency"  primaryKey="false" verboseName="来源币种"/>
+    <string decimalPlaces="0" length="200" name="to_currency"  primaryKey="false" verboseName="转换币种"/>
+    <date  name="conversion_date"  primaryKey="false" verboseName="汇率日期"/>
+    <decimal decimalPlaces="18" maxDigits="30"  name="conversion_rate"  primaryKey="false" verboseName="汇率"/>
+    <date name="creation_date"  primaryKey="false" verboseName="创建日期"/>
+  </fields>
+</model>

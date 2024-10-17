@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment" name="shipmentQuery" verboseName="运单" joinAsScalarSubquery="true">
+  <join fetch="location_xid,location_name,city" localKey="container_pickup_loc_gid" model="location" name="cplocation_gid" referKey="location_gid" title="提货地编码"/>
+  <join fetch="location_xid,location_name,city" localKey="source_location_gid" model="location" name="source_location_gid" referKey="location_gid" title="始发地编码"/>
+  <join fetch="location_xid,location_name,city" localKey="dest_location_gid" model="location" name="dest_location_gid" referKey="location_gid" title="目的地编码"/>
+  <join fetch="location_xid,location_name,city" localKey="servprov_gid" model="location" name="servprov_gid" referKey="location_gid" title="目的地编码"/>
+
+  <!-- <dateTime name="otm_ATTRIBUTE_DATE2" dbColumn= "SELECT ATTRIBUTE_DATE2 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE3" dbColumn= "SELECT ATTRIBUTE_DATE3 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE4" dbColumn= "SELECT ATTRIBUTE_DATE4 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE5" dbColumn= "SELECT ATTRIBUTE_DATE5 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE6" dbColumn= "SELECT ATTRIBUTE_DATE6 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE7" dbColumn= "SELECT ATTRIBUTE_DATE7 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE8" dbColumn= "SELECT ATTRIBUTE_DATE8 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_ATTRIBUTE_DATE9" dbColumn= "SELECT ATTRIBUTE_DATE9 + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    /> -->
+
+
+
+</query>

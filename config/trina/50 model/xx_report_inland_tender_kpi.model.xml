@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="xx_report_inland_tender_kpi" managed="false" verboseName="inland_tender_kpi">
+  <fields>
+    <integer  	name="rn" nullable="false" primaryKey="true" verboseName="rownum"/>
+	<string 	name ="rate_offering_gid" 	length="255" 	verboseName = "合同id"/>
+	<string 	name ="source_location"		length="255" 	verboseName = "起点"/>
+	<string 	name ="dest_location" 		length="255" 	verboseName = "目的"/>
+	<string 	name ="attribute17" 		length="255" 	verboseName = "高速非高速"/>
+	<string 	name ="low_value1" 			length="255" 	verboseName = "车厢型"/>
+	<string 	name ="rate_type" 			length="255" 	verboseName = "报价类型"/>
+	<integer 	name ="tender_num" 			length="255" 	verboseName = "投标数"/>
+	<integer 	name ="win_num" 			length="255" 	verboseName = "中标"/>
+	<dateTime 	name ="insert_date" 						verboseName="创建日期"/>
+	<string 	name ="rate_geo_gid" 		length="255" 	verboseName = "标号"/>   
+  </fields>
+</model>
