@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tms_inland_order_release_page" use="lw-page-layout" title="国内支架订单" titleCode="" searchLayout="tms_inland_order_release_search" query="tms_order_release">
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkValidate="true" checkRequired="true" permission="query/tms_order_release/save"/>
+        <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit"  />
+    </lw-toolbar>
+    <lw-form>
+        <hr colspan="24"/>
+        <lw-empty colspan="24"/>
+        <lw-text name="order_release_xid" title="订单号" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-select name="channel" title="销售类型" colspan="6" labelWidth="90px" enabled="false" required="true" category="support_sales_type" defaultValue="new"/>
+        <lw-text name="clearing_company" title="结算公司" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="quotation_form_label" title="报价形式" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="rr_quarter" title="Quarter" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="pi_number" title="PI号" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="bl_no" title="委托书号" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="transport_mode_label" title="运输方式" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-empty colspan="24"/>
+        <hr />
+        <lw-empty colspan="24"/>
+        <lw-text name="order_type" title="订单类型" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="business_type" title="业务类型" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="project_id" title="项目编号" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="total_mw" title="项目容量" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-empty colspan="24"/>
+        <hr />
+        <lw-empty colspan="24"/>
+        <lw-text name="source_location_xid" title="提货地点" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="source_location_address" title="提货详细地址" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="source_location_contact" title="提货联系人" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="source_location_phone" title="提货联系人电话" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="dest_location_xid" title="收货地点" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="dest_location_address" title="收货地址" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="dest_location_contact" title="收货联系人" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="dest_location_phone" title="收货联系人电话" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-empty colspan="24"/>
+        <hr />
+        <lw-empty colspan="24"/>
+        <lw-date name="arrange_date" title="放货时间" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-date name="delivery_time" title="货好时间" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-date name="early_pickup_date" title="预计提货时间" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-date name="eta" title="预计到达时间" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-empty colspan="24"/>
+        <hr />
+        <lw-empty colspan="24"/>
+        <lw-text name="cost_center" title="成本中心" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="eflow" title="eflow号" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="supplier" title="产品供应商" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="servprov_gid" title="承运商" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="goods_info" title="货物信息" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="weight_per_pallets" title="单拖重量" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="volume_per_pallets" title="单拖体积" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="lwh_per_pallets" title="单拖长宽高" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="total_gross_weight" title="货物总毛重" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="total_gross_volume" title="货物总体积" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="pallets" title="托数" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="budget_number" title="预算号" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-empty colspan="24"/>
+        <hr />
+        <lw-empty colspan="24"/>
+        <lw-text name="vehicle_demand" title="车辆需求数" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="equipment_group_gid" title="车型" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="fixed_itinerary_gid" title="线路" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="project_manager" title="项目经理" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="user_defined1_icon_gid_label" title="确认状态" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="user_defined2_icon_gid_label" title="调度状态" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
+        <lw-text name="remark" title="订单备注" colspan="12" labelWidth="90px"  enabledByStatus="new"/>
+
+    </lw-form>
+
+</layout>

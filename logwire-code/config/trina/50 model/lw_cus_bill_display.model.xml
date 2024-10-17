@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="定制化账单显示">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true" verboseName="id"/>
+        <foreignKey decimalPlaces="0" length="200" name="shipment_bill_id" nullable="true" otherModel="lw_shipment_bill" primaryKey="false" verboseName="shipment_bill_id">
+            <helpText>运单账单明细</helpText>
+        </foreignKey>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="base_cost" nullable="true" primaryKey="false" verboseName="基础费用"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="other_cost" nullable="true" primaryKey="false" verboseName="可变临时费用"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost001" nullable="true" primaryKey="false" verboseName="固定临时费用1"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost002" nullable="true" primaryKey="false" verboseName="固定临时费用2"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost003" nullable="true" primaryKey="false" verboseName="固定临时费用3"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost004" nullable="true" primaryKey="false" verboseName="固定临时费用4"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost005" nullable="true" primaryKey="false" verboseName="固定临时费用5"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost006" nullable="true" primaryKey="false" verboseName="固定临时费用6"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost007" nullable="true" primaryKey="false" verboseName="固定临时费用7"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost008" nullable="true" primaryKey="false" verboseName="固定临时费用8"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost009" nullable="true" primaryKey="false" verboseName="固定临时费用9"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost010" nullable="true" primaryKey="false" verboseName="固定临时费用10"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost011" nullable="true" primaryKey="false" verboseName="固定临时费用11"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost012" nullable="true" primaryKey="false" verboseName="固定临时费用12"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost013" nullable="true" primaryKey="false" verboseName="固定临时费用13"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost014" nullable="true" primaryKey="false" verboseName="固定临时费用14"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost015" nullable="true" primaryKey="false" verboseName="固定临时费用15"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost016" nullable="true" primaryKey="false" verboseName="固定临时费用16"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost017" nullable="true" primaryKey="false" verboseName="固定临时费用17"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost018" nullable="true" primaryKey="false" verboseName="固定临时费用18"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost019" nullable="true" primaryKey="false" verboseName="固定临时费用19"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost020" nullable="true" primaryKey="false" verboseName="固定临时费用20"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost021" nullable="true" primaryKey="false" verboseName="固定临时费用21"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost022" nullable="true" primaryKey="false" verboseName="固定临时费用22"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost023" nullable="true" primaryKey="false" verboseName="固定临时费用23"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost024" nullable="true" primaryKey="false" verboseName="固定临时费用24"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost025" nullable="true" primaryKey="false" verboseName="固定临时费用25"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost026" nullable="true" primaryKey="false" verboseName="固定临时费用26"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost027" nullable="true" primaryKey="false" verboseName="固定临时费用27"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost028" nullable="true" primaryKey="false" verboseName="固定临时费用28"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost029" nullable="true" primaryKey="false" verboseName="固定临时费用29"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost030" nullable="true" primaryKey="false" verboseName="固定临时费用30"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost031" nullable="true" primaryKey="false" verboseName="固定临时费用31"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost032" nullable="true" primaryKey="false" verboseName="固定临时费用32"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost033" nullable="true" primaryKey="false" verboseName="固定临时费用33"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost034" nullable="true" primaryKey="false" verboseName="固定临时费用34"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost035" nullable="true" primaryKey="false" verboseName="固定临时费用35"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost036" nullable="true" primaryKey="false" verboseName="固定临时费用36"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost037" nullable="true" primaryKey="false" verboseName="固定临时费用37"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost038" nullable="true" primaryKey="false" verboseName="固定临时费用38"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost039" nullable="true" primaryKey="false" verboseName="固定临时费用39"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost040" nullable="true" primaryKey="false" verboseName="固定临时费用40"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost041" nullable="true" primaryKey="false" verboseName="固定临时费用41"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost042" nullable="true" primaryKey="false" verboseName="固定临时费用42"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost043" nullable="true" primaryKey="false" verboseName="固定临时费用43"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost044" nullable="true" primaryKey="false" verboseName="固定临时费用44"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost045" nullable="true" primaryKey="false" verboseName="固定临时费用45"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost046" nullable="true" primaryKey="false" verboseName="固定临时费用46"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost047" nullable="true" primaryKey="false" verboseName="固定临时费用47"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost048" nullable="true" primaryKey="false" verboseName="固定临时费用48"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost049" nullable="true" primaryKey="false" verboseName="固定临时费用49"/>
+        <decimal decimalPlaces="3" defaultValue="0" maxDigits="10" name="acc_cost050" nullable="true" primaryKey="false" verboseName="固定临时费用50"/>
+    </fields>
+</model>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment_cost" name="shipment_costQuery"
+  verboseName="运费明细" sql="shipment_costQuery.cost !=  '0' and shipment_costQuery.cost_type !='O'" >
+  <join fetch="shipment_xid,shipment_name,attribute4,attribute1,attribute8,attribute11,attribute12,attribute13,attribute15,attribute_date2,attribute_date3,attribute_date4,attribute_date5,attribute_date6,attribute_date7,attribute_number4,user_defined4_icon_gid,inco_term_gid,attribute_number5" localKey="shipment_gid" model="shipment" name="shipment_gid" referKey="shipment_gid" title="运单gid"/>
+  <join fetch="location_xid" localKey="servprov_gid" model="location" name="servprov_gid" referKey="location_gid" relation="shipment_gid" title="承运商"/>
+  <join fetch="accessorial_code_xid,accessorial_desc" localKey="accessorial_code_gid" model="accessorial_code" name="accessorial_code_gid" referKey="accessorial_code_gid"  title="费用类型"/>
+  <join fetch="location_name" localKey="dest_location_gid" model="location" name="dlocation_gid" referKey="location_gid" relation="shipment_gid" title="目的地编码"/>
+  <join fetch="location_name" localKey="source_location_gid" model="location" name="slocation_gid" referKey="location_gid" relation="shipment_gid" title="始发地编码"/>
+  <join fetch="file,content" localKey="shipment_cost_seqno" model="shipment_cost_image" name="image" referKey="shipment_cost_seqno" title="运费明细扩展表"/>
+
+  <string name= "accessorial" dbColumn = "select des
+    from tri_basemodel
+   where query_type = 'COST_TYPE_TO_ACCESSORIAL_CODE'
+     and sou1 = accessorial_code_gid.accessorial_code_xid
+     and sou2 = (select des from tri_basemodel where tri_basemodel.sou1 = (case when shipment_gid.inco_term_gid = 'FOB' and shipment_gid.attribute_number5 = 1 then shipment_costQuery.cost_center else shipment_gid.attribute4 end)
+     and tri_basemodel.query_type = 'COST_CENTER_TO_CC_TYPE') " />
+  <string name= "erp_type1" dbColumn = "select des
+       from tri_basemodel
+      where query_type = 'COST_TYPE_TO_ERP_TYPE'
+        and sou1 = accessorial_code_gid.accessorial_code_xid
+        and sou2 = (select des from tri_basemodel where tri_basemodel.sou1 = (case when shipment_gid.inco_term_gid = 'FOB' and shipment_gid.attribute_number5 = 1 then shipment_costQuery.cost_center else shipment_gid.attribute4 end)
+        and tri_basemodel.query_type = 'COST_CENTER_TO_CC_TYPE') " />
+  <string name= "tax_rate1" dbColumn = "select des
+    from tri_basemodel
+   where query_type = 'EXPENSE_TAXRATE'
+     and sou1 = accessorial_code_gid.accessorial_code_gid
+     and sou2 = shipment_costQuery.cost_gid
+     "/>
+
+  <!-- <dateTime name="otm_ATTRIBUTE_DATE2" dbColumn= "SELECT SHIPMENT_GID.ATTRIBUTE_DATE2 + TO_NUMBER(SYSDATE - VPD.GMT_SYSDATE)  FROM SHIPMENT SHIPMENT_GID  WHERE SHIPMENT_GID.SHIPMENT_GID = SHIPMENT_COSTQUERY.SHIPMENT_GID "    />
+  <dateTime name="otm_ATTRIBUTE_DATE3" dbColumn= "SELECT SHIPMENT_GID.ATTRIBUTE_DATE3 + TO_NUMBER(SYSDATE - VPD.GMT_SYSDATE)  FROM SHIPMENT SHIPMENT_GID  WHERE SHIPMENT_GID.SHIPMENT_GID = SHIPMENT_COSTQUERY.SHIPMENT_GID "    />
+  <dateTime name="otm_insert_date" dbColumn= "SELECT INSERT_DATE + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_update_date" dbColumn= "SELECT UPDATE_DATE + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    /> -->
+
+</query>
+ <!-- joinAsScalarSubquery="true"  -->

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tms_order_release_query" model="tms_order_release" sql="tms_order_release_query.execute_bu='支架'" >
+    <string name="land_rate_xid" dbColumn="(CASE WHEN tms_order_release_query.land_rate_id IS NULL THEN '' ELSE REPLACE(tms_order_release_query.land_rate_id,'TRINA.','') END)"/>
+    <string name="trailer_rate_xid" dbColumn="(CASE WHEN tms_order_release_query.trailer_rate_id IS NULL THEN '' ELSE REPLACE(tms_order_release_query.trailer_rate_id,'TRINA.','') END)"/>
+    <string name="local_charge_rate_xid" dbColumn="(CASE WHEN tms_order_release_query.local_charge_rate_id IS NULL THEN '' ELSE REPLACE(tms_order_release_query.local_charge_rate_id,'TRINA.','') END)"/>
+    <string name="ocean_rate_xid" dbColumn="(CASE WHEN tms_order_release_query.ocean_rate_id IS NULL THEN '' ELSE REPLACE(tms_order_release_query.ocean_rate_id,'TRINA.','') END)"/>
+
+</query>

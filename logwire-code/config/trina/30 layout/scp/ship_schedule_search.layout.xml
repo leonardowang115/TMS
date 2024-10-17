@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="ship_schedule_search" title="船期查询" use="lw-search-layout"  query="ship_schedule_query" keyFields="" pageLayout="ship_schedule_page" loadData="true">
+	<toolbar use="lw-search-form" keyPlaceholder="">
+		<lw-button-group title="导入" >
+			<item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\ship_schedule_import" noSelection="true"/>
+			<item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\ship_schedule_import" noSelection="true" afterActionEvents="ship_schedule_layout.refresh">
+				<lw-form colspan="10">
+					<field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+				</lw-form>
+			</item>
+		</lw-button-group>
+		<button title="新增" titleCode="layout.new" event="new" use="lw-button" permission=""/>
+		<button title="删除" titleCode="layout.delete" event="action" action="ship_schedule_delete" use="lw-button" enabledByStatus="edit" afterActionEvents="ship_schedule_search.refresh"/>
+		<button title="发布订阅" use="lw-button" event="action" permission="elaneShipSubscribe" action="elaneShipSubscribe" >
+			<attribute name="enabledJs">
+				<![CDATA[
+						var ret = true;
+						if($.selection.length == 0){
+							ret = false;
+						}
+						for(var i = 0; i < $.selection.length; i++){
+							if($.selection[i].whether_subscribed == '1'){
+								ret = false;
+								break;
+							}
+						}
+						ret;
+					]]>
+			</attribute>
+		</button>
+		<button title="船期地图" use="lw-button" event="action" action="getElaneShipMap" noSelection="true"/>
+	</toolbar>
+	<list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+		<attribute name="selectedJs">
+			<![CDATA[
+					EventBus.$emit('line1.refresh');
+					EventBus.$emit('line2.refresh');
+				]]>
+		</attribute>
+		<field name = "id" 	title = "船期编号"		use="lw-list-label" />
+		<field name = "shipping_company_id" 	title = "船公司标识"		use="lw-list-label" />
+		<field name = "scac"	title = "SCAC" 		use="lw-list-label" />
+		<field name = "port_of_departure_name" 	title = "起运港名称"		use="lw-list-label" />
+		<field name = "port_of_departure_code" 	title = "起运港代码"		use="lw-list-label" />
+		<field name = "port_of_destination_name"	title = "目的港名称" 		use="lw-list-label" />
+		<field name = "port_of_destination_code"	title = "目的港代码" 		use="lw-list-label" />
+		<field name = "whether_subscribed_label" 	title = "是否已订阅"		use="lw-list-label"  />
+		<field name = "subscription_date" 	title = "订阅日期"		use="lw-list-label" type="date"/>
+		<field name = "source_mode_label" 	title = "来源方式"		use="lw-list-label" />
+		<field use="lw-list-label" width="120" name="insert_date" title="创建日期" type="datetime"/>
+		<field use="lw-list-label" width="120" name="update_date" title="更新日期" type="datetime"/>
+		<field use="lw-list-label" width="100" name="insert_user" title="创建用户"/>
+		<field use="lw-list-label" width="100" name="update_user" title="更新用户"/>
+	</list>
+	<paging use="lw-paging" />
+	<div use="lw-tabs" colspan="24">
+		<lw-card title="明细1">
+			<lw-inner-search name="line1" title="明细1" query="ship_schedule_line_one" keyFields="" loadData="true">
+				<dataset name="line1" query="ship_schedule_line_one" master="true" dynamic="true">
+					<restriction shipping_id.in.1="!var a= $$.ship_schedule_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+				</dataset>
+				<toolbar use="lw-search-form">
+				</toolbar>
+				<list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false">
+					<field use="lw-list-label" width="120" name="id" title="ID" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="service" title="航线" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="scac" title="SCAC" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="year" title="年份" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="week" title="周次" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="vessel" title="船舶" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="voyage" title="船次" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="duration" title="运输周期" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="weekday" title="开船日" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="cutoffportdate" title="截港日期" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="120" name="cutoffdocdate" title="截doc时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="120" name="cutoffvgmdate" title="截vgm时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="120" name="depportname" title="起运港名称" ignoreNameCheck="true" />、
+					<field use="lw-list-label" width="120" name="depportcode" title="起运港代码" ignoreNameCheck="true" />
+					<field use="lw-list-label" width="120" name="depdockname" title="起运港码头名称" ignoreNameCheck="true" />
+					<field use="lw-list-label" width="120" name="depdockcode" title="起运港码头代码" ignoreNameCheck="true" />
+					<field use="lw-list-label" width="130" name="depportarrive_e" title="起运港预计到港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="depportarrive_a" title="起运港实际到港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="depportberth_e" title="起运港预计到泊时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="depportberth_a" title="起运港实际到泊时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="depportdepart_e" title="起运港预计离港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="depportdepart_a" title="起运港实际离港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="120" name="arrportname" title="目的港名称" ignoreNameCheck="true" />
+					<field use="lw-list-label" width="120" name="arrportcode" title="目的港代码" ignoreNameCheck="true" />
+					<field use="lw-list-label" width="120" name="arrdockname" title="目的港码头名称" ignoreNameCheck="true" />
+					<field use="lw-list-label" width="120" name="arrdockcode" title="目的港码头代码" ignoreNameCheck="true" />
+					<field use="lw-list-label" width="130" name="arrportarrive_e" title="目的港预计到港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="arrportarrive_a" title="目的港实际到港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="arrportberth_e" title="目的港预计到泊时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="arrportberth_a" title="目的港实际到泊时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="updatedate" title="数据最后更新日期" ignoreNameCheck="true" type="datetime"/>
+					<field use="lw-list-label" width="130" name="insert_date" title="创建时间" ignoreNameCheck="true" type="datetime"/>
+				</list>
+				<paging use="lw-paging"/>
+			</lw-inner-search>
+		</lw-card>
+		<lw-card title="明细2">
+			<lw-inner-search name="line2" title="明细2" query="ship_schedule_line_two" keyFields="" loadData="true">
+				<dataset name="line2" query="ship_schedule_line_two" master="true" dynamic="true">
+					<restriction shipping_id.in.1="!var a= $$.ship_schedule_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+				</dataset>
+				<toolbar use="lw-search-form">
+				</toolbar>
+				<list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+					<field use="lw-list-label" width="120" name="id" title="ID" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="shiping_line_one_id" title="明细1ID" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="seq" title="挂靠港序号" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="portname" title="挂靠港-英文名" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="portcode" title="挂靠港-代码" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="porttype" title="是否中转港" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="dockname" title="码头名称" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="dockcode" title="码头代码" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="invessel" title="进口船名" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="outvessel" title="出口船名" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="invoyage" title="进口航次" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="outvoyage" title="出口航次" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="inroute" title="进口航线" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="120" name="outroute" title="出口航线" ignoreNameCheck="true"/>
+					<field use="lw-list-label" width="130" name="arrive_e" title="挂靠港预计到港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="arrive_a" title="挂靠港实际到港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="berth_e" title="挂靠港预计到泊时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="berth_a" title="挂靠港实际到泊时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="depart_e" title="挂靠港预计离港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="depart_a" title="挂靠港实际离港时间" ignoreNameCheck="true" type="date"/>
+					<field use="lw-list-label" width="130" name="insert_date" title="创建时间" ignoreNameCheck="true" type="datetime"/>
+
+				</list>
+				<paging use="lw-paging" />
+			</lw-inner-search>
+		</lw-card>
+	</div>
+</layout>

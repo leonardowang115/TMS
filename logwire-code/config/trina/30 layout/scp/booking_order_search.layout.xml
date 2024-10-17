@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="booking_order_search" title="订舱委托" use="lw-search-layout" query="booking_order_query" pageLayout="booking_base_page" keyFields="order_base_xid,bl_no,pi_number" loadData="true" afterPagingRawEvent="line.refresh">
+  <toolbar use="lw-search-form">
+    <!--
+        <button title="订舱确认" use="lw-button" event="action" permission="bl_event_update" action="bl_event_update" dialogSize="tiny"  afterActionEvents="booking_order_search.refresh">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true
+              if ($.selection.length <= 0) {
+                ena = false
+              }else{
+                $.selection.forEach(function(row) {
+                  if (row.booking_status == 'booking_completed') {
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+          </attribute>
+          <form use="lw-form">
+            <field name="bl_event_code" title="事件类型" use="lw-select" category="bl_event_code" labelWidth="90px" required="true" ignoreNameCheck="true" enabledValues="booking_confirmed"/>
+
+            <field use="lw-text" name="ship_name" title="船名" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+            <field use="lw-text" name="voyage_number" title="航次" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+            <field use="lw-text" name="bl_no" title="提单号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+            <field use="lw-text" name="booking_no" title="托书号/订舱号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+            <field use="lw-date" type="date" name="early_pickup_date" title="预计提货时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+            <field use="lw-date" type="date" name="etd" title="预计开船时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+            <field use="lw-date" type="date" name="atd" title="实际开船时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='sail'"/>
+            <field use="lw-date" type="date" name="eta" title="预计到港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed' || $.bl_event_code.toString()=='sail'"/>
+            <field use="lw-date" type="date" name="epo" title="预计开港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+            <field use="lw-date" type="date" name="epc" title="预计截港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+          </form>
+        </button>
+    -->
+    <button title="进度更新" use="lw-button" event="action" permission="bl_event_update" action="bl_event_update" dialogSize="tiny"  afterActionEvents="order_base_search_head.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true
+          if ($.selection.length == 0) {
+            ena = false
+          }
+          ena;
+        ]]>
+      </attribute>
+      <form use="lw-form">
+        <field name="bl_event_code" title="事件类型" use="lw-select" category="bl_event_code" labelWidth="90px" required="true" ignoreNameCheck="true" enabledValues="booking_confirmed,customs_clearance"/>
+        <field use="lw-date" type="date" name="event_date" title="订舱确认时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field name="inspection_number" title="船公司" use="lw-auto" labelWidth="90px"  valueField="vessel_xid"  ignoreNameCheck="true" api="vessel/auto" selectionOnly="true"  required="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'">
+          <attribute name="matchFields" value="vessel_xid"/>
+          <attribute name="copyFrom" value="vessel_xid"/>
+          <attribute name="copyTo" value="inspection_number"/>
+        </field>
+        <field use="lw-text" name="m_vsl_voy" title="船名船次" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-text" name="bl_no" title="提单号" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-text" name="booking_no" title="订舱号" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-date" type="date" name="etd" title="预计开船时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-text" name="destination_port_free_date" title="目的港免箱期" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-text" name="destination_port_free_date2" title="目的港免堆期" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-date" type="date" name="estimated_pack_time" title="预计装箱时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-date" type="date" name="eta" title="预计到港时间" labelWidth="90px" required="true"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed' || $.bl_event_code.toString()=='sail'"/>
+        <field use="lw-date" type="date" name="epo" title="预计开港日期" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-date" type="date" name="epc" title="预计截港日期" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-date" type="date" name="f_etd" title="驳船ETD" labelWidth="90px"   ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-date" type="date" name="f_eta" title="驳船ETA" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-text" name="remark" title="备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+        <field use="lw-date" type="date" name="actual_clearance_time" title="清关完成时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='customs_clearance'"/>
+
+        <!-- <field use="lw-empty" colspan="24"/>
+        <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="12" ignoreNameCheck="true" enabledValues="TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+        <field use="lw-empty" colspan="24"/>
+        <field name="Remark" title="Remark"  use="lw-textarea"   colspan="12" rows="4"   ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/> -->
+      </form>
+    </button>
+    <button title="修改船期" use="lw-button" event="action" permission="changeShippingDateOpenPanel" action="changeShippingDateOpenPanel" dialogSize="small" afterActionEvents="">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          $.selection.forEach(function(row) {
+             if(row.current_node == 'loaded_on_vessel' || row.current_node =='vessel_departure' || row.current_node =='vessel_arrival' ||
+              row.current_node == 'customs_clearance' || row.current_node == 'out_gate' || row.current_node == 'customer_signature' || row.current_node == 'empty_committed'){
+              ena = false;
+             }
+          })
+          ena;
+        ]]>
+      </attribute>
+    </button>
+    <button title="船期修改记录" use="lw-button" event="action" permission="ShippingDateLogOpenPanel" action="ShippingDateLogOpenPanel" dialogSize="small" afterActionEvents="" showJs="true">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var rows = $$.booking_order_search.selection;
+          if(rows.length > 1 || rows.length <= 0){
+            ena = false;
+          }else{
+            if(rows[0].booking_status != 'booking_completed'){
+              ena = false;
+            }
+          }
+          ena;
+        ]]>
+      </attribute>
+    </button>
+    <button event="action" action="upload_loading_bill" dialogSize="small"  title="提单上传" use="lw-button" afterDialogCloseEvents="" checkRequired="true">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var rows = $$.booking_order_search.selection;
+          if(rows.length > 1 || rows.length <= 0){
+            ena = false;
+          }
+          ena;
+        ]]>
+      </attribute>
+      <lw-form>
+        <field name="delivery_number" title="交货数量" titleCode="" use="lw-text" colspan="6" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+        <field name="delivery_time" title="交货时间" titleCode="" use="lw-date" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
+        <field name="on_board_time" title="On board 日期" titleCode="" use="lw-date" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
+        <field name="image_group" title="文件" titleCode="model.image_group" use="lw-upload-file" colspan="24" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+      </lw-form>
+    </button>
+    <button title="查看箱型箱量" use="lw-button" event="action" action="look_box_quantity_open_panel">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = false;
+          var rows = $$.booking_order_search.selection;
+          if(rows.length == 1){
+            ena = true;
+          }
+          ena;
+        ]]>
+      </attribute>
+    </button>
+  </toolbar>
+  <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
+    <attribute name="selectedJs">
+      <![CDATA[
+          EventBus.$emit('line.refresh');
+        ]]>
+    </attribute>
+    <field use="lw-list-label" width="120" name="order_base_xid" title="基础订单ID"/>
+    <!-- <field use="lw-list-label" width="120" name="shipping_advice_gid" title="发货通知GID"/> -->
+    <field use="lw-list-label" width="120" name="require_etd" type="date" title="要求ETD"/>
+    <field use="lw-list-label" width="120" name="require_eta" type="date" title="要求ETA"/>
+    <field use="lw-list-label" width="120" name="destination_port_free_date" title="目的港免箱期"/>
+    <field use="lw-list-label" width="120" name="destination_port_free_date2" title="目的港免堆期"/>
+    <field use="lw-list-label" width="120" name="booking_remark" title="订舱备注"/>
+    <field use="lw-list-label" width="120" name="booking_status_label" title="订舱状态"/>
+    <field use="lw-list-label" width="120" name="status_label" title="订单状态"/>
+    <field use="lw-list-label" width="120" name="order_type_label" title="订单类型"/>
+    <field use="lw-list-label" width="120" name="rr_quarter" title="销售确认季度"/>
+    <field use="lw-list-label" width="120" name="channel" title="销售类型"/>
+    <field use="lw-list-label" width="120" name="insert_date" title="创建日期" type="date"/>
+    <field use="lw-list-label" width="120" name="region" title="实际发货区域"/>
+    <field use="lw-list-label" width="120" name="sales_area" title="销售区域"/>
+    <field use="lw-list-label" width="120" name="customer" title="客户名称"/>
+    <field use="lw-list-label" width="200" name="opi_number" title="OPI NO."/>
+    <field use="lw-list-label" width="120" name="inco_term_gid" title="贸易条款"/>
+    <field use="lw-list-label" width="120" name="customer_inco_term_gid" title="客户贸易条款"/>
+    <field use="lw-list-label" width="120" name="plan_arrange_date" type="date" title="计划放货日期"/>
+    <field use="lw-list-label" width="100" name="portofl__location_xid" title="起运港" />
+    <field use="lw-list-label" width="100" name="portofd__location_xid" title="目的港" />
+    <field use="lw-list-label" width="100" name="saler" title="销售员"/>
+    <field use="lw-list-label" width="80" name="total_mw" title="总功率"/>
+    <field use="lw-list-label" width="100" name="qty" title="总片数"/>
+    <field use="lw-list-label" width="100" name="current_node_label" title="当前节点"/>
+    <field use="lw-list-label" width="120" name="serv__location_xid" title="承运商"/>
+    <!-- <field use="lw-list-label" width="100" name="servprov_gid" title="承运商"/> -->
+    <field use="lw-list-label" width="120" name="inspection_number" title="SSL(船公司)"/>
+    <field use="lw-list-label" width="120" name="bl_no" title="提单号"/>
+    <field use="lw-list-label" width="100" name="image_group" title="提单文件"/>
+    <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号"/>
+    <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次"/>
+    <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次"/>
+
+    <field use="lw-list-label" width="120" name="early_pickup_date" type="date" title="预计提货日期"/>
+    <!-- <field use="lw-list-label" width="120" name="estimated_pack_time" type="dateTime" title="预计装箱时间"/> -->
+    <field use="lw-list-label" width="120" name="actual_pack_time" type="date" title="实际装箱时间"/>
+    <field use="lw-list-label" width="120" name="actual_arrival_time" type="date" title="实际进港时间"/>
+    <field use="lw-list-label" width="120" name="actual_shipment_time" type="date" title="实际装船日期"/>
+    <field use="lw-list-label" width="120" name="actual_sail_time" type="date" title="实际开船时间"/>
+    <field use="lw-list-label" width="120" name="f_atd" type="date" title="驳船实际开船时间"/>
+    <field use="lw-list-label" width="120" name="actual_arrive_port_time" type="date" title="实际到港时间"/>
+    <field use="lw-list-label" width="120" name="actual_clearance_time" type="date" title="实际清关日期"/>
+    <field use="lw-list-label" width="120" name="estimated_pickup_time" title="实际提箱日期" type="date"/>
+    <field use="lw-list-label" width="120" name="estimated_return_box_time" title="实际还箱日期" type="date"/>
+    <field use="lw-list-label" width="120" name="customs_clearance_time" title="报关放行时间" type="date"/>
+    <field use="lw-list-label" width="120" name="etd" type="date" title="预计开船时间"/>
+    <field use="lw-list-label" width="120" name="f_etd" type="date" title="驳船预计开船时间"/>
+    <field use="lw-list-label" width="120" name="eta" type="date" title="预计到港时间"/>
+    <field use="lw-list-label" width="120" name="f_eta" type="date" title="驳船预计到港时间"/>
+    <field use="lw-list-label" width="120" name="epo" type="date" title="预计开港日期"/>
+    <field use="lw-list-label" width="120" name="epc" type="date" title="预计截港时间"/>
+    <field use="lw-list-label" width="150" name="update_date" title="更新时间" type="datetime"/>
+    <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户"/>
+    <field use="lw-list-label" width="100" name="insert_user" title="创建用户工号"/>
+    <field use="lw-list-label" width="100" name="update_user_label" title="更新用户"/>
+  </list>
+  <paging use="lw-paging" />
+
+  <lw-card title="基础订单明细">
+    <lw-inner-search name="line" title="基础订单明细" query="order_base_line" keyFields="order_base_line_xid" loadData="true">
+      <dataset name="line" query="order_base_line" master="true" dynamic="true">
+        <restriction order_base_gid.in.1="!var a= $$.booking_order_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.order_base_gid}else{b=b+','+row.order_base_gid}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+      </dataset>
+      <toolbar use="lw-search-form">
+      </toolbar>
+      <list height="250" use="lw-list" index="true" editColumn="false" multiple="false" viewColumn="false">
+        <!--<field use="lw-list-label" width="120" name="order_base_xid" title="基础订单XID" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="order_base_line_xid" title="基础订单明细XID" ignoreNameCheck="true"/>-->
+        <field use="lw-list-label" width="120" name="shipping_advice_gid" title="发货通知id" ignoreNameCheck="true"/>
+        <!--<field use="lw-list-label" width="120" name="shipping_advice_line_gid" title="发货通知明细gid" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="delivery_plan_gid" title="发货计划gid" ignoreNameCheck="true"/>-->
+
+        <field use="lw-list-label" width="120" name="ori_receiving_warehouse" title="原始收货仓库" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="out_so" title="外部SO" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="out_so_line_no" title="外部SO行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="so" title="SO" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="so_line_no" title="内部SO行号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="qty" title="QTY" ignoreNameCheck="true"/>
+        <!-- <field use="lw-list-number" width="120" name="unreleased_qty" title="发放数量" ignoreNameCheck="true" enabledJs="true" required="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+            var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+            style;
+            ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" width="120" name="released_qty" title="已发放数量" ignoreNameCheck="true"/> -->
+        <field use="lw-list-label" width="120" name="sales_path" title="交易路径" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="destination_port" title="目的港" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="inco_term_gid" title="贸易条款" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="customer_inco_term_gid" title="客户贸易条款" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="acid" title="ACID" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="fob" title="FOB代理" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" ignoreNameCheck="true" type="datetime"/>
+        <field use="lw-list-label" width="120" name="sign" title="签收人" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="tel" title="联系方式" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="max_model" title="最大车型" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="arrival_quantity" title="每天到货量" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="is_mixed" title="能否混装" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="reservoir_area" title="库区" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="ac_set" title="账套" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="bonded_status" title="保税状态" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="gpi_no" title="GPI" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="lot_no" title="柜号" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="ctr" title="CTR" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="type" title="产品" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="power" title="功率" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="actual_source_location" title="实际发货区域" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="busbar" title="Busbar" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="color" title="Color" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="current_grading" title="电流分档" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="terminal" title="端子" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="pcs_source" title="片源" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="remark" title="备注" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="inbound_pi" title="入区PI" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="receiving_province" title="收货省份" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="receiving_city" title="收货城市" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="destination" title="收货详细地址" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="qty_per_pallet" title="每托片数(单托数量)" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="pallets" title="托盘数" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="package" title="大小包装" ignoreNameCheck="true"/>
+      </list>
+      <paging use="lw-paging" />
+    </lw-inner-search>
+  </lw-card>
+
+  <lw-panel name="changeShippingDatePanel" use="lw-panel" dialogTitle="修改船期" isPanel="true" isDialog="true" query="order_base_query" dialogSize="large" datasetName="changeShippingDatePanel">
+    <dataset name="changeShippingDatePanel" create="true"/>
+    <lw-card title="" colspan="24">
+      <lw-form datasetName="changeShippingDatePanel" height="400" rowSpanNames="id">
+        <field use="lw-text" name="m_vsl_voy" title="船名船次" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-text" name="bl_no" title="提单号" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-text" name="booking_no" title="托书号/订舱号" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-text" name="destination_port_free_date2" title="目的港免堆期" colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+        <field use="lw-date" type="date" name="early_pickup_date" title="预计提货时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-date" type="date" name="epo" title="预计开港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-date" type="date" name="epc" title="预计截港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-date" type="date" name="etd" title="预计开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-date" type="date" name="eta" title="预计到港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-date" type="date" name="actual_sail_time" title="实际开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-date" type="date" name="f_etd" title="驳船预计开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-date" type="date" name="f_eta" title="驳船预计到港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-date" type="date" name="f_atd" title="驳船实际开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+
+      </lw-form>
+      <toolbar use="lw-toolbar">
+        <button name="changeShippingDatePanelSubmit" title="确认" use="lw-button" event="action" action="changeShippingDatePanelSubmit" afterActionEvents="changeShippingDatePanel.hidePanel,booking_order_search.refresh,line.refresh" fixed="right" noSelection="true">
+          <attribute name="auxJs">
+            <![CDATA[
+                   var aux = {
+                     changeShippingDatePanel:$$.changeShippingDatePanel,
+                     rows:$$.booking_order_search.selection
+                   }
+                   aux;
+                 ]]>
+          </attribute>
+        </button>
+        <button name="changeShippingDatePanelCancel" title="取消" use="lw-button" rawEvent="changeShippingDatePanel.hidePanel" fixed="right"/>
+      </toolbar>
+    </lw-card>
+  </lw-panel>
+
+  <lw-panel name="ShippingDateLogOpenPanel" use="lw-panel" dialogTitle="船期修改记录" isPanel="true" isDialog="true" query="" dialogSize="large" datasetName="ShippingDateLogOpenPanel">
+    <dataset name="ShippingDateLogOpenPanel" create="true"/>
+    <lw-card title="" colspan="24">
+      <list height="250" datasetName="ShippingDateLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+        <field use="lw-list-label" name="m_vsl_voy" title="船名船次" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_m_vsl_voy_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" name="f_vsl_voy" title="驳船船名船次" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_f_vsl_voy_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" name="bl_no" title="提单号" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_bl_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" name="booking_no" title="托书号/订舱号" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_booking_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" type="date" name="early_pickup_date" title="预计提货时间" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_early_pickup_date_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" type="date" name="etd" title="预计开船时间" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_etd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" type="date" name="atd" title="实际开船时间" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_atd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" type="date" name="eta" title="预计到港时间" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_eta_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" type="date" name="epo" title="预计开港时间" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_epo_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" type="date" name="epc" title="预计截港时间" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_epc_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" type="date" name="f_eta" title="驳船预计开船时间" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_f_etd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" type="date" name="f_etd" title="驳船预计到港时间" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_f_eta_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" type="date" name="f_atd" title="驳船实际开船时间" width="120" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+                var style = {};
+                if($.is_f_atd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label"  name="insert_user_label" title="修改人" width="120" ignoreNameCheck="true"/>
+        <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
+        <field use="lw-list-label"  name="data_source_label" title="数据来源" width="120" ignoreNameCheck="true"/>
+      </list>
+    </lw-card>
+  </lw-panel>
+  <lw-panel name="look_box_quantity_open_panel" use="lw-panel" dialogTitle="查看箱型箱量" isPanel="true" isDialog="true" query="" dialogSize="tiny" datasetName="look_box_quantity_open_panel">
+    <dataset name="look_box_quantity_open_panel" create="true"/>
+    <list height="200" datasetName="look_box_quantity_open_panel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+      <field width="200" name="container_mode" title="箱型" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" />
+      <field use="lw-list-text" width="200" name="container_quantity" title="箱量" required="true" ignoreNameCheck="true" enabledJs="true"/>
+    </list>
+  </lw-panel>
+</layout>

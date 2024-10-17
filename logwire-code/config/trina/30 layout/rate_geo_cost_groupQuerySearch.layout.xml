@@ -1,0 +1,14 @@
+<layout name="rate_geo_cost_groupQuerySearch" title="" use="lw-search-layout" pageLayout="rate_geo_cost_groupQueryPage" query="rate_geo_cost_groupQuery" keyFields="">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/rate_geo_cost_groupQuery/new" />
+    </toolbar>
+
+    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+        <field name="rate_geo_cost_group_xid" title="费率组xid" titleCode="model.rate_geo_cost_group.rate_geo_cost_group_xid" use="lw-list-label"/>
+        <field name="rate_geo_cost_group_seq" title="费率组seq" titleCode="model.rate_geo_cost_group.rate_geo_cost_group_seq" use="lw-list-label" width="150"/>
+        <field name="multi_rates_rule" title="费率组合规则" titleCode="model.rate_geo_cost_group.multi_rates_rule" use="lw-list-label" width="150"/>
+        <field name="rate_group_type" title="费率组类型" titleCode="model.rate_geo_cost_group.rate_group_type" use="lw-list-label" width="150"/>
+            </list>
+ 
+    <paging use="lw-paging" />
+</layout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="rate_offering" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="rate_offering">
+    <fields>
+        <gid decimalPlaces="0" length="200" name="rate_offering_gid" nullable="false" primaryKey="true" verboseName="rate_offering_GID"/>
+        <xid decimalPlaces="0" length="200" name="rate_offering_xid" nullable="true" primaryKey="false" verboseName="rate_offering_XID"/>
+        <foreignKey decimalPlaces="0" length="200" name="servprov_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="承运商gid"/>
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+
+    </fields>
+</model>

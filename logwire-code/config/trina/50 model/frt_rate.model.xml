@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="true" verboseName="海南天合加成比例表">
+  <fields>
+    <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+    <decimal decimalPlaces="2" maxDigits="10" name="ORG_ID" nullable="true" primaryKey="false" verboseName="erpid"/>
+    <decimal decimalPlaces="2" maxDigits="10" name="FRT_RATE" nullable="true" primaryKey="false" verboseName="加成比例"/>
+
+    <string decimalPlaces="0" length="200" name="ATTRIBUTE1" nullable="true" primaryKey="false" verboseName="ATTRIBUTE1"/>
+    <string decimalPlaces="0" length="200" name="ATTRIBUTE2" nullable="true" primaryKey="false" verboseName="ATTRIBUTE2"/>
+
+    <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE1" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE1"/>
+    <dateTime decimalPlaces="0" length="0" name="ATTRIBUTE_DATE2" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_DATE2"/>
+
+    <decimal decimalPlaces="2" maxDigits="10" name="ATTRIBUTE_NUMBER1" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_NUMBER1"/>
+    <decimal decimalPlaces="2" maxDigits="10" name="ATTRIBUTE_NUMBER2" nullable="true" primaryKey="false" verboseName="ATTRIBUTE_NUMBER2"/>
+  </fields>
+</model>

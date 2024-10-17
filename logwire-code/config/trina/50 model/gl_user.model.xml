@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="false" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="OTM用户信息" dbTable="gl_user">
+    <fields>
+        <string name="gl_user_gid" length="101" primaryKey="true"  verboseName="GID"/>
+        <string name="gl_user_xid" length="120" verboseName="XID"/>
+        <string name="username" length="120" verboseName="username"/>
+        <dateTime name="effective_date" nullable="true" primaryKey="false" verboseName="effective_date"/>
+        <dateTime name="expiration_date" nullable="true" primaryKey="false" verboseName="expiration_date"/>
+    </fields>
+</model>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="equipment_groupQueryPage" use="lw-page-layout" query="equipment_groupQuery" searchLayout="equipment_groupQuerySearch">
+  <toolbar use="lw-toolbar">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/equipment_groupQuery/new"/>
+    <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/equipment_groupQuery/insert,query/equipment_groupQuery/update"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/equipment_groupQuery/delete"/>
+    <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+  </toolbar>
+  <form use="lw-form">
+    <field name="equipment_group_xid" title="车型厢型" titleCode="model.equipment_group.equipment_xid" use="lw-text" colspan="6" required="true"/>
+  </form>
+</layout>

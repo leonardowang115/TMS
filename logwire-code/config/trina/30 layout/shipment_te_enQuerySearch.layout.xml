@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="shipment_te_enQuerySearch" title="Track and Trace" use="lw-search-layout" pageLayout="shipment_te_enQueryPage" query="shipment_teQuery" keyFields="shipment_gid,attribute12" >
+  <toolbar use="lw-search-form" keyPlaceholder="Shipment/Booking no.">
+    <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/shipment_teQuery/new" /> -->
+    <button title="Local" use="lw-button-group" permission="" actionTarget="selected" actionSingleSelection="true" >
+      <button        title="Departure"        event="action"        action="local_depart"        use="lw-button-group-item"        permission=""        actionTarget="selected"        actionSingleSelection="true">
+        <form use="lw-form">
+          <field name="datetime" title="Local Departure Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+      <button        title="Arrival"        event="action"        action="local_arrive"        use="lw-button-group-item"        permission=""        actionTarget="selected"        actionSingleSelection="true">
+        <form use="lw-form">
+          <field name="datetime" title="Local Arrival Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+    </button>
+    <button title="Oversea" use="lw-button-group" permission="" actionTarget="selected" actionSingleSelection="true" >
+      <button        title="Departure"        event="action"        action="oversea_depart"        use="lw-button-group-item"        permission=""        actionTarget="selected"        actionSingleSelection="true">
+        <form use="lw-form">
+          <field name="datetime" title="Oversea Departure Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }  else {
+            $.selection.forEach(function(row) {
+              if (row.attribute_number4 !='3') {
+                ret = false
+              }
+            })
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+      <button        title="Arrival"        event="action"        action="oversea_arrive"        use="lw-button-group-item"        permission=""        actionTarget="selected"        actionSingleSelection="true">
+        <form use="lw-form">
+          <!-- <dateset>
+            <default datetime='$.now()' />
+          </dateset> -->
+          <field name="datetime" title="Oversea Arrival Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+        <attribute name="enabledJs">
+          <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }  else {
+            $.selection.forEach(function(row) {
+              if (row.attribute_number4 !='3') {
+                ret = false
+              }
+            })
+          }
+          ret
+          ]]>
+        </attribute>
+      </button>
+    </button>
+
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="true">
+    <field name="shipment_xid" title="Shipment No." titleCode="model.shipment.shipment_xid" use="lw-list-label" width="100" />
+    <!-- <field name="attribute_number4_label" title="Shipment Type" titleCode="model.shipment.attribute_number4" use="lw-list-label" width="80"/> -->
+    <field name="shipment_type_en" title="Shipment Type" use="lw-list-label" width="80"/>
+    <field name="transport_status_en" title="Status" use="lw-list-label" width="100"/>
+    <field name="attribute12" title="Booking No." titleCode="model.shipment.attribute12" use="lw-list-label" width="150"/>
+    <!-- <field name="shipment_name" title="线路名称" titleCode="model.shipment.shipment_name" use="lw-list-label" width="200" /> -->
+    <field name="cplocation_gid__location_name" title="Pick Up" titleCode="model.shipment.shipment_name" use="lw-list-label" width="150" />
+    <field name="source_location_gid__location_name" title="Source" titleCode="model.shipment.shipment_name" use="lw-list-label" width="150" />
+    <field name="dest_location_gid__location_name" title="Destnation" titleCode="model.shipment.shipment_name" use="lw-list-label" width="150" />
+    <field name="servprov_gid__location_name" title="Carrier" titleCode="model.location.location_name" use="lw-list-label" width="150" />
+    <field name="attribute_date2" title="Est. Local Departure" titleCode="model.shipment.attribute_date2" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date3" title="Act. Local Departure" titleCode="model.shipment.attribute_date3" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date4" title="Est. Local Arrival" titleCode="model.shipment.attribute_date4" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date5" title="Act. Local Arrival" titleCode="model.shipment.attribute_date5" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date6" title="Est. Oversea Departure" titleCode="model.shipment.attribute_date6" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date7" title="Act. Oversea Departure" titleCode="model.shipment.attribute_date7" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date8" title="Est. Oversea Arrival" titleCode="model.shipment.attribute_date8" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date9" title="Act. Oversea Arrival" titleCode="model.shipment.attribute_date9" use="lw-list-label" width="130" type="datetime"/>
+    <!-- <field name="otm_attribute_date2" title="Est. Local Departure" titleCode="model.shipment.attribute_date2" use="lw-list-label" width="130" type="datetime"/>
+    <field name="otm_attribute_date3" title="Act. Local Departure" titleCode="model.shipment.attribute_date3" use="lw-list-label" width="130" type="datetime"/>
+    <field name="otm_attribute_date4" title="Est. Local Arrival" titleCode="model.shipment.attribute_date4" use="lw-list-label" width="130" type="datetime"/>
+    <field name="otm_attribute_date5" title="Act. Local Arrival" titleCode="model.shipment.attribute_date5" use="lw-list-label" width="130" type="datetime"/>
+    <field name="otm_attribute_date6" title="Est. Oversea Departure" titleCode="model.shipment.attribute_date6" use="lw-list-label" width="130" type="datetime"/>
+    <field name="otm_attribute_date7" title="Act. Oversea Departure" titleCode="model.shipment.attribute_date7" use="lw-list-label" width="130" type="datetime"/>
+    <field name="otm_attribute_date8" title="Est. Oversea Arrival" titleCode="model.shipment.attribute_date8" use="lw-list-label" width="130" type="datetime"/>
+    <field name="otm_attribute_date9" title="Act. Oversea Arrival" titleCode="model.shipment.attribute_date9" use="lw-list-label" width="130" type="datetime"/> -->
+    <field name="attribute8" title="Shipping Line" titleCode="model.shipment.attribute8" use="lw-list-label" width="150"/>
+    <field name="attribute11" title="Vechicle No." titleCode="model.shipment.attribute11" use="lw-list-label" width="150"/>
+    <field name="attribute15" title="Container No." titleCode="model.shipment.attribute15" use="lw-list-label" width="150"/>
+    <!-- <field name="dest_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-list-label"/>
+    <field name="source_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-list-label"/> -->
+  </list>
+  <paging use="lw-paging" />
+</layout>

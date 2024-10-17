@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tms_inland_shipment" model="tms_shipment" sql="tms_inland_shipment.order_type='国内支架' and tms_inland_shipment.execute_bu='支架'">
+    <item fetch="rate_item,tax_rate,cost,cost_remark,responsible_person,accounting_subject,erp_cost_type,cost_classification" name="line" model="tms_shipment_cost" localKey="shipment_gid" referKey="shipment_gid"/>
+    <string name="order_release_xid" dbColumn="(CASE WHEN tms_inland_shipment.order_release_gid IS NULL THEN '' ELSE REPLACE(tms_inland_shipment.order_release_gid,'TRINA.','') END)"/>
+    <string name="equipment_group_xid" dbColumn="(CASE WHEN tms_inland_shipment.equipment_group_gid IS NULL THEN '' ELSE REPLACE(tms_inland_shipment.equipment_group_gid,'TRINA.','') END)"/>
+    <string name="servprov_xid" dbColumn="(CASE WHEN tms_inland_shipment.servprov_gid IS NULL THEN '' ELSE REPLACE(tms_inland_shipment.servprov_gid,'TRINA.','') END)"/>
+    <string name="land_rate_xid" dbColumn="(CASE WHEN tms_inland_shipment.land_rate_id IS NULL THEN '' ELSE REPLACE(tms_inland_shipment.land_rate_id,'TRINA.','') END)"/>
+</query>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment" name="shipmentWithErpQuery" verboseName="运单查看货单编号" joinAsScalarSubquery="true">
+  <join fetch="location_name" localKey="source_location_gid" model="location" name="source_location_gid" referKey="location_gid" title="始发地编码"/>
+  <join fetch="location_name" localKey="dest_location_gid" model="location" name="dest_location_gid" referKey="location_gid" title="目的地编码"/>
+  <join fetch="location_name" localKey="servprov_gid" model="location" name="servprov_gid" referKey="location_gid" title="承运商"/>
+  <item localKey="shipment_gid" model="shipment_refnum" name="shipment_refnum" referKey="shipment_gid" title="运费明细">
+  </item>
+</query>

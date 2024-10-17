@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="订舱委托生成取消修改记录表">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <foreignKey decimalPlaces="0" length="200" name="order_base_gid" nullable="true" otherModel="order_base" primaryKey="false" verboseName="基础订单"/>
+        <string  length="200" name="type" nullable="true" primaryKey="false" verboseName="操作类型"/>
+
+        <string  length="200" name="servprov_xid" nullable="true" primaryKey="false" verboseName="货代"/>
+        <string  length="200" name="servprov_gid" nullable="true" primaryKey="false" verboseName="货代gid"/>
+
+        <dateTime name="require_etd" nullable="true" primaryKey="false" verboseName="要求ETD"/>
+        <dateTime name="require_eta" nullable="true" primaryKey="false" verboseName="要求ETA"/>
+        <dateTime name="f_etd" nullable="true" primaryKey="false" verboseName="驳船预计开船时间"/>
+        <dateTime name="f_eta" nullable="true" primaryKey="false" verboseName="驳船预计到港时间"/>
+
+        <string  length="200" name="destination_port_free_date" nullable="true" primaryKey="false" verboseName="目的港免箱期"/>
+        <string  length="200" name="booking_remark" nullable="true" primaryKey="false" verboseName="订舱委托备注"/>
+        <string  length="200" name="cancel_reason" nullable="true" primaryKey="false" verboseName="变更原因"/>
+
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    </fields>
+</model>

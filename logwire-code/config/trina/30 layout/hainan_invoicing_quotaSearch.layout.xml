@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="hainan_invoicing_quotaSearch" title="海南天合月度开票额度记录" use="lw-search-layout" query="hainan_invoicing_quotaQuery" pageLayout="hainan_invoicing_quotaPage" keyFields="year_month" loadData="true" afterPagingRawEvent="line1.refresh,line2.refresh,line3.refresh,line4.refresh">
+  <toolbar use="lw-search-form">
+    <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" /> -->
+     <!-- <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" afterActionEvents="hainan_invoicing_quotaSearch.refresh"/> -->
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="false">
+    <attribute name="selectedJs">
+        <![CDATA[
+          EventBus.$emit('line1.refresh');
+          EventBus.$emit('line2.refresh');
+          EventBus.$emit('line3.refresh');
+          EventBus.$emit('line4.refresh');
+        ]]>
+    </attribute>
+    <field name="year_month" title="年月" use="lw-list-label" width="170" />
+	  <field name="invoicing_quota" title="月额度" use="lw-list-label" width="200" />
+    <field name="used_quota" title="已用额度" use="lw-list-label" width="200" />
+    <field name="attribute1" title="海南账套" use="lw-list-label" width="200" />
+  </list>
+  <paging use="lw-paging" />
+</layout>

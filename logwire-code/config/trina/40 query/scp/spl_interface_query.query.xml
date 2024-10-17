@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment_line" name="spl_interface_query" verboseName="spl_interface_query">
+    <join fetch="attribute14,location_xid,province_code,city,description,attribute2,attribute3" localKey="source_location_gid" model="location" name="sour" referKey="location_gid" title="始发地GID"/>
+    <join fetch="attribute14,location_xid,province_code,city,description,attribute2,attribute3" localKey="dest_location_gid" model="location" name="dest" referKey="location_gid" title="目的地GID"/>
+
+    <join fetch="shipment_xid" localKey="shipment_gid" model="shipment" name="ship" referKey="shipment_gid" title="运单gid"/>
+    <join fetch="order_base_line_xid" localKey="order_base_line_gid" model="order_base_line" name="obl" referKey="order_base_line_gid" title="基础订单明细gid"/>
+</query>

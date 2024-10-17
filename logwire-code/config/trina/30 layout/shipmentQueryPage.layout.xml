@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="shipmentQueryPage" use="lw-page-layout" query="shipmentQuery" searchLayout="shipmentQuerySearch">
+  <toolbar use="lw-toolbar">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/shipmentQuery/new"/>
+    <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/shipmentQuery/insert,query/shipmentQuery/update"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/shipmentQuery/delete"/>
+    <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+  </toolbar>
+  <form use="lw-form">
+    <field name="shipment_xid" title="shipment_xid" titleCode="model.shipment.shipment_xid" use="lw-text" colspan="6" required="true"/>
+    <field name="attribute8" title="船名航次" titleCode="model.shipment.attribute8" use="lw-text" colspan="6" />
+    <field name="attribute11" title="车牌号" titleCode="model.shipment.attribute11" use="lw-text" colspan="6" />
+    <field name="attribute12" title="托书号/订舱号" titleCode="model.shipment.attribute12" use="lw-text" colspan="6" />
+    <field name="attribute15" title="集装箱号" titleCode="model.shipment.attribute15" use="lw-text" colspan="6" />
+    <field name="attribute_date2" title="计划出发日期" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime" />
+    <field name="attribute_date3" title="实际出发日期" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime" />
+    <field name="attribute_date4" title="预计到达日期" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime" />
+    <field name="attribute_date5" title="实际到达日期" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime" />
+    <field name="attribute_number4" title="运输模式" titleCode="model.shipment.attribute_number4" use="lw-text" type="IntegerField" colspan="6" />
+    <field name="container_pickup_loc_gid" title="提货地编码" titleCode="model.shipment.attribute_number4" use="lw-text"  colspan="6" />
+    <field name="cplocation_gid__location_xid" title="提货地名称" titleCode="model.shipment.attribute_number4" use="lw-text" colspan="6" />
+    <field name="dest_location_gid__location_name" title="目的地编码" titleCode="model.shipment.dest_location_gid"  use="lw-auto" colspan="6" valueField="location_name" api="location/auto" suggestionWidth="300px" >
+      <!--            <attribute name="template"><![CDATA[]]></attribute>            -->
+      <attribute name="matchFields" value="location_name">
+      </attribute>
+      <attribute name="copyFrom" value="location_gid,location_name">
+      </attribute>
+      <attribute name="copyTo" value="dest_location_gid,dest_location_gid__location_name">
+      </attribute>
+    </field>
+    <field name="dest_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="source_location_gid__location_name" title="始发地编码" titleCode="model.shipment.source_location_gid"  use="lw-auto" colspan="6" valueField="location_name" api="location/auto" suggestionWidth="300px" >
+      <!--            <attribute name="template"><![CDATA[]]></attribute>            -->
+      <attribute name="matchFields" value="location_name">
+      </attribute>
+      <attribute name="copyFrom" value="location_gid,location_name">
+      </attribute>
+      <attribute name="copyTo" value="source_location_gid,source_location_gid__location_name">
+      </attribute>
+    </field>
+    <field name="source_location_gid__location_name" title="地点名称" titleCode="model.location.location_name" use="lw-text" enabled="false" colspan="6"/>
+  </form>
+</layout>

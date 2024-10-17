@@ -1,0 +1,4 @@
+<query name="forsrminquery" model="forsrmapi" >
+  <item name="dataline" model="forsrmapi" localKey="type" referKey="type">
+    </item>
+</query>

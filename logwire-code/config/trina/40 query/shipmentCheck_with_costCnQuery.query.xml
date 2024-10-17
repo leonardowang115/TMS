@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment" name="shipmentCheck_with_costCnQuery" verboseName="运单" joinAsScalarSubquery="true"
+  sql= "shipmentCheck_with_costCnQuery.attribute_number4 in ('1','2','3','4')
+  and shipmentCheck_with_costCnQuery.total_actual_cost !=0 and shipmentCheck_with_costCnQuery.attribute_currency3 is null and shipmentCheck_with_costCnQuery.user_defined4_icon_gid = 'TRINA.SH_FIN_APPROVED'" >
+  <join fetch="location_xid,location_name,city" localKey="container_pickup_loc_gid" model="location" name="cplocation_gid" referKey="location_gid" title="提货地编码"/>
+  <join fetch="location_name" localKey="source_location_gid" model="location" name="source_location_gid" referKey="location_gid" title="始发地编码"/>
+  <join fetch="location_name" localKey="dest_location_gid" model="location" name="dest_location_gid" referKey="location_gid" title="目的地编码"/>
+  <join fetch="location_name" localKey="servprov_gid" model="location" name="servprov_gid" referKey="location_gid" title="承运商"/>
+  <decimal name= "total_actual_cost_rmb" dbColumn = "(case  t_actual_cost_currency_gid when 'CNY' then total_actual_cost else 0 end )" />
+  <decimal name= "total_actual_cost_usd" dbColumn = "(case  t_actual_cost_currency_gid when 'USD' then total_actual_cost else 0 end )" />
+</query>

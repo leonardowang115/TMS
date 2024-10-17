@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="packaged_item"
+  includeAuditFields="true" includeDeletedField="false"
+  includeDomainField="true" includeVersionField="false"
+  managed="false" verboseName="货品">
+  <fields>
+    <gid decimalPlaces="0" length="0" name="packaged_item_gid" nullable="false" primaryKey="true" verboseName="货品GID"/>
+    <xid decimalPlaces="0" length="0" name="packaged_item_xid" nullable="false" primaryKey="false" verboseName="货品XID"/>
+    <string length="255" name="description" nullable="true" primaryKey="false" verboseName="描述"/>
+    <string length="101" name="hazmat_package_type_gid" nullable="true" primaryKey="false" verboseName="hazmat_package_type_gid"/>
+    <string length="101" name="item_gid" nullable="true" primaryKey="false" verboseName="item_gid"/>
+    <string length="4000" name="attribute1" nullable="true" primaryKey="false" verboseName="attribute1"/>
+    <string length="150" name="attribute2" nullable="true" primaryKey="false" verboseName="attribute2"/>
+    <string length="1" name="is_allow_mixed_freight" nullable="true" primaryKey="false" verboseName="is_allow_mixed_freight"/>
+    <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+    <string length="128" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+    <string length="128" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+    <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+  </fields>
+</model>

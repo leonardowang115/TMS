@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="ship_schedule_page" use="lw-page-layout" title="船期查询" titleCode="" searchLayout="ship_schedule_search" query="ship_schedule_query">
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
+        <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit"  />
+    </lw-toolbar>
+    <lw-form title="船期查询">
+        <field name="shipping_company_id" title="船公司标识" use="lw-auto"  colspan="9" valueField="vessel_xid"  ignoreNameCheck="true" api="vessel/auto" selectionOnly="true"  required="true">
+            <attribute name="matchFields" value="imo_number,vessel_xid"/>
+            <attribute name="copyFrom" value="imo_number,vessel_xid"/>
+            <attribute name="copyTo" value="scac,shipping_company_id"/>
+            <attribute name="enabledJs">
+                <![CDATA[
+               var ret = true
+               console.log($.whether_subscribed)
+               if($.whether_subscribed=='1'){
+                ret =false
+               }
+               ret
+                ]]>
+            </attribute>
+        </field>
+        <lw-text name="scac" title="SCAC" colspan="9"   enabled="false"  />
+        <field name="port_of_departure_name" title="起运港名称" colspan="9" use="lw-auto" valueField="location_xid"   api="portQuery/auto" selectionOnly="true" required="true">
+            <attribute name="matchFields" value="attribute7,location_xid"/>
+            <attribute name="copyFrom" value="attribute7,location_xid"/>
+            <attribute name="copyTo" value="port_of_departure_code,port_of_departure_name"/>
+            <attribute name="enabledJs">
+                <![CDATA[
+               var ret = true
+               console.log($.whether_subscribed)
+               if($.whether_subscribed=='1'){
+                ret =false
+               }
+               ret
+                ]]>
+            </attribute>
+        </field>
+        <lw-text name="port_of_departure_code" title="起运港代码" colspan="9"  enabled="false" />
+        <field name="port_of_destination_name" title="目的港名称" colspan="9" use="lw-auto" valueField="location_xid"   api="portQuery/auto" selectionOnly="true" required="true">
+            <attribute name="matchFields" value="attribute7,location_xid"/>
+            <attribute name="copyFrom" value="attribute7,location_xid"/>
+            <attribute name="copyTo" value="port_of_destination_code,port_of_destination_name"/>
+            <attribute name="enabledJs">
+                <![CDATA[
+               var ret = true
+               console.log($.whether_subscribed)
+               if($.whether_subscribed=='1'){
+                ret =false
+               }
+               ret
+                ]]>
+            </attribute>
+        </field>
+        <lw-text name="port_of_destination_code" title="目的港代码" colspan="9"  enabled="false" />
+    </lw-form >
+    <!-- <div use="lw-tabs" colspan="24">
+     <item use="lw-item-list" name="line1" title="明细1" height="550" multiple="true">
+        <field use="lw-list-text" width="120" name="service" title="航线" >
+        </field>
+        <field use="lw-list-text" width="120" name="scac" title="承运⼈">
+        </field>
+        <field use="lw-list-text" width="120" name="year" title="年份" >
+        </field>
+        <field use="lw-list-text" width="120" name="week" title="周次" >
+        </field>
+        <field use="lw-list-text" width="120" name="vessel" title="船舶" >
+        </field>
+        <field use="lw-list-text" width="120" name="voyage" title="航次" >
+        </field>
+        <field use="lw-list-text" width="120" name="duration" title="运输周期" >
+        </field>
+        <field use="lw-list-text" width="120" name="weekday" title="开船⽇" type="date">
+        </field>
+        <field use="lw-list-text" width="120" name="cutoffportdate" title="截港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="120" name="cutoffdocdate" title="截doc时间" type="date">
+        </field>
+        <field use="lw-list-text" width="120" name="cutoffvgmdate" title="截vgm时间" type="date">
+        </field>
+        <field use="lw-list-text" width="120" name="depportname" title="起运港名称" >
+        </field>
+        <field use="lw-list-text" width="120" name="depportcode" title="起运港代码" >
+        </field>
+        <field use="lw-list-text" width="120" name="depdockname" title="起运港码头名称" >
+        </field>
+        <field use="lw-list-text" width="120" name="depdockcode" title="起运港码头代码" >
+        </field>
+        <field use="lw-list-text" width="150" name="depportarrive_e" title="起运港预计到港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="depportarrive_a" title="起运港实际到港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="depportberth_e" title="起运港预计到泊时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="depportberth_a" title="起运港实际到泊时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="depportdepart_e" title="起运港预计离港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="depportdepart_a" title="起运港实际离港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="120" name="arrportname" title="⽬的港名称" >
+        </field>
+        <field use="lw-list-text" width="120" name="arrportcode" title="⽬的港代码" >
+        </field>
+        <field use="lw-list-text" width="120" name="arrdockname" title="⽬的港码头名称" >
+        </field>
+        <field use="lw-list-text" width="120" name="arrdockcode" title="⽬的港码头代码" >
+        </field>
+        <field use="lw-list-text" width="150" name="arrportarrive_e" title="⽬的港预计到港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="arrportarrive_a" title="⽬的港实际到港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="arrportberth_e" title="⽬的港预计到港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="arrportberth_a" title="⽬的港实际到港时间"  type="date">
+        </field>
+        <field use="lw-list-text" width="130" name="updatedate" title="数据最后更新⽇期"  type="date">
+        </field>
+     </item>
+     <item use="lw-item-list" name="line2" title="明细2" height="550" multiple="true">
+        <field use="lw-list-text" width="130" name="seq" title="挂靠港序号" >
+        </field>
+        <field use="lw-list-text" width="130" name="portname" title="挂靠港-英文名" >
+        </field>
+        <field use="lw-list-text" width="130" name="portcode" title="挂靠港-代码" >
+        </field>
+        <field use="lw-list-text" width="130" name="porttype" title="是否中转港" >
+        </field>
+        <field use="lw-list-text" width="130" name="dockname" title="码头名称" >
+        </field>
+        <field use="lw-list-text" width="130" name="dockcode" title="码头代码" >
+        </field>
+        <field use="lw-list-text" width="130" name="invessel" title="进⼝船名" >
+        </field>
+        <field use="lw-list-text" width="130" name="outvessel" title="出⼝船名" >
+        </field>
+        <field use="lw-list-text" width="130" name="invoyage" title="进⼝航次" >
+        </field>
+        <field use="lw-list-text" width="130" name="outvoyage" title="出⼝航次" >
+        </field>
+        <field use="lw-list-text" width="130" name="inroute" title="进⼝航线" >
+        </field>
+        <field use="lw-list-text" width="130" name="outroute" title="出口航线" >
+        </field>
+        <field use="lw-list-text" width="150" name="arrive_e" title="挂靠港预计到港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="arrive_a" title="挂靠港实际到港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="berth_e" title="挂靠港预计到泊时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="berth_a" title="挂靠港实际到泊时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="depart_e" title="挂靠港预计离港时间" type="date">
+        </field>
+        <field use="lw-list-text" width="150" name="depart_a" title="挂靠港实际离港时间" type="date">
+        </field>
+     </item>
+    </div> -->
+</layout>

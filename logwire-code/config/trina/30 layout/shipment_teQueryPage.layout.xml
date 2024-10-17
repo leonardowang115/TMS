@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="shipment_teQueryPage" use="lw-page-layout" query="shipment_teQuery" searchLayout="shipment_teQuerySearch" title= "运输跟踪和运输事件" titleCode="layout.shipment_tracking_trace"  >
+  <toolbar use="lw-toolbar">
+    <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/shipment_teQuery/new"/>
+    <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/shipment_teQuery/insert,query/shipment_teQuery/update"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/shipment_teQuery/delete"/> -->
+    <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+    <button title="直达运输" use="lw-button-group" titleCode="button.local_transport" permission=""  enabledJs="$.attribute_number4 == '1' "   >
+      <button        title="出发"     titleCode="button.local_depart"    event="action"        action="local_depart"        use="lw-button-group-item"        permission="query/shipment_teQuery/direct_depart"  enabledJs="$.attribute_number4 == '1' "  afterActionEvent="iess_search.page,shipment_teQueryPage.refresh" >
+        <form use="lw-form">
+          <field name="datetime"  titleCode="layout.date" title="Local Departure Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+      <button        title="到达"      titleCode="button.local_arrive"   event="action"        action="local_arrive"        use="lw-button-group-item"        permission="query/shipment_teQuery/direct_arrive"   enabledJs="$.attribute_number4 == '1' "  afterActionEvent="iess_search.page,shipment_teQueryPage.refresh"    >
+        <form use="lw-form">
+          <field name="datetime"  titleCode="layout.date" title="Local Arrival Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+    </button>
+    <button title="国际运输" titleCode="button.oversea_transport" use="lw-button-group" permission=""  enabledJs="$.attribute_number4 == '3' "  >
+      <button        title="拖车出发"     titleCode="button.trailor_depart"    event="action"        action="local_depart"        use="lw-button-group-item"        permission="query/shipment_teQuery/trailor_depart"  enabledJs="$.attribute_number4 == '3' "  afterActionEvent="iess_search.page,shipment_teQueryPage.refresh" >
+        <form use="lw-form">
+          <field name="datetime"  titleCode="layout.date" title="Local Departure Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+      <button        title="拖车到达"      titleCode="button.trailor_arrive"   event="action"        action="local_arrive"        use="lw-button-group-item"        permission="query/shipment_teQuery/trailor_arrive"   enabledJs="$.attribute_number4 == '3' "  afterActionEvent="iess_search.page,shipment_teQueryPage.refresh"    >
+        <form use="lw-form">
+          <field name="datetime"  titleCode="layout.date" title="Local Arrival Date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+
+      <button        title="船舶出港"     titleCode="button.oversea_depart"    event="action"        action="oversea_depart"        use="lw-button-group-item"        permission="query/shipment_teQuery/vessel_depart"    enabledJs="$.attribute_number4 == '3' " afterActionEvent="iess_search.page,shipment_teQueryPage.refresh" >
+        <form use="lw-form">
+          <field name="datetime" title="Oversea Departure Date"  titleCode="layout.date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+      <button        title="船舶抵港"   titleCode="button.oversea_arrive"       event="action"        action="oversea_arrive"        use="lw-button-group-item"        permission="query/shipment_teQuery/vessel_arrive"   enabledJs="$.attribute_number4 == '3' " afterActionEvent="iess_search.page,shipment_teQueryPage.refresh" >
+        <form use="lw-form">
+          <field name="datetime" title="Oversea Arrival Date"  titleCode="layout.date" use="lw-date"  type="datetime" colspan="12" ignoreNameCheck="true"/>
+        </form>
+      </button>
+    </button>
+  </toolbar>
+  <form use="lw-form"  visibleJs="$.attribute_number4 == '3'" >
+    <field name="shipment_xid" title="运单号" titleCode="model.shipment.shipment_xid" use="lw-text" colspan="6" required="false"/>
+    <field name="shipment_name" title="线路名称" titleCode="model.shipment.shipment_name" use="lw-text" colspan="6" required="false"/>
+    <field name="attribute_number4_label" category="运单类型" title="运单类型" titleCode="model.shipment.attribute_number4" use="lw-text"  colspan="6" />
+    <field  use="lw-empty"  colspan="6" />
+    <field name="source_location_gid__location_name" title="始发地" titleCode="query.slocation.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="dest_location_gid__location_name" title="目的地" titleCode="query.dlocation.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="servprov_gid__location_name" title="承运商" titleCode="query.servprov.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field  use="lw-empty"  colspan="6" />
+    <field name="ssl" title="船公司" titleCode="model.shipment.attribute15" use="lw-text" colspan="6" />
+    <field name="attribute8" title="船名航次" titleCode="model.shipment.attribute8" use="lw-text" colspan="6" />
+    <field name="attribute12" title="托书订舱号" titleCode="model.shipment.attribute12" use="lw-text" colspan="6" />
+    <field name="attribute1" title="提单号" titleCode="model.shipment.attribute1" use="lw-text" colspan="6" />
+    <field name="attribute11" title="车牌号" titleCode="model.shipment.attribute11" use="lw-text" colspan="6" />
+    <field name="attribute13" title="集装箱号" titleCode="model.shipment.attribute13" use="lw-text" colspan="6" />
+    <field name="attribute16" title="封号" titleCode="model.shipment.attribute16" use="lw-text" colspan="6" />
+	<field  use="lw-empty" colspan="6" />
+    <!-- <field name="attribute_date2" title="计划提货" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date3" title="实际提货" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date4" title="计划到达" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date5" title="实际到达" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"/> -->
+    <field name="attribute_date6" title="计划离港" titleCode="model.shipment.attribute_date6" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date7" title="实际离港" titleCode="model.shipment.attribute_date7" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date8" title="计划抵港" titleCode="model.shipment.attribute_date8" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date9" title="实际抵港" titleCode="model.shipment.attribute_date9" use="lw-date" colspan="6" type="datetime"/>
+    <form use="lw-form"   visibleJs = "$.f_vsl_voy != null &amp;&amp;  $.f_vsl_voy != '-' " >
+      <field name="f_vsl_voy" title="F VSL/VOY" titleCode="model.shipment.f_vsl_voy" use="lw-text" colspan="6"/>
+      <field name="f_eta" title="F ETA" titleCode="model.shipment.f_eta" use="lw-date" colspan="6" type="datetime"/>
+      <field name="m_pol" title="M POL" titleCode="model.shipment.m_pol" use="lw-text" colspan="6"/>
+      <field name="m_etd" title="M ETD" titleCode="model.shipment.m_etd" use="lw-date" colspan="6" type="datetime"/>
+  	</form>
+  </form>
+  <form use="lw-form"  visibleJs="$.attribute_number4 != '3'" >
+    <field name="shipment_xid" title="运单号" titleCode="model.shipment.shipment_xid" use="lw-text" colspan="6" required="false"/>
+    <field name="shipment_name" title="线路名称" titleCode="model.shipment.shipment_name" use="lw-text" colspan="6" required="false"/>
+    <field name="attribute_number4_label" category="运单类型" title="运单类型" titleCode="model.shipment.attribute_number4" use="lw-text"  colspan="6" />
+    <field name="servprov_gid__location_name" title="承运商" titleCode="query.servprov.location_name" use="lw-text" enabled="false" colspan="6"/>
+	<!-- <field  use="lw-empty" colspan="6" /> -->
+    <field name="source_location_gid__location_name" title="始发地" titleCode="query.slocation.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="dest_location_gid__location_name" title="目的地" titleCode="query.dlocation.location_name" use="lw-text" enabled="false" colspan="6"/>
+    <field name="attribute12" title="托书订舱号" titleCode="model.shipment.attribute12" use="lw-text" colspan="6" />
+    <!-- <field  use="lw-empty" colspan="6" /> -->
+    <field name="attribute11" title="车牌号" titleCode="model.shipment.attribute11" use="lw-text" colspan="6" />
+	<form use="lw-form"  visibleJs="$.attribute20 != 'EU'">
+		<field name="attribute9" title="司机" titleCode="model.shipment.attribute9" use="lw-text" colspan="6" />
+		<field name="attribute10" title="手机号" titleCode="model.shipment.attribute10" use="lw-text" colspan="6" />
+	</form>
+    <field name="attribute_date2" title="计划提货" titleCode="model.shipment.attribute_date2" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date3" title="实际提货" titleCode="model.shipment.attribute_date3" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date4" title="计划到达" titleCode="model.shipment.attribute_date4" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date5" title="实际到达" titleCode="model.shipment.attribute_date5" use="lw-date" colspan="6" type="datetime"/>
+
+    <!-- <field name="attribute_date6" title="计划离港" titleCode="model.shipment.attribute_date6" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date7" title="实际离港" titleCode="model.shipment.attribute_date7" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date8" title="计划抵港" titleCode="model.shipment.attribute_date8" use="lw-date" colspan="6" type="datetime"/>
+    <field name="attribute_date9" title="实际抵港" titleCode="model.shipment.attribute_date9" use="lw-date" colspan="6" type="datetime"/> -->
+  </form>
+  <form use="lw-form"  visibleJs="$.attribute_number4 == '3' " >
+    <div use="lw-tabs" >
+      <layout name="shipment_milestone" use="lw-inner-search" query="lw_shipment_milestoneQuery" relationField="shipment_gid" colspan="18"  title="关键节点" titleCode="layout.shipment_milestone" >
+        <list name="shipment_milestone" use="lw-list" multiple="false" index="true" title="运输事件" titleCode="layout.shipment_tracking_event" viewColumn="false" editColumn="false" height="500">
+          <field name="status_code_gid_label" title="事件类型" titleCode="model.ie_shipmentstatus.status_code_gid" use="lw-list-label" category="事件类型"  width="150" />
+          <field name="description" title="上报内容" titleCode="model.ie_shipmentstatus.description" use="lw-list-label" rows="3" width="150" />
+          <field name="attribute12" title="上报照片" titleCode="model.ie_shipmentstatus.attribute12" imagesTitle="点击显示图片内容" use="lw-list-images" width="80"/>
+          <field name="eventdate" title="上报时间" titleCode="model.ie_shipmentstatus.insert_date" use="lw-list-label" type="datetime" width="150" />
+          <field name="attribute18_label" title="预计/实际"  titleCode="model.ie_shipmentstatus.attribute18" use="lw-list-label" width="70"  />
+          <field name="attribute6" title="上报地点"  titleCode="model.ie_shipmentstatus.attribute6" use="lw-list-label" width="120"  />
+          <field name="attribute14" title="运输方式"  titleCode="model.ie_shipmentstatus.attribute14" use="lw-list-label" width="80"  />
+          <field name="attribute15" title="船名"  titleCode="model.ie_shipmentstatus.attribute15" use="lw-list-label" width="80"  />
+          <field name="attribute16" title="航次"  titleCode="model.ie_shipmentstatus.attribute16" use="lw-list-label" width="80"  />
+          <field name="attribute17" title="铅封"  titleCode="model.ie_shipmentstatus.attribute17" use="lw-list-label" width="80"  />
+          <field name="insert_user" title="上报人"  titleCode="model.ie_shipmentstatus.insert_user" use="lw-list-label" width="70"  />
+        </list>
+        <paging use="lw-paging" />
+      </layout>
+      <form use="lw-form" title="运输事件" titleCode="layout.shipment_tracking_event" >
+        <div use="lw-row">
+          <layout name="iess_search" use="lw-inner-search" query="ie_shipmentstatusQuery" relationField="shipment_gid" colspan="18" searchEditEvent="iess_page.edit">
+            <list name="ie_shipmentstatus" use="lw-list" multiple="false" index="true" title="运输事件" titleCode="layout.shipment_tracking_event" viewColumn="false" editColumn="false" height="500">
+              <field name="status_code_gid_label" title="事件类型" titleCode="model.ie_shipmentstatus.status_code_gid" use="lw-list-label" category="事件类型"  width="150" />
+              <field name="description" title="上报内容" titleCode="model.ie_shipmentstatus.description" use="lw-list-label" rows="3" width="150" />
+              <field name="attribute12" title="上报照片" titleCode="model.ie_shipmentstatus.attribute12" imagesTitle="点击显示图片内容" use="lw-list-images" width="80"/>
+              <field name="eventdate" title="上报时间" titleCode="model.ie_shipmentstatus.insert_date" use="lw-list-label" type="datetime" width="150" />
+              <field name="attribute18_label" title="预计/实际"  titleCode="model.ie_shipmentstatus.attribute18" use="lw-list-label" width="70"  />
+              <field name="attribute6" title="上报地点"  titleCode="model.ie_shipmentstatus.attribute6" use="lw-list-label" width="120"  />
+              <field name="attribute14" title="运输方式"  titleCode="model.ie_shipmentstatus.attribute14" use="lw-list-label" width="80"  />
+              <field name="attribute15" title="船名"  titleCode="model.ie_shipmentstatus.attribute15" use="lw-list-label" width="80"  />
+              <field name="attribute16" title="航次"  titleCode="model.ie_shipmentstatus.attribute16" use="lw-list-label" width="80"  />
+              <field name="attribute17" title="铅封"  titleCode="model.ie_shipmentstatus.attribute17" use="lw-list-label" width="80"  />
+              <field name="insert_user" title="上报人"  titleCode="model.ie_shipmentstatus.insert_user" use="lw-list-label" width="70"  />
+            </list>
+            <paging use="lw-paging" />
+          </layout>
+          <layout name="iess_page" use="lw-inner-page" colspan="6" query="ie_shipmentstatusQuery" relationField="shipment_gid" afterSaveEvent="iess_search.page,shipment_teQueryPage.refresh">
+          <toolbar use="lw-toolbar">
+            <button title="新增" titleCode="layout.new" labelWidth="90px" event="new" use="lw-button" permission="query/ie_shipmentstatusQuery/new"   />
+            <!-- <button title="保存" labelWidth="90px" event="save" use="lw-button" enabledByStatus="new" /> -->
+            <button title="保存" titleCode="layout.save" labelWidth="90px" event="action" action="batchSaveIeShipmentstatus" permission="query/ie_shipmentstatusQuery/batchSave" use="lw-button" enabledByStatus="new"  enabledJs="$.i_transaction_no == ''" afterActionEvent="iess_search.page,iess_page.refresh" />
+          </toolbar>
+          <form use="lw-form">
+            <field name="status_code_gid" title="事件类型" titleCode="model.ie_shipmentstatus.status_code_gid" use="lw-select" category="事件上报类型" colspan="24" enabledByStatus="new" required="true" />
+            <field name="attribute6" title="事件地点"  titleCode="model.ie_shipmentstatus.attribute6" use="lw-text" colspan="24" enabledByStatus="new"  />
+            <field name="eventdate" title="事件时间" titleCode="model.ie_shipmentstatus.eventdate" use="lw-date" type="datetime" colspan="24" enabledByStatus="new" required="true"  />
+            <field name="description" title="上报内容" titleCode="model.ie_shipmentstatus.description" use="lw-textarea" rows="4" colspan="24" enabledByStatus="new" />
+            <field name="attribute12" title="上报照片" titleCode="model.ie_shipmentstatus.attribute12" imagesTitle="点击显示图片内容" use="lw-upload-image" colspan="24" enabledByStatus="new" />
+          </form>
+        </layout>
+      </div>
+    </form>
+  </div>
+</form>
+<form use="lw-form"  visibleJs="$.attribute_number4 == '1' " >
+  <div use="lw-tabs"   >
+    <form use="lw-form" title="运输事件" titleCode="layout.shipment_tracking_event" >
+      <div use="lw-row">
+        <layout name="iess_search" use="lw-inner-search" query="ie_shipmentstatusQuery" relationField="shipment_gid" colspan="18" searchEditEvent="iess_page.edit">
+          <list name="ie_shipmentstatus" use="lw-list" multiple="false" index="true" title="运输事件" titleCode="layout.shipment_tracking_event" viewColumn="false" editColumn="false" height="500">
+            <!-- <field name="i_transaction_no" title="i_transaction_no" titleCode="model.ie_shipmentstatus.i_transaction_no" use="lw-list-label" category="事件类型"  width="80" /> -->
+            <field name="status_code_gid_label" title="事件类型" titleCode="model.ie_shipmentstatus.status_code_gid" use="lw-list-label" category="事件类型"  width="170" />
+            <field name="description" title="上报内容" titleCode="model.ie_shipmentstatus.description" use="lw-list-label" rows="3" width="150" />
+            <field name="attribute12" title="上报照片" titleCode="model.ie_shipmentstatus.attribute12" imagesTitle="点击显示图片内容" use="lw-list-images" width="80"/>
+            <field name="eventdate" title="上报时间" titleCode="model.ie_shipmentstatus.insert_date" use="lw-list-label" type="datetime" width="150" />
+            <field name="insert_user" title="上报人"  titleCode="model.ie_shipmentstatus.insert_user" use="lw-list-label" width="100"  />
+            <field name="attribute6" title="上报地点"  titleCode="model.ie_shipmentstatus.attribute6" use="lw-list-label" width="150"  />
+            <!-- <field name="event_received_date" title="上报时间" titleCode="model.ie_shipmentstatus.event_received_date" use="lw-list-label" type="datetime" width="100" /> -->
+          </list>
+          <paging use="lw-paging" />
+        </layout>
+        <layout name="iess_page" use="lw-inner-page" colspan="6" query="ie_shipmentstatusQuery" relationField="shipment_gid" afterSaveEvent="iess_search.page,shipment_teQueryPage.refresh">
+        <toolbar use="lw-toolbar">
+          <button title="新增" titleCode="layout.new" labelWidth="90px" event="new" use="lw-button" permission="query/ie_shipmentstatusQuery/new"   />
+          <!-- <button title="保存" labelWidth="90px" event="save" use="lw-button" enabledByStatus="new" /> -->
+          <button title="保存" titleCode="layout.save" labelWidth="90px" event="action" action="batchSaveIeShipmentstatus" permission="query/ie_shipmentstatusQuery/batchSave" use="lw-button" enabledByStatus="new"  enabledJs="$.i_transaction_no == ''" afterActionEvent="iess_search.page,iess_page.refresh" />
+        </toolbar>
+        <form use="lw-form">
+          <field name="status_code_gid" title="事件类型" titleCode="model.ie_shipmentstatus.status_code_gid" use="lw-select" category="事件上报类型" colspan="24" enabledByStatus="new" required="true" />
+          <field name="attribute6" title="事件地点"  titleCode="model.ie_shipmentstatus.attribute6" use="lw-text" colspan="24" enabledByStatus="new"  />
+          <field name="eventdate" title="事件时间" titleCode="model.ie_shipmentstatus.eventdate" use="lw-date" type="datetime" colspan="24" enabledByStatus="new" required="true"  />
+          <field name="description" title="上报内容" titleCode="model.ie_shipmentstatus.description" use="lw-textarea" rows="4" colspan="24" enabledByStatus="new" />
+          <field name="attribute12" title="上报照片" titleCode="model.ie_shipmentstatus.attribute12" imagesTitle="点击显示图片内容" use="lw-upload-image" colspan="24" enabledByStatus="new" />
+        </form>
+      </layout>
+    </div>
+  </form>
+</div>
+</form>
+</layout>

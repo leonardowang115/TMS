@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="项目">
+  <fields>
+    <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+
+    <string decimalPlaces="0" length="200" name="project_code" nullable="true" primaryKey="false" verboseName="项目编码"/>
+    <string decimalPlaces="0" length="200" name="description" nullable="true" primaryKey="false" verboseName="项目说明"/>
+    <string decimalPlaces="0" length="200" name="project_address" nullable="true" primaryKey="false" verboseName="项目地址"/>
+    <string decimalPlaces="0" length="200" name="project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
+    <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" nullable="true" primaryKey="false" verboseName="是否当前发送记录"/>
+    <dateTime name="effective_date" nullable="true" primaryKey="false" verboseName="生效时间(自)"/>
+    <dateTime name="expiration_date" nullable="true" primaryKey="false" verboseName="失效时间(至)"/>
+
+    <choice choicesCategory="project_type" decimalPlaces="0" length="150" name="project_type" nullable="true" primaryKey="false" verboseName="项目类型(默认支架)"/>
+    <string decimalPlaces="0" length="200" name="budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
+    <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+
+    <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+    <!--<string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+    <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>-->
+    <choice choicesCategory = "user_id"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+    <choice choicesCategory = "user_id"  length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+    <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+  </fields>
+</model>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="pod_signature_api" managed="false" verboseName="pod_signature_api">
+    <fields>
+        <string  	name ="pod_no"  		length="255"	primaryKey="true"		verbosename="pod_no"/>
+        <string 	name ="shipment_gid" 		length="255" 	verbosename = "shipment_gid"/>
+        <string 	name ="pod_type"			length="255" 	verbosename = "pod_type"/>
+        <string 	name ="pod_count" 				length="255" 	verbosename = "pod_count"/>
+        <string 	name ="pod_status" 	length="255" 	verbosename = "pod_status"/>
+        <string 	name ="img_group" 		length="255" 	verbosename = "img_group"/>
+        <string 	name ="domain_name" 		length="255" 	verbosename = "domain_name"/>
+        <string 	name ="version" 		length="255" 	verbosename = "version"/>
+        <integer	name ="deleted" 			length="255" 	verbosename = "deleted"/>
+        <string 	name ="insert_user" 		length="255" 	verbosename = "insert_user"/>
+        <string 	name ="insert_date" 	length="255" 	verbosename = "insert_date"/>
+        <string 	name ="update_user" 			length="255" 	verbosename = "update_user"/>
+        <string 	name ="update_date" 				length="255" 	verbosename = "update_date"/>
+        <string  	name ="image_group"  		length="255"	primaryKey="false"			verbosename="image_group"/>
+        <string 	name ="source_location_name" 		length="255" 	verbosename = "source_location_name"/>
+        <string 	name ="dest_location_name"			length="255" 	verbosename = "dest_location_name"/>
+        <string 	name ="servprov_name" 				length="255" 	verbosename = "servprov_name"/>
+        <string 	name ="reason" 	length="255" 	verbosename = "reason"/>
+        <string 	name ="pi" 		length="255" 	verbosename = "pi"/>
+        <string 	name ="erp_status" 		length="255" 	verbosename = "erp_status"/>
+        <string 	name ="create_user" 		length="255" 	verbosename = "create_user"/>
+        <string 	name ="so" 		length="255" 	verbosename = "so"/>
+        <string 	name ="return_user" 			length="255" 	verbosename = "return_user"/>
+        <string 	name ="sign_qty" 		length="255" 	verbosename = "sign_qty"/>
+        <string 	name ="sf_status" 	length="255" 	verbosename = "sf_status"/>
+        <string 	name ="sf_return" 			length="255" 	verbosename = "sf_return"/>
+        <string 	name ="sign_in_time" 				length="255" 	verbosename = "sign_in_time"/>
+        <string  	name ="parcel_zone"  		length="255"	primaryKey="false"			verbosename="parcel_zone"/>
+    </fields>
+</model>

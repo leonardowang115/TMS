@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="xx_receipt_management_view" managed="false" verboseName="国内运单签收情况">
+    <fields>
+        <integer  	name="rn" nullable="false" primaryKey="true" verboseName="rownum"/>
+        <string 	name ="shipment_xid"   	 length="300" 	verboseName = "运单号"/>
+        <string 	name ="attribute12"	  	 length="300" 	verboseName = "托书号/订舱号"/>
+        <string 	name ="servprov_gid"	 length="300" 	verboseName = "承运商"/>
+        <string   name ="leavetime" 		length="300"				          verboseName = "提货日期"/>
+        <string 	name ="power"		     length="300" 	verboseName = "标准功率(W)/档位"/>
+        <string 	name ="ship_sale_type"             length="300" 	verboseName = "销售类型"/>
+        <string 	name ="type"             length="300" 	verboseName = "产品型号"/>
+        <string 	name ="attribute9"	  	 length="300" 	verboseName = "司机姓名"/>
+        <string 	name ="attribute10"	  	 length="300" 	verboseName = "手机号"/>
+        <string 	name ="attribute11"	  	 length="300" 	verboseName = "车牌号"/>
+        <string 	name ="so" 		         length="300" 	verboseName = "erp销售订单号"/>
+        <string 	name ="podno" 		     length="300" 	verboseName = "WMS出库单号"/>
+        <string 	name ="pod_no" 		     length="300" 	verboseName = "POD号"/>
+        <string 	name ="pkgs" 		     length="300" 	verboseName = "托数"/>
+        <string 	name ="qty" 		     length="300" 	verboseName = "片数"/>
+        <string 	name ="totalvol"         length="300" 	verboseName = "总功率(W)"/>
+        <string   name ="pi"                 length="300"   verboseName="销售区域"  />
+        <string name ="eventdate" 				length="300"		        verboseName = "签收日期"/>
+        <dateTime name ="insert_date" 						        verboseName = "运单创建日期"/>
+    </fields>
+</model>

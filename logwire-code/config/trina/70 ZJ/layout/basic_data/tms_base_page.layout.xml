@@ -1,0 +1,14 @@
+<layout name="tms_base_page" title="支架基础数据维护" use="lw-page-layout" query="tms_base_query" searchLayout="tms_base_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/tms_base_query/save"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-form>
+        <lw-text name="query_type" title="对应类型" colspan="10"  enabled="true"/>
+        <lw-text name="sou1" title="源字段A" colspan="10" enabled="true"/>
+        <lw-text name="sou2" title="源字段B" colspan="10"  enabled="true"/>
+        <lw-text name="sou3" title="源字段C" colspan="10" enabled="true"/>
+        <lw-text name="des" title="TMS字段" colspan="10"  enabled="true"/>
+    </lw-form>
+
+</layout>

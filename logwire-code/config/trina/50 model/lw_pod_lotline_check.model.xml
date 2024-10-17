@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false"
+  includeDomainField="true" includeVersionField="true" managed="true" verboseName="回单柜号明细人工匹配表">
+  <fields>
+    <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+
+    <!-- 物流字段 -->
+    <string decimalPlaces="0" length="200" name="lotno" nullable="true" primaryKey="false" verboseName="柜号"/>
+    <string decimalPlaces="0" length="200" name="type" nullable="true" primaryKey="false" verboseName="销售料号-产品"/>
+    <string decimalPlaces="0" length="200" name="power" nullable="true" primaryKey="false" verboseName="组件功率"/>
+    <string decimalPlaces="0" length="200" name="qty" nullable="true" primaryKey="false" verboseName="数量"/>
+    <string decimalPlaces="0" length="200" name="totalvol" nullable="true" primaryKey="false" verboseName="瓦数"/>
+    <string decimalPlaces="0" length="200" name="port" nullable="true" primaryKey="false" verboseName="目的港"/>
+    <string decimalPlaces="0" length="200" name="customer" nullable="true" primaryKey="false" verboseName="客户"/>
+    <string decimalPlaces="0" length="200" name="pi" nullable="true" primaryKey="false" verboseName="合同号"/>
+    <string decimalPlaces="0" length="200" name="so" nullable="true" primaryKey="false" verboseName="so-销售订单号"/>
+    <string decimalPlaces="0" length="200" name="so_line" nullable="true" primaryKey="false" verboseName="so_line-客户采购单号"/>
+    <string decimalPlaces="0" length="200" name="channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
+    <dateTime name="create_date" nullable="true" primaryKey="false" verboseName="订单发布日期"/>
+    <string decimalPlaces="0" length="200" name="containerno" nullable="true" primaryKey="false" verboseName="集装箱号"/>
+    <string decimalPlaces="0" length="200" name="sealno" nullable="true" primaryKey="false" verboseName="封号"/>
+    <string decimalPlaces="0" length="200" name="bl" nullable="true" primaryKey="false" verboseName="提单号"/>
+    <string decimalPlaces="0" length="150" name="vessel_gid" nullable="true" primaryKey="false" verboseName="Shipping Line"/>
+    <string decimalPlaces="0" length="150" name="vessel" nullable="true" primaryKey="false" verboseName="船名"/>
+    <foreignKey decimalPlaces="0" length="0" name="servprov_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="Carrier"/>
+    <string decimalPlaces="0" length="200" name="servprov" nullable="true" primaryKey="false" verboseName="承运商"/>
+    <string decimalPlaces="0" length="200" name="servprov_name" nullable="true" primaryKey="false" verboseName="承运商全称"/>
+    <string decimalPlaces="0" length="200" name="wms_servprov" nullable="true" primaryKey="false" verboseName="仓储承运商"/>
+    <string decimalPlaces="0" length="200" name="wms_servprov_name" nullable="true" primaryKey="false" verboseName="仓储承运商全称"/>
+    <string decimalPlaces="0" length="200" name="remark" nullable="true" primaryKey="false" verboseName="备注"/>
+
+    <!-- wms字段 -->
+    <decimal decimalPlaces="0" maxDigits="10" name="item_number" nullable="true" primaryKey="false" verboseName="发货数量" defaultValue="0"/>
+    <string decimalPlaces="0" length="200" name="pkgs" nullable="true" primaryKey="false" verboseName="发货托数"/>
+    <dateTime name="leavetime" nullable="true" primaryKey="false" verboseName="装载结束时间(发货)"/>
+    <dateTime name="lot_eta" nullable="true" primaryKey="false" verboseName="预计到达时间"/>
+    <string decimalPlaces="0" length="200" name="pod_no" nullable="true" primaryKey="false" verboseName="回单号"/>
+
+    <!-- 承运商字段 -->
+    <decimal decimalPlaces="0" maxDigits="10" name="sign_qty" nullable="true" primaryKey="false" verboseName="签收数量" defaultValue="0"/>
+    <choice choicesCategory="pod_status" length="200" name="pod_status" nullable="false" primaryKey="false" verboseName="POD状态" defaultValue="unuploaded"/>
+    <string decimalPlaces="0" length="4000" name="image_group" nullable="true" primaryKey="false" verboseName="图片地址"/>
+    <dateTime name="pod_update" nullable="true" primaryKey="false" verboseName="POD上传日期"/>
+    <dateTime name="sign_date" nullable="true" primaryKey="false" verboseName="签收日期"/>
+
+    <!-- 其他字段 -->
+    <string decimalPlaces="0" length="200" name="warehouse" nullable="true" primaryKey="false" verboseName="发货仓库"/>
+    <string decimalPlaces="0" length="200" name="tareweight" nullable="true" primaryKey="false" verboseName="空箱重"/>
+    <dateTime name="loadtime" nullable="true" primaryKey="false" verboseName="装载开始时间"/>
+    <string decimalPlaces="0" length="200" name="gw" nullable="true" primaryKey="false" verboseName="毛重"/>
+    <string decimalPlaces="0" length="200" name="mea" nullable="true" primaryKey="false" verboseName="体积"/>
+    <string decimalPlaces="0" length="200" name="destlocation" nullable="true" primaryKey="false" verboseName="目的地"/>
+    <string decimalPlaces="0" length="200" name="clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
+    <string decimalPlaces="0" length="200" name="clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司id"/>
+    <string decimalPlaces="0" length="200" name="clearing_company_name" nullable="true" primaryKey="false" verboseName="结算公司ame"/>
+    <string decimalPlaces="0" length="200" name="creat_team" nullable="true" primaryKey="false" verboseName="创团"/>
+    <string decimalPlaces="0" length="200" name="zone" nullable="true" primaryKey="false" verboseName="所属区域"/>
+    <string decimalPlaces="0" length="200" name="bill_type" nullable="true" primaryKey="false" verboseName="发货单类型"/>
+
+    <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+    <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+    <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+
+    <!-- <string decimalPlaces="0" length="200" name="shipment_gid" nullable="true" primaryKey="false" verboseName="运单号"/> -->
+    <!-- <string decimalPlaces="0" length="200" name="parcel_zone" nullable="true" primaryKey="false" verboseName="parcel_zone"/> -->
+    <!-- <string decimalPlaces="0" length="200" name="partno" nullable="true" primaryKey="false" verboseName="生产料号"/> -->
+    <!-- <string decimalPlaces="0" length="200" name="truckno" nullable="true" primaryKey="false" verboseName="车牌号"/> -->
+    <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_match" nullable="true" primaryKey="false" verboseName="是否需要匹配"/>
+</fields>
+</model>

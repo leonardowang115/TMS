@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tms_oversea_order_release" model="tms_order_release" sql="tms_oversea_order_release.order_type='国际支架' and tms_oversea_order_release.execute_bu='支架'" >
+    <string name="trailer_rate_xid" dbColumn="(CASE WHEN tms_oversea_order_release.trailer_rate_id IS NULL THEN '' ELSE REPLACE(tms_oversea_order_release.trailer_rate_id,'TRINA.','') END)"/>
+    <string name="local_charge_rate_xid" dbColumn="(CASE WHEN tms_oversea_order_release.local_charge_rate_id IS NULL THEN '' ELSE REPLACE(tms_oversea_order_release.local_charge_rate_id,'TRINA.','') END)"/>
+    <string name="ocean_rate_xid" dbColumn="(CASE WHEN tms_oversea_order_release.ocean_rate_id IS NULL THEN '' ELSE REPLACE(tms_oversea_order_release.ocean_rate_id,'TRINA.','') END)"/>
+</query>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="order_release_line" name="or_lineQuery" verboseName="运输订单货物明细" sql="or_lineQuery.domain_name = 'TRINA' and or_lineQuery.packaged_item_gid!='DEFAULT'">
+
+  <join fetch="packaged_item_xid" localKey="packaged_item_gid" model="packaged_item" name="type" referKey="packaged_item_gid" title="产品"/>
+  <join fetch="order_base_line_xid,reservoir_area,power" localKey="obl_gid" model="order_base_line" name="obl" referKey="order_base_line_gid" title="基础订单明细"/>
+
+  <string name="total_mw" dbColumn="round(or_lineQuery.attribute2/1000000,4)"/>
+</query>

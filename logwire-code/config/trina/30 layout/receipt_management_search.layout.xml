@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="receipt_management_search" title="国内运单签收情况" use="lw-search-layout"  query="xx_receipt_management" keyFields="shipment_xid,attribute12,pod_no">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+                <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="运单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+            date1;
+          ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date2 = new Date(d.getTime() + 1000*60*60*24);
+            date2;
+          ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+        <field name = "shipment_xid"		 title = "运单号" 		   width="100"	use="lw-list-label" />
+        <field name = "attribute12" 			 title = "订舱/托书号"		width="150"	use="lw-list-label" />
+        <field name = "servprov_gid" 			 title = "承运商" 			width="70"	 use="lw-list-label" />
+        <field name = "leavetime" 		 title = "提货日期"  width="110"	use="lw-list-label" />
+        <field name = "power" 			 title = "标准功率(W)/档位" 		width="150"	 use="lw-list-label" />
+        <field name = "type" 		     title = "产品型号" 		width="100"	 use="lw-list-label" />
+        <field name = "ship_sale_type" 		     title = "销售类型" 		width="100"	 use="lw-list-label" />
+        <field name = "attribute9" 		 title = "司机姓名" 		width="70"	 use="lw-list-label" />
+        <field name = "attribute10" 		 title = "手机号" 		width="100"	 use="lw-list-label" />
+        <field name = "attribute11" 		 title = "车牌号" 		width="70"	 use="lw-list-label" />
+        <field name = "so" 			 title = "erp销售订单号" 		    width="110"	 use="lw-list-label" />
+        <field name = "podno" 			 title = "WMS出库单号" 		   width="200"	 use="lw-list-label" />
+        <field name = "pod_no" 			 title = "POD号" 		   width="200"	 use="lw-list-label" />
+        <field name = "pkgs" 			     title = "托数" 		   width="70"	 use="lw-list-label" />
+        <field name = "qty" 					 title = "数量" 		   width="100" use="lw-list-label"/>
+        <field name = "totalvol"  title = "总功率"		    width="100"	use="lw-list-label"/>
+        <field name = "eventdate" 	  			 title = "签收日期"	 width="110"	   	use="lw-list-label" />
+        <field name = "pi" 		 title = "合同号" 	   width="200"	 use="lw-list-label" />
+    </list>
+    <paging use="lw-paging" />
+</layout>

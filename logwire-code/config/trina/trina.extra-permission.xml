@@ -1,0 +1,212 @@
+<permissions>
+  <!-- 支架订单 -->
+  <permission url="query/tms_base_query/action/active_base_model" title="系统参数管理-启用/失效" />
+  <permission url="query/tms_port_query/action/portUpdateOpenPanel" title="交通港管理-批量更新" />
+  <permission url="query/tms_servprov_query/action/servprovUpdateOpenPanel" title="承运商管理-批量更新" />
+  <permission url="query/tms_supplier_query/action/servprovUpdateOpenPanel" title="供应商管理-批量更新" />
+  <permission url="query/tms_transportation_query/action/transportationUpdateOpenPanel" title="运输地点管理-批量更新" />
+  <!-- 支架订单 -->
+  <permission url="query/tms_order_release_query/action/support_or_confirm" title="支架订单-订单确认" />
+  <permission url="query/tms_order_release_query/action/support_or_confirm_cancel" title="支架订单-取消确认" />
+  <permission url="query/tms_order_release_query/action/order_release_batch_scheduling" title="支架订单-批量调度" />
+  <permission url="query/tms_order_release_query/action/order_release_batch_schedule_cancel" title="支架订单-取消调度" />
+  <permission url="query/tms_order_release_query/action/tms_or_BatchUpdateOpenPanel" title="支架订单-信息更新" />
+  <permission url="query/tms_order_release_query/action/order_release_filter_rate" title="支架订单-筛选费率" />
+  <permission url="query/tms_order_release_query/action/tms_oversea_settlement_search_export" title="支架订单-导出EXCEL" />
+  <!-- 国内支架订单 -->
+  <permission url="query/tms_inland_order_release/action/tbu_or_inland_import_group" title="国内支架订单-订单导入按钮组" />
+  <permission url="query/tms_inland_order_release/action/tbu_or_inland_import_export" title="国内支架订单-订单导入模板下载" />
+  <permission url="query/tms_inland_order_release/action/tbu_or_inland_import" title="国内支架订单-订单导入" />
+  <permission url="query/tms_inland_order_release/action/support_or_confirm" title="国内支架订单-订单确认" />
+  <permission url="query/tms_inland_order_release/action/support_or_confirm_cancel" title="国内支架订单-取消确认" />
+  <permission url="query/tms_inland_order_release/action/inland_batch_scheduling" title="国内支架订单-批量调度" />
+  <permission url="query/tms_inland_order_release/action/order_release_batch_schedule_cancel" title="国内支架订单-取消调度" />
+  <permission url="query/tms_inland_order_release/action/tms_inland_or_BatchUpdateOpenPanel" title="国内支架订单-信息更新" />
+  <permission url="query/tms_inland_order_release/action/tms_inland_filter_rate_openPanel" title="国内支架订单-筛选费率" />
+  <permission url="query/tms_inland_order_release/action/tms_inland_order_release_search_export" title="国内支架订单-导出EXCEL" />
+  <!-- 国际支架订单 -->
+  <permission url="query/tms_oversea_order_release/action/tbu_or_oversea_import_group" title="国际支架订单-订单导入按钮组" />
+  <permission url="query/tms_oversea_order_release/action/tbu_or_oversea_import_export" title="国际支架订单-订单导入模板下载" />
+  <permission url="query/tms_oversea_order_release/action/tbu_or_oversea_import" title="国际支架订单-订单导入" />
+  <permission url="query/tms_oversea_order_release/action/support_or_confirm" title="国际支架订单-订单确认" />
+  <permission url="query/tms_oversea_order_release/action/support_or_confirm_cancel" title="国际支架订单-取消确认" />
+  <permission url="query/tms_oversea_order_release/action/oversea_batch_scheduling" title="国际支架订单-批量调度" />
+  <permission url="query/tms_oversea_order_release/action/order_release_batch_schedule_cancel" title="国际支架订单-取消调度" />
+  <permission url="query/tms_oversea_order_release/action/tms_oversea_or_BatchUpdateOpenPanel" title="国际支架订单-信息更新" />
+  <permission url="query/tms_oversea_order_release/action/go_to_tms_oversea_filter_rate" title="国际支架订单-筛选费率" />
+  <permission url="query/tms_oversea_order_release/action/tms_oversea_order_release_search_export" title="国际支架订单-导出EXCEL" />
+  <!-- 支架运单 -->
+  <permission url="query/tms_shipment_query/action/tms_packing_information_import_group" title="支架运单-做箱资料导入按钮组" />
+  <permission url="query/tms_shipment_query/action/tms_packing_information_import_export" title="支架运单-做箱资料导入模板下载" />
+  <permission url="query/tms_shipment_query/action/tms_packing_information_import" title="支架运单-做箱资料导入" />
+  <permission url="query/tms_shipment_query/action/tms_shipment_event_update" title="支架运单-进度更新" />
+  <permission url="query/tms_shipment_query/action/tms_ship_schedule_BatchUpdateOpenPanel" title="支架运单-修改船期" />
+  <permission url="query/tms_shipment_query/action/shipScheduleUpdateOpenPanel" title="支架运单-船期修改记录" />
+  <permission url="query/tms_shipment_query/action/bill_of_lading_upload" title="支架运单-提单上传" />
+  <permission url="query/tms_shipment_query/action/upload_pod_file" title="支架运单-POD上传" />
+  <permission url="query/tms_shipment_query/action/pod_batch_download" title="支架运单-POD批量下载" />
+  <permission url="query/tms_shipment_query/action/tmsInlandMeandateGroup" title="支架运单-委托书按钮组" />
+  <permission url="query/tms_shipment_query/action/tmsInlandMeandatePdf" title="支架运单-委托书PDF预览" />
+  <permission url="query/tms_shipment_query/action/tmsInlandMeandateExcel" title="支架运单-委托书EXCEL下载" />
+  <permission url="query/tms_shipment_query/action/sendTmsInlandMeandate" title="支架运单-发送委托书" />
+  <permission url="query/tms_shipment_query/action/deleteTmsInlandMeandate" title="支架运单-删除委托书发送记录" />
+  <permission url="query/tms_shipment_query/action/logistics_confirm" title="支架运单-物流确认" />
+  <permission url="query/tms_shipment_query/action/logistics_confirm_cancel" title="支架运单-物流取消确认" />
+  <permission url="query/tms_shipment_query/action/project_manager_confirm" title="支架运单-项目经理/运营确认" />
+  <permission url="query/tms_shipment_query/action/project_manager_confirm_cancel" title="支架运单-项目经理/运营取消确认" />
+  <permission url="query/tms_shipment_query/action/back_to_order_release" title="支架运单-退回到订单" />
+  <permission url="query/tms_shipment_query/action/tms_shipment_search_export" title="支架运单-导出EXCEL" />
+  <permission url="query/tms_shipment_query/action/tms_shipment_node_export" title="支架运单-节点信息导出" />
+  <permission url="query/tms_shipment_query/action/tms_road_order_release_export" title="支架运单-陆运调度信息导出" />
+  <permission url="query/tms_shipment_query/action/tms_road_order_release_import" title="支架运单-陆运调度信息导入" />
+  <permission url="query/tms_shipment_query/action/open_tms_update_pc_info_panel" title="支架运单-修改派车信息" />
+  <permission url="query/tms_shipment_query/action/change_project_manager" title="支架运单-修改项目经理" />
+  <permission url="query/tms_shipment_query/action/fob_change_serv" title="支架运单-FOB修改承运商" />
+  <permission url="query/tms_shipment_query/action/close_shipment" title="支架运单-运单关闭" />
+  <permission url="query/tms_shipment_query/action/bs_expense_entry" title="支架运单-费用录入" />
+  <!-- 国内支架运单 -->
+  <permission url="query/tms_inland_shipment/action/tms_shipment_event_update" title="国内支架运单-进度更新" />
+  <permission url="query/tms_inland_shipment/action/upload_pod_file" title="国内支架运单-POD上传" />
+  <permission url="query/tms_inland_shipment/action/pod_batch_download" title="国内支架运单-POD批量下载" />
+  <permission url="query/tms_inland_shipment/action/tmsInlandMeandateGroup" title="国内支架运单-委托书按钮组" />
+  <permission url="query/tms_inland_shipment/action/tmsInlandMeandatePdf" title="国内支架运单-委托书PDF预览" />
+  <permission url="query/tms_inland_shipment/action/tmsInlandMeandateExcel" title="国内支架运单-委托书EXCEL下载" />
+  <permission url="query/tms_inland_shipment/action/sendTmsInlandMeandate" title="国内支架运单-发送委托书" />
+  <permission url="query/tms_inland_shipment/action/deleteTmsInlandMeandate" title="国内支架运单-删除委托书发送记录" />
+  <permission url="query/tms_inland_shipment/action/logistics_confirm" title="国内支架运单-物流确认" />
+  <permission url="query/tms_inland_shipment/action/logistics_confirm_cancel" title="国内支架运单-物流取消确认" />
+  <permission url="query/tms_inland_shipment/action/project_manager_confirm" title="国内支架运单-项目经理确认" />
+  <permission url="query/tms_inland_shipment/action/project_manager_confirm_cancel" title="国内支架运单-项目经理取消确认" />
+  <permission url="query/tms_inland_shipment/action/back_to_order_release" title="国内支架运单-退回到订单" />
+  <permission url="query/tms_inland_shipment/action/tms_inland_shipment_search_export" title="国内支架运单-导出EXCEL" />
+  <permission url="query/tms_inland_shipment/action/tms_shipment_node_export" title="国内支架运单-节点信息导出" />
+  <permission url="query/tms_inland_shipment/action/tms_road_order_release_export" title="国内支架运单-陆运调度信息导出" />
+  <permission url="query/tms_inland_shipment/action/tms_road_order_release_import" title="国内支架运单-陆运调度信息导入" />
+  <permission url="query/tms_inland_shipment/action/open_tms_update_pc_info_panel" title="国内支架运单-修改派车信息" />
+  <permission url="query/tms_inland_shipment/action/change_project_manager" title="国内支架运单-修改项目经理" />
+  <permission url="query/tms_inland_shipment/action/close_shipment" title="国内支架运单-运单关闭" />
+  <permission url="query/tms_inland_shipment/action/bs_expense_entry" title="国内支架运单-费用录入" />
+  <!-- 国际支架运单 -->
+  <permission url="query/tms_oversea_shipment/action/tms_packing_information_import_group" title="国际支架运单-做箱资料导入按钮组" />
+  <permission url="query/tms_oversea_shipment/action/tms_packing_information_import_export" title="国际支架运单-做箱资料导入模板下载" />
+  <permission url="query/tms_oversea_shipment/action/tms_packing_information_import" title="国际支架运单-做箱资料导入" />
+  <permission url="query/tms_oversea_shipment/action/tms_shipment_event_update" title="国际支架运单-进度更新" />
+  <permission url="query/tms_oversea_shipment/action/tms_ship_schedule_BatchUpdateOpenPanel" title="支架运单-修改船期" />
+  <permission url="query/tms_oversea_shipment/action/shipScheduleUpdateOpenPanel" title="支架运单-船期修改记录" />
+  <permission url="query/tms_oversea_shipment/action/bill_of_lading_upload" title="国际支架运单-提单上传" />
+  <permission url="query/tms_oversea_shipment/action/upload_pod_file" title="国际支架运单-POD上传" />
+  <permission url="query/tms_oversea_shipment/action/pod_batch_download" title="国际支架运单-POD批量下载" />
+  <permission url="query/tms_oversea_shipment/action/logistics_confirm" title="国际支架运单-物流确认" />
+  <permission url="query/tms_oversea_shipment/action/logistics_confirm_cancel" title="国际支架运单-物流取消确认" />
+  <permission url="query/tms_oversea_shipment/action/project_manager_confirm" title="国际支架运单-运营确认" />
+  <permission url="query/tms_oversea_shipment/action/project_manager_confirm_cancel" title="国际支架运单-运营取消确认" />
+  <permission url="query/tms_oversea_shipment/action/back_to_order_release" title="国际支架运单-退回到订单" />
+  <permission url="query/tms_oversea_shipment/action/tms_oversea_shipment_search_export" title="国际支架运单-导出EXCEL" />
+  <permission url="query/tms_oversea_shipment/action/tms_shipment_node_export" title="国际支架运单-节点信息导出" />
+  <permission url="query/tms_oversea_shipment/action/tms_road_order_release_export" title="国际支架运单-陆运调度信息导出" />
+  <permission url="query/tms_oversea_shipment/action/tms_road_order_release_import" title="国际支架运单-陆运调度信息导入" />
+  <permission url="query/tms_oversea_shipment/action/open_tms_update_pc_info_panel" title="国际支架运单-修改派车信息" />
+  <permission url="query/tms_oversea_shipment/action/fob_change_serv" title="国际支架运单-FOB修改承运商" />
+  <permission url="query/tms_oversea_shipment/action/close_shipment" title="国际支架运单-运单关闭" />
+  <permission url="query/tms_oversea_shipment/action/bs_expense_entry" title="国际支架运单-费用录入" />
+  <!-- 支架结算单 -->
+  <permission url="query/tms_settlement_query/action/tms_settlement_rebms1" title="支架结算-重新计费" />
+  <permission url="query/tms_settlement_query/action/tms_ser_audit" title="支架结算-承运商确认" />
+  <permission url="query/tms_settlement_query/action/tms_log_audit" title="支架结算-物流审批" />
+  <permission url="query/tms_settlement_query/action/tms_cus_audit" title="支架结算-单证关务审批" />
+  <permission url="query/tms_settlement_query/action/tms_fin1_audit" title="支架结算-一级财务审批" />
+  <permission url="query/tms_settlement_query/action/tms_pur_audit" title="支架结算-采购审批" />
+  <permission url="query/tms_settlement_query/action/tms_fin_audit" title="支架结算-二级财务审批" />
+  <permission url="query/tms_settlement_query/action/tmsShipmentCheck" title="支架结算-手工生成对账单" />
+  <permission url="query/tms_settlement_query/action/expense_entry" title="支架结算-费用录入" />
+  <permission url="query/tms_settlement_query/action/tms_sp_BatchUpdateOpenPanel" title="支架结算-批量更新" />
+  <permission url="query/tms_settlement_query/action/tms_settlement_cost_export" title="支架结算-费用明细导出" />
+  <permission url="query/tms_settlement_query/action/tms_settlement_search_export" title="支架结算-导出EXCEL" />
+  <permission url="query/tms_settlement_query/action/tms_tax_rate_BatchUpdateOpenPanel" title="支架结算-批量更新税率" />
+  <permission url="query/tms_settlement_query/action/tms_cost_center_BatchUpdateOpenPanel" title="支架结算-批量更新成本中心" />
+  <!-- 国内支架结算单 -->
+  <permission url="query/tms_inland_settlement_query/action/tms_settlement_rebms1" title="国内支架结算-重新计费" />
+  <permission url="query/tms_inland_settlement_query/action/tms_ser_audit" title="国内支架结算-承运商确认" />
+  <permission url="query/tms_inland_settlement_query/action/tms_log_audit" title="国内支架结算-物流审批" />
+  <permission url="query/tms_inland_settlement_query/action/tms_fin1_audit" title="国内支架结算-一级财务审批" />
+  <permission url="query/tms_inland_settlement_query/action/tms_pur_audit" title="国内支架结算-采购审批" />
+  <permission url="query/tms_inland_settlement_query/action/tms_fin_audit" title="国内支架结算-二级财务审批" />
+  <permission url="query/tms_inland_settlement_query/action/tmsShipmentCheck" title="国内支架结算-手工生成对账单" />
+  <permission url="query/tms_inland_settlement_query/action/expense_entry" title="国内支架结算-费用录入" />
+  <permission url="query/tms_inland_settlement_query/action/tms_sp_BatchUpdateOpenPanel" title="国内支架结算-批量更新" />
+  <permission url="query/tms_inland_settlement_query/action/tms_settlement_cost_export" title="国内支架结算-费用明细导出" />
+  <permission url="query/tms_inland_settlement_query/action/tms_inland_settlement_search_export" title="国内支架结算-导出EXCEL" />
+  <permission url="query/tms_inland_settlement_query/action/tms_tax_rate_BatchUpdateOpenPanel" title="国内支架结算-批量更新税率" />
+  <permission url="query/tms_settlement_query/action/tms_cost_center_BatchUpdateOpenPanel" title="支架结算-批量更新成本中心" />
+
+  <!-- 国际支架结算单 -->
+  <permission url="query/tms_oversea_settlement_query/action/tms_settlement_rebms1" title="国际支架结算-重新计费" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_ser_audit" title="国际支架结算-承运商确认" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_log_audit" title="国际支架结算-物流审批" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_cus_audit" title="国际支架结算-单证关务审批" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_fin1_audit" title="国际支架结算-一级财务审批" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_pur_audit" title="国际支架结算-采购审批" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_fin_audit" title="国际支架结算-二级财务审批" />
+  <permission url="query/tms_oversea_settlement_query/action/tmsShipmentCheck" title="国际支架结算-手工生成对账单" />
+  <permission url="query/tms_oversea_settlement_query/action/expense_entry" title="国际支架结算-费用录入" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_sp_BatchUpdateOpenPanel" title="国际支架结算-批量更新" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_settlement_cost_export" title="国际支架结算-费用明细导出" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_oversea_settlement_search_export" title="国际支架结算-导出EXCEL" />
+  <permission url="query/tms_oversea_settlement_query/action/tms_tax_rate_BatchUpdateOpenPanel" title="国际支架结算-批量更新税率" />
+  <permission url="query/tms_settlement_query/action/tms_cost_center_BatchUpdateOpenPanel" title="支架结算-批量更新成本中心" />
+
+  <!-- 结算单费用明细 -->
+  <permission url="query/tms_settlement_cost/action/settlement_cost_save" title="结算单费用明细-保存" />
+  <!-- 支架补差审核 -->
+  <permission url="query/tms_settlementQuery_c/action/tms_ser_audit_c" title="支架补差审核-承运商确认" />
+  <permission url="query/tms_settlementQuery_c/action/tms_log_audit_c" title="支架补差审核-物流审批" />
+  <permission url="query/tms_settlementQuery_c/action/tms_cus_audit_c" title="支架补差审核-单证关务审批" />
+  <permission url="query/tms_settlementQuery_c/action/tms_fin1_audit_c" title="支架补差审核-一级财务审批" />
+  <permission url="query/tms_settlementQuery_c/action/tms_pur_audit_c" title="支架补差审核-采购审批" />
+  <permission url="query/tms_settlementQuery_c/action/tms_fin_audit_c" title="支架补差审核-二级财务审批" />
+  <permission url="query/tms_settlementQuery_c/action/tms_settlementQuerySearch_c_export" title="支架补差审核-导出EXCEL" />
+  <!-- 对账单 -->
+  <permission url="query/tms_checkbookQuery/action/tmsCheckbookSearchOpenPanel" title="对账单-查看费用明细" />
+  <permission url="query/tms_checkbookQuery/action/tms_checkbook_line_export" title="对账单-费用明细导出" />
+  <permission url="query/tms_checkbookQuery/action/tms_checkbookQuerySearch_export" title="对账单-导出EXCEL" />
+  <permission url="query/tms_checkbookQuery/action/tms_checkbook_fin1_audit" title="对账单-一级财务审批" />
+  <permission url="query/tms_checkbookQuery/action/tms_checkbook_fin_audit" title="对账单-二级财务审批" />
+  <permission url="query/tms_checkbookQuery/action/tms_checkbook_end" title="对账单-对账完成" />
+  <!-- 国内对账单 -->
+  <permission url="query/tms_checkbookInlandQuery/action/tmsCheckbookSearchOpenPanel" title="国内对账单-查看费用明细" />
+  <permission url="query/tms_checkbookInlandQuery/action/tms_checkbook_line_export" title="国内对账单-费用明细导出" />
+  <permission url="query/tms_checkbookInlandQuery/action/tms_checkbookQuerySearch_export" title="国内对账单-导出EXCEL" />
+  <permission url="query/tms_checkbookInlandQuery/action/tms_checkbook_fin1_audit" title="国内对账单-一级财务审批" />
+  <permission url="query/tms_checkbookInlandQuery/action/tms_checkbook_fin_audit" title="国内对账单-二级财务审批" />
+  <permission url="query/tms_checkbookInlandQuery/action/tms_checkbook_end" title="国内对账单-对账完成" />
+  <!-- 国际对账单 -->
+  <permission url="query/tms_checkbookOverseaQuery/action/tmsCheckbookSearchOpenPanel" title="国际对账单-查看费用明细" />
+  <permission url="query/tms_checkbookOverseaQuery/action/tms_checkbook_line_export" title="国际对账单-费用明细导出" />
+  <permission url="query/tms_checkbookOverseaQuery/action/tms_checkbookQuerySearch_export" title="国际对账单-导出EXCEL" />
+  <permission url="query/tms_checkbookOverseaQuery/action/tms_checkbook_fin1_audit" title="国际对账单-一级财务审批" />
+  <permission url="query/tms_checkbookOverseaQuery/action/tms_checkbook_fin_audit" title="国际对账单-二级财务审批" />
+  <permission url="query/tms_checkbookOverseaQuery/action/tms_checkbook_end" title="国际对账单-对账完成" />
+  <!-- 国内支架陆运费率 -->
+  <permission url="query/inland_transport_rateQuery/action/inland_transport_rateQuery_import_group" title="国内支架陆运费率-导入按钮组" />
+  <permission url="query/inland_transport_rateQuery/action/inland_transport_rateQuery_import_export" title="国内支架陆运费率-导入模板下载" />
+  <permission url="query/inland_transport_rateQuery/action/inland_transport_rateQuery_import" title="国内支架陆运费率-导入" />
+  <permission url="query/inland_transport_rateQuery/action/inland_transport_rateQuerySearch_export" title="国内支架陆运费率-导出EXCEL" />
+  <!-- 国际支架拖车费率 -->
+  <permission url="query/oversea_inland_rateQuery/action/oversea_inland_rateQuery_import_group" title="国际支架拖车费率-导入按钮组" />
+  <permission url="query/oversea_inland_rateQuery/action/oversea_inland_rateQuery_import_export" title="国际支架拖车费率-导入模板下载" />
+  <permission url="query/oversea_inland_rateQuery/action/oversea_inland_rateQuery_import" title="国际支架拖车费率-导入" />
+  <permission url="query/oversea_inland_rateQuery/action/oversea_inland_rateQuerySearch_export" title="国际支架拖车费率-导出EXCEL" />
+  <!-- localCharge -->
+  <permission url="query/local_charge_rateQuery/action/local_charge_rateQuery_import_group" title="localCharge-导入按钮组" />
+  <permission url="query/local_charge_rateQuery/action/local_charge_rateQuery_import_export" title="localCharge-导入模板下载" />
+  <permission url="query/local_charge_rateQuery/action/local_charge_rateQuery_import" title="localCharge-导入" />
+  <permission url="query/local_charge_rateQuery/action/local_charge_rateQuerySearch_export" title="localCharge-导出EXCEL" />
+  <!-- 国际支架海运费率 -->
+  <permission url="query/ocean_rateQuery/action/ocean_rateQuery_import_group" title="国际支架海运费率-导入按钮组" />
+  <permission url="query/ocean_rateQuery/action/ocean_rateQuery_import_export" title="国际支架海运费率-导入模板下载" />
+  <permission url="query/ocean_rateQuery/action/ocean_rateQuery_import" title="国际支架海运费率-导入" />
+  <permission url="query/ocean_rateQuery/action/ocean_rateQuerySearch_export" title="国际支架海运费率-导出EXCEL" />
+
+  <!-- 组件对账单 -->
+  <permission url="query/checkbook_Query/action/checkbook_end1" title="组件对账单-对账完成" />
+</permissions>

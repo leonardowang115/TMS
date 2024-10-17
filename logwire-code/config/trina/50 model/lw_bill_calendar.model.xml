@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="账期">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="bill_calendar_id" nullable="false" primaryKey="true" verboseName="bill_calendar_id"/>
+        <string decimalPlaces="0" length="50" name="dis_label" nullable="true" primaryKey="false" verboseName="时间段"/>
+        <string length="10" name="year" nullable="true" primaryKey="false" verboseName="年"/>
+        <string length="10" name="month" nullable="true" primaryKey="false" verboseName="月"/>
+        <string length="10" name="week" nullable="true" primaryKey="false" verboseName="周"/>
+        <date decimalPlaces="0" length="0" name="start_date" nullable="true" primaryKey="false" verboseName="开始时间"/>
+        <date decimalPlaces="0" length="0" name="end_date" nullable="true" primaryKey="false" verboseName="结束时间"/>
+        <!-- <integer decimalPlaces="0" length="0" name="flag" defaultValue="0"  nullable="true" primaryKey="false" verboseName="flag"/> -->
+
+        <choice choicesCategory="calendar_flag" defaultValue="0" decimalPlaces="0" length="200" name="flag" nullable="true" primaryKey="false" verboseName="flag" />
+
+        <string decimalPlaces="0" defaultValue="未生成" length="200" name="bill_status" nullable="true" primaryKey="false" verboseName="账单状态"/>
+        <string decimalPlaces="0" defaultValue="未生成" length="200" name="accured_expense_status" nullable="true" primaryKey="false" verboseName="预提状态"/>
+
+        <string decimalPlaces="0" length="50" name="business_type" nullable="true" primaryKey="false" verboseName="业务类型(国内/海外)"/>
+    </fields>
+</model>

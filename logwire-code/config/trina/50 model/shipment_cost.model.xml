@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="shipment_cost" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="运费明细">
+  <fields>
+    <string decimalPlaces="0" length="200" name="shipment_cost_seqno" nullable="false" primaryKey="true" verboseName="运费明细id"/>
+    <foreignKey decimalPlaces="0" length="200" name="shipment_gid" nullable="true" otherModel="shipment" primaryKey="false" verboseName="运单gid"/>
+    <choice choicesCategory="otm费用分类" decimalPlaces="0" length="400" name="cost_type" nullable="true" primaryKey="false" verboseName="otm费用分类"/>
+    <decimal decimalPlaces="3" maxDigits="10" name="cost" nullable="true" primaryKey="false" verboseName="费用金额"/>
+    <choice choicesCategory="币种" decimalPlaces="0" length="400" name="cost_gid" nullable="true" primaryKey="false" verboseName="币种"/>
+    <decimal decimalPlaces="0" maxDigits="10" name="cost_base" nullable="true" primaryKey="false" verboseName="费用base"/>
+    <foreignKey decimalPlaces="0" length="200" name="accessorial_code_gid" nullable="true" otherModel="accessorial_code" primaryKey="false" verboseName="费用类型"/>
+    <foreignKey decimalPlaces="0" length="200" name="rate_geo_cost_group_gid" nullable="true" otherModel="rate_geo_cost_group" primaryKey="false" verboseName="费率组id"/>
+    <foreignKey decimalPlaces="0" length="200" name="rate_geo_cost_seq" nullable="true" otherModel="rate_geo_cost" primaryKey="false" verboseName="费率id"/>
+    <string decimalPlaces="0" length="400" name="tracking_number" nullable="true" primaryKey="false" verboseName="费用说明"/>
+    <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户" />
+    <!-- <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/> -->
+    <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+    <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    <string length="100" name="is_weighted" nullable="true" primaryKey="false" verboseName="otm not null"/>
+    <string length="100" name="exchange_rate_gid" nullable="true" primaryKey="false" verboseName="otm not null"/>
+    <string length="100" name="is_cost_fixed" nullable="true" primaryKey="false" verboseName="otm not null"/>
+    <string length="100" name="process_as_flow_thru" nullable="true" primaryKey="false" verboseName="otm not null"/>
+    <!-- <string length="150" name="log_audit_user" nullable="true" primaryKey="false"  verboseName="物流审核人"   /> -->
+    <dateTime name="log_audit_date" nullable="true" primaryKey="false"  verboseName="物流审核时间"   />
+    <!-- <string length="150" name="fin_audit_user" nullable="true" primaryKey="false"  verboseName="二级财务审核人"   /> -->
+    <dateTime name="fin_audit_date" nullable="true" primaryKey="false"  verboseName="二级财务审核时间"   />
+    <!-- <string length="150" name="pur_audit_user" nullable="true" primaryKey="false"  verboseName="采购审核人"   /> -->
+    <dateTime name="pur_audit_date" nullable="true" primaryKey="false"  verboseName="采购审核时间"   />
+    <!-- <string length="150" name="fin1_audit_user" nullable="true" primaryKey="false"  verboseName="一级财务审核人"   /> -->
+    <dateTime name="fin1_audit_date" nullable="true" primaryKey="false"  verboseName="一级财务审核时间"   />
+    <string length="2000" name="remark" nullable="true" primaryKey="false" verboseName="审批意见"/>
+    <choice choicesCategory = "settlement_status" decimalPlaces="0" length="200" name="user_defined4_icon_gid" nullable="true" primaryKey="false" verboseName="Settlement Status" />
+    <foreignKey length="200" name="shipment_bill_id" nullable="true" otherModel="lw_shipment_bill" primaryKey="false" verboseName="账期-运单费用id"/>
+    <foreignKey length="200" name="bill_calendar_id" nullable="true" otherModel="lw_bill_calendar" primaryKey="false" verboseName="账期id"/>
+    <string length="150" name="checkbook" nullable="true" primaryKey="false"  verboseName="是否已经生成对账单"   />
+    <string length="200" name="erp_type"  verboseName="erp类型"   />
+    <string length="200" name="tax_rate"  verboseName="税点"   />
+    <!-- 0没有1有 -->
+    <string length="30" name="accessorial_code"  verboseName="会计科目"   />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="log_audit_user" nullable="true" primaryKey="false" verboseName="物流审核人" />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="pur_audit_user" nullable="true" primaryKey="false" verboseName="采购审核人" />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="fin_audit_user" nullable="true" primaryKey="false" verboseName="二级财务审核人" />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="fin1_audit_user" nullable="true" primaryKey="false" verboseName="一级财务审核人" />
+
+    <!-- 新增驳回处理人字段 -->
+    <!-- user_defined5_icon_gid暂时保留 -->
+    <!-- <choice choicesCategory="settlement_stage" decimalPlaces="0" length="200" name="user_defined5_icon_gid" nullable="true" primaryKey="false" verboseName="结算单处理阶段" /> -->
+    <choice choicesCategory="settlement_stage" decimalPlaces="0" length="200" name="user_defined6_icon_gid" nullable="true" primaryKey="false" verboseName="结算单处理阶段" />
+    <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="cus_audit_user" nullable="true" primaryKey="false" verboseName="关务审核人" />
+    <dateTime name="cus_audit_date" nullable="true" primaryKey="false"  verboseName="关务审核时间"/>
+    <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="doc_audit_user" nullable="true" primaryKey="false" verboseName="单证审核人" />
+    <dateTime name="doc_audit_date" nullable="true" primaryKey="false"  verboseName="单证审核时间"/>
+    <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="hn_operations_user" nullable="true" primaryKey="false" verboseName="海南运营审核人" />
+    <dateTime name="hn_operations_date" nullable="true" primaryKey="false"  verboseName="海南运营审核时间"/>
+    <!-- <string length="150" name="clearing_company" nullable="true" primaryKey="false"  verboseName="结算公司"/> -->
+    <choice choicesCategory="clearingcompany" decimalPlaces="0" length="150" name="clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
+
+    <integer name = "clearing_company_erpid" nullable="true" primaryKey="false"  verboseName="ERP结算公司id"/>
+    <integer name = "serial_no" nullable="true" primaryKey="false"  verboseName="serial_no"/>
+
+    <!-- <string length="150" name="clearing_company_internal" nullable="true" primaryKey="false" verboseName="内部结算公司"/> -->
+    <choice choicesCategory="clearingcompany" decimalPlaces="0" length="150" name="clearing_company_internal" nullable="true" primaryKey="false" verboseName="内部结算公司"/>
+    <string length="150" name="cost_center" nullable="true" primaryKey="false" verboseName="cost_center"/>
+    <integer name="internal_erpid" nullable="true" primaryKey="false"  verboseName="内部ERP结算公司id"/>
+    <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_abnormal_fee" nullable="true" primaryKey="false" verboseName="是否异常费用"/>
+
+  </fields>
+</model>

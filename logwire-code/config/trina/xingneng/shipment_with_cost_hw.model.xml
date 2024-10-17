@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="shipment_with_cost_hw" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="运单">
+  <fields>
+    <string decimalPlaces="0" length="150" name="shipment_gid" nullable="true" primaryKey="true" verboseName="shipment_gid"/>
+    <string decimalPlaces="0" length="150" name="shipment_xid" nullable="true" primaryKey="false" verboseName="shipment_xid"/>
+    <string decimalPlaces="0" length="150" name="shipment_name" nullable="true" primaryKey="false" verboseName="shipment_name"/>
+    <decimal decimalPlaces="2" maxDigits="10" name="total_actual_cost" nullable="true" primaryKey="false" verboseName="Cost"/>
+    <decimal decimalPlaces="2" maxDigits="10" name="total_actual_cost_rmb" nullable="true" primaryKey="false" verboseName="Cost Rmb"/>
+    <decimal decimalPlaces="2" maxDigits="10" name="total_actual_cost_usd" nullable="true" primaryKey="false" verboseName="Cost Usd"/>
+    <string decimalPlaces="0" length="150" name="t_actual_cost_currency_gid" nullable="true" primaryKey="false" verboseName="Cost Base Currency"/>
+    <decimal decimalPlaces="3" maxDigits="10" name="attribute_currency1" nullable="true" primaryKey="false" verboseName="Adjustment"/>
+    <decimal decimalPlaces="3" maxDigits="10" name="attribute_currency2" nullable="true" primaryKey="false" verboseName="total_base_cost"/>
+    <string decimalPlaces="0" length="150" name="parcel_zone" nullable="true" primaryKey="false" verboseName="parcel_zone"/>
+    <string decimalPlaces="0" length="150" name="attribute1" nullable="true" primaryKey="false" verboseName="attribute1"/>
+    <string decimalPlaces="0" length="150" name="attribute2" nullable="true" primaryKey="false" verboseName="attribute2"/>
+    <choice choicesCategory="clearingcompany" decimalPlaces="0" length="150" name="ATTRIBUTE3" nullable="true" primaryKey="false" verboseName="ERP结算公司"/>
+    <string decimalPlaces="0" length="150" name="attribute4" nullable="true" primaryKey="false" verboseName="attribute4"/>
+    <string decimalPlaces="0" length="150" name="attribute5" nullable="true" primaryKey="false" verboseName="attribute5"/>
+    <string decimalPlaces="0" length="150" name="attribute8" nullable="true" primaryKey="false" verboseName="attribute8"/>
+    <string decimalPlaces="0" length="150" name="attribute11" nullable="true" primaryKey="false" verboseName="attribute11"/>
+    <string decimalPlaces="0" length="150" name="attribute12" nullable="true" primaryKey="false" verboseName="attribute12"/>
+    <string decimalPlaces="0" length="150" name="attribute14" nullable="true" primaryKey="false" verboseName="attribute14"/>
+    <!-- <string decimalPlaces="0" length="150" name="attribute15" nullable="true" primaryKey="false" verboseName="attribute15"/> -->
+    <choice choicesCategory="zone" decimalPlaces="0" length="150" name="ATTRIBUTE17"  verboseName="销售区域"/>
+
+    <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="Insert Date"/>
+    <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="Update Date"/>
+    <choice choicesCategory = "user_id"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="Insert User"/>
+    <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="Update User"/>
+    <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="Domain"/>
+
+    <choice choicesCategory = "运单类型" decimalPlaces="0" length="200" name="ATTRIBUTE_NUMBER4" nullable="true" primaryKey="false" verboseName="Shipment Mode">
+      <helpText>1=陆运段2=拖车段3=水运段</helpText>
+    </choice>
+    <string decimalPlaces="0" length="150" name="first_equipment_group_gid" nullable="true" primaryKey="false" verboseName="first_equipment_group_gid"/>
+    <choice choicesCategory = "settlement_status" decimalPlaces="0" length="200" name="user_defined4_icon_gid" nullable="true" primaryKey="false" verboseName="Settlement Status" />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="log_audit_user" nullable="true" primaryKey="false" verboseName="物流审核人" />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="pur_audit_user" nullable="true" primaryKey="false" verboseName="采购审核人" />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="hn_operations_user" nullable="true" primaryKey="false" verboseName="海南运营审核人" />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="fin_audit_user" nullable="true" primaryKey="false" verboseName="二级财务审核人" />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="fin1_audit_user" nullable="true" primaryKey="false" verboseName="一级财务审核人" />
+    <dateTime name="log_audit_date" nullable="true" primaryKey="false"  verboseName="物流审核时间" />
+    <dateTime name="fin_audit_date" nullable="true" primaryKey="false"  verboseName="二级财务审核时间"/>
+    <dateTime name="pur_audit_date" nullable="true" primaryKey="false"  verboseName="采购审核时间"/>
+    <dateTime name="hn_operations_date" nullable="true" primaryKey="false"  verboseName="海南运营审核时间"/>
+    <dateTime name="fin1_audit_date" nullable="true" primaryKey="false"  verboseName="一级财务审核时间"/>
+    <string decimalPlaces="0" length="150" name="remark" nullable="true" primaryKey="false" verboseName="remark"/>
+    <string decimalPlaces="0" length="10" name="total_ship_unit_count" nullable="true" primaryKey="false" verboseName="real_total_ship_unit_count"/>
+    <choice choicesCategory="settlement_stage" decimalPlaces="0" length="200" name="user_defined6_icon_gid" nullable="true" primaryKey="false" verboseName="结算单处理阶段" />
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="cus_audit_user" nullable="true" primaryKey="false" verboseName="cus_audit_user" />
+    <dateTime name="cus_audit_date" nullable="true" primaryKey="false"  verboseName="关务审核时间"/>
+    <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="doc_audit_user" nullable="true" primaryKey="false" verboseName="doc_audit_user" />
+    <dateTime name="doc_audit_date" nullable="true" primaryKey="false"  verboseName="单证审核时间"/>
+    <decimal decimalPlaces="" maxDigits="10" name="attribute_number7" nullable="true" primaryKey="false" verboseName="总功率"/>
+    <string decimalPlaces="0" length="150" name="inco_term_gid" nullable="true" primaryKey="false" verboseName="shipment_gid"/>
+    <choice choicesCategory="clearingcompany" decimalPlaces="0" length="150" name="attribute3_inner" nullable="true" primaryKey="false" verboseName="内部结算公司"/>
+    <string decimalPlaces="0" length="150" name="HAINAN_ATTRIBUTE1" nullable="true" primaryKey="false" verboseName="海南结算公司"/>
+    <decimal decimalPlaces="6" maxDigits="12" name="HAINAN_ATTRIBUTE_NUMBER5" nullable="true" primaryKey="false" verboseName="占用额度"/>
+    <decimal decimalPlaces="6" maxDigits="12" name="HAINAN_ATTRIBUTE_NUMBER6" nullable="true" primaryKey="false" verboseName="正向汇率"/>
+    <decimal decimalPlaces="6" maxDigits="12" name="HAINAN_ATTRIBUTE_NUMBER8" nullable="true" primaryKey="false" verboseName="加成比例"/>
+
+    <string decimalPlaces="0" length="150" name="ship_attribute_currency3" nullable="true" primaryKey="false" verboseName="ship_attribute_currency3"/>
+    <string decimalPlaces="0" length="150" name="ship_checkbook_id" nullable="true" primaryKey="false" verboseName="ship_checkbook_id"/>
+    <string decimalPlaces="0" length="150" name="ship_erp_return" nullable="true" primaryKey="false" verboseName="ship_erp_return"/>
+    <decimal decimalPlaces="2" maxDigits="10" name="total_cost_currency1_rmb" nullable="true" primaryKey="false" verboseName="total_cost_currency1_rmb"/>
+    <decimal decimalPlaces="2" maxDigits="10" name="total_cost_currency1_usd" nullable="true" primaryKey="false" verboseName="total_cost_currency1_usd"/>
+    <!-- <decimal decimalPlaces="2" maxDigits="10" name="ship_pod_count" nullable="true" primaryKey="false" verboseName="ship_pod_count"/> -->
+    <decimal decimalPlaces="2" maxDigits="10" name="truck_count" nullable="true" primaryKey="false" verboseName="truck_count"/>
+    <decimal decimalPlaces="2" maxDigits="10" name="sumcostdetail" nullable="true" primaryKey="false" verboseName="sumcostdetail"/>
+
+    <string decimalPlaces="0" length="150" name="sour_location_name" nullable="true" primaryKey="false" verboseName="sour_location_name"/>
+    <string decimalPlaces="0" length="150" name="dest_location_name" nullable="true" primaryKey="false" verboseName="dest_location_name"/>
+    <string decimalPlaces="0" length="150" name="serv_location_name" nullable="true" primaryKey="false" verboseName="serv_location_name"/>
+    <string decimalPlaces="0" length="150" name="serv_location_xid" nullable="true" primaryKey="false" verboseName="serv_location_xid"/>
+    <string decimalPlaces="0" length="150" name="rate_geo_attribute11" nullable="true" primaryKey="false" verboseName="rate_geo_attribute11"/>
+    <string decimalPlaces="0" length="150" name="rate_geo_attribute20" nullable="true" primaryKey="false" verboseName="rate_geo_attribute20"/>
+    <string decimalPlaces="0" length="150" name="vessel_xid_detail" nullable="true" primaryKey="false" verboseName="vessel_xid_detail"/>
+    <string decimalPlaces="0" length="150" name="vessel_xid" nullable="true" primaryKey="false" verboseName="vessel_xid"/>
+    <string decimalPlaces="0" length="150" name="sale_type" nullable="true" primaryKey="false" verboseName="sale_type"/>
+    <!-- <string decimalPlaces="0" length="150" name="budget_id" nullable="true" primaryKey="false" verboseName="budget_id"/> -->
+    <string decimalPlaces="0" length="150" name="attribute18" nullable="true" primaryKey="false" verboseName="attribute18"/>
+    <string decimalPlaces="0" length="150" name="cus_check" nullable="true" primaryKey="false" verboseName="cus_check"/>
+    <choice choicesCategory="multimodal_transport" decimalPlaces="0" length="150" name="multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
+    <string decimalPlaces="0" length="150" name="orr_attribute14" nullable="true" primaryKey="false" verboseName="orr_attribute14"/>
+    <string decimalPlaces="0" length="150" name="orr_dest_location_gid" nullable="true" primaryKey="false" verboseName="orr_dest_location_gid"/>
+    <string decimalPlaces="0" length="150" name="pol_location_xid" nullable="true" primaryKey="false" verboseName="pol_location_xid"/>
+    <string decimalPlaces="0" length="150" name="portd_location_xid" nullable="true" primaryKey="false" verboseName="portd_location_xid"/>
+    <string decimalPlaces="0" length="150" name="portd_zone1" nullable="true" primaryKey="false" verboseName="portd_zone1"/>
+
+    <!-- 四期新字段 -->
+    <string decimalPlaces="0" length="200" name="bu" nullable="true" primaryKey="false" verboseName="BU"/>
+    <choice choicesCategory="是否" decimalPlaces="0" length="150" name="is_miscellaneous_transport" nullable="true" primaryKey="false" verboseName="是否杂项运输"/>
+    <choice choicesCategory="报价方式" decimalPlaces="0" length="200" name="ATTRIBUTE_NUMBER3" nullable="true" primaryKey="false" verboseName="报价方式（1/2/3)"/>
+    <string decimalPlaces="0" length="200" name="rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
+
+  </fields>
+</model>

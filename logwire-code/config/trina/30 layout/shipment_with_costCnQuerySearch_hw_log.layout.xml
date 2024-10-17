@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="shipment_with_costCnQuerySearch_hw_log" title="结算管理海外业务" titleCode=""  use="lw-search-layout" pageLayout="shipment_with_costCnQueryPage_hw" query="shipment_with_costCn_hw_log"
+  loadData="false" keyFields="shipment_xid,attribute1,attribute2"  aggregationFields="total_cost_currency1_rmb||sum,total_cost_currency1_usd||sum">
+  <!-- <dataset name="shipment_with_costCnQuerySearch__log_confirm" query="shipment_with_costCnQuery">
+    <default status="\1"/>
+  </dataset>
+  <dataset name="shipment_with_costCnQuerySearch__fin_confirm" query="shipment_with_costCnQuery">
+    <default status="\1"/>
+  </dataset> -->
+ <!-- confirmMessage = "确认审核通过" -->
+   <dataset name="shipment_with_costCnQuerySearch_hw_log" query="shipment_with_costCn_hw_log" master="true" dynamic="true">
+     <restriction attribute12.eq.1="!var a= window.location.href.split('=')[1];if(a!=null){a=decodeURIComponent(a.substring(0,a.length-11))};var a2=window.location.href.split('?')[1];if(a2!=null){if(a2.substring(0,11) != 'attribute12'){a=null}};a;" attribute1.eq.2="!var b= window.location.href.split('=')[2];b=decodeURIComponent(b);if(b.toString() != 'undefined'){var b2=window.location.href.split('?')[1].split('=')[1].split('=')[0].toString().substr(-10);if(b2 != 'attribute1'){b=null}}else{b=null};b;" attribute12.null.3="" attribute1.null.4="" sql="(1 and 2) or (1 and 4) or (2 and 3)"/>
+   </dataset>
+  <toolbar use="lw-search-form" keyPlaceholder="">
+    <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+  		<attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }
+          ret
+        ]]>
+      </attribute>
+	  </button>
+    <button title="物流审核" use="lw-button" event="action" permission="log_audit" action="log_audit" dialogSize = "small"  afterActionEvents="shipment_with_costCnQuerySearch_hw_log.refresh" checkRequired="true">
+      <!-- if (row.user_defined4_icon_gid_label != "承运商通过" && row.user_defined4_icon_gid_label != "财务驳回"  )  -->
+      <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  else {
+                      $.selection.forEach(function(row) {
+                        if (row.user_defined4_icon_gid_label != null) {
+                            if(row.user_defined6_detail != '物流'){
+                              ret = false
+                            }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+            <form use="lw-form" checkRequired = "true">
+              <field name="status" title="Confirm"  use="lw-select"  category="是否" colspan="12" required="true" ignoreNameCheck="true" />
+              <field use="lw-empty" colspan="24"/>
+              <field name="Remark" title="Remark"  use="lw-textarea"   colspan="12" rows="4"   ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+            </form>
+    </button>
+  <button title="返回汇总界面" use="lw-button" url="shipmentWithCostCnHwSumQuerySearch_log"/>
+  </toolbar>
+  <!-- <toolbar use="lw-search-form" keyPlaceholder="">
+    <button title="物流审核" use="lw-button" event="action" action="log_confirm" titleCode="" permission="query/shipment_with_costCnQuery/log_confirm" actionTarget="selected"   >
+      <form use="lw-form">
+        <field name="status" title="Confirm" titleCode=""  use="lw-select" category="是否" colspan="12" required="true" default="0" ignoreNameCheck="true"/>
+      </form>
+    </button>
+
+    <button title="采购审核" use="lw-button" event="action"  action="fin_confirm"  titleCode="" permission="query/shipment_with_costCnQuery/fin_confirm" actionTarget="selected"  >
+      <form use="lw-form">
+        <field name="status" title="Confirm" titleCode=""  use="lw
+        -select"  category="是否" colspan="12" required="true" ignoreNameCheck="true"/>
+      </form>
+    </button>
+
+  </toolbar> -->
+ <!-- <lw-list-footer selection="true" summary="selected" summaryTemplate= "选中:合计CNY=${total_actual_cost_rmb},合计USD=${total_actual_cost_usd}" summaryFields="total_actual_cost_rmb,total_actual_cost_usd" aggregationFields="total_actual_cost_rmb||sum,total_actual_cost_usd||sum"/> -->
+ <lw-list-footer selection="true" summary="selected" summaryTemplate= "选中:合计CNY=${total_cost_currency1_rmb},合计USD=${total_cost_currency1_usd}" summaryFields="total_cost_currency1_rmb,total_cost_currency1_usd" aggregationFields="total_cost_currency1_rmb||sum,total_cost_currency1_usd||sum"/>
+
+  <list use="lw-list" index="true" enableSelectAll= "true" editColumn="true" height="450" multiple="true" viewColumn="false" showSummery = "true" >
+    <field name="shipment_xid" title="shipment_xid" titleCode="model.shipment.shipment_xid" use="lw-list-label"/>
+    <field name="attribute_number4_label" title="运输方式" titleCode="model.shipment.attribute_number4" use="lw-list-label"/>
+
+    <!-- <field name="attribute_number2_label" title="abandoned结算状态" titleCode="model.shipment.attribute_number2" use="lw-list-label" width="70" /> -->
+    <field name="user_defined4_icon_gid_label" title="结算状态" titleCode="model.shipment.user_defined4_icon_gid" use="lw-list-label" width="120" />
+    <field name="user_defined6_detail" title="处理阶段" titleCode="model.shipment.user_defined5_icon_gid" use="lw-list-label" width="120" />
+    <!-- <field name="user_defined6_icon_gid_label" title="处理阶段1" titleCode="model.shipment.user_defined5_icon_gid" use="lw-list-label" width="120" /> -->
+    <field name="shipment_name" title="线路名称" titleCode="model.shipment.shipment_name" use="lw-list-label" width="200" />
+    <field name="servprov_gid__location_xid" title="承运商简称" titleCode="query.servprov.location_xid" use="lw-list-label" width="100" align="center" />
+    <field name="first_equipment_group_gid" title="车型厢型" titleCode="model.shipment.first_equipment_group_gid" use="lw-list-label" width="110" />
+    <!-- <field name="total_actual_cost" fixed ="left" type ="numeral" title="总费用" use=" lw-list-cleave-text"  width="110"  /> -->
+  <field name="total_actual_cost" title="总费用" use="lw-list-label" width="80" ignoreNameCheck="true" type = "thousandMark" />
+ <!-- <field name="total_actual_cost_rmb" title="总费用RMB" use="lw-list-label" width="80"  type = "thousandMark" >
+ </field> -->
+ <!-- <field name="total_actual_cost_usd" title="总费用USD" use="lw-list-label" width="80"  type = "thousandMark" >
+ </field> -->
+    <field name="sumcostdetail" title="明细附加费总和"  use="lw-list-label" width="100" type = "thousandMark" />
+
+    <field name="attribute_currency2" title="基础费用总和"  use="lw-list-label" width="100" type = "thousandMark" />
+
+    <field name="attribute_currency1" title="补差费用" titleCode="query.shipment.display_adjustment_cost" use="lw-list-label" width="80" type = "thousandMark" >
+	</field>
+
+    <field name="t_actual_cost_currency_gid" title="费用币种" titleCode="query.shipment.display_currency" use="lw-list-label" width="70" />
+    <field name="ship_checkbook_id" title="对账单号" use="lw-list-label" width="120" />
+    <field name="ship_attribute_currency3" title="对账单状态" use="lw-list-label" width="120" />
+    <field name="ship_erp_return" title="PO号" use="lw-list-label" width="120" />
+    <field name="ship_pod_count" title="POD数量" use="lw-list-label" width="120" />
+    <field name="attribute3" title="结算公司"  use="lw-list-select" category="clearingcompany" enabledJs="$.user_defined6_detail=='一级财务'" autoSave="true" width="100"   enabled="true"/>
+    <field name="attribute4" title="成本中心"  use="lw-list-auto" valueField = "sou1"  restriction = " basequery.query_type = 'COST_CENTER_TO_CC_TYPE'" dynamic="true"  autoSave="true"  api="basequery/auto" colspan="6"  enabledJs="$.user_defined6_detail=='一级财务'"   enabled="true">
+    <attribute name="matchFields" value='sou1'/>
+    <attribute name="template"><![CDATA[${sou1}]]></attribute>
+    </field>
+    <field name="attribute17" title="销售区域"  use="lw-list-select" category="zone" enabledJs="$.user_defined6_detail=='一级财务'" autoSave="true" width="100"  enabled="true" />
+    <field name="budget_id" title="erp预算号" use="lw-list-label" width="80" />
+
+    <field name="attribute12" title="订舱/托书号" titleCode="model.shipment.attribute12" use="lw-list-label" width="150"/>
+    <field name="attribute1" title="提单号" titleCode="model.shipment.attribute1" use="lw-list-label" width="150"/>
+    <field name="attribute2" title="PI" titleCode="model.shipment.attribute2" use="lw-list-label" width="150"/>
+    <field name="attribute14" title="备注" titleCode="model.shipment.attribute14" use="lw-list-label" width="150"/>
+    <field name="source_location_gid__location_name" title="始发地" titleCode="query.slocation.location_name" use="lw-list-label" width="150" />
+    <field name="dest_location_gid__location_name" title="目的地" titleCode="query.dlocation.location_name" use="lw-list-label" width="150" />
+	<field name ="total_ship_unit_count" title="总托数" use="lw-list-label" width="100"/>
+
+	<field name ="rate_geo__attribute11" title="费率" use="lw-list-label" width="300"/>
+	<field name ="rate_geo__attribute20" title="费率类型" use="lw-list-label" width="100"/>
+  <field name ="inco_term_gid" title="贸易条款" use="lw-list-label" width="100"/>
+
+    <field name="attribute11" title="车牌号" titleCode="model.shipment.attribute11" use="lw-list-label" width="150"/>
+    <field name="attribute8" title="船名航次" titleCode="model.shipment.attribute8" use="lw-list-label" width="150"/>
+    <!-- <field name="attribute15" title="集装箱号" titleCode="model.shipment.attribute15" use="lw-list-label" width="150"/> -->
+    <field name="vessel_xid_detail" title="集装箱号" titleCode="model.shipment.attribute15" use="lw-list-label" width="150"/>
+    <field name="sale_type" title="销售类型" titleCode="model.shipment.sale_type" use="lw-list-label" width="150"/>
+    <!-- <field name="attribute_date2" title="计划提货日期" titleCode="model.shipment.attribute_date2" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date4" title="计划到达日期" titleCode="model.shipment.attribute_date4" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date6" title="计划离港日期" titleCode="model.shipment.attribute_date6" use="lw-list-label" width="130" type="datetime"/>
+    <field name="attribute_date8" title="计划抵港日期" titleCode="model.shipment.attribute_date8" use="lw-list-label" width="130" type="datetime"/> -->
+
+    <field name="insert_user_label" title="创建人"  use="lw-list-label" width="120"/>
+    <field name="parcel_zone" title="业务类型"  use="lw-list-label" width="120" />
+    <field name="log_audit_user_label" title="物流审核人"  use="lw-list-label" width="120"/>
+    <field name="log_audit_date" title="物流审核时间"  use="lw-list-label" width="120" type="datetime"/>
+    <field name="cus_audit_user_label" title="关务审核人"  use="lw-list-label" width="120"/>
+    <field name="cus_audit_date" title="关务审核时间"  use="lw-list-label" width="120" type="datetime"/>
+    <field name="doc_audit_user_label" title="单证审核人"  use="lw-list-label" width="120"/>
+    <field name="doc_audit_date" title="单证审核时间"  use="lw-list-label" width="120" type="datetime"/>
+    <field name="fin1_audit_user_label" title="一级财务审核人"  use="lw-list-label" width="120"/>
+    <field name="fin1_audit_date" title="一级财务审核时间"  use="lw-list-label" width="120" type="datetime"/>
+    <field name="pur_audit_user_label" title="采购审核人"  use="lw-list-label" width="120"/>
+    <field name="pur_audit_date" title="采购审核时间"  use="lw-list-label" width="120" type="datetime"/>
+    <field name="fin_audit_user_label" title="二级财务审核人" use="lw-list-label" width="120"/>
+    <field name="fin_audit_date" title="二级财务审核时间"  use="lw-list-label" width="120" type="datetime"/>
+    <field name="remark" title="审批意见"  use="lw-list-label" width="120"/>
+    <!-- <field name="fin_audit_user" title="一级财务审核人" titleCode="query.fin_audit_user" use="lw-list-label" width="120"/>
+    <field name="fin_audit_date" title="一级财务审核时间" titleCode="query.fin_audit_date" use="lw-list-label" width="120" type="datetime"/>
+    <field name="fin_audit_user" title="二级财务审核人" titleCode="query.fin_audit_user" use="lw-list-label" width="120"/>
+    <field name="fin_audit_date" title="二级财务审核时间" titleCode="query.fin_audit_date" use="lw-list-label" width="120" type="datetime"/> -->
+    <field name="attribute5" title="eFlow" titleCode="model.shipment.attribute5" use="lw-list-label" width="100"/>
+    <field name="attribute_number7" title="总功率" use="lw-list-label" width="120" />
+
+    <field name="servprov_gid__location_name" title="承运商" titleCode="query.servprov.location_name" use="lw-list-label" width="150"  />
+
+  </list>
+  <paging use="lw-paging" pagingOptions="20,50,100,200,500,800"/>
+</layout>

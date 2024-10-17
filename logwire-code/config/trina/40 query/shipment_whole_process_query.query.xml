@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment_line" name="shipment_whole_process_query" verboseName="运单全流程查询" joinAsScalarSubquery="true">
+    <join fetch="attribute14,location_xid,province_code,city,description,attribute2,attribute3" localKey="source_location_gid" model="location" name="sour" referKey="location_gid" title="始发地GID"/>
+    <join fetch="attribute14,location_xid,province_code,city,description,attribute2,attribute3" localKey="dest_location_gid" model="location" name="dest" referKey="location_gid" title="目的地GID"/>
+
+    <join fetch="shipment_xid,parcel_zone,total_weight,attribute4,attribute_currency1,attribute_currency2,rr_quarter,log_work_group,attribute_number7,empty_container_address,empty_container_finish_time,plan_arrival_time,actual_arrival_factory_time,time_in_factory,time_in_transit,goods_in_transit_time,total_actual_cost,ATTRIBUTE9,ATTRIBUTE10,ATTRIBUTE13,ATTRIBUTE16,ATTRIBUTE11,shipment_name,rate_geo_gid,total_ship_unit_count" localKey="shipment_gid" model="shipment" name="ship" referKey="shipment_gid" title="运单gid"/>
+    <join fetch="total_weight,order_base_gid,cost_center,terminal_customer,customer,channel,plan_arrange_date,pi_number,total_count,total_volume,bl_no,booking_no,require_etd,require_eta,transport_mode,etd,eta,actual_sail_time,actual_arrive_port_time,m_vsl_voy,f_vsl_voy,total_mw,booking_status,servprov_gid" localKey="order_base_gid" model="order_base" name="ob" referKey="order_base_gid" title="OB" relation="ship" />
+    <join fetch="vessel_xid" localKey="vessel_gid" model="vessel" name="vessel" referKey="vessel_xid" title="vessel" relation="ship" />
+
+    <join fetch="shipment_gid,order_release_gid" localKey="shipment_gid" model="order_movement" name="om" referKey="shipment_gid" title="OM"/>
+    <join fetch="order_release_gid,order_release_xid" localKey="order_release_gid" model="order_release" name="orr" referKey="order_release_gid" title="订单" relation="om"/>
+    <string name="sumcostdetail" dbColumn = "(select round(sum(cost_base)*6.5,2) from shipment_cost where cost_type='A' and IS_WEIGHTED= 'N' and shipment_gid = shipment_whole_process_query.shipment_gid)"/>
+
+    <!-- <join fetch="cost" localKey="shipment_gid" model="shipment_cost" name="sc" referKey="shipment_gid" title="SC" relation="ship" /> -->
+
+    <join fetch="order_base_line_xid,lot_no,released_qty,order_type,inco_term_gid,customer_inco_term_gid,ctr,total_weight,reservoir_area,inspection_number,gpi_no" localKey="order_base_line_gid" model="order_base_line" name="obl" referKey="order_base_line_gid" title="基础订单明细gid"/>
+    <join fetch="shipping_advice_line_xid,bonded_status" localKey="shipping_advice_line_gid" model="shipping_advice_line" name="sal" referKey="shipping_advice_line_gid" title="SAL" relation="obl" />
+    <!-- <string name="obl_released_qty" dbColumn="(CASE WHEN shipment_whole_process_query.obl__released_qty>0 THEN '已发放' ELSE '未发放' END)"/> -->
+    <!-- 在厂时长 = 出厂时间-到厂时间-->
+    <string name="time_in_factory_t" dbColumn="select nvl2(to_number(ship.attribute_date3 - ship.actual_arrival_factory_time),round(to_number(ship.attribute_date3 - ship.actual_arrival_factory_time),2),null) from shipment ship where ship.shipment_gid = shipment_whole_process_query.shipment_gid"/>
+    <!-- 在途时长 = 到厂时间-提空箱时间-->
+    <string name="time_in_transit_t" dbColumn="select nvl2(to_number(ship.actual_arrival_factory_time - ship.empty_container_finish_time),round(to_number(ship.actual_arrival_factory_time - ship.empty_container_finish_time),2),null) from shipment ship where ship.shipment_gid = shipment_whole_process_query.shipment_gid"/>
+    <!-- 提货在途时间 = 进港时间-出厂时间-->
+    <string name="goods_in_transit_t" dbColumn="select nvl2(to_number(ship.attribute_date5 - ship.attribute_date3),round(to_number(ship.attribute_date5 - ship.attribute_date3),2),null) from shipment ship where ship.shipment_gid = shipment_whole_process_query.shipment_gid"/>
+
+</query>

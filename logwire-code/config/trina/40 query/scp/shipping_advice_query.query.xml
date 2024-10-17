@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="shipping_advice" name="shipping_advice_query" verboseName="shipping_advice_query" sql="shipping_advice_query.domain_name = 'TRINA'">
+  <item name="line" model="shipping_advice_line" localKey="shipping_advice_gid" referKey="shipping_advice_gid">
+    <join fetch="location_xid" localKey="reservoir_area_gid" model="location" name="area" referKey="location_gid" title="库区gid"/>
+  </item>
+</query>

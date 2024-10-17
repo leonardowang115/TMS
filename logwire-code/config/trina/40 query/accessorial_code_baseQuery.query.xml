@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="accessorial_code" name="accessorial_code_baseQuery" verboseName="accessorial_code_baseQuery" sql="accessorial_code_baseQuery.domain_name = 'TRINA'">
+</query>

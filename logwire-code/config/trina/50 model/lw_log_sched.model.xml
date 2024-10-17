@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="true" verboseName="计划任务记录">
+  <fields>
+    <auto name="id" nullable="true" primaryKey="true" verboseName="id"/>
+    <dateTime name="run_date" verboseName="生成日期"/>
+    <string length="200" name="actionname" verboseName="任务名"/>
+    <string length="200" name="targetid" verboseName="目标ID"/>
+    <string length="4000" name="message" verboseName="任务日志"/>
+
+
+  </fields>
+</model>

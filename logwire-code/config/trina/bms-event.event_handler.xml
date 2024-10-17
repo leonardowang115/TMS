@@ -1,0 +1,39 @@
+<event_handlers>
+
+  <!-- 清楚缓存 -->
+
+  <!-- 计费事务 -->
+  <event_handler namespace="rate_transaction" event_name="MODEL_UPDATE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_transaction_line" event_name="MODEL_UPDATE_BEFORE" handler="RateTransactionProvider.onModelUpdateBefore$line" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_transaction_line" event_name="MODEL_INSERT_BEFORE" handler="RateTransactionProvider.onModelInsertBefore$line"  insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_transaction_line" event_name="MODEL_DELETE_BEFORE" handler="RateCacheEventHandler.onClear"  insert_user="DEFAULT.ADMIN" />
+
+  <!-- 计费单据 -->
+  <event_handler namespace="rate_bill" event_name="MODEL_UPDATE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_bill" event_name="MODEL_UPDATE_BEFORE" handler="RateBillProvider.onModelInsertBefore" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_bill_layout" event_name="MODEL_UPDATE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_bill_merge_rule" event_name="MODEL_UPDATE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <!-- <event_handler namespace="rate_bill_object" event_name="QUERY_INSERT_BEFORE" handler="RateBillEventHandler.onQueryUpdateBefore" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_bill_object" event_name="QUERY_UPDATE_BEFORE" handler="RateBillEventHandler.onQueryUpdateBefore" insert_user="DEFAULT.ADMIN" /> -->
+
+  <!-- 计费协议 -->
+  <event_handler namespace="rate_contract" event_name="MODEL_INSERT_BEFORE" handler="RateContractProvider.onModelInsertBefore" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_contract" event_name="MODEL_UPDATE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_contract" event_name="MODEL_UPDATE_BEFORE" handler="RateContractProvider.onModelUpdateBefore" insert_user="DEFAULT.ADMIN" />
+  <!-- <event_handler namespace="rate_contract_item" event_name="MODEL_INSERT_BEFORE" handler="RateContractProvider.onItemModelInsertBefore" insert_user="DEFAULT.ADMIN" /> -->
+  <!-- <event_handler namespace="rate_contract_object" event_name="QUERY_INSERT_BEFORE" handler="RateContractItemEventHandler.onCheckLocked" insert_user="DEFAULT.ADMIN" /> -->
+
+  <event_handler namespace="rate_settle_config" event_name="MODEL_UPDATE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_share" event_name="MODEL_UPDATE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_back_to_back" event_name="MODEL_UPDATE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+
+  <!-- 计费规则 -->
+  <!-- <event_handler namespace="rate_rule" event_name="MODEL_UPDATE_BEFORE" handler="RateRuleEventHandler.onModelUpdateBefore" insert_user="DEFAULT.ADMIN" /> -->
+  <!-- <event_handler namespace="rate_rule" event_name="MODEL_UPDATE_BEFORE" handler="RateRuleEventHandler.onCheckDataValid" insert_user="DEFAULT.ADMIN" /> -->
+  <event_handler namespace="rate_rule" event_name="MODEL_UPDATE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="rate_rule" event_name="MODEL_INSERT_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <!-- <event_handler namespace="rate_rule" event_name="MODEL_INSERT_BEFORE" handler="RateRuleEventHandler.onModelUpdateBefore" insert_user="DEFAULT.ADMIN" /> -->
+  <!-- <event_handler namespace="rate_rule" event_name="MODEL_INSERT_BEFORE" handler="RateRuleEventHandler.onCheckDataValid" insert_user="DEFAULT.ADMIN" /> -->
+  <event_handler namespace="rate_rule" event_name="MODEL_DELETE_BEFORE" handler="RateCacheEventHandler.onClear" insert_user="DEFAULT.ADMIN" />
+  <!-- <event_handler namespace="rate_rule_search" event_name="QUERY_PAGING" handler="RateRuleEventHandler.onSearchPagingEvent" insert_user="DEFAULT.ADMIN" /> -->
+</event_handlers>

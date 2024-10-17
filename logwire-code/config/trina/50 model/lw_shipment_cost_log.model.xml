@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="shipmentcost日志">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="50" name="action_type" nullable="true" primaryKey="false"/>
+        <dateTime decimalPlaces="0" length="0" name="action_time" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="action_name" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_shipmen_gid" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_cost_type" nullable="true" primaryKey="false"/>
+        <decimal decimalPlaces="3" maxDigits="10" name="old_cost" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_cost_gid" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_cost_base" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_accessorial_code_gid" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="400" name="old_rate_geo_cost_group_gid" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_rate_geo_cost_seq" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_is_cost_fixed" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_process_as_flow_thru" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_exchange_rate_gid" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_is_weighted" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_tracking_number" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_domain_name" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="old_insert_user" nullable="true" primaryKey="false"/>
+        <decimal decimalPlaces="3" maxDigits="10" name="new_cost" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="new_cost_gid" nullable="true" primaryKey="false"/>
+        <string decimalPlaces="0" length="50" name="new_cost_base" nullable="true" primaryKey="false"/>
+    </fields>
+</model>

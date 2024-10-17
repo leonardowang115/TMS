@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="otm_to_wms" managed="false" verboseName="otm_to_wms">
+  <fields>
+	<integer  	name="rn" nullable="false" primaryKey="true" verboseName="rownum"/>
+    <integer  	name ="pi_num"  						verbosename="pi_num"/>
+	<string 	name ="shipment_xid" 		length="255" 	verbosename = "shipmentid"/>
+	<string 	name ="pino"			length="255" 	verbosename = "pino"/>
+	<string 	name ="so" 				length="255" 	verbosename = "so"/>
+	<string 	name ="destlocation" 	length="255" 	verbosename = "destlocation"/>
+	<string 	name ="destdetail" 		length="255" 	verbosename = "destdetail"/>
+	<string 	name ="consignee" 		length="255" 	verbosename = "consignee"/>
+	<string 	name ="truckno" 		length="255" 	verbosename = "truckno"/>
+	<string 	name ="driver" 			length="255" 	verbosename = "driver"/>
+	<string 	name ="drivertel" 		length="255" 	verbosename = "drivertel"/>
+	<string 	name ="containerno" 	length="255" 	verbosename = "containerno"/>
+	<string 	name ="sealno" 			length="255" 	verbosename = "sealno"/>
+	<string 	name ="bl" 				length="255" 	verbosename = "bl"/>
+	<string 	name ="equ" 			length="255" 	verbosename = "equ"/>
+	<dateTime 	name ="eta" 							verbosename = "eta"/> 
+	<dateTime 	name ="etd" 							verbosename = "etd"/> 
+  </fields>
+</model>

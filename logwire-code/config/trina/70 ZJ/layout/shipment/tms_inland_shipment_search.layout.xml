@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tms_inland_shipment_search" title="国内支架运单" use="lw-search-layout" query="tms_inland_shipment" pageLayout="tms_inland_shipment_page" keyFields="shipment_xid,order_release_gid,project_id,bl_no,insert_user" loadData="false">
+    <toolbar use="lw-search-form">
+        <button title="进度更新" use="lw-button" event="action" permission="tms_shipment_event_update" action="tms_shipment_event_update" dialogSize="tiny"  afterActionEvents="tms_inland_shipment_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true
+                  if ($.selection.length == 0) {
+                    ena = false
+                  }else{
+                    var rows = $$.tms_inland_shipment_search.selection;
+                    rows.forEach(function(row) {
+                      if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="current_node_label" title="事件类型" use="lw-auto" valueField="label" labelWidth="90px" required="true" ignoreNameCheck="true" api="tms_sp_event_codeQuery/auto" selectionOnly="true" enabled="true" dynamic="true">
+                    <attribute name="matchFields" value="label"/>
+                    <attribute name="copyFrom" value="label,choice_value"/>
+                    <attribute name="copyTo" value="current_code_label,event_code"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                        <%
+                          var rows = $$.tms_inland_shipment_search.selection;
+                          var row = rows[0];
+                          var ss = '';
+                          if(row.order_type == '国内支架'){
+                            ss ="tms_sp_event_codeQuery.value in ('truck_vehicle_dispatching','truck_arrive','truck_departure','report','truck_entry','sign')"
+                          }else if(row.order_type == '国际支架'){
+                            if(row.shipment_type=='2'){
+                                ss ="tms_sp_event_codeQuery.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry')"
+                            }else if(row.shipment_type=='3'){
+                                if(row.inco_term_gid && row.inco_term_gid.indexOf("F")==0){
+                                     ss ="tms_sp_event_codeQuery.value in ('truck_entry','loaded_on_vessel','vessel_departure')"
+                                }else{
+                                     ss ="tms_sp_event_codeQuery.value in ('truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
+                                }
+                            }else if(row.shipment_type=='1'){
+                                if(row.inco_term_gid && row.inco_term_gid.indexOf("F")==0){
+                                     ss ="tms_sp_event_codeQuery.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','report','truck_entry','loaded_on_vessel','vessel_departure')"
+                                }else{
+                                     ss ="tms_sp_event_codeQuery.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','report','truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
+                                }
+                            }
+                          }
+                          return ss;
+                        %>
+                      ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="event_code" title="event_code" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field use="lw-text" name="car_no" title="车牌号" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-text" name="driver" title="司机姓名及身份证" required="false" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-text" name="driver_phone" title="司机电话" required="false" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-date" type="date" name="expected_arrival_factory_time" title="预计到厂时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-text" name="container_no" title="箱号" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='empty_equipment_dispatched'"/>
+                <field use="lw-text" name="seal_no" title="封号" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='empty_equipment_dispatched'"/>
+                <field use="lw-text" name="pick_up_location" title="提空箱地点" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='empty_equipment_dispatched'"/>
+                <field use="lw-date" type="datetime" name="lifting_empty_box_time" title="提空箱时间" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='empty_equipment_dispatched'"/>
+                <field use="lw-date" type="datetime" name="actual_arrival_time" required="true" title="实际到厂时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='truck_arrive'"/>
+                <field use="lw-date" type="date" name="expected_leave_factory_time"  title="预计离厂时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='truck_arrive'"/>
+                <field use="lw-date" type="datetime" name="actual_departure_time" required="true" title="实际离厂时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='truck_departure'"/>
+                <field use="lw-date" type="datetime" name="report_time" title="上报时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='report'"/>
+                <field use="lw-text" name="report_location" title="上报位置" required="false" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='report'"/>
+                <field use="lw-text" name="report_explain" title="说明" required="false" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='report'"/>
+                <field use="lw-date" type="date" name="expected_arrive_time" required="true" title="预计到达时间" labelWidth="90px"  ignoreNameCheck="true" >
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret = false
+                               if($.event_code.toString()=='report'){
+                                ret =true
+                               }
+                           ret
+                            ]]>
+                    </attribute>
+                </field>
+                <field use="lw-date" type="date" name="expected_arrive_time" required="false" title="预计到达时间" labelWidth="90px"  ignoreNameCheck="true" >
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret = false
+                               if($.event_code.toString()=='truck_departure'){
+                                ret =true
+                               }
+                           ret
+                            ]]>
+                    </attribute>
+                </field>
+                <field use="lw-date" type="datetime" name="actual_arrive_time" required="true" title="实际到达时间" labelWidth="90px"  ignoreNameCheck="true" >
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret = false
+                               if($.event_code.toString()=='truck_entry'){
+                                ret =true
+                               }
+                           ret
+                            ]]>
+                    </attribute>
+                </field>
+                <field use="lw-date" type="datetime" name="sign_time" required="true" title="签收时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='sign'"/>
+                <field use="lw-date" type="datetime" name="completion_loading_time" required="true" title="实际装船完成时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='loaded_on_vessel'"/>
+                <field use="lw-date" type="date" name="expected_sail_time" required="true" title="预计开船时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='loaded_on_vessel'"/>
+                <field use="lw-date" type="datetime" name="actual_sail_time" required="true" title="实际开船时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='vessel_departure'"/>
+                <field use="lw-date" type="date" name="expect_arrival_dest_port_time" required="true" title="预计到港时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='vessel_departure'"/>
+                <field use="lw-date" type="datetime" name="actual_arrival_dest_port_time" required="true" title="实际到港时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='vessel_arrival'"/>
+                <field use="lw-date" type="datetime" name="customs_clearance_time" required="true" title="实际清关时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='customs_clearance'"/>
+                <field use="lw-date" type="datetime" name="lifting_box_time" required="true" title="提重箱时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='out_gate'"/>
+                <field use="lw-date" type="datetime" name="return_box_time" required="true" title="实际还箱时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.event_code.toString()=='empty_committed'"/>
+            </form>
+
+        </button>
+        <button title="POD上传" use="lw-button" event="action" permission="upload_pod_file" action="upload_pod_file" dialogSize="tiny" afterDialogCloseEvents="tms_inland_shipment_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tms_inland_shipment_search.selection;
+                  if( rows.length <= 0){
+                    ena = false;
+                  }
+                  rows.forEach(function(row){
+                      if(row.order_type=='国内支架' && row.current_node!='sign'){
+                        ena = false;
+                      }
+                      if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+            <lw-form>
+                <field name="pod_file" title="文件" titleCode="" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+            </lw-form>
+        </button>
+        <button title="POD批量下载" use="lw-button" event="action" permission="pod_batch_download" action="pod_batch_download" dialogSize="small" afterDialogCloseEvents="tms_inland_shipment_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tms_inland_shipment_search.selection;
+                  if( rows.length <= 0){
+                    ena = false;
+                  }
+                  rows.forEach(function(row) {
+                      if( row.pod_file == null){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="委托书" use="lw-button-group" permission="tmsInlandMeandateGroup">
+          <button title="PDF预览" use="lw-report-button" reportOutputType="pdf" reportDataUse="retrieve" reportId="tmsInlandMeandate" permission="tmsInlandMeandatePdf">
+            <attribute name="enabledJs">
+              <![CDATA[
+                var ena = true;
+                var rows = $$.tms_inland_shipment_search.selection;
+                if(rows.length > 0){
+                  rows.forEach(function(row) {
+                    if(row.order_type != rows[0].order_type){
+                      ena = false;
+                    }
+                    if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                      ena = false;
+                    }
+                  })
+                }
+                ena;
+              ]]>
+            </attribute>
+          </button>
+          <button title="EXCEL下载" use="lw-report-button" reportOutputType="excel" reportDataUse="retrieve" reportId="tmsInlandMeandate" permission="tmsInlandMeandateExcel">
+            <attribute name="enabledJs">
+              <![CDATA[
+                var ena = true;
+                var rows = $$.tms_inland_shipment_search.selection;
+                if(rows.length > 0){
+                  rows.forEach(function(row) {
+                    if(row.order_type != rows[0].order_type){
+                      ena = false;
+                    }
+                    if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                      ena = false;
+                    }
+                  })
+                }
+                ena;
+              ]]>
+            </attribute>
+          </button>
+          <button title="发送委托书" use="lw-button" event="action" permission="sendTmsInlandMeandate" action="sendTmsInlandMeandate" dialogSize="tiny" confirmMessage="确认发送委托书？" afterActionEvent="tms_inland_shipment_search.refresh">
+              <attribute name="enabledJs">
+                  <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.order_type != '国内支架') {
+                    ena = false;
+                  }
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+              </attribute>
+          </button>
+          <button title="删除委托书发送记录" use="lw-button" event="action" permission="deleteTmsInlandMeandate" action="deleteTmsInlandMeandate" dialogSize="tiny" confirmMessage="确认删除委托书发送记录？" afterActionEvent="tms_inland_shipment_search.refresh">
+              <attribute name="enabledJs">
+                  <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.order_type != '国内支架') {
+                    ena = false;
+                  }
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+              </attribute>
+          </button>
+        </button>
+        <button title="物流确认" use="lw-button" event="action" permission="logistics_confirm" action="logistics_confirm" dialogSize="tiny" afterActionEvents="bsConfirmedAfterBms.click" confirmMessage="是否要确认">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.user_defined1_time != '' && row.user_defined1_time != null && row.user_defined1_time != undefined){
+                    ena = false;
+                  }
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+            <attribute name="confirmMessageJs">
+                <![CDATA[
+                  var message = ""
+                  var rows = $$.tms_inland_shipment_search.selection;
+                  if(rows.length == 0){
+                     message=""
+                  }else{
+                      rows.forEach(function(row) {
+                        if (row.order_type=='国内支架' && row.pod_file==null) {
+                            message='勾选的数据存在pod文件未上传的结算单,是否确认?';
+                        }else if(row.order_type=='国际支架' && row.inco_term_gid && row.inco_term_gid.indexOf("D")==0 && row.pod_file==null) {
+                            message='勾选的数据存在pod文件未上传的结算单,是否确认?';
+                        }else{
+                            message='是否确认?';
+                        }
+                      })
+                  }
+                  message;
+              ]]>
+            </attribute>
+
+        </button>
+        <!-- <button title="物流取消确认" use="lw-button" event="action" permission="logistics_confirm_cancel" action="logistics_confirm_cancel" dialogSize="tiny" afterActionEvents="tms_inland_shipment_search.refresh" confirmMessage="是否要取消确认?">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.user_defined1_time == '' || row.user_defined1_time == null || row.user_defined1_time == undefined){
+                    ena = false;
+                  }
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button> -->
+        <button title="项目经理确认" use="lw-button" event="action" permission="project_manager_confirm" action="project_manager_confirm" dialogSize="tiny" afterActionEvents="bsConfirmedAfterBms.click" confirmMessage="是否要确认?">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.user_defined2_time != '' && row.user_defined2_time != null && row.user_defined2_time != undefined){
+                    ena = false;
+                  }
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
+        <!-- <button title="项目经理取消确认" use="lw-button" event="action" permission="project_manager_confirm_cancel" action="project_manager_confirm_cancel" dialogSize="tiny" afterActionEvents="tms_inland_shipment_search.refresh" confirmMessage="是否要取消确认?">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.user_defined2_time == '' || row.user_defined2_time == null || row.user_defined2_time == undefined){
+                    ena = false;
+                  }
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button> -->
+        <button title="运单计费" use="lw-button" event="action" action="bsConfirmedAfterBms" name="bsConfirmedAfterBms" dialogSize="small" afterActionEvents="tms_inland_shipment_search.refresh" showJs="false"/>
+        <button title="退回到订单" use="lw-button" event="action" permission="back_to_order_release" action="back_to_order_release" dialogSize="tiny" afterActionEvents="tms_inland_shipment_search.refresh" confirmMessage="确定要退回到订单吗？">
+          <attribute name="enabledJs">
+              <![CDATA[
+              var ret = true
+              if ($.selection.length == 0) {
+                ret = false
+              }else{
+                var rows = $$.tms_inland_shipment_search.selection;
+                rows.forEach(function(row) {
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ret = false;
+                  }
+                })
+              }
+              ret
+          ]]>
+          </attribute>
+        </button>
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tms_inland_shipment_search_export">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+        <button title="节点信息导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tms_shipment_node_export" permission="tms_shipment_node_export">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+        <lw-button title="陆运调度信息导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tms_road_order_release_import"  permission="tms_road_order_release_export"/>
+        <button title="陆运调度信息导入" event="action" action="adaptAction" permission="tms_road_order_release_import" noSelection="true" queryFields="code,action" queryFieldsFrom="\tms_road_order_release_import,\tms_road_order_release_import" dialogSize="small" use="lw-button" afterActionEvent="tms_inland_shipment_search.refresh">
+            <form use="lw-form">
+                <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
+            </form>
+        </button>
+        <button title="修改派车信息" use="lw-button" event="action" permission="open_tms_update_pc_info_panel" action="open_tms_update_pc_info_panel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_shipment_search.selection;
+              if(rows.length > 1 || rows.length <= 0){
+                ena = false;
+              }
+              rows.forEach(function(row){
+                   if (row.shipment_type=='3' || row.shipment_type=='4'){
+                         ena = false;
+                   }
+                   if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+              })
+              ena;
+            ]]>
+          </attribute>
+          <attribute name="auxJs">
+                <![CDATA[
+                var aux={
+                    selectAll:$$.tms_inland_shipment_search.selectAll
+                }
+                aux;
+                ]]>
+         </attribute>
+        </button>
+        <button title="修改项目经理" use="lw-button" event="action" permission="change_project_manager" action="change_project_manager" dialogSize="tiny" afterActionEvents="tms_inland_shipment_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+              <![CDATA[
+                var ena = true;
+                var rows = $.selection;
+                rows.forEach(function(row){
+                    if(row.order_type != '国内支架'){
+                      ena = false;
+                    }
+                    if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                      ena = false;
+                    }
+                })
+                ena;
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="project_manager_label" title="姓名" use="lw-auto" valueField="label" required="true" ignoreNameCheck="true" api="choice_user_idQuery/auto" selectionOnly="true" enabled="true" dynamic="true">
+                    <attribute name="matchFields" value="label"/>
+                    <attribute name="copyFrom" value="label,choice_value"/>
+                    <attribute name="copyTo" value="project_manager_label,project_manager_value"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                        <%
+                          var ss = "choice_user_idQuery.category='user_id'";
+                          return ss;
+                        %>
+                      ]]>
+                    </attribute>
+                </field>
+                <field name="project_manager_value" title="工号" use="lw-text" required="true" ignoreNameCheck="true" enabledJs="false"/>
+            </form>
+        </button>
+        <button title="运单关闭" use="lw-button" event="action" permission="close_shipment" action="close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tms_inland_shipment_search.refresh">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tms_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+                })
+              }else{
+                ena = false;
+              }
+              ena;
+            ]]>
+          </attribute>
+          <form use="lw-form">
+            <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
+          </form>
+        </button>
+        <button title="费用录入" use="lw-button" name="bs_expense_entry2" dialogSize="small" showJs="false">
+          <attribute name="onClickJs">
+            <![CDATA[
+              console.log('bs_expense_entry2============',$$);
+              var cost_gid = $$.tms_inland_shipment_search__bs_expense_entry.cost_gid;
+              console.log('cost_gid=======',cost_gid);
+              var tax_rate1 = $$.tms_inland_shipment_search__bs_expense_entry.tax_rate1;
+              console.log('tax_rate1=======',tax_rate1);
+              if(cost_gid != 'CNY' && cost_gid != 'RMB'){
+                console.log('=======11111');
+                $$.tms_inland_shipment_search__bs_expense_entry.tax_rate = 0;
+              }else{
+                console.log('=======22222');
+                $$.tms_inland_shipment_search__bs_expense_entry.tax_rate = $$.tms_inland_shipment_search__bs_expense_entry.tax_rate1;
+              }
+              if(cost_gid == '' || cost_gid == null || cost_gid == undefined){
+                console.log('=======33333');
+                $$.tms_inland_shipment_search__bs_expense_entry.tax_rate = $$.tms_inland_shipment_search__bs_expense_entry.tax_rate1;
+              }
+              console.log('$$.tms_inland_shipment_search__bs_expense_entry.tax_rate=======',$$.tms_inland_shipment_search__bs_expense_entry.tax_rate);
+            ]]>
+          </attribute>
+        </button>
+        <button title="费用录入" use="lw-button" event="action" action="bs_expense_entry" dialogSize="tiny" afterActionEvents="tms_inland_shipment_search.refresh" checkRequired="true" permission="bs_expense_entry">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  if(rows.length < 1){
+                    ena=false
+                  }
+                  rows.forEach(function(row){
+                    if(row.user_defined3_icon_gid != 'TRINA.BS_CLOSED'){
+                      ena = false;
+                    }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <lw-select name="cost_classification" title="费用大类" colspan="24" labelWidth="90px"  required="true" category="support_cost_classification" ignoreNameCheck="true" enabledValues="addition,exception"/>
+                <field name="rate_item" title="费用类型" use="lw-auto" valueField="sou1" labelWidth="90px" required="true" ignoreNameCheck="true" api="tms_base_active_query/auto" selectionOnly="true" enabled="true" dynamic="true" afterSelectEvents="bs_expense_entry2.click">
+                    <attribute name="matchFields" value="sou1"/>
+                    <attribute name="copyFrom" value="sou1,sou3"/>
+                    <attribute name="copyTo" value="rate_item,tax_rate1"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                        <%
+                          var ss = "tms_base_active_query.query_type='COST_TYPE_FOR_ZHIJIA' and tms_base_active_query.execute_bu='支架'";
+                          return ss;
+                        %>
+                      ]]>
+                    </attribute>
+                </field>
+                <field use="lw-number" name="tax_rate" colspan="24" title="税率" required="true" labelWidth="90px"  ignoreNameCheck="true" enabledJs="false"/>
+                <!-- <field use="lw-number" name="tax_rate1" colspan="24" title="税率1" required="true" labelWidth="90px"  ignoreNameCheck="true" enabledJs="false"/> -->
+                <field name="cost_gid" title="币种" use="lw-auto" valueField="label" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="choice_currencyQuery/auto" selectionOnly="true" required="true" afterSelectEvents="bs_expense_entry2.click">
+                  <attribute name="matchFields" value="label"/>
+                  <attribute name="copyFrom" value="label"/>
+                  <attribute name="copyTo" value="cost_gid"/>
+                </field>
+                <!-- <lw-select name="cost_gid" title="币种" colspan="24" labelWidth="90px" required="true" category="币种" defaultValue="CNY" ignoreNameCheck="true"/> -->
+                <field use="lw-number" name="cost" colspan="24" title="金额" required="true" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field use="lw-text" name="person_responsible" title="责任人" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+                <field use="lw-text" name="remark" title="备注" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+            </form>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+            date1;
+          ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date2 = new Date(d.getTime() + 1000*60*60*24);
+            date2;
+          ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="tms_inland_shipment_data" index="true" multiple="true" editColumn="true" viewColumn="false" enableSelectAll="true">
+        <field use="lw-list-label" width="110" name="shipment_xid" title="运单号"/>
+        <!-- <field use="lw-list-label" width="135" name="user_defined1_icon_gid_label" title="物流确认状态"/>
+        <field use="lw-list-label" width="150" name="user_defined2_icon_gid_label" title="项目经理/运营确认状态"/> -->
+        <field use="lw-list-label" width="70" name="user_defined3_icon_gid_label" title="运单状态"/>
+        <field use="lw-list-label" width="135" name="order_release_xid" title="订单号"/>
+        <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型"/>
+        <field use="lw-list-label" width="110" name="current_node_label" title="当前节点"/>
+        <field use="lw-list-label" width="135" name="channel_label" title="销售类型"/>
+        <field use="lw-list-label" width="135" name="sales_area" title="销售区域"/>
+        <field use="lw-list-label" width="135" name="project_id" title="项目编号"/>
+        <field use="lw-list-label" width="135" name="project_name" title="项目名称"/>
+        <field use="lw-list-label" width="135" name="total_mw" title="项目容量"/>
+        <field use="lw-list-label" width="120" name="equipment_group_xid" title="车型"/>
+        <field use="lw-list-label" width="135" name="source_location_xid" title="起始地"/>
+        <field use="lw-list-label" width="135" name="dest_location_xid" title="目的地"/>
+        <field use="lw-list-label" width="135" name="pi_number" title="PI号"/>
+        <field use="lw-list-label" width="135" name="total_amount" title="运费总金额"/>
+        <field use="lw-list-label" width="135" name="total_basic_expenses" title="基础费用总和"/>
+        <field use="lw-list-label" width="135" name="currency" title="运费币值"/>
+        <field use="lw-list-label" width="135" name="supplier" title="产品供应商"/>
+        <field use="lw-list-label" width="135" name="servprov_xid" title="承运商"/>
+        <field use="lw-list-label" width="135" name="bl_no" title="提单号"/>
+        <field use="lw-list-label" width="135" name="transport_mode_label" title="运输方式"/>
+        <field use="lw-list-label" width="135" name="cost_center" title="成本中心"/>
+        <field use="lw-list-label" width="135" name="budget_number" title="预算号"/>
+        <field use="lw-list-label" width="135" name="clearing_company" title="结算公司"/>
+        <field use="lw-list-label" width="135" name="eflow" title="eflow号"/>
+        <field use="lw-list-label" width="135" name="order_type_label" title="订单类型"/>
+        <field use="lw-list-label" width="135" name="business_type" title="业务类型"/>
+        <field use="lw-list-label" width="135" name="car_no" title="车牌号"/>
+        <field use="lw-list-label" width="135" name="driver" title="司机姓名及身份证"/>
+        <field use="lw-list-label" width="135" name="driver_phone" title="司机电话"/>
+        <field use="lw-list-label" width="135" name="early_pickup_date" title="预计提货时间" type="datetime" />
+        <field use="lw-list-label" width="135" name="expected_arrival_factory_time" title="预计到厂时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="actual_arrival_time" title="实际到厂时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="expected_leave_factory_time" title="预计离厂时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="actual_departure_time" title="实际离厂时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="expected_arrive_time" title="预计到达时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="report_location" title="上报地点"/>
+        <field use="lw-list-label" width="135" name="actual_arrive_time" title="实际到达时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="land_rate_xid" title="国内陆运费率"/>
+        <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号"/>
+        <field use="lw-list-label" width="135" name="sign_time" title="签收时间" type="datetime"/>
+        <field use="lw-list-images" width="100" name="pod_file" title="POD文件"/>
+        <field use="lw-list-label" width="135" name="pod_upload_time" title="POD上传时间" type="datetime"/>
+        <field use="lw-list-label" width="70" name="project_manager_label" title="项目经理"/>
+        <field use="lw-list-label" width="135" name="remark" title="备注"/>
+        <field use="lw-list-label" width="100" name="send_meandate_user_label" title="委托书发送人"/>
+        <field use="lw-list-label" width="130" name="send_meandate_time" type="datetime" title="委托书发送时间"/>
+        <field use="lw-list-label" width="70" name="log_email" title="物流邮件"/>
+        <field use="lw-list-label" width="135" name="bs_close_user_label" title="运单关闭人"/>
+        <field use="lw-list-label" width="135" name="bs_close_time" title="运单关闭时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="bs_close_reason" title="运单关闭原因"/>
+
+        <field use="lw-list-label" width="130" name="user_defined1_time" title="物流确认时间" type="datetime"/>
+        <field use="lw-list-label" width="100" name="user_defined1_user_label" title="物流确认人"/>
+        <field use="lw-list-label" width="130" name="user_defined2_time" title="项目经理确认时间" type="datetime"/>
+        <field use="lw-list-label" width="100" name="user_defined2_user_label" title="项目经理确认人"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户"/>
+    </list>
+    <paging use="lw-paging" />
+    <lw-panel name="update_dispatcher_info" use="lw-panel" dialogTitle="修改派车信息" isPanel="true" isDialog="true" query="tms_shipment" dialogSize="tiny" datasetName="update_dispatcher_info">
+        <dataset name="update_dispatcher_info" create="true" >
+        </dataset>
+        <lw-form datasetName="update_dispatcher_info" height="400" rowSpanNames="id">
+            <field name="car_no" title="车牌号"  use="lw-text" labelWidth="90px"     ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="driver" title="司机姓名及身份证" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="driver_phone" title="司机电话" ignoreNameCheck="true"/>
+            <field use="lw-date" labelWidth="90px" name="expected_arrival_factory_time" title="预计到厂时间" type="date" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="container_no" title="箱号" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="seal_no" title="封号" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="pick_up_location" title="提空箱地点" ignoreNameCheck="true"/>
+            <field use="lw-date" labelWidth="90px" name="lifting_empty_box_time" title="提空箱时间" type="date" ignoreNameCheck="true"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="update_dispatcher_firm" title="确认" use="lw-button" event="action" action="tms_shipment_update_dispatcher" afterActionEvents="update_dispatcher_info.hidePanel,tms_inland_shipment_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                    var aux = {
+                      update_dispatcher_info:$$.update_dispatcher_info,
+                      rows:$$.tms_inland_shipment_search.selection,
+                    }
+                    aux;
+              ]]>
+                </attribute>
+            </button>
+            <button name="update_dispatcher_infoCancel" title="取消" use="lw-button" rawEvent="update_dispatcher_info.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
+</layout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="ocean_rate_sour_query" model="ocean_rate_line" sql="head.execute_bu='支架' and ocean_rate_sour_query.rate_item = '起运港单票费用'">
+  <join fetch="rate_geo_gid,rate_geo_xid,servprov_gid,servprov_xid,rate_geo_desc,effective_date,expiration_date,is_highspeed,is_transit,goods_description,number,quotation_escription,remark,sea_fees,air_lcl_fees,pol_per_container,pol_per_bl,sea_bl_fees,pod_per_container,pod_per_bl,equipment_group_gid" localKey="rate_geo_gid" model="ocean_rate" name="head" referKey="rate_geo_gid" title="费率头"/>
+</query>

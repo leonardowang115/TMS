@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="location" name="tms_servprov_query" verboseName="承运商" sql="attribute5 ='承运商'"/>
+

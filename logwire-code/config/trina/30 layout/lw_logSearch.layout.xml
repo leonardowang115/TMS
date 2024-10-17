@@ -1,0 +1,14 @@
+<layout name="lw_logSearch" title="日志" use="lw-search-layout" query="lw_log_sched" keyFields="actionname,targetid" pageLayout="lw_logPage">
+  <toolbar use="lw-search-form" keyPlaceholder="任务名,目标ID" templateTrigger="edit">
+    <button title="删除" event="action" action="delete" use="lw-button" permission="query/lw_log_sched/action/delete"/>
+    <button title="导出" event="export" action="export" use="lw-button" permission="query/lw_log_sched/export/export"/>
+  </toolbar>
+  <list use="lw-list" index="true" height="600" multiple="true" editColumn="false">
+    <field name="id" title="id" use="lw-list-label" width="50"/>
+    <field name="actionname" title="任务名" use="lw-list-label" width="200"/>
+    <field name="targetid" title="目标ID" use="lw-list-label" width="150"/>
+    <field name="message" title="任务日志" use="lw-list-label" width="500"/>
+    <field name="run_date" title="生成日期" use="lw-list-label" width="150" type="datetime"/>
+  </list>
+  <paging use="lw-paging"/>
+</layout>

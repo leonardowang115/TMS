@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<menu>
+  <menu title="OTM定制" icon="list" order="10">
+    <item title="实施情况" link="/l/implementation_vQuerySearch"/>
+    <item title="运费审核(CN)" link="/l/shipment_with_costCnQuerySearch"/>
+    <item title="运费明细SA(双语)" link="/l/shipment_with_costQuerySearch"/>
+    <item title="费用明细menu(双语)" link="/l/shipment_costQuerySearch"/>
+    <item title="补差费用审批" link="/l/shipment_costQuerySearch_c"/>
+    <item title="手动生成对账单" link="/l/shipmentCheck_with_costCnQuerySearch"/>
+    <item title="海外装箱装车信息" link="/l/shipment_loadboxLayout"/>
+    <item title="国内装箱装车信息" link="/l/shipment_loadboxinLayout"/>
+    <item title="对账单" link="/l/checkbook_SearchLayout"/>
+    <item title="基础数据维护" link="/l/basesearch_layout"/>
+    <item title="做箱资料" link="/l/packing_slipsearch"/>
+    <item title="运输事件menu(双语choice)" link="/l/shipment_teQuerySearch"/>
+    <item title="货单编号维护SA(双语)" link="/l/shipmentWithPodQueryPage/edit?id=TRINA.S17122200119"/>
+    <item title="订单SA" link="/l/order_releaseQuerySearch"/>
+    <item title="LW_POD_Cn menu(双语)" link="/l/lw_podCnQuerySearch"/>
+    <item title="LW_POD_Cn-自提 menu(双语)" link="/l/lw_podCnztQuerySearch"/>
+    <item title="LW_POD menu(外部用户)" link="/l/lw_pod_extQuerySearch"/>
+    <item title="时效维护 menu(双语choice)" link="/l/x_lane_service_timeQuerySearch"/>
+    <item title="Track and Trace menu(en_abandoned)" link="/l/shipment_te_enQuerySearch"/>
+    <item title="运费明细SA(en_abandoned)" link="/l/shipment_with_cost_enQueryPage/edit?id=TRINA.S18020600029"/>
+    <item title="LW_POD_En menu(en_abandoned)" link="/l/lw_podEnQuerySearch"/>
+    <item title="账单管理" link="/l/lw_shipment_bill_dQuerySearch"/>
+    <item title="定时任务日志表" link="/l/lw_logSearch"/>
+    <item title="账期" link="/l/lw_bill_calendarQuerySearch"/>
+    <item title="HQ费用视图" link="/l/lw_sc_vQuerySearch"/>
+    <item title="中标率" link="/l/tender_kpiSearch"/>
+    <item title="异常费率报表" link="/l/report_unnormal_costSearch"/>
+    <item title="原材料运输报表" link="/l/report_trans_by_rawSearch"/>
+    <item title="组件运输报表" link="/l/report_trans_by_elementSearch"/>
+
+
+
+
+  </menu>
+  <menu title="logwire" icon="list" order="10">
+
+
+
+
+    <item title="location" link="/l/locationQuerySearch"/>
+    <item title="equipment_group" link="/l/equipment_groupQuerySearch"/>
+    <item title="shipment" link="/l/shipmentQuerySearch"/>
+    <item title="IE_SHIPMENTSTATUS" link="/l/ie_shipmentstatusQuerySearch"/>
+    <item title="rate_geo" link="/l/rate_geoQuerySearch"/>
+    <item title="rate_geo_cost_group" link="/l/rate_geo_cost_groupQuerySearch"/>
+    <item title="rate_geo_cost" link="/l/rate_geo_costQuerySearch"/>
+    <item title="accessorial_code" link="/l/accessorial_codeQuerySearch"/>
+    <item title="process_control_request" link="/l/process_control_requestQuerySearch"/>
+    <item title="bs_status_code_profile_d" link="/l/bs_status_code_profile_dQuerySearch"/>
+    <item title="shipment_cost_log" link="/l/lw_shipment_cost_logQuerySearch"/>
+    <item title="base" link="/l/basesearch_layout"/>
+  </menu>
+</menu>

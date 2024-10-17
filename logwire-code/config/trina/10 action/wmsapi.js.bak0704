@@ -1,0 +1,720 @@
+function logmsg(msg) {
+  common.getLogger("api.js").info(msg);
+}
+actions.wmstms_action = function($,namespace,request,respones){
+  logmsg("====wwww==开始===")
+  var rows = request.body.selectedRows
+  logmsg("===rows==="+rows.length)
+  logmsg("====rows[0]==="+rows[0])
+  //1、插入到shipment_loadbox
+  
+  //调整：kaka原版
+  /* for(var i=0 ;i<request.body.selectedRows.length;i++){
+    var bill_type = request.body.selectedRows[i].header.bill_type;
+    var putawayzone = request.body.selectedRows[i].header.warehouse_type;
+    var warehouse_s = request.body.selectedRows[i].header.warehouse;
+    if(putawayzone.indexOf("外租仓")>0 || putawayzone.indexOf("OEM")>0){
+      var warehouse = warehouse_s.split("-")[0]+"-"+warehouse_s.split("-")[1].replace(/[0-9]/ig,"")
+    }
+    else {
+      var warehouse = warehouse_s.split("-")[0]
+    }
+	logmsg("====wwww="+warehouse)
+    //query_type = wms_tms_warehouse
+    var warehouse_num = $.queryService.select("basemodel")
+                                       .eq("query_type","wms_tms_warehouse")
+                                       .eq("sou1",warehouse)
+                                       .findAll();
+    if(warehouse_num.size()>0){
+		var tms_warehouse = warehouse_num[0].des
+		var shipmentid = request.body.selectedRows[i].header.shipmentid
+		var podno = request.body.selectedRows[i].header.podno;
+		var bl = request.body.selectedRows[i].header.bl;
+		var lotNo = request.body.selectedRows[i].header.lotno;
+		var pi = request.body.selectedRows[i].header.pi;
+		logmsg("-------------pi-------"+pi)
+		var type = request.body.selectedRows[i].header.type;
+		var power_s = request.body.selectedRows[i].header.power;
+		var power = power_s.substr(0,power_s.length-1);
+		var qty = request.body.selectedRows[i].header.qty;
+		var partno = request.body.selectedRows[i].header.partno;
+		var totalvol = request.body.selectedRows[i].header.totalvol;
+		var containerNo = request.body.selectedRows[i].header.containerno;
+		var sealNo = request.body.selectedRows[i].header.sealno;
+		var tareweight = request.body.selectedRows[i].header.tareweight;
+		var truckno = request.body.selectedRows[i].header.truckno;
+		var loadtime = request.body.selectedRows[i].header.loadtime;
+		var leavetime = request.body.selectedRows[i].header.leavetime;
+		var pkgs = request.body.selectedRows[i].header.pkgs;
+		var gw = request.body.selectedRows[i].header.gw;
+		var mea = request.body.selectedRows[i].header.mea;
+		var remark = request.body.selectedRows[i].header.remark;
+		var destlocation = request.body.selectedRows[i].header.destlocation;
+		var clearing_company = request.body.selectedRows[i].header.clearing_company;
+		var clearing_company_erpid = request.body.selectedRows[i].header.clearing_company_erpid;
+		var creat_team = request.body.selectedRows[i].header.creat_team;
+		logmsg("----creat_team-------"+creat_team)
+		var sou1  = $.queryService.select("basemodel")
+									.eq("sou1",creat_team)
+									.eq("query_type","CREATE_TEAM_TO_COST_CENTER").findAll();
+		var cost_center = sou1[0].des
+		logmsg("----cost_center-------"+cost_center)
+		var clearing_company_name = request.body.selectedRows[i].header.clearing_company_name;
+		var so = request.body.selectedRows[i].header.so;
+		var so_line = request.body.selectedRows[i].header.so_line;
+		if(bill_type == 'OTM'){
+			var shipment_loadbox_t = common.hashMap();
+			shipment_loadbox_t.put("shipmentid",shipmentid);
+			shipment_loadbox_t.put("truckno",truckno);
+			shipment_loadbox_t.put("podno",podno);
+			shipment_loadbox_t.put("bl",bl);
+			shipment_loadbox_t.put("lotno",lotNo);
+			shipment_loadbox_t.put("pi",pi);
+			shipment_loadbox_t.put("type",type);
+			shipment_loadbox_t.put("power",power);
+			shipment_loadbox_t.put("qty",qty);
+			shipment_loadbox_t.put("partno",partno);
+			shipment_loadbox_t.put("totalvol",totalvol);
+			shipment_loadbox_t.put("warehouse",tms_warehouse);
+			shipment_loadbox_t.put("containerno",containerNo);
+			shipment_loadbox_t.put("sealno",sealNo);
+			shipment_loadbox_t.put("tareweight",tareweight);
+			shipment_loadbox_t.put("loadtime",loadtime);
+			shipment_loadbox_t.put("leavetime",leavetime);
+			shipment_loadbox_t.put("pkgs",pkgs);
+			shipment_loadbox_t.put("gw",gw);
+			shipment_loadbox_t.put("mea",mea);
+			shipment_loadbox_t.put("remark",remark);
+			shipment_loadbox_t.put("destlocation",destlocation);
+			shipment_loadbox_t.put("clearing_company",clearing_company);
+			shipment_loadbox_t.put("clearing_company_erpid",clearing_company_erpid);
+			shipment_loadbox_t.put("clearing_company_name",clearing_company_name);
+			shipment_loadbox_t.put("creat_team",cost_center);
+			shipment_loadbox_t.put("so",so);
+			shipment_loadbox_t.put("so_line",so_line);
+			shipment_loadbox_t.put("bill_type",bill_type);
+			var shipmentid_num = $.queryService.select("shipment").eq("shipment_xid",shipmentid).findAll();
+			var parcel_zone = shipmentid_num[0].parcel_zone
+			shipment_loadbox_t.put("parcel_zone",parcel_zone);
+			logmsg("====================parcel_zone="+parcel_zone)
+			$.queryService.insert("shipment_loadbox", shipment_loadbox_t);
+			// logmsg("========clearing_company====="+clearing_company)
+			//   logmsg("========clearing_company_erpid====="+clearing_company_erpid)
+			//     logmsg("========clearing_company_name====="+clearing_company_name)
+			// 更新shipment
+			$.jdbcTemplate.update(
+				" UPDATE SHIPMENT "+
+				" SET ATTRIBUTE3 = '" +clearing_company+"' ,  "+
+				" ATTRIBUTE19 = '" +clearing_company_name+ "' ,  "+
+				" ATTRIBUTE4 = '" +cost_center+ "' ,  "+
+				" ATTRIBUTE16 = '" +sealNo+ "' ,  "+
+				" ATTRIBUTE11 = '" +truckno+ "' ,  "+
+				" ATTRIBUTE13 = '" +containerNo+ "' ,  "+
+				" ATTRIBUTE_NUMBER9 = " + clearing_company_erpid +
+				" WHERE SHIPMENT_GID IN "+
+				" (select SMT.SHIPMENT_GID "+
+				" from SHIPMENT SM "+
+				" JOIN ORDER_MOVEMENT OM "+
+				" ON SM.SHIPMENT_GID = OM.SHIPMENT_GID "+
+				" JOIN ORDER_MOVEMENT OMM "+
+				" ON OMM.ORDER_RELEASE_GID = OM.ORDER_RELEASE_GID "+
+				" JOIN SHIPMENT SMT "+
+				" ON OMM.SHIPMENT_GID = SMT.SHIPMENT_GID "+
+				" WHERE SMT.ATTRIBUTE20 = 'HQ' "+
+				" AND SM.SHIPMENT_XID = '" + shipmentid + "' ) "
+			);
+		//2、修改lw_pod
+		 // logmsg("--------------------shipmenti22222222222211"+shipmentid_num[0]);
+			var source_location_name = shipmentid_num[0].source_location_gid.substr(6)
+			var dest_location_name = shipmentid_num[0].dest_location_gid.substr(6)
+			var servprov_name = shipmentid_num[0].servprov_gid.substr(6)
+			//更新完费率后备用
+			var servprov_gid =  shipmentid_num[0].servprov_gid
+			var attribute20 = shipmentid_num[0].attribute20
+			var attribute_number4  = shipmentid_num[0].attribute_number4
+			var start_time = shipmentid_num[0].start_time
+			var first_equipment_group_gid = shipmentid_num[0].first_equipment_group_gid
+			var podno_num = $.queryService.select("lw_pod").eq("pod_no",podno).findAll();
+			if(podno_num.size()==0){
+				var lw_pod_t = common.hashMap();
+				lw_pod_t.put("pod_no",podno);
+				lw_pod_t.put("shipment_gid","TRINA."+shipmentid);
+				lw_pod_t.put("source_location_name",source_location_name);
+				lw_pod_t.put("dest_location_name",dest_location_name);
+				lw_pod_t.put("servprov_name",servprov_name);
+				lw_pod_t.put("pod_type","1");
+				$.queryService.insert("lw_pod", lw_pod_t);
+			}
+	  //只改parcel_zone海外 的箱号，封号，车牌号
+
+			if(parcel_zone != null  ){
+				if(parcel_zone.indexOf("海外")>0){
+					$.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+					.set("attribute11", truckno)//车牌号
+					.set("attribute13",containerNo)//集装箱
+					.set("attribute16",sealNo).update()//封号
+				}
+			}
+	  //3、修改location
+			if(attribute20 == "HQ"){
+			  //接口只有3
+				if(attribute_number4 == "3"){
+					var shipmentid_num = $.queryService.select("shipment_refnum")
+										  .eq("shipment_gid","TRINA."+shipmentid)
+										  .eq("shipment_refnum_qual_gid","TRINA.BS_NO_VES")
+										  .findAll();
+				// logmsg("--------------------shipmentid_num111"+shipmentid_num[0]);
+					shipmentid = shipmentid_num[0].shipment_refnum_value.substr(6)
+					shipmentid_num = $.queryService.select("shipment").eq("shipment_xid",shipmentid).findAll();
+					source_location_name = shipmentid_num[0].source_location_gid.substr(6)
+					start_time = shipmentid_num[0].start_time
+					dest_location_name = shipmentid_num[0].dest_location_gid.substr(6)
+					first_equipment_group_gid = shipmentid_num[0].first_equipment_group_gid
+				}
+				if(attribute_number4 =="2"){
+					logmsg("-----attribute_number4=2--");
+				}
+				if(attribute_number4 =="1"){
+					logmsg("-----attribute_number4=1--");
+				}
+				if(source_location_name !=tms_warehouse){
+					logmsg("===========不相等啊===")
+					$.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+					.set("source_location_gid", "TRINA."+tms_warehouse).update()
+				}
+				  //4、修改rate_geo_gid
+				  // logmsg("--------------------shipmentid"+shipmentid);
+				  // logmsg("--------------------start_time"+start_time);
+				var rate_geo_datas = $.queryService.select("rate_geoQuery")
+													.eq("attribute20","海外国内陆运标准费率")
+													.eq("x_lane_gid__source_location_gid","TRINA."+tms_warehouse)
+													.eq("x_lane_gid__dest_location_gid","TRINA."+dest_location_name)
+													.eq("attribute19",first_equipment_group_gid)
+													.le("effective_date", start_time)
+													.ge("expiration_date", start_time)
+													.orderBy("insert_date", "DESC")
+													.findAll();
+				  // logmsg("--------------------rate_geo_datas"+rate_geo_datas[0]);
+				if(rate_geo_datas.size()>0){
+					var rate_geo_gid = rate_geo_datas[0].rate_geo_gid
+					$.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+					.set("rate_geo_gid", rate_geo_gid).update()
+				}
+				else {
+				  var city_data = $.queryService.select("location").eq("location_xid",tms_warehouse).findAll();
+				  if(city_data.size()>0){
+					var city = city_data.city
+					var rate_geo_datas = $.queryService.select("rate_geoQuery")
+														.eq("attribute20","海外国内陆运标准费率")
+														.eq("x_lane_gid__source_city",city)
+														.eq("x_lane_gid__dest_location_gid","TRINA."+dest_location_name)
+														.eq("attribute19",first_equipment_group_gid)
+														.le("effective_date", start_time)
+														.ge("expiration_date", start_time)
+														.orderBy("insert_date", "DESC")
+														.findAll();
+					if(rate_geo_datas.size()>0){
+					  var rate_geo_gid = rate_geo_datas[0].rate_geo_gid
+					  $.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+					  .set("rate_geo_gid", rate_geo_gid).update()
+					}
+				  }
+				}
+			}
+	 //调用agent event
+			$.jdbcTemplate.update("INSERT INTO glogowner.PROCESS_CONTROL_REQUEST"+
+				"(PROCESS_CONTROL_REQUEST_ID,"+
+				"TOPIC_ALIAS_GID,"+
+				"TOPIC_CLASS_NAME,"+
+				"TOPIC_PARAMETERS,"+
+				"NEXT_PROCESS_TIME,"+
+				"TIME_WINDOW_GID,"+
+				"NUM_OF_CYCLES,"+
+				"CYCLE_DURATION,"+
+				"CYCLE_DURATION_BASE,"+
+				"CYCLE_DURATION_GID,"+
+				"APP_SERVER_GID,"+
+				"IS_TRANSIENT,"+
+				"DOMAIN_NAME)"+
+				"VALUES"+
+				"(PROCESS_CONTROL_REQUEST_SEQ.nextval,"+
+				"null,"+
+				"'glog.server.workflow.lifetime.shipment.CustomShipmentEvent',"+
+				"'-agentEvent TRINA.WMS_API_AFTER_COST -shipment TRINA." +shipmentid+ " -user TRINA.PC',"+
+				"sysdate-1,"+
+				"NULL,"+
+				"NULL,"+
+				"NULL,"+
+				"NULL,"+
+				"NULL,"+
+				"'DEFAULT',"+
+				"'N',"+
+				"'TRINA')");
+			//更新shipment. servprov_gid
+			$.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+			.set("servprov_gid", servprov_gid).update()
+			// $.jdbcTemplate.update("delete from ob_line where order_base_gid = '" + order_base_gid + "'");
+			// var shipment_agent = common.hashMap();
+			//                 shipment_agent.put("topic_class_name","glog.server.workflow.lifetime.shipment.CustomShipmentEvent");
+			//    var topic_parameters = "-agentEvent TRINA.WMS_API_AFTER_COST -shipment TRINA."+shipmentid+" -user TRINA.trinaadmin"
+			//                 shipment_agent.put("topic_parameters",topic_parameters);
+			//    var yesdate = $.now()-1
+			//                 shipment_agent.put("next_process_time",yesdate);
+			//                 shipment_agent.put("app_server_gid","DEFAULT");
+			//                 shipment_agent.put("is_transient","N");
+			//                 shipment_agent.put("domain_name","TRINA.trinaadmin");
+			//                   $.queryService.insert("process_control_request", shipment_agent);
+			logmsg("-----------插入process_control_request完成--")
+			//AGENT WMS_AFTER_COST
+		}
+		else {
+			//自提只需插入LW_POD
+			// var shipmentid_num = $.queryService.select("shipment").eq("shipment_xid",shipmentid).findAll();
+			// var source_location_name = shipmentid_num[0].source_location_gid.substr(6)
+			// var dest_location_name = shipmentid_num[0].dest_location_gid.substr(6)
+			// var servprov_name = shipmentid_num[0].servprov_gid.substr(6)
+			var podno_num = $.queryService.select("lw_pod").eq("pod_no",podno).findAll();
+			if(podno_num.size()==0){
+				logmsg("-------------pi1-------"+pi)
+				var lw_pod_t = common.hashMap();
+				lw_pod_t.put("pod_no",podno);
+				lw_pod_t.put("source_location_name",tms_warehouse);
+				lw_pod_t.put("pi",pi);
+				lw_pod_t.put("pod_type","0");
+				$.queryService.insert("lw_pod", lw_pod_t);
+			}
+		}
+	}
+
+  } */
+  for(var i=0 ;i<request.body.selectedRows.length;i++){
+    var bill_type = request.body.selectedRows[i].header.bill_type;
+    var putawayzone = request.body.selectedRows[i].header.warehouse_type;
+    var warehouse_s = request.body.selectedRows[i].header.warehouse;
+	logmsg("====bill_type=="+bill_type+"===")
+	if(bill_type =='OTM'){
+		var lotNo = request.body.selectedRows[i].header.lotno;
+		var lotNo_num = $.queryService.select("shipment_loadbox").eq("lotno",lotNo).findAll()
+		if(lotNo_num.size() == 0){
+			if(putawayzone.indexOf("外租仓")>0 || putawayzone.indexOf("OEM")>0){
+			  var warehouse = warehouse_s.split("-")[0]+"-"+warehouse_s.split("-")[1].replace(/[0-9]/ig,"")
+			}
+			else {
+				var warehouse = warehouse_s.split("-")[0]
+			}
+			logmsg("====wwww="+warehouse)
+			//query_type = wms_tms_warehouse
+			var shipmentid = request.body.selectedRows[i].header.shipmentid
+			var warehouse_num = $.queryService.select("basemodel")
+										   .eq("query_type","wms_tms_warehouse")
+										   .eq("sou1",warehouse)
+										   .findAll();
+			var shipment_num =$.queryService.select("shipment")
+				.eq("shipment_xid",shipmentid)
+				.findAll();
+			logmsg("===="+shipment_num.size())
+			if(warehouse_num.size()>0 ){
+				var tms_warehouse = warehouse_num[0].des
+				var podno = request.body.selectedRows[i].header.podno;
+				var bl = request.body.selectedRows[i].header.bl;
+				
+				var pi = request.body.selectedRows[i].header.pi;
+				logmsg("-------------pi-------"+pi)
+				var type = request.body.selectedRows[i].header.type;
+				var power_s = request.body.selectedRows[i].header.power;
+				var power = power_s.substr(0,power_s.length-1);
+				var qty = request.body.selectedRows[i].header.qty;
+				var partno = request.body.selectedRows[i].header.partno;
+				var totalvol = request.body.selectedRows[i].header.totalvol;
+				var containerNo = request.body.selectedRows[i].header.containerno;
+				var sealNo = request.body.selectedRows[i].header.sealno;
+				var tareweight = request.body.selectedRows[i].header.tareweight;
+				var truckno = request.body.selectedRows[i].header.truckno;
+				var loadtime = request.body.selectedRows[i].header.loadtime;
+				var leavetime = request.body.selectedRows[i].header.leavetime;
+				var pkgs = request.body.selectedRows[i].header.pkgs;
+				var gw = request.body.selectedRows[i].header.gw;
+				var mea = request.body.selectedRows[i].header.mea;
+				var remark = request.body.selectedRows[i].header.remark;
+				var destlocation = request.body.selectedRows[i].header.destlocation;
+				var clearing_company = request.body.selectedRows[i].header.clearing_company;
+				var clearing_company_erpid = request.body.selectedRows[i].header.clearing_company_erpid;
+				var creat_team = request.body.selectedRows[i].header.creat_team;
+				logmsg("----creat_team-------"+creat_team)
+				var sou1  = $.queryService.select("basemodel")
+											.eq("sou1",creat_team)
+											.in("query_type","CREATE_TEAM_TO_COST_CENTER,SALE_ZONE_TO_COST_CENTER").findAll();
+				var cost_center = sou1[0].des
+				logmsg("----cost_center-------"+cost_center)
+				var clearing_company_name = request.body.selectedRows[i].header.clearing_company_name;
+				var so = request.body.selectedRows[i].header.so;
+				var so_line = request.body.selectedRows[i].header.so_line;
+			
+				var shipment_loadbox_t = common.hashMap();
+				shipment_loadbox_t.put("shipmentid",shipmentid);
+				shipment_loadbox_t.put("truckno",truckno);
+				shipment_loadbox_t.put("podno",podno);
+				shipment_loadbox_t.put("bl",bl);
+				shipment_loadbox_t.put("lotno",lotNo);
+				shipment_loadbox_t.put("pi",pi);
+				shipment_loadbox_t.put("type",type);
+				shipment_loadbox_t.put("power",power);
+				shipment_loadbox_t.put("qty",qty);
+				shipment_loadbox_t.put("partno",partno);
+				shipment_loadbox_t.put("totalvol",totalvol);
+				shipment_loadbox_t.put("warehouse",tms_warehouse);
+				shipment_loadbox_t.put("containerno",containerNo);
+				shipment_loadbox_t.put("sealno",sealNo);
+				shipment_loadbox_t.put("tareweight",tareweight);
+				shipment_loadbox_t.put("loadtime",loadtime);
+				shipment_loadbox_t.put("leavetime",leavetime);
+				shipment_loadbox_t.put("pkgs",pkgs);
+				shipment_loadbox_t.put("gw",gw);
+				shipment_loadbox_t.put("mea",mea);
+				shipment_loadbox_t.put("remark",remark);
+				shipment_loadbox_t.put("destlocation",destlocation);
+				shipment_loadbox_t.put("clearing_company",clearing_company);
+				shipment_loadbox_t.put("clearing_company_erpid",clearing_company_erpid);
+				shipment_loadbox_t.put("clearing_company_name",clearing_company_name);
+				shipment_loadbox_t.put("creat_team",cost_center);
+				shipment_loadbox_t.put("so",so);
+				shipment_loadbox_t.put("so_line",so_line);
+				shipment_loadbox_t.put("bill_type",bill_type);
+				var shipmentid_num = $.queryService.select("shipment").eq("shipment_xid",shipmentid).findAll();
+				var parcel_zone = shipmentid_num[0].parcel_zone
+				shipment_loadbox_t.put("parcel_zone",parcel_zone);
+				logmsg("====================parcel_zone="+parcel_zone)
+				$.queryService.insert("shipment_loadbox", shipment_loadbox_t);
+				// logmsg("========clearing_company====="+clearing_company)
+				//   logmsg("========clearing_company_erpid====="+clearing_company_erpid)
+				//     logmsg("========clearing_company_name====="+clearing_company_name)
+				// 更新shipment
+				$.jdbcTemplate.update(
+					" UPDATE SHIPMENT "+
+					" SET ATTRIBUTE3 = '" +clearing_company+"' ,  "+
+					" ATTRIBUTE19 = '" +clearing_company_name+ "' ,  "+
+					" ATTRIBUTE4 = '" +cost_center+ "' ,  "+
+					" ATTRIBUTE16 = '" +sealNo+ "' ,  "+
+					" ATTRIBUTE11 = '" +truckno+ "' ,  "+
+					" ATTRIBUTE13 = '" +containerNo+ "' ,  "+
+					" ATTRIBUTE_NUMBER9 = " + clearing_company_erpid +
+					" WHERE SHIPMENT_GID IN "+
+					" (select SMT.SHIPMENT_GID "+
+					" from SHIPMENT SM "+
+					" JOIN ORDER_MOVEMENT OM "+
+					" ON SM.SHIPMENT_GID = OM.SHIPMENT_GID "+
+					" JOIN ORDER_MOVEMENT OMM "+
+					" ON OMM.ORDER_RELEASE_GID = OM.ORDER_RELEASE_GID "+
+					" JOIN SHIPMENT SMT "+
+					" ON OMM.SHIPMENT_GID = SMT.SHIPMENT_GID "+
+					" WHERE SMT.ATTRIBUTE20 = 'HQ' "+
+					" AND SM.SHIPMENT_XID = '" + shipmentid + "' ) "
+				);
+			//2、修改lw_pod
+			 // logmsg("--------------------shipmenti22222222222211"+shipmentid_num[0]);
+				var source_location_name = shipmentid_num[0].source_location_gid.substr(6)
+				var dest_location_name = shipmentid_num[0].dest_location_gid.substr(6)
+				var servprov_name = shipmentid_num[0].servprov_gid.substr(6)
+				//更新完费率后备用
+				var servprov_gid =  shipmentid_num[0].servprov_gid
+				var attribute20 = shipmentid_num[0].attribute20
+				var attribute_number4  = shipmentid_num[0].attribute_number4
+				var start_time = shipmentid_num[0].start_time
+				var first_equipment_group_gid = shipmentid_num[0].first_equipment_group_gid
+				var podno_num = $.queryService.select("lw_pod").eq("pod_no",podno).findAll();
+				if(podno_num.size()==0){
+					var lw_pod_t = common.hashMap();
+					lw_pod_t.put("pod_no",podno);
+					lw_pod_t.put("shipment_gid","TRINA."+shipmentid);
+					lw_pod_t.put("source_location_name",source_location_name);
+					lw_pod_t.put("dest_location_name",dest_location_name);
+					lw_pod_t.put("servprov_name",servprov_name);
+					lw_pod_t.put("pod_type","1");
+					$.queryService.insert("lw_pod", lw_pod_t);
+				}
+				
+				var sm_sql="update shipment set attribute_number6=attribute_number6+1 where shipment_xid='" + shipmentid + "'"
+				$.jdbcTemplate.update(sm_sql)
+				
+		  //只改parcel_zone海外 的箱号，封号，车牌号				
+				if(parcel_zone != null  ){
+					if(parcel_zone.indexOf("海外")>0){
+						$.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+						.set("attribute11", truckno)//车牌号
+						.set("attribute13",containerNo)//集装箱
+						.set("attribute16",sealNo).update()//封号
+					}
+				}
+		  //3、修改location
+				if(attribute20 == "HQ"){
+				  //接口只有3
+					if(attribute_number4 == "3"){
+						var shipmentid_num = $.queryService.select("shipment_refnum")
+											  .eq("shipment_gid","TRINA."+shipmentid)
+											  .eq("shipment_refnum_qual_gid","TRINA.BS_NO_VES")
+											  .findAll();
+					// logmsg("--------------------shipmentid_num111"+shipmentid_num[0]);
+						shipmentid = shipmentid_num[0].shipment_refnum_value.substr(6)
+						shipmentid_num = $.queryService.select("shipment").eq("shipment_xid",shipmentid).findAll();
+						source_location_name = shipmentid_num[0].source_location_gid.substr(6)
+						start_time = shipmentid_num[0].start_time
+						dest_location_name = shipmentid_num[0].dest_location_gid.substr(6)
+						first_equipment_group_gid = shipmentid_num[0].first_equipment_group_gid
+					}
+					if(attribute_number4 =="2"){
+						logmsg("-----attribute_number4=2--");
+					}
+					if(attribute_number4 =="1"){
+						logmsg("-----attribute_number4=1--");
+					}
+					if(source_location_name !=tms_warehouse){
+						logmsg("===========不相等啊===")
+						$.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+						.set("source_location_gid", "TRINA."+tms_warehouse).update()
+					}
+					  //4、修改rate_geo_gid
+					  // logmsg("--------------------shipmentid"+shipmentid);
+					  // logmsg("--------------------start_time"+start_time);
+					var rate_geo_datas = $.queryService.select("rate_geoQuery")
+														.eq("attribute20","海外国内陆运标准费率")
+														.eq("x_lane_gid__source_location_gid","TRINA."+tms_warehouse)
+														.eq("x_lane_gid__dest_location_gid","TRINA."+dest_location_name)
+														.eq("attribute19",first_equipment_group_gid)
+														.le("effective_date", start_time)
+														.ge("expiration_date", start_time)
+														.orderBy("insert_date", "DESC")
+														.findAll();
+					  // logmsg("--------------------rate_geo_datas"+rate_geo_datas[0]);
+					if(rate_geo_datas.size()>0){
+						var rate_geo_gid = rate_geo_datas[0].rate_geo_gid
+						$.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+						.set("rate_geo_gid", rate_geo_gid).update()
+					}
+					else {
+					  var city_data = $.queryService.select("location").eq("location_xid",tms_warehouse).findAll();
+					  if(city_data.size()>0){
+						var city = city_data.city
+						var rate_geo_datas = $.queryService.select("rate_geoQuery")
+															.eq("attribute20","海外国内陆运标准费率")
+															.eq("x_lane_gid__source_city",city)
+															.eq("x_lane_gid__dest_location_gid","TRINA."+dest_location_name)
+															.eq("attribute19",first_equipment_group_gid)
+															.le("effective_date", start_time)
+															.ge("expiration_date", start_time)
+															.orderBy("insert_date", "DESC")
+															.findAll();
+						if(rate_geo_datas.size()>0){
+						  var rate_geo_gid = rate_geo_datas[0].rate_geo_gid
+						  $.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+						  .set("rate_geo_gid", rate_geo_gid).update()
+						}
+					  }
+					}
+				}
+		 //调用agent event
+				$.jdbcTemplate.update("INSERT INTO glogowner.PROCESS_CONTROL_REQUEST"+
+					"(PROCESS_CONTROL_REQUEST_ID,"+
+					"TOPIC_ALIAS_GID,"+
+					"TOPIC_CLASS_NAME,"+
+					"TOPIC_PARAMETERS,"+
+					"NEXT_PROCESS_TIME,"+
+					"TIME_WINDOW_GID,"+
+					"NUM_OF_CYCLES,"+
+					"CYCLE_DURATION,"+
+					"CYCLE_DURATION_BASE,"+
+					"CYCLE_DURATION_GID,"+
+					"APP_SERVER_GID,"+
+					"IS_TRANSIENT,"+
+					"DOMAIN_NAME)"+
+					"VALUES"+
+					"(PROCESS_CONTROL_REQUEST_SEQ.nextval,"+
+					"null,"+
+					"'glog.server.workflow.lifetime.shipment.CustomShipmentEvent',"+
+					"'-agentEvent TRINA.WMS_API_AFTER_COST -shipment TRINA." +shipmentid+ " -user TRINA.PC',"+
+					"sysdate-1,"+
+					"NULL,"+
+					"NULL,"+
+					"NULL,"+
+					"NULL,"+
+					"NULL,"+
+					"'DEFAULT',"+
+					"'N',"+
+					"'TRINA')");
+				//更新shipment. servprov_gid
+				$.queryService.createUpdate("shipment").eq("shipment_xid", shipmentid)
+				.set("servprov_gid", servprov_gid).update()
+				// $.jdbcTemplate.update("delete from ob_line where order_base_gid = '" + order_base_gid + "'");
+				// var shipment_agent = common.hashMap();
+				//                 shipment_agent.put("topic_class_name","glog.server.workflow.lifetime.shipment.CustomShipmentEvent");
+				//    var topic_parameters = "-agentEvent TRINA.WMS_API_AFTER_COST -shipment TRINA."+shipmentid+" -user TRINA.trinaadmin"
+				//                 shipment_agent.put("topic_parameters",topic_parameters);
+				//    var yesdate = $.now()-1
+				//                 shipment_agent.put("next_process_time",yesdate);
+				//                 shipment_agent.put("app_server_gid","DEFAULT");
+				//                 shipment_agent.put("is_transient","N");
+				//                 shipment_agent.put("domain_name","TRINA.trinaadmin");
+				//                   $.queryService.insert("process_control_request", shipment_agent);
+				logmsg("-----------插入process_control_request完成--")
+				//AGENT WMS_AFTER_COST
+			
+			}
+			else{
+				logmsg("====error:仓库对应不正确，或者shipmentID错误。=====")
+			}
+		}
+		else{
+			logmsg("====error:lotNo已存在====")
+		}
+	}
+	else if(bill_type =='自提'){
+		var podno_num = $.queryService.select("lw_pod").eq("pod_no",request.body.selectedRows[i].header.podno).findAll();
+			if(podno_num.size()==0){
+				logmsg("-------------pi1-------"+request.body.selectedRows[i].header.pi)
+				var lw_pod_t = common.hashMap();
+				lw_pod_t.put("pod_no",request.body.selectedRows[i].header.podno);
+				lw_pod_t.put("source_location_name",putawayzone);
+				lw_pod_t.put("pi",request.body.selectedRows[i].header.pi);
+				lw_pod_t.put("so",request.body.selectedRows[i].header.so);
+				lw_pod_t.put("pod_type","0");
+				lw_pod_t.put("create_user",request.body.selectedRows[i].header.insert_user);
+				$.queryService.insert("lw_pod", lw_pod_t);
+			}
+			else{
+				logmsg("===error:货单编号已存在===")
+			}
+	}		
+  }
+// request start:{header={containerno=54353, loadtime=2019/05/12 19:23:45, sealno=543, mea=6574, bl=43, remark=64, type=432, warehouse=3534, gw=654, pkgs=645, lotno=432, shipmentid=321, qty=423, leavetime=2019/05/12 19:23:45, totalvol=432, podno=654, pi=432, tareweight=543, destlocation=6475, truckno=5436, power=3543, partno=423}}
+}
+//触发后状态改为1
+common.shipment_wms_api = function ($,sourceDatas) {
+  logmsg("=========================shipment_wms_api开始更新:");
+  // logmsg("=========================shipment_wms_api开始更新:"+sourceDatas);
+  // logmsg("=========================sourceDatas.length:"+sourceDatas.length);
+  // logmsg("=========================sourceDatas[0].shipment_xid:"+sourceDatas[0].shipment_xid);
+  // logmsg("=========================sourceDatas[1].shipment_xid):"+sourceDatas[1].shipment_xid);
+for(var i=0 ;i<sourceDatas.length;i++){
+  var shipment_xid = sourceDatas[i].shipment_xid
+  var s = $.queryService.select("otmtologwire").eq("shipment_xid",shipment_xid).findAll();
+  s[0].put("otm","1");
+  $.queryService.update("otmtologwire", s[0],"otm")
+}
+}
+//loction发给OTM，触发后状态改为1，修改location
+common.tmstootmapi_api = function ($,sourceDatas) {
+  logmsg("=======sourceDatas=="+sourceDatas)
+  logmsg("==============tmstootmapi_api 开始更新:");
+  // logmsg("=========================shipment_wms_api开始更新:"+sourceDatas);
+  // logmsg("=========================sourceDatas.length:"+sourceDatas.length);
+  // logmsg("=========================sourceDatas[0].shipment_xid:"+sourceDatas[0].shipment_xid);
+  // logmsg("=========================sourceDatas[1].shipment_xid):"+sourceDatas[1].shipment_xid);
+	for(var i=0 ;i<sourceDatas.length;i++){
+	  var locationid = sourceDatas[i].locationid
+	  var linkman = sourceDatas[i].linkman
+	  var tel = sourceDatas[i].tel
+	  var email = sourceDatas[i].email
+	  $.queryService.createUpdate("location").eq("location_xid", locationid)
+	  .set("attribute2", linkman)
+	  .set("attribute3", tel)
+	  .set("attribute4", email).update();
+
+	  $.queryService.createUpdate("servprov").eq("servprov_xid", locationid)
+	  .set("attribute2", linkman)
+	  .set("attribute3", tel)
+	  .set("attribute4", email).update()
+	  var s = $.queryService.select("location_tempQuery").eq("locationid",locationid).findAll();
+	  s[0].put("location","1");
+	  $.queryService.update("location_tempQuery", s[0],"location")
+	}
+}
+//收到erp.location数据后，转码
+common.base64_string = function(body){
+	var JSONObject = Java.type("com.alibaba.fastjson.JSON");
+	var json = JSONObject.parse(body);
+	var MD5Utils = Java.type("tools.MD5Utils");
+	for(var o in json){
+		json[o] = MD5Utils.decoder(json[o]);
+	}
+	return json.toString();
+}
+
+actions.erplocation_action = function($,namespace,request,respones){
+  var rows = request.body.selectedRows
+  for(var i=0 ;i<rows.length;i++){
+    var locationid = rows[i].header.locationid
+    var locationname = rows[i].header.locationname
+    var erpid = rows[i].header.erpid
+    var address = rows[i].header.address
+    var country = rows[i].header.country
+    var city = rows[i].header.city
+    var provincecode = rows[i].header.provincecode
+    var linkman = rows[i].header.linkman
+    var tel = rows[i].header.tel
+    var email = rows[i].header.email
+    logmsg("=====locationid前======"+locationid)
+    // var locationid1  = new java.lang.String(locationid.getBytes("GBK"), "UTF-8");
+    // var locationid1 = encodeURIComponent(locationid)
+    // var locationid2 = java.net.URLDecoder.decode(locationid1,"UTF-8")
+    // var StrUtil = Java.type("StrUtil");
+	  // var locationid1 = StrUtil.gbkToUnicode(locationid);
+	  //   locationid1 = unicodeToUtf8(locationid1);
+    //  logmsg("=====locationid后======"+locationid1)
+    var location_hash = common.hashMap();
+    location_hash.put("locationid",locationid);
+    location_hash.put("locationname",locationname);
+      location_hash.put("erpid",erpid);
+      location_hash.put("address",address);
+      location_hash.put("country",country);
+        location_hash.put("city",city);
+        location_hash.put("provincecode",provincecode);
+        location_hash.put("linkman",linkman);
+          location_hash.put("tel",tel);
+        location_hash.put("email",email);
+    $.queryService.insert("location_temp", location_hash);
+  }
+}
+//pod驳回
+actions.erptms_action = function($,namespace,request,respones){
+  logmsg("=========================erptms_action:");
+  // logmsg("=========================shipment_wms_api开始更新:"+sourceDatas);
+  // logmsg("=========================sourceDatas.length:"+sourceDatas.length);
+  // logmsg("=========================sourceDatas[0].shipment_xid:"+sourceDatas[0].shipment_xid);
+  // logmsg("=========================sourceDatas[1].shipment_xid):"+sourceDatas[1].shipment_xid);
+  var rows = request.body.selectedRows
+for(var i=0 ;i<rows.length;i++){
+  var podno = rows[i].header.podno
+  var reason = rows[i].header.backup1
+  var shipment_gid_data = $.queryService.select("lw_pod").eq("pod_no",podno).findAll()
+  var insert_user = shipment_gid_data[0].insert_user
+  var shipment_xid = shipment_gid_data[0].shipment_gid.substr(6)
+  var email_data =  $.queryService.select("basemodel").eq("sou1",insert_user).eq("query_type","user_email").findAll()
+   logmsg("=========================1:");
+  var email = email_data[0].des
+  //lw_pod标为被驳回，使得erp查不出来
+  $.queryService.createUpdate("lw_pod").eq("pod_no", podno)
+  .set("erp_status", "被驳回")
+  .set("reason", reason).update()
+  logmsg("=========================2:");
+  //插入新表，用来发邮件
+  var erptotms = common.hashMap();
+  erptotms.put("podno",podno);
+  erptotms.put("shipmentid",shipment_xid);
+  erptotms.put("insert_user",email);
+  $.queryService.insert("erptotmsmodel", erptotms);
+  logmsg("=========================3:");
+}
+var erptotms_data = $.queryService.functionSelect("erptotmsmodel").group("insert_user", true).findAll()
+if(erptotms_data.size()>0){
+  for(var i=0;i<erptotms_data.size();i++){
+    var email = erptotms_data[i].insert_user
+var erppod_data = $.queryService.select("erptotmsmodel").eq("insert_user",email).findAll()
+logmsg("=========================4:");
+logmsg("=============开始");
+$.getSpringBean("AdapterProtocolService").outputEmail("","trina_email_podshipment",erppod_data, email)
+logmsg("=========================5:");
+   logmsg("=============结束")
+ }
+}
+//删除临时表
+$.queryService.delete("erptotmsmodel").execute()
+}

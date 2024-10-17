@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="order_releaseQueryHwSearch" title="海外订单查询" use="lw-search-layout" pageLayout="order_releaseQueryHwPage" query="order_releaseQueryHw" keyFields="order_release_xid,attribute12,attribute2">
+  <toolbar use="lw-search-form" keyPlaceholder="">
+    <button title="批量修改" use="lw-button" event="action" action="batchChangeMultimodal" dialogSize="small" afterActionEvents="order_releaseQueryHwSearch.refresh" checkRequired="true">
+      <form use="lw-form" colspan="12">
+        <field name="multimodal_transport_new" title="MODE(多式联运)" use="lw-select" category="multimodal_transport" colspan="12" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+      </form>
+    </button>
+    <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }
+          ret
+        ]]>
+      </attribute>
+    </button>
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false">
+    <field name="order_release_xid" title="订单号" titleCode="model.order_release.order_release_xid" use="lw-list-label"/>
+    <field name="multimodal_transport_label" title="MODE(多式联运)" width="120" use="lw-list-label"/>
+    <field name="attribute12" title="订舱托书" use="lw-list-label" width="120"/>
+    <field name="attribute2" title="PI号" use="lw-list-label" width="150"/>
+    <field name="attribute_number2" title="总功率" use="lw-list-label" width="80"/>
+    <field name="attribute4" title="区域" use="lw-list-label" width="80"/>
+    <field name="attribute3" title="结算公司" use="lw-list-label" width="80"/>
+    <field name="source_location_gid__location_xid" title="仓库" use="lw-list-label" width="80"/>
+    <field name="port_of_load_location_gid__location_xid" title="起运港" use="lw-list-label" width="80"/>
+    <field name="loc_advising_number" title="M POL" use="lw-list-label" width="80"/>
+    <field name="truck_count" title="车辆数" use="lw-list-label" width="80"/>
+    <field name="order_release_type_gid" title="系统订单类型" titleCode="model.order_release.order_release_type_gid" use="lw-list-label" width="120"/>
+    <field name="attribute_date1" title="放货时间" use="lw-list-label" width="120" type="date"/>
+    <field name="early_pickup_date" title="预计提货日期" titleCode="model.order_release.early_pickup_date" use="lw-list-label" width="120" type="date"/>
+    <field name="late_delivery_date" title="预计交货日期" titleCode="model.order_release.late_delivery_date" use="lw-list-label" width="120" type="date"/>
+    <field name="inco_term_gid" title="贸易条款" titleCode="model.order_release.inco_term_gid" use="lw-list-label" width="80"/>
+    <field name="rate_geo_gid" title="rate_geo_gid" use="lw-list-label" width="120"/>
+  </list>
+  <paging use="lw-paging" />
+</layout>

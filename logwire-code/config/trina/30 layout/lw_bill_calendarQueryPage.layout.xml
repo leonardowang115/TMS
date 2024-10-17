@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="lw_bill_calendarQueryPage" use="lw-page-layout" query="lw_bill_calendarQuery" searchLayout="lw_bill_calendarQuerySearch">
+  <toolbar use="lw-toolbar">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/lw_bill_calendarQuery/new"/>
+    <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/lw_bill_calendarQuery/insert,query/lw_bill_calendarQuery/update"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/lw_bill_calendarQuery/delete"/>
+    <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+  </toolbar>
+  <form use="lw-form">
+    <field name="business_type" title="业务类型" titleCode="" use="lw-text" colspan="6" required="true"/>
+    <field name="dis_label" title="时间段" titleCode="model.lw_bill_calendar.dis_label" use="lw-text" colspan="6" required="true"/>
+    <field name="year" title="年" titleCode="" use="lw-text" colspan="6" required="true"/>
+
+
+    <field name="start_date" title="开始时间" titleCode="model.lw_bill_calendar.start_date" use="lw-date" colspan="6" type="date" required="true"/>
+    <field name="end_date" title="结束时间" titleCode="model.lw_bill_calendar.end_date" use="lw-date" colspan="6" type="date" required="true"/>
+    <field name="flag" title="flag" titleCode="model.lw_bill_calendar.flag" use="lw-text" type="IntegerField" colspan="6" required="true"/>
+    <field name="bill_status" title="账单状态" titleCode="model.lw_bill_calendar.bill_status" use="lw-text" colspan="6" required="true"/>
+    <!-- <field name="accrued_status" title="预提状态" titleCode="model.lw_bill_calendar.accrued_status" use="lw-text" colspan="6" required="true"/> -->
+  </form>
+</layout>

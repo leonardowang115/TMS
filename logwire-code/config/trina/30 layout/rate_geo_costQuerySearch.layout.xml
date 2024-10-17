@@ -1,0 +1,24 @@
+<layout name="rate_geo_costQuerySearch" title="" use="lw-search-layout" pageLayout="rate_geo_costQueryPage" query="rate_geo_costQuery" keyFields="">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/rate_geo_costQuery/new" />
+    </toolbar>
+
+    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+        <field name="rate_geo_cost_seq" title="费率序号" titleCode="model.rate_geo_cost.rate_geo_cost_seq" use="lw-list-label" width="150"/>
+        <field name="charge_amount" title="费用金额" titleCode="model.rate_geo_cost.charge_amount" use="lw-list-label" width="150"/>
+<field name="charge_currency_gid" title="币种类型" titleCode="model.rate_geo_cost.charge_currency_gid" use="lw-list-label" width="150"/>
+        <field name="charge_amount_base" title="费用base" titleCode="model.rate_geo_cost.charge_amount_base" use="lw-list-label" width="150"/>
+        <field name="charge_unit_count" title="待定" titleCode="model.rate_geo_cost.charge_unit_count" use="lw-list-label" width="150"/>
+<field name="charge_multiplier" title="待定" titleCode="model.rate_geo_cost.charge_multiplier" use="lw-list-label" width="150"/>
+        <field name="charge_action" title="待定" titleCode="model.rate_geo_cost.charge_action" use="lw-list-label" width="150"/>
+        <field name="charge_type" title="待定" titleCode="model.rate_geo_cost.charge_type" use="lw-list-label" width="150"/>
+        <field name="rounding_type" title="待定" titleCode="model.rate_geo_cost.rounding_type" use="lw-list-label" width="150"/>
+        <field name="rounding_fields_level" title="待定" titleCode="model.rate_geo_cost.rounding_fields_level" use="lw-list-label" width="150"/>
+        <field name="rounding_application" title="待定" titleCode="model.rate_geo_cost.rounding_application" use="lw-list-label" width="150"/>
+        <field name="is_filed_as_tariff" title="待定" titleCode="model.rate_geo_cost.is_filed_as_tariff" use="lw-list-label" width="150"/>
+        <field name="cost_type" title="待定" titleCode="model.rate_geo_cost.cost_type" use="lw-list-label" width="150"/>
+        <field name="allow_zero_rbi_value" title="待定" titleCode="model.rate_geo_cost.allow_zero_rbi_value" use="lw-list-label" width="150"/>
+            </list>
+ 
+    <paging use="lw-paging" />
+</layout>

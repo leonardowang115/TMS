@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>运单明细</title>
+    <meta charset="UTF-8">
+    <script
+    src="https://code.jquery.com/jquery-3.3.1.min.js"
+    integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8="
+    crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <!-- Vendor CSS -->
+        <link href="http://139.196.141.243:8082/vendors/bower_components/animate.css/animate.min.css" rel="stylesheet">
+        <link href="http://139.196.141.243:8082/vendors/bower_components/bootstrap-select/dist/css/bootstrap-select.css" rel="stylesheet">
+        <link href="http://139.196.141.243:8082/vendors/bower_components/bootstrap-sweetalert/lib/sweet-alert.css" rel="stylesheet">
+        <link href="http://139.196.141.243:8082/vendors/bower_components/material-design-iconic-font/dist/css/material-design-iconic-font.min.css" rel="stylesheet">
+        <link href="http://139.196.141.243:8082/vendors/bower_components/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.min.css" rel="stylesheet">
+        <link href="http://139.196.141.243:8082/vendors/bower_components/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" rel="stylesheet">
+        <link href="http://139.196.141.243:8082/vendors/bootgrid/jquery.bootgrid.min.css" rel="stylesheet">
+        <!-- CSS -->
+        <link href="http://139.196.141.243:8082/css/app.min.1.css" rel="stylesheet">
+        <link href="http://139.196.141.243:8082/css/app.min.2.css" rel="stylesheet">
+        <link href="http://139.196.141.243:8082/css/common.css" rel="stylesheet">
+        <style>
+            .span-searchtitle{font-size: 18px; font-weight: bold;}
+            .bootstrap-select{width:100%;}
+            .div-btnsearch{text-align: right; margin-top: 10px; padding-right: 50px;}
+            @media screen and (min-width: 768px){
+                .card .card-header:not(.ch-alt) {
+                    padding: 10px 25px;
+                }
+            }
+            #grid-shipmentlist-header{display: none;}
+        </style>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+</head>
+     <body onload="load()">
+     <header id="header-2" class="clearfix" data-current-skin="lightblue">
+   <style>
+       .user-setting{position: absolute;right: 70px;line-height: 46px;font-size: 16px;}
+       .a-logout{margin-left:10px;}
+       .user-setting-1{display: none;height: 60px; padding-top: 44px; margin-right: 20px;}
+       @media (max-width: 768px){
+           .user-setting{display: none;}
+           .user-setting-1{display: block;}
+       }
+       .div-float{float:left;}
+       #header-2:before {
+         content: "";
+         position: absolute;
+         bottom: 0;
+         left: 0;
+         background: rgba(255, 255, 255, 1);
+         width: 100%;
+         height: 49px;
+     }
+   </style>
+   </header>
+
+       <section id="main">
+           <section id="content">
+               <div class="container">
+                   <div class="card">
+                       <div class="card-body card-padding">
+                           <div class="table-responsive">
+                               <table id="grid-shipmentlist" class="table table-striped">
+                                   <thead class="tb-title">
+                                       <tr>
+                                         <div class="card-header"><span class="span-searchtitle">运单信息</span></div>
+                          <div class="card-body card-padding">
+                              <div class="col-sm-5">
+                                  <div class="input-group">
+                                      <span class="input-group-addon">运单号：</span>
+                                      <div class="fg-line">
+                                          <span id="shipment_xid"></span>
+                                      </div>
+                                  </div>
+                                  <div class="input-group">
+                                      <span class="input-group-addon">运输类型：</span>
+                                      <div class="fg-line">
+                                          <span id="parcel_zone"></span>
+                                      </div>
+                                  </div>
+                                  <div class="input-group">
+                                      <span class="input-group-addon">托书/订舱：</span>
+                                      <div class="fg-line">
+                                          <span id="attribute12"></span>
+                                      </div>
+                                  </div>
+                                  <div class="input-group">
+                                      <span class="input-group-addon">提单号：</span>
+                                      <div class="fg-line">
+                                          <span id="attribute1"></span>
+                                      </div>
+                                      <span class="input-group-addon"></span>
+                                      <div class="fg-line">
+                                          <span></span>
+                                      </div>
+                                  </div>
+                                  <div class="input-group">
+                                      <span class="input-group-addon">集装箱号：</span>
+                                      <div class="fg-line">
+                                          <span id="attribute13"></span>
+                                      </div>
+                                      <span class="input-group-addon"></span>
+                                      <div class="fg-line">
+                                          <span></span>
+                                      </div>
+                                  </div>
+                              </div>
+                              <div class="col-sm-3">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">线路：</span>
+                                        <div class="fg-line">
+                                            <span id="shipment_name">
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">承运商：</span>
+                                        <div class="fg-line">
+                                            <span id="servprov_xid"></span>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">状态：</span>
+                                        <div class="fg-line">
+                                            <span id="description"></span>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">预计发货时间：</span>
+                                        <div class="fg-line">
+                                            <span id="early_pickup_date"></span>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <span class="input-group-addon">最晚发货时间：</span>
+                                        <div class="fg-line">
+                                            <span id="late_delivery_date"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                       </tr>
+                                   </thead>
+                               </table>
+                           </div>
+                       </div>
+                   </div>
+                   <div class="card">
+                       <div class="card-body card-padding">
+                           <div class="table-responsive">
+                               <table id="grid-shipmentlist" class="table table-striped">
+                                   <thead class="tb-title">
+                                       <tr>
+                                           <th >事件</th>
+                                           <th >事件内容</th>
+                                           <th >事件日期</th>
+                                           <th >预计/实际</th>
+                                           <th >地点</th>
+                                       </tr>
+                                   </thead>
+                                   <!-- <a href="http://www.w3school.com.cn/" target="_blank"> -->
+                                   <tbody   id="tbMain"></tbody>
+                                   <!-- </a> -->
+                                     <!-- <tbody  href="http://www.w3school.com.cn/" target="_blank" id="tbMain"></tbody>   -->
+                               </table>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </section>
+       </section>
+</body>
+<!-- Javascript Libraries -->
+        <script src="http://139.196.141.243:8082/vendors/bower_components/jquery/dist/jquery.min.js"></script>
+        <script src="http://139.196.141.243:8082/vendors/bower_components/bootstrap/dist/js/bootstrap.min.js"></script>
+        <script src="http://139.196.141.243:8082/vendors/bower_components/flot/jquery.flot.js"></script>
+        <script src="http://139.196.141.243:8082/vendors/bower_components/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"></script>
+        <script src="http://139.196.141.243:8082/vendors/bower_components/Waves/dist/waves.min.js"></script>
+        <script src="http://139.196.141.243:8082/vendors/bower_components/bootstrap-sweetalert/lib/sweet-alert.min.js"></script>
+        <script src="http://139.196.141.243:8082/vendors/bower_components/moment/min/moment.min.js"></script>
+        <script src="http://139.196.141.243:8082/vendors/bower_components/bootstrap-select/dist/js/bootstrap-select.js"></script>
+        <script src="http://139.196.141.243:8082/vendors/bower_components/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js"></script>
+        <!-- Placeholder for IE9 -->
+        <!--[if IE 9 ]>
+            <script src="vendors/bower_components/jquery-placeholder/jquery.placeholder.min.js"></script>
+        <![endif]-->
+        <script src="http://139.196.141.243:8082/vendors/bootgrid/jquery.bootgrid.updated.js"></script>
+        <script src="http://139.196.141.243:8082/js/functions.js"></script>
+        <script src="http://139.196.141.243:8082/js/common.js"></script>
+
+        <script type="text/javascript"> 
+        function load(){
+          var id = getQueryString("id")
+        parent.axios.post('/handler/detail/get?id='+id).then(function(resp){
+        var data = resp.data.data;
+          document.getElementById('shipment_xid').innerHTML = data[0].SHIPMENT_XID;  
+          document.getElementById('parcel_zone').innerHTML = data[0].PARCEL_ZONE;  
+          document.getElementById('attribute12').innerHTML = data[0].ATTRIBUTE12;  
+          document.getElementById('attribute1').innerHTML = data[0].ATTRIBUTE1;  
+          document.getElementById('attribute13').innerHTML = data[0].ATTRIBUTE13;  
+          document.getElementById('shipment_name').innerHTML = data[0].SHIPMENT_NAME;  
+          document.getElementById('servprov_xid').innerHTML = data[0].SERVPROV_XID;  
+          document.getElementById('description').innerHTML = data[0].DESCRIPTION;  
+          function getLocalTime(nS) {
+             return new Date(parseInt(nS)).toLocaleString().replace(/:\d{1,2}$/,' ');
+          }
+          document.getElementById('early_pickup_date').innerHTML = getLocalTime(data[0].EARLY_PICKUP_DATE);  
+          document.getElementById('late_delivery_date').innerHTML = getLocalTime(data[0].LATE_DELIVERY_DATE); 
+
+          var arrItem = [];
+          var lii = {}
+          for(var i=0;i<data.length;i++){
+            lii={
+              "bscdescription":data[i].BSCDESCRIPTION,
+              "iessdescription":data[i].IESSDESCRIPTION,
+               "eventdate":data[i].EVENTDATE,
+               "aorb":data[i].AORB,
+               "abcd":data[i].ABCD,
+            }
+            arrItem.push(lii);
+          }
+                var tbody = document.getElementById('tbMain');  
+          tbody.innerHTML ='';
+                for(var i = 0;i <arrItem.length; i++){ //遍历一下json数据  
+                    var trow = getDataRow(arrItem[i]); //定义一个方法,返回tr数据  
+                    tbody.appendChild(trow);  
+                  }  
+
+            function getDataRow(h){
+              
+               var row = document.createElement('tr'); //创建行  
+         
+                 
+               var bscdescriptionCell = document.createElement('td');//创建第三列job
+               bscdescriptionCell.innerHTML = h.bscdescription;  
+               row.appendChild(bscdescriptionCell);  
+
+              var iessdescriptionCell = document.createElement('td'); //创建第一列id  
+              iessdescriptionCell .innerHTML = h.iessdescription; //填充数据  
+             row.appendChild(iessdescriptionCell ); //加入行  ，下面类似  
+
+
+             var eventdateCell = document.createElement('td'); //创建第一列id  
+             eventdateCell.innerHTML = getLocalTime(h.eventdate); //填充数据  
+             row.appendChild(eventdateCell); //加入行  ，下面类似  
+               
+             var aorbCell = document.createElement('td');//创建第二列name  
+             aorbCell.innerHTML = h.aorb;  
+             row.appendChild(aorbCell);  
+               
+             var abcdCell = document.createElement('td');//创建第三列job
+             abcdCell.innerHTML = h.abcd;  
+             row.appendChild(abcdCell);  
+               return row; //返回tr数据      
+               } 
+        }).catch(function(err){
+          console.error('error', err);
+        });
+
+          $(document).click(function(e) { // 在页面任意位置点击而触发此事件
+          $(e.target).attr("id");       // e.target表示被点击的目标
+        })
+    function getQueryString(name) {
+        var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
+        var r = window.location.search.substr(1).match(reg);
+        if (r != null) return unescape(r[2]);
+        return null;
+    }
+
+    }
+        </script>
+</html>

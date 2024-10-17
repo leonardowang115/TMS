@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="order_base_line" name="order_base_line_query" verboseName="order_base_line_query" sql="order_base_line_query.domain_name = 'TRINA' and order_base_line_query.scp_deleted!='Y' " orderBy="released_qty">
+  <join fetch="status,order_base_xid" localKey="order_base_gid" model="order_base" name="ob" referKey="order_base_gid" title="基础订单"/>
+  <join fetch="shipping_advice_gid,shipping_advice_xid" localKey="shipping_advice_gid" model="shipping_advice" name="sa" referKey="shipping_advice_gid" />
+  <join fetch="shipping_advice_line_gid,shipping_advice_line_xid" localKey="shipping_advice_line_gid" model="shipping_advice_line" name="sal" referKey="shipping_advice_line_gid"/>
+
+  <join fetch="location_xid,attribute2,attribute3,description,province_code,city" localKey="source_location_gid" model="location" name="sour" referKey="location_gid" title="始发地GID"/>
+  <join fetch="location_xid,attribute2,attribute3,description,province_code,city" localKey="dest_location_gid" model="location" name="dest" referKey="location_gid" title="目的地GID"/>
+  <join fetch="location_xid" localKey="port_of_load_location_gid" model="location" name="portofl" referKey="location_gid" title="起运港GID"/>
+  <join fetch="location_xid,zone1" localKey="port_of_dis_location_gid" model="location" name="portofd" referKey="location_gid" title="到货港GID"/>
+</query>

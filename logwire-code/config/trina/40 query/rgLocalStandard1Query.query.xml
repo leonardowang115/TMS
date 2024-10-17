@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="rate_geo" name="rgLocalStandard1Query" verboseName="rgLocalStandard1Query" sql="rgLocalStandard1Query.attribute20 in ('国内大表格城市-城市') and rgLocalStandard1Query.is_active = 'Y' "  joinAsScalarSubquery="true">
+  <join fetch="source_location_gid,dest_location_gid,source_city,dest_city" localKey="x_lane_gid" model="x_lane" name="x_lane_gid" referKey="x_lane_gid" title="xlane线路"/>
+  <join fetch="servprov_gid" localKey="rate_offering_gid" model="rate_offering" name="rate_offering_gid" referKey="rate_offering_gid" title="rate_offering"/>
+  <join fetch="location_xid" localKey="servprov_gid" model="location" name="servprov_gid" referKey="location_gid" relation="rate_offering_gid" title="承运商"/>
+  <!-- <dateTime name="otm_effective_date" dbColumn= "SELECT effective_date + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    />
+  <dateTime name="otm_expiration_date" dbColumn= "SELECT expiration_date + to_number(SYSDATE - VPD.GMT_SYSDATE)  FROM DUAL"    /> -->
+
+</query>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="xx_report_trans_by_raw" managed="false" verboseName="工厂间原材料运输">
+  <fields>
+    <integer  	name="rn" nullable="false" primaryKey="true" verboseName="rownum"/>
+	<string 	name ="source_loc" 	length="255" 	verboseName = "起运地"/>
+	<string 	name ="dest_loc"	length="255" 	verboseName = "目的地"/>
+	<string 	name ="equi" 		length="255" 	verboseName = "车型"/>
+	<string 	name ="truck_model" length="255" 	verboseName = "高速非高速"/>
+	<string 	name ="booking_no" 	length="255" 	verboseName = "托书号"/>
+	<string 	name ="items" 		length="255" 	verboseName = "物料"/>
+	<string 	name ="parcel_zone" length="255" 	verboseName = "订单类型"/>
+	<integer  	name="equi_count"  					verboseName="车数"/>
+	<decimal 	name ="total_cost" 	length="255" 	verboseName = "金额" decimalPlaces="3" maxDigits="10"/>
+	<dateTime 	name="bill_date" 					verboseName = "创建日期"/>
+  </fields>
+</model>

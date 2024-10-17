@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="work_group_userSearch" title="工作组查询" use="lw-search-layout" pageLayout="" query="work_group_userQuery" loadData="true" keyFields="gl_user_xid,base__des">
+  <toolbar use="lw-search-form">
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+    <field use="lw-list-label" width="80" name="gl_user_xid" title="用户"/>
+    <field use="lw-list-label" width="120" name="base__des" title="工作组"/>
+  </list>
+  <paging use="lw-paging" />
+</layout>

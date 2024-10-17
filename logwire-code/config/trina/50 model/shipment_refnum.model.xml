@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="shipment_refnum" includeAuditFields="false" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="运单参考号">
+  <fields>
+    <string decimalPlaces="0" length="240" name="shipment_refnum_value" nullable="false" primaryKey="true" verboseName="货单编号">
+      <helpText>logwire主键</helpText>
+    </string>
+    <foreignKey decimalPlaces="0" length="0" name="shipment_gid" nullable="false" otherModel="shipment" primaryKey="false" verboseName="运单gid"/>
+    <string decimalPlaces="0" length="200" name="shipment_refnum_qual_gid" nullable="false" primaryKey="false" verboseName="参考号类型">
+      <helpText>固定=货单编号/提单号类型</helpText>
+    </string>
+    <!-- <integer decimalPlaces="0" defaultValue="0" length="0" name="pod_count" nullable="true" primaryKey="false" verboseName="POD收集数量"/>
+    <choice choicesCategory="POD收集状态" decimalPlaces="0" defaultValue="0" length="150" name="pod_status" nullable="true" primaryKey="false" verboseName="POD收集状态"/>
+    <string decimalPlaces="0" length="4000" name="image_group" nullable="true" primaryKey="false" verboseName="图片集合"/> -->
+    <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+    <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+    <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+    <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+  </fields>
+</model>

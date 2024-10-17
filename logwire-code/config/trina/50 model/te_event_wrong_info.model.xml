@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false"
+  managed="true" dbTable="te_event_wrong_info"  verboseName="te_event_wrong_info">
+  <fields>
+    <string decimalPlaces="0" length="150" name="ATTRIBUTE1" nullable="false" primaryKey="true" verboseName="B/L"/>
+    <string name="wrong_information" verboseName="i_transaction_no"  length="200"/>
+  </fields>
+</model>

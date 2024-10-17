@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="surcharge_report" includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" verboseName="运单">
+    <fields>
+        <string decimalPlaces="0" length="150" name="shipment_xid" nullable="true" primaryKey="true" verboseName="运单号"/>
+        <choice choicesCategory = "settlement_status" decimalPlaces="0" length="200" name="user_defined4_icon_gid" nullable="true" primaryKey="false" verboseName="结算状态" />
+        <choice choicesCategory = "otm费用分类" decimalPlaces="0" length="200" name="cost_type" nullable="true" primaryKey="false" verboseName="分类" />
+        <string decimalPlaces="0" length="150" name="accessorial_code_gid" nullable="true" primaryKey="false" verboseName="费用类型"/>
+        <string decimalPlaces="0" length="150" name="cost" nullable="true" primaryKey="false" verboseName="金额"/>
+        <string decimalPlaces="0" length="150" name="cost_gid" nullable="true" primaryKey="false" verboseName="币种"/>
+        <string decimalPlaces="0" length="150" name="tracking_number" nullable="true" primaryKey="false" verboseName="费用说明"/>
+        <string decimalPlaces="0" length="150" name="shipment_name" nullable="true" primaryKey="false" verboseName="线路名称"/>
+        <string decimalPlaces="0" length="150" name="servprov_gid" nullable="true" primaryKey="false" verboseName="承运商"/>
+        <string decimalPlaces="0" length="150" name="attribute12" nullable="true" primaryKey="false" verboseName="托书号/订舱号"/>
+        <string decimalPlaces="0" length="150" name="attribute1" nullable="true" primaryKey="false" verboseName="提单号"/>
+        <string decimalPlaces="0" length="150" name="attribute11" nullable="true" primaryKey="false" verboseName="车牌号"/>
+        <string decimalPlaces="0" length="150" name="attribute13" nullable="true" primaryKey="false" verboseName="集装箱号"/>
+        <string decimalPlaces="0" length="150" name="attribute15" nullable="true" primaryKey="false" verboseName="船公司"/>
+        <string decimalPlaces="0" length="150" name="attribute8" nullable="true" primaryKey="false" verboseName="船名航次"/>
+        <dateTime name="attribute_date2" nullable="true" primaryKey="false" verboseName="计划出发日期"/>
+        <dateTime name="attribute_date3" nullable="true" primaryKey="false" verboseName="实际出发日期"/>
+        <dateTime name="attribute_date6" nullable="true" primaryKey="false" verboseName="计划离港日期"/>
+        <dateTime name="attribute_date7" nullable="true" primaryKey="false" verboseName="实际抵港日期"/>
+        <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="log_audit_user" nullable="true" primaryKey="false" verboseName="物流审核人" />
+        <dateTime name="log_audit_date" nullable="true" primaryKey="false"  verboseName="物流审核时间" />
+        <dateTime name="insert_date" nullable="true" primaryKey="false"  verboseName="运单创建日期" />
+<!--        <string decimalPlaces="0" length="150" name="remark" nullable="true" primaryKey="false" verboseName="审批意见"/>-->
+    </fields>
+</model>

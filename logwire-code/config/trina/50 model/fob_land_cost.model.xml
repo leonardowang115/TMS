@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true"
+  includeDeletedField="false" includeDomainField="true" includeVersionField="true"
+  managed="true" verboseName="FOB陆运费用导入中间表">
+    <fields>
+        <auto length="10" name="id" nullable="false" primaryKey="true" verboseName="ID"/>
+
+        <string  length="150" name="shipment_gid" primaryKey="false" verboseName="运单gid" />
+        <string  length="150" name="shipment_xid" primaryKey="false" verboseName="运单号" />
+        <string  length="150" name="attribute1" primaryKey="false" verboseName="提单号" />
+        <string  length="150" name="attribute3" primaryKey="false" verboseName="结算公司" />
+
+        <decimal decimalPlaces="2" maxDigits="10" name="inland_cost" nullable="true" primaryKey="false" verboseName="国内陆运费用"/>
+        <decimal decimalPlaces="2" maxDigits="10" name="inland_unusual_cost" nullable="true" primaryKey="false" verboseName="国内异常费用"/>
+        <decimal decimalPlaces="2" maxDigits="10" name="overland_cost" nullable="true" primaryKey="false" verboseName="国外陆运费用"/>
+        <decimal decimalPlaces="2" maxDigits="10" name="overland_unusual_cost" nullable="true" primaryKey="false" verboseName="国外异常费用"/>
+
+        <string  length="150" name="inland_cost_currency" primaryKey="false" verboseName="国内陆运费用币种" />
+        <string  length="150" name="inland_unusual_cost_currency" primaryKey="false" verboseName="国内异常费用币种" />
+        <string  length="150" name="overland_cost_currency" primaryKey="false" verboseName="国外陆运费用币种" />
+        <string  length="150" name="overland_unusual_cost_currency" primaryKey="false" verboseName="国外异常费用币种" />
+
+        <string  length="150" name="sku" primaryKey="false" verboseName="物料" />
+    </fields>
+</model>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="domestic_large_tables_sf" managed="false" verboseName="domestic_large_tables_sf">
+    <fields>
+        <string  	name ="tms_name"  		length="255"	primaryKey="true"			verbosename="标号"/>
+        <string 	name ="start_city" 		length="255" 	verbosename = "起始城市"/>
+        <string 	name ="end_city"			length="255" 	verbosename = "目的城市"/>
+        <string 	name ="supplier" 				length="255" 	verbosename = "供应商"/>
+        <string 	name ="tms_4m2" 	length="255" 	verbosename = "4M2平板"/>
+        <string 	name ="tms_6m8" 		length="255" 	verbosename = "6M8平板"/>
+        <string 	name ="tms_9m6" 		length="255" 	verbosename = "9M6平板"/>
+        <string 	name ="tms_13m" 		length="255" 	verbosename = "13M平板"/>
+        <string 	name ="tms_17m5" 			length="255" 	verbosename = "17M5平板"/>
+        <string 	name ="tms_13m75" 		length="255" 	verbosename = "13M75"/>
+        <string 	name ="start_date" 	length="255" 	verbosename = "生效日期"/>
+        <string 	name ="end_date" 			length="255" 	verbosename = "失效日期"/>
+        <string 	name ="status" 				length="255" 	verbosename = "状态"/>
+        <string 	name ="tms_id" 				length="255" 	verbosename = "TMS ID"/>
+        <string 	name ="insert_date" 				length="255" 	verbosename = "insert_date"/>
+        <string 	name ="update_date" 				length="255" 	verbosename = "update_date"/>
+    </fields>
+</model>

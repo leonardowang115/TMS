@@ -1,0 +1,4 @@
+<query name="checkbook_Query" model="checkbookmodel" >
+  <item name="checkbookmodel_line_l" model="checkbookmodel_line_l" localKey="checkbook_id" referKey="checkbook_id">
+    </item>
+</query>

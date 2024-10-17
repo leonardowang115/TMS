@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="order_base" name="ob_inland_query" verboseName="ob_inland_query" sql="ob_inland_query.domain_name = 'TRINA' and ob_inland_query.order_type in ('国内组件','国内料件')">
+
+  <join fetch="location_xid" localKey="source_location_gid" model="location" name="sour" referKey="location_gid" title="始发地GID"/>
+  <join fetch="location_xid" localKey="dest_location_gid" model="location" name="dest" referKey="location_gid" title="目的地GID"/>
+  <join fetch="location_xid,attribute7" localKey="port_of_load_location_gid" model="location" name="portofl" referKey="location_gid" title="起运港GID"/>
+  <join fetch="location_xid,zone1,attribute7" localKey="port_of_dis_location_gid" model="location" name="portofd" referKey="location_gid" title="到货港GID"/>
+  <join fetch="location_xid" localKey="stuff_location_gid" model="location" name="stuff" referKey="location_gid" title="提货仓库GID"/>
+
+  <join fetch="location_xid" localKey="servprov_gid" model="location" name="serv" referKey="location_gid" title="承运商GID"/>
+  <join fetch="equipment_group_xid" localKey="equipment_group_gid" model="equipment_group" name="equipment" referKey="equipment_group_gid" title="车厢车型"/>
+
+  <item name="line" model="order_base_line" localKey="order_base_gid" referKey="order_base_gid"/>
+  <join fetch="shipping_advice_xid" localKey="shipping_advice_gid" model="shipping_advice" name="sa" referKey="shipping_advice_gid" title="发货通知单号"/>
+
+  <!-- 报关在途时长 = 出厂到到港时长-->
+  <string name="customs_transit_length_t" dbColumn="select nvl2(to_number(to_date(to_char(ob.attribute_date5,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ob.attribute_date3,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),round(to_number(to_date(to_char(ob.attribute_date5,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ob.attribute_date3,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),2),null) from tri_order_base ob where ob.order_base_gid = ob_inland_query.order_base_gid"/>
+</query>

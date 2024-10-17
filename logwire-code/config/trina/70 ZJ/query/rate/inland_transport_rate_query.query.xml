@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="inland_transport_rate_query" model="inland_transport_rate_line" sql="head.execute_bu='支架'">
+  <join fetch="rate_geo_gid,rate_geo_xid,servprov_gid,servprov_xid,rate_geo_desc,effective_date,expiration_date,is_highspeed,is_transit,goods_description,number,quotation_escription,remark,source_location_xid,source_location_city,dest_location_xid,dest_location_city" localKey="rate_geo_gid" model="inland_transport_rate" name="head" referKey="rate_geo_gid" title="费率头"/>
+</query>

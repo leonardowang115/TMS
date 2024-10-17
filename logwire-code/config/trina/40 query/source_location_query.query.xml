@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="order_base_line" name="source_location_query" verboseName="source_location_query" sql="source_location_query.domain_name = 'TRINA' ">
+    <join fetch="order_base_gid,order_base_xid" localKey="order_base_gid" model="order_base" name="ob" referKey="order_base_gid" title="基础订单"/>
+    <join fetch="shipping_advice_gid,shipping_advice_xid" localKey="shipping_advice_gid" model="shipping_advice" name="sa" referKey="shipping_advice_gid" />
+    <join fetch="shipping_advice_line_gid,shipping_advice_line_xid" localKey="shipping_advice_line_gid" model="shipping_advice_line" name="sal" referKey="shipping_advice_line_gid"/>
+    <join fetch="id" localKey="order_base_line_gid" model="shipment_line" name="sl" referKey="order_base_line_gid"/>
+</query>

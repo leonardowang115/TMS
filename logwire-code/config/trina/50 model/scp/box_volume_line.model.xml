@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="箱型箱量明细">
+    <fields>
+        <!-- 表主键及关联字段 -->
+        <foreignKey decimalPlaces="0" length="200" name="order_base_gid" nullable="true" otherModel="order_base" primaryKey="false" verboseName="基础订单"/>
+        <string decimalPlaces="0" length="200" name="container_mode" nullable="true" primaryKey="false" verboseName="箱型"/>
+        <decimal decimalPlaces="2" maxDigits="15" name="container_quantity" nullable="true" primaryKey="false" verboseName="箱量"/>
+        <choice choicesCategory="改单标识" decimalPlaces="0" length="100" name="scp_deleted" nullable="true" primaryKey="false" verboseName="改单标识" defaultValue= "I"/>
+
+    </fields>
+</model>

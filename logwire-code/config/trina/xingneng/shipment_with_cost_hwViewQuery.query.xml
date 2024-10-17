@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment_with_cost_hw" name="shipment_with_cost_hwViewQuery" verboseName="运单" joinAsScalarSubquery="false" orderBy="shipment_gid" asc="false">
+  <string length="100" name="default_user_role_gid" dbColumn="(select default_user_role_gid from gl_user where gl_user_gid = ${user} and rownum = 1)" />
+</query>

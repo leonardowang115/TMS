@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="lw_bill_calendar" name="calendar_d_usedQuery" verboseName="日历" sql = "calendar_d_usedQuery.flag = '2'  and calendar_d_usedQuery.business_type = '国内' " orderBy="end_date" asc="true"/>

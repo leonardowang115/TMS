@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="shipping_advice" name="exw_truckQuery" verboseName="exw_truckQuery" sql="exw_truckQuery.domain_name = 'TRINA'" includeFields="shipping_advice_gid,shipping_advice_xid">
+  <item name="line" model="pickup_vehicle" localKey="shipping_advice_gid" referKey="shipping_advice_gid"/>
+</query>

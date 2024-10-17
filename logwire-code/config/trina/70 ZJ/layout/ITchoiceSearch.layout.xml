@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="ITchoiceSearch" title="枚举字典查询" use="lw-search-layout" pageLayout="" query="choice" keyFields="category,label,value">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+        <field name="category" title="枚举类型" titleCode="" use="lw-list-label" width="150"/>
+        <field name="label" title="选项名" titleCode="" use="lw-list-label"/>
+        <field name="value" title="选项值" titleCode="" use="lw-list-label"/>
+        <field name="seq" title="序号" titleCode="" use="lw-list-label"/>
+        <field name="domain_name" title="域" titleCode="" use="lw-list-label"/>
+        <field name="insert_user" title="创建人" titleCode="" use="lw-list-label"/>
+        <field name="insert_date" title="创建时间" titleCode="" use="lw-list-label" width="150" type="datetime"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

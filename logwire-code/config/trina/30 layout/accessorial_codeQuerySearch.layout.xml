@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="accessorial_codeQuerySearch" title="" use="lw-search-layout" pageLayout="accessorial_codeQueryPage" query="accessorial_codeQuery" keyFields="">
+  <toolbar use="lw-search-form" keyPlaceholder="">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/accessorial_codeQuery/new" />
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+    <field name="accessorial_code_xid" title="费用类型xid" titleCode="model.accessorial_code.accessorial_code_xid" use="lw-list-label"/>
+    <field name="accessorial_desc" title="费用类型说明" titleCode="model.accessorial_code.accessorial_desc" use="lw-list-label" width="150"/>
+  </list>
+  <paging use="lw-paging" />
+</layout>

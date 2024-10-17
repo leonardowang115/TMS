@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="ie_shipmentstatusQuerySearch" title="" use="lw-search-layout" pageLayout="ie_shipmentstatusQueryPage" query="ie_shipmentstatusQuery" keyFields="">
+  <toolbar use="lw-search-form" keyPlaceholder="">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/ie_shipmentstatusQuery/new" />
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+    <field name="i_transaction_no" title="事件号" titleCode="model.ie_shipmentstatus.i_transaction_no" use="lw-list-label" width="150"/>
+    <field name="status_code_gid_label" title="事件类型" titleCode="model.ie_shipmentstatus.status_code_gid" use="lw-list-label"/>
+    <field name="eventdate" title="事件日期" titleCode="model.ie_shipmentstatus.eventdate" use="lw-list-label" width="150" type="datetime"/>
+    <field name="attribute1" title="纬度" titleCode="model.ie_shipmentstatus.attribute1" use="lw-list-label" width="150"/>
+    <field name="attribute2" title="经度" titleCode="model.ie_shipmentstatus.attribute2" use="lw-list-label" width="150"/>
+    <field name="event_received_date" title="上传日期" titleCode="model.ie_shipmentstatus.event_received_date" use="lw-list-label" width="150" type="datetime"/>
+    <field name="attribute3" title="省" titleCode="model.ie_shipmentstatus.attribute3" use="lw-list-label" width="150"/>
+    <field name="attribute4" title="市" titleCode="model.ie_shipmentstatus.attribute4" use="lw-list-label" width="150"/>
+    <field name="attribute5" title="区/县" titleCode="model.ie_shipmentstatus.attribute5" use="lw-list-label" width="150"/>
+    <field name="attribute6" title="详细地址1" titleCode="model.ie_shipmentstatus.attribute6" use="lw-list-label" width="150"/>
+    <field name="attribute10_label" title="APP事件上报类型" titleCode="model.ie_shipmentstatus.attribute10" use="lw-list-label"/>
+  </list>
+  <paging use="lw-paging" />
+</layout>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="提单事件表">
+    <fields>
+        <!--第一部分字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <foreignKey decimalPlaces="0" length="200" name="order_base_gid" nullable="true" otherModel="order_base" primaryKey="false" verboseName="基础订单"/>
+        <foreignKey decimalPlaces="0" length="200" name="shipment_gid" nullable="true" otherModel="shipment" primaryKey="false" verboseName="运单号"/>
+        <string decimalPlaces="0" length="200" name="bl_event_code_simple" nullable="true" primaryKey="false" verboseName="节点代码"/>
+        <choice choicesCategory="bl_event_code" decimalPlaces="0" length="101" name="bl_event_code" nullable="true" primaryKey="false" verboseName="节点类型"/>
+        <dateTime name="event_date" nullable="true" primaryKey="false" verboseName="节点时间"/>
+        <choice choicesCategory="运单类型" decimalPlaces="0" length="101" name="business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <!--货代信息-->
+        <string decimalPlaces="0" length="200" name="fob" nullable="true" primaryKey="false" verboseName="货代"/>
+        <string decimalPlaces="0" length="200" name="fob_code" nullable="true" primaryKey="false" verboseName="货代代码"/>
+        <!--船期相关时间-->
+        <string decimalPlaces="0" length="200" name="port_of_departure" nullable="true" primaryKey="false" verboseName="起运港"/>
+        <foreignKey decimalPlaces="0" length="200" name="port_of_load_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="起运港代码"/>
+        <string decimalPlaces="0" length="200" name="destination_port" nullable="true" primaryKey="false" verboseName="目的港"/>
+        <string decimalPlaces="0" length="200" name="destination_port_code" nullable="true" primaryKey="false" verboseName="目的港代码"/>
+        <string decimalPlaces="0" length="200" name="inspection_number" nullable="true" primaryKey="false" verboseName="船公司"/>
+        <string decimalPlaces="0" length="200" name="scac" nullable="true" primaryKey="false" verboseName="SCAC"/>
+        <string decimalPlaces="0" length="200" name="m_vsl_voy" nullable="true" primaryKey="false" verboseName="船名船次"/>
+        <string decimalPlaces="0" length="200" name="f_vsl_voy" nullable="true" primaryKey="false" verboseName="驳船船名船次"/>
+        <string decimalPlaces="0" length="200" name="bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
+        <string decimalPlaces="0" length="200" name="booking_no" nullable="true" primaryKey="false" verboseName="托书号/订舱号"/>
+        <decimal decimalPlaces="2" maxDigits="15" name="destination_port_free_date" nullable="true" primaryKey="false" verboseName="目的港免箱期"/>
+        <dateTime name="estimated_pack_time" nullable="true" primaryKey="false" verboseName="预计装箱时间"/>
+        <dateTime name="etd" nullable="true" primaryKey="false" verboseName="预计开船时间"/>
+        <dateTime name="f_etd" nullable="true" primaryKey="false" verboseName="驳船预计开船时间"/>
+        <dateTime name="actual_sail_time" nullable="true" primaryKey="false" verboseName="实际开船时间"/>
+        <dateTime name="eta" nullable="true" primaryKey="false" verboseName="预计到港时间"/>
+        <dateTime name="f_eta" nullable="true" primaryKey="false" verboseName="驳船预计到港时间"/>
+        <dateTime name="actual_arrive_port_time" nullable="true" primaryKey="false" verboseName="实际到港时间"/>
+        <dateTime name="actual_clearance_time" nullable="true" primaryKey="false" verboseName="实际清关时间"/>
+        <dateTime name="epo" nullable="true" primaryKey="false" verboseName="预计开港时间(Estimated opening time)"/>
+        <dateTime name="epc" nullable="true" primaryKey="false" verboseName="预计截港时间(Estimated port closing time)"/>
+        <!--其他信息-->
+        <string decimalPlaces="0" length="100" name="car_number" nullable="true" primaryKey="false" verboseName="车牌号"/>
+        <string decimalPlaces="0" length="100" name="driver" nullable="true" primaryKey="false" verboseName="司机"/>
+        <string decimalPlaces="0" length="100" name="driver_tel" nullable="true" primaryKey="false" verboseName="司机电话"/>
+        <string decimalPlaces="0" length="200" name="container_no" nullable="true" primaryKey="false" verboseName="集装箱号"/>
+        <string decimalPlaces="0" length="200" name="lead_seal_number" nullable="true" primaryKey="false" verboseName="铅封号"/>
+        <dateTime name="plan_arrival_time" nullable="true" primaryKey="false" verboseName="预计到厂时间"/>
+        <dateTime name="pickup_empty_box_time" nullable="true" primaryKey="false" verboseName="提空箱时间"/>
+        <string decimalPlaces="0" length="200" name="pickup_empty_box_place" nullable="true" primaryKey="false" verboseName="提空箱地点"/>
+        <dateTime name="actual_arrival_time" nullable="true" primaryKey="false" verboseName="实际到厂时间"/>
+        <dateTime name="actual_delivery_time" nullable="true" primaryKey="false" verboseName="实际出厂时间"/>
+        <dateTime name="actual_dest_port_time" nullable="true" primaryKey="false" verboseName="实际到达时间(进港)"/>
+        <dateTime name="plan_shipment_time" nullable="true" primaryKey="false" verboseName="预计装船时间"/>
+        <dateTime name="actual_shipment_time" nullable="true" primaryKey="false" verboseName="实际装船日期"/>
+        <dateTime name="destination_pickup_time" nullable="true" primaryKey="false" verboseName="目的港提箱时间"/>
+        <dateTime name="back_empty_box_time" nullable="true" primaryKey="false" verboseName="还空箱时间"/>
+        <dateTime name="arrive_customer_time" nullable="true" primaryKey="false" verboseName="到达客户时间"/>
+        <dateTime name="customer_sign_time" nullable="true" primaryKey="false" verboseName="客户签收时间"/>
+        <string decimalPlaces="0" length="1000" name="remark" nullable="true" primaryKey="false" verboseName="备注"/>
+        <choice choicesCategory="node_data_source" decimalPlaces="0" length="101" name="data_source" nullable="true" primaryKey="false" verboseName="数据来源"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="101" name="identify" nullable="true" primaryKey="false" verboseName="身份验证"/>
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+
+
+        <dateTime decimalPlaces="0" length="0" name="eventdate" nullable="true" primaryKey="false" verboseName="事件时间"/>
+        <dateTime decimalPlaces="0" length="0" name="event_received_date" nullable="true" primaryKey="false" verboseName="上传时间"/>
+        <string decimalPlaces="0" length="4000" name="image" nullable="true" primaryKey="false" verboseName="图片附件"/>
+        <dateTime name="early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <dateTime name="require_etd" nullable="true" primaryKey="false" verboseName="要求ETD"/>
+        <dateTime name="require_eta" nullable="true" primaryKey="false" verboseName="要求ETA"/>
+
+        <!--2023.3.7新增加字段-->
+        <string length="100" name="model" nullable="true" primaryKey="false" verboseName="车型"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="sign_number" nullable="true" primaryKey="false" verboseName="签收数量"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_second_pass" nullable="true" primaryKey="false" verboseName="是否是二程"/>
+        <string length="100" name="longitude" nullable="true" primaryKey="false" verboseName="经度"/>
+        <string length="100" name="latitude" nullable="true" primaryKey="false" verboseName="纬度"/>
+        <string length="400" name="addr_description" nullable="true" primaryKey="false" verboseName="地址描述"/>
+        <dateTime name="pc_early_pickup_date" nullable="true" primaryKey="false" verboseName="派车预计提货时间"/>
+        <choice choicesCategory="EventStatus" decimalPlaces="0" length="100" name="event_status" nullable="true" primaryKey="false" verboseName="港口类型"/>
+        <!--2023-3-22亿海蓝节点接口需要保存的时间类型-->
+<!--
+        <string length="100" name="time_type" nullable="true" primaryKey="false" verboseName="时间类型(A实际/E预计)"/>
+-->
+        <choice choicesCategory="time_type" decimalPlaces="0" length="100" name="time_type" nullable="true" primaryKey="false" verboseName="时间类型(A实际/E预计)"/>
+        <choice choicesCategory="container_status" decimalPlaces="0" length="100" name="container_status" nullable="true" primaryKey="false" verboseName="集装箱状态(E-空箱，F-重箱)"/>
+        <string length="100" name="elane_event_code" nullable="true" primaryKey="false" verboseName="亿海蓝节点code"/>
+        <choice choicesCategory="event_type" decimalPlaces="0" length="100" name="event_type" nullable="true" primaryKey="false" verboseName="运输工具类型"/>
+        <string length="100" name="location_code" nullable="true" primaryKey="false" verboseName="亿海蓝编码"/>
+        <string length="100" name="location_name" nullable="true" primaryKey="false" verboseName="运输点名称"/>
+
+
+    </fields>
+</model>

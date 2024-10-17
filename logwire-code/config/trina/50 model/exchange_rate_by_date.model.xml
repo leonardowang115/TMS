@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="exchange_rate_by_date" includeAuditFields="true" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" verboseName="汇率">
+  <fields>
+    <string decimalPlaces="0" length="400" name="exchange_rate_gid" nullable="false" primaryKey="true" verboseName="exchange_rate_gid"/>
+    <dateTime name="effective_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="expiration_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+    <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+    <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+    <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+  </fields>
+</model>

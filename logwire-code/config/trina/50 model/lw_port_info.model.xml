@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="国内口岸信息">
+    <fields>
+        <auto decimalPlaces="0" length="9" name="id" nullable="false" primaryKey="true" verboseName="id"/>
+
+        <string length="200" name="port_name" nullable="false" primaryKey="false" verboseName="口岸名称" />
+
+
+    </fields>
+</model>

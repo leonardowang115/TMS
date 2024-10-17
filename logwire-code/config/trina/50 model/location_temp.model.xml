@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false"
+  managed="true" dbTable="location_temp"  verboseName="用户触发收到erp接口后直接发xml到OTM">
+  <fields>
+    <string name="locationid" verboseName="locationid"  length="100"/>
+    <string name="locationgid" verboseName="locationgid"  length="100"/>
+    <string name="erpid" verboseName="erpid"  length="100"/>
+    <string name="locationname" verboseName="locationname"  length="400"/>
+    <string name="address" verboseName="locationname"  length="400"/>
+    <string name="country" verboseName="country"  length="100"/>
+    <string name="city" verboseName="城市"  length="100"/>
+    <string name="ProvinceCode" verboseName="省"  length="100"/>
+    <string name="zone" verboseName="区域"  length="100"/>
+    <string name="linkman" verboseName="联系人"  length="100"/>
+    <string name="tel" verboseName="电话"  length="100"/>
+    <string name="erp_code" verboseName="ERP CODE"  length="100"/>
+    <string name="email" verboseName="联系邮箱"  length="400"/>
+    <string name="location" verboseName="发送标记" defaultValue= "0" length="2"/>
+    <string name="is_active" verboseName="生效标志"  length="2"/>
+    <string name="location_type" verboseName="地点标识"  length="100"/>
+  </fields>
+</model>

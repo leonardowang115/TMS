@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false"  dbTable="hw_log_to_cms_hainan_charging" verboseName="海南天合海外运单-提单纬度汇总">
+  <fields>
+    <string name="pk" verboseName="pk" primaryKey="true" length="100"/>
+    <string name="blno" verboseName="提单号"  length="100"/>
+    <string name="booking_no" verboseName="订舱号"  length="100"/>
+    <string name="servprov" verboseName="承运商"  length="100"/>
+    <string name="voyage_no" verboseName="船名航次"  length="100"/>
+    <date name="edd" verboseName="预计提货日期"/>
+    <date name="etd" verboseName="ETD"/>
+    <date name="eta" verboseName="ETA"/>
+    <string name="port_of_loading" verboseName="始发港"  length="100"/>
+    <string name="port_of_discharge" verboseName="目的港"  length="100"/>
+    <string name="source_city" verboseName="始发城市"  length="100"/>
+    <string name="country_name" verboseName="目的国"  length="100"/>
+    <string name="transport_mode" verboseName="运输方式"  length="100"/>
+    <string name="parcel_zone" verboseName="PARCEL_ZONE"  length="200"/>
+    <string name="frt_rate" verboseName="海南加成比例"  length="100"/>
+    <string name="usd_cost" verboseName="美金基础费用"  length="100"/>
+    <string name="usd_cost_hainan" verboseName="加成后美金费用"  length="100"/>
+    <string name="t_actual_cost_currency_gid" verboseName="币种"  length="100"/>
+    <string name="total_weight" verboseName="总重"  length="120"/>
+    <string name="total_volume" verboseName="总体"  length="120"/>
+    <string name="total_ship_unit_count" verboseName="总数"  length="120"/>
+
+  </fields>
+</model>

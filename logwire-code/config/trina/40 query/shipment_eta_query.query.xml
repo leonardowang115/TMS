@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="shipment" name="shipment_eta_query" verboseName="ETA预警"
+  sql="shipment_eta_query.shipment_gid not in
+
+  (select shipment_gid from IE_SHIPMENTSTATUS where STATUS_CODE_GID = 'TRINA.DISCHARGE_AT_LAST_POD')
+
+  and trunc(sysdate) - trunc(ATTRIBUTE_DATE8+1/3) = 211
+  and attribute_number4 =3
+  and attribute20='HQ'
+  and user_defined1_icon_gid='TRINA.BS_CONFIRMED'
+  and (attribute_number10 =1 or (shipment_warning_model.eta is null and attribute_number10 is null ))" >
+<join name="shipment_warning_model" model="shipment_warning_model" localKey="shipment_gid" referKey="shipment_gid" fetch="eta" />
+</query>

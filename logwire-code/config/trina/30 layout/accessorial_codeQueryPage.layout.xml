@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="accessorial_codeQueryPage" use="lw-page-layout" query="accessorial_codeQuery" searchLayout="accessorial_codeQuerySearch">
+  <toolbar use="lw-toolbar">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/accessorial_codeQuery/new"/>
+    <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/accessorial_codeQuery/insert,query/accessorial_codeQuery/update"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/accessorial_codeQuery/delete"/>
+    <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+  </toolbar>
+  <form use="lw-form">
+    <field name="accessorial_code_xid" title="费用类型xid" titleCode="model.accessorial_code.accessorial_code_xid" use="lw-text" colspan="6" required="true"/>
+    <field name="accessorial_desc" title="费用类型说明" titleCode="model.accessorial_code.accessorial_desc" use="lw-text" colspan="6" />
+  </form>
+</layout>
