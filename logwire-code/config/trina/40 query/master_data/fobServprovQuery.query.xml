@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="servprov" name="fobServprovQuery" verboseName="fobServprovQuery" sql="loc.is_active = 'Y'">
-  <join fetch="location_gid,location_xid" localKey="servprov_gid" model="location" name="loc" referKey="location_gid"/>
-</query>

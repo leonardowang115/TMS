@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tms_inland_order_release" model="tms_order_release" sql="tms_inland_order_release.order_type='国内支架' and tms_inland_order_release.execute_bu='支架' " >
-    <string name="land_rate_xid" dbColumn="(CASE WHEN tms_inland_order_release.land_rate_id IS NULL THEN '' ELSE REPLACE(tms_inland_order_release.land_rate_id,'TRINA.','') END)"/>
-</query>

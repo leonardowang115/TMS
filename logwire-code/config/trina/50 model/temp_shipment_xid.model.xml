@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="临时运单号表">
-    <fields>
-        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
-        <string decimalPlaces="0" length="100" name="shipment_xid" nullable="true" primaryKey="false" verboseName="运单号"/>
-    </fields>
-</model>

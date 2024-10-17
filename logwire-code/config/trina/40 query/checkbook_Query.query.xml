@@ -1,6 +1,0 @@
-<query name="checkbook_Query" model="checkbookmodel" orderBy="checkbook_id" asc ="false"> 
-  <string name = "cost_true" dbColumn = "select sum(alter_cost) from TRI_CHECKBOOK_LINE t where t.checkbook_id = checkbook_Query.checkbook_id" />
-  <item name="checkbookline_Query" model="checkbookmodel_line" localKey="checkbook_id" referKey="checkbook_id">
-    </item>
-</query>
-

@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="shipment_loadbox" sql = "parcel_zone like '%国内%'"
-  name="shipment_loadboxinQuery" verboseName="国内装箱装车信息"  >
-</query>

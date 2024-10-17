@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model" dbTable="shipment_cost_image" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="运费明细扩展表">
-  <fields>
-    <string decimalPlaces="0" length="200" name="id" nullable="false" primaryKey="true" verboseName="运费明细图片id"/>
-    <foreignKey decimalPlaces="0" length="200" name="shipment_cost_seqno" nullable="false" otherModel="shipment_cost" primaryKey="false" verboseName="运费明细id"/>
-    <string length="1000" name="file" verboseName="文件" />
-    <string length="200" name="content" verboseName="备注" />
-  </fields>
-</model>

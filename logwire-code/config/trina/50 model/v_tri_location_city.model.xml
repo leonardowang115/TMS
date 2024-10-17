@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="true" includeVersionField="false"
-  managed="false" dbTable="V_TRI_LOCATION_CITY"  verboseName="location表查询国内city字段数据源">
-  <fields>
-    <string name="city_name" verboseName="城市名称"  length="150" primaryKey="true"/>
-
-  </fields>
-</model>

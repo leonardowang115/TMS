@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tms_checkbookInlandQuery" model="tms_checkbook" sql="tms_checkbookInlandQuery.execute_bu='支架' and tms_checkbookInlandQuery.business_type = '国内支架'">
-    <item name="line" model="tms_checkbook_line" localKey="checkbook_id" referKey="checkbook_id"/>
-    <string name="servprov_xid" dbColumn="(CASE WHEN tms_checkbookInlandQuery.servprov_id IS NULL THEN '' ELSE REPLACE(tms_checkbookInlandQuery.servprov_id,'TRINA.','') END)"/>
-
-</query>

@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="local_charge_rateQuery" model="local_charge_rate" sql="local_charge_rateQuery.execute_bu='支架'">
-  <item name="line" model="local_charge_rate_line" localKey="rate_geo_gid" referKey="rate_geo_gid" title="费率明细"/>
-</query>

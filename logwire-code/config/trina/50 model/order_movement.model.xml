@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<model xmlns="http://logwire.com/schema/model" dbTable="order_movement" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="order_movement">
-    <fields>
-        <string  length="200" name="order_movement_gid"  primaryKey="true" verboseName="order_movement_gid"/>
-        <string  length="200" name="order_release_gid" verboseName="order_release_GID"/>
-        <string length="200" name="shipment_gid"  verboseName="shipment_gid"/>
-    </fields>
-</model>

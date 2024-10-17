@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false"
-  managed="true" dbTable="otmtologwire"  verboseName="OTM接口">
-  <fields>
-    <string name="shipment_xid" verboseName="shipment_xid"  length="50" />
-    <string name="otm" verboseName="处理标识"  length="50" />
-    <string name="otm1" verboseName="处理标识"  length="50" />
-  </fields>
-</model>
