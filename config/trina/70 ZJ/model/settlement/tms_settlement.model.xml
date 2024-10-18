@@ -135,7 +135,7 @@
         <string decimalPlaces="0" length="200" name="execute_bu" nullable="true" primaryKey="false" verboseName="执行bu" defaultValue="支架"/>
         <string decimalPlaces="0" length="4000" name="pod_file" nullable="true" primaryKey="false" verboseName="pod文件"/>
         <string decimalPlaces="0" length="200" name="budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
-        <decimal decimalPlaces="" maxDigits="10" name="clearing_company_erp_id"  primaryKey="false" verboseName="结算公司ERPID"/>
+        <decimal decimalPlaces="0" maxDigits="10" name="clearing_company_erp_id"  primaryKey="false" verboseName="结算公司ERPID"/>
         <string decimalPlaces="0" length="150" name="checkbook_mark" verboseName="对账单标记"/>
         <string decimalPlaces="0" length="1000" name="erp_return_pos" nullable="true" primaryKey="false" verboseName="PO号"/>
         <string decimalPlaces="0" length="1000" name="checkbook_ids" nullable="true" primaryKey="false" verboseName="对账单号"/>

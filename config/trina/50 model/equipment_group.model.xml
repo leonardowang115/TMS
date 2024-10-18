@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model" dbTable="equipment_group" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="车型管理">
+<model xmlns="http://logwire.com/schema/model" dbTable="equipment_group" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="车型管理">
   <fields>
     <gid decimalPlaces="0" length="0" name="equipment_group_gid" nullable="false" primaryKey="true" verboseName="GID"/>
     <xid decimalPlaces="0" length="0" name="equipment_group_xid" nullable="false" primaryKey="false" verboseName="车型厢型"/>

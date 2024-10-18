@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model" dbTable="shipment" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="运单">
+<model xmlns="http://logwire.com/schema/model" dbTable="shipment" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="运单">
   <fields>
     <gid decimalPlaces="0" length="0" name="shipment_gid" nullable="false" primaryKey="true" verboseName="shipment_gid"/>
     <xid decimalPlaces="0" length="0" name="shipment_xid" nullable="false" primaryKey="false" verboseName="shipment_xid"/>
@@ -36,9 +36,9 @@
     <string decimalPlaces="0" length="150" name="ATTRIBUTE18"  verboseName="预算号"/>
     <string decimalPlaces="0" length="150" name="ATTRIBUTE_CURRENCY3"  verboseName="对账单标记"/>
     <choice choicesCategory="zone" decimalPlaces="0" length="150" name="ATTRIBUTE17" nullable="false"  verboseName="销售区域"/>
-    <decimal decimalPlaces="" maxDigits="10" name="attribute_number6" nullable="true" primaryKey="false" verboseName="S-No. Count"/>
-    <decimal decimalPlaces="" maxDigits="10" name="attribute_number10"  primaryKey="false" verboseName="邮件标记"/>
-    <decimal decimalPlaces="" maxDigits="10" name="attribute_number9"  primaryKey="false" verboseName="CLEARING_COMPANY_ERPID"/>
+    <decimal decimalPlaces="0" maxDigits="10" name="attribute_number6" nullable="true" primaryKey="false" verboseName="S-No. Count"/>
+    <decimal decimalPlaces="0" maxDigits="10" name="attribute_number10"  primaryKey="false" verboseName="邮件标记"/>
+    <decimal decimalPlaces="0" maxDigits="10" name="attribute_number9"  primaryKey="false" verboseName="CLEARING_COMPANY_ERPID"/>
     <string decimalPlaces="0" length="150" name="vessel_gid" nullable="true" primaryKey="false" verboseName="Shipping Line"/>
     <string decimalPlaces="0" length="150" name="ATTRIBUTE16" nullable="true" primaryKey="false" verboseName="Seal No."/>
     <string decimalPlaces="0" length="150" name="ATTRIBUTE20" nullable="true" primaryKey="false" verboseName="Type"/>
@@ -121,6 +121,14 @@
   <decimal decimalPlaces="4" maxDigits="22" name="attribute_number7" nullable="true" primaryKey="false" verboseName="总功率"/>
 
   <string decimalPlaces="0" length="200" name="inco_term_gid" nullable="true" primaryKey="false" verboseName="贸易条款"/>
+    <choice choicesCategory="运输方式" decimalPlaces="0" length="200" name="ATTRIBUTE_NUMBER5" nullable="true" primaryKey="false" verboseName="Shipment Mode">
+      <helpText>1=陆运 2=海运 3=空运</helpText>
+    </choice>
+
+    <string length="100" name="checknegative" nullable="true" primaryKey="false" verboseName="checknegative"/>
+    <choice choicesCategory="clearingcompany" decimalPlaces="0" length="150" name="attribute3_before" nullable="true" primaryKey="false" verboseName="修改TED后原ERP结算公司"/>
+    <choice choicesCategory="clearingcompany" decimalPlaces="0" length="150" name="attribute3_inner" nullable="true" primaryKey="false" verboseName="内部结算公司"/>
+    <decimal decimalPlaces="0" maxDigits="10" name="attribute3_inner_erpid"  primaryKey="false" verboseName="attribute3_inner_erpid"/>
 
   <string decimalPlaces="0" length="150" name="HAINAN_ATTRIBUTE1" nullable="true" primaryKey="false" verboseName="海南结算公司"/>
   <string decimalPlaces="0" length="150" name="HAINAN_ATTRIBUTE2" nullable="true" primaryKey="false" verboseName="海南天合预算号"/>

@@ -49,7 +49,7 @@
     <dateTime name="cus_audit_date" nullable="true" primaryKey="false"  verboseName="关务审核时间"/>
     <string decimalPlaces="0" length="150" name="doc_audit_user" nullable="true" primaryKey="false" verboseName="doc_audit_user"/>
     <dateTime name="doc_audit_date" nullable="true" primaryKey="false"  verboseName="单证审核时间"/>
-    <decimal decimalPlaces="" maxDigits="10" name="attribute_number7" nullable="true" primaryKey="false" verboseName="总功率"/>
+    <decimal decimalPlaces="0" maxDigits="10" name="attribute_number7" nullable="true" primaryKey="false" verboseName="总功率"/>
     <string decimalPlaces="0" length="150" name="inco_term_gid" nullable="true" primaryKey="false" verboseName="shipment_gid"/>
     <string decimalPlaces="0" length="150" name="HAINAN_ATTRIBUTE1" nullable="true" primaryKey="false" verboseName="海南结算公司"/>
     <decimal decimalPlaces="6" maxDigits="12" name="HAINAN_ATTRIBUTE_NUMBER5" nullable="true" primaryKey="false" verboseName="占用额度"/>

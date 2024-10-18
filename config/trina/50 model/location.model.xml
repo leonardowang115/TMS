@@ -2,7 +2,7 @@
 <model xmlns="http://logwire.com/schema/model" dbTable="location"
   includeAuditFields="true" includeDeletedField="false"
   includeDomainField="true" includeVersionField="false"
-  managed="false" verboseName="站点">
+  managed="true" verboseName="站点">
   <fields>
     <gid decimalPlaces="0" length="101" name="location_gid" nullable="false" primaryKey="true" verboseName="地点GID"/>
     <xid decimalPlaces="0" length="101" name="location_xid" nullable="false" primaryKey="false" verboseName="地点XID"/>

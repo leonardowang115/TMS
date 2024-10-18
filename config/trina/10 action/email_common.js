@@ -5,7 +5,7 @@ function logmsg(msg) {
 }
 
 common.emailMessage = Java.type("jodd.mail.EmailMessage")
-common.MIMETYPES = Java.type("jodd.util.MimeTypes")
+//common.MIMETYPES = Java.type("jodd.util.MimeTypes")
 common.email = Java.type("jodd.mail.Email")
 
 common.sendEmail = function ($, mailHost, authUsername, password, mailFrom, mailTo, mailCc, title, htmlContent, rows, fileName) {
