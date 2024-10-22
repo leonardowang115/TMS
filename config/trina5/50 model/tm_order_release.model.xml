@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="运输订单">
+    <fields>
+        <gid decimalPlaces="0" length="200" name="order_release_gid" nullable="false" primaryKey="true" verboseName="OR_GID"/>
+        <xid decimalPlaces="0" length="200" name="order_release_xid" nullable="true" primaryKey="false" verboseName="OR_XID"/>
+        <string decimalPlaces="0" length="200" name="order_release_type_gid" nullable="true" primaryKey="false" verboseName="系统订单类型"/>
+        <foreignKey decimalPlaces="0" length="200" name="source_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="始发地GID"/>
+        <foreignKey decimalPlaces="0" length="200" name="dest_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="目的地GID"/>
+        <foreignKey decimalPlaces="0" length="200" name="port_of_load_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="起运港GID"/>
+        <foreignKey decimalPlaces="0" length="200" name="plan_from_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="计划始发地GID"/>
+        <foreignKey decimalPlaces="0" length="200" name="port_of_dis_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="到货港GID"/>
+        <foreignKey decimalPlaces="0" length="200" name="plan_to_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="计划目的地GID"/>
+        <foreignKey decimalPlaces="0" length="200" name="servprov_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="承运商GID"/>
+        <foreignKey decimalPlaces="0" length="200" name="sell_servprov_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="sell承运商GID"/>
+        <dateTime decimalPlaces="0" length="400" name="early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
+        <dateTime decimalPlaces="0" length="400" name="late_delivery_date" nullable="true" primaryKey="false" verboseName="预计交货日期"/>
+        <string decimalPlaces="0" length="200" name="inco_term_gid" nullable="true" primaryKey="false" verboseName="贸易条款"/>
+        <string decimalPlaces="0" length="200" name="attribute5" nullable="true" primaryKey="false" verboseName="eFlow号"/>
+        <string decimalPlaces="0" length="200" name="attribute12" nullable="true" primaryKey="false" verboseName="订舱托书"/>
+        <string decimalPlaces="0" length="200" name="attribute10" nullable="true" primaryKey="false" verboseName="销售区域"/>
+        <string decimalPlaces="0" length="200" name="attribute13" nullable="true" primaryKey="false" verboseName="物流采购号"/>
+        <string decimalPlaces="0" length="200" name="attribute9" nullable="true" primaryKey="false" verboseName="so号"/>
+        <string decimalPlaces="0" length="200" name="attribute14" nullable="true" primaryKey="false" verboseName="收货人信息"/>
+        <choice choicesCategory="报价方式" decimalPlaces="0" length="200" name="attribute_number3" nullable="true" primaryKey="false" verboseName="报价方式（1/2/3)"/>
+        <string length="200" name="equipment_group_gid" nullable="true" primaryKey="false" verboseName="车型厢型"/>
+        <string length="200" name="user_defined2_icon_gid" nullable="true" primaryKey="false" verboseName="订单调度状态"/>
+        <string decimalPlaces="0" length="200" name="rate_geo_gid" nullable="true" primaryKey="false" verboseName="主合同"/>
+        <string decimalPlaces="0" length="200" name="sell_rate_geo_gid" nullable="true" primaryKey="false" verboseName="第二合同"/>
+        <string decimalPlaces="0" length="200" name="attribute20" nullable="true" primaryKey="false" verboseName="第三合同"/>
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="total_item_package_count" nullable="true" primaryKey="false" verboseName="total_item_package_count"/>
+        <dateTime name="attribute_date1" primaryKey="false" verboseName="放货时间"/>
+
+        <string decimalPlaces="0" length="200" name="fixed_itinerary_gid" nullable="true" primaryKey="false" verboseName="线路"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="total_weight" nullable="true" primaryKey="false" verboseName="毛重"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="total_volume" nullable="true" primaryKey="false" verboseName="体积"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="total_ship_unit_count" nullable="true" primaryKey="false" verboseName="托数"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="total_packaging_unit_count" nullable="true" primaryKey="false" verboseName="total_packaging_unit_count"/>
+        <string decimalPlaces="0" length="200" name="attribute2" nullable="true" primaryKey="false" verboseName="pi号"/>
+        <string decimalPlaces="0" length="200" name="attribute3" nullable="true" primaryKey="false" verboseName="结算公司"/>
+        <string decimalPlaces="0" length="200" name="attribute4" nullable="true" primaryKey="false" verboseName="成本中心"/>
+        <string decimalPlaces="0" length="200" name="attribute6" nullable="true" primaryKey="false" verboseName="项目/客户"/>
+        <string decimalPlaces="0" length="200" name="attribute7" nullable="true" primaryKey="false" verboseName="GPI NO"/>
+        <string decimalPlaces="0" length="200" name="attribute8" nullable="true" primaryKey="false" verboseName="PO"/>
+        <string decimalPlaces="0" length="200" name="attribute11" nullable="true" primaryKey="false" verboseName="销售路径"/>
+        <string decimalPlaces="0" length="200" name="attribute1" nullable="true" primaryKey="false" verboseName="订单备注"/>
+        <string decimalPlaces="0" length="200" name="inspection_number" nullable="true" primaryKey="false" verboseName="SSL(船公司)"/>
+        <decimal decimalPlaces="0" maxDigits="2" name="attribute_number5" nullable="true" primaryKey="false" verboseName="transport_mode_value"/>
+        <decimal decimalPlaces="0" maxDigits="10" name="attribute_number2" nullable="true" primaryKey="false" verboseName="总功率"/>
+        <string decimalPlaces="0" length="200" name="loc_advising_number" nullable="true" primaryKey="false" verboseName="M POL"/>
+
+        <foreignKey decimalPlaces="0" length="200" name="ob_gid" nullable="true" otherModel="order_base" primaryKey="false" verboseName="基础订单"/>
+        <choice choicesCategory="multimodal_transport" decimalPlaces="0" length="150" name="multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
+        <string decimalPlaces="0" length="200" name="bu" nullable="true" primaryKey="false" verboseName="BU"/>
+        <choice choicesCategory="business_type" decimalPlaces="0" length="150" name="business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="150" name="is_miscellaneous_transport" nullable="true" primaryKey="false" verboseName="是否杂项运输"/>
+        <string decimalPlaces="0" length="200" name="log_work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
+        <string decimalPlaces="0" length="200" name="rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
+        <string decimalPlaces="0" length="128" name="loc_number" nullable="true" primaryKey="false" verboseName="驳船船名船次"/>
+        <string decimalPlaces="0" length="128" name="loc_confirming_number" nullable="true" primaryKey="false" verboseName="船名船次"/>
+        <dateTime decimalPlaces="0" length="400" name="attribute_date4" nullable="true" primaryKey="false" verboseName="预计开船时间"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
+        <string decimalPlaces="0" length="150" name="attribute19" nullable="true" primaryKey="false" verboseName="车牌号"/>
+        <choice name="timeliness_type" verboseName="时效类型" choicesCategory="timeliness_type" length="100"/>
+        <dateTime name="required_delivery_date" nullable="true" primaryKey="false" verboseName="要求交货日期"/>
+
+    </fields>
+</model>

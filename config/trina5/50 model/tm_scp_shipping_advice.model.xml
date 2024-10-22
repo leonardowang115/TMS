@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="发货通知">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_scp_shipping_advice.shipping_advice_refer_id" name="shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知行号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_scp_shipping_advice.shipping_advice_no" name="shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="create_date" titleCode="model.tm_scp_shipping_advice.create_date" nullable="true" primaryKey="false" verboseName="SCP创建时间"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <!-- 上游单据信息 -->
+        <string length="200" name="delivery_plan_id" titleCode="model.tm_scp_shipping_advice.delivery_plan_id" nullable="true" primaryKey="false" verboseName="发货计划ID"/>
+        <!--业务信息-->
+        <choice choicesCategory="order_base_status" titleCode="model.tm_scp_shipping_advice.order_base_status" length="200" name="status" nullable="false" primaryKey="false" verboseName="发放状态" defaultValue="new"/>
+        <choice choicesCategory="order_release_type" titleCode="model.tm_scp_shipping_advice.order_release_type" length="200" name="order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+        <string decimalPlaces="0" length="200" name="sales_area" titleCode="model.tm_scp_shipping_advice.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+        <string decimalPlaces="0" length="200" name="rr_quarter" titleCode="model.tm_scp_shipping_advice.rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
+        <string decimalPlaces="0" length="200" name="channel"  titleCode="model.tm_scp_shipping_advice.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
+        <string decimalPlaces="0" length="200" name="region" titleCode="model.tm_scp_shipping_advice.region" nullable="true" primaryKey="false" verboseName="实际发货区域"/>
+        <string decimalPlaces="0" length="200" name="salesman_responsible_area" titleCode="model.tm_scp_shipping_advice.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售负责区域"/>
+        <string decimalPlaces="0" length="200" name="customer" nullable="true" titleCode="model.tm_scp_shipping_advice.customer" primaryKey="false" verboseName="客户名称"/>
+        <foreignKey decimalPlaces="0" length="200" name="customer_id" nullable="true" titleCode="model.tm_scp_shipping_advice.customer_id" otherModel="location" primaryKey="false" verboseName="客户ID"/>
+        <string decimalPlaces="0" length="200" name="pi_number" nullable="true" titleCode="model.tm_scp_shipping_advice.pi_number" primaryKey="false" verboseName="合同PI"/>
+        <dateTime name="plan_arrange_date" nullable="true" titleCode="model.tm_scp_shipping_advice.plan_arrange_date" primaryKey="false" verboseName="计划放货日期"/>
+        <string decimalPlaces="0" length="200" name="saler" titleCode="model.tm_scp_shipping_advice.saler" nullable="true" primaryKey="false" verboseName="销售员"/>
+        <choice choicesCategory="transport_mode" titleCode="model.tm_scp_shipping_advice.transport_mode" decimalPlaces="0" length="150" name="transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
+        <string decimalPlaces="0" length="200" name="so_no" titleCode="model.tm_scp_shipping_advice.so_no" nullable="true" primaryKey="false" verboseName="So"/>
+        <string decimalPlaces="0" length="200" name="customer_inco_term" titleCode="model.tm_scp_shipping_advice.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
+        <string decimalPlaces="0" length="200" name="inco_term" titleCode="model.tm_scp_shipping_advice.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
+        <string decimalPlaces="0" length="2000" name="remark" titleCode="model.tm_scp_shipping_advice.remark" nullable="true" primaryKey="false" verboseName="备注">
+            <helpText>即接口中的description字段</helpText>
+        </string>
+        <choice choicesCategory="lot是否后置" decimalPlaces="0" length="150" titleCode="model.tm_scp_shipping_advice.is_lot_post" name="is_lot_post" nullable="true" primaryKey="false" verboseName="lot是否后置" defaultValue="0"/>
+        <string decimalPlaces="0" length="200" name="log_work_group" nullable="true" titleCode="model.tm_scp_shipping_advice.log_work_group" primaryKey="false" verboseName="物流工作组"/>
+        <choice choicesCategory="is_shut" decimalPlaces="0" length="150" name="is_shut" titleCode="model.tm_scp_shipping_advice.is_shut" nullable="true" primaryKey="false" verboseName="是否关闭" defaultValue="open"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_changed" titleCode="model.tm_scp_shipping_advice.is_changed" nullable="true" primaryKey="false" verboseName="是否被内部SO接口更新明细" defaultValue="0"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_send_email" titleCode="model.tm_scp_shipping_advice.is_send_email" nullable="true" primaryKey="false" verboseName="是否发送自提邮件" defaultValue="0"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_scp_update" titleCode="model.tm_scp_shipping_advice.is_scp_update" nullable="true" primaryKey="false" verboseName="是否scp接口更新" defaultValue="0"/>
+        <string decimalPlaces="0" length="200" name="terminal_customer" nullable="true" titleCode="model.tm_scp_shipping_advice.terminal_customer" primaryKey="false" verboseName="终端客户"/>
+        <choice choicesCategory="scp_change_status" length="200" name="scp_change_status"  titleCode="model.tm_scp_shipping_advice.scp_change_status" nullable="true" primaryKey="false" verboseName="改单状态" defaultValue="none"/>
+        <choice choicesCategory="zt_status" length="200" name="zt_status" nullable="false"  titleCode="model.tm_scp_shipping_advice.zt_status" primaryKey="false" verboseName="自提状态" defaultValue="0"/>
+        <!-- 地址信息 -->
+        <string decimalPlaces="0" length="200" name="destination_port_id" titleCode="model.tm_scp_shipping_advice.destination_port_id" nullable="true" primaryKey="false" verboseName="目的港ID"/>
+        <string decimalPlaces="0" length="200" name="destination_port" titleCode="model.tm_scp_shipping_advice.destination_port" nullable="true" primaryKey="false" verboseName="目的港"/>
+
+        <!-- 运输信息 -->
+        <string decimalPlaces="0" length="200" name="consignee_name" titleCode="model.tm_scp_shipping_advice.consignee_name" nullable="true" primaryKey="false" verboseName="签收人(收货人)"/>
+        <decimal decimalPlaces="0" maxDigits="11" name="contact" titleCode="model.tm_scp_shipping_advice.contact" nullable="true" primaryKey="false" verboseName="联系方式"/>
+        <string decimalPlaces="0" length="200" name="max_model" titleCode="model.tm_scp_shipping_advice.max_model" nullable="true" primaryKey="false" verboseName="最大车型"/>
+        <string decimalPlaces="0" length="10" name="is_mixed" titleCode="model.tm_scp_shipping_advice.is_mixed"  nullable="true" primaryKey="false" verboseName="能否混装"/>
+        <string decimalPlaces="0" length="150" name="driver_id" titleCode="model.tm_scp_shipping_advice.driver_id" nullable="true" primaryKey="false" verboseName="司机ID"/>
+        <string decimalPlaces="0" length="150" name="driver_name" titleCode="model.tm_scp_shipping_advice.driver_name" nullable="true" primaryKey="false" verboseName="司机姓名"/>
+        <string decimalPlaces="0" length="150" name="driver_tel" titleCode="model.tm_scp_shipping_advice.driver_tel" nullable="true" primaryKey="false" verboseName="司机电话"/>
+        <string decimalPlaces="0" length="150" name="truck_id"  titleCode="model.tm_scp_shipping_advice.truck_id" nullable="true" primaryKey="false" verboseName="车牌ID"/>
+        <string decimalPlaces="0" length="150" name="truck_no" titleCode="model.tm_scp_shipping_advice.truck_no" nullable="true" primaryKey="false" verboseName="车牌号"/>
+        <!-- 货物信息 -->
+        <decimal decimalPlaces="6" maxDigits="15" name="power" titleCode="model.tm_scp_shipping_advice.power" nullable="true" primaryKey="false" verboseName="总功率"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="qty" titleCode="model.tm_scp_shipping_advice.qty" nullable="true" primaryKey="false" verboseName="总片数"/>
+        <string decimalPlaces="0" length="200" name="module_type" titleCode="model.tm_scp_shipping_advice.module_type" nullable="true" primaryKey="false" verboseName="货物类型"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="total_mw" titleCode="model.tm_scp_shipping_advice.total_mw" nullable="true" primaryKey="false" verboseName="兆瓦MW"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="released_qty" titleCode="model.tm_scp_shipping_advice.released_qty" nullable="true" primaryKey="false" verboseName="已发放数量"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="unreleased_qty" titleCode="model.tm_scp_shipping_advice.unreleased_qty"  nullable="true" primaryKey="false" verboseName="未发放数量"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="ctr" titleCode="model.tm_scp_shipping_advice.ctr" nullable="true" primaryKey="false" verboseName="CTR(预估集装箱箱量)"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="pallets" titleCode="model.tm_scp_shipping_advice.pallets" nullable="true" primaryKey="false" verboseName="托盘数"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="released_pallets" titleCode="model.tm_scp_shipping_advice.released_pallets" nullable="true" primaryKey="false" verboseName="已发放托数"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="unreleased_pallets" titleCode="model.tm_scp_shipping_advice.unreleased_pallets" nullable="true" primaryKey="false" verboseName="未发放托数"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="free_qty" titleCode="model.tm_scp_shipping_advice.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
+
+    </fields>
+</model>
