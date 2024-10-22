@@ -53,7 +53,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_order_base.pallets" nullable="false" primaryKey="false" verboseName="托盘数"/>
         <string length="200" name="remark" titleCode="model.tm_order_base.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <dateTime  name="booking_date" titleCode="model.tm_order_base.booking_date" nullable="false" primaryKey="false" verboseName="BookingDate"/>
-        <string length="200" name="weight_per_pallet" titleCode="model.tm_order_base.weight_per_pallet" nullable="true" primaryKey="false" verboseName="销售员单托重量负责区域"/>
+        <string length="200" name="weight_per_pallet" titleCode="model.tm_order_base.weight_per_pallet" nullable="true" primaryKey="false" verboseName="单托重量"/>
         <string length="200" name="volume_per_pallet" titleCode="model.tm_order_base.volume_per_pallet" nullable="true" primaryKey="false" verboseName="单托体积"/>
         <string length="200" name="po_no" titleCode="model.tm_order_base.po_no" nullable="true" primaryKey="false" verboseName="PO"/>
         <string length="200" name="cms_status" titleCode="model.tm_order_base.cms_status" nullable="true" primaryKey="false" verboseName="CMS报关信息接口状态"/>
