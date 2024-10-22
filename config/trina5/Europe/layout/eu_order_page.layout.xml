@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="eu_order_page" title="订单详情" titleCode="layout.eu_order_page" use="lw-page-layout" query="eu_order_query" searchLayout="eu_order_search">
+    <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
+        <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
+        <button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
+        <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="eu_order_page.back"/>
+        <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
+    </toolbar>
+    <lw-form use="lw-form-card" title="订单详情" titleCode="eu_order_page.title">
+        <field use="lw-text" name="bl" title="提单号" titleCode="layout.eu_order_page.bl" colspan="6" editable="true"/>
+        <field use="lw-text" name="container" title="集装箱号" titleCode="layout.eu_order_page.container" colspan="6" editable="true"/>
+        <field use="lw-text" name="batch" title="Lot No" titleCode="layout.eu_order_page.batch" colspan="6" editable="true"/>
+        <field use="lw-text" name="product_type" title="产品类型" titleCode="layout.eu_order_page.product_type" colspan="6" editable="true"/>
+        <field use="lw-text" name="power_class" title="功率" titleCode="layout.eu_order_page.power_class" colspan="6" editable="false"/>
+        <field use="lw-text" name="pallets" title="托盘数" titleCode="layout.eu_order_page.pallets" colspan="6" editable="false"/>
+        <field use="lw-text" name="quantity_pcs" title="片数" titleCode="layout.eu_order_page.quantity_pcs" colspan="6" editable="false"/>
+        <field use="lw-text" name="volume_watt" title="瓦特" titleCode="layout.eu_order_page.volume_watt" colspan="6" editable="false"/>
+        <field use="lw-text" name="channel" title="渠道" titleCode="layout.eu_order_page.channel" colspan="6" editable="true"/>
+        <field use="lw-date" name="original_eta" title="原始预计到达时间" titleCode="layout.eu_order_page.original_eta" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-date" name="latest_eta" title="最新预期到达时间" titleCode="layout.eu_order_page.latest_eta" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-date" name="unlaoding_date" title="装载日期" titleCode="layout.eu_order_page.unlaoding_date" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-text" name="eta_warehouse" title="预计到达仓库" titleCode="layout.eu_order_page.eta_warehouse" colspan="6" editable="true"/>
+        <field use="lw-date" name="actual_inbound_date" title="实际入库时间" titleCode="layout.eu_order_page.actual_inbound_date" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-text" name="expected_location" title="期望地址" titleCode="layout.eu_order_page.expected_location" colspan="6" editable="true"/>
+        <field use="lw-text" name="actual_location" title="实际地址" titleCode="layout.eu_order_page.actual_location" colspan="6" editable="true"/>
+        <field use="lw-text" name="agent" title="代理" titleCode="layout.eu_order_page.agent" colspan="6" editable="true"/>
+        <field use="lw-text" name="incoterm" title="贸易术语" titleCode="layout.eu_order_page.incoterm" colspan="6" editable="true"/>
+        <field use="lw-text" name="so_number" title="ERP SO号" titleCode="layout.eu_order_page.so_number" colspan="6" editable="true"/>
+        <field use="lw-text" name="customer_pi_number" title="客户PI" titleCode="layout.eu_order_page.customer_pi_number" colspan="6" editable="true"/>
+        <field use="lw-text" name="customer_name" title="客户名称" titleCode="layout.eu_order_page.customer_name" colspan="6" editable="true"/>
+        <field use="lw-text" name="trina_solar_operator" title="天合光能运维" titleCode="layout.eu_order_page.trina_solar_operator" colspan="6" editable="true"/>
+        <field use="lw-text" name="agent_operator" title="货代运维" titleCode="layout.eu_order_page.agent_operator" colspan="6" editable="true"/>
+        <field use="lw-text" name="destination_country" title="目的地国家" titleCode="layout.eu_order_page.destination_country" colspan="6" editable="true"/>
+        <field use="lw-date" name="release_date" title="发放日期时间" titleCode="layout.eu_order_page.release_date" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-text" name="goods_status" title="商品状态" titleCode="layout.eu_order_page.goods_status" colspan="6" editable="true"/>
+        <field use="lw-date" name="expected_loading_date" title="期望装载日期" titleCode="layout.eu_order_page.expected_loading_date" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-date" name="expected_delivery_date" title="期望卸货日期" titleCode="layout.eu_order_page.expected_delivery_date" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-date" name="actual_loading_date" title="实际装载日期" titleCode="layout.eu_order_page.actual_loading_date" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-date" name="actual_delivery_date" title="实际卸货日期" titleCode="layout.eu_order_page.actual_delivery_date" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-text" name="agent_remarks" title="货代备注" titleCode="layout.eu_order_page.agent_remarks" colspan="6" editable="true"/>
+        <field use="lw-text" name="cmr_status" title="CMR状态" titleCode="layout.eu_order_page.cmr_status" colspan="6" editable="true"/>
+        <field use="lw-text" name="tms_order" title="TMS订单号" titleCode="layout.eu_order_page.tms_order" colspan="6" editable="true"/>
+        <field use="lw-date" name="last_update_time" title="最后更新时间" titleCode="layout.eu_order_page.last_update_time" colspan="6" enabledJs="true" editable="true" type="datetime"/>
+        <field use="lw-text" name="origin_port" title="起运港" titleCode="layout.eu_order_page.origin_port" colspan="6" editable="true"/>
+        <field use="lw-text" name="discharge_port" title="目的港" titleCode="layout.eu_order_page.discharge_port" colspan="6" editable="true"/>
+        <field use="lw-text" name="ship_line" title="航线/船公司" titleCode="layout.eu_order_page.ship_line" colspan="6" editable="true"/>
+        <field use="lw-text" name="marine_vsl_voy" title="船期船名" titleCode="layout.eu_order_page.marine_vsl_voy" colspan="6" editable="true"/>
+        <field use="lw-text" name="attachment" title="附件" titleCode="layout.eu_order_page.attachment" colspan="6" editable="true"/>
+        <field use="lw-upload-file" name="attachment" title="附件" titleCode="layout.eu_order_page.attachment" colspan="6" enabled="true" />
+        <field use="lw-text" name="order_no" title="订单号" titleCode="layout.eu_order_page.order_no" colspan="6" editable="true"/>
+        <field use="lw-text" name="remarks" title="备注" titleCode="layout.eu_order_page.remarks" enabled="true" rows="3" editable="true"/>
+    </lw-form>
+    <div use="lw-tabs">
+        <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="明细" addJs="true" removeJs="true">
+            <field use="lw-list-text" name="tms_order_line" title="TMS订单明细行" titleCode="layout.eu_order_line_search.tms_order_line" width="100"/>
+            <field use="lw-list-text" name="batch" title="Lot No" titleCode="layout.eu_order_line_search.batch" width="100"/>
+            <field use="lw-list-text" name="product_type" title="产品类型" titleCode="layout.eu_order_line_search.product_type" width="100"/>
+            <field use="lw-list-text" name="power_class" title="单片功率" titleCode="layout.eu_order_line_search.power_class" width="100"/>
+            <field use="lw-list-text" name="pallets" title="托盘数" titleCode="layout.eu_order_line_search.pallets" width="100"/>
+            <field use="lw-list-text" name="quantity_pcs" title="片数" titleCode="layout.eu_order_line_search.quantity_pcs" width="100"/>
+            <field use="lw-list-text" name="volume_watt" title="功率" titleCode="layout.eu_order_line_search.volume_watt" width="100"/>
+            <field use="lw-list-text" name="order_id" title="主表主键" titleCode="layout.eu_order_line_search.order_id" width="100"/>
+            <field use="lw-list-text" name="order_no" title="订单号" titleCode="layout.eu_order_line_search.order_no" width="100"/>
+            <field use="lw-list-text" name="remarks" title="备注" titleCode="layout.eu_order_line_search.remarks" width="100"/>
+        </list>
+    </div>
+</layout>

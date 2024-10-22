@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="eu_order_search" title="订单查询" titleCode="layout.eu_order_search" use="lw-search-layout" loadData="true" pageLayout="eu_order_page" query="eu_order_query" keyFields="">
+    <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+        <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+        <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
+        <button title="导入" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="layout.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_import,\eu_order_import" permission="">
+            <form use="lw-form">
+                <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />
+            </form>
+        </button>
+ 
+        <button title="导出模板" use="lw-button" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\eu_order_import" permission="eu_order_search/action/exportTmp" />
+        <button title="推送测试" titleCode="titleCode" event="action" action="eu_order_push" use="lw-button" permission="eu_order_search/eu_order_push"/>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+        <field use="lw-list-label" name="bl" title="提单号" titleCode="layout.eu_order_search.bl" width="100"/>
+        <field use="lw-list-label" name="container" title="集装箱号" titleCode="layout.eu_order_search.container" width="100"/>
+        <field use="lw-list-label" name="batch" title="Lot No" titleCode="layout.eu_order_search.batch" width="100"/>
+        <field use="lw-list-label" name="product_type" title="产品类型" titleCode="layout.eu_order_search.product_type" width="100"/>
+        <field use="lw-list-label" name="power_class" title="功率" titleCode="layout.eu_order_search.power_class" width="100"/>
+        <field use="lw-list-label" name="pallets" title="托盘数" titleCode="layout.eu_order_search.pallets" width="100"/>
+        <field use="lw-list-label" name="quantity_pcs" title="片数" titleCode="layout.eu_order_search.quantity_pcs" width="100"/>
+        <field use="lw-list-label" name="volume_watt" title="瓦特" titleCode="layout.eu_order_search.volume_watt" width="100"/>
+        <field use="lw-list-label" name="channel" title="渠道（分销/项目，直发/备货）" titleCode="layout.eu_order_search.channel" width="100"/>
+        <field use="lw-list-label" name="original_eta" title="原始预计到达时间" titleCode="layout.eu_order_search.original_eta" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="latest_eta" title="最新预期到达时间" titleCode="layout.eu_order_search.latest_eta" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="unlaoding_date" title="装载日期" titleCode="layout.eu_order_search.unlaoding_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="eta_warehouse" title="预计到达仓库" titleCode="layout.eu_order_search.eta_warehouse" width="100"/>
+        <field use="lw-list-label" name="actual_inbound_date" title="实际入库时间" titleCode="layout.eu_order_search.actual_inbound_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="expected_location" title="期望地址" titleCode="layout.eu_order_search.expected_location" width="100"/>
+        <field use="lw-list-label" name="actual_location" title="实际地址" titleCode="layout.eu_order_search.actual_location" width="100"/>
+        <field use="lw-list-label" name="agent" title="代理" titleCode="layout.eu_order_search.agent" width="100"/>
+        <field use="lw-list-label" name="incoterm" title="贸易术语" titleCode="layout.eu_order_search.incoterm" width="100"/>
+        <field use="lw-list-label" name="so_number" title="ERP SO号" titleCode="layout.eu_order_search.so_number" width="100"/>
+        <field use="lw-list-label" name="customer_pi_number" title="客户PI" titleCode="layout.eu_order_search.customer_pi_number" width="100"/>
+        <field use="lw-list-label" name="customer_name" title="客户名称" titleCode="layout.eu_order_search.customer_name" width="100"/>
+        <field use="lw-list-label" name="trina_solar_operator" title="天合光能运维" titleCode="layout.eu_order_search.trina_solar_operator" width="100"/>
+        <field use="lw-list-label" name="agent_operator" title="货代运维" titleCode="layout.eu_order_search.agent_operator" width="100"/>
+        <field use="lw-list-label" name="destination_country" title="目的地国家" titleCode="layout.eu_order_search.destination_country" width="100"/>
+        <field use="lw-list-label" name="release_date" title="发放日期时间" titleCode="layout.eu_order_search.release_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="goods_status" title="商品状态" titleCode="layout.eu_order_search.goods_status" width="100"/>
+        <field use="lw-list-label" name="expected_loading_date" title="期望装载日期" titleCode="layout.eu_order_search.expected_loading_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="expected_delivery_date" title="期望卸货日期" titleCode="layout.eu_order_search.expected_delivery_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="actual_loading_date" title="实际装载日期" titleCode="layout.eu_order_search.actual_loading_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="actual_delivery_date" title="实际卸货日期" titleCode="layout.eu_order_search.actual_delivery_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="agent_remarks" title="货代备注" titleCode="layout.eu_order_search.agent_remarks" width="100"/>
+        <field use="lw-list-label" name="cmr_status" title="CMR状态" titleCode="layout.eu_order_search.cmr_status" width="100"/>
+        <field use="lw-list-label" name="tms_order" title="TMS订单号" titleCode="layout.eu_order_search.tms_order" width="100"/>
+        <field use="lw-list-label" name="last_update_time" title="最后更新时间" titleCode="layout.eu_order_search.last_update_time" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="origin_port" title="起运港" titleCode="layout.eu_order_search.origin_port" width="100"/>
+        <field use="lw-list-label" name="discharge_port" title="目的港" titleCode="layout.eu_order_search.discharge_port" width="100"/>
+        <field use="lw-list-label" name="ship_line" title="航线/船公司" titleCode="layout.eu_order_search.ship_line" width="100"/>
+        <field use="lw-list-label" name="marine_vsl_voy" title="船期船名" titleCode="layout.eu_order_search.marine_vsl_voy" width="100"/>
+        <field use="lw-list-label" name="attachment" title="附件" titleCode="layout.eu_order_search.attachment" width="100"/>
+        <field use="lw-list-label" name="order_no" title="订单号" titleCode="layout.eu_order_search.order_no" width="100"/>
+        <field use="lw-list-label" name="remarks" title="备注" titleCode="layout.eu_order_search.remarks" width="100"/>
+    </list>
+    <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+</layout>

@@ -151,4 +151,7 @@
     <item title="shipment_cost_log" link="/l/lw_shipment_cost_logQuerySearch"/>
     <item title="base" link="/l/basesearch_layout"/>
   </menu>
+  <menu title="Europe" icon="list" order="10">
+    <item title="订单查询" titleCode="menu.eu_order_search" link="/l/eu_order_search"/>
+  </menu>
 </menu>

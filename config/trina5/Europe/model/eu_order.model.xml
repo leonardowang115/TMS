@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单" managed="true">
+    <fields>
+        <string name="bl" verboseName="提单号" length="50" titleCode="model.eu_order.bl" />
+        <string name="container" verboseName="集装箱号" length="50" titleCode="model.eu_order.container" />
+        <string name="batch" verboseName="Lot No" length="50" titleCode="model.eu_order.batch" />
+        <string name="product_type" verboseName="产品类型" length="50" titleCode="model.eu_order.product_type" />
+        <decimal name="power_class" verboseName="功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order.power_class" />
+        <decimal name="pallets" verboseName="托盘数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order.pallets" />
+        <decimal name="quantity_pcs" verboseName="片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order.quantity_pcs" />
+        <decimal name="volume_watt" verboseName="瓦特" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order.volume_watt" />
+        <string name="channel" verboseName="渠道（分销/项目，直发/备货）" length="50" titleCode="model.eu_order.channel" />
+        <dateTime name="original_eta" verboseName="原始预计到达时间" titleCode="model.eu_order.original_eta" />
+        <dateTime name="latest_eta" verboseName="最新预期到达时间" titleCode="model.eu_order.latest_eta" />
+        <dateTime name="unlaoding_date" verboseName="装载日期" titleCode="model.eu_order.unlaoding_date" />
+        <string name="eta_warehouse" verboseName="预计到达仓库" length="50" titleCode="model.eu_order.eta_warehouse" />
+        <dateTime name="actual_inbound_date" verboseName="实际入库时间" titleCode="model.eu_order.actual_inbound_date" />
+        <string name="expected_location" verboseName="期望地址" length="250" titleCode="model.eu_order.expected_location" />
+        <string name="actual_location" verboseName="实际地址" length="250" titleCode="model.eu_order.actual_location" />
+        <string name="agent" verboseName="代理" length="50" titleCode="model.eu_order.agent" />
+        <string name="incoterm" verboseName="贸易术语" length="50" titleCode="model.eu_order.incoterm" />
+        <string name="so_number" verboseName="ERP SO号" length="50" titleCode="model.eu_order.so_number" />
+        <string name="customer_pi_number" verboseName="客户PI" length="50" titleCode="model.eu_order.customer_pi_number" />
+        <string name="customer_name" verboseName="客户名称" length="250" titleCode="model.eu_order.customer_name" />
+        <string name="trina_solar_operator" verboseName="天合光能运维" length="50" titleCode="model.eu_order.trina_solar_operator" />
+        <string name="agent_operator" verboseName="货代运维" length="50" titleCode="model.eu_order.agent_operator" />
+        <string name="destination_country" verboseName="目的地国家" length="50" titleCode="model.eu_order.destination_country" />
+        <dateTime name="release_date" verboseName="发放日期时间" titleCode="model.eu_order.release_date" />
+        <string name="goods_status" verboseName="商品状态" length="50" titleCode="model.eu_order.goods_status" />
+        <dateTime name="expected_loading_date" verboseName="期望装载日期" titleCode="model.eu_order.expected_loading_date" />
+        <dateTime name="expected_delivery_date" verboseName="期望卸货日期" titleCode="model.eu_order.expected_delivery_date" />
+        <dateTime name="actual_loading_date" verboseName="实际装载日期" titleCode="model.eu_order.actual_loading_date" />
+        <dateTime name="actual_delivery_date" verboseName="实际卸货日期" titleCode="model.eu_order.actual_delivery_date" />
+        <string name="agent_remarks" verboseName="货代备注" length="500" titleCode="model.eu_order.agent_remarks" />
+        <string name="cmr_status" verboseName="CMR状态" length="50" titleCode="model.eu_order.cmr_status" />
+        <string name="tms_order" verboseName="TMS订单号" length="50" titleCode="model.eu_order.tms_order" />
+        <dateTime name="last_update_time" verboseName="最后更新时间" titleCode="model.eu_order.last_update_time" />
+        <string name="origin_port" verboseName="起运港" length="50" titleCode="model.eu_order.origin_port" />
+        <string name="discharge_port" verboseName="目的港" length="50" titleCode="model.eu_order.discharge_port" />
+        <string name="ship_line" verboseName="航线/船公司" length="250" titleCode="model.eu_order.ship_line" />
+        <string name="marine_vsl_voy" verboseName="船期船名" length="250" titleCode="model.eu_order.marine_vsl_voy" />
+        <string name="attachment" verboseName="附件" length="500" titleCode="model.eu_order.attachment" />
+        <string name="order_no" verboseName="订单号" length="50" titleCode="model.eu_order.order_no" />
+        <string name="remarks" verboseName="备注" length="500" titleCode="model.eu_order.remarks" />
+    </fields>
+    <indices>
+        <index>
+            <field>order_no</field>
+        </index>
+    </indices>
+</model>

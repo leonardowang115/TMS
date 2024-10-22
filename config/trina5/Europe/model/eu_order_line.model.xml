@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单明细" managed="true">
+    <fields>
+        <string name="order_no" verboseName="订单号" length="50" titleCode="model.eu_order_line.order_no" />
+        <string name="tms_order_line" verboseName="TMS订单明细行" length="64" titleCode="model.eu_order_line.tms_order_line" />
+        <string name="batch" verboseName="Lot No" length="64" titleCode="model.eu_order_line.batch" />
+        <string name="product_type" verboseName="产品类型" length="64" titleCode="model.eu_order_line.product_type" />
+        <decimal name="power_class" verboseName="单片功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order_line.power_class" />
+        <decimal name="pallets" verboseName="托盘数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order_line.pallets" />
+        <decimal name="quantity_pcs" verboseName="片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order_line.quantity_pcs" />
+        <decimal name="volume_watt" verboseName="功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order_line.volume_watt" />
+        <bigInteger name="order_id" verboseName="主表主键" titleCode="model.eu_order_line.order_id" />
+        <string name="remarks" verboseName="备注" length="500" titleCode="model.eu_order_line.remarks" />
+    </fields>
+    <indices>
+        <index>
+            <field>order_id</field>
+        </index>
+    </indices>
+</model>
