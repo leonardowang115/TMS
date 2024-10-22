@@ -1,72 +1,146 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="运输订单">
     <fields>
-        <gid decimalPlaces="0" length="200" name="order_release_gid" nullable="false" primaryKey="true" verboseName="OR_GID"/>
-        <xid decimalPlaces="0" length="200" name="order_release_xid" nullable="true" primaryKey="false" verboseName="OR_XID"/>
-        <string decimalPlaces="0" length="200" name="order_release_type_gid" nullable="true" primaryKey="false" verboseName="系统订单类型"/>
-        <foreignKey decimalPlaces="0" length="200" name="source_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="始发地GID"/>
-        <foreignKey decimalPlaces="0" length="200" name="dest_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="目的地GID"/>
-        <foreignKey decimalPlaces="0" length="200" name="port_of_load_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="起运港GID"/>
-        <foreignKey decimalPlaces="0" length="200" name="plan_from_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="计划始发地GID"/>
-        <foreignKey decimalPlaces="0" length="200" name="port_of_dis_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="到货港GID"/>
-        <foreignKey decimalPlaces="0" length="200" name="plan_to_location_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="计划目的地GID"/>
-        <foreignKey decimalPlaces="0" length="200" name="servprov_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="承运商GID"/>
-        <foreignKey decimalPlaces="0" length="200" name="sell_servprov_gid" nullable="true" otherModel="location" primaryKey="false" verboseName="sell承运商GID"/>
-        <dateTime decimalPlaces="0" length="400" name="early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
-        <dateTime decimalPlaces="0" length="400" name="late_delivery_date" nullable="true" primaryKey="false" verboseName="预计交货日期"/>
-        <string decimalPlaces="0" length="200" name="inco_term_gid" nullable="true" primaryKey="false" verboseName="贸易条款"/>
-        <string decimalPlaces="0" length="200" name="attribute5" nullable="true" primaryKey="false" verboseName="eFlow号"/>
-        <string decimalPlaces="0" length="200" name="attribute12" nullable="true" primaryKey="false" verboseName="订舱托书"/>
-        <string decimalPlaces="0" length="200" name="attribute10" nullable="true" primaryKey="false" verboseName="销售区域"/>
-        <string decimalPlaces="0" length="200" name="attribute13" nullable="true" primaryKey="false" verboseName="物流采购号"/>
-        <string decimalPlaces="0" length="200" name="attribute9" nullable="true" primaryKey="false" verboseName="so号"/>
-        <string decimalPlaces="0" length="200" name="attribute14" nullable="true" primaryKey="false" verboseName="收货人信息"/>
-        <choice choicesCategory="报价方式" decimalPlaces="0" length="200" name="attribute_number3" nullable="true" primaryKey="false" verboseName="报价方式（1/2/3)"/>
-        <string length="200" name="equipment_group_gid" nullable="true" primaryKey="false" verboseName="车型厢型"/>
-        <string length="200" name="user_defined2_icon_gid" nullable="true" primaryKey="false" verboseName="订单调度状态"/>
-        <string decimalPlaces="0" length="200" name="rate_geo_gid" nullable="true" primaryKey="false" verboseName="主合同"/>
-        <string decimalPlaces="0" length="200" name="sell_rate_geo_gid" nullable="true" primaryKey="false" verboseName="第二合同"/>
-        <string decimalPlaces="0" length="200" name="attribute20" nullable="true" primaryKey="false" verboseName="第三合同"/>
-        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
-        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
-        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
-        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
-        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
-        <decimal decimalPlaces="0" maxDigits="15" name="total_item_package_count" nullable="true" primaryKey="false" verboseName="total_item_package_count"/>
-        <dateTime name="attribute_date1" primaryKey="false" verboseName="放货时间"/>
-
-        <string decimalPlaces="0" length="200" name="fixed_itinerary_gid" nullable="true" primaryKey="false" verboseName="线路"/>
-        <decimal decimalPlaces="0" maxDigits="15" name="total_weight" nullable="true" primaryKey="false" verboseName="毛重"/>
-        <decimal decimalPlaces="0" maxDigits="15" name="total_volume" nullable="true" primaryKey="false" verboseName="体积"/>
-        <decimal decimalPlaces="0" maxDigits="15" name="total_ship_unit_count" nullable="true" primaryKey="false" verboseName="托数"/>
-        <decimal decimalPlaces="0" maxDigits="15" name="total_packaging_unit_count" nullable="true" primaryKey="false" verboseName="total_packaging_unit_count"/>
-        <string decimalPlaces="0" length="200" name="attribute2" nullable="true" primaryKey="false" verboseName="pi号"/>
-        <string decimalPlaces="0" length="200" name="attribute3" nullable="true" primaryKey="false" verboseName="结算公司"/>
-        <string decimalPlaces="0" length="200" name="attribute4" nullable="true" primaryKey="false" verboseName="成本中心"/>
-        <string decimalPlaces="0" length="200" name="attribute6" nullable="true" primaryKey="false" verboseName="项目/客户"/>
-        <string decimalPlaces="0" length="200" name="attribute7" nullable="true" primaryKey="false" verboseName="GPI NO"/>
-        <string decimalPlaces="0" length="200" name="attribute8" nullable="true" primaryKey="false" verboseName="PO"/>
-        <string decimalPlaces="0" length="200" name="attribute11" nullable="true" primaryKey="false" verboseName="销售路径"/>
-        <string decimalPlaces="0" length="200" name="attribute1" nullable="true" primaryKey="false" verboseName="订单备注"/>
-        <string decimalPlaces="0" length="200" name="inspection_number" nullable="true" primaryKey="false" verboseName="SSL(船公司)"/>
-        <decimal decimalPlaces="0" maxDigits="2" name="attribute_number5" nullable="true" primaryKey="false" verboseName="transport_mode_value"/>
-        <decimal decimalPlaces="0" maxDigits="10" name="attribute_number2" nullable="true" primaryKey="false" verboseName="总功率"/>
-        <string decimalPlaces="0" length="200" name="loc_advising_number" nullable="true" primaryKey="false" verboseName="M POL"/>
-
-        <foreignKey decimalPlaces="0" length="200" name="ob_gid" nullable="true" otherModel="order_base" primaryKey="false" verboseName="基础订单"/>
-        <choice choicesCategory="multimodal_transport" decimalPlaces="0" length="150" name="multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
-        <string decimalPlaces="0" length="200" name="bu" nullable="true" primaryKey="false" verboseName="BU"/>
-        <choice choicesCategory="business_type" decimalPlaces="0" length="150" name="business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
-        <choice choicesCategory="是否" decimalPlaces="0" length="150" name="is_miscellaneous_transport" nullable="true" primaryKey="false" verboseName="是否杂项运输"/>
-        <string decimalPlaces="0" length="200" name="log_work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
-        <string decimalPlaces="0" length="200" name="rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
-        <string decimalPlaces="0" length="128" name="loc_number" nullable="true" primaryKey="false" verboseName="驳船船名船次"/>
-        <string decimalPlaces="0" length="128" name="loc_confirming_number" nullable="true" primaryKey="false" verboseName="船名船次"/>
-        <dateTime decimalPlaces="0" length="400" name="attribute_date4" nullable="true" primaryKey="false" verboseName="预计开船时间"/>
-        <decimal decimalPlaces="0" maxDigits="15" name="free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
-        <string decimalPlaces="0" length="150" name="attribute19" nullable="true" primaryKey="false" verboseName="车牌号"/>
-        <choice name="timeliness_type" verboseName="时效类型" choicesCategory="timeliness_type" length="100"/>
-        <dateTime name="required_delivery_date" nullable="true" primaryKey="false" verboseName="要求交货日期"/>
-
+      <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_order_release.order_no" name="order_no" nullable="false" primaryKey="false" verboseName="运输订单号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+     <!-- 上游单据信息 -->
+        <string length="200" name="order_base_id" titleCode="model.tm_order_release.order_base_id" nullable="true" primaryKey="false" verboseName="基础订单ID"/>
+        <string length="200" name="order_base_no" titleCode="model.tm_order_release.order_base_no" nullable="true" primaryKey="false" verboseName="基础订单号"/>
+        <string length="200" name="shipping_advice_no" titleCode="model.tm_order_release.shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <string length="200" name="delivery_type" titleCode="model.tm_order_release.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
+        <string length="200" name="upstream_data_source" titleCode="model.tm_order_release.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/>
+     <!-- 业务信息 -->
+        <string length="200" name="order_type" titleCode="model.tm_order_release.order_type" nullable="false" primaryKey="false" verboseName="订单类型"/>
+        <string length="200" name="business_type" titleCode="model.tm_order_release.business_type" nullable="false" primaryKey="false" verboseName="业务类型"/>
+        <string length="200" name="channel" titleCode="model.tm_order_release.channel" nullable="false" primaryKey="false" verboseName="销售类型"/>
+        <string length="200" name="project_id" titleCode="model.tm_order_release.project_id" nullable="true" primaryKey="false" verboseName="项目ID"/>
+        <string length="200" name="project_code" titleCode="model.tm_order_release.project_code" nullable="true" primaryKey="false" verboseName="项目编号"/>
+        <string length="200" name="quarter" titleCode="model.tm_order_release.quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
+        <string length="200" name="sales_area" titleCode="model.tm_order_release.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+        <string length="200" name="region" titleCode="model.tm_order_release.region" nullable="true" primaryKey="false" verboseName="实际发货区域"/>
+        <string length="200" name="salesman_responsible_area" titleCode="model.tm_order_release.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售员负责区域"/>
+        <string length="200" name="saler" titleCode="model.tm_order_release.saler" nullable="true" primaryKey="false" verboseName="销售员."/>
+        <string length="200" name="gpi" titleCode="model.tm_order_release.gpi" nullable="false" primaryKey="false" verboseName="GPINO."/>
+        <string length="200" name="pi_no" titleCode="model.tm_order_release.pi_no" nullable="false" primaryKey="false" verboseName="OPINO."/>
+        <string length="200" name="sub_pi" titleCode="model.tm_order_release.sub_pi" nullable="false" primaryKey="false" verboseName="SUBPINO."/>
+        <string length="200" name="order_remark" titleCode="model.tm_order_release.order_remark" nullable="false" primaryKey="false" verboseName="订单备注"/>
+        <string length="200" name="clearing_conpany" titleCode="model.tm_order_release.clearing_conpany" nullable="false" primaryKey="false" verboseName="结算公司"/>
+        <string length="200" name="cost_center" titleCode="model.tm_order_release.cost_center" nullable="false" primaryKey="false" verboseName="成本中心"/>
+        <string length="200" name="cost_center_attribute" titleCode="model.tm_order_release.cost_center_attribute" nullable="false" primaryKey="false" verboseName="成本中心属性"/>
+        <string length="200" name="eflow" titleCode="model.tm_order_release.eflow" nullable="false" primaryKey="false" verboseName="eflow号"/>       
+        <string length="200" name="customer_id" titleCode="model.tm_order_release.customer_id" nullable="false" primaryKey="false" verboseName="客户ID"/>
+        <string length="200" name="customer_name" titleCode="model.tm_order_release.customer_name" nullable="false" primaryKey="false" verboseName="客户名称"/>
+        <string length="200" name="po" titleCode="model.tm_order_release.po" nullable="false" primaryKey="false" verboseName="PO"/>
+        <string length="200" name="so" titleCode="model.tm_order_release.so" nullable="false" primaryKey="false" verboseName="SO"/>
+        <string length="200" name="bonded_area" titleCode="model.tm_order_release.bonded_area" nullable="false" primaryKey="false" verboseName="保税区"/>
+        <string length="200" name="sales_path" titleCode="model.tm_order_release.sales_path" nullable="false" primaryKey="false" verboseName="销售路径"/>
+        <string length="200" name="consignee_name" titleCode="model.tm_order_release.consignee_name" nullable="false" primaryKey="false" verboseName="收货人信息"/>
+        <string length="200" name="inco_term" titleCode="model.tm_order_release.inco_term" nullable="false" primaryKey="false" verboseName="贸易条款"/>
+        <string length="200" name="customer_inco_term" titleCode="model.tm_order_release.customer_inco_term" nullable="false" primaryKey="false" verboseName="客户贸易条款"/>
+        <string length="200" name="log_work_group" titleCode="model.tm_order_release.log_work_group" nullable="false" primaryKey="false" verboseName="物流工作组"/>
+        <string length="200" name="cms_work_gourp" titleCode="model.tm_order_release.cms_work_gourp" nullable="false" primaryKey="false" verboseName="单证关务工作组"/>
+     <!-- 地址信息 -->
+        <string length="200" name="original_id" titleCode="model.tm_order_release.original_id" nullable="false" primaryKey="false" verboseName="提货地点(始发地)ID"/>
+        <string length="200" name="original" titleCode="model.tm_order_release.original" nullable="false" primaryKey="false" verboseName="提货地点(始发地)"/>
+        <string length="200" name="orig_postal" titleCode="model.tm_order_release.orig_postal" nullable="false" primaryKey="false" verboseName="提货点邮编"/>
+        <string length="200" name="orig_country" titleCode="model.tm_order_release.orig_country" nullable="false" primaryKey="false" verboseName="提货点国家"/>
+        <string length="200" name="orig_country_code" titleCode="model.tm_order_release.orig_country_code" nullable="false" primaryKey="false" verboseName="提货点国家代码"/>
+        <string length="200" name="orig_province" titleCode="model.tm_order_release.orig_province" nullable="false" primaryKey="false" verboseName="提货点省份"/>
+        <string length="200" name="orig_province_code" titleCode="model.tm_order_release.orig_province_code" nullable="false" primaryKey="false" verboseName="提货点省份代码"/>
+        <string length="200" name="orig_city" titleCode="model.tm_order_release.orig_city" nullable="false" primaryKey="false" verboseName="提货点城市"/>
+        <string length="200" name="orig_city_code" titleCode="model.tm_order_release.orig_city_code" nullable="false" primaryKey="false" verboseName="提货点城市代码"/>
+        <string length="200" name="orig_district" titleCode="model.tm_order_release.orig_district" nullable="false" primaryKey="false" verboseName="提货点区县"/>
+        <string length="200" name="orig_district_code" titleCode="model.tm_order_release.orig_district_code" nullable="false" primaryKey="false" verboseName="提货点区县代码"/>
+        <string length="200" name="orig_description" titleCode="model.tm_order_release.orig_description" nullable="false" primaryKey="false" verboseName="提货点详细地址"/>
+        <string length="200" name="orig_contact_id" titleCode="model.tm_order_release.orig_contact_id" nullable="false" primaryKey="false" verboseName="提货联系人ID"/>
+        <string length="200" name="orig_contact" titleCode="model.tm_order_release.orig_contact" nullable="false" primaryKey="false" verboseName="提货联系人"/>
+        <string length="200" name="orig_contact_phone" titleCode="model.tm_order_release.orig_contact_phone" nullable="false" primaryKey="false" verboseName="提货联系人手机"/>
+        <string length="200" name="destination_id" titleCode="model.tm_order_release.destination_id" nullable="false" primaryKey="false" verboseName="收货地点(目的地)ID"/>
+        <string length="200" name="destination" titleCode="model.tm_order_release.destination" nullable="false" primaryKey="false" verboseName="收货地点(目的地)"/>
+        <string length="200" name="dest_postal" titleCode="model.tm_order_release.dest_postal" nullable="false" primaryKey="false" verboseName="收货点邮编"/>
+        <string length="200" name="dest_country" titleCode="model.tm_order_release.dest_country" nullable="false" primaryKey="false" verboseName="收货点国家"/>
+        <string length="200" name="dest_country_code" titleCode="model.tm_order_release.dest_country_code" nullable="false" primaryKey="false" verboseName="收货点国家代码"/>
+        <string length="200" name="dest_province" titleCode="model.tm_order_release.dest_province" nullable="false" primaryKey="false" verboseName="收货点省份"/>
+        <string length="200" name="dest_province_code" titleCode="model.tm_order_release.dest_province_code" nullable="false" primaryKey="false" verboseName="收货点省份代码"/>
+        <string length="200" name="dest_city" titleCode="model.tm_order_release.dest_city" nullable="false" primaryKey="false" verboseName="收货点城市"/>
+        <string length="200" name="dest_city_code" titleCode="model.tm_order_release.dest_city_code" nullable="false" primaryKey="false" verboseName="收货点城市代码"/>
+        <string length="200" name="dest_district" titleCode="model.tm_order_release.dest_district" nullable="false" primaryKey="false" verboseName="收货点区县"/>
+        <string length="200" name="dest_district_code" titleCode="model.tm_order_release.dest_district_code" nullable="false" primaryKey="false" verboseName="收货点区县代码"/>
+        <string length="200" name="dest_description" titleCode="model.tm_order_release.dest_description" nullable="false" primaryKey="false" verboseName="收货点详细地址"/>
+        <string length="200" name="dest_contact_id" titleCode="model.tm_order_release.dest_contact_id" nullable="false" primaryKey="false" verboseName="收货联系人ID"/>
+        <string length="200" name="dest_contact" titleCode="model.tm_order_release.dest_contact" nullable="false" primaryKey="false" verboseName="收货联系人"/>
+        <string length="200" name="dest_contact_phone" titleCode="model.tm_order_release.dest_contact_phone" nullable="false" primaryKey="false" verboseName="收货联系人电话"/>
+        <string length="200" name="original_port_id" titleCode="model.tm_order_release.original_port_id" nullable="false" primaryKey="false" verboseName="起运港ID"/>
+        <string length="200" name="original_port" titleCode="model.tm_order_release.original_port" nullable="false" primaryKey="false" verboseName="起运港"/>
+        <string length="200" name="destination_port_id" titleCode="model.tm_order_release.destination_port_id" nullable="false" primaryKey="false" verboseName="目的港ID"/>
+        <string length="200" name="destination_port" titleCode="model.tm_order_release.destination_port" nullable="false" primaryKey="false" verboseName="目的港"/>
+        <string length="200" name="f_pol_id" titleCode="model.tm_order_release.f_pol_id" nullable="false" primaryKey="false" verboseName="驳船起运港ID"/>
+        <string length="200" name="f_pol" titleCode="model.tm_order_release.f_pol" nullable="false" primaryKey="false" verboseName="驳船起运港"/>
+        <string length="200" name="f_pod_id" titleCode="model.tm_order_release.f_pod_id" nullable="false" primaryKey="false" verboseName="驳船目的港ID"/>
+        <string length="200" name="f_pod" titleCode="model.tm_order_release.f_pod" nullable="false" primaryKey="false" verboseName="驳船目的港"/>
+        <string length="200" name="m_vsl_voy" titleCode="model.tm_order_release.m_vsl_voy" nullable="false" primaryKey="false" verboseName="船名船次"/>
+        <string length="200" name="m_pol" titleCode="model.tm_order_release.m_pol" nullable="false" primaryKey="false" verboseName="MPOL"/>
+        <string length="200" name="multimodal_transport" titleCode="model.tm_order_release.multimodal_transport" nullable="false" primaryKey="false" verboseName="多式联运"/>
+        <string length="200" name="transifer_location_id" titleCode="model.tm_order_release.transifer_location_id" nullable="false" primaryKey="false" verboseName="多式联运中转地ID"/>
+        <string length="200" name="transifer_location" titleCode="model.tm_order_release.transifer_location" nullable="false" primaryKey="false" verboseName="多式联运中转地"/>
+     <!-- 运输信息 -->
+        <string length="200" name="shipowner_id" titleCode="model.tm_order_release.shipowner_id" nullable="false" primaryKey="false" verboseName="船公司ID"/>
+        <string length="200" name="shipowner" titleCode="model.tm_order_release.shipowner" nullable="false" primaryKey="false" verboseName="船公司(船东)"/>
+        <string length="200" name="carrier_id" titleCode="model.tm_order_release.carrier_id" nullable="false" primaryKey="false" verboseName="承运商(货代)ID"/>
+        <string length="200" name="carrier" titleCode="model.tm_order_release.carrier" nullable="false" primaryKey="false" verboseName="承运商(货代)"/>
+        <string length="200" name="transport_mode" titleCode="model.tm_order_release.transport_mode" nullable="false" primaryKey="false" verboseName="运输方式"/>
+        <string length="200" name="equipment_id" titleCode="model.tm_order_release.equipment_id" nullable="false" primaryKey="false" verboseName="运输工具ID"/>
+        <string length="200" name="equipment" titleCode="model.tm_order_release.equipment" nullable="false" primaryKey="false" verboseName="运输工具"/>
+        <string length="200" name="bl_no" titleCode="model.tm_order_release.bl_no" nullable="false" primaryKey="false" verboseName="提单号"/>
+        <string length="200" name="booking_no" titleCode="model.tm_order_release.booking_no" nullable="false" primaryKey="false" verboseName="订舱号"/>
+        <string length="200" name="entry_ship_no" titleCode="model.tm_order_release.entry_ship_no" nullable="false" primaryKey="false" verboseName="进仓编号"/>
+        <string length="200" name="carrier_no" titleCode="model.tm_order_release.carrier_no" nullable="false" primaryKey="false" verboseName="代理单号"/>
+        <string length="200" name="ams_no" titleCode="model.tm_order_release.ams_no" nullable="false" primaryKey="false" verboseName="AMS单号"/>
+        <dateTime  name="early_pickup_date" titleCode="model.tm_order_release.early_pickup_date" nullable="false" primaryKey="false" verboseName="预计提货日期"/>
+        <dateTime  name="estimated_delivery_date" titleCode="model.tm_order_release.estimated_delivery_date" nullable="false" primaryKey="false" verboseName="预计到达日期"/>
+        <string length="200" name="driver_id" titleCode="model.tm_order_release.driver_id" nullable="false" primaryKey="false" verboseName="司机ID"/>
+        <string length="200" name="driver_name" titleCode="model.tm_order_release.driver_name" nullable="false" primaryKey="false" verboseName="司机姓名"/>
+        <string length="200" name="driver_phone" titleCode="model.tm_order_release.driver_phone" nullable="false" primaryKey="false" verboseName="司机手机号"/>
+        <string length="200" name="truck_id" titleCode="model.tm_order_release.truck_id" nullable="false" primaryKey="false" verboseName="车辆ID"/>
+        <string length="200" name="truck_no" titleCode="model.tm_order_release.truck_no" nullable="false" primaryKey="false" verboseName="车牌号"/>
+     <!-- 订舱信息 -->
+        <string length="200" name="ship_name" titleCode="model.tm_order_release.ship_name" nullable="false" primaryKey="false" verboseName="母船船名"/>
+        <string length="200" name="voyage_number" titleCode="model.tm_order_release.voyage_number" nullable="false" primaryKey="false" verboseName="母船船次"/>
+        <string length="200" name="f_vsl_voy" titleCode="model.tm_order_release.f_vsl_voy" nullable="false" primaryKey="false" verboseName="驳船船名船次"/>
+        <string length="200" name="route" titleCode="model.tm_order_release.route" nullable="false" primaryKey="false" verboseName="航线"/>
+        <dateTime  name="require_etd" titleCode="model.tm_order_release.require_etd" nullable="false" primaryKey="false" verboseName="要求ETD"/>
+        <dateTime  name="require_eta" titleCode="model.tm_order_release.require_eta" nullable="false" primaryKey="false" verboseName="要求ETA"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date" titleCode="model.tm_order_release.destination_port_free_date" nullable="false" primaryKey="false" verboseName="总功率"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date2" titleCode="model.tm_order_release.destination_port_free_date2" nullable="false" primaryKey="false" verboseName="总功率"/>
+     <!-- 货物信息 -->
+        <string length="200" name="supplier_id" titleCode="model.tm_order_release.supplier_id" nullable="false" primaryKey="false" verboseName="产品供应商ID"/>
+        <string length="200" name="supplier_name" titleCode="model.tm_order_release.supplier_name" nullable="false" primaryKey="false" verboseName="产品供应商简称"/>
+        <string length="200" name="supplier_full_name" titleCode="model.tm_order_release.supplier_full_name" nullable="false" primaryKey="false" verboseName="货好日期"/>
+        <dateTime  name="delivery_time" titleCode="model.tm_order_release.delivery_time" nullable="false" primaryKey="false" verboseName="放货日期"/>        
+        <dateTime  name="arrange_date" titleCode="model.tm_order_release.arrange_date" nullable="false" primaryKey="false" verboseName="放货日期"/>        
+        <dateTime  name="plan_arrange_date" titleCode="model.tm_order_release.plan_arrange_date" nullable="false" primaryKey="false" verboseName="计划放货日期"/>       
+        <dateTime  name="required_delivery_date" titleCode="model.tm_order_release.required_delivery_date" nullable="false" primaryKey="false" verboseName="要求交货日期"/>        
+        <string length="200" name="product_id" titleCode="model.tm_order_release.product_id" nullable="false" primaryKey="false" verboseName="货品ID"/>       
+        <string length="200" name="product" titleCode="model.tm_order_release.product" nullable="false" primaryKey="false" verboseName="货品名称"/>        
+        <string length="200" name="product_code" titleCode="model.tm_order_release.product_code" nullable="false" primaryKey="false" verboseName="货品代码"/>            
+        <string length="200" name="category1" titleCode="model.tm_order_release.category1" nullable="false" primaryKey="false" verboseName="货品一级分类"/>       
+        <string length="200" name="category2" titleCode="model.tm_order_release.category2" nullable="false" primaryKey="false" verboseName="货品二级分类"/>       
+        <string length="200" name="category3" titleCode="model.tm_order_release.category3" nullable="false" primaryKey="false" verboseName="货品三级分类"/>           
+        <decimal decimalPlaces="6" maxDigits="18" name="free_qty" titleCode="model.tm_order_release.free_qty" nullable="false" primaryKey="false" verboseName="免费片数"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_order_release.qty" nullable="false" primaryKey="false" verboseName="总数量(片数)"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="weight" titleCode="model.tm_order_release.weight" nullable="false" primaryKey="false" verboseName="总重量"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volumn" titleCode="model.tm_order_release.volumn" nullable="false" primaryKey="false" verboseName="总体积"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_order_release.power" nullable="false" primaryKey="false" verboseName="总功率(W)"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_mw" titleCode="model.tm_order_release.total_mw" nullable="false" primaryKey="false" verboseName="兆瓦数(MW)(W)"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_order_release.ctr" nullable="false" primaryKey="false" verboseName="CTR"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_order_release.pallets" nullable="false" primaryKey="false" verboseName="总托数"/>
     </fields>
 </model>
