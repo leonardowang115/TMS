@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="运输订单站点">
     <fields>
+   <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string length="200" titleCode="model.tm_order_stop.order_release_id" name="order_release_id" nullable="false" primaryKey="false" verboseName="运输订单ID"/>
+        <string length="200" titleCode="model.tm_order_stop.order_no" name="order_no" nullable="false" primaryKey="false" verboseName="运输订单号"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+   <!-- 站点信息 -->
+       <string length="200" name="location_id" titleCode="model.tm_order_stop.location_id" nullable="false" primaryKey="false" verboseName="位置ID"/>
+       <string length="200" name="location" titleCode="model.tm_order_stop.location" nullable="false" primaryKey="false" verboseName="位置名称"/>
+       <string length="200" name="location_category" titleCode="model.tm_order_stop.location_category" nullable="false" primaryKey="false" verboseName="位置属性"/>
+       <string length="200" name="location_type" titleCode="model.tm_order_stop.location_type" nullable="false" primaryKey="false" verboseName="位置类型"/>
+       <string length="200" name="put_away_zone_code" titleCode="model.tm_order_stop.put_away_zone_code" nullable="false" primaryKey="false" verboseName="库区编码"/>
+       <string length="200" name="warehouse_id" titleCode="model.tm_order_stop.warehouse_id" nullable="false" primaryKey="false" verboseName="仓库ID"/>
+       <string length="200" name="warehouse_name" titleCode="model.tm_order_stop.warehouse_name" nullable="false" primaryKey="false" verboseName="仓库名称"/>
+       <string length="200" name="warehouse_code" titleCode="model.tm_order_stop.warehouse_code" nullable="false" primaryKey="false" verboseName="仓库编码"/>
+       <string length="200" name="dest_contact_id" titleCode="model.tm_order_stop.dest_contact_id" nullable="false" primaryKey="false" verboseName="收货联系人ID"/>
+       <string length="200" name="dest_contact" titleCode="model.tm_order_stop.dest_contact" nullable="false" primaryKey="false" verboseName="收货联系人"/>
+       <string length="200" name="dest_contact_phone" titleCode="model.tm_order_stop.dest_contact_phone" nullable="false" primaryKey="false" verboseName="收货联系人电话"/>
 
     </fields>
 </model>
