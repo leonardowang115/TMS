@@ -87,8 +87,8 @@
     <item title="运单实际装箱明细" link="/l/shipment_packing_details_search"/>
     <item title="发货通知待发放" link="/l/statistical_table_search"/>
     <item title="运费查看" link="/l/na_shipment_costSearch"/>
-	  <item title="税率维护" link="/l/tax_rate_basemodel_search"/>
-	  <item title="pod关闭" link="/l/lw_pod_lotline_closedSearch"/>
+    <item title="税率维护" link="/l/tax_rate_basemodel_search"/>
+    <item title="pod关闭" link="/l/lw_pod_lotline_closedSearch"/>
     <item title="附加费用报表(物流审核)" link="/l/surcharge_report_search"/>
     <item title="回单管理报表" link="/l/receipt_management_report_search"/>
 
@@ -153,5 +153,6 @@
   </menu>
   <menu title="Europe" icon="list" order="10">
     <item title="订单查询" titleCode="menu.eu_order_search" link="/l/eu_order_search"/>
+    <item title="运单查询" titleCode="menu.eu_shipment_search" link="/l/eu_shipment_search"/>
   </menu>
 </menu>

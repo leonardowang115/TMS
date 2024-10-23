@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="运单明细" managed="true">
+    <fields>
+        <string name="shipment_line_no" verboseName="运单行号" length="50" titleCode="model.eu_shipment_line.shipment_line_no" />
+        <string name="order_no" verboseName="订单号" length="50" titleCode="model.eu_shipment_line.order_no" />
+        <string name="batch" verboseName="批次号" length="50" titleCode="model.eu_shipment_line.batch" />
+        <string name="product_type" verboseName="产品类型" length="50" titleCode="model.eu_shipment_line.product_type" />
+        <decimal name="power_per_pcs" verboseName="每片功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_line.power_per_pcs" />
+        <decimal name="pcs" verboseName="片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_line.pcs" />
+        <decimal name="total_power" verboseName="总功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_line.total_power" />
+        <decimal name="allocated_cost" verboseName="分摊成本" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_line.allocated_cost" />
+        <bigInteger name="shipment_id" verboseName="运单ID" titleCode="model.eu_shipment_line.shipment_id" />
+    </fields>
+    <indices>
+        <index>
+            <field>shipment_id</field>
+        </index>
+    </indices>
+</model>

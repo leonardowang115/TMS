@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="运单事件" managed="true">
+    <fields>
+        <string name="status_type" verboseName="类型" length="50" titleCode="model.eu_shipment_status.status_type" />
+        <dateTime name="status_date1" verboseName="日期型状态1" titleCode="model.eu_shipment_status.status_date1" />
+        <dateTime name="status_date2" verboseName="日期型状态2" titleCode="model.eu_shipment_status.status_date2" />
+        <string name="status_text1" verboseName="文本型状态1" length="500" titleCode="model.eu_shipment_status.status_text1" />
+        <string name="status_text2" verboseName="文本型状态2" length="500" titleCode="model.eu_shipment_status.status_text2" />
+        <decimal name="status_number1" verboseName="数字型状态1" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_status.status_number1" />
+        <decimal name="status_number2" verboseName="数字型状态2" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_status.status_number2" />
+        <string name="attachment" verboseName="附件" length="500" titleCode="model.eu_shipment_status.attachment" />
+        <bigInteger name="shipment_id" verboseName="运单ID" titleCode="model.eu_shipment_status.shipment_id" />
+    </fields>
+    <indices>
+        <index>
+            <field>shipment_id</field>
+        </index>
+    </indices>
+</model>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="运单包装" managed="true">
+    <fields>
+        <string name="packed_panel_type" verboseName="包装面板类型" length="50" titleCode="model.eu_shipment_panel.packed_panel_type" />
+        <decimal name="pack_qty" verboseName="包装重量" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_panel.pack_qty" />
+        <bigInteger name="shipment_id" verboseName="运单ID" titleCode="model.eu_shipment_panel.shipment_id" />
+    </fields>
+    <indices>
+        <index>
+            <field>shipment_id</field>
+        </index>
+    </indices>
+</model>

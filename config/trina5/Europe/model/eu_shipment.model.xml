@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="运单" managed="true">
+    <fields>
+        <string name="shipment_no" verboseName="TMS运单号" length="50" titleCode="model.eu_shipment.shipment_no" />
+        <string name="agent" verboseName="货代" length="50" titleCode="model.eu_shipment.agent" />
+        <string name="transportation_mode" verboseName="运输模式" length="50" titleCode="model.eu_shipment.transportation_mode" />
+        <string name="truck_license_plate" verboseName="卡车牌照" length="50" titleCode="model.eu_shipment.truck_license_plate" />
+        <string name="agent_shipment_no" verboseName="货代运单号" length="50" titleCode="model.eu_shipment.agent_shipment_no" />
+        <string name="truck_type" verboseName="运输类型" length="50" titleCode="model.eu_shipment.truck_type" />
+        <string name="driver" verboseName="司机" length="50" titleCode="model.eu_shipment.driver" />
+        <string name="expected_location" verboseName="期望地址" length="200" titleCode="model.eu_shipment.expected_location" />
+        <string name="eta_warehouse" verboseName="ETA预计到达仓库" length="50" titleCode="model.eu_shipment.eta_warehouse" />
+        <string name="actual_location" verboseName="实际到达地址" length="200" titleCode="model.eu_shipment.actual_location" />
+        <string name="ata_warehouse" verboseName="实际到达仓库" length="50" titleCode="model.eu_shipment.ata_warehouse" />
+        <dateTime name="expected_loading_date" verboseName="期望装载时间" titleCode="model.eu_shipment.expected_loading_date" />
+        <string name="packed_panel_type" verboseName="包装面板类型" length="50" titleCode="model.eu_shipment.packed_panel_type" />
+        <dateTime name="expected_delivery_date" verboseName="期望发货时间" titleCode="model.eu_shipment.expected_delivery_date" />
+        <string name="bl" verboseName="BL单号" length="50" titleCode="model.eu_shipment.bl" />
+        <string name="container_type" verboseName="集装箱类型" length="50" titleCode="model.eu_shipment.container_type" />
+        <string name="origin_port" verboseName="起运港口" length="100" titleCode="model.eu_shipment.origin_port" />
+        <dateTime name="etd" verboseName="预计开船时间" titleCode="model.eu_shipment.etd" />
+        <dateTime name="eta" verboseName="预计到达时间" titleCode="model.eu_shipment.eta" />
+        <decimal name="pallets" verboseName="托盘数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment.pallets" />
+        <string name="voyage" verboseName="航线" length="100" titleCode="model.eu_shipment.voyage" />
+        <string name="container_number" verboseName="柜号" length="100" titleCode="model.eu_shipment.container_number" />
+        <string name="discharge_port" verboseName="卸货港口" length="100" titleCode="model.eu_shipment.discharge_port" />
+        <dateTime name="atd" verboseName="实际开船时间" titleCode="model.eu_shipment.atd" />
+        <dateTime name="ata" verboseName="实际到达时间" titleCode="model.eu_shipment.ata" />
+        <decimal name="total_qty" verboseName="总重量" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment.total_qty" />
+        <string name="seal" verboseName="封盖" length="100" titleCode="model.eu_shipment.seal" />
+    </fields>
+    <indices>
+        <index>
+            <field>shipment_no</field>
+        </index>
+    </indices>
+</model>

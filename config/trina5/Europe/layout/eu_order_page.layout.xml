@@ -59,7 +59,7 @@
             <field use="lw-list-text" name="pallets" title="托盘数" titleCode="layout.eu_order_line_search.pallets" width="100"/>
             <field use="lw-list-text" name="quantity_pcs" title="片数" titleCode="layout.eu_order_line_search.quantity_pcs" width="100"/>
             <field use="lw-list-text" name="volume_watt" title="功率" titleCode="layout.eu_order_line_search.volume_watt" width="100"/>
-            <field use="lw-list-text" name="order_id" title="主表主键" titleCode="layout.eu_order_line_search.order_id" width="100"/>
+            <!-- <field use="lw-list-text" name="order_id" title="主表主键" titleCode="layout.eu_order_line_search.order_id" width="100"/> -->
             <field use="lw-list-text" name="order_no" title="订单号" titleCode="layout.eu_order_line_search.order_no" width="100"/>
             <field use="lw-list-text" name="remarks" title="备注" titleCode="layout.eu_order_line_search.remarks" width="100"/>
         </list>
