@@ -131,6 +131,43 @@
     </menu>
     <item title="支架接口日志" link="/l/tms_interface_log_search"/>
   </menu>
+  <menu title="改造后支架业务" icon="list" order="10">
+    <menu title="基础数据" icon="address-book" order="10">
+      <item title="供应商管理" link="/l/md_supplier_search"/>
+      <item title="承运商管理" link="/l/tms_servprov_search"/>
+      <item title="交通港管理" link="/l/tms_port_search"/>
+      <item title="运输地点管理" link="/l/tms_transportation_search"/>
+      <item title="项目信息管理" link="/l/tms_project_search"/>
+      <item title="系统参数管理" link="/l/tms_base_search"/>
+    </menu>
+    <menu title="订单管理" icon="receipt" order="10">
+      <item title="支架订单" link="/l/tms_order_release_search"/>
+      <item title="国内支架订单" link="/l/tms_inland_order_release_search"/>
+      <item title="国际支架订单" link="/l/tms_oversea_order_release_search"/>
+    </menu>
+    <menu title="运单管理" icon="shipping-fast" order="10">
+      <item title="支架运单" link="/l/tms_shipment_search"/>
+      <item title="国内支架运单" link="/l/tms_inland_shipment_search"/>
+      <item title="国际支架运单" link="/l/tms_oversea_shipment_search"/>
+    </menu>
+    <menu title="结算管理" icon="clipboard" order="10">
+      <!-- folder-open -->
+      <item title="支架结算单" link="/l/tms_settlement_search"/>
+      <item title="国内支架结算单" link="/l/tms_inland_settlement_search"/>
+      <item title="国际支架结算单" link="/l/tms_oversea_settlement_search"/>
+      <item title="支架补差费用审核" link="/l/tms_settlementQuerySearch_c"/>
+      <item title="支架对账单" link="/l/tms_checkbookQuerySearch"/>
+      <item title="国内支架对账单" link="/l/tms_checkbookInlandQuerySearch"/>
+      <item title="国际支架对账单" link="/l/tms_checkbookOverseaQuerySearch"/>
+    </menu>
+    <menu title="支架费率表" icon="book" order="10">
+      <item title="国内支架陆运费率" link="/l/inland_transport_rateQuerySearch"/>
+      <item title="国际支架拖车费率" link="/l/oversea_inland_rateQuerySearch"/>
+      <item title="LOCAL CHARGE费率" link="/l/local_charge_rateQuerySearch"/>
+      <item title="国际支架海运费率" link="/l/ocean_rateQuerySearch"/>
+    </menu>
+    <item title="支架接口日志" link="/l/tms_interface_log_search"/>
+  </menu>
   <menu title="logwire" icon="list" order="10">
 
     <item title="port_info_maintain" link="/l/lw_port_infoQuerySearch"/>
@@ -154,4 +191,5 @@
   <menu title="Europe" icon="list" order="10">
     <item title="订单查询" titleCode="menu.eu_order_search" link="/l/eu_order_search"/>
   </menu>
+
 </menu>
