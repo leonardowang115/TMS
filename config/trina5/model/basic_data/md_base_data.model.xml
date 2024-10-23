@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="参数配置">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string  length="200" name="query_type" titleCode="model.md_base_data.query_type" nullable="true" primaryKey="false" verboseName="参数名"/>
+        <string  length="200" name="sou1" titleCode="model.md_base_data.sou1" nullable="true" primaryKey="false" verboseName="参数1"/>
+        <string  length="200" name="sou2" titleCode="model.md_base_data.sou2" nullable="true" primaryKey="false" verboseName="参数2"/>
+        <string  length="200" name="sou3" titleCode="model.md_base_data.sou3" nullable="true" primaryKey="false" verboseName="参数3"/>
+        <string  length="200" name="des" titleCode="model.md_base_data.des" nullable="true" primaryKey="false" verboseName="目标字段"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_base_data.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <string  length="200" name="description" titleCode="model.md_base_data.description" nullable="true" primaryKey="false" verboseName="描述"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    </fields>
+</model>

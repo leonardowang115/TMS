@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="货物">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" name="code" titleCode="model.md_product.code" nullable="true" primaryKey="false" verboseName="代码"/>
+        <string decimalPlaces="0" length="200" name="name" titleCode="model.md_product.name" nullable="true" primaryKey="false" verboseName="名称"/>
+        <string decimalPlaces="0" length="200" name="refer_id" titleCode="model.md_product.refer_id" nullable="true" primaryKey="false" verboseName="外部系统ID"/>
+        <string decimalPlaces="0" length="200" name="refer_code" titleCode="model.md_product.refer_code" nullable="true" primaryKey="false" verboseName="外部系统CODE"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_product.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--货物属性-->
+        <string length="200" name="category1" titleCode="model.md_product.category1" nullable="true" primaryKey="false" verboseName="一级分类"/>
+        <string length="200" name="category2" titleCode="model.md_product.category2" nullable="true" primaryKey="false" verboseName="二级分类"/>
+        <string length="200" name="category3" titleCode="model.md_product.category3" nullable="true" primaryKey="false" verboseName="三级分类"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="cmbu" titleCode="model.md_product.cmbu" nullable="true" primaryKey="false" verboseName="是否组件货物"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="tbu" titleCode="model.md_product.tbu" nullable="true" primaryKey="false" verboseName="是否支架货物"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="mmbu" titleCode="model.md_product.mmbu" nullable="true" primaryKey="false" verboseName="是否主材货物"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="esbu" titleCode="model.md_product.esbu" nullable="true" primaryKey="false" verboseName="是否储能货物"/>
+        <string length="200" name="description" titleCode="model.md_product.description" nullable="true" primaryKey="false" verboseName="描述"/>
+        <string length="100" name="type" titleCode="model.md_product.type" nullable="true" primaryKey="false" verboseName="货物类型"/>
+        <string length="100" name="length" titleCode="model.md_product.length" nullable="true" primaryKey="false" verboseName="长"/>
+        <string length="100" name="width" titleCode="model.md_product.width" nullable="true" primaryKey="false" verboseName="宽"/>
+        <string length="100" name="height" titleCode="model.md_product.height" nullable="true" primaryKey="false" verboseName="高"/>
+        <string length="100" name="volume" titleCode="model.md_product.volume" nullable="true" primaryKey="false" verboseName="体积"/>
+        <string length="100" name="weight" titleCode="model.md_product.weight" nullable="true" primaryKey="false" verboseName="重量"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_allow_mixed_freight" titleCode="model.md_product.is_allow_mixed_freight" nullable="true" primaryKey="false" verboseName="能够混装"/>
+    </fields>
+</model>

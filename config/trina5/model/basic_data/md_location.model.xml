@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="位置">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" name="code" titleCode="model.md_location.code" nullable="true" primaryKey="false" verboseName="系统代码"/>
+        <string decimalPlaces="0" length="200" name="refer_id" titleCode="model.md_location.refer_id" nullable="true" primaryKey="false" verboseName="外部系统ID"/>
+        <string decimalPlaces="0" length="200" name="refer_code" titleCode="model.md_location.refer_code" nullable="true" primaryKey="false" verboseName="外部系统CODE"/>
+        <string decimalPlaces="0" length="200" name="type" titleCode="model.md_location.type" nullable="true" primaryKey="false" verboseName="位置类型"/>
+        <string decimalPlaces="0" length="200" name="division_type" titleCode="model.md_location.division_type" nullable="true" primaryKey="false" verboseName="行政区类型"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_location.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="cmbu" titleCode="model.md_location.cmbu" nullable="true" primaryKey="false" verboseName="是否组件参与者"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="tbu" titleCode="model.md_location.tbu" nullable="true" primaryKey="false" verboseName="是否支架参与者"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="mmbu" titleCode="model.md_location.mmbu" nullable="true" primaryKey="false" verboseName="是否主材参与者"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="esbu" titleCode="model.md_location.esbu" nullable="true" primaryKey="false" verboseName="是否储能参与者"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--描述信息-->
+        <string decimalPlaces="0" length="200" name="name" titleCode="model.md_location.name" nullable="true" primaryKey="false" verboseName="名称"/>
+        <string decimalPlaces="0" length="200" name="full_name" titleCode="model.md_location.full_name" nullable="true" primaryKey="false" verboseName="中文全称"/>
+        <string decimalPlaces="0" length="200" name="english_name" titleCode="model.md_location.english_name" nullable="true" primaryKey="false" verboseName="英文全称"/>
+        <string decimalPlaces="0" length="200" name="iso1" titleCode="model.md_location.iso1" nullable="true" primaryKey="false" verboseName="国家二字代码"/>
+        <string decimalPlaces="0" length="200" name="iso2" titleCode="model.md_location.iso2" nullable="true" primaryKey="false" verboseName="国家三字代码"/>
+        <string decimalPlaces="0" length="200" name="iso3" titleCode="model.md_location.iso3" nullable="true" primaryKey="false" verboseName="国家数字代码"/>
+        <string decimalPlaces="0" length="200" name="port_type" titleCode="model.md_location.port_type" nullable="true" primaryKey="false" verboseName="港口类型"/>
+        <string decimalPlaces="0" length="200" name="port_code" titleCode="model.md_location.port_code" nullable="true" primaryKey="false" verboseName="港口国际代码"/>
+        <string decimalPlaces="0" length="200" name="warehouse_id" titleCode="model.md_location.warehouse_id" nullable="true" primaryKey="false" verboseName="所属仓库ID"/>
+        <string decimalPlaces="0" length="200" name="warehouse_name" titleCode="model.md_location.warehouse_name" nullable="true" primaryKey="false" verboseName="所属仓库名称"/>
+        <string decimalPlaces="0" length="200" name="warehouse_code" titleCode="model.md_location.warehouse_code" nullable="true" primaryKey="false" verboseName="所属仓库编码"/>
+        <string decimalPlaces="0" length="200" name="party_id" titleCode="model.md_location.party_id" nullable="true" primaryKey="false" verboseName="参与者ID"/>
+        <string decimalPlaces="0" length="200" name="party_name" titleCode="model.md_location.party_name" nullable="true" primaryKey="false" verboseName="参与者名称"/>
+        <string decimalPlaces="0" length="200" name="party_code" titleCode="model.md_location.party_code" nullable="true" primaryKey="false" verboseName="参与者代码"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_party_default" titleCode="model.md_location.is_party_default" nullable="true" primaryKey="false" verboseName="是否参与者默认位置"/>
+        <string decimalPlaces="0" length="100" name="srmapi_status" titleCode="model.md_location.srmapi_status" nullable="true" primaryKey="false" verboseName="推送srm标识"/>
+        <!--地址信息-->
+        <string decimalPlaces="0" length="100" name="country" titleCode="model.md_location.country" nullable="true" primaryKey="false" verboseName="国家"/>
+        <string decimalPlaces="0" length="100" name="country_code" titleCode="model.md_location.country_code" nullable="true" primaryKey="false" verboseName="国家代码(二字)"/>
+        <string decimalPlaces="0" length="100" name="province" titleCode="model.md_location.province" nullable="true" primaryKey="false" verboseName="省"/>
+        <string decimalPlaces="0" length="100" name="province_code" titleCode="model.md_location.province_code" nullable="true" primaryKey="false" verboseName="省份代码"/>
+        <string decimalPlaces="0" length="100" name="city" titleCode="model.md_location.city" nullable="true" primaryKey="false" verboseName="城市"/>
+        <string decimalPlaces="0" length="100" name="city_code" titleCode="model.md_location.city_code" nullable="true" primaryKey="false" verboseName="城市代码"/>
+        <string decimalPlaces="0" length="100" name="district" titleCode="model.md_location.district" nullable="true" primaryKey="false" verboseName="区县"/>
+        <string decimalPlaces="0" length="100" name="district_code" titleCode="model.md_location.district_code" nullable="true" primaryKey="false" verboseName="区县代码"/>
+        <string decimalPlaces="0" length="500" name="description" titleCode="model.md_location.description" nullable="true" primaryKey="false" verboseName="详细地址描述"/>
+        <string decimalPlaces="0" length="100" name="postal_code" titleCode="model.md_location.postal_code" nullable="true" primaryKey="false" verboseName="邮编"/>
+        <string length="100" name="longitude" titleCode="model.md_location.longitude" nullable="true" primaryKey="false" verboseName="经度"/>
+        <string length="100" name="latitude" titleCode="model.md_location.latitude" nullable="true" primaryKey="false" verboseName="纬度"/>
+        <string decimalPlaces="0" length="100" name="zone" titleCode="model.md_location.zone" nullable="true" primaryKey="false" verboseName="区域"/>
+        <string decimalPlaces="0" length="100" name="route" titleCode="model.md_location.route" nullable="true" primaryKey="false" verboseName="航线"/>
+        <!--亿海蓝信息-->
+        <string decimalPlaces="0" length="100" name="elane_code" titleCode="model.md_location.elane_code" nullable="true" primaryKey="false" verboseName="亿海蓝地点编码"/>
+        <string decimalPlaces="0" length="100" name="fence_status" titleCode="model.md_location.fence_status" nullable="true" primaryKey="false" verboseName="围栏设置状态"/>
+        <decimal decimalPlaces="6" maxDigits="16" name="radius" titleCode="model.md_location.radius" verboseName="半径" />
+        <integer name="shape" titleCode="model.md_location.shape" verboseName="类型" />
+        <decimal decimalPlaces="6" maxDigits="16" name="elane_lat" titleCode="model.md_location.elane_lat" verboseName="亿海蓝纬度"/>
+        <decimal decimalPlaces="6" maxDigits="16" name="elane_lng" titleCode="model.md_location.elane_lng" verboseName="亿海蓝经度"/>
+        <text name="path"  titleCode="model.md_location.path" verboseName="路径" />
+        <string length="200" name="warehouse_type" titleCode="model.md_location.warehouse_type" nullable="true" primaryKey="false" verboseName="仓库类别"/>
+    </fields>
+</model>

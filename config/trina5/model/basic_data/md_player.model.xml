@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="参与人(司机)">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string length="100" name="code" titleCode="model.md_player.code" nullable="true" primaryKey="false" verboseName="代码"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_player.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="cmbu" titleCode="model.md_player.cmbu" nullable="true" primaryKey="false" verboseName="是否组件设施"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="tbu" titleCode="model.md_player.tbu" nullable="true" primaryKey="false" verboseName="是否支架设施"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="mmbu" titleCode="model.md_player.mmbu" nullable="true" primaryKey="false" verboseName="是否主材设施"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="esbu" titleCode="model.md_player.esbu" nullable="true" primaryKey="false" verboseName="是否储能设施"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="mode" titleCode="model.md_player.mode" nullable="true" primaryKey="false" verboseName="参与人身份"/>
+        <!--个人信息-->
+        <string length="200" name="name" titleCode="model.md_player.name" nullable="true" primaryKey="false" verboseName="姓名"/>
+        <string length="200" name="english_name" titleCode="model.md_player.english_name" nullable="true" primaryKey="false" verboseName="英文名"/>
+        <string length="200" name="tel" titleCode="model.md_player.tel" nullable="true" primaryKey="false" verboseName="电话"/>
+        <string length="200" name="remark" titleCode="model.md_player.remark" nullable="true" primaryKey="false" verboseName="备注"/>
+        <!--身份证-->
+        <string length="200" name="id_card" titleCode="model.md_contact.id_card" nullable="true" primaryKey="false" verboseName="身份证号码"/>
+        <dateTime name="id_card_effective_date" titleCode="model.md_player.id_card_effective_date" nullable="true" primaryKey="false" verboseName="身份证生效日期"/>
+        <dateTime name="id_card_expiration_date" titleCode="model.md_player.id_card_expiration_date" nullable="true" primaryKey="false" verboseName="身份证失效日期"/>
+        <string length="200" name="id_card_face_image" titleCode="model.md_player.id_card_face_image" nullable="true" primaryKey="false" verboseName="身份证人像面"/>
+        <string length="200" name="id_card_back_image" titleCode="model.md_player.id_card_back_image" nullable="true" primaryKey="false" verboseName="身份证国徽面"/>
+        <!--驾驶证-->
+        <string  length="100" name="driver_license" titleCode="model.md_player.driver_license" nullable="true" primaryKey="false" verboseName="驾驶证号"/>
+        <dateTime name="license_effective_date" titleCode="model.md_player.license_effective_date" nullable="true" primaryKey="false" verboseName="驾驶证生效日期"/>
+        <dateTime name="license_expiration_date" titleCode="model.md_player.license_expiration_date" nullable="true" primaryKey="false" verboseName="驾驶证失效日期"/>
+        <string  length="2000" name="driver_license_image" titleCode="model.md_player.driver_license_image" nullable="true" primaryKey="false" verboseName="驾驶证照片"/>
+        <!--从业资格证-->
+        <string  length="100" name="DRIVER_JOB_CERTIFICATE" titleCode="model.md_player.business_certificate" nullable="true" primaryKey="false" verboseName="从业资格证号"/>
+        <dateTime name="JOB_EFFECTIVE_DATE" titleCode="model.md_player.business_effective_date" nullable="true" primaryKey="false" verboseName="从业资格生效日期"/>
+        <dateTime name="JOB_EXPIRATION_DATE" titleCode="model.md_player.business_expiration_date" nullable="true" primaryKey="false" verboseName="从业资格失效日期"/>
+        <string  length="2000" name="JOB_CERTIFICATE_IMAGE" titleCode="model.md_player.business_certificate_image" nullable="true" primaryKey="false" verboseName="从业资格证件照片"/>
+        <!--所属信息-->
+        <foreignKey length="100" name="party_id" nullable="true" otherModel="md_party" primaryKey="false" verboseName="所属机构ID"/>
+        <string  length="100" name="party_code" titleCode="model.md_player.business_certificate" nullable="true" primaryKey="false" verboseName="所属机构code"/>
+        <string  length="100" name="party_name" titleCode="model.md_player.business_certificate" nullable="true" primaryKey="false" verboseName="所属机构name"/>
+
+    </fields>
+</model>
