@@ -15,4 +15,16 @@
     <choice category="processing_stage" seq="130" value="Purchase"      label="采购"          insert_user="local.TMSAdmin" domain_name="local" />
     <choice category="processing_stage" seq="140" value="Complete"      label="处理完成"      insert_user="local.TMSAdmin" domain_name="local" />
 
+    <!--通用-->
+    <choice category="是否" seq="100" value="1"      label="是"      insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="是否" seq="100" value="0"      label="否"      insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
+
+    <!--运输地点类型-->
+    <choice category="运输地点类型" seq="100" value="交通港"  label="交通港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="运输地点类型" seq="100" value="产品供应商"  label="产品供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="运输地点类型" seq="100" value="仓库工厂"  label="仓库工厂" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="运输地点类型" seq="100" value="客商"  label="客商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="运输地点类型" seq="100" value="承运商"  label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
 </datas>

@@ -136,7 +136,7 @@
       <item title="供应商管理" link="/l/md_supplier_search"/>
       <item title="承运商管理" link="/l/md_servprov_search"/>
       <item title="交通港管理" link="/l/md_port_search"/>
-      <item title="运输地点管理" link="/l/tms_transportation_search"/>
+      <item title="运输地点管理" link="/l/md_transportation_search"/>
       <item title="项目信息管理" link="/l/tms_project_search"/>
       <item title="系统参数管理" link="/l/tms_base_search"/>
     </menu>
