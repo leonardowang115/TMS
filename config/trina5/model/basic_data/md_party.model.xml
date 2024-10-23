@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="参与者(承运商、供应商、船公司、客户)">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" name="code" titleCode="model.md_party.code" nullable="true" primaryKey="false" verboseName="系统代码"/>
+        <string decimalPlaces="0" length="200" name="refer_id" titleCode="model.md_party.refer_id" nullable="true" primaryKey="false" verboseName="外部系统ID"/>
+        <string decimalPlaces="0" length="200" name="refer_code" titleCode="model.md_party.refer_code" nullable="true" primaryKey="false" verboseName="外部系统CODE"/>
+        <string decimalPlaces="0" length="200" name="vessel_code" titleCode="model.md_party.vessel_code" nullable="true" primaryKey="false" verboseName="船公司国际编码"/>
+        <string decimalPlaces="0" length="200" name="type" titleCode="model.md_party.type" nullable="true" primaryKey="false" verboseName="机构类型"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_party.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="cmbu" titleCode="model.md_party.cmbu" nullable="true" primaryKey="false" verboseName="是否组件参与者"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="tbu" titleCode="model.md_party.tbu" nullable="true" primaryKey="false" verboseName="是否支架参与者"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="mmbu" titleCode="model.md_party.mmbu" nullable="true" primaryKey="false" verboseName="是否主材参与者"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="esbu" titleCode="model.md_party.esbu" nullable="true" primaryKey="false" verboseName="是否储能参与者"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--描述信息-->
+        <string decimalPlaces="0" length="200" name="name" titleCode="model.md_party.name" nullable="true" primaryKey="false" verboseName="名称"/>
+        <string decimalPlaces="0" length="200" name="full_name" titleCode="model.md_party.full_name" nullable="true" primaryKey="false" verboseName="中文全称"/>
+        <string decimalPlaces="0" length="200" name="english_name" titleCode="model.md_party.english_name" nullable="true" primaryKey="false" verboseName="英文全称"/>
+        <!--地址信息-->
+        <string decimalPlaces="0" length="100" name="country" titleCode="model.md_party.country" nullable="true" primaryKey="false" verboseName="国家"/>
+        <string decimalPlaces="0" length="100" name="country_code" titleCode="model.md_party.country_code" nullable="true" primaryKey="false" verboseName="国家代码(二字)"/>
+        <string decimalPlaces="0" length="100" name="province" titleCode="model.md_party.province" nullable="true" primaryKey="false" verboseName="省"/>
+        <string decimalPlaces="0" length="100" name="province_code" titleCode="model.md_party.province_code" nullable="true" primaryKey="false" verboseName="省份代码"/>
+        <string decimalPlaces="0" length="100" name="city" titleCode="model.md_party.city" nullable="true" primaryKey="false" verboseName="城市"/>
+        <string decimalPlaces="0" length="100" name="city_code" titleCode="model.md_party.city_code" nullable="true" primaryKey="false" verboseName="城市代码"/>
+        <string decimalPlaces="0" length="100" name="district" titleCode="model.md_party.district" nullable="true" primaryKey="false" verboseName="区县"/>
+        <string decimalPlaces="0" length="100" name="district_code" titleCode="model.md_party.district_code" nullable="true" primaryKey="false" verboseName="区县代码"/>
+        <string decimalPlaces="0" length="500" name="description" titleCode="model.md_party.description" nullable="true" primaryKey="false" verboseName="详细地址描述"/>
+        <string decimalPlaces="0" length="100" name="postal_code" titleCode="model.md_party.postal_code" nullable="true" primaryKey="false" verboseName="邮编"/>
+        <string decimalPlaces="0" length="100" name="zone" titleCode="model.md_party.zone" nullable="true" primaryKey="false" verboseName="区域"/>
+    </fields>
+</model>
