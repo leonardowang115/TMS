@@ -134,7 +134,7 @@
   <menu title="改造后支架业务" icon="list" order="10">
     <menu title="基础数据" icon="address-book" order="10">
       <item title="供应商管理" link="/l/md_supplier_search"/>
-      <item title="承运商管理" link="/l/tms_servprov_search"/>
+      <item title="承运商管理" link="/l/md_servprov_search"/>
       <item title="交通港管理" link="/l/tms_port_search"/>
       <item title="运输地点管理" link="/l/tms_transportation_search"/>
       <item title="项目信息管理" link="/l/tms_project_search"/>
