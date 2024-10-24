@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_base_data_search" title="系统参数管理" use="lw-search-layout" query="md_base_data_query" pageLayout="tms_base_page" keyFields ="query_type,sou1,sou2,sou3,des" loadData="false">
+<layout name="md_base_data_search" title="系统参数管理" use="lw-search-layout" query="md_base_data_query" pageLayout="md_base_data_page" keyFields ="query_type,sou1,sou2,sou3,des" loadData="false">
     <toolbar use="lw-search-form">
         <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_base_data_query/new"/>
         <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" afterActionEvents="md_base_data_search.refresh" confirmMessage="确认删除？" dialogSize="tiny" permission="query/tms_base_query/delete">
