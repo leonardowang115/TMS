@@ -97,6 +97,7 @@
   <menu title="改造后组件业务" icon="list" order="10">
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
     <item title="运单" link="/l/tm_shipment_search"/>
+    <item title="运力需求" link="/l/tm_transaction_demand_search"/>
   </menu>
   <menu title="支架业务" icon="list" order="10">
     <menu title="基础数据" icon="address-book" order="10">

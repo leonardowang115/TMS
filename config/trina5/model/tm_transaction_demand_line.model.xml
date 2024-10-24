@@ -32,10 +32,10 @@
         <string length="200" name="dest_location_description" titleCode="model.tm_transaction_demand_line.dest_location_description" nullable="true" primaryKey="false" verboseName="目的地地址"/>
         <string length="200" name="is_high_speed" titleCode="model.tm_transaction_demand_line.is_high_speed" nullable="true" primaryKey="false" verboseName="是否高速"/>
         <string length="200" name="inco_term" titleCode="model.tm_transaction_demand_line.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
-        <dateTime  name="start_time" titleCode="model.tm_transaction_demand_line.start_time" nullable="true" primaryKey="false" verboseName="货品名称"/>
-        <dateTime name="end_time" titleCode="model.tm_transaction_demand_line.end_time" nullable="true" primaryKey="false" verboseName="运输开始时间"/>
+        <dateTime  name="start_time" titleCode="model.tm_transaction_demand_line.start_time" nullable="true" primaryKey="false" verboseName="运输开始时间"/>
+        <dateTime name="end_time" titleCode="model.tm_transaction_demand_line.end_time" nullable="true" primaryKey="false" verboseName="运输截至时间"/>
         <dateTime  name="delivery_time" titleCode="model.tm_transaction_demand_line.delivery_time" nullable="true" primaryKey="false" verboseName="货好时间"/>
-        <string decimalPlaces="6" length="18" name="quantity_of_goods" titleCode="model.tm_transaction_demand_line.quantity_of _goods" nullable="true" primaryKey="false" verboseName="货量(MV)"/>
+        <string decimalPlaces="6" length="18" name="quantity_of_goods" titleCode="model.tm_transaction_demand_line.quantity_of_goods" nullable="true" primaryKey="false" verboseName="货量(MV)"/>
         <dateTime  name="require_eta" titleCode="model.tm_transaction_demand_line.require_eta" nullable="true" primaryKey="false" verboseName="客户要求ETD"/>
         <string length="200" name="require_eta_port" titleCode="model.tm_transaction_demand_line.require_eta_port" nullable="true" primaryKey="false" verboseName="客户要求ETA PORT"/>
         <string length="200" name="require_eta_site" titleCode="model.tm_transaction_demand_line.require_eta_site" nullable="true" primaryKey="false" verboseName="客户要求ETA SITE"/>

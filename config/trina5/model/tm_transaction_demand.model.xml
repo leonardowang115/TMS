@@ -9,7 +9,7 @@
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
         <choice length="100" choicesCategory = "user_id" titleCode="model.insert_user"  name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice length="100" choicesCategory = "user_id" titleCode="model.update_user"  name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
-        <choice length="200" choicesCategory = "execute_bu" titleCode="model.tm_transaction_demand.execute_bu"  name="tm_transaction_demand" nullable="true" primaryKey="false" verboseName="BU"/>
+        <choice length="200" choicesCategory = "execute_bu" titleCode="model.tm_transaction_demand.execute_bu"  name="execute_bu" nullable="true" primaryKey="false" verboseName="BU"/>
 
         <!-- 业务信息 -->
         <choice choicesCategory = "status" titleCode="model.tm_transaction_demand.status" length="100" name="status" nullable="true" primaryKey="false" verboseName="状态"/>
