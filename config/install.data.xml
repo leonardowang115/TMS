@@ -83,5 +83,13 @@
     <choice category="multimodal_transport" seq="100" value="land_to_water" label="陆改水" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="multimodal_transport" seq="100" value="road" label="公路" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="multimodal_transport" seq="100" value="sixth_port" label="第六港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--数据来源-->
+    <choice category="data_source" seq="100" value="manual" label="人工录入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="data_source" seq="100" value="interface" label="接口" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="data_source" seq="100" value="input" label="导入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--订舱状态-->
+    <choice category="booking_status" seq="100" value="booking_commission" label="发起订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="booking_status" seq="100" value="booking_completed" label="订舱完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="booking_status" seq="100" value="unbooking" label="未订舱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 
 </datas>

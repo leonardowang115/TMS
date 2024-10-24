@@ -116,8 +116,8 @@
         ]]>
       </attribute>
       <lw-form>
-        <field name="delivery_number" title="交货数量" titleCode="" use="lw-text" colspan="6" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
-        <field name="delivery_time" title="交货时间" titleCode="" use="lw-date" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
+<!--        <field name="delivery_number" title="交货数量" titleCode="" use="lw-text" colspan="6" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+        <field name="delivery_time" title="交货时间" titleCode="" use="lw-date" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>-->
         <field name="on_board_time" title="On board 日期" titleCode="" use="lw-date" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
         <field name="image_group" title="文件" titleCode="model.image_group" use="lw-upload-file" colspan="24" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
       </lw-form>
