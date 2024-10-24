@@ -3,17 +3,17 @@
     <fields>
      <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
-        <string decimalPlaces="0" length="200" titleCode="model.abnormal_event_cost.abnormal_event_id" name="abnormal_event_id" nullable="true" primaryKey="false" verboseName="异常事件ID"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_abnormal_event_cost.abnormal_event_id" name="abnormal_event_id" nullable="true" primaryKey="false" verboseName="异常事件ID"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
      <!-- 费用信息 -->
-        <string length="200" name="expense_item" titleCode="model.abnormal_event_cost.expense_item" nullable="true" primaryKey="false" verboseName="费用项"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="money" titleCode="model.abnormal_event_cost.money" nullable="true" primaryKey="false" verboseName="金额"/>
-        <string length="200" name="currency" titleCode="model.abnormal_event_cost.currency" nullable="true" primaryKey="false" verboseName="币种"/>
-        <string length="200" name="remark" titleCode="model.abnormal_event_cost.remark" nullable="true" primaryKey="false" verboseName="备注"/>
-        <string length="200" name="files" titleCode="model.abnormal_event_cost.files" nullable="true" primaryKey="false" verboseName="相关文件"/>
+        <string length="200" name="expense_item" titleCode="model.tm_abnormal_event_cost.expense_item" nullable="true" primaryKey="false" verboseName="费用项"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="money" titleCode="model.tm_abnormal_event_cost.money" nullable="true" primaryKey="false" verboseName="金额"/>
+        <string length="200" name="currency" titleCode="model.tm_abnormal_event_cost.currency" nullable="true" primaryKey="false" verboseName="币种"/>
+        <string length="200" name="remark" titleCode="model.tm_abnormal_event_cost.remark" nullable="true" primaryKey="false" verboseName="备注"/>
+        <string length="200" name="files" titleCode="model.tm_abnormal_event_cost.files" nullable="true" primaryKey="false" verboseName="相关文件"/>
     </fields>
 </model>
