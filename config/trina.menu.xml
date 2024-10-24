@@ -138,7 +138,7 @@
       <item title="交通港管理" link="/l/md_port_search"/>
       <item title="运输地点管理" link="/l/md_transportation_search"/>
       <item title="项目信息管理" link="/l/tms_project_search"/>
-      <item title="系统参数管理" link="/l/tms_base_search"/>
+      <item title="系统参数管理" link="/l/md_base_data_search"/>
     </menu>
     <menu title="订单管理" icon="receipt" order="10">
       <item title="支架订单" link="/l/tms_order_release_search"/>
