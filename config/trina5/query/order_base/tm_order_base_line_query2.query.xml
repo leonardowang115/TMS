@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_order_base_line" name="tm_order_base_line_query2" verboseName="tm_order_base_line_query2" sql="tm_order_base_line_query2.domain_name = 'TRINA' and tm_order_base_line_query2.scp_deleted='Y' " orderBy="released_qty">
+    <join fetch="status,order_base_no" localKey="order_base_id" model="tm_order_base" name="ob" referKey="id" title="基础订单"/>
+    <join fetch="id,shipping_advice_refer_id" localKey="shipping_advice_id" model="tm_scp_shipping_advice" name="sa" referKey="id" />
+    <join fetch="id,shipping_advice_line_no" localKey="id" model="tm_scp_shipping_advice_line" name="sal" referKey="id"/>
+
+    <join fetch="code,description,province,city" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地ID"/>
+    <join fetch="code,description,province,city" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地ID"/>
+    <join fetch="code,route" localKey="port_of_dest_location_id" model="md_location" name="portofd" referKey="id" title="目的港ID"/>
+    <string length="150" name="shipment_no" dbColumn= "(SELECT regexp_replace(LISTAGG(replace(SHIPMENT_ID,'TRINA.',''), ', ') WITHIN GROUP(ORDER BY shipment_id ), '([^,]+)(,\1)+', '\1') shipment_no FROM TRI_TM_SHIPMENT_LINE WHERE order_base_line_id = tm_order_base_line_query2.id)"  verboseName="shipment_no"/>
+</query>

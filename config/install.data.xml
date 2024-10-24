@@ -1,19 +1,19 @@
 <datas>
    <!-- 枚举：异常管理-异常状态 -->
-    <choice category="abnormal_status" seq="100"  value="New"               label="新建"            insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="abnormal_status" seq="110"  value="Processing"        label="已提交"          insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="abnormal_status" seq="120"  value="LogisticsReject"   label="处理中"          insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="abnormal_status" seq="130"  value="CustomsReject"     label="物流驳回"        insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="abnormal_status" seq="140"  value="PurchaseReject"    label="单证/关务驳回"   insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="abnormal_status" seq="150"  value="Submitted"         label="采购驳回"        insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="abnormal_status" seq="160"  value="Closed"            label="已关闭"          insert_user="DEFAULT.ADMIN" domain_name="local" />
+    <choice category="abnormal_status" seq="100"  value="New"               label="新建"            insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="110"  value="Processing"        label="已提交"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="120"  value="LogisticsReject"   label="处理中"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="130"  value="CustomsReject"     label="物流驳回"        insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="140"  value="PurchaseReject"    label="单证/关务驳回"   insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="150"  value="Submitted"         label="采购驳回"        insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="160"  value="Closed"            label="已关闭"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   
     <!-- 枚举：异常管理-处理阶段 -->
-    <choice category="processing_stage" seq="100" value="Carrier"       label="承运商"        insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="processing_stage" seq="110" value="Logistics"     label="物流"          insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="processing_stage" seq="120" value="Customs"       label="单证/关务"     insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="processing_stage" seq="130" value="Purchase"      label="采购"          insert_user="DEFAULT.ADMIN" domain_name="local" />
-    <choice category="processing_stage" seq="140" value="Complete"      label="处理完成"      insert_user="DEFAULT.ADMIN" domain_name="local" />
+    <choice category="processing_stage" seq="100" value="Carrier"       label="承运商"        insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="processing_stage" seq="110" value="Logistics"     label="物流"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="processing_stage" seq="120" value="Customs"       label="单证/关务"     insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="processing_stage" seq="130" value="Purchase"      label="采购"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="processing_stage" seq="140" value="Complete"      label="处理完成"      insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
     <!--通用-->
     <choice category="是否" seq="100" value="1"      label="是"      insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -26,5 +26,62 @@
     <choice category="运输地点类型" seq="100" value="仓库工厂"  label="仓库工厂" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="运输地点类型" seq="100" value="客商"  label="客商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="运输地点类型" seq="100" value="承运商"  label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--基础订单-箱型箱量-改单标识-->
+    <choice category="改单标识" seq="100" value="U"  label="修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="改单标识" seq="100" value="I"  label="新增" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="改单标识" seq="100" value="Y"  label="删除" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--基础订单发放状态-->
+    <choice category="order_base_status" seq="100" value="booking_confirmed"  label="订舱确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="order_base_status" seq="100" value="delete"  label="作废" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="order_base_status" seq="100" value="new"  label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="order_base_status" seq="100" value="partial_released"  label="部分发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="order_base_status" seq="100" value="release_cancel"  label="取消发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="order_base_status" seq="100" value="released"  label="全部发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--基础订单当前节点-->
+    <choice category="ob_current_node" seq="100" value="booking_commission"  label="订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="booking_confirmed"  label="订舱确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="customs_clearance"  label="清关完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="delete"  label="作废" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="empty_committed"  label="已还箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="empty_equipment_dispatched"  label="已提空箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="exception_feedback"  label="异常反馈" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="loaded_on_vessel"  label="装船完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="new"  label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="out_gate"  label="已提重箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="partial_released"  label="部分发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="release_cancel"  label="取消发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="released"  label="全部发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="truck_arrive"  label="已到厂" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="truck_departure"  label="仓库已发货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="truck_entry"  label="进港(到目的地)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="truck_vehicle_dispatching"  label="派车" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="vessel_arrival"  label="到达目的港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="ob_current_node" seq="100" value="vessel_departure"  label="开船" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--订单类型-->
+    <choice category="order_release_type" seq="100" value="国内料件" label="国内料件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="order_release_type" seq="100" value="国内组件" label="国内组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="order_release_type" seq="100" value="海外料件" label="海外料件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="order_release_type" seq="100" value="海外组件" label="海外组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--提单上传状态-->
+    <choice category="loading_upload_status" seq="100" value="0" label="未上传" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="loading_upload_status" seq="100" value="1" label="已上传" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="loading_upload_status" seq="100" value="2" label="已提交" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="loading_upload_status" seq="100" value="3" label="被驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--报价形式-->
+    <choice category="报价形式" seq="100" value="1" label="招标" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="报价形式" seq="100" value="2" label="询价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="报价形式" seq="100" value="3" label="约价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="报价形式" seq="100" value="4" label="大表格" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="报价形式" seq="100" value="5" label="指代" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--运输方式-->
+    <choice category="transport_mode" seq="100" value="1" label="陆运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="transport_mode" seq="100" value="2" label="海运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="transport_mode" seq="100" value="3" label="空运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--多式联运-->
+    <choice category="multimodal_transport" seq="100" value="barge" label="驳船" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="multimodal_transport" seq="100" value="land_to_railway" label="陆改铁" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="multimodal_transport" seq="100" value="land_to_water" label="陆改水" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="multimodal_transport" seq="100" value="road" label="公路" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="multimodal_transport" seq="100" value="sixth_port" label="第六港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 
 </datas>
