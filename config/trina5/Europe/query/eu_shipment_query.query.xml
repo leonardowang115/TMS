@@ -2,9 +2,7 @@
     <item name="lines" model="eu_shipment_line" localKey="id" referKey="shipment_id" orderBy="shipment_id" title="明细">
 
     </item>
-    <item name="panels" model="eu_shipment_panel" localKey="id" referKey="shipment_id" orderBy="shipment_id" title="包装">
 
-    </item>
     <item name="statuses" model="eu_shipment_status" localKey="id" referKey="shipment_id" orderBy="shipment_id" title="状态事件">
 
     </item>

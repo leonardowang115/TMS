@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="发票" managed="true">
+    <fields>
+        <date name="invoice_month" verboseName="发票月份" titleCode="model.eu_invoice.invoice_month" nullable = "false" />
+        <decimal name="last_update_time" verboseName="更新时间" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.last_update_time" nullable = "false" />
+        <string name="invoice_type" verboseName="账单类型" length="50" titleCode="model.eu_invoice.invoice_type" nullable = "false" />
+        <string name="invoice_line" verboseName="发票行" length="50" titleCode="model.eu_invoice.invoice_line" nullable = "false" />
+        <string name="order_no" verboseName="订单号" length="50" titleCode="model.eu_invoice.order_no" nullable = "false" />
+        <string name="agent_order_no" verboseName="货代订单号" length="50" titleCode="model.eu_invoice.agent_order_no" nullable = "false" />
+        <string name="bl_no" verboseName="提单号" length="50" titleCode="model.eu_invoice.bl_no" />
+        <string name="lot_no" verboseName="柜号" length="50" titleCode="model.eu_invoice.lot_no" nullable = "false" />
+        <string name="company_po_no" verboseName="中国发货PO号" length="50" titleCode="model.eu_invoice.company_po_no" />
+        <string name="container_no" verboseName="集装箱号" length="50" titleCode="model.eu_invoice.container_no" nullable = "false" />
+        <string name="shipping_line" verboseName="航线" length="50" titleCode="model.eu_invoice.shipping_line" />
+        <string name="channel" verboseName="渠道" length="50" titleCode="model.eu_invoice.channel" nullable = "false" />
+        <string name="class" verboseName="产品分类" length="50" titleCode="model.eu_invoice.class" />
+        <string name="type" verboseName="产品类别" length="50" titleCode="model.eu_invoice.type" />
+        <string name="incoterm" verboseName="贸易术语" length="50" titleCode="model.eu_invoice.incoterm" />
+        <string name="consignee" verboseName="收货人" length="50" titleCode="model.eu_invoice.consignee" />
+        <string name="destination_country" verboseName="目的地国家" length="50" titleCode="model.eu_invoice.destination_country" />
+        <string name="destination_city" verboseName="目的地城市" length="50" titleCode="model.eu_invoice.destination_city" />
+        <string name="destination_zip" verboseName="目的地邮编" length="50" titleCode="model.eu_invoice.destination_zip" />
+        <string name="destination_address" verboseName="目的地地址" length="250" titleCode="model.eu_invoice.destination_address" />
+        <string name="warehouse_code" verboseName="仓库代码" length="50" titleCode="model.eu_invoice.warehouse_code" />
+        <string name="warehouse" verboseName="仓库" length="50" titleCode="model.eu_invoice.warehouse" />
+        <string name="location" verboseName="仓库地点" length="250" titleCode="model.eu_invoice.location" />
+        <decimal name="cargo_value" verboseName="货值 (欧元)" decimalPlaces = "8" maxDigits = "24" titleCode="model.eu_invoice.cargo_value" />
+        <date name="pickup_month" verboseName="提货月份" titleCode="model.eu_invoice.pickup_month" />
+        <dateTime name="inbound_date" verboseName="入仓日期" titleCode="model.eu_invoice.inbound_date" />
+        <dateTime name="outbound_date" verboseName="出库日期" titleCode="model.eu_invoice.outbound_date" />
+        <dateTime name="outbound_order_date" verboseName="出库订单日期" titleCode="model.eu_invoice.outbound_order_date" />
+        <string name="storage_category" verboseName="存储类型" length="50" titleCode="model.eu_invoice.storage_category" />
+        <string name="logistics_goods_status" verboseName="物流状态" length="50" titleCode="model.eu_invoice.logistics_goods_status" />
+        <decimal name="pallets" verboseName="托盘数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.pallets" />
+        <decimal name="pcs" verboseName="片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.pcs" />
+        <decimal name="pcs_per_pallet" verboseName="每托片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.pcs_per_pallet" />
+        <decimal name="power" verboseName="单片功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.power" />
+        <decimal name="wattage" verboseName="总功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.wattage" />
+        <decimal name="quantity" verboseName="数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.quantity" />
+        <date name="storage_from_date" verboseName="计费起始日" titleCode="model.eu_invoice.storage_from_date" nullable = "false" />
+        <date name="storage_to_date" verboseName="计费截止日" titleCode="model.eu_invoice.storage_to_date" nullable = "false" />
+        <decimal name="week" verboseName="周数" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.week" nullable = "false" />
+        <decimal name="rate" verboseName="费率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.rate" nullable = "false" />
+        <decimal name="total_amount" verboseName="总计金额" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_invoice.total_amount" nullable = "false" />
+        <string name="currency" verboseName="币种" length="50" titleCode="model.eu_invoice.currency" nullable = "false" />
+        <string name="remarks" verboseName="备注" length="500" titleCode="model.eu_invoice.remarks" />
+    </fields>
+</model>
