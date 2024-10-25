@@ -142,7 +142,7 @@
       <item title="承运商管理" link="/l/md_servprov_search"/>
       <item title="交通港管理" link="/l/md_port_search"/>
       <item title="运输地点管理" link="/l/md_transportation_search"/>
-      <item title="项目信息管理" link="/l/tms_project_search"/>
+      <item title="项目信息管理" link="/l/md_project_search"/>
       <item title="系统参数管理" link="/l/md_base_data_search"/>
     </menu>
     <menu title="订单管理" icon="receipt" order="10">
@@ -199,6 +199,7 @@
   <menu title="Europe" icon="list" order="10">
     <item title="订单查询" titleCode="menu.eu_order_search" link="/l/eu_order_search"/>
     <item title="运单查询" titleCode="menu.eu_shipment_search" link="/l/eu_shipment_search"/>
+    <item title="账单查询" titleCode="menu.eu_invoice_search" link="/l/eu_invoice_search"/>
   </menu>
 
 </menu>
