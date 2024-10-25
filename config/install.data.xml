@@ -91,5 +91,19 @@
     <choice category="booking_status" seq="100" value="booking_commission" label="发起订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="booking_status" seq="100" value="booking_completed" label="订舱完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="booking_status" seq="100" value="unbooking" label="未订舱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--运单节点-->
+    <choice category="ship_event_code" seq="0" value="exception_feedback" label="异常反馈" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="1" value="truck_vehicle_dispatching" label="派车" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="2" value="empty_equipment_dispatched" label="已提空箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="3" value="truck_arrive" label="已到厂" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="4" value="truck_departure" label="仓库已发货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="5" value="truck_entry" label="进港(到目的地)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="6" value="loaded_on_vessel" label="装船完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="7" value="vessel_departure" label="开船" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="8" value="vessel_arrival" label="到达目的港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="9" value="customs_clearance" label="清关完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="10" value="out_gate" label="已提重箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="11" value="UV" label="卸船" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="ship_event_code" seq="12" value="empty_committed" label="已还箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 
 </datas>

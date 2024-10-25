@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_shipment_query" model="tm_shipment">
+
+    <!-- 在厂时长 = 出厂时间-到厂时间-->
+    <string name="time_in_factory_t" dbColumn="select nvl2(to_number(ship.local_atd - ship.actual_arrival_factory_time),round(to_number(ship.local_atd - ship.actual_arrival_factory_time),2),null) from tm_shipment ship where ship.id = tm_shipment_query.id"/>
+    <!-- 在途时长 = 到厂时间-提空箱时间-->
+    <string name="time_in_transit_t" dbColumn="select nvl2(to_number(ship.actual_arrival_factory_time - ship.empty_container_finish_time),round(to_number(ship.actual_arrival_factory_time - ship.empty_container_finish_time),2),null) from tm_shipment ship where ship.id = tm_shipment_query.id"/>
+    <!-- 提货在途时间 = 进港时间-出厂时间-->
+    <string name="goods_in_transit_t" dbColumn="select nvl2(to_number(ship.local_ata - ship.local_atd),round(to_number(ship.local_ata - ship.local_atd),2),null) from tm_shipment ship where ship.id = tm_shipment_query.id"/>
+
+    <item fetch="shipment_no" name="line" model="tm_shipment_line" localKey="id" referKey="shipment_id"/>
+    <item fetch="shipment_no" name="line2" model="tm_shipment_loadbox" localKey="shipment_no" referKey="shipment_no"/>
+
+    <join fetch="route,description" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
+
+
+    <string name="serv__location_xid" dbColumn="(CASE WHEN tm_shipment_query.CARRIER_ID IS NULL THEN '' ELSE REPLACE(tm_shipment_query.CARRIER_ID,'TRINA.','') END)"/>
+
+    <string name="sour__location_xid" dbColumn="(CASE WHEN tm_shipment_query.source_location_id IS NULL THEN '' ELSE REPLACE(tm_shipment_query.source_location_id,'TRINA.','') END)"/>
+
+
+    <string name="dest__location_xid" dbColumn="(CASE WHEN tm_shipment_query.dest_location_id IS NULL THEN '' ELSE REPLACE(tm_shipment_query.dest_location_id,'TRINA.','') END)"/>
+
+
+    <string name="vessel__vessel_xid" dbColumn="(CASE WHEN tm_shipment_query.SHIPOWNER_ID IS NULL THEN '' ELSE REPLACE(tm_shipment_query.SHIPOWNER_ID,'TRINA.','') END)"/>
+
+
+    <string name="equ__equipment_group_xid" dbColumn="(CASE WHEN tm_shipment_query.equipment_id IS NULL THEN '' ELSE REPLACE(tm_shipment_query.equipment_id,'TRINA.','') END)"/>
+
+
+    <string name="rate__rate_geo_xid" dbColumn="(CASE WHEN tm_shipment_query.rate_geo_id IS NULL THEN '' ELSE REPLACE(tm_shipment_query.rate_geo_id,'TRINA.','') END)"/>
+
+</query>
