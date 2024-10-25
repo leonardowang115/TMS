@@ -105,5 +105,57 @@
     <choice category="ship_event_code" seq="10" value="out_gate" label="已提重箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="ship_event_code" seq="11" value="UV" label="卸船" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="ship_event_code" seq="12" value="empty_committed" label="已还箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--审批状态-->
+    <choice category="settlement_status" seq="100" value="BS_NORMAL" label="正常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="HN_OPERATIONS_APPROVED" label="海南运营审核通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="HN_OPERATIONS_REJECT" label="海南运营驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="MODIFYING" label="修正处理中" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SENDING" label="发送处理中" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SEND_FAILED" label="发送失败" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_CUSTOMOS_APPROVED" label="单证/关务通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_CUSTOMOS_REJECT" label="单证/关务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_CUS_APPROVED" label="关务通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_CUS_REJECT" label="关务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_DOC_APPROVED" label="单证通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_DOC_REJECT" label="单证驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_FIN1_APPROVED" label="一级财务通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_FIN_APPROVED" label="二级财务通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_FIN_END" label="对账完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_FIN_FIRST" label="初始状态" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_FIN_NEW" label="待审核" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_LOG_APPROVED" label="物流通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_LOG_REJECT" label="物流驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_PUR_APPROVED" label="采购通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_PUR_REJECT" label="采购驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_REJECT" label="财务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="SH_SERV_APPROVED" label="承运商通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="BS_ABNORMAL" label="异常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_status" seq="100" value="OFFLINE_SETTLED" label="线下已结算" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--确认状态-->
+    <choice category="confirm_status" seq="100" value="BS_CONFIRMED" label="BS Confirmed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="confirm_status" seq="100" value="BS_NEW" label="BS Unconfirmed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="confirm_status" seq="100" value="OR_CONFIRMED" label="OR Confirmed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="confirm_status" seq="100" value="OR_NEW" label="OR Unconfirmed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--确认状态-->
+    <choice category="transport_status" seq="100" value="BS_ARRIVAL" label="Arrived" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="transport_status" seq="100" value="BS_CLOSED_OVERTIME" label="BS_CLOSED_OVERTIME" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="transport_status" seq="100" value="BS_DEPARTURE" label="Departed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="transport_status" seq="100" value="BS_NOTDEPART" label="Not started" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="transport_status" seq="100" value="BS_PODUPLOADED" label="POD Upload" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="transport_status" seq="100" value="BS_STOCKLOADED" label="Loaded" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="transport_status" seq="100" value="BS_VESSEL_ARRIVAL" label="Oversea Arrived" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="transport_status" seq="100" value="BS_VESSEL_DEPARTURE" label="Oversea Departed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--结算单处理阶段-->
+    <choice category="settlement_stage" seq="100" value="CUSTOMOS_AUDIT" label="单证/关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="CUS_AUDIT" label="关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="DOC_AUDIT" label="单证" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="FIN1_AUDIT" label="一级财务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="FIN_AUDIT" label="二级财务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="HN_OPERATIONS_AUDIT" label="海南运营" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="LOG_AUDIT" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="PUR_AUDIT" label="采购" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="SER_AUDIT" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="SH_FIN_APPROVED" label="审核通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="settlement_stage" seq="100" value="SH_FIN_END" label="对账完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 
 </datas>
