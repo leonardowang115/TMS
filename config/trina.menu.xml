@@ -199,6 +199,7 @@
   <menu title="Europe" icon="list" order="10">
     <item title="订单查询" titleCode="menu.eu_order_search" link="/l/eu_order_search"/>
     <item title="运单查询" titleCode="menu.eu_shipment_search" link="/l/eu_shipment_search"/>
+    <item title="账单查询" titleCode="menu.eu_invoice_search" link="/l/eu_invoice_search"/>
   </menu>
 
 </menu>
