@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="异常事件处理记录">
+    <fields>
+     <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_abnormal_event_correction.abnormal_event_id" name="abnormal_event_id" nullable="true" primaryKey="false" verboseName="异常事件ID"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+     <!-- 费用信息 -->
+        <dateTime  name="processing_time" titleCode="model.tm_abnormal_event_correction.processing_time" nullable="true" primaryKey="false" verboseName="处理时间"/>
+        <string length="200" name="processing_location" titleCode="model.tm_abnormal_event_correction.processing_location" nullable="true" primaryKey="false" verboseName="处理地点"/>
+        <string length="200" name="processing_person" titleCode="model.tm_abnormal_event_correction.processing_person" nullable="true" primaryKey="false" verboseName="处理人"/>
+        <string length="200" name="handling_measures" titleCode="model.tm_abnormal_event_correction.handling_measures" nullable="true" primaryKey="false" verboseName="处理措施"/>
+        <string length="200" name="files" titleCode="model.tm_abnormal_event_correction.files" nullable="true" primaryKey="false" verboseName="相关文件"/>
+    </fields>
+</model>

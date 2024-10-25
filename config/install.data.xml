@@ -1,13 +1,13 @@
 <datas>
    <!-- 枚举：异常管理-异常状态 -->
     <choice category="abnormal_status" seq="100"  value="New"               label="新建"            insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="abnormal_status" seq="110"  value="Processing"        label="已提交"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="abnormal_status" seq="120"  value="LogisticsReject"   label="处理中"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="abnormal_status" seq="130"  value="CustomsReject"     label="物流驳回"        insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="abnormal_status" seq="140"  value="PurchaseReject"    label="单证/关务驳回"   insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="abnormal_status" seq="150"  value="Submitted"         label="采购驳回"        insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="abnormal_status" seq="160"  value="Closed"            label="已关闭"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  
+    <choice category="abnormal_status" seq="110"  value="Submitted"         label="已提交"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="120"  value="Processing"        label="处理中"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="130"  value="LogisticsReject"   label="物流驳回"        insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="140"  value="CustomsReject"     label="单证/关务驳回"   insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="150"  value="PurchaseReject"    label="采购驳回"        insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="abnormal_status" seq="160"  value="Closed"            label="已关闭"          insert_user="DEFAULT.ADMIN" domain_name="locDEFAULTal" />
+
     <!-- 枚举：异常管理-处理阶段 -->
     <choice category="processing_stage" seq="100" value="Carrier"       label="承运商"        insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="processing_stage" seq="110" value="Logistics"     label="物流"          insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

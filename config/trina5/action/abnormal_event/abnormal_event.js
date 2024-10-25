@@ -1,0 +1,304 @@
+/**
+* 异常管理--》删除
+* 描述：仅可在新建、三个驳回状态阶段操作；仅可异常发起人删除----即对应的insertUser字段用户;
+* @param $
+* @auth hss 20241024
+*/
+eventHandlers.abnormal_event_delete_before = function ($, event) {
+      var header = event.data.header;
+      var userName = $.userName;//当前登录用户
+      var allStatus = ['New', 'CustomsReject', 'PurchaseReject', 'LogisticsReject'];
+      logger.info("=====3333======"+allStatus.indexOf(header.status))
+     //判断异常状态
+     if(allStatus.indexOf(header.status) === -1){
+        throw '异常单据非新建或驳回状态，无法删除，请联系管理员！'
+     }
+     //判断当前用户是否与创建用户一致
+     if(header.insert_user!=userName){
+        throw '非异常创建或发起人，无法删除，请联系管理员！'
+     }
+}
+
+
+/**
+* 异常管理--》处理按钮
+* 描述: 1、仅可在承运商、物流阶段可操作; 2、勾选单条异常,点击按钮,录入一次异常处理记录,3、点击确认后,关闭弹窗,提交填写的信息至数据库；
+* @param $
+* @auth hss 20241024
+*/
+actions.abnormal_event_handle = function($, namespace, request, response) {
+    logger.info("===================开始执行异常处理========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;//获取弹出框数据
+    var correctionList = common.arrayList();
+    //===循环增加处理记录====
+    rows.forEach(function(row){
+        var map=common.hashMap();
+        //处理时间为空，则为当前时间
+        if(aux.time==null || aux.time==''){
+            map.put("processing_time",$.now());
+        }else{
+            map.put("processing_time",aux.time) 
+        }
+        map.put("processing_location",aux.location);//处理地点
+        map.put("processing_person",aux.person);//处理人
+        map.put("handling_measures",aux.measures);//处理措施
+        map.put("files",aux.files);//文件
+        map.put("abnormal_event_id",row.id);//主键关联
+        correctionList.add(map);
+    });
+    //批量插入
+    if(correctionList.size()>0){
+        $.queryService.batchInsert("tm_abnormal_event_correction", correctionList);
+    }
+    response.code="refresh"
+    response.message="处理成功"
+  }
+
+  
+/**
+* 异常管理--》提交按钮(承运商使用)
+* 描述: 1、仅可在新建、三个驳回状态阶段操作;
+            1.1、新建时承运商操作，异常状态更新为[已提交]，处理阶段更新为[物流];
+            1.3、驳回时操作，若处理阶段更新为[物流]，则状态更新为[已提交]；若处理阶段为非物流，则状态更新为[处理中];
+        2、仅可异常发起人操作;
+        3、若操作时异常状态为驳回,则处理阶段的值需要更正为驳回人所在阶段；
+        4、物流审批人则是订单或运单创建人
+* @param $
+* @auth hss 20241024
+*/
+actions.abnormal_event_carrier_submit = function($, namespace, request, response) {
+    logger.info("===================开始执行提交按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var userName = $.userName;//当前登录用户
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+        var map=common.hashMap();
+        //判断当前用户是否与创建用户一致
+        if(row.insert_user!=userName){
+            throw '非异常创建或发起人，无法提交，请联系管理员！'
+        }
+        
+        //===新建时承运商操作或者物流驳回，异常状态更新为[已提交]，处理阶段更新为[物流];
+        if((row.processing_stage=="Carrier" && row.status=="New") || row.status=="LogisticsReject"){
+            map.put("status","Submitted");//异常状态-已提交
+            map.put("processing_stage","Logistics");//处理阶段
+        }
+        
+        if(row.status=="CustomsReject"){
+            //单证/关务驳回
+            map.put("status","Processing");//异常状态-处理中
+            map.put("processing_stage","Customs");//处理阶段
+        }
+
+        if(row.status=="PurchaseReject"){
+            //采购驳回
+            map.put("status","Processing");//异常状态-处理中
+            map.put("processing_stage","Purchase");//处理阶段
+        }
+         //获取运单、订单用户信息；查询用户
+         logger.info("=====row.shipment======"+row.shipment)
+         var approverName = row.shipment==null?row.ob__insert_user:row.shipment__insert_user;
+         var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
+         if(row.logistics_approver_user_name==null && userDate!=null){
+             map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
+             map.put("logistics_approver_name",userDate.common_name);//物流审批人姓名
+         }
+
+        if(map.size !== 0){
+            $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+        }
+       
+    });
+}
+
+/**
+* 异常管理--》物流审批（物流商使用，承运商提交）
+* 描述: 1、仅可在状态为已提交、处理阶段为物流、操作用户为物流角色操作;
+        2、多选异常,点击按钮;弹窗操作;
+        3、弹窗字段为: 是否通过、审批意见(是否通过为否时，必填)、单证/关务审批人(下一阶段为单证关务时必填)、采购审批人(下一阶段为采购时必填)；
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_event_logistics_approve = function($, namespace, request, response) {
+    logger.info("===================开始执行物流审批=======================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;//获取弹出框数据
+    rows.forEach(function(row){
+        var customsMap = common.hashMap();
+       if(aux.pass==false && aux.correction==true){
+                customsMap.put("status","LogisticsReject");//状态-物流驳回
+                customsMap.put("processing_stage","Carrier");//处理阶段-承运商
+        
+        }else if(aux.pass==true && aux.correction==false){
+             customsMap.put("status","Processing");//状态-处理中
+             customsMap.put("processing_stage","Carrier");//处理阶段-承运商  
+
+        }else if(aux.pass==true && aux.correction==true){//如果物流认同异常，并认同整改意见，则表示全部通过
+            //查询是否有费用信息,如果不存在费用则直接关闭、处理阶段变成已完成
+            var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
+            if(dates.size()==0){
+                customsMap.put("status","Closed");
+                customsMap.put("processing_stage","Complete");
+            }else{
+             //在系统参数管理表中，查询单证/关无费用是否存在。
+               var totleBill=0;
+                dates.forEach(function(bill){
+                    var billCount = $.queryService.select("md_base_data").eq("query_type", "EXPENSE_DETAILS").eq("des",bill.rate_item)
+                                           .eq("execute_bu",shipment__execute_bu).count();
+                    totleBill =totleBill+billCount;
+                });
+                //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
+                if(totleBill>0){
+                    customsMap.put("status","Processing");
+                    customsMap.put("processing_stage","Customs");
+                    customsMap.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
+                    customsMap.put("customs_approver_name",aux.approveruser);//单证、关务姓名
+                }else{
+                    customsMap.put("status","Processing");
+                    customsMap.put("processing_stage","Purchase");
+                    customsMap.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购用户
+                    customsMap.put("purchase_approver_name",aux.purchaseuser);//采购姓名
+                }
+           }
+        }
+        customsMap.put("logistics_approver_time",$.now());//物流审批时间
+        customsMap.put("logistics_approver_opinion",aux.opinion);//物流审批意见
+      $.queryService.createUpdate("tm_abnormal_event").set(customsMap).eq("id", row.id).update();
+  
+    });
+     
+ 
+}
+
+/**
+* 异常管理--》提交按钮（物流商使用，包含自动审批）
+* 描述: 1、仅可在新建、三个驳回状态阶段操作;
+            1.2、新建时物流操作，根据是否有费用审批，将状态更新为[处理中]或[已关闭]，处理阶段更新为[单证/关务]或[采购]或[处理完成];
+            1.3、驳回时操作，若处理阶段更新为[物流]，则状态更新为[已提交]；若处理阶段为非物流，则状态更新为[处理中];
+        2、仅可异常发起人操作;
+        3、若操作时异常状态为驳回,则处理阶段的值需要更正为驳回人所在阶段；
+* @param $
+* @auth hss 20241024
+*/
+actions.abnormal_event_logistics_submit = function($, namespace, request, response) {
+    logger.info("===================开始执行物流商提交按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;//获取弹出框数据
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+        var userName = $.userName;//当前登录用户
+        var map = common.hashMap();
+        //判断当前用户是否与创建用户一致
+        if(row.insert_user!=userName){
+            throw '非异常创建或发起人，无法提交，请联系管理员！'
+        }
+        //获取运单、订单用户信息；查询用户
+        var approverName = row.shipment==null?row.ob__insert_user:row.shipment__insert_user;
+        var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
+        if(row.logistics_approver_user_name==null && userDate!=null){
+             map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
+             map.put("logistics_approver_name",userDate.common_name);//物流审批人姓名
+        }
+
+        if(row.status=="New"){
+            //===新建时物流操作，根据是否有费用审批 将状态更新为[处理中]或[已关闭];
+             if(row.processing_stage=="Logistics"){
+                 //查询是否有费用信息,如果不存在费用则直接关闭、处理阶段变成已完成
+                var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
+                if(dates.size()==0){
+                    customsMap.put("status","Closed");
+                    customsMap.put("processing_stage","Complete");
+                }else{
+                    //在系统参数管理表中，查询单证/关无费用是否存在。
+                    var totleBill=0;
+                    dates.forEach(function(bill){
+                        var billCount = $.queryService.select("md_base_data").eq("query_type", "EXPENSE_DETAILS").eq("des",bill.rate_item)
+                                                .eq("execute_bu",shipment__execute_bu).count();
+                        totleBill =totleBill+billCount;
+                    });
+                    //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
+                    if(totleBill>0){
+                        map.put("status","Processing");
+                        map.put("processing_stage","Customs");
+                        map.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
+                        map.put("customs_approver_name",aux.approveruser);//单证、关务姓名
+                    }else{
+                        map.put("status","Processing");
+                        map.put("processing_stage","Purchase");
+                        map.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购用户
+                        map.put("purchase_approver_name",aux.purchaseuser);//采购姓名
+                    }    
+                }
+            }
+        }else{
+            //非新建，驳回操作时候。
+            if(row.status=="CustomsReject"){
+                //单证/关务驳回
+                map.put("status","Processing");//异常状态-处理中
+                map.put("processing_stage","Customs");//处理阶段
+            }
+
+            if(row.status=="PurchaseReject"){
+                //采购驳回
+                map.put("status","Processing");//异常状态-处理中
+                map.put("processing_stage","Purchase");//处理阶段
+            }
+        }
+        map.put("logistics_approver_time",$.now());//物流审批时间
+        //customsMap.put("logistics_approver_opinion",aux.opinion);//物流审批意见
+        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+    });
+}
+
+
+/**
+* 异常管理--》单证/关务审批
+* 描述: 1、仅可在状态为处理中、处理阶段为单证/关务、操作用户为单证/关务角色操作；
+        2、操作见[物流审批];
+        3、驳回时, 处理阶段统一为[承运商];
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_event_customs__approver = function($, namespace, request, response) {
+    logger.info("===================开始执行单证/关务审批按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;//获取弹出框数据
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+
+    });    
+}   
+
+
+
+
+/**
+* 异常管理--》采购审批
+* 描述: 1、仅可在状态为处理中、处理阶段为采购、操作用户为采购角色操作;
+        2、操作见[物流审批];
+        3、驳回时, 处理阶段统一为[承运商];
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_event_purchase_approver = function($, namespace, request, response) {
+    logger.info("===================开始执行单证/关务审批按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;//获取弹出框数据
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+      
+    });
+}   
