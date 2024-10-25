@@ -11,11 +11,15 @@
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
      <!-- 异常信息 -->
         <string length="200" name="one_level_abnormal" titleCode="model.tm_abnormal_event.one_level_abnormal" nullable="true" primaryKey="false" verboseName="一级异常"/>
         <string length="200" name="two_level_abnormal" titleCode="model.tm_abnormal_event.two_level_abnormal" nullable="true" primaryKey="false" verboseName="二级异常"/>
         <string length="200" name="abnormal_reason" titleCode="model.tm_abnormal_event.abnormal_reason" nullable="true" primaryKey="false" verboseName="异常原因"/>
         <string length="200" name="abnormal_file" titleCode="model.tm_abnormal_event.abnormal_file" nullable="true" primaryKey="false" verboseName="异常文件"/>
+        <string length="200" name="person_liable" titleCode="model.tm_abnormal_event.person_liable" nullable="true" primaryKey="false" verboseName="责任人"/>
+        <string length="200" name="occur_location" titleCode="model.tm_abnormal_event.occur_location" nullable="true" primaryKey="false" verboseName="发生地点"/>
+        <string length="200" name="occur_time" titleCode="model.tm_abnormal_event.occur_time" nullable="true" primaryKey="false" verboseName="发生时间"/>
      <!-- 业务单据 -->    
         <string length="200" name="order_base_id" titleCode="model.tm_abnormal_event.order_base_id" nullable="true" primaryKey="false" verboseName="基础订单ID"/>
         <string length="200" name="order_base_no" titleCode="model.tm_abnormal_event.order_base_no" nullable="true" primaryKey="false" verboseName="基础订单"/>
