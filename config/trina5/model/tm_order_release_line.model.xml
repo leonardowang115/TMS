@@ -26,7 +26,7 @@
         <string length="200" name="upstream_data_source" titleCode="model.tm_order_release_line.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/>
     <!-- 货物信息 -->  
         <string length="200" name="product_id" titleCode="model.tm_order_release_line.product_id" nullable="true" primaryKey="false" verboseName="货品ID"/>       
-        <string length="200" name="product" titleCode="model.tm_order_release_line.product" nullable="true" primaryKey="false" verboseName="货品名称"/>        
+        <string length="200" name="product_name" titleCode="model.tm_order_release_line.product_name" nullable="true" primaryKey="false" verboseName="货品名称"/>
         <string length="200" name="product_code" titleCode="model.tm_order_release_line.product_code" nullable="true" primaryKey="false" verboseName="货品代码"/>            
         <string length="200" name="category1" titleCode="model.tm_order_release_line.category1" nullable="true" primaryKey="false" verboseName="货品一级分类"/>       
         <string length="200" name="category2" titleCode="model.tm_order_release_line.category2" nullable="true" primaryKey="false" verboseName="货品二级分类"/>       

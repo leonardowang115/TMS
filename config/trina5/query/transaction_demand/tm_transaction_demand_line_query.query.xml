@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_transaction_demand_line" name="tm_transaction_demand_line_query" verboseName="tm_transaction_demand_line_query" sql="">
+    <join fetch="transaction_demand_no" localKey="transaction_demand_no" model="tm_transaction_demand" name="td" referKey="transaction_demand_no" title="运力需求"/>
+</query>

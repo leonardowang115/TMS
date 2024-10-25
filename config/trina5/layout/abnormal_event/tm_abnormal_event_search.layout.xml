@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="tm_abnormal_event_search" title="异常管理" use="lw-search-layout" query="tm_abnormal_event_query" pageLayout="tm_abnormal_event_page"
+ keyFields="code,shipment_no,order_base_no" loadData="true">
+    <toolbar use="lw-search-form">
+        <button title="新增" titleCode="layout.new" use="lw-button" event="new" permission="tm_abnormal_event_search/new" />
+        <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="abnormal_event_search.refresh" permission="abnormal_event_search/delete"/>
+        <button title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" use="lw-button" />
+    </toolbar>
+    <list use="lw-list" name="supplierData" index="true" multiple="true" editColumn="false" viewColumn="false">
+     <field name="expand" use="lw-list-expand" ignoreNameCheck="true">
+      <lw-card title="异常明细">
+        <list height="200" width="800" use="lw-list" query="tm_abnormal_event_cost" filterField="id" filterValueFromParentField="abnormal_event_id" index="true" multiple="false">
+          <field name="expense_item" align="center" title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.expense_item"/>
+          <field name="money" align="center" title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
+          <field name="currency" align="center" title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+          <field name="remark" align="center" title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
+          <field name="files" align="center" title="文件" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files"/>
+        </list>
+      </lw-card>
+    </field>
+        <field name="code" title="异常编码" use="lw-list-label" align="center" width="140" titleCode="layout.tm_abnormal_event_search.field.code"/>
+        <field name="shipment_no" title="运单号" use="lw-list-label" align="center" width="140" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
+        <field name="order_base_no" title="基础单号" use="lw-list-label" align="center" width="140" titleCode="layout.tm_abnormal_event_search.field.order_base_no"/>
+        <field name="one_level_abnormal" title="一级异常" use="lw-list-label" align="center" width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
+        <field name="two_level_abnormal" title="二级异常" use="lw-list-label" align="center" width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
+        <field name="status" title="异常状态" use="lw-list-label" align="center" width="120" titleCode="layout.tm_abnormal_event_search.field.status"/>
+        <field name="processing_stage" title="处理阶段" use="lw-list-label" align="center" width="120" titleCode="layout.tm_abnormal_event_search.field.processing_stage"/>
+        <field name="abnormal_reason" title="异常原因" use="lw-list-label" align="center" width="120" titleCode="layout.tm_abnormal_event_search.field.abnormal_reason"/>
+        <field name="abnormal_file" title="异常文件" use="lw-list-label" align="center" width="120" titleCode="layout.tm_abnormal_event_search.field.abnormal_file"/>
+        <field name="logistics_approver_user_name" title="物流审批人用户名" use="lw-list-label" align="center" width="150" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_user_name"/>
+        <field name="logistics_approver_name" title="物流审批人姓名" use="lw-list-label" align="center" width="150" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_name"/>
+        <field name="logistics_approver_time" title="物流审批时间" use="lw-list-label" align="center" width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_time"/>    
+        <field name="logistics_approver_opinion" title="物流审批意见" use="lw-list-label" align="center" width="150" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_opinion"/>
+        <field name="customs_approver_user_name" title="单证/关务审批人用户名" use="lw-list-label" align="center" width="150" titleCode="layout.tm_abnormal_event_search.field.customs_approver_user_name"/>
+        <field name="customs_approver_name" title="单证/关务审批人姓名" use="lw-list-label" align="center" width="150" titleCode="layout.tm_abnormal_event_search.field.customs_approver_name"/>
+        <field name="customs_approver_time" title="单证/关务审批时间" use="lw-list-label" align="center" width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.customs_approver_time"/>    
+        <field name="customs_approver_opinion" title="单证/关务审批意见" use="lw-list-label" align="center" width="150" titleCode="layout.tm_abnormal_event_search.field.customs_approver_opinion"/>
+        <field name="purchase_approver_user_name" title="采购审批人用户名" use="lw-list-label" align="center" width="150" titleCode="layout.tm_abnormal_event_search.field.purchase_approver_user_name"/>
+        <field name="purchase_approver_name" title="采购审批人姓名" use="lw-list-label" align="center" width="150" titleCode="layout.tm_abnormal_event_search.field.purchase_approver_name"/>
+        <field name="purchase_approver_time" title="采购审批时间" use="lw-list-label" align="center" width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.purchase_approver_time"/>    
+        <field name="purchase_approver_opinion" title="采购审批意见" use="lw-list-label" align="center" width="150" titleCode="layout.tm_abnormal_event_search.field.purchase_approver_opinion"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

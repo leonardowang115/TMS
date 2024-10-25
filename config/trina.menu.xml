@@ -94,6 +94,11 @@
 
 
   </menu>
+  <menu title="改造后组件业务" icon="list" order="10">
+    <item title="基础订单" link="/l/tm_order_base_search_main"/>
+    <item title="运单" link="/l/tm_shipment_search"/>
+    <item title="运力需求" link="/l/tm_transaction_demand_search"/>
+  </menu>
   <menu title="支架业务" icon="list" order="10">
     <menu title="基础数据" icon="address-book" order="10">
       <item title="供应商管理" link="/l/tms_supplier_search"/>
@@ -136,9 +141,9 @@
       <item title="供应商管理" link="/l/md_supplier_search"/>
       <item title="承运商管理" link="/l/md_servprov_search"/>
       <item title="交通港管理" link="/l/md_port_search"/>
-      <item title="运输地点管理" link="/l/tms_transportation_search"/>
-      <item title="项目信息管理" link="/l/tms_project_search"/>
-      <item title="系统参数管理" link="/l/tms_base_search"/>
+      <item title="运输地点管理" link="/l/md_transportation_search"/>
+      <item title="项目信息管理" link="/l/md_project_search"/>
+      <item title="系统参数管理" link="/l/md_base_data_search"/>
     </menu>
     <menu title="订单管理" icon="receipt" order="10">
       <item title="支架订单" link="/l/tms_order_release_search"/>
@@ -150,6 +155,9 @@
       <item title="国内支架运单" link="/l/tms_inland_shipment_search"/>
       <item title="国际支架运单" link="/l/tms_oversea_shipment_search"/>
     </menu>
+	<menu title="异常管理" icon="abnormal" order="10">
+	    <item title="异常管理" link="/l/tm_abnormal_event_search"/>
+	</menu>
     <menu title="结算管理" icon="clipboard" order="10">
       <!-- folder-open -->
       <item title="支架结算单" link="/l/tms_settlement_search"/>
