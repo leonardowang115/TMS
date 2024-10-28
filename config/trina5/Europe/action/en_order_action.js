@@ -139,7 +139,3 @@ actions.eu_order_push = function ($, namespace, request, response) {
     response.message = '操作完成';
 }
 
-
-3-3：3^3^3
-3=3-3-3：(3^3^3)-3=3^3^3……[(3^3^3)个3]
-3=3=3：3^3^3……[(3^3^3)个3]=3-3-3[(3^3^3)个3]
