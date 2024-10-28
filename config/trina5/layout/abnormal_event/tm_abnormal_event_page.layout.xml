@@ -3,7 +3,7 @@
    	<button title="保存" titleCode="layout.save" use="lw-button" event="save"  permission="tm_abnormal_event_page/save" />
       <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
   </toolbar>
-  <form use="lw-form" >tm_level_abnorma_query
+  <form use="lw-form" >
      <field name="code" title="异常编码" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.code"/>
      <field name="one_level_abnormal" title="一级异常" use="lw-text" colspan="6" required="true" titleCode="layout.tm_abnormal_event_page.field.one_level_abnormal" />
      <field name="two_level_abnormal" title="二级异常" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.two_level_abnormal"/>

@@ -29,7 +29,7 @@
            </lw-form>
         </button>
        <!--  承运商提交 -->
-        <button title="承运商提交" use="lw-button"  event="action" action="abnormal_event_carrier_submit"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+        <button title="承运商提交" use="lw-button"  event="action" action="abnormal_event_carrier_submit"  dialogSize="tiny" confirmMessage="是否提交？" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_carrier_submit" > 
           <attribute name="enabledJs">
             <![CDATA[
@@ -119,8 +119,60 @@
              </field>
           </lw-form> 
         </button>
-        <button title="单证/关务审批" use="lw-button"  event="action" action="abnormal_event_submit2"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"/>
-        <button title="采购审批" use="lw-button"  event="action" action="abnormal_event_submit3"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"/>
+     <!--  单证/关务审批 -->
+           <button title="单证/关务审批" use="lw-button"  event="action" action="abnormal_event_customs__approver"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+            titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs__approver" > 
+             <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if (row.status=='Processing' && row.processing_stage=='Customs') {
+                          totle = 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
+                    }
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+           </attribute>
+            <lw-form>
+              <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" required="true" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser">
+                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                   <attribute name="matchFields" value="user_gid,common_name"/>
+                   <attribute name="copyFrom" value="user_gid,common_name"></attribute>
+                   <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
+              </field>
+              <field colspan="12" name="pass" title="是否同意"  labelWidth="110px" use="lw-checkbox" required="true"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+              <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" required="true" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+          </lw-form> 
+        </button>
+     <!-- 采购审批 --> 
+        <button title="采购审批" use="lw-button"  event="action" action="abnormal_event_purchase_approver"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+          titleCode="layout.tm_abnormal_event_search.button.abnormal_event_purchase_approver" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if (row.status=='Processing' && row.processing_stage=='Purchase') {
+                          totle = 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
+                    }
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+           </attribute>
+            <lw-form>
+              <field colspan="12" name="pass" title="是否同意"  labelWidth="110px" use="lw-checkbox" required="true"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+              <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" required="true" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+          </lw-form> 
+        </button>  
         <button title="新增" titleCode="layout.new" use="lw-button" event="new" permission="tm_abnormal_event_search/new" />
         <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="tm_abnormal_event_search.refresh" permission="tm_abnormal_event_search/delete"/>
         <button title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" use="lw-button" />
@@ -177,7 +229,7 @@
         </lw-inner-search>
 
         <!-- 异常事件处理记录-->
-        <lw-inner-search name="correction" title="异常事件处理记录" query="tm_abnormal_event_correction" keyFields="processing_person" loadData="true">
+        <lw-inner-search name="correction" title="异常处理措施" query="tm_abnormal_event_correction" keyFields="processing_person" loadData="true">
             <dataset name="correction" query="tm_abnormal_event_correction" master="true" dynamic="true">
                 <restriction abnormal_event_id.in.1="!var rows=$$.tm_abnormal_event_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
             </dataset>

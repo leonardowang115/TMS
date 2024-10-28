@@ -11,11 +11,11 @@ eventHandlers.abnormal_event_delete_before = function ($, event) {
       logger.info("=====3333======"+allStatus.indexOf(header.status))
      //判断异常状态
      if(allStatus.indexOf(header.status) === -1){
-        throw '异常单据非新建或驳回状态，无法删除，请联系管理员！'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_delete_before.delete_status")
      }
      //判断当前用户是否与创建用户一致
      if(header.insert_user!=userName){
-        throw '非异常创建或发起人，无法删除，请联系管理员！'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_delete_before.delete_consistent")
      }
 }
 
@@ -53,8 +53,8 @@ actions.abnormal_event_handle = function($, namespace, request, response) {
     if(correctionList.size()>0){
         $.queryService.batchInsert("tm_abnormal_event_correction", correctionList);
     }
-    response.code="refresh"
-    response.message="处理成功"
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
   }
 
   
@@ -80,7 +80,8 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
         var map=common.hashMap();
         //判断当前用户是否与创建用户一致
         if(row.insert_user!=userName){
-            throw '非异常创建或发起人，无法提交，请联系管理员！'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
+
         }
         
         //===新建时承运商操作或者物流驳回，异常状态更新为[已提交]，处理阶段更新为[物流];
@@ -199,7 +200,7 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
         var map = common.hashMap();
         //判断当前用户是否与创建用户一致
         if(row.insert_user!=userName){
-            throw '非异常创建或发起人，无法提交，请联系管理员！'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
         }
         //获取运单、订单用户信息；查询用户
         var approverName = row.shipment==null?row.ob__insert_user:row.shipment__insert_user;
@@ -254,7 +255,7 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
             }
         }
         map.put("logistics_approver_time",$.now());//物流审批时间
-        //customsMap.put("logistics_approver_opinion",aux.opinion);//物流审批意见
+        //map.put("logistics_approver_opinion",aux.opinion);//物流审批意见
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
     });
 }
@@ -274,9 +275,28 @@ actions.abnormal_event_customs__approver = function($, namespace, request, respo
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var aux = actionData.aux;//获取弹出框数据
+    var userName = $.userName;//当前登录用户
     //===循环处理提交记录====
     rows.forEach(function(row){
-
+        var map = common.hashMap();
+        if(aux.pass==true){//审批通过
+            map.put("status","Processing");//异常状态-处理中
+            map.put("processing_stage","Purchase");//处理阶段-采购
+        
+        }else{
+            //驳回操作
+            map.put("status","CustomsReject");//异常状态-关务驳回
+            map.put("processing_stage","Carrier");//处理阶段-承运商
+        }
+         map.put("customs_approver_time",$.now());//关务审批时间
+         map.put("customs_approver_opinion",aux.opinion);//关务审批意见
+        //获取用户信息    
+        var userDate = $.queryService.select("user").eq("user_gid", userName).find();
+        if(userDate!=null){
+            map.put("customs_approver_user_name",approverName);//关务审批人--当前操作用户
+            map.put("customs_approver_name",userDate.common_name);//关务审批人姓名
+        }
+        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
     });    
 }   
 
@@ -292,13 +312,46 @@ actions.abnormal_event_customs__approver = function($, namespace, request, respo
 * @auth hss 20241025
 */
 actions.abnormal_event_purchase_approver = function($, namespace, request, response) {
-    logger.info("===================开始执行单证/关务审批按钮========================")
+    logger.info("===================开始执行》采购审批按钮========================")
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var aux = actionData.aux;//获取弹出框数据
     //===循环处理提交记录====
     rows.forEach(function(row){
-      
+        var map = common.hashMap();
+        if(aux.pass==true){//审批通过
+            map.put("status","Closed");//异常状态-关闭
+            map.put("processing_stage","Complete");//处理阶段-处理完成
+        
+        }else{
+            //驳回操作
+            map.put("status","PurchaseReject");//异常状态-采购驳回
+            map.put("processing_stage","Carrier");//处理阶段-承运商
+        }
+        map.put("purchase_approver_time",$.now());//采购审批时间
+        map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
+       //获取用户信息    
+       var userDate = $.queryService.select("user").eq("user_gid", userName).find();
+       if(userDate!=null){
+           map.put("purchase_approver_user_name",approverName);//采购审批人--当前操作用户
+           map.put("purchase_approver_name",userDate.common_name);//采购审批人姓名
+       }
+       $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update(); 
     });
+}   
+
+
+/**
+* 异常管理--》异常事件处理记录
+* 描述: 承运商、物流、单证/关务、采购审批操作的时候，把操作日志记录处理表。
+* @param $  user用户; opinion意见措施;
+* @auth hss 20241028
+*/
+common.abnormal_event_log = function($,time, user, opinion) {
+      var logMap = common.hashMap();
+          logMap.put("processing_time",time);//操作时间
+          logMap.put("processing_person",user);//操作用户
+          logMap.put("handling_measures",opinion);//措施意见files
+      $.queryService.insert("tm_abnormal_event_correction", logMap);      
 }   
