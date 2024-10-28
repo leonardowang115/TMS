@@ -146,7 +146,7 @@
       <item title="系统参数管理" link="/l/md_base_data_search"/>
     </menu>
     <menu title="订单管理" icon="receipt" order="10">
-      <item title="支架订单" link="/l/tms_order_release_search"/>
+      <item title="支架订单" link="/l/tm_zj_order_release_search"/>
       <item title="国内支架订单" link="/l/tms_inland_order_release_search"/>
       <item title="国际支架订单" link="/l/tms_oversea_order_release_search"/>
     </menu>

@@ -136,7 +136,7 @@
     <choice category="confirm_status" seq="100" value="BS_NEW" label="BS Unconfirmed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="confirm_status" seq="100" value="OR_CONFIRMED" label="OR Confirmed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="confirm_status" seq="100" value="OR_NEW" label="OR Unconfirmed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-    <!--确认状态-->
+    <!--运输状态-->
     <choice category="transport_status" seq="100" value="BS_ARRIVAL" label="Arrived" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="transport_status" seq="100" value="BS_CLOSED_OVERTIME" label="BS_CLOSED_OVERTIME" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="transport_status" seq="100" value="BS_DEPARTURE" label="Departed" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -157,5 +157,14 @@
     <choice category="settlement_stage" seq="100" value="SER_AUDIT" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="settlement_stage" seq="100" value="SH_FIN_APPROVED" label="审核通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="settlement_stage" seq="100" value="SH_FIN_END" label="对账完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--运输订单确认状态-->
+    <choice category="support_confirm_status" seq="100" value="OR_NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="support_confirm_status" seq="100" value="OR_CONFIRMED" label="已确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="support_confirm_status" seq="100" value="OR_CANCEL" label="取消确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <!--调度状态-->
+    <choice category="support_dispatch_status" seq="100" value="OR_NOT_PLANNED" label="未调度" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="support_dispatch_status" seq="100" value="OR_PLANNED" label="调度成功" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="support_dispatch_status" seq="100" value="OR_PLANNED_CANCEL" label="取消调度" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="support_dispatch_status" seq="100" value="OR_PLAN_FAILED" label="调度失败" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 
 </datas>
