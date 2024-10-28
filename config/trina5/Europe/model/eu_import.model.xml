@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="导入记录" managed="true">
+    <fields>
+        <string name="file_name" verboseName="文件名称" length="200" titleCode="model.eu_import.file_name" />
+        <string name="file_code" verboseName="文件编码" length="200" titleCode="model.eu_import.file_code" />
+    </fields>
+
+</model>
