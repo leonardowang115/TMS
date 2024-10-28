@@ -12,7 +12,7 @@
      <field name="person_liable" title="责任人" use="lw-text"  colspan="6"  titleCode="layout.tm_abnormal_event_page.field.person_liable"/>
      <field name="processing_stage"  title="处理阶段" use="lw-select" colspan="6"  category="processing_stage" default="Carrier" titleCode="layout.tm_abnormal_event_page.field.processing_stage"/>
      <field name="occur_location" title="发生地点" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.occur_location"/> 
-     <field name="occur_time" title="发生时间" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.occur_time"/> 
+     <field name="occur_time" title="发生时间" use="lw-date" colspan="6" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/> 
      <field name="shipment_id" title="运单ID" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.shipment_id"/> 
      <field name="shipment_no"   title="运单号" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.shipment_no"/>
      <field name="order_base_id" title="基础订单ID" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.order_base_id"/> 
