@@ -21,17 +21,16 @@
 
 
     <!--基础数据-位置md_location-位置类型-->
-    <choice category="location_type" seq="100" value="Country"  label="国家" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="location_type" seq="100" value="Division"  label="行政区划" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="location_type" seq="100" value="Port"  label="交通港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="location_type" seq="100" value="Warehouse"  label="仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="location_type" seq="100" value="WarehouseArea"  label="库区" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="location_type" seq="100" value="Location"  label="运输地点" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="location_type" seq="100" value="division"  label="行政区划" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="location_type" seq="100" value="port"  label="交通港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="location_type" seq="100" value="warehouse"  label="仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="location_type" seq="100" value="warehouse_area"  label="库区" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="location_type" seq="100" value="location"  label="运输地点" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <!--基础数据-位置md_location-行政区划类型-->
-    <choice category="division_type" seq="100" value="Country"  label="国家" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="division_type" seq="100" value="Province"  label="省州郡" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="division_type" seq="100" value="City"  label="城市" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="division_type" seq="100" value="District"  label="区县" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="division_type" seq="100" value="country"  label="国家" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="division_type" seq="100" value="province"  label="省州郡" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="division_type" seq="100" value="city"  label="城市" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="division_type" seq="100" value="district"  label="区县" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <!--基础订单-箱型箱量-改单标识-->
     <choice category="改单标识" seq="100" value="U"  label="修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="改单标识" seq="100" value="I"  label="新增" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
