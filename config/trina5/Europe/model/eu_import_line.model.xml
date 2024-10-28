@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="导入明细" managed="true">
+    <fields>
+        <bigInteger name="import_id" verboseName="导入ID" titleCode="model.eu_import_line.import_id" nullable="false" />
+        <integer name="excel_row" verboseName="excel行号" titleCode="model.eu_import_line.excel_row" />
+        <string name="bill_no" verboseName="业务主键" length="500" titleCode="model.eu_import_line.bill_no" />
+        <string name="message" verboseName="提示信息" length="500" titleCode="model.eu_import_line.message" />
+        <string name="import_status" verboseName="导入状态" length="10" titleCode="model.eu_import_line.import_status" />
+    </fields>
+    <indices>
+        <index>
+            <field>import_id</field>
+        </index>
+    </indices>
+</model>
