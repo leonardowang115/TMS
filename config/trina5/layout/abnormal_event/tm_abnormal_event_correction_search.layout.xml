@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="tm_abnormal_event_correction_search" title="异常事件处理记录" use="lw-search-layout" query="tm_abnormal_event_correction" pageLayout=""
+ keyFields="" loadData="true">
+    <toolbar use="lw-search-form">
+        <button title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" use="lw-button" />
+    </toolbar>
+    <list use="lw-list" name="correctionData" index="true" multiple="true" editColumn="false" viewColumn="false">
+        <field name="processing_time"  title="处理时间" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_correction_search.field.processing_time"/>
+        <field name="processing_location"  title="处理地点" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_correction_search.field.processing_location"/>
+        <field name="processing_person"  title="处理人" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_correction_search.field.processing_person"/>
+        <field name="handling_measures"  title="处理措施" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_correction_search.field.handling_measures"/>
+        <field name="files"  title="文件" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_correction_search.field.files"/>
+    </list>
+    <paging use="lw-paging" />
+   
+</layout>

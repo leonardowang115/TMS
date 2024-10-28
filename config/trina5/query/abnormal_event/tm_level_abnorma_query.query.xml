@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="md_base_data" name="tm_level_abnorma_query" verboseName="一二级异常" 
+sql="query_type='LOGISTICS_ABNORMAL'" />
+

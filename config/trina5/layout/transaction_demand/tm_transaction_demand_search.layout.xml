@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="transaction_demand_search" title="运力需求" use="lw-search-layout" query="tm_transaction_demand_query" pageLayout="" keyFields="" loadData="false" afterPagingRawEvent="">
+<layout name="tm_transaction_demand_search" title="运力需求" use="lw-search-layout" query="tm_transaction_demand_query" pageLayout="tm_transaction_demand_page" keyFields="" loadData="false" afterPagingRawEvent="lines.refresh">
     <toolbar use="lw-search-form">
-        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\shipment_query_export" ></button>
+        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\transaction_demand_batch_import" ></button>
+        <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
+        <button title="导入" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="layout.refresh" queryFields="code,action" queryFieldsFrom="\transaction_demand_batch_import,\transaction_demand_batch_import" permission="">
+            <form use="lw-form">
+                <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />
+            </form>
+        </button>
     </toolbar>
-    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="true">
+        <attribute name="selectedJs">
+            <![CDATA[
+            EventBus.$emit('lines.refresh');
+          ]]>
+        </attribute>
         <field use="lw-list-label" name="transaction_demand_no" title="编号" titleCode="layout.tm_transaction_demand_search.transaction_demand_no" width="100"/>
         <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.tm_transaction_demand_search.data_source" width="100"/>
         <field use="lw-list-label" name="execute_bu" title="BU" titleCode="layout.tm_transaction_demand_search.execute_bu" width="100"/>
@@ -21,8 +32,8 @@
     </list>
     <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
     <div use="lw-tabs" colspan="24">
-        <lw-inner-search name="line" title="运力需求" query="tm_transaction_demand_line_query" keyFields="transaction_demand_no" loadData="true">
-            <dataset name="line" query="tm_transaction_demand_line_query" master="true" dynamic="true">
+        <lw-inner-search name="lines" title="运力需求明细" query="tm_transaction_demand_line_query" keyFields="td__transaction_demand_no" loadData="true">
+            <dataset name="lines" query="tm_transaction_demand_line_query" master="true" dynamic="true">
                 <restriction transaction_demand_no.in.1="!var a= $$.tm_transaction_demand_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.transaction_demand_no}else{b=b+','+row.transaction_demand_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
@@ -39,7 +50,7 @@
                 <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_transaction_demand_search.packaging_specifications" width="100"/>
                 <field use="lw-list-label" name="packages_number" title="包装件数" titleCode="layout.tm_transaction_demand_search.packages_number" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="hs_code" title="HS CODE" titleCode="layout.tm_transaction_demand_search.hs_code" width="100" enabledJs="false" editable="false" />
-                <field use="lw-list-label" name="estimated_value_of_goods" title="预计货值" titleCode="layout.tm_transaction_demand_search.estimated_value_of_goods" width="100" enabledJs="false" editable="false" type="date"/>
+                <field use="lw-list-label" name="estimated_value_of_goods" title="预计货值" titleCode="layout.tm_transaction_demand_search.estimated_value_of_goods" width="100" enabledJs="false" editable="false"/>
                 <field use="lw-list-label" name="weight" title="货重(KG)" titleCode="layout.tm_transaction_demand_search.weight" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_transaction_demand_search.dest_location_name" width="150"/>
                 <field use="lw-list-label" name="dest_location_name" title="目的地名称" titleCode="layout.tm_transaction_demand_search.data_source" width="100"/>
@@ -48,11 +59,12 @@
                 <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.tm_transaction_demand_search.inco_term" width="100"/>
                 <field use="lw-list-label" name="start_time" title="运输开始时间" titleCode="layout.tm_transaction_demand_search.start_time" width="100" type="date"/>
                 <field use="lw-list-label" name="end_time" title="运输截至时间" titleCode="layout.tm_transaction_demand_search.end_time" width="100" type="date"/>
-                <field use="lw-list-label" name="delivery_time" title="货好时间" titleCode="layout.tm_transaction_demand_search.end_time" width="100"/>
-                <field use="lw-list-label" name="quantity_of_goods" title="货量(MV)" titleCode="layout.tm_transaction_demand_search.quantity_of_goods" width="100" type="date"/>
-                <field use="lw-list-label" name="require_eta" title="客户要求ETD" titleCode="layout.tm_transaction_demand_search.require_eta" width="100" enabledJs="false" editable="false" type="date"/>
-                <field use="lw-list-label" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_search.require_eta_port" width="150" enabledJs="false" editable="false" type="date"/>
-                <field use="lw-list-label" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_search.require_eta_site" width="150" enabledJs="false" editable="false" type="date"/>
+                <field use="lw-list-label" name="transportation_efficiency" title="运输时效" titleCode="layout.tm_transaction_demand_search.transportation_efficiency" width="100"/>
+                <field use="lw-list-label" name="delivery_time" title="货好时间" titleCode="layout.tm_transaction_demand_search.end_time" width="100" type="date"/>
+                <field use="lw-list-label" name="quantity_of_goods" title="货量(MV)" titleCode="layout.tm_transaction_demand_search.quantity_of_goods" width="100" />
+                <field use="lw-list-label" name="require_etd" title="客户要求ETD" titleCode="layout.tm_transaction_demand_search.require_etd" width="100" enabledJs="false" editable="false" type="date"/>
+                <field use="lw-list-label" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_search.require_eta_port" width="150" enabledJs="false" editable="false"/>
+                <field use="lw-list-label" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_search.require_eta_site" width="150" enabledJs="false" editable="false"/>
                 <field use="lw-list-label" name="label" title="标号" titleCode="layout.tm_transaction_demand_search.label" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_transaction_demand_search.remark" width="100"/>
                 <field use="lw-list-label" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_search.technical_appendix" width="100"/>

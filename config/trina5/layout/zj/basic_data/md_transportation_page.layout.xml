@@ -4,20 +4,20 @@
         <lw-button title="返回" titleCode="layout.back" event="back"/>
     </lw-toolbar>
     <lw-form>
-        <lw-text name="code" title="运输地点标识" labelWidth="90px" colspan="6" enabledByStatus="new" required="true"/>
-        <lw-text name="name" title="运输地点名称" labelWidth="90px" colspan="6" enabled="true" required="true"/>
-        <lw-select name="type" title="地点类型" labelWidth="90px" colspan="6" category="运输地点类型" enabled="true" required="true" enabledValues="客商,仓库工厂"/>
-        <lw-select name="is_active" title="是否激活" labelWidth="90px" colspan="6" category="是否" enabled="true" required="false"/>
+        <lw-text name="code" title="运输地点标识" titleCode="layout.md_transportation_page.field.code" labelWidth="90px" colspan="6" enabledByStatus="new" required="true"/>
+        <lw-text name="name" title="运输地点名称" titleCode="layout.md_transportation_page.field.name" labelWidth="90px" colspan="6" enabled="true" required="true"/>
+        <lw-select name="type" title="地点类型" titleCode="layout.md_transportation_page.field.type" labelWidth="90px" colspan="6" category="运输地点类型" enabled="true" required="true" enabledValues="客商,仓库工厂"/>
+        <lw-select name="is_active" title="是否激活" titleCode="layout.md_transportation_page.field.is_active" labelWidth="90px" colspan="6" category="是否" enabled="true" required="false"/>
         <lw-empty colspan="24"/>
 
-        <field name="refer_code" title="所属供应商" use="lw-auto" valueField="code" labelWidth="90px" colspan="6" api="md_supplier_query/auto" dynamic="true" selectionOnly="true">
+        <field name="refer_code" title="所属供应商"  titleCode="layout.md_transportation_page.field.refer_code" use="lw-auto" valueField="code" labelWidth="90px" colspan="6" api="md_supplier_query/auto" dynamic="true" selectionOnly="true">
             <attribute name="matchFields" value="code"/>
             <attribute name="copyFrom" value="code,id"/>
             <attribute name="copyTo" value="refer_code,refer_id"/>
         </field>
-        <lw-text name="refer_id" title="供应商ID" labelWidth="90px" colspan="6" visiableJs="false"/>
+        <lw-text name="refer_id" title="供应商ID" titleCode="layout.md_transportation_page.field.refer_id"  labelWidth="90px" colspan="6" visiableJs="false"/>
 
-        <lw-select name="is_party_default" title="是否默认地址" labelWidth="90px" colspan="6" category="是否" required="false">
+        <lw-select name="is_party_default" title="是否默认地址" titleCode="layout.md_transportation_page.field.is_party_default" labelWidth="90px" colspan="6" category="是否" required="false">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = false;
@@ -30,15 +30,15 @@
             </attribute>
         </lw-select>
 
-        <lw-select name="tbu" title="是否支架地址" labelWidth="90px" colspan="6" category="是否" enabled="true" required="false"/>
-        <lw-select name="cmbu" title="是否组件地址" labelWidth="90px" colspan="6" category="是否" enabled="true" required="false"/>
+        <lw-select name="tbu" title="是否支架地址" titleCode="layout.md_transportation_page.field.tbu" labelWidth="90px" colspan="6" category="是否" enabled="true" required="false"/>
+        <lw-select name="cmbu" title="是否组件地址" titleCode="layout.md_transportation_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" enabled="true" required="false"/>
         <lw-empty colspan="24"/>
 
-        <lw-text name="province" title="省份" labelWidth="90px" colspan="6" enabled="true" required="false"/>
-        <lw-text name="city" title="城市" labelWidth="90px" colspan="6" enabled="true" required="false"/>
-        <lw-text name="zone" title="区域" labelWidth="90px" colspan="6" enabled="true" required="false"/>
+        <lw-text name="province" title="省份" titleCode="layout.md_transportation_page.field.province" labelWidth="90px" colspan="6" enabled="true" required="false"/>
+        <lw-text name="city" title="城市" titleCode="layout.md_transportation_page.field.city" labelWidth="90px" colspan="6" enabled="true" required="false"/>
+        <lw-text name="zone" title="区域" titleCode="layout.md_transportation_page.field.zone" labelWidth="90px" colspan="6" enabled="true" required="false"/>
         <lw-empty colspan="24"/>
-        <lw-textarea name="description" title="详细地址" labelWidth="90px" colspan="12" rows="6" enabled="true" required="false"/>
+        <lw-textarea name="description" title="详细地址" titleCode="layout.md_transportation_page.field.description" labelWidth="90px" colspan="12" rows="6" enabled="true" required="false"/>
     </lw-form>
 
 </layout>
