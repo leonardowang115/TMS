@@ -6,7 +6,7 @@
         <string decimalPlaces="0" length="200" name="code" titleCode="model.md_organization.code" nullable="true" primaryKey="false" verboseName="系统代码"/>
         <string decimalPlaces="0" length="200" name="refer_id" titleCode="model.md_organization.refer_id" nullable="true" primaryKey="false" verboseName="外部系统ID"/>
         <string decimalPlaces="0" length="200" name="refer_code" titleCode="model.md_organization.refer_code" nullable="true" primaryKey="false" verboseName="外部系统CODE"/>
-        <string decimalPlaces="0" length="200" name="type" titleCode="model.md_organization.type" nullable="true" primaryKey="false" verboseName="机构类型"/>
+        <choice choicesCategory="organization_type" decimalPlaces="0" length="200" name="type" titleCode="model.md_organization.type" nullable="false" primaryKey="false" verboseName="机构类型"/>
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_organization.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
