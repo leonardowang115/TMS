@@ -4,10 +4,10 @@
         <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
     <lw-form>
-        <lw-text name="project_code" title="项目编码" colspan="10"  enabled="true"/>
-        <lw-text name="project_name" title="项目名称" colspan="10"  enabled="true"/>
-        <lw-text name="description" title="项目说明" colspan="10" enabled="true"/>
-        <lw-select name="is_active" category="是否激活" title="是否启用" colspan="10" enabled="true"/>
+        <lw-text name="project_code" title="项目编码" titleCode="layout.md_project_page.field.project_code" colspan="10"  enabled="true"/>
+        <lw-text name="project_name" title="项目名称" titleCode="layout.md_project_page.field.project_name" colspan="10"  enabled="true"/>
+        <lw-text name="description" title="项目说明" titleCode="layout.md_project_page.field.description" colspan="10" enabled="true"/>
+        <lw-select name="is_active" category="是否激活" title="是否启用" titleCode="layout.md_project_page.field.is_active" colspan="10" enabled="true"/>
     </lw-form>
 
 </layout>
