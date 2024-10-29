@@ -1,5 +1,18 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <menu>
+  <menu title="标准流程" icon="list" order="10">
+    <menu title="基础数据" icon="address-book" order="10">
+      <menu title="位置" icon="address-book" order="10">
+        <item title="位置" link="/l/md_location_search"/>
+        <item title="行政区" link="/l/md_division_search"/>
+        <item title="交通港" link="/l/md_port_search"/>
+        <item title="运输地点" link="/l/md_transportation_search"/>
+      </menu>
+    </menu>
+    <item title="基础订单" link="/l/tm_order_base_search_main"/>
+    <item title="运单" link="/l/tm_shipment_search"/>
+    <item title="运力需求" link="/l/tm_transaction_demand_search"/>
+  </menu>
   <menu title="OTM定制" icon="list" order="10">
     <item title="轨迹跟踪" link="/l/map_vehicle_track_search_main"/>
     <item title="集装箱箱型维护" link="/l/container_type_mainLayout"/>
@@ -93,11 +106,6 @@
     <item title="回单管理报表" link="/l/receipt_management_report_search"/>
 
 
-  </menu>
-  <menu title="改造后组件业务" icon="list" order="10">
-    <item title="基础订单" link="/l/tm_order_base_search_main"/>
-    <item title="运单" link="/l/tm_shipment_search"/>
-    <item title="运力需求" link="/l/tm_transaction_demand_search"/>
   </menu>
   <menu title="支架业务" icon="list" order="10">
     <menu title="基础数据" icon="address-book" order="10">
