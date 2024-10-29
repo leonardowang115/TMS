@@ -6,6 +6,7 @@
         <item title="位置" link="/l/md_location_search"/>
         <item title="行政区" link="/l/md_division_search"/>
         <item title="交通港" link="/l/md_port_search"/>
+        <item title="仓库库区" link="/l/md_warehouse_all_search"/>
         <item title="运输地点" link="/l/md_transportation_search"/>
       </menu>
     </menu>

@@ -3,7 +3,7 @@
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_warehouse_area_query/new"/>
     </toolbar>
-    <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="true" viewColumn="true">
+    <list use="lw-list" name="mdWarehouseAreaData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="库区代码" titleCode="layout.md_warehouse_area_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="库区名称" titleCode="layout.md_warehouse_area_search.field.name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_warehouse_area_search.field.full_name"/>
