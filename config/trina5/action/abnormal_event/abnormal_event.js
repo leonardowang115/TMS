@@ -355,3 +355,33 @@ common.abnormal_event_log = function($,time, user, opinion) {
           logMap.put("handling_measures",opinion);//措施意见files
       $.queryService.insert("tm_abnormal_event_correction", logMap);      
 }   
+
+/**
+* 异常管理--》新增保存
+* 描述: 1、单选一条基础订单/运单，点击[新建异常]按钮；
+        2、界面弹出异常录入弹窗, 弹窗提供异常事件头信息录入、费用明细录入;
+        3、弹窗提供三个按钮:
+            3.1、取消：关闭弹窗，无逻辑处理；
+            3.2、确定：提交弹窗上的异常及费用明细信息至后台校验并保存至数据库，关闭弹窗；
+            3.3、保存并新增：提交弹窗上的异常及费用明细信息至后台校验并保存至数据库，不关闭弹窗并清空信息，使得用户可以录入下一条异常及其费用明细。
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_new_save = function($, namespace, request, response) {
+    logger.info("===================开始执行》新增异常按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;//获取弹出框数据
+    var headerMap = common.hashMap();
+        headerMap.put("one_level_abnormal",time);//一级异常
+        headerMap.put("two_level_abnormal",user);//二级异常
+        headerMap.put("person_liable",time);//责任人
+        headerMap.put("occur_location",user);//发生地点
+        headerMap.put("occur_time",time);//发生时间
+        headerMap.put("abnormal_reason",user);//异常原因
+        headerMap.put("abnormal_file",time);//异常文件
+   logger.info(aux)
+   logger.info(aux.header.one_level_abnormal);
+   logger.info(aux.lines);
+ }
