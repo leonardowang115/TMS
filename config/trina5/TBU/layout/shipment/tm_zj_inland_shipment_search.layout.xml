@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_zj_inland_shipment_search" title="国内支架运单" titleCode="layout.tm_zj_inland_shipment_search" use="lw-search-layout" query="tm_zj_inland_shipment" pageLayout="tm_zj_inland_shipment_page" keyFields="shipment_no,order_no,project_code,bl_no,insert_user" loadData="false">
+    <toolbar use="lw-search-form">
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+            date1;
+          ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date2 = new Date(d.getTime() + 1000*60*60*24);
+            date2;
+          ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="tms_inland_shipment_data" index="true" multiple="true" editColumn="true" viewColumn="false" enableSelectAll="true">
+        <field use="lw-list-label" width="110" name="shipment_no" title="运单号" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_no"/>
+        <field use="lw-list-label" width="70" name="complete_status_label" title="运单状态" titleCode="layout.tm_zj_inland_shipment_search.field.complete_status_label"/>
+        <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_inland_shipment_search.field.order_no"/>
+        <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_type_label"/>
+        <field use="lw-list-label" width="110" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_inland_shipment_search.field.current_node_label"/>
+        <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_shipment_search.field.channel"/>
+        <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_zj_inland_shipment_search.field.sales_area"/>
+        <field use="lw-list-label" width="135" name="project_code" title="项目编号" titleCode="layout.tm_zj_inland_shipment_search.field.project_code"/>
+        <field use="lw-list-label" width="135" name="project_name" title="项目名称" titleCode="layout.tm_zj_inland_shipment_search.field.project_name"/>
+        <field use="lw-list-label" width="135" name="total_mw" title="项目容量" titleCode="layout.tm_zj_inland_shipment_search.field.total_mw"/>
+        <field use="lw-list-label" width="120" name="equipment" title="车型" titleCode="layout.tm_zj_inland_shipment_search.field.equipment"/>
+        <field use="lw-list-label" width="135" name="source_location_name" title="起始地" titleCode="layout.tm_zj_inland_shipment_search.field.source_location_name"/>
+        <field use="lw-list-label" width="135" name="dest_location_name" title="目的地" titleCode="layout.tm_zj_inland_shipment_search.field.dest_location_name"/>
+        <field use="lw-list-label" width="135" name="pi_no" title="PI号" titleCode="layout.tm_zj_inland_shipment_search.field.pi_no"/>
+        <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_inland_shipment_search.field.total_actual_cost"/>
+        <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_inland_shipment_search.field.total_base_cost"/>
+        <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_zj_inland_shipment_search.field.currency"/>
+        <field use="lw-list-label" width="135" name="supplier" title="产品供应商" titleCode="layout.tm_zj_inland_shipment_search.field.supplier"/>
+        <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_inland_shipment_search.field.carrier"/>
+        <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_zj_inland_shipment_search.field.bl_no"/>
+        <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_zj_inland_shipment_search.field.transport_mode"/>
+        <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_zj_inland_shipment_search.field.cost_center"/>
+        <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_zj_inland_shipment_search.field.budget_number"/>
+        <field use="lw-list-label" width="135" name="clearing_company_name" title="结算公司" titleCode="layout.tm_zj_inland_shipment_search.field.clearing_company_name"/>
+        <field use="lw-list-label" width="135" name="eflow" title="eflow号" titleCode="layout.tm_zj_inland_shipment_search.field.eflow"/>
+        <field use="lw-list-label" width="135" name="order_type" title="订单类型" titleCode="layout.tm_zj_inland_shipment_search.field.order_type"/>
+        <field use="lw-list-label" width="135" name="business_type" title="业务类型" titleCode="layout.tm_zj_inland_shipment_search.field.business_type"/>
+        <field use="lw-list-label" width="135" name="truck_no" title="车牌号" titleCode="layout.tm_zj_inland_shipment_search.field.truck_no"/>
+        <field use="lw-list-label" width="135" name="driver_name" title="司机姓名及身份证" titleCode="layout.tm_zj_inland_shipment_search.field.driver_name"/>
+        <field use="lw-list-label" width="135" name="driver_tel" title="司机电话" titleCode="layout.tm_zj_inland_shipment_search.field.driver_tel"/>
+        <field use="lw-list-label" width="135" name="local_etd" title="预计提货时间" type="datetime" titleCode="layout.tm_zj_inland_shipment_search.field.local_etd"/>
+        <field use="lw-list-label" width="135" name="expected_arrival_factory_time" title="预计到厂时间" titleCode="layout.tm_zj_inland_shipment_search.field.expected_arrival_factory_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="actual_arrival_factory_time" title="实际到厂时间" titleCode="layout.tm_zj_inland_shipment_search.field.actual_arrival_factory_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="expected_leave_factory_time" title="预计离厂时间" titleCode="layout.tm_zj_inland_shipment_search.field.expected_leave_factory_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="local_atd" title="实际离厂时间" titleCode="layout.tm_zj_inland_shipment_search.field.local_atd" type="datetime"/>
+        <field use="lw-list-label" width="135" name="local_eta" title="预计到达时间" titleCode="layout.tm_zj_inland_shipment_search.field.local_eta" type="datetime"/>
+        <field use="lw-list-label" width="135" name="report_location" title="上报地点" titleCode="layout.tm_zj_inland_shipment_search.field.report_location"/>
+        <field use="lw-list-label" width="135" name="local_ata" title="实际到达时间" titleCode="layout.tm_zj_inland_shipment_search.field.local_ata" type="datetime"/>
+        <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_zj_inland_shipment_search.field.land_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_zj_inland_shipment_search.field.land_rate_label"/>
+        <field use="lw-list-label" width="135" name="customer_sign_time" title="签收时间" titleCode="layout.tm_zj_inland_shipment_search.field.customer_sign_time" type="datetime"/>
+        <field use="lw-list-images" width="100" name="pod_file" title="POD文件" titleCode="layout.tm_zj_inland_shipment_search.field.pod_file"/>
+        <field use="lw-list-label" width="135" name="pod_upload_time" title="POD上传时间" titleCode="layout.tm_zj_inland_shipment_search.field.pod_upload_time" type="datetime"/>
+        <field use="lw-list-label" width="70" name="project_manager_label" title="项目经理" titleCode="layout.tm_zj_inland_shipment_search.field.project_manager_label"/>
+        <field use="lw-list-label" width="135" name="order_remark" title="备注" titleCode="layout.tm_zj_inland_shipment_search.field.order_remark"/>
+        <field use="lw-list-label" width="100" name="send_meandate_user_label" title="委托书发送人" titleCode="layout.tm_zj_inland_shipment_search.field.send_meandate_user_label"/>
+        <field use="lw-list-label" width="130" name="send_email_date" type="datetime" title="委托书发送时间" titleCode="layout.tm_zj_inland_shipment_search.field.send_email_date"/>
+        <field use="lw-list-label" width="70" name="log_email" title="物流邮件" titleCode="layout.tm_zj_inland_shipment_search.field.log_email"/>
+        <field use="lw-list-label" width="135" name="bs_close_user_label" title="运单关闭人" titleCode="layout.tm_zj_inland_shipment_search.field.bs_close_user_label"/>
+        <field use="lw-list-label" width="135" name="bs_close_time" title="运单关闭时间" titleCode="layout.tm_zj_inland_shipment_search.field.bs_close_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="bs_close_reason" title="运单关闭原因" titleCode="layout.tm_zj_inland_shipment_search.field.bs_close_reason"/>
+
+        <field use="lw-list-label" width="130" name="log_confirm_time" title="物流确认时间" titleCode="layout.tm_zj_inland_shipment_search.field.log_confirm_time" type="datetime"/>
+        <field use="lw-list-label" width="100" name="log_confirm_user_label" title="物流确认人" titleCode="layout.tm_zj_inland_shipment_search.field.log_confirm_user_label"/>
+        <field use="lw-list-label" width="130" name="opr_confirm_time" title="项目经理确认时间" titleCode="layout.tm_zj_inland_shipment_search.field.opr_confirm_time" type="datetime"/>
+        <field use="lw-list-label" width="100" name="opr_confirm_user_label" title="项目经理确认人" titleCode="layout.tm_zj_inland_shipment_search.field.opr_confirm_user_label"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_zj_inland_shipment_search.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_zj_inland_shipment_search.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_zj_inland_shipment_search.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_zj_inland_shipment_search.field.update_user_label"/>
+    </list>
+    <paging use="lw-paging" />
+
+</layout>

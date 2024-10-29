@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_zj_inland_shipment" model="tm_shipment" sql="tm_zj_inland_shipment.order_type='国内支架' and tm_zj_inland_shipment.execute_bu='TBU'">
+
+</query>
