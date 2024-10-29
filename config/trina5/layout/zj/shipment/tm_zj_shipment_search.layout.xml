@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_zj_shipment_search" title="支架运单" use="lw-search-layout" query="tm_zj_shipment_query" pageLayout="tm_zj_shipment_page" keyFields="shipment_no,order_release_id,project_code,bl_no" loadData="false">
+    <toolbar use="lw-search-form">
+
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+            date1;
+          ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date2 = new Date(d.getTime() + 1000*60*60*24);
+            date2;
+          ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="tm_zj_shipment_data" index="true" multiple="true" editColumn="true" viewColumn="false" enableSelectAll="true">
+        <field use="lw-list-label" width="110" name="shipment_no" title="运单号"/>
+        <field use="lw-list-label" width="70" name="complete_status_label" title="运单状态"/>
+        <field use="lw-list-label" width="135" name="order_no" title="订单号"/>
+        <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型"/>
+        <field use="lw-list-label" width="110" name="current_node_label" title="当前节点"/>
+        <field use="lw-list-label" width="135" name="channel" title="销售类型"/>
+        <field use="lw-list-label" width="135" name="sales_area" title="销售区域"/>
+        <field use="lw-list-label" width="135" name="project_code" title="项目编号"/>
+        <field use="lw-list-label" width="135" name="project_name" title="项目名称"/>
+        <field use="lw-list-label" width="135" name="total_mw" title="项目容量"/>
+        <field use="lw-list-label" width="135" name="module_type" title="产品型号"/>
+        <field use="lw-list-label" width="120" name="equipment" title="车型/箱型"/>
+        <field use="lw-list-label" width="135" name="source_location_name" title="起始地"/>
+        <field use="lw-list-label" width="135" name="dest_location_name" title="目的地"/>
+        <field use="lw-list-label" width="135" name="pi_no" title="PI号"/>
+        <field use="lw-list-label" width="135" name="sub_pi" title="sub_pi"/>
+        <field use="lw-list-label" width="135" name="transport_mode" title="运输方式"/>
+        <field use="lw-list-label" width="135" name="multimodal_transport" title="多式联运"/>
+        <field use="lw-list-label" width="135" name="inco_term" title="贸易条款"/>
+        <field use="lw-list-label" width="135" name="port_of_source_location_name" title="母船起始港"/>
+        <field use="lw-list-label" width="135" name="port_of_dest_location_name" title="母船目的港"/>
+        <field use="lw-list-label" width="135" name="business_type" title="业务类型"/>
+        <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额"/>
+        <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和"/>
+        <field use="lw-list-label" width="135" name="currency" title="运费币值"/>
+        <field use="lw-list-label" width="135" name="shipowner" title="船公司"/>
+        <field use="lw-list-label" width="135" name="supplier" title="产品供应商"/>
+        <field use="lw-list-label" width="135" name="carrier" title="承运商"/>
+        <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点"/>
+        <field use="lw-list-label" width="135" name="local_etd" title="预计提货日期" type="date" />
+        <field use="lw-list-label" width="135" name="bl_no" title="提单号"/>
+        <field use="lw-list-label" width="135" name="booking_no" title="托书号/订舱号"/>
+        <field use="lw-list-label" width="135" name="truck_no" title="车牌号"/>
+        <field use="lw-list-label" width="135" name="container_no" title="箱号"/>
+        <field use="lw-list-label" width="135" name="seal_no" title="封号"/>
+        <field use="lw-list-label" width="135" name="cost_center" title="成本中心"/>
+        <field use="lw-list-label" width="135" name="budget_number" title="预算号"/>
+        <field use="lw-list-label" width="135" name="clearing_company_name" title="结算公司"/>
+        <field use="lw-list-label" width="135" name="eflow" title="eflow号"/>
+        <field use="lw-list-label" width="135" name="order_type" title="订单类型"/>
+        <field use="lw-list-label" width="135" name="driver_name" title="司机姓名及身份证"/>
+        <field use="lw-list-label" width="135" name="driver_tel" title="司机电话"/>
+        <field use="lw-list-label" width="135" name="expected_arrival_factory_time" title="预计到厂时间" type="date"/>
+        <field use="lw-list-label" width="135" name="empty_container_finish_time" title="提空箱时间" type="date"/>
+        <field use="lw-list-label" width="135" name="actual_arrival_factory_time" title="实际到厂时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="expected_leave_factory_time" title="预计离厂时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="local_atd" title="实际离厂时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="local_eta" title="预计到达时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="report_location" title="上报地点"/>
+        <field use="lw-list-label" width="135" name="local_ata" title="实际到达时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="actual_shipment_time" title="装船完成时间" type="date"/>
+        <field use="lw-list-label" width="135" name="m_etd" title="预计开船时间" type="date"/>
+        <field use="lw-list-label" width="135" name="m_atd" title="实际开船时间" type="date"/>
+        <field use="lw-list-label" width="135" name="m_eta" title="预计到港时间" type="date"/>
+        <field use="lw-list-label" width="135" name="m_ata" title="实际到港时间" type="date"/>
+        <field use="lw-list-label" width="135" name="actual_clearance_time" title="实际清关时间" type="date"/>
+        <field use="lw-list-label" width="135" name="destination_pickup_time" title="提重箱时间" type="date"/>
+        <field use="lw-list-label" width="135" name="back_empty_box_time" title="还箱时间" type="date"/>
+        <field use="lw-list-label" width="135" name="customer_sign_time" title="签收时间" type="datetime"/>
+        <field use="lw-list-images" width="135" name="pod_file" title="POD文件"/>
+        <field use="lw-list-images" width="100" name="packing_file" title="做箱资料附件"/>
+        <field use="lw-list-label" width="135" name="pod_upload_time" title="POD上传时间" type="date"/>
+        <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率"/>
+        <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号"/>
+        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率"/>
+        <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号"/>
+        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率"/>
+        <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号"/>
+        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率"/>
+        <field use="lw-list-label" width="150" name="local_charge_rate_label" title="localCharge费率标号"/>
+        <field use="lw-list-label" width="70" name="project_manager_label" title="项目经理"/>
+        <field use="lw-list-label" width="100" name="send_meandate_user_label" title="委托书发送人"/>
+        <field use="lw-list-label" width="130" name="send_email_date" type="datetime" title="委托书发送时间"/>
+        <field use="lw-list-label" width="70" name="log_email" title="物流邮件"/>
+        <field use="lw-list-label" width="135" name="packing_list_no" title="装箱单号"/>
+        <field use="lw-list-label" width="135" name="weight" title="货物总毛重"/>
+        <field use="lw-list-label" width="135" name="tare_weight" title="皮重"/>
+        <field use="lw-list-label" width="135" name="volume" title="货物总体积"/>
+        <field use="lw-list-label" width="135" name="pallets" title="托数"/>
+        <field use="lw-list-label" width="135" name="lwh_per_pallets" title="单拖长宽高"/>
+        <field use="lw-list-label" width="135" name="bs_close_user_label" title="运单关闭人"/>
+        <field use="lw-list-label" width="135" name="bs_close_time" title="运单关闭时间" type="datetime"/>
+        <field use="lw-list-label" width="135" name="bs_close_reason" title="运单关闭原因"/>
+        <field use="lw-list-label" width="130" name="log_confirm_time" title="物流确认时间" type="datetime"/>
+        <field use="lw-list-label" width="100" name="log_confirm_user_label" title="物流确认人"/>
+        <field use="lw-list-label" width="140" name="opr_confirm_time" title="运营/项目经理确认时间" type="datetime"/>
+        <field use="lw-list-label" width="130" name="opr_confirm_user_label" title="运营/项目经理确认人"/>
+
+    </list>
+    <paging use="lw-paging" />
+</layout>
