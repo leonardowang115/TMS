@@ -23,10 +23,17 @@
         <string decimalPlaces="0" length="200" name="name" titleCode="model.md_location.name" nullable="true" primaryKey="false" verboseName="名称"/>
         <string decimalPlaces="0" length="200" name="full_name" titleCode="model.md_location.full_name" nullable="true" primaryKey="false" verboseName="中文全称"/>
         <string decimalPlaces="0" length="200" name="english_name" titleCode="model.md_location.english_name" nullable="true" primaryKey="false" verboseName="英文全称"/>
+
+
+        <string decimalPlaces="0" length="200" name="owner_location_id" titleCode="model.md_location.owner_location_id" nullable="true" primaryKey="false" verboseName="上级位置ID"/>
+        <string decimalPlaces="0" length="200" name="owner_location_name" titleCode="model.md_location.owner_location_name" nullable="true" primaryKey="false" verboseName="上级位置名称"/>
+        <string decimalPlaces="0" length="200" name="owner_location_code" titleCode="model.md_location.owner_location_code" nullable="true" primaryKey="false" verboseName="上级位置代码"/>
+
         <string decimalPlaces="0" length="200" name="iso1" titleCode="model.md_location.iso1" nullable="true" primaryKey="false" verboseName="国家二字代码"/>
         <string decimalPlaces="0" length="200" name="iso2" titleCode="model.md_location.iso2" nullable="true" primaryKey="false" verboseName="国家三字代码"/>
         <string decimalPlaces="0" length="200" name="iso3" titleCode="model.md_location.iso3" nullable="true" primaryKey="false" verboseName="国家数字代码"/>
-        <string decimalPlaces="0" length="200" name="port_type" titleCode="model.md_location.port_type" nullable="true" primaryKey="false" verboseName="港口类型"/>
+
+        <choice choicesCategory="port_type" decimalPlaces="0" length="200" name="port_type" titleCode="model.md_location.port_type" nullable="true" primaryKey="false" verboseName="港口类型"/>
         <string decimalPlaces="0" length="200" name="port_code" titleCode="model.md_location.port_code" nullable="true" primaryKey="false" verboseName="港口国际代码"/>
         <string decimalPlaces="0" length="200" name="warehouse_id" titleCode="model.md_location.warehouse_id" nullable="true" primaryKey="false" verboseName="所属仓库ID"/>
         <string decimalPlaces="0" length="200" name="warehouse_name" titleCode="model.md_location.warehouse_name" nullable="true" primaryKey="false" verboseName="所属仓库名称"/>
@@ -59,6 +66,6 @@
         <decimal decimalPlaces="6" maxDigits="16" name="elane_lat" titleCode="model.md_location.elane_lat" verboseName="亿海蓝纬度"/>
         <decimal decimalPlaces="6" maxDigits="16" name="elane_lng" titleCode="model.md_location.elane_lng" verboseName="亿海蓝经度"/>
         <text name="path"  titleCode="model.md_location.path" verboseName="路径" />
-        <string length="200" name="warehouse_type" titleCode="model.md_location.warehouse_type" nullable="true" primaryKey="false" verboseName="仓库类别"/>
+        <!-- <string length="200" name="warehouse_type" titleCode="model.md_location.warehouse_type" nullable="true" primaryKey="false" verboseName="仓库类别"/> -->
     </fields>
 </model>
