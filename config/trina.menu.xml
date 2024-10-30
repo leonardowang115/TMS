@@ -183,7 +183,7 @@
       <item title="LOCAL CHARGE费率" link="/l/local_charge_rateQuerySearch"/>
       <item title="国际支架海运费率" link="/l/ocean_rateQuerySearch"/>
     </menu>
-    <item title="支架接口日志" link="/l/tms_interface_log_search"/>
+    <item title="支架接口日志" link="/l/tm_zj_interface_log_search"/>
   </menu>
   <menu title="logwire" icon="list" order="10">
 
