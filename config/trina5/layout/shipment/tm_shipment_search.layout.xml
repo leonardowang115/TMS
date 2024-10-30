@@ -26,14 +26,23 @@
                     $$.addEvent.abnormal_file="";$$.addEvent.pass=0; 
                     $$.addEvent.event_id="";
                 ]]>
-            </attribute>        
+            </attribute>
+             <attribute name="enabledJs">
+              <![CDATA[
+                 var ret = false;
+                 if($$.tm_shipment_search.selection.length >=1){
+                   ret=true
+                 }
+                 ret
+               ]]>
+         </attribute>       
         </button>    
     </toolbar>
 <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >
       <form use="lw-form" datasetName="addEvent">
-               <layout name="tm_abnormal_event_page" use="lw-page-layout" title="运输订单"  query="tm_abnormal_event_query">
+               <layout name="tm_abnormal_event_page" use="lw-inner-page" title="运输订单"  query="tm_abnormal_event_query">
                     <toolbar use="lw-toolbar">
-                        <button title="保存" use="lw-button"  event="action" action="abnormal_new_save"  titleCode="layout.tm_shipment_search.button.abnormal_new_save" >
+                        <button title="保存" use="lw-button"  event="action" action="abnormal_new_save" checkRequired="true" titleCode="layout.tm_shipment_search.button.abnormal_new_save" >
                             <attribute name="auxJs">
                               <![CDATA[
                                     var addEventList=null,costL=null;
@@ -45,7 +54,8 @@
                                     }
                                 var aux={
                                     addEvent: addEventList,
-                                    costList:$$.tm_abnormal_event_page__cost.rows
+                                    costList:$$.tm_abnormal_event_page__cost.rows,
+                                    selectedRows:$$.tm_shipment_search.selection,
                                     }
                                     aux
                                 ]]>

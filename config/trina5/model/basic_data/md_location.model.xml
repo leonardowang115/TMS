@@ -34,7 +34,8 @@
         <string decimalPlaces="0" length="200" name="iso3" titleCode="model.md_location.iso3" nullable="true" primaryKey="false" verboseName="国家数字代码"/>
 
         <choice choicesCategory="port_type" decimalPlaces="0" length="200" name="port_type" titleCode="model.md_location.port_type" nullable="true" primaryKey="false" verboseName="港口类型"/>
-        <string decimalPlaces="0" length="200" name="port_code" titleCode="model.md_location.port_code" nullable="true" primaryKey="false" verboseName="港口国际代码"/>
+        <string decimalPlaces="0" length="200" name="port_code" titleCode="model.md_location.port_code" nullable="true" primaryKey="false" verboseName="港口国际代码(MDM)"/>
+        <string decimalPlaces="0" length="200" name="elane_port_code" titleCode="model.md_location.elane_port_code" nullable="true" primaryKey="false" verboseName="港口国际代码(ELANE)"/>
         <string decimalPlaces="0" length="200" name="warehouse_id" titleCode="model.md_location.warehouse_id" nullable="true" primaryKey="false" verboseName="所属仓库ID"/>
         <string decimalPlaces="0" length="200" name="warehouse_name" titleCode="model.md_location.warehouse_name" nullable="true" primaryKey="false" verboseName="所属仓库名称"/>
         <string decimalPlaces="0" length="200" name="warehouse_code" titleCode="model.md_location.warehouse_code" nullable="true" primaryKey="false" verboseName="所属仓库编码"/>

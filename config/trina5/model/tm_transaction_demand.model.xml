@@ -4,7 +4,7 @@
         <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
         <string length="200" titleCode="model.tm_transaction_demand.transaction_demand_no" name="transaction_demand_no" nullable="true" primaryKey="false" verboseName="编号"/>
-        <choice decimalPlaces="0" length="100"  choicesCategory="data_source" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <choice decimalPlaces="0" length="100"  choicesCategory="td_data_source" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
         <choice length="100" choicesCategory = "user_id" titleCode="model.insert_user"  name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
@@ -12,8 +12,8 @@
         <choice length="200" choicesCategory = "execute_bu" titleCode="model.tm_transaction_demand.execute_bu"  name="execute_bu" nullable="true" primaryKey="false" verboseName="BU"/>
 
         <!-- 业务信息 -->
-        <choice choicesCategory = "status" titleCode="model.tm_transaction_demand.status" length="100" name="status" nullable="true" primaryKey="false" verboseName="状态"/>
-        <string length="200" name="transportation_type" titleCode="model.tm_transaction_demand.transportation_type" nullable="true" primaryKey="false" verboseName="运输类型"/>
+        <choice choicesCategory = "transaction_demand_status" titleCode="model.tm_transaction_demand.status" length="100" name="status" nullable="true" primaryKey="false" verboseName="状态" defaultValue="NEW"/>
+        <choice choicesCategory = "transportation_type" length="200" name="transportation_type" titleCode="model.tm_transaction_demand.transportation_type" nullable="true" primaryKey="false" verboseName="运输类型"/>
         <string length="200" name="expected_recruitment_volume" titleCode="model.tm_transaction_demand.expected_recruitment_volume" nullable="true" primaryKey="false" verboseName="预计招标量"/>
         <string length="200" name="transportation_requirements" titleCode="model.tm_transaction_demand.transportation_requirements" nullable="true" primaryKey="false" verboseName="运输要求"/>
         <string length="200" name="project_id" titleCode="model.tm_transaction_demand.project_id" nullable="true" primaryKey="false" verboseName="项目"/>

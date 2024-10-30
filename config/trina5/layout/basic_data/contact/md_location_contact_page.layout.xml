@@ -1,0 +1,31 @@
+<layout name="md_location_contact_page" title="位置联系人" titleCode="layout.md_location_contact_page" use="lw-page-layout" query="md_location_contact_query" searchLayout="md_location_contact_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_location_contact_query/save"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-form>
+      <lw-text name="code"  title="系统代码" titleCode="layout.md_location_contact_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-text name="name" title="姓名" titleCode="layout.md_location_contact_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+      <lw-text name="phone" title="手机号" titleCode="layout.md_location_contact_page.field.phone" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="email" title="邮箱" titleCode="layout.md_location_contact_page.field.email" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-empty colspan="24"/>
+
+      <lw-select name="type" title="联系人类型" titleCode="layout.md_location_contact_page.field.type" labelWidth="90px" colspan="6" category="contact_type" defaultValue="location_contact" required="true" enabledJs="false"/>
+      <lw-auto name="role_xid" title="角色" titleCode="layout.md_location_contact_page.field.role_xid" api="XXX/auto" copyFrom="role_gid,role_xid" copyTo="role_gid,role_xid" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-auto name="user_xid" title="用户" titleCode="layout.md_location_contact_page.field.user_xid" api="XXX/auto" copyFrom="user_gid,user_xid" copyTo="user_gid,user_xid" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-empty colspan="24"/>
+
+      <lw-auto name="location_name" title="位置" titleCode="layout.md_location_contact_page.field.location_name" api="md_location/auto" copyFrom="id,name,code" copyTo="location_id,location_name,location_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="location_code" title="位置代码" titleCode="layout.md_location_contact_page.field.location_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-empty colspan="24"/>
+
+
+      <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_location_contact_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
+      <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_location_contact_page.field.tbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
+      <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_location_contact_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
+      <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_location_contact_page.field.esbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
+      <lw-empty colspan="24"/>
+
+  </lw-form>
+
+</layout>

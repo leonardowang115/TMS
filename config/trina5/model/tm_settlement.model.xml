@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="运单">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_settlement.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <!-- 上游单据信息 -->
+        <string length="200" name="order_release_id" titleCode="model.tm_settlement.order_release_id" nullable="true" primaryKey="false" verboseName="运输订单ID"/>
+        <string length="200" name="order_no" titleCode="model.tm_settlement.order_no" nullable="true" primaryKey="false" verboseName="运输订单号"/>
+        <string length="200" name="order_base_id" titleCode="model.tm_settlement.order_base_id" nullable="true" primaryKey="false" verboseName="基础订单ID"/>
+        <string length="200" name="order_base_no" titleCode="model.tm_settlement.order_base_no" nullable="true" primaryKey="false" verboseName="基础订单号"/>
+        <string length="200" name="shipping_advice_no" titleCode="model.tm_settlement.shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <string length="200" name="delivery_type" titleCode="model.tm_settlement.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
+        <string length="200" name="upstream_data_source" titleCode="model.tm_settlement.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/>
+        <!-- 业务信息 -->
+        <string length="200" name="order_type" titleCode="model.tm_settlement.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+        <string length="200" name="business_type" titleCode="model.tm_settlement.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <string length="200" name="channel" titleCode="model.tm_settlement.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
+        <string length="200" name="project_id" titleCode="model.tm_settlement.project_id" nullable="true" primaryKey="false" verboseName="项目ID"/>
+        <string length="200" name="project_code" titleCode="model.tm_settlement.project_code" nullable="true" primaryKey="false" verboseName="项目编号"/>
+        <string length="200" name="project_name" titleCode="model.tm_settlement.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
+        <string length="200" name="quarter" titleCode="model.tm_settlement.quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
+        <string length="200" name="sales_area" titleCode="model.tm_settlement.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+        <string length="200" name="region" titleCode="model.tm_settlement.region" nullable="true" primaryKey="false" verboseName="实际发货区域"/>
+        <string length="200" name="salesman_responsible_area" titleCode="model.tm_settlement.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售员负责区域"/>
+        <string length="200" name="saler" titleCode="model.tm_settlement.saler" nullable="true" primaryKey="false" verboseName="销售员."/>
+        <string length="200" name="pi_no" titleCode="model.tm_settlement.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
+        <string length="200" name="sub_pi" titleCode="model.tm_settlement.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
+        <string length="200" name="order_remark" titleCode="model.tm_settlement.order_remark" nullable="true" primaryKey="false" verboseName="订单备注"/>
+        <string length="200" name="scp_onload_remark" titleCode="model.tm_settlement.scp_onload_remark" nullable="true" primaryKey="false" verboseName="换单备注"/>
+        <string length="200" name="clearing_company_erpid" titleCode="model.tm_settlement.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
+        <string length="200" name="clearing_company" titleCode="model.tm_settlement.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
+        <string length="200" name="clearing_company_name" titleCode="model.tm_settlement.clearing_company_name" nullable="true" primaryKey="false" verboseName="结算公司名称"/>
+        <string length="200" name="cost_center" titleCode="model.tm_settlement.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
+        <string length="200" name="cost_center_attribute" titleCode="model.tm_settlement.cost_center_attribute" nullable="true" primaryKey="false" verboseName="成本中心属性"/>
+        <string length="200" name="eflow" titleCode="model.tm_settlement.eflow" nullable="true" primaryKey="false" verboseName="eflow号"/>
+        <string length="200" name="customer_id" titleCode="model.tm_settlement.customer_id" nullable="true" primaryKey="false" verboseName="客户ID"/>
+        <string length="200" name="customer_name" titleCode="model.tm_settlement.customer_name" nullable="true" primaryKey="false" verboseName="客户名称"/>
+        <string length="200" name="erp_return_pos" titleCode="model.tm_settlement.erp_return_pos" nullable="true" primaryKey="false" verboseName="PO号"/>
+        <string length="200" name="checkbook_ids" titleCode="model.tm_settlement.checkbook_ids" nullable="true" primaryKey="false" verboseName="对账单号"/>
+        <string length="200" name="bonded_area" titleCode="model.tm_settlement.bonded_area" nullable="true" primaryKey="false" verboseName="保税区"/>
+        <string length="200" name="sales_path" titleCode="model.tm_settlement.sales_path" nullable="true" primaryKey="false" verboseName="销售路径"/>
+        <string length="200" name="inco_term" titleCode="model.tm_settlement.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
+        <string length="200" name="customer_inco_term" titleCode="model.tm_settlement.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
+        <string length="200" name="log_work_group" titleCode="model.tm_settlement.log_work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
+        <string length="200" name="cms_work_gourp" titleCode="model.tm_settlement.cms_work_gourp" nullable="true" primaryKey="false" verboseName="单证关务工作组"/>
+        <string length="200" name="shipment_name" titleCode="model.tm_settlement.shipment_name" nullable="true" primaryKey="false" verboseName="运单描述名称"/>
+        <dateTime  name="hw_last_event_update" titleCode="model.tm_settlement.hw_last_event_update" nullable="true" primaryKey="false" verboseName="运输事件上次更新时间"/>
+        <string length="150" name="clearing_conpany_before" titleCode="model.tm_settlement.clearing_conpany_before" nullable="true" primaryKey="false" verboseName="修改TED后原ERP结算公司"/>
+        <string length="150" name="inner_clearing_conpany" titleCode="model.tm_settlement.inner_clearing_conpany" nullable="true" primaryKey="false" verboseName="内部结算公司"/>
+        <string length="100" name="is_back" titleCode="model.tm_settlement.is_back" nullable="true" primaryKey="false" verboseName="回单是否已寄回"/>
+        <string length="200" name="receipt_no" titleCode="model.tm_settlement.receipt_no" nullable="true" primaryKey="false" verboseName="回单号"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="60" name="push_wms_flag" titleCode="model.tm_settlement.push_wms_flag" nullable="true" primaryKey="false" verboseName="推送wms标识" defaultValue="0"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_outgoing" titleCode="model.tm_settlement.is_outgoing" nullable="true" primaryKey="false" verboseName="wms是否出库" defaultValue="0"/>
+        <decimal decimalPlaces="4" maxDigits="18" name="total_outbound_power" titleCode="model.tm_settlement.total_outbound_power" nullable="true" primaryKey="false" verboseName="出库总功率"/>
+        <string length="200" name="item_goods" titleCode="model.tm_settlement.item_goods" nullable="true" primaryKey="false" verboseName="货物料号"/>
+        <string length="200" name="actual_eta_etd_time" titleCode="model.tm_settlement.actual_eta_etd_time" nullable="true" primaryKey="false" verboseName="运输跟踪起止时间"/>
+        <string name="term_location_text" titleCode="model.tm_settlement.term_location_text" verboseName="其他备注" length="200" />
+        <string decimalPlaces="0" length="200" titleCode="model.tm_settlement.transaction_path" name="transaction_path" nullable="true" primaryKey="false" verboseName="交易路径"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_settlement.terminal_trade_terms" name="terminal_trade_terms" nullable="true" primaryKey="false" verboseName="终端贸易条款"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_settlement.factory_trade_terms" name="factory_trade_terms" nullable="true" primaryKey="false" verboseName="工厂端贸易条款"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_settlement.shipping_line_code" name="shipping_line_code" nullable="true" primaryKey="false" verboseName="航线code"/>
+        <string decimalPlaces="0" length="150" titleCode="model.tm_settlement.budget_number" name="budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
+        <string decimalPlaces="0" length="150" titleCode="model.tm_settlement.checkbook_mark" name="checkbook_mark" nullable="true" primaryKey="false" verboseName="对账单标记"/>
+        <string decimalPlaces="0" length="150" titleCode="model.tm_settlement.email_mark" name="email_mark" nullable="true" primaryKey="false" verboseName="邮件标记"/>
+        <dateTime  name="confirm_time" titleCode="model.tm_settlement.confirm_time" nullable="true" primaryKey="false" verboseName="运单确认时间"/>
+        <string length="100" name="is_checkbook" titleCode="model.tm_settlement.is_checkbook" nullable="true" primaryKey="false" verboseName="是否生成对账单"/>
+        <string length="200" name="quotation_form" titleCode="model.tm_settlement.quotation_form"  nullable="true" primaryKey="false" verboseName="是否生成对账单"/>
+        <choice choicesCategory = "运单类型" decimalPlaces="0" length="200" name="shipment_type" nullable="true" primaryKey="false" verboseName="运单类型">
+            <helpText>1=陆运段2=拖车段3=水运段</helpText>
+        </choice>
+        <choice choicesCategory ="confirm_status" decimalPlaces="0" length="200" name="confirm_status" titleCode="model.tm_settlement.confirm_status" nullable="true" primaryKey="false" verboseName="确认状态" />
+        <choice choicesCategory ="transport_status" decimalPlaces="0" length="200" name="transport_status" titleCode="model.tm_settlement.transport_status" nullable="true" primaryKey="false" verboseName="运输状态" />
+        <choice choicesCategory ="settlement_stage" decimalPlaces="0" length="200" name="settlement_stage" titleCode="model.tm_settlement.settlement_stage" nullable="true" primaryKey="false" verboseName="结算单处理阶段" />
+        <string decimalPlaces="0" length="1" name="log_email" titleCode="model.tm_settlement.log_email"  nullable="true" primaryKey="false" verboseName="物流邮件" defaultValue="N"/>
+        <!-- 地址信息 -->
+        <string length="200" name="source_location_id" titleCode="model.tm_settlement.source_location_id" nullable="true" primaryKey="false" verboseName="提货地点(始发地)ID"/>
+        <string length="200" name="source_location_name" titleCode="model.tm_settlement.source_location_name" nullable="true" primaryKey="false" verboseName="提货地点(始发地)"/>
+        <string length="200" name="source_location_postal" titleCode="model.tm_settlement.source_location_postal" nullable="true" primaryKey="false" verboseName="提货点邮编"/>
+        <string length="200" name="source_location_country" titleCode="model.tm_settlement.source_location_country" nullable="true" primaryKey="false" verboseName="提货点国家"/>
+        <string length="200" name="source_location_country_code" titleCode="model.tm_settlement.source_location_country_code" nullable="true" primaryKey="false" verboseName="提货点国家代码"/>
+        <string length="200" name="source_location_province" titleCode="model.tm_settlement.source_location_province" nullable="true" primaryKey="false" verboseName="提货点省份"/>
+        <string length="200" name="source_location_province_code" titleCode="model.tm_settlement.source_location_province_code" nullable="true" primaryKey="false" verboseName="提货点省份代码"/>
+        <string length="200" name="source_location_city" titleCode="model.tm_settlement.source_location_city" nullable="true" primaryKey="false" verboseName="提货点城市"/>
+        <string length="200" name="source_location_city_code" titleCode="model.tm_settlement.source_location_city_code" nullable="true" primaryKey="false" verboseName="提货点城市代码"/>
+        <string length="200" name="source_location_district" titleCode="model.tm_settlement.source_location_district" nullable="true" primaryKey="false" verboseName="提货点区县"/>
+        <string length="200" name="source_location_district_code" titleCode="model.tm_settlement.source_location_district_code" nullable="true" primaryKey="false" verboseName="提货点区县代码"/>
+        <string length="200" name="source_location_description" titleCode="model.tm_settlement.source_location_description" nullable="true" primaryKey="false" verboseName="提货点详细地址"/>
+        <string length="200" name="source_location_contact_id" titleCode="model.tm_settlement.source_location_contact_id" nullable="true" primaryKey="false" verboseName="提货联系人ID"/>
+        <string length="200" name="source_location_contact" titleCode="model.tm_settlement.source_location_contact" nullable="true" primaryKey="false" verboseName="提货联系人"/>
+        <string length="200" name="source_location_contact_phone" titleCode="model.tm_settlement.source_location_contact_phone" nullable="true" primaryKey="false" verboseName="提货联系人手机"/>
+        <string length="200" name="dest_location_id" titleCode="model.tm_settlement.dest_location_id" nullable="true" primaryKey="false" verboseName="收货地点(目的地)ID"/>
+        <string length="200" name="dest_location_name" titleCode="model.tm_settlement.dest_location_name" nullable="true" primaryKey="false" verboseName="收货地点(目的地)"/>
+        <string length="200" name="dest_location_postal" titleCode="model.tm_settlement.dest_location_postal" nullable="true" primaryKey="false" verboseName="收货点邮编"/>
+        <string length="200" name="dest_location_country" titleCode="model.tm_settlement.dest_location_country" nullable="true" primaryKey="false" verboseName="收货点国家"/>
+        <string length="200" name="dest_location_country_code" titleCode="model.tm_settlement.dest_location_country_code" nullable="true" primaryKey="false" verboseName="收货点国家代码"/>
+        <string length="200" name="dest_location_province" titleCode="model.tm_settlement.dest_location_province" nullable="true" primaryKey="false" verboseName="收货点省份"/>
+        <string length="200" name="dest_location_province_code" titleCode="model.tm_settlement.dest_location_province_code" nullable="true" primaryKey="false" verboseName="收货点省份代码"/>
+        <string length="200" name="dest_location_city" titleCode="model.tm_settlement.dest_location_city" nullable="true" primaryKey="false" verboseName="收货点城市"/>
+        <string length="200" name="dest_location_city_code" titleCode="model.tm_settlement.dest_location_city_code" nullable="true" primaryKey="false" verboseName="收货点城市代码"/>
+        <string length="200" name="dest_location_district" titleCode="model.tm_settlement.dest_location_district" nullable="true" primaryKey="false" verboseName="收货点区县"/>
+        <string length="200" name="dest_location_district_code" titleCode="model.tm_settlement.dest_location_district_code" nullable="true" primaryKey="false" verboseName="收货点区县代码"/>
+        <string length="200" name="dest_location_description" titleCode="model.tm_settlement.dest_location_description" nullable="true" primaryKey="false" verboseName="收货点详细地址"/>
+        <string length="200" name="dest_location_contact_id" titleCode="model.tm_settlement.dest_location_contact_id" nullable="true" primaryKey="false" verboseName="收货联系人ID"/>
+        <string length="200" name="dest_location_contact" titleCode="model.tm_settlement.dest_location_contact" nullable="true" primaryKey="false" verboseName="收货联系人"/>
+        <string length="200" name="dest_location_contact_phone" titleCode="model.tm_settlement.dest_location_contact_phone" nullable="true" primaryKey="false" verboseName="收货联系人电话"/>
+        <string length="200" name="port_of_source_location_id" titleCode="model.tm_settlement.port_of_source_location_id" nullable="true" primaryKey="false" verboseName="起运港ID"/>
+        <string length="200" name="port_of_source_location_name" titleCode="model.tm_settlement.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港"/>
+        <string length="200" name="port_of_dest_location_id" titleCode="model.tm_settlement.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="目的港ID"/>
+        <string length="200" name="port_of_dest_location_name" titleCode="model.tm_settlement.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
+        <string length="200" name="m_pol" titleCode="model.tm_settlement.m_pol" nullable="true" primaryKey="false" verboseName="MPOL"/>
+        <string length="200" name="multimodal_transport" titleCode="model.tm_settlement.multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
+        <string length="200" name="transifer_location_id" titleCode="model.tm_settlement.transifer_location_id" nullable="true" primaryKey="false" verboseName="多式联运中转地ID"/>
+        <string length="200" name="transifer_location" titleCode="model.tm_settlement.transifer_location" nullable="true" primaryKey="false" verboseName="多式联运中转地"/>
+        <string length="200" name="container_pickup_loc_id" titleCode="model.tm_settlement.container_pickup_loc_id" nullable="true" primaryKey="false" verboseName="提货港编码"/>
+        <string length="200" titleCode="model.tm_settlement.transit_port" name="transit_port" nullable="true" primaryKey="false" verboseName="中转港"/>
+        <!-- 运输信息 -->
+        <string length="200" name="carrier_id" titleCode="model.tm_settlement.carrier_id" nullable="true" primaryKey="false" verboseName="承运商(货代)ID"/>
+        <string length="200" name="carrier" titleCode="model.tm_settlement.carrier" nullable="true" primaryKey="false" verboseName="承运商(货代)"/>
+        <string length="200" name="transport_mode" titleCode="model.tm_settlement.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
+        <string length="200" name="equipment_id" titleCode="model.tm_settlement.equipment_id" nullable="true" primaryKey="false" verboseName="运输工具ID"/>
+        <string length="200" name="equipment" titleCode="model.tm_settlement.equipment" nullable="true" primaryKey="false" verboseName="运输工具"/>
+        <string length="200" name="entry_ship_no" titleCode="model.tm_settlement.entry_ship_no" nullable="true" primaryKey="false" verboseName="进仓编号"/>
+        <string length="200" name="carrier_no" titleCode="model.tm_settlement.carrier_no" nullable="true" primaryKey="false" verboseName="代理单号"/>
+        <string length="200" name="ams_no" titleCode="model.tm_settlement.ams_no" nullable="true" primaryKey="false" verboseName="AMS单号"/>
+        <string decimalPlaces="0" length="150" name="driver_name"  titleCode="model.tm_settlement.driver_name" nullable="true" primaryKey="false" verboseName="司机姓名"/>
+        <string decimalPlaces="0" length="150" name="driver_tel"  titleCode="model.tm_settlement.driver_tel" nullable="true" primaryKey="false" verboseName="司机电话"/>
+        <string decimalPlaces="0" length="150" name="truck_no"  titleCode="model.tm_settlement.truck_no" nullable="true" primaryKey="false" verboseName="车牌号"/>
+        <string name="warehouse_remark" titleCode="model.tm_settlement.warehouse_remark" verboseName="仓库备注" length="200" />
+        <!-- 货物信息 -->
+        <string length="200" name="supplier_id" titleCode="model.tm_settlement.supplier_id" nullable="true" primaryKey="false" verboseName="产品供应商ID"/>
+        <string length="200" name="supplier" titleCode="model.tm_settlement.supplier" nullable="true" primaryKey="false" verboseName="产品供应商简称"/>
+        <dateTime  name="plan_arrange_date" titleCode="model.tm_settlement.plan_arrange_date" nullable="true" primaryKey="false" verboseName="计划放货日期"/>
+        <string length="200" name="product_id" titleCode="model.tm_settlement.product_id" nullable="true" primaryKey="false" verboseName="货品ID"/>
+        <string length="200" name="product_name" titleCode="model.tm_settlement.product_name" nullable="true" primaryKey="false" verboseName="货品名称"/>
+        <string length="200" name="product_code" titleCode="model.tm_settlement.product_code" nullable="true" primaryKey="false" verboseName="货品代码"/>
+        <string length="200" name="category1" titleCode="model.tm_settlement.category1" nullable="true" primaryKey="false" verboseName="货品一级分类"/>
+        <string length="200" name="category2" titleCode="model.tm_settlement.category2" nullable="true" primaryKey="false" verboseName="货品二级分类"/>
+        <string length="200" name="category3" titleCode="model.tm_settlement.category3" nullable="true" primaryKey="false" verboseName="货品三级分类"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="free_qty" titleCode="model.tm_settlement.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_settlement.qty" nullable="true" primaryKey="false" verboseName="总数量(片数)"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_settlement.pallets" nullable="true" primaryKey="false" verboseName="总托数"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="weight_per_pallets" titleCode="model.tm_settlement.weight_per_pallets" nullable="true" primaryKey="false" verboseName="单拖重量"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallets" titleCode="model.tm_settlement.volume_per_pallets" nullable="true" primaryKey="false" verboseName="单拖体积"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="weight" titleCode="model.tm_settlement.weight" nullable="true" primaryKey="false" verboseName="总重量"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.tm_settlement.volume" nullable="true" primaryKey="false" verboseName="总体积"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_settlement.power" nullable="true" primaryKey="false" verboseName="总功率(W)"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_mw" titleCode="model.tm_settlement.total_mw" nullable="true" primaryKey="false" verboseName="兆瓦数(MW)(W)"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_settlement.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
+        <string length="200" name="rate_geo_id" titleCode="model.tm_settlement.rate_geo_id" nullable="true" primaryKey="false" verboseName="RATE_GEO_GID"/>
+        <!-- 订舱信息 -->
+        <string length="200" name="route" titleCode="model.tm_settlement.ship_name" nullable="true" primaryKey="false" verboseName="航线"/>
+        <dateTime  name="require_etd" titleCode="model.tm_settlement.require_etd" nullable="true" primaryKey="false" verboseName="要求ETD"/>
+        <dateTime  name="require_eta" titleCode="model.tm_settlement.require_eta" nullable="true" primaryKey="false" verboseName="要求ETA"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date" titleCode="model.tm_settlement.destination_port_free_date" nullable="true" primaryKey="false" verboseName="目的港免箱期"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date2" titleCode="model.tm_settlement.destination_port_free_date2" nullable="true" primaryKey="false" verboseName="目的港免堆期"/>
+        <dateTime  name="booking_confirm_time" titleCode="model.tm_settlement.booking_confirm_time" nullable="true" primaryKey="false" verboseName="订舱确认时间"/>
+        <string length="200" name="shipowner_id" titleCode="model.tm_settlement.shipowner_id" nullable="true" primaryKey="false" verboseName="船公司ID"/>
+        <string length="200" name="shipowner" titleCode="model.tm_settlement.shipowner" nullable="true" primaryKey="false" verboseName="船公司(船东)"/>
+        <string length="200" name="ship_name" titleCode="model.tm_settlement.ship_name" nullable="true" primaryKey="false" verboseName="母船船名"/>
+        <string length="200" name="voyage_number" titleCode="model.tm_settlement.voyage_number" nullable="true" primaryKey="false" verboseName="母船船次"/>
+        <string length="200" name="f_ship_name" titleCode="model.tm_settlement.f_ship_name" nullable="true" primaryKey="false" verboseName="驳船船名"/>
+        <string length="200" name="f_voyage_number" titleCode="model.tm_settlement.f_voyage_number" nullable="true" primaryKey="false" verboseName="驳船船次"/>
+        <string length="200" name="f_vsl_voy" titleCode="model.tm_settlement.f_vsl_voy" nullable="true" primaryKey="false" verboseName="驳船船名船次"/>
+        <string length="200" name="m_vsl_voy" titleCode="model.tm_settlement.m_vsl_voy" nullable="true" primaryKey="false" verboseName="船名船次"/>
+        <string length="200" name="s_vsl_voy" titleCode="model.tm_settlement.s_vsl_voy" nullable="true" primaryKey="false" verboseName="甩箱船名船次"/>
+        <string length="200" name="bl_no" titleCode="model.tm_settlement.bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
+        <string length="200" name="booking_no" titleCode="model.tm_settlement.booking_no" nullable="true" primaryKey="false" verboseName="订舱号"/>
+        <string length="200" name="container_no" titleCode="model.tm_settlement.container_no" nullable="true" primaryKey="false" verboseName="集装箱号"/>
+        <string length="200" name="seal_no" titleCode="model.tm_settlement.seal_no" nullable="true" primaryKey="false" verboseName="订舱号"/>
+        <dateTime name="send_email_date" titleCode="model.tm_settlement.send_email_date" nullable="true" primaryKey="false" verboseName="委托书发送时间"/>
+        <!-- 运输节点 -->
+        <choice choicesCategory="ship_event_code" length="200" name="current_node" titleCode="model.tm_settlement.current_node" nullable="true" primaryKey="false" verboseName="当前节点"/>
+        <dateTime  name="local_etd" titleCode="model.tm_settlement.local_etd" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
+        <dateTime  name="empty_container_finish_time" titleCode="model.tm_settlement.empty_container_finish_time" nullable="true" primaryKey="false" verboseName="实际提空箱时间"/>
+        <string length="200" name="empty_container_address" titleCode="model.tm_settlement.empty_container_address" nullable="true" primaryKey="false" verboseName="提空箱地址"/>
+        <dateTime  name="actual_arrival_factory_time" titleCode="model.tm_settlement.actual_arrival_factory_time" nullable="true" primaryKey="false" verboseName="实际到厂时间"/>
+        <dateTime  name="local_atd" titleCode="model.tm_settlement.local_atd" nullable="true" primaryKey="false" verboseName="实际发货时间"/>
+        <dateTime  name="local_eta" titleCode="model.tm_settlement.local_eta" nullable="true" primaryKey="false" verboseName="预计到达日期/预计进港日期"/>
+        <dateTime  name="customer_sign_time" titleCode="model.tm_settlement.customer_sign_time" nullable="true" primaryKey="false" verboseName="实际签收时间"/>
+        <dateTime  name="local_ata" titleCode="model.tm_settlement.local_ata" nullable="true" primaryKey="false" verboseName="实际到达时间/实际进港时间"/>
+        <dateTime  name="actual_clearance_time" titleCode="model.tm_settlement.actual_clearance_time" nullable="true" primaryKey="false" verboseName="实际清关时间(起运港)"/>
+        <dateTime  name="estimate_shipment_time" titleCode="model.tm_settlement.estimate_shipment_time" nullable="true" primaryKey="false" verboseName="预计装船日期"/>
+        <dateTime  name="actual_shipment_time" titleCode="model.tm_settlement.actual_shipment_time" nullable="true" primaryKey="false" verboseName="实际装船日期"/>
+        <dateTime  name="m_etd" titleCode="model.tm_settlement.m_etd" nullable="true" primaryKey="false" verboseName="预计开船日期"/>
+        <dateTime  name="f_etd" titleCode="model.tm_settlement.f_etd" nullable="true" primaryKey="false" verboseName="驳船预计开船时间"/>
+        <dateTime  name="m_atd" titleCode="model.tm_settlement.m_atd" nullable="true" primaryKey="false" verboseName="实际开船日期"/>
+        <dateTime  name="f_atd" titleCode="model.tm_settlement.f_atd" nullable="true" primaryKey="false" verboseName="驳船实际开船时间"/>
+        <dateTime  name="m_eta" titleCode="model.tm_settlement.m_eta" nullable="true" primaryKey="false" verboseName="预计到港日期"/>
+        <dateTime  name="f_eta" titleCode="model.tm_settlement.f_eta" nullable="true" primaryKey="false" verboseName="驳船预计到港日期"/>
+        <dateTime  name="m_ata" titleCode="model.tm_settlement.m_ata" nullable="true" primaryKey="false" verboseName="实际到港日期"/>
+        <dateTime  name="f_ata" titleCode="model.tm_settlement.f_ata" nullable="true" primaryKey="false" verboseName="驳船实际到港时间"/>
+        <dateTime  name="destination_pickup_time" titleCode="model.tm_settlement.destination_pickup_time" nullable="true" primaryKey="false" verboseName="实际提重箱日期"/>
+        <dateTime  name="back_empty_box_time" titleCode="model.tm_settlement.back_empty_box_time" nullable="true" primaryKey="false" verboseName="实际还箱日期"/>
+        <dateTime  name="start_time" titleCode="model.tm_settlement.start_time" nullable="true" primaryKey="false" verboseName="开始时间"/>
+        <dateTime  name="cut_off_time" titleCode="model.tm_settlement.cut_off_time" nullable="true" primaryKey="false" verboseName="截港时间"/>
+        <!--费用相关信息-->
+        <decimal decimalPlaces="2" maxDigits="10" name="total_actual_cost" titleCode="model.tm_settlement.total_actual_cost" nullable="true" primaryKey="false" verboseName="总费用"/>
+        <decimal decimalPlaces="2" maxDigits="10" name="total_autual_cost_base" titleCode="model.tm_settlement.total_actual_cost" nullable="true" primaryKey="false" verboseName="基础总费用"/>
+        <decimal decimalPlaces="3" maxDigits="10" name="adjustment" titleCode="model.tm_settlement.adjustment" nullable="true" primaryKey="false" verboseName="调整"/>
+        <decimal decimalPlaces="3" maxDigits="10" name="total_base_cost" titleCode="model.tm_settlement.total_base_cost" nullable="true" primaryKey="false" verboseName="基础费用总和"/>
+        <string length="150" titleCode="model.tm_settlement.rate" name="rate" nullable="true" primaryKey="false" verboseName="费率"/>
+        <string length="150" titleCode="model.tm_settlement.rate_group" name="rate_group" nullable="true" primaryKey="false" verboseName="费率类型"/>
+        <decimal decimalPlaces="3" maxDigits="10" name="ship_sumcostdetail" titleCode="model.tm_settlement.ship_sumcostdetail" nullable="true" primaryKey="false" verboseName="SHIP_SUMCOSTDETAIL"/>
+        <decimal decimalPlaces="0" maxDigits="10" name="s_no_count" titleCode="model.tm_settlement.s_no_count" nullable="true" primaryKey="false" verboseName="正向汇率"/>
+        <string length="150" titleCode="model.tm_settlement.rate_type" name="rate_type" nullable="true" primaryKey="false" verboseName="费率类型"/>
+        <!--审批流程信息-->
+        <choice choicesCategory = "settlement_status" decimalPlaces="0" length="200" name="audit_status" titleCode="model.tm_settlement.audit_status" nullable="true" primaryKey="false" verboseName="审批状态" />
+        <choice choicesCategory = "settlement_status" decimalPlaces="0" length="200" name="log_audit_status" titleCode="model.tm_settlement.log_audit_status" nullable="true" primaryKey="false" verboseName="物流审批状态" />
+        <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="log_audit_user" titleCode="model.tm_settlement.log_audit_user" nullable="true" primaryKey="false" verboseName="物流审核人" />
+        <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="pur_audit_user" titleCode="model.tm_settlement.pur_audit_user" nullable="true" primaryKey="false" verboseName="采购审核人" />
+        <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="fin_audit_user" titleCode="model.tm_settlement.fin_audit_user" nullable="true" primaryKey="false" verboseName="二级财务审核人" />
+        <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="fin1_audit_user" titleCode="model.tm_settlement.fin1_audit_user" nullable="true" primaryKey="false" verboseName="一级财务审核人" />
+        <dateTime name="log_audit_date" titleCode="model.tm_settlement.log_audit_date" nullable="true" primaryKey="false"  verboseName="物流审核时间" />
+        <dateTime name="fin_audit_date" titleCode="model.tm_settlement.fin_audit_date" nullable="true" primaryKey="false"  verboseName="二级财务审核时间"/>
+        <dateTime name="pur_audit_date" titleCode="model.tm_settlement.pur_audit_date" nullable="true" primaryKey="false"  verboseName="采购审核时间"/>
+        <dateTime name="fin1_audit_date" titleCode="model.tm_settlement.fin1_audit_date" nullable="true" primaryKey="false"  verboseName="一级财务审核时间"/>
+        <string length="200" name="approval_opinion" titleCode="model.tm_settlement.approval_opinion" nullable="true" primaryKey="false" verboseName="审批意见"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="cus_audit_user" titleCode="model.tm_settlement.cus_audit_user" nullable="true" primaryKey="false" verboseName="关务审核人" />
+        <dateTime name="cus_audit_date" titleCode="model.tm_settlement.cus_audit_date" nullable="true" primaryKey="false"  verboseName="关务审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="doc_audit_user" titleCode="model.tm_settlement.doc_audit_user" nullable="true" primaryKey="false" verboseName="单证审核人" />
+        <dateTime name="doc_audit_date" titleCode="model.tm_settlement.doc_audit_date" nullable="true" primaryKey="false"  verboseName="单证审核时间"/>
+        <!--海南天合信息-->
+        <string length="150" name="hainan_clearing_conpany" titleCode="model.tm_settlement.hainan_clearing_conpany" nullable="true" primaryKey="false" verboseName="海南结算公司"/>
+        <string length="150" name="hainan_budget_number" titleCode="model.tm_settlement.hainan_budget_number" nullable="true" primaryKey="false" verboseName="海南天合预算号"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="hainan_new_cost" titleCode="model.tm_settlement.hainan_new_cost" nullable="true" primaryKey="false" verboseName="新费用"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="hainan_ori_cost" titleCode="model.tm_settlement.hainan_ori_cost" nullable="true" primaryKey="false" verboseName="原费用"/>
+        <decimal decimalPlaces="2" maxDigits="10" name="hainan_limit_code_id" titleCode="model.tm_settlement.hainan_limit_code_id" nullable="true" primaryKey="false" verboseName="额度记录表id"/>
+        <decimal decimalPlaces="2" maxDigits="10" name="hainan_erp_id" titleCode="model.tm_settlement.hainan_erp_id" nullable="true" primaryKey="false" verboseName="ERPID"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="hainan_occupation_quota" titleCode="model.tm_settlement.hainan_occupation_quota" nullable="true" primaryKey="false" verboseName="占用额度"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="hainan_positive_exchange_rate" titleCode="model.tm_settlement.hainan_positive_exchange_rate" nullable="true" primaryKey="false" verboseName="正向汇率"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="hainan_additive_ratio" titleCode="model.tm_settlement.hainan_additive_ratio" nullable="true" primaryKey="false" verboseName="加成比例"/>
+        <decimal decimalPlaces="6" maxDigits="12" name="total_trans_cost" titleCode="model.tm_settlement.total_trans_cost" nullable="true" primaryKey="false" verboseName="加成后费用"/>
+        <string length="150" name="currency" titleCode="model.tm_settlement.currency" nullable="true" primaryKey="false" verboseName="币种(运费)"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="hn_operations_user" titleCode="model.tm_settlement.hn_operations_user" nullable="true" primaryKey="false" verboseName="海南运营审核人" />
+        <dateTime name="hn_operations_date" titleCode="model.tm_settlement.hn_operations_date" nullable="true" primaryKey="false"  verboseName="海南运营审核时间"/>
+        <!--亿海蓝信息-->
+        <string length="60" name="query_id" titleCode="model.tm_settlement.query_id" nullable="true" primaryKey="false" verboseName="订阅ID"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="10" name="whether_subscribed" titleCode="model.tm_settlement.whether_subscribed" nullable="true" primaryKey="false" verboseName="是否已订阅" defaultValue="0"/>
+        <dateTime  length="200" name="subscription_date" titleCode="model.tm_settlement.subscription_date" nullable="true" primaryKey="false" verboseName="订阅日期"/>
+        <!--支架需要字段-->
+        <choice choicesCategory="support_shipment_complete_status" titleCode="model.tm_settlement.support_shipment_complete_status" decimalPlaces="0" length="150" name="complete_status" nullable="true" primaryKey="false" verboseName="运单完成状态" defaultValue="BS_NEW"/>
+        <string length="200" name="module_type" titleCode="model.tm_settlement.module_type" nullable="true" primaryKey="false" verboseName="产品型号"/>
+        <dateTime name="expected_arrival_factory_time" titleCode="model.tm_settlement.expected_arrival_factory_time" nullable="true" primaryKey="false" verboseName="预计到厂时间"/>
+        <dateTime name="expected_leave_factory_time" titleCode="model.tm_settlement.expected_leave_factory_time" nullable="true" primaryKey="false" verboseName="预计离厂时间"/>
+        <string  length="200" name="report_location" titleCode="model.tm_settlement.report_location" nullable="true" primaryKey="false" verboseName="上报地点"/>
+        <string  length="200" name="report_explain" titleCode="model.tm_settlement.report_explain" nullable="true" primaryKey="false" verboseName="上报说明"/>
+        <string decimalPlaces="0" length="4000" name="pod_file" titleCode="model.tm_settlement.pod_file" nullable="true" primaryKey="false" verboseName="pod文件"/>
+        <string decimalPlaces="0" length="4000" name="packing_file" titleCode="model.tm_settlement.packing_file" nullable="true" primaryKey="false" verboseName="做箱资料附件"/>
+        <dateTime name="pod_upload_time" titleCode="model.tm_settlement.pod_upload_time" nullable="true" primaryKey="false" verboseName="POD上传时间"/>
+        <string decimalPlaces="0" length="200" name="land_rate_id" titleCode="model.tm_settlement.land_rate_id" nullable="true" primaryKey="false" verboseName="国内陆运费率id"/>
+        <string decimalPlaces="0" length="500" name="land_rate_name" titleCode="model.tm_settlement.land_rate_name" nullable="true" primaryKey="false" verboseName="国内陆运费率名称"/>
+        <string decimalPlaces="0" length="500" name="land_rate_label" titleCode="model.tm_settlement.land_rate_label" nullable="true" primaryKey="false" verboseName="国内陆运费率标号"/>
+        <string decimalPlaces="0" length="200" name="trailer_rate_id" titleCode="model.tm_settlement.trailer_rate_id" nullable="true" primaryKey="false" verboseName="国际拖车费率id"/>
+        <string decimalPlaces="0" length="500" name="trailer_rate_name" titleCode="model.tm_settlement.trailer_rate_name" nullable="true" primaryKey="false" verboseName="国际拖车费率名称"/>
+        <string decimalPlaces="0" length="500" name="trailer_rate_label" titleCode="model.tm_settlement.trailer_rate_label" nullable="true" primaryKey="false" verboseName="国际拖车费率标号"/>
+        <string decimalPlaces="0" length="200" name="local_charge_rate_id" titleCode="model.tm_settlement.local_charge_rate_id" nullable="true" primaryKey="false" verboseName="local charge费率id"/>
+        <string decimalPlaces="0" length="500" name="local_charge_rate_name" titleCode="model.tm_settlement.local_charge_rate_name" nullable="true" primaryKey="false" verboseName="local charge费率名称"/>
+        <string decimalPlaces="0" length="500" name="local_charge_rate_label" titleCode="model.tm_settlement.local_charge_rate_label" nullable="true" primaryKey="false" verboseName="local charge费率标号"/>
+        <string decimalPlaces="0" length="200" name="ocean_rate_id" titleCode="model.tm_settlement.ocean_rate_id" nullable="true" primaryKey="false" verboseName="海运费率id"/>
+        <string decimalPlaces="0" length="500" name="ocean_rate_name" titleCode="model.tm_settlement.ocean_rate_name" nullable="true" primaryKey="false" verboseName="海运费率名称"/>
+        <string decimalPlaces="0" length="500" name="ocean_rate_label" titleCode="model.tm_settlement.ocean_rate_label" nullable="true" primaryKey="false" verboseName="海运费率标号"/>
+        <choice choicesCategory="user_id" length="100" name="project_manager" titleCode="model.tm_settlement.project_manager" nullable="true" primaryKey="false" verboseName="项目经理"/>
+        <choice choicesCategory="user_id" length="100" name="send_meandate_user" titleCode="model.tm_settlement.send_meandate_user" nullable="true" primaryKey="false" verboseName="委托书发送人"/>
+        <string length="200" name="packing_list_no" titleCode="model.tm_settlement.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="tare_weight" titleCode="model.tm_settlement.tare_weight" verboseName="皮重"/>
+        <string  length="200" name="bs_close_reason" titleCode="model.tm_settlement.bs_close_reason" nullable="true" primaryKey="false" verboseName="运单关闭原因"/>
+        <dateTime name="bs_close_time" titleCode="model.tm_settlement.bs_close_time" nullable="true" primaryKey="false" verboseName="运单关闭时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="bs_close_user" titleCode="model.tm_settlement.bs_close_user" nullable="true" primaryKey="false" verboseName="运单关闭人"/>
+        <choice choicesCategory="support_shipment_confirm_status" decimalPlaces="0" length="150" name="log_confirm_status" titleCode="model.tm_settlement.log_confirm_status" nullable="true" primaryKey="false" verboseName="物流确认状态" defaultValue="BS_NEW"/>
+        <choice choicesCategory = "user_id"  length="100" name="log_confirm_user" titleCode="model.tm_settlement.log_confirm_user" nullable="true" primaryKey="false" verboseName="物流确认人"/>
+        <dateTime name="log_confirm_time" titleCode="model.tm_settlement.log_confirm_time" nullable="true" primaryKey="false" verboseName="物流确认时间"/>
+        <choice choicesCategory="support_shipment_confirm_status" decimalPlaces="0" length="150" name="opr_confirm_status" titleCode="model.tm_settlement.opr_confirm_status" nullable="true" primaryKey="false" verboseName="项目经理/运营确认状态" defaultValue="BS_NEW"/>
+        <choice choicesCategory = "user_id"  length="100" name="opr_confirm_user" titleCode="model.tm_settlement.opr_confirm_user" nullable="true" primaryKey="false" verboseName="项目经理/运营确认人"/>
+        <dateTime name="opr_confirm_time" titleCode="model.tm_settlement.opr_confirm_time" nullable="true" primaryKey="false" verboseName="项目经理/运营确认时间"/>
+        <string length="200" name="lwh_per_pallets" titleCode="model.tm_settlement.lwh_per_pallets"  nullable="true" primaryKey="false" verboseName="单拖长宽高"/>
+        <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="serv_audit_user" titleCode="model.tm_settlement.serv_audit_user" nullable="true" primaryKey="false" verboseName="承运商审核人"/>
+        <dateTime name="serv_audit_date" titleCode="model.tm_settlement.serv_audit_date" nullable="true" primaryKey="false" verboseName="承运商审核时间"/>
+    </fields>
+</model>

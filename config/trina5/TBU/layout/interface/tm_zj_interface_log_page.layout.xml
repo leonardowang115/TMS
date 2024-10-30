@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_zj_interface_log_page" use="lw-page-layout" title="支架接口调用日志查询" titleCode="layout.tm_zj_interface_log_page" searchLayout="tm_zj_interface_log_search" query="tm_zj_interface_log">
+    <lw-toolbar>
+        <button title="返回" titleCode="layout.back" event="back" use="lw-button"/>
+    </lw-toolbar>
+    <lw-form title="接口调用日志查询">
+        <lw-text name="interface_code" title="接口代码" titleCode="layout.tm_zj_interface_log_page.field.interface_code" colspan="11"   enabledByStatus="new"/>
+        <lw-text name="interface_name" title="接口描述" titleCode="layout.tm_zj_interface_log_page.field.interface_name" colspan="11"   enabledByStatus="new"/>
+        <lw-text name="interface_status_label" title="接口状态" titleCode="layout.tm_zj_interface_log_page.field.interface_status_label" colspan="11"   enabledByStatus="new"/>
+        <lw-text name="external_system" title="外部系统" titleCode="layout.tm_zj_interface_log_page.field.external_system" colspan="11"  enabledByStatus="new"/>
+        <lw-text name="interface_type" title="接口类型" titleCode="layout.tm_zj_interface_log_page.field.interface_type" colspan="11"  enabledByStatus="new"/>
+        <lw-text name="interface_way" title="接口方式" titleCode="layout.tm_zj_interface_log_page.field.interface_way" colspan="11"   enabledByStatus="new"/>
+        <lw-text name="interface_log" title="接口日志" titleCode="layout.tm_zj_interface_log_page.field.interface_log" colspan="11"   enabledByStatus="new"/>
+        <lw-text name="error_message" title="异常信息" titleCode="layout.tm_zj_interface_log_page.field.error_message" colspan="11"  enabledByStatus="new"/>
+        <lw-date name="insert_date" title="创建时间" titleCode="layout.tm_zj_interface_log_page.field.insert_date" colspan="11" type="datetime"  enabledByStatus="new"/>
+        <lw-text name="insert_user" title="创建人"  titleCode="layout.tm_zj_interface_log_page.field.insert_user" colspan="11"   enabledByStatus="new"/>
+        <lw-textarea name="request_data" title="请求报文" titleCode="layout.tm_zj_interface_log_page.field.request_data" colspan="22" rows="16"  enabledByStatus="new"/>
+        <lw-textarea name="response_data" title="响应报文" titleCode="layout.tm_zj_interface_log_page.field.response_data" colspan="22"  rows="16"  enabledByStatus="new"/>
+    </lw-form >
+</layout>

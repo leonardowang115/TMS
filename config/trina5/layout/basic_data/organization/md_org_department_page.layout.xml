@@ -1,0 +1,19 @@
+<layout name="md_org_department_page" title="部门" titleCode="layout.md_org_department_page" use="lw-page-layout" query="md_org_department_query" searchLayout="md_org_department_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_org_department_query/save"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-form>
+      <lw-text name="code"  title="系统代码" titleCode="layout.md_org_department_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-text name="name" title="名称" titleCode="layout.md_org_department_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+      <lw-auto name="owner_name" title="所属公司" titleCode="layout.md_org_department_page.field.owner_name" api="md_org_company_query/auto" copyFrom="id,name,code" copyTo="owner_id,owner_name,owner_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="owner_code" title="所属公司代码" titleCode="layout.md_org_department_page.field.owner_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-empty colspan="24"/>
+
+      <lw-select name="type" title="机构类型" titleCode="layout.md_org_department_page.field.type" labelWidth="90px" colspan="6" category="organization_type" defaultValue="Department" required="true" enabledJs="false"/>
+      <lw-select name="is_active" title="是否激活" titleCode="layout.md_org_department_page.field.is_active" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="true"/>
+      <lw-empty colspan="24"/>
+
+  </lw-form>
+
+</layout>

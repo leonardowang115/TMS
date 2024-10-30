@@ -13,7 +13,8 @@
         <field use="lw-list-label" width="70" name="is_active_label" title="是否生效" titleCode="layout.md_port_search.field.is_active"/>
         <field use="lw-list-label" width="70" name="data_source_label" title="数据来源" titleCode="layout.md_port_search.field.data_source"/>
 
-        <field use="lw-list-label" width="70" name="port_code" title="港口国际代码" titleCode="layout.md_port_search.field.port_code"/>
+        <field use="lw-list-label" width="70" name="port_code" title="港口国际代码(MDM)" titleCode="layout.md_port_search.field.port_code"/>
+        <field use="lw-list-label" width="70" name="elane_port_code" title="港口国际代码(ELANE)" titleCode="layout.md_port_search.field.port_code"/>
         <field use="lw-list-label" width="70" name="route" title="航线" titleCode="layout.md_port_search.field.route"/>
 
         <field use="lw-list-label" width="50" name="country_code" title="国家代码" titleCode="layout.md_port_search.field.country_code"/>

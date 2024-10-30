@@ -2,7 +2,7 @@
 <layout name="tm_abnormal_event_search" title="异常管理" use="lw-search-layout" query="tm_abnormal_event_query" pageLayout="tm_abnormal_event_page"
  keyFields="code,shipment_no,order_base_no" loadData="true">
     <toolbar use="lw-search-form">
-        <button title="处理" use="lw-button"  event="action" action="abnormal_event_handle"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+        <button title="处理" use="lw-button"  event="action" action="abnormal_event_handle" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_handle" > 
           <attribute name="enabledJs">
             <![CDATA[
@@ -36,7 +36,7 @@
               var ret = false, totle=0;
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.status=='New' || row.status=='CustomsReject' || row.status=='PurchaseReject' || row.status=='LogisticsReject') {
+                    if ((row.status=='New' && row.processing_stage=='Carrier') || row.status=='CustomsReject' || row.status=='PurchaseReject' || row.status=='LogisticsReject') {
                       totle = 0;
                     }else{
                       totle +=1;
@@ -49,7 +49,7 @@
          </attribute>
         </button>
        <!--  物流审批 -->
-        <button title="物流审批" use="lw-button"  event="action" action="abnormal_event_logistics_approve"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+        <button title="物流审批" use="lw-button"  event="action" action="abnormal_event_logistics_approve" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_approve" > 
         <attribute name="enabledJs">
             <![CDATA[
@@ -80,20 +80,20 @@
                    <attribute name="copyFrom" value="user_gid,common_name"></attribute>
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
              </field>
-             <field colspan="12" name="pass" title="是否认同异常"  labelWidth="110px" use="lw-checkbox" required="true"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
-             <field colspan="12" name="correction" title="是否整改"  labelWidth="110px" use="lw-checkbox" required="true"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.correction"/>
-             <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" required="true" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+             <field colspan="12" name="pass" title="是否认同异常"  labelWidth="110px" use="lw-checkbox"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+             <field colspan="12" name="correction" title="是否整改"  labelWidth="110px" use="lw-checkbox"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.correction"/>
+             <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
           </lw-form> 
         </button>
      <!--  物流提交 -->
-      <button title="物流提交" use="lw-button"  event="action" action="abnormal_event_logistics_submit"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+      <button title="物流提交" use="lw-button"  event="action" action="abnormal_event_logistics_submit" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_submit" > 
         <attribute name="enabledJs">
             <![CDATA[
               var ret = false, totle=0;
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.status=='New' && row.processing_stage=='Logistics') {
+                    if ((row.status=='New' && row.processing_stage=='Logistics') || row.status=='CustomsReject' || row.status=='PurchaseReject' || row.status=='LogisticsReject') {
                       totle = 0;
                     }else{
                       totle +=1;
@@ -120,7 +120,7 @@
           </lw-form> 
         </button>
      <!--  单证/关务审批 -->
-           <button title="单证/关务审批" use="lw-button"  event="action" action="abnormal_event_customs__approver"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+           <button title="单证/关务审批" use="lw-button"  event="action" action="abnormal_event_customs__approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs__approver" > 
              <attribute name="enabledJs">
                 <![CDATA[
@@ -145,12 +145,12 @@
                    <attribute name="copyFrom" value="user_gid,common_name"></attribute>
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
               </field>
-              <field colspan="12" name="pass" title="是否同意"  labelWidth="110px" use="lw-checkbox" required="true"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
-              <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" required="true" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+              <field colspan="12" name="pass" title="是否同意"  labelWidth="110px" use="lw-checkbox"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+              <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
           </lw-form> 
         </button>
      <!-- 采购审批 --> 
-        <button title="采购审批" use="lw-button"  event="action" action="abnormal_event_purchase_approver"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+        <button title="采购审批" use="lw-button"  event="action" action="abnormal_event_purchase_approver"  checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
           titleCode="layout.tm_abnormal_event_search.button.abnormal_event_purchase_approver" >
             <attribute name="enabledJs">
                 <![CDATA[
@@ -169,7 +169,7 @@
                 ]]>
            </attribute>
             <lw-form>
-              <field colspan="12" name="pass" title="是否同意"  labelWidth="110px" use="lw-checkbox" required="true"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+              <field colspan="12" name="pass" title="是否同意"  labelWidth="110px" use="lw-checkbox"   ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
               <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" required="true" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
           </lw-form> 
         </button>  

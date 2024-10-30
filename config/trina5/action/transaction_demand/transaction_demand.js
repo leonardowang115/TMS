@@ -1,7 +1,7 @@
 function logmsg(msg) {
     common.getLogger("**********transaction_demand.js**********").info(msg);
 }
-//发货通知导入功能
+//运力需求导入功能
 actions.transaction_demand_batch_import = function ($,ns,request, response) {
     var rows = request.getBody().selectedRows;//Excel里所有的行
     logmsg("rows-----------:"+rows)
