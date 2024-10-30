@@ -9,6 +9,24 @@
         <item title="仓库库区" link="/l/md_warehouse_all_search"/>
         <item title="运输地点" link="/l/md_transportation_search"/>
       </menu>
+      <menu title="参与者" icon="address-book" order="10">
+        <item title="参与者" link="/l/md_party_search"/>
+        <item title="承运商" link="/l/md_carrier_search"/>
+        <item title="船公司" link="/l/md_shipowner_search"/>
+        <item title="产品供应商" link="/l/md_supplier_search"/>
+        <item title="客户" link="/l/md_customer_search"/>
+      </menu>
+      <menu title="联系人" icon="address-book" order="10">
+        <item title="联系人" link="/l/md_contact_search"/>
+        <item title="位置联系人" link="/l/md_location_contact_search"/>
+        <item title="参与者联系人" link="/l/md_party_contact_search"/>
+      </menu>
+      <menu title="组织机构" icon="address-book" order="10">
+        <item title="组织机构" link="/l/md_organization_search"/>
+        <item title="公司" link="/l/md_org_company_search"/>
+        <item title="部门" link="/l/md_org_department_search"/>
+        <item title="工作组" link="/l/md_org_workinggroup_search"/>
+      </menu>
     </menu>
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
     <item title="运单" link="/l/tm_shipment_search"/>

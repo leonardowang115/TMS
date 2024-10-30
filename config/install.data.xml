@@ -41,6 +41,9 @@
     <choice category="party_type" seq="100" value="supplier"  label="产品供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="party_type" seq="100" value="customer"  label="客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="party_type" seq="100" value="shipowner"  label="船公司" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--基础数据-联系人md_contact-联系人类型-->
+    <choice category="contact_type" seq="100" value="location_contact"  label="位置联系人" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="contact_type" seq="100" value="party_contact"  label="参与者联系人" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <!--基础订单-箱型箱量-改单标识-->
     <choice category="改单标识" seq="100" value="U"  label="修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="改单标识" seq="100" value="I"  label="新增" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

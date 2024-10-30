@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_customer_search" title="客户" titleCode="layout.md_customer_search" use="lw-search-layout" query="md_party" pageLayout="" keyFields="code,name" loadData="true">
+<layout name="md_customer_search" title="客户" titleCode="layout.md_customer_search" use="lw-search-layout" query="md_party" pageLayout="md_customer_page" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_customer_query/new"/>
     </toolbar>
@@ -28,9 +28,6 @@
         <field use="lw-list-label" width="50" name="district_code" title="区县代码" titleCode="layout.md_customer_search.field.district_code"/>
         <field use="lw-list-label" width="50" name="district" title="区县" titleCode="layout.md_customer_search.field.district"/>
         <field use="lw-list-label" width="100" name="description" title="详细地址" titleCode="layout.md_customer_search.field.description"/>
-
-        <field use="lw-list-label" width="70" name="longitude" title="经度" titleCode="layout.md_customer_search.field.longitude"/>
-        <field use="lw-list-label" width="70" name="latitude" title="纬度" titleCode="layout.md_customer_search.field.latitude"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_customer_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.md_customer_search.field.update_date" type="datetime"/>

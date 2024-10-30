@@ -3,11 +3,19 @@
     <fields>
         <!--系统字段-->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string length="200" name="code" titleCode="model.md_contact.code" nullable="true" primaryKey="false" verboseName="系统代码"/>
         <string length="200" name="name" titleCode="model.md_contact.name" nullable="true" primaryKey="false" verboseName="姓名"/>
-        <string length="200" name="user_gid" titleCode="model.md_contact.user_gid" nullable="true" primaryKey="false" verboseName="外部系统ID"/>
-        <string length="200" name="role_gid" titleCode="model.md_contact.role_gid" nullable="true" primaryKey="false" verboseName="系统角色"/>
+        <string length="200" name="user_gid" titleCode="model.md_contact.user_gid" nullable="true" primaryKey="false" verboseName="系统用户名GID"/>
+        <string length="200" name="user_xid" titleCode="model.md_contact.user_xid" nullable="true" primaryKey="false" verboseName="系统用户名"/>
+        <string length="200" name="role_gid" titleCode="model.md_contact.role_gid" nullable="true" primaryKey="false" verboseName="系统角色GID"/>
+        <string length="200" name="role_xid" titleCode="model.md_contact.role_xid" nullable="true" primaryKey="false" verboseName="系统角色"/>
+        <choice choicesCategory="contact_type" decimalPlaces="0" length="200" name="type" titleCode="model.md_contact.type" nullable="true" primaryKey="false" verboseName="联系人类型"/>
         <foreignKey length="100" name="party_id" nullable="true" otherModel="md_party" primaryKey="false" verboseName="所属参与者"/>
+        <string length="200" name="party_name" titleCode="model.md_contact.party_name" nullable="true" primaryKey="false" verboseName="所属参与者名称"/>
+        <string length="200" name="party_code" titleCode="model.md_contact.party_code" nullable="true" primaryKey="false" verboseName="所属参与者代码"/>
         <foreignKey length="100" name="location_id" nullable="true" otherModel="md_location" primaryKey="false" verboseName="所属位置"/>
+        <string length="200" name="location_name" titleCode="model.md_contact.location_name" nullable="true" primaryKey="false" verboseName="所属位置名称"/>
+        <string length="200" name="location_code" titleCode="model.md_contact.location_code" nullable="true" primaryKey="false" verboseName="所属位置代码"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_contact.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="cmbu" titleCode="model.md_contact.cmbu" nullable="true" primaryKey="false" verboseName="是否组件联系人"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="tbu" titleCode="model.md_contact.tbu" nullable="true" primaryKey="false" verboseName="是否支架联系人"/>
