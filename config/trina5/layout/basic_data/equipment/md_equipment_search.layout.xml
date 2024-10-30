@@ -2,8 +2,8 @@
 <layout name="md_equipment_search" title="运输工具" titleCode="layout.md_equipment_search" use="lw-search-layout" query="md_equipment" pageLayout="" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" use="lw-button-group">
-        <button title="车型" use="lw-button-group-item" url="/l/md_party_contact_page" noSelection="true" permission="query/md_equipment_truck_query/new"/>
-        <button title="箱型" use="lw-button-group-item" url="/l/md_location_contact_page" noSelection="true" permission="query/md_equipment_box_query/new"/>
+        <button title="车型" use="lw-button-group-item" url="/l/md_equip_truck_page" noSelection="true" permission="query/md_equipment_truck_query/new"/>
+        <button title="箱型" use="lw-button-group-item" url="/l/md_equip_box_page" noSelection="true" permission="query/md_equipment_box_query/new"/>
       </button>
     </toolbar>
     <list use="lw-list" name="mdEquipmentData" index="true" multiple="true" editColumn="true" viewColumn="true">
