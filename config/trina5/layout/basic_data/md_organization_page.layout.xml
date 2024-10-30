@@ -1,0 +1,34 @@
+<layout name="md_organization_page" title="组织机构" titleCode="layout.md_organization_page" use="lw-page-layout" query="md_organization_query" searchLayout="md_organization_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_organization_query/save"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-form>
+        <!-- <lw-text name="code"  title="运输地点标识" titleCode="layout.md_organization_page.filed.code" labelWidth="90px" colspan="6" enabledByStatus="new" required="true"/>
+        <lw-text name="name" title="运输地点名称" titleCode="layout.md_organization_page.filed.name" labelWidth="90px" colspan="6" enabled="true" required="true"/>
+        <lw-select name="is_active" title="是否激活" titleCode="layout.md_organization_page.filed.is_active" labelWidth="90px" colspan="6" category="是否" enabled="true" required="true"/>
+        <lw-empty colspan="24"/>
+
+
+        <lw-text name="port_code" title="港口国际代码" titleCode="layout.md_organization_page.filed.port_code" labelWidth="90px" colspan="6" enabled="true" required="true"/>
+        <lw-select name="tbu" title="是否支架地址" titleCode="layout.md_organization_page.filed.tbu" labelWidth="90px" colspan="6" category="是否" enabled="true" required="false"/>
+        <lw-select name="cmbu" title="是否组件地址" titleCode="layout.md_organization_page.filed.cmbu" labelWidth="90px" colspan="6" category="是否" enabled="true" required="false"/>
+        <lw-empty colspan="24"/>
+
+        <lw-text name="province" title="省份" titleCode="layout.md_organization_page.filed.province" labelWidth="90px" colspan="6" enabled="true" required="false"/>
+        <lw-text name="city" title="城市" titleCode="layout.md_organization_page.filed.city" labelWidth="90px" colspan="6" enabled="true" required="false"/>
+        <lw-text name="route" title="航线" titleCode="layout.md_organization_page.filed.route" labelWidth="90px" colspan="6" enabled="true" required="false"/>
+        <lw-empty colspan="24"/>
+        <lw-textarea name="description" title="详细地址" titleCode="layout.md_organization_page.filed.description" labelWidth="90px" colspan="12" rows="6" enabled="true" required="false"/>
+        <lw-text name="type" title="类型"  titleCode="layout.md_organization_page.filed.type" labelWidth="90px" colspan="6" enabled="false">
+            <attribute name="defaultJs">
+                <![CDATA[
+                var def='交通港';
+                def;
+              ]]>
+            </attribute>
+        </lw-text> -->
+
+    </lw-form>
+
+</layout>

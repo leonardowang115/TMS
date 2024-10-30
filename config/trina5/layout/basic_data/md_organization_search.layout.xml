@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="md_organization_search" title="组织架构" titleCode="layout.md_organization_search" use="lw-search-layout" query="md_organization_query" pageLayout="md_organization_page" keyFields="location_xid,location_name,province,city" loadData="true">
+    <toolbar use="lw-search-form">
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_organization_query/new"/>
+    </toolbar>
+    <list use="lw-list" name="mdOrganizationData" index="true" multiple="true" editColumn="true" viewColumn="true">
+        <field use="lw-list-label" width="150" name="code" title="代码" titleCode="layout.md_organization_search.field.code"/>
+        <field use="lw-list-label" width="150" name="name" title="名称" titleCode="layout.md_organization_search.field.name"/>
+        <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_organization_search.field.full_name"/>
+        <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_organization_search.field.english_name"/>
+        <field use="lw-list-label" width="70" name="type_label" title="机构类型" titleCode="layout.md_organization_search.field.type"/>
+        <field use="lw-list-label" width="70" name="is_active_label" title="是否生效" titleCode="layout.md_organization_search.field.is_active"/>
+        <field use="lw-list-label" width="150" name="owner_code" title="上级机构代码" titleCode="layout.md_organization_search.field.owner_code"/>
+        <field use="lw-list-label" width="150" name="owner_name" title="上级机构名称" titleCode="layout.md_organization_search.field.owner_name"/>
+
+        <field use="lw-list-label" width="50" name="country" title="国家" titleCode="layout.md_organization_search.field.country"/>
+        <field use="lw-list-label" width="50" name="province" title="省份" titleCode="layout.md_organization_search.field.province"/>
+        <field use="lw-list-label" width="50" name="city" title="城市" titleCode="layout.md_organization_search.field.city"/>
+        <field use="lw-list-label" width="50" name="district" title="区县" titleCode="layout.md_organization_search.field.district"/>
+        <field use="lw-list-label" width="100" name="description" title="详细地址" titleCode="layout.md_organization_search.field.description"/>
+
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_organization_search.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.md_organization_search.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.md_organization_search.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.md_organization_search.field.update_user"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

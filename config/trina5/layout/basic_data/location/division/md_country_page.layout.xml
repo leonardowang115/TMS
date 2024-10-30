@@ -1,0 +1,25 @@
+<layout name="md_country_page" title="国家" titleCode="layout.md_country_page" use="lw-page-layout" query="md_country_query" searchLayout="md_country_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_country_query/save"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-form>
+      <lw-text name="code"  title="国家区划代码" titleCode="layout.md_country_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-text name="name" title="国家区划名称" titleCode="layout.md_country_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+      <lw-text name="full_name" title="中文全称" titleCode="layout.md_country_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="english_name" title="英文全称" titleCode="layout.md_country_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-empty colspan="24"/>
+
+      <lw-text name="iso1" title="二字代码" titleCode="layout.md_country_page.field.iso1" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="iso2" title="三字代码" titleCode="layout.md_country_page.field.iso2" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="iso3" title="数字代码" titleCode="layout.md_country_page.field.iso3" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-empty colspan="24"/>
+
+
+      <lw-select name="is_active" title="是否激活" titleCode="layout.md_country_page.field.is_active" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="true"/>
+      <lw-select name="type" title="位置类型" titleCode="layout.md_country_page.field.type" labelWidth="90px" colspan="6" category="location_type" defaultValue="division" required="true" enabledJs="false"/>
+      <lw-select name="division_type" title="行政区划类型" titleCode="layout.md_country_page.field.division_type" labelWidth="90px" colspan="6" category="division_type" defaultValue="country" required="true" enabledJs="false"/>
+      <lw-select name="data_source" title="数据来源" titleCode="layout.md_country_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" defaultValue="manual" required="true" enabledJs="false"/>
+  </lw-form>
+
+</layout>

@@ -1,5 +1,19 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <menu>
+  <menu title="标准流程" icon="list" order="10">
+    <menu title="基础数据" icon="address-book" order="10">
+      <menu title="位置" icon="address-book" order="10">
+        <item title="位置" link="/l/md_location_search"/>
+        <item title="行政区" link="/l/md_division_search"/>
+        <item title="交通港" link="/l/md_port_search"/>
+        <item title="仓库库区" link="/l/md_warehouse_all_search"/>
+        <item title="运输地点" link="/l/md_transportation_search"/>
+      </menu>
+    </menu>
+    <item title="基础订单" link="/l/tm_order_base_search_main"/>
+    <item title="运单" link="/l/tm_shipment_search"/>
+    <item title="运力需求" link="/l/tm_transaction_demand_search"/>
+  </menu>
   <menu title="OTM定制" icon="list" order="10">
     <item title="轨迹跟踪" link="/l/map_vehicle_track_search_main"/>
     <item title="集装箱箱型维护" link="/l/container_type_mainLayout"/>
@@ -94,11 +108,6 @@
 
 
   </menu>
-  <menu title="改造后组件业务" icon="list" order="10">
-    <item title="基础订单" link="/l/tm_order_base_search_main"/>
-    <item title="运单" link="/l/tm_shipment_search"/>
-    <item title="运力需求" link="/l/tm_transaction_demand_search"/>
-  </menu>
   <menu title="支架业务" icon="list" order="10">
     <menu title="基础数据" icon="address-book" order="10">
       <item title="供应商管理" link="/l/tms_supplier_search"/>
@@ -136,6 +145,9 @@
     </menu>
     <item title="支架接口日志" link="/l/tms_interface_log_search"/>
   </menu>
+  <menu title="异常管理" icon="list" order="10">
+    <item title="异常管理" link="/l/tm_abnormal_event_search"/>
+  </menu>
   <menu title="改造后支架业务" icon="list" order="10">
     <menu title="基础数据" icon="address-book" order="10">
       <item title="供应商管理" link="/l/md_supplier_search"/>
@@ -147,17 +159,14 @@
     </menu>
     <menu title="订单管理" icon="receipt" order="10">
       <item title="支架订单" link="/l/tm_zj_order_release_search"/>
-      <item title="国内支架订单" link="/l/tms_inland_order_release_search"/>
-      <item title="国际支架订单" link="/l/tms_oversea_order_release_search"/>
+      <item title="国内支架订单" link="/l/tm_zj_inland_order_release_search"/>
+      <item title="国际支架订单" link="/l/tm_zj_oversea_order_release_search"/>
     </menu>
     <menu title="运单管理" icon="shipping-fast" order="10">
-      <item title="支架运单" link="/l/tms_shipment_search"/>
-      <item title="国内支架运单" link="/l/tms_inland_shipment_search"/>
-      <item title="国际支架运单" link="/l/tms_oversea_shipment_search"/>
+      <item title="支架运单" link="/l/tm_zj_shipment_search"/>
+      <item title="国内支架运单" link="/l/tm_zj_inland_shipment_search"/>
+      <item title="国际支架运单" link="/l/tm_zj_oversea_shipment_search"/>
     </menu>
-	<menu title="异常管理" icon="abnormal" order="10">
-	    <item title="异常管理" link="/l/tm_abnormal_event_search"/>
-	</menu>
     <menu title="结算管理" icon="clipboard" order="10">
       <!-- folder-open -->
       <item title="支架结算单" link="/l/tms_settlement_search"/>

@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="md_location" name="md_port_query" verboseName="交通港" sql="type='交通港'" />
-

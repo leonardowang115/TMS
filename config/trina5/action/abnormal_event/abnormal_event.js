@@ -355,3 +355,116 @@ common.abnormal_event_log = function($,time, user, opinion) {
           logMap.put("handling_measures",opinion);//措施意见files
       $.queryService.insert("tm_abnormal_event_correction", logMap);      
 }   
+
+/**
+* 异常管理--》新增保存
+* 描述: 1、单选一条基础订单/运单，点击[新建异常]按钮；
+        2、界面弹出异常录入弹窗, 弹窗提供异常事件头信息录入、费用明细录入;
+        3、弹窗提供三个按钮:
+            3.1、取消：关闭弹窗，无逻辑处理；
+            3.2、确定：提交弹窗上的异常及费用明细信息至后台校验并保存至数据库，关闭弹窗；
+            3.3、保存并新增：提交弹窗上的异常及费用明细信息至后台校验并保存至数据库，不关闭弹窗并清空信息，使得用户可以录入下一条异常及其费用明细。
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_new_save = function($, namespace, request, response) {
+    logger.info("===================开始执行》新增异常按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;//获取弹出框数据
+    var userName = $.userName;//当前登录用户
+    var list = common.arrayList(); //list存放dataset数据集
+    var linesList = aux.costList;
+    var header = aux.addEvent;
+    logger.info("===11111111111==="+aux)
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+        var headerMap = common.hashMap();//头表信息
+        var execute_bu = row.execute_bu;
+        //查询用户信息，根据角色信息判断走那个流程
+        var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
+            if(userDate!=null){
+                if(userDate.role__role_name="承运商"){
+                    headerMap.put("processing_stage","Carrier");
+    
+                }else if(userDate.role__role_name="物流"){
+                    headerMap.put("processing_stage","Logistics");
+
+                }else{
+                   headerMap.put("processing_stage","Carrier");
+                }
+            }   
+            headerMap.put("status","New");//异常状态
+            headerMap.put("one_level_abnormal",header.one_level_abnormal);//一级异常
+            headerMap.put("two_level_abnormal",header.two_level_abnormal);//二级异常
+            headerMap.put("person_liable",header.person_liable);//责任人
+            headerMap.put("occur_location",header.occur_location);//发生地点
+            headerMap.put("occur_time",header.occur_time);//发生时间
+            headerMap.put("abnormal_reason",header.abnormal_reason);//异常原因
+            headerMap.put("abnormal_file",header.abnormal_file);//异常文件
+            headerMap.put("order_base_id",row.order_base_id);//基地订单ID
+            headerMap.put("order_base_no",row.order_base_no);//基地订单号
+            headerMap.put("shipment_id",row.id);//运单id
+            headerMap.put("shipment_no",row.shipment_no);//运单号
+            headerMap.put("execute_bu",execute_bu);//execute_bu来源
+
+            logger.info("===row.shipment_no==="+row.shipment_no)
+            logger.info("===header.event_id==="+header.event_id)
+        //查询是否存在数据    
+       var abnormalEvent = $.queryService.select("tm_abnormal_event").eq("id", header.event_id).find(); 
+       if(abnormalEvent==null){
+            $.queryService.insert("tm_abnormal_event", headerMap);  
+            header.event_id=headerMap.id;//复制id给前端
+         }else{
+            $.queryService.createUpdate("tm_abnormal_event").set(headerMap).eq("id", header.event_id).update(); 
+       } 
+       logger.info("===headerMap.id==="+header.event_id)
+      
+        //====费用明细====
+        logger.info("===linesList==="+linesList.size())
+  
+        linesList.forEach(function(aux){
+            var deleteCode=aux.get("_TX_CODE")
+           if(deleteCode=="D") {
+                $.queryService.delete('tm_abnormal_event_cost').eq("abnormal_event_id", header.event_id).eq("rate_item", aux.rate_item).execute();
+
+           }else{
+               //查询费用明细是否存在重复
+               var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("abnormal_event_id",header.event_id).findAll();                     
+                var lineMap = common.hashMap();//明细表信息
+                    lineMap.put("rate_item",aux.rate_item);//费用项
+                    lineMap.put("money",aux.money);//金额
+                    lineMap.put("currency",aux.currency);//币种
+                    lineMap.put("remark",aux.remark);//备注
+                    lineMap.put("files",aux.files);//文件
+                    lineMap.put("abnormal_event_id",header.event_id);//关联id
+                    list.add(lineMap);
+                if(billCount.size()>0){
+                    $.queryService.createUpdate("tm_abnormal_event_cost").set(lineMap).eq("id", header.event_id).update(); 
+                  } else{
+                    $.queryService.insert("tm_abnormal_event_cost", lineMap);      
+                }
+           }
+        });
+     
+    });
+  
+    //查询参数返回给费用明细页面
+	response.code = "dataset";
+	response.data = {
+		name: "tm_abnormal_event_page__cost",
+		value: {
+			"rows": list
+		}
+	};
+  //弹出框数据，主数据
+   header.pass = 1;
+   header.cost = list;
+	var mapT = {
+		name: "addEvent",
+		value: header
+	};
+	response.appendCode('dataset');
+	response.appendData(mapT);
+ }

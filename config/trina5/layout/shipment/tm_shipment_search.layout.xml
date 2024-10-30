@@ -1,8 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_shipment_search" title="运单查询" titleCode="layout.tm_shipment_search" use="lw-search-layout" query="tm_shipment_query" pageLayout="tm_shipment_page" keyFields="shipment_no,order_base_no,bl_no,booking_no" loadData="false" afterPagingRawEvent="line.refresh,line2.refresh">
+     <dataset name="addEvent" title="" create="true">
+        <fields>
+            <string name="one_level_abnormal" defaultValue="" />
+            <string name="two_level_abnormal" defaultValue="" />
+            <string name="person_liable" defaultValue="" />
+            <string name="occur_location" defaultValue="" />
+            <date name="occur_time" defaultValue="" />
+            <string name="abnormal_reason" defaultValue="" />
+            <string name="abnormal_file" defaultValue="" />
+            <number name="pass" defaultValue="0" />
+            <string name="event_id" defaultValue="" />
+        </fields>
+    </dataset>
+    <dataset name="costList" create="true" multiRows="true">
+	</dataset>
     <toolbar use="lw-search-form">
-
+       <!-- 新建异常 -->
+        <button title="新建异常" use="lw-button"  dialogSize="medium"  titleCode="layout.tm_shipment_search.button.new_shipment_abnormal_event" rawEvent="newPanel.showDialog"> 
+            <attribute name="onClickJs">
+                <![CDATA[
+                    $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
+                    $$.addEvent.person_liable=""; $$.addEvent.occur_location="";
+                    $$.addEvent.occur_time="";$$.addEvent.abnormal_reason="";
+                    $$.addEvent.abnormal_file="";$$.addEvent.pass=0; 
+                    $$.addEvent.event_id="";
+                ]]>
+            </attribute>        
+        </button>    
     </toolbar>
+<lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >
+      <form use="lw-form" datasetName="addEvent">
+               <layout name="tm_abnormal_event_page" use="lw-page-layout" title="运输订单"  query="tm_abnormal_event_query">
+                    <toolbar use="lw-toolbar">
+                        <button title="保存" use="lw-button"  event="action" action="abnormal_new_save"  titleCode="layout.tm_shipment_search.button.abnormal_new_save" >
+                            <attribute name="auxJs">
+                              <![CDATA[
+                                    var addEventList=null,costL=null;
+                                    console.log($$.addEvent.one_level_abnormal)
+                                    if($$.addEvent.one_level_abnormal ==null || $$.addEvent.one_level_abnormal==""){
+                                        addEventList= $$.tm_abnormal_event_page
+                                    }else{
+                                        addEventList= $$.addEvent
+                                    }
+                                var aux={
+                                    addEvent: addEventList,
+                                    costList:$$.tm_abnormal_event_page__cost.rows
+                                    }
+                                    aux
+                                ]]>
+                            </attribute> 
+                        </button>          
+                    </toolbar>
+                     <form use="lw-form" >
+                        <field name="one_level_abnormal" title="一级异常" use="lw-auto" api="tm_level_abnorma_query/auto"  colspan="8" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.one_level_abnormal" dynamic="true">
+                            <attribute name="template"><![CDATA[${des!}(${sou1!})]]></attribute>
+                            <attribute name="matchFields" value="des,sou1"/>
+                            <attribute name="copyFrom" value="des,sou1"></attribute>
+                            <attribute name="copyTo" value="one_level_abnormal,approveruser"></attribute>
+                             <attribute name="restriction">
+                              <![CDATA[
+                                    tm_level_abnorma_query.execute_bu = '<%=$$.tm_shipment_search.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_shipment_search.selection[0].order_type.substr(0,2) %>' 
+                                ]]>
+                            </attribute> 
+                             <attribute name="enabledJs">
+                                <![CDATA[
+                                   var ret=true;
+                                   var  pass=$$.addEvent.pass;
+                                   if(pass>0){
+                                      ret=false;
+                                   }
+                                 ret;
+                                ]]>
+                            </attribute>
+                       </field>
+                        <field name="two_level_abnormal" title="二级异常" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.two_level_abnormal">
+                         <attribute name="enabledJs">
+                                <![CDATA[
+                                   var ret=true;
+                                   var  pass=$$.addEvent.pass;
+                                   if(pass>0){
+                                      ret=false;
+                                   }
+                                 ret;
+                                ]]>
+                            </attribute>
+                        </field>
+                        <field name="person_liable" title="责任人" use="lw-text"  colspan="8"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.person_liable"/>
+                        <field name="occur_location" title="发生地点" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.occur_location"/> 
+                        <field name="occur_time" title="发生时间" use="lw-date" colspan="8" ignoreNameCheck="true" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/> 
+                        <field name="abnormal_reason" title="异常原因" use="lw-textarea" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.abnormal_reason"/> 
+                        <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/> 
+                    </form>
+                    <lw-wrapper>
+                        <toolbar use="lw-toolbar">
+                            <button event="addItem" targetSubDatasetName="cost" title="添加行" use="lw-button"/>
+                            <button event="removeItem" targetSubDatasetName="cost" title="删除行" use="lw-button"/>
+                        </toolbar>
+                          <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
+                                <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item">
+                                    <attribute name="template"><![CDATA[${sou1!}]]></attribute>
+                                    <attribute name="matchFields" value="sou1"/>
+                                    <attribute name="copyFrom" value="sou1"></attribute>
+                                    <attribute name="copyTo" value="rate_item"></attribute>
+                                </field>
+                                <field name="money" title="金额" use="lw-list-number"  width="120" titleCode="layout.tm_abnormal_event_page.field.money"/>
+                                <field name="currency" title="币种" use="lw-list-auto"  api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency">
+                                    <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
+                                    <attribute name="matchFields" value="code,name"/>
+                                    <attribute name="copyFrom" value="code,name"></attribute>
+                                    <attribute name="copyTo" value="currency,currencyName"></attribute>
+                                </field>
+                                <field name="remark" title="备注" use="lw-list-text"  width="150" titleCode="layout.tm_abnormal_event_page.field.remark"/>
+                                <field name="files" title="文件" use="lw-list-upload-file"  width="150" titleCode="layout.tm_abnormal_event_page.field.files"/>
+                            </list> 
+                          </lw-wrapper>
+                    </layout>
+            </form>
+</lw-panel>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="运单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
             <attribute name="initValueJs">
