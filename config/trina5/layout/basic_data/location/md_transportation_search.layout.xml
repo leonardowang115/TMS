@@ -12,6 +12,7 @@
         <field use="lw-list-label" width="70" name="is_active_label" title="是否生效" titleCode="layout.md_transportation_search.field.is_active"/>
         <field use="lw-list-label" width="70" name="data_source_label" title="数据来源" titleCode="layout.md_transportation_search.field.data_source"/>
 
+        <field use="lw-list-label" width="70" name="postal_code" title="邮政编码" titleCode="layout.md_transportation_search.field.postal_code"/>
         <field use="lw-list-label" width="50" name="country_code" title="国家代码" titleCode="layout.md_transportation_search.field.country_code"/>
         <field use="lw-list-label" width="50" name="country" title="国家" titleCode="layout.md_transportation_search.field.country"/>
         <field use="lw-list-label" width="50" name="province_code" title="省州郡代码" titleCode="layout.md_transportation_search.field.province_code"/>

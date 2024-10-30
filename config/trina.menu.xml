@@ -27,6 +27,11 @@
         <item title="部门" link="/l/md_org_department_search"/>
         <item title="工作组" link="/l/md_org_workinggroup_search"/>
       </menu>
+      <menu title="运输工具" icon="address-book" order="10">
+        <item title="运输工具" link="/l/md_equipment_search"/>
+        <item title="车型" link="/l/md_equip_truck_search"/>
+        <item title="箱型" link="/l/md_equip_box_search"/>
+      </menu>
     </menu>
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
     <item title="运单" link="/l/tm_shipment_search"/>

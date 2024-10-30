@@ -22,6 +22,7 @@
       <lw-number name="latitude" title="中心纬度" titleCode="layout.md_district_page.field.latitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>
 
+      <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_district_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-select name="is_active" title="是否激活" titleCode="layout.md_district_page.field.is_active" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="true"/>
       <lw-select name="type" title="位置类型" titleCode="layout.md_district_page.field.type" labelWidth="90px" colspan="6" category="location_type" defaultValue="division" required="true" enabledJs="false"/>
       <lw-select name="division_type" title="行政区划类型" titleCode="layout.md_district_page.field.division_type" labelWidth="90px" colspan="6" category="division_type" defaultValue="district" required="true" enabledJs="false"/>

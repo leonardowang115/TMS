@@ -10,6 +10,7 @@
       <lw-text name="english_name" title="英文全称" titleCode="layout.md_country_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>
 
+      <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_country_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-text name="iso1" title="二字代码" titleCode="layout.md_country_page.field.iso1" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-text name="iso2" title="三字代码" titleCode="layout.md_country_page.field.iso2" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-text name="iso3" title="数字代码" titleCode="layout.md_country_page.field.iso3" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>

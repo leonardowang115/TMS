@@ -14,6 +14,7 @@
 
         <field use="lw-list-label" width="150" name="warehouse_code" title="所属仓库代码" titleCode="layout.md_warehouse_area_search.field.warehouse_code"/>
         <field use="lw-list-label" width="150" name="warehouse_name" title="所属仓库名称" titleCode="layout.md_warehouse_area_search.field.warehouse_name"/>
+        <field use="lw-list-label" width="70" name="postal_code" title="邮政编码" titleCode="layout.md_warehouse_area_search.field.postal_code"/>
         <field use="lw-list-label" width="50" name="country_code" title="国家代码" titleCode="layout.md_warehouse_area_search.field.country_code"/>
         <field use="lw-list-label" width="50" name="country" title="国家" titleCode="layout.md_warehouse_area_search.field.country"/>
         <field use="lw-list-label" width="50" name="province_code" title="省州郡代码" titleCode="layout.md_warehouse_area_search.field.province_code"/>

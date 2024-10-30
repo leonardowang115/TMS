@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_contact_search" title="联系人" titleCode="layout.md_contact_search" use="lw-search-layout" query="md_contact_query" pageLayout="md_contact_page" keyFields="location_xid,location_name,province,city" loadData="true">
+<layout name="md_contact_search" title="联系人" titleCode="layout.md_contact_search" use="lw-search-layout" query="md_contact_query" pageLayout="md_contact_page" keyFields="code,name,party_name,location_name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" use="lw-button-group">
         <button title="参与者联系人" use="lw-button-group-item" url="/l/md_party_contact_page" noSelection="true" permission="query/md_party_contact_query/new"/>

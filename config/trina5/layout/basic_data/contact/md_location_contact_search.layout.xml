@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_location_contact_search" title="位置联系人" titleCode="layout.md_location_contact_search" use="lw-search-layout" query="md_location_contact_query" pageLayout="md_location_contact_page" keyFields="location_xid,location_name,province,city" loadData="true">
+<layout name="md_location_contact_search" title="位置联系人" titleCode="layout.md_location_contact_search" use="lw-search-layout" query="md_location_contact_query" pageLayout="md_location_contact_page" keyFields="code,name,location_name" loadData="true">
     <toolbar use="lw-search-form">
         <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_location_contact_query/new"/>
     </toolbar>
