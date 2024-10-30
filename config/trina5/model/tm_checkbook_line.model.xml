@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="支架对账单明细">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <!--业务信息-->
+        <string name="checkbook_no" titleCode="model.tm_checkbook_line.checkbook_no" verboseName="对账单号" length="100"/>
+        <string name="shipment_no" titleCode="model.tm_checkbook_line.shipment_no" verboseName="运单号" length="100"/>
+        <choice choicesCategory="support_cost_classification" length="100" name="cost_classification" titleCode="model.tm_checkbook_line.cost_classification" nullable="true" primaryKey="false" verboseName="费用分类"/>
+        <string length="200" name="rate_item" titleCode="model.tm_checkbook_line.rate_item" nullable="true" primaryKey="false" verboseName="费用类型"/>
+        <decimal name="cost" titleCode="model.tm_checkbook_line.cost" verboseName="不含税总金额" decimalPlaces="2" maxDigits="18" />
+        <decimal name="alter_cost" titleCode="model.tm_checkbook_line.alter_cost" verboseName="调整金额" decimalPlaces="2" maxDigits="18" />
+        <string name="remark_cost" titleCode="model.tm_checkbook_line.remark_cost" verboseName="费用说明" length="100"/>
+        <string name="erp_type" titleCode="model.tm_checkbook_line.erp_type" verboseName="ERP类型" length="100"/>
+        <string name="accessorial_code" titleCode="model.tm_checkbook_line.accessorial_code" verboseName="会计科目" length="100"/>
+        <string name="center_cost" titleCode="model.tm_checkbook_line.center_cost" verboseName="成本中心" length="100"/>
+        <string name="budget_number" titleCode="model.tm_checkbook_line.budget_number" verboseName="预算号" length="100"/>
+        <string name="project_id" titleCode="model.tm_checkbook_line.project_id" verboseName="项目ID" length="100"/>
+        <string name="project_code" titleCode="model.tm_checkbook_line.project_code" verboseName="项目编码" length="100"/>
+        <string name="booking_no" titleCode="model.tm_checkbook_line.booking_no" verboseName="订舱号" length="500"/>
+        <string name="bl_no" titleCode="model.tm_checkbook_line.bl_no" verboseName="提单号" length="500"/>
+        <string name="truck_no" titleCode="model.tm_checkbook_line.truck_no" verboseName="车牌" length="200"/>
+        <string name="container_no" titleCode="model.tm_checkbook_line.container_no" verboseName="集装箱号" length="100"/>
+        <string name="shipowner" titleCode="model.tm_checkbook_line.shipowner" verboseName="船公司" length="100"/>
+        <string name="pi_no" titleCode="model.tm_checkbook_line.pi_no" verboseName="PI号" length="200"/>
+        <string name="sales_area" titleCode="model.tm_checkbook_line.sales_area" verboseName="销售区域" length="100"/>
+        <string name="checkbook_cost_upueser" titleCode="model.tm_checkbook_line.checkbook_cost_upueser" verboseName="修改金额人员" length="100"/>
+        <dateTime name="checkbook_cost_update" titleCode="model.tm_checkbook_line.checkbook_cost_update" verboseName="修改金额时间" />
+        <string name="checkbook_fin1_audit_user" titleCode="model.tm_checkbook_line.checkbook_fin1_audit_user" verboseName="一级财务审核人员" length="100"/>
+        <dateTime name="checkbook_fin1_audit_date" titleCode="model.tm_checkbook_line.checkbook_fin1_audit_date" verboseName="一级财务审核时间" />
+        <string name="checkbook_fin_audit_user" titleCode="model.tm_checkbook_line.checkbook_fin_audit_user" verboseName="二级财务审核人员" length="100"/>
+        <dateTime name="checkbook_fin_audit_date" titleCode="model.tm_checkbook_line.checkbook_fin_audit_date" verboseName="二级财务审核时间" />
+        <string name="checkbook_end_user" titleCode="model.tm_checkbook_line.checkbook_end_user" verboseName="对账完成人员" length="100"/>
+        <dateTime name="checkbook_end_date" titleCode="model.tm_checkbook_line.checkbook_end_date" verboseName="对账完成时间" />
+        <string name="carrier" titleCode="model.tm_checkbook_line.carrier" verboseName="承运商" length="100"/>
+        <string name="clearing_company" titleCode="model.tm_checkbook_line.clearing_company" verboseName="结算公司" length="100"/>
+        <string name="clearing_company_erpid" titleCode="model.tm_checkbook_line.clearing_company_erpid" verboseName="结算公司代码" length="100"/>
+        <string name="business_type" titleCode="model.tm_checkbook_line.business_type" verboseName="业务类型" length="100" />
+        <string name="currency" titleCode="model.tm_checkbook_line.currency" verboseName="币种" length="100"/>
+        <string name="pur_audit_user" titleCode="model.tm_checkbook_line.pur_audit_user" verboseName="采购业务员" length="100"/>
+        <string name="channel" titleCode="model.tm_checkbook_line.channel" verboseName="销售类型" length="120"/>
+        <string name="clearing_company_internal" titleCode="model.tm_checkbook_line.clearing_company_internal" verboseName="内部结算公司--FOB陆运用" length="120"/>
+        <string name="internal_erpid" titleCode="model.tm_checkbook_line.internal_erpid" verboseName="内部结算公司代码--FOB陆运用" length="100"/>
+        <string length="100" name="tax_rate" titleCode="model.tm_checkbook_line.tax_rate" nullable="true" primaryKey="false" verboseName="税率"/>
+
+    </fields>
+</model>

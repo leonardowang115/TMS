@@ -27,6 +27,11 @@
         <item title="部门" link="/l/md_org_department_search"/>
         <item title="工作组" link="/l/md_org_workinggroup_search"/>
       </menu>
+      <menu title="运输工具" icon="address-book" order="10">
+        <item title="运输工具" link="/l/md_equipment_search"/>
+        <item title="车型" link="/l/md_equip_truck_search"/>
+        <item title="箱型" link="/l/md_equip_box_search"/>
+      </menu>
     </menu>
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
     <item title="运单" link="/l/tm_shipment_search"/>
@@ -191,7 +196,7 @@
       <item title="国内支架结算单" link="/l/tm_zj_inland_settlement_search"/>
       <item title="国际支架结算单" link="/l/tm_zj_oversea_settlement_search"/>
       <item title="支架补差费用审核" link="/l/tm_zj_settlementQuerySearch"/>
-      <item title="支架对账单" link="/l/tms_checkbookQuerySearch"/>
+      <item title="支架对账单" link="/l/tm_zj_checkbookQuerySearch"/>
       <item title="国内支架对账单" link="/l/tms_checkbookInlandQuerySearch"/>
       <item title="国际支架对账单" link="/l/tms_checkbookOverseaQuerySearch"/>
     </menu>

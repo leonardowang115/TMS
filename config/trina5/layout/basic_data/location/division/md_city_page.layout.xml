@@ -16,6 +16,7 @@
       <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_city_page.field.province_code" labelWidth="90px" colspan="6" required="true" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
+      <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_city_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-number name="longitude" title="中心经度" titleCode="layout.md_city_page.field.longitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-number name="latitude" title="中心纬度" titleCode="layout.md_city_page.field.latitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>

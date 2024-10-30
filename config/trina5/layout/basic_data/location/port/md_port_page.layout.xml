@@ -35,6 +35,7 @@
       <lw-empty colspan="24"/>
 
       <lw-text name="route" title="航线" titleCode="layout.md_port_page.field.route" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+      <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_port_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>
 
       <lw-textarea name="description" title="详细地址" titleCode="layout.md_port_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>

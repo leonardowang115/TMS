@@ -2,7 +2,7 @@
 <layout name="in_order_line_search" title="订单明细查询" titleCode="layout.in_order_line_search" use="lw-search-layout" loadData="true" pageLayout="in_order_line_page" query="in_order_line_query" keyFields="">
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
         <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
-        <button title="手动配载" titleCode="titleCode" event="action" action="eu_order_stowage" use="lw-button" permission="eu_order_line_search/eu_order_stowage"/>
+        <button title="手动配载" titleCode="titleCode" event="action" action="eu_order_stowage" use="lw-button" permission="in_order_line_search/in_order_stowage"/>
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
         <field use="lw-list-label" name="order__order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
@@ -20,7 +20,7 @@
         <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
         <field use="lw-list-label" name="pallets" title="行托盘数" titleCode="layout.in_order_line_search.pallets" width="100"/>
         <field use="lw-list-label" name="qty_per_pallet" title="每托片数" titleCode="layout.in_order_line_search.qty_per_pallet" width="100"/>
-        <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
+        <field use="lw-list-text" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
         <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
         <field use="lw-list-label" name="weight" title="行总重" titleCode="layout.in_order_line_search.weight" width="100"/>
         <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/>
