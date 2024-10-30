@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="md_party" name="md_supplier_query" verboseName="供应商" sql="type ='供应商'"/>

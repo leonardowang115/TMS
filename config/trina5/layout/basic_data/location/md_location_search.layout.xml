@@ -2,15 +2,15 @@
 <layout name="md_location_search" title="位置" titleCode="layout.md_location_search" use="lw-search-layout" query="md_location" pageLayout="" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" use="lw-button-group">
-        <button title="交通港" use="lw-button-group-item" url="/l/md_port_page" noSelection="true"/>
-        <button title="仓库" use="lw-button-group-item" url="/l/md_warehouse_page" noSelection="true"/>
-        <button title="库区" use="lw-button-group-item" url="/l/md_warehouse_area_page" noSelection="true"/>
-        <button title="运输地点" use="lw-button-group-item" url="/l/md_transportation_page" noSelection="true"/>
+        <button title="交通港" use="lw-button-group-item" url="/l/md_port_page" noSelection="true" permission="query/md_port_query/new"/>
+        <button title="仓库" use="lw-button-group-item" url="/l/md_warehouse_page" noSelection="true" permission="query/md_warehouse_query/new"/>
+        <button title="库区" use="lw-button-group-item" url="/l/md_warehouse_area_page" noSelection="true" permission="query/md_warehouse_area_query/new"/>
+        <button title="运输地点" use="lw-button-group-item" url="/l/md_transportation_page" noSelection="true" permission="query/md_transportation_query/new"/>
         <button title="行政区划" use="lw-button-group">
-          <button title="国家" use="lw-button-group-item" url="/l/md_country_page" noSelection="true"/>
-          <button title="省州郡" use="lw-button-group-item" url="/l/md_province_page" noSelection="true"/>
-          <button title="市" use="lw-button-group-item" url="/l/md_city_page" noSelection="true"/>
-          <button title="区县" use="lw-button-group-item" url="/l/md_district_page" noSelection="true"/>
+          <button title="国家" use="lw-button-group-item" url="/l/md_country_page" noSelection="true" permission="query/md_country_query/new"/>
+          <button title="省州郡" use="lw-button-group-item" url="/l/md_province_page" noSelection="true" permission="query/md_province_query/new"/>
+          <button title="市" use="lw-button-group-item" url="/l/md_city_page" noSelection="true" permission="query/md_city_query/new"/>
+          <button title="区县" use="lw-button-group-item" url="/l/md_district_page" noSelection="true" permission="query/md_district_query/new"/>
         </button>
       </button>
     </toolbar>

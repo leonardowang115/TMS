@@ -1,0 +1,41 @@
+<layout name="md_supplier_page" title="产品供应商" titleCode="layout.md_supplier_page" use="lw-page-layout" query="md_supplier_query" searchLayout="md_supplier_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_supplier_query/save"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-form>
+      <lw-text name="code"  title="系统代码" titleCode="layout.md_supplier_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-text name="name" title="产品供应商名称" titleCode="layout.md_supplier_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+      <lw-text name="full_name" title="中文全称" titleCode="layout.md_supplier_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="english_name" title="英文全称" titleCode="layout.md_supplier_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-empty colspan="24"/>
+
+      <lw-text name="refer_id" title="外部系统ID" titleCode="layout.md_supplier_page.field.refer_id" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="refer_code" title="外部系统代码" titleCode="layout.md_supplier_page.field.refer_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-select name="type" title="参与者类型" titleCode="layout.md_supplier_page.field.party_type" labelWidth="90px" colspan="6" category="party_type" defaultValue="carrier" required="true" enabledJs="false"/>
+      <lw-select name="data_source" title="数据来源" titleCode="layout.md_supplier_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" defaultValue="manual" required="true" enabledJs="false"/>
+      <lw-empty colspan="24"/>
+
+      <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_supplier_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
+      <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_supplier_page.field.tbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
+      <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_supplier_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
+      <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_supplier_page.field.esbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
+      <lw-empty colspan="24"/>
+
+      <lw-auto name="country" title="国家" titleCode="layout.md_supplier_page.field.country" api="md_country_query/auto" copyFrom="name,code" copyTo="country,country_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="country_code" title="国家代码" titleCode="layout.md_supplier_page.field.country_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-auto name="province" title="省州郡" titleCode="layout.md_supplier_page.field.province" api="md_province_query/auto" copyFrom="name,code" copyTo="province,province_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_supplier_page.field.province_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-empty colspan="24"/>
+
+      <lw-auto name="city" title="城市" titleCode="layout.md_supplier_page.field.city" api="md_city_query/auto" copyFrom="name,code" copyTo="city,city_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="city_code" title="城市代码" titleCode="layout.md_supplier_page.field.city_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-auto name="district" title="区县" titleCode="layout.md_supplier_page.field.district" api="md_district_query/auto" copyFrom="name,code" copyTo="district,district_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="district_code" title="区县代码" titleCode="layout.md_supplier_page.field.district_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-empty colspan="24"/>
+
+      <lw-textarea name="description" title="详细地址" titleCode="layout.md_supplier_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>
+
+  </lw-form>
+
+</layout>

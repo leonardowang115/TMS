@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="md_customer_search" title="客户" titleCode="layout.md_customer_search" use="lw-search-layout" query="md_party" pageLayout="" keyFields="code,name" loadData="true">
+    <toolbar use="lw-search-form">
+      <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_customer_query/new"/>
+    </toolbar>
+    <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="false" viewColumn="false">
+        <field use="lw-list-label" width="150" name="code" title="系统代码" titleCode="layout.md_customer_search.field.code"/>
+        <field use="lw-list-label" width="150" name="refer_id" title="外部系统ID" titleCode="layout.md_customer_search.field.refer_id"/>
+        <field use="lw-list-label" width="150" name="refer_code" title="外部系统代码" titleCode="layout.md_customer_search.field.refer_code"/>
+        <field use="lw-list-label" width="150" name="name" title="系统名称" titleCode="layout.md_customer_search.field.name"/>
+        <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_customer_search.field.full_name"/>
+        <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_customer_search.field.english_name"/>
+        <!-- <field use="lw-list-label" width="70" name="type_label" title="参与者类型" titleCode="layout.md_customer_search.field.type"/> -->
+        <field use="lw-list-label" width="70" name="is_active_label" title="是否生效" titleCode="layout.md_customer_search.field.is_active"/>
+        <field use="lw-list-label" width="70" name="data_source_label" title="数据来源" titleCode="layout.md_customer_search.field.data_source"/>
+
+        <field use="lw-list-label" width="70" name="cmbu_label" title="是否组件客户" titleCode="layout.md_customer_search.field.cmbu"/>
+        <field use="lw-list-label" width="70" name="tbu_label" title="是否支架客户" titleCode="layout.md_customer_search.field.tbu"/>
+        <field use="lw-list-label" width="70" name="mmbu_label" title="是否主材客户" titleCode="layout.md_customer_search.field.mmbu"/>
+        <field use="lw-list-label" width="70" name="esbu_label" title="是否储能客户" titleCode="layout.md_customer_search.field.esbu"/>
+
+        <field use="lw-list-label" width="50" name="country_code" title="国家代码" titleCode="layout.md_customer_search.field.country_code"/>
+        <field use="lw-list-label" width="50" name="country" title="国家" titleCode="layout.md_customer_search.field.country"/>
+        <field use="lw-list-label" width="50" name="province_code" title="省州郡代码" titleCode="layout.md_customer_search.field.province_code"/>
+        <field use="lw-list-label" width="50" name="province" title="省州郡" titleCode="layout.md_customer_search.field.province"/>
+        <field use="lw-list-label" width="50" name="city_code" title="城市代码" titleCode="layout.md_customer_search.field.city_code"/>
+        <field use="lw-list-label" width="50" name="city" title="城市" titleCode="layout.md_customer_search.field.city"/>
+        <field use="lw-list-label" width="50" name="district_code" title="区县代码" titleCode="layout.md_customer_search.field.district_code"/>
+        <field use="lw-list-label" width="50" name="district" title="区县" titleCode="layout.md_customer_search.field.district"/>
+        <field use="lw-list-label" width="100" name="description" title="详细地址" titleCode="layout.md_customer_search.field.description"/>
+
+        <field use="lw-list-label" width="70" name="longitude" title="经度" titleCode="layout.md_customer_search.field.longitude"/>
+        <field use="lw-list-label" width="70" name="latitude" title="纬度" titleCode="layout.md_customer_search.field.latitude"/>
+
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_customer_search.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.md_customer_search.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.md_customer_search.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.md_customer_search.field.update_user"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>
