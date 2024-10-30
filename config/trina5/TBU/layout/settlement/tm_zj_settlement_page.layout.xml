@@ -43,18 +43,18 @@
     <div use="lw-row">
         <lw-inner-search name="shipment_costSearch" colspan="16" title="费用明细" query="tm_settlement_cost" keyFields="" relationField="shipment_no" searchEditEvent="shipment_costPage.edit" loadData="true">
             <list use="lw-list" multiple="false" index="true" height="260" viewColumn="false" editColumn="true">
-                <field use="lw-list-label" width="80" name="rate_item" title="费用类型" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="50" name="tax_rate" title="税率" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="50" name="cost" title="金额" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="50" name="currency" title="币种" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="cost_remark" title="费用备注" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="100" name="cost_center" title="成本中心" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="exchange_rate" title="汇率" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="person_responsible" title="责任人" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="checkbook_id" title="对账单号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="rate_item" title="费用类型" titleCode="layout.tm_zj_settlement_page.field.rate_item" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_zj_settlement_page.field.tax_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_zj_settlement_page.field.cost" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_zj_settlement_page.field.currency" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="cost_remark" title="费用备注" titleCode="layout.tm_zj_settlement_page.field.cost_remark" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" titleCode="layout.tm_zj_settlement_page.field.accounting_subject" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_zj_settlement_page.field.cost_center" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" titleCode="layout.tm_zj_settlement_page.field.erp_cost_type" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_zj_settlement_page.field.cost_classification_label" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="exchange_rate" title="汇率" titleCode="layout.tm_zj_settlement_page.field.exchange_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="person_responsible" title="责任人" titleCode="layout.tm_zj_settlement_page.field.person_responsible" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="checkbook_id" title="对账单号" titleCode="layout.tm_zj_settlement_page.field.checkbook_id" ignoreNameCheck="true"/>
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>

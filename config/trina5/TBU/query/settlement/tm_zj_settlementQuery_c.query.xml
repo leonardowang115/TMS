@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_settlement_cost" name="tm_zj_settlementQuery_c" verboseName="运费明细"  joinAsScalarSubquery="true" sql="tm_zj_settlementQuery_c.cost != '0' and tm_zj_settlementQuery_c.cost_classification = 'difference'" >
+    <join fetch="shipment_no,cost_center,budget_number,clearing_company,pi_no,sub_pi,sales_area,carrier,bl_no,booking_no,truck_no,container_no,seal_no,shipowner,order_type,insert_user" localKey="shipment_no" model="tm_zj_settlement_query" name="bs" referKey="shipment_no" title="运单"/>
+
+</query>
