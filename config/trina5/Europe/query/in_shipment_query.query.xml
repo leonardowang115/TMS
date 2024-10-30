@@ -1,0 +1,9 @@
+<query name="in_shipment_query" model="in_shipment" verboseName="运单">
+    <item name="lines" model="in_shipment_line" localKey="id" referKey="shipment_id" orderBy="shipment_id" title="明细">
+
+    </item>
+
+    <item name="statuses" model="in_shipment_status" localKey="id" referKey="shipment_id" orderBy="shipment_id" title="状态事件">
+
+    </item>
+</query>

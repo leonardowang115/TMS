@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="运单" managed="true">
+    <fields>
+        <string name="shipment_no" verboseName="TMS运单号" length="100" titleCode="model.in_shipment.shipment_no" nullable="false" />
+        <string name="agent_shipment_no" verboseName="货代运单号" length="100" titleCode="model.in_shipment.agent_shipment_no" />
+        <string name="data_source" verboseName="数据来源" length="100" titleCode="model.in_shipment.data_source" nullable="false" />
+        <string name="data_source_no" verboseName="数据来源单号" length="100" titleCode="model.in_shipment.data_source_no" nullable="true" />
+        <string name="execute_bu" verboseName="执行BU" length="100" titleCode="model.in_shipment.execute_bu" nullable="true" />
+        <string name="last_update_date" verboseName="业务最后更新时间" length="100" titleCode="model.in_shipment.last_update_date" nullable="true" />
+        <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.in_shipment.agent_id" nullable="true" />
+        <string name="agent_name" verboseName="货代名称" length="100" titleCode="model.in_shipment.agent_name" nullable="true" />
+        <string name="order_type" verboseName="订单类型" length="100" titleCode="model.in_shipment.order_type" nullable="true" />
+        <string name="business_type" verboseName="业务类型" length="100" titleCode="model.in_shipment.business_type" nullable="true" />
+        <string name="lane_type" verboseName="运输段类型" length="100" titleCode="model.in_shipment.lane_type" nullable="true" />
+        <string name="work_group" verboseName="物流工作组" length="100" titleCode="model.in_shipment.work_group" />
+        <decimal name="total_qty" verboseName="总数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_qty" nullable="true" />
+        <decimal name="total_volumn" verboseName="总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_volumn" />
+        <decimal name="total_weight" verboseName="总毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_weight" />
+        <decimal name="total_mw" verboseName="总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_mw" />
+        <string name="transport_mode" verboseName="运输类型" length="100" titleCode="model.in_shipment.transport_mode" nullable="true" />
+        <string name="truck_mode" verboseName="卡车类型" length="100" titleCode="model.in_shipment.truck_mode" nullable="true" />
+        <string name="truck_no" verboseName="车牌" length="100" titleCode="model.in_shipment.truck_no" />
+        <string name="driver_name" verboseName="司机" length="100" titleCode="model.in_shipment.driver_name" />
+        <string name="driver_phone" verboseName="司机电话" length="100" titleCode="model.in_shipment.driver_phone" />
+        <string name="source_location_id" verboseName="起运地ID" length="100" titleCode="model.in_shipment.source_location_id" nullable="true" />
+        <string name="source_location_name" verboseName="起运地" length="100" titleCode="model.in_shipment.source_location_name" nullable="true" />
+        <string name="source_stock_code" verboseName="起运仓库代码" length="100" titleCode="model.in_shipment.source_stock_code" />
+        <string name="dest_location_id" verboseName="目的地ID" length="100" titleCode="model.in_shipment.dest_location_id" />
+        <string name="dest_location_name" verboseName="目的地" length="100" titleCode="model.in_shipment.dest_location_name" nullable="true" />
+        <string name="dest_stock_code" verboseName="目的仓代码" length="100" titleCode="model.in_shipment.dest_stock_code" />
+        <string name="dest_location_country" verboseName="目的地国家" length="100" titleCode="model.in_shipment.dest_location_country" nullable="true" />
+        <string name="dest_location_postal" verboseName="目的地邮编" length="100" titleCode="model.in_shipment.dest_location_postal" nullable="true" />
+        <string name="dest_location_description" verboseName="目的地地址" length="200" titleCode="model.in_shipment.dest_location_description" nullable="true" />
+        <string name="dest_location_contact" verboseName="目的地联系人" length="100" titleCode="model.in_shipment.dest_location_contact" />
+        <string name="dest_location_contact_tel" verboseName="目的地联系电话" length="100" titleCode="model.in_shipment.dest_location_contact_tel" />
+        <string name="dest_location_contact_email" verboseName="目的地电邮" length="100" titleCode="model.in_shipment.dest_location_contact_email" />
+        <dateTime name="expected_loading_date" verboseName="预期装车时间" titleCode="model.in_shipment.expected_loading_date" />
+        <dateTime name="actual_discharge_date" verboseName="实际卸港时间" titleCode="model.in_shipment.actual_discharge_date" />
+        <dateTime name="actual_loading_date" verboseName="实际装车时间" titleCode="model.in_shipment.actual_loading_date" />
+        <dateTime name="expected_delivery_date" verboseName="预期送达时间" titleCode="model.in_shipment.expected_delivery_date" />
+        <dateTime name="expected_inbound_date" verboseName="预期入仓时间" titleCode="model.in_shipment.expected_inbound_date" />
+        <string name="expected_inbound_wh_id" verboseName="预期入仓仓库ID" length="100" titleCode="model.in_shipment.expected_inbound_wh_id" />
+        <string name="expected_inbound_wh_code" verboseName="预期入仓仓库代码" length="100" titleCode="model.in_shipment.expected_inbound_wh_code" />
+        <string name="expected_inbound_wh_name" verboseName="预期入仓仓库名称" length="100" titleCode="model.in_shipment.expected_inbound_wh_name" />
+        <dateTime name="actual_delivery_date" verboseName="实际送达时间" titleCode="model.in_shipment.actual_delivery_date" />
+        <dateTime name="actual_inbound_date" verboseName="实际入仓时间" titleCode="model.in_shipment.actual_inbound_date" />
+        <string name="actual_inbound_wh_id" verboseName="实际入仓仓库ID" length="100" titleCode="model.in_shipment.actual_inbound_wh_id" />
+        <string name="actual_inbound_wh_code" verboseName="实际入仓仓库代码" length="100" titleCode="model.in_shipment.actual_inbound_wh_code" />
+        <string name="actual_inbound_wh_name" verboseName="实际入仓仓库" length="100" titleCode="model.in_shipment.actual_inbound_wh_name" />
+        <string name="agent_remark" verboseName="代理备注" length="500" titleCode="model.in_shipment.agent_remark" />
+    </fields>
+    <indices>
+        <index>
+            <field>shipment_no</field>
+        </index>
+    </indices>
+</model>

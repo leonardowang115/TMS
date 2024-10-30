@@ -1,0 +1,3 @@
+<query name="in_order_line_query" model="in_order_line" verboseName="订单明细">
+    <join name="order" model="in_order" localKey="order_id" referKey="id" fetch="order_no,execute_bu,inco_term,opi_no"/>
+</query>

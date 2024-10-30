@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="in_shipment_search" title="运单查询" titleCode="layout.in_shipment_search" use="lw-search-layout" loadData="true" pageLayout="in_shipment_page" query="in_shipment_query" keyFields="">
+    <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+        <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+        <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+        <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_search.agent_shipment_no" width="100"/>
+        <field use="lw-list-label" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_search.shipment_no" width="100"/>
+        <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.in_shipment_search.data_source" width="100"/>
+        <field use="lw-list-label" name="data_source_no" title="数据来源单号" titleCode="layout.in_shipment_search.data_source_no" width="100"/>
+        <field use="lw-list-label" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_search.execute_bu" width="100"/>
+        <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_shipment_search.last_update_date" width="100"/>
+        <field use="lw-list-label" name="agent_id" title="货代ID" titleCode="layout.in_shipment_search.agent_id" width="100"/>
+        <field use="lw-list-label" name="agent_name" title="货代名称" titleCode="layout.in_shipment_search.agent_name" width="100"/>
+        <field use="lw-list-label" name="order_type" title="订单类型" titleCode="layout.in_shipment_search.order_type" width="100"/>
+        <field use="lw-list-label" name="business_type" title="业务类型" titleCode="layout.in_shipment_search.business_type" width="100"/>
+        <field use="lw-list-label" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" width="100"/>
+        <field use="lw-list-label" name="work_group" title="物流工作组" titleCode="layout.in_shipment_search.work_group" width="100"/>
+        <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_shipment_search.total_qty" width="100"/>
+        <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_shipment_search.total_volumn" width="100"/>
+        <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.in_shipment_search.total_weight" width="100"/>
+        <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_shipment_search.total_mw" width="100"/>
+        <field use="lw-list-label" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" width="100"/>
+        <field use="lw-list-label" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_search.truck_mode" width="100"/>
+        <field use="lw-list-label" name="truck_no" title="车牌" titleCode="layout.in_shipment_search.truck_no" width="100"/>
+        <field use="lw-list-label" name="driver_name" title="司机" titleCode="layout.in_shipment_search.driver_name" width="100"/>
+        <field use="lw-list-label" name="driver_phone" title="司机电话" titleCode="layout.in_shipment_search.driver_phone" width="100"/>
+        <field use="lw-list-label" name="source_location_id" title="起运地ID" titleCode="layout.in_shipment_search.source_location_id" width="100"/>
+        <field use="lw-list-label" name="source_location_name" title="起运地" titleCode="layout.in_shipment_search.source_location_name" width="100"/>
+        <field use="lw-list-label" name="source_stock_code" title="起运仓库代码" titleCode="layout.in_shipment_search.source_stock_code" width="100"/>
+        <field use="lw-list-label" name="dest_location_id" title="目的地ID" titleCode="layout.in_shipment_search.dest_location_id" width="100"/>
+        <field use="lw-list-label" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_search.dest_location_name" width="100"/>
+        <field use="lw-list-label" name="dest_stock_code" title="目的仓代码" titleCode="layout.in_shipment_search.dest_stock_code" width="100"/>
+        <field use="lw-list-label" name="dest_location_country" title="目的地国家" titleCode="layout.in_shipment_search.dest_location_country" width="100"/>
+        <field use="lw-list-label" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_search.dest_location_postal" width="100"/>
+        <field use="lw-list-label" name="dest_location_description" title="目的地地址" titleCode="layout.in_shipment_search.dest_location_description" width="100"/>
+        <field use="lw-list-label" name="dest_location_contact" title="目的地联系人" titleCode="layout.in_shipment_search.dest_location_contact" width="100"/>
+        <field use="lw-list-label" name="dest_location_contact_tel" title="目的地联系电话" titleCode="layout.in_shipment_search.dest_location_contact_tel" width="100"/>
+        <field use="lw-list-label" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_shipment_search.dest_location_contact_email" width="100"/>
+        <field use="lw-list-label" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_search.expected_loading_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="actual_discharge_date" title="实际卸港时间" titleCode="layout.in_shipment_search.actual_discharge_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="actual_loading_date" title="实际装车时间" titleCode="layout.in_shipment_search.actual_loading_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_search.expected_delivery_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="expected_inbound_date" title="预期入仓时间" titleCode="layout.in_shipment_search.expected_inbound_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="expected_inbound_wh_id" title="预期入仓仓库ID" titleCode="layout.in_shipment_search.expected_inbound_wh_id" width="100"/>
+        <field use="lw-list-label" name="expected_inbound_wh_code" title="预期入仓仓库代码" titleCode="layout.in_shipment_search.expected_inbound_wh_code" width="100"/>
+        <field use="lw-list-label" name="expected_inbound_wh_name" title="预期入仓仓库名称" titleCode="layout.in_shipment_search.expected_inbound_wh_name" width="100"/>
+        <field use="lw-list-label" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_search.actual_delivery_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="actual_inbound_date" title="实际入仓时间" titleCode="layout.in_shipment_search.actual_inbound_date" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="actual_inbound_wh_id" title="实际入仓仓库ID" titleCode="layout.in_shipment_search.actual_inbound_wh_id" width="100"/>
+        <field use="lw-list-label" name="actual_inbound_wh_code" title="实际入仓仓库代码" titleCode="layout.in_shipment_search.actual_inbound_wh_code" width="100"/>
+        <field use="lw-list-label" name="actual_inbound_wh_name" title="实际入仓仓库" titleCode="layout.in_shipment_search.actual_inbound_wh_name" width="100"/>
+        <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_search.agent_remark" width="100"/>
+    </list>
+    <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+</layout>

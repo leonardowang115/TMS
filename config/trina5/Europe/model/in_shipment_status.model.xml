@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="运单事件" managed="true">
+    <fields>
+        <bigInteger name="shipment_id" verboseName="运单ID" titleCode="model.in_shipment_status.shipment_id" nullable="false" />
+        <string name="carrier_shipment_no" verboseName="货代运单号" length="100" titleCode="model.in_shipment_status.carrier_shipment_no" />
+        <string name="carrier_shipment_line_no" verboseName="货代运单行号" length="100" titleCode="model.in_shipment_status.carrier_shipment_line_no" />
+        <string name="shipment_no" verboseName="TMS运单号" length="100" titleCode="model.in_shipment_status.shipment_no" nullable="false" />
+        <string name="data_source" verboseName="数据来源" length="100" titleCode="model.in_shipment_status.data_source" nullable="false" />
+        <string name="event_name" verboseName="事件名称" length="100" titleCode="model.in_shipment_status.event_name" nullable="false" />
+        <string name="event_type" verboseName="事件类型" length="100" titleCode="model.in_shipment_status.event_type" />
+        <dateTime name="event_date" verboseName="事件时间" titleCode="model.in_shipment_status.event_date" />
+        <string name="agent_remark" verboseName="代理备注" length="500" titleCode="model.in_shipment_status.agent_remark" />
+        <dateTime name="event_date1" verboseName="事件说明时间1" titleCode="model.in_shipment_status.event_date1" />
+        <dateTime name="event_date2" verboseName="事件说明时间2" titleCode="model.in_shipment_status.event_date2" />
+        <dateTime name="event_date3" verboseName="事件说明时间3" titleCode="model.in_shipment_status.event_date3" />
+        <dateTime name="event_date4" verboseName="事件说明时间4" titleCode="model.in_shipment_status.event_date4" />
+        <dateTime name="event_date5" verboseName="事件说明时间5" titleCode="model.in_shipment_status.event_date5" />
+        <string name="event_string1" verboseName="事件说明文本1" length="500" titleCode="model.in_shipment_status.event_string1" />
+        <string name="event_string2" verboseName="事件说明文本2" length="500" titleCode="model.in_shipment_status.event_string2" />
+        <string name="event_string3" verboseName="事件说明文本3" length="500" titleCode="model.in_shipment_status.event_string3" />
+        <string name="event_string4" verboseName="事件说明文本4" length="500" titleCode="model.in_shipment_status.event_string4" />
+        <string name="event_string5" verboseName="事件说明文本5" length="500" titleCode="model.in_shipment_status.event_string5" />
+        <decimal name="event_number1" verboseName="事件说明数字1" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number1" />
+        <decimal name="event_number2" verboseName="事件说明数字2" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number2" />
+        <decimal name="event_number3" verboseName="事件说明数字3" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number3" />
+        <decimal name="event_number4" verboseName="事件说明数字4" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number4" />
+        <decimal name="event_number5" verboseName="事件说明数字5" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number5" />
+    </fields>
+    <indices>
+        <index>
+            <field>shipment_id</field>
+        </index>
+    </indices>
+</model>

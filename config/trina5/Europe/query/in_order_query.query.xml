@@ -1,0 +1,5 @@
+<query name="in_order_query" model="in_order" verboseName="订单">
+    <item name="lines" model="in_order_line" localKey="id" referKey="order_id" orderBy="order_id" title="明细">
+
+    </item>
+</query>
