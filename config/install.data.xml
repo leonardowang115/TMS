@@ -206,4 +206,15 @@
     <choice category="support_shipment_confirm_status" seq="100" value="BS_CONFIRM_FAIL" label="确认失败" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="support_shipment_confirm_status" seq="100" value="BS_CONFIRMED" label="已确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="support_shipment_confirm_status" seq="100" value="BS_CANCEL" label="已取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--运力需求:需求来源-->
+    <choice category="td_data_source" seq="100" value="国内" label="国内" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="td_data_source" seq="100" value="国际" label="国际" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--运力需求:状态-->
+    <choice category="transaction_demand_status" seq="100" value="NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transaction_demand_status" seq="100" value="INITIATED" label="已发起" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transaction_demand_status" seq="100" value="CANCELLED" label="已取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transaction_demand_status" seq="100" value="COMPLETED" label="已完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--运力需求:是否高速-->
+    <choice category="is_high_speed" seq="100" value="是" label="是" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="is_high_speed" seq="100" value="否" label="否" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 </datas>
