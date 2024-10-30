@@ -169,7 +169,7 @@
     </menu>
     <menu title="结算管理" icon="clipboard" order="10">
       <!-- folder-open -->
-      <item title="支架结算单" link="/l/tms_settlement_search"/>
+      <item title="支架结算单" link="/l/tm_zj_settlement_search"/>
       <item title="国内支架结算单" link="/l/tms_inland_settlement_search"/>
       <item title="国际支架结算单" link="/l/tms_oversea_settlement_search"/>
       <item title="支架补差费用审核" link="/l/tms_settlementQuerySearch_c"/>

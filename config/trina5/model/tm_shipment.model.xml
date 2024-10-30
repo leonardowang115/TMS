@@ -34,8 +34,8 @@
         <string length="200" name="sub_pi" titleCode="model.tm_shipment.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
         <string length="200" name="order_remark" titleCode="model.tm_shipment.order_remark" nullable="true" primaryKey="false" verboseName="订单备注"/>
         <string length="200" name="scp_onload_remark" titleCode="model.tm_shipment.scp_onload_remark" nullable="true" primaryKey="false" verboseName="换单备注"/>
-        <string length="200" name="clearing_conpany_erpid" titleCode="model.tm_shipment.clearing_conpany_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
-        <string length="200" name="clearing_conpany" titleCode="model.tm_shipment.clearing_conpany" nullable="true" primaryKey="false" verboseName="结算公司"/>
+        <string length="200" name="clearing_company_erpid" titleCode="model.tm_shipment.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
+        <string length="200" name="clearing_company" titleCode="model.tm_shipment.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
         <string length="200" name="clearing_company_name" titleCode="model.tm_shipment.clearing_company_name" nullable="true" primaryKey="false" verboseName="结算公司名称"/>
         <string length="200" name="cost_center" titleCode="model.tm_shipment.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string length="200" name="cost_center_attribute" titleCode="model.tm_shipment.cost_center_attribute" nullable="true" primaryKey="false" verboseName="成本中心属性"/>
@@ -130,7 +130,7 @@
         <string length="200" name="carrier_no" titleCode="model.tm_shipment.carrier_no" nullable="true" primaryKey="false" verboseName="代理单号"/>
         <string length="200" name="ams_no" titleCode="model.tm_shipment.ams_no" nullable="true" primaryKey="false" verboseName="AMS单号"/>
         <string decimalPlaces="0" length="150" name="driver_name"  titleCode="model.tm_shipment.driver_name" nullable="true" primaryKey="false" verboseName="司机姓名"/>
-        <string decimalPlaces="0" length="150" name="driver_tel"  titleCode="model.tm_shipment.driver_name" nullable="true" primaryKey="false" verboseName="司机电话"/>
+        <string decimalPlaces="0" length="150" name="driver_tel"  titleCode="model.tm_shipment.driver_tel" nullable="true" primaryKey="false" verboseName="司机电话"/>
         <string decimalPlaces="0" length="150" name="truck_no"  titleCode="model.tm_shipment.truck_no" nullable="true" primaryKey="false" verboseName="车牌号"/>
         <string name="warehouse_remark" titleCode="model.tm_shipment.warehouse_remark" verboseName="仓库备注" length="200" />
      <!-- 货物信息 -->
@@ -254,32 +254,33 @@
         <string decimalPlaces="0" length="4000" name="pod_file" titleCode="model.tm_shipment.pod_file" nullable="true" primaryKey="false" verboseName="pod文件"/>
         <string decimalPlaces="0" length="4000" name="packing_file" titleCode="model.tm_shipment.packing_file" nullable="true" primaryKey="false" verboseName="做箱资料附件"/>
         <dateTime name="pod_upload_time" titleCode="model.tm_shipment.pod_upload_time" nullable="true" primaryKey="false" verboseName="POD上传时间"/>
-        <string decimalPlaces="0" length="200" name="land_rate_id" titleCode="model.tm_order_release.land_rate_id" nullable="true" primaryKey="false" verboseName="国内陆运费率id"/>
-        <string decimalPlaces="0" length="500" name="land_rate_name" titleCode="model.tm_order_release.land_rate_name" nullable="true" primaryKey="false" verboseName="国内陆运费率名称"/>
-        <string decimalPlaces="0" length="500" name="land_rate_label" titleCode="model.tm_order_release.land_rate_label" nullable="true" primaryKey="false" verboseName="国内陆运费率标号"/>
-        <string decimalPlaces="0" length="200" name="trailer_rate_id" titleCode="model.tm_order_release.trailer_rate_id" nullable="true" primaryKey="false" verboseName="国际拖车费率id"/>
-        <string decimalPlaces="0" length="500" name="trailer_rate_name" titleCode="model.tm_order_release.trailer_rate_name" nullable="true" primaryKey="false" verboseName="国际拖车费率名称"/>
-        <string decimalPlaces="0" length="500" name="trailer_rate_label" titleCode="model.tm_order_release.trailer_rate_label" nullable="true" primaryKey="false" verboseName="国际拖车费率标号"/>
-        <string decimalPlaces="0" length="200" name="local_charge_rate_id" titleCode="model.tm_order_release.local_charge_rate_id" nullable="true" primaryKey="false" verboseName="local charge费率id"/>
-        <string decimalPlaces="0" length="500" name="local_charge_rate_name" titleCode="model.tm_order_release.local_charge_rate_name" nullable="true" primaryKey="false" verboseName="local charge费率名称"/>
-        <string decimalPlaces="0" length="500" name="local_charge_rate_label" titleCode="model.tm_order_release.local_charge_rate_label" nullable="true" primaryKey="false" verboseName="local charge费率标号"/>
-        <string decimalPlaces="0" length="200" name="ocean_rate_id" titleCode="model.tm_order_release.ocean_rate_id" nullable="true" primaryKey="false" verboseName="海运费率id"/>
-        <string decimalPlaces="0" length="500" name="ocean_rate_name" titleCode="model.tm_order_release.ocean_rate_name" nullable="true" primaryKey="false" verboseName="海运费率名称"/>
-        <string decimalPlaces="0" length="500" name="ocean_rate_label" titleCode="model.tm_order_release.ocean_rate_label" nullable="true" primaryKey="false" verboseName="海运费率标号"/>
-        <choice choicesCategory="user_id" length="100" name="project_manager" titleCode="model.tm_order_release.project_manager" nullable="true" primaryKey="false" verboseName="项目经理"/>
-        <choice choicesCategory="user_id" length="100" name="send_meandate_user" titleCode="model.tm_order_release.send_meandate_user" nullable="true" primaryKey="false" verboseName="委托书发送人"/>
-        <string length="200" name="packing_list_no" titleCode="model.tm_order_release.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
-        <decimal decimalPlaces="6" maxDigits="15" name="tare_weight" titleCode="model.tm_order_release.tare_weight" verboseName="皮重"/>
-        <string  length="200" name="bs_close_reason" titleCode="model.tm_order_release.bs_close_reason" nullable="true" primaryKey="false" verboseName="运单关闭原因"/>
-        <dateTime name="bs_close_time" titleCode="model.tm_order_release.bs_close_time" nullable="true" primaryKey="false" verboseName="运单关闭时间"/>
-        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="bs_close_user" titleCode="model.tm_order_release.bs_close_user" nullable="true" primaryKey="false" verboseName="运单关闭人"/>
-        <choice choicesCategory="support_shipment_confirm_status" decimalPlaces="0" length="150" name="log_confirm_status" titleCode="model.tm_order_release.log_confirm_status" nullable="true" primaryKey="false" verboseName="物流确认状态" defaultValue="BS_NEW"/>
-        <choice choicesCategory = "user_id"  length="100" name="log_confirm_user" titleCode="model.tm_order_release.log_confirm_user" nullable="true" primaryKey="false" verboseName="物流确认人"/>
-        <dateTime name="log_confirm_time" titleCode="model.tm_order_release.log_confirm_time" nullable="true" primaryKey="false" verboseName="物流确认时间"/>
-        <choice choicesCategory="support_shipment_confirm_status" decimalPlaces="0" length="150" name="opr_confirm_status" titleCode="model.tm_order_release.opr_confirm_status" nullable="true" primaryKey="false" verboseName="项目经理/运营确认状态" defaultValue="BS_NEW"/>
-        <choice choicesCategory = "user_id"  length="100" name="opr_confirm_user" titleCode="model.tm_order_release.opr_confirm_user" nullable="true" primaryKey="false" verboseName="项目经理/运营确认人"/>
-        <dateTime name="opr_confirm_time" titleCode="model.tm_order_release.opr_confirm_time" nullable="true" primaryKey="false" verboseName="项目经理/运营确认时间"/>
-        <string length="200" name="lwh_per_pallets" titleCode="model.tm_order_release.lwh_per_pallets"  nullable="true" primaryKey="false" verboseName="单拖长宽高"/>
-
+        <string decimalPlaces="0" length="200" name="land_rate_id" titleCode="model.tm_shipment.land_rate_id" nullable="true" primaryKey="false" verboseName="国内陆运费率id"/>
+        <string decimalPlaces="0" length="500" name="land_rate_name" titleCode="model.tm_shipment.land_rate_name" nullable="true" primaryKey="false" verboseName="国内陆运费率名称"/>
+        <string decimalPlaces="0" length="500" name="land_rate_label" titleCode="model.tm_shipment.land_rate_label" nullable="true" primaryKey="false" verboseName="国内陆运费率标号"/>
+        <string decimalPlaces="0" length="200" name="trailer_rate_id" titleCode="model.tm_shipment.trailer_rate_id" nullable="true" primaryKey="false" verboseName="国际拖车费率id"/>
+        <string decimalPlaces="0" length="500" name="trailer_rate_name" titleCode="model.tm_shipment.trailer_rate_name" nullable="true" primaryKey="false" verboseName="国际拖车费率名称"/>
+        <string decimalPlaces="0" length="500" name="trailer_rate_label" titleCode="model.tm_shipment.trailer_rate_label" nullable="true" primaryKey="false" verboseName="国际拖车费率标号"/>
+        <string decimalPlaces="0" length="200" name="local_charge_rate_id" titleCode="model.tm_shipment.local_charge_rate_id" nullable="true" primaryKey="false" verboseName="local charge费率id"/>
+        <string decimalPlaces="0" length="500" name="local_charge_rate_name" titleCode="model.tm_shipment.local_charge_rate_name" nullable="true" primaryKey="false" verboseName="local charge费率名称"/>
+        <string decimalPlaces="0" length="500" name="local_charge_rate_label" titleCode="model.tm_shipment.local_charge_rate_label" nullable="true" primaryKey="false" verboseName="local charge费率标号"/>
+        <string decimalPlaces="0" length="200" name="ocean_rate_id" titleCode="model.tm_shipment.ocean_rate_id" nullable="true" primaryKey="false" verboseName="海运费率id"/>
+        <string decimalPlaces="0" length="500" name="ocean_rate_name" titleCode="model.tm_shipment.ocean_rate_name" nullable="true" primaryKey="false" verboseName="海运费率名称"/>
+        <string decimalPlaces="0" length="500" name="ocean_rate_label" titleCode="model.tm_shipment.ocean_rate_label" nullable="true" primaryKey="false" verboseName="海运费率标号"/>
+        <choice choicesCategory="user_id" length="100" name="project_manager" titleCode="model.tm_shipment.project_manager" nullable="true" primaryKey="false" verboseName="项目经理"/>
+        <choice choicesCategory="user_id" length="100" name="send_meandate_user" titleCode="model.tm_shipment.send_meandate_user" nullable="true" primaryKey="false" verboseName="委托书发送人"/>
+        <string length="200" name="packing_list_no" titleCode="model.tm_shipment.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="tare_weight" titleCode="model.tm_shipment.tare_weight" verboseName="皮重"/>
+        <string  length="200" name="bs_close_reason" titleCode="model.tm_shipment.bs_close_reason" nullable="true" primaryKey="false" verboseName="运单关闭原因"/>
+        <dateTime name="bs_close_time" titleCode="model.tm_shipment.bs_close_time" nullable="true" primaryKey="false" verboseName="运单关闭时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="bs_close_user" titleCode="model.tm_shipment.bs_close_user" nullable="true" primaryKey="false" verboseName="运单关闭人"/>
+        <choice choicesCategory="support_shipment_confirm_status" decimalPlaces="0" length="150" name="log_confirm_status" titleCode="model.tm_shipment.log_confirm_status" nullable="true" primaryKey="false" verboseName="物流确认状态" defaultValue="BS_NEW"/>
+        <choice choicesCategory = "user_id"  length="100" name="log_confirm_user" titleCode="model.tm_shipment.log_confirm_user" nullable="true" primaryKey="false" verboseName="物流确认人"/>
+        <dateTime name="log_confirm_time" titleCode="model.tm_shipment.log_confirm_time" nullable="true" primaryKey="false" verboseName="物流确认时间"/>
+        <choice choicesCategory="support_shipment_confirm_status" decimalPlaces="0" length="150" name="opr_confirm_status" titleCode="model.tm_shipment.opr_confirm_status" nullable="true" primaryKey="false" verboseName="项目经理/运营确认状态" defaultValue="BS_NEW"/>
+        <choice choicesCategory = "user_id"  length="100" name="opr_confirm_user" titleCode="model.tm_shipment.opr_confirm_user" nullable="true" primaryKey="false" verboseName="项目经理/运营确认人"/>
+        <dateTime name="opr_confirm_time" titleCode="model.tm_shipment.opr_confirm_time" nullable="true" primaryKey="false" verboseName="项目经理/运营确认时间"/>
+        <string length="200" name="lwh_per_pallets" titleCode="model.tm_shipment.lwh_per_pallets"  nullable="true" primaryKey="false" verboseName="单拖长宽高"/>
+        <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="serv_audit_user" titleCode="model.tm_shipment.serv_audit_user" nullable="true" primaryKey="false" verboseName="承运商审核人"/>
+        <dateTime name="serv_audit_date" titleCode="model.tm_shipment.serv_audit_date" nullable="true" primaryKey="false" verboseName="承运商审核时间"/>
     </fields>
 </model>
