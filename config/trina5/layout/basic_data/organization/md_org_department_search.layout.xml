@@ -8,8 +8,8 @@
         <field use="lw-list-label" width="150" name="name" title="名称" titleCode="layout.md_org_department_search.field.name"/>
         <field use="lw-list-label" width="70" name="type_label" title="机构类型" titleCode="layout.md_org_department_search.field.type"/>
         <field use="lw-list-label" width="70" name="is_active_label" title="是否生效" titleCode="layout.md_org_department_search.field.is_active"/>
-        <field use="lw-list-label" width="150" name="owner_code" title="上级机构代码" titleCode="layout.md_org_department_search.field.owner_code"/>
-        <field use="lw-list-label" width="150" name="owner_name" title="上级机构名称" titleCode="layout.md_org_department_search.field.owner_name"/>
+        <field use="lw-list-label" width="150" name="owner_code" title="所属公司代码" titleCode="layout.md_org_department_search.field.owner_code"/>
+        <field use="lw-list-label" width="150" name="owner_name" title="所属公司名称" titleCode="layout.md_org_department_search.field.owner_name"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_org_department_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.md_org_department_search.field.update_date" type="datetime"/>
