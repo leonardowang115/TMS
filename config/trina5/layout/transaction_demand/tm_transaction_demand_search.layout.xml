@@ -43,12 +43,13 @@
                 <field use="lw-list-label" name="source_location_name" title="起始地名称" titleCode="layout.tm_transaction_demand_search.source_location_name" width="100"/>
                 <field use="lw-list-label" name="source_location_description" title="起始地地址" titleCode="layout.tm_transaction_demand_search.source_location_description" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_transaction_demand_search.product_name" width="100"/>
-                <field use="lw-list-label" name="equipment_id" title="车型/箱型ID" titleCode="layout.tm_transaction_demand_search.equipment_id" width="150"/>
+<!--                <field use="lw-list-label" name="equipment_id" title="车型/箱型ID" titleCode="layout.tm_transaction_demand_search.equipment_id" width="150"/>-->
                 <field use="lw-list-label" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_search.equipment_code" width="150"/>
                 <field use="lw-list-label" name="tender_quantity" title="招标数量" titleCode="layout.tm_transaction_demand_search.tender_quantity" width="100"/>
                 <field use="lw-list-label" name="max_model" title="最大车型" titleCode="layout.tm_transaction_demand_search.project_code" width="100"/>
                 <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_transaction_demand_search.packaging_specifications" width="100"/>
-                <field use="lw-list-label" name="packages_number" title="包装件数" titleCode="layout.tm_transaction_demand_search.packages_number" width="100" enabledJs="false" editable="false" />
+                <field use="lw-list-label" name="quantity" title="数量" titleCode="layout.tm_transaction_demand_search.quantity" width="100"/>
+                <field use="lw-list-label" name="unit" title="单位" titleCode="layout.tm_transaction_demand_search.packaging_specifications" width="100"/>
                 <field use="lw-list-label" name="hs_code" title="HS CODE" titleCode="layout.tm_transaction_demand_search.hs_code" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="estimated_value_of_goods" title="预计货值" titleCode="layout.tm_transaction_demand_search.estimated_value_of_goods" width="100" enabledJs="false" editable="false"/>
                 <field use="lw-list-label" name="weight" title="货重(KG)" titleCode="layout.tm_transaction_demand_search.weight" width="100" enabledJs="false" editable="false" />
