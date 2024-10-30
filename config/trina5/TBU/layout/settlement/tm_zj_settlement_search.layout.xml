@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_zj_settlement_search" title="支架结算单" titleCode="layout.tm_zj_settlement_search" use="lw-search-layout" query="tm_zj_settlement_query" pageLayout="tms_settlement_page" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false" >
+<layout name="tm_zj_settlement_search" title="支架结算单" titleCode="layout.tm_zj_settlement_search" use="lw-search-layout" query="tm_zj_settlement_query" pageLayout="tm_zj_settlement_page" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false" >
     <toolbar use="lw-search-form">
 
     </toolbar>
