@@ -1,9 +1,0 @@
-<query name="eu_shipment_query" model="eu_shipment" verboseName="运单">
-    <item name="lines" model="eu_shipment_line" localKey="id" referKey="shipment_id" orderBy="shipment_id" title="明细">
-
-    </item>
-
-    <item name="statuses" model="eu_shipment_status" localKey="id" referKey="shipment_id" orderBy="shipment_id" title="状态事件">
-
-    </item>
-</query>

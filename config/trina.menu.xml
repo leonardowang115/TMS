@@ -206,10 +206,11 @@
     <item title="base" link="/l/basesearch_layout"/>
   </menu>
   <menu title="Europe" icon="list" order="10">
-    <item title="订单查询" titleCode="menu.eu_order_search" link="/l/eu_order_search"/>
-    <item title="运单查询" titleCode="menu.eu_shipment_search" link="/l/eu_shipment_search"/>
+    <item title="订单查询" titleCode="menu.eu_order_search" link="/l/in_order_search"/>
+    <item title="订单明细查询" titleCode="menu.eu_shipment_search" link="/l/in_order_line_search"/>
+    <item title="运单查询" titleCode="menu.eu_shipment_search" link="/l/in_shipment_search"/>
     <item title="账单查询" titleCode="menu.eu_invoice_search" link="/l/eu_invoice_search"/>
-    <item title="导入记录" titleCode="menu.eu_import_search" link="/l/eu_import_search"/>
+    <item title="导入记录" titleCode="menu.eu_import_search" link="/l/in_import_search"/>
   </menu>
 
 </menu>

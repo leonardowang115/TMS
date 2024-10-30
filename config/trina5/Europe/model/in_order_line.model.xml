@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单明细" managed="true">
+    <fields>
+        <bigInteger name="order_id" verboseName="运输订单ID" titleCode="model.in_order_line.order_id" nullable="false" />
+        <string name="order_line_no" verboseName="运输订单行号" length="100" titleCode="model.in_order_line.order_line_no" nullable="false" />
+        <dateTime name="last_update_date" verboseName="业务最后更新时间" titleCode="model.in_order_line.last_update_date" nullable="true" />
+        <string name="releases_batch" verboseName="放货批次号" length="100" titleCode="model.in_order_line.releases_batch" nullable="true" />
+        <string name="lot_no" verboseName="Lot No 柜号" length="100" titleCode="model.in_order_line.lot_no" />
+        <string name="so_no" verboseName="ERP SO号" length="100" titleCode="model.in_order_line.so_no" />
+        <string name="so_line_no" verboseName="ERP SO 行号" length="100" titleCode="model.in_order_line.so_line_no" />
+        <string name="product_id" verboseName="产品ID" length="100" titleCode="model.in_order_line.product_id" nullable="true" />
+        <string name="product" verboseName="产品类型" length="100" titleCode="model.in_order_line.product" nullable="true" />
+        <string name="product_category1" verboseName="产品一级大类" length="100" titleCode="model.in_order_line.product_category1" />
+        <string name="product_category2" verboseName="产品二级大类" length="100" titleCode="model.in_order_line.product_category2" />
+        <string name="product_category3" verboseName="产品三级大类" length="100" titleCode="model.in_order_line.product_category3" />
+        <decimal name="power" verboseName="单片功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.power" />
+        <decimal name="pallets" verboseName="行托盘数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.pallets" />
+        <decimal name="qty_per_pallet" verboseName="每托片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.qty_per_pallet" />
+        <decimal name="qty" verboseName="行总片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.qty" nullable="true" />
+        <decimal name="line_mw" verboseName="行总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.line_mw" />
+        <decimal name="weight" verboseName="行总重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.weight" />
+        <decimal name="volumn" verboseName="行总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.volumn" />
+    </fields>
+    <indices>
+        <index>
+            <field>order_id</field>
+        </index>
+    </indices>
+</model>

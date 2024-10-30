@@ -1,3 +1,0 @@
-<query name="eu_order_line_import_query" model="eu_order_line" verboseName="订单明细">
- <join name="order" model="eu_order"  localKey="order_id" referKey="id" fetch="order_no,release_date,last_update_time,order_type,bu,tsw_owner,agent,ship_from_whse,bl_no,container_no,seal_no,channel,original_eta,latest_eta,origin_port,discharge_port,ship_line,marine_vsl_voy,incoterm,attachment"/>
-</query>

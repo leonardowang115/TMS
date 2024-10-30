@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单" managed="true">
+    <fields>
+        <string name="order_no" verboseName="运输订单号" length="100" titleCode="model.in_order.order_no" nullable="false" />
+        <string name="data_source" verboseName="数据来源" length="100" titleCode="model.in_order.data_source" nullable="false" />
+        <string name="data_source_no" verboseName="数据来源单号" length="100" titleCode="model.in_order.data_source_no" nullable="true" />
+        <string name="execute_bu" verboseName="执行BU" length="100" titleCode="model.in_order.execute_bu" nullable="true" />
+        <dateTime name="last_update_date" verboseName="业务最后更新时间" titleCode="model.in_order.last_update_date" nullable="true" />
+        <string name="inco_term" verboseName="贸易条款" length="100" titleCode="model.in_order.inco_term" nullable="true" />
+        <string name="opi_no" verboseName="PO" length="100" titleCode="model.in_order.opi_no" nullable="true" />
+        <string name="customer_pi_no" verboseName="客户PI" length="100" titleCode="model.in_order.customer_pi_no" nullable="true" />
+        <string name="customer_id" verboseName="客户ID" length="100" titleCode="model.in_order.customer_id" />
+        <string name="customer_name" verboseName="客户名称" length="100" titleCode="model.in_order.customer_name" nullable="true" />
+        <string name="agent_sys_status" verboseName="货代同步状态" length="100" titleCode="model.in_order.agent_sys_status" nullable="true" />
+        <string name="agent_sys" verboseName="同步货代系统" length="100" titleCode="model.in_order.agent_sys" nullable="true" />
+        <string name="order_type" verboseName="订单类型" length="100" titleCode="model.in_order.order_type" nullable="true" />
+        <string name="business_type" verboseName="业务类型" length="100" titleCode="model.in_order.business_type" nullable="true" />
+        <string name="lane_type" verboseName="运输段类型" length="100" titleCode="model.in_order.lane_type" nullable="true" />
+        <string name="work_group" verboseName="物流工作组" length="100" titleCode="model.in_order.work_group" />
+        <string name="owner" verboseName="TSW Owner" length="100" titleCode="model.in_order.owner" nullable="true" />
+        <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.in_order.agent_id" nullable="true" />
+        <string name="agent_name" verboseName="货代（物流供应商）" length="100" titleCode="model.in_order.agent_name" nullable="true" />
+        <string name="channel" verboseName="渠道/销售类型" length="100" titleCode="model.in_order.channel" nullable="true" />
+        <decimal name="total_qty" verboseName="总数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_qty" nullable="true" />
+        <decimal name="total_volumn" verboseName="总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_volumn" />
+        <decimal name="total_weight" verboseName="总毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_weight" />
+        <decimal name="total_mw" verboseName="总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_mw" />
+        <string name="ship_line" verboseName="航线(船公司)" length="100" titleCode="model.in_order.ship_line" nullable="true" />
+        <string name="ship_name" verboseName="船名" length="100" titleCode="model.in_order.ship_name" nullable="true" />
+        <string name="voyage_number" verboseName="航次" length="100" titleCode="model.in_order.voyage_number" nullable="true" />
+        <string name="bl_no" verboseName="提单号" length="100" titleCode="model.in_order.bl_no" nullable="true" />
+        <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.in_order.container_no" nullable="true" />
+        <string name="seal_no" verboseName="铅封号" length="100" titleCode="model.in_order.seal_no" nullable="true" />
+        <dateTime name="original_eta" verboseName="原始预计到达日期" titleCode="model.in_order.original_eta" nullable="true" />
+        <dateTime name="latest_eta" verboseName="最新预期到达日期" titleCode="model.in_order.latest_eta" nullable="true" />
+        <string name="source_port_id" verboseName="中国起运港ID" length="100" titleCode="model.in_order.source_port_id" nullable="true" />
+        <string name="source_port_name" verboseName="中国起运港" length="100" titleCode="model.in_order.source_port_name" nullable="true" />
+        <string name="source_location_id" verboseName="起运地ID" length="100" titleCode="model.in_order.source_location_id" nullable="true" />
+        <string name="source_location_name" verboseName="起运地" length="100" titleCode="model.in_order.source_location_name" nullable="true" />
+        <string name="source_stock_code" verboseName="起运仓库代码" length="100" titleCode="model.in_order.source_stock_code" nullable="true" />
+        <string name="dest_location_id" verboseName="目的地ID" length="100" titleCode="model.in_order.dest_location_id" />
+        <string name="dest_location_name" verboseName="目的地" length="100" titleCode="model.in_order.dest_location_name" nullable="true" />
+        <string name="dest_stock_code" verboseName="目的仓代码" length="100" titleCode="model.in_order.dest_stock_code" nullable="true" />
+        <string name="dest_location_country" verboseName="目的地国家" length="100" titleCode="model.in_order.dest_location_country" nullable="true" />
+        <string name="dest_location_postal" verboseName="目的地邮编" length="100" titleCode="model.in_order.dest_location_postal" nullable="true" />
+        <string name="dest_location_description" verboseName="目的地地址" length="200" titleCode="model.in_order.dest_location_description" nullable="true" />
+        <string name="dest_location_contact" verboseName="目的地联系人" length="100" titleCode="model.in_order.dest_location_contact" nullable="true" />
+        <string name="dest_location_contact_tel" verboseName="目的地联系电话" length="100" titleCode="model.in_order.dest_location_contact_tel" nullable="true" />
+        <string name="dest_location_contact_email" verboseName="目的地电邮" length="100" titleCode="model.in_order.dest_location_contact_email" nullable="true" />
+        <string name="owner_remark" verboseName="TSW Owner备注" length="500" titleCode="model.in_order.owner_remark" />
+    </fields>
+    <indices>
+        <index>
+            <field>order_no</field>
+        </index>
+    </indices>
+</model>

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<layout name="eu_import_search" title="导入记录" titleCode="layout.eu_import_search" use="lw-search-layout" loadData="true" pageLayout="eu_import_page" query="eu_import_query" keyFields="file_name">
+<layout name="in_import_search" title="导入记录" titleCode="layout.in_import_search" use="lw-search-layout" loadData="true" pageLayout="in_import_page" query="in_import_query" keyFields="file_name">
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
         <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     </toolbar>
     <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="true" deleteColumn="false">
-        <field use="lw-list-label" name="file_name" title="文件名称" titleCode="layout.eu_import_search.file_name" width="300"/>
-        <field use="lw-list-upload-file" name="file_code" title="文件编码" titleCode="layout.eu_import_search.file_code" width="300" enabled="false"/>
+        <field use="lw-list-label" name="import_no" title="导入编号" titleCode="layout.in_import_search.import_no" width="100"/>
+        <field use="lw-list-label" name="file_name" title="文件名称" titleCode="layout.in_import_search.file_name" width="300"/>
+        <field use="lw-list-upload-file" name="file_code" title="文件编码" titleCode="layout.in_import_search.file_code" width="300" enabled="false"/>
         <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.insert_user" align="center" width="120" />
         <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
     </list>

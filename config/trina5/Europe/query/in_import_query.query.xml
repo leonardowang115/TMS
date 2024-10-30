@@ -1,0 +1,5 @@
+<query name="in_import_query" model="in_import" verboseName="导入记录">
+    <item name="lines" model="in_import_line" localKey="id" referKey="import_id" orderBy="import_id" title="明细">
+
+    </item>
+</query>
