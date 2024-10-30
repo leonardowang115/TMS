@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="对账单">
+    <fields>
+        <!-- 系统字段 -->
+            <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+            <string decimalPlaces="0" length="200" titleCode="model.tm_checkbook.checkbook_no" name="checkbook_no" nullable="true" primaryKey="false" verboseName="对账单号"/>
+            <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+            <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+            <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+            <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+            <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+            <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+            <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <!--业务信息-->
+            <string length="200" name="carrier_id" titleCode="model.tm_checkbook.carrier_id" nullable="true" primaryKey="false" verboseName="承运商(货代)ID"/>
+            <string length="200" name="carrier" titleCode="model.tm_checkbook.carrier" nullable="true" primaryKey="false" verboseName="承运商(货代)"/>
+            <string length="200" name="clearing_company_erpid" titleCode="model.tm_settlement.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
+            <string length="200" name="clearing_company" titleCode="model.tm_settlement.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
+            <choice choicesCategory="settlement_status" length="100" name="settlement_status" titleCode="model.tm_checkbook.settlement_status" verboseName="审批状态" />
+            <choice choicesCategory="settlement_stage" length="100" name="settlement_stage" titleCode="model.tm_checkbook.settlement_stage" verboseName="审批阶段" defaultValue="FIN1_AUDIT"/>
+            <string name="business_type" titleCode="model.tm_checkbook.business_type" verboseName="业务类型" length="100" />
+            <decimal name="cost" titleCode="model.tm_checkbook.cost" verboseName="不含税总金额"  decimalPlaces="2" maxDigits="18" />
+            <decimal name="alter_cost" titleCode="model.tm_checkbook.alter_cost" verboseName="调整金额"  decimalPlaces="2" maxDigits="18" />
+            <string name="currency" titleCode="model.tm_checkbook.currency" verboseName="币种" length="100"/>
+            <choice choicesCategory="user_id" length="100" name="pur_audit_user" titleCode="model.tm_checkbook.pur_audit_user" nullable="true" primaryKey="false" verboseName="采购业务员"/>
+            <string name="checkbook_cost_upueser" titleCode="model.tm_checkbook.checkbook_cost_upueser" verboseName="修改金额人员" length="100"/>
+            <dateTime name="checkbook_cost_update" titleCode="model.tm_checkbook.checkbook_cost_update" verboseName="修改金额时间" />
+            <string name="checkbook_fin1_audit_user" titleCode="model.tm_checkbook.checkbook_fin1_audit_user" verboseName="一级财务审核人员" length="100"/>
+            <dateTime name="checkbook_fin1_audit_date" titleCode="model.tm_checkbook.checkbook_fin1_audit_date" verboseName="一级财务审核时间" />
+            <string name="checkbook_fin_audit_user" titleCode="model.tm_checkbook.checkbook_fin_audit_user" verboseName="二级财务审核人员" length="100"/>
+            <dateTime name="checkbook_fin_audit_date" titleCode="model.tm_checkbook.checkbook_fin_audit_date" verboseName="二级财务审核时间" />
+            <string name="checkbook_end_user" titleCode="model.tm_checkbook.checkbook_end_user" verboseName="对账完成人员" length="100"/>
+            <dateTime name="checkbook_end_date" titleCode="model.tm_checkbook.checkbook_end_date" verboseName="对账完成时间" />
+            <string name="remark" titleCode="model.tm_checkbook.remark" verboseName="审批意见" length="2000"/>
+            <string name="signid" titleCode="model.tm_checkbook.signid" verboseName="逻辑标记" length="10"/>
+            <string name="erp_return" titleCode="model.tm_checkbook.erp_return" verboseName="erp反馈" length="2000"/>
+            <decimal name="positive_cost" titleCode="model.tm_checkbook.positive_cost" verboseName="负数对账单被调整金额"  decimalPlaces="2" maxDigits="18" />
+            <choice choicesCategory="is_need_adjustment" decimalPlaces="0" length="150" name="is_need_adjustment" titleCode="model.tm_checkbook.is_need_adjustment" nullable="true" primaryKey="false" verboseName="负数调整状态"/>
+            <string length="100" name="tax_rate" titleCode="model.tm_checkbook.tax_rate" nullable="true" primaryKey="false" verboseName="税率"/>
+    </fields>
+</model>

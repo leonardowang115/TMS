@@ -196,7 +196,7 @@
       <item title="国内支架结算单" link="/l/tm_zj_inland_settlement_search"/>
       <item title="国际支架结算单" link="/l/tm_zj_oversea_settlement_search"/>
       <item title="支架补差费用审核" link="/l/tm_zj_settlementQuerySearch"/>
-      <item title="支架对账单" link="/l/tms_checkbookQuerySearch"/>
+      <item title="支架对账单" link="/l/tm_zj_checkbookQuerySearch"/>
       <item title="国内支架对账单" link="/l/tms_checkbookInlandQuerySearch"/>
       <item title="国际支架对账单" link="/l/tms_checkbookOverseaQuerySearch"/>
     </menu>
