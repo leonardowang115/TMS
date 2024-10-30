@@ -26,7 +26,16 @@
                     $$.addEvent.abnormal_file="";$$.addEvent.pass=0; 
                     $$.addEvent.event_id="";
                 ]]>
-            </attribute>        
+            </attribute>
+             <attribute name="enabledJs">
+              <![CDATA[
+                 var ret = false;
+                 if($$.tm_shipment_search.selection.length >=1){
+                   ret=true
+                 }
+                 ret
+               ]]>
+         </attribute>       
         </button>    
     </toolbar>
 <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >

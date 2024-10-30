@@ -75,7 +75,7 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var userName = $.userName;//当前登录用户
-    logger.info("=====rows======"+rows)
+    logger.info("=====rows======"+request.body)
     //===循环处理提交记录====
     rows.forEach(function(row){
         var map=common.hashMap();
@@ -103,15 +103,13 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
             map.put("processing_stage","Purchase");//处理阶段
         }
          //获取运单、订单用户信息；查询用户
-         logger.info("=====row======"+row)
-         logger.info("=====row.shipment======"+row.shipment)
-         var approverName = row.shipment==null?row.ob__insert_user:row.shipment__insert_user;
+         logger.info("=====row.shipment======"+row.shipment_id)
+         var approverName = row.shipment_id==null?row.ob__insert_user:row.shipment__insert_user;
          var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
-         if(row.logistics_approver_user_name==null && userDate!=null){
+         if(userDate!=null && (row.logistics_approver_name==null || row.logistics_approver_name=="")){
              map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
              map.put("logistics_approver_name",userDate.common_name);//物流审批人姓名
          }
-        throw '==================='
         if(map.size !== 0){
             $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
         }
@@ -135,11 +133,12 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
     var aux = actionData.aux;//获取弹出框数据
     rows.forEach(function(row){
         var customsMap = common.hashMap();
-       if(aux.pass==false && aux.correction==true){
+        logger.info("=====row.shipment======"+aux.pass+"==="+aux.correction)
+       if(aux.pass==false || aux.pass==null){
                 customsMap.put("status","LogisticsReject");//状态-物流驳回
                 customsMap.put("processing_stage","Carrier");//处理阶段-承运商
         
-        }else if(aux.pass==true && aux.correction==false){
+        }else if(aux.pass==true && (aux.correction==false || aux.correction==null)){
              customsMap.put("status","Processing");//状态-处理中
              customsMap.put("processing_stage","Carrier");//处理阶段-承运商  
 
@@ -154,7 +153,7 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
                var totleBill=0;
                 dates.forEach(function(bill){
                     var billCount = $.queryService.select("md_base_data").eq("query_type", "EXPENSE_DETAILS").eq("des",bill.rate_item)
-                                           .eq("execute_bu",shipment__execute_bu).count();
+                                           .eq("execute_bu",row.shipment__execute_bu).count();
                     totleBill =totleBill+billCount;
                 });
                 //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
@@ -171,6 +170,7 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
                 }
            }
         }
+       
         customsMap.put("logistics_approver_time",$.now());//物流审批时间
         customsMap.put("logistics_approver_opinion",aux.opinion);//物流审批意见
       $.queryService.createUpdate("tm_abnormal_event").set(customsMap).eq("id", row.id).update();
@@ -205,13 +205,14 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
             throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
         }
         //获取运单、订单用户信息；查询用户
-        var approverName = row.shipment==null?row.ob__insert_user:row.shipment__insert_user;
+        logger.info("=====row.shipment======"+row.shipment_id)
+        var approverName = row.shipment_id==null?row.ob__insert_user:row.shipment__insert_user;
         var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
-        if(row.logistics_approver_user_name==null && userDate!=null){
+        if((row.logistics_approver_name=="" || row.logistics_approver_name==null) && userDate!=null){
              map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
              map.put("logistics_approver_name",userDate.common_name);//物流审批人姓名
         }
-
+    
         if(row.status=="New"){
             //===新建时物流操作，根据是否有费用审批 将状态更新为[处理中]或[已关闭];
              if(row.processing_stage=="Logistics"){
@@ -225,9 +226,11 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
                     var totleBill=0;
                     dates.forEach(function(bill){
                         var billCount = $.queryService.select("md_base_data").eq("query_type", "EXPENSE_DETAILS").eq("des",bill.rate_item)
-                                                .eq("execute_bu",shipment__execute_bu).count();
+                                                .eq("execute_bu",row.shipment__execute_bu).count();
                         totleBill =totleBill+billCount;
                     });
+                    logger.info("totleBill==="+totleBill)
+                  
                     //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
                     if(totleBill>0){
                         map.put("status","Processing");
@@ -256,6 +259,7 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
                 map.put("processing_stage","Purchase");//处理阶段
             }
         }
+
         map.put("logistics_approver_time",$.now());//物流审批时间
         //map.put("logistics_approver_opinion",aux.opinion);//物流审批意见
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
@@ -281,20 +285,32 @@ actions.abnormal_event_customs__approver = function($, namespace, request, respo
     //===循环处理提交记录====
     rows.forEach(function(row){
         var map = common.hashMap();
+        //查询用户信息，根据角色信息判断走那个流程
+        var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
         if(aux.pass==true){//审批通过
             map.put("status","Processing");//异常状态-处理中
             map.put("processing_stage","Purchase");//处理阶段-采购
         
         }else{
+            if(userDate!=null){
+                //处理阶段
+                if(userDate.role__role_name=="承运商"){
+                    map.put("processing_stage","Carrier");
+
+                }else if(userDate.role__role_name=="物流"){
+                    map.put("processing_stage","Logistics");
+
+                }else{
+                    map.put("processing_stage","Carrier");
+                }
+            }
             //驳回操作
             map.put("status","CustomsReject");//异常状态-关务驳回
-            map.put("processing_stage","Carrier");//处理阶段-承运商
         }
          map.put("customs_approver_time",$.now());//关务审批时间
          map.put("customs_approver_opinion",aux.opinion);//关务审批意见
-        //获取用户信息    
-        var userDate = $.queryService.select("user").eq("user_gid", userName).find();
-        if(userDate!=null){
+        //更新操作信息
+        if(userDate!=null && (row.customs_approver_name==null ||  row.customs_approver_name=="")){
             map.put("customs_approver_user_name",approverName);//关务审批人--当前操作用户
             map.put("customs_approver_name",userDate.common_name);//关务审批人姓名
         }
@@ -319,23 +335,36 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var aux = actionData.aux;//获取弹出框数据
+    var userName = $.userName;//当前登录用户
     //===循环处理提交记录====
     rows.forEach(function(row){
         var map = common.hashMap();
+        //查询用户信息，根据角色信息判断走那个流程
+        var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
         if(aux.pass==true){//审批通过
             map.put("status","Closed");//异常状态-关闭
             map.put("processing_stage","Complete");//处理阶段-处理完成
         
         }else{
+            if(userDate!=null){
+                //处理阶段
+                if(userDate.role__role_name=="承运商"){
+                    map.put("processing_stage","Carrier");
+
+                }else if(userDate.role__role_name=="物流"){
+                    map.put("processing_stage","Logistics");
+
+                }else{
+                    map.put("processing_stage","Carrier");
+                }
+            } 
             //驳回操作
             map.put("status","PurchaseReject");//异常状态-采购驳回
-            map.put("processing_stage","Carrier");//处理阶段-承运商
         }
         map.put("purchase_approver_time",$.now());//采购审批时间
         map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
-       //获取用户信息    
-       var userDate = $.queryService.select("user").eq("user_gid", userName).find();
-       if(userDate!=null){
+       //更新操作人   
+       if(userDate!=null && (row.purchase_approver_name==null || row.purchase_approver_name=="")){
            map.put("purchase_approver_user_name",approverName);//采购审批人--当前操作用户
            map.put("purchase_approver_name",userDate.common_name);//采购审批人姓名
        }
@@ -388,10 +417,10 @@ actions.abnormal_new_save = function($, namespace, request, response) {
         //查询用户信息，根据角色信息判断走那个流程
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
             if(userDate!=null){
-                if(userDate.role__role_name="承运商"){
+                if(userDate.role__role_name=="承运商"){
                     headerMap.put("processing_stage","Carrier");
     
-                }else if(userDate.role__role_name="物流"){
+                }else if(userDate.role__role_name=="物流"){
                     headerMap.put("processing_stage","Logistics");
 
                 }else{
