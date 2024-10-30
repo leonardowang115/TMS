@@ -118,7 +118,7 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
 }
 
 /**
-* 异常管理--》物流审批（物流商使用，承运商提交）
+* 异常管理--》物流审批（仅仅只有审批操作）
 * 描述: 1、仅可在状态为已提交、处理阶段为物流、操作用户为物流角色操作;
         2、多选异常,点击按钮;弹窗操作;
         3、弹窗字段为: 是否通过、审批意见(是否通过为否时，必填)、单证/关务审批人(下一阶段为单证关务时必填)、采购审批人(下一阶段为采购时必填)；
@@ -131,8 +131,13 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var aux = actionData.aux;//获取弹出框数据
+    var userName = $.userName;//当前登录用户
     rows.forEach(function(row){
         var customsMap = common.hashMap();
+        //判断审批人是否和指定的一致
+        if(row.logistics_approver_user_name!=userName){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
+        }
         logger.info("=====row.shipment======"+aux.pass+"==="+aux.correction)
        if(aux.pass==false || aux.pass==null){
                 customsMap.put("status","LogisticsReject");//状态-物流驳回
@@ -285,6 +290,10 @@ actions.abnormal_event_customs__approver = function($, namespace, request, respo
     //===循环处理提交记录====
     rows.forEach(function(row){
         var map = common.hashMap();
+         //判断审批人是否和指定的一致
+        if(row.customs_approver_user_name!=userName){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
+        }
         //查询用户信息，根据角色信息判断走那个流程
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
         if(aux.pass==true){//审批通过
@@ -310,9 +319,9 @@ actions.abnormal_event_customs__approver = function($, namespace, request, respo
          map.put("customs_approver_time",$.now());//关务审批时间
          map.put("customs_approver_opinion",aux.opinion);//关务审批意见
         //更新操作信息
-        if(userDate!=null && (row.customs_approver_name==null ||  row.customs_approver_name=="")){
-            map.put("customs_approver_user_name",approverName);//关务审批人--当前操作用户
-            map.put("customs_approver_name",userDate.common_name);//关务审批人姓名
+        if(row.purchase_approver_name==null ||  row.purchase_approver_name==""){
+            map.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购审批人--当前操作用户
+            map.put("purchase_approver_name",aux.purchaseuser);//采购审批人姓名
         }
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
     });    
@@ -339,6 +348,10 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
     //===循环处理提交记录====
     rows.forEach(function(row){
         var map = common.hashMap();
+         //判断审批人是否和指定的一致
+         if(row.purchase_approver_user_name!=userName){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
+        }
         //查询用户信息，根据角色信息判断走那个流程
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
         if(aux.pass==true){//审批通过
@@ -363,11 +376,6 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
         }
         map.put("purchase_approver_time",$.now());//采购审批时间
         map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
-       //更新操作人   
-       if(userDate!=null && (row.purchase_approver_name==null || row.purchase_approver_name=="")){
-           map.put("purchase_approver_user_name",approverName);//采购审批人--当前操作用户
-           map.put("purchase_approver_name",userDate.common_name);//采购审批人姓名
-       }
        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update(); 
     });
 }   
