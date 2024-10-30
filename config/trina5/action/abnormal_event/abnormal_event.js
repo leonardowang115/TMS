@@ -75,6 +75,7 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var userName = $.userName;//当前登录用户
+    logger.info("=====rows======"+rows)
     //===循环处理提交记录====
     rows.forEach(function(row){
         var map=common.hashMap();
@@ -102,6 +103,7 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
             map.put("processing_stage","Purchase");//处理阶段
         }
          //获取运单、订单用户信息；查询用户
+         logger.info("=====row======"+row)
          logger.info("=====row.shipment======"+row.shipment)
          var approverName = row.shipment==null?row.ob__insert_user:row.shipment__insert_user;
          var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
@@ -109,7 +111,7 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
              map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
              map.put("logistics_approver_name",userDate.common_name);//物流审批人姓名
          }
-
+        throw '==================='
         if(map.size !== 0){
             $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
         }
@@ -371,15 +373,16 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     logger.info("===================开始执行》新增异常按钮========================")
     var queryService = $.getQueryService()
     var actionData = request.body;
-    var rows = actionData.selectedRows;
     var aux = actionData.aux;//获取弹出框数据
     var userName = $.userName;//当前登录用户
     var list = common.arrayList(); //list存放dataset数据集
-    var linesList = aux.costList;
-    var header = aux.addEvent;
-    logger.info("===11111111111==="+aux)
+    var rows = aux.selectedRows;
+    var linesList = aux.costList;//明细
+    var header = aux.addEvent;//头
+  
     //===循环处理提交记录====
     rows.forEach(function(row){
+        logger.info("===row==="+row.shipment_no)
         var headerMap = common.hashMap();//头表信息
         var execute_bu = row.execute_bu;
         //查询用户信息，根据角色信息判断走那个流程
