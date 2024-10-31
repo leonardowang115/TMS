@@ -1,33 +1,44 @@
-<layout name="tm_abnormal_event_page" use="lw-page-layout" title="运输订单" searchLayout="tm_abnormal_event_search" query="tm_abnormal_event_query">
+<layout name="tm_abnormal_event_page" use="lw-page-layout" title="异常管理" searchLayout="tm_abnormal_event_search" query="tm_abnormal_event_query">
   <toolbar use="lw-toolbar">
-   	<button title="保存" titleCode="layout.save" use="lw-button" event="save"  permission="tm_abnormal_event_page/save" />
+   	<button title="保存" titleCode="layout.save" use="lw-button" event="save"  permission="tm_abnormal_event_page/save" >
+        <attribute name="enabledJs">
+                <![CDATA[
+                var ret = false
+                if ($.status=='New') {
+                     ret=true
+                  }
+                  ret
+                ]]>
+           </attribute>
+      </button>
       <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
   </toolbar>
   <form use="lw-form" >
-     <!-- <field name="code" title="异常编码" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.code"/> -->
-     <field name="one_level_abnormal" title="一级异常" use="lw-auto" colspan="6" api="tm_level_abnorma_query/auto" required="true" titleCode="layout.tm_abnormal_event_page.field.one_level_abnormal" >
-         <attribute name="template"><![CDATA[${des!}(${sou1!})]]></attribute>
+   <field name="code" title="异常编码" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.code"/>
+     <field name="one_level_abnormal" title="一级异常" use="lw-auto" colspan="6" api="tm_level_abnorma_query/auto" required="true" dynamic="true" titleCode="layout.tm_abnormal_event_page.field.one_level_abnormal" >
+            <attribute name="template"><![CDATA[${des!}(${sou1!})]]></attribute>
             <attribute name="matchFields" value="des,sou1"/>
             <attribute name="copyFrom" value="des,sou1"></attribute>
             <attribute name="copyTo" value="one_level_abnormal"></attribute>
             <attribute name="restriction">
-            <![CDATA[
-                  tm_level_abnorma_query.execute_bu = '<%=$$.tm_shipmetm_abnormal_event_searchnt_search.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_abnormal_event_search.selection[0].order_type.substr(0,2) %>' 
-               ]]>
-         </attribute> 
+               <![CDATA[
+                     tm_level_abnorma_query.execute_bu = '<%=$.execute_bu %>' and tm_level_abnorma_query.sou1 = '<%=$.shipment__order_type==null?$.ob__order_type.substr(0,2):$.shipment__order_type.substr(0,2) %>' 
+                  ]]>
+            </attribute> 
+
      </field>
      <field name="two_level_abnormal" title="二级异常" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.two_level_abnormal"/>
      <field name="abnormal_reason" title="异常原因" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_reason"/> 
-     <field name="status"  title="状态" use="lw-select" colspan="6"  category="abnormal_status" default="New" titleCode="layout.tm_abnormal_event_page.field.status"/>
+     <field name="status"  title="状态" use="lw-select" colspan="6" enabled="false" category="abnormal_status" default="New" titleCode="layout.tm_abnormal_event_page.field.status"/>
      <field name="person_liable" title="责任人" use="lw-text"  colspan="6"  titleCode="layout.tm_abnormal_event_page.field.person_liable"/>
-     <field name="processing_stage"  title="处理阶段" use="lw-select" colspan="6"  category="processing_stage" default="Carrier" titleCode="layout.tm_abnormal_event_page.field.processing_stage"/>
+     <field name="processing_stage"  title="处理阶段" use="lw-select" colspan="6" enabled="false" category="processing_stage" default="Carrier" titleCode="layout.tm_abnormal_event_page.field.processing_stage"/>
      <field name="occur_location" title="发生地点" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.occur_location"/> 
      <field name="occur_time" title="发生时间" use="lw-date" colspan="6" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/> 
-     <field name="shipment_id" title="运单ID" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.shipment_id"/> 
-     <field name="shipment_no"   title="运单号" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.shipment_no"/>
-     <field name="order_base_id" title="基础订单ID" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.order_base_id"/> 
-     <field name="order_base_no"  title="基础单号" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.order_base_no"/>
-     <field name="abnormal_file" title="异常文件" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/> 
+     <field name="shipment_id" title="运单ID" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.shipment_id"/> 
+     <field name="shipment_no"   title="运单号" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.shipment_no"/>
+     <field name="order_base_id" title="基础订单ID" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.order_base_id"/> 
+     <field name="order_base_no"  title="基础单号" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.order_base_no"/>
+     <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/> 
   </form>
 
    <form use="lw-form-card" title="物流信息">

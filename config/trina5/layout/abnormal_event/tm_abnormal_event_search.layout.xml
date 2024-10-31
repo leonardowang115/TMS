@@ -210,7 +210,7 @@
             </item>
         </lw-button-group>
     </toolbar>
-    <list use="lw-list" name="supplierData" index="true" multiple="true" editColumn="false" viewColumn="false" height="300">
+    <list use="lw-list" name="supplierData" index="true" multiple="true" editColumn="true" viewColumn="false" height="300">
      <attribute name="selectedJs">
             <![CDATA[
             EventBus.$emit('cost.refresh');
