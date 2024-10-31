@@ -595,3 +595,61 @@ actions.abnormal_new_import = function($, namespace, request, response) {
         $.queryService.insert("tm_abnormal_event_query", headMap);
     }   
 }
+
+/**
+* 异常管理--》调整异常审批人
+* 描述: 1、管理员可以调整整个流程的指定审批人，但是必须是审批人审批之前。
+          如果已经审批，则无法修改；
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_event_adjust_approver = function($, namespace, request, response) {
+    logger.info("===================开始执行》调整异常审批人========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;//获取弹出框数据
+    var userName = $.userName;//当前登录用户
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+        var map = common.hashMap();
+        var args= row.shipment_no==null?row.order_base_no:row.shipment_no 
+            if(row.status=="New"){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_submit", [args], "默认内容");  
+            }
+        //物流审核人不为空
+        if(aux.logistics_gid!=null && aux.logistics_gid!=""){
+              if(row.logistics_approver_time!=null && row.logistics_approver_time!=""){
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_logistics", [args], "默认内容");  
+              }else{
+                 map.put("logistics_approver_user_name",aux.logistics_gid);
+                 map.put("logistics_approver_name",aux.logistics);
+              }
+        }
+
+        //单证/关务审批人不为空
+        if(aux.approveruser_gid!=null && aux.approveruser_gid!=""){
+            if(row.customs_approver_time!=null && row.customs_approver_time!=""){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_approveruser", [args], "默认内容");  
+             }else{
+                map.put("customs_approver_user_name",aux.approveruser_gid);
+                map.put("customs_approver_name",aux.approveruser);
+             }
+        }
+
+        //采购审批人不为空
+        if(aux.purchaseuser_gid!=null && aux.purchaseuser_gid!=""){
+            if(row.purchase_approver_time!=null && row.purchase_approver_time!=""){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_purchaseuser", [args], "默认内容"); 
+             }else{
+                map.put("purchase_approver_user_name",aux.purchaseuser_gid);
+                map.put("purchase_approver_name",aux.purchaseuser);
+             }
+        }
+        
+        if(map.size === 0){
+             return;
+        }
+        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update(); 
+    })
+}  
