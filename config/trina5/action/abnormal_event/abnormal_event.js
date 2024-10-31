@@ -186,7 +186,7 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
 }
 
 /**
-* 异常管理--》提交按钮（物流商使用，包含自动审批）
+* 异常管理--》物流提交按钮（物流商使用，包含自动审批）
 * 描述: 1、仅可在新建、三个驳回状态阶段操作;
             1.2、新建时物流操作，根据是否有费用审批，将状态更新为[处理中]或[已关闭]，处理阶段更新为[单证/关务]或[采购]或[处理完成];
             1.3、驳回时操作，若处理阶段更新为[物流]，则状态更新为[已提交]；若处理阶段为非物流，则状态更新为[处理中];
@@ -508,3 +508,90 @@ actions.abnormal_new_save = function($, namespace, request, response) {
 	response.appendCode('dataset');
 	response.appendData(mapT);
  }
+
+
+
+ /**
+* 异常管理--》导入异常信息
+* 描述: 1、根据模板导入异常信息。运单号、基础订单号+一级异常的异常数据作为业务主键的识别；
+        2、运单号、基础订单号不能同时为空;
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_new_import = function($, namespace, request, response) {
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    var row;
+    var headMap=common.hashMap() //插入的头部构造
+    //对每一条数据进行操作
+    for (var i = 0; i < rows.length; i++) {
+        var lineMap=  common.hashMap();//明细数据
+        var abEvent;
+        logger.info("==="+rows[i])
+           row=rows[i].header; //头数据
+       var line=rows[i].cost.rows;//明细数据
+       var number=i+1;
+       var argsOrder =[number,row.order_base_no];
+       var argsShipment =[number,row.shipment_no];
+       logger.info("=222=="+row.shipment_no+"====="+row.order_base_no)
+         //判断订单和运单不能同时为空
+         if(row.shipment_no==null || row.shipment_no==""){
+              //运单为空、订单为空
+              if(row.order_base_no==null || row.order_base_no==""){
+                 var args= [number];
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.for_empty", args, "默认内容");                   
+              }else{
+                //运单为空，订单不为空
+                abEvent = $.queryService.select("tm_abnormal_event").eq("one_level_abnormal", row.one_level_abnormal)
+                                             .eq("order_base_no",row.order_base_no).find(); 
+                if(abEvent!=null && abEvent.status!="New"){
+                   throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.status", argsOrder, "默认内容");                   
+                }       
+              }
+         }else{
+            logger.info("=33333=="+row.one_level_abnormal)
+             //运单不为空，订单为空
+            if(row.order_base_no==null || row.order_base_no==""){
+                 abEvent = $.queryService.select("tm_abnormal_event").eq("one_level_abnormal", row.one_level_abnormal)
+                                            .eq("shipment_no",row.shipment_no).find(); 
+                 if(abEvent!=null && abEvent.status!="New"){
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.status", argsShipment, "默认内容"); 
+                 }                           
+            }else{
+                 //运单不为空，订单也不为空
+                abEvent = $.queryService.select("tm_abnormal_event").eq("one_level_abnormal", row.one_level_abnormal)
+                             .eq("shipment_no",row.shipment_no).eq("order_base_no",row.order_base_no).find(); 
+                if(abEvent!=null && abEvent.status!="New"){
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.status", argsShipment, "默认内容"); 
+                }  
+            }
+         }
+
+         var costList = common.arrayList();
+         //判断明细重复
+         if(abEvent!=null){
+                for (var j = 0; j < line.length; j++) {
+                    logger.info("=11111=="+line[j].rate_item)
+                    var costMap = line[j];
+                    var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", line[j].rate_item)
+                                    .eq("abnormal_event_id",abEvent.id).count();
+                    var shipS= row.shipment_no==null?row.order_base_no:row.shipment_no  
+                    if(billCount>0){
+                        throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.repeat", [number,shipS], "默认内容");  
+                    }else{
+                        costMap.put("abnormal_event_id",abEvent.id);
+                        costList.add(costMap)
+                    }  
+                }   
+               //明细是否插入 
+              if(costList.size()>0){
+                  $.queryService.batchInsert("tm_abnormal_event_cost", costList);
+                  return;
+              } 
+         }
+         //插入主表异常表
+         headMap.put("header",row)
+         lineMap.put("rows",line)
+         headMap.put("cost",lineMap)
+        $.queryService.insert("tm_abnormal_event_query", headMap);
+    }   
+}
