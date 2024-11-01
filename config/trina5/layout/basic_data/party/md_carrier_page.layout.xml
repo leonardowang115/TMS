@@ -12,14 +12,14 @@
 
       <lw-text name="refer_id" title="外部系统ID" titleCode="layout.md_carrier_page.field.refer_id" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-text name="refer_code" title="外部系统代码" titleCode="layout.md_carrier_page.field.refer_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-select name="type" title="参与者类型" titleCode="layout.md_carrier_page.field.party_type" labelWidth="90px" colspan="6" category="party_type" defaultValue="carrier" required="true" enabledJs="false"/>
-      <lw-select name="data_source" title="数据来源" titleCode="layout.md_carrier_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" defaultValue="manual" required="true" enabledJs="false"/>
+      <lw-select name="type" title="参与者类型" titleCode="layout.md_carrier_page.field.party_type" labelWidth="90px" colspan="6" category="party_type" default="carrier" required="true" enabledJs="false"/>
+      <lw-select name="data_source" title="数据来源" titleCode="layout.md_carrier_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
-      <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_carrier_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
-      <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_carrier_page.field.tbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
-      <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_carrier_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
-      <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_carrier_page.field.esbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
+      <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_carrier_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
+      <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_carrier_page.field.tbu" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
+      <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_carrier_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
+      <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_carrier_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
       <lw-auto name="country" title="国家" titleCode="layout.md_carrier_page.field.country" api="md_country_query/auto" copyFrom="name,code" copyTo="country,country_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>

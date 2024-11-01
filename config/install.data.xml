@@ -47,6 +47,15 @@
     <!--基础数据-运输工具md_equipment-运输工具类型-->
     <choice category="equipment_type" seq="100" value="truck"  label="车型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="equipment_type" seq="100" value="box"  label="箱型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--基础数据-接口管理md_interface_management-接口类型-->
+    <choice category="interface_type" seq="100" value="input"  label="接收" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="interface_type" seq="100" value="post"  label="推送" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="interface_type" seq="100" value="get"  label="获取" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--基础数据-外部系统管理md_external_system-外部系统类型-->
+    <choice category="system_type" seq="100" value="interior"  label="内部" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="system_type" seq="100" value="carrier"  label="物流供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="system_type" seq="100" value="supplier"  label="产品供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="system_type" seq="100" value="data_service"  label="数据服务商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <!--基础订单-箱型箱量-改单标识-->
     <choice category="改单标识" seq="100" value="U"  label="修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="改单标识" seq="100" value="I"  label="新增" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -206,4 +215,25 @@
     <choice category="support_shipment_confirm_status" seq="100" value="BS_CONFIRM_FAIL" label="确认失败" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="support_shipment_confirm_status" seq="100" value="BS_CONFIRMED" label="已确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="support_shipment_confirm_status" seq="100" value="BS_CANCEL" label="已取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--运力需求:需求来源-->
+    <choice category="td_data_source" seq="100" value="国内" label="国内" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="td_data_source" seq="100" value="国际" label="国际" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--运力需求:状态-->
+    <choice category="transaction_demand_status" seq="100" value="NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transaction_demand_status" seq="100" value="INITIATED" label="已发起" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transaction_demand_status" seq="100" value="CANCELLED" label="已取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transaction_demand_status" seq="100" value="COMPLETED" label="已完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--运力需求:是否高速-->
+    <choice category="is_high_speed" seq="100" value="是" label="是" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="is_high_speed" seq="100" value="否" label="否" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--负数调整状态-->
+    <choice category="is_need_adjustment" seq="100" value="0" label="无需调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="is_need_adjustment" seq="100" value="1" label="未调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="is_need_adjustment" seq="100" value="2" label="部分调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="is_need_adjustment" seq="100" value="3" label="已调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--费用分类-->
+    <choice category="support_cost_classification" seq="100" value="addition" label="额外费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="support_cost_classification" seq="100" value="basic" label="基础费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="support_cost_classification" seq="100" value="difference" label="补差费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="support_cost_classification" seq="100" value="exception" label="异常费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 </datas>

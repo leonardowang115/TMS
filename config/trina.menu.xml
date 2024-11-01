@@ -36,6 +36,9 @@
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
     <item title="运单" link="/l/tm_shipment_search"/>
     <item title="运力需求" link="/l/tm_transaction_demand_search"/>
+    <menu title="异常管理" icon="list" order="10">
+      <item title="异常管理" link="/l/tm_abnormal_event_search"/>
+  </menu>
   </menu>
   <menu title="OTM定制" icon="list" order="10">
     <item title="轨迹跟踪" link="/l/map_vehicle_track_search_main"/>
@@ -168,9 +171,6 @@
     </menu>
     <item title="支架接口日志" link="/l/tms_interface_log_search"/>
   </menu>
-  <menu title="异常管理" icon="list" order="10">
-    <item title="异常管理" link="/l/tm_abnormal_event_search"/>
-  </menu>
   <menu title="改造后支架业务" icon="list" order="10">
     <menu title="基础数据" icon="address-book" order="10">
       <item title="供应商管理" link="/l/md_supplier_search"/>
@@ -197,14 +197,6 @@
       <item title="国际支架结算单" link="/l/tm_zj_oversea_settlement_search"/>
       <item title="支架补差费用审核" link="/l/tm_zj_settlementQuerySearch"/>
       <item title="支架对账单" link="/l/tm_zj_checkbookQuerySearch"/>
-      <item title="国内支架对账单" link="/l/tms_checkbookInlandQuerySearch"/>
-      <item title="国际支架对账单" link="/l/tms_checkbookOverseaQuerySearch"/>
-    </menu>
-    <menu title="支架费率表" icon="book" order="10">
-      <item title="国内支架陆运费率" link="/l/inland_transport_rateQuerySearch"/>
-      <item title="国际支架拖车费率" link="/l/oversea_inland_rateQuerySearch"/>
-      <item title="LOCAL CHARGE费率" link="/l/local_charge_rateQuerySearch"/>
-      <item title="国际支架海运费率" link="/l/ocean_rateQuerySearch"/>
     </menu>
     <item title="支架接口日志" link="/l/tm_zj_interface_log_search"/>
   </menu>
