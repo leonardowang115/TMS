@@ -172,12 +172,45 @@
               <field colspan="12" name="pass" title="是否同意"  labelWidth="110px" use="lw-checkbox"   ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
               <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" required="true" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
           </lw-form> 
-        </button>  
-        <button title="新增" titleCode="layout.new" use="lw-button" event="new" permission="tm_abnormal_event_search/new" />
+        </button> 
+          <!--  调整审批人 -->
+           <button title="调整审批人" use="lw-button"  event="action" action="abnormal_event_adjust_approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+            titleCode="layout.tm_abnormal_event_search.button.abnormal_event_adjust_approver" > 
+            <lw-form>
+              <field colspan="12" name="logistics" title="物流审批人" labelWidth="110px" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.logistics">
+                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                   <attribute name="matchFields" value="user_gid,common_name"/>
+                   <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
+                   <attribute name="copyTo" value="logistics_gid,logistics"></attribute>
+              </field>
+              <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px"  use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser">
+                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                   <attribute name="matchFields" value="user_gid,common_name"/>
+                   <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
+                   <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
+              </field>
+              <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser">
+                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                   <attribute name="matchFields" value="user_gid,common_name"/>
+                   <attribute name="copyFrom" value="user_gid,common_name"></attribute>
+                   <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
+              </field>
+          </lw-form> 
+        </button> 
+        <!-- <button title="新增" titleCode="layout.new" use="lw-button" event="new" permission="tm_abnormal_event_search/new" /> -->
         <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="tm_abnormal_event_search.refresh" permission="tm_abnormal_event_search/delete"/>
-        <button title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" use="lw-button" />
+        <lw-button-group title="导入导出" >
+            <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" use="lw-button" />
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\abnormal_event_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\abnormal_event_import,\abnormal_new_import" noSelection="true" 
+            afterActionEvents="tm_abnormal_event_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
     </toolbar>
-    <list use="lw-list" name="supplierData" index="true" multiple="true" editColumn="false" viewColumn="false" height="300">
+    <list use="lw-list" name="supplierData" index="true" multiple="true" editColumn="true" viewColumn="false" height="300">
      <attribute name="selectedJs">
             <![CDATA[
             EventBus.$emit('cost.refresh');

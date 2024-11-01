@@ -226,4 +226,14 @@
     <!--运力需求:是否高速-->
     <choice category="is_high_speed" seq="100" value="是" label="是" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="is_high_speed" seq="100" value="否" label="否" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--负数调整状态-->
+    <choice category="is_need_adjustment" seq="100" value="0" label="无需调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="is_need_adjustment" seq="100" value="1" label="未调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="is_need_adjustment" seq="100" value="2" label="部分调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="is_need_adjustment" seq="100" value="3" label="已调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--费用分类-->
+    <choice category="support_cost_classification" seq="100" value="addition" label="额外费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="support_cost_classification" seq="100" value="basic" label="基础费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="support_cost_classification" seq="100" value="difference" label="补差费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="support_cost_classification" seq="100" value="exception" label="异常费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 </datas>
