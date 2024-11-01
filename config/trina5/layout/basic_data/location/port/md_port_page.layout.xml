@@ -10,10 +10,10 @@
       <lw-text name="english_name" title="英文全称" titleCode="layout.md_port_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>
 
-      <lw-select name="port_type" title="港口类型" titleCode="layout.md_port_page.field.port_type" labelWidth="90px" colspan="6" category="port_type" defaultValue="" required="true" enabledJs="true"/>
-      <lw-select name="is_active" title="是否激活" titleCode="layout.md_port_page.field.is_active" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="true"/>
-      <lw-select name="type" title="位置类型" titleCode="layout.md_port_page.field.type" labelWidth="90px" colspan="6" category="location_type" defaultValue="port" required="true" enabledJs="false"/>
-      <lw-select name="data_source" title="数据来源" titleCode="layout.md_port_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" defaultValue="manual" required="true" enabledJs="false"/>
+      <lw-select name="port_type" title="港口类型" titleCode="layout.md_port_page.field.port_type" labelWidth="90px" colspan="6" category="port_type" default="" required="true" enabledJs="true"/>
+      <lw-select name="is_active" title="是否激活" titleCode="layout.md_port_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
+      <lw-select name="type" title="位置类型" titleCode="layout.md_port_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="port" required="true" enabledJs="false"/>
+      <lw-select name="data_source" title="数据来源" titleCode="layout.md_port_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
       <lw-text name="port_code" title="港口国际代码(MDM)" titleCode="layout.md_port_page.field.port_code" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>

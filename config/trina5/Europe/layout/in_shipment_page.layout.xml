@@ -1,9 +1,8 @@
-
 <layout name="in_shipment_page" title="运单详情" titleCode="layout.in_shipment_page" use="lw-page-layout" query="in_shipment_query" searchLayout="in_shipment_search">
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
     <button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
-    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_page.back"/>
+    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_page.back"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
   </toolbar>
   <lw-form use="lw-form-card" title="运单详情" titleCode="in_shipment_page.title">
@@ -83,9 +82,9 @@
       <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_shipment_line_search.line_mw" width="100"/>
       <field use="lw-list-label" name="weight" title="行总重" titleCode="layout.in_shipment_line_search.weight" width="100"/>
       <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_shipment_line_search.volumn" width="100"/>
-      <field use="lw-list-label" name="pod_file_url" title="POD文件下载地址" titleCode="layout.in_shipment_line_search.pod_file_url" width="100"/>
-      <field use="lw-list-label" name="pod_file" title="POD文件" titleCode="layout.in_shipment_line_search.pod_file" width="100"/>
-      <field use="lw-list-label" name="sign_qty" title="签收数量" titleCode="layout.in_shipment_line_search.sign_qty" width="100"/>
+      <field use="lw-list-text" name="pod_file_url" title="POD文件下载地址" titleCode="layout.in_shipment_line_search.pod_file_url" width="100"/>
+      <field use="lw-list-text" name="pod_file" title="POD文件" titleCode="layout.in_shipment_line_search.pod_file" width="100"/>
+      <field use="lw-list-text" name="sign_qty" title="签收数量" titleCode="layout.in_shipment_line_search.sign_qty" width="100"/>
     </list>
     <list index="true" multiple="true" name="statuses" height="200" use="lw-item-list" addJs="true" removeJs="true" title="事件">
       <field use="lw-list-label" name="shipment_id" title="运单ID" titleCode="layout.in_shipment_status_search.shipment_id" width="100"/>
@@ -94,8 +93,6 @@
       <field use="lw-list-label" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_status_search.shipment_no" width="100"/>
       <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100"/>
       <field use="lw-list-label" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100"/>
-      <field use="lw-list-label" name="event_type" title="事件类型" titleCode="layout.in_shipment_status_search.event_type" width="100"/>
-      <field use="lw-list-label" name="event_date" title="事件时间" titleCode="layout.in_shipment_status_search.event_date" width="100" enabledJs="false" editable="false" type="date"/>
       <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_search.agent_remark" width="100"/>
       <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="date"/>
       <field use="lw-list-label" name="event_date2" title="事件说明时间2" titleCode="layout.in_shipment_status_search.event_date2" width="100" enabledJs="false" editable="false" type="date"/>

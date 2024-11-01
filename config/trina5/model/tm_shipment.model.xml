@@ -52,8 +52,8 @@
         <string length="200" name="cms_work_gourp" titleCode="model.tm_shipment.cms_work_gourp" nullable="true" primaryKey="false" verboseName="单证关务工作组"/>
         <string length="200" name="shipment_name" titleCode="model.tm_shipment.shipment_name" nullable="true" primaryKey="false" verboseName="运单描述名称"/>
         <dateTime  name="hw_last_event_update" titleCode="model.tm_shipment.hw_last_event_update" nullable="true" primaryKey="false" verboseName="运输事件上次更新时间"/>
-        <string length="150" name="clearing_conpany_before" titleCode="model.tm_shipment.clearing_conpany_before" nullable="true" primaryKey="false" verboseName="修改TED后原ERP结算公司"/>
-        <string length="150" name="inner_clearing_conpany" titleCode="model.tm_shipment.inner_clearing_conpany" nullable="true" primaryKey="false" verboseName="内部结算公司"/>
+        <string length="150" name="clearing_company_before" titleCode="model.tm_shipment.clearing_company_before" nullable="true" primaryKey="false" verboseName="修改TED后原ERP结算公司"/>
+        <string length="150" name="inner_clearing_company" titleCode="model.tm_shipment.inner_clearing_company" nullable="true" primaryKey="false" verboseName="内部结算公司"/>
         <string length="100" name="is_back" titleCode="model.tm_shipment.is_back" nullable="true" primaryKey="false" verboseName="回单是否已寄回"/>
         <string length="200" name="receipt_no" titleCode="model.tm_shipment.receipt_no" nullable="true" primaryKey="false" verboseName="回单号"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="60" name="push_wms_flag" titleCode="model.tm_shipment.push_wms_flag" nullable="true" primaryKey="false" verboseName="推送wms标识" defaultValue="0"/>
@@ -227,7 +227,7 @@
         <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="doc_audit_user" titleCode="model.tm_shipment.doc_audit_user" nullable="true" primaryKey="false" verboseName="单证审核人" />
         <dateTime name="doc_audit_date" titleCode="model.tm_shipment.doc_audit_date" nullable="true" primaryKey="false"  verboseName="单证审核时间"/>
     <!--海南天合信息-->
-        <string length="150" name="hainan_clearing_conpany" titleCode="model.tm_shipment.hainan_clearing_conpany" nullable="true" primaryKey="false" verboseName="海南结算公司"/>
+        <string length="150" name="hainan_clearing_company" titleCode="model.tm_shipment.hainan_clearing_company" nullable="true" primaryKey="false" verboseName="海南结算公司"/>
         <string length="150" name="hainan_budget_number" titleCode="model.tm_shipment.hainan_budget_number" nullable="true" primaryKey="false" verboseName="海南天合预算号"/>
         <decimal decimalPlaces="6" maxDigits="15" name="hainan_new_cost" titleCode="model.tm_shipment.hainan_new_cost" nullable="true" primaryKey="false" verboseName="新费用"/>
         <decimal decimalPlaces="6" maxDigits="15" name="hainan_ori_cost" titleCode="model.tm_shipment.hainan_ori_cost" nullable="true" primaryKey="false" verboseName="原费用"/>

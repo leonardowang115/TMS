@@ -7,8 +7,6 @@
         <string name="shipment_no" verboseName="TMS运单号" length="100" titleCode="model.in_shipment_status.shipment_no" nullable="false" />
         <string name="data_source" verboseName="数据来源" length="100" titleCode="model.in_shipment_status.data_source" nullable="false" />
         <string name="event_name" verboseName="事件名称" length="100" titleCode="model.in_shipment_status.event_name" nullable="false" />
-        <string name="event_type" verboseName="事件类型" length="100" titleCode="model.in_shipment_status.event_type" />
-        <dateTime name="event_date" verboseName="事件时间" titleCode="model.in_shipment_status.event_date" />
         <string name="agent_remark" verboseName="代理备注" length="500" titleCode="model.in_shipment_status.agent_remark" />
         <dateTime name="event_date1" verboseName="事件说明时间1" titleCode="model.in_shipment_status.event_date1" />
         <dateTime name="event_date2" verboseName="事件说明时间2" titleCode="model.in_shipment_status.event_date2" />

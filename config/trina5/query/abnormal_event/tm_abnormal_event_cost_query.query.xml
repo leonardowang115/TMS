@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_abnormal_event_cost_query" model="tm_abnormal_event_cost" verboseName="异常费用信息" >
+    <join name="event" title="异常表" model="tm_abnormal_event" localKey="abnormal_event_id" referKey="id" fetch="insert_user,execute_bu,shipment_no,order_base_no" />
+</query>

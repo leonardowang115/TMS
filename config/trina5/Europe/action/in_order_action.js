@@ -1,3 +1,73 @@
+
+// 保存订单方法
+actions.save_order = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+
+    /*
+    page中按钮配置includeSubDatasets="true"，会将明细数据一并传后台，结构参考如下：
+    {
+        "attachments": {
+            "rows": [{"id": ""}]
+        },
+        "header": {
+            "id": ""
+        },
+        "lines": {
+            "rows": [{}]
+        }
+    }
+    */
+    var order_id = "";
+    rows.forEach(function (row) {
+        var rowOrderNew = row.header;
+        $.queryService.insert("in_order", rowOrderNew);
+        order_id = rowOrderNew.id;
+        var lineList = common.arrayList();
+        row.lines.rows.forEach(function (line) {
+            var rowLineNew = line;
+            rowLineNew.order_id = rowOrderNew.id;
+            rowLineNew.order_no = rowOrderNew.order_no;
+            rowLineNew.last_update_date = $.now();
+            lineList.add(rowLineNew);
+        });
+        $.queryService.batchInsert("in_order_line", lineList);// 批量插入数据
+        var attachmentList = common.arrayList();
+        row.attachments.rows.forEach(function (attachment) {
+            var rowAttachmentNew = attachment;
+            rowAttachmentNew.order_id = rowOrderNew.id;
+            rowAttachmentNew.order_no = rowOrderNew.order_no;
+            attachmentList.add(rowAttachmentNew);
+        });
+        $.queryService.batchInsert("in_order_attachment", attachmentList);// 批量插入数据
+    });
+
+    var redirect = { path: '/l/in_order_page/edit?id=' + order_id }
+    response.code = 'redirect';
+    response.data = redirect;
+    response.message = '保存成功';
+}
+
+// action方法
+actions.new_order_save_append = function ($, namespace, request, response) {
+
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    rows.forEach(function (row) {
+        common.getLogger("***日志示例***").info("row:" + common.toJson(row));
+
+    });
+
+    response.setCode('dataset_set');
+    response.appendData({
+        name: "in_order_page",
+        value: {
+            "data_source": "hand",
+            "last_update_date": $.now()
+        }
+    });
+}
+
 // 导入方法引用包
 var ReportData = Java.type("logwire.core.meta.report.ReportData");
 var Maps = Java.type("com.google.common.collect.Maps");

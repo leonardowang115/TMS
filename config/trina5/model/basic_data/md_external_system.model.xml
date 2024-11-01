@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="外部系统管理">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" name="code" titleCode="model.md_external_system.code" nullable="true" primaryKey="false" verboseName="代码"/>
+        <string decimalPlaces="0" length="200" name="name" titleCode="model.md_external_system.name" nullable="true" primaryKey="false" verboseName="名称"/>
+        <string decimalPlaces="0" length="200" name="full_name" titleCode="model.md_external_system.full_name" nullable="true" primaryKey="false" verboseName="中文全称"/>
+        <string decimalPlaces="0" length="200" name="english_name" titleCode="model.md_external_system.english_name" nullable="true" primaryKey="false" verboseName="英文全称"/>
+        <choice choicesCategory="system_type" decimalPlaces="0" length="200" name="type" titleCode="model.md_external_system.type" nullable="true" primaryKey="false" verboseName="系统类型"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_external_system.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
+        <string decimalPlaces="0" length="200" name="bu" titleCode="model.md_interface_management.bu" nullable="true" primaryKey="false" verboseName="所属BU"/>
+        <string decimalPlaces="0" length="500" name="remark" titleCode="model.md_interface_management.remark" nullable="true" primaryKey="false" verboseName="备注"/>
+
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--描述信息-->
+    </fields>
+</model>
