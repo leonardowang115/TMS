@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <layout name="in_shipment_search" title="运单查询" titleCode="layout.in_shipment_search" use="lw-search-layout" loadData="true" pageLayout="in_shipment_page" query="in_shipment_query" keyFields="">
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
-        <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+        <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
         <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
         <button title="推送测试" titleCode="titleCode" event="action" action="in_shipment_push" use="lw-button" permission="in_shipment_search/in_shipment_push"/>
     </toolbar>
@@ -53,10 +53,10 @@
         <field use="lw-list-label" name="actual_inbound_wh_code" title="实际入仓仓库代码" titleCode="layout.in_shipment_search.actual_inbound_wh_code" width="100"/>
         <field use="lw-list-label" name="actual_inbound_wh_name" title="实际入仓仓库" titleCode="layout.in_shipment_search.actual_inbound_wh_name" width="100"/>
         <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_search.agent_remark" width="100"/>
-        <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.insert_user" align="center" width="120" />
-        <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
-        <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.update_user" align="center" width="120" />
-        <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
+        <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
+        <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
+        <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
+        <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
     </list>
     <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
 </layout>

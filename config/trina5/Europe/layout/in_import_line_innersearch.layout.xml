@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <layout name="in_import_line_innersearch" title="导入明细查询" titleCode="layout.in_import_line_search" use="lw-inner-search" loadData="true" query="in_import_line_query" keyFields="import_status" relationField="import_id" tabClickEvent="in_import_line_innersearch.refresh">
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
-        <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+        <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     </toolbar>
     <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-label" name="excel_row" title="excel行号" titleCode="layout.in_import_line_search.excel_row" width="100"/>
         <field use="lw-list-label" name="bill_no" title="业务主键" titleCode="layout.in_import_line_search.bill_no" width="200"/>
         <field use="lw-list-label" name="message" title="提示信息" titleCode="layout.in_import_line_search.message" width="300"/>
         <field use="lw-list-label" name="import_status" title="状态" titleCode="layout.in_import_line_search.import_status" width="80"/>
-        <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.insert_user" align="center" width="120" />
-        <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
+        <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
+        <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
     </list>
     <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
 </layout>
