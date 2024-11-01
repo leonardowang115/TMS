@@ -1,4 +1,3 @@
-
 <layout name="in_shipment_page" title="运单详情" titleCode="layout.in_shipment_page" use="lw-page-layout" query="in_shipment_query" searchLayout="in_shipment_search">
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
@@ -83,9 +82,9 @@
       <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_shipment_line_search.line_mw" width="100"/>
       <field use="lw-list-label" name="weight" title="行总重" titleCode="layout.in_shipment_line_search.weight" width="100"/>
       <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_shipment_line_search.volumn" width="100"/>
-      <field use="lw-list-label" name="pod_file_url" title="POD文件下载地址" titleCode="layout.in_shipment_line_search.pod_file_url" width="100"/>
-      <field use="lw-list-label" name="pod_file" title="POD文件" titleCode="layout.in_shipment_line_search.pod_file" width="100"/>
-      <field use="lw-list-label" name="sign_qty" title="签收数量" titleCode="layout.in_shipment_line_search.sign_qty" width="100"/>
+      <field use="lw-list-text" name="pod_file_url" title="POD文件下载地址" titleCode="layout.in_shipment_line_search.pod_file_url" width="100"/>
+      <field use="lw-list-text" name="pod_file" title="POD文件" titleCode="layout.in_shipment_line_search.pod_file" width="100"/>
+      <field use="lw-list-text" name="sign_qty" title="签收数量" titleCode="layout.in_shipment_line_search.sign_qty" width="100"/>
     </list>
     <list index="true" multiple="true" name="statuses" height="200" use="lw-item-list" addJs="true" removeJs="true" title="事件">
       <field use="lw-list-label" name="shipment_id" title="运单ID" titleCode="layout.in_shipment_status_search.shipment_id" width="100"/>

@@ -7,8 +7,8 @@
     <lw-form use="lw-form-card" title="导入详情" titleCode="in_import_page.title">
         <field use="lw-text" name="import_no" title="导入编号" titleCode="layout.in_import_search.import_no" colspan="6" editable="true" enabledJs="false"/>
         <field use="lw-text" name="file_name" title="文件名称" titleCode="layout.in_import_page.file_name" colspan="6" editable="true" enabledJs="false"/>
-        <field use="lw-text" name="insert_user" title="创建人" titleCode="common.insert_user" align="center" colspan="8" enabledJs="false" />
-        <field use="lw-date" name="insert_date" title="创建时间" titleCode="common.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="8" enabledJs="false" />
+        <field use="lw-text" name="insert_user" title="创建人" titleCode="common.insert_user" align="center" colspan="6" enabledJs="false" />
+        <field use="lw-date" name="insert_date" title="创建时间" titleCode="common.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="6" enabledJs="false" />
         <field use="lw-upload-file" name="file_code" title="文件" titleCode="layout.in_import_page.file_code" colspan="24" editable="true" enabledJs="false"/>
     </lw-form>
     <lw-tabs filter="IncludeFilter" _include="in_import_line_innersearch" />
