@@ -1,0 +1,51 @@
+<layout name="md_system_page" title="外部系统" titleCode="layout.md_system_page" use="lw-page-layout" query="md_system_query" searchLayout="md_system_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_system_query/save"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-form>
+      <lw-text name="code"  title="代码" titleCode="layout.md_system_page.field.code" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+      <lw-text name="name" title="名称" titleCode="layout.md_system_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+      <lw-text name="full_name" title="中文全称" titleCode="layout.md_system_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="english_name" title="英文全称" titleCode="layout.md_system_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-empty colspan="24"/>
+
+      <lw-select name="type" title="系统类型" titleCode="layout.md_system_page.field.type" labelWidth="90px" colspan="6" category="system_type" default="" required="true" enabledJs="true"/>
+      <lw-select name="is_active" title="是否激活" titleCode="layout.md_system_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
+      <lw-empty colspan="24"/>
+
+      <lw-textarea name="remark" title="备注" titleCode="layout.md_system_page.field.remark" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>
+    </lw-form>
+    <div use="lw-tabs">
+      <list index="true" multiple="true" name="interfaces" height="400" use="lw-item-list" title="接口明细" addJs="true" removeJs="true">
+        <field use="lw-list-text" name="code" title="接口代码" titleCode="layout.md_system_page.interfaces.code" width="100" required="true" editable="false"/>
+        <field use="lw-list-text" name="name" title="接口名称" titleCode="layout.md_system_page.interfaces.name" width="100" required="true" editable="false"/>
+        <field use="lw-list-text" name="esb_code" title="ESB代码" titleCode="layout.md_system_page.interfaces.esb_code" width="100" editable="false"/>
+        <field use="lw-list-select" name="type" title="接口类型" titleCode="layout.md_system_page.interfaces.type" width="100" editable="false" category="interface_type" default="" required="true" enabledJs="true"/>
+        <field use="lw-list-select" name="is_active" title="是否生效" titleCode="layout.md_system_page.interfaces.is_active" width="100" editable="false" category="是否" default="1" required="true" enabledJs="true"/>
+        <field use="lw-list-text" name="url" title="接口地址" titleCode="layout.md_system_page.interfaces.url" width="100" required="true" editable="false"/>
+        <field use="lw-list-text" name="esb_url" title="ESB接口地址" titleCode="layout.md_system_page.interfaces.esb_url" width="100" required="false" editable="false"/>
+
+        <field use="lw-list-text" name="adapter_rule_code" title="adapter规则代码" titleCode="layout.md_system_page.interfaces.adapter_rule_code" width="100" required="false" editable="false" enabledJs="false"/>
+        <field use="lw-list-auto" name="adapter_rule_title" title="adapter规则描述" titleCode="layout.md_system_page.interfaces.adapter_rule_title" api="adapter/auto" selectionOnly="true" valueField="title" width="100" required="false" editable="false">
+          <attribute name="matchFields" value="title"/>
+          <attribute name="copyFrom" value="code,title"/>
+          <attribute name="copyTo" value="adapter_rule_code,adapter_rule_title"/>
+        </field>
+
+        <field use="lw-list-text" name="adapter_protocol_code" title="adapter协议代码" titleCode="layout.md_system_page.interfaces.adapter_protocol_code" width="100" required="false" editable="false" enabledJs="false"/>
+        <field use="lw-list-auto" name="adapter_protocol_title" title="adapter协议描述" titleCode="layout.md_system_page.interfaces.adapter_protocol_title" api="adapter_protocol/auto" selectionOnly="true" valueField="title" width="100" required="false" editable="false">
+          <attribute name="matchFields" value="title"/>
+          <attribute name="copyFrom" value="code,title"/>
+          <attribute name="copyTo" value="adapter_protocol_code,adapter_protocol_title"/>
+        </field>
+
+        <field use="lw-list-text" name="httphandler" title="httphandler处理器" titleCode="layout.md_system_page.interfaces.httphandler" width="100" required="false" editable="false"/>
+        <field use="lw-list-text" name="data_remark" title="数据处理说明" titleCode="layout.md_system_page.interfaces.data_remark" width="100" required="false" editable="false"/>
+        <field use="lw-list-text" name="remark" title="备注" titleCode="layout.md_system_page.interfaces.remark" width="100" required="false" editable="false"/>
+        <field use="lw-list-upload-file" name="file" title="附件" titleCode="layout.md_system_page.interfaces.file" width="100" required="false" editable="false"/>
+
+      </list>
+    </div>
+
+</layout>

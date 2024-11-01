@@ -33,9 +33,9 @@
       <lw-number name="latitude" title="中心纬度" titleCode="layout.md_transportation_page.field.latitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>
 
-      <lw-select name="is_active" title="是否激活" titleCode="layout.md_transportation_page.field.is_active" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="true"/>
-      <lw-select name="type" title="位置类型" titleCode="layout.md_transportation_page.field.type" labelWidth="90px" colspan="6" category="location_type" defaultValue="location" required="true" enabledJs="false"/>
-      <lw-select name="data_source" title="数据来源" titleCode="layout.md_transportation_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" defaultValue="manual" required="true" enabledJs="false"/>
+      <lw-select name="is_active" title="是否激活" titleCode="layout.md_transportation_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
+      <lw-select name="type" title="位置类型" titleCode="layout.md_transportation_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="location" required="true" enabledJs="false"/>
+      <lw-select name="data_source" title="数据来源" titleCode="layout.md_transportation_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
       <lw-textarea name="description" title="详细地址" titleCode="layout.md_transportation_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="md_external_system" name="md_system_query" verboseName="md_system_query">
+
+    <item name="interfaces" model="md_interface_management" localKey="id" referKey="system_id"/>
+</query>
