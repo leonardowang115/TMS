@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_scp_shipping_advice_line" name="tm_scp_shipping_advice_line_query2" verboseName="tm_scp_shipping_advice_line_query2"  orderBy="released_qty,gpi_no" sql="scp_deleted='Y'">
+
+</query>
