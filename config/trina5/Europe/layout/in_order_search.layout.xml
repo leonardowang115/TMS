@@ -10,7 +10,7 @@
         </button>
         <button title="导出模板" titleCode="common.btn.download_template"  use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp"/>
         <button title="推送货代" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push"/>
-        <button title="手工发放" titleCode="layout.in_order_search.release" use="lw-button" url="/l/in_order_line_search" noSelection="true" />
+        <button title="合并发放" titleCode="layout.in_order_search.release" use="lw-button" url="/l/in_order_line_search" noSelection="true" />
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
         <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
@@ -34,6 +34,7 @@
         <field use="lw-list-label" name="agent_name" title="货代（物流供应商）" titleCode="layout.in_order_search.agent_name" width="100"/>
         <field use="lw-list-label" name="channel" title="渠道/销售类型" titleCode="layout.in_order_search.channel" width="100"/>
         <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_order_search.total_qty" width="100"/>
+        <field use="lw-list-label" name="release_qty" title="已发放数量" titleCode="layout.in_order_search.release_qty" width="100"/>
         <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_order_search.total_volumn" width="100"/>
         <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.in_order_search.total_weight" width="100"/>
         <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_order_search.total_mw" width="100"/>

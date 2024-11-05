@@ -1,3 +1,5 @@
 <query name="in_order_line_query" model="in_order_line" verboseName="订单明细">
     <join name="order" model="in_order" localKey="order_id" referKey="id" fetch="order_no,execute_bu,inco_term,opi_no"/>
+    <string name="release_qty" isExp="true" dbColumn="select sum(qty) release_qty from tri_in_shipment_line t1 where t1.order_line_no = in_order_line_query.order_line_no"/>
+    <string name="cur_release_qty" isExp="true" dbColumn="0"/>
 </query>

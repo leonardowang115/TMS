@@ -9,9 +9,8 @@
     <field use="lw-text" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_page.agent_shipment_no" colspan="6" editable="true"/>
     <field use="lw-text" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_page.shipment_no" colspan="6" editable="true"/>
     <field use="lw-text" name="data_source" title="数据来源" titleCode="layout.in_shipment_page.data_source" colspan="6" editable="true"/>
-    <field use="lw-text" name="data_source_no" title="数据来源单号" titleCode="layout.in_shipment_page.data_source_no" colspan="6" editable="true"/>
     <field use="lw-text" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_page.execute_bu" colspan="6" editable="true"/>
-    <lw-date title="业务最后更新时间" use="lw-date" colspan="6" name="last_update_date" type="datetime" enabled="true"/>
+    <lw-date title="业务最后更新时间" use="lw-date" colspan="6" name="last_update_date" type="datetime" enabled="false"/>
     <field use="lw-text" name="agent_id" title="货代ID" titleCode="layout.in_shipment_page.agent_id" colspan="6" editable="true"/>
     <field use="lw-text" name="agent_name" title="货代名称" titleCode="layout.in_shipment_page.agent_name" colspan="6" editable="true"/>
     <field use="lw-text" name="order_type" title="订单类型" titleCode="layout.in_shipment_page.order_type" colspan="6" editable="true"/>
@@ -44,16 +43,16 @@
     <field use="lw-text" name="dest_location_contact" title="目的地联系人" titleCode="layout.in_shipment_page.dest_location_contact" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_contact_tel" title="目的地联系电话" titleCode="layout.in_shipment_page.dest_location_contact_tel" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_shipment_page.dest_location_contact_email" colspan="6" editable="true"/>
-    <field use="lw-date" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_page.expected_loading_date" colspan="6" enabledJs="false" type="datetime" enabled="true"/>
-    <field use="lw-date" name="actual_discharge_date" title="实际卸港时间" titleCode="layout.in_shipment_page.actual_discharge_date" colspan="6" enabledJs="false" type="datetime" enabled="true"/>
-    <field use="lw-date" name="actual_loading_date" title="实际装车时间" titleCode="layout.in_shipment_page.actual_loading_date" colspan="6" enabledJs="false" type="datetime" enabled="true"/>
-    <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date" colspan="6" editable="false" type="datetime" enabled="true"/>
-    <field use="lw-date" name="expected_inbound_date" title="预期入仓时间" titleCode="layout.in_shipment_page.expected_inbound_date" colspan="6" editable="false" type="datetime" inputStyleJs_type="N" enabled="true"/>
+    <field use="lw-date" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_page.expected_loading_date" colspan="6" editable="true"  type="datetime" enabled="true"/>
+    <field use="lw-date" name="actual_discharge_date" title="实际卸港时间" titleCode="layout.in_shipment_page.actual_discharge_date" colspan="6" editable="true"  type="datetime" enabled="true"/>
+    <field use="lw-date" name="actual_loading_date" title="实际装车时间" titleCode="layout.in_shipment_page.actual_loading_date" colspan="6" editable="true"  type="datetime" enabled="true"/>
+    <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date" colspan="6" editable="true" type="datetime" enabled="true"/>
+    <field use="lw-date" name="expected_inbound_date" title="预期入仓时间" titleCode="layout.in_shipment_page.expected_inbound_date" colspan="6" editable="true" type="datetime" enabled="true"/>
     <field use="lw-text" name="expected_inbound_wh_id" title="预期入仓仓库ID" titleCode="layout.in_shipment_page.expected_inbound_wh_id" colspan="6" editable="true"/>
     <field use="lw-text" name="expected_inbound_wh_code" title="预期入仓仓库代码" titleCode="layout.in_shipment_page.expected_inbound_wh_code" colspan="6" editable="true"/>
     <field use="lw-text" name="expected_inbound_wh_name" title="预期入仓仓库名称" titleCode="layout.in_shipment_page.expected_inbound_wh_name" colspan="6" editable="true"/>
-    <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date" colspan="6" editable="false" type="datetime" enabled="true"/>
-    <field use="lw-date" name="actual_inbound_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_inbound_date" colspan="6" editable="false" type="datetime" enabled="true"/>
+    <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date" colspan="6" editable="true" type="datetime" enabled="true"/>
+    <field use="lw-date" name="actual_inbound_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_inbound_date" colspan="6" editable="true" type="datetime" enabled="true"/>
     <field use="lw-text" name="actual_inbound_wh_id" title="实际入仓仓库ID" titleCode="layout.in_shipment_page.actual_inbound_wh_id" colspan="6" editable="true"/>
     <field use="lw-text" name="actual_inbound_wh_code" title="实际入仓仓库代码" titleCode="layout.in_shipment_page.actual_inbound_wh_code" colspan="6" editable="true"/>
     <field use="lw-text" name="actual_inbound_wh_name" title="实际入仓仓库" titleCode="layout.in_shipment_page.actual_inbound_wh_name" colspan="6" editable="true"/>
