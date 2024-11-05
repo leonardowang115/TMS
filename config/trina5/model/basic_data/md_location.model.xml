@@ -21,8 +21,9 @@
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <!--描述信息-->
         <string decimalPlaces="0" length="200" name="name" titleCode="model.md_location.name" nullable="true" primaryKey="false" verboseName="名称"/>
+        <string decimalPlaces="0" length="200" name="english_name" titleCode="model.md_location.english_name" nullable="true" primaryKey="false" verboseName="英文名称"/>
         <string decimalPlaces="0" length="200" name="full_name" titleCode="model.md_location.full_name" nullable="true" primaryKey="false" verboseName="中文全称"/>
-        <string decimalPlaces="0" length="200" name="english_name" titleCode="model.md_location.english_name" nullable="true" primaryKey="false" verboseName="英文全称"/>
+        <string decimalPlaces="0" length="200" name="english_full_name" titleCode="model.md_location.english_name" nullable="true" primaryKey="false" verboseName="英文全称"/>
 
 
         <string decimalPlaces="0" length="200" name="owner_location_id" titleCode="model.md_location.owner_location_id" nullable="true" primaryKey="false" verboseName="上级位置ID"/>
@@ -59,6 +60,13 @@
         <string length="100" name="latitude" titleCode="model.md_location.latitude" nullable="true" primaryKey="false" verboseName="纬度"/>
         <string decimalPlaces="0" length="100" name="zone" titleCode="model.md_location.zone" nullable="true" primaryKey="false" verboseName="区域"/>
         <string decimalPlaces="0" length="100" name="route" titleCode="model.md_location.route" nullable="true" primaryKey="false" verboseName="航线"/>
+        <string length="100" name="country_sa" titleCode="model.md_location.country_sa" nullable="true" primaryKey="false" verboseName="国家阿拉伯语"/>
+        <string length="100" name="country_pl" titleCode="model.md_location.country_pl" nullable="true" primaryKey="false" verboseName="国家波兰语"/>
+        <string length="100" name="country_de" titleCode="model.md_location.country_de" nullable="true" primaryKey="false" verboseName="国家德语"/>
+        <string length="100" name="country_jp" titleCode="model.md_location.country_jp" nullable="true" primaryKey="false" verboseName="国家日文"/>
+        <string length="100" name="country_es" titleCode="model.md_location.country_es" nullable="true" primaryKey="false" verboseName="国家西班牙语"/>
+        <string length="100" name="country_it" titleCode="model.md_location.country_it" nullable="true" primaryKey="false" verboseName="国家意大利语"/>
+
         <!--亿海蓝信息-->
         <string decimalPlaces="0" length="100" name="elane_code" titleCode="model.md_location.elane_code" nullable="true" primaryKey="false" verboseName="亿海蓝地点编码"/>
         <string decimalPlaces="0" length="100" name="fence_status" titleCode="model.md_location.fence_status" nullable="true" primaryKey="false" verboseName="围栏设置状态"/>
