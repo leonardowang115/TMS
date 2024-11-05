@@ -206,6 +206,8 @@ actions.in_order_push = function ($, namespace, request, response) {
     rows.forEach(function (row) {
         var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
         row.lines = lines;
+        var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+        row.attachments = attachments;
     });
     $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", rows);
 
@@ -276,6 +278,15 @@ common.data_toJson = function (request, datas) {
             line_row.weight = line.weight;
             line_row.volumn = line.volumn;
             lineArray.add(line_row);
+        });
+        var attachmentArray = common.arrayList();
+        data.attachments.forEach(function (attachment) {
+            var attachment_row = common.hashMap();
+            attachment_row.attachmentLineNo = line.order_attachment_no;
+            attachment_row.attachmentType = line.attachment_type;
+            attachment_row.attachment = line.attachment;
+
+            attachmentArray.add(attachment_row);
         });
         bodyArray.add(row);
     });

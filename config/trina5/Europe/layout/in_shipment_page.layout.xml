@@ -29,9 +29,14 @@
     <field use="lw-text" name="driver_phone" title="司机电话" titleCode="layout.in_shipment_page.driver_phone" colspan="6" editable="true"/>
     <field use="lw-text" name="source_location_id" title="起运地ID" titleCode="layout.in_shipment_page.source_location_id" colspan="6" editable="true"/>
     <field use="lw-text" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name" colspan="6" editable="true"/>
-    <field use="lw-text" name="source_stock_code" title="起运仓库代码" titleCode="layout.in_shipment_page.source_stock_code" colspan="6" editable="true"/>
+    <field use="lw-text" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_page.sour_location_type" colspan="6" editable="true"/>
+    <field use="lw-text" name="sour_stock_code" title="起运仓代码" titleCode="layout.in_shipment_page.sour_stock_code" colspan="6" editable="true"/>
+    <field use="lw-text" name="sour_location_country" title="起运地国家" titleCode="layout.in_shipment_page.sour_location_country" colspan="6" editable="true"/>
+    <field use="lw-text" name="sour_location_postal" title="起运地邮编" titleCode="layout.in_shipment_page.sour_location_postal" colspan="6" editable="true"/>
+    <field use="lw-text" name="sour_location_description" title="起运地地址" titleCode="layout.in_shipment_page.sour_location_description" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_id" title="目的地ID" titleCode="layout.in_shipment_page.dest_location_id" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name" colspan="6" editable="true"/>
+    <field use="lw-text" name="dest_location_type" title="目的地类型" titleCode="layout.in_shipment_page.dest_location_type" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_stock_code" title="目的仓代码" titleCode="layout.in_shipment_page.dest_stock_code" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_country" title="目的地国家" titleCode="layout.in_shipment_page.dest_location_country" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal" colspan="6" editable="true"/>
@@ -88,8 +93,8 @@
     </list>
     <list index="true" multiple="true" name="statuses" height="200" use="lw-item-list" addJs="true" removeJs="true" title="事件">
       <field use="lw-list-label" name="shipment_id" title="运单ID" titleCode="layout.in_shipment_status_search.shipment_id" width="100"/>
-      <field use="lw-list-label" name="carrier_shipment_no" title="货代运单号" titleCode="layout.in_shipment_status_search.carrier_shipment_no" width="100"/>
-      <field use="lw-list-label" name="carrier_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_status_search.carrier_shipment_line_no" width="100"/>
+      <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_status_search.agent_shipment_no" width="100"/>
+      <field use="lw-list-label" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_status_search.agent_shipment_line_no" width="100"/>
       <field use="lw-list-label" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_status_search.shipment_no" width="100"/>
       <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100"/>
       <field use="lw-list-label" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100"/>

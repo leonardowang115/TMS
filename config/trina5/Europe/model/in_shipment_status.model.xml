@@ -2,8 +2,8 @@
 <model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="运单事件" managed="true">
     <fields>
         <bigInteger name="shipment_id" verboseName="运单ID" titleCode="model.in_shipment_status.shipment_id" nullable="false" />
-        <string name="carrier_shipment_no" verboseName="货代运单号" length="100" titleCode="model.in_shipment_status.carrier_shipment_no" />
-        <string name="carrier_shipment_line_no" verboseName="货代运单行号" length="100" titleCode="model.in_shipment_status.carrier_shipment_line_no" />
+        <string name="agent_shipment_no" verboseName="货代运单号" length="100" titleCode="model.in_shipment_status.agent_shipment_no" />
+        <string name="agent_shipment_line_no" verboseName="货代运单行号" length="100" titleCode="model.in_shipment_status.agent_shipment_line_no" />
         <string name="shipment_no" verboseName="TMS运单号" length="100" titleCode="model.in_shipment_status.shipment_no" nullable="false" />
         <string name="data_source" verboseName="数据来源" length="100" titleCode="model.in_shipment_status.data_source" nullable="false" />
         <string name="event_name" verboseName="事件名称" length="100" titleCode="model.in_shipment_status.event_name" nullable="false" />

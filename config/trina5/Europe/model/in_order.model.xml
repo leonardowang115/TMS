@@ -2,7 +2,7 @@
 <model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单" managed="true">
     <fields>
         <string name="order_no" verboseName="运输订单号" length="100" titleCode="model.in_order.order_no" nullable="false" />
-        <string name="data_source" verboseName="数据来源" length="100" titleCode="model.in_order.data_source" nullable="false" />
+        <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.in_order.data_source" nullable="false" choicesCategory="data_source" />
         <string name="data_source_no" verboseName="数据来源单号" length="100" titleCode="model.in_order.data_source_no" nullable="true" />
         <string name="execute_bu" verboseName="执行BU" length="100" titleCode="model.in_order.execute_bu" nullable="true" />
         <dateTime name="last_update_date" verboseName="业务最后更新时间" titleCode="model.in_order.last_update_date" nullable="true" />
@@ -13,14 +13,14 @@
         <string name="customer_name" verboseName="客户名称" length="100" titleCode="model.in_order.customer_name" nullable="true" />
         <string name="agent_sys_status" verboseName="货代同步状态" length="100" titleCode="model.in_order.agent_sys_status" nullable="true" />
         <string name="agent_sys" verboseName="同步货代系统" length="100" titleCode="model.in_order.agent_sys" nullable="true" />
-        <string name="order_type" verboseName="订单类型" length="100" titleCode="model.in_order.order_type" nullable="true" />
-        <string name="business_type" verboseName="业务类型" length="100" titleCode="model.in_order.business_type" nullable="true" />
-        <string name="lane_type" verboseName="运输段类型" length="100" titleCode="model.in_order.lane_type" nullable="true" />
+        <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.in_order.order_type" nullable="true" choicesCategory="order_type" />
+        <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.in_order.business_type" nullable="true" choicesCategory="business_type" />
+        <choice name="lane_type" verboseName="运输段类型" length="100" titleCode="model.in_shipment.lane_type" nullable="true" choicesCategory="lane_type" />
         <string name="work_group" verboseName="物流工作组" length="100" titleCode="model.in_order.work_group" />
         <string name="owner" verboseName="TSW Owner" length="100" titleCode="model.in_order.owner" nullable="true" />
         <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.in_order.agent_id" nullable="true" />
         <string name="agent_name" verboseName="货代（物流供应商）" length="100" titleCode="model.in_order.agent_name" nullable="true" />
-        <string name="channel" verboseName="渠道/销售类型" length="100" titleCode="model.in_order.channel" nullable="true" />
+        <choice name="channel" verboseName="渠道/销售类型" length="100" titleCode="model.in_order.channel" nullable="true" choicesCategory="channel" />
         <decimal name="total_qty" verboseName="总数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_qty" nullable="true" />
         <decimal name="total_volumn" verboseName="总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_volumn" />
         <decimal name="total_weight" verboseName="总毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_weight" />

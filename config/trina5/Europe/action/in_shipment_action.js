@@ -41,16 +41,26 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
             if (shmList.size() > 0) {
                 var rowNew = shmList[0];
                 // 更新运单数据
-                rowNew.dest_location_country = row.destLocationCountry;
-                rowNew.dest_location_postal = row.destLocationPostal;
-                rowNew.dest_stock_code = row.destStockCode;
+
                 rowNew.transport_mode = row.transportMode;//
                 rowNew.truck_mode = row.truckMode;
                 rowNew.total_qty = row.totalQty;
                 rowNew.total_volumn = row.totalVolumn;
                 rowNew.total_weight = row.totalWeight;
                 rowNew.total_mw = row.totalMw;
+
+                rowNew.source_location_name = row.sourLocationName;
+                rowNew.sour_location_type = row.sourLocationType;
+                rowNew.sour_stock_code = row.sourStockCode;
+                rowNew.sour_location_country = row.sourLocationCountry;
+                rowNew.sour_location_postal = row.sourLocationPostal;
+                rowNew.sour_location_description = row.sourLocationDescription;
+
                 rowNew.dest_location_name = row.destLocationName;
+                rowNew.dest_location_type = row.destLocationType;
+                rowNew.dest_stock_code = row.destStockCode;
+                rowNew.dest_location_country = row.destLocationCountry;
+                rowNew.dest_location_postal = row.destLocationPostal;
                 rowNew.dest_location_description = row.destLocationDescription;
                 rowNew.agent_remark = row.agentRemark;
                 $.queryService.update("in_shipment", rowNew);// 更新整行数据
@@ -130,10 +140,6 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
                 rowNew.last_update_date = $.now();
                 rowNew.customer_id = row.customer_name;
                 rowNew.agent_sys_status = "0";
-
-                rowNew.dest_location_country = row.destLocationCountry;
-                rowNew.dest_location_postal = row.destLocationPostal;
-                rowNew.dest_stock_code = row.destStockCode;
                 rowNew.transport_mode = row.transportMode;//
                 rowNew.truck_mode = row.truckMode;
                 rowNew.total_qty = row.totalQty;
@@ -141,9 +147,21 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
                 rowNew.total_weight = row.totalWeight;
                 rowNew.total_mw = row.totalMw;
                 rowNew.agent_shipment_no = row.agentShipmentNo;
-                rowNew.dest_location_name = row.destLocationName;
-                rowNew.dest_location_description = row.destLocationDescription;
                 rowNew.agent_remark = row.agentRemark;
+
+                rowNew.source_location_name = row.sourLocationName;
+                rowNew.sour_location_type = row.sourLocationType;
+                rowNew.sour_stock_code = row.sourStockCode;
+                rowNew.sour_location_country = row.sourLocationCountry;
+                rowNew.sour_location_postal = row.sourLocationPostal;
+                rowNew.sour_location_description = row.sourLocationDescription;
+
+                rowNew.dest_location_name = row.destLocationName;
+                rowNew.dest_location_type = row.destLocationType;
+                rowNew.dest_stock_code = row.destStockCode;
+                rowNew.dest_location_country = row.destLocationCountry;
+                rowNew.dest_location_postal = row.destLocationPostal;
+                rowNew.dest_location_description = row.destLocationDescription;
 
                 // 订单信息查询和赋值
                 var orderRow = $.queryService.select("in_order").eq("order_no", row.lines[0].orderNo).find(); // 查询数据
@@ -231,22 +249,82 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
         response.data = datas;
     }
 }
-// 运单事件更新
+
+// 运单事件更新-adapter
 actions.in_shipment_status_update = function ($, namespace, request, response) {
     var actionData = request.body;
     var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
+    response.code == "200";
+    var message = "";
     bodys.forEach(function (row) {
-        var rowLineNew = line;
-        rowLineNew.order_id = rowNew.id;
-        rowLineNew.order_no = rowNew.order_no;
-        rowLineNew.last_update_date = $.now();
-        $.queryService.insert("in_shipment_status", rowLineNew);
+        // 判断运单号是否已经在EU-TMS中存在
+
+        var shipment_row = $.queryService.select("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).find(); // 更具供应商运单号查询数据
+        if (shipment_row) {
+            var rowLineNew = common.hashMap();
+
+            rowLineNew.data_source = "interface test";
+            rowLineNew.shipment_id = shipment_row.id;
+            rowLineNew.shipment_no = shipment_row.shipment_no;
+            rowLineNew.agent_shipment_no = row.agentShipmentNo;
+            rowLineNew.agent_shipment_line_no = row.agentShipmentLineNo;
+            rowLineNew.event_name = row.eventName;
+            rowLineNew.agent_remark = row.agentRemark;
+            rowLineNew.event_date1 = row.eventDate1;
+            // rowLineNew.event_date2 = row.eventDate2;
+            // rowLineNew.event_date3 = row.eventDate3;
+            // rowLineNew.event_date4 = row.eventDate4;
+            // rowLineNew.event_date5 = row.eventDate5;
+            rowLineNew.event_string1 = row.eventString1;
+            rowLineNew.event_string2 = row.eventString2;
+            rowLineNew.event_string3 = row.eventString3;
+            rowLineNew.event_string4 = row.eventString4;
+            rowLineNew.event_string5 = row.eventString5;
+            rowLineNew.event_number1 = row.eventNumber1 || 0;
+            rowLineNew.event_number2 = row.eventNumber2 || 0;
+            rowLineNew.event_number3 = row.eventNumber3 || 0;
+            rowLineNew.event_number4 = row.eventNumber4 || 0;
+            rowLineNew.event_number5 = row.eventNumber5 || 0;
+            $.queryService.insert("in_shipment_status", rowLineNew);
+            // 更新调度单
+            // 查询节点字段配置
+            var config_row = $.queryService.select("in_shipment_status_config").eq("event_name", row.eventName).find(); // 更具供应商运单号查询数据
+            if (config_row) {
+                if (config_row.agent_remark){ shipment_row.put(config_row.agent_remark,row.agentRemark);}
+                if (config_row.event_date1){ shipment_row.put(config_row.event_date1,row.eventDate1);}
+                if (config_row.event_date2){ shipment_row.put(config_row.event_date2,row.eventDate2);}
+                if (config_row.event_date3){ shipment_row.put(config_row.event_date3,row.eventDate3);}
+                if (config_row.event_date4){ shipment_row.put(config_row.event_date4,row.eventDate4);}
+                if (config_row.event_date5){ shipment_row.put(config_row.event_date5,row.eventDate5);}
+                if (config_row.event_string1){ shipment_row.put(config_row.event_string1,row.eventString1);}
+                if (config_row.event_string2){ shipment_row.put(config_row.event_string2,row.eventString2);}
+                if (config_row.event_string3){ shipment_row.put(config_row.event_string3,row.eventString3);}
+                if (config_row.event_string4){ shipment_row.put(config_row.event_string4,row.eventString4);}
+                if (config_row.event_string5){ shipment_row.put(config_row.event_string5,row.eventString5);}
+                if (config_row.event_number1){ shipment_row.put(config_row.event_number1,row.eventNumber1);}
+                if (config_row.event_number2){ shipment_row.put(config_row.event_number2,row.eventNumber2);}
+                if (config_row.event_number3){ shipment_row.put(config_row.event_number3,row.eventNumber3);}
+                if (config_row.event_number4){ shipment_row.put(config_row.event_number4,row.eventNumber4);}
+                if (config_row.event_number5){ shipment_row.put(config_row.event_number5,row.eventNumber5);}
+                $.queryService.update("in_shipment", shipment_row);// 更新整行数据
+            }
+        }
+        else {
+            response.code == "400";
+            message = "供应商运单没有推送到TMS。";
+        }
+        // 更新运单数据
     });
-    response.code = '200';
-    response.message = '推送成功';
+    if (response.code == "200") {
+        response.message = "接口处理数据成功";
+    }
+    else {
+
+        response.message = message;
+    }
 }
 
-// 更新运单状态事件
+// 更新运单状态事件-httphandler
 httpHandlers.update_shipment_status = function ($, httpRequest, httpResponse) {
     var paramsMap = common.hashMap();
     paramsMap.put("$", $);

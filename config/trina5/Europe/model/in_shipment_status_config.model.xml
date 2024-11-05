@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="运单事件配置" managed="true">
+    <fields>
+        <choice name="event_name" verboseName="事件名称" length="100" titleCode="model.in_shipment_status_config.event_name" nullable="false" choicesCategory="choices" />
+        <choice name="agent_remark" verboseName="代理备注字段" length="500" titleCode="model.in_shipment_status_config.agent_remark" choicesCategory="event_update_column" />
+        <choice name="event_date1" verboseName="时间1字段" length="100" titleCode="model.in_shipment_status_config.event_date1" choicesCategory="event_update_column"/>
+        <choice name="event_date2" verboseName="时间2字段" length="100" titleCode="model.in_shipment_status_config.event_date2" choicesCategory="event_update_column"/>
+        <choice name="event_date3" verboseName="时间3字段" length="100" titleCode="model.in_shipment_status_config.event_date3" choicesCategory="event_update_column"/>
+        <choice name="event_date4" verboseName="时间4字段" length="100" titleCode="model.in_shipment_status_config.event_date4" choicesCategory="event_update_column"/>
+        <choice name="event_date5" verboseName="时间5字段" length="100" titleCode="model.in_shipment_status_config.event_date5" choicesCategory="event_update_column" />
+        <choice name="event_string1" verboseName="文本1字段" length="100" titleCode="model.in_shipment_status_config.event_string1" choicesCategory="event_update_column"/>
+        <choice name="event_string2" verboseName="文本2字段" length="100" titleCode="model.in_shipment_status_config.event_string2" choicesCategory="event_update_column"/>
+        <choice name="event_string3" verboseName="文本2字段" length="100" titleCode="model.in_shipment_status_config.event_string3" choicesCategory="event_update_column"/>
+        <choice name="event_string4" verboseName="文本2字段" length="100" titleCode="model.in_shipment_status_config.event_string4" choicesCategory="event_update_column"/>
+        <choice name="event_string5" verboseName="文本2字段" length="100" titleCode="model.in_shipment_status_config.event_string5" choicesCategory="event_update_column"/>
+        <choice name="event_number1" verboseName="数字1字段" length="100" titleCode="model.in_shipment_status_config.event_number1" choicesCategory="event_update_column"/>
+        <choice name="event_number2" verboseName="数字2字段" length="100" titleCode="model.in_shipment_status_config.event_number2" choicesCategory="event_update_column"/>
+        <choice name="event_number3" verboseName="数字2字段" length="100" titleCode="model.in_shipment_status_config.event_number3" choicesCategory="event_update_column"/>
+        <choice name="event_number4" verboseName="数字2字段" length="100" titleCode="model.in_shipment_status_config.event_number4" choicesCategory="event_update_column"/>
+        <choice name="event_number5" verboseName="数字2字段" length="100" titleCode="model.in_shipment_status_config.event_number5" choicesCategory="event_update_column"/>
+        <string name="remark" verboseName="备注" length="500" titleCode="model.in_shipment_status_config.remark" />
+    </fields>
+</model>

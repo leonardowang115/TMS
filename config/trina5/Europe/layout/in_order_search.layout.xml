@@ -10,12 +10,12 @@
         </button>
         <button title="导出模板" titleCode="common.btn.download_template"  use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp"/>
         <button title="推送货代" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push"/>
-        <button title="发放" titleCode="layout.in_order_search.release" use="lw-button" url="/l/in_order_line_search" noSelection="true" />
+        <button title="手工发放" titleCode="layout.in_order_search.release" use="lw-button" url="/l/in_order_line_search" noSelection="true" />
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
         <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
         <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.in_order_search.data_source" width="100"/>
-        <field use="lw-list-label" name="data_source_no" title="数据来源单号" titleCode="layout.in_order_search.data_source_no" width="100"/>
+        <!-- <field use="lw-list-label" name="data_source_no" title="数据来源单号" titleCode="layout.in_order_search.data_source_no" width="100"/> -->
         <field use="lw-list-label" name="execute_bu" title="执行BU" titleCode="layout.in_order_search.execute_bu" width="100"/>
         <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="date"/>
         <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/>
