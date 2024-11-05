@@ -24,6 +24,7 @@
       <menu title="组织机构" icon="address-book" order="10">
         <item title="组织机构" link="/l/md_organization_search"/>
         <item title="公司" link="/l/md_org_company_search"/>
+        <item title="事业部" link="/l/md_org_businessunit_search"/>
         <item title="部门" link="/l/md_org_department_search"/>
         <item title="工作组" link="/l/md_org_workinggroup_search"/>
       </menu>
@@ -32,13 +33,16 @@
         <item title="车型" link="/l/md_equip_truck_search"/>
         <item title="箱型" link="/l/md_equip_box_search"/>
       </menu>
+      <item title="外部系统" link="/l/md_system_search"/>
     </menu>
+    <item title="SCP发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
+    <item title="运输订单" link="/l/tm_order_release_search"/>
     <item title="运单" link="/l/tm_shipment_search"/>
     <item title="运力需求" link="/l/tm_transaction_demand_search"/>
     <menu title="异常管理" icon="list" order="10">
       <item title="异常管理" link="/l/tm_abnormal_event_search"/>
-  </menu>
+    </menu>
   </menu>
   <menu title="OTM定制" icon="list" order="10">
     <item title="轨迹跟踪" link="/l/map_vehicle_track_search_main"/>
