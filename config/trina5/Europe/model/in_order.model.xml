@@ -37,9 +37,14 @@
         <string name="source_port_name" verboseName="中国起运港" length="100" titleCode="model.in_order.source_port_name" nullable="true" />
         <string name="source_location_id" verboseName="起运地ID" length="100" titleCode="model.in_order.source_location_id" nullable="true" />
         <string name="source_location_name" verboseName="起运地" length="100" titleCode="model.in_order.source_location_name" nullable="true" />
-        <string name="source_stock_code" verboseName="起运仓库代码" length="100" titleCode="model.in_order.source_stock_code" nullable="true" />
+        <choice name="sour_location_type" verboseName="起运地类型" length="100" titleCode="model.in_order.sour_location_type" choicesCategory="sour_location_type"/>
+        <string name="sour_stock_code" verboseName="起运仓代码" length="100" titleCode="model.in_order.sour_stock_code" />
+        <string name="sour_location_country" verboseName="起运地国家" length="100" titleCode="model.in_order.sour_location_country" />
+        <string name="sour_location_postal" verboseName="起运地邮编" length="100" titleCode="model.in_order.sour_location_postal" />
+        <string name="sour_location_description" verboseName="起运地地址" length="100" titleCode="model.in_order.sour_location_description" />
         <string name="dest_location_id" verboseName="目的地ID" length="100" titleCode="model.in_order.dest_location_id" />
         <string name="dest_location_name" verboseName="目的地" length="100" titleCode="model.in_order.dest_location_name" nullable="true" />
+        <choice name="dest_location_type" verboseName="目的地类型" length="100" titleCode="model.in_order.dest_location_type" choicesCategory="dest_location_type"/>
         <string name="dest_stock_code" verboseName="目的仓代码" length="100" titleCode="model.in_order.dest_stock_code" nullable="true" />
         <string name="dest_location_country" verboseName="目的地国家" length="100" titleCode="model.in_order.dest_location_country" nullable="true" />
         <string name="dest_location_postal" verboseName="目的地邮编" length="100" titleCode="model.in_order.dest_location_postal" nullable="true" />

@@ -118,8 +118,7 @@
     <choice category="multimodal_transport" seq="100" value="sixth_port" label="第六港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <!--数据来源-->
     <choice category="data_source" seq="100" value="manual" label="人工录入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-    <choice category="data_source" seq="100" value="interface" label="接口" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-    <choice category="data_source" seq="100" value="input" label="导入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+    <choice category="data_source" seq="100" value="input" label="人工导入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <!--订舱状态-->
     <choice category="booking_status" seq="100" value="booking_commission" label="发起订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
     <choice category="booking_status" seq="100" value="booking_completed" label="订舱完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -255,10 +254,6 @@
     <!-- 欧洲 -->
     <choice category="is_delete" seq="100" value="0" label="新增/更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="is_delete" seq="100" value="1" label="删除" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="data_source" seq="100" value="ExSys" label="外部系统" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="data_source" seq="100" value="Import" label="人工导入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="data_source" seq="100" value="Manual" label="人工录入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="data_source" seq="100" value="WMS" label="WMS" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="order_type" seq="100" value="Component" label="组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="order_type" seq="100" value="Bracket" label="支架" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="order_type" seq="100" value="EnergyStorage" label="储能" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

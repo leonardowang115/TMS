@@ -339,8 +339,8 @@ actions.manual_release = function ($, namespace, request, response) {
     // 判断选择的数据每一行的【行数量-已发放数量-本次发放数量】是否大于0，如果大于0，发放超额，给出错误提示
     var release_qty = 0;
     rows.forEach(function (row) {
-        release_qty += (row.cur_release_qty || 0);
-        if (row.qty - (row.release_qty || 0) - (row.cur_release_qty || 0) <= 0) {
+        release_qty += (row.current_qty || 0);
+        if (row.qty - (row.release_qty || 0) - (row.current_qty || 0) <= 0) {
             throw "订单行【" + row.order_line_no + "】超额发放";
         }
     });
@@ -366,10 +366,20 @@ actions.manual_release = function ($, namespace, request, response) {
         rowshipmentNew.truck_no = orderRow.truck_no;
         rowshipmentNew.driver_name = orderRow.driver_name;
         rowshipmentNew.driver_phone = orderRow.driver_phone;
+
         rowshipmentNew.source_location_id = orderRow.source_location_id;
         rowshipmentNew.source_location_name = orderRow.source_location_name;
-        rowshipmentNew.sour_stock_code = orderRow.source_stock_code;
+        rowshipmentNew.sour_location_type = orderRow.sour_location_type;
+        rowshipmentNew.sour_stock_code = orderRow.sour_stock_code;
+        rowshipmentNew.sour_location_country = orderRow.sour_location_country;
+        rowshipmentNew.sour_location_description = orderRow.sour_location_description;
         rowshipmentNew.dest_location_id = orderRow.dest_location_id;
+        rowshipmentNew.dest_location_name = orderRow.dest_location_name;
+        rowshipmentNew.dest_location_type = orderRow.dest_location_type;
+        rowshipmentNew.dest_stock_code = orderRow.dest_stock_code;
+        rowshipmentNew.dest_location_country = orderRow.dest_location_country;
+        rowshipmentNew.dest_location_postal = orderRow.dest_location_postal;
+        rowshipmentNew.dest_location_description = orderRow.dest_location_description;
         rowshipmentNew.dest_location_contact = orderRow.dest_location_contact;
         rowshipmentNew.dest_location_contact_tel = orderRow.dest_location_contact_tel;
         rowshipmentNew.dest_location_contact_email = orderRow.dest_location_contact_email;
@@ -380,8 +390,9 @@ actions.manual_release = function ($, namespace, request, response) {
     }
     var lines = common.arrayList();
     rows.forEach(function (row) {
-        if ((row.cur_release_qty || 0) > 0) {// 本次发放数量大于0，需要生产运单
+        if ((row.current_qty || 0) > 0) {// 本次发放数量大于0，需要生产运单
             var rowLineNew = common.hashMap();
+            rowLineNew.data_source = "manual";
             rowLineNew.shipment_id = rowshipmentNew.id;
             rowLineNew.shipment_no = rowshipmentNew.shipment_no;
             rowLineNew.order_id = row.order_id;
@@ -427,8 +438,8 @@ actions.manual_merge_release = function ($, namespace, request, response) {
     // 判断选择的数据每一行的【行数量-已发放数量-本次发放数量】是否大于0，如果大于0，发放超额，给出错误提示
     var release_qty = 0;
     rows.forEach(function (row) {
-        release_qty += (row.cur_release_qty || 0);
-        if (row.qty - (row.release_qty || 0) - (row.cur_release_qty || 0) <= 0) {
+        release_qty += (row.current_qty || 0);
+        if (row.qty - (row.release_qty || 0) - (row.current_qty || 0) <= 0) {
             throw "订单行【" + row.order_line_no + "】超额发放";
         }
     });
@@ -466,11 +477,21 @@ actions.manual_merge_release = function ($, namespace, request, response) {
         rowshipmentNew.driver_phone = orderRow.driver_phone;
         rowshipmentNew.source_location_id = orderRow.source_location_id;
         rowshipmentNew.source_location_name = orderRow.source_location_name;
-        rowshipmentNew.sour_stock_code = orderRow.source_stock_code;
+        rowshipmentNew.sour_location_type = orderRow.sour_location_type;
+        rowshipmentNew.sour_stock_code = orderRow.sour_stock_code;
+        rowshipmentNew.sour_location_country = orderRow.sour_location_country;
+        rowshipmentNew.sour_location_description = orderRow.sour_location_description;
         rowshipmentNew.dest_location_id = orderRow.dest_location_id;
+        rowshipmentNew.dest_location_name = orderRow.dest_location_name;
+        rowshipmentNew.dest_location_type = orderRow.dest_location_type;
+        rowshipmentNew.dest_stock_code = orderRow.dest_stock_code;
+        rowshipmentNew.dest_location_country = orderRow.dest_location_country;
+        rowshipmentNew.dest_location_postal = orderRow.dest_location_postal;
+        rowshipmentNew.dest_location_description = orderRow.dest_location_description;
         rowshipmentNew.dest_location_contact = orderRow.dest_location_contact;
         rowshipmentNew.dest_location_contact_tel = orderRow.dest_location_contact_tel;
         rowshipmentNew.dest_location_contact_email = orderRow.dest_location_contact_email;
+
         $.queryService.insert("in_shipment", rowshipmentNew);
     }
     else {
@@ -478,8 +499,9 @@ actions.manual_merge_release = function ($, namespace, request, response) {
     }
     var lines = common.arrayList();
     rows.forEach(function (row) {
-        if ((row.cur_release_qty || 0) > 0) {// 本次发放数量大于0，需要生产运单
+        if ((row.current_qty || 0) > 0) {// 本次发放数量大于0，需要生产运单
             var rowLineNew = common.hashMap();
+            rowLineNew.data_source = "manual";
             rowLineNew.shipment_id = rowshipmentNew.id;
             rowLineNew.shipment_no = rowshipmentNew.shipment_no;
             rowLineNew.order_id = row.order_id;

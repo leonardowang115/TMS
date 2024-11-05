@@ -1,3 +1,24 @@
 function logmsg(msg) {
   common.getLogger("**********trina5_common.js**********").info(msg);
 }
+
+//接口插入日志日志表公共方法
+common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,interfaceName,jsonData,response,external_system){
+    var interfaceLogMap = common.hashMap();
+    if(response.code == "200"){//调用成功
+        interfaceLogMap.put("interface_status", "10");
+    }else{
+        //调用失败
+        interfaceLogMap.put("error_message", response.message);
+        interfaceLogMap.put("interface_status", "20");
+    }
+    interfaceLogMap.put("interface_code", interfaceCode);
+    interfaceLogMap.put("interface_name", interfaceName);
+    interfaceLogMap.put("request_data", jsonData);
+    interfaceLogMap.put("response_data",common.toJson(response));
+    interfaceLogMap.put("interface_type", "HTTP");	//接口类型
+    interfaceLogMap.put("external_system", external_system);	//外部系统
+    interfaceLogMap.put("interface_way", "接收");	//接口方式
+
+    $.queryService.insert(interfaceTableName, interfaceLogMap);
+}
