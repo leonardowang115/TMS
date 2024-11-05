@@ -39,6 +39,7 @@
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
     <item title="运输订单" link="/l/tm_order_release_search"/>
     <item title="运单" link="/l/tm_shipment_search"/>
+    <item title="结算单" link="/l/tm_settlement_search"/>
     <item title="运力需求" link="/l/tm_transaction_demand_search"/>
     <menu title="异常管理" icon="list" order="10">
       <item title="异常管理" link="/l/tm_abnormal_event_search"/>
