@@ -8,7 +8,7 @@
                 <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true"/>
             </form>
         </button>
-        <button title="导出模板" titleCode="common.btn.download_template"  use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp"/>
+        <button title="导出模板" titleCode="common.btn.download_template" use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp"/>
         <button title="推送货代" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push"/>
         <button title="合并发放" titleCode="layout.in_order_search.release" use="lw-button" url="/l/in_order_line_search" noSelection="true" />
     </toolbar>
@@ -50,9 +50,15 @@
         <field use="lw-list-label" name="source_port_name" title="中国起运港" titleCode="layout.in_order_search.source_port_name" width="100"/>
         <field use="lw-list-label" name="source_location_id" title="起运地ID" titleCode="layout.in_order_search.source_location_id" width="100"/>
         <field use="lw-list-label" name="source_location_name" title="起运地" titleCode="layout.in_order_search.source_location_name" width="100"/>
-        <field use="lw-list-label" name="source_stock_code" title="起运仓库代码" titleCode="layout.in_order_search.source_stock_code" width="100"/>
+        <field use="lw-list-label" name="sour_location_type" title="起运地类型" titleCode="layout.in_order_search.sour_location_type" width="100"/>
+        <field use="lw-list-label" name="sour_stock_code" title="起运仓代码" titleCode="layout.in_order_search.sour_stock_code" width="100"/>
+        <field use="lw-list-label" name="sour_location_country" title="起运地国家" titleCode="layout.in_order_search.sour_location_country" width="100"/>
+        <field use="lw-list-label" name="sour_location_postal" title="起运地邮编" titleCode="layout.in_order_search.sour_location_postal" width="100"/>
+        <field use="lw-list-label" name="sour_location_description" title="起运地地址" titleCode="layout.in_order_search.sour_location_description" width="100"/>
+        <field use="lw-list-label" name="dest_location_type" title="目的地类型" titleCode="layout.in_order_search.dest_location_type" width="100"/>
         <field use="lw-list-label" name="dest_location_id" title="目的地ID" titleCode="layout.in_order_search.dest_location_id" width="100"/>
         <field use="lw-list-label" name="dest_location_name" title="目的地" titleCode="layout.in_order_search.dest_location_name" width="100"/>
+
         <field use="lw-list-label" name="dest_stock_code" title="目的仓代码" titleCode="layout.in_order_search.dest_stock_code" width="100"/>
         <field use="lw-list-label" name="dest_location_country" title="目的地国家" titleCode="layout.in_order_search.dest_location_country" width="100"/>
         <field use="lw-list-label" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_order_search.dest_location_postal" width="100"/>
