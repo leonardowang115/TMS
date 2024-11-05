@@ -16,4 +16,7 @@ actions.syncDataSourceChoice = function ($,ns,request, response) {
   }
   $.queryService.delete("choice").eq("category","data_source").in("value",externalSystemCodeList).execute();
   $.queryService.batchInsert("choice",externalSystemChoiceList);
+
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
