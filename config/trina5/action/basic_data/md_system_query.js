@@ -1,5 +1,5 @@
 function logmsg(msg) {
-  common.getLogger("**********external_system.js**********").info(msg);
+  common.getLogger("**********md_system_query.js**********").info(msg);
 }
 
 actions.syncDataSourceChoice = function ($,ns,request, response) {

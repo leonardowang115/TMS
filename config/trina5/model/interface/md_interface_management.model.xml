@@ -20,6 +20,8 @@
         <string decimalPlaces="0" length="200" name="adapter_protocol_title" titleCode="model.md_interface_management.adapter_protocol_title" nullable="true" primaryKey="false" verboseName="adapter协议描述"/>
         <string decimalPlaces="0" length="200" name="httphandler" titleCode="model.md_interface_management.httphandler" nullable="true" primaryKey="false" verboseName="httphandler处理器"/>
         <string decimalPlaces="0" length="200" name="data_remark" titleCode="model.md_interface_management.data_remark" nullable="true" primaryKey="false" verboseName="数据处理说明"/>
+        <string decimalPlaces="0" length="100" name="interface_code" titleCode="model.md_interface_management.interface_code" nullable="true" primaryKey="false" verboseName="接口日志代码"/>
+        <string decimalPlaces="0" length="100" name="interface_log" titleCode="model.md_interface_management.interface_log" nullable="true" primaryKey="false" verboseName="接口日志表"/>
         <string decimalPlaces="0" length="500" name="remark" titleCode="model.md_interface_management.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <string decimalPlaces="0" length="2000" name="file" titleCode="model.md_interface_management.file" nullable="true" primaryKey="false" verboseName="附件"/>
 

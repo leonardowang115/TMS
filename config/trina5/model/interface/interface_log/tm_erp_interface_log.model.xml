@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="ERP接口日志">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string name="interface_code" verboseName="接口代码" length="100"/>
+        <string name="interface_name" verboseName="接口描述" length="100"/>
+        <choice name="interface_status" verboseName="接口状态" length="30" choicesCategory="interface_status" />
+        <choice name="external_system" verboseName="外部系统" length="30" choicesCategory="external_system" />
+        <string name="interface_type" verboseName="接口类型" length="100"/>
+        <string name="interface_way" verboseName="接口方式" length="100"/>
+        <text name="request_data" verboseName="请求报文" />
+        <text name="response_data" verboseName="响应报文" />
+        <text name="interface_log" verboseName="接口日志" />
+        <text name="error_message" verboseName="异常信息" />
+        <string name="exception" verboseName="异常" length="1000"/>
+
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    </fields>
+</model>
