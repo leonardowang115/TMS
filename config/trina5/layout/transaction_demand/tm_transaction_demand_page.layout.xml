@@ -21,6 +21,8 @@
             <attribute name="copyFrom" value="project_code"/>
             <attribute name="copyTo" value="project_code"/>
         </field>
+        <lw-select name="channel" title="销售类型" titleCode="layout.tm_transaction_demand_page.channel" colspan="6"  enabled="true" required="true"  category ="td_channel"  />
+        <lw-select name="is_attachment_bidding" title="是否附件招标" titleCode="layout.tm_transaction_demand_page.is_attachment_bidding" colspan="6"  enabled="true" required="true"  category ="is_attachment_bidding"  />
         <field use="lw-text" name="total_recruitment_amount" title="合计招标量" titleCode="layout.tm_transaction_demand_page.total_recruitment_amount" colspan="6" editable="true"/>
         <field use="lw-text" name="srm_order_number" title="SRM单号" titleCode="layout.tm_transaction_demand_page.srm_order_number" colspan="6" editable="true"/>
         <field use="lw-text" name="insert_user" title="创建人" titleCode="layout.tm_transaction_demand_page.insert_user" colspan="6" editable="false" enabledJs="false"/>

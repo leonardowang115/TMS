@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_transaction_demand_search" title="运力需求" use="lw-search-layout" query="tm_transaction_demand_query" pageLayout="tm_transaction_demand_page" keyFields="" loadData="false" afterPagingRawEvent="lines.refresh">
+<layout name="tm_transaction_demand_search" title="运力需求" use="lw-search-layout" query="tm_transaction_demand_query" pageLayout="tm_transaction_demand_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="lines.refresh">
     <toolbar use="lw-search-form">
         <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\transaction_demand_batch_import" ></button>
         <button title="新增复制明细" use="lw-button" event="action"  action="transaction_demand_open_panel"  >
@@ -15,11 +15,22 @@
             </attribute>
         </button>
         <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
-        <button title="导入" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="layout.refresh" queryFields="code,action" queryFieldsFrom="\transaction_demand_batch_import,\transaction_demand_batch_import" permission="">
-            <form use="lw-form">
-                <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />
-            </form>
-        </button>
+<!--        <button title="导入" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="layout.refresh" queryFields="code,action" queryFieldsFrom="\transaction_demand_batch_import,\transaction_demand_batch_import" permission="">-->
+<!--            <form use="lw-form">-->
+<!--                <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />-->
+<!--            </form>-->
+<!--        </button>-->
+        <lw-button-group title="导入"  permission ="" >
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\transaction_demand_batch_import" noSelection="true" permission =""/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\transaction_demand_batch_import,\transaction_demand_batch_import" noSelection="true"
+                  afterActionEvents="tm_transaction_demand_search.refresh"  permission ="">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="true">
         <attribute name="selectedJs">
@@ -36,6 +47,8 @@
         <field use="lw-list-label" name="transportation_requirements" title="运输要求" titleCode="layout.tm_transaction_demand_search.transportation_requirements" width="100"/>
         <field use="lw-list-label" name="project_code" title="项目" titleCode="layout.tm_transaction_demand_search.project_code" width="100"/>
         <field use="lw-list-label" name="total_recruitment_amount" title="合计招标量" titleCode="layout.tm_transaction_demand_search.total_recruitment_amount" width="100"/>
+        <field use="lw-list-label" name="channel" title="销售类型" titleCode="layout.tm_transaction_demand_search.channel" width="100"/>
+        <field use="lw-list-label" name="is_attachment_bidding" title="是否附件招标" titleCode="layout.tm_transaction_demand_search.is_attachment_bidding" width="100"/>
         <field use="lw-list-label" name="srm_order_number" title="SRM单号" titleCode="layout.tm_transaction_demand_search.srm_order_number" width="100" enabledJs="false" editable="false" />
         <field use="lw-list-label" name="insert_user" title="创建人" titleCode="layout.tm_transaction_demand_search.insert_user" width="100" enabledJs="false" editable="false" />
         <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="layout.tm_transaction_demand_search.insert_date" width="100" enabledJs="false" editable="false" type="date"/>
