@@ -316,10 +316,17 @@
     <choice category="event_update_column" seq="100" value="actual_inbound_date" label="实际入仓时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_update_column" seq="100" value="actual_inbound_wh_name" label="实际入仓仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_update_column" seq="100" value="agent_remark" label="代理备注" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--pod类型-->
+    <choice category="pod类型" seq="100" value="0" label="自提" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="pod类型" seq="100" value="1" label="货单编号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="pod类型" seq="100" value="2" label="提单号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--POD收集状态-->
+    <choice category="POD收集状态" seq="100" value="0" label="N" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="POD收集状态" seq="100" value="1" label="Y" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="POD收集状态" seq="100" value="2" label="S" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
     <!-- 事件处理 -->
       <!-- 外部系统管理 -->
       <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" />
       <event_handler namespace="md_system_query" event_name="QUERY_UPDATE_BEFORE" handler="mdSystemQueryUpdateBefore" insert_user="DEFAULT.ADMIN" />
-
 </datas>
