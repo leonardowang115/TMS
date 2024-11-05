@@ -226,6 +226,18 @@
     <!--运力需求:是否高速-->
     <choice category="is_high_speed" seq="100" value="是" label="是" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="is_high_speed" seq="100" value="否" label="否" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--运力需求:销售类型-->
+    <choice category="td_channel" seq="100" value="直销" label="直销" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="td_channel" seq="100" value="分销" label="分销" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--运力需求:是否附件招标-->
+    <choice category="is_attachment_bidding" seq="100" value="是" label="是" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="is_attachment_bidding" seq="100" value="否" label="否" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--运力需求:运输类型-->
+    <choice category="transportation_type" seq="100" value="整箱" label="整箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transportation_type" seq="100" value="AIR" label="AIR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transportation_type" seq="100" value="LCL" label="LCL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transportation_type" seq="100" value="按车" label="按车" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="transportation_type" seq="100" value="按托" label="按托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <!--负数调整状态-->
     <choice category="is_need_adjustment" seq="100" value="0" label="无需调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="is_need_adjustment" seq="100" value="1" label="未调整" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
