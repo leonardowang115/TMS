@@ -5,7 +5,7 @@
         <string name="interface_code" verboseName="接口代码" length="100"/>
         <string name="interface_name" verboseName="接口描述" length="100"/>
         <choice name="interface_status" verboseName="接口状态" length="30" choicesCategory="interface_status" />
-        <choice name="external_system" verboseName="外部系统" length="30" choicesCategory="external_system" />
+        <choice name="external_system" verboseName="外部系统" length="30" choicesCategory="data_source" />
         <string name="interface_type" verboseName="接口类型" length="100"/>
         <string name="interface_way" verboseName="接口方式" length="100"/>
         <text name="request_data" verboseName="请求报文" />

@@ -56,6 +56,9 @@
     <choice category="system_type" seq="100" value="carrier" label="物流供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="system_type" seq="100" value="supplier" label="产品供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="system_type" seq="100" value="data_service" label="数据服务商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--接口-接口状态枚举-->
+    <choice category="interface_status" seq="100" value="10" label="正常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="interface_status" seq="100" value="20" label="异常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <!--基础订单-箱型箱量-改单标识-->
     <choice category="改单标识" seq="100" value="U" label="修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="改单标识" seq="100" value="I" label="新增" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -314,5 +317,9 @@
     <choice category="event_update_column" seq="100" value="actual_inbound_wh_name" label="实际入仓仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_update_column" seq="100" value="agent_remark" label="代理备注" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
+    <!-- 事件处理 -->
+      <!-- 外部系统管理 -->
+      <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" />
+      <event_handler namespace="md_system_query" event_name="QUERY_UPDATE_BEFORE" handler="mdSystemQueryUpdateBefore" insert_user="DEFAULT.ADMIN" />
 
 </datas>
