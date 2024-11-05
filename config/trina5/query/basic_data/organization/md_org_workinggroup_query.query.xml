@@ -1,3 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="md_org_workinggroup_query" model="md_organization" verboseName="工作组" sql="md_org_workinggroup_query.type = 'WorkingGroup'">
+  <join fetch="id,code,name,owner_id" localKey="owner_id" model="md_organization" name="dp" referKey="id" />
+  <join fetch="id,code,name" localKey="owner_id" model="md_organization" name="bu" referKey="id" relation="dp"/>
 </query>
