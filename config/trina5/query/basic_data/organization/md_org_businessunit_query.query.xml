@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_org_businessunit_query" model="md_organization" verboseName="事业部" sql="md_org_businessunit_query.type = 'BusinessUnit'">
+</query>

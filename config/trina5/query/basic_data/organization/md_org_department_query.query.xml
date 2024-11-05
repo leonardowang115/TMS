@@ -1,3 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="md_org_department_query" model="md_organization" verboseName="部门" sql="md_org_department_query.type = 'Department'">
+  <join fetch="id,code,name,owner_id,owner_code,owner_name" localKey="owner_id" model="md_organization" name="bu" referKey="id" />
 </query>

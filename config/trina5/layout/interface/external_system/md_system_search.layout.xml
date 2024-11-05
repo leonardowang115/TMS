@@ -2,6 +2,7 @@
 <layout name="md_system_search" title="外部系统" titleCode="layout.md_system_search" use="lw-search-layout" query="md_system_query" pageLayout="md_system_page" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_system_query/new"/>
+      <button title="同步枚举" use="lw-button" event="action" permission="syncDataSourceChoice" action="syncDataSourceChoice" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true"/>
     </toolbar>
     <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="代码" titleCode="layout.md_system_search.field.code"/>

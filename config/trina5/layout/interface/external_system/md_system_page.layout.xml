@@ -42,6 +42,8 @@
 
         <field use="lw-list-text" name="httphandler" title="httphandler处理器" titleCode="layout.md_system_page.interfaces.httphandler" width="100" required="false" editable="false"/>
         <field use="lw-list-text" name="data_remark" title="数据处理说明" titleCode="layout.md_system_page.interfaces.data_remark" width="100" required="false" editable="false"/>
+        <field use="lw-list-text" name="interface_code" title="接口日志代码" titleCode="layout.md_system_page.interfaces.interface_code" width="100" required="false" editable="false"/>
+        <field use="lw-list-text" name="interface_log" title="接口日志表" titleCode="layout.md_system_page.interfaces.interface_log" width="100" required="false" editable="false"/>
         <field use="lw-list-text" name="remark" title="备注" titleCode="layout.md_system_page.interfaces.remark" width="100" required="false" editable="false"/>
         <field use="lw-list-upload-file" name="file" title="附件" titleCode="layout.md_system_page.interfaces.file" width="100" required="false" editable="false"/>
 
