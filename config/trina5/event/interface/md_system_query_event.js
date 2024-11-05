@@ -4,7 +4,6 @@ function logmsg(msg) {
 
 eventHandlers.mdSystemQueryInsertBefore = function ($, event) {
   var data = event.data.data;
-  var lines = data.line.rows; //接口明细
   var header = data.header; //外部系统
 
   var checkList = $.queryService.select("md_external_system").eq("code",header.code).findAll()
@@ -18,7 +17,6 @@ eventHandlers.mdSystemQueryInsertBefore = function ($, event) {
 
 eventHandlers.mdSystemQueryUpdateBefore = function ($, event) {
   var data = event.data.data;
-  var lines = data.line.rows; //接口明细
   var header = data.header; //外部系统
 
   var checkList = $.queryService.select("md_external_system").eq("code",header.code).ne("id",header.id).findAll()
