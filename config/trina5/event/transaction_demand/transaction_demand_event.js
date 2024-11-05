@@ -1,5 +1,5 @@
 function logmsg(msg) {
-    common.getLogger("**********scp_event.js**********").info(msg);
+    common.getLogger("**********transaction_demand_event.js**********").info(msg);
 }
 
 
