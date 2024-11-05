@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_scp_shipping_advice" name="tm_scp_shipping_advice_query" verboseName="tm_scp_shipping_advice_query" sql="tm_scp_shipping_advice_query.domain_name = 'TRINA'">
+    <item name="line" model="tm_scp_shipping_advice_line" localKey="id" referKey="shipping_advice_id">
+    </item>
+</query>
