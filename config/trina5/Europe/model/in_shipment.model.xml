@@ -3,21 +3,21 @@
     <fields>
         <string name="shipment_no" verboseName="TMS运单号" length="100" titleCode="model.in_shipment.shipment_no" nullable="false" />
         <string name="agent_shipment_no" verboseName="货代运单号" length="100" titleCode="model.in_shipment.agent_shipment_no" />
-        <string name="data_source" verboseName="数据来源" length="100" titleCode="model.in_shipment.data_source" nullable="false" />
+        <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.in_shipment.data_source" nullable="false" choicesCategory="data_source" />
         <string name="data_source_no" verboseName="数据来源单号" length="100" titleCode="model.in_shipment.data_source_no" nullable="true" />
         <string name="execute_bu" verboseName="执行BU" length="100" titleCode="model.in_shipment.execute_bu" nullable="true" />
         <string name="last_update_date" verboseName="业务最后更新时间" length="100" titleCode="model.in_shipment.last_update_date" nullable="true" />
         <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.in_shipment.agent_id" nullable="true" />
         <string name="agent_name" verboseName="货代名称" length="100" titleCode="model.in_shipment.agent_name" nullable="true" />
-        <string name="order_type" verboseName="订单类型" length="100" titleCode="model.in_shipment.order_type" nullable="true" />
-        <string name="business_type" verboseName="业务类型" length="100" titleCode="model.in_shipment.business_type" nullable="true" />
+        <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.in_shipment.order_type" nullable="true" choicesCategory="order_type" />
+        <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.in_shipment.business_type" nullable="true" choicesCategory="business_type" />
         <choice name="lane_type" verboseName="运输段类型" length="100" titleCode="model.in_shipment.lane_type" nullable="true" choicesCategory="lane_type" />
         <string name="work_group" verboseName="物流工作组" length="100" titleCode="model.in_shipment.work_group" />
         <decimal name="total_qty" verboseName="总数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_qty" nullable="true" />
         <decimal name="total_volumn" verboseName="总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_volumn" />
         <decimal name="total_weight" verboseName="总毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_weight" />
         <decimal name="total_mw" verboseName="总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_mw" />
-        <string name="transport_mode" verboseName="运输类型" length="100" titleCode="model.in_shipment.transport_mode" nullable="true" />
+        <choice name="transport_mode" verboseName="运输类型" length="100" titleCode="model.in_shipment.transport_mode" nullable="true" choicesCategory="transport_mode" />
         <string name="truck_mode" verboseName="卡车类型" length="100" titleCode="model.in_shipment.truck_mode" nullable="true" />
         <string name="truck_no" verboseName="车牌" length="100" titleCode="model.in_shipment.truck_no" />
         <string name="driver_name" verboseName="司机" length="100" titleCode="model.in_shipment.driver_name" />

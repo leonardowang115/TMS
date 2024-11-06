@@ -1,3 +1,4 @@
+
 // 推送运单
 actions.in_shipment_push = function ($, namespace, request, response) {
     var actionData = request.body;
@@ -290,22 +291,22 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
             // 查询节点字段配置
             var config_row = $.queryService.select("in_shipment_status_config").eq("event_name", row.eventName).find(); // 更具供应商运单号查询数据
             if (config_row) {
-                if (config_row.agent_remark){ shipment_row.put(config_row.agent_remark,row.agentRemark);}
-                if (config_row.event_date1){ shipment_row.put(config_row.event_date1,row.eventDate1);}
-                if (config_row.event_date2){ shipment_row.put(config_row.event_date2,row.eventDate2);}
-                if (config_row.event_date3){ shipment_row.put(config_row.event_date3,row.eventDate3);}
-                if (config_row.event_date4){ shipment_row.put(config_row.event_date4,row.eventDate4);}
-                if (config_row.event_date5){ shipment_row.put(config_row.event_date5,row.eventDate5);}
-                if (config_row.event_string1){ shipment_row.put(config_row.event_string1,row.eventString1);}
-                if (config_row.event_string2){ shipment_row.put(config_row.event_string2,row.eventString2);}
-                if (config_row.event_string3){ shipment_row.put(config_row.event_string3,row.eventString3);}
-                if (config_row.event_string4){ shipment_row.put(config_row.event_string4,row.eventString4);}
-                if (config_row.event_string5){ shipment_row.put(config_row.event_string5,row.eventString5);}
-                if (config_row.event_number1){ shipment_row.put(config_row.event_number1,row.eventNumber1);}
-                if (config_row.event_number2){ shipment_row.put(config_row.event_number2,row.eventNumber2);}
-                if (config_row.event_number3){ shipment_row.put(config_row.event_number3,row.eventNumber3);}
-                if (config_row.event_number4){ shipment_row.put(config_row.event_number4,row.eventNumber4);}
-                if (config_row.event_number5){ shipment_row.put(config_row.event_number5,row.eventNumber5);}
+                if (config_row.agent_remark) { shipment_row.put(config_row.agent_remark, row.agentRemark); }
+                if (config_row.event_date1) { shipment_row.put(config_row.event_date1, row.eventDate1); }
+                if (config_row.event_date2) { shipment_row.put(config_row.event_date2, row.eventDate2); }
+                if (config_row.event_date3) { shipment_row.put(config_row.event_date3, row.eventDate3); }
+                if (config_row.event_date4) { shipment_row.put(config_row.event_date4, row.eventDate4); }
+                if (config_row.event_date5) { shipment_row.put(config_row.event_date5, row.eventDate5); }
+                if (config_row.event_string1) { shipment_row.put(config_row.event_string1, row.eventString1); }
+                if (config_row.event_string2) { shipment_row.put(config_row.event_string2, row.eventString2); }
+                if (config_row.event_string3) { shipment_row.put(config_row.event_string3, row.eventString3); }
+                if (config_row.event_string4) { shipment_row.put(config_row.event_string4, row.eventString4); }
+                if (config_row.event_string5) { shipment_row.put(config_row.event_string5, row.eventString5); }
+                if (config_row.event_number1) { shipment_row.put(config_row.event_number1, row.eventNumber1); }
+                if (config_row.event_number2) { shipment_row.put(config_row.event_number2, row.eventNumber2); }
+                if (config_row.event_number3) { shipment_row.put(config_row.event_number3, row.eventNumber3); }
+                if (config_row.event_number4) { shipment_row.put(config_row.event_number4, row.eventNumber4); }
+                if (config_row.event_number5) { shipment_row.put(config_row.event_number5, row.eventNumber5); }
                 $.queryService.update("in_shipment", shipment_row);// 更新整行数据
             }
         }

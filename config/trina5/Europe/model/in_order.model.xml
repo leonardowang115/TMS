@@ -4,7 +4,7 @@
         <string name="order_no" verboseName="运输订单号" length="100" titleCode="model.in_order.order_no" nullable="false" />
         <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.in_order.data_source" nullable="false" choicesCategory="data_source" />
         <string name="data_source_no" verboseName="数据来源单号" length="100" titleCode="model.in_order.data_source_no" nullable="true" />
-        <string name="execute_bu" verboseName="执行BU" length="100" titleCode="model.in_order.execute_bu" nullable="true" />
+        <choice name="execute_bu" verboseName="执行BU" length="100" titleCode="model.in_order.execute_bu" nullable="true" choicesCategory="bu"/>
         <dateTime name="last_update_date" verboseName="业务最后更新时间" titleCode="model.in_order.last_update_date" nullable="true" />
         <string name="inco_term" verboseName="贸易条款" length="100" titleCode="model.in_order.inco_term" nullable="true" />
         <string name="opi_no" verboseName="PO" length="100" titleCode="model.in_order.opi_no" nullable="true" />

@@ -284,9 +284,9 @@
     <choice category="sour_location_type" seq="100" value="Port" label="交通港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="sour_location_type" seq="100" value="Warehouse" label="仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="sour_location_type" seq="100" value="Transfer" label="中转仓/地" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="sour_location_type" seq="100" value="Warehouse" label="仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="sour_location_type" seq="100" value="Transfer" label="中转仓/地" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="sour_location_type" seq="100" value="Customer" label="客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="dest_location_type" seq="100" value="Warehouse" label="仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="dest_location_type" seq="100" value="Transfer" label="中转仓/地" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="dest_location_type" seq="100" value="Customer" label="客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_name" seq="100" value="ATADP" label="到港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_name" seq="100" value="ACTCC" label="清关" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_name" seq="100" value="ULDDP" label="卸港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -319,9 +319,19 @@
     <choice category="POD收集状态" seq="100" value="0" label="N" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="POD收集状态" seq="100" value="1" label="Y" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="POD收集状态" seq="100" value="2" label="S" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!--scp_change_status-->
+    <choice category="scp_change_status" seq="100" value="none" label="否" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="scp_change_status" seq="100" value="DELETED_HANDLED" label="取消(已处理)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="scp_change_status" seq="100" value="DELETED_MANUAL" label="取消(人工)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="scp_change_status" seq="100" value="DELETED_PENDING" label="取消(待处理)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="scp_change_status" seq="100" value="DELETED_SCP" label="取消(SCP)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="scp_change_status" seq="100" value="UPDATED_HEAD" label="表头有更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="scp_change_status" seq="100" value="UPDATED_HEAD_LINES" label="表头柜明细有更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="scp_change_status" seq="100" value="UPDATED_LINE_NO_LOT" label="无柜号明细有更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
     <!-- 事件处理 -->
       <!-- 外部系统管理 -->
       <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" />
       <event_handler namespace="md_system_query" event_name="QUERY_UPDATE_BEFORE" handler="mdSystemQueryUpdateBefore" insert_user="DEFAULT.ADMIN" />
+      <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" />
 </datas>
