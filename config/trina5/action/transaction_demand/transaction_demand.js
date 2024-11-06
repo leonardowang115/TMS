@@ -174,8 +174,8 @@ actions.transaction_demand_action= function($,namespace, request, response) {
 /*运力需求同步SRM接口日志生成的方法*/
 common.transaction_demand_result=function ($,rows,type) {
     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-    var result=adapterProtocolService.outputs(null,"build_Loading_plan",rows);
-    var resultData=common.build_Loading_plan_information($,rows)
+    var result=adapterProtocolService.outputs(null,"build_transaction_demand",rows);
+    var resultData=common.build_transaction_demand_information($,rows)
     var interface_log_map=common.hashMap()
     var fail_flag=false
     var fail_message=""
@@ -204,5 +204,5 @@ common.transaction_demand_result=function ($,rows,type) {
     interface_log_map.put("interface_way","发起");	//接口方式
     interface_log_map.put("request_data",resultData);	//请求报文
     interface_log_map.put("response_data",result);	//响应报文
-    $.queryService.insert("interface_log",interface_log_map);
+    $.queryService.insert("tm_srm_interface_log",interface_log_map);
 }
