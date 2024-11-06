@@ -1,0 +1,417 @@
+function logmsg(msg) {
+    common.getLogger("**********scp_shipping_advice_event.js**********").info(msg);
+}
+//scp发货通知导入之前
+eventHandlers.tm_scp_shipping_advice_query_insert_before = function ($, event) {
+    var data = event.data.data;
+    var logger=common.getLogger("********scp_shipping_advice_event********")
+    var lines=data.line.rows
+    var header=data.header
+    //汇总总片数、总功率
+    var total_qty = 0;
+    var total_power = 0;
+    var free_qty = 0;
+    var _row_nums = null;
+    var bu_map = common.hashMap(); //账套BU对账map
+    //lot是否后置更新为是标志
+    var is_lot_post_flag=false
+    // 23-02-08 lwl 增加基础订单行号不重复校验
+    // 1、声明校验map，key值为行号，value为1
+    // 2、遍历基础订单明细，检查map里是否有key值为当前行号，无则put，有则报错
+    //如果发货通知单号没填则默认生成
+    if (scpStrIsNullOrEmpty(header.shipping_advice_refer_id)) {
+        header.shipping_advice_refer_id=$.businessNumberService.generateByCode("shipping_advice_refer_id");
+    }
+    var check_line_no_map = common.hashMap()
+    for (var i = 0; i < lines.length; i++) {
+        var line=lines[i]
+        //发货通知行号也使用默认生成
+        line.shipping_advice_line_no=header.shipping_advice_refer_id + '-' + common.PrefixInteger((i+1),5);
+        if (check_line_no_map[line.shipping_advice_line_no] == 1){
+            var throw_map = common.hashMap();
+            if (_isNullOrEmpty(line._row_num)) {
+                throw_map.put("_row_num",null);
+            }else {
+                throw_map.put("_row_num",line._row_num + 1);
+            }
+            throwMapLine(throw_map,"行号重复")
+        }else {
+            check_line_no_map.put(line.shipping_advice_line_no,1);
+        }
+        // 2023-01-17 gaoyang 导入前记录明细行数
+        if (!_isNullOrEmpty(line._row_num)) {
+            if (_row_nums == null) {
+                _row_nums = (line._row_num + 1);
+            }else {
+                _row_nums = _row_nums + '/' + (line._row_num + 1);
+            }
+        }
+        // 明细字段转为大写
+        shippingAdviceLineUpper(line);
+        // 明细必填校验
+        shippingAdviceLineCheckRequired($,header,line);
+
+        line.unreleased_qty=line.qty
+        line.released_qty=0
+
+        //累加片数和功率
+        total_qty = total_qty + line.qty;
+        total_power = total_power + line.qty*(scpStrIsNullOrEmpty(line.power) ? 0 : line.power);
+        free_qty = free_qty + (scpStrIsNullOrEmpty(line.free_qty)? 0 : line.free_qty);
+        //如果存在明细的lot号为空，则lot是否后置更新为是
+        if (common.isNullOrEmpty(line.lot_no)){
+            is_lot_post_flag=true
+        }
+
+    }
+    //如果存在明细的lot号为空，则lot是否后置更新为是
+    if (is_lot_post_flag){
+        header.is_lot_post='1'
+    }
+    // 汇总总功率和总片数
+    header.qty = total_qty;
+    header.free_qty = free_qty;
+    header.ctr =lines.length>0? lines[0].ctr:0;
+
+    if (!scpStrIsNullOrEmpty(total_power)) {
+        header.power = total_power;
+        header.total_mw = total_power/1000000;
+    }else {
+        header.power = 0;
+        header.total_mw = 0;
+    }
+
+    // 头字段转为大写
+    shippingAdviceUpper(header)
+    // 校验字段
+    checkShippingAdviceField($,header,lines,_row_nums);
+}
+function throwMapLine(throw_map,msg) {
+    throw_map.put("msg",msg);
+    if (!_isNullOrEmpty(throw_map._row_num)) {
+        throw throw_map;
+    }else {
+        throw msg
+    }
+}
+// 发货通知明细字段转为大写
+function shippingAdviceLineUpper(line) {
+    line.port_of_dest_location_name=line.port_of_dest_location_name==null?null:line.port_of_dest_location_name.toString().toUpperCase(); //目的港
+    line.inco_term=line.inco_term==null?null:line.inco_term.toString().toUpperCase();  //贸易条款
+    line.product_name=line.product_name==null?null:line.product_name.toString().toUpperCase(); //产品
+    line.max_model=line.max_model==null?null:line.max_model.toString().toUpperCase();  //最大车型
+    line.ac_set=line.ac_set==null?null:line.ac_set.toString().toUpperCase();  //账套
+}
+// 检查发货通知明细必填
+function shippingAdviceLineCheckRequired($,header,line) {
+    var check_list;
+    var throw_map = common.hashMap();
+    logmsg("=========line=======" + line);
+    if (_isNullOrEmpty(line._row_num)) {
+        throw_map.put("_row_num",null);
+    }else {
+        throw_map.put("_row_num",line._row_num + 1);
+    }
+    if (scpStrIsNullOrEmpty(line.qty)) {
+        var msg = '发货通知明细Qty不能为空或为0';
+        throwMapLine(throw_map,msg)
+    }
+    if (scpStrIsNullOrEmpty(line.shipping_advice_line_no)) {
+        var msg = '发货通知行号不能为空'
+        throwMapLine(throw_map,msg)
+    }
+    if (scpStrIsNullOrEmpty(line.inco_term)) {
+        var msg = '发货通知明细贸易条款不能为空'
+        throwMapLine(throw_map,msg)
+    }
+    if (scpStrIsNullOrEmpty(line.customer_inco_term)) {
+        var msg = '发货通知明细客户贸易条款不能为空'
+        throwMapLine(throw_map,msg)
+    }
+    if (scpStrIsNullOrEmpty(line.reservoir_area)) {
+        var msg = '发货通知明细库区不能为空'
+        throwMapLine(throw_map,msg)
+    }
+    if (scpStrIsNullOrEmpty(line.ac_set)) {
+        var msg = '发货通知明细账套不能为空'
+        throwMapLine(throw_map,msg)
+    }
+    if (scpStrIsNullOrEmpty(line.product_name)) {
+        var msg = '发货通知明细产品不能为空'
+        throwMapLine(throw_map,msg)
+    }
+    check_list=$.queryService.select("md_product").eq("name",line.product_name).findAll("id","cmbu","category1")
+    if (check_list.length<=0){
+        var msg = "产品填写错误！"
+        throwMapLine(throw_map,msg);
+    }else{
+        //产品货物类型为组件时功率必填
+        if (check_list[0].cmbu=='1'&&scpStrIsNullOrEmpty(line.power)){
+            var msg = "产品货物类型为组件时功率不能为空或为0!"
+            throwMapLine(throw_map,msg);
+        }
+        if(check_list[0].category1=='靠架'){
+            //如果为靠架产品,那么明细的gpi为头的gpi
+            line.customer_pi_number=header.pi_number
+        }
+        line.product_id=check_list[0].id
+    }
+    if (scpStrIsNullOrEmpty(line.customer_pi_number)) {
+        var msg = '发货通知明细GPI不能为空'
+        throwMapLine(throw_map,msg)
+    }else{
+        line.gpi_no=line.customer_pi_number
+        line.customer_pi_number=null
+    }
+
+
+    if (header.order_type.indexOf("海外") >= 0) {
+        if (scpStrIsNullOrEmpty(line.port_of_dest_location_name)) {
+            var msg = '发货通知明细目的港不能为空'
+            throwMapLine(throw_map,msg)
+        }
+        var destination_port_check = $.queryService.select("md_port_query").eq("name",line.port_of_dest_location_name).findAll();
+        if(destination_port_check.size() <= 0){
+            var msg = '发货通知明细目的港填写有误'
+            throwMapLine(throw_map,msg)
+        }else {
+            line.port_of_dest_location_id = destination_port_check[0].id;
+        }
+    }else if (header.order_type.indexOf("国内") >= 0) {
+
+    }
+    if(!scpStrIsNullOrEmpty(line.port_of_dest_location_name)){
+        check_list=$.queryService.select("md_port_query").eq("name",line.port_of_dest_location_name).findAll()
+        if (check_list.length<=0){
+            var msg = "目的港填写错误！"
+            throwMapLine(throw_map,msg);
+        }else{
+            line.port_of_dest_location_id=check_list[0].id
+        }
+    }
+
+    check_list=$.queryService.select("md_inco_term_query").eq("des",line.inco_term).findAll()
+    if (check_list.length<=0){
+        var msg = "贸易条款填写错误！"
+        throwMapLine(throw_map,msg);
+    }
+    if(!common.isNullOrEmpty(line.ori_receiving_warehouse)){
+        check_list=$.queryService.select("md_warehouse_query").eq("name",line.ori_receiving_warehouse).findAll()
+        if (check_list.length<=0){
+            var msg = "原始收货仓库填写错误！"
+            throwMapLine(throw_map,msg);
+        }
+    }
+    if(!common.isNullOrEmpty(line.max_model)){
+        check_list=$.queryService.select("md_equipment_truck_query").eq("name",line.max_model).findAll()
+        if (check_list.length<=0){
+            var msg = "最大车型填写错误！"
+            throwMapLine(throw_map,msg);
+        }
+    }
+    check_list=$.queryService.select("md_erp_id_query").eq("des",line.ac_set).findAll()
+    if (check_list.length<=0){
+        var msg = "账套填写错误！"
+        throwMapLine(throw_map,msg);
+    }
+    if (!common.isNullOrEmpty(line.fob)){
+        check_list= $.queryService.select("md_carrier_query").eq("name",line.fob).findAll()
+        if (check_list.length<=0){
+            var msg = "FOB填写错误！"
+            throwMapLine(throw_map,msg);
+        }
+    }
+    check_list=$.queryService.select("md_inco_term_query").eq("des",line.customer_inco_term).findAll()
+    if (check_list.length<=0){
+        var msg = "客户贸易条款填写错误！"
+        throwMapLine(throw_map,msg);
+    }
+    if (!common.isNullOrEmpty(line.reservoir_area)){
+        check_list=$.queryService.select("md_warehouse_area_query").eq("name",line.reservoir_area).findAll("id","code")
+        if (check_list.length<=0){
+            var msg = "库区填写错误！"
+            throwMapLine(throw_map,msg);
+        }else{
+            line.reservoir_area_id=check_list[0].id
+            line.reservoir_area_code=check_list[0].code
+        }
+    }
+    //1.根据导入方式判断是否为国内外,国内添加签收人/联系方式/收货省份/收货城市/收货联系地址的校验
+    //2.给目的地赋值
+    var dest_location_id=""
+    if(header.data_source=='input' || header.data_source=='manual'){
+        if (header.order_type.indexOf('国内') >= 0){
+            //说明为国内，校验联系人、电话、收货详细地址、省份、城市必填
+            if (common.isNullOrEmpty(line.dest_contact_name) || common.isNullOrEmpty(line.dest_contact_tel) || common.isNullOrEmpty(line.dest_location_province)
+                || common.isNullOrEmpty(line.dest_location_city) || common.isNullOrEmpty(line.dest_location_detail)){
+                var msg = "国内订单:签收人/联系方式/收货省份/收货城市/收货联系地址都不能为空！"
+                throwMapLine(throw_map,msg);
+            }
+            if (header.order_type=='国内组件'&&common.isNullOrEmpty(line.current_grading)){
+                var msg = "国内组件电流分档不能为空"
+                throwMapLine(throw_map,msg);
+            }
+            dest_location_id= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
+        }else{
+            if (line.inco_term=="DDP" || line.inco_term=="DAP"){
+                dest_location_id= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
+            }else{
+                //贸易条款不在上面三种的，直接取目的港的值
+                dest_location_id=line.port_of_dest_location_id
+            }
+        }
+    }else{
+        //接口导入,使用region判断是否为国内
+        if (header.region=='CHN'){
+            if (common.isNullOrEmpty(line.dest_contact_name) || common.isNullOrEmpty(line.dest_contact_tel) || common.isNullOrEmpty(line.dest_location_province)
+                || common.isNullOrEmpty(line.dest_location_city) || common.isNullOrEmpty(line.dest_location_detail)){
+                var msg = "国内订单:签收人/联系方式/收货省份/收货城市/收货联系地址都不能为空！"
+                throwMapLine(throw_map,msg);
+            }
+            dest_location_id= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
+        }else{
+            if (line.inco_term=="DDP" || line.inco_termd=="DAP"){
+                dest_location_id= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
+            }else{
+                //贸易条款不在上面三种的，直接取目的港的值
+                dest_location_id=line.port_of_dest_location_id
+            }
+        }
+    }
+    line.dest_location_id=dest_location_id
+    //如果每托片数和托数不为空且大于0，则未发放托数(unreleased_pallets)默认值=托数，已发放托数(released_pallets)默认值=0；否则两个字段默认值都=0
+    if (!scpStrIsNullOrEmpty(line.pallets)&&!scpStrIsNullOrEmpty(line.qty_per_pallet)&&line.pallets>0&&line.qty_per_pallet>0){
+        line.unreleased_pallets=line.pallets
+        line.released_pallets=0
+    }else{
+        line.unreleased_pallets=0
+        line.released_pallets=0
+    }
+
+}
+
+//判断数字是否未填
+function scpStrIsNullOrEmpty(str) {
+    if (str == null || str == 'null' || str == 0 || str == '' || str == '0' || str == undefined) {
+        return true;
+    }else {
+        return false;
+    }
+}
+/*根据目的地省市区,联系人姓名电话和客户查询或者信息地址信息在tms中使用*/
+common.get_dest_location_id=function($,contacts,tel,detail_address,customer,province,city){
+
+    // 23-02-25 gaoyang customer去除特殊字符/截取15位字符
+    if (common.isNull(customer)!="") {
+        customer = (common.excludeSpecial(customer)).substring(0,15);
+    }
+    var list=$.queryService.select("md_location_with_contact_query")
+    if (common.isNullOrEmpty(contacts)){
+        list.isNull("contact__name")
+    }else{
+        list.eq("contact__name",contacts)
+    }
+    if (common.isNullOrEmpty(tel)){
+        list.isNull("contact__phone")
+    }else{
+        list.eq("contact__phone",tel)
+    }
+    if (common.isNullOrEmpty(detail_address)){
+        list.isNull("description")
+    }else{
+        list.eq("description",detail_address)
+    }
+    list=list.findAll("id","name","is_active")
+    var update_list=common.arrayList()
+    var return_id=""
+    if (list.length==1){
+        //如果匹配出一条数据，则直接返回目的地gid
+        return_id=list[0].id
+        //如果该地址没激活需要激活
+        if(list[0].is_active!='1'){
+            list[0].is_active='1'
+            update_list.add(list[0])
+        }
+    }else if(list.length>1){
+        logmsg("length===========>1" + list.length)
+        //如果匹配出多条数据，根据查询到的数据，用地址名称匹配发货通知头上的客户字段，有则直接使用
+        for (var i = 0; i < list.length; i++) {
+            var item=list[i];
+            if(item.name.indexOf(customer)>=0){
+                return_id=item.id
+                if(item.is_active!='1'){
+                    item.is_active='1'
+                    update_list.add(item)
+                }
+                break;
+            }
+        }
+    }else{
+        logmsg("length============0" + list.length)
+
+    }
+    //如果IS_ACTIVE字段不为Y则更新为Y
+    if(update_list.length>0){
+        $.queryService.batchUpdate("md_location", update_list,"IS_ACTIVE")
+    }
+    return return_id
+
+}
+
+// 发货通知头字段转为大写
+function shippingAdviceUpper(header) {
+    header.module_type=header.module_type==null?null:header.module_type.toUpperCase();  //货物类型-产品
+    header.channel=header.channel==null?null:header.channel.toUpperCase();  //销售类型
+    header.inco_termd=header.inco_term==null?null:header.inco_term.toUpperCase();  //贸易条款
+    header.sales_area=header.sales_area==null?null:header.sales_area.toUpperCase();  //销售区域
+    header.max_model=header.max_model==null?null:header.max_model.toUpperCase();  //最大车型
+}
+// 发货通知字段校验正确性
+function checkShippingAdviceField($,header,lines,_row_nums) {
+    var throw_map = common.hashMap();
+    throw_map.put("_row_num",_row_nums);
+    // 订单类型
+    var check_list = $.queryService.select("choice").eq("category","order_release_type").eq("label",header.order_type).findAll()
+    if (check_list.length<=0){
+        var msg = "订单类型填写错误！";
+        throwMapLine(throw_map,msg);
+    }
+    // 销售类型
+    var check_list = $.queryService.select("md_base_data").eq("query_type","SALE_TYPE_TO_SL_TYPE").eq("sou1",header.channel).findAll()
+    if (check_list.length<=0){
+        var msg = "销售类型填写错误！";
+        throwMapLine(throw_map,msg);
+    }
+    //运输方式
+    if(!common.isNullOrEmpty(header.transport_mode)){
+        //用label或者value进行校验
+        check_list=$.queryService.select("choice").eq("category","transport_mode").eq("label",header.transport_mode).findAll()
+        var value_check_list=$.queryService.select("choice").eq("category","transport_mode").eq("value",header.transport_mode).findAll()
+        if (check_list.length<=0&&value_check_list.length<=0){
+            var msg = "运输方式填写错误！";
+            throwMapLine(throw_map,msg);
+        }else{
+            header.transport_mode=check_list.length<=0?value_check_list[0].value:check_list[0].value
+        }
+    }
+    if(common.isNullOrEmpty(header.sales_area)){
+        var msg = '销售区域不能为空;'
+        throwMapLine(throw_map,msg);
+    }else{
+        var list=$.queryService.select("md_sale_zone_query").eq("des",header.sales_area).findAll();
+        if (list.length<=0){
+            var msg = '销售区域填写不正确;'
+            throwMapLine(throw_map,msg);
+        }
+    }
+    if(scpStrIsNullOrEmpty(header.log_work_group)){
+        var msg ='物流工作组为空;'
+        throwMapLine(throw_map,msg);
+    }else{
+        check_list = $.queryService.select("md_work_group_query").eq("des",header.log_work_group).findAll("id");
+        if (check_list.length<=0){
+            var msg = '物流工作组填写不正确;'
+            throwMapLine(throw_map,msg);
+        }
+    }
+}

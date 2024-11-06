@@ -15,8 +15,9 @@ httpHandlers.china_district_division = {
             //获取上游IPAAS传输过来的中国行政区域
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
+            logger.info("==============1111================" + common.isNullOrEmptyNew(jsonText))
             //增加报文原始信息存储
-            if (common.isNullOrEmpty(jsonText)) {
+            if (common.isNullOrEmptyNew(jsonText)) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
             }
             var row = JSON.parse(jsonText);
@@ -64,6 +65,7 @@ httpHandlers.china_district_division = {
            if(CountryOperationType == "新增"){
                map.put("refer_id",Mdmid);//外部系统ID
                map.put("is_active","是");//是否生效
+               map.put("division_type","district");//行政区类型
                var districtDate = $.queryService.select("md_division_query").eq("code", DistrictCode).find();
                if(districtDate==null){
                   $.queryService.insert("md_division_query", map); 
@@ -75,6 +77,7 @@ httpHandlers.china_district_division = {
                   var cityMap =common.hashMap();
                     cityMap.put("type","division");//默认行政区域
                     cityMap.put("is_active","是");//是否生效
+                    cityMap.put("division_type","city");//行政区类型
                     cityMap.put("full_name",CountryNameCn+ProvinceNameCn+CityNameCn);//中文全称
                     cityMap.put("english_full_name",CountryNameEn+ProvinceNameEn+CityNameEn);//英文全称
                     cityMap.put("code",CityCode);//市编码
@@ -108,24 +111,14 @@ httpHandlers.china_district_division = {
             //返回报文
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
-            logMap.put("interface_status", "10");	//接口状态
-
         } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             respData = common.division_return("400", e, "fail");
             httpResponse.writer.println(common.toJson(respData));
-            //日志表
-            logMap.put("interface_status", "20");	//接口状态-异常
-            logMap.put("error_message", e);	//异常信息
         }
-            logMap.put("interface_code", "china_district_division");	//接口代码
-            logMap.put("interface_name", "行政区划中国省市区下发接口");	//接口描述
-            logMap.put("interface_type", "HTTP");	//接口类型
-            logMap.put("external_system", "interface");	//外部系统
-            logMap.put("interface_way", "MDM->IPAAS/外部输入");	//接口方式
-            logMap.put("request_data", jsonText);	//请求报文
-            logMap.put("response_data", common.toJson(respData));	//响应报文
-        $.queryService.insert("tm_mdm_interface_log",logMap);
+        //调用过公共日志接口方法
+        common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","china_district_division","行政区划中国省市区下发接口",jsonText,respData,"interface")
+
     }
 }
 httpHandlers.china_district_division.user = "DEFAULT.ADMIN"
@@ -151,7 +144,7 @@ httpHandlers.province_division = {
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
-            if (common.isNullOrEmpty(jsonText)) {
+            if (common.isNullOrEmptyNew(jsonText)) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
             }
             var row = JSON.parse(jsonText);
@@ -175,6 +168,7 @@ httpHandlers.province_division = {
             var ChineseSplicing =row.ChineseSplicing;//中文拼接
             //写入地址信息表
             map.put("type","division");//默认行政区域
+            map.put("division_type","province");//行政区类型
             map.put("full_name",ChineseSplicing);//中文全称
             map.put("english_full_name",EnglishSplicing);//英文全称
             map.put("code",ProvinceCode);//省州郡编码
@@ -211,24 +205,13 @@ httpHandlers.province_division = {
             //返回报文
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
-            logMap.put("interface_status", "10");	//接口状态-异常
-
         } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
              respData = common.division_return("400", e, "fail");
             httpResponse.writer.println(common.toJson(respData));
-            //日志表
-            logMap.put("interface_status", "20");	//接口状态-异常
-            logMap.put("error_message", e);	//异常信息
         }
-            logMap.put("interface_code", "province_division");	//接口代码
-            logMap.put("interface_name", "行政区划省州郡下发接口");	//接口描述
-            logMap.put("interface_type", "HTTP");	//接口类型
-            logMap.put("external_system", "interface");	//外部系统
-            logMap.put("interface_way", "MDM->IPAAS/外部输入");	//接口方式
-            logMap.put("request_data", jsonText);	//请求报文
-            logMap.put("response_data", common.toJson(respData));	//响应报文
-        $.queryService.insert("tm_mdm_interface_log",logMap);
+     //调用过公共日志接口方法
+     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","province_division","行政区划省州郡下发接口",jsonText,respData,"interface")
     }
 }
 httpHandlers.province_division.user = "DEFAULT.ADMIN"
@@ -253,7 +236,7 @@ httpHandlers.country_division = {
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
-            if (common.isNullOrEmpty(jsonText)) {
+            if (common.isNullOrEmptyNew(jsonText)) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
             }
             var row = JSON.parse(jsonText);
@@ -274,6 +257,7 @@ httpHandlers.country_division = {
             var ChineseSplicing =row.ChineseSplicing;//中文拼接
             //写入地址信息表
             map.put("type","division");//默认行政区域
+            map.put("division_type","country");//行政区类型
             map.put("full_name",ChineseSplicing);//中文全称
             map.put("english_full_name",EnglishSplicing);//英文全称
             map.put("code",CountryCode);//国家编码
@@ -316,26 +300,13 @@ httpHandlers.country_division = {
             //返回报文
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
-            logMap.put("interface_status", "10");	//接口状态
-
         } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             respData = common.division_return("400", e, "fail");
             httpResponse.writer.println(common.toJson(respData));
-            //日志表
-            logMap.put("interface_status", "20");	//接口状态-异常
-            logMap.put("error_message", e);	//异常信息
         }
-
-        logMap.put("interface_code", "country_division");	//接口代码
-        logMap.put("interface_name", "行政区划国家下发接口");	//接口描述
-        logMap.put("interface_type", "HTTP");	//接口类型
-        logMap.put("external_system", "interface");	//外部系统
-        logMap.put("interface_way", "MDM->IPAAS/外部输入");	//接口方式
-        logMap.put("request_data", jsonText);	//请求报文
-        logMap.put("response_data", common.toJson(respData));	//响应报文
-      $.queryService.insert("tm_mdm_interface_log",logMap);
-
+       //调用过公共日志接口方法
+     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","country_division","行政区划国家下发接口",jsonText,respData,"interface")
     }
 }
 httpHandlers.country_division.user = "DEFAULT.ADMIN"

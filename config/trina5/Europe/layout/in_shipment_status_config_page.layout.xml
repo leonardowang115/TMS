@@ -3,27 +3,27 @@
     <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
         <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
         <button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
-        <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_status_config_page.back"/>
+        <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_status_config_page.back"/>
         <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     </toolbar>
-    <lw-form use="lw-form-card" title="运单事件配置详情" titleCode="in_shipment_status_config_page.title">
+    <lw-form use="lw-form-card" title="运单事件配置详情" titleCode="layout.in_shipment_status_config_page">
         <field use="lw-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_config_page.event_name" colspan="6" editable="true" category="event_name" />
         <field use="lw-select" name="agent_remark" title="代理备注字段" titleCode="layout.in_shipment_status_config_page.agent_remark" colspan="6" editable="true" category="event_update_column" />
         <field use="lw-select" name="event_date1" title="时间1字段" titleCode="layout.in_shipment_status_config_page.event_date1" colspan="6" editable="true" category="event_update_column"/>
         <field use="lw-select" name="event_date2" title="时间2字段" titleCode="layout.in_shipment_status_config_page.event_date2" colspan="6" editable="true" category="event_update_column"/>
         <field use="lw-select" name="event_date3" title="时间3字段" titleCode="layout.in_shipment_status_config_page.event_date3" colspan="6" editable="true" category="event_update_column"/>
         <field use="lw-select" name="event_date4" title="时间4字段" titleCode="layout.in_shipment_status_config_page.event_date4" colspan="6" editable="true" category="event_update_column"/>
-        <field use="lw-text" name="event_date5" title="时间5字段" titleCode="layout.in_shipment_status_config_page.event_date5" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_string1" title="文本1字段" titleCode="layout.in_shipment_status_config_page.event_string1" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_string2" title="文本2字段" titleCode="layout.in_shipment_status_config_page.event_string2" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_string3" title="文本2字段" titleCode="layout.in_shipment_status_config_page.event_string3" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_string4" title="文本2字段" titleCode="layout.in_shipment_status_config_page.event_string4" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_string5" title="文本2字段" titleCode="layout.in_shipment_status_config_page.event_string5" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_number1" title="数字1字段" titleCode="layout.in_shipment_status_config_page.event_number1" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_number2" title="数字2字段" titleCode="layout.in_shipment_status_config_page.event_number2" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_number3" title="数字2字段" titleCode="layout.in_shipment_status_config_page.event_number3" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_number4" title="数字2字段" titleCode="layout.in_shipment_status_config_page.event_number4" colspan="6" editable="true"/>
-        <field use="lw-text" name="event_number5" title="数字2字段" titleCode="layout.in_shipment_status_config_page.event_number5" colspan="6" editable="true"/>
-        <field use="lw-text" name="remark" title="备注" titleCode="layout.in_shipment_status_config_page.remark" colspan="6" editable="true"/>
+        <field use="lw-select" name="event_date5" title="时间5字段" titleCode="layout.in_shipment_status_config_page.event_date5" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_string1" title="文本1字段" titleCode="layout.in_shipment_status_config_page.event_string1" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_string2" title="文本2字段" titleCode="layout.in_shipment_status_config_page.event_string2" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_string3" title="文本2字段" titleCode="layout.in_shipment_status_config_page.event_string3" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_string4" title="文本2字段" titleCode="layout.in_shipment_status_config_page.event_string4" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_string5" title="文本2字段" titleCode="layout.in_shipment_status_config_page.event_string5" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_number1" title="数字1字段" titleCode="layout.in_shipment_status_config_page.event_number1" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_number2" title="数字2字段" titleCode="layout.in_shipment_status_config_page.event_number2" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_number3" title="数字2字段" titleCode="layout.in_shipment_status_config_page.event_number3" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_number4" title="数字2字段" titleCode="layout.in_shipment_status_config_page.event_number4" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-select" name="event_number5" title="数字2字段" titleCode="layout.in_shipment_status_config_page.event_number5" colspan="6" editable="true" category="event_update_column"/>
+        <field use="lw-text" name="remark" title="备注" titleCode="layout.in_shipment_status_config_page.remark" colspan="24" editable="true"/>
     </lw-form>
 </layout>

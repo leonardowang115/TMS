@@ -2,20 +2,20 @@
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
     <button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="edit" checkRequired="true" visibleByStatus="edit"/>
-    <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new" checkRequired="true" visibleByStatus="new" permission="layout_search/save_order" includeSubDatasets="true"/>
+    <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="layout_search/save_order" includeSubDatasets="true"/>
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page.back"/>
-    <button title="手工发放" titleCode="layout.in_order_search.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true"/>
+    <button title="手工发放" titleCode="layout.in_order_page.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
   </toolbar>
   <dataset name="in_order_page" create="true" multiRows="false">
     <fields>
-      <string name="data_source" defaultValue="hand"/>
+      <string name="data_source" defaultValue="manual"/>
     </fields>
   </dataset>
-  <lw-form use="lw-form-card" title="订单详情" titleCode="in_order_page.title">
+  <lw-form use="lw-form-card" title="订单详情" titleCode="layout.in_order_page">
     <field use="lw-text" name="order_no" title="运输订单号" titleCode="layout.in_order_page.order_no" colspan="6" enabled="false" editable="false"/>
-    <field use="lw-text" name="data_source" title="数据来源" titleCode="layout.in_order_page.data_source" colspan="6" enabled="false" editable="false" default="hand"/>
-    <field use="lw-text" name="execute_bu" title="执行BU" titleCode="layout.in_order_page.execute_bu" colspan="6" editable="true"/>
+    <field use="lw-select" name="data_source" title="数据来源" titleCode="layout.in_order_page.data_source" colspan="6" enabled="true" editable="true" default="manual" category="data_source"/>
+    <field use="lw-select" name="execute_bu" title="执行BU" titleCode="layout.in_order_page.execute_bu" colspan="6" editable="true" category="bu"/>
     <field use="lw-date" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_page.last_update_date" colspan="6" editable="false" type="date" enabled="false"/>
     <field use="lw-text" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="6" editable="true"/>
     <field use="lw-text" name="opi_no" title="PO" titleCode="layout.in_order_page.opi_no" colspan="6" editable="true"/>
@@ -24,14 +24,14 @@
     <field use="lw-text" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="6" editable="true"/>
     <field use="lw-text" name="agent_sys_status" title="货代同步状态" titleCode="layout.in_order_page.agent_sys_status" colspan="6" editable="true"/>
     <field use="lw-text" name="agent_sys" title="同步货代系统" titleCode="layout.in_order_page.agent_sys" colspan="6" editable="true"/>
-    <field use="lw-text" name="order_type" title="订单类型" titleCode="layout.in_order_page.order_type" colspan="6" editable="true"/>
-    <field use="lw-text" name="business_type" title="业务类型" titleCode="layout.in_order_page.business_type" colspan="6" editable="true"/>
-    <field use="lw-text" name="lane_type" title="运输段类型" titleCode="layout.in_order_page.lane_type" colspan="6" editable="true"/>
+    <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_order_page.order_type" colspan="6" editable="true" category="order_type"/>
+    <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_order_page.business_type" colspan="6" editable="true" category="business_type"/>
+    <field use="lw-select" name="lane_type" title="运输段类型" titleCode="layout.in_order_page.lane_type" colspan="6" editable="true" category="lane_type"/>
     <field use="lw-text" name="work_group" title="物流工作组" titleCode="layout.in_order_page.work_group" colspan="6" editable="true"/>
     <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="6" editable="true"/>
     <field use="lw-text" name="agent_id" title="货代ID" titleCode="layout.in_order_page.agent_id" colspan="6" editable="true"/>
     <field use="lw-text" name="agent_name" title="货代（物流供应商）" titleCode="layout.in_order_page.agent_name" colspan="6" editable="true"/>
-    <field use="lw-text" name="channel" title="渠道/销售类型" titleCode="layout.in_order_page.channel" colspan="6" editable="true"/>
+    <field use="lw-select" name="channel" title="渠道/销售类型" titleCode="layout.in_order_page.channel" colspan="6" editable="true" category="channel"/>
     <field use="lw-text" name="total_qty" title="总数量" titleCode="layout.in_order_page.total_qty" colspan="6" editable="false"/>
     <field use="lw-text" name="total_volumn" title="总体积" titleCode="layout.in_order_page.total_volumn" colspan="6" editable="false"/>
     <field use="lw-text" name="total_weight" title="总毛重" titleCode="layout.in_order_page.total_weight" colspan="6" editable="false"/>
@@ -48,14 +48,14 @@
     <field use="lw-text" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="6" editable="true"/>
     <field use="lw-text" name="source_location_id" title="起运地ID" titleCode="layout.in_order_page.source_location_id" colspan="6" editable="true"/>
     <field use="lw-text" name="source_location_name" title="起运地" titleCode="layout.in_order_page.source_location_name" colspan="6" editable="true"/>
-    <field use="lw-text" name="sour_location_type" title="起运地类型" titleCode="layout.in_order_page.sour_location_type" colspan="6" editable="true"/>
+    <field use="lw-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_order_page.sour_location_type" colspan="6" editable="true" category="sour_location_type"/>
     <field use="lw-text" name="sour_stock_code" title="起运仓代码" titleCode="layout.in_order_page.sour_stock_code" colspan="6" editable="true"/>
     <field use="lw-text" name="sour_location_country" title="起运地国家" titleCode="layout.in_order_page.sour_location_country" colspan="6" editable="true"/>
     <field use="lw-text" name="sour_location_postal" title="起运地邮编" titleCode="layout.in_order_page.sour_location_postal" colspan="6" editable="true"/>
     <field use="lw-text" name="sour_location_description" title="起运地地址" titleCode="layout.in_order_page.sour_location_description" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_id" title="目的地ID" titleCode="layout.in_order_page.dest_location_id" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_name" title="目的地" titleCode="layout.in_order_page.dest_location_name" colspan="12" editable="true"/>
-    <field use="lw-text" name="dest_location_type" title="目的地类型" titleCode="layout.in_order_page.dest_location_type" colspan="6" editable="true"/>
+    <field use="lw-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_order_page.dest_location_type" colspan="6" editable="true" category="dest_location_type"/>
     <field use="lw-text" name="dest_stock_code" title="目的仓代码" titleCode="layout.in_order_page.dest_stock_code" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_country" title="目的地国家" titleCode="layout.in_order_page.dest_location_country" colspan="6" editable="true"/>
     <field use="lw-text" name="dest_location_description" title="目的地地址" titleCode="layout.in_order_page.dest_location_description" colspan="12" editable="true" enabled="true"/>
@@ -70,9 +70,13 @@
     <lw-textarea title="TSW Owner备注" use="lw-textarea" name="owner_remark" rows="3" enabled="true"/>
   </lw-form>
   <div use="lw-tabs">
-    <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="货物明细" addJs="true" removeJs="true">
-      <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="200"/>
-      <field use="lw-list-date" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_line_search.last_update_date" width="100" enabledJs="false" editable="false" type="date"/>
+    <dataset name="in_order_page__lines" query="in_order_line">
+      <default order_no="!$$.in_order_page.order_no"/>
+    </dataset>
+    <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="货物明细" titleCode="layout.in_order_page.lines"  addJs="false" removeJs="false" >
+      <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>
+      <!-- <field use="lw-list-label" name="order_no" title="订单号" titleCode="layout.in_order_line_search.order_no" width="100"/> -->
+      <!-- <field use="lw-list-date" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_line_search.last_update_date" width="100" enabledJs="false" editable="false" type="date"/> -->
       <field use="lw-list-text" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
       <field use="lw-list-text" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>
       <field use="lw-list-text" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
@@ -93,23 +97,23 @@
     <dataset name="in_order_page__attachments" query="in_order_attachment">
       <default order_no="!$$.in_order_page.order_no"/>
     </dataset>
-    <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" addJs="true" removeJs="true">
-      <!-- <field use="lw-list-label" name="order_no" title="订单号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="100"/> -->
-      <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="100"/>
-      <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100"/>
-      <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="100"/>
+    <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments"  addJs="false" removeJs="false" >
+      <!-- <field use="lw-list-label" name="order_no" title="订单号" titleCode="layout.in_order_attachment_search.order_no" width="100"/> -->
+      <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150"/>
+      <field use="lw-list-select" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="150" category="attachment_type"/>
+      <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250"/>
     </list>
   </div>
-  <lw-panel name="release_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="发放对话框" showOnCreate="true">
+  <lw-panel name="release_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="发放对话框" dialogTitleCode="layout.in_order_page.release_panel" showOnCreate="true">
     <dataset name="order_line_release_search" query="in_order_line_query">
       <restriction order_id.eq.1="!$$.in_order_page.id"/>
     </dataset>
-    <layout name="order_line_release_search" title="发放" query="in_order_line_query" use="lw-search-layout" loadData="true" keyFields="order_line_no">
+    <layout name="order_line_release_search" title="待发放订单查询" titleCode="layout.order_line_release_search.title" query="in_order_line_query" use="lw-search-layout" loadData="true" keyFields="order_line_no">
       <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
-        <button use="lw-button" title="发放" event="action" enabledJs="true" action="manual_release" auxJs="var aux = { data:$$.in_order_page}; aux"/>
+        <button use="lw-button" title="发放" titleCode="layout.in_order_search.release" event="action" enabledJs="true" action="manual_release" auxJs="var aux = { data:$$.in_order_page,type:'release'}; aux"/>
       </toolbar>
-      <lw-form-card title="订单明细" expand="true">
-        <list name="order_line_release_list" use="lw-list" subDatasetName="order_line_release_search" index="true" multiple="true" height="200">
+      <lw-form-card title="订单明细" titleCode="layout.order_line_release_search.form" expand="true">
+        <list name="order_line_release_list" use="lw-list" subDatasetName="order_line_release_search" index="true" multiple="true" height="400">
           <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100"/>
           <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
           <field use="lw-list-label" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>

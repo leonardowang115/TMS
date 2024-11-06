@@ -1,31 +1,40 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <layout name="in_order_line_search" title="订单明细查询" titleCode="layout.in_order_line_search" use="lw-search-layout" loadData="true" pageLayout="in_order_line_page" query="in_order_line_query" keyFields="">
-    <toolbar use="lw-search-form" queryFieldsFromLayout="true">
-        <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
-        <button title="合并发放" titleCode="layout.in_order_search.release" event="action" action="manual_merge_release" use="lw-button" permission="in_order_line_search/manual_merge_release"/>
-    </toolbar>
-    <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
-        <field use="lw-list-label" name="order__order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
-        <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100"/>
-        <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_line_search.last_update_date" width="100" enabledJs="false" editable="false" type="date"/>
-        <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
-        <field use="lw-list-label" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>
-        <field use="lw-list-label" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
-        <field use="lw-list-label" name="so_line_no" title="ERP SO 行号" titleCode="layout.in_order_line_search.so_line_no" width="100"/>
-        <field use="lw-list-label" name="product_id" title="产品ID" titleCode="layout.in_order_line_search.product_id" width="100"/>
-        <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
-        <field use="lw-list-label" name="product_category1" title="产品一级大类" titleCode="layout.in_order_line_search.product_category1" width="100"/>
-        <field use="lw-list-label" name="product_category2" title="产品二级大类" titleCode="layout.in_order_line_search.product_category2" width="100"/>
-        <field use="lw-list-label" name="product_category3" title="产品三级大类" titleCode="layout.in_order_line_search.product_category3" width="100"/>
-        <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
-        <field use="lw-list-label" name="pallets" title="行托盘数" titleCode="layout.in_order_line_search.pallets" width="100"/>
-        <field use="lw-list-label" name="qty_per_pallet" title="每托片数" titleCode="layout.in_order_line_search.qty_per_pallet" width="100"/>
-        <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
-        <field use="lw-list-label" name="release_qty" title="已发放数量" titleCode="layout.in_order_line_search.release_qty" width="100"/>
-        <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
-        <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
-        <field use="lw-list-label" name="weight" title="行总重" titleCode="layout.in_order_line_search.weight" width="100"/>
-        <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/>
-    </list>
-    <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+  <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+    <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+    <button title="发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/manual_merge_release" auxJs="var aux = { data:$$.in_order_page,type:'merge'}; aux"/>
+  </toolbar>
+  <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
+    <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
+    <field use="lw-list-select" name="order__execute_bu" title="执行BU" titleCode="layout.in_order_search.execute_bu" width="100" category="execute_bu"/>
+    <field use="lw-list-label" name="order__inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/>
+    <field use="lw-list-label" name="order__opi_no" title="PO" titleCode="layout.in_order_search.opi_no" width="100"/>
+    <field use="lw-list-label" name="order__agent_id" title="货代ID" titleCode="layout.in_order_search.agent_id" width="100"/>
+    <field use="lw-list-label" name="order__agent_name" title="货代" titleCode="layout.in_order_search.agent_name" width="100"/>
+    <field use="lw-list-label" name="order__customer_id" title="客户ID" titleCode="layout.in_order_search.customer_id" width="100"/>
+    <field use="lw-list-label" name="order__customer_name" title="客户名称" titleCode="layout.in_order_search.customer_name" width="100"/>
+    <field use="lw-list-select" name="order__order_type" title="订单类型" titleCode="layout.in_order_search.order_type" width="100" category="order_type"/>
+    <field use="lw-list-select" name="order__business_type" title="业务类型" titleCode="layout.in_order_search.business_type" width="100" category="business_type"/>
+    <field use="lw-list-select" name="order__lane_type" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="150" category="lane_type"/>
+    <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>
+    <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_line_search.last_update_date" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
+    <field use="lw-list-label" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>
+    <field use="lw-list-label" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
+    <field use="lw-list-label" name="so_line_no" title="ERP SO 行号" titleCode="layout.in_order_line_search.so_line_no" width="100"/>
+    <field use="lw-list-label" name="product_id" title="产品ID" titleCode="layout.in_order_line_search.product_id" width="100"/>
+    <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
+    <field use="lw-list-label" name="product_category1" title="产品一级大类" titleCode="layout.in_order_line_search.product_category1" width="100"/>
+    <field use="lw-list-label" name="product_category2" title="产品二级大类" titleCode="layout.in_order_line_search.product_category2" width="100"/>
+    <field use="lw-list-label" name="product_category3" title="产品三级大类" titleCode="layout.in_order_line_search.product_category3" width="100"/>
+    <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
+    <field use="lw-list-label" name="pallets" title="行托盘数" titleCode="layout.in_order_line_search.pallets" width="100"/>
+    <field use="lw-list-label" name="qty_per_pallet" title="每托片数" titleCode="layout.in_order_line_search.qty_per_pallet" width="100"/>
+    <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
+    <field use="lw-list-label" name="release_qty" title="已发放数量" titleCode="layout.in_order_line_search.release_qty" width="100"/>
+    <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="120"/>
+    <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
+    <field use="lw-list-label" name="weight" title="行总重" titleCode="layout.in_order_line_search.weight" width="100"/>
+    <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/>
+  </list>
+  <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
 </layout>

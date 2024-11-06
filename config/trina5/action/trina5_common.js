@@ -22,3 +22,18 @@ common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,in
 
     $.queryService.insert(interfaceTableName, interfaceLogMap);
 }
+
+//为空判断公共方法:判断一个对象是否为 null(如果是字符串的话,还判断其是否为空白字符串）
+common.isNullOrEmptyNew = function (val) {
+    if (typeof(val) == "undefined") {
+        return true
+      } else if (val == null) {
+        return true
+      } else {
+        if (val instanceof String && val.trim().length() == 0) {
+          return true
+        } else { 
+            return false
+        }
+      }
+}
