@@ -21,7 +21,7 @@
         <string length="200" name="total_recruitment_amount" titleCode="model.tm_transaction_demand.total_recruitment_amount" nullable="true" primaryKey="false" verboseName="合计招标量"/>
         <string length="200" name="srm_order_number" titleCode="model.tm_transaction_demand.srm_order_number" nullable="true" primaryKey="false" verboseName="SRM单号"/>
         <choice choicesCategory = "td_channel" length="200" name="channel" titleCode="model.tm_transaction_demand.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
-        <choice choicesCategory = "is_attachment_bidding" length="200" name="is_attachment_bidding" titleCode="model.tm_transaction_demand.is_attachment_bidding" nullable="true" primaryKey="false" verboseName="是否附件招标"/>
+        <choice choicesCategory = "是否" length="200" name="is_attachment_bidding" titleCode="model.tm_transaction_demand.is_attachment_bidding" nullable="true" primaryKey="false" verboseName="是否附件招标"/>
 
     </fields>
 </model>

@@ -2,7 +2,7 @@ function logmsg(msg) {
     common.getLogger("**********transaction_demand_api.js**********").info(msg);
 }
 //运力需求反馈接口方法
-common.build_transaction_demand = function($,datas){
+common.build_transaction_demand_information = function($,datas){
     logmsg("=======build_transaction_demand=======" + datas)
     var json_data = common.arrayList();
     datas.forEach(function(data){
@@ -10,17 +10,17 @@ common.build_transaction_demand = function($,datas){
             lines=create_transaction_demand_lines($,lines)
         var c_map = common.hashMap(
             "syncIdentifier",data.push_srm_flag=='1'?"U":(data.push_srm_flag=='2'?'D':'I'),  //同步标识
-            "tms_id",data.transaction_demand_no, //TMS运力需求单号
-            "source_demand",data.data_source, //需求来源
-            "execute_bu",data.execute_bu, //执行BU
-            "total_recruitment_amount",data.total_recruitment_amount, //合计招标量
-            "transport_type",data.transportation_type, //运输类型
-            "transportation_requirements ",data.transportation_requirements, //运输要求
+            "tmsId",data.transaction_demand_no, //TMS运力需求单号
+            "sourceDemand",data.data_source, //需求来源
+            "executeBu",data.execute_bu, //执行BU
+            "totalRecruitmentAmount",data.total_recruitment_amount, //合计招标量
+            "transportType",data.transportation_type, //运输类型
+            "transportationRequirements ",data.transportation_requirements, //运输要求
             "channel",data.channel, //销售类型
-            "is_attachment",data.is_attachment_bidding, //是否附件招标
-            "project_code",data.project_id, //项目代码
-            "project_name",data.project_code, //项目
-            "expected_recruitment_volume",data.expected_recruitment_volume, //预计招标总量
+            "isAttachment",data.is_attachment_bidding, //是否附件招标
+            "projectCode",data.project_id, //项目代码
+            "projectName",data.project_code, //项目
+            "expectedRecruitmentVolume",data.expected_recruitment_volume, //预计招标总量
             "attribute1",'', //预留字段1
             "attribute2",'', //预留字段2
             "attribute3",'', //预留字段3
@@ -29,48 +29,52 @@ common.build_transaction_demand = function($,datas){
         )
         json_data.add(c_map)
     })
-    logmsg("=====装车计划接口参数为========" + json_data)
+    logmsg("=====运力需求接口参数为========" + json_data)
     var json = common.toJson(json_data)
     return json
 }
-//组装运单明细数据
+//运力需求明细数据
 function create_transaction_demand_lines($,lines) {
     var list=common.arrayList()
     lines.forEach(function (line) {
         var map=common.hashMap()
-        map.put("line_id",line.id)//明细行ID
-        map.put("line_no",line.so)//
-        map.put("source_location_id ",line.so_line_no)//
-        map.put("source_location_name",line.customer)//
-        map.put("source_location_description",line.gpi_no)//
-        map.put("product_name",line.customer_pi_number)//
-        map.put("equipment",line.whse_id)//
-        map.put("packing_specification",line.put_away_zone)//
-        map.put("number",line.warehouse)//
-        map.put("unit",line.sour__description)//
-        map.put("max_equipment",line.early_pickup_date)//
-        map.put("hs_code",line.actual_arrival_time)//
-        map.put("usd",line.lot_no)//
-        map.put("product_weight",line.qty)//
-        map.put("port_of_source_location_id",line.pallets)//
-        map.put("port_of_dest_location_id",line.dest__location_xid)//
-        map.put("port_of_source_location_id",line.dest__description)//
-        map.put("port_of_dest_location_name",line.remark)//
-        map.put("dest_location_id",line.packaged_item_xid)//
-        map.put("dest_location_name",line.power)//
-        map.put("dest_location_description",line.dest__attribute2)//
-        map.put("is_highspeed",line.dest__attribute3)//
-        map.put("inco_term",line.dest__attribute3)//
-        map.put("transit_start_date",line.dest__attribute3)//
-        map.put("transit_end_date",line.dest__attribute3)//
-        map.put("service_time",line.dest__attribute3)//
-        map.put("delivery_time",line.dest__attribute3)//
-        map.put("require_etd",line.dest__attribute3)//
-        map.put("require_eta",line.dest__attribute3)//
-        map.put("require_eta_site",line.dest__attribute3)//
-        map.put("remark",line.dest__attribute3)//
-        map.put("technology_attachments",line.dest__attribute3)//
-        map.put("attachments",line.dest__attribute3)//
+        map.put("lineId",line.id)//明细行ID
+        map.put("lineNo",line.transaction_demand_line_no)//行号
+        map.put("sourceLocationId ",line.source_location_xid)//起始地ID
+        map.put("sourceLocationName",line.source_location_name)//起始地
+        map.put("sourceLocationDescription",line.source_location_description)//起始地详细地址
+        map.put("productName",line.product_name)//货物名称
+        map.put("equipment",line.equipment_code)//车型/箱型
+        map.put("packingSpecification",line.packaging_specifications)//包装规格
+        map.put("number",line.quantity)//数量
+        map.put("unit",line.unit)//单位
+        map.put("maxEquipment",line.max_model)//最大车型
+        map.put("hsCode",line.hs_code)//HS CODE
+        map.put("usd",line.estimated_value_of_goods)//预计货值（USD）
+        map.put("productWeight",line.weight)//货重（KG）
+        map.put("portOfSourceLocationId",line.port_of_source_location_id)//起运港/机场ID
+        map.put("portOfSourceLocationName",line.port_of_source_location_name)//起运港/机场
+        map.put("portOfDestLocationId",line.port_of_source_location_name)//目的港/机场ID
+        map.put("portOfDestLocationName",line.port_of_source_location_name)//目的港/机场
+        map.put("destLocationId",line.dest_location_id)//收货地ID
+        map.put("destLocationName",line.dest_location_name)//收货地
+        map.put("destLocationDescription",line.dest_location_description)//收货地详细地址
+        map.put("isHighspeed",line.is_high_speed)//是否高速
+        map.put("incoTerm",line.inco_term)//贸易条款
+        map.put("transitStartDate",line.start_time)//运输开始时间
+        map.put("transitEndDate",line.end_time)//运输截至时间
+        map.put("serviceTime",line.transportation_efficiency)//运输时效
+        map.put("deliveryTime",line.delivery_time)//货好时间
+        map.put("weight",line.quantity_of_goods)//货量（MW）
+        map.put("requireEtd",line.require_etd)//客户要求ETD
+        map.put("requireEtaPort",line.require_eta_site)//客户要求ETA PORT
+        map.put("requireEtaSite",line.dest__attribute3)//客户要求ETA SITE
+        map.put("remark",line.remark)//备注
+        map.put("technologyAttachments",line.technical_appendix)//技术标附件
+        map.put("attachments",line.special_requirements_attachment)//特殊要求附件
+        map.put("attribute1",'')//attribute1
+        map.put("attribute2",'')//attribute2
+        map.put("attribute3",'')//attribute3
         list.add(map)
     })
     return list
