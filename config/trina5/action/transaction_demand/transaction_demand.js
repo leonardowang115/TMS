@@ -45,7 +45,44 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
                 }
             }
         }
+    //运力需求导入检验
 
+     logmsg("=======transportation_type====" + row.transportation_type);
+     logmsg("=======equipment_code====" + lines[0].equipment_code);
+
+
+    var equipment_type_box_list=common.arrayList();
+    if (row.transportation_type=='整箱') {
+        equipment_type_box_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[0].equipment_code).findAll()
+        if(common.isNullOrEmpty(equipment_type_box_list)){
+            throw '运输类型为整箱时,车型/箱型只能为具体箱型'
+        }
+
+    }
+    var equipment_type_truck_list=common.arrayList();
+    if (row.transportation_type=='按车') {
+        equipment_type_truck_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[0].equipment_code).findAll()
+        if(common.isNullOrEmpty(equipment_type_truck_list)){
+            throw '运输类型为整车时,车型/箱型只能为具体车型'
+        }
+    }
+    if (row.transportation_type=='按托') {
+        if( lines[0].equipment_code != '公路按托' && lines[0].equipment_code != '公铁按托'){
+            throw '运输类型为按托时,车型/箱型只能为公路按托/公铁按托'
+        }
+    }
+    if (row.transportation_type=='LCL') {
+        if(lines[0].equipment_code!='LCL'){
+            throw '运输类型为LCL时,车型/箱型只能为LCL'
+        }
+    }else if(row.transportation_type=='AIR'){
+        if(lines[0].equipment_code!='AIR'){
+            throw '运输类型为AIR时,车型/箱型只能为AIR'
+        }
+    }
+    if(common.isNullOrEmpty(row.is_attachment_bidding)){
+        throw '是否附件标不能为空'
+    }
     if (!common.isNullOrEmpty(message)) {
         //response.message = message
         //response.messageType = 'error'
@@ -124,4 +161,48 @@ actions.transaction_demand = function($,namespace, request, response) {
     })
     $.queryService.batchInsert("tm_transaction_demand_line",transaction_demand_list);
 
+}
+
+
+//运力需求同步SRM按钮
+actions.transaction_demand_action= function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    //调用装车计划接口并生成日志
+    common.transaction_demand_result($,rows)
+    response.message = "推送成功";
+}
+/*运力需求同步SRM接口日志生成的方法*/
+common.transaction_demand_result=function ($,rows,type) {
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    var result=adapterProtocolService.outputs(null,"build_Loading_plan",rows);
+    var resultData=common.build_Loading_plan_information($,rows)
+    var interface_log_map=common.hashMap()
+    var fail_flag=false
+    var fail_message=""
+    var datas=JSON.parse(result).data
+    datas.forEach(function (data) {
+        if (data.code==200){
+            //更新状态
+            $.queryService.createUpdate("shipment").eq("transaction_demand_no", "TRINA."+data.transaction_demand_no)
+                .set("status", "INITIATED").update()
+        }
+        if (data.code!=200){
+            fail_flag=true
+            fail_message+=data.transaction_demand_no+data.msg
+        }
+    })
+    if (fail_flag){
+        interface_log_map.put("error_message",fail_message);	//异常信息
+        interface_log_map.put("interface_status","20");	//接口状态-异常
+    }else{
+        interface_log_map.put("interface_status","10");	//接口状态-正常
+    }
+    interface_log_map.put("interface_code","build_transaction_demand");	//接口代码
+    interface_log_map.put("interface_name","运力需求同步SRM接口");	//接口描述
+    interface_log_map.put("interface_type","HTTP");	//接口类型
+    interface_log_map.put("external_system","SRM");	//外部系统
+    interface_log_map.put("interface_way","发起");	//接口方式
+    interface_log_map.put("request_data",resultData);	//请求报文
+    interface_log_map.put("response_data",result);	//响应报文
+    $.queryService.insert("interface_log",interface_log_map);
 }
