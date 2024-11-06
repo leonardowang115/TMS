@@ -1,82 +1,4 @@
 
-// 保存订单方法
-actions.save_order = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-
-    /*
-    page中按钮配置includeSubDatasets="true"，会将明细数据一并传后台，结构参考如下：
-    {
-        "attachments": {
-            "rows": [{"id": ""}]
-        },
-        "header": {
-            "id": ""
-        },
-        "lines": {
-            "rows": [{}]
-        }
-    }
-    */
-    var order_id = "";
-    rows.forEach(function (row) {
-        if (row.header.id) {//如果已经ID，则表示此单需要更新，如果没有，则需要新增
-            order_id = row.header.id;
-            row.header.last_update_date = $.now();
-            row.lines.rows.forEach(function (line) {
-                line.order_no = row.header.order_no;
-                line.last_update_date = $.now();
-            });
-            $.queryService.update("in_order_query", row);// 更新整行数据
-            // $.queryService.createUpdate("in_order_query").set("column", value).eq("id", id).update();// 更新数据
-        }
-        else {
-            var rowOrderNew = row.header;
-            $.queryService.insert("in_order", rowOrderNew);
-            order_id = rowOrderNew.id;
-            var lineList = common.arrayList();
-            row.lines.rows.forEach(function (line) {
-                var rowLineNew = line;
-                rowLineNew.order_id = rowOrderNew.id;
-                rowLineNew.order_no = rowOrderNew.order_no;
-                rowLineNew.last_update_date = $.now();
-                lineList.add(rowLineNew);
-            });
-            $.queryService.batchInsert("in_order_line", lineList);// 批量插入数据
-            var attachmentList = common.arrayList();
-            row.attachments.rows.forEach(function (attachment) {
-                var rowAttachmentNew = attachment;
-                rowAttachmentNew.order_id = rowOrderNew.id;
-                rowAttachmentNew.order_no = rowOrderNew.order_no;
-                attachmentList.add(rowAttachmentNew);
-            });
-            $.queryService.batchInsert("in_order_attachment", attachmentList);// 批量插入数据
-        }
-    });
-
-    var redirect = { path: '/l/in_order_page/edit?id=' + order_id }
-    response.code = 'redirect';
-    response.data = redirect;
-    response.message = '保存成功';
-}
-
-// 保存附加方法
-actions.new_order_save_append = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    rows.forEach(function (row) {
-        common.getLogger("***日志示例***").info("row:" + common.toJson(row));
-
-    });
-    response.setCode('dataset_set');
-    response.appendData({
-        name: "in_order_page",
-        value: {
-            "last_update_date": $.now()
-        }
-    });
-}
-
 // 导入方法引用包
 var ReportData = Java.type("logwire.core.meta.report.ReportData");
 var Maps = Java.type("com.google.common.collect.Maps");
@@ -195,7 +117,110 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     }
 }
 
-//获取发送给EU系统的token
+// 接收订单数据-通过adapter接收订单数据
+actions.in_order_interface_import = function ($, namespace, request, response) {
+    var actionData = request.body;
+    // var rows = actionData.selectedRows;
+    var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
+    bodys.forEach(function (row) {
+        var rowOrderNew = row;
+        rowOrderNew.data_source = row.dataSource;
+        rowOrderNew.last_update_date = $.now();
+        rowOrderNew.customer_id = row.customer_name;
+        rowOrderNew.agent_sys_status = "0";
+
+        $.queryService.insert("in_order", rowOrderNew);
+        // var lines = common.arrayList();
+        row.lines.forEach(function (line) {
+            var rowLineNew = line;
+            rowLineNew.order_id = rowOrderNew.id;
+            rowLineNew.order_no = rowOrderNew.order_no;
+            rowLineNew.data_source = row.dataSource;
+            rowLineNew.last_update_date = $.now();
+            $.queryService.insert("in_order_line", rowLineNew);
+        });
+
+        // 需要更新主单的总计
+    });
+    response.code = '200';
+    response.message = '推送成功';
+}
+
+// 保存订单方法-新增和修改订单是保存
+actions.save_order = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+
+    /*
+    page中按钮配置includeSubDatasets="true"，会将明细数据一并传后台，结构参考如下：
+    {
+        "attachments": {
+            "rows": [{"id": ""}]
+        },
+        "header": {
+            "id": ""
+        },
+        "lines": {
+            "rows": [{}]
+        }
+    }
+    */
+    var order_id = "";
+    rows.forEach(function (row) {
+        if (row.header.id) {//如果已经ID，则表示此单需要更新，如果没有，则需要新增
+            order_id = row.header.id;
+            row.header.last_update_date = $.now();
+            row.lines.rows.forEach(function (line) {
+                line.order_no = row.header.order_no;
+                line.last_update_date = $.now();
+            });
+            $.queryService.update("in_order_query", row);// 更新整行数据
+            // $.queryService.createUpdate("in_order_query").set("column", value).eq("id", id).update();// 更新数据
+        }
+        else {
+            var rowOrderNew = row.header;
+            $.queryService.insert("in_order", rowOrderNew);
+            order_id = rowOrderNew.id;
+            var lineList = common.arrayList();
+            row.lines.rows.forEach(function (line) {
+                var rowLineNew = line;
+                rowLineNew.order_id = rowOrderNew.id;
+                rowLineNew.order_no = rowOrderNew.order_no;
+                rowLineNew.last_update_date = $.now();
+                lineList.add(rowLineNew);
+            });
+            $.queryService.batchInsert("in_order_line", lineList);// 批量插入数据
+            var attachmentList = common.arrayList();
+            row.attachments.rows.forEach(function (attachment) {
+                var rowAttachmentNew = attachment;
+                rowAttachmentNew.order_id = rowOrderNew.id;
+                rowAttachmentNew.order_no = rowOrderNew.order_no;
+                attachmentList.add(rowAttachmentNew);
+            });
+            $.queryService.batchInsert("in_order_attachment", attachmentList);// 批量插入数据
+        }
+    });
+
+    var redirect = { path: '/l/in_order_page/edit?id=' + order_id }
+    response.code = 'redirect';
+    response.data = redirect;
+    response.message = '保存成功';
+}
+
+// 新增订单附加方法-在新增时给业务最后更新时间默认为当前时间
+actions.new_order_save_append = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    response.setCode('dataset_set');
+    response.appendData({
+        name: "in_order_page",
+        value: {
+            "last_update_date": $.now()
+        }
+    });
+}
+
+//获取海航（HIH）的token，在推送订单给海航时需要的token
 common.getHIHToken = function ($, request) {
 
     var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "getYCToken", common.hashMap());
@@ -205,7 +230,7 @@ common.getHIHToken = function ($, request) {
     return token;
 }
 
-// 推送订单
+// 推送订单给海航(HIH)-使用adapter
 actions.in_order_push = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -221,7 +246,7 @@ actions.in_order_push = function ($, namespace, request, response) {
     response.message = '操作完成';
 }
 
-// 接口请求参数将map转换为json，在adapter接口配置中使用
+// 推送订单给海航(HIH)时将订单的map转换为json，在adapter接口配置中使用
 common.order_data_toJson = function (request, datas) {
     var bodyArray = common.arrayList();
     datas.forEach(function (data) {
@@ -299,45 +324,7 @@ common.order_data_toJson = function (request, datas) {
     request.bodyText(common.toJson(bodyArray));
 }
 
-
-
-// 接收订单数据
-actions.in_order_interface_import = function ($, namespace, request, response) {
-    var actionData = request.body;
-    // var rows = actionData.selectedRows;
-    var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
-    bodys.forEach(function (row) {
-        var rowOrderNew = row;
-        rowOrderNew.data_source = row.dataSource;
-        rowOrderNew.last_update_date = $.now();
-        rowOrderNew.customer_id = row.customer_name;
-        rowOrderNew.agent_sys_status = "0";
-
-        $.queryService.insert("in_order", rowOrderNew);
-        // var lines = common.arrayList();
-        row.lines.forEach(function (line) {
-            var rowLineNew = line;
-            rowLineNew.order_id = rowOrderNew.id;
-            rowLineNew.order_no = rowOrderNew.order_no;
-            rowLineNew.last_update_date = $.now();
-            $.queryService.insert("in_order_line", rowLineNew);
-        });
-
-        // 需要更新主单的总计
-    });
-    response.code = '200';
-    response.message = '推送成功';
-}
-
-// 更新发放状态
-common.update_release_status = function ($, aa, bb) {
-    // 检查已发放的数量
-    // 已发放的数量包括手工发放的数量和末端发放的数量
-    var sql = "select "
-
-}
-
-// 订单手工发放方法
+// 手工发放订单方法
 actions.manual_release = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -491,4 +478,13 @@ actions.manual_release = function ($, namespace, request, response) {
     response.code = 'refresh';
     response.message = '操作完成';
 }
+
+// 更新发放状态
+common.update_release_status = function ($, aa, bb) {
+    // 检查已发放的数量
+    // 已发放的数量包括手工发放的数量和末端发放的数量
+    var sql = "select "
+
+}
+
 

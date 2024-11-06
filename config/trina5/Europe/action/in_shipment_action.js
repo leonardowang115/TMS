@@ -1,4 +1,4 @@
-// 保存运单方法
+// 保存运单方法-暂时没有使用
 actions.save_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -40,7 +40,7 @@ actions.save_shipment = function ($, namespace, request, response) {
     response.message = '保存成功';
 }
 
-// 推送运单
+// 接口推送运单-暂时没有使用
 actions.in_shipment_push = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -53,8 +53,7 @@ actions.in_shipment_push = function ($, namespace, request, response) {
     response.message = '操作完成';
 }
 
-
-// 接收运单数据
+// 接口接收运单数据
 actions.in_shipment_interface_import = function ($, namespace, request, response) {
     var actionData = request.body;
     var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
@@ -292,7 +291,7 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
     }
 }
 
-// 运单事件更新-adapter
+// 接口接收运单事件更新-adapter
 actions.in_shipment_status_update = function ($, namespace, request, response) {
     var actionData = request.body;
     var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
@@ -366,7 +365,7 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
     }
 }
 
-// 更新运单状态事件-httphandler
+// 接口接收运单事件更新-httphandler
 httpHandlers.update_shipment_status = function ($, httpRequest, httpResponse) {
     var paramsMap = common.hashMap();
     paramsMap.put("$", $);

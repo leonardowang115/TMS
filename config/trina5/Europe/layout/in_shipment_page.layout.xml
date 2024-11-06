@@ -64,7 +64,7 @@
       <default shipment_no="!$$.in_shipment_page.shipment_no"/>
       <default data_source="manual"/>
     </dataset>
-    <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" addJs="false" removeJs="false" title="明细" titleCode="layout.in_shipment_page.statuses">
+    <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" addJs="false" removeJs="false" title="明细" titleCode="layout.in_shipment_page.lines">
       <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_line_search.data_source" width="100" category="data_source"/>
       <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_line_search.agent_shipment_no" width="100"/>
       <field use="lw-list-label" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_line_search.agent_shipment_line_no" width="100"/>

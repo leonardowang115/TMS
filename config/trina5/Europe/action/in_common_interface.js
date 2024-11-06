@@ -15,7 +15,7 @@ var Document = Java.type("logwire.web.service.document.Document");
 /**
  * 下载单个文件
  */
-httpHandlers.downloadAttachment = function ($, httpRequest, httpResponse) {
+httpHandlers.download_file = function ($, httpRequest, httpResponse) {
     var message="";
     var data="";
     var success=true;
@@ -46,13 +46,13 @@ httpHandlers.downloadAttachment = function ($, httpRequest, httpResponse) {
     }
     
 }
-//调用示例：http://127.0.0.1:8080/handler/downloadFile?key=7567dd40ff904853cb3c89dd832654cb52229edc.xlsx
-httpHandlers.downloadAttachment.path = "/downloadFile";
+//调用示例：http://127.0.0.1:8080/handler/download_file?key=7567dd40ff904853cb3c89dd832654cb52229edc.xlsx
+httpHandlers.download_file.path = "/download_file";
 
 /**
  * 下载多个文件，支持用key传多个文件，还可传参数file_name用于zip压缩包的文件名
  */
-httpHandlers.downloadAttachmentList = function ($, httpRequest, httpResponse) {
+httpHandlers.download_file_list = function ($, httpRequest, httpResponse) {
     var message = "";
     var data = "";
     var success = true;
@@ -113,6 +113,6 @@ httpHandlers.downloadAttachmentList = function ($, httpRequest, httpResponse) {
     }
 }
 
-//使用示例： http://127.0.0.1:8080/handler/downloadFileList?key=7567dd40ff904853cb3c89dd832654cb52229edc.xlsx&key=5ed72b6a8b3f8de4e0ce108cad4060bddb9e5435.xlsx
-httpHandlers.downloadAttachmentList.path = "/downloadFileList";
+//使用示例： http://127.0.0.1:8080/handler/download_file_list?key=7567dd40ff904853cb3c89dd832654cb52229edc.xlsx&key=5ed72b6a8b3f8de4e0ce108cad4060bddb9e5435.xlsx
+httpHandlers.download_file_list.path = "/download_file_list";
 
