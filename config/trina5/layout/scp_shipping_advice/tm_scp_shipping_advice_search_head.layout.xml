@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_scp_shipping_advice_search_head" title="发货通知头" titleCode="layout.tm_scp_shipping_advice_search_head" use="lw-search-layout" query="tm_scp_shipping_advice_query" pageLayout="shipping_advice_page_main" keyFields="shipping_advice_no,pi_no,shipping_advice_refer_id" loadData="true" afterPagingRawEvents="line1.refresh">
+<layout name="tm_scp_shipping_advice_search_head" title="发货通知头" titleCode="layout.tm_scp_shipping_advice_search_head" use="lw-search-layout" query="tm_scp_shipping_advice_query" pageLayout="shipping_advice_page_main" keyFields="shipping_advice_no,pi_no,shipping_advice_refer_id" loadData="true" afterPagingRawEvents="line.refresh">
     <toolbar use="lw-search-form">
+        <lw-button-group title="导入"  permission ="" >
+            <item title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\tm_scp_shipping_advice_import" noSelection="true" permission =""/>
+            <item title="国际模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\tm_scp_shipping_advice_oversea_import" noSelection="true" permission =""/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\tm_scp_shipping_advice_import,\scp_shipping_advice_batch_import" noSelection="true"
+                  afterActionEvents="tm_scp_shipping_advice_search_head.refresh"  permission ="">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -42,7 +55,7 @@
         <field use="lw-list-label" width="120" name="shipping_advice_no" title="发货通知单号" titleCode="layout.tm_scp_shipping_advice_search_head.field.shipping_advice_no"/>
         <field use="lw-list-label" width="70" name="status_label" title="状态" titleCode="layout.tm_scp_shipping_advice_search_head.field.status_label"/>
         <field use="lw-list-label" width="85" name="scp_change_status_label" title="取消状态" titleCode="layout.tm_scp_shipping_advice_search_head.field.scp_change_status_label"/>
-        <field use="lw-list-label" width="85" name="zt_status_label" title="自提登记状态" titleCode="layout.tm_scp_shipping_advice_search_head.field.zt_status_label"/>
+        <field use="lw-list-label" width="100" name="zt_status_label" title="自提登记状态" titleCode="layout.tm_scp_shipping_advice_search_head.field.zt_status_label"/>
         <field use="lw-list-label" width="70" name="order_type" title="订单类型" titleCode="layout.tm_scp_shipping_advice_search_head.field.order_type"/>
         <field use="lw-list-label" width="90" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_scp_shipping_advice_search_head.field.rr_quarter"/>
         <field use="lw-list-label" width="100" name="channel" title="销售类型" titleCode="layout.tm_scp_shipping_advice_search_head.field.channel"/>

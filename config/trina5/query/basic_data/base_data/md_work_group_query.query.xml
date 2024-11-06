@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_work_group_query" model="md_base_data" verboseName="物流工作组基础数据" sql="md_work_group_query.query_type = 'WORK_GROUP'">
+</query>
