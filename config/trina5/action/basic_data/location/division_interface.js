@@ -15,6 +15,7 @@ httpHandlers.china_district_division = {
             //获取上游IPAAS传输过来的中国行政区域
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
+            logger.info("==============1111================" + common.isNullOrEmptyNew(jsonText))
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
@@ -64,6 +65,7 @@ httpHandlers.china_district_division = {
            if(CountryOperationType == "新增"){
                map.put("refer_id",Mdmid);//外部系统ID
                map.put("is_active","是");//是否生效
+               map.put("division_type","district");//行政区类型
                var districtDate = $.queryService.select("md_division_query").eq("code", DistrictCode).find();
                if(districtDate==null){
                   $.queryService.insert("md_division_query", map); 
@@ -75,6 +77,7 @@ httpHandlers.china_district_division = {
                   var cityMap =common.hashMap();
                     cityMap.put("type","division");//默认行政区域
                     cityMap.put("is_active","是");//是否生效
+                    cityMap.put("division_type","city");//行政区类型
                     cityMap.put("full_name",CountryNameCn+ProvinceNameCn+CityNameCn);//中文全称
                     cityMap.put("english_full_name",CountryNameEn+ProvinceNameEn+CityNameEn);//英文全称
                     cityMap.put("code",CityCode);//市编码
@@ -165,6 +168,7 @@ httpHandlers.province_division = {
             var ChineseSplicing =row.ChineseSplicing;//中文拼接
             //写入地址信息表
             map.put("type","division");//默认行政区域
+            map.put("division_type","province");//行政区类型
             map.put("full_name",ChineseSplicing);//中文全称
             map.put("english_full_name",EnglishSplicing);//英文全称
             map.put("code",ProvinceCode);//省州郡编码
@@ -253,6 +257,7 @@ httpHandlers.country_division = {
             var ChineseSplicing =row.ChineseSplicing;//中文拼接
             //写入地址信息表
             map.put("type","division");//默认行政区域
+            map.put("division_type","country");//行政区类型
             map.put("full_name",ChineseSplicing);//中文全称
             map.put("english_full_name",EnglishSplicing);//英文全称
             map.put("code",CountryCode);//国家编码
