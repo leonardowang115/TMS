@@ -1,3 +1,44 @@
+// 保存运单方法
+actions.save_shipment = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+
+    var shipment_id = "";
+    rows.forEach(function (row) {
+        if (row.header.id) {//如果已经ID，则表示此单需要更新，如果没有，则需要新增
+            shipment_id = row.header.id;
+            row.header.last_update_date = $.now();
+            $.queryService.update("in_shipment_query", row);// 更新整行数据
+        }
+        else {
+            var rowHeaderNew = row.header;
+            $.queryService.insert("in_shipment", rowHeaderNew);
+            shipment_id = rowHeaderNew.id;
+            var lineList = common.arrayList();
+            row.lines.rows.forEach(function (line) {
+                var rowLineNew = line;
+                rowLineNew.shipment_id = rowHeaderNew.id;
+                rowLineNew.shipment_no = rowHeaderNew.shipment_no;
+                rowLineNew.last_update_date = $.now();
+                lineList.add(rowLineNew);
+            });
+            $.queryService.batchInsert("in_shipment_line", lineList);// 批量插入数据
+            var statusList = common.arrayList();
+            row.status.rows.forEach(function (statu) {
+                var rowStatusNew = statu;
+                rowStatusNew.shipment_id = rowHeaderNew.id;
+                rowStatusNew.shipment_no = rowHeaderNew.shipment_no;
+                statusList.add(rowStatusNew);
+            });
+            $.queryService.batchInsert("in_shipment_status", statusList);// 批量插入数据
+        }
+    });
+
+    var redirect = { path: '/l/in_shipment_page/edit?id=' + shipment_id }
+    response.code = 'redirect';
+    response.data = redirect;
+    response.message = '保存成功';
+}
 
 // 推送运单
 actions.in_shipment_push = function ($, namespace, request, response) {

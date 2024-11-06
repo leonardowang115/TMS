@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <layout name="in_shipment_status_config_search" title="运单事件配置查询" titleCode="layout.in_shipment_status_config_search" use="lw-search-layout" loadData="true" pageLayout="in_shipment_status_config_page" query="in_shipment_status_config_query" keyFields="">
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
-        <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+        <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
         <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">

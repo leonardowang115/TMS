@@ -5,12 +5,11 @@
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_page.back"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_panel.showDialog" noSelection="true"/>
-
   </toolbar>
   <lw-form use="lw-form-card" title="运单详情" titleCode="in_shipment_page.title">
     <field use="lw-text" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_page.agent_shipment_no" colspan="6" editable="true"/>
     <field use="lw-text" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_page.shipment_no" colspan="6" editable="true"/>
-    <field use="lw-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_page.data_source" colspan="6" editable="true" category="data_source" />
+    <field use="lw-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_page.data_source" colspan="6" editable="true" category="data_source"/>
     <field use="lw-select" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_page.execute_bu" colspan="6" editable="true" category="bu"/>
     <lw-date title="业务最后更新时间" use="lw-date" colspan="6" name="last_update_date" type="datetime" enabled="false"/>
     <field use="lw-text" name="agent_id" title="货代ID" titleCode="layout.in_shipment_page.agent_id" colspan="6" editable="true"/>
@@ -23,7 +22,7 @@
     <field use="lw-text" name="total_volumn" title="总体积" titleCode="layout.in_shipment_page.total_volumn" colspan="6" editable="false"/>
     <field use="lw-text" name="total_weight" title="总毛重" titleCode="layout.in_shipment_page.total_weight" colspan="6" editable="false"/>
     <field use="lw-text" name="total_mw" title="总兆瓦" titleCode="layout.in_shipment_page.total_mw" colspan="6" editable="false"/>
-    <field use="lw-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_page.transport_mode" colspan="6" editable="true"  category="transport_mode"/>
+    <field use="lw-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_page.transport_mode" colspan="6" editable="true" category="transport_mode"/>
     <field use="lw-text" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_page.truck_mode" colspan="6" editable="true"/>
     <field use="lw-text" name="truck_no" title="车牌" titleCode="layout.in_shipment_page.truck_no" colspan="6" editable="true"/>
     <field use="lw-text" name="driver_name" title="司机" titleCode="layout.in_shipment_page.driver_name" colspan="6" editable="true"/>
@@ -61,17 +60,17 @@
     <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_page.agent_remark" colspan="6" editable="true"/>
   </lw-form>
   <div use="lw-tabs">
-    <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="明细" addJs="true" removeJs="true">
-      <field use="lw-list-label" name="shipment_id" title="运单ID" titleCode="layout.in_shipment_line_search.shipment_id" width="100"/>
+    <dataset name="in_shipment_page__lines" query="in_shipment_line">
+      <default shipment_no="!$$.in_shipment_page.shipment_no"/>
+      <default data_source="manual"/>
+    </dataset>
+    <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" addJs="false" removeJs="false" title="明细" titleCode="layout.in_shipment_page.statuses">
+      <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_line_search.data_source" width="100" category="data_source"/>
       <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_line_search.agent_shipment_no" width="100"/>
       <field use="lw-list-label" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_line_search.agent_shipment_line_no" width="100"/>
-      <field use="lw-list-label" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_line_search.shipment_no" width="100"/>
       <field use="lw-list-label" name="shipment_line_no" title="TMS运单行号" titleCode="layout.in_shipment_line_search.shipment_line_no" width="100"/>
-      <field use="lw-list-label" name="order_id" title="TMS运输订单ID" titleCode="layout.in_shipment_line_search.order_id" width="100"/>
       <field use="lw-list-label" name="order_no" title="TMS运输订单号" titleCode="layout.in_shipment_line_search.order_no" width="100"/>
-      <field use="lw-list-label" name="order_line_id" title="TMS运输订单行ID" titleCode="layout.in_shipment_line_search.order_line_id" width="100"/>
       <field use="lw-list-label" name="order_line_no" title="TMS运输订单行号" titleCode="layout.in_shipment_line_search.order_line_no" width="100"/>
-      <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.in_shipment_line_search.data_source" width="100"/>
       <field use="lw-list-label" name="qty" title="发运数量" titleCode="layout.in_shipment_line_search.qty" width="100"/>
       <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_shipment_line_search.releases_batch" width="100"/>
       <field use="lw-list-label" name="lot_no" title="Lot No 柜号" titleCode="layout.in_shipment_line_search.lot_no" width="100"/>
@@ -91,14 +90,20 @@
       <field use="lw-list-text" name="pod_file_url" title="POD文件下载地址" titleCode="layout.in_shipment_line_search.pod_file_url" width="100"/>
       <field use="lw-list-text" name="pod_file" title="POD文件" titleCode="layout.in_shipment_line_search.pod_file" width="100"/>
       <field use="lw-list-text" name="sign_qty" title="签收数量" titleCode="layout.in_shipment_line_search.sign_qty" width="100"/>
+      <!-- <field use="lw-list-label" name="shipment_id" title="运单ID" titleCode="layout.in_shipment_line_search.shipment_id" width="100"/> -->
+      <!-- <field use="lw-list-label" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_line_search.shipment_no" width="100"/> -->
+      <!-- <field use="lw-list-label" name="order_id" title="TMS运输订单ID" titleCode="layout.in_shipment_line_search.order_id" width="100"/> -->
+      <!-- <field use="lw-list-label" name="order_line_id" title="TMS运输订单行ID" titleCode="layout.in_shipment_line_search.order_line_id" width="100"/> -->
     </list>
-    <list index="true" multiple="true" name="statuses" height="200" use="lw-item-list" addJs="true" removeJs="true" title="事件">
-      <field use="lw-list-label" name="shipment_id" title="运单ID" titleCode="layout.in_shipment_status_search.shipment_id" width="100"/>
+    <dataset name="in_shipment_page__statuses" query="in_shipment_status">
+      <default shipment_no="!$$.in_shipment_page.shipment_no"/>
+      <default data_source="manual"/>
+    </dataset>
+    <list index="true" multiple="true" name="statuses" height="200" use="lw-item-list" addJs="false" removeJs="false" title="事件" titleCode="layout.in_shipment_page.statuses">
+      <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100" category="data_source"/>
       <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_status_search.agent_shipment_no" width="100"/>
       <field use="lw-list-label" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_status_search.agent_shipment_line_no" width="100"/>
-      <field use="lw-list-label" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_status_search.shipment_no" width="100"/>
-      <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100"/>
-      <field use="lw-list-label" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100"/>
+      <field use="lw-list-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100" category="event_name"/>
       <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_search.agent_remark" width="100"/>
       <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="date"/>
       <field use="lw-list-label" name="event_date2" title="事件说明时间2" titleCode="layout.in_shipment_status_search.event_date2" width="100" enabledJs="false" editable="false" type="date"/>
@@ -115,9 +120,11 @@
       <field use="lw-list-label" name="event_number3" title="事件说明数字3" titleCode="layout.in_shipment_status_search.event_number3" width="100"/>
       <field use="lw-list-label" name="event_number4" title="事件说明数字4" titleCode="layout.in_shipment_status_search.event_number4" width="100"/>
       <field use="lw-list-label" name="event_number5" title="事件说明数字5" titleCode="layout.in_shipment_status_search.event_number5" width="100"/>
+      <!-- <field use="lw-list-label" name="shipment_id" title="运单ID" titleCode="layout.in_shipment_status_search.shipment_id" width="100"/> -->
+      <!-- <field use="lw-list-label" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_status_search.shipment_no" width="100"/> -->
     </list>
   </div>
-  <lw-panel name="add_order_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="添加订单对话框" showOnCreate="true">
+  <lw-panel name="add_order_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="添加订单对话框" dialogTitleCode="layout.in_shipment_page.add_order_panel" showOnCreate="true">
     <dataset name="order_line_release_search" query="in_order_line_query">
       <restriction order__execute_bu.eq.1="!$$.in_shipment_page.execute_bu"/>
       <restriction order__agent_id.eq.1="!$$.in_shipment_page.agent_id"/>
@@ -125,11 +132,11 @@
       <restriction order__business_type.eq.1="!$$.in_shipment_page.business_type"/>
       <restriction order__lane_type.eq.1="!$$.in_shipment_page.lane_type"/>
     </dataset>
-    <layout name="order_line_release_search" title="发放" query="in_order_line_query" use="lw-search-layout" loadData="true" keyFields="order_line_no">
+    <layout name="order_line_release_search" title="待发放订单查询" titleCode="layout.order_line_release_search.title" query="in_order_line_query" use="lw-search-layout" loadData="true" keyFields="order_line_no">
       <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
-        <button use="lw-button" title="发放" titleCode="layout.in_order_search.release" event="action" enabledJs="true" action="manual_release" auxJs="var aux = { data:$$.in_shipment_page,type:'add'}; aux"/>
+        <button use="lw-button" title="发放" titleCode="layout.order_line_release_search.release" event="action" enabledJs="true" action="manual_release" auxJs="var aux = { data:$$.in_shipment_page,type:'add'}; aux"/>
       </toolbar>
-      <lw-form-card title="订单明细" expand="true">
+      <lw-form-card title="订单明细" titleCode="layout.order_line_release_search.form" expand="true">
         <list name="order_line_release_list" use="lw-list" subDatasetName="order_line_release_search" index="true" multiple="true" height="400">
           <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100"/>
           <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>

@@ -3,10 +3,10 @@
     <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
         <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
         <button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
-        <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_status_config_page.back"/>
+        <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_status_config_page.back"/>
         <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     </toolbar>
-    <lw-form use="lw-form-card" title="运单事件配置详情" titleCode="in_shipment_status_config_page.title">
+    <lw-form use="lw-form-card" title="运单事件配置详情" titleCode="layout.in_shipment_status_config_page">
         <field use="lw-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_config_page.event_name" colspan="6" editable="true" category="event_name" />
         <field use="lw-select" name="agent_remark" title="代理备注字段" titleCode="layout.in_shipment_status_config_page.agent_remark" colspan="6" editable="true" category="event_update_column" />
         <field use="lw-select" name="event_date1" title="时间1字段" titleCode="layout.in_shipment_status_config_page.event_date1" colspan="6" editable="true" category="event_update_column"/>
