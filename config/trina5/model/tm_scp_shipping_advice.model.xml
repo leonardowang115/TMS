@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="发货通知">
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="发货通知">
     <fields>
         <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
@@ -37,7 +37,7 @@
         </string>
         <choice choicesCategory="lot是否后置" decimalPlaces="0" length="150" titleCode="model.tm_scp_shipping_advice.is_lot_post" name="is_lot_post" nullable="true" primaryKey="false" verboseName="lot是否后置" defaultValue="0"/>
         <string decimalPlaces="0" length="200" name="log_work_group" nullable="true" titleCode="model.tm_scp_shipping_advice.log_work_group" primaryKey="false" verboseName="物流工作组"/>
-        <choice choicesCategory="is_shut" decimalPlaces="0" length="150" name="is_shut" titleCode="model.tm_scp_shipping_advice.is_shut" nullable="true" primaryKey="false" verboseName="是否关闭" defaultValue="open"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="150" name="is_shut" titleCode="model.tm_scp_shipping_advice.is_shut" nullable="true" primaryKey="false" verboseName="是否关闭" defaultValue="0"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_changed" titleCode="model.tm_scp_shipping_advice.is_changed" nullable="true" primaryKey="false" verboseName="是否被内部SO接口更新明细" defaultValue="0"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_send_email" titleCode="model.tm_scp_shipping_advice.is_send_email" nullable="true" primaryKey="false" verboseName="是否发送自提邮件" defaultValue="0"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_scp_update" titleCode="model.tm_scp_shipping_advice.is_scp_update" nullable="true" primaryKey="false" verboseName="是否scp接口更新" defaultValue="0"/>
