@@ -16,7 +16,7 @@ httpHandlers.china_district_division = {
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
-            if (common.isNullOrEmpty(jsonText)) {
+            if (common.isNullOrEmptyNew(jsonText)) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
             }
             var row = JSON.parse(jsonText);
@@ -141,7 +141,7 @@ httpHandlers.province_division = {
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
-            if (common.isNullOrEmpty(jsonText)) {
+            if (common.isNullOrEmptyNew(jsonText)) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
             }
             var row = JSON.parse(jsonText);
@@ -232,7 +232,7 @@ httpHandlers.country_division = {
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
-            if (common.isNullOrEmpty(jsonText)) {
+            if (common.isNullOrEmptyNew(jsonText)) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
             }
             var row = JSON.parse(jsonText);
