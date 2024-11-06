@@ -6,12 +6,12 @@
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_panel.showDialog" noSelection="true"/>
   </toolbar>
-  <lw-form use="lw-form-card" title="运单详情" titleCode="in_shipment_page.title">
+  <lw-form use="lw-form-card" title="运单详情" titleCode="layout.in_shipment_page">
     <field use="lw-text" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_page.agent_shipment_no" colspan="6" editable="true"/>
     <field use="lw-text" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_page.shipment_no" colspan="6" editable="true"/>
     <field use="lw-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_page.data_source" colspan="6" editable="true" category="data_source"/>
     <field use="lw-select" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_page.execute_bu" colspan="6" editable="true" category="bu"/>
-    <lw-date title="业务最后更新时间" use="lw-date" colspan="6" name="last_update_date" type="datetime" enabled="false"/>
+    <lw-date title="业务最后更新时间" titleCode="layout.in_shipment_page.last_update_date" use="lw-date" colspan="6" name="last_update_date" type="datetime" enabled="false"/>
     <field use="lw-text" name="agent_id" title="货代ID" titleCode="layout.in_shipment_page.agent_id" colspan="6" editable="true"/>
     <field use="lw-text" name="agent_name" title="货代名称" titleCode="layout.in_shipment_page.agent_name" colspan="6" editable="true"/>
     <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_shipment_page.order_type" colspan="6" editable="true" category="order_type"/>
