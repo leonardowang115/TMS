@@ -2,21 +2,38 @@
 <layout name="in_order_attachment_search" title="订单附件查询" titleCode="layout.in_order_attachment_search" use="lw-search-layout" loadData="true" pageLayout="in_order_attachment_page" query="in_order_attachment_query" keyFields="">
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
         <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
-        <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
     </toolbar>
     <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
+        <field use="lw-list-label" name="order__opi_no" title="PO" titleCode="layout.in_order_search.opi_no" width="100"/>
         <field use="lw-list-select" name="order__execute_bu" title="执行BU" titleCode="layout.in_order_search.execute_bu" width="100" category="execute_bu" enabled="false"/>
         <field use="lw-list-label" name="order__inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/>
-        <field use="lw-list-label" name="order__opi_no" title="PO" titleCode="layout.in_order_search.opi_no" width="100"/>
-        <field use="lw-list-label" name="order__agent_id" title="货代ID" titleCode="layout.in_order_search.agent_id" width="100"/>
-        <field use="lw-list-label" name="order__agent_name" title="货代" titleCode="layout.in_order_search.agent_name" width="100"/>
-        <field use="lw-list-label" name="order__customer_id" title="客户ID" titleCode="layout.in_order_search.customer_id" width="100"/>
+        <field use="lw-list-label" name="order__customer_pi_no" title="客户PI" titleCode="layout.in_order_search.customer_pi_no" width="100"/>
         <field use="lw-list-label" name="order__customer_name" title="客户名称" titleCode="layout.in_order_search.customer_name" width="100"/>
+        <field use="lw-list-label" name="order__agent_name" title="货代" titleCode="layout.in_order_search.agent_name" width="100"/>
         <field use="lw-list-select" name="order__order_type" title="订单类型" titleCode="layout.in_order_search.order_type" width="100" category="order_type" enabled="false"/>
         <field use="lw-list-select" name="order__business_type" title="业务类型" titleCode="layout.in_order_search.business_type" width="100" category="business_type" enabled="false"/>
         <field use="lw-list-select" name="order__lane_type" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="150" category="lane_type" enabled="false"/>
-        <!-- <field use="lw-list-label" name="order_id" title="运输订单ID" titleCode="layout.in_order_attachment_search.order_id" width="100"/> -->
+        <field use="lw-list-label" name="order__work_group" title="物流工作组" titleCode="layout.in_order_search.work_group" width="100"/>
+        <field use="lw-list-select" name="order__channel" title="渠道" titleCode="layout.in_order_search.channel" width="100" category="business_type" enabled="false" />
+        <field use="lw-list-label" name="order__ship_line" title="航线(船公司)" titleCode="layout.in_order_search.ship_line" width="100"/>
+        <field use="lw-list-label" name="order__ship_name" title="船名" titleCode="layout.in_order_search.ship_name" width="100"/>
+        <field use="lw-list-label" name="order__voyage_number" title="航次" titleCode="layout.in_order_search.voyage_number" width="100"/>
+        <field use="lw-list-label" name="order__bl_no" title="提单号" titleCode="layout.in_order_search.bl_no" width="100"/>
+        <field use="lw-list-label" name="order__container_no" title="集装箱号" titleCode="layout.in_order_search.container_no" width="100"/>
+        <field use="lw-list-label" name="order__seal_no" title="铅封号" titleCode="layout.in_order_search.seal_no" width="100"/>
+        <field use="lw-list-label" name="order__latest_eta" title="最新预期到达日期" titleCode="layout.in_order_search.latest_eta" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="order__original_eta" title="原始预计到达日期" titleCode="layout.in_order_search.original_eta" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="order__source_port_name" title="中国起运港" titleCode="layout.in_order_search.source_port_name" width="100"/>
+        <field use="lw-list-label" name="order__source_location_name" title="起运地" titleCode="layout.in_order_search.source_location_name" width="100"/>
+        <field use="lw-list-select" name="order__sour_location_type" title="起运地类型" titleCode="layout.in_order_search.sour_location_type" width="100" category="business_type" enabled="false"/>
+        <field use="lw-list-label" name="order__dest_location_name" title="目的地" titleCode="layout.in_order_search.dest_location_name" width="100"/>
+        <field use="lw-list-select" name="order__dest_location_type" title="目的地类型" titleCode="layout.in_order_search.dest_location_type" width="100" category="business_type" enabled="false"/>
+        <field use="lw-list-label" name="order__dest_location_contact" title="目的地联系人" titleCode="layout.in_order_search.dest_location_contact" width="100"/>
+        <field use="lw-list-label" name="order__dest_location_contact_tel" title="目的地联系电话" titleCode="layout.in_order_search.dest_location_contact_tel" width="100"/>
+        <field use="lw-list-label" name="order__dest_location_contact_email" title="目的地电邮" titleCode="layout.in_order_search.dest_location_contact_email" width="100"/>
+        <field use="lw-list-label" name="order__owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
+        <field use="lw-list-label" name="order__owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="100"/>
         <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="100"/>
         <field use="lw-list-select" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100" category="attachment_type" enabled="false"/>
         <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="100" enabled="false"/>

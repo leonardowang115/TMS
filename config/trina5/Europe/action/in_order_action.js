@@ -15,7 +15,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
     var importNew = common.import_head($, request.body.aux.fileNames[0].code, request.body.aux.fileNames[0].fileName);
     var importlines = common.arrayList();// 导入记录明细list
-    common.getLogger("***日志示例***").info("rows:" + common.toJson(rows));
 
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
@@ -23,27 +22,25 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         // row内容示例 :{header={_file_Name=订到导入测试.xlsx, _row_data=[VV004, null, null], bl=VV004, _row_num=2, _sheet_name=欧洲订单导入}}
 
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
-        var orderRow = $.queryService.select("in_order").eq("container_no", row.order__container_no).find(); // 暂时根据集装箱号查询查询数据
+        var orderRow = $.queryService.select("in_order").eq("opi_no", row.order__opi_no).eq("container_no", row.order__container_no).find(); // 暂时根据集装箱号查询查询数据
         if (!orderRow) {
             var rowOrderNew = common.hashMap();
-            rowOrderNew.data_source = "import";
+            rowOrderNew.data_source = "input";
             rowOrderNew.data_source_no = importNew.import_no;
             rowOrderNew.last_update_date = $.now();
-            rowOrderNew.customer_id = row.order__customer_name;
             rowOrderNew.agent_sys_status = "0";
-            rowOrderNew.agent_sys = "AGENT";
+            // rowOrderNew.agent_sys = "AGENT";
             rowOrderNew.opi_no = row.order__opi_no;
             rowOrderNew.customer_pi_no = row.order__customer_pi_no;
             rowOrderNew.inco_term = row.order__inco_term;
             rowOrderNew.execute_bu = row.order__execute_bu;
             rowOrderNew.customer_name = row.order__customer_name;
+            rowOrderNew.agent_name = row.order__agent_name;
             rowOrderNew.order_type = row.order__order_type;
             rowOrderNew.business_type = row.order__business_type;
             rowOrderNew.lane_type = row.order__lane_type;
             rowOrderNew.work_group = row.order__work_group;
             rowOrderNew.owner = row.order__owner;
-            rowOrderNew.agent_id = row.order__agent_id;
-            rowOrderNew.agent_name = row.order__agent_name;
             rowOrderNew.channel = row.order__channel;
             rowOrderNew.ship_line = row.order__ship_line;
             rowOrderNew.ship_name = row.order__ship_name;
@@ -52,57 +49,62 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowOrderNew.seal_no = row.order__seal_no;
             rowOrderNew.latest_eta = row.order__latest_eta;
             rowOrderNew.original_eta = row.order__original_eta;
-            rowOrderNew.source_port_id = row.order__source_port_id;
             rowOrderNew.source_port_name = row.order__source_port_name;
-            rowOrderNew.source_location_id = row.order__source_location_id;
+            rowOrderNew.sour_location_type = row.order__sour_location_type;
             rowOrderNew.source_location_name = row.order__source_location_name;
-            rowOrderNew.source_stock_code = row.order__source_stock_code;
-            rowOrderNew.dest_location_id = row.order__dest_location_id;
+            rowOrderNew.dest_location_type = row.order__dest_location_type;
             rowOrderNew.dest_location_name = row.order__dest_location_name;
-            rowOrderNew.dest_stock_code = row.order__dest_stock_code;
-            rowOrderNew.dest_location_country = row.order__dest_location_country;
-            rowOrderNew.dest_location_postal = row.order__dest_location_postal;
-            rowOrderNew.dest_location_description = row.order__dest_location_description;
             rowOrderNew.dest_location_contact = row.order__dest_location_contact;
             rowOrderNew.dest_location_contact_tel = row.order__dest_location_contact_tel;
             rowOrderNew.dest_location_contact_email = row.order__dest_location_contact_email;
             rowOrderNew.owner_remark = row.order__owner_remark;
-            $.queryService.insert("in_order", rowOrderNew);
-            orderRow = rowOrderNew;
+            var check_str = common.complete_order_information($, rowOrderNew);
+            if (check_str || check_str != "") {// 如果存在错误信息，则不新增订单
+                lineErrorMsg += check_str;
+            }
+            else {
+                $.queryService.insert("in_order", rowOrderNew);
+                orderRow = rowOrderNew;
+            }
+        }
+        if (!lineErrorMsg || lineErrorMsg == "") {// 如果不存在错误信息，则继续新增明细数据
+            var rowLineNew = common.hashMap();
+            // 判断明细是否已经导入，如果已导入，不允许再次导入
+            rowLineNew.order_id = orderRow.id;
+            rowLineNew.order_no = orderRow.order_no;
+            rowLineNew.last_update_date = $.now();
+            rowLineNew.releases_batch = row.releases_batch;
+            rowLineNew.lot_no = row.lot_no;
+            rowLineNew.so_no = row.so_no;
+            rowLineNew.so_line_no = row.so_line_no;
+            rowLineNew.product_id = row.product_id;
+            rowLineNew.product = row.product;
+            rowLineNew.product_category1 = row.product_category1;
+            rowLineNew.product_category2 = row.product_category2;
+            rowLineNew.product_category3 = row.product_category3;
+            rowLineNew.power = row.power;
+            rowLineNew.pallets = row.pallets;
+            rowLineNew.qty_per_pallet = row.qty_per_pallet;
+            rowLineNew.qty = row.qty;
+            rowLineNew.line_mw = row.line_mw;
+            rowLineNew.weight = row.weight;
+            rowLineNew.volumn = row.volumn;
+            $.queryService.insert("in_order_line", rowLineNew);
+
+            // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
+            var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_order_line where order_id = " + orderRow.id + " "); // 查询数据
+            orderRow.total_qty = updateLists[0].qty;
+            orderRow.total_weight = updateLists[0].weight;
+            orderRow.total_mw = updateLists[0].line_mw;
+            orderRow.total_volumn = updateLists[0].volumn;
+            $.queryService.update("in_order", orderRow);// 更新整行数据
         }
 
-        var rowLineNew = common.hashMap();
-        rowLineNew.order_id = orderRow.id;
-        rowLineNew.order_no = orderRow.order_no;
-        rowLineNew.last_update_date = $.now();
-        rowLineNew.releases_batch = row.releases_batch;
-        rowLineNew.lot_no = row.lot_no;
-        rowLineNew.so_no = row.so_no;
-        rowLineNew.so_line_no = row.so_line_no;
-        rowLineNew.product_id = row.product_id;
-        rowLineNew.product = row.product;
-        rowLineNew.product_category1 = row.product_category1;
-        rowLineNew.product_category2 = row.product_category2;
-        rowLineNew.product_category3 = row.product_category3;
-        rowLineNew.power = row.power;
-        rowLineNew.pallets = row.pallets;
-        rowLineNew.qty_per_pallet = row.qty_per_pallet;
-        rowLineNew.qty = row.qty;
-        rowLineNew.line_mw = row.line_mw;
-        rowLineNew.weight = row.weight;
-        rowLineNew.volumn = row.volumn;
-        $.queryService.insert("in_order_line", rowLineNew);
-
-        // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
-        var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_order_line where order_id = " + orderRow.id + " "); // 查询数据
-        orderRow.total_qty = updateLists[0].qty;
-        orderRow.total_weight = updateLists[0].weight;
-        orderRow.total_mw = updateLists[0].line_mw;
-        orderRow.total_volumn = updateLists[0].volumn;
-        $.queryService.update("in_order", orderRow);// 更新整行数据
-
+        if (lineErrorMsg || lineErrorMsg != "") {
+            failCount++;
+        }
         errorMsg += lineErrorMsg;
-        var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "订单" + orderRow.order_no + "明细" + rowLineNew.order_line_no, lineErrorMsg);//导入记录明细map
+        var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "PO【" + row.order__opi_no + "】集装箱【" + row.order__container_no + "】Batch【" + row.releases_batch + "】LotNo【" + row.lot_no + "】SO【" + row.so_no + "】SOLine【" + row.so_line_no + "】", lineErrorMsg);//导入记录明细map
         importlines.add(importLineNew);
 
     });
@@ -115,6 +117,67 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     else {
         response.message = "导入完成，共" + rows.length + "条。";
     }
+}
+
+// 公共方法
+common.complete_order_information = function ($, order_row) {
+    var lineErrorMsg = "";
+    // 根据客户名称写入客户id
+    var customer_rows = $.queryService.select("md_party").eq("name", order_row.customer_name).findAll(); // 查询数据
+    if (customer_rows.size() == 1) {
+        order_row.customer_id = customer_rows[0].id;
+    }
+    else {
+        lineErrorMsg += "查找客户【"+order_row.customer_name+"】出错，未维护客户或维护了相同的客户。";
+
+    }
+    // 根据货代（承运商）名称写入货代id
+    var agent_rows = $.queryService.select("md_party").eq("name", order_row.agent_name).findAll(); // 查询数据
+    if (agent_rows.size() == 1) {
+        order_row.agent_id = agent_rows[0].id;
+    }
+    else {
+        lineErrorMsg += "查找承运商【"+order_row.agent_name+"】出错，未维护承运商或维护了相同的承运商。";
+
+    }
+    // 根据港口名称写入港口id
+    var source_port_rows = $.queryService.select("md_port_query").eq("name", order_row.source_port_name).findAll(); // 查询数据
+    if (source_port_rows.size() == 1) {
+        order_row.source_port_id = source_port_rows[0].id;
+    }
+    else {
+        lineErrorMsg += "查找港口【"+order_row.source_port_name+"】出错，未维护港口或维护了相同的港口。";
+
+    }
+    // 根据发货地址名称写入发货地相关信息
+    var sour_rows = $.queryService.select("md_location").eq("name", order_row.source_location_name).in("type", "location,transportation,warehouse").findAll(); // 查询数据
+    if (sour_rows.size() == 1) {
+        order_row.source_location_id = sour_rows[0].id;
+        order_row.sour_location_country = sour_rows[0].iso1;
+        order_row.sour_location_postal = sour_rows[0].postal_code;
+        order_row.sour_location_description = sour_rows[0].description;
+        if (sour_rows[0].type == "warehouse") {
+            order_row.sour_stock_code = sour_rows[0].code;
+        }
+    }
+    else {
+        lineErrorMsg += "查找发货地址【"+order_row.source_location_name+"】出错，未维护地址或维护了相同的地址。";
+    }
+    // 根据收货地址名称写入收货地相关信息
+    var dest_rows = $.queryService.select("md_location").eq("name", order_row.dest_location_name).in("type", "location,transportation,warehouse").findAll(); // 查询数据
+    if (dest_rows.size() == 1) {
+        order_row.dest_location_id = dest_rows[0].id;
+        order_row.dest_location_country = dest_rows[0].iso1;
+        order_row.dest_location_postal = dest_rows[0].postal_code;
+        order_row.dest_location_description = dest_rows[0].description;
+        if (dest_rows[0].type == "warehouse") {
+            order_row.dest_stock_code = dest_rows[0].code;
+        }
+    }
+    else {
+        lineErrorMsg += "查找收货地址【"+order_row.dest_location_name+"】出错，未维护地址或维护了相同的地址。";
+    }
+    return lineErrorMsg;
 }
 
 // 接收订单数据-通过adapter接收订单数据
@@ -488,3 +551,30 @@ common.update_release_status = function ($, aa, bb) {
 }
 
 
+// 设置仓库编码
+actions.set_sour_warehouse_code = function ($, namespace, request, reponse) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;//当前页面的数据
+    if (rows[0].source_type != "warehouse") {
+        rows[0].sour_stock_code == null;
+        reponse.setCode('dataset_set')
+        reponse.appendData({
+            name: 'in_order_page',
+            value: rows[0]
+        });
+    }
+}
+
+// 设置仓库编码
+actions.set_dest_warehouse_code = function ($, namespace, request, reponse) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;//当前页面的数据
+    if (rows[0].dest_type != "warehouse") {
+        rows[0].dest_stock_code == null;
+        reponse.setCode('dataset_set')
+        reponse.appendData({
+            name: 'in_order_page',
+            value: rows[0]
+        });
+    }
+}

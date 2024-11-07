@@ -4,8 +4,6 @@
         <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     </toolbar>
     <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
-        <!-- <field use="lw-list-label" name="shipment_id" title="运单ID" titleCode="layout.in_shipment_line_search.shipment_id" width="100"/> -->
-
         <field use="lw-list-label" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_line_search.shipment_no" width="100"/>
         <field use="lw-list-label" name="shipment_line_no" title="TMS运单行号" titleCode="layout.in_shipment_line_search.shipment_line_no" width="100"/>
         <field use="lw-list-select" name="shipment__execute_bu" title="执行BU" titleCode="layout.in_shipment_search.execute_bu" width="100" category="execute_bu"/>

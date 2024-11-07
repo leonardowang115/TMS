@@ -14,13 +14,11 @@
   <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
     <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_order_search.data_source" width="100"/>
-    <!-- <field use="lw-list-label" name="data_source_no" title="数据来源单号" titleCode="layout.in_order_search.data_source_no" width="100"/> -->
     <field use="lw-list-label" name="execute_bu_label" title="执行BU" titleCode="layout.in_order_search.execute_bu" width="100"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/>
     <field use="lw-list-label" name="opi_no" title="PO" titleCode="layout.in_order_search.opi_no" width="100"/>
     <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_search.customer_pi_no" width="100"/>
-    <field use="lw-list-label" name="customer_id" title="客户ID" titleCode="layout.in_order_search.customer_id" width="100"/>
     <field use="lw-list-label" name="customer_name" title="客户名称" titleCode="layout.in_order_search.customer_name" width="100"/>
     <field use="lw-list-label" name="agent_sys_status" title="货代同步状态" titleCode="layout.in_order_search.agent_sys_status" width="100"/>
     <field use="lw-list-label" name="agent_sys" title="同步货代系统" titleCode="layout.in_order_search.agent_sys" width="100"/>
@@ -29,7 +27,6 @@
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="150"/>
     <field use="lw-list-label" name="work_group" title="物流工作组" titleCode="layout.in_order_search.work_group" width="100"/>
     <field use="lw-list-label" name="owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
-    <field use="lw-list-label" name="agent_id" title="Agent Id" titleCode="layout.in_order_search.agent_id" width="100"/>
     <field use="lw-list-label" name="agent_name" title="货代" titleCode="layout.in_order_search.agent_name" width="100"/>
     <field use="lw-list-label" name="channel_label" title="渠道" titleCode="layout.in_order_search.channel" width="100"/>
     <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_order_search.total_qty" width="100"/>
