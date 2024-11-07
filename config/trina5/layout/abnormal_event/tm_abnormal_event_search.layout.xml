@@ -68,13 +68,13 @@
             ]]>
          </attribute>
             <lw-form>
-             <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px" required="true" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser">
+             <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px"  use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser">
                    <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
                    <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
              </field>
-             <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" required="true" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser">
+             <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px"  use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser">
                    <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name"></attribute>
@@ -218,6 +218,9 @@
           ]]>
       </attribute>
         <field name="code" title="异常代码" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.code"/>
+        <field name="shipment_no" title="运单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
+        <field name="order_base_no" title="基础单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.order_base_no"/>
+        <field name="execute_bu" title="执行BU" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.execute_bu"/>
         <field name="one_level_abnormal" title="一级异常" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
         <field name="two_level_abnormal" title="二级异常" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
         <field name="abnormal_reason" title="异常原因" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.abnormal_reason"/>
@@ -227,11 +230,6 @@
         <field name="occur_location" title="发生地点" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.occur_location"/>
         <field name="occur_time" title="发生时间" use="lw-list-label"  width="137" titleCode="layout.tm_abnormal_event_search.field.occur_time"/>
         <field name="person_liable" title="责任人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.person_liable"/>
-        <field name="order_base_id" title="基地订单ID" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.order_base_id"/>
-        <field name="order_base_no" title="基础单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.order_base_no"/>
-        <field name="shipment_id" title="运单ID" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.shipment_id"/>
-        <field name="shipment_no" title="运单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
-        <field name="execute_bu" title="执行BU" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.execute_bu"/>
         <field name="logistics_approver_name" title="物流审批人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_name"/>
         <field name="logistics_approver_time" title="物流审批时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_time"/>    
         <field name="logistics_approver_opinion" title="物流审批意见" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_opinion"/>

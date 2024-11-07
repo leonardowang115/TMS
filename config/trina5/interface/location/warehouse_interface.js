@@ -23,8 +23,8 @@ httpHandlers.warehouse_address = {
             }
             var row = JSON.parse(jsonText);
             //=========获取json中的参数============
-            var syncIdentifier = row.sync_identifier;//同步标识符
-            var locationXid = row.location_xid;	//仓库编码
+            var SyncIdentifier = row.sync_identifier;//同步标识符
+            var LocationXid = row.location_xid;	//仓库编码
             var locationName = row.location_name;//仓库名称
             var putawayzone = row.PUTAWAYZONE;//库区编码
             var descr = row.DESCR;//库区名称
@@ -36,9 +36,9 @@ httpHandlers.warehouse_address = {
             var district  = row.district;//区县
             var description = row.Description;//详细地址
          //检查数据是否为空，因数据必填
-        if (common.isNullOrEmptyNew(locationXid)) {
+        if (common.isNullOrEmptyNew(LocationXid)) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.locationXid")
-          }else if (common.isNullOrEmptyNew(syncIdentifier)) {
+          }else if (common.isNullOrEmptyNew(SyncIdentifier)) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.syncIdentifier")
           }else if (common.isNullOrEmptyNew(locationName)) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.locationName")
@@ -74,7 +74,7 @@ httpHandlers.warehouse_address = {
             wmsMap.put("district",district); //区县
             wmsMap.put("description",description); //详细地址
             warehouseMap.putAll(wmsMap);//相同参数赋值仓库map
-         if ("I".equals(syncIdentifier)){//新增
+         if ("I".equals(SyncIdentifier)){//新增
             if (warehouseData > 0) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.new_err", args, "默认内容");                   
 
@@ -83,28 +83,28 @@ httpHandlers.warehouse_address = {
                   wmsMap.put("type","warehouse_area"); //仓库类别:库区(warehouse_area)
                   wmsMap.put("code",putawayzone); //库区编码
                   wmsMap.put("name",descr); //库区名称
-                  wmsMap.put("warehouse_code",locationXid); //所属仓库代码
+                  wmsMap.put("warehouse_code",LocationXid); //所属仓库代码
                   wmsMap.put("warehouse_name",locationName); //所属仓库名称
                   wmsMap.put("time_zone","Asia/Shanghai"); //时区
                 $.queryService.insert("md_location",wmsMap);
 
                 //新增仓库信息，查询仓库是否存在
-                var locationList=$.queryService.select("md_location").eq("code",locationXid).count()
+                var locationList=$.queryService.select("md_location").eq("code",LocationXid).count()
                 if(locationList==0){
                     //新增仓库信息
                      warehouseMap.put("type","warehouse"); //仓库类别:仓库(warehouse)
-                     warehouseMap.put("code",locationXid); //仓库编码
+                     warehouseMap.put("code",LocationXid); //仓库编码
                      warehouseMap.put("name",locationName); //仓库名称
                     $.queryService.insert("md_location",warehouseMap);
                 }
              
              }
-         }else if("U".equals(syncIdentifier)){//更新
+         }else if("U".equals(SyncIdentifier)){//更新
              //更新库位信息
              wmsMap.put("type","warehouse_area"); //仓库类别:库区(warehouse_area)
              wmsMap.put("code",putawayzone); //库区编码
              wmsMap.put("name",descr); //库区名称
-             wmsMap.put("warehouse_code",locationXid); //所属仓库代码
+             wmsMap.put("warehouse_code",LocationXid); //所属仓库代码
              wmsMap.put("warehouse_name",locationName); //所属仓库名称
              wmsMap.put("time_zone","Asia/Shanghai"); //时区
             //更新时，不存在则执行插入操作,插入仓库
@@ -115,18 +115,18 @@ httpHandlers.warehouse_address = {
             }
 
              //更新仓库信息，查询仓库是否存在
-             var locationList=$.queryService.select("md_location").eq("code",locationXid).count()
+             var locationList=$.queryService.select("md_location").eq("code",LocationXid).count()
                //新增更新仓库信息
                warehouseMap.put("type","warehouse"); //仓库类别:仓库(warehouse)
-               warehouseMap.put("code",locationXid); //仓库编码
+               warehouseMap.put("code",LocationXid); //仓库编码
                warehouseMap.put("name",locationName); //仓库名称
              if(locationList==0){
                  $.queryService.insert("md_location",warehouseMap);
              }else{
-                $.queryService.createUpdate("md_location").set(warehouseMap).eq("code", locationXid).update(); 
+                $.queryService.createUpdate("md_location").set(warehouseMap).eq("code", LocationXid).update(); 
              }
 
-         }else if("D".equals(syncIdentifier)){//删除/作废
+         }else if("D".equals(SyncIdentifier)){//删除/作废
             if (warehouseData <= 0) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.delete_err", args, "默认内容");                   
             }else{
