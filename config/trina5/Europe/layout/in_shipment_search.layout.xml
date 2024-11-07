@@ -18,7 +18,7 @@
     <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_shipment_search.total_volumn" width="100"/>
     <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.in_shipment_search.total_weight" width="100"/>
     <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_shipment_search.total_mw" width="100"/>
-    <field use="lw-list-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" width="100" category="lane_type"/>
+    <field use="lw-list-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" width="100" category="transport_mode"/>
     <field use="lw-list-label" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_search.truck_mode" width="100"/>
     <field use="lw-list-label" name="truck_no" title="车牌" titleCode="layout.in_shipment_search.truck_no" width="100"/>
     <field use="lw-list-label" name="driver_name" title="司机" titleCode="layout.in_shipment_search.driver_name" width="100"/>
