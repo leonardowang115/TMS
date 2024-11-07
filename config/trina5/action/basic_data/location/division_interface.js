@@ -15,7 +15,6 @@ httpHandlers.china_district_division = {
             //获取上游IPAAS传输过来的中国行政区域
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
-            logger.info("==============1111================" + common.isNullOrEmptyNew(jsonText))
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
@@ -46,6 +45,7 @@ httpHandlers.china_district_division = {
             var EnglishSplicing =row.EnglishSplicing;//英文拼接
             var ChineseSplicing =row.ChineseSplicing;//中文拼接
             //写入地址信息表
+            map.put("data_source","MDM");//数据来源
             map.put("type","division");//默认行政区域
             map.put("full_name",ChineseSplicing);//中文全称
             map.put("english_full_name",EnglishSplicing);//英文全称
@@ -64,7 +64,7 @@ httpHandlers.china_district_division = {
             //==判断数据是否新增、修改等
            if(CountryOperationType == "新增"){
                map.put("refer_id",Mdmid);//外部系统ID
-               map.put("is_active","是");//是否生效
+               map.put("is_active",1);//是否生效
                map.put("division_type","district");//行政区类型
                var districtDate = $.queryService.select("md_division_query").eq("code", DistrictCode).find();
                if(districtDate==null){
@@ -75,8 +75,9 @@ httpHandlers.china_district_division = {
                logger.info("城市数据========"+cityDate)
                if(cityDate==null){
                   var cityMap =common.hashMap();
+                    cityMap.put("data_source","MDM");//数据来源
                     cityMap.put("type","division");//默认行政区域
-                    cityMap.put("is_active","是");//是否生效
+                    cityMap.put("is_active",1);//是否生效
                     cityMap.put("division_type","city");//行政区类型
                     cityMap.put("full_name",CountryNameCn+ProvinceNameCn+CityNameCn);//中文全称
                     cityMap.put("english_full_name",CountryNameEn+ProvinceNameEn+CityNameEn);//英文全称
@@ -101,7 +102,7 @@ httpHandlers.china_district_division = {
                         $.queryService.createUpdate("md_division_query").set(map).eq("refer_id", Mdmid).update(); 
                     }
                     if(CountryOperationType == "失效"){
-                        $.queryService.createUpdate("md_division_query").set("is_active","否").eq("refer_id", Mdmid).update(); 
+                        $.queryService.createUpdate("md_division_query").set("is_active",0).eq("refer_id", Mdmid).update(); 
                     }
                }
 
@@ -117,7 +118,7 @@ httpHandlers.china_district_division = {
             httpResponse.writer.println(common.toJson(respData));
         }
         //调用过公共日志接口方法
-        common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","china_district_division","行政区划中国省市区下发接口",jsonText,respData,"interface")
+        common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","china_district_division","行政区划中国省市区下发接口",jsonText,respData,"MDM")
 
     }
 }
@@ -167,6 +168,7 @@ httpHandlers.province_division = {
             var EnglishSplicing =row.EnglishSplicing;//英文拼接
             var ChineseSplicing =row.ChineseSplicing;//中文拼接
             //写入地址信息表
+            map.put("data_source","MDM");//数据来源
             map.put("type","division");//默认行政区域
             map.put("division_type","province");//行政区类型
             map.put("full_name",ChineseSplicing);//中文全称
@@ -182,7 +184,7 @@ httpHandlers.province_division = {
             //==判断数据是否新增、修改等
            if(CountryOperationType == "新增"){
                map.put("refer_id",Mdmid);//外部系统ID
-               map.put("is_active","是");//是否生效
+               map.put("is_active",1);//是否生效
                var districtDate = $.queryService.select("md_division_query").eq("code", ProvinceCode).find();
                if(districtDate==null){
                   $.queryService.insert("md_division_query", map); 
@@ -195,7 +197,7 @@ httpHandlers.province_division = {
                         $.queryService.createUpdate("md_division_query").set(map).eq("refer_id", Mdmid).update(); 
                     }
                     if(CountryOperationType == "失效"){
-                        $.queryService.createUpdate("md_division_query").set("is_active",false).eq("refer_id", Mdmid).update(); 
+                        $.queryService.createUpdate("md_division_query").set("is_active",0).eq("refer_id", Mdmid).update(); 
                     }
                }
 
@@ -211,7 +213,7 @@ httpHandlers.province_division = {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","province_division","行政区划省州郡下发接口",jsonText,respData,"interface")
+     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","province_division","行政区划省州郡下发接口",jsonText,respData,"MDM")
     }
 }
 httpHandlers.province_division.user = "DEFAULT.ADMIN"
@@ -256,6 +258,7 @@ httpHandlers.country_division = {
             var EnglishSplicing =row.EnglishSplicing;//英文拼接
             var ChineseSplicing =row.ChineseSplicing;//中文拼接
             //写入地址信息表
+            map.put("data_source","MDM");//数据来源
             map.put("type","division");//默认行政区域
             map.put("division_type","country");//行政区类型
             map.put("full_name",ChineseSplicing);//中文全称
@@ -276,7 +279,7 @@ httpHandlers.country_division = {
             //==判断数据是否新增、修改等
            if(CountryOperationType == "新增"){
                map.put("refer_id",Mdmid);//外部系统ID
-               map.put("is_active","是");//是否生效
+               map.put("is_active",1);//是否生效
                var districtDate = $.queryService.select("md_division_query").eq("code", CountryCode).find();
                if(districtDate==null){
                   $.queryService.insert("md_division_query", map); 
@@ -290,7 +293,7 @@ httpHandlers.country_division = {
                         $.queryService.createUpdate("md_division_query").set(map).eq("refer_id", Mdmid).update(); 
                     }
                     if(CountryOperationType == "失效"){
-                        $.queryService.createUpdate("md_division_query").set("is_active",false).eq("refer_id", Mdmid).update(); 
+                        $.queryService.createUpdate("md_division_query").set("is_active",0).eq("refer_id", Mdmid).update(); 
                     }
                }
 
@@ -306,7 +309,7 @@ httpHandlers.country_division = {
             httpResponse.writer.println(common.toJson(respData));
         }
        //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","country_division","行政区划国家下发接口",jsonText,respData,"interface")
+     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","country_division","行政区划国家下发接口",jsonText,respData,"MDM")
     }
 }
 httpHandlers.country_division.user = "DEFAULT.ADMIN"
