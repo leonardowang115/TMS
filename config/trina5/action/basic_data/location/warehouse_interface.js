@@ -12,7 +12,7 @@ httpHandlers.warehouse_address = {
         //返回报文map
         var dataMap = common.hashMap();
         var respData = common.hashMap()
-        //try {
+        try {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的仓库库位信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -144,7 +144,7 @@ httpHandlers.warehouse_address = {
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
             
-     /*  } catch (e) {
+      } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             //构造返回数据
              dataMap.put("code","400");
@@ -152,7 +152,7 @@ httpHandlers.warehouse_address = {
              dataMap.put("data",e);
             respData.put("result", dataMap);
             httpResponse.writer.println(common.toJson(respData));
-        }*/
+        }
      //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","warehouse_address","仓库库区信息同步",jsonText,respData,"MDM")
     }
