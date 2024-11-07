@@ -35,6 +35,10 @@ actions.abnormal_event_handle = function($, namespace, request, response) {
     var correctionList = common.arrayList();
     //===循环增加处理记录====
     rows.forEach(function(row){
+        //如果状态等于处理驳回
+        if(row.status=="ProcessingReject"){
+             $.queryService.createUpdate("tm_abnormal_event").set("status","Submitted").set("processing_stage","Logistics").eq("id", row.id).update();
+        }
         var map=common.hashMap();
         //处理时间为空，则为当前时间
         if(aux.time==null || aux.time==''){
@@ -144,7 +148,7 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
                 customsMap.put("processing_stage","Carrier");//处理阶段-承运商
         
         }else if(aux.pass==true && (aux.correction==false || aux.correction==null)){
-             customsMap.put("status","Processing");//状态-处理中
+             customsMap.put("status","ProcessingReject");//状态-处理中
              customsMap.put("processing_stage","Carrier");//处理阶段-承运商  
 
         }else if(aux.pass==true && aux.correction==true){//如果物流认同异常，并认同整改意见，则表示全部通过
@@ -420,9 +424,6 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     //===循环处理提交记录====
     rows.forEach(function(row){
         logger.info("===row==="+row.shipment_no)
-        if(row.status != "New"){
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.save_status")
-        }
         var headerMap = common.hashMap();//头表信息
         var execute_bu = row.execute_bu;
         //查询用户信息，根据角色信息判断走那个流程
@@ -459,10 +460,12 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             $.queryService.insert("tm_abnormal_event", headerMap);  
             header.event_id=headerMap.id;//复制id给前端
          }else{
+            logger.info("===abnormalEvent==="+header.event_id)
+            if(abnormalEvent.status != "New"){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.save_status")
+            }
             $.queryService.createUpdate("tm_abnormal_event").set(headerMap).eq("id", header.event_id).update(); 
-       } 
-       logger.info("===headerMap.id==="+header.event_id)
-      
+       }       
         //====费用明细====
         logger.info("===linesList==="+linesList.size())
   
