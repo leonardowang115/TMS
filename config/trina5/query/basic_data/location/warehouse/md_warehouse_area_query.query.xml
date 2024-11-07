@@ -1,3 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="md_warehouse_area_query" model="md_location" verboseName="库区" sql="md_warehouse_area_query.type = 'warehouse_area'">
+    <join fetch="name,phone" localKey="id" model="md_contact" name="contact" referKey="location_id" title="联系人"/>
 </query>
