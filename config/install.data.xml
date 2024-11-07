@@ -3,6 +3,7 @@
   <choice category="abnormal_status" seq="100" value="New" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="110" value="Submitted" label="已提交" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="120" value="Processing" label="处理中" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="abnormal_status" seq="120" value="ProcessingReject" label="处理驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="130" value="LogisticsReject" label="物流驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="140" value="CustomsReject" label="单证/关务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="150" value="PurchaseReject" label="采购驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

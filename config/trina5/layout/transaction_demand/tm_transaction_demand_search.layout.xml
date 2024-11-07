@@ -113,8 +113,8 @@
                 <field use="lw-list-label" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_search.require_eta_site" width="150" enabledJs="false" editable="false"/>
                 <field use="lw-list-label" name="label" title="标号" titleCode="layout.tm_transaction_demand_search.label" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_transaction_demand_search.remark" width="100"/>
-                <field use="lw-list-label" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_search.technical_appendix" width="100"/>
-                <field use="lw-list-label" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_search.special_requirements_attachment" width="100"/>
+                <field use="lw-list-upload-file" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_search.technical_appendix" width="100"/>
+                <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_search.special_requirements_attachment" width="100"/>
 
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>

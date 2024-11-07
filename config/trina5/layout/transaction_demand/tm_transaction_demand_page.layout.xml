@@ -72,8 +72,11 @@
             <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_page.require_eta_site" width="150" />
             <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_transaction_demand_page.label" width="100"/>
             <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_transaction_demand_page.remark" width="100"/>
-            <field use="lw-list-text" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_page.technical_appendix" width="100"/>
-            <field use="lw-list-text" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_page.special_requirements_attachment" width="100"/>
+<!--            <field use="lw-list-text" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_page.technical_appendix" width="100"/>-->
+<!--            <field use="lw-list-text" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_page.special_requirements_attachment" width="100"/>-->
+            <field use="lw-list-upload-file" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_page.technical_appendix" width="100" limit="1"/>
+            <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_page.special_requirements_attachment" width="100" limit="1"/>
+
         </list>
     </div>
 </layout>

@@ -35,6 +35,7 @@ common.build_transaction_demand_information = function($,datas){
 }
 //运力需求明细数据
 function create_transaction_demand_lines($,lines) {
+    var logwireHost = $.getUserPreferenceService().getString("LogwireHost");
     var list=common.arrayList()
     lines.forEach(function (line) {
         var map=common.hashMap()
@@ -70,8 +71,44 @@ function create_transaction_demand_lines($,lines) {
         map.put("requireEtaPort",line.require_eta_site)//客户要求ETA PORT
         map.put("requireEtaSite",line.dest__attribute3)//客户要求ETA SITE
         map.put("remark",line.remark)//备注
-        map.put("technologyAttachments",line.technical_appendix)//技术标附件
-        map.put("attachments",line.special_requirements_attachment)//特殊要求附件
+        var file_path1 = line.technical_appendix;
+        logmsg("=======file_pat1"+file_path1)
+        var url1 = '';
+        if (file_path1 != null && file_path1 != '' && file_path1 != undefined) {
+            if (file_path1.indexOf("|")>=0){
+                var file_paths1=file_path1.split("|")
+                for (var j = 0; j < file_paths.length; j++) {
+                    var file1=file_paths1[j]
+                    if (j!=file_paths1.length-1){
+                        url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)+"|"
+                    }else{
+                        url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)
+                    }
+                }
+            }else{
+                url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file_path1.substring(file_path1.indexOf("=")+1)
+            }
+        }
+        map.put("technologyAttachments",url1)//技术标附件
+        var file_path = line.special_requirements_attachment;
+        logmsg("=======file_path"+file_path)
+        var url = '';
+        if (file_path != null && file_path != '' && file_path != undefined) {
+            if (file_path.indexOf("|")>=0){
+                var file_paths=file_path.split("|")
+                for (var j = 0; j < file_paths.length; j++) {
+                    var file=file_paths[j]
+                    if (j!=file_paths.length-1){
+                        url = url + logwireHost+'/handler/fileDownload?path=' + file.substring(file.indexOf("=")+1)+"|"
+                    }else{
+                        url = url + logwireHost+'/handler/fileDownload?path=' + file.substring(file.indexOf("=")+1)
+                    }
+                }
+            }else{
+                url = url + logwireHost+'/handler/fileDownload?path=' + file_path.substring(file_path.indexOf("=")+1)
+            }
+        }
+        map.put("attachments",url)//特殊要求附件
         map.put("attribute1",'')//attribute1
         map.put("attribute2",'')//attribute2
         map.put("attribute3",'')//attribute3

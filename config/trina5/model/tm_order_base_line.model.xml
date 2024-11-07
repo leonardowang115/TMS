@@ -48,8 +48,8 @@
         <string length="200" name="pcs_source" titleCode="model.tm_order_base_line.pcs_source" nullable="true" primaryKey="false" verboseName="片源"/>
         <string length="200" name="remark" titleCode="model.tm_order_base_line.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <string length="200" name="inbound_pi" titleCode="model.tm_order_base_line.inbound_pi" nullable="true" primaryKey="false" verboseName="入区PI"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="total_w" titleCode="model.tm_order_release.total_w" nullable="true" primaryKey="false" verboseName="Vol(W)"/>
-        <string length="200" name="scp_deleted" titleCode="model.tm_order_base_line.scp_deleted" nullable="true" primaryKey="false" verboseName="改单标识"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_w" titleCode="model.tm_order_base_line.total_w" nullable="true" primaryKey="false" verboseName="Vol(W)"/>
+        <choice choicesCategory="改单标识" decimalPlaces="0" length="100" name="scp_deleted" titleCode="model.tm_order_base_line.scp_deleted" nullable="true" primaryKey="false" verboseName="改单标识" defaultValue= "I"/>
         <string length="200" name="new_ac_set" titleCode="model.tm_order_base_line.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
         <string length="200" name="supplier" titleCode="model.tm_order_base_line.supplier" nullable="true" primaryKey="false" verboseName="承运商"/>
   <!-- 地址信息 --> 
