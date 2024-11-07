@@ -420,6 +420,9 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     //===循环处理提交记录====
     rows.forEach(function(row){
         logger.info("===row==="+row.shipment_no)
+        if(row.status != "New"){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.save_status")
+        }
         var headerMap = common.hashMap();//头表信息
         var execute_bu = row.execute_bu;
         //查询用户信息，根据角色信息判断走那个流程
@@ -449,7 +452,6 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("shipment_no",row.shipment_no);//运单号
             headerMap.put("execute_bu",execute_bu);//execute_bu来源
 
-            logger.info("===row.shipment_no==="+row.shipment_no)
             logger.info("===header.event_id==="+header.event_id)
         //查询是否存在数据    
        var abnormalEvent = $.queryService.select("tm_abnormal_event").eq("id", header.event_id).find(); 

@@ -15,7 +15,9 @@
   </toolbar>
   <form use="lw-form" >
    <field name="code" title="异常编码" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.code"/>
-     <field name="one_level_abnormal" title="一级异常" use="lw-auto" colspan="6" api="tm_level_abnorma_query/auto" required="true" dynamic="true" titleCode="layout.tm_abnormal_event_page.field.one_level_abnormal" >
+   <field name="shipment_no"   title="运单号" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.shipment_no"/>
+   <field name="order_base_no"  title="基础单号" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.order_base_no"/>
+   <field name="one_level_abnormal" title="一级异常" use="lw-auto" colspan="6" api="tm_level_abnorma_query/auto" required="true" dynamic="true" titleCode="layout.tm_abnormal_event_page.field.one_level_abnormal" >
             <attribute name="template"><![CDATA[${des!}(${sou1!})]]></attribute>
             <attribute name="matchFields" value="des,sou1"/>
             <attribute name="copyFrom" value="des,sou1"></attribute>
@@ -34,10 +36,6 @@
      <field name="processing_stage"  title="处理阶段" use="lw-select" colspan="6" enabled="false" category="processing_stage" default="Carrier" titleCode="layout.tm_abnormal_event_page.field.processing_stage"/>
      <field name="occur_location" title="发生地点" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.occur_location"/> 
      <field name="occur_time" title="发生时间" use="lw-date" colspan="6" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/> 
-     <field name="shipment_id" title="运单ID" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.shipment_id"/> 
-     <field name="shipment_no"   title="运单号" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.shipment_no"/>
-     <field name="order_base_id" title="基础订单ID" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.order_base_id"/> 
-     <field name="order_base_no"  title="基础单号" use="lw-text" colspan="6" enabled="false" titleCode="layout.tm_abnormal_event_page.field.order_base_no"/>
      <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/> 
   </form>
 
@@ -61,9 +59,19 @@
 <div use="lw-tabs" colspan="24">
   <lw-tabs height="320">
     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-item-list" height="350">
-          <field name="rate_item" title="费用项" use="lw-list-text"  width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item"/>
+         <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item">
+            <attribute name="template"><![CDATA[${sou1!}]]></attribute>
+            <attribute name="matchFields" value="sou1"/>
+            <attribute name="copyFrom" value="sou1"></attribute>
+            <attribute name="copyTo" value="rate_item"></attribute>
+          </field>
           <field name="money" title="金额" use="lw-list-text"  width="120" titleCode="layout.tm_abnormal_event_page.field.money"/>
-          <field name="currency" title="币种" use="lw-list-text"  width="100" titleCode="layout.tm_abnormal_event_page.field.currency"/>
+          <field name="currency" title="币种" use="lw-list-auto"  api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency">
+               <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
+               <attribute name="matchFields" value="code,name"/>
+               <attribute name="copyFrom" value="code,name"></attribute>
+               <attribute name="copyTo" value="currency,currencyName"></attribute>
+            </field>          
           <field name="remark" title="备注" use="lw-list-text"  width="150" titleCode="layout.tm_abnormal_event_page.field.remark"/>
           <field name="files" title="文件" use="lw-list-upload-file"  width="150" titleCode="layout.tm_abnormal_event_page.field.files"/>
     </list>
