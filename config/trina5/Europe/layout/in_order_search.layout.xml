@@ -9,6 +9,7 @@
     </button>
     <button title="导出模板" titleCode="common.btn.download_template" use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp"/>
     <button title="推送货代" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push"/>
+    <button title="推送撤销" titleCode="layout.in_order_search.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation"/>
     <button title="合并发放" titleCode="layout.in_order_search.release" use="lw-button" url="/l/in_order_line_search" noSelection="true"/>
   </toolbar>
   <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">

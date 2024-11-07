@@ -2,16 +2,16 @@
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
     <button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="edit" checkRequired="true" visibleByStatus="edit" visibleJs="false"/>
-    <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="layout_search/save_order" includeSubDatasets="true" afterActionEvents="in_order_page.refresh"/>
-    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page.back"/>
-    <button title="手工发放" titleCode="layout.in_order_page.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true"/>
+    <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="layout_search/save_order" includeSubDatasets="true" afterActionEvents="in_order_page.refresh" />
+    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page.back" enabledJs="$$.in_order_page.agent_sys_status=='New'"/>
+    <button title="手工发放" titleCode="layout.in_order_page.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" />
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
   </toolbar>
-  <dataset name="in_order_page" create="true" multiRows="false">
+  <!-- <dataset name="in_order_page" create="true" multiRows="false">
     <fields>
       <string name="data_source" defaultValue="manual"/>
     </fields>
-  </dataset>
+  </dataset> -->
   <lw-form use="lw-form-card" title="订单详情" titleCode="layout.in_order_page">
     <field use="lw-text" name="order_no" title="运输订单号" titleCode="layout.in_order_page.order_no" colspan="6" enabled="false" editable="false"/>
     <field use="lw-select" name="data_source" title="数据来源" titleCode="layout.in_order_page.data_source" colspan="6" enabled="true" editable="true" default="manual" category="data_source"/>
@@ -22,12 +22,12 @@
     <field use="lw-text" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_page.customer_pi_no" colspan="6" editable="true"/>
     <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="6" editable="true" api="md_party/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="true" enabledJs="true"/>
     <field use="lw-auto" name="agent_name" title="货代" titleCode="layout.in_order_page.agent_name" colspan="6" editable="true" api="md_party/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" labelWidth="120"/>
-    <field use="lw-text" name="agent_sys_status" title="货代同步状态" titleCode="layout.in_order_page.agent_sys_status" colspan="6" editable="true"/>
+    <field use="lw-select" name="agent_sys_status" title="货代同步状态" titleCode="layout.in_order_page.agent_sys_status" colspan="6" editable="true" category="agent_sys_status"/>
     <field use="lw-text" name="agent_sys" title="同步货代系统" titleCode="layout.in_order_page.agent_sys" colspan="6" editable="true"/>
     <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_order_page.order_type" colspan="6" editable="true" category="order_type"/>
     <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_order_page.business_type" colspan="6" editable="true" category="business_type"/>
     <field use="lw-select" name="lane_type" title="运输段类型" titleCode="layout.in_order_page.lane_type" colspan="6" editable="true" category="lane_type"/>
-    <field use="lw-auto" name="work_group" title="物流工作组" titleCode="layout.in_order_page.work_group" colspan="6" editable="true" api="md_org_workinggroup_query/auto" template="${code!}-${name!}" copyFrom="name" copyTo="work_group" matchFields="name" valueField="work_group" optionLabelField="work_group" selectionOnly="true" enabledJs="true" labelWidth="120"/>
+    <field use="lw-auto" name="work_group" title="物流工作组" titleCode="layout.in_order_page.work_group" colspan="6" editable="true" api="md_org_workinggroup_query/auto" template="${code!}-${name!}" copyFrom="name" copyTo="work_group" matchFields="name" valueField="work_group" optionLabelField="work_group" selectionOnly="true" enabledJs="true"/>
     <field use="lw-select" name="channel" title="渠道/销售类型" titleCode="layout.in_order_page.channel" colspan="6" editable="true" category="channel" labelWidth="120"/>
     <field use="lw-text" name="total_qty" title="总数量" titleCode="layout.in_order_page.total_qty" colspan="6" editable="false"/>
     <field use="lw-text" name="total_volumn" title="总体积" titleCode="layout.in_order_page.total_volumn" colspan="6" editable="false"/>
@@ -42,7 +42,7 @@
     <field use="lw-date" name="original_eta" title="原始预计到达日期" titleCode="layout.in_order_page.original_eta" colspan="6" editable="false" type="date" enabled="true" labelWidth="120"/>
     <field use="lw-date" name="latest_eta" title="最新预期到达日期" titleCode="layout.in_order_page.latest_eta" colspan="6" editable="false" type="date" enabled="true" labelWidth="120"/>
     <field use="lw-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_order_page.sour_location_type" colspan="6" editable="true" category="sour_location_type"/>
-    <field use="lw-auto" name="sour_location_country" title="起运地国家" titleCode="layout.in_order_page.sour_location_country" colspan="6" editable="true" api="md_division_query/auto" template="${iso1!}-${name!}" copyFrom="iso1" copyTo="sour_location_country" matchFields="iso1,name" valueField="sour_location_country" optionLabelField="sour_location_country" selectionOnly="true" enabledJs="true">
+    <field use="lw-auto" name="sour_location_country" title="起运地国家" titleCode="layout.in_order_page.sour_location_country" colspan="6" api="md_division_query/auto" template="${iso1!}-${name!}" copyFrom="iso1" copyTo="sour_location_country" matchFields="iso1,name" valueField="sour_location_country" optionLabelField="sour_location_country" selectionOnly="true" editable="false" enabledJs="false">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -70,12 +70,12 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-text" name="sour_stock_code" title="起运仓代码" titleCode="layout.in_order_page.sour_stock_code" colspan="6" editable="true"/>
-    <field use="lw-text" name="sour_location_postal" title="起运地邮编" titleCode="layout.in_order_page.sour_location_postal" colspan="6" editable="true"/>
-    <field use="lw-text" name="sour_location_description" title="起运地地址" titleCode="layout.in_order_page.sour_location_description" colspan="12" editable="true"/>
+    <field use="lw-text" name="sour_stock_code" title="起运仓代码" titleCode="layout.in_order_page.sour_stock_code" colspan="6" editable="false" enabledJs="false"/>
+    <field use="lw-text" name="sour_location_postal" title="起运地邮编" titleCode="layout.in_order_page.sour_location_postal" colspan="6" editable="false" enabledJs="false"/>
+    <field use="lw-text" name="sour_location_description" title="起运地地址" titleCode="layout.in_order_page.sour_location_description" colspan="12" editable="false" enabledJs="false"/>
     <field use="lw-auto" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="6" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="true"/>
     <field use="lw-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_order_page.dest_location_type" colspan="6" editable="true" category="dest_location_type"/>
-    <field use="lw-auto" name="dest_location_country" title="目的地国家" titleCode="layout.in_order_page.dest_location_country" colspan="6" editable="true" api="md_division_query/auto" template="${iso1!}-${name!}" copyFrom="iso1" copyTo="dest_location_country" matchFields="iso1,name" valueField="dest_location_country" optionLabelField="dest_location_country" selectionOnly="true" enabledJs="true">
+    <field use="lw-auto" name="dest_location_country" title="目的地国家" titleCode="layout.in_order_page.dest_location_country" colspan="6" editable="true" api="md_division_query/auto" template="${iso1!}-${name!}" copyFrom="iso1" copyTo="dest_location_country" matchFields="iso1,name" valueField="dest_location_country" optionLabelField="dest_location_country" selectionOnly="true" enabledJs="false">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -103,9 +103,9 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-text" name="dest_stock_code" title="目的仓代码" titleCode="layout.in_order_page.dest_stock_code" colspan="6" editable="true"/>
-    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_order_page.dest_location_postal" colspan="6" editable="true"/>
-    <field use="lw-text" name="dest_location_description" title="目的地地址" titleCode="layout.in_order_page.dest_location_description" colspan="12" editable="true" enabled="true"/>
+    <field use="lw-text" name="dest_stock_code" title="目的仓代码" titleCode="layout.in_order_page.dest_stock_code" colspan="6" editable="false" enabled="false"/>
+    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_order_page.dest_location_postal" colspan="6" editable="false" enabled="false"/>
+    <field use="lw-text" name="dest_location_description" title="目的地地址" titleCode="layout.in_order_page.dest_location_description" colspan="12" editable="false" enabled="false"/>
     <field use="lw-text" name="dest_location_contact" title="目的地联系人" titleCode="layout.in_order_page.dest_location_contact" colspan="6" editable="true" enabled="true"/>
     <field use="lw-text" name="dest_location_contact_tel" title="目的地联系电话" titleCode="layout.in_order_page.dest_location_contact_tel" colspan="6" editable="true" labelWidth="120"/>
     <field use="lw-text" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_order_page.dest_location_contact_email" colspan="12" editable="true"/>
@@ -143,7 +143,6 @@
       <default order_no="!$$.in_order_page.order_no"/>
     </dataset>
     <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="true" removeJs="true">
-      <!-- <field use="lw-list-label" name="order_no" title="订单号" titleCode="layout.in_order_attachment_search.order_no" width="100"/> -->
       <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150"/>
       <field use="lw-list-select" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="150" category="attachment_type"/>
       <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250"/>

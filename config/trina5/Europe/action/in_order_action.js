@@ -28,7 +28,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowOrderNew.data_source = "input";
             rowOrderNew.data_source_no = importNew.import_no;
             rowOrderNew.last_update_date = $.now();
-            rowOrderNew.agent_sys_status = "0";
+            rowOrderNew.agent_sys_status = "New";
             // rowOrderNew.agent_sys = "AGENT";
             rowOrderNew.opi_no = row.order__opi_no;
             rowOrderNew.customer_pi_no = row.order__customer_pi_no;
@@ -128,7 +128,7 @@ common.complete_order_information = function ($, order_row) {
         order_row.customer_id = customer_rows[0].id;
     }
     else {
-        lineErrorMsg += "查找客户【"+order_row.customer_name+"】出错，未维护客户或维护了相同的客户。";
+        lineErrorMsg += "查找客户【" + order_row.customer_name + "】出错，未维护客户或维护了相同的客户。";
 
     }
     // 根据货代（承运商）名称写入货代id
@@ -137,7 +137,7 @@ common.complete_order_information = function ($, order_row) {
         order_row.agent_id = agent_rows[0].id;
     }
     else {
-        lineErrorMsg += "查找承运商【"+order_row.agent_name+"】出错，未维护承运商或维护了相同的承运商。";
+        lineErrorMsg += "查找承运商【" + order_row.agent_name + "】出错，未维护承运商或维护了相同的承运商。";
 
     }
     // 根据港口名称写入港口id
@@ -146,7 +146,7 @@ common.complete_order_information = function ($, order_row) {
         order_row.source_port_id = source_port_rows[0].id;
     }
     else {
-        lineErrorMsg += "查找港口【"+order_row.source_port_name+"】出错，未维护港口或维护了相同的港口。";
+        lineErrorMsg += "查找港口【" + order_row.source_port_name + "】出错，未维护港口或维护了相同的港口。";
 
     }
     // 根据发货地址名称写入发货地相关信息
@@ -161,7 +161,7 @@ common.complete_order_information = function ($, order_row) {
         }
     }
     else {
-        lineErrorMsg += "查找发货地址【"+order_row.source_location_name+"】出错，未维护地址或维护了相同的地址。";
+        lineErrorMsg += "查找发货地址【" + order_row.source_location_name + "】出错，未维护地址或维护了相同的地址。";
     }
     // 根据收货地址名称写入收货地相关信息
     var dest_rows = $.queryService.select("md_location").eq("name", order_row.dest_location_name).in("type", "location,transportation,warehouse").findAll(); // 查询数据
@@ -175,7 +175,7 @@ common.complete_order_information = function ($, order_row) {
         }
     }
     else {
-        lineErrorMsg += "查找收货地址【"+order_row.dest_location_name+"】出错，未维护地址或维护了相同的地址。";
+        lineErrorMsg += "查找收货地址【" + order_row.dest_location_name + "】出错，未维护地址或维护了相同的地址。";
     }
     return lineErrorMsg;
 }
@@ -278,6 +278,8 @@ actions.new_order_save_append = function ($, namespace, request, response) {
     response.appendData({
         name: "in_order_page",
         value: {
+            "data_source": "manual",
+            "agent_sys_status": "New",
             "last_update_date": $.now()
         }
     });
@@ -298,6 +300,7 @@ actions.in_order_push = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
+        row.isDelete = "0";
         var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
         row.lines = lines;
         var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
@@ -305,6 +308,31 @@ actions.in_order_push = function ($, namespace, request, response) {
     });
     $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", rows);
 
+    // 更新货代同步标志为已同步
+    rows.forEach(function (row) {
+        $.queryService.createUpdate("in_order_line").set("agent_sys_status", "Synchronized").eq("id", row.id).update();
+    });
+    response.code = 'refresh';
+    response.message = '操作完成';
+}
+
+// 推送撤销订单给海航(HIH)-使用adapter
+actions.push_agent_revocation = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    rows.forEach(function (row) {
+        row.isDelete = "1";//删除标志为1-删除
+        var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+        row.lines = lines;
+        var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+        row.attachments = attachments;
+    });
+    $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", rows);
+
+    // 更新货代同步标志为未同步
+    rows.forEach(function (row) {
+        $.queryService.createUpdate("in_order_line").set("agent_sys_status", "New").eq("id", row.id).update();
+    });
     response.code = 'refresh';
     response.message = '操作完成';
 }
@@ -314,7 +342,7 @@ common.order_data_toJson = function (request, datas) {
     var bodyArray = common.arrayList();
     datas.forEach(function (data) {
         var row = common.hashMap();
-        row.isDelete = "INSERT";
+        row.isDelete = data.isDelete;
         row.orderNo = data.order_no;
         row.incoTerm = data.inco_term;
         row.opiNo = data.opi_no;
@@ -340,10 +368,16 @@ common.order_data_toJson = function (request, datas) {
         row.latestEta = data.latest_eta;
         row.portOfSourceLocationName = data.source_port_name;
         row.portOfSourceLocationCode = data.source_port_code;
+        row.sourceLocationId = data.source_location_id;
         row.sourceLocationName = data.source_location_name;
-        row.sourceStockCode = data.source_stock_code;
-        row.sourcePortCode = data.source_port_code;
+        row.sourLocationType = data.sour_location_type;
+        row.sourStockCode = data.sour_stock_code;
+        row.sourLocationCountry = data.sour_location_country;
+        row.sourLocationPostal = data.sour_location_postal;
+        row.sourLocationDescription = data.sour_location_description;
+        row.destLocationId = data.dest_location_id;
         row.destLocationName = data.dest_location_name;
+        row.destLocationType = data.dest_location_type;
         row.destStockCode = data.dest_stock_code;
         row.destLocationCountry = data.dest_location_country;
         row.destLocationPostal = data.dest_location_postal;
@@ -379,7 +413,6 @@ common.order_data_toJson = function (request, datas) {
             attachment_row.attachmentLineNo = line.order_attachment_no;
             attachment_row.attachmentType = line.attachment_type;
             attachment_row.attachment = line.attachment;
-
             attachmentArray.add(attachment_row);
         });
         bodyArray.add(row);
@@ -551,7 +584,7 @@ common.update_release_status = function ($, aa, bb) {
 }
 
 
-// 设置仓库编码
+// 设置订单发货仓库编码
 actions.set_sour_warehouse_code = function ($, namespace, request, reponse) {
     var actionData = request.body;
     var rows = actionData.selectedRows;//当前页面的数据
@@ -565,7 +598,7 @@ actions.set_sour_warehouse_code = function ($, namespace, request, reponse) {
     }
 }
 
-// 设置仓库编码
+// 设置订单收获仓库编码
 actions.set_dest_warehouse_code = function ($, namespace, request, reponse) {
     var actionData = request.body;
     var rows = actionData.selectedRows;//当前页面的数据

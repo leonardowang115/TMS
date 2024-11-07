@@ -74,6 +74,7 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
         if (row.isDelete == "1") {
             $.queryService.delete("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).execute();// 删除运单数据
             $.queryService.delete("in_shipment_line").eq("agent_shipment_no", row.agentShipmentNo).execute();// 删除运单明细数据
+            $.queryService.delete("in_shipment_status").eq("agent_shipment_no", row.agentShipmentNo).execute();// 删除运单明细数据
             dataMap.message = "删除单据【" + row.agentShipmentNo + "】成功；";
             message += "删除单据【" + row.agentShipmentNo + "】成功；";
         }
@@ -177,11 +178,10 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
             }
             else {
                 var rowNew = common.hashMap();
-                rowNew.data_source = "interface test";
+                rowNew.data_source = row.dataSource;
                 rowNew.last_update_date = $.now();
-                rowNew.customer_id = row.customer_name;
                 rowNew.agent_sys_status = "0";
-                rowNew.transport_mode = row.transportMode;//
+                rowNew.transport_mode = row.transportMode;
                 rowNew.truck_mode = row.truckMode;
                 rowNew.total_qty = row.totalQty;
                 rowNew.total_volumn = row.totalVolumn;
@@ -190,6 +190,7 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
                 rowNew.agent_shipment_no = row.agentShipmentNo;
                 rowNew.agent_remark = row.agentRemark;
 
+                // rowNew.source_location_id = row.sourLocationName;
                 rowNew.source_location_name = row.sourLocationName;
                 rowNew.sour_location_type = row.sourLocationType;
                 rowNew.sour_stock_code = row.sourStockCode;
@@ -197,6 +198,7 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
                 rowNew.sour_location_postal = row.sourLocationPostal;
                 rowNew.sour_location_description = row.sourLocationDescription;
 
+                // rowNew.dest_location_id = row.destLocationName;
                 rowNew.dest_location_name = row.destLocationName;
                 rowNew.dest_location_type = row.destLocationType;
                 rowNew.dest_stock_code = row.destStockCode;
@@ -304,28 +306,28 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
         if (shipment_row) {
             var rowLineNew = common.hashMap();
 
-            rowLineNew.data_source = "interface test";
+            rowLineNew.data_source = row.dataSource;//数据来源接口中提供
             rowLineNew.shipment_id = shipment_row.id;
             rowLineNew.shipment_no = shipment_row.shipment_no;
             rowLineNew.agent_shipment_no = row.agentShipmentNo;
             rowLineNew.agent_shipment_line_no = row.agentShipmentLineNo;
             rowLineNew.event_name = row.eventName;
-            rowLineNew.agent_remark = row.agentRemark;
-            rowLineNew.event_date1 = row.eventDate1;
-            // rowLineNew.event_date2 = row.eventDate2;
-            // rowLineNew.event_date3 = row.eventDate3;
-            // rowLineNew.event_date4 = row.eventDate4;
-            // rowLineNew.event_date5 = row.eventDate5;
-            rowLineNew.event_string1 = row.eventString1;
-            rowLineNew.event_string2 = row.eventString2;
-            rowLineNew.event_string3 = row.eventString3;
-            rowLineNew.event_string4 = row.eventString4;
-            rowLineNew.event_string5 = row.eventString5;
-            rowLineNew.event_number1 = row.eventNumber1 || 0;
-            rowLineNew.event_number2 = row.eventNumber2 || 0;
-            rowLineNew.event_number3 = row.eventNumber3 || 0;
-            rowLineNew.event_number4 = row.eventNumber4 || 0;
-            rowLineNew.event_number5 = row.eventNumber5 || 0;
+            rowLineNew.agent_remark = row.agentRemark || null;
+            rowLineNew.event_date1 = row.eventDate1 || null;
+            rowLineNew.event_date2 = row.eventDate2 || null;
+            rowLineNew.event_date3 = row.eventDate3 || null;
+            rowLineNew.event_date4 = row.eventDate4 || null;
+            rowLineNew.event_date5 = row.eventDate5 || null;
+            rowLineNew.event_string1 = row.eventString1 || null;
+            rowLineNew.event_string2 = row.eventString2 || null;
+            rowLineNew.event_string3 = row.eventString3 || null;
+            rowLineNew.event_string4 = row.eventString4 || null;
+            rowLineNew.event_string5 = row.eventString5 || null;
+            rowLineNew.event_number1 = row.eventNumber1 || null;
+            rowLineNew.event_number2 = row.eventNumber2 || null;
+            rowLineNew.event_number3 = row.eventNumber3 || null;
+            rowLineNew.event_number4 = row.eventNumber4 || null;
+            rowLineNew.event_number5 = row.eventNumber5 || null;
             $.queryService.insert("in_shipment_status", rowLineNew);
             // 更新调度单
             // 查询节点字段配置
@@ -337,11 +339,11 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
                 if (config_row.event_date3) { shipment_row.put(config_row.event_date3, row.eventDate3); }
                 if (config_row.event_date4) { shipment_row.put(config_row.event_date4, row.eventDate4); }
                 if (config_row.event_date5) { shipment_row.put(config_row.event_date5, row.eventDate5); }
-                if (config_row.event_string1) { shipment_row.put(config_row.event_string1, row.eventString1); }
-                if (config_row.event_string2) { shipment_row.put(config_row.event_string2, row.eventString2); }
-                if (config_row.event_string3) { shipment_row.put(config_row.event_string3, row.eventString3); }
-                if (config_row.event_string4) { shipment_row.put(config_row.event_string4, row.eventString4); }
-                if (config_row.event_string5) { shipment_row.put(config_row.event_string5, row.eventString5); }
+                if (config_row.event_string1) { shipment_row.put(config_row.event_string1, row.eventString1); common.update_shipment_status_warehouse($, config_row.event_string1, shipment_row); }
+                if (config_row.event_string2) { shipment_row.put(config_row.event_string2, row.eventString2); common.update_shipment_status_warehouse($, config_row.event_string2, shipment_row); }
+                if (config_row.event_string3) { shipment_row.put(config_row.event_string3, row.eventString3); common.update_shipment_status_warehouse($, config_row.event_string3, shipment_row); }
+                if (config_row.event_string4) { shipment_row.put(config_row.event_string4, row.eventString4); common.update_shipment_status_warehouse($, config_row.event_string4, shipment_row); }
+                if (config_row.event_string5) { shipment_row.put(config_row.event_string5, row.eventString5); common.update_shipment_status_warehouse($, config_row.event_string5, shipment_row); }
                 if (config_row.event_number1) { shipment_row.put(config_row.event_number1, row.eventNumber1); }
                 if (config_row.event_number2) { shipment_row.put(config_row.event_number2, row.eventNumber2); }
                 if (config_row.event_number3) { shipment_row.put(config_row.event_number3, row.eventNumber3); }
@@ -362,6 +364,33 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
     else {
 
         response.message = message;
+    }
+}
+
+// 更新运单事件仓库ID、CODE信息
+common.update_shipment_status_warehouse = function ($, column_name, shipment_row) {
+    var lineErrorMsg = "";
+    if (column_name == "expected_inbound_wh_name") {
+        // 根据地址名称写入地相关信息
+        var expected_rows = $.queryService.select("md_location").eq("name", shipment_row.expected_inbound_wh_name).eq("type", "warehouse").findAll(); // 查询数据
+        if (expected_rows.size() == 1) {
+            shipment_row.expected_inbound_wh_id = expected_rows[0].id;//预期入仓仓库ID
+            shipment_row.expected_inbound_wh_code = expected_rows[0].code;//预期入仓仓库代码
+        }
+        else {
+            lineErrorMsg += "查找预期入仓仓库【" + shipment_row.expected_inbound_wh_name + "】出错，未维护仓库或维护了相同的仓库。";
+        }
+    }
+    else if (column_name == "actual_inbound_wh_name") {
+        // 根据地址名称写入地相关信息
+        var actual_rows = $.queryService.select("md_location").eq("name", shipment_row.actual_inbound_wh_name).eq("type", "warehouse").findAll(); // 查询数据
+        if (actual_rows.size() == 1) {
+            shipment_row.actual_inbound_wh_id = actual_rows[0].id;//实际入仓仓库ID
+            shipment_row.actual_inbound_wh_code = actual_rows[0].code;//实际入仓仓库代码
+        }
+        else {
+            lineErrorMsg += "查找实际入仓仓库【" + shipment_row.actual_inbound_wh_name + "】出错，未维护仓库或维护了相同的仓库。";
+        }
     }
 }
 
@@ -413,3 +442,31 @@ httpHandlers.update_shipment_status = function ($, httpRequest, httpResponse) {
 };
 httpHandlers.update_shipment_status.user = 'DEFAULT.YHG';
 httpHandlers.update_shipment_status.path = '/update_shipment_status';
+
+// 设置运单发货仓库编码
+actions.set_sh_sour_warehouse_code = function ($, namespace, request, reponse) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;//当前页面的数据
+    if (rows[0].source_type != "warehouse") {
+        rows[0].sour_stock_code == null;
+        reponse.setCode('dataset_set')
+        reponse.appendData({
+            name: 'in_shipment_page',
+            value: rows[0]
+        });
+    }
+}
+
+// 设置运单收获仓库编码
+actions.set_sh_dest_warehouse_code = function ($, namespace, request, reponse) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;//当前页面的数据
+    if (rows[0].dest_type != "warehouse") {
+        rows[0].dest_stock_code == null;
+        reponse.setCode('dataset_set')
+        reponse.appendData({
+            name: 'in_shipment_page',
+            value: rows[0]
+        });
+    }
+}

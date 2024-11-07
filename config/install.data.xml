@@ -256,6 +256,11 @@
   <!-- 删除标识 -->
   <choice category="is_delete" seq="100" value="0" label="新增/更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="is_delete" seq="100" value="1" label="删除" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  
+  <!-- 货代同步状态 -->
+  <choice category="agent_sys_status" seq="100" value="New" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="agent_sys_status" seq="100" value="Synchronized" label="已同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!-- 订单类型 -->
   <choice category="order_type" seq="100" value="Component" label="组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_type" seq="100" value="Bracket" label="支架" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
