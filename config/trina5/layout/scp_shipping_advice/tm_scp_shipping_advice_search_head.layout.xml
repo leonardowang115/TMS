@@ -1,6 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_scp_shipping_advice_search_head" title="发货通知头" titleCode="layout.tm_scp_shipping_advice_search_head" use="lw-search-layout" query="tm_scp_shipping_advice_query" pageLayout="shipping_advice_page_main" keyFields="shipping_advice_no,pi_no,shipping_advice_refer_id" loadData="true" afterPagingRawEvents="line.refresh">
     <toolbar use="lw-search-form">
+        <button title="发放" use="lw-button-group">
+            <button title="按通知发放" use="lw-button-group-item" event="action" action="scpSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_scp_shipping_advice_search_head.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_scp_shipping_advice_search_head.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                            if(row.is_shut == '1'){
+                              ena = false;
+                            }
+                            if(row.scp_change_status!=null && (row.scp_change_status.indexOf('DELETED') >= 0)){
+                              ena = false;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+            </button>
+            <button title="按数量发放" use="lw-button-group-item" event="action" action="saReleaseToObByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="shipping_advice_search_head.refresh">
+
+            </button>
+        </button>
         <lw-button-group title="导入"  permission ="" >
             <item title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\tm_scp_shipping_advice_import" noSelection="true" permission =""/>

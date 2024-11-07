@@ -140,7 +140,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
         var msg = '发货通知明细产品不能为空'
         throwMapLine(throw_map,msg)
     }
-    check_list=$.queryService.select("md_product").eq("name",line.product_name).findAll("id","cmbu","category1")
+    check_list=$.queryService.select("md_product").eq("name",line.product_name).findAll("id","cmbu","category1","type")
     if (check_list.length<=0){
         var msg = "产品填写错误！"
         throwMapLine(throw_map,msg);
@@ -155,6 +155,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
             line.customer_pi_number=header.pi_number
         }
         line.product_id=check_list[0].id
+        line.product_type=check_list[0].type
     }
     if (scpStrIsNullOrEmpty(line.customer_pi_number)) {
         var msg = '发货通知明细GPI不能为空'

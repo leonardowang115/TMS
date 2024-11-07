@@ -33,6 +33,7 @@
         <string length="100" name="ctr" titleCode="model.tm_scp_shipping_advice_line.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
         <string length="100" name="product_id" titleCode="model.tm_scp_shipping_advice_line.product_id" nullable="true" primaryKey="false" verboseName="产品ID"/>
         <string length="100" name="product_name" titleCode="model.tm_scp_shipping_advice_line.product_name" nullable="true" primaryKey="false" verboseName="产品"/>
+        <string length="100" name="product_type" titleCode="model.tm_scp_shipping_advice_line.product_type" nullable="true" primaryKey="false" verboseName="产品类型"/>
         <decimal decimalPlaces="6" maxDigits="15" name="power" titleCode="model.tm_scp_shipping_advice_line.power" nullable="true" primaryKey="false" verboseName="功率"/>
         <decimal decimalPlaces="0" maxDigits="15" name="qty" titleCode="model.tm_scp_shipping_advice_line.qty" nullable="true" primaryKey="false" verboseName="片数"/>
         <string decimalPlaces="0" length="200" name="actual_source_location" titleCode="model.tm_scp_shipping_advice_line.actual_source_location" nullable="true" primaryKey="false" verboseName="实际发货区域"/>
@@ -51,6 +52,8 @@
         <decimal decimalPlaces="0" maxDigits="15" name="unreleased_qty" titleCode="model.tm_scp_shipping_advice_line.unreleased_qty" nullable="true" primaryKey="false" verboseName="未发放数量"/>
         <string decimalPlaces="0" length="200" name="customer_pi_number" titleCode="model.tm_scp_shipping_advice_line.customer_pi_number" nullable="true" primaryKey="false" verboseName="Customer PI No."/>
         <decimal decimalPlaces="6" maxDigits="15" name="total_w" titleCode="model.tm_scp_shipping_advice_line.total_w" nullable="true" primaryKey="false" verboseName="Vol(W)"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="single_left_piece" titleCode="model.tm_scp_shipping_advice_line.single_left_piece" nullable="true" primaryKey="false" verboseName="单拖剩余片数"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="single_left_piece_re" titleCode="model.tm_scp_shipping_advice_line.single_left_piece_re" nullable="true" primaryKey="false" verboseName="是否发放单拖剩余片数"/>
         <decimal decimalPlaces="0" maxDigits="15" name="released_pallets" titleCode="model.tm_scp_shipping_advice_line.released_pallets" nullable="true" primaryKey="false" verboseName="已发放托盘数"/>
         <decimal decimalPlaces="0" maxDigits="15" name="unreleased_pallets" titleCode="model.tm_scp_shipping_advice_line.unreleased_pallets" nullable="true" primaryKey="false" verboseName="未发放托盘数"/>
         <decimal decimalPlaces="0" maxDigits="15" name="free_qty" titleCode="model.tm_scp_shipping_advice_line.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
