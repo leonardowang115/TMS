@@ -56,6 +56,30 @@
                 </attribute>
             </button>
         </button>
+        <button title="取消发放" use="lw-button" event="action" action="scpSaReleaseCancel" dialogSize="tiny" confirmMessage="确定取消发放？" afterActionEvents="tm_scp_shipping_advice_search_head.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_scp_shipping_advice_search_head.selection;
+                      if(rows.length > 0){
+                        rows.forEach(function(row) {
+                          if (row.status == 'partial_released' || row.status == 'released') {
+                            ena = true;
+                          }
+                        })
+                      }
+                      ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                    var aux = {
+                      linesData : $$.line1.selection
+                    }
+                    aux;
+                ]]>
+            </attribute>
+        </button>
         <lw-button-group title="导入"  permission ="" >
             <item title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\tm_scp_shipping_advice_import" noSelection="true" permission =""/>
