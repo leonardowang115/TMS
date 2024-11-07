@@ -8,28 +8,28 @@
         <field use="lw-list-label" width="150" name="name" title="港口名称" titleCode="layout.md_port_search.field.name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_port_search.field.full_name"/>
         <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_port_search.field.english_name"/>
-        <field use="lw-list-label" width="70" name="type_label" title="位置类型" titleCode="layout.md_port_search.field.type"/>
-        <field use="lw-list-label" width="70" name="port_type_label" title="交通类型" titleCode="layout.md_port_search.field.port_type"/>
-        <field use="lw-list-label" width="70" name="is_active_label" title="是否生效" titleCode="layout.md_port_search.field.is_active"/>
-        <field use="lw-list-label" width="70" name="data_source_label" title="数据来源" titleCode="layout.md_port_search.field.data_source"/>
+        <field use="lw-list-label" width="100" name="type_label" title="位置类型" titleCode="layout.md_port_search.field.type"/>
+        <field use="lw-list-label" width="100" name="port_type_label" title="交通类型" titleCode="layout.md_port_search.field.port_type"/>
+        <field use="lw-list-label" width="100" name="is_active_label" title="是否生效" titleCode="layout.md_port_search.field.is_active"/>
+        <field use="lw-list-label" width="100" name="data_source_label" title="数据来源" titleCode="layout.md_port_search.field.data_source"/>
 
-        <field use="lw-list-label" width="70" name="port_code" title="港口国际代码(MDM)" titleCode="layout.md_port_search.field.port_code"/>
-        <field use="lw-list-label" width="70" name="elane_port_code" title="港口国际代码(ELANE)" titleCode="layout.md_port_search.field.port_code"/>
-        <field use="lw-list-label" width="70" name="route" title="航线" titleCode="layout.md_port_search.field.route"/>
-        <field use="lw-list-label" width="70" name="postal_code" title="邮政编码" titleCode="layout.md_port_search.field.postal_code"/>
+        <field use="lw-list-label" width="100" name="port_code" title="港口国际代码(MDM)" titleCode="layout.md_port_search.field.port_code"/>
+        <field use="lw-list-label" width="100" name="elane_port_code" title="港口国际代码(ELANE)" titleCode="layout.md_port_search.field.port_code"/>
+        <field use="lw-list-label" width="80" name="route" title="航线" titleCode="layout.md_port_search.field.route"/>
+        <field use="lw-list-label" width="100" name="postal_code" title="邮政编码" titleCode="layout.md_port_search.field.postal_code"/>
 
-        <field use="lw-list-label" width="50" name="country_code" title="国家代码" titleCode="layout.md_port_search.field.country_code"/>
-        <field use="lw-list-label" width="50" name="country" title="国家" titleCode="layout.md_port_search.field.country"/>
-        <field use="lw-list-label" width="50" name="province_code" title="省州郡代码" titleCode="layout.md_port_search.field.province_code"/>
-        <field use="lw-list-label" width="50" name="province" title="省州郡" titleCode="layout.md_port_search.field.province"/>
-        <field use="lw-list-label" width="50" name="city_code" title="城市代码" titleCode="layout.md_port_search.field.city_code"/>
-        <field use="lw-list-label" width="50" name="city" title="城市" titleCode="layout.md_port_search.field.city"/>
-        <field use="lw-list-label" width="50" name="district_code" title="区县代码" titleCode="layout.md_port_search.field.district_code"/>
-        <field use="lw-list-label" width="50" name="district" title="区县" titleCode="layout.md_port_search.field.district"/>
-        <field use="lw-list-label" width="100" name="description" title="详细地址" titleCode="layout.md_port_search.field.description"/>
+        <field use="lw-list-label" width="100" name="country_code" title="国家代码" titleCode="layout.md_port_search.field.country_code"/>
+        <field use="lw-list-label" width="120" name="country" title="国家" titleCode="layout.md_port_search.field.country"/>
+        <field use="lw-list-label" width="100" name="province_code" title="省州郡代码" titleCode="layout.md_port_search.field.province_code"/>
+        <field use="lw-list-label" width="120" name="province" title="省州郡" titleCode="layout.md_port_search.field.province"/>
+        <field use="lw-list-label" width="100" name="city_code" title="城市代码" titleCode="layout.md_port_search.field.city_code"/>
+        <field use="lw-list-label" width="120" name="city" title="城市" titleCode="layout.md_port_search.field.city"/>
+        <field use="lw-list-label" width="100" name="district_code" title="区县代码" titleCode="layout.md_port_search.field.district_code"/>
+        <field use="lw-list-label" width="120" name="district" title="区县" titleCode="layout.md_port_search.field.district"/>
+        <field use="lw-list-label" width="150" name="description" title="详细地址" titleCode="layout.md_port_search.field.description"/>
 
-        <field use="lw-list-label" width="70" name="longitude" title="经度" titleCode="layout.md_port_search.field.longitude"/>
-        <field use="lw-list-label" width="70" name="latitude" title="纬度" titleCode="layout.md_port_search.field.latitude"/>
+        <field use="lw-list-label" width="80" name="longitude" title="经度" titleCode="layout.md_port_search.field.longitude"/>
+        <field use="lw-list-label" width="80" name="latitude" title="纬度" titleCode="layout.md_port_search.field.latitude"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_port_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.md_port_search.field.update_date" type="datetime"/>

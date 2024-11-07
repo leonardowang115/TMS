@@ -563,3 +563,66 @@ function scpListIsNullOrEmpty(list) {
         return false;
     }
 }
+
+//发货通知-取消发放
+actions.scpSaReleaseCancel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("=====取消发放开始=====" + rows);
+    var sd_id_list=common.arrayList()
+    for (var i = 0; i < rows.length; i++) {
+        sd_id_list.add(rows[i].id)
+    }
+    //判断不能
+    var status_list=common.arrayList()
+    status_list.add("new")
+    status_list.add("release_cancel")
+    var ob_no_list=$.queryService.select("tm_order_base_line_with_ob").in("shipping_advice_id",sd_id_list).notIn("ob__status",status_list).findAll("ob__order_base_no")
+    if (ob_no_list.size() > 0) {
+        var args=[ob_no_list[0].ob__order_base_no]
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseCancel.not_new_or_cancel", args, "默认内容");
+    }
+
+    // 1、循环发货通知
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        //校验对应的基础订单是否生成订舱委托事件
+        var ob_list=$.queryService.select("tm_order_base_query").eq("shipping_advice_id",row.id).findAll("id")
+        if (ob_list.length){
+            var bl_event_list=$.queryService.select("tm_bl_event").eq("order_base_id",ob_list[0].id).orderBy("insert_date","DESC").findAll("bl_event_code");
+            if (bl_event_list.length>0){
+                for (var k = 0; k < bl_event_list.length; k++) {
+                    if(bl_event_list[k].bl_event_code=='booking_commission'){
+                        throw  row.shipping_advice_no+$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseCancel.booking_commission");
+                    }else if(bl_event_list[k].bl_event_code=='booking_cancel'){
+                        break;
+                    }
+                }
+            }
+        }
+        // 2、更新发货通知明细的 已发放数量为0，未发放数量为qty
+        var sdl_list=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_id",row.id).findAll()
+        sdl_list.forEach(function (item){
+            item.put("released_qty",0)
+            item.put("unreleased_qty",item.qty)
+            item.put("released_pallets",0)
+            item.put("unreleased_pallets",item.pallets)
+        })
+        $.queryService.batchUpdate("tm_scp_shipping_advice_line", sdl_list,"released_qty","unreleased_qty","released_pallets","unreleased_pallets")
+
+        // 3、删除基础订单及明细
+        $.queryService.delete("tm_order_base").eq("shipping_advice_id",row.id).execute();
+        $.queryService.delete("tm_order_base_line").eq("shipping_advice_id",row.id).execute();
+        // 4、回调发货通知头状态及发放总数量
+        row.put("released_qty",0)
+        row.put("unreleased_qty",row.qty)
+        row.put("status","release_cancel")
+        row.put("is_scp_update","0")
+        $.queryService.update("tm_scp_shipping_advice",row,"released_qty","unreleased_qty","status","is_scp_update")
+
+    }
+
+    // 6、返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseCancel.back_success");
+
+}

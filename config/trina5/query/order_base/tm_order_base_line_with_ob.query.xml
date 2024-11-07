@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_order_base_line" name="tm_order_base_line_with_ob" verboseName="tm_order_base_line_with_ob" sql="" orderBy="released_qty">
+    <join fetch="status,order_base_no" localKey="order_base_id" model="tm_order_base" name="ob" referKey="id" title="基础订单"/>
+</query>
