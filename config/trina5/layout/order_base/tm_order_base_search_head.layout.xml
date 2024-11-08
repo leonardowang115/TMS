@@ -97,9 +97,9 @@
         <field use="lw-list-label" width="120" name="f_atd" type="date" title="驳船实际开船时间"/>
         <field use="lw-list-label" width="120" name="actual_arrive_port_time" type="date" title="实际到港时间"/>
         <field use="lw-list-label" width="120" name="actual_clearance_time" type="date" title="实际清关日期"/>
-        <field use="lw-list-label" width="120" name="estimated_pickup_time" title="实际提重箱日期" type="date"/>
-        <field use="lw-list-label" width="120" name="estimated_empty_pickup_time" title="实际提空箱日期" type="date"/>
-        <field use="lw-list-label" width="120" name="estimated_return_box_time" title="实际还箱日期" type="date"/>
+        <field use="lw-list-label" width="120" name="actual_pickup_time" title="实际提重箱日期" type="date"/>
+        <field use="lw-list-label" width="120" name="actual_empty_pickup_time" title="实际提空箱日期" type="date"/>
+        <field use="lw-list-label" width="120" name="actual_return_box_time" title="实际还箱日期" type="date"/>
         <field use="lw-list-label" width="120" name="customs_clearance_time" title="报关放行时间" type="date"/>
         <field use="lw-list-label" width="120" name="etd" type="date" title="预计开船时间"/>
         <field use="lw-list-label" width="120" name="f_etd" type="date" title="驳船预计开船时间"/>

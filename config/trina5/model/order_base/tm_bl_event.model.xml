@@ -12,9 +12,8 @@
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
      <!-- 业务信息 -->
-        <string length="200" name="bl_event_code_simple" titleCode="model.tm_bl_event.bl_event_code_simple" nullable="true" primaryKey="false" verboseName="节点代码"/>
-        <string length="200" name="bl_event_code" titleCode="model.tm_bl_event.bl_event_code" nullable="true" primaryKey="false" verboseName="节点类型"/>
-        <dateTime  name="event_date" titleCode="model.tm_shipment_event.event_date" nullable="true" primaryKey="false" verboseName="节点时间"/>        
+        <choice choicesCategory = "bl_event_code" titleCode="model.tm_bl_event.bl_event_code"  length="200" name="bl_event_code" nullable="true" primaryKey="false" verboseName="节点类型"/>
+        <dateTime  name="event_date" titleCode="model.tm_shipment_event.event_date" nullable="true" primaryKey="false" verboseName="节点时间"/>
         <string length="200" name="business_type" titleCode="model.tm_bl_event.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
         <string length="200" name="fob" titleCode="model.tm_bl_event.fob" nullable="true" primaryKey="false" verboseName="货代"/>
         <string length="200" name="fob_code" titleCode="model.tm_bl_event.fob_code" nullable="true" primaryKey="false" verboseName="货代代码"/>
