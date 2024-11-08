@@ -5,7 +5,7 @@
         <string name="agent_shipment_no" verboseName="货代运单号" length="100" titleCode="model.in_shipment.agent_shipment_no" />
         <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.in_shipment.data_source" nullable="false" choicesCategory="data_source" />
         <string name="data_source_no" verboseName="数据来源单号" length="100" titleCode="model.in_shipment.data_source_no" nullable="true" />
-        <string name="execute_bu" verboseName="执行BU" length="100" titleCode="model.in_shipment.execute_bu" nullable="true" />
+        <choice name="execute_bu" verboseName="执行BU" length="100" titleCode="model.in_shipment.execute_bu" nullable="true" choicesCategory="bu" />
         <string name="last_update_date" verboseName="业务最后更新时间" length="100" titleCode="model.in_shipment.last_update_date" nullable="true" />
         <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.in_shipment.agent_id" nullable="true" />
         <string name="agent_name" verboseName="货代名称" length="100" titleCode="model.in_shipment.agent_name" nullable="true" />
