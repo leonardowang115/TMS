@@ -56,7 +56,6 @@
         <dateTime name="customer_sign_time" titleCode="model.tm_bl_event.customer_sign_time" nullable="true" primaryKey="false" verboseName="客户签收时间"/>
         <string length="200" name="remark" titleCode="model.tm_bl_event.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <string length="200" name="identify" titleCode="model.tm_bl_event.identify" nullable="true" primaryKey="false" verboseName="身份验证"/>
-        <dateTime name="eventdate" titleCode="model.tm_bl_event.eventdate" nullable="true" primaryKey="false" verboseName="事件时间"/>
         <dateTime name="event_received_date" titleCode="model.tm_bl_event.event_received_date" nullable="true" primaryKey="false" verboseName="事件时间"/>
         <string length="200" name="image" titleCode="model.tm_bl_event.image" nullable="true" primaryKey="false" verboseName="图片附件"/>
         <dateTime name="early_pickup_date" titleCode="model.tm_bl_event.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>

@@ -25,6 +25,30 @@
                 ]]>
             </attribute>
         </button>
+        <button title="生成订舱委托单" use="lw-button" event="action" permission="" action="tm_ob_open_booking_order" checkRequired="true" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_order_base_search_head.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.inco_term == 'FOB' || row.inco_term == 'FCA'){
+                        ena = false;
+                      }else if(row.transport_mode != '2'  && row.transport_mode != '3'){
+                        ena = false;
+                      }else if(row.booking_status != 'unbooking'){
+                        ena = false;
+                      }else if(row.status != 'new' && row.status != 'release_cancel'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
@@ -57,7 +81,7 @@
         <field use="lw-list-label" width="100" name="qty" title="总片数"/>
         <field use="lw-list-label" width="100" name="ctr" title="CTR"/>
         <field use="lw-list-label" width="120" name="free_qty" title="免费片数" ignoreNameCheck="true"/>
-        <field use="lw-list-label" width="120" name="serv__code" title="承运商"/>
+        <field use="lw-list-label" width="120" name="carrier" title="承运商"/>
         <field use="lw-list-label" width="120" name="equipment__code" title="车型"/>
         <field use="lw-list-label" width="120" name="shipowner" title="船公司"/>
         <field use="lw-list-label" width="120" name="bl_no" title="提单号"/>

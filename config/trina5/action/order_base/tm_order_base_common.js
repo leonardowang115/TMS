@@ -85,3 +85,156 @@ function scpStrIsNullOrEmpty(str) {
         return false;
     }
 }
+
+//基础订单-生成订舱委托单打开panel
+actions.tm_ob_open_booking_order = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows.length==1?rows[0]:common.hashMap(
+        "ori_serv",null,
+        "carrier",null,
+        "require_etd",null,
+        "require_eta",null,
+        "destination_port_free_date",null,
+        "booking_remark",null,
+        "_TX_CODE","I"
+    )
+    var ob_id_list=common.arrayList()
+    rows.forEach(function (row) {
+        ob_id_list.add(row.id)
+        row._TX_CODE="I"
+    })
+    var box_volume_lines=$.queryService.select("tm_box_volume_line").in("order_base_id",ob_id_list).findAll("container_mode","container_quantity","order_base_id")
+    box_volume_lines.forEach(function (box) {
+        box._TX_CODE="I"
+    })
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        "name": "testData",
+        'value': {
+            rows: box_volume_lines
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'generate_booking_del1.showDialog',
+        'rawEventData': 'data'
+    }))
+    var map1 = {
+        'name': 'generate_booking_del',
+        'value': row
+    };
+    response.appendData(map1);
+    response.appendCode('dataset');
+}
+
+//基础订单--生成订舱委托单-确认
+actions.tm_ob_generate_booking_submit = function($,namespace, request, response) {
+
+    var aux1 = request.body.aux;
+    var rows = aux1.rows; //选中的基础订单
+    var box_volume_lines = aux1.testData.rows
+    var aux = aux1.generate_booking_del
+
+    var ob_id_list = common.arrayList();
+    var operate_log_list=common.arrayList()
+    // 0、校验
+    for (var i = 0; i < rows.length; i++) {
+        if (scpStrIsNullOrEmpty(rows[i].transport_mode)) {
+            throw  $.getProject().getMessageSourceAccessor().getMessage("response.tm_ob_generate_booking_submit.trans_mode_not_empty");
+        }
+        if (rows[i].order_type != rows[0].order_type) {
+            throw  $.getProject().getMessageSourceAccessor().getMessage("response.tm_ob_generate_booking_submit.diff_order_type");
+        }
+        ob_id_list.add(rows[i].id);
+        var booking_operate_log=common.hashMap(
+            "type","生成订舱委托",
+            "order_base_no",rows[i].order_base_no,
+            "carrier",aux.carrier,
+            "require_etd",aux.require_etd,
+            "require_eta",aux.require_eta,
+            "f_eta",aux.f_eta,
+            "f_etd",aux.f_etd,
+            "destination_port_free_date",aux.destination_port_free_date,
+            "booking_remark",aux.booking_remark
+        )
+        operate_log_list.add(booking_operate_log)
+    }
+    if (operate_log_list.length){
+        $.queryService.batchInsert("ob_booking_operate_log",operate_log_list)
+    }
+    if(box_volume_lines.length){
+        var insert_box_volume_list=common.arrayList()
+        box_volume_lines.forEach(function (box_volume) {
+            rows.forEach(function (row) {
+                if(common.isNullOrEmpty(box_volume.order_base_id)){
+                    var map=common.hashMap()
+                    map.put("order_base_id",row.order_base_id)
+                    map.put("container_mode",box_volume.container_mode)
+                    map.put("container_quantity",box_volume.container_quantity)
+                    insert_box_volume_list.add(map)
+                }
+            })
+        })
+        $.queryService.batchInsert("tm_box_volume_line", insert_box_volume_list);
+    }
+    // 1、更新货代和要求信息及订舱状态
+    $.queryService.createUpdate("tm_order_base").in("id",ob_id_list)
+        .set("carrier_id",aux.carrier_id)
+        .set("carrier",aux.carrier)
+        .set("require_etd",aux.require_etd)
+        .set("require_eta",aux.require_eta)
+        .set("f_etd",aux.f_etd)
+        .set("f_eta",aux.f_eta)
+        .set("destination_port_free_date",aux.destination_port_free_date)
+        .set("booking_remark",aux.booking_remark)
+        .set("booking_commission_date",common.now())
+        .set("booking_status","booking_commission")
+        .set("current_node","booking_commission")
+        .update();
+    //调用订舱委托同步接口
+    //common.build_booking_commission_jsonObject($,rows,aux)
+
+    // 2、插入节点事件
+    var insert_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var bl_event_map = common.hashMap();
+        bl_event_map.put("bl_event_code","booking_commission"); //发起订舱委托
+        bl_event_map.put("bl_event_code_simple","booking_commission"); //节点名称
+        bl_event_map.put("event_date",common.now());  //要求船期
+        bl_event_map.put("fob",aux.carrier);  //fob
+        bl_event_map.put("fob_code",aux.carrier_id);  //fob
+        bl_event_map.put("port_of_source_location_name",row.port_of_source_location_name);  //起运港
+        bl_event_map.put("port_of_source_location_id",row.port_of_source_location_id);  //起运港id
+        bl_event_map.put("port_of_dest_location_name",row.port_of_dest_location_name);  //目的港
+        bl_event_map.put("port_of_dest_location_id",row.port_of_dest_location_id);  //目的港id
+        bl_event_map.put("require_etd",aux.require_etd);  //预计开船时间
+        bl_event_map.put("require_eta",aux.require_eta);  //预计到港时间
+        bl_event_map.put("destination_port_free_date",aux.destination_port_free_date);  //目的港免箱期
+        bl_event_map.put("event_received_date",common.now()); //发起订舱委托时间
+        bl_event_map.put("remark","货代:"+aux.carrier+";订舱备注:"+aux.booking_remark); //订舱备注
+        bl_event_map.put("order_base_id",row.id); //对应基础订单
+        bl_event_map.put("data_source","manual"); //数据来源
+        bl_event_map.put("identify",$.userName); //身份验证
+        insert_list.add(bl_event_map);
+    }
+    if (insert_list.length>0){
+        $.queryService.batchInsert("tm_bl_event", insert_list);
+    }
+
+    // 23-03-17 gaoyang 增加发送订舱委托邮件功能
+    // common.designateServprovCreateEmailFunc($,rows,aux);
+    /*if (!_isNullOrEmpty(aux.serv_attribute4)) {
+        common.designateServprovCreateEmailFunc($,rows,aux);
+    }else {
+        throw '选择的承运商未维护邮箱地址'
+    }*/
+
+    // 发送发货通知反馈接口
+    //common.shipping_advice_transport_feedback_send($,rows,"","booking_commission","",common.now());
+
+    //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_ob_generate_booking_submit.success");
+
+}
