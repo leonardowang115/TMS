@@ -10,4 +10,84 @@
         <lw-tabs filter="IncludeFilter" _include="tm_scp_shipping_advice_search_head"/>
         <lw-tabs filter="IncludeFilter" _include="tm_scp_shipping_advice_search_line"/>
     </layout>
+    <lw-panel name="sp_pickup_vehicle_data" use="lw-panel" isDialog="true" query="sp_pickup_vehicle" dialogSize="small" datasetName="sp_pickup_vehicle_data">
+        <dataset name="sp_pickup_vehicle_data" create="true" multiRows="true"/>
+        <lw-form title="自提车辆修改" titleCode="layout.tm_scp_shipping_advice_search_main.zt_vehicle_update" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button use="lw-button" title="新增行" fixed="left"  type="primary" name="orRefnumAddButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                            var resultSize1 = $$.sp_pickup_vehicle_data.rows.length;
+                            var newId1 = resultSize1 + 1;
+                             this.$store.dispatch('datasetListAddItem',{
+                                    name:'sp_pickup_vehicle_data',
+                                    value:{
+                                    seq_id: newId1,
+                                    _TX_CODE:'I',
+                                    driver_tel:'',
+                                    truck_no:'',
+                                    driver:'',
+                                    early_pickup_date:'',
+                                    remark:''
+                                    }
+                            })
+                        ]]>
+                    </attribute>
+                </button>
+                <button use="lw-button" title="删除行" fixed="left"  type="primary" name="orRefnumRemoveButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                var selectRows = $$.sp_pickup_vehicle_data.selection;
+                var selectstart = 0;
+                var currNewSeq = 0;
+                var rows = $$.sp_pickup_vehicle_data.rows;
+                var i = 0;
+
+                selectRows.forEach(function(row){
+                  var row_seq_id = row.seq_id;
+                  if (i==0){
+                    selectstart = row.seq_id;
+                    currNewSeq = row.seq_id;
+                  }
+                  i++;
+                  var delPos = row_seq_id - i;
+                  rows.splice(delPos,1);
+                })
+
+                rows.forEach(function(row){
+                  if (row.seq_id >= selectstart){
+                   row.seq_id = currNewSeq;
+                   currNewSeq++;
+                  }
+                })
+              ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+            <list use="lw-list" index="true" multiple="true" name="sp_pickup_vehicle_data" datasetName="sp_pickup_vehicle_data" height="150">
+                <field name="truck_no" title="车牌号" titleCode="layout.tm_scp_shipping_advice_search_main.truck_no" use="lw-list-text" width="120" required="true" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="driver" title="司机" titleCode="layout.tm_scp_shipping_advice_search_main.driver" use="lw-list-text" width="90" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="driver_tel" title="联系方式" titleCode="layout.tm_scp_shipping_advice_search_main.driver_tel" use="lw-list-text" width="150" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_scp_shipping_advice_search_main.early_pickup_date" use="lw-list-date" width="150" ignoreNameCheck="true" enabledJs="true" type="date"/>
+                <field name="remark" title="备注" titleCode="layout.tm_scp_shipping_advice_search_main.remark" use="lw-list-text" width="200" ignoreNameCheck="true" enabledJs="true"/>
+            </list>
+        </lw-form>
+        <lw-form title="确认/取消" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button name="pickup_vehicle_dataSubmit" title="确认" use="lw-button" event="action" action="sp_pickup_vehicle_data_confirm" afterActionEvents="sp_pickup_vehicle_data.hidePanel,tm_scp_shipping_advice_search_head.refresh" fixed="right" noSelection="true" checkRequired = "true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var aux = {
+                              pickup_vehicle_data:$$.sp_pickup_vehicle_data,
+                              rows:$$.tm_scp_shipping_advice_search_head.selection
+                            }
+                            aux;
+                         ]]>
+                    </attribute>
+                </button>
+                <button name="pickupVehicleDataCancel" title="取消" use="lw-button" rawEvent="sp_pickup_vehicle_data.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-form>
+    </lw-panel>
+
 </layout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_scp_shipping_advice" name="tm_scp_pickup_vehicle_query" verboseName="tm_scp_pickup_vehicle_query" sql="">
+    <join fetch="shipping_advice_line_no,reservoir_area,product_name,power,lot_no,ctr,qty,ac_set,port_of_dest_location_name,execute_bu,inco_term,customer_inco_term,ori_receiving_warehouse,out_so,out_so_line_no,so,so_line_no,acid,sales_path,required_delivery_date,dest_contact_name,dest_contact_tel,max_model,arrival_quantity,is_mixed,bonded_status,customer_pi_number,actual_source_location,remark,busbar,color,current_grading,terminal,pcs_source,inbound_pi,dest_location_province,dest_location_city,dest_location_detail,qty_per_pallet,pallets,package,free_qty" localKey="id" model="tm_scp_shipping_advice_line" name="sl" referKey="shipping_advice_id" title="发货通知明细"/>
+</query>
