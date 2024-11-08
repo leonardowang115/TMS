@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_order_base_search_head" title="基础订单头" titleCode="layout.tm_order_base_search_head" use="lw-search-layout" query="tm_order_base_query" pageLayout="tm_order_base_page_main" keyFields="" loadData="true" afterPagingRawEvent="line1.refresh">
     <toolbar use="lw-search-form">
+        <button title="回退发货通知" use="lw-button" event="action" action="tmObReturnToSa" dialogSize="tiny" confirmMessage="确定退回发货通知？" afterActionEvents="tm_order_base_search_head.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_order_base_search_head.selection;
+                      if(rows.length > 0){
+                        rows.forEach(function(row) {
+                          if (row.status == 'new' || row.status == 'release_cancel') {
+                            ena = true;
+                          }
+                        })
+                      }
+                      ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                    var aux = {
+                      linesData : $$.line1.selection
+                    }
+                    aux;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
