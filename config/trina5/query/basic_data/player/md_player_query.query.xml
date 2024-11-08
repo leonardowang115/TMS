@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query name="md_player_query" model="md_player" verboseName="司机" sql="md_player_query.type = 'driver'">
-</query>
