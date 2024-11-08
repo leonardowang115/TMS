@@ -8,7 +8,13 @@
   <choice category="abnormal_status" seq="140" value="CustomsReject" label="单证/关务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="150" value="PurchaseReject" label="采购驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="160" value="Closed" label="已关闭" insert_user="DEFAULT.ADMIN" domain_name="locDEFAULTal" />
-
+  <!-- 枚举：异常管理-处理方式 -->
+  <choice category="abnormal_pass" seq="100" value="Pass" label="通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="abnormal_pass" seq="110" value="Reject" label="驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  
+  <choice category="abnormal_way" seq="100" value="Pass" label="通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="abnormal_way" seq="110" value="Correction" label="整改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  
   <!-- 枚举：异常管理-处理阶段 -->
   <choice category="processing_stage" seq="100" value="Carrier" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="processing_stage" seq="110" value="Logistics" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -57,6 +63,8 @@
   <choice category="system_type" seq="100" value="carrier" label="物流供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="system_type" seq="100" value="supplier" label="产品供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="system_type" seq="100" value="data_service" label="数据服务商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+ <!--基础数据-参与者md_player-参与人类型-->
+  <choice category="player_type" seq="100" value="driver" label="司机" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--接口-接口状态枚举-->
   <choice category="interface_status" seq="100" value="10" label="正常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="interface_status" seq="100" value="20" label="异常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

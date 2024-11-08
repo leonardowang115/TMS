@@ -14,8 +14,7 @@
         <field use="lw-list-label" width="150" name="english_name" title="英文名称" titleCode="layout.md_division_search.field.english_name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_division_search.field.full_name"/>
         <field use="lw-list-label" width="150" name="english_full_name" title="英文全称" titleCode="layout.md_division_search.field.english_full_name"/>
-        <!-- <field use="lw-list-label" width="110" name="type_label" title="位置类型" titleCode="layout.md_division_search.field.type"/> -->
-        <field use="lw-list-label" width="70" name="division_type_label" title="行政区类型" titleCode="layout.md_location_search.field.division_type"/>
+        <field use="lw-list-label" width="100" name="division_type_label" title="行政区类型" titleCode="layout.md_location_search.field.division_type"/>
         <field use="lw-list-label" width="110" name="is_active_label" title="是否生效" titleCode="layout.md_division_search.field.is_active"/>
         <field use="lw-list-label" width="110" name="data_source_label" title="数据来源" titleCode="layout.md_division_search.field.data_source"/>
 

@@ -15,14 +15,15 @@
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
-        <string length="100" name="mode" titleCode="model.md_player.mode" nullable="true" primaryKey="false" verboseName="参与人身份"/>
+        <choice choicesCategory="player_type" decimalPlaces="0" length="200" name="type" titleCode="model.md_player.type" nullable="true" primaryKey="false" verboseName="参与人类型"/>
+
         <!--个人信息-->
         <string length="200" name="name" titleCode="model.md_player.name" nullable="true" primaryKey="false" verboseName="姓名"/>
         <string length="200" name="english_name" titleCode="model.md_player.english_name" nullable="true" primaryKey="false" verboseName="英文名"/>
         <string length="200" name="tel" titleCode="model.md_player.tel" nullable="true" primaryKey="false" verboseName="电话"/>
         <string length="200" name="remark" titleCode="model.md_player.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <!--身份证-->
-        <string length="200" name="id_card" titleCode="model.md_contact.id_card" nullable="true" primaryKey="false" verboseName="身份证号码"/>
+        <string length="200" name="id_card" titleCode="model.md_player.id_card" nullable="true" primaryKey="false" verboseName="身份证号码"/>
         <dateTime name="id_card_effective_date" titleCode="model.md_player.id_card_effective_date" nullable="true" primaryKey="false" verboseName="身份证生效日期"/>
         <dateTime name="id_card_expiration_date" titleCode="model.md_player.id_card_expiration_date" nullable="true" primaryKey="false" verboseName="身份证失效日期"/>
         <string length="200" name="id_card_face_image" titleCode="model.md_player.id_card_face_image" nullable="true" primaryKey="false" verboseName="身份证人像面"/>
@@ -33,14 +34,14 @@
         <dateTime name="license_expiration_date" titleCode="model.md_player.license_expiration_date" nullable="true" primaryKey="false" verboseName="驾驶证失效日期"/>
         <string  length="2000" name="driver_license_image" titleCode="model.md_player.driver_license_image" nullable="true" primaryKey="false" verboseName="驾驶证照片"/>
         <!--从业资格证-->
-        <string  length="100" name="DRIVER_JOB_CERTIFICATE" titleCode="model.md_player.business_certificate" nullable="true" primaryKey="false" verboseName="从业资格证号"/>
-        <dateTime name="JOB_EFFECTIVE_DATE" titleCode="model.md_player.business_effective_date" nullable="true" primaryKey="false" verboseName="从业资格生效日期"/>
-        <dateTime name="JOB_EXPIRATION_DATE" titleCode="model.md_player.business_expiration_date" nullable="true" primaryKey="false" verboseName="从业资格失效日期"/>
-        <string  length="2000" name="JOB_CERTIFICATE_IMAGE" titleCode="model.md_player.business_certificate_image" nullable="true" primaryKey="false" verboseName="从业资格证件照片"/>
+        <string  length="100" name="driver_job_certificate" titleCode="model.md_player.driver_job_certificate" nullable="true" primaryKey="false" verboseName="从业资格证号"/>
+        <dateTime name="job_effective_date" titleCode="model.md_player.job_effective_date" nullable="true" primaryKey="false" verboseName="从业资格生效日期"/>
+        <dateTime name="job_expiration_date" titleCode="model.md_player.job_expiration_date" nullable="true" primaryKey="false" verboseName="从业资格失效日期"/>
+        <string  length="2000" name="job_certificate_image" titleCode="model.md_player.job_certificate_image" nullable="true" primaryKey="false" verboseName="从业资格证件照片"/>
         <!--所属信息-->
         <foreignKey length="100" name="party_id" nullable="true" otherModel="md_party" primaryKey="false" verboseName="所属机构ID"/>
-        <string  length="100" name="party_code" titleCode="model.md_player.business_certificate" nullable="true" primaryKey="false" verboseName="所属机构code"/>
-        <string  length="100" name="party_name" titleCode="model.md_player.business_certificate" nullable="true" primaryKey="false" verboseName="所属机构name"/>
+        <string  length="100" name="party_code" titleCode="model.md_player.party_code" nullable="true" primaryKey="false" verboseName="所属机构code"/>
+        <string  length="100" name="party_name" titleCode="model.md_player.party_name" nullable="true" primaryKey="false" verboseName="所属机构name"/>
 
     </fields>
 </model>

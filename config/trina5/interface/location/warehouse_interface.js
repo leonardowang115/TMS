@@ -86,6 +86,7 @@ httpHandlers.warehouse_address = {
                   wmsMap.put("warehouse_code",LocationXid); //所属仓库代码
                   wmsMap.put("warehouse_name",LocationName); //所属仓库名称
                   wmsMap.put("time_zone","Asia/Shanghai"); //时区
+                  wmsMap.put("warehouse_type",type); //类型
                 $.queryService.insert("md_location",wmsMap);
 
                 //新增仓库信息，查询仓库是否存在
@@ -107,6 +108,7 @@ httpHandlers.warehouse_address = {
              wmsMap.put("warehouse_code",LocationXid); //所属仓库代码
              wmsMap.put("warehouse_name",LocationName); //所属仓库名称
              wmsMap.put("time_zone","Asia/Shanghai"); //时区
+             wmsMap.put("warehouse_type",type); //类型
             //更新时，不存在则执行插入操作,插入仓库
             if (warehouseData <= 0) {
                $.queryService.insert("md_location",wmsMap);

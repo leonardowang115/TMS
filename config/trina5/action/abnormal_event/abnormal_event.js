@@ -143,15 +143,15 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
         }
         logger.info("=====row.shipment======"+aux.pass+"==="+aux.correction)
-       if(aux.pass==false || aux.pass==null){
-                customsMap.put("status","LogisticsReject");//状态-物流驳回
-                customsMap.put("processing_stage","Carrier");//处理阶段-承运商
+       if(aux.pass=="Reject"){
+             customsMap.put("status","LogisticsReject");//状态-物流驳回
+             customsMap.put("processing_stage","Carrier");//处理阶段-承运商
         
-        }else if(aux.pass==true && (aux.correction==false || aux.correction==null)){
+        }else if(aux.pass=="Pass" && aux.correction=="Correction"){
              customsMap.put("status","ProcessingReject");//状态-处理中
              customsMap.put("processing_stage","Carrier");//处理阶段-承运商  
 
-        }else if(aux.pass==true && aux.correction==true){//如果物流认同异常，并认同整改意见，则表示全部通过
+        }else if(aux.pass=="Pass" && aux.correction=="Pass"){//如果物流认同异常，并认同整改意见，则表示全部通过
             //查询是否有费用信息,如果不存在费用则直接关闭、处理阶段变成已完成
             var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
             if(dates.size()==0){
@@ -300,7 +300,7 @@ actions.abnormal_event_customs__approver = function($, namespace, request, respo
         }
         //查询用户信息，根据角色信息判断走那个流程
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
-        if(aux.pass==true){//审批通过
+        if(aux.pass=="Pass"){//审批通过
             map.put("status","Processing");//异常状态-处理中
             map.put("processing_stage","Purchase");//处理阶段-采购
         
@@ -358,7 +358,7 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
         }
         //查询用户信息，根据角色信息判断走那个流程
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
-        if(aux.pass==true){//审批通过
+        if(aux.pass=="Pass"){//审批通过
             map.put("status","Closed");//异常状态-关闭
             map.put("processing_stage","Complete");//处理阶段-处理完成
         

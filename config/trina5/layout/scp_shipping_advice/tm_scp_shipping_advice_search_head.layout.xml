@@ -93,6 +93,29 @@
                 </lw-form>
             </item>
         </lw-button-group>
+        <button title="自提车辆登记" use="lw-button" event="action"  action="scp_shipping_advice_pickup_vehicle_open_panel">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_scp_shipping_advice_search_head.selection;
+                      if(rows.length == 1){
+                        ena = true;
+                      }
+                      ena;
+                ]]>
+            </attribute>
+        </button>
+        <lw-button-group title="自提车辆登记导入" titleCode="layout.tm_scp_shipping_advice_search_head.pickup_vehicle_import"  permission ="" >
+            <item title="下载模板" titleCode="button.Dowmload_template" event="export" action="adaptExportTmp" queryFields="code,filename"
+                  queryFieldsFrom="\scp_exw_truckQueryImport,\自提车辆登记导入" noSelection="true" permission =""/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\scp_exw_truckQueryImport,\scp_exw_truck_query_import" noSelection="true"
+                  afterActionEvents="tm_scp_shipping_advice_search_main.refresh"  permission ="adaptAction">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
