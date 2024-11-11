@@ -18,6 +18,7 @@
         <string length="200" name="category1" titleCode="model.md_product.category1" nullable="true" primaryKey="false" verboseName="一级分类"/>
         <string length="200" name="category2" titleCode="model.md_product.category2" nullable="true" primaryKey="false" verboseName="二级分类"/>
         <string length="200" name="category3" titleCode="model.md_product.category3" nullable="true" primaryKey="false" verboseName="三级分类"/>
+        <string length="200" name="category4" titleCode="model.md_product.category4" nullable="true" primaryKey="false" verboseName="四级分类"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="cmbu" titleCode="model.md_product.cmbu" nullable="true" primaryKey="false" verboseName="是否组件货物"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="tbu" titleCode="model.md_product.tbu" nullable="true" primaryKey="false" verboseName="是否支架货物"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="mmbu" titleCode="model.md_product.mmbu" nullable="true" primaryKey="false" verboseName="是否主材货物"/>
@@ -30,5 +31,26 @@
         <string length="100" name="volume" titleCode="model.md_product.volume" nullable="true" primaryKey="false" verboseName="体积"/>
         <string length="100" name="weight" titleCode="model.md_product.weight" nullable="true" primaryKey="false" verboseName="重量"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_allow_mixed_freight" titleCode="model.md_product.is_allow_mixed_freight" nullable="true" primaryKey="false" verboseName="能够混装"/>
+        <!--    MDM属性    -->
+        <string length="100" name="m_item_category_desc" titleCode="model.md_product.m_item_category_desc" nullable="true" primaryKey="false" verboseName="物料小类描述"/>
+        <string length="100" name="m_external_japanese_name" titleCode="model.md_product.m_external_japanese_name" nullable="true" primaryKey="false" verboseName="日语名称"/>
+        <string length="100" name="m_external_english_name" titleCode="model.md_product.m_external_english_name" nullable="true" primaryKey="false" verboseName="英语名称"/>
+        <string length="100" name="m_external_chinese_name" titleCode="model.md_product.m_external_chinese_name" nullable="true" primaryKey="false" verboseName="中文名称"/>
+        <string length="100" name="m_uom" titleCode="model.md_product.m_uom" nullable="true" primaryKey="false" verboseName="主单位"/>
+        <string length="100" name="m_item_status" titleCode="model.md_product.m_item_status" nullable="true" primaryKey="false" verboseName="物料状态"/>
+        <string length="100" name="m_item_template" titleCode="model.md_product.m_item_template" nullable="true" primaryKey="false" verboseName="物料模板"/>
+        <string length="100" name="m_whether_purchase" titleCode="model.md_product.m_whether_purchase" nullable="true" primaryKey="false" verboseName="是否可采购"/>
+        <string length="100" name="m_is_request_inspection" titleCode="model.md_product.m_is_request_inspection" nullable="true" primaryKey="false" verboseName="是否要求检验"/>
+        <string length="100" name="m_whether_enable_the_avl" titleCode="model.md_product.m_whether_enable_the_avl" nullable="true" primaryKey="false" verboseName="是否启用AVL"/>
+        <string length="100" name="m_whether_enable_lot_control" titleCode="model.md_product.m_whether_enable_lot_control" nullable="true" primaryKey="false" verboseName="是否启用批次"/>
+        <string length="100" name="m_exp_date" titleCode="model.md_product.m_exp_date" nullable="true" primaryKey="false" verboseName="是否启用批次有效期"/>
+        <string length="100" name="m_makeor_buy" titleCode="model.md_product.m_makeor_buy" nullable="true" primaryKey="false" verboseName="制造或采购"/>
+        <string length="100" name="m_cost_category" titleCode="model.md_product.m_cost_category" nullable="true" primaryKey="false" verboseName="成本分类"/>
+        <string length="100" name="seg1" titleCode="model.md_product.seg1" nullable="true" primaryKey="false" verboseName="下发属性1"/>
+        <string length="100" name="seg2" titleCode="model.md_product.seg2" nullable="true" primaryKey="false" verboseName="下发属性2"/>
+        <string length="100" name="seg3" titleCode="model.md_product.seg3" nullable="true" primaryKey="false" verboseName="下发属性3"/>
+        <string length="100" name="seg4" titleCode="model.md_product.seg4" nullable="true" primaryKey="false" verboseName="下发属性4"/>
+        <string length="100" name="seg5" titleCode="model.md_product.seg5" nullable="true" primaryKey="false" verboseName="下发属性5"/>
+        <string length="100" name="seg_num" titleCode="model.md_product.seg_num" nullable="true" primaryKey="false" verboseName="下发属性数量"/>
     </fields>
 </model>
