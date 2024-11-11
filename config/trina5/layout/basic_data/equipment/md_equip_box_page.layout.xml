@@ -1,6 +1,6 @@
 <layout name="md_equip_box_page" title="箱型" titleCode="layout.md_equip_box_page" use="lw-page-layout" query="md_equipment_box_query" searchLayout="md_equip_box_search" >
     <lw-toolbar>
-        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_equipment_box_query/save"/>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_equipment_box_query/save" checkRequired="true"/>
         <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
      <lw-tabs>
