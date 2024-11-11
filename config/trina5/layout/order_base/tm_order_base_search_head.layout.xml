@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_order_base_search_head" title="基础订单头" titleCode="layout.tm_order_base_search_head" use="lw-search-layout" query="tm_order_base_query" pageLayout="tm_order_base_page_main" keyFields="" loadData="true" afterPagingRawEvent="line1.refresh">
     <toolbar use="lw-search-form">
-        <button title="回退发货通知" use="lw-button" event="action" action="tmObReturnToSa" dialogSize="tiny" confirmMessage="确定退回发货通知？" afterActionEvents="tm_order_base_search_head.refresh">
+        <button title="回退发货通知" titleCode="button.tm_order_base_search_head.tmObReturnToSa" use="lw-button" event="action" action="tmObReturnToSa" dialogSize="tiny" confirmMessage="确定退回发货通知？" afterActionEvents="tm_order_base_search_head.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                       var ena = false;
@@ -25,7 +25,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="生成订舱委托单" use="lw-button" event="action" permission="" action="tm_ob_open_booking_order" checkRequired="true" afterActionEvents="">
+        <button title="生成订舱委托单" titleCode="button.tm_order_base_search_head.tm_ob_open_booking_order" use="lw-button" event="action" permission="" action="tm_ob_open_booking_order" checkRequired="true" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -39,6 +39,29 @@
                       }else if(row.transport_mode != '2'  && row.transport_mode != '3'){
                         ena = false;
                       }else if(row.booking_status != 'unbooking'){
+                        ena = false;
+                      }else if(row.status != 'new' && row.status != 'release_cancel'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="取消订舱委托" titleCode="button.tm_order_base_search_head.cancel_booking" use="lw-button" event="action" permission="" dialogSize="tiny" action="cancel_booking" checkRequired="true" afterActionEvents="tm_order_base_search_head.refresh">
+            <lw-form>
+                <field use="lw-text" labelWidth="90px" name="cancel_reason" title="取消原因" required="true" ignoreNameCheck="true" enabledJs="true"/>
+            </lw-form>
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_order_base_search_head.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.current_node != "booking_commission" && row.current_node != "booking_confirmed"){
                         ena = false;
                       }else if(row.status != 'new' && row.status != 'release_cancel'){
                         ena = false;
