@@ -37,7 +37,7 @@
         <string length="200" name="lot_no" titleCode="model.tm_order_base_line.lot_no" nullable="true" primaryKey="false" verboseName="LotNo."/>
         <string length="200" name="ctr" titleCode="model.tm_order_base_line.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
         <string length="200" name="product_id" titleCode="model.tm_order_base_line.product_id" nullable="true" primaryKey="false" verboseName="产品ID"/>
-        <string length="200" name="product_code" titleCode="model.tm_order_base_line.product_code" nullable="true" primaryKey="false" verboseName="产品"/>
+        <string length="200" name="product_code" titleCode="model.tm_order_base_line.product_code" nullable="true" primaryKey="false" verboseName="产品code"/>
         <string length="200" name="product_name" titleCode="model.tm_order_base_line.product_name" nullable="true" primaryKey="false" verboseName="产品"/>
         <string length="200" name="product_type" titleCode="model.tm_order_base_line.product_type" nullable="true" primaryKey="false" verboseName="产品类型"/>
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_order_base_line.power" nullable="true" primaryKey="false" verboseName="功率(W)"/>
