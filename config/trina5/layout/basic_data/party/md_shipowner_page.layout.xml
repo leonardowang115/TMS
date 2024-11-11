@@ -10,19 +10,18 @@
         <lw-text name="full_name" title="中文全称" titleCode="layout.md_shipowner_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
         <lw-text name="english_name" title="英文全称" titleCode="layout.md_shipowner_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
         <lw-empty colspan="24"/>
+         <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_shipowner_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" default="1" enabledJs="false"/>
+          <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_shipowner_page.field.tbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
+          <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_shipowner_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
+          <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_shipowner_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
+         <lw-empty colspan="24"/>
         <lw-select name="type" title="参与者类型" titleCode="layout.md_shipowner_page.field.party_type" labelWidth="90px" colspan="6" category="party_type" default="carrier" required="true" enabledJs="false"/>
         <lw-select name="data_source" title="数据来源" titleCode="layout.md_shipowner_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
       </lw-form>
     </lw-tabs>
 
      <lw-tabs>
-        <lw-form labelWidth="100px" title="其他">
-          <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_shipowner_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" default="1" enabledJs="false"/>
-          <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_shipowner_page.field.tbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
-          <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_shipowner_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
-          <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_shipowner_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
-         <lw-empty colspan="24"/>
-
+        <lw-form labelWidth="100px" title="地址信息">
           <lw-auto name="country" title="国家" titleCode="layout.md_shipowner_page.field.country" api="md_country_query/auto" labelWidth="90px" colspan="6" required="false" enabledJs="true">
               <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
               <attribute name="matchFields" value="name,code"/>
