@@ -37,6 +37,7 @@
         <string length="200" name="lot_no" titleCode="model.tm_order_base_line.lot_no" nullable="true" primaryKey="false" verboseName="LotNo."/>
         <string length="200" name="ctr" titleCode="model.tm_order_base_line.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
         <string length="200" name="product_id" titleCode="model.tm_order_base_line.product_id" nullable="true" primaryKey="false" verboseName="产品ID"/>
+        <string length="200" name="product_code" titleCode="model.tm_order_base_line.product_code" nullable="true" primaryKey="false" verboseName="产品"/>
         <string length="200" name="product_name" titleCode="model.tm_order_base_line.product_name" nullable="true" primaryKey="false" verboseName="产品"/>
         <string length="200" name="product_type" titleCode="model.tm_order_base_line.product_type" nullable="true" primaryKey="false" verboseName="产品类型"/>
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_order_base_line.power" nullable="true" primaryKey="false" verboseName="功率(W)"/>
@@ -52,7 +53,7 @@
         <choice choicesCategory="改单标识" decimalPlaces="0" length="100" name="scp_deleted" titleCode="model.tm_order_base_line.scp_deleted" nullable="true" primaryKey="false" verboseName="改单标识" defaultValue= "I"/>
         <string length="200" name="new_ac_set" titleCode="model.tm_order_base_line.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
         <string length="200" name="supplier" titleCode="model.tm_order_base_line.supplier" nullable="true" primaryKey="false" verboseName="承运商"/>
-  <!-- 地址信息 --> 
+  <!-- 地址信息 -->
         <string length="200" name="source_location_id" titleCode="model.tm_order_base_line.source_location_id" nullable="true" primaryKey="false" verboseName="始发地ID"/>
         <string length="200" name="reservoir_area_name" titleCode="model.tm_order_base_line.reservoir_area_name" nullable="true" primaryKey="false" verboseName="库区(发货地)"/>
         <string length="200" name="reservoir_area_id" titleCode="model.tm_order_base_line.reservoir_area_id" nullable="true" primaryKey="false" verboseName="库区ID"/>
@@ -71,7 +72,7 @@
         <string length="200" name="dest_contact_tel" titleCode="model.tm_order_base_line.dest_contact_tel" nullable="true" primaryKey="false" verboseName="收货联系方式"/>
         <string length="200" name="port_of_dest_location_id" titleCode="model.tm_order_base_line.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="到货港GID"/>
         <string length="200" name="port_of_dest_location_name" titleCode="model.tm_order_base_line.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="到货港名称"/>
-  <!-- 运输信息 --> 
+  <!-- 运输信息 -->
         <string length="200" name="signatory" titleCode="model.tm_order_base_line.signatory" nullable="true" primaryKey="false" verboseName="签收人"/>
         <string length="200" name="tel" titleCode="model.tm_order_base_line.tel" nullable="true" primaryKey="false" verboseName="联系方式"/>
         <string length="200" name="ori_receiving_warehouse" titleCode="model.tm_order_base_line.ori_receiving_warehouse" nullable="true" primaryKey="false" verboseName="原始收货仓库"/>
@@ -94,8 +95,8 @@
         <decimal decimalPlaces="6" maxDigits="18" name="released_pallets" titleCode="model.tm_order_base_line.released_pallets" nullable="true" primaryKey="false" verboseName="已发放托盘数"/>
         <decimal decimalPlaces="6" maxDigits="18" name="unreleased_pallets" titleCode="model.tm_order_base_line.unreleased_pallets" nullable="true" primaryKey="false" verboseName="未发放托盘数"/>
         <decimal decimalPlaces="6" maxDigits="18" name="free_qty" titleCode="model.tm_order_base_line.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
-        <string length="200" name="is_free_qty" titleCode="model.tm_order_base_line.is_free_qty" nullable="true" primaryKey="false" verboseName="免费片数标记"/>       
-        <string length="200" name="sizes" titleCode="model.tm_order_base_line.sizes" nullable="true" primaryKey="false" verboseName="尺寸"/>        
-        <string length="200" name="weight" titleCode="model.tm_order_base_line.weight" nullable="true" primaryKey="false" verboseName="重量"/>            
+        <string length="200" name="is_free_qty" titleCode="model.tm_order_base_line.is_free_qty" nullable="true" primaryKey="false" verboseName="免费片数标记"/>
+        <string length="200" name="sizes" titleCode="model.tm_order_base_line.sizes" nullable="true" primaryKey="false" verboseName="尺寸"/>
+        <string length="200" name="weight" titleCode="model.tm_order_base_line.weight" nullable="true" primaryKey="false" verboseName="重量"/>
     </fields>
 </model>

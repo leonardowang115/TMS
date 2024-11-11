@@ -32,8 +32,17 @@ common.isNullOrEmptyNew = function (val) {
       } else {
         if (val instanceof String && val.trim().length() == 0) {
           return true
-        } else { 
+        } else {
             return false
         }
       }
+}
+
+//判断数字是否未填
+common.scpStrIsNullOrEmpty = function(str) {
+  if (str == null || str == 'null' || str == 0 || str == '' || str == '0' || str == undefined) {
+    return true;
+  }else {
+    return false;
+  }
 }
