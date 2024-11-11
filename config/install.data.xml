@@ -365,6 +365,8 @@
   <choice category="scp_change_status" seq="100" value="UPDATED_LINE_NO_LOT" label="无柜号明细有更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--基础订单节点-->
   <choice category="bl_event_code" seq="0" value="booking_commission" label="订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="0" value="booking_cancel" label="取消订舱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="0" value="booking_confirmed" label="订舱确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" />

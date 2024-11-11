@@ -215,7 +215,9 @@
                 <field use="lw-list-label" width="120" name="bl_event_code_label" title="节点类型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="event_date" title="节点时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="fob" title="货代" ignoreNameCheck="true"/>
+<!--
                 <field use="lw-list-label" width="120" name="fob_code" title="货代代码" ignoreNameCheck="true"/>
+-->
                 <field use="lw-list-label" width="120" name="port_of_source_location_name" title="起运港" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="port_of_source_location_id" title="起运港代码" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="目的港" ignoreNameCheck="true"/>
