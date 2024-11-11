@@ -302,6 +302,10 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
         // 判断运单号是否已经在EU-TMS中存在
 
         var shipment_row = $.queryService.select("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).find(); // 根据供应商运单号查询数据
+        var shipment_line_row;
+        if (row.agentShipmentNo && row.agentShipmentNo != "") {
+            shipment_line_row = $.queryService.select("in_shipment_line").eq("agent_shipment_line_no", row.agentShipmentLineNo).eq("data_source", row.dataSource).find();
+        }
         if (shipment_row) {
             var rowLineNew = common.hashMap();
 
@@ -328,9 +332,9 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
             rowLineNew.event_number4 = row.eventNumber4 || null;
             rowLineNew.event_number5 = row.eventNumber5 || null;
             $.queryService.insert("in_shipment_status", rowLineNew);
-            // 更新调度单
+            // 更新调度单或调度单明细
             // 查询节点字段配置
-            var config_row = $.queryService.select("in_shipment_status_config").eq("event_name", row.eventName).find(); // 更具供应商运单号查询数据
+            var config_row = $.queryService.select("in_shipment_status_config").eq("event_name", row.eventName).find(); // 根据供应商运单号查询数据
             if (config_row) {
                 if (config_row.agent_remark) { shipment_row.put(config_row.agent_remark, row.agentRemark); }
                 if (config_row.event_date1) { shipment_row.put(config_row.event_date1, row.eventDate1); }
@@ -338,31 +342,44 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
                 if (config_row.event_date3) { shipment_row.put(config_row.event_date3, row.eventDate3); }
                 if (config_row.event_date4) { shipment_row.put(config_row.event_date4, row.eventDate4); }
                 if (config_row.event_date5) { shipment_row.put(config_row.event_date5, row.eventDate5); }
-                if (config_row.event_string1) { shipment_row.put(config_row.event_string1, row.eventString1); common.update_shipment_status_warehouse($, config_row.event_string1, shipment_row); }
-                if (config_row.event_string2) { shipment_row.put(config_row.event_string2, row.eventString2); common.update_shipment_status_warehouse($, config_row.event_string2, shipment_row); }
-                if (config_row.event_string3) { shipment_row.put(config_row.event_string3, row.eventString3); common.update_shipment_status_warehouse($, config_row.event_string3, shipment_row); }
-                if (config_row.event_string4) { shipment_row.put(config_row.event_string4, row.eventString4); common.update_shipment_status_warehouse($, config_row.event_string4, shipment_row); }
-                if (config_row.event_string5) { shipment_row.put(config_row.event_string5, row.eventString5); common.update_shipment_status_warehouse($, config_row.event_string5, shipment_row); }
-                if (config_row.event_number1) { shipment_row.put(config_row.event_number1, row.eventNumber1); }
-                if (config_row.event_number2) { shipment_row.put(config_row.event_number2, row.eventNumber2); }
-                if (config_row.event_number3) { shipment_row.put(config_row.event_number3, row.eventNumber3); }
-                if (config_row.event_number4) { shipment_row.put(config_row.event_number4, row.eventNumber4); }
-                if (config_row.event_number5) { shipment_row.put(config_row.event_number5, row.eventNumber5); }
+                if (config_row.event_string1) { common.update_pod($, config_row.event_string1, row.eventString1, shipment_row, shipment_line_row); }
+                if (config_row.event_string2) { common.update_pod($, config_row.event_string2, row.eventString2, shipment_row, shipment_line_row); }
+                if (config_row.event_string3) { common.update_pod($, config_row.event_string3, row.eventString3, shipment_row, shipment_line_row); }
+                if (config_row.event_string4) { common.update_pod($, config_row.event_string4, row.eventString4, shipment_row, shipment_line_row); }
+                if (config_row.event_string5) { common.update_pod($, config_row.event_string5, row.eventString5, shipment_row, shipment_line_row); }
+                if (config_row.event_number1) { common.update_pod($, config_row.event_number1, row.eventNumber1, shipment_row, shipment_line_row); }
+                if (config_row.event_number2) { common.update_pod($, config_row.event_number2, row.eventNumber2, shipment_row, shipment_line_row); }
+                if (config_row.event_number3) { common.update_pod($, config_row.event_number3, row.eventNumber3, shipment_row, shipment_line_row); }
+                if (config_row.event_number4) { common.update_pod($, config_row.event_number4, row.eventNumber4, shipment_row, shipment_line_row); }
+                if (config_row.event_number5) { common.update_pod($, config_row.event_number5, row.eventNumber5, shipment_row, shipment_line_row); }
                 $.queryService.update("in_shipment", shipment_row);// 更新整行数据
+                if (shipment_line_row) {// 判断是否配置了明细字段，判断接口是否传输了货代明细单号
+                    $.queryService.update("in_shipment_line", shipment_line_row);// 更新整行数据
+                }
             }
         }
         else {
             response.code == "400";
             message = "供应商运单没有推送到TMS。";
         }
-        // 更新运单数据
     });
     if (response.code == "200") {
         response.message = "接口处理数据成功";
     }
     else {
-
         response.message = message;
+    }
+}
+// 更新pdo信息到运单及明细
+common.update_pod = function ($, column_name, column_value, shipment_row, shipment_line_row) {
+    var column_name_array = column_name.split(".");
+    if (column_name_array.length == 2 && shipment_line_row) {// 判断是否配置了明细字段，判断接口是否传输了货代明细单号
+        shipment_line_row.put(column_name_array[1], column_value);// 更新明细字段
+    } else {
+        shipment_row.put(column_name, column_value);
+        if (column_name == "expected_inbound_wh_name" || column_name == "actual_inbound_wh_name") {
+            common.update_shipment_status_warehouse($, column_name, shipment_row);
+        }
     }
 }
 

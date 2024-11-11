@@ -11,7 +11,7 @@
         <string name="customer_pi_no" verboseName="客户PI" length="100" titleCode="model.in_order.customer_pi_no" nullable="true" />
         <string name="customer_id" verboseName="客户ID" length="100" titleCode="model.in_order.customer_id" />
         <string name="customer_name" verboseName="客户名称" length="100" titleCode="model.in_order.customer_name" nullable="true" />
-        <string name="agent_sys_status" verboseName="货代同步状态" length="100" titleCode="model.in_order.agent_sys_status" nullable="true" />
+        <choice name="agent_sys_status" verboseName="货代同步状态" length="100" titleCode="model.in_order.agent_sys_status" choicesCategory="agent_sys_status" />
         <string name="agent_sys" verboseName="同步货代系统" length="100" titleCode="model.in_order.agent_sys" nullable="true" />
         <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.in_order.order_type" nullable="true" choicesCategory="order_type" />
         <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.in_order.business_type" nullable="true" choicesCategory="business_type" />
