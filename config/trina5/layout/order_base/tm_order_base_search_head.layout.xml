@@ -134,6 +134,32 @@
                 ]]>
             </attribute>
         </button>
+        <button title="修改船期" titleCode="button.tm_order_base_search_head.tmChangeShippingDateOpenPanel" use="lw-button" event="action" permission="" action="tmChangeShippingDateOpenPanel" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  $.selection.forEach(function(row) {
+                     if(row.current_node == 'loaded_on_vessel' || row.current_node =='vessel_departure' || row.current_node =='vessel_arrival' ||
+                      row.current_node == 'customs_clearance' || row.current_node == 'out_gate' || row.current_node == 'customer_signature' || row.current_node == 'empty_committed' || row.current_node == 'booking_commission'){
+                      ena = false;
+                     }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="船期修改记录" titleCode="button.tm_order_base_search_head.tmShippingDateLogOpenPanel" use="lw-button" event="action" permission="" action="tmShippingDateLogOpenPanel" dialogSize="small" afterActionEvents="" showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_order_base_search_head.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
@@ -143,92 +169,92 @@
           EventBus.$emit('line2.refresh');
         ]]>
         </attribute>
-        <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号"/>
-        <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号"/>
-        <field use="lw-list-label" width="120" name="status_label" title="状态"/>
-        <field use="lw-list-label" width="100" name="current_node_label" title="当前节点"/>
-        <field use="lw-list-label" width="100" name="whether_subscribed_label" title="是否订阅"/>
-        <field use="lw-list-label" width="100" name="push_cms_label" title="是否推送cms"/>
-        <field use="lw-list-label" width="120" name="order_type_label" title="订单类型"/>
-        <field use="lw-list-label" width="120" name="rr_quarter" title="销售确认季度"/>
-        <field use="lw-list-label" width="120" name="channel" title="销售类型"/>
-        <field use="lw-list-label" width="80" name="sales_area" title="销售区域"/>
-        <field use="lw-list-label" width="120" name="region" title="实际发货区域"/>
-        <field use="lw-list-label" width="120" name="salesman_responsible_area" title="销售员负责区域"/>
-        <field use="lw-list-label" width="120" name="customer" title="客户名称"/>
-        <field use="lw-list-label" width="120" name="terminal_customer" title="终端客户"/>
-        <field use="lw-list-label" width="120" name="inco_term" title="贸易条款"/>
-        <field use="lw-list-label" width="120" name="customer_inco_term" title="客户贸易条款"/>
-        <field use="lw-list-label" width="120" name="plan_arrange_date" type="date" title="计划放货日期"/>
-        <field use="lw-list-label" width="100" name="saler" title="销售员"/>
-        <field use="lw-list-label" width="80" name="power" title="总功率"/>
-        <field use="lw-list-label" width="80" name="total_mw" title="兆瓦数"/>
-        <field use="lw-list-label" width="100" name="qty" title="总片数"/>
-        <field use="lw-list-label" width="100" name="ctr" title="CTR"/>
-        <field use="lw-list-label" width="120" name="free_qty" title="免费片数" ignoreNameCheck="true"/>
-        <field use="lw-list-label" width="120" name="carrier" title="承运商"/>
-        <field use="lw-list-label" width="120" name="equipment__code" title="车型"/>
-        <field use="lw-list-label" width="120" name="shipowner" title="船公司"/>
-        <field use="lw-list-label" width="120" name="bl_no" title="提单号"/>
-        <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号"/>
-        <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次"/>
-        <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次"/>
+        <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号" titleCode="layout.tm_order_base_search_head.field.order_base_no"/>
+        <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_order_base_search_head.field.sa__shipping_advice_refer_id"/>
+        <field use="lw-list-label" width="120" name="status_label" title="状态" titleCode="layout.tm_order_base_search_head.field.status_label"/>
+        <field use="lw-list-label" width="100" name="current_node_label" title="当前节点" titleCode="layout.tm_order_base_search_head.field.current_node_label"/>
+        <field use="lw-list-label" width="100" name="whether_subscribed_label" title="是否订阅" titleCode="layout.tm_order_base_search_head.field.whether_subscribed_label"/>
+        <field use="lw-list-label" width="100" name="push_cms_label" title="是否推送cms" titleCode="layout.tm_order_base_search_head.field.push_cms_label"/>
+        <field use="lw-list-label" width="120" name="order_type_label" title="订单类型" titleCode="layout.tm_order_base_search_head.field.order_type_label"/>
+        <field use="lw-list-label" width="120" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_order_base_search_head.field.rr_quarter"/>
+        <field use="lw-list-label" width="120" name="channel" title="销售类型" titleCode="layout.tm_order_base_search_head.field.channel"/>
+        <field use="lw-list-label" width="80" name="sales_area" title="销售区域" titleCode="layout.tm_order_base_search_head.field.sales_area"/>
+        <field use="lw-list-label" width="120" name="region" title="实际发货区域" titleCode="layout.tm_order_base_search_head.field.region"/>
+        <field use="lw-list-label" width="120" name="salesman_responsible_area" title="销售员负责区域" titleCode="layout.tm_order_base_search_head.field.salesman_responsible_area"/>
+        <field use="lw-list-label" width="120" name="customer" title="客户名称" titleCode="layout.tm_order_base_search_head.field.customer"/>
+        <field use="lw-list-label" width="120" name="terminal_customer" title="终端客户" titleCode="layout.tm_order_base_search_head.field.terminal_customer"/>
+        <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_order_base_search_head.field.inco_term"/>
+        <field use="lw-list-label" width="120" name="customer_inco_term" title="客户贸易条款" titleCode="layout.tm_order_base_search_head.field.customer_inco_term"/>
+        <field use="lw-list-label" width="120" name="plan_arrange_date" type="date" title="计划放货日期" titleCode="layout.tm_order_base_search_head.field.plan_arrange_date"/>
+        <field use="lw-list-label" width="100" name="saler" title="销售员" titleCode="layout.tm_order_base_search_head.field.saler"/>
+        <field use="lw-list-label" width="80" name="power" title="总功率" titleCode="layout.tm_order_base_search_head.field.power"/>
+        <field use="lw-list-label" width="80" name="total_mw" title="兆瓦数" titleCode="layout.tm_order_base_search_head.field.total_mw"/>
+        <field use="lw-list-label" width="100" name="qty" title="总片数" titleCode="layout.tm_order_base_search_head.field.qty"/>
+        <field use="lw-list-label" width="100" name="ctr" title="CTR" titleCode="layout.tm_order_base_search_head.field.ctr"/>
+        <field use="lw-list-label" width="120" name="free_qty" title="免费片数" ignoreNameCheck="true" titleCode="layout.tm_order_base_search_head.field.free_qty"/>
+        <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_order_base_search_head.field.carrier"/>
+        <field use="lw-list-label" width="120" name="equipment__code" title="车型" titleCode="layout.tm_order_base_search_head.field.equipment__code"/>
+        <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_order_base_search_head.field.shipowner"/>
+        <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="layout.tm_order_base_search_head.field.bl_no"/>
+        <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_order_base_search_head.field.booking_no"/>
+        <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次" titleCode="layout.tm_order_base_search_head.field.m_vsl_voy"/>
+        <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次" titleCode="layout.tm_order_base_search_head.field.f_vsl_voy"/>
 
-        <field use="lw-list-label" width="120" name="early_pickup_date" type="date" title="预计提货日期"/>
-        <field use="lw-list-label" width="120" name="actual_pack_time" type="date" title="实际装箱时间"/>
-        <field use="lw-list-label" width="120" name="actual_arrival_time" type="date" title="实际进港时间"/>
-        <field use="lw-list-label" width="120" name="actual_shipment_time" type="date" title="实际装船日期"/>
-        <field use="lw-list-label" width="120" name="actual_sail_time" type="date" title="实际开船时间"/>
-        <field use="lw-list-label" width="120" name="f_atd" type="date" title="驳船实际开船时间"/>
-        <field use="lw-list-label" width="120" name="actual_arrive_port_time" type="date" title="实际到港时间"/>
-        <field use="lw-list-label" width="120" name="actual_clearance_time" type="date" title="实际清关日期"/>
-        <field use="lw-list-label" width="120" name="actual_pickup_time" title="实际提重箱日期" type="date"/>
-        <field use="lw-list-label" width="120" name="actual_empty_pickup_time" title="实际提空箱日期" type="date"/>
-        <field use="lw-list-label" width="120" name="actual_return_box_time" title="实际还箱日期" type="date"/>
-        <field use="lw-list-label" width="120" name="customs_clearance_time" title="报关放行时间" type="date"/>
-        <field use="lw-list-label" width="120" name="etd" type="date" title="预计开船时间"/>
-        <field use="lw-list-label" width="120" name="f_etd" type="date" title="驳船预计开船时间"/>
-        <field use="lw-list-label" width="120" name="eta" type="date" title="预计到港时间"/>
-        <field use="lw-list-label" width="120" name="f_eta" type="date" title="驳船预计到港时间"/>
-        <field use="lw-list-label" width="120" name="epo" type="date" title="预计开港日期"/>
-        <field use="lw-list-label" width="120" name="epc" type="date" title="预计截港时间"/>
-        <field use="lw-list-label" width="120" name="customs_transit_length_t" title="报关在途时长"/>
-        <field use="lw-list-label" width="120" name="feedback_status" title="报关状态"/>
-        <field use="lw-list-label" width="120" name="check_address" title="查验地址"/>
-        <field use="lw-list-label" width="100" name="image_group" title="提单文件"/>
-        <field use="lw-list-label" width="150" name="file_upload_time" type="datetime" title="文件上传时间"/>
-        <field use="lw-list-label" width="100" name="on_board_time" title="On board 日期" type="date"/>
-        <field use="lw-list-label" width="100" name="loading_upload_status_label" title="提单上传状态"/>
+        <field use="lw-list-label" width="120" name="early_pickup_date" type="date" title="预计提货日期" titleCode="layout.tm_order_base_search_head.field.early_pickup_date"/>
+        <field use="lw-list-label" width="120" name="actual_pack_time" type="date" title="实际装箱时间" titleCode="layout.tm_order_base_search_head.field.actual_pack_time"/>
+        <field use="lw-list-label" width="120" name="actual_arrival_time" type="date" title="实际进港时间" titleCode="layout.tm_order_base_search_head.field.actual_arrival_time"/>
+        <field use="lw-list-label" width="120" name="actual_shipment_time" type="date" title="实际装船日期" titleCode="layout.tm_order_base_search_head.field.actual_shipment_time"/>
+        <field use="lw-list-label" width="120" name="actual_sail_time" type="date" title="实际开船时间" titleCode="layout.tm_order_base_search_head.field.actual_sail_time"/>
+        <field use="lw-list-label" width="120" name="f_atd" type="date" title="驳船实际开船时间" titleCode="layout.tm_order_base_search_head.field.f_atd"/>
+        <field use="lw-list-label" width="120" name="actual_arrive_port_time" type="date" title="实际到港时间" titleCode="layout.tm_order_base_search_head.field.actual_arrive_port_time"/>
+        <field use="lw-list-label" width="120" name="actual_clearance_time" type="date" title="实际清关日期" titleCode="layout.tm_order_base_search_head.field.actual_clearance_time"/>
+        <field use="lw-list-label" width="120" name="actual_pickup_time" title="实际提重箱日期" type="date" titleCode="layout.tm_order_base_search_head.field.actual_pickup_time"/>
+        <field use="lw-list-label" width="120" name="actual_empty_pickup_time" title="实际提空箱日期" type="date" titleCode="layout.tm_order_base_search_head.field.actual_empty_pickup_time"/>
+        <field use="lw-list-label" width="120" name="actual_return_box_time" title="实际还箱日期" type="date" titleCode="layout.tm_order_base_search_head.field.actual_return_box_time"/>
+        <field use="lw-list-label" width="120" name="customs_clearance_time" title="报关放行时间" type="date" titleCode="layout.tm_order_base_search_head.field.customs_clearance_time"/>
+        <field use="lw-list-label" width="120" name="etd" type="date" title="预计开船时间" titleCode="layout.tm_order_base_search_head.field.etd"/>
+        <field use="lw-list-label" width="120" name="f_etd" type="date" title="驳船预计开船时间" titleCode="layout.tm_order_base_search_head.field.f_etd"/>
+        <field use="lw-list-label" width="120" name="eta" type="date" title="预计到港时间" titleCode="layout.tm_order_base_search_head.field.eta"/>
+        <field use="lw-list-label" width="120" name="f_eta" type="date" title="驳船预计到港时间" titleCode="layout.tm_order_base_search_head.field.f_eta"/>
+        <field use="lw-list-label" width="120" name="epo" type="date" title="预计开港日期" titleCode="layout.tm_order_base_search_head.field.epo"/>
+        <field use="lw-list-label" width="120" name="epc" type="date" title="预计截港时间" titleCode="layout.tm_order_base_search_head.field.epc"/>
+        <field use="lw-list-label" width="120" name="customs_transit_length_t" title="报关在途时长" titleCode="layout.tm_order_base_search_head.field.customs_transit_length_t"/>
+        <field use="lw-list-label" width="120" name="feedback_status" title="报关状态" titleCode="layout.tm_order_base_search_head.field.feedback_status"/>
+        <field use="lw-list-label" width="120" name="check_address" title="查验地址" titleCode="layout.tm_order_base_search_head.field.check_address"/>
+        <field use="lw-list-label" width="100" name="image_group" title="提单文件" titleCode="layout.tm_order_base_search_head.field.image_group"/>
+        <field use="lw-list-label" width="150" name="file_upload_time" type="datetime" title="文件上传时间" titleCode="layout.tm_order_base_search_head.field.file_upload_time"/>
+        <field use="lw-list-label" width="100" name="on_board_time" title="On board 日期" type="date" titleCode="layout.tm_order_base_search_head.field.on_board_time"/>
+        <field use="lw-list-label" width="100" name="loading_upload_status_label" title="提单上传状态" titleCode="layout.tm_order_base_search_head.field.loading_upload_status_label"/>
 
-        <field use="lw-list-label" width="100" name="portofl__code" title="起运港" />
-        <field use="lw-list-label" width="100" name="portofd__code" title="目的港" />
-        <field use="lw-list-label" width="100" name="portofd__route" title="航线" />
-        <field use="lw-list-label" width="100" name="sour__code" title="始发地" />
-        <field use="lw-list-label" width="100" name="dest__code" title="目的地" />
-        <field use="lw-list-label" width="120" name="require_etd" type="date" title="要求ETD"/>
-        <field use="lw-list-label" width="120" name="require_eta" type="date" title="要求ETA"/>
-        <field use="lw-list-label" width="120" name="destination_port_free_date" title="目的港免箱期"/>
-        <field use="lw-list-label" width="120" name="destination_port_free_date2" title="目的港免堆期"/>
-        <field use="lw-list-label" width="120" name="booking_remark" title="订舱委托备注"/>
-        <field use="lw-list-label" width="120" name="booking_confirmation_remark" title="订舱确认备注"/>
-        <field use="lw-list-label" width="120" name="booking_status_label" title="订舱状态"/>
-        <field use="lw-list-label" width="100" name="cost_center" title="成本中心" />
-        <field use="lw-list-label" width="100" name="quotation_form_label" title="报价形式" />
-        <field use="lw-list-label" width="100" name="transport_mode_label" title="运输方式" />
-        <field use="lw-list-label" width="125" name="multimodal_transport_label" title="MODE(多式联运)" />
-        <field use="lw-list-label" width="125" name="opi_number" title="OPI NO." />
-        <field use="lw-list-label" width="125" name="log_work_group" title="物流工作组" />
-        <field use="lw-list-label" width="125" name="is_miscellaneous_transport_label" title="是否杂项" />
-        <field use="lw-list-label" width="100" name="total_count" title="总数量" />
-        <field use="lw-list-label" width="100" name="total_weight" title="总重量" />
-        <field use="lw-list-label" width="100" name="total_volume" title="总体积" />
-        <field use="lw-list-label" width="100" name="scp_onload_remark" title="换单备注" />
-        <field use="lw-list-label" width="100" name="transit_port_name" title="中转港" />
-        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" type="datetime"/>
-        <field use="lw-list-label" width="130" name="update_date" title="更新时间" type="datetime"/>
-        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户"/>
-        <field use="lw-list-label" width="100" name="insert_user" title="创建用户工号"/>
-        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户"/>
+        <field use="lw-list-label" width="100" name="portofl__code" title="起运港" titleCode="layout.tm_order_base_search_head.field.portofl__code"/>
+        <field use="lw-list-label" width="100" name="portofd__code" title="目的港" titleCode="layout.tm_order_base_search_head.field.portofd__code"/>
+        <field use="lw-list-label" width="100" name="portofd__route" title="航线" titleCode="layout.tm_order_base_search_head.field.portofd__route"/>
+        <field use="lw-list-label" width="100" name="sour__code" title="始发地" titleCode="layout.tm_order_base_search_head.field.sour__code"/>
+        <field use="lw-list-label" width="100" name="dest__code" title="目的地" titleCode="layout.tm_order_base_search_head.field.dest__code"/>
+        <field use="lw-list-label" width="120" name="require_etd" type="date" title="要求ETD" titleCode="layout.tm_order_base_search_head.field.require_etd"/>
+        <field use="lw-list-label" width="120" name="require_eta" type="date" title="要求ETA" titleCode="layout.tm_order_base_search_head.field.require_eta"/>
+        <field use="lw-list-label" width="120" name="destination_port_free_date" title="目的港免箱期" titleCode="layout.tm_order_base_search_head.field.destination_port_free_date"/>
+        <field use="lw-list-label" width="120" name="destination_port_free_date2" title="目的港免堆期" titleCode="layout.tm_order_base_search_head.field.destination_port_free_date2"/>
+        <field use="lw-list-label" width="120" name="booking_remark" title="订舱委托备注" titleCode="layout.tm_order_base_search_head.field.booking_remark"/>
+        <field use="lw-list-label" width="120" name="booking_confirmation_remark" title="订舱确认备注" titleCode="layout.tm_order_base_search_head.field.booking_confirmation_remark"/>
+        <field use="lw-list-label" width="120" name="booking_status_label" title="订舱状态" titleCode="layout.tm_order_base_search_head.field.booking_status_label"/>
+        <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_order_base_search_head.field.cost_center"/>
+        <field use="lw-list-label" width="100" name="quotation_form_label" title="报价形式" titleCode="layout.tm_order_base_search_head.field.quotation_form_label"/>
+        <field use="lw-list-label" width="100" name="transport_mode_label" title="运输方式" titleCode="layout.tm_order_base_search_head.field.transport_mode_label"/>
+        <field use="lw-list-label" width="125" name="multimodal_transport_label" title="MODE(多式联运)" titleCode="layout.tm_order_base_search_head.field.multimodal_transport_label"/>
+        <field use="lw-list-label" width="125" name="opi_number" title="OPI NO." titleCode="layout.tm_order_base_search_head.field.opi_number"/>
+        <field use="lw-list-label" width="125" name="log_work_group" title="物流工作组" titleCode="layout.tm_order_base_search_head.field.log_work_group"/>
+        <field use="lw-list-label" width="125" name="is_miscellaneous_transport_label" title="是否杂项" titleCode="layout.tm_order_base_search_head.field.is_miscellaneous_transport_label" />
+        <field use="lw-list-label" width="100" name="total_count" title="总数量" titleCode="layout.tm_order_base_search_head.field.total_count"/>
+        <field use="lw-list-label" width="100" name="total_weight" title="总重量" titleCode="layout.tm_order_base_search_head.field.total_weight"/>
+        <field use="lw-list-label" width="100" name="total_volume" title="总体积" titleCode="layout.tm_order_base_search_head.field.total_volume"/>
+        <field use="lw-list-label" width="100" name="scp_onload_remark" title="换单备注" titleCode="layout.tm_order_base_search_head.field.scp_onload_remark"/>
+        <field use="lw-list-label" width="100" name="transit_port_name" title="中转港" titleCode="layout.tm_order_base_search_head.field.transit_port_name"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_order_base_search_head.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_order_base_search_head.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_order_base_search_head.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户工号" titleCode="layout.tm_order_base_search_head.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_order_base_search_head.field.update_user_label"/>
 
     </list>
     <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="修改船期记录表">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--业务信息-->
+        <foreignKey decimalPlaces="0" length="200" name="order_base_id" nullable="true" otherModel="tm_order_base" primaryKey="false" verboseName="基础订单ID"/>
+        <choice choicesCategory="update_shipping_source" decimalPlaces="0" length="100" name="data_source" nullable="false" primaryKey="false" verboseName="数据来源"/>
+
+        <string decimalPlaces="0" length="200" name="bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_bl_no_update" nullable="true" primaryKey="false" verboseName="提单号是否更新" />
+
+        <string decimalPlaces="0" length="200" name="booking_no" nullable="true" primaryKey="false" verboseName="托书号/订舱号"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_booking_no_update" nullable="true" primaryKey="false" verboseName="托书号/订舱号是否更新" />
+
+
+        <dateTime name="atd" nullable="true" primaryKey="false" verboseName="实际开船时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_atd_update" nullable="true" primaryKey="false" verboseName="实际开船时间是否更新" />
+
+        <dateTime name="etd" nullable="true" primaryKey="false" verboseName="预计开船时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_etd_update" nullable="true" primaryKey="false" verboseName="预计开船时间是否更新" />
+
+        <dateTime name="eta" nullable="true" primaryKey="false" verboseName="预计到港时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_eta_update" nullable="true" primaryKey="false" verboseName="预计到港时间是否更新" />
+
+        <dateTime name="epo" nullable="true" primaryKey="false" verboseName="预计开港时间(Estimated opening time)"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_epo_update" nullable="true" primaryKey="false" verboseName="预计开港时间是否更新" />
+
+        <dateTime name="epc" nullable="true" primaryKey="false" verboseName="预计截港时间(Estimated port closing time)"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_epc_update" nullable="true" primaryKey="false" verboseName="预计截港时间是否更新" />
+
+        <dateTime name="early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_early_pickup_date_update" nullable="true" primaryKey="false" verboseName="预计提货时间是否更新" />
+
+        <string decimalPlaces="0" length="200" name="f_vsl_voy" nullable="true" primaryKey="false" verboseName="驳船船名船次"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_f_vsl_voy_update" nullable="true" primaryKey="false" verboseName="驳船船名船次是否更新" />
+
+        <string decimalPlaces="0" length="200" name="m_vsl_voy" nullable="true" primaryKey="false" verboseName="船名船次"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_m_vsl_voy_update" nullable="true" primaryKey="false" verboseName="船名船次是否更新" />
+
+        <dateTime name="f_eta" nullable="true" primaryKey="false" verboseName="驳船预计到港时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_f_eta_update" nullable="true" primaryKey="false" verboseName="驳船预计到港时间是否更新" />
+
+        <dateTime name="f_etd" nullable="true" primaryKey="false" verboseName="驳船预计开船时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_f_etd_update" nullable="true" primaryKey="false" verboseName="驳船预计开船时间是否更新" />
+
+        <dateTime name="f_ata" nullable="true" primaryKey="false" verboseName="驳船实际到港时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_f_ata_update" nullable="true" primaryKey="false" verboseName="驳船实际到港时间是否更新" />
+
+        <dateTime name="f_atd" nullable="true" primaryKey="false" verboseName="驳船实际开船时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_f_atd_update" nullable="true" primaryKey="false" verboseName="驳船实际开船时间是否更新" />
+
+        <string decimalPlaces="0" length="2000" name="change_message" nullable="true" primaryKey="false" verboseName="修改记录"/>
+
+    </fields>
+</model>

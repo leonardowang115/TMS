@@ -272,9 +272,9 @@
   <choice category="agent_sys_status" seq="100" value="Synchronized" label="已同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!-- 订单类型 -->
-  <choice category="order_type" seq="100" value="Component" label="组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="order_type" seq="100" value="Bracket" label="支架" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="order_type" seq="100" value="EnergyStorage" label="储能" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_type" seq="100" value="Module" label="组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_type" seq="100" value="Tracker" label="支架" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_type" seq="100" value="Storage" label="储能" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_type" seq="100" value="Material" label="原材料" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 业务类型 -->
   <choice category="business_type" seq="100" value="Sale" label="销售" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -346,6 +346,9 @@
   <choice category="event_update_column" seq="100" value="actual_inbound_date" label="实际入仓时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="actual_inbound_wh_name" label="实际入仓仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="agent_remark" label="代理备注" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="lines.pod_file_url" label="明细.POD地址" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="lines.so_no" label="明细.SO号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="lines.sign_qty" label="明细.签收数量" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--pod类型-->
   <choice category="pod类型" seq="100" value="0" label="自提" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pod类型" seq="100" value="1" label="货单编号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -367,6 +370,11 @@
   <choice category="bl_event_code" seq="0" value="booking_commission" label="订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="bl_event_code" seq="0" value="booking_cancel" label="取消订舱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="bl_event_code" seq="0" value="booking_confirmed" label="订舱确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <!--数据来源-->
+  <choice category="update_shipping_source" seq="0" value="elane" label="亿海蓝" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="update_shipping_source" seq="0" value="manual" label="人工修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="update_shipping_source" seq="0" value="progress" label="进度更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" />

@@ -37,6 +37,7 @@
         <field name = "shipment_xid" title = "运单号"  width="100" use="lw-list-label" />
         <field name = "user_defined1_icon_gid" title = "物流是否确认"  width="100" use="lw-list-label" />
         <field name = "attribute_number4" title = "运单类型"  width="100" use="lw-list-label" />
+        <field name = "user_defined4_icon_gid" title = "审批状态"  width="100" use="lw-list-label" />
         <field name = "order_release_xid" title = "运输订单号"  width="100" use="lw-list-label" />
         <field name = "bu" title = "BU"  width="100" use="lw-list-label" />
         <field name = "attribute1" title = "提单号" width="200" use="lw-list-label" />

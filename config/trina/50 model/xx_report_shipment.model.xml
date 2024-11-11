@@ -52,5 +52,6 @@
         <string  name ="attribute_number4" 				length="300" 	verboseName = "运单类型"/>
         <string  name ="totalvol" 				length="300" 	verboseName = "出库功率"/>
         <string  name ="checkbook_ids" 				length="300" 	verboseName = "对账单号"/>
+        <string  name ="user_defined4_icon_gid" 	length="300" 	verboseName = "审批状态"/>
     </fields>
 </model>

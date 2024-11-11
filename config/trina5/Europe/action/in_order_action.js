@@ -296,17 +296,38 @@ actions.new_order_save_append = function ($, namespace, request, response) {
 }
 
 //获取海航（HIH）的token，在推送订单给海航时需要的token
-common.getHIHToken = function ($, request) {
+common.getHIHToken = function ($) {
+    // 查询是否已经有token
+    var token_row = $.queryService.select("adapter_token").eq("title", "订单推送海航Token").and("update_date >sysdate-1").find(); // 查询token数据
+    if (token_row) {
+        return token_row.token;
+    }
+    else {
+        var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "getHIHToken", common.hashMap());
+        result = JSON.parse(result);
+        var token = result.data.access_token;
+        var token_row_update = $.queryService.select("adapter_token").eq("title", "订单推送海航Token").find(); // 查询token数据
+        if (token_row_update) {
+            $.queryService.createUpdate("adapter_token").set("token", token).eq("id", token_row_update.id).update();// 更新token数据
+        }
+        else {
+            var token_map = common.hashMap();
+            token_map.title = "订单推送海航Token";
+            token_map.token = token;
+            $.queryService.insert("adapter_token", token_map); // 插入数据
+        }
+        return token;
+    }
+}
 
-    var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "getYCToken", common.hashMap());
-    result = JSON.parse(result);
-    logger.debug('result:' + result.row.token)
-    var token = result.row.token;
-    return token;
+// token测试方法
+actions.token_testing = function ($, namespace, request, response) {
+    common.getHIHToken($);
 }
 
 // 推送订单给海航(HIH)-使用adapter
 actions.in_order_push = function ($, namespace, request, response) {
+
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
@@ -316,6 +337,7 @@ actions.in_order_push = function ($, namespace, request, response) {
         var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
         row.attachments = attachments;
     });
+
     $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", rows);
 
     // 更新货代同步标志为已同步
@@ -348,7 +370,10 @@ actions.push_agent_revocation = function ($, namespace, request, response) {
 }
 
 // 推送订单给海航(HIH)时将订单的map转换为json，在adapter接口配置中使用
-common.order_data_toJson = function (request, datas) {
+common.order_data_toJson = function ($, request, datas) {
+    var token = "Bearer" + common.getHIHToken($);
+    request.header("Authorization", token);
+
     var bodyArray = common.arrayList();
     datas.forEach(function (data) {
         var row = common.hashMap();
@@ -412,19 +437,21 @@ common.order_data_toJson = function (request, datas) {
             line_row.pallets = line.pallets;
             line_row.qtyPerPallet = line.qty_per_pallet;
             line_row.qty = line.qty;
-            line_row.totalMw = line.line_mw;
+            line_row.lineMw = line.line_mw;
             line_row.weight = line.weight;
             line_row.volumn = line.volumn;
             lineArray.add(line_row);
         });
+        row.orderLineList = lineArray;
         var attachmentArray = common.arrayList();
         data.attachments.forEach(function (attachment) {
             var attachment_row = common.hashMap();
-            attachment_row.attachmentLineNo = line.order_attachment_no;
-            attachment_row.attachmentType = line.attachment_type;
-            attachment_row.attachment = line.attachment;
+            attachment_row.attachmentLineNo = attachment.attachment_line_no;
+            attachment_row.attachmentType = attachment.attachment_type;
+            attachment_row.attachment = attachment.attachment;
             attachmentArray.add(attachment_row);
         });
+        row.orderAttachmentList = attachmentArray;
         bodyArray.add(row);
     });
     request.bodyText(common.toJson(bodyArray));
@@ -594,7 +621,7 @@ actions.manual_release = function ($, namespace, request, response) {
         }
     });
     $.queryService.batchInsert("in_shipment_line", lines);
-    common.update_shipment_total($,rowshipmentNew)
+    common.update_shipment_total($, rowshipmentNew)
     response.code = 'refresh';
     response.message = '操作完成';
 }
