@@ -250,7 +250,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("product_id",linesData[i].product_id)
         order_base_line_map.put("product_name",linesData[i].product_name)
         order_base_line_map.put("product_type",linesData[i].product_type)
-        type_list.add(linesData[i].product_name)
+        order_base_line_map.put("product_code",linesData[i].product_code)
         order_base_line_map.put("dest_location_province",linesData[i].dest_location_province) //收货省份
         order_base_line_map.put("dest_location_city",linesData[i].dest_location_city) //收货城市
         order_base_line_map.put("power",linesData[i].power)  //功率
