@@ -673,3 +673,25 @@ common.schedule_compare_change=function ($,ol,nl,map,shipping_date_log_map) {
     })
     return email_change_message
 }
+
+
+//基础订单-查看船期修改记录-打开panel
+actions.tmShippingDateLogOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    //构造panel的空数组数据
+    var list=$.queryService.select("tm_shipping_date_log").eq("order_base_id",row.id).orderBy("insert_date", "DESC").findAll();
+    logmsg("===查到的明细为"+common.toJson(list))
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'tmShippingDateLogOpenPanel',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'tmShippingDateLogOpenPanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}

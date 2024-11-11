@@ -148,6 +148,18 @@
                 ]]>
             </attribute>
         </button>
+        <button title="船期修改记录" titleCode="button.tm_order_base_search_head.tmShippingDateLogOpenPanel" use="lw-button" event="action" permission="" action="tmShippingDateLogOpenPanel" dialogSize="small" afterActionEvents="" showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_order_base_search_head.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">

@@ -248,5 +248,158 @@
             </toolbar>
         </lw-card>
     </lw-panel>
+    <lw-panel name="tmShippingDateLogOpenPanel" use="lw-panel" dialogTitle="船期修改记录" isPanel="true" isDialog="true" query="tm_shipping_date_log" dialogSize="large" datasetName="tmShippingDateLogOpenPanel">
+        <dataset name="tmShippingDateLogOpenPanel" create="true"/>
+        <lw-card  colspan="24">
+            <list height="250" datasetName="tmShippingDateLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+                <field use="lw-list-label" name="m_vsl_voy" title="船名船次" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_m_vsl_voy_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" name="f_vsl_voy" title="驳船船名船次" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_f_vsl_voy_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" name="bl_no" title="提单号" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_bl_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" name="booking_no" title="托书号/订舱号" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_booking_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="early_pickup_date" title="预计提货时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_early_pickup_date_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="etd" title="预计开船时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_etd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="atd" title="实际开船时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_atd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="eta" title="预计到港时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_eta_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="epo" title="预计开港时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_epo_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="epc" title="预计截港时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_epc_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="f_etd" title="驳船预计开船时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_f_etd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="f_eta" title="驳船预计到港时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_f_eta_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="f_atd" title="驳船实际开船时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_f_atd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label"  name="insert_user_label" title="修改人" width="120" ignoreNameCheck="true"/>
+                <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
+                <field use="lw-list-label"  name="data_source_label" title="数据来源" width="120" ignoreNameCheck="true"/>
+            </list>
+        </lw-card>
+    </lw-panel>
 
 </layout>
