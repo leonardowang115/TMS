@@ -249,9 +249,8 @@
         </lw-card>
     </lw-panel>
     <lw-panel name="tmShippingDateLogOpenPanel" use="lw-panel" dialogTitle="船期修改记录" isPanel="true" isDialog="true" query="tm_shipping_date_log" dialogSize="large" datasetName="tmShippingDateLogOpenPanel">
-        <dataset name="tmShippingDateLogOpenPanel" create="true"/>
         <lw-card  colspan="24">
-            <list height="250" datasetName="tmShippingDateLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+            <list datasetName="tmShippingDateLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
                 <field use="lw-list-label" name="m_vsl_voy" title="船名船次" width="120" ignoreNameCheck="true">
                     <attribute name="columnStyleJs">
                         <![CDATA[
