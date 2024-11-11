@@ -3,19 +3,21 @@
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_equipment_box_query/save"/>
         <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
-    <lw-form>
-      <lw-text name="code"  title="代码" titleCode="layout.md_equip_box_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-text name="name" title="名称" titleCode="layout.md_equip_box_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-      <lw-empty colspan="24"/>
+     <lw-tabs>
+       <lw-form labelWidth="100px" title="基本信息">
+        <lw-text name="code"  title="代码" titleCode="layout.md_equip_box_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+        <lw-text name="name" title="名称" titleCode="layout.md_equip_box_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+        <lw-select name="type" title="类型" titleCode="layout.md_equip_truck_page.field.type" labelWidth="90px" colspan="6" category="equipment_type" default="box" required="true" enabledJs="false"/>
+        <lw-select name="data_source" title="数据来源" titleCode="layout.md_equip_truck_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
+        <lw-empty colspan="24"/>
+        <lw-select name="cmbu" title="是否组件箱型" titleCode="layout.md_equip_box_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
+        <lw-select name="tbu" title="是否支架箱型" titleCode="layout.md_equip_box_page.field.tbu" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
+        <lw-select name="mmbu" title="是否主材箱型" titleCode="layout.md_equip_box_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
+        <lw-select name="esbu" title="是否储能箱型" titleCode="layout.md_equip_box_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
+        <lw-empty colspan="24"/>
 
-      <lw-select name="cmbu" title="是否组件箱型" titleCode="layout.md_equip_box_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
-      <lw-select name="tbu" title="是否支架箱型" titleCode="layout.md_equip_box_page.field.tbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
-      <lw-select name="mmbu" title="是否主材箱型" titleCode="layout.md_equip_box_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
-      <lw-select name="esbu" title="是否储能箱型" titleCode="layout.md_equip_box_page.field.esbu" labelWidth="90px" colspan="6" category="是否" defaultValue="1" required="true" enabledJs="false"/>
-      <lw-empty colspan="24"/>
-
-      <lw-textarea name="description" title="描述" titleCode="layout.md_equip_box_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>
-
-  </lw-form>
+        <lw-textarea name="description" title="描述" titleCode="layout.md_equip_box_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>
+      </lw-form>
+    </lw-tabs>
 
 </layout>

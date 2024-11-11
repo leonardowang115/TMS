@@ -5,6 +5,16 @@
         <button title="车型" use="lw-button-group-item" url="/l/md_equip_truck_page" noSelection="true" permission="query/md_equipment_truck_query/new"/>
         <button title="箱型" use="lw-button-group-item" url="/l/md_equip_box_page" noSelection="true" permission="query/md_equipment_box_query/new"/>
       </button>
+      <lw-button-group title="导入导出" >
+            <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_equipment_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\md_equipment_import" noSelection="true" 
+            afterActionEvents="md_equipment_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
     </toolbar>
     <list use="lw-list" name="mdEquipmentData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="代码" titleCode="layout.md_equipment_search.field.code"/>
