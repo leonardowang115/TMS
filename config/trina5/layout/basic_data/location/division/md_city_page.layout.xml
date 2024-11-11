@@ -1,30 +1,41 @@
 <layout name="md_city_page" title="城市" titleCode="layout.md_city_page" use="lw-page-layout" query="md_city_query" searchLayout="md_city_search" >
     <lw-toolbar>
-        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_city_query/save"/>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_city_query/save" checkRequired="true"/>
         <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
-    <lw-form>
-      <lw-text name="code"  title="城市区划代码" titleCode="layout.md_city_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-text name="name" title="城市区划名称" titleCode="layout.md_city_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-      <lw-text name="full_name" title="中文全称" titleCode="layout.md_city_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-text name="english_name" title="英文全称" titleCode="layout.md_city_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-empty colspan="24"/>
+    <lw-tabs>
+       <lw-form labelWidth="100px" title="基本信息">
+          <lw-text name="code"  title="城市代码" titleCode="layout.md_city_page.field.code" labelWidth="90px" colspan="6" required="true" />
+          <lw-text name="name" title="城市名称" titleCode="layout.md_city_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+          <lw-text name="full_name" title="中文全称" titleCode="layout.md_city_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="english_name" title="英文全称" titleCode="layout.md_city_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-empty colspan="24"/>
 
-      <lw-auto name="country" title="国家" titleCode="layout.md_city_page.field.country" api="md_country_query/auto" copyFrom="name,code" copyTo="country,country_code" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-      <lw-text name="country_code" title="国家代码" titleCode="layout.md_city_page.field.country_code" labelWidth="90px" colspan="6" required="true" enabledJs="false"/>
-      <lw-auto name="province" title="省州郡" titleCode="layout.md_city_page.field.province" api="md_province_query/auto" copyFrom="name,code" copyTo="province,province_code" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-      <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_city_page.field.province_code" labelWidth="90px" colspan="6" required="true" enabledJs="false"/>
-      <lw-empty colspan="24"/>
+          <lw-auto name="country" title="国家" titleCode="layout.md_city_page.field.country" api="md_country_query/auto" labelWidth="90px" colspan="6" required="true" enabledJs="true">
+              <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
+              <attribute name="matchFields" value="name,code"/>
+              <attribute name="copyFrom" value="name,code"></attribute>
+              <attribute name="copyTo" value="country,country_code"></attribute>
+        </lw-auto>
+          <lw-text name="country_code" title="国家代码" titleCode="layout.md_city_page.field.country_code" labelWidth="90px" colspan="6" required="true" enabledJs="false"/>
+          <lw-auto name="province" title="省州郡" titleCode="layout.md_city_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="true" enabledJs="true">
+              <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
+              <attribute name="matchFields" value="name,code"/>
+              <attribute name="copyFrom" value="name,code"></attribute>
+              <attribute name="copyTo" value="province,province_code"></attribute>
+          </lw-auto>
+          <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_city_page.field.province_code" labelWidth="90px" colspan="6" required="true" enabledJs="false"/>
+          <lw-empty colspan="24"/>
 
-      <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_city_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-number name="longitude" title="中心经度" titleCode="layout.md_city_page.field.longitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-number name="latitude" title="中心纬度" titleCode="layout.md_city_page.field.latitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-empty colspan="24"/>
+          <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_city_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-number name="longitude" title="中心经度" titleCode="layout.md_city_page.field.longitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-number name="latitude" title="中心纬度" titleCode="layout.md_city_page.field.latitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-select name="is_active" title="是否激活" titleCode="layout.md_city_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
+          <lw-empty colspan="24"/>
 
-      <lw-select name="is_active" title="是否激活" titleCode="layout.md_city_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
-      <lw-select name="type" title="位置类型" titleCode="layout.md_city_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="division" required="true" enabledJs="false"/>
-      <lw-select name="division_type" title="行政区划类型" titleCode="layout.md_city_page.field.division_type" labelWidth="90px" colspan="6" category="division_type" default="city" required="true" enabledJs="false"/>
-      <lw-select name="data_source" title="数据来源" titleCode="layout.md_city_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
-  </lw-form>
-
+          <lw-select name="type" title="位置类型" titleCode="layout.md_city_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="division" required="true" enabledJs="false"/>
+          <lw-select name="division_type" title="行政区划类型" titleCode="layout.md_city_page.field.division_type" labelWidth="90px" colspan="6" category="division_type" default="city" required="true" enabledJs="false"/>
+          <lw-select name="data_source" title="数据来源" titleCode="layout.md_city_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
+      </lw-form>
+  </lw-tabs>
 </layout>

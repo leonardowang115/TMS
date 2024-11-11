@@ -121,5 +121,132 @@
         </toolbar>
 
     </lw-panel>
+    <lw-panel name="changeShippingDatePanel" use="lw-panel" dialogTitle="修改船期" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="large" datasetName="changeShippingDatePanel">
+        <dataset name="changeShippingDatePanel" create="true"/>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="changeShippingDatePanel" height="400" rowSpanNames="id">
+                <field use="lw-text" name="m_vsl_voy" title="船名船次" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="bl_no" title="提单号" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="booking_no" title="托书号/订舱号" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="destination_port_free_date2" title="目的港免堆期" colspan="6" labelWidth="90px"  ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-date" type="date" name="early_pickup_date" title="预计提货时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="epo" title="预计开港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="epc" title="预计截港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="etd" title="预计开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="eta" title="预计到港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="actual_sail_time" title="实际开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="f_etd" title="驳船预计开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="f_eta" title="驳船预计到港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="f_atd" title="驳船实际开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="changeShippingDatePanelSubmit" title="确认" use="lw-button" event="action" action="tmChangeShippingDatePanelSubmit" afterActionEvents="changeShippingDatePanel.hidePanel,tm_order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                           var aux = {
+                             changeShippingDatePanel:$$.changeShippingDatePanel,
+                             rows:$$.tm_order_base_search_head.selection
+                           }
+                           aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button name="changeShippingDatePanelCancel" title="取消" use="lw-button" rawEvent="changeShippingDatePanel.hidePanel" fixed="right"/>
+<!--
+                <button name='bg_mcs' title="报关信息同步CMS隐藏" use="lw-button" event="action" action="bg_mcs_click"  showJs="true" visibleJs="false" afterActionEvents="order_base_search_head.refresh">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                   var aux = {
+                     rows:$$.order_base_search_head.selection
+                   }
+                   aux;
+                 ]]>
+                    </attribute>
+                </button>
+-->
+            </toolbar>
+        </lw-card>
+    </lw-panel>
 
 </layout>

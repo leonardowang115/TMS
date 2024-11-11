@@ -11,10 +11,10 @@
   <!-- 枚举：异常管理-处理方式 -->
   <choice category="abnormal_pass" seq="100" value="Pass" label="通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_pass" seq="110" value="Reject" label="驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  
+
   <choice category="abnormal_way" seq="100" value="Pass" label="通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_way" seq="110" value="Correction" label="整改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  
+
   <!-- 枚举：异常管理-处理阶段 -->
   <choice category="processing_stage" seq="100" value="Carrier" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="processing_stage" seq="110" value="Logistics" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -119,6 +119,8 @@
   <choice category="transport_mode" seq="100" value="1" label="陆运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="transport_mode" seq="100" value="2" label="海运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="transport_mode" seq="100" value="3" label="空运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="transport_mode" seq="100" value="4" label="铁运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="transport_mode" seq="100" value="5" label="其他" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!--多式联运-->
   <choice category="multimodal_transport" seq="100" value="barge" label="驳船" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="multimodal_transport" seq="100" value="land_to_railway" label="陆改铁" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -264,7 +266,7 @@
   <!-- 删除标识 -->
   <choice category="is_delete" seq="100" value="0" label="新增/更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="is_delete" seq="100" value="1" label="删除" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  
+
   <!-- 货代同步状态 -->
   <choice category="agent_sys_status" seq="100" value="New" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="agent_sys_status" seq="100" value="Synchronized" label="已同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -364,6 +366,14 @@
   <choice category="scp_change_status" seq="100" value="UPDATED_HEAD" label="表头有更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="scp_change_status" seq="100" value="UPDATED_HEAD_LINES" label="表头柜明细有更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="scp_change_status" seq="100" value="UPDATED_LINE_NO_LOT" label="无柜号明细有更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--基础订单节点-->
+  <choice category="bl_event_code" seq="0" value="booking_commission" label="订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="0" value="booking_cancel" label="取消订舱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="0" value="booking_confirmed" label="订舱确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <!--数据来源-->
+  <choice category="update_shipping_source" seq="0" value="elane" label="亿海蓝" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="update_shipping_source" seq="0" value="manual" label="人工修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="update_shipping_source" seq="0" value="progress" label="进度更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
