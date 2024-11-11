@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="自提车辆登记">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!-- 业务信息 -->
+        <string decimalPlaces="0" length="200" titleCode="model.sp_pickup_vehicle.shipping_advice_refer_id" name="shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知行号"/>
+        <string decimalPlaces="0" length="200" name="truck_no" titleCode="model.sp_pickup_vehicle.truck_no" nullable="true" primaryKey="false" verboseName="车牌号"/>
+        <string decimalPlaces="0" length="200"  name="driver" titleCode="model.sp_pickup_vehicle.driver" nullable="true" primaryKey="false" verboseName="箱司机量"/>
+        <string decimalPlaces="0" length="200"  name="driver_tel" titleCode="model.sp_pickup_vehicle.driver_tel" nullable="true" primaryKey="false" verboseName="联系方式"/>
+        <dateTime name="early_pickup_date" titleCode="model.sp_pickup_vehicle.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货时间"/>
+        <string decimalPlaces="0" length="200"  name="remark" titleCode="model.sp_pickup_vehicle.remark" nullable="true" primaryKey="false" verboseName="备注"/>
+
+    </fields>
+</model>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<layout name="in_import_line_innersearch" title="导入明细查询" titleCode="layout.in_import_line_search" use="lw-inner-search" loadData="true" query="in_import_line_query" keyFields="import_status" relationField="import_id" tabClickEvent="in_import_line_innersearch.refresh">
+<layout name="in_import_line_innersearch" title="导入明细查询" titleCode="layout.in_import_line_search" use="lw-inner-search" loadData="true" query="in_import_line_query" keyFields="import_status,bill_no" relationField="import_id" tabClickEvent="in_import_line_innersearch.refresh">
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
         <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     </toolbar>

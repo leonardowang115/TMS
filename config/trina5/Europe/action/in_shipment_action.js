@@ -54,7 +54,7 @@ actions.in_shipment_push = function ($, namespace, request, response) {
 }
 
 // 接口接收运单数据
-actions.in_shipment_interface_import = function ($, namespace, request, response) {
+actions.in_shipment_insert = function ($, namespace, request, response) {
     var actionData = request.body;
     var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
     var message = ""
@@ -72,14 +72,14 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
         dataMap.agentShipmentNo = row.agentShipmentNo;
         var dataLines = common.arrayList();//存放本条货代运单行信息
         if (row.isDelete == "1") {
-            $.queryService.delete("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).execute();// 删除运单数据
-            $.queryService.delete("in_shipment_line").eq("agent_shipment_no", row.agentShipmentNo).execute();// 删除运单明细数据
-            $.queryService.delete("in_shipment_status").eq("agent_shipment_no", row.agentShipmentNo).execute();// 删除运单明细数据
-            dataMap.message = "删除单据【" + row.agentShipmentNo + "】成功；";
-            message += "删除单据【" + row.agentShipmentNo + "】成功；";
+            $.queryService.delete("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).execute();// 删除运单数据
+            $.queryService.delete("in_shipment_line").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).execute();// 删除运单明细数据
+            $.queryService.delete("in_shipment_status").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).execute();// 删除运单明细数据
+            dataMap.message = "删除" + row.dataSource + "单据【" + row.agentShipmentNo + "】成功；";
+            message += "删除" + row.dataSource + "单据【" + row.agentShipmentNo + "】成功；";
         }
         else {
-            var shmList = $.queryService.select("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).findAll(); // 查询数据，EU是否已经生成运单，如果已经生成运单，则更新明细
+            var shmList = $.queryService.select("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).findAll(); // 查询数据，EU是否已经生成运单，如果已经生成运单，则更新明细
             if (shmList.size() > 0) {
                 var rowNew = shmList[0];
                 // 更新运单数据
@@ -180,7 +180,6 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
                 var rowNew = common.hashMap();
                 rowNew.data_source = row.dataSource;
                 rowNew.last_update_date = $.now();
-                rowNew.agent_sys_status = "0";
                 rowNew.transport_mode = row.transportMode;
                 rowNew.truck_mode = row.truckMode;
                 rowNew.total_qty = row.totalQty;
@@ -190,7 +189,7 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
                 rowNew.agent_shipment_no = row.agentShipmentNo;
                 rowNew.agent_remark = row.agentRemark;
 
-                // rowNew.source_location_id = row.sourLocationName;
+                // rowNew.source_location_id = row.sourLocationId;
                 rowNew.source_location_name = row.sourLocationName;
                 rowNew.sour_location_type = row.sourLocationType;
                 rowNew.sour_stock_code = row.sourStockCode;
@@ -198,7 +197,7 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
                 rowNew.sour_location_postal = row.sourLocationPostal;
                 rowNew.sour_location_description = row.sourLocationDescription;
 
-                // rowNew.dest_location_id = row.destLocationName;
+                // rowNew.dest_location_id = row.destLocationId;
                 rowNew.dest_location_name = row.destLocationName;
                 rowNew.dest_location_type = row.destLocationType;
                 rowNew.dest_stock_code = row.destStockCode;
@@ -245,7 +244,7 @@ actions.in_shipment_interface_import = function ($, namespace, request, response
                     rowLineNew.agent_shipment_no = rowNew.agent_shipment_no;
                     rowLineNew.agent_shipment_line_no = line.agentShipmentLineNo;
                     rowLineNew.last_update_date = $.now();
-                    rowLineNew.data_source = "interface test";
+                    rowLineNew.data_source = row.dataSource;
                     rowLineNew.qty = line.qty;
 
                     // 订单行信息查询和赋值
@@ -302,7 +301,7 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
     bodys.forEach(function (row) {
         // 判断运单号是否已经在EU-TMS中存在
 
-        var shipment_row = $.queryService.select("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).find(); // 更具供应商运单号查询数据
+        var shipment_row = $.queryService.select("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).find(); // 根据供应商运单号查询数据
         if (shipment_row) {
             var rowLineNew = common.hashMap();
 
@@ -469,4 +468,15 @@ actions.set_sh_dest_warehouse_code = function ($, namespace, request, reponse) {
             value: rows[0]
         });
     }
+}
+
+// 合计运单总数量、总体积、总重量、总功率
+common.update_shipment_total = function ($, row) {
+    // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
+    var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_shipment_line where shipment_id = " + row.id + " "); // 查询数据
+    row.total_qty = updateLists[0].qty;
+    row.total_weight = updateLists[0].weight;
+    row.total_mw = updateLists[0].line_mw;
+    row.total_volumn = updateLists[0].volumn;
+    $.queryService.update("in_shipment", row);// 更新整行数据
 }

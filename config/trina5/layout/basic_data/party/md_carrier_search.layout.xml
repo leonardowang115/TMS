@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_carrier_search" title="承运商" titleCode="layout.md_carrier_search" use="lw-search-layout" query="md_party" pageLayout="md_carrier_page" keyFields="code,name" loadData="true">
+<layout name="md_carrier_search" title="承运商" titleCode="layout.md_carrier_search" use="lw-search-layout" query="md_carrier_query" pageLayout="md_carrier_page" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_carrier_query/new"/>
     </toolbar>
@@ -11,22 +11,22 @@
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_carrier_search.field.full_name"/>
         <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_carrier_search.field.english_name"/>
         <!-- <field use="lw-list-label" width="70" name="type_label" title="参与者类型" titleCode="layout.md_carrier_search.field.type"/> -->
-        <field use="lw-list-label" width="70" name="is_active_label" title="是否生效" titleCode="layout.md_carrier_search.field.is_active"/>
-        <field use="lw-list-label" width="70" name="data_source_label" title="数据来源" titleCode="layout.md_carrier_search.field.data_source"/>
+        <field use="lw-list-label" width="100" name="is_active_label" title="是否生效" titleCode="layout.md_carrier_search.field.is_active"/>
+        <field use="lw-list-label" width="100" name="data_source_label" title="数据来源" titleCode="layout.md_carrier_search.field.data_source"/>
 
-        <field use="lw-list-label" width="70" name="cmbu_label" title="是否组件承运商" titleCode="layout.md_carrier_search.field.cmbu"/>
-        <field use="lw-list-label" width="70" name="tbu_label" title="是否支架承运商" titleCode="layout.md_carrier_search.field.tbu"/>
-        <field use="lw-list-label" width="70" name="mmbu_label" title="是否主材承运商" titleCode="layout.md_carrier_search.field.mmbu"/>
-        <field use="lw-list-label" width="70" name="esbu_label" title="是否储能承运商" titleCode="layout.md_carrier_search.field.esbu"/>
+        <field use="lw-list-label" width="100" name="cmbu_label" title="是否组件承运商" titleCode="layout.md_carrier_search.field.cmbu"/>
+        <field use="lw-list-label" width="100" name="tbu_label" title="是否支架承运商" titleCode="layout.md_carrier_search.field.tbu"/>
+        <field use="lw-list-label" width="100" name="mmbu_label" title="是否主材承运商" titleCode="layout.md_carrier_search.field.mmbu"/>
+        <field use="lw-list-label" width="100" name="esbu_label" title="是否储能承运商" titleCode="layout.md_carrier_search.field.esbu"/>
 
-        <field use="lw-list-label" width="50" name="country_code" title="国家代码" titleCode="layout.md_carrier_search.field.country_code"/>
-        <field use="lw-list-label" width="50" name="country" title="国家" titleCode="layout.md_carrier_search.field.country"/>
-        <field use="lw-list-label" width="50" name="province_code" title="省州郡代码" titleCode="layout.md_carrier_search.field.province_code"/>
-        <field use="lw-list-label" width="50" name="province" title="省州郡" titleCode="layout.md_carrier_search.field.province"/>
-        <field use="lw-list-label" width="50" name="city_code" title="城市代码" titleCode="layout.md_carrier_search.field.city_code"/>
-        <field use="lw-list-label" width="50" name="city" title="城市" titleCode="layout.md_carrier_search.field.city"/>
-        <field use="lw-list-label" width="50" name="district_code" title="区县代码" titleCode="layout.md_carrier_search.field.district_code"/>
-        <field use="lw-list-label" width="50" name="district" title="区县" titleCode="layout.md_carrier_search.field.district"/>
+        <field use="lw-list-label" width="100" name="country_code" title="国家代码" titleCode="layout.md_carrier_search.field.country_code"/>
+        <field use="lw-list-label" width="110" name="country" title="国家" titleCode="layout.md_carrier_search.field.country"/>
+        <field use="lw-list-label" width="100" name="province_code" title="省州郡代码" titleCode="layout.md_carrier_search.field.province_code"/>
+        <field use="lw-list-label" width="110" name="province" title="省州郡" titleCode="layout.md_carrier_search.field.province"/>
+        <field use="lw-list-label" width="100" name="city_code" title="城市代码" titleCode="layout.md_carrier_search.field.city_code"/>
+        <field use="lw-list-label" width="110" name="city" title="城市" titleCode="layout.md_carrier_search.field.city"/>
+        <field use="lw-list-label" width="100" name="district_code" title="区县代码" titleCode="layout.md_carrier_search.field.district_code"/>
+        <field use="lw-list-label" width="110" name="district" title="区县" titleCode="layout.md_carrier_search.field.district"/>
         <field use="lw-list-label" width="100" name="description" title="详细地址" titleCode="layout.md_carrier_search.field.description"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_carrier_search.field.insert_date" type="datetime"/>

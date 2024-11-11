@@ -35,9 +35,9 @@
         <decimal decimalPlaces="6" maxDigits="18" name="total_mw" titleCode="model.tm_order_base.total_mw" nullable="true" primaryKey="false" verboseName="兆瓦数(MW)(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_order_base.power" nullable="true" primaryKey="false" verboseName="功率(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_order_base.qty" nullable="true" primaryKey="false" verboseName="数量"/>
-        <string length="200" name="servprov_id" titleCode="model.tm_order_base.servprov_id" nullable="true" primaryKey="false" verboseName="承运商GID"/>
-        <string length="200" name="servprov_name" titleCode="model.tm_order_base.servprov_name" nullable="true" primaryKey="false" verboseName="承运商NAME"/>
-        <string length="200" name="servprov_email" titleCode="model.tm_order_base.servprov_email" nullable="true" primaryKey="false" verboseName="承运商邮箱"/>
+        <string length="200" name="carrier_id" titleCode="model.tm_order_base.carrier_id" nullable="true" primaryKey="false" verboseName="承运商GID"/>
+        <string length="200" name="carrier" titleCode="model.tm_order_base.carrier" nullable="true" primaryKey="false" verboseName="承运商NAME"/>
+        <string length="200" name="carrier_email" titleCode="model.tm_order_base.carrier_email" nullable="true" primaryKey="false" verboseName="承运商邮箱"/>
         <dateTime  name="early_pickup_date" titleCode="model.tm_order_base.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
         <decimal decimalPlaces="6" maxDigits="18" name="released_qty" titleCode="model.tm_order_base.released_qty" nullable="true" primaryKey="false" verboseName="已发放数量"/>
         <decimal decimalPlaces="6" maxDigits="18" name="unreleased_qty" titleCode="model.tm_order_base.unreleased_qty" nullable="true" primaryKey="false" verboseName="未发放数量"/>
@@ -126,8 +126,8 @@
         <dateTime  name="actual_sail_time" titleCode="model.tm_order_base.actual_sail_time" nullable="true" primaryKey="false" verboseName="实际开船时间"/>        
         <dateTime  name="actual_arrive_port_time" titleCode="model.tm_order_base.actual_arrive_port_time" nullable="true" primaryKey="false" verboseName="实际到港时间"/>        
         <dateTime  name="actual_clearance_time" titleCode="model.tm_order_base.actual_clearance_time" nullable="true" primaryKey="false" verboseName="实际清关日期"/>        
-        <dateTime  name="estimated_pickup_time" titleCode="model.tm_order_base.estimated_pickup_time" nullable="true" primaryKey="false" verboseName="实际提重箱日期"/>        
-        <dateTime  name="estimated_return_box_time" titleCode="model.tm_order_base.estimated_return_box_time" nullable="true" primaryKey="false" verboseName="实际还箱日期"/>        
+        <dateTime  name="actual_pickup_time" titleCode="model.tm_order_base.actual_pickup_time" nullable="true" primaryKey="false" verboseName="实际提重箱日期"/>
+        <dateTime  name="actual_return_box_time" titleCode="model.tm_order_base.actual_return_box_time" nullable="true" primaryKey="false" verboseName="实际还箱日期"/>
         <dateTime  name="customs_clearance_time" titleCode="model.tm_order_base.customs_clearance_time" nullable="true" primaryKey="false" verboseName="报关放行时间"/>        
         <dateTime  name="etd" titleCode="model.tm_order_base.etd" nullable="true" primaryKey="false" verboseName="预计开船时间"/>        
         <dateTime  name="eta" titleCode="model.tm_order_base.eta" nullable="true" primaryKey="false" verboseName="预计到港时间"/>        
@@ -142,7 +142,7 @@
         <dateTime  name="booking_commission_date" titleCode="model.tm_order_base.booking_commission_date" nullable="true" primaryKey="false" verboseName="发起订舱委托时间"/>        
         <dateTime  name="actual_delivery_time" titleCode="model.tm_order_base.actual_delivery_time" nullable="true" primaryKey="false" verboseName="实际发货时间"/>        
         <dateTime  name="plan_arrival_time" titleCode="model.tm_order_base.plan_arrival_time" nullable="true" primaryKey="false" verboseName="预计到厂时间"/>        
-        <dateTime  name="estimated_empty_pickup_time" titleCode="model.tm_order_base.estimated_empty_pickup_time" nullable="true" primaryKey="false" verboseName="实际提重箱日期"/>        
+        <dateTime  name="actual_empty_pickup_time" titleCode="model.tm_order_base.actual_empty_pickup_time" nullable="true" primaryKey="false" verboseName="实际提空箱日期"/>
         <dateTime  name="f_ata" titleCode="model.tm_order_base.f_ata" nullable="true" primaryKey="false" verboseName="驳船时间到港时间"/>        
         <dateTime  name="f_atd" titleCode="model.tm_order_base.f_atd" nullable="true" primaryKey="false" verboseName="驳船实际开船时间"/>        
     </fields>

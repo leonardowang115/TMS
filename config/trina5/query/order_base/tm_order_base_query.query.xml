@@ -6,7 +6,6 @@
     <join fetch="code,port_code" localKey="port_of_source_location_id" model="md_location" name="portofl" referKey="id" title="起运港ID"/>
     <join fetch="code,route,port_code" localKey="port_of_dest_location_id" model="md_location" name="portofd" referKey="id" title="到货港ID"/>
 
-    <join fetch="code" localKey="servprov_id" model="md_party" name="serv" referKey="id" title="承运商ID"/>
     <join fetch="code" localKey="equipment_group" model="md_equipment" name="equipment" referKey="id" title="车厢车型"/>
 
     <item name="line" model="tm_order_base_line" localKey="id" referKey="order_base_id"/>
