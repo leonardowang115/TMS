@@ -239,9 +239,6 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
 
 }
 
-}
-
-
 //基础订单--取消订舱委托
 actions.cancel_booking = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
