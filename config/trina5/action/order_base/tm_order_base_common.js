@@ -363,7 +363,9 @@ actions.cancel_booking = function($,namespace, request, response) {
 
     response.code = 'none';
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.cancel_booking.success");
-}//国际基础订单发放校验公共方法
+}
+
+//国际基础订单发放校验公共方法
 common.tmObSeaCheckToRelease = function($,tmOrderBase,tmOrderBaseLines){
   //1、基础订单校验
   //1.1、版本号
