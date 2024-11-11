@@ -25,10 +25,10 @@
         <foreignKey length="100" name="party_id" titleCode="model.md_facility.party_id" nullable="true" otherModel="md_party" primaryKey="false" verboseName="所属机构ID"/>
         <string length="200" name="party_code" titleCode="model.md_facility.party_code" nullable="true" primaryKey="false" verboseName="所属机构CODE"/>
         <string length="200" name="party_name" titleCode="model.md_facility.party_name" nullable="true" primaryKey="false" verboseName="所属机构NAME"/>
-        <string length="200" name="brand" titleCode="model.md_facility.party_name" nullable="true" primaryKey="false" verboseName="品牌"/>
-        <string length="200" name="facility_number" titleCode="model.md_facility.party_name" nullable="true" primaryKey="false" verboseName="设施识别代码"/>
-        <string length="200" name="power_type" titleCode="model.md_facility.party_name" nullable="true" primaryKey="false" verboseName="动力方式"/>
-        <string length="200" name="emission_standard" titleCode="model.md_facility.party_name" nullable="true" primaryKey="false" verboseName="排放标准"/>
+        <string length="200" name="brand" titleCode="model.md_facility.brand" nullable="true" primaryKey="false" verboseName="品牌"/>
+        <string length="200" name="facility_number" titleCode="model.md_facility.facility_number" nullable="true" primaryKey="false" verboseName="设施识别代码"/>
+        <string length="200" name="power_type" titleCode="model.md_facility.power_type" nullable="true" primaryKey="false" verboseName="动力方式"/>
+        <string length="200" name="emission_standard" titleCode="model.md_facility.emission_standard" nullable="true" primaryKey="false" verboseName="排放标准"/>
         <!--行驶证-->
         <string  length="100" name="driving_certificate" titleCode="model.md_facility.driving_certificate" nullable="true" primaryKey="false" verboseName="行驶证号"/>
         <dateTime name="driving_effective_date" titleCode="model.md_facility.driving_effective_date" nullable="true" primaryKey="false" verboseName="行驶证生效日期"/>

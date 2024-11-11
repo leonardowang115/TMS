@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_order_base_search_head" title="基础订单头" titleCode="layout.tm_order_base_search_head" use="lw-search-layout" query="tm_order_base_query" pageLayout="tm_order_base_page_main" keyFields="" loadData="true" afterPagingRawEvent="line1.refresh">
     <toolbar use="lw-search-form">
-        <button title="回退发货通知" use="lw-button" event="action" action="tmObReturnToSa" dialogSize="tiny" confirmMessage="确定退回发货通知？" afterActionEvents="tm_order_base_search_head.refresh">
+        <button title="回退发货通知" titleCode="button.tm_order_base_search_head.tmObReturnToSa" use="lw-button" event="action" action="tmObReturnToSa" dialogSize="tiny" confirmMessage="确定退回发货通知？" afterActionEvents="tm_order_base_search_head.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                       var ena = false;
@@ -25,8 +25,70 @@
                 ]]>
             </attribute>
         </button>
-        <button title="生成订舱委托单" use="lw-button" event="action" permission="" action="tm_ob_open_booking_order" checkRequired="true" afterActionEvents="">
+        <button title="国际订单发放" use="lw-button-group">
+          <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_order_base_search_head.refresh,line1.refresh">
             <attribute name="enabledJs">
+              <![CDATA[
+                var ena = true;
+                var rows = $$.tm_order_base_search_head.selection;
+                rows.forEach(function(row){
+                  if(row.order_type.indexOf('海外') < 0){
+                    ena = false;
+                  }
+                  if(row.order_type != rows[0].order_type){
+                    ena = false;
+                  }
+                  if(row.status == 'released'){
+                    ena = false;
+                  }
+                })
+                ena;
+              ]]>
+            </attribute>
+            <attribute name="auxJs">
+              <![CDATA[
+              console.log('$$=====',$$);
+              var aux = {
+                linesData : $$.line1.selection,
+                selectAll : $$.line1.selectAll
+              }
+              aux;
+              ]]>
+            </attribute>
+          </button>
+          <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_order_base_search_head.refresh,line1.refresh">
+            <attribute name="enabledJs">
+              <![CDATA[
+                var ena = true;
+                var rows = $$.tm_order_base_search_head.selection;
+                rows.forEach(function(row){
+                  if(row.order_type.indexOf('海外') < 0){
+                    ena = false;
+                  }
+                  if(row.order_type != rows[0].order_type){
+                    ena = false;
+                  }
+                  if(row.status == 'released'){
+                    ena = false;
+                  }
+                })
+                ena;
+              ]]>
+            </attribute>
+            <attribute name="auxJs">
+              <![CDATA[
+              console.log('$$=====',$$);
+              var aux = {
+                linesData : $$.line1.selection,
+                selectAll : $$.line1.selectAll
+              }
+              aux;
+              ]]>
+            </attribute>
+          </button>
+        </button>
+        <button title="生成订舱委托单" use="lw-button" event="action" permission="" action="tm_ob_open_booking_order" checkRequired="true" afterActionEvents="">
+          <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
                   var rows = $$.tm_order_base_search_head.selection;
@@ -39,6 +101,29 @@
                       }else if(row.transport_mode != '2'  && row.transport_mode != '3'){
                         ena = false;
                       }else if(row.booking_status != 'unbooking'){
+                        ena = false;
+                      }else if(row.status != 'new' && row.status != 'release_cancel'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="取消订舱委托" titleCode="button.tm_order_base_search_head.cancel_booking" use="lw-button" event="action" permission="" dialogSize="tiny" action="cancel_booking" checkRequired="true" afterActionEvents="tm_order_base_search_head.refresh">
+            <lw-form>
+                <field use="lw-text" labelWidth="90px" name="cancel_reason" title="取消原因" required="true" ignoreNameCheck="true" enabledJs="true"/>
+            </lw-form>
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_order_base_search_head.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.current_node != "booking_commission" && row.current_node != "booking_confirmed"){
                         ena = false;
                       }else if(row.status != 'new' && row.status != 'release_cancel'){
                         ena = false;

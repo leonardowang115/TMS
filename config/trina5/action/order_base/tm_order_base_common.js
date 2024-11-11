@@ -238,3 +238,129 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_ob_generate_booking_submit.success");
 
 }
+
+//基础订单--取消订舱委托
+actions.cancel_booking = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("=========rows=========" + rows);
+    logmsg("=========aux=========" + aux);
+    var ob_gid_list = common.arrayList();
+    //调用订舱委托接口到承运商
+    /*rows.forEach(function (row) {
+        row.sync_identifier='D'
+        var datas=common.arrayList()
+        datas.add(row)
+        aux.servprov_xid=row.serv__location_xid
+        common.build_booking_commission_jsonObject($,datas,aux)
+    })*/
+
+    var user = $.userName;
+    var user_num=$.queryService.select("choice").eq("category", "user_id").eq("value",user).findAll("label");
+    if(user_num.size()>0){
+        var user1  = user_num[0].label
+    }
+    else{
+        var user1 = user
+    }
+    var operate_log_list=common.arrayList()
+    // 0、校验
+    for (var i = 0; i < rows.length; i++) {
+        ob_gid_list.add(rows[i].id);
+        //变更理由拼接
+        if(aux.cancel_reason != null && aux.cancel_reason != ""){
+            if(rows[i].cancel_reason != null && rows[i].cancel_reason != ""){
+                rows[i].cancel_reason = rows[i].cancel_reason+'\n'+user1+":"+aux.cancel_reason
+            }else {
+                rows[i].cancel_reason = user1+":"+aux.cancel_reason
+            }
+            $.queryService.createUpdate("tm_order_base").in("id",ob_gid_list)
+                .set("cancel_reason",rows[i].cancel_reason)
+                .update();
+            var booking_operate_log=common.hashMap(
+                "type","取消订舱委托",
+                "order_base_no",rows[i].order_base_no,
+                "cancel_reason",aux.cancel_reason
+            )
+            operate_log_list.add(booking_operate_log)
+        }
+    }
+    logmsg("===========操作列表为"+common.toJson(operate_log_list))
+    if (operate_log_list.length){
+        $.queryService.batchInsert("ob_booking_operate_log",operate_log_list)
+    }
+    // 1、更新货代等信息为空
+    $.queryService.createUpdate("tm_order_base").in("id",ob_gid_list)
+        .set("carrier",null)
+        .set("carrier_email",null)
+        .set("carrier_id",null)
+        .set("require_etd",null)
+        .set("require_eta",null)
+        .set("destination_port_free_date",null)
+        .set("booking_remark",null)
+        .set("booking_commission_date",null)
+        .set("booking_status","unbooking")  //未订舱
+        .set("current_node",null) //初始状态
+        .set("shipowner",null) //船公司
+        .set("shipowner_id",null) //船公司
+        .set("bl_no",null) //提单号
+        .set("booking_no",null) //订舱号
+        .set("m_vsl_voy",null) //船名船次
+        .set("f_vsl_voy",null) //驳船船名船次
+        .set("etd",null) //预计开船时间
+        .set("destination_port_free_date",null) //目的港免箱期
+        .set("eta",null) //预计到港时间
+        .set("epo",null) //预计开港日期
+        .set("epc",null) //预计截港日期
+        .set("remark",null) //备注
+        .update();
+
+    // 2、插入节点事件
+    var insert_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var bl_event_map = common.hashMap();
+        bl_event_map.put("bl_event_code","booking_cancel"); //取消订舱委托
+        bl_event_map.put("fob",row.carrier);  //fob
+        bl_event_map.put("fob_code",row.carrier_id);  //fob代码
+        bl_event_map.put("order_base_id",row.id); //对应基础订单
+        bl_event_map.put("data_source","manual"); //数据来源
+        bl_event_map.put("identify",$.userName); //身份验证
+        insert_list.add(bl_event_map);
+    }
+    if (insert_list.length>0){
+        $.queryService.batchInsert("tm_bl_event", insert_list);
+    }
+
+    //待开发--发送邮件和同步接口
+    // 1、构造原货代数据
+    // 1.1、按货代分组
+    var map_by_serv = common.hashMap();
+    for (var i = 0; i < rows.length; i++) {
+        if (!map_by_serv[rows[i].carrier]) {
+            var list1 = common.arrayList();
+            list1.add(rows[i])
+            map_by_serv[rows[i].carrier] = list1;
+        }else {
+            map_by_serv[rows[i].carrier].add(rows[i])
+        }
+    }
+    // 1.2、分别发送取消邮件
+    for (var key in map_by_serv) {
+        var map = common.hashMap();
+        map_by_serv.get(key)[0].require_etd = _isNullOrEmpty(map_by_serv.get(key)[0].require_etd) ? map_by_serv.get(key)[0].require_etd : common.getDateStr(map_by_serv.get(key)[0].require_etd);
+        map_by_serv.get(key)[0].require_eta = _isNullOrEmpty(map_by_serv.get(key)[0].require_eta) ? map_by_serv.get(key)[0].require_eta : common.getDateStr(map_by_serv.get(key)[0].require_eta);
+        map.put("carrier_id",map_by_serv.get(key)[0].carrier_id);
+        map.put("carrier",map_by_serv.get(key)[0].carrier);
+        map.put("carrier_email",map_by_serv.get(key)[0].carrier_email);
+        map.put("require_etd",map_by_serv.get(key)[0].require_etd);
+        map.put("require_eta",map_by_serv.get(key)[0].require_eta);
+        map.put("destination_port_free_date",map_by_serv.get(key)[0].destination_port_free_date);
+        map.put("booking_remark",map_by_serv.get(key)[0].booking_remark);
+        var cancel_reason = aux.cancel_reason;
+        //common.designateServprovCancelEmailFunc($,map_by_serv.get(key),map,cancel_reason);
+    }
+
+    response.code = 'none';
+    response.message = $.getProject().getMessageSourceAccessor().getMessage("response.cancel_booking.success");
+}
