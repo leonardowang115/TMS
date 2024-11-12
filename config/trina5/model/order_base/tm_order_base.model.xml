@@ -38,7 +38,6 @@
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_order_base.qty" nullable="true" primaryKey="false" verboseName="数量"/>
         <string length="200" name="carrier_id" titleCode="model.tm_order_base.carrier_id" nullable="true" primaryKey="false" verboseName="承运商GID"/>
         <string length="200" name="carrier" titleCode="model.tm_order_base.carrier" nullable="true" primaryKey="false" verboseName="承运商NAME"/>
-        <string length="200" name="carrier_email" titleCode="model.tm_order_base.carrier_email" nullable="true" primaryKey="false" verboseName="承运商邮箱"/>
         <dateTime  name="early_pickup_date" titleCode="model.tm_order_base.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
         <decimal decimalPlaces="6" maxDigits="18" name="released_qty" titleCode="model.tm_order_base.released_qty" nullable="true" primaryKey="false" verboseName="已发放数量"/>
         <decimal decimalPlaces="6" maxDigits="18" name="unreleased_qty" titleCode="model.tm_order_base.unreleased_qty" nullable="true" primaryKey="false" verboseName="未发放数量"/>
