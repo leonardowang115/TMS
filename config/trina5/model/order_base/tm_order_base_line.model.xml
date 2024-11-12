@@ -15,8 +15,8 @@
         <string length="200" name="shipping_advice_id" titleCode="model.tm_order_base_line.shipping_advice_id" nullable="true" primaryKey="false" verboseName="发货通知id"/>
         <string length="200" name="shipping_advice_line_id" titleCode="model.tm_order_base_line.shipping_advice_line_id" nullable="true" primaryKey="false" verboseName="发货通知明细id"/>
         <string length="200" name="delivery_plan_id" titleCode="model.tm_order_base_line.delivery_plan_id" nullable="true" primaryKey="false" verboseName="发货计划id"/>
-        <string length="200" name="delivery_type" titleCode="model.tm_order_base_line.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
-        <string length="200" name="upstream_data_source" titleCode="model.tm_order_base_line.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/>
+        <!-- <string length="200" name="delivery_type" titleCode="model.tm_order_base_line.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
+        <string length="200" name="upstream_data_source" titleCode="model.tm_order_base_line.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/> -->
  <!-- 业务信息 -->
         <string length="200" name="out_so" titleCode="model.tm_order_base_line.out_so" nullable="true" primaryKey="false" verboseName="外部so"/>
         <string length="200" name="out_so_line_no" titleCode="model.tm_order_base_line.out_so_line_no" nullable="true" primaryKey="false" verboseName="外部so行号"/>
@@ -40,6 +40,10 @@
         <string length="200" name="product_code" titleCode="model.tm_order_base_line.product_code" nullable="true" primaryKey="false" verboseName="产品code"/>
         <string length="200" name="product_name" titleCode="model.tm_order_base_line.product_name" nullable="true" primaryKey="false" verboseName="产品"/>
         <string length="200" name="product_type" titleCode="model.tm_order_base_line.product_type" nullable="true" primaryKey="false" verboseName="产品类型"/>
+        <string length="200" name="category1" titleCode="model.tm_order_base_line.category1" nullable="true" primaryKey="false" verboseName="货品一级分类"/>
+        <string length="200" name="category2" titleCode="model.tm_order_base_line.category2" nullable="true" primaryKey="false" verboseName="货品二级分类"/>
+        <string length="200" name="category3" titleCode="model.tm_order_base_line.category3" nullable="true" primaryKey="false" verboseName="货品三级分类"/>
+        <string length="200" name="category4" titleCode="model.tm_order_base_line.category3" nullable="true" primaryKey="false" verboseName="货品三级分类"/>
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_order_base_line.power" nullable="true" primaryKey="false" verboseName="功率(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_order_base_line.qty" nullable="true" primaryKey="false" verboseName="数量(片数)"/>
         <string length="200" name="busbar" titleCode="model.tm_order_base_line.busbar" nullable="true" primaryKey="false" verboseName="Busbar"/>

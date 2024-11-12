@@ -19,6 +19,7 @@
         <choice choicesCategory="order_base_status" titleCode="model.tm_scp_shipping_advice.order_base_status" length="200" name="status" nullable="false" primaryKey="false" verboseName="发放状态" defaultValue="new"/>
         <choice choicesCategory="order_release_type" titleCode="model.tm_scp_shipping_advice.order_release_type" length="200" name="order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <string length="200" name="business_type" titleCode="model.tm_scp_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <string decimalPlaces="0" length="200" name="area_sub_no" titleCode="model.tm_scp_shipping_advice.area_sub_no" nullable="true" primaryKey="false" verboseName="区域细分"/>
         <string decimalPlaces="0" length="200" name="sales_area" titleCode="model.tm_scp_shipping_advice.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
         <string decimalPlaces="0" length="200" name="rr_quarter" titleCode="model.tm_scp_shipping_advice.rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
         <string decimalPlaces="0" length="200" name="channel"  titleCode="model.tm_scp_shipping_advice.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>

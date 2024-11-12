@@ -25,10 +25,12 @@
         <dateTime  name="create_date" titleCode="model.tm_order_base.create_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <string length="200" name="region" titleCode="model.tm_order_base.region" nullable="true" primaryKey="false" verboseName="实际发货区域"/>
         <string length="200" name="sales_area" titleCode="model.tm_order_base.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+        <string decimalPlaces="0" length="200" name="area_sub_no" titleCode="model.tm_order_base.area_sub_no" nullable="true" primaryKey="false" verboseName="区域细分"/>
         <string length="200" name="customer" titleCode="model.tm_order_base.customer" nullable="true" primaryKey="false" verboseName="Customer 项目/客户"/>
         <string length="200" name="customer_id" titleCode="model.tm_order_base.customer_id" nullable="true" primaryKey="false" verboseName="客户ID"/>
         <string length="200" name="pi_number" titleCode="model.tm_order_base.pi_number" nullable="true" primaryKey="false" verboseName="GPINO."/>
         <string length="200" name="opi_number" titleCode="model.tm_order_base.opi_number" nullable="true" primaryKey="false" verboseName="OPINO."/>
+        <string length="200" name="sub_pi" titleCode="model.tm_order_base.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
         <string length="200" name="inco_term" titleCode="model.tm_order_base.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
         <string length="200" name="customer_inco_term" titleCode="model.tm_order_base.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
         <dateTime  name="plan_arrange_date" titleCode="model.tm_order_base.plan_arrange_date" nullable="true" primaryKey="false" verboseName="计划放货日期"/>

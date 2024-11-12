@@ -29,6 +29,7 @@
         <string length="200" name="quarter" titleCode="model.tm_shipment.quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
         <string length="200" name="sales_area" titleCode="model.tm_shipment.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
         <string length="200" name="region" titleCode="model.tm_shipment.region" nullable="true" primaryKey="false" verboseName="实际发货区域"/>
+        <string decimalPlaces="0" length="200" name="area_sub_no" titleCode="model.tm_shipment.area_sub_no" nullable="true" primaryKey="false" verboseName="区域细分"/>
         <string length="200" name="salesman_responsible_area" titleCode="model.tm_shipment.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售员负责区域"/>
         <string length="200" name="saler" titleCode="model.tm_shipment.saler" nullable="true" primaryKey="false" verboseName="销售员."/>
         <string length="200" name="pi_no" titleCode="model.tm_shipment.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>

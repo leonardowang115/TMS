@@ -28,6 +28,7 @@
         <string length="200" name="quarter" titleCode="model.tm_order_release.quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
         <string length="200" name="sales_area" titleCode="model.tm_order_release.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
         <string length="200" name="region" titleCode="model.tm_order_release.region" nullable="true" primaryKey="false" verboseName="实际发货区域"/>
+        <string decimalPlaces="0" length="200" name="area_sub_no" titleCode="model.tm_order_release.area_sub_no" nullable="true" primaryKey="false" verboseName="区域细分"/>
         <string length="200" name="salesman_responsible_area" titleCode="model.tm_order_release.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售员负责区域"/>
         <string length="200" name="saler" titleCode="model.tm_order_release.saler" nullable="true" primaryKey="false" verboseName="销售员."/>
         <string length="200" name="gpi" titleCode="model.tm_order_release.gpi" nullable="true" primaryKey="false" verboseName="GPINO."/>
