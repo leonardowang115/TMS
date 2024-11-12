@@ -59,8 +59,12 @@
         <string length="200" name="supplier" titleCode="model.tm_order_base_line.supplier" nullable="true" primaryKey="false" verboseName="承运商"/>
   <!-- 地址信息 -->
         <string length="200" name="source_location_id" titleCode="model.tm_order_base_line.source_location_id" nullable="true" primaryKey="false" verboseName="始发地ID"/>
-        <string length="200" name="reservoir_area_name" titleCode="model.tm_order_base_line.reservoir_area_name" nullable="true" primaryKey="false" verboseName="库区(发货地)"/>
+        <string length="200" name="reservoir_area" titleCode="model.tm_order_base_line.reservoir_area" nullable="true" primaryKey="false" verboseName="库区(发货地)"/>
         <string length="200" name="reservoir_area_id" titleCode="model.tm_order_base_line.reservoir_area_id" nullable="true" primaryKey="false" verboseName="库区ID"/>
+        <string length="200" name="reservoir_area_code" titleCode="model.tm_order_base_line.reservoir_area_code" nullable="true" primaryKey="false" verboseName="库区编码"/>
+        <string decimalPlaces="0" length="200" name="warehouse_id" titleCode="model.tm_order_base_line.warehouse_id" nullable="true" primaryKey="false" verboseName="仓库ID"/>
+        <string decimalPlaces="0" length="200" name="warehouse_refer_code" titleCode="model.tm_order_base_line.warehouse_refer_code" nullable="true" primaryKey="false" verboseName="仓库编码"/>
+        <string decimalPlaces="0" length="200" name="warehouse_name" titleCode="model.tm_order_base_line.warehouse_name" nullable="true" primaryKey="false" verboseName="仓库名称"/>
         <string length="200" name="source_location_province" titleCode="model.tm_order_base_line.source_location_province" nullable="true" primaryKey="false" verboseName="发货省份"/>
         <string length="200" name="source_location_city" titleCode="model.tm_order_base_line.source_location_city" nullable="true" primaryKey="false" verboseName="发货城市"/>
         <string length="200" name="source_destination" titleCode="model.tm_order_base_line.source_destination" nullable="true" primaryKey="false" verboseName="发货详细地址"/>
