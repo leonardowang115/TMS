@@ -87,6 +87,35 @@
             </attribute>
           </button>
         </button>
+        <button title="批量更新" use="lw-button" event="action" action="tmObBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $.selection;
+              if(rows.length > 1){
+                rows.forEach(function(row){
+                  if(row.order_type != rows[0].order_type){
+                    ena = false;
+                  }
+                  if(row.status != 'new' && row.status != 'release_cancel'){
+                    ena = false;
+                  }
+                  if(row.transport_mode != rows[0].transport_mode){
+                    ena = false;
+                  }
+                  if(row.transport_mode == '2'){
+                    if(row.current_node == 'loaded_on_vessel' || row.current_node == 'vessel_departure' || row.current_node == 'vessel_arrival'
+                     || row.current_node == 'customs_clearance' || row.current_node == 'out_gate' || row.current_node == 'arrive_destination'
+                     || row.current_node == 'customer_signature' || row.current_node == 'empty_committed'){
+                      ena = false;
+                    }
+                  }
+                })
+              }
+              ena;
+        ]]>
+            </attribute>
+        </button>
         <button title="生成订舱委托单" use="lw-button" event="action" permission="" action="tm_ob_open_booking_order" checkRequired="true" afterActionEvents="">
           <attribute name="enabledJs">
                 <![CDATA[

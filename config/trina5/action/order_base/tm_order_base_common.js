@@ -292,7 +292,6 @@ actions.cancel_booking = function($,namespace, request, response) {
     // 1、更新货代等信息为空
     $.queryService.createUpdate("tm_order_base").in("id",ob_gid_list)
         .set("carrier",null)
-        .set("carrier_email",null)
         .set("carrier_id",null)
         .set("require_etd",null)
         .set("require_eta",null)
@@ -352,7 +351,6 @@ actions.cancel_booking = function($,namespace, request, response) {
         map_by_serv.get(key)[0].require_eta = _isNullOrEmpty(map_by_serv.get(key)[0].require_eta) ? map_by_serv.get(key)[0].require_eta : common.getDateStr(map_by_serv.get(key)[0].require_eta);
         map.put("carrier_id",map_by_serv.get(key)[0].carrier_id);
         map.put("carrier",map_by_serv.get(key)[0].carrier);
-        map.put("carrier_email",map_by_serv.get(key)[0].carrier_email);
         map.put("require_etd",map_by_serv.get(key)[0].require_etd);
         map.put("require_eta",map_by_serv.get(key)[0].require_eta);
         map.put("destination_port_free_date",map_by_serv.get(key)[0].destination_port_free_date);
@@ -694,4 +692,242 @@ actions.tmShippingDateLogOpenPanel = function($,namespace, request, response) {
         'rawEventName': 'tmShippingDateLogOpenPanel.showDialog',
         'rawEventData': 'data'
     }))
+}
+//基础订单-批量更新--打开panel
+actions.tmObBatchUpdateOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var map = common.hashMap();
+    if (rows.length > 1) {
+        map.put("order_type",rows[0].order_type);
+        map.put("order_type_label",rows[0].order_type_label);
+        map.put("opi_number",null);
+        map.put("clearing_company",null);
+        map.put("cost_center",null);
+        map.put("inco_term",null);
+        map.put("sales_area",null);
+        map.put("transport_mode",null);
+        map.put("shipowner",null);
+        map.put("eflow",null);
+        map.put("source_location_name",null);
+        map.put("dest_location_name",null);
+        map.put("source_location_id",null);
+        map.put("dest_location_id",null);
+        map.put("port_of_source_location_name",null);
+        map.put("port_of_source_location_id",null);
+        map.put("port_of_dest_location_id",null);
+        map.put("port_of_dest_location_name",null);
+        map.put("equipment_group",null);
+        map.put("booking_no",null);
+        map.put("bl_no",null);
+        map.put("quotation_form",null);
+        map.put("multimodal_transport",null);
+        map.put("f_vsl_voy",null);
+        map.put("m_vsl_voy",null);
+        map.put("m_pol",null);
+        map.put("is_miscellaneous_transport",null);
+        map.put("early_pickup_date",null);
+    }else {
+        map = rows[0];
+    }
+
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'obBatchUpdatePanel',
+        'value': map
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'obBatchUpdatePanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+//基础订单--批量更新-确认
+actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var obBatchUpdatePanel = aux.obBatchUpdatePanel;
+    var rows = aux.rows;
+    if (rows[0].order_type.indexOf("国内")>=0){
+        //国内基础订单必填项校验
+        common.ob_check_inland_param($,obBatchUpdatePanel)
+    }else{
+        //国际基础订单必填项校验
+        common.ob_check_oversea_param($,obBatchUpdatePanel)
+    }
+    var update_map = common.hashMap();
+    var ob_xid_str = '';
+    var ob_id_list = common.arrayList();
+    //校验勾选数据是否为一条
+    if (scpListIsNullOrEmpty(rows)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.select_ob")
+    }else if (rows.size() == 1) {
+        update_map.put("opi_number",obBatchUpdatePanel.opi_number); //OPI NO.
+        update_map.put("booking_no",obBatchUpdatePanel.booking_no); //订舱号
+        update_map.put("bl_no",obBatchUpdatePanel.bl_no); //提单号
+        //增加校验-订舱提单号不能重复
+        if (!_isNullOrEmpty(obBatchUpdatePanel.booking_no)) {
+            var check_booking_no_list=$.queryService.select("tm_order_base").eq("booking_no",obBatchUpdatePanel.booking_no).ne("id",rows[0].id).findAll("id")
+            if (check_booking_no_list.size() > 0) {
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.booking_no_exist", [obBatchUpdatePanel.booking_no], "默认内容");
+            }
+        }
+        if (!_isNullOrEmpty(obBatchUpdatePanel.bl_no)) {
+            var check_bl_no_list=$.queryService.select("tm_order_base").eq("bl_no",obBatchUpdatePanel.bl_no).ne("id",rows[0].id).findAll("id")
+            if (check_bl_no_list.size() > 0) {
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.bl_no_exist", [obBatchUpdatePanel.bl_no], "默认内容");
+            }
+        }
+    }
+    for (var i = 0; i < rows.length; i++) {
+        ob_id_list.add(rows[i].id);
+        if (rows[i].inco_term!="DDP" && rows[i].inco_term!="DAP" && (rows[i].order_type=='海外料件' || rows[i].order_type=='海外组件') && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_dest_location_id)){
+            //表示可以更新基础订单明细的目的地
+            $.queryService.createUpdate("tm_order_base_line").eq("order_base_id",rows[i].id).set("dest_location_gid",obBatchUpdatePanel.port_of_dest_location_id).ne("scp_deleted","Y").update()
+        }
+        //20230519 lwl 更新贸易条款更新到明细上的贸易条款
+        if(!common.isNullOrEmpty(obBatchUpdatePanel.inco_term_id)){
+            $.queryService.createUpdate("tm_order_base_line").eq("order_base_id",rows[i].id).set("inco_term",obBatchUpdatePanel.inco_term).ne("scp_deleted","Y").update()
+        }
+    }
+    if(obBatchUpdatePanel.multimodal_transport=='barge' && common.isNullOrEmpty(obBatchUpdatePanel.transit_port_name)){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.transit_port_not_empty");
+    }
+    // FOB校验起运港不能有值
+    if (obBatchUpdatePanel.inco_term == 'FOB' && !_isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fob_no_port_of_source");
+    }
+    if (obBatchUpdatePanel.inco_term == 'FCA' && !_isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fca_no_port_of_source");
+    }
+    if (obBatchUpdatePanel.inco_term== 'FCA' && !_isNullOrEmpty(obBatchUpdatePanel.port_of_dest_location_name)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fca_no_port_of_dest");
+    }
+    if (obBatchUpdatePanel.inco_term== 'FAS' && !_isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fas_no_port_of_source");
+    }
+    
+
+    //构造更新语句
+    update_map.put("cost_center",obBatchUpdatePanel.cost_center); //成本中心
+    update_map.put("inco_term",obBatchUpdatePanel.inco_term); //贸易条款
+    update_map.put("sales_area",obBatchUpdatePanel.sales_area); //销售区域
+    update_map.put("transport_mode",obBatchUpdatePanel.transport_mode); //运输方式
+    update_map.put("shipowner",obBatchUpdatePanel.shipowner); //船公司
+    update_map.put("shipowner_id",obBatchUpdatePanel.shipowner_id); //船公司
+    update_map.put("eflow",obBatchUpdatePanel.eflow); //eflow
+    update_map.put("source_location_name",obBatchUpdatePanel.source_location_name); //始发地
+    update_map.put("source_location_id",obBatchUpdatePanel.source_location_id); //始发地id
+    update_map.put("dest_location_name",obBatchUpdatePanel.dest_location_name); //目的地
+    update_map.put("dest_location_id",obBatchUpdatePanel.dest_location_id); //目的地id
+    update_map.put("port_of_source_location_name",obBatchUpdatePanel.port_of_source_location_name); //起运港
+    update_map.put("port_of_source_location_id",obBatchUpdatePanel.port_of_source_location_id); //起运港id
+    update_map.put("port_of_dest_location_id",obBatchUpdatePanel.port_of_dest_location_id); //到货港
+    update_map.put("port_of_dest_location_name",obBatchUpdatePanel.port_of_dest_location_name); //到货港
+    update_map.put("equipment_group",obBatchUpdatePanel.equipment_group); //车厢车型
+    update_map.put("quotation_form",obBatchUpdatePanel.quotation_form); //报价方式
+    update_map.put("multimodal_transport",obBatchUpdatePanel.multimodal_transport); //MODE(多式联运)
+    update_map.put("f_vsl_voy",obBatchUpdatePanel.f_vsl_voy); //F VSL/VOY
+    update_map.put("m_vsl_voy",obBatchUpdatePanel.m_vsl_voy); //M VSL/VOY
+    update_map.put("m_pol",obBatchUpdatePanel.m_pol); //M POL
+    update_map.put("is_miscellaneous_transport",obBatchUpdatePanel.is_miscellaneous_transport); //是否杂项
+    update_map.put("early_pickup_date",obBatchUpdatePanel.early_pickup_date); //预计提货时间
+    update_map.put("transit_port_name",obBatchUpdatePanel.transit_port_name); //中转港
+    update_map.put("transit_port_id",obBatchUpdatePanel.transit_port_id); //中转港
+
+    var update = $.queryService.createUpdate("tm_order_base").in("id",ob_id_list);
+    var old_list=$.queryService.select("tm_order_base").in("id",ob_id_list).findAll()
+    for (var key in update_map) {
+        if (ob_id_list.size() > 1) {
+            if (!_isNullOrEmpty(update_map[key])) {
+                update.set(key,update_map[key]);
+                if(key=="shipowner" || key=="shipowner_id"){
+                    //更新对应订单和运单的船公司
+                    common.tm_update_or_sp_inspection_number($,ob_id_list,key,update_map[key])
+                }
+            }
+        }else {
+            update.set(key,update_map[key]);
+            if(key=="shipowner" || key=="shipowner_id"){
+                //更新对应订单和运单的船公司
+                common.tm_update_or_sp_inspection_number($,ob_id_list,key,update_map[key])
+            }
+        }
+    }
+    update.update();
+    if (ob_id_list.size() ==1 || (ob_id_list.size() > 1 && !common.isNullOrEmpty(obBatchUpdatePanel.transit_port))){
+        $.queryService.createUpdate("tm_shipment").in("order_base_id",ob_id_list).set("transit_port_name",obBatchUpdatePanel.transit_port_name).set("transit_port_id",obBatchUpdatePanel.transit_port_id).update()
+    }
+    var new_list=$.queryService.select("tm_order_base_query").in("id",ob_id_list).findAll()
+    var re_push_list=common.arrayList()
+    old_list.forEach(function (ol) {
+        new_list.forEach(function (nl) {
+            if (nl.whether_subscribed=='1' && ol.order_base_no==nl.order_base_no && (ol.bl_no != nl.bl_no || ol.shipowner!=nl.shipowner)){
+                re_push_list.add(nl)
+            }
+            if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no){
+                //如果已推送cms并且更新的提单号,更新推送标识为0
+                $.queryService.createUpdate("tm_order_base").eq("id",nl.id).set("push_cms","0").set("feedback_status",null).update()
+            }
+        })
+    })
+    //调用发布订阅公共方法
+   /* if (re_push_list.length){
+        try {
+            common.elaneOceanSubscribeCommon($, re_push_list)
+        } catch (e) {
+            logmsg("============批量更新修改重新发起订阅报错"+e)
+        }
+    }*/
+
+    //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.success");
+}
+common.ob_check_inland_param=function($,aux){
+    var attribute_map=common.hashMap(
+        "early_pickup_date",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.early_pickup_date"),
+        "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.transport_mode"),
+        "sales_area",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.sales_area"),
+        "booking_no",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.booking_no")
+    )
+    attribute_map.forEach(function (key,value) {
+        if (common.isNullOrEmpty(aux[key])){
+            throw value+$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.not_empty")
+        }
+    })
+}
+common.ob_check_oversea_param=function($,aux){
+    var attribute_map=common.hashMap(
+        "quotation_form",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.quotation_form"),
+        "equipment_group",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.equipment_group"))
+    attribute_map.forEach(function (key,value) {
+        if (common.isNullOrEmpty(aux[key])){
+            throw value+$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.not_empty")
+        }
+    })
+}
+// 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
+var _isNullOrEmpty = function(obj) {
+    if (typeof(obj) == "undefined") {
+        return true
+    }
+    else if (obj == null) {
+        return true
+    }
+    else {
+        if (obj instanceof String && obj.trim().length() == 0) {
+            return true
+        }
+        else {
+            return false
+        }
+    }
+}
+//更新对应订单和运单的船公司
+common.tm_update_or_sp_inspection_number=function ($,ob_id_list,key,value) {
+    logmsg("===========更新对应订单和运单船公司开始")
+    if (!common.isNullOrEmpty(value)){
+        $.queryService.createUpdate("tm_order_release").in("order_base_id",ob_id_list).set(key,value).update();
+        $.queryService.createUpdate("tm_shipment").in("order_base_id",ob_id_list).set(key,value).update();
+    }
+    logmsg("===========更新对应订单和运单船公司结束")
 }

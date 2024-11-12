@@ -134,6 +134,7 @@ function scpCreateOrderBase($,head,line) {
     order_base_map.put("max_model",line.max_model);  //车型-最大车型
     order_base_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_base_map.put("execute_bu",head.execute_bu);  //bu
+    order_base_map.put("data_source",head.data_source);  //bu
     $.queryService.insert("tm_order_base",order_base_map);
     return order_base_no;
 }
