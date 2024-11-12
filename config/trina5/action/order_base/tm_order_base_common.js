@@ -931,3 +931,49 @@ common.tm_update_or_sp_inspection_number=function ($,ob_id_list,key,value) {
     }
     logmsg("===========更新对应订单和运单船公司结束")
 }
+
+//基础订单-提单文件上传
+actions.tm_upload_loading_bill = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    var row=rows[0]
+    row.put("image_group",aux.image_group)
+    row.put("on_board_time",aux.on_board_time)
+    row.put("file_upload_time",common.now())
+    row.put("file_upload_user",$.userName)
+    row.put("loading_upload_status","1")
+    $.queryService.update("tm_order_base",row,"image_group","on_board_time","file_upload_time","file_upload_user","loading_upload_status");
+    //提单上传完成之后调用cms提单回传接口
+
+    var list=common.arrayList()
+    if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("海外")>=0){
+        list.add(row)
+        var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+        try {
+            //调用提单信息回传接口
+            //adapterProtocolService.outputs(null, "blInformationReturn", list);
+        } catch (e) {
+        }
+    }
+    response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.success");
+}
+//基础订单-运单查询--打开panel
+actions.tmObShipmentOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+
+    //构造数据
+    var list = $.queryService.select("tm_shipment_query").eq("order_base_id",row.id).findAll();
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'orderBaseOpenPanel',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'orderBaseOpenPanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}

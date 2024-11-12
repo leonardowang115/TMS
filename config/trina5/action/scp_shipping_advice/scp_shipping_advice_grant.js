@@ -109,6 +109,7 @@ function scpCreateOrderBase($,head,line) {
     order_base_map.put("terminal_customer",head.terminal_customer);  //最终客户
     order_base_map.put("arrange_date",head.arrange_date); //放货日期
     order_base_map.put("transport_mode",head.transport_mode); //运输方式
+    order_base_map.put("business_type",head.business_type); //业务类型
     if (line.inco_term != 'FCA') {
         order_base_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_base_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港

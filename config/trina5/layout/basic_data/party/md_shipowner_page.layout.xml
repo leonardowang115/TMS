@@ -29,7 +29,7 @@
               <attribute name="copyTo" value="country,country_code"></attribute>
           </lw-auto>
           <lw-text name="country_code" title="国家代码" titleCode="layout.md_shipowner_page.field.country_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-          <lw-auto name="province" title="省州郡" titleCode="layout.md_shipowner_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true">
+          <lw-auto name="province" title="省州郡" titleCode="layout.md_shipowner_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="country_code" queryFieldsFrom="country_code">
               <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
               <attribute name="matchFields" value="name,code"/>
               <attribute name="copyFrom" value="name,code"></attribute>
@@ -38,14 +38,14 @@
           <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_shipowner_page.field.province_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
         <lw-empty colspan="24"/>
 
-          <lw-auto name="city" title="城市" titleCode="layout.md_shipowner_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false" enabledJs="true">
+          <lw-auto name="city" title="城市" titleCode="layout.md_shipowner_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="province_code" queryFieldsFrom="province_code">
               <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
               <attribute name="matchFields" value="name,code"/>
               <attribute name="copyFrom" value="name,code"></attribute>
               <attribute name="copyTo" value="city,city_code"></attribute>
           </lw-auto>
           <lw-text name="city_code" title="城市代码" titleCode="layout.md_shipowner_page.field.city_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-          <lw-auto name="district" title="区县" titleCode="layout.md_shipowner_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true">
+          <lw-auto name="district" title="区县" titleCode="layout.md_shipowner_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="city_code" queryFieldsFrom="city_code">
               <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
               <attribute name="matchFields" value="name,code"/>
               <attribute name="copyFrom" value="name,code"></attribute>
