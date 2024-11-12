@@ -344,20 +344,31 @@ common.tmObSeaCheckToRelease = function($,tmOrderBase,tmOrderBaseLines,check_map
     // }
 
     //2.4、始发地/目的地/起运港/目的港----去除有效性校验？
-    if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].source_location_gid)) {
+    if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].source_location_id)) {
       //'始发地不能为空'
       throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoSourceLoc");
     }
     // if(common.is_field_exist($,tmOrderBaseLines[k].source_location_gid,"始发地")){
     //   throw '始发地'+tmOrderBaseLines[k].source_location_gid+'不存在或已停用'
     // }
-    if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].dest_location_gid)) {
+    if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].dest_location_id)) {
       //'目的地不能为空'
       throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoDestLoc");
     }
     // if(common.is_field_exist($,tmOrderBaseLines[k].dest_location_gid,"目的地")){
     //   throw '目的地'+tmOrderBaseLines[k].dest_location_gid+'不存在'
     // }
+
+    //2.5、国际订单-校验：海外料件-非空运, 非陆运fob业务, dest_location在tri_basemodel中需要有维护内部结算公司信息
+    if (tmOrderBaseDataBase.order_release_type == '国际料件' && tmOrderBaseDataBase.transport_mode != '3' && (tmOrderBaseDataBase.transport_mode != '1' || tmOrderBaseDataBase.inco_term_gid != 'FOB')) {
+      var check_sql1 = "SELECT COUNT(*) as countt FROM TRI_BASEMODEL T WHERE T.QUERY_TYPE = 'DEST_LOC_TO_CLEARING_COMPANY_INTERNAL' AND T.SOU1 = glog_util.remove_domain('"+ tmOrderBaseLines[k].dest_location_id +"')";
+      var check_list1 = $.jdbcTemplate.queryForList(check_sql1);
+      if (check_list1.size() > 0 && check_list1[0].countt != 1) {
+        throw 'DEST_LOCATION: '+ tmOrderBaseLines[k].dest_location_id +' not exists internal clearing company info';
+        var args=[tmOrderBaseLines[k].dest_location_name]
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoLotNo", args, "默认内容");
+      }
+    }
   }
 
   //3、匹配成本中心
@@ -433,7 +444,16 @@ common.tmObSeaCheckToRelease = function($,tmOrderBase,tmOrderBaseLines,check_map
 }
 
 // 创建运输订单头-国际
-function createTmSeaOrderRelease($,tmOrderBaseDataBase,cost_center,line,booking_no_str,curvalue,is_sql) {
+function createTmSeaOrderRelease($,tmOrderBaseDataBase,cost_center,line,booking_no_str,is_rate_bs_flag) {
+  var order_release_no = $.businessNumberService.generateByCode("order_release_no");
+  var order_release_map = common.hashMap();
+  order_release_map.put("order_no",order_release_no);//运输订单号
+  order_release_map.put("is_rate_bs",is_rate_bs_flag);//是否按票计费单据标识
+  order_release_map.put("data_source",tmOrderBaseDataBase.data_source);//数据来源-直接取基础订单来源
+  order_release_map.put("execute_bu",tmOrderBaseDataBase.execute_bu);//执行BU
+  order_release_map.put("order_base_id",tmOrderBaseDataBase.id);//基础订单ID
+  order_release_map.put("order_base_no",tmOrderBaseDataBase.order_base_no);//基础订单号
+  order_release_map.put("execute_bu",tmOrderBaseDataBase.execute_bu);//执行BU
 
 }
 //基础订单-国际业务-按明细发放
@@ -463,20 +483,20 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
       var booking_no_str = returnMap.get("booking_no_str");
       //3.3、构造头明细数据插表
       //3.3.1、检查是否已存在按票计费标记订单
-      var is_rate_bs_flag = true;
+      var is_rate_bs_flag = 1;
       var orCheckIsRate = $.queryService.select("tm_order_release").eq("is_rate_bs","1").eq("order_base_id",tmOrderBaseDataBase.id).findAll();
       if (orCheckIsRate != null && orCheckIsRate.size() > 0) {
-        is_rate_bs_flag = false;
+        is_rate_bs_flag = 0;
       }
       //3.3.2、循环基础订单明细分别构造数据
       for (var k = 0; k < tmOrderBaseLinesDataBase.length; k++) {
         if (k > 0) {
-          is_rate_bs_flag = false;
+          is_rate_bs_flag = 0;
         }
         var line = tmOrderBaseLinesDataBase[k];
         if (line.unreleased_qty > 0) {
           //a、有发放数量的明细数据才参与发放
-          var order_release_id = createTmSeaOrderRelease($,tmOrderBaseDataBase,cost_center,line,booking_no_str,curvalue,is_sql)
+          var order_release_id = createTmSeaOrderRelease($,tmOrderBaseDataBase,cost_center,line,booking_no_str,is_rate_bs_flag)
         }
       }
       //3.4、更新基础订单已发放数量、未发放数量及状态
