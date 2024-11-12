@@ -957,3 +957,23 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
     }
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.success");
 }
+//基础订单-运单查询--打开panel
+actions.tmObShipmentOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+
+    //构造数据
+    var list = $.queryService.select("tm_shipment_query").eq("order_base_id",row.id).findAll();
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'orderBaseOpenPanel',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'orderBaseOpenPanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
