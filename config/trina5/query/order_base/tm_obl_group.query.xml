@@ -2,7 +2,7 @@
 <groupQuery model="tm_order_base_line" name="tm_obl_group" verboseName="根据库区统计总片数托数" sql="" >
     <sum name="total_qty" type="decimal" refer="qty"/>
     <sum name="total_pallets" type="decimal" refer="pallets"/>
-    <group refer="reservoir_area_name"/>
+    <group refer="reservoir_area"/>
     <group refer="reservoir_area_id"/>
     <group refer="power"/>
     <group refer="product_name"/>
