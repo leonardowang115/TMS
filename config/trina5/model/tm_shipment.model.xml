@@ -120,7 +120,8 @@
         <string length="200" name="transifer_location_id" titleCode="model.tm_shipment.transifer_location_id" nullable="true" primaryKey="false" verboseName="多式联运中转地ID"/>
         <string length="200" name="transifer_location" titleCode="model.tm_shipment.transifer_location" nullable="true" primaryKey="false" verboseName="多式联运中转地"/>
         <string length="200" name="container_pickup_loc_id" titleCode="model.tm_shipment.container_pickup_loc_id" nullable="true" primaryKey="false" verboseName="提货港编码"/>
-        <string length="200" titleCode="model.tm_shipment.transit_port" name="transit_port" nullable="true" primaryKey="false" verboseName="中转港"/>
+        <string length="200" name="transit_port_id" titleCode="model.tm_shipment.transit_port_id" nullable="true" primaryKey="false" verboseName="中转港ID"/>
+        <string length="200" name="transit_port_name" titleCode="model.tm_shipment.transit_port_name" nullable="true" primaryKey="false" verboseName="中转港"/>
     <!-- 运输信息 -->
         <string length="200" name="carrier_id" titleCode="model.tm_shipment.carrier_id" nullable="true" primaryKey="false" verboseName="承运商(货代)ID"/>
         <string length="200" name="carrier" titleCode="model.tm_shipment.carrier" nullable="true" primaryKey="false" verboseName="承运商(货代)"/>
