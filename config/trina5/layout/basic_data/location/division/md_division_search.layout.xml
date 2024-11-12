@@ -7,6 +7,16 @@
             <button title="城市" use="lw-button-group-item" url="/l/md_city_page" permission="query/md_city_query/new" noSelection="true"/>
             <button title="区县" use="lw-button-group-item" url="/l/md_district_page" permission="query/md_district_query/new" noSelection="true"/>
           </button>
+          <lw-button-group title="导入导出" >
+            <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_division_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\md_division_import" noSelection="true" 
+            afterActionEvents="md_division_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
     </toolbar>
     <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="120" name="code" title="区划代码" titleCode="layout.md_division_search.field.code"/>

@@ -33,6 +33,7 @@
         <item title="运输工具" link="/l/md_equipment_search"/>
         <item title="车型" link="/l/md_equip_truck_search"/>
         <item title="箱型" link="/l/md_equip_box_search"/>
+        <item title="车辆" link="/l/md_vehicle_search"/>
       </menu>
       <item title="外部系统" link="/l/md_system_search"/>
     </menu>

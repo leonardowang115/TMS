@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_contact_query" model="md_contact" verboseName="联系人">
+     <join name="role" model="role" localKey="role_gid" referKey="role_gid" fetch="role_gid,role_xid" />
+     <join name="user" model="user" localKey="user_gid" referKey="user_gid" fetch="user_gid,user_xid" />
+     <join name="location" model="md_location" localKey="location_id" referKey="id" fetch="code,name" />
+     <join name="party" model="md_party" localKey="party_id" referKey="id" fetch="code,name" />
+
+</query>
