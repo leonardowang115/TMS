@@ -43,7 +43,7 @@
         <string length="200" name="category1" titleCode="model.tm_order_base_line.category1" nullable="true" primaryKey="false" verboseName="货品一级分类"/>
         <string length="200" name="category2" titleCode="model.tm_order_base_line.category2" nullable="true" primaryKey="false" verboseName="货品二级分类"/>
         <string length="200" name="category3" titleCode="model.tm_order_base_line.category3" nullable="true" primaryKey="false" verboseName="货品三级分类"/>
-        <string length="200" name="category4" titleCode="model.tm_order_base_line.category3" nullable="true" primaryKey="false" verboseName="货品三级分类"/>
+        <string length="200" name="category4" titleCode="model.tm_order_base_line.category4" nullable="true" primaryKey="false" verboseName="货品四级分类"/>
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_order_base_line.power" nullable="true" primaryKey="false" verboseName="功率(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_order_base_line.qty" nullable="true" primaryKey="false" verboseName="数量(片数)"/>
         <string length="200" name="busbar" titleCode="model.tm_order_base_line.busbar" nullable="true" primaryKey="false" verboseName="Busbar"/>

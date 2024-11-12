@@ -43,7 +43,7 @@
         <string length="200" name="category1" titleCode="model.tm_shipment_line.category1" nullable="true" primaryKey="false" verboseName="货品一级分类"/>
         <string length="200" name="category2" titleCode="model.tm_shipment_line.category2" nullable="true" primaryKey="false" verboseName="货品二级分类"/>
         <string length="200" name="category3" titleCode="model.tm_shipment_line.category3" nullable="true" primaryKey="false" verboseName="货品三级分类"/>
-        <string length="200" name="category4" titleCode="model.tm_shipment_line.category3" nullable="true" primaryKey="false" verboseName="货品三级分类"/>
+        <string length="200" name="category4" titleCode="model.tm_shipment_line.category4" nullable="true" primaryKey="false" verboseName="货品四级分类"/>
         <string length="200" name="source_location_id" titleCode="model.tm_shipment_line.source_location_id" nullable="true" primaryKey="false" verboseName="提货地ID"/>
         <string length="200" name="source_location_name" titleCode="model.tm_shipment_line.source_location_name" nullable="true" primaryKey="false" verboseName="提货地名称"/>
         <string length="200" name="source_location_type" titleCode="model.tm_shipment_line.source_location_type" nullable="true" primaryKey="false" verboseName="提货地属性"/>
