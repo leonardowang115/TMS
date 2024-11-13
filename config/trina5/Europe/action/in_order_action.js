@@ -23,7 +23,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         // row内容示例 :{header={_file_Name=订到导入测试.xlsx, _row_data=[VV004, null, null], bl=VV004, _row_num=2, _sheet_name=欧洲订单导入}}
 
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
-        var orderRow = $.queryService.select("in_order").eq("opi_no", row.order__opi_no).eq("container_no", row.order__container_no).find(); // 暂时根据集装箱号查询查询数据
+        var orderRow = $.queryService.select("in_order").eq("opi_no", row.order__opi_no).eq("customer_pi_no", row.order__customer_pi_no).find(); // 
         if (!orderRow) {
             var rowOrderNew = common.hashMap();
             rowOrderNew.data_source = "input";
@@ -70,9 +70,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         if (!lineErrorMsg || lineErrorMsg == "") {// 如果不存在错误信息，则继续新增明细数据
             var rowLineNew = common.hashMap();
             // 根据lot_no，so_no，so_line_no判断明细是否已经导入，如果已导入，不允许再次导入
-            var orderLineRows = $.queryService.select("in_order_line").eq("lot_no", row.lot_no).eq("so_no", row.so_no).eq("so_line_no", row.so_line_no).findAll();
+            var orderLineRows = $.queryService.select("in_order_line").eq("lot_no", row.lot_no).eq("so_no", row.so_no).eq("releases_batch", row.releases_batch).findAll();
             if (orderLineRows.size() > 0) {
-                lineErrorMsg += "Lot No.【" + row.lot_no + "】SO No.【" + row.so_no + "】SO Line No.【" + row.so_line_no + "】已存在，不能重复导入。";
+                lineErrorMsg += "Lot No.【" + row.lot_no + "】SO No.【" + row.so_no + "】releases batch No.【" + row.releases_batch + "】已存在，不能重复导入。";
             } else {
                 rowLineNew.order_id = orderRow.id;
                 rowLineNew.order_no = orderRow.order_no;
@@ -536,7 +536,7 @@ common.order_data_toJson = function ($, request, data) {
     if (attachmentArray.size() > 0) {
         row.tmsOrderAttachmentItemList = attachmentArray;
     }
-    request.bodyText(common.toJson(row),"application/json").header("Authorization", token);
+    request.bodyText(common.toJson(row), "application/json").header("Authorization", token);
 }
 
 // 手工发放订单方法

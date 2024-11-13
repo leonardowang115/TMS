@@ -108,7 +108,8 @@
     <field use="lw-text" name="dest_location_description" title="目的地地址" titleCode="layout.in_order_page.dest_location_description" colspan="12" editable="false" enabled="false"/>
     <field use="lw-text" name="dest_location_contact" title="目的地联系人" titleCode="layout.in_order_page.dest_location_contact" colspan="6" editable="true" enabled="true"/>
     <field use="lw-text" name="dest_location_contact_tel" title="目的地联系电话" titleCode="layout.in_order_page.dest_location_contact_tel" colspan="6" editable="true" labelWidth="120"/>
-    <field use="lw-text" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_order_page.dest_location_contact_email" colspan="12" editable="true"/>
+    <field use="lw-text" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_order_page.dest_location_contact_email" colspan="6" editable="true"/>
+    <field use="lw-date" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_page.request_release_date" colspan="6" enabledJs="true" editable="true" type="date"/>
     <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="6" editable="true"/>
     <lw-textarea title="TSW Owner备注" titleCode="layout.in_order_page.owner_remark" use="lw-textarea" name="owner_remark" rows="3" enabled="true" labelWidth="120"/>
     <field use="lw-text" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" colspan="6" enabledJs="false"/>
@@ -138,6 +139,8 @@
       <field use="lw-list-text" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
       <field use="lw-list-text" name="weight" title="行总重" titleCode="layout.in_order_line_search.weight" width="100"/>
       <field use="lw-list-text" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/>
+      <field use="lw-list-text" name="so_tax" title="SO Tax" titleCode="layout.in_order_line_search.so_tax" width="100"/>
+      <field use="lw-list-text" name="release_count" title="放货次数" titleCode="layout.in_order_line_search.release_count" />
     </list>
     <dataset name="in_order_page__attachments" query="in_order_attachment">
       <default order_no="!$$.in_order_page.order_no"/>

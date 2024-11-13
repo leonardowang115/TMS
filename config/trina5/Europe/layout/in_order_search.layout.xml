@@ -12,6 +12,7 @@
     <button title="推送撤销" titleCode="layout.in_order_search.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation"/>
     <button title="合并发放" titleCode="layout.in_order_search.release" use="lw-button" url="/l/in_order_line_search" noSelection="true"/>
     <button title="国内运单生成订单" titleCode="layout.in_order_search.cn_shipment_generation" use="lw-button" rawEvent="cn_shipment_panel.showDialog" noSelection="true"/>
+    <field use="lw-list-label" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
   </toolbar>
   <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
@@ -63,11 +64,26 @@
     <field use="lw-list-label" name="dest_location_contact" title="目的地联系人" titleCode="layout.in_order_search.dest_location_contact" width="100"/>
     <field use="lw-list-label" name="dest_location_contact_tel" title="目的地联系电话" titleCode="layout.in_order_search.dest_location_contact_tel" width="100"/>
     <field use="lw-list-label" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_order_search.dest_location_contact_email" width="100"/>
+    <field use="lw-list-label" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="100"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
     <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+    <button title="编辑" use="lw-list-button" width="40" fixed="right" >
+      <attribute name="url">
+        <![CDATA[
+            <%
+              var url;
+              if($.lane_type=="Inbound")
+              {
+                url="/l/in_order_page_"+$.lane_type+"/edit?id="+$.id;
+              }else{url="/l/in_order_page/edit?id="+$.id;}
+              return url;
+            %>
+        ]]>
+      </attribute>
+    </button>
   </list>
   <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
 

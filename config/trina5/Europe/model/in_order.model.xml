@@ -53,6 +53,7 @@
         <string name="dest_location_contact_tel" verboseName="目的地联系电话" length="100" titleCode="model.in_order.dest_location_contact_tel" nullable="true" />
         <string name="dest_location_contact_email" verboseName="目的地电邮" length="100" titleCode="model.in_order.dest_location_contact_email" nullable="true" />
         <string name="owner_remark" verboseName="TSW Owner备注" length="500" titleCode="model.in_order.owner_remark" />
+        <dateTime name="request_release_date" verboseName="要求放货日期" titleCode="model.in_order.request_release_date" nullable="true" />
     </fields>
     <indices>
         <index>
