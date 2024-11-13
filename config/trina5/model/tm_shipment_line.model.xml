@@ -26,8 +26,8 @@
         <string length="200" name="shipping_advice_no" titleCode="model.tm_shipment_line.shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
         <string length="200" name="shipping_advice_line_id" titleCode="model.tm_shipment_line.shipping_advice_line_id" nullable="true" primaryKey="false" verboseName="发货通知单行ID"/>
         <string length="200" name="shipping_advice_line_no" titleCode="model.tm_shipment_line.shipping_advice_line_no" nullable="true" primaryKey="false" verboseName="发货通知单行号"/>
-        <string length="200" name="delivery_type" titleCode="model.tm_shipment_line.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
-        <string length="200" name="upstream_data_source" titleCode="model.tm_shipment_line.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/>
+        <!-- <string length="200" name="delivery_type" titleCode="model.tm_shipment_line.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
+        <string length="200" name="upstream_data_source" titleCode="model.tm_shipment_line.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/> -->
     <!-- 业务信息 -->
         <string length="200" name="gpi" titleCode="model.tm_shipment_line.gpi" nullable="true" primaryKey="false" verboseName="GPINO."/>
         <string length="200" name="customer_pi" titleCode="model.tm_shipment_line.customer_pi" nullable="true" primaryKey="false" verboseName="客户PI号"/>
@@ -36,12 +36,14 @@
         <string length="200" name="out_so" titleCode="model.tm_shipment_line.out_so" nullable="true" primaryKey="false" verboseName="外部SO号"/>
         <string length="200" name="out_so_line_no" titleCode="model.tm_shipment_line.out_so_line_no" nullable="true" primaryKey="false" verboseName="外部SO行号"/>
     <!-- 货物信息 -->
-        <string length="200" name="product_id" titleCode="model.tm_shipment_line.product_id" nullable="true" primaryKey="false" verboseName="货品ID"/>       
+        <string length="200" name="product_id" titleCode="model.tm_shipment_line.product_id" nullable="true" primaryKey="false" verboseName="货品ID"/>
         <string length="200" name="product_name" titleCode="model.tm_shipment_line.product_name" nullable="true" primaryKey="false" verboseName="货品名称"/>
-        <string length="200" name="product_code" titleCode="model.tm_shipment_line.product_code" nullable="true" primaryKey="false" verboseName="货品代码"/>            
-        <string length="200" name="category1" titleCode="model.tm_shipment_line.category1" nullable="true" primaryKey="false" verboseName="货品一级分类"/>       
-        <string length="200" name="category2" titleCode="model.tm_shipment_line.category2" nullable="true" primaryKey="false" verboseName="货品二级分类"/>       
-        <string length="200" name="category3" titleCode="model.tm_shipment_line.category3" nullable="true" primaryKey="false" verboseName="货品三级分类"/>           
+        <string length="200" name="product_code" titleCode="model.tm_shipment_line.product_code" nullable="true" primaryKey="false" verboseName="货品代码"/>
+        <string length="200" name="product_type" titleCode="model.tm_shipment_line.product_type" nullable="true" primaryKey="false" verboseName="产品类型"/>
+        <string length="200" name="category1" titleCode="model.tm_shipment_line.category1" nullable="true" primaryKey="false" verboseName="货品一级分类"/>
+        <string length="200" name="category2" titleCode="model.tm_shipment_line.category2" nullable="true" primaryKey="false" verboseName="货品二级分类"/>
+        <string length="200" name="category3" titleCode="model.tm_shipment_line.category3" nullable="true" primaryKey="false" verboseName="货品三级分类"/>
+        <string length="200" name="category4" titleCode="model.tm_shipment_line.category4" nullable="true" primaryKey="false" verboseName="货品四级分类"/>
         <string length="200" name="source_location_id" titleCode="model.tm_shipment_line.source_location_id" nullable="true" primaryKey="false" verboseName="提货地ID"/>
         <string length="200" name="source_location_name" titleCode="model.tm_shipment_line.source_location_name" nullable="true" primaryKey="false" verboseName="提货地名称"/>
         <string length="200" name="source_location_type" titleCode="model.tm_shipment_line.source_location_type" nullable="true" primaryKey="false" verboseName="提货地属性"/>
@@ -50,10 +52,12 @@
         <string length="200" name="source_location_city" titleCode="model.tm_shipment_line.source_location_city" nullable="true" primaryKey="false" verboseName="提货地城市"/>
         <string length="200" name="source_location_district" titleCode="model.tm_shipment_line.source_location_district" nullable="true" primaryKey="false" verboseName="提货地区县"/>
         <string length="200" name="source_location_description" titleCode="model.tm_shipment_line.source_location_description" nullable="true" primaryKey="false" verboseName="提货地详细地址"/>
-        <string length="200" name="put_away_zone_code" titleCode="model.tm_shipment_line.put_away_zone_code" nullable="true" primaryKey="false" verboseName="库区编码"/>           
-        <string length="200" name="warehouse_id" titleCode="model.tm_shipment_line.warehouse_id" nullable="true" primaryKey="false" verboseName="仓库ID"/>           
-        <string length="200" name="warehouse_name" titleCode="model.tm_shipment_line.warehouse_name" nullable="true" primaryKey="false" verboseName="仓库名称"/>           
-        <string length="200" name="warehouse_code" titleCode="model.tm_shipment_line.warehouse_code" nullable="true" primaryKey="false" verboseName="仓库编码"/>           
+        <string length="200" name="reservoir_area" titleCode="model.tm_shipment_line.reservoir_area" nullable="true" primaryKey="false" verboseName="库区"/>
+        <string length="200" name="reservoir_area_id" titleCode="model.tm_shipment_line.reservoir_area_id" nullable="true" primaryKey="false" verboseName="库区ID"/>
+        <string length="200" name="reservoir_area_code" titleCode="model.tm_shipment_line.reservoir_area_code" nullable="true" primaryKey="false" verboseName="库区编码"/>
+        <string length="200" name="warehouse_id" titleCode="model.tm_shipment_line.warehouse_id" nullable="true" primaryKey="false" verboseName="仓库ID"/>
+        <string length="200" name="warehouse_name" titleCode="model.tm_shipment_line.warehouse_name" nullable="true" primaryKey="false" verboseName="仓库名称"/>
+        <string length="200" name="warehouse_refer_code" titleCode="model.tm_shipment_line.warehouse_refer_code" nullable="true" primaryKey="false" verboseName="仓库编码"/>
         <string length="200" name="dest_location_id" titleCode="model.tm_shipment_line.dest_location_id" nullable="true" primaryKey="false" verboseName="目的地ID"/>
         <string length="200" name="dest_location_name" titleCode="model.tm_shipment_line.dest_location_name" nullable="true" primaryKey="false" verboseName="目的地名称"/>
         <string length="200" name="dest_location_type" titleCode="model.tm_shipment_line.dest_location_type" nullable="true" primaryKey="false" verboseName="目的地属性"/>
@@ -62,14 +66,14 @@
         <string length="200" name="dest_location_city" titleCode="model.tm_shipment_line.dest_location_city" nullable="true" primaryKey="false" verboseName="目的地城市"/>
         <string length="200" name="dest_location_district" titleCode="model.tm_shipment_line.dest_location_district" nullable="true" primaryKey="false" verboseName="目的地区县"/>
         <string length="200" name="dest_location_description" titleCode="model.tm_shipment_line.dest_location_description" nullable="true" primaryKey="false" verboseName="目的地详细地址"/>
-        <string length="200" name="lot_no" titleCode="model.tm_shipment_line.lot_no" nullable="true" primaryKey="false" verboseName="柜号"/>         
+        <string length="200" name="lot_no" titleCode="model.tm_shipment_line.lot_no" nullable="true" primaryKey="false" verboseName="柜号"/>
         <decimal decimalPlaces="6" maxDigits="18" name="free_qty" titleCode="model.tm_shipment_line.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_shipment_line.qty" nullable="true" primaryKey="false" verboseName="数量(片数)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_shipment_line.power" nullable="true" primaryKey="false" verboseName="单片功率(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_power" titleCode="model.tm_shipment_line.total_power" nullable="true" primaryKey="false" verboseName="行总兆瓦(MW)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_qty" titleCode="model.tm_shipment_line.volume_per_qty" nullable="true" primaryKey="false" verboseName="单个体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight_per_qty" titleCode="model.tm_shipment_line.weight_per_qty" nullable="true" primaryKey="false" verboseName="单个重量"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_shipment_line.pallets" nullable="true" primaryKey="false" verboseName="托数"/>   
+        <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_shipment_line.pallets" nullable="true" primaryKey="false" verboseName="托数"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_shipment_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="单托体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight_per_pallet" titleCode="model.tm_shipment_line.weight_per_pallet" nullable="true" primaryKey="false" verboseName="单托重量"/>
         <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.tm_order_release_line.length" nullable="true" primaryKey="false" verboseName="包装尺寸-长(mm)"/>
@@ -77,7 +81,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_order_release_line.height" nullable="true" primaryKey="false" verboseName="包装尺寸-高(mm)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volumn" titleCode="model.tm_shipment_line.volumn" nullable="true" primaryKey="false" verboseName="行总体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight" titleCode="model.tm_shipment_line.weight" nullable="true" primaryKey="false" verboseName="行总重量"/>
-        <string length="200" name="current_grading" titleCode="model.tm_shipment_line.current_grading" nullable="true" primaryKey="false" verboseName="电流分档"/>         
+        <string length="200" name="current_grading" titleCode="model.tm_shipment_line.current_grading" nullable="true" primaryKey="false" verboseName="电流分档"/>
 
     </fields>
 </model>

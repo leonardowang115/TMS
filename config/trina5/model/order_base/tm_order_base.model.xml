@@ -4,6 +4,7 @@
     <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_order_base.order_base_no" name="order_base_no" nullable="true" primaryKey="false" verboseName="基础订单号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
@@ -13,20 +14,23 @@
    <!-- 上游单据信息 -->
         <string length="200" name="shipping_advice_id" titleCode="model.tm_order_base.shipping_advice_id" nullable="true" primaryKey="false" verboseName="发货通知id"/>
         <string length="200" name="delivery_plan_id" titleCode="model.tm_order_base.delivery_plan_id" nullable="true" primaryKey="false" verboseName="发货计划id"/>
-        <string length="200" name="delivery_type" titleCode="model.tm_order_base.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
-        <string length="200" name="upstream_data_source" titleCode="model.tm_order_base.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/>
+        <!-- <string length="200" name="delivery_type" titleCode="model.tm_order_base.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
+        <string length="200" name="upstream_data_source" titleCode="model.tm_order_base.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/> -->
    <!-- 业务信息 -->
         <choice choicesCategory="order_base_status" length="200" name="status" titleCode="model.tm_order_base.status" nullable="false" primaryKey="false" verboseName="发放状态" defaultValue="new"/>
         <choice choicesCategory="order_release_type" length="200" name="order_type"  titleCode="model.tm_order_base.order_type" nullable="false" primaryKey="false" verboseName="订单类型"/>
+        <string length="200" name="business_type" titleCode="model.tm_order_base.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
         <string length="200" name="rr_quarter" titleCode="model.tm_order_base.rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
         <string length="200" name="channel" titleCode="model.tm_order_base.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
-        <dateTime  name="create_date" titleCode="model.tm_order_base.create_date" nullable="true" primaryKey="false" verboseName="创建日期"/>        
+        <dateTime  name="create_date" titleCode="model.tm_order_base.create_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <string length="200" name="region" titleCode="model.tm_order_base.region" nullable="true" primaryKey="false" verboseName="实际发货区域"/>
         <string length="200" name="sales_area" titleCode="model.tm_order_base.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+        <string decimalPlaces="0" length="200" name="area_sub_no" titleCode="model.tm_order_base.area_sub_no" nullable="true" primaryKey="false" verboseName="区域细分"/>
         <string length="200" name="customer" titleCode="model.tm_order_base.customer" nullable="true" primaryKey="false" verboseName="Customer 项目/客户"/>
         <string length="200" name="customer_id" titleCode="model.tm_order_base.customer_id" nullable="true" primaryKey="false" verboseName="客户ID"/>
         <string length="200" name="pi_number" titleCode="model.tm_order_base.pi_number" nullable="true" primaryKey="false" verboseName="GPINO."/>
         <string length="200" name="opi_number" titleCode="model.tm_order_base.opi_number" nullable="true" primaryKey="false" verboseName="OPINO."/>
+        <string length="200" name="sub_pi" titleCode="model.tm_order_base.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
         <string length="200" name="inco_term" titleCode="model.tm_order_base.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
         <string length="200" name="customer_inco_term" titleCode="model.tm_order_base.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
         <dateTime  name="plan_arrange_date" titleCode="model.tm_order_base.plan_arrange_date" nullable="true" primaryKey="false" verboseName="计划放货日期"/>
@@ -37,7 +41,6 @@
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_order_base.qty" nullable="true" primaryKey="false" verboseName="数量"/>
         <string length="200" name="carrier_id" titleCode="model.tm_order_base.carrier_id" nullable="true" primaryKey="false" verboseName="承运商GID"/>
         <string length="200" name="carrier" titleCode="model.tm_order_base.carrier" nullable="true" primaryKey="false" verboseName="承运商NAME"/>
-        <string length="200" name="carrier_email" titleCode="model.tm_order_base.carrier_email" nullable="true" primaryKey="false" verboseName="承运商邮箱"/>
         <dateTime  name="early_pickup_date" titleCode="model.tm_order_base.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
         <decimal decimalPlaces="6" maxDigits="18" name="released_qty" titleCode="model.tm_order_base.released_qty" nullable="true" primaryKey="false" verboseName="已发放数量"/>
         <decimal decimalPlaces="6" maxDigits="18" name="unreleased_qty" titleCode="model.tm_order_base.unreleased_qty" nullable="true" primaryKey="false" verboseName="未发放数量"/>
@@ -80,7 +83,7 @@
         <string length="200" name="cancel_reason" titleCode="model.tm_order_base.cancel_reason" nullable="true" primaryKey="false" verboseName="取消/变更委托原因"/>
         <choice name="push_cms" titleCode="model.tm_order_base.push_cms" verboseName="是否推送cms" choicesCategory="是否推送cms" length="20" defaultValue="0"/>
         <string length="200" name="terminal_customer" titleCode="model.tm_order_base.terminal_customer" nullable="true" primaryKey="false" verboseName="终端客户"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date2" titleCode="model.tm_order_base.destination_port_free_date2" nullable="true" primaryKey="false" verboseName="总功率"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date2" titleCode="model.tm_order_base.destination_port_free_date2" nullable="true" primaryKey="false" verboseName="目的港免堆期"/>
         <dateTime  name="fob_cut_off_time" titleCode="model.tm_order_base.fob_cut_off_time" nullable="true" primaryKey="false" verboseName="FOB截单时间"/>
         <choice name="loading_upload_status" titleCode="model.tm_order_base.loading_upload_status" verboseName="提单上传状态" choicesCategory="loading_upload_status" length="20" defaultValue="0"/>
         <string length="200" name="reason" titleCode="model.tm_order_base.reason" nullable="true" primaryKey="false" verboseName="驳回原因"/>
@@ -97,7 +100,7 @@
         <string length="200" name="transit_port_name" titleCode="model.tm_order_base.transit_port_name" nullable="true" primaryKey="false" verboseName="中转港"/>
         <string length="200" name="change_message" titleCode="model.tm_order_base.change_message" nullable="true" primaryKey="false" verboseName="修改记录"/>
         <string length="200" name="push_carrier" titleCode="model.tm_order_base.push_carrier" nullable="true" primaryKey="false" verboseName="是否推送承运商"/>
- <!-- 地址信息 --> 
+ <!-- 地址信息 -->
         <string length="200" name="source_location_id" titleCode="model.tm_order_base.source_location_id" nullable="true" primaryKey="false" verboseName="始发地ID"/>
         <string length="200" name="source_location_name" titleCode="model.tm_order_base.source_location_name" nullable="true" primaryKey="false" verboseName="始发地NAME"/>
         <string length="200" name="dest_location_id" titleCode="model.tm_order_base.dest_location_id" nullable="true" primaryKey="false" verboseName="目的地ID"/>
@@ -121,29 +124,29 @@
    <!-- 节点信息 -->
         <choice choicesCategory="ob_current_node" titleCode="model.tm_order_base.current_node" length="200" name="current_node" nullable="true" primaryKey="false" verboseName="当前节点"/>
         <dateTime  name="actual_pack_time" titleCode="model.tm_order_base.actual_pack_time" nullable="true" primaryKey="false" verboseName="实际装箱时间"/>
-        <dateTime  name="actual_arrival_time" titleCode="model.tm_order_base.actual_arrival_time" nullable="true" primaryKey="false" verboseName="实际进港时间"/>        
-        <dateTime  name="actual_shipment_time" titleCode="model.tm_order_base.actual_shipment_time" nullable="true" primaryKey="false" verboseName="实际装船日期"/>        
-        <dateTime  name="actual_sail_time" titleCode="model.tm_order_base.actual_sail_time" nullable="true" primaryKey="false" verboseName="实际开船时间"/>        
-        <dateTime  name="actual_arrive_port_time" titleCode="model.tm_order_base.actual_arrive_port_time" nullable="true" primaryKey="false" verboseName="实际到港时间"/>        
-        <dateTime  name="actual_clearance_time" titleCode="model.tm_order_base.actual_clearance_time" nullable="true" primaryKey="false" verboseName="实际清关日期"/>        
+        <dateTime  name="actual_arrival_time" titleCode="model.tm_order_base.actual_arrival_time" nullable="true" primaryKey="false" verboseName="实际进港时间"/>
+        <dateTime  name="actual_shipment_time" titleCode="model.tm_order_base.actual_shipment_time" nullable="true" primaryKey="false" verboseName="实际装船日期"/>
+        <dateTime  name="actual_sail_time" titleCode="model.tm_order_base.actual_sail_time" nullable="true" primaryKey="false" verboseName="实际开船时间"/>
+        <dateTime  name="actual_arrive_port_time" titleCode="model.tm_order_base.actual_arrive_port_time" nullable="true" primaryKey="false" verboseName="实际到港时间"/>
+        <dateTime  name="actual_clearance_time" titleCode="model.tm_order_base.actual_clearance_time" nullable="true" primaryKey="false" verboseName="实际清关日期"/>
         <dateTime  name="actual_pickup_time" titleCode="model.tm_order_base.actual_pickup_time" nullable="true" primaryKey="false" verboseName="实际提重箱日期"/>
         <dateTime  name="actual_return_box_time" titleCode="model.tm_order_base.actual_return_box_time" nullable="true" primaryKey="false" verboseName="实际还箱日期"/>
-        <dateTime  name="customs_clearance_time" titleCode="model.tm_order_base.customs_clearance_time" nullable="true" primaryKey="false" verboseName="报关放行时间"/>        
-        <dateTime  name="etd" titleCode="model.tm_order_base.etd" nullable="true" primaryKey="false" verboseName="预计开船时间"/>        
-        <dateTime  name="eta" titleCode="model.tm_order_base.eta" nullable="true" primaryKey="false" verboseName="预计到港时间"/>        
-        <dateTime  name="epo" titleCode="model.tm_order_base.epo" nullable="true" primaryKey="false" verboseName="预计开港时间"/>        
-        <dateTime  name="epc" titleCode="model.tm_order_base.epc" nullable="true" primaryKey="false" verboseName="预计截港时间"/>        
+        <dateTime  name="customs_clearance_time" titleCode="model.tm_order_base.customs_clearance_time" nullable="true" primaryKey="false" verboseName="报关放行时间"/>
+        <dateTime  name="etd" titleCode="model.tm_order_base.etd" nullable="true" primaryKey="false" verboseName="预计开船时间"/>
+        <dateTime  name="eta" titleCode="model.tm_order_base.eta" nullable="true" primaryKey="false" verboseName="预计到港时间"/>
+        <dateTime  name="epo" titleCode="model.tm_order_base.epo" nullable="true" primaryKey="false" verboseName="预计开港时间"/>
+        <dateTime  name="epc" titleCode="model.tm_order_base.epc" nullable="true" primaryKey="false" verboseName="预计截港时间"/>
         <string length="200" name="m_pol" titleCode="model.tm_order_base.m_pol" nullable="true" primaryKey="false" verboseName="MPOL"/>
-        <dateTime  name="f_etd" titleCode="model.tm_order_base.f_etd" nullable="true" primaryKey="false" verboseName="FETD"/>        
-        <dateTime  name="f_eta" titleCode="model.tm_order_base.f_eta" nullable="true" primaryKey="false" verboseName="FETA"/>        
-        <dateTime  name="m_etd" titleCode="model.tm_order_base.m_etd" nullable="true" primaryKey="false" verboseName="METD"/>        
-        <dateTime  name="m_eta" titleCode="model.tm_order_base.m_eta" nullable="true" primaryKey="false" verboseName="META"/>        
-        <dateTime  name="estimated_delivery_time" titleCode="model.tm_order_base.estimated_delivery_time" nullable="true" primaryKey="false" verboseName="预计到达时间"/>        
-        <dateTime  name="booking_commission_date" titleCode="model.tm_order_base.booking_commission_date" nullable="true" primaryKey="false" verboseName="发起订舱委托时间"/>        
-        <dateTime  name="actual_delivery_time" titleCode="model.tm_order_base.actual_delivery_time" nullable="true" primaryKey="false" verboseName="实际发货时间"/>        
-        <dateTime  name="plan_arrival_time" titleCode="model.tm_order_base.plan_arrival_time" nullable="true" primaryKey="false" verboseName="预计到厂时间"/>        
+        <dateTime  name="f_etd" titleCode="model.tm_order_base.f_etd" nullable="true" primaryKey="false" verboseName="FETD"/>
+        <dateTime  name="f_eta" titleCode="model.tm_order_base.f_eta" nullable="true" primaryKey="false" verboseName="FETA"/>
+        <dateTime  name="m_etd" titleCode="model.tm_order_base.m_etd" nullable="true" primaryKey="false" verboseName="METD"/>
+        <dateTime  name="m_eta" titleCode="model.tm_order_base.m_eta" nullable="true" primaryKey="false" verboseName="META"/>
+        <dateTime  name="estimated_delivery_time" titleCode="model.tm_order_base.estimated_delivery_time" nullable="true" primaryKey="false" verboseName="预计到达时间"/>
+        <dateTime  name="booking_commission_date" titleCode="model.tm_order_base.booking_commission_date" nullable="true" primaryKey="false" verboseName="发起订舱委托时间"/>
+        <dateTime  name="actual_delivery_time" titleCode="model.tm_order_base.actual_delivery_time" nullable="true" primaryKey="false" verboseName="实际发货时间"/>
+        <dateTime  name="plan_arrival_time" titleCode="model.tm_order_base.plan_arrival_time" nullable="true" primaryKey="false" verboseName="预计到厂时间"/>
         <dateTime  name="actual_empty_pickup_time" titleCode="model.tm_order_base.actual_empty_pickup_time" nullable="true" primaryKey="false" verboseName="实际提空箱日期"/>
-        <dateTime  name="f_ata" titleCode="model.tm_order_base.f_ata" nullable="true" primaryKey="false" verboseName="驳船时间到港时间"/>        
-        <dateTime  name="f_atd" titleCode="model.tm_order_base.f_atd" nullable="true" primaryKey="false" verboseName="驳船实际开船时间"/>        
+        <dateTime  name="f_ata" titleCode="model.tm_order_base.f_ata" nullable="true" primaryKey="false" verboseName="驳船时间到港时间"/>
+        <dateTime  name="f_atd" titleCode="model.tm_order_base.f_atd" nullable="true" primaryKey="false" verboseName="驳船实际开船时间"/>
     </fields>
 </model>

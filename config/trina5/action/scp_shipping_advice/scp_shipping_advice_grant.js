@@ -109,6 +109,8 @@ function scpCreateOrderBase($,head,line) {
     order_base_map.put("terminal_customer",head.terminal_customer);  //最终客户
     order_base_map.put("arrange_date",head.arrange_date); //放货日期
     order_base_map.put("transport_mode",head.transport_mode); //运输方式
+    order_base_map.put("business_type",head.business_type); //业务类型
+    order_base_map.put("area_sub_no",head.area_sub_no); //区域细分
     if (line.inco_term != 'FCA') {
         order_base_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_base_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
@@ -134,6 +136,7 @@ function scpCreateOrderBase($,head,line) {
     order_base_map.put("max_model",line.max_model);  //车型-最大车型
     order_base_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_base_map.put("execute_bu",head.execute_bu);  //bu
+    order_base_map.put("data_source",head.data_source);  //bu
     $.queryService.insert("tm_order_base",order_base_map);
     return order_base_no;
 }
@@ -250,7 +253,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("product_id",linesData[i].product_id)
         order_base_line_map.put("product_name",linesData[i].product_name)
         order_base_line_map.put("product_type",linesData[i].product_type)
-        type_list.add(linesData[i].product_name)
+        order_base_line_map.put("product_code",linesData[i].product_code)
         order_base_line_map.put("dest_location_province",linesData[i].dest_location_province) //收货省份
         order_base_line_map.put("dest_location_city",linesData[i].dest_location_city) //收货城市
         order_base_line_map.put("power",linesData[i].power)  //功率

@@ -98,7 +98,7 @@ function throwMapLine(throw_map,msg) {
 function shippingAdviceLineUpper(line) {
     line.port_of_dest_location_name=line.port_of_dest_location_name==null?null:line.port_of_dest_location_name.toString().toUpperCase(); //目的港
     line.inco_term=line.inco_term==null?null:line.inco_term.toString().toUpperCase();  //贸易条款
-    line.product_name=line.product_name==null?null:line.product_name.toString().toUpperCase(); //产品
+    line.product_code=line.product_code==null?null:line.product_code.toString().toUpperCase(); //产品
     line.max_model=line.max_model==null?null:line.max_model.toString().toUpperCase();  //最大车型
     line.ac_set=line.ac_set==null?null:line.ac_set.toString().toUpperCase();  //账套
 }
@@ -136,11 +136,11 @@ function shippingAdviceLineCheckRequired($,header,line) {
         var msg = '发货通知明细账套不能为空'
         throwMapLine(throw_map,msg)
     }
-    if (scpStrIsNullOrEmpty(line.product_name)) {
+    if (scpStrIsNullOrEmpty(line.product_code)) {
         var msg = '发货通知明细产品不能为空'
         throwMapLine(throw_map,msg)
     }
-    check_list=$.queryService.select("md_product").eq("name",line.product_name).findAll("id","cmbu","category1","type")
+    check_list=$.queryService.select("md_product").eq("code",line.product_code).findAll("id","cmbu","category1","type","name")
     if (check_list.length<=0){
         var msg = "产品填写错误！"
         throwMapLine(throw_map,msg);
@@ -156,6 +156,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
         }
         line.product_id=check_list[0].id
         line.product_type=check_list[0].type
+        line.product_name=check_list[0].name
     }
     if (scpStrIsNullOrEmpty(line.customer_pi_number)) {
         var msg = '发货通知明细GPI不能为空'
