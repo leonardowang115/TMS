@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="in_invoice_inbound_page" title="入库账单详情" titleCode="layout.in_invoice_inbound_page" use="lw-page-layout" query="in_invoice_inbound_query" searchLayout="in_invoice_inbound_search" >
+<toolbar use="lw-toolbar" queryFieldsFromLayout="true">
+<button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
+<button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
+<button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_invoice_inbound_page.back"/>
+<button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
+</toolbar>
+<lw-form use="lw-form-card" title="入库账单详情" titleCode="layout.in_invoice_inbound_page">
+<field use="lw-date" name="invoice_month" title="发票月份" titleCode="layout.in_invoice_inbound_page.invoice_month" colspan="6" enabledJs="false" editable="false"  type="date"/>
+<field use="lw-date" name="last_update_date" title="更新时间" titleCode="layout.in_invoice_inbound_page.last_update_date" colspan="6" enabledJs="false" editable="false"  type="date"/>
+<field use="lw-text" name="invoice_type" title="账单类型" titleCode="layout.in_invoice_inbound_page.invoice_type" colspan="6" editable="true"/>
+<field use="lw-text" name="invoice_bill_no" title="账单号" titleCode="layout.in_invoice_inbound_page.invoice_bill_no" colspan="6" editable="true"/>
+<field use="lw-text" name="order_no" title="订单号" titleCode="layout.in_invoice_inbound_page.order_no" colspan="6" editable="true"/>
+<field use="lw-text" name="agent_order_no" title="货代订单号" titleCode="layout.in_invoice_inbound_page.agent_order_no" colspan="6" editable="true"/>
+<field use="lw-text" name="po_no_opi" title="PO号OPI" titleCode="layout.in_invoice_inbound_page.po_no_opi" colspan="6" editable="true"/>
+<field use="lw-text" name="container_no" title="集装箱号" titleCode="layout.in_invoice_inbound_page.container_no" colspan="6" editable="true"/>
+<field use="lw-text" name="bl_no" title="提货单号" titleCode="layout.in_invoice_inbound_page.bl_no" colspan="6" editable="true"/>
+<field use="lw-text" name="batch_no" title="批次号" titleCode="layout.in_invoice_inbound_page.batch_no" colspan="6" editable="true"/>
+<field use="lw-text" name="inbound_type" title="入库类型" titleCode="layout.in_invoice_inbound_page.inbound_type" colspan="6" editable="true"/>
+<field use="lw-text" name="shipping_line" title="船东" titleCode="layout.in_invoice_inbound_page.shipping_line" colspan="6" editable="true"/>
+<field use="lw-date" name="inbound_date" title="入仓日期" titleCode="layout.in_invoice_inbound_page.inbound_date" colspan="6" enabledJs="false" editable="false"  type="date"/>
+<field use="lw-text" name="channel" title="渠道" titleCode="layout.in_invoice_inbound_page.channel" colspan="6" editable="true"/>
+<field use="lw-text" name="warehouse_code" title="仓库代码" titleCode="layout.in_invoice_inbound_page.warehouse_code" colspan="6" editable="true"/>
+<field use="lw-text" name="location" title="地址" titleCode="layout.in_invoice_inbound_page.location" colspan="6" editable="true"/>
+<field use="lw-text" name="product_class" title="产品分类" titleCode="layout.in_invoice_inbound_page.product_class" colspan="6" editable="true"/>
+<field use="lw-text" name="product_type" title="产品类型" titleCode="layout.in_invoice_inbound_page.product_type" colspan="6" editable="true"/>
+<field use="lw-text" name="power" title="单片功率" titleCode="layout.in_invoice_inbound_page.power" colspan="6" editable="false"/>
+<field use="lw-text" name="pallets" title="托盘数量" titleCode="layout.in_invoice_inbound_page.pallets" colspan="6" editable="false"/>
+<field use="lw-text" name="pcs" title="数量" titleCode="layout.in_invoice_inbound_page.pcs" colspan="6" editable="false"/>
+<field use="lw-text" name="wattage" title="总功率" titleCode="layout.in_invoice_inbound_page.wattage" colspan="6" editable="false"/>
+<!-- <field use="lw-text" name="line_doc_fee_106i" title="行单据费106i" titleCode="layout.in_invoice_inbound_page.line_doc_fee_106i" colspan="6" editable="false"/>
+<field use="lw-text" name="thc" title="thc" titleCode="layout.in_invoice_inbound_page.thc" colspan="6" editable="false"/>
+<field use="lw-text" name="isps" title="isps" titleCode="layout.in_invoice_inbound_page.isps" colspan="6" editable="false"/>
+<field use="lw-text" name="scan_gas_measuring" title="扫描及气体测量费" titleCode="layout.in_invoice_inbound_page.scan_gas_measuring" colspan="6" editable="false"/>
+<field use="lw-text" name="physical_check" title="物理检查费" titleCode="layout.in_invoice_inbound_page.physical_check" colspan="6" editable="false"/>
+<field use="lw-text" name="ocean_port_handling" title="海港装卸费" titleCode="layout.in_invoice_inbound_page.ocean_port_handling" colspan="6" editable="false"/>
+<field use="lw-text" name="air_port_handling" title="机场装卸费" titleCode="layout.in_invoice_inbound_page.air_port_handling" colspan="6" editable="false"/>
+<field use="lw-text" name="transit" title="换乘费" titleCode="layout.in_invoice_inbound_page.transit" colspan="6" editable="false"/>
+<field use="lw-text" name="c_c" title="C/C" titleCode="layout.in_invoice_inbound_page.c_c" colspan="6" editable="false"/>
+<field use="lw-text" name="euromax_fee" title="欧洲额外费" titleCode="layout.in_invoice_inbound_page.euromax_fee" colspan="6" editable="false"/>
+<field use="lw-text" name="haulage" title="运输费" titleCode="layout.in_invoice_inbound_page.haulage" colspan="6" editable="false"/>
+<field use="lw-text" name="whs_handling" title="仓库处理费" titleCode="layout.in_invoice_inbound_page.whs_handling" colspan="6" editable="false"/>
+<field use="lw-text" name="demurrage" title="滞期费" titleCode="layout.in_invoice_inbound_page.demurrage" colspan="6" editable="false"/>
+<field use="lw-text" name="detention" title="扣押费" titleCode="layout.in_invoice_inbound_page.detention" colspan="6" editable="false"/>
+<field use="lw-text" name="port_storage" title="港口储存费" titleCode="layout.in_invoice_inbound_page.port_storage" colspan="6" editable="false"/>
+<field use="lw-text" name="others_charge" title="其他收费" titleCode="layout.in_invoice_inbound_page.others_charge" colspan="6" editable="false"/> -->
+<field use="lw-text" name="total_amount" title="共计" titleCode="layout.in_invoice_inbound_page.total_amount" colspan="6" editable="false"/>
+<field use="lw-text" name="cost_per_watt" title="每瓦成本" titleCode="layout.in_invoice_inbound_page.cost_per_watt" colspan="6" editable="false"/>
+<field use="lw-text" name="remark" title="备注" titleCode="layout.in_invoice_inbound_page.remark" colspan="6" editable="true"/>
+</lw-form>
+</layout>

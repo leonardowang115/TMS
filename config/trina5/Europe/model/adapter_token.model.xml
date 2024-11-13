@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model xmlns="http://logwire.com/schema/model" verboseName="Token" includeDomainField="true" includeVersionField="true" includeAuditFields="true">
+  <helpText></helpText>
+  <fields>
+    <string name="token" verboseName="token" length="500" />
+    <string name="title" verboseName="描述" length="100" nullable="false" />
+    <string name="domain_name" length="32" defaultValue="DEFAULT" />
+  </fields>
+
+  <indices>
+    <index unique="true">
+      <field>token</field>
+    </index>
+  </indices>
+</model>

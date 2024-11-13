@@ -1359,3 +1359,190 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
         })
     }
 }
+//基础订单-修改订舱货代
+actions.tm_update_fob = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    rows.forEach(function (row) {
+        row.put("carrier_id",aux.carrier_id)
+        row.put("carrier",aux.carrier)
+    })
+    var ob_id_list = common.arrayList();
+
+    var user = $.userName;
+    var user_list= $.queryService.select("choice").eq("category","user_id").eq("value",user).findAll("label")
+    if (user_list.length>0){
+        user=user_list[0].label
+    }
+    var operate_log_list=common.arrayList()
+    // 0、校验
+    for (var i = 0; i < rows.length; i++) {
+        if (scpStrIsNullOrEmpty(rows[i].transport_mode)) {
+            //throw '运输方式不能为空';
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_update_fob.transport_mode_not_empty");
+        }
+        if (rows[i].order_type != rows[0].order_type) {
+            //throw '勾选的数据中订单类型不一致';
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_update_fob.response.tm_update_fob.different_order_type");
+        }
+        ob_id_list.add(rows[i].id);
+        //变更理由拼接
+        if(aux.cancel_reason != null && aux.cancel_reason != ""){
+            if(rows[i].cancel_reason != null && rows[i].cancel_reason != ""){
+                rows[i].cancel_reason = rows[i].cancel_reason+'\n'+user+":"+aux.cancel_reason
+            }else {
+                rows[i].cancel_reason = user+":"+aux.cancel_reason
+            }
+            $.queryService.createUpdate("tm_order_base").in("id",ob_id_list)
+                .set("cancel_reason",rows[i].cancel_reason) //取消/变更委托原因
+                .update();
+        }
+        var booking_operate_log=common.hashMap(
+            "type","修改订舱货代",
+            "order_base_id",rows[i].id,
+            "carrier",aux.carrier,
+            "require_etd",aux.require_etd,
+            "require_eta",aux.require_eta,
+            "f_eta",aux.f_eta,
+            "f_etd",aux.f_etd,
+            "destination_port_free_date",aux.destination_port_free_date,
+            "booking_remark",aux.booking_remark,
+            "cancel_reason",aux.cancel_reason
+        )
+        operate_log_list.add(booking_operate_log)
+    }
+    logmsg("===========操作列表为"+common.toJson(operate_log_list))
+    if (operate_log_list.length){
+        $.queryService.batchInsert("ob_booking_operate_log",operate_log_list)
+    }
+    // 1、取消订舱--更新货代等信息为空
+    $.queryService.createUpdate("tm_order_base").in("id",ob_id_list)
+        .set("carrier",null)
+        .set("carrier_id",null)
+        .set("require_etd",null)
+        .set("require_eta",null)
+        .set("destination_port_free_date",null)
+        .set("booking_remark",null)
+        .set("booking_commission_date",null)
+        .set("booking_status","unbooking")  //未订舱
+        .set("current_node",null) //初始状态
+        .set("shipowner",null) //船公司
+        .set("shipowner_id",null) //船公司
+        .set("bl_no",null) //提单号
+        .set("booking_no",null) //订舱号
+        .set("m_vsl_voy",null) //船名船次
+        .set("f_vsl_voy",null) //驳船船名船次
+        .set("etd",null) //预计开船时间
+        .set("destination_port_free_date",null) //目的港免箱期
+        .set("early_pickup_date",null) //预计装箱时间
+        .set("eta",null) //预计到港时间
+        .set("epo",null) //预计开港日期
+        .set("epc",null) //预计截港日期
+        .set("remark",null) //备注
+        .update();
+
+    // 2、取消订舱--插入节点事件
+    var insert_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var bl_event_map = common.hashMap();
+        bl_event_map.put("bl_event_code","booking_cancel"); //取消订舱委托
+        bl_event_map.put("business_type",rows.business_type);  //业务类型
+        bl_event_map.put("fob",row.carrier);  //fob
+        bl_event_map.put("fob_code",row.carrier_id);  //fob代码
+        bl_event_map.put("order_base_id",row.id); //对应基础订单
+        bl_event_map.put("data_source","manual"); //数据来源
+        bl_event_map.put("identify",$.userName); //身份验证
+        insert_list.add(bl_event_map);
+    }
+    if (insert_list.length>0){
+        $.queryService.batchInsert("tm_bl_event", insert_list);
+    }
+
+    // 3、变更订舱信息--更新货代和要求信息及订舱状态
+    $.queryService.createUpdate("tm_order_base").in("id",ob_id_list)
+        .set("carrier",aux.carrier)
+        .set("carrier_id",aux.carrier_id)
+        .set("require_etd",aux.require_etd)
+        .set("require_eta",aux.require_eta)
+        .set("f_etd",aux.f_etd)
+        .set("f_eta",aux.f_eta)
+        .set("destination_port_free_date",aux.destination_port_free_date)
+        .set("booking_remark",aux.booking_remark)
+        .set("booking_commission_date",common.now())
+        .set("booking_status","booking_commission")
+        .set("current_node","booking_commission")
+        .update();
+    //调用订舱委托同步接口
+    //common.build_booking_commission_jsonObject($,rows,aux)
+
+    // 4、变更订舱信息--插入节点事件
+    var insert_list1 = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var bl_event_map = common.hashMap();
+        bl_event_map.put("bl_event_code","booking_commission"); //发起订舱委托
+        bl_event_map.put("event_date",common.now());  //要求船期
+        bl_event_map.put("business_type",row.business_type);  //业务类型
+        bl_event_map.put("fob",row.carrier);  //fob
+        bl_event_map.put("fob_code",row.carrier_id);  //fob代码
+        bl_event_map.put("port_of_source_location_name",row.port_of_source_location_name);  //起运港
+        bl_event_map.put("port_of_source_location_id",row.port_of_source_location_id);  //起运港代码
+        bl_event_map.put("port_of_dest_location_name",row.port_of_dest_location_name);  //目的港
+        bl_event_map.put("port_of_dest_location_id",row.port_of_dest_location_id);  //目的港
+        bl_event_map.put("etd",aux.require_etd);  //预计开船时间
+        bl_event_map.put("eta",aux.require_eta);  //预计到港时间
+        bl_event_map.put("destination_port_free_date",aux.destination_port_free_date);  //目的港免箱期
+        bl_event_map.put("event_received_date",common.now()); //发起订舱委托时间
+        bl_event_map.put("remark","货代:"+aux.carrier+";订舱备注:"+aux.booking_remark); //订舱备注
+        bl_event_map.put("order_base_id",row.id); //对应基础订单
+        bl_event_map.put("data_source","manual"); //数据来源
+        bl_event_map.put("identify",$.userName); //身份验证
+        insert_list1.add(bl_event_map);
+    }
+    if (insert_list1.length>0){
+        $.queryService.batchInsert("tm_bl_event", insert_list1);
+    }
+
+    //5、发送邮件
+    // 5.1、构造新货代邮件数据
+    /*if (!_isNullOrEmpty(aux.serv_attribute4)) {
+        common.designateServprovCreateEmailFunc($,rows,aux);
+    }else {
+        throw '选择的承运商未维护邮箱地址'
+    }*/
+    // 5.2、构造原货代数据
+    // 5.2.1、按货代分组
+    var map_by_serv = common.hashMap();
+    for (var i = 0; i < rows.length; i++) {
+        if (!map_by_serv[rows[i].carrier]) {
+            var list1 = common.arrayList();
+            list1.add(rows[i])
+            map_by_serv[rows[i].carrier] = list1;
+        }else {
+            map_by_serv[rows[i].carrier].add(rows[i])
+        }
+    }
+    // 5.2.2、分别发送取消邮件
+    for (var key in map_by_serv) {
+        var map = common.hashMap();
+        map_by_serv.get(key)[0].require_etd = _isNullOrEmpty(map_by_serv.get(key)[0].require_etd) ? map_by_serv.get(key)[0].require_etd : common.getDateStr(map_by_serv.get(key)[0].require_etd);
+        map_by_serv.get(key)[0].require_eta = _isNullOrEmpty(map_by_serv.get(key)[0].require_eta) ? map_by_serv.get(key)[0].require_eta : common.getDateStr(map_by_serv.get(key)[0].require_eta);
+        map.put("carrier",map_by_serv.get(key)[0].carrier);
+        map.put("carrier_id",map_by_serv.get(key)[0].carrier_id);
+/*
+        map.put("serv_attribute4",map_by_serv.get(key)[0].servprov_email);
+*/
+        map.put("require_etd",map_by_serv.get(key)[0].require_etd);
+        map.put("require_eta",map_by_serv.get(key)[0].require_eta);
+        map.put("destination_port_free_date",map_by_serv.get(key)[0].destination_port_free_date);
+        map.put("booking_remark",map_by_serv.get(key)[0].booking_remark);
+        var cancel_reason = aux.cancel_reason;
+        //common.designateServprovCancelEmailFunc($,map_by_serv.get(key),map,cancel_reason);
+    }
+    // 3、更新新货代
+    $.queryService.batchUpdate("tm_order_base", rows, "carrier","carrier_id");
+
+    response.code = "none";
+    response.message = "更新成功";
+}

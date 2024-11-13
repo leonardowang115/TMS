@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="发票明细" managed="true">
+    <fields>
+        <bigInteger name="invoice_id" verboseName="账单号ID" titleCode="model.in_invoice_item.invoice_id" />
+        <string name="invoice_bill_no" verboseName="账单号" length="50" titleCode="model.in_invoice_item.invoice_bill_no" />
+        <string name="invoice_type" verboseName="账单类型" length="50" titleCode="model.in_invoice_item.invoice_type" />
+        <string name="cost_type" verboseName="费用类型" length="50" titleCode="model.in_invoice_item.cost_type" />
+        <decimal name="amount" verboseName="费用项金额" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_invoice_item.amount" />
+        <string name="currency" verboseName="币种" length="50" titleCode="model.in_invoice_item.currency" />
+        <string name="attachment" verboseName="费用项附件" length="250" titleCode="model.in_invoice_item.attachment" />
+        <string name="remarks" verboseName="备注" length="500" titleCode="model.in_invoice_item.remarks" />
+        <string name="approval_status" verboseName="审批状态" length="50" titleCode="model.in_invoice_item.approval_status" />
+        <string name="approval_opinion" verboseName="审批意见" length="500" titleCode="model.in_invoice_item.approval_opinion" />
+        <dateTime name="approval_date" verboseName="审批时间" titleCode="model.in_invoice_item.approval_date" />
+        <string name="approval_operator" verboseName="审批人" length="50" titleCode="model.in_invoice_item.approval_operator" />
+    </fields>
+</model>
