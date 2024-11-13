@@ -5,9 +5,28 @@ function logmsg(msg) {
 common.build_transaction_demand_information = function($,datas){
     logmsg("=======build_transaction_demand=======" + datas)
     var json_data = common.arrayList();
+    var logwireHost = $.getUserPreferenceService().getString("LogwireHost");
     datas.forEach(function(data){
         var lines=$.queryService.select("tm_transaction_demand_line_query").eq("transaction_demand_no",data.transaction_demand_no).findAll()
             lines=create_transaction_demand_lines($,lines)
+        var file_path1 = data.tender_annex
+        logmsg("=======file_pat1"+file_path1)
+        var url1 = '';
+        if (file_path1 != null && file_path1 != '' && file_path1 != undefined) {
+            if (file_path1.indexOf("|")>=0){
+                var file_paths1=file_path1.split("|")
+                for (var j = 0; j < file_paths.length; j++) {
+                    var file1=file_paths1[j]
+                    if (j!=file_paths1.length-1){
+                        url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)+"|"
+                    }else{
+                        url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)
+                    }
+                }
+            }else{
+                url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file_path1.substring(file_path1.indexOf("=")+1)
+            }
+        }
         var c_map = common.hashMap(
             "syncIdentifier",data.push_srm_flag=='1'?"U":(data.push_srm_flag=='2'?'D':'I'),  //同步标识
             "tmsId",data.transaction_demand_no, //TMS运力需求单号
@@ -21,6 +40,7 @@ common.build_transaction_demand_information = function($,datas){
             "projectCode",data.project_id, //项目代码
             "projectName",data.project_code, //项目
             "expectedRecruitmentVolume",data.expected_recruitment_volume, //预计招标总量
+            "technologyAttachments",url1,//技术标附件
             "attribute1",'', //预留字段1
             "attribute2",'', //预留字段2
             "attribute3",'', //预留字段3
@@ -47,7 +67,7 @@ function create_transaction_demand_lines($,lines) {
         map.put("productName",line.product_name)//货物名称
         map.put("equipment",line.equipment_code)//车型/箱型
         map.put("packingSpecification",line.packaging_specifications)//包装规格
-        map.put("number",line.quantity)//数量
+        map.put("qty",line.quantity)//数量
         map.put("unit",line.unit)//单位
         map.put("maxEquipment",line.max_model)//最大车型
         map.put("hsCode",line.hs_code)//HS CODE
@@ -71,25 +91,7 @@ function create_transaction_demand_lines($,lines) {
         map.put("requireEtaPort",line.require_eta_site)//客户要求ETA PORT
         map.put("requireEtaSite",line.dest__attribute3)//客户要求ETA SITE
         map.put("remark",line.remark)//备注
-        var file_path1 = line.technical_appendix;
-        logmsg("=======file_pat1"+file_path1)
-        var url1 = '';
-        if (file_path1 != null && file_path1 != '' && file_path1 != undefined) {
-            if (file_path1.indexOf("|")>=0){
-                var file_paths1=file_path1.split("|")
-                for (var j = 0; j < file_paths.length; j++) {
-                    var file1=file_paths1[j]
-                    if (j!=file_paths1.length-1){
-                        url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)+"|"
-                    }else{
-                        url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)
-                    }
-                }
-            }else{
-                url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file_path1.substring(file_path1.indexOf("=")+1)
-            }
-        }
-        map.put("technologyAttachments",url1)//技术标附件
+
         var file_path = line.special_requirements_attachment;
         logmsg("=======file_path"+file_path)
         var url = '';
