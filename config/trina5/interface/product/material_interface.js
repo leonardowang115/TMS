@@ -80,35 +80,50 @@ actions.material_distribution = function($, namespace, request, response){
 tasks.get_product_family = function($){
     logmsg("==================product_family==========开始======")
     var product_family_json = common.hashMap();
+    var interface_log_map = common.hashMap();
     var returnToken = $.getSpringBean("AdapterProtocolService").output(null, 'product_family',product_family_json);
     logmsg("the product_family is " + returnToken);
     var json = JSON.parse(returnToken);
-    var datas = json.data
+    var datas = json.data.result;
     logmsg("the datas is " + datas);
+    logmsg("the datas is----- " + common.toJson(datas));
     var insert_product_list = common.arrayList();
     var update_product_list = common.arrayList();
     if(json.code == 200){
         datas.forEach(function (data) {
-            var product_map = common.hashMap();
-            product_map.put('data_source',"PBI");
-            product_map.put('refer_id',data.ProductId)
-            product_map.put('code',data.CodeName)
-            product_map.put('name',data.CodeName)
-            product_map.put('is_active',"Y")
-            product_map.put('type',"产品");//类型
-            product_map.put('description',data.ProductVersion)
-            product_map.put('width',data.Props.ModuleWidth)
-            product_map.put('length',data.Props.ModuleLength)
-            product_map.put('height',data.Props.ModuleHeight)
-            product_map.put('weight',data.Props.ModuleWeight)
-
+            var update_product_map = common.hashMap();
+            var insert_product_map = common.hashMap();
             logmsg("------当前数据为--------" +common.toJson(data))
             if( data.Status == "ACTIVE" || data.Status=='NPI-P' || data.Status =='EOP' ){
                 var product_code=$.queryService.select("md_product").eq("code",data.CodeName).findAll();
                 if(product_code.length>0){
-                    update_product_list.add(product_map)
+                    update_product_map.put('data_source',"PBI");
+                    update_product_map.put('id',product_code[0].id);
+                    update_product_map.put('refer_id',data.ProductId);
+                    update_product_map.put('code',data.CodeName)
+                    update_product_map.put('name',data.CodeName);
+                    update_product_map.put('is_active',"Y");
+                    update_product_map.put('version',product_code[0].version);
+                    update_product_map.put('type',"产品");//类型
+                    update_product_map.put('description',data.ProductVersion);
+                    update_product_map.put('width',data.Props.ModuleWidth);
+                    update_product_map.put('length',data.Props.ModuleLength);
+                    update_product_map.put('height',data.Props.ModuleHeight);
+                    update_product_map.put('weight',data.Props.ModuleWeight);
+                    update_product_list.add(update_product_map)
                 }else{
-                    insert_product_list.add(product_map)
+                    insert_product_map.put('data_source',"PBI");
+                    insert_product_map.put('refer_id',data.ProductId)
+                    insert_product_map.put('code',data.CodeName)
+                    insert_product_map.put('name',data.CodeName)
+                    insert_product_map.put('is_active',"Y")
+                    insert_product_map.put('type',"产品");//类型
+                    insert_product_map.put('description',data.ProductVersion)
+                    insert_product_map.put('width',data.Props.ModuleWidth)
+                    insert_product_map.put('length',data.Props.ModuleLength)
+                    insert_product_map.put('height',data.Props.ModuleHeight)
+                    insert_product_map.put('weight',data.Props.ModuleWeight)
+                    insert_product_list.add(insert_product_map)
                 }
             }
         })
@@ -153,7 +168,7 @@ tasks.get_erp_material = function($){
             logmsg("==================product_code.length============="+ product_code.length)
             if(product_code.length<=0){
                 product_map.put('data_source',"ERP");
-                product_map.put('refer_id',data.ProductId)
+                // product_map.put('refer_id',data.ProductId)
                 product_map.put('code',data.itemNumber)
                 product_map.put('name',data.itemNumber)
                 product_map.put('is_active',"Y")

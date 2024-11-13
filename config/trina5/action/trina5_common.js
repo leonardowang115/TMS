@@ -46,3 +46,7 @@ common.scpStrIsNullOrEmpty = function(str) {
     return false;
   }
 }
+// 获取时间字符串年月日时分秒
+common.getDateStr = function(dateStr){
+    return dateStr.toString().replace('T',' ').split('+')[0].split('.')[0];
+}
