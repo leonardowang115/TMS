@@ -796,5 +796,20 @@
             <field use="lw-list-label" width="80" name="pallets" title="总托数" ignoreNameCheck="true"/>
         </list>
     </lw-panel>
+    <lw-panel name="BookingOperateLogOpenPanel" use="lw-panel" dialogTitle="订舱委托记录" isPanel="true" isDialog="true" query="" dialogSize="large" datasetName="BookingOperateLogOpenPanel">
+        <list datasetName="BookingOperateLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+            <field use="lw-list-label" name="type" title="类型" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="carrier" title="货代" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="require_etd" title="要求ETD" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="require_eta" title="要求ETA" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="f_etd" title="驳船ETD" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="f_eta" title="驳船ETA" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="destination_port_free_date" title="目的港免箱期" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="booking_remark" title="订舱备注" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="cancel_reason" title="取消/订舱原因" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="insert_user_label" title="修改人" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
+        </list>
+    </lw-panel>
 
 </layout>

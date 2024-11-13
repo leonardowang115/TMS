@@ -1399,7 +1399,7 @@ actions.tm_update_fob = function($,namespace, request, response) {
         }
         var booking_operate_log=common.hashMap(
             "type","修改订舱货代",
-            "order_base_id",rows[i].id,
+            "order_base_no",rows[i].order_base_no,
             "carrier",aux.carrier,
             "require_etd",aux.require_etd,
             "require_eta",aux.require_eta,
@@ -1545,4 +1545,24 @@ actions.tm_update_fob = function($,namespace, request, response) {
 
     response.code = "none";
     response.message = "更新成功";
+}
+//打开订舱委托记录的panel
+actions.tmBookingOperateLogOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    //构造panel的空数组数据
+    var list=$.queryService.select("ob_booking_operate_log").eq("order_base_no",row.order_base_no).orderBy("insert_date", "DESC").findAll();
+
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'BookingOperateLogOpenPanel',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'BookingOperateLogOpenPanel.showDialog',
+        'rawEventData': 'data'
+    }))
 }
