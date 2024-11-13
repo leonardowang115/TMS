@@ -84,6 +84,7 @@ tasks.get_product_family = function($){
     logmsg("the product_family is " + returnToken);
     var json = JSON.parse(returnToken);
     var datas = json.data
+    logmsg("the datas is " + datas);
     var insert_product_list = common.arrayList();
     var update_product_list = common.arrayList();
     if(json.code == 200){
@@ -127,17 +128,8 @@ tasks.get_product_family = function($){
     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","product_family","PBI产品族",product_family_json,interface_log_map,"PBI")
 
 }
-common.product_family_request = function ($, datas) {
-    logmsg("=======组装前的参数为=======" + common.toJson(datas))
-    var json_data = common.arrayList();
-    datas.forEach(function (data) {
-        var map = common.hashMap()
-        json_data.add(map)
-    })
-    var json = common.toJson(json_data[0])
-    logmsg("====json转换=======" + json)
-    return json;
-}
+
+
 /**
  * 获取erpA-料号接口
  */
@@ -145,7 +137,8 @@ common.product_family_request = function ($, datas) {
 tasks.get_erp_material = function($){
     logmsg("==================get_erp_material==========开始======")
     var erp_json = common.hashMap();
-    var returnToken = $.getSpringBean("AdapterProtocolService").output(null, 'get_erp_material',erp_json);
+    logmsg("the erp_json is " + erp_json);
+    var returnToken = $.getSpringBean("AdapterProtocolService").output(null, 'get_erp_material_interface',erp_json);
     logmsg("the get_erp_material is " + returnToken);
     var json = JSON.parse(returnToken);
     logmsg("the json is " + json);
@@ -157,7 +150,7 @@ tasks.get_erp_material = function($){
             //查找系统中是否存在该物料
             var product_code=$.queryService.select("md_product").eq("code",data.itemNumber).findAll();
             var product_map = common.hashMap();
-            logmsg("==================tax_rate_id.length============="+ item_list.length)
+            logmsg("==================product_code.length============="+ product_code.length)
             if(product_code.length<=0){
                 product_map.put('data_source',"ERP");
                 product_map.put('refer_id',data.ProductId)
@@ -169,8 +162,8 @@ tasks.get_erp_material = function($){
                 insert_product_list.add(product_map)
             }
         })
-        if(insert_item_list.length>0){
-            $.queryService.batchInsert("item", insert_item_list);
+        if(insert_product_list.length>0){
+            $.queryService.batchInsert("md_product", insert_product_list);
 
         }
         interface_log_map.put("interface_status", "10");
@@ -179,10 +172,10 @@ tasks.get_erp_material = function($){
         interface_log_map.put("error_message",returnToken.msg);	//异常信息
         interface_log_map.put("interface_status","20");	//接口状态-异常
     }
-    common.insertInterfaceLogCommon ($,"tm_ERP_interface_log","material_distribution","获取erpA-物流",erp_json,interface_log_map,"ERP")
+    common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","material_distribution","获取erpA-物流",erp_json,interface_log_map,"ERP")
 
 }
-common.get_erp_material_request = function ($,datas) {
+common.get_erp_material_request = function ($, datas) {
     logmsg("=======组装前的参数为=======" + common.toJson(datas))
     var json_data = common.arrayList();
     datas.forEach(function (data) {
