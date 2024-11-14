@@ -67,6 +67,7 @@ httpHandlers.customer_basic= {
               gkMap.put("data_source","MDM");//数据来源
               gkMap.put("is_active",1);//数据来源
             //====查询客户数据是否存在===
+            var customerId;
             var data = $.queryService.select("md_customer_query").eq("refer_id",ProductId).count();
              if(data==0){
                 $.queryService.insert("md_customer_query",gkMap);
@@ -75,6 +76,7 @@ httpHandlers.customer_basic= {
                $.queryService.createUpdate("md_customer_query").set(gkMap).eq("refer_id", ProductId).update(); 
 
              }
+             customerId= gkMap.id;//获取id
              //=========新建客户的同时，新增联系人===========
             var idCard =CcertificateId;
              if(common.isNullOrEmptyNew(idCard)){
@@ -91,13 +93,16 @@ httpHandlers.customer_basic= {
                  contactMap.put("mmbu",1);//是否主材参与者
                  contactMap.put("esbu",1);//是否储能参与者
                  contactMap.put("is_active",1);//数据来源
-             //====查询参与者联系人数据是否存在，根据手机号查询===
-             var data = $.queryService.select("md_party_contact_query").eq("phone",Cattr3).eq("type","party_contact").count();
-             if(data==0){
+                 contactMap.put("party_id",customerId);//客户
+                 contactMap.put("party_code",CcustomerCode);
+                 contactMap.put("party_name",CcustomerName);
+             //====查询参与者联系人数据是否存在，根据手机号+客户参与者查询===
+             var dataM = $.queryService.select("md_party_contact_query").eq("phone",Cattr3).eq("party_code",CcustomerCode).count();
+             if(dataM==0){
                 $.queryService.insert("md_party_contact_query",contactMap);
 
              }else{
-                $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone", Cattr3).eq("type","party_contact").update(); 
+                $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone", Cattr3).eq("party_code",CcustomerCode).update(); 
 
              }     
          })

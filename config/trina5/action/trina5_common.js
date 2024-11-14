@@ -50,3 +50,15 @@ common.scpStrIsNullOrEmpty = function(str) {
 common.getDateStr = function(dateStr){
     return dateStr.toString().replace('T',' ').split('+')[0].split('.')[0];
 }
+
+
+//====base64解密=====
+common.base64String = function(body) {
+  var JSONObject = Java.type("com.alibaba.fastjson.JSON");
+  var json = JSONObject.parse(body);
+  var MD5Utils = Java.type("tools.MD5Utils");
+  for (var o in json) {
+      json[o] = MD5Utils.decoder(json[o]);
+  }
+  return json.toString();
+}
