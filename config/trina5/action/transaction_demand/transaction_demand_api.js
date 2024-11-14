@@ -18,13 +18,13 @@ common.build_transaction_demand_information = function($,datas){
                 for (var j = 0; j < file_paths.length; j++) {
                     var file1=file_paths1[j]
                     if (j!=file_paths1.length-1){
-                        url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)+"|"
+                        url1 = url1 + file1.substring(0,file1.indexOf("="))+"|" + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)+"|"
                     }else{
-                        url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)
+                        url1 = url1 + file1.substring(0,file1.indexOf("=")) +"|" + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)
                     }
                 }
             }else{
-                url1 = url1 + logwireHost+'/handler/fileDownload?path=' + file_path1.substring(file_path1.indexOf("=")+1)
+                url1 = url1 + file_path1.substring(0,file_path1.indexOf("="))+"|"+  logwireHost+'/handler/fileDownload?path=' + file_path1.substring(file_path1.indexOf("=")+1)
             }
         }
         var c_map = common.hashMap(
