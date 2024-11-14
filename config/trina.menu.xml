@@ -39,6 +39,7 @@
     </menu>
      <menu title="发货通知" icon="list" order="10">
        <item title="SCP发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
+       <item title="SRM装箱资料" link="/l/tm_pack_information_search"/>
        <item title="SRM发货通知" link="/l/tm_pack_information_search"/>
     </menu>
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
