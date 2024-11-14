@@ -61,14 +61,15 @@ httpHandlers.customer_supplier_basic= {
               }
               gkMap.put("type",type);
             //====查询承运商和供应商数据是否存在===
-            var data = $.queryService.select("md_party").eq("refer_id",erpId).eq("type",type).count();
+            var data = $.queryService.select("md_party").eq("refer_id",erpId).eq("type",type).findAll("id");
             var carrierId;
-             if(data==0){
+             if(data.size()==0){
+                carrierId= gkMap.id;//获取id
                 $.queryService.insert("md_party",gkMap);
              }else{
                $.queryService.createUpdate("md_party").set(gkMap).eq("refer_id", erpId).update(); 
+               carrierId =data.get(0).id;
              }
-             carrierId= gkMap.id;//获取id
              logger.info("carrierId=============="+carrierId)
            //=====查询参与者联系人======
            var contactMap = common.hashMap();
