@@ -1652,3 +1652,146 @@ actions.tmOblBatchUpdatePanelSubmit = function($,namespace, request, response) {
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tmOblBatchUpdatePanelSubmit.success");
 
 }
+//基础订单明细-回退发货通知明细
+actions.tm_back_shipment_advice_lines = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("=====勾选的数据为"+common.toJson(rows))
+    /*
+    * 1.已发放数量不为0，说明已生成运输订单，不能回退
+    * 2.回退逻辑：对应基础订单的总功率需要减去功率*Qty,总片数减去明细的qty，部分回退状态也要进行修改，如果没有明细直接删除此基础订单
+    * 3.对应发货通知明细逻辑修改：更新对应的发放数量和已发放数量以及发货通知的状态和总功率、总片数
+    * */
+    //基础订单gid列表
+    var order_base_id_list = common.arrayList();
+    //可能会删除的基础订单的id列表
+    var order_base_id_delete_list = common.arrayList();
+    //发货通知gid列表
+    var shipping_advice_id_list = common.arrayList();
+    var shipping_advice_line;
+    var update_list=common.arrayList()
+    var order_base_id_map=common.hashMap()
+    rows.forEach(function (row) {
+        if (row.scp_deleted!='Y'){
+            if(!common.isNullOrEmpty(order_base_id_map.get(row.order_base_id))){
+                if(order_base_id_map.get(row.order_base_id).booking_status=='unbooking' && (order_base_id_map.get(row.order_base_id).status=='release_cancel' || order_base_id_map.get(row.order_base_id).status=='new') ){
+                    var bl_event_list=$.queryService.select("tm_bl_event").eq("order_base_id",row.order_base_id).orderBy("insert_date","DESC").findAll("bl_event_code");
+                    if (bl_event_list.length>0){
+                        for (var j = 0; j < bl_event_list.length; j++) {
+                            if(bl_event_list[j].bl_event_code=='booking_commission'){
+                                //throw row.order_base_gid+'订单已生成订舱委托事件,不能回退'
+                                throw row.order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.booking_commission_already");
+                            }else if(bl_event_list[j].bl_event_code=='booking_cancel'){
+                                break;
+                            }
+                        }
+                    }
+                }else {
+                    //throw row.order_base_gid+'订单已订舱或者已发放,不能回退'
+                    throw order_base_id_map.get(row.order_base_id).order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.booking_commission_or_released");
+
+                }
+            }else{
+                //没有此基础订单下的值
+                var ob_list=$.queryService.select("tm_order_base").eq("id",row.order_base_id).findAll("booking_status","status","order_base_no")
+                order_base_id_map.put(row.order_base_id,ob_list[0])
+                var bl_event_list=$.queryService.select("tm_bl_event").eq("order_base_id",row.order_base_id).orderBy("insert_date","DESC").findAll("bl_event_code");
+                if(order_base_id_map.get(row.order_base_id).booking_status=='unbooking' && (order_base_id_map.get(row.order_base_id).status=='release_cancel' || order_base_id_map.get(row.order_base_id).status=='new') ){
+                    if (bl_event_list.length>0){
+                        for (var k = 0; k < bl_event_list.length; k++) {
+                            if(bl_event_list[k].bl_event_code=='booking_commission'){
+                                //throw row.order_base_gid+'订单已生成订舱委托事件,不能回退'
+                                throw row.order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.booking_commission_already");
+
+                            }else if(bl_event_list[k].bl_event_code=='booking_cancel'){
+                                break;
+                            }
+                        }
+                    }
+                }else {
+                    //throw row.order_base_gid+'订单已订舱或者已发放,不能回退'
+                    throw order_base_id_map.get(row.order_base_id).order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.booking_commission_or_released");
+
+                }
+            }
+        }
+
+        if(row.released_qty!=0){
+            //throw '已生成运输订单,不能回退!'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.generate_order_release");
+        }else{
+            //1.添加基础订单gid列表
+            order_base_id_list.add("'"+row.order_base_id+"'")
+            order_base_id_delete_list.add(row.order_base_id)
+            //2.添加发货通知id列表
+            shipping_advice_id_list.add("'"+row.shipping_advice_id+"'")
+
+            //3.处理发货通知明细
+            shipping_advice_line= $.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_id",row.shipping_advice_id).findAll()[0]
+            shipping_advice_line.released_qty-=row.qty
+            shipping_advice_line.unreleased_qty+=row.qty
+            shipping_advice_line.released_pallets-=row.pallets
+            shipping_advice_line.unreleased_pallets+=row.pallets
+            $.queryService.update("tm_scp_shipping_advice_line",shipping_advice_line,"released_qty","unreleased_qty","released_pallets","unreleased_pallets")
+            //回退之后删除此基础订单明细
+            $.queryService.delete("tm_order_base_line").eq("id",row.id).execute()
+        }
+    })
+    //1.基础订单头处理
+    var sql="select order_base_id,sum(qty) qty ,sum(released_qty) released_qty,sum(unreleased_qty) unreleased_qty,sum(released_pallets) released_pallets,sum(unreleased_pallets) unreleased_pallets,sum(pallets) pallets,sum(qty*power) power " +
+        "from tri_tm_order_base_line where scp_deleted!='Y' and  order_base_id in "+order_base_id_list.toString().replace("[","(").replace("]",")")+ " group by order_base_id"
+    var datas=$.queryService.jdbcTemplate.queryForList(sql);
+    logmsg("===分组数据为"+common.toJson(datas))
+    update_list.clear()
+    //如果没有明细直接删除此订单
+    if (datas.length==0){
+        $.queryService.delete("tm_order_base").in("id",order_base_id_delete_list).execute()
+    }
+    datas.forEach(function (data) {
+        if (data.qty==0){
+            //订单全部回退，删除此订单
+            $.queryService.delete("tm_order_base_query").eq("id",data.ORDER_BASE_ID).execute()
+            $.queryService.delete("tm_order_base_line").eq("order_base_id",data.ORDER_BASE_ID).execute()
+        }else if(data.qty.toString()>0){
+            //没有全部回退
+            if (data.qty.toString()==data.released_qty.toString()){
+                //更新状态为全部发放
+                data.status='released'
+            }else if((parseFloat(data.released_qty.toString())<parseFloat(data.qty.toString())) && data.released_qty.toString()>0){
+                data.status='partial_released'
+            }else if(data.released_qty.toString()==0){
+                data.status='new'
+            }
+            data.total_mw = scpStrIsNullOrEmpty(data.power) ? 0 : (data.power/1000000).toFixed(4);
+            $.queryService.createUpdate("tm_order_base")
+                .eq("id",data.ORDER_BASE_ID)
+                .set("status",data.status)
+                .set("qty",data.qty)
+                .set("total_mw",data.total_mw)
+                .set("power",data.power)
+                .set("pallets",data.pallets)
+                .update();
+        }
+    })
+    update_list.clear()
+    //2.发货通知头处理
+    sql="select shipping_advice_id,nvl(sum(qty),0) qty ,nvl(sum(released_qty),0) released_qty,nvl(sum(unreleased_qty),0) unreleased_qty,sum(released_pallets) released_pallets,sum(unreleased_pallets) unreleased_pallets " +
+        "from tri_tm_scp_shipping_advice_line where  scp_deleted!='Y' and shipping_advice_id in "+shipping_advice_id_list.toString().replace("[","(").replace("]",")")+ " group by shipping_advice_id"
+    datas=$.queryService.jdbcTemplate.queryForList(sql);
+    datas.forEach(function (data) {
+        if (data.released_qty.toString() == '0'){
+            data.status='release_cancel'
+        }else if(data.released_qty.toString() > '0' && (parseFloat(data.released_qty.toString())<parseFloat(data.qty.toString()))){
+            data.status='partial_released'
+        }else if(data.released_qty.toString()==data.qty.toString()){
+            data.status='released'
+        }
+        $.queryService.createUpdate("tm_scp_shipping_advice")
+            .eq("id",data.shipping_advice_id)
+            .set("status",data.status)
+            .set("released_qty",data.released_qty)
+            .set("unreleased_qty",data.unreleased_qty)
+            .update();
+    })
+    response.code = "none";
+    response.message =  $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.back_success");
+}
