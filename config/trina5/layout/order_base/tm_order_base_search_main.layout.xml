@@ -811,5 +811,38 @@
             <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
         </list>
     </lw-panel>
+    <lw-panel name="oblBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新基础订单明细" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="tiny" datasetName="oblBatchUpdatePanel">
+        <dataset name="oblBatchUpdatePanel" create="true"/>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="oblBatchUpdatePanel" height="400" rowSpanNames="id">
+                <field name="sour__name" title="始发地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="source_location_id,sour__name"/>
+                </field>
+                <field name="dest__name" title="目的地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="dest_location_id,dest__name"/>
+                </field>
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="oblBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmOblBatchUpdatePanelSubmit" afterActionEvents="oblBatchUpdatePanel.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux = {
+                          oblBatchUpdatePanel:$$.oblBatchUpdatePanel,
+                          rows:$$.line1.selection,
+                          selectAll : $$.line1.selectAll,
+                          headrows:$$.tm_order_base_search_head.selection
+                        }
+                        aux;
+                      ]]>
+                    </attribute>
+                </button>
+                <button name="oblBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="oblBatchUpdatePanel.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-card>
+    </lw-panel>
 
 </layout>

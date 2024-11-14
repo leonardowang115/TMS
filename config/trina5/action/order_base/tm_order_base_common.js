@@ -1566,3 +1566,89 @@ actions.tmBookingOperateLogOpenPanel = function($,namespace, request, response) 
         'rawEventData': 'data'
     }))
 }
+//基础订单-批量更新明细--打开panel
+actions.tmOblBatchUpdateOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("=====勾选明细数据为"+common.toJson(rows))
+    rows.forEach(function (row) {
+        var list=$.queryService.select("tm_shipment_line").eq("order_base_line_id",row.id).findAll("id")
+        if(list.length){
+            //throw "行号为"+row.order_base_line_xid+"的基础订单行号已生成运单,不能更新明细"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmOblBatchUpdateOpenPanel.line_no_have_shipment_line", [row.order_base_line_no], "默认内容");
+        }
+        if (row.scp_deleted=="Y"){
+            //throw "行号为"+row.order_base_line_xid+"的基础订单行号已有删除标识,不能更新"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmOblBatchUpdateOpenPanel.line_no_have_deleted_identify", [row.order_base_line_no], "默认内容");
+        }
+    })
+    var map = common.hashMap();
+    if (scpListIsNullOrEmpty(rows)) {
+        //throw '请勾选明细数据'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmOblBatchUpdateOpenPanel.select_line_data");
+    }else {
+        if (rows.length>1){
+            map.put("sour__name","")
+            map.put("dest__name","")
+            map.put("_TX_CODE","I")
+        }else{
+            map=rows[0]
+        }
+    }
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'oblBatchUpdatePanel',
+        'value': map
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'oblBatchUpdatePanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+//基础订单明细--批量更新
+actions.tmOblBatchUpdatePanelSubmit = function($,namespace, request, response) {
+
+    var aux = request.body.aux;
+    //填写的始发地目的地
+    var oblBatchUpdatePanel = aux.oblBatchUpdatePanel;
+    //勾选的明细数据
+    var rows = aux.rows;
+    //是否全选
+    var selectAll = aux.selectAll;
+    //头数据
+    var headrows = aux.headrows;
+
+    //明细行id
+    var obl_id_list=common.arrayList()
+    //基础订单id
+    var ob_id_list=common.arrayList()
+    rows.forEach(function (row) {
+        obl_id_list.add(row.id)
+    })
+    headrows.forEach(function (head) {
+        ob_id_list.add(head.id)
+    })
+    if (selectAll){
+        //如果为全选,那么需要添加后面页的数据
+        var linesDataOther = $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).notIn("id",obl_id_list).ne("scp_deleted","Y").findAll("id");
+        linesDataOther.forEach(function (lineData) {
+            obl_id_list.add(lineData.id)
+        })
+    }
+    logmsg("======aux的值为"+common.toJson(oblBatchUpdatePanel))
+    //构造更新语句
+    var update = $.queryService.createUpdate("tm_order_base_line").in("id",obl_id_list);
+    update.set("source_location_id",oblBatchUpdatePanel.source_location_id)
+    update.set("source_location_province",oblBatchUpdatePanel.sour__province)
+    update.set("source_location_city",oblBatchUpdatePanel.sour__city)
+    update.set("dest_location_id",oblBatchUpdatePanel.dest_location_id)
+    update.set("dest_location_province",oblBatchUpdatePanel.dest__province)
+    update.set("dest_location_city",oblBatchUpdatePanel.dest__city)
+    update.set("dest_location_detail",oblBatchUpdatePanel.dest__description)
+    update.update();
+
+    //返回信息
+    response.code = "none";
+    response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tmOblBatchUpdatePanelSubmit.success");
+
+}
