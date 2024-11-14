@@ -66,6 +66,10 @@ httpHandlers.customer_basic= {
               gkMap.put("type","customer"); //客户标识
               gkMap.put("data_source","MDM");//数据来源
               gkMap.put("is_active",1);//数据来源
+              gkMap.put("cmbu",1);//是否组件参与者
+              gkMap.put("tbu",1);//是否支架参与者
+              gkMap.put("mmbu",1);//是否主材参与者
+              gkMap.put("esbu",1);//是否储能参与者
             //====查询客户数据是否存在===
             var customerId;
             var data = $.queryService.select("md_customer_query").eq("refer_id",ProductId).findAll("id");
