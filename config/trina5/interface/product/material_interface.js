@@ -1,23 +1,26 @@
 function logmsg(msg) {
     common.getLogger("**********material_interface.js**********").info(msg);
 }
-/**MDM物料下发接口
+/**
+ * MDM物料下发接口
  * MDM系统主动发送物料数据到TMS，TMS根据物料数据进行物料维护。
  *
  **/
-
 actions.material_distribution = function($, namespace, request, response){
+    // 解析请求体中的物料数据
     var jsonData = request.body.selectedRows[0].body;
     var rows = JSON.parse(jsonData);
     var message;
     var code;
-    var product_list= common.arrayList();
     logmsg("-----------rows---------"+ common.toJson(rows))
     logmsg("-----------rows---------"+ common.toJson(rows.operatorType))
     try{
+        // 遍历物料数据
         rows.forEach(function(row){
+            // 创建物料映射对象
             var product_map  = common.hashMap();
 
+            // 填充物料数据
             product_map.put('data_source',"MDM");//数据来源
             product_map.put('refer_id',row.operatorData_cn.M_ItemID);//外部系统CODE
             product_map.put('code',row.operatorData_cn.M_ItemCode);//代码
@@ -49,31 +52,39 @@ actions.material_distribution = function($, namespace, request, response){
             product_map.put('seg4',row.operatorData_cn.M_COST_CATEGORY);//
             product_map.put('seg5',row.operatorData_cn.M_WHETHER_ENABLE_LOT_CONTROL);//
             product_map.put('seg_num',row.operatorData_cn.M_ITEM_STATUS);//
+            // 根据操作类型进行新增或修改操作
             if(row.operatorType=='ADD' || row.operatorType=='UPDATE') {
 
+                // 查询物料代码是否存在
                 var product_code = $.queryService.select("md_product").eq("code", row.operatorData_cn.M_ItemCode).find();
                 if (product_code == null) {
+                    // 新增物料
                     $.queryService.insert("md_product", product_map);
                     message = "新增成功";
                     code = "200";
                 } else {
+                    // 修改物料
                     $.queryService.createUpdate("md_product").set(product_map).eq("code", row.operatorData_cn.M_ItemCode).update();
                     message = "修改成功";
                     code = "200";
                 }
             }
+            // 设置响应信息
             response.code = code;
             response.message = message;
         })
     }catch (e) {
+        // 异常处理
         response.code ="400";
         response.message = message;
     }
 
 
+    // 插入接口日志
     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","material_distribution","MDM物料下发",jsonData,response,"MDM")
 
 }
+
 /**PBI产品族接口
  * TMS定时任务获取产品族数据，并保存到TMS。
  **/
@@ -81,21 +92,28 @@ tasks.get_product_family = function($){
     logmsg("==================product_family==========开始======")
     var product_family_json = common.hashMap();
     var interface_log_map = common.hashMap();
+    //调用PBI接口获取产品族数据
     var returnToken = $.getSpringBean("AdapterProtocolService").output(null, 'product_family',product_family_json);
+    //日志输出获取的数据
     logmsg("the product_family is " + returnToken);
     var json = JSON.parse(returnToken);
     var datas = json.data.result;
-    logmsg("the datas is " + datas);
     logmsg("the datas is----- " + common.toJson(datas));
+    //初始化插入和更新产品列表
     var insert_product_list = common.arrayList();
     var update_product_list = common.arrayList();
+    //如果接口调用成功
     if(json.code == 200){
+        //遍历数据结果
         datas.forEach(function (data) {
             var update_product_map = common.hashMap();
             var insert_product_map = common.hashMap();
             logmsg("------当前数据为--------" +common.toJson(data))
+            //如果产品状态为有效
             if( data.Status == "ACTIVE" || data.Status=='NPI-P' || data.Status =='EOP' ){
+                //查询产品是否已存在
                 var product_code=$.queryService.select("md_product").eq("code",data.CodeName).findAll();
+                //如果产品已存在，则更新产品信息
                 if(product_code.length>0){
                     update_product_map.put('data_source',"PBI");
                     update_product_map.put('id',product_code[0].id);
@@ -112,6 +130,7 @@ tasks.get_product_family = function($){
                     update_product_map.put('weight',data.Props.ModuleWeight);
                     update_product_list.add(update_product_map)
                 }else{
+                    //如果产品不存在，则插入新产品信息
                     insert_product_map.put('data_source',"PBI");
                     insert_product_map.put('refer_id',data.ProductId)
                     insert_product_map.put('code',data.CodeName)
@@ -128,44 +147,59 @@ tasks.get_product_family = function($){
             }
         })
         //调用成功
+        //如果存在插入的产品列表，则批量插入
         if(insert_product_list.length>0){
             $.queryService.batchInsert("md_product",insert_product_list)
         }
+        //如果存在更新的产品列表，则批量更新
         if(update_product_list.length>0){
             $.queryService.batchUpdate("md_product",update_product_list,"is_active","description","width","height","weight");
         }
+        //设置接口状态为正常
         interface_log_map.put("interface_status","10");	//接口状态-正常
     }else{
         //调用失败
+        //设置异常信息和接口状态为异常
         interface_log_map.put("error_message",returnToken.msg);	//异常信息
         interface_log_map.put("interface_status","20");	//接口状态-异常
     }
+    //插入接口日志
     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","product_family","PBI产品族",product_family_json,interface_log_map,"PBI")
 
 }
 
 
-/**
- * 获取erpA-料号接口
- */
 
+/**
+ * 从ERP系统获取A-物料信息
+ * 该函数调用ERP系统的接口获取物料数据，并根据获取的数据更新本地数据库
+ * 主要流程包括：调用ERP接口获取数据、解析返回的数据、检查物料是否已存在、插入新物料
+ */
 tasks.get_erp_material = function($){
     logmsg("==================get_erp_material==========开始======")
     var erp_json = common.hashMap();
+    // 记录ERP数据初始化日志
     logmsg("the erp_json is " + erp_json);
+    // 调用ERP接口获取物料数据
     var returnToken = $.getSpringBean("AdapterProtocolService").output(null, 'get_erp_material_interface',erp_json);
     logmsg("the get_erp_material is " + returnToken);
+    // 解析返回的JSON数据
     var json = JSON.parse(returnToken);
+    // 记录解析后的数据日志
     logmsg("the json is " + json);
     var interface_log_map = common.hashMap();
     var insert_product_list = common.arrayList();
+    // 提取返回数据中的data部分
     var datas = JSON.parse(returnToken).data
+    // 检查接口调用是否成功
     if (JSON.parse(returnToken).bizcode == 10000) {
+        // 遍历返回的物料数据
         datas.forEach(function (data) {
             //查找系统中是否存在该物料
             var product_code=$.queryService.select("md_product").eq("code",data.itemNumber).findAll();
             var product_map = common.hashMap();
             logmsg("==================product_code.length============="+ product_code.length)
+            // 如果物料不存在于系统中，则准备插入新物料
             if(product_code.length<=0){
                 product_map.put('data_source',"ERP");
                 // product_map.put('refer_id',data.ProductId)
@@ -174,22 +208,27 @@ tasks.get_erp_material = function($){
                 product_map.put('is_active',"Y")
                 product_map.put('type',"残次品");//类型
                 product_map.put('description',data.description)
+                // 将新物料添加到插入列表中
                 insert_product_list.add(product_map)
             }
         })
+        // 如果插入列表中有物料，则批量插入数据库
         if(insert_product_list.length>0){
             $.queryService.batchInsert("md_product", insert_product_list);
 
         }
+        // 设置接口状态为正常
         interface_log_map.put("interface_status", "10");
     }else{
-        //调用失败
+        // 如果调用失败，记录错误信息和异常状态
         interface_log_map.put("error_message",returnToken.msg);	//异常信息
         interface_log_map.put("interface_status","20");	//接口状态-异常
     }
-    common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","material_distribution","获取erpA-物流",erp_json,interface_log_map,"ERP")
+    // 记录接口调用日志
+    common.insertInterfaceLogCommon ($,"tm_erp_interface_log","material_distribution","获取erpA-物流",erp_json,interface_log_map,"ERP")
 
 }
+
 common.get_erp_material_request = function ($, datas) {
     logmsg("=======组装前的参数为=======" + common.toJson(datas))
     var json_data = common.arrayList();
