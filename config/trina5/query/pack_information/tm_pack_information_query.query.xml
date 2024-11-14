@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_pack_information_query" model="tm_pack_information" verboseName="装箱资料" >
+    <item name="lines" model="tm_pack_information_line" localKey="id" referKey="pack_information_id" title="装箱资料明细" >
+    </item>
+</query>
