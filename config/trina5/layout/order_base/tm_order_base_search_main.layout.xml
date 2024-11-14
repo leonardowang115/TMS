@@ -844,5 +844,27 @@
             </toolbar>
         </lw-card>
     </lw-panel>
+    <lw-panel name="reservoir_area_data" use="lw-panel" isDialog="true" query="tm_order_base_line_query" dialogSize="tiny" datasetName="reservoir_area_data">
+        <dataset name="reservoir_area_data" create="true"/>
+        <lw-form title="结算公司" colspan="24" >
+            <field width="100" name="ac_set" title="结算公司" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_erp_id_query/auto" valueField="des" matchFields="des"  copyFrom="des" copyTo="ac_set" template="${des}"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="tm_batch_update_ac_set" afterActionEvents="reservoir_area_data.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                    var aux = {
+                      ac_set:$$.reservoir_area_data,
+                      rows:$$.line1.selection,
+                      headrows:$$.tm_order_base_search_head.selection,
+                      selectAll:$$.line1.selectAll
+                    }
+                    aux;
+                  ]]>
+                </attribute>
+            </button>
+            <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="reservoir_area_data.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 
 </layout>
