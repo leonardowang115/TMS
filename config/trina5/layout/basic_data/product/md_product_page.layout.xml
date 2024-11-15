@@ -1,0 +1,30 @@
+<layout name="md_product_page" title="物料" titleCode="layout.md_product_page" use="lw-page-layout" query="md_product_query" searchLayout="md_product_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_product_query/save" checkRequired="true"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-tabs>
+        <lw-form labelWidth="100px" title="基本信息">
+            <lw-text name="code"  title="物料代码" titleCode="layout.md_product_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+            <lw-text name="name" title="物料名称" titleCode="layout.md_product_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+            <lw-text name="description" title="描述" titleCode="layout.md_product_page.field.description" labelWidth="90px" colspan="6"  required="true" enabledJs="true"/>
+            <lw-select name="is_active" title="是否激活" titleCode="layout.md_product_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
+            <lw-text name="type" title="货物类型" titleCode="layout.md_product_page.field.type" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+            <lw-select name="data_source" title="数据来源" titleCode="layout.md_product_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="false" enabledJs="false"/>
+            <lw-empty colspan="24"/>
+            <lw-text name="length" title="长" titleCode="layout.md_product_page.field.length" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+            <lw-text name="width" title="宽" titleCode="layout.md_product_page.field.width" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+            <lw-text name="height" title="高" titleCode="layout.md_product_page.field.height" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+            <lw-text name="volume" title="体积" titleCode="layout.md_product_page.field.volume" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+            <lw-text name="weight" title="重量" titleCode="layout.md_product_page.field.weight" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+            <lw-text name="is_allow_mixed_freight" title="能否混装" titleCode="layout.md_product_page.field.is_allow_mixed_freight" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+            <lw-text name="category1" title="一级分类" titleCode="layout.md_product_page.field.category1" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+            <lw-text name="category2" title="二级分类" titleCode="layout.md_product_page.field.category2" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+            <lw-text name="category3" title="三级分类" titleCode="layout.md_product_page.field.category3" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+            <lw-text name="category4" title="四级分类" titleCode="layout.md_product_page.field.category4" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+
+        </lw-form>
+    </lw-tabs>
+
+
+</layout>
