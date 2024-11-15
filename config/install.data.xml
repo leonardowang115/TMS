@@ -63,7 +63,7 @@
   <choice category="system_type" seq="100" value="carrier" label="物流供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="system_type" seq="100" value="supplier" label="产品供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="system_type" seq="100" value="data_service" label="数据服务商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
- <!--基础数据-参与者md_player-参与人类型-->
+  <!--基础数据-参与者md_player-参与人类型-->
   <choice category="player_type" seq="100" value="driver" label="司机" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--接口-接口状态枚举-->
   <choice category="interface_status" seq="100" value="10" label="正常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -346,9 +346,16 @@
   <choice category="event_update_column" seq="100" value="actual_inbound_date" label="实际入仓时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="actual_inbound_wh_name" label="实际入仓仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="agent_remark" label="代理备注" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="actual_arrival_date" label="实际到港时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="clearance_date" label="清关完成时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="expected_pickup_date" label="预计提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="actual_pickup_date" label="实际提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="actual_empty_return_date" label="实际还空箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="lines.pod_file_url" label="明细.POD地址" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column" seq="100" value="lines.so_no" label="明细.SO号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="lines.sign_qty" label="明细.签收数量" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="lines.agent_outbound_no" label="明细.货代出库单号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="lines.agent_outbound_qty" label="明细.货代出库数量" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!--pod类型-->
   <choice category="pod类型" seq="100" value="0" label="自提" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pod类型" seq="100" value="1" label="货单编号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

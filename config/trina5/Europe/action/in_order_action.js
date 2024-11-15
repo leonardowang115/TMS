@@ -373,7 +373,7 @@ actions.save_order = function ($, namespace, request, response) {
     response.code = 'redirect';
     response.data = redirect;
     response.message = '保存成功';
-    
+
 }
 
 // 新增订单附加方法-在新增时给业务最后更新时间默认为当前时间
@@ -489,8 +489,6 @@ actions.in_order_push = function ($, namespace, request, response) {
         var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
         row.attachments = attachments;
         var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
-
-        common.getLogger("***日志示例***").info("httpRequestResult:" + httpRequestResult);
         // var repData = httpRequestResult.bodyText();
         var jsonObj = JSON.parse(httpRequestResult);
         if (jsonObj.code == "200") {
@@ -541,7 +539,7 @@ actions.push_agent_revocation = function ($, namespace, request, response) {
 // 推送订单给海航(HIH)时将订单的map转换为json，在adapter接口配置中使用
 common.order_data_toJson = function ($, request, data) {
     var token = "Bearer " + common.getHIHToken($);
-    var down_api = "http://172.22.2.118:8080" + "/handler/download_file?key=";
+    var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // var bodyArray = common.arrayList();
     // datas.forEach(function (data) {
     var row = common.hashMap();
