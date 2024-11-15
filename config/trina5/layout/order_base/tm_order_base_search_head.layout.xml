@@ -298,7 +298,7 @@
                 ]]>
             </attribute>
         </button>
-
+        <button title="获取所属仓库" titleCode="button.tm_order_base_search_head.tm_get_warehouse_info"  use="lw-button" event="action" action="tm_get_warehouse_info" permission=""  dialogSize="tiny"/>
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
         <attribute name="selectedJs">

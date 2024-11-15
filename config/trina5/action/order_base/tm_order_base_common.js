@@ -2259,3 +2259,75 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
 
 
 }
+
+//基础订单-获取仓库信息
+actions.tm_get_warehouse_info = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    var line_list=$.queryService.select("tm_order_base_line").eq("order_base_id",row.id).findAll("order_base_line_no","lot_no","id","scp_deleted","version")
+    line_list.forEach(function (line) {
+        line.put("pBatch",line.lot_no)
+    })
+    //调用柜号获取仓库信息接口
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    var result=adapterProtocolService.outputs(null,"get_warehouse_info_by_lot", line_list);
+    var datas =JSON.parse(result).data
+    logmsg("=====仓库信息接口返回数据为"+result)
+    var interface_log_map = common.hashMap();
+    try {
+        datas.forEach(function (data) {
+            var o_warehouse = scpStrIsNullOrEmpty(JSON.parse(data.x_return_mesg).o_warehouse) ? null : JSON.parse(data.x_return_mesg).o_warehouse
+            var o_whseid = scpStrIsNullOrEmpty(JSON.parse(data.x_return_mesg).o_whseid) ? null : JSON.parse(data.x_return_mesg).o_whseid
+            var p_batch = scpStrIsNullOrEmpty(JSON.parse(data.x_return_mesg).p_batch) ? null : JSON.parse(data.x_return_mesg).p_batch
+            logmsg("==========仓库名称为"+o_warehouse+"===========仓库代码为"+o_whseid)
+            if (o_warehouse != null) {
+                var o_warehouse_list = o_warehouse.split('-');
+                //仓库名称
+                o_warehouse = o_warehouse_list[o_warehouse_list.length-1]
+                var location_list = $.queryService.select("md_location").eq("name", o_warehouse).findAll("id")
+                if (location_list.length <= 0) {
+                    //throw '返回的仓库不正确'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_get_warehouse_info.wrong_warehouse");
+                } else {
+                    //更新的基础订单明细字段
+                    line_list.forEach(function (line){
+                        if (line.lot_no==p_batch){
+                            line.put("source_location_id",location_list[0].id)
+                            line.put("reservoir_area",o_warehouse)
+                            line.put("reservoir_area_id",location_list[0].id)
+                            line.put("reservoir_area_code",location_list[0].code)
+                            $.queryService.update("tm_order_base_line", line,"source_location_id","reservoir_area","reservoir_area_id","reservoir_area_code")
+                            var shipment_list_list=$.queryService.select("tm_shipment_line").eq("order_base_line_id",line.id).findAll()
+                            //更新运单明细的始发地
+                            if (shipment_list_list.length){
+                                shipment_list_list[0].source_location_id=location_list[0].id
+                                $.queryService.update("tm_shipment_line", shipment_list_list[0], "source_location_id")
+                            }
+
+                        }
+                    })
+                }
+            }
+        })
+    } catch (e) {
+        interface_log_map.put("error_message",e);	//异常信息
+    }
+    if(JSON.parse(result).bizcode=='10000'){
+        //调用成功
+        interface_log_map.put("interface_status","10");	//接口状态-正常
+    }else{
+        //调用失败
+        interface_log_map.put("error_message",JSON.parse(result).bizmsg);	//异常信息
+        interface_log_map.put("interface_status","20");	//接口状态-异常
+    }
+    interface_log_map.put("interface_code","get_warehouse_info_by_lot");	//接口代码
+    interface_log_map.put("interface_name","根据lot号获取仓库信息接口");	//接口描述
+    interface_log_map.put("interface_type","HTTP");	//接口类型
+    interface_log_map.put("external_system","WMS");	//外部系统
+    interface_log_map.put("interface_way","发起");	//接口方式
+    interface_log_map.put("request_data",common.toJson(line_list));	//请求报文
+    interface_log_map.put("response_data",result);	//响应报文
+    $.queryService.insert("tm_wms_interface_log",interface_log_map);
+    response.code = "none";
+    response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_get_warehouse_info.success");
+}
