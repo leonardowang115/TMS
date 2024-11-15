@@ -4,7 +4,7 @@
     <bigInteger name="order_id" verboseName="运输订单ID" titleCode="model.in_order_attachment.order_id" nullable="false"/>
     <string name="order_no" verboseName="运输订单号" length="100" titleCode="model.in_order.order_no" nullable="true"/>
     <string name="attachment_line_no" verboseName="附件明细行号" length="100" titleCode="model.in_order_attachment.attachment_line_no"/>
-    <choice name="attachment_type" verboseName="附件类型" length="100" titleCode="model.in_order_attachment.attachment_type" choicesCategory="attachment_type"/>
+    <string name="attachment_type" verboseName="附件类型" length="100" titleCode="model.in_order_attachment.attachment_type" />
     <string name="attachment" verboseName="附件" length="500" titleCode="model.in_order_attachment.attachment"/>
   </fields>
   <indices>

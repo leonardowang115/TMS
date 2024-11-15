@@ -1,6 +1,7 @@
 // excel导入记录主表数据
-common.import_head = function ($, file_code, file_name) {
+common.import_head = function ($, import_type,file_code, file_name) {
     var importNew = common.hashMap();//导入记录主表map
+    importNew.import_type = import_type;
     importNew.file_name = file_name;
     importNew.file_code = file_code;
     $.queryService.insert("in_import", importNew);// 插入导入记录主表数据

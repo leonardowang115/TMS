@@ -12,7 +12,7 @@ actions.in_invoice_inbound_import = function ($, namespace, request, response) {
     var failCount = 0; //失败数量
     var errorMsg = ""; //错误信息，将所有错误提示归集到一条信息显示给用户
 
-    var importNew = common.import_head($, request.body.aux.fileNames[0].code, request.body.aux.fileNames[0].fileName);
+    var importNew = common.import_head($, "inInvoiceInbound",request.body.aux.fileNames[0].code, request.body.aux.fileNames[0].fileName);
     var importlines = common.arrayList();// 导入记录明细list
 
     rows.forEach(function (rowHead) {

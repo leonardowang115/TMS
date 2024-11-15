@@ -23,6 +23,10 @@
         <decimal name="line_mw" verboseName="行总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.line_mw" />
         <decimal name="weight" verboseName="行总重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.weight" />
         <decimal name="volumn" verboseName="行总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.volumn" />
+        <string name="customer_pi_no" verboseName="客户PI" length="100" titleCode="model.in_order_line.customer_pi_no" />
+        <string name="location" verboseName="地址" length="100" titleCode="model.in_order_line.location" />
+        <decimal name="watts" verboseName="功率W" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.watts" />
+        <string name="inter_company_po" verboseName="PO" length="100" titleCode="model.in_order_line.inter_company_po" />
     </fields>
     <indices>
         <index>

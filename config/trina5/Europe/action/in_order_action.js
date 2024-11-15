@@ -12,7 +12,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     var pageRows = request.body.aux.selectRows;//获取从页面的数据
     var failCount = 0; //失败数量
     var errorMsg = ""; //错误信息，将所有错误提示归集到一条信息显示给用户
-    var importNew = common.import_head($, request.body.aux.fileNames[0].code, request.body.aux.fileNames[0].fileName);
+    var importNew = common.import_head($, "inOrder", request.body.aux.fileNames[0].code, request.body.aux.fileNames[0].fileName);
     var importlines = common.arrayList();// 导入记录明细list
 
     if (rows.size() < 0) {
@@ -53,10 +53,21 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     rowOrderNew.dest_location_contact_email = row.order__dest_location_contact_email;
     rowOrderNew.owner_remark = row.order__owner_remark;
     rowOrderNew.request_release_date = row.order__request_release_date;
-    if (rowOrderNew.agent_name == "Direct to Customer") {// 导入时agent填的是Direct to Customer，此时运输段类型lane_type为direct，货代需要从国内段取
-        rowOrderNew.agent_name = "";
-        $.queryService.select("tm_shipment").eq("shipment_no", "").find(); // 查询数据
+    rowOrderNew.agent_import = row.order__agent_import;
+    rowOrderNew.wms_stock = row.order__wms_stock;
+    rowOrderNew.bu = "EUBU";
+
+
+    if (rowOrderNew.agent_name == "Direct to Customer") {// 导入时agent填的是Direct to Customer，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
         rowOrderNew.lane_type = "direct";
+    }
+    else {
+        rowOrderNew.lane_type = "Outbound";
+        var agent_array = rowOrderNew.agent_import.split(" ");
+        rowOrderNew.agent_name = agent_array[0];
+        if (agent_array.length > 1) {
+            rowOrderNew.carrier_name = agent_array[1];
+        }
     }
     var check_str = common.complete_order_information($, rowOrderNew);
     if (check_str || check_str != "") {// 如果存在错误信息，则不新增订单
@@ -97,11 +108,16 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         rowLineNew.pallets = row.pallets;
         rowLineNew.qty_per_pallet = row.qty_per_pallet;
         rowLineNew.qty = row.qty;
-        rowLineNew.line_mw = row.line_mw;
+        rowLineNew.line_mw = row.watts / 1000000;
         rowLineNew.weight = row.weight;
         rowLineNew.volumn = row.volumn;
         rowLineNew.so_tax = row.so_tax;
+        rowLineNew.watts = row.watts;
         rowLineNew.release_count = row.release_count;
+        rowLineNew.customer_pi_no = row.customer_pi_no;
+        rowLineNew.inter_company_po = row.inter_company_po;
+        rowLineNew.location = row.location;
+
         lines.add(rowLineNew);
 
         if (lineErrorMsg || lineErrorMsg != "") {
@@ -109,7 +125,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         }
 
         errorMsg += lineErrorMsg;
-        var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "PO【" + row.order__opi_no + "】Container No.【" + row.order__container_no + "】Batch【" + row.releases_batch + "】Lot No.【" + row.lot_no + "】SO No.【" + row.so_no + "】SO Line No.【" + row.so_line_no + "】", lineErrorMsg);//导入记录明细map
+        var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "Inter-Company PO【" + row.inter_company_po + "】Release Batch【" + row.releases_batch + "】Batch【" + row.lot_no + "】TSW SO【" + row.so_no + "】Customer PI 【" + row.customer_pi_no + "】", lineErrorMsg);//导入记录明细map
         importlines.add(importLineNew);
     });
     $.queryService.batchInsert("in_order_line", lines);// 批量插入导入记录明细表数据
@@ -135,15 +151,25 @@ common.complete_order_information = function ($, order_row) {
         lineErrorMsg += "查找客户【" + order_row.customer_name + "】出错，未维护客户或维护了相同的客户。";
 
     }
-    // 根据货代（承运商）名称写入货代id
+    // 根据货代名称写入货代id
     var agent_rows = $.queryService.select("md_party").eq("name", order_row.agent_name).findAll(); // 查询数据
     if (agent_rows.size() == 1) {
         order_row.agent_id = agent_rows[0].id;
     }
     else {
-        lineErrorMsg += "查找承运商【" + order_row.agent_name + "】出错，未维护承运商或维护了相同的承运商。";
+        lineErrorMsg += "查找货代【" + order_row.agent_name + "】出错，未维护货代或维护了相同的货代。";
 
     }
+
+    // 根据承运商名称写入货代id
+    // var carrier_rows = $.queryService.select("md_party").eq("name", order_row.carrier_name).findAll(); // 查询数据
+    // if (carrier_rows.size() == 1) {
+    //     order_row.carrier_id = carrier_rows[0].id;
+    // }
+    // else {
+    //     lineErrorMsg += "查找承运商【" + order_row.carrier_name + "】出错，未维护承运商或维护了相同的承运商。";
+    // }
+
     // 根据港口名称写入港口id
     var source_port_rows = $.queryService.select("md_port_query").eq("name", order_row.source_port_name).findAll(); // 查询数据
     if (source_port_rows.size() == 1) {
@@ -285,7 +311,7 @@ actions.in_order_interface_import = function ($, namespace, request, response) {
 actions.save_order = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
-
+    common.getLogger("***日志示例***").info("msg");
     /*
     page中按钮配置includeSubDatasets="true"，会将明细数据一并传后台，结构参考如下：
     {
@@ -336,7 +362,13 @@ actions.save_order = function ($, namespace, request, response) {
         common.update_order_total($, row.header);
     });
 
-    var redirect = { path: '/l/in_order_page/edit?id=' + order_id }
+    var path;
+    if (rows[0].header.lane_type == "Inbound" || rows[0].header.lane_type == "Outbound" || rows[0].header.lane_type == "direct") {
+        path = "/l/in_order_page_" + rows[0].header.lane_type + "/edit?id=" + order_id;
+    } else {
+        path = "/l/in_order_page/edit?id=" + order_id;
+    }
+    var redirect = { path: path }
     response.code = 'redirect';
     response.data = redirect;
     response.message = '保存成功';
@@ -352,6 +384,57 @@ actions.new_order_save_append = function ($, namespace, request, response) {
         value: {
             "data_source": "manual",
             "agent_sys_status": "New",
+            "last_update_date": $.now()
+        }
+    });
+}
+
+// 新增订单附加方法-入仓
+actions.new_order_defualt_inbound = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    response.setCode('dataset_set');
+    response.appendData({
+        name: "in_order_page_Inbound",
+        value: {
+            "data_source": "manual",
+            "agent_sys_status": "New",
+            "lane_type": "Inbound",
+            "bu": "EUMU",
+            "last_update_date": $.now()
+        }
+    });
+}
+
+// 新增订单附加方法-入仓
+actions.new_order_defualt_outbound = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    response.setCode('dataset_set');
+    response.appendData({
+        name: "in_order_page_Outbound",
+        value: {
+            "data_source": "manual",
+            "agent_sys_status": "New",
+            "lane_type": "Outbound",
+            "bu": "EUMU",
+            "last_update_date": $.now()
+        }
+    });
+}
+
+// 新增订单附加方法-入仓
+actions.new_order_defualt_direct = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    response.setCode('dataset_set');
+    response.appendData({
+        name: "in_order_page_direct",
+        value: {
+            "data_source": "manual",
+            "agent_sys_status": "New",
+            "lane_type": "direct",
+            "bu": "EUMU",
             "last_update_date": $.now()
         }
     });
@@ -812,6 +895,28 @@ actions.cn_shipment_gen_eu = function ($, namespace, request, response) {
         rowLineNew.volumn = row.volumn;
         $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
     });
+    response.code = 'refresh';
+    response.message = '操作完成';
+}
+
+
+// 批量修改SO
+actions.batch_modify_so = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;
+    $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", rows[0].id).update();// 更新数据
+    response.code = 'refresh';
+    response.message = '操作完成';
+}
+
+
+// 修改承运商
+actions.modify_carrier = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;
+    $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新数据
     response.code = 'refresh';
     response.message = '操作完成';
 }
