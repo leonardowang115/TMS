@@ -53,6 +53,11 @@
         <string name="actual_inbound_wh_code" verboseName="实际入仓仓库代码" length="100" titleCode="model.in_shipment.actual_inbound_wh_code" />
         <string name="actual_inbound_wh_name" verboseName="实际入仓仓库" length="100" titleCode="model.in_shipment.actual_inbound_wh_name" />
         <string name="agent_remark" verboseName="代理备注" length="500" titleCode="model.in_shipment.agent_remark" />
+        <dateTime name="actual_arrival_date" verboseName="实际到港时间" titleCode="model.in_shipment.actual_arrival_date" />
+        <dateTime name="clearance_date" verboseName="清关完成时间" titleCode="model.in_shipment.clearance_date" />
+        <dateTime name="expected_pickup_date" verboseName="预计提重箱时间" titleCode="model.in_shipment.expected_pickup_date" />
+        <dateTime name="actual_pickup_date" verboseName="实际提重箱时间" titleCode="model.in_shipment.actual_pickup_date" />
+        <dateTime name="actual_empty_return_date" verboseName="实际还空箱时间" titleCode="model.in_shipment.actual_empty_return_date" />
     </fields>
     <indices>
         <index>

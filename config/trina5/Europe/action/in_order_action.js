@@ -213,7 +213,8 @@ common.complete_order_information = function ($, order_row) {
 // 合计订单总数量、总体积、总重量、总功率
 common.update_order_total = function ($, orderRow) {
     // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
-    var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_order_line where order_id = " + orderRow.id + " "); // 查询数据
+    var updateLists = $.jdbcTemplate.queryForList("select sum(pallets) pallets,sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_order_line where order_id = " + orderRow.id + " "); // 查询数据
+    orderRow.total_pallets = updateLists[0].pallets;
     orderRow.total_qty = updateLists[0].qty;
     orderRow.total_weight = updateLists[0].weight;
     orderRow.total_mw = updateLists[0].line_mw;

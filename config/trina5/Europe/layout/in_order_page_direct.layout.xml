@@ -5,33 +5,33 @@
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_direct.back" enabledJs="$$.in_order_page_direct.agent_sys_status=='New'"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
 
-    <button title="推送货代" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push" enabledByStatus="edit" />
-    <button title="推送撤销" titleCode="layout.in_order_search.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation" enabledByStatus="edit" />
-    <button title="手工发放" titleCode="layout.in_order_page.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit" />
-    <button title="批量修改SO" titleCode="layout.in_order_page.batch_modification_of_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledByStatus="edit">
+    <button title="发放" titleCode="layout.in_order_page_direct.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push" enabledByStatus="edit" />
+    <button title="撤销发放" titleCode="layout.in_order_page_direct.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation" enabledByStatus="edit" />
+    <button title="创建运单" titleCode="layout.in_order_page_direct.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit" />
+    <button title="批量修改SO" titleCode="layout.in_order_page_direct.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledByStatus="edit">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
       </lw-form>
     </button>
   </toolbar>
-  <lw-form use="lw-form-card" title="订单详情" titleCode="layout.in_order_page">
+  <lw-form use="lw-form-card" title="直发订单详情" titleCode="layout.in_order_page_direct">
     <field use="lw-text" name="order_no" title="运输订单号" titleCode="layout.in_order_page.order_no" colspan="8" enabled="false" editable="false"/>
     <field use="lw-date" name="agent_sys_date" title="日期" titleCode="layout.in_order_page.agent_sys_date" colspan="8" enabled="false" editable="false" type="date"/>
     <field use="lw-select" name="data_source" title="数据来源" titleCode="layout.in_order_page.data_source" colspan="8" enabled="false" editable="false" default="manual" category="data_source"/>
     <field use="lw-text" name="bu" title="BU" titleCode="layout.in_order_page.bu" colspan="8" enabled="false" editable="false" />
     <field use="lw-select" name="channel" title="渠道" titleCode="layout.in_order_page.channel" colspan="8" editable="true" category="channel" labelWidth="120"/>
-    <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="8" editable="true" api="md_party/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="true" enabledJs="true"/>
-    <field use="lw-auto" name="agent_name" title="货代" titleCode="layout.in_order_page.agent_name" colspan="8" api="md_party/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabled="false" editable="false" labelWidth="120"/>
+    <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="8" editable="true" api="md_party/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="true" enabledJs="$.data_source=='manual'" />
+    <field use="lw-auto" name="agent_name" title="货代" titleCode="layout.in_order_page.agent_name" colspan="8" api="md_party/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="$.data_source=='manual'" editable="false" labelWidth="120"/>
     <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" enabled="false" editable="false"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
-    <field use="lw-auto" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="true"/>
-    <field use="lw-text" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="8" editable="true"/>
+    <field use="lw-auto" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="$.data_source=='manual'" />
+    <field use="lw-text" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="8" enabledJs="$.data_source=='manual'" editable="true"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
-    <field use="lw-date" name="etd" title="计划发运日期" titleCode="layout.in_order_page.etd" colspan="8" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-date" name="atd" title="实际发运日期" titleCode="layout.in_order_page.atd" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="etd" title="计划发运日期" titleCode="layout.in_order_page.etd" colspan="8" enabledJs="$.data_source=='manual'" editable="true" type="date"/>
+    <field use="lw-date" name="atd" title="实际发运日期" titleCode="layout.in_order_page.atd" colspan="8" enabledJs="$.data_source=='manual'" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
-    <field use="lw-date" name="eta" title="计划到达日期" titleCode="layout.in_order_page.eta" colspan="8" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-date" name="ata" title="实际到达日期" titleCode="layout.in_order_page.ata" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="eta" title="计划到达日期" titleCode="layout.in_order_page.eta" colspan="8" enabledJs="$.data_source=='manual'" editable="true" type="date"/>
+    <field use="lw-date" name="ata" title="实际到达日期" titleCode="layout.in_order_page.ata" colspan="8" enabledJs="$.data_source=='manual'" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <field use="lw-text" name="container_type" title="集装箱类型" titleCode="layout.in_order_page.container_type" colspan="8" editable="true"/>
     <field use="lw-text" name="container_no" title="集装箱号" titleCode="layout.in_order_page.container_no" colspan="8" editable="true"/>
@@ -39,7 +39,7 @@
     <field use="lw-text" name="bl_no" title="提单号" titleCode="layout.in_order_page.bl_no" colspan="8" editable="true"/>
     <field use="lw-text" name="voyage_number" title="航次" titleCode="layout.in_order_page.voyage_number" colspan="8" editable="true"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
-    <field use="lw-text" name="total_pallets" title="总托数" titleCode="layout.in_order_page.total_pallets" colspan="8" editable="false"/>
+    <field use="lw-text" name="total_pallets" title="总托数" titleCode="layout.in_order_page.total_pallets" colspan="8" editable="false" enabled="false"/>
     <field use="lw-text" name="total_qty" title="总数量" titleCode="layout.in_order_page.total_qty" colspan="8" editable="false" enabled="false"/>
   </lw-form>
   <div use="lw-tabs">

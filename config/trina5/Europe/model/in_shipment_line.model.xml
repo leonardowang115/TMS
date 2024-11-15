@@ -10,7 +10,7 @@
         <string name="order_no" verboseName="TMS运输订单号" length="100" titleCode="model.in_shipment_line.order_no" nullable="true" />
         <string name="order_line_id" verboseName="TMS运输订单行ID" length="100" titleCode="model.in_shipment_line.order_line_id" nullable="true" />
         <string name="order_line_no" verboseName="TMS运输订单行号" length="100" titleCode="model.in_shipment_line.order_line_no" nullable="true" />
-        <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.in_shipment_line.data_source" choicesCategory="data_source"  nullable="true" />
+        <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.in_shipment_line.data_source" choicesCategory="data_source" nullable="true" />
         <decimal name="qty" verboseName="发运数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_line.qty" nullable="true" />
         <string name="releases_batch" verboseName="放货批次号" length="100" titleCode="model.in_shipment_line.releases_batch" nullable="true" />
         <string name="lot_no" verboseName="Lot No 柜号" length="100" titleCode="model.in_shipment_line.lot_no" />
@@ -30,6 +30,8 @@
         <string name="pod_file_url" verboseName="POD文件下载地址" length="500" titleCode="model.in_shipment_line.pod_file_url" />
         <string name="pod_file" verboseName="POD文件" length="2000" titleCode="model.in_shipment_line.pod_file" />
         <decimal name="sign_qty" verboseName="签收数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_line.sign_qty" />
+        <string name="agent_outbound_no" verboseName="货代出库单号" length="100" titleCode="model.in_shipment_line.agent_outbound_no" />
+        <decimal name="agent_outbound_qty" verboseName="货代出库数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_line.agent_outbound_qty" />
     </fields>
     <indices>
         <index>

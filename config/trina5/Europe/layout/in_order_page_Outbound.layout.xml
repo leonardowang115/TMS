@@ -5,10 +5,10 @@
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_Outbound.back" enabledJs="$$.in_order_page_Outbound.agent_sys_status=='New'"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
 
-    <button title="推送货代" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push" enabledByStatus="edit"/>
-    <button title="推送撤销" titleCode="layout.in_order_search.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation" enabledByStatus="edit"/>
-    <button title="手工发放" titleCode="layout.in_order_page.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit"/>
-    <button title="批量修改SO" titleCode="layout.in_order_page.batch_modification_of_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledByStatus="edit">
+    <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push" enabledByStatus="edit"/>
+    <button title="推送撤销" titleCode="layout.in_order_page_Outbound.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation" enabledByStatus="edit"/>
+    <button title="手工发放" titleCode="layout.in_order_page_Outbound.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit"/>
+    <button title="批量修改SO" titleCode="layout.in_order_page_Outbound.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledByStatus="edit">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
       </lw-form>
