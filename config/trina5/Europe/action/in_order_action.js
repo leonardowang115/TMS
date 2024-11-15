@@ -55,7 +55,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     rowOrderNew.request_release_date = row.order__request_release_date;
     rowOrderNew.agent_import = row.order__agent_import;
     rowOrderNew.wms_stock = row.order__wms_stock;
-    rowOrderNew.bu = "EUBU";
+    rowOrderNew.bu = "EUMU";
 
 
     if (rowOrderNew.agent_name == "Direct to Customer") {// 导入时agent填的是Direct to Customer，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
