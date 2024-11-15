@@ -61,7 +61,8 @@
     </dataset>
     <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="true" removeJs="true">
       <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150"/>
-      <field use="lw-list-select" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="150" category="attachment_type"/>
+      <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100"/>
+      <!-- <field use="lw-list-select" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="150" category="attachment_type"/> -->
       <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250"/>
     </list>
   </div>

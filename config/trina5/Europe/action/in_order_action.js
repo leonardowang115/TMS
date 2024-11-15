@@ -368,10 +368,11 @@ actions.save_order = function ($, namespace, request, response) {
     } else {
         path = "/l/in_order_page/edit?id=" + order_id;
     }
-    var redirect = { path: path }
+    var redirect = { path: path };
     response.code = 'redirect';
     response.data = redirect;
     response.message = '保存成功';
+    
 }
 
 // 新增订单附加方法-在新增时给业务最后更新时间默认为当前时间
