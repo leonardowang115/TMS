@@ -866,5 +866,55 @@
             <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="reservoir_area_data.hidePanel" fixed="right"/>
         </toolbar>
     </lw-panel>
+    <lw-panel name="BatchUpdateNewAcSetPanel" use="lw-panel" dialogTitle="批量更新账套" isPanel="true" isDialog="true" query="tm_order_base_line_query" dialogSize="tiny" datasetName="BatchUpdateNewAcSetPanel">
+        <dataset name="BatchUpdateNewAcSetPanel" create="true"/>
+        <lw-form datasetName="BatchUpdateNewAcSetPanel" height="400" rowSpanNames="id">
+            <field width="100" name="new_ac_set" title="账套" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_erp_id_query/auto" valueField="des" matchFields="des"  copyFrom="des" copyTo="new_ac_set" template="${des}"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="BatchUpdateNewAcSetPanelSubmit" title="确认" use="lw-button" event="action" action="tmBatchUpdateNewAcSetPanelSubmit" afterActionEvents="BatchUpdateNewAcSetPanel.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                        var aux = {
+                          BatchUpdateNewAcSetPanel:$$.BatchUpdateNewAcSetPanel,
+                          rows:$$.line1.selection,
+                          headrows:$$.tm_order_base_search_head.selection,
+                          selectAll:$$.line1.selectAll
+                        }
+                        aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="BatchUpdateNewAcSetPanelCancel" title="取消" use="lw-button" rawEvent="BatchUpdateNewAcSetPanel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+    <lw-panel name="shipment_no_data" use="lw-panel" isDialog="true" dialogTitle="添加至运单" query="tm_shipment_query" dialogSize="tiny" datasetName="shipment_no_data">
+        <dataset name="shipment_no_data" create="true"/>
+        <lw-form title="运单号" colspan="24" >
+            <field width="100" name="shipment_no" title="运单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_shipment_query/auto" valueField="shipment_no" matchFields="shipment_no"  copyFrom="shipment_no" copyTo="shipment_no" template="${shipment_no}" dynamic="true">
+                <attribute name="restriction">
+                    <![CDATA[
+                        tm_shipment_query.order_base_id = '<%=$$.tm_order_base_search_head.selection[0].id%>'
+                    ]]>
+                </attribute>
+            </field>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="shipment_no_data_submit" title="确认" use="lw-button" event="action" action="tm_add_to_shipment_line" afterActionEvents="shipment_no_data.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                       var aux = {
+                          shipment_no_data:$$.shipment_no_data,
+                          rows:$$.line1.selection,
+                          headrows:$$.tm_order_base_search_head.selection,
+                          selectAll:$$.line1.selectAll
+                       }
+                       aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="shipment_no_data_cancel" title="取消" use="lw-button" rawEvent="shipment_no_data.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 
 </layout>

@@ -62,3 +62,8 @@ common.base64String = function(body) {
   }
   return json.toString();
 }
+
+//左补0方法
+common.PrefixInteger = function(num, length) {
+    return (Array(length).join('0') + num).slice(-length);
+}
