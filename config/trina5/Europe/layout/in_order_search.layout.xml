@@ -94,7 +94,7 @@
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
     <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
-    <button title="编辑" use="lw-list-button" width="40" fixed="right">
+    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right">
       <attribute name="url">
         <![CDATA[
             <%
@@ -108,7 +108,7 @@
         ]]>
       </attribute>
     </button>
-    <button title="查看" use="lw-list-button" width="40" fixed="right">
+    <button title="查看" titleCode="common.layout.view" use="lw-list-button" width="40" fixed="right">
       <attribute name="url">
         <![CDATA[
             <%
