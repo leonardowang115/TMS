@@ -41,7 +41,7 @@
         <string length="200" name="reservoir_area_code" titleCode="model.tm_order_release_line.reservoir_area_code" nullable="true" primaryKey="false" verboseName="库区编码"/>
         <string length="200" name="warehouse_id" titleCode="model.tm_order_release_line.warehouse_id" nullable="true" primaryKey="false" verboseName="仓库ID"/>
         <string length="200" name="warehouse_name" titleCode="model.tm_order_release_line.warehouse_name" nullable="true" primaryKey="false" verboseName="仓库名称"/>
-        <string length="200" name="warehouse_code" titleCode="model.tm_order_release_line.warehouse_refer_code" nullable="true" primaryKey="false" verboseName="仓库编码"/>
+        <string length="200" name="warehouse_refer_code" titleCode="model.tm_order_release_line.warehouse_refer_code" nullable="true" primaryKey="false" verboseName="仓库编码"/>
         <string length="200" name="lot_no" titleCode="model.tm_order_release_line.lot_no" nullable="true" primaryKey="false" verboseName="柜号"/>
         <decimal decimalPlaces="6" maxDigits="18" name="free_qty" titleCode="model.tm_order_release_line.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_order_release_line.qty" nullable="true" primaryKey="false" verboseName="数量(片数)"/>

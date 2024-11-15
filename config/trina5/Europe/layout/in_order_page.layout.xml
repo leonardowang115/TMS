@@ -1,11 +1,12 @@
 <layout name="in_order_page" title="订单详情" titleCode="layout.in_order_page" use="lw-page-layout" query="in_order_query" searchLayout="in_order_search" newDataAction="new_order_save_append">
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
-    <button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="edit" checkRequired="true" visibleByStatus="edit" visibleJs="false"/>
     <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="layout_search/save_order" includeSubDatasets="true" afterActionEvents="in_order_page.refresh"/>
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page.back" enabledJs="$$.in_order_page.agent_sys_status=='New'"/>
-    <button title="手工发放" titleCode="layout.in_order_page.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
+    <button title="推送货代" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push" enabledByStatus="edit"/>
+    <button title="推送撤销" titleCode="layout.in_order_search.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation" enabledByStatus="edit"/>
+    <button title="手工发放" titleCode="layout.in_order_page.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit"/>
   </toolbar>
   <!-- <dataset name="in_order_page" create="true" multiRows="false">
     <fields>
@@ -108,7 +109,21 @@
     <field use="lw-text" name="dest_location_description" title="目的地地址" titleCode="layout.in_order_page.dest_location_description" colspan="12" editable="false" enabled="false"/>
     <field use="lw-text" name="dest_location_contact" title="目的地联系人" titleCode="layout.in_order_page.dest_location_contact" colspan="6" editable="true" enabled="true"/>
     <field use="lw-text" name="dest_location_contact_tel" title="目的地联系电话" titleCode="layout.in_order_page.dest_location_contact_tel" colspan="6" editable="true" labelWidth="120"/>
-    <field use="lw-text" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_order_page.dest_location_contact_email" colspan="12" editable="true"/>
+    <field use="lw-text" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_order_page.dest_location_contact_email" colspan="6" editable="true"/>
+    <field use="lw-date" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_page.request_release_date" colspan="6" enabledJs="true" editable="true" type="date"/>
+    <field use="lw-date" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_page.agent_sys_date" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="6" editable="true"/>
+    <field use="lw-date" name="etd" title="计划发运日期" titleCode="layout.in_order_page.etd" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="atd" title="实际发运日期" titleCode="layout.in_order_page.atd" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="eta" title="计划到达日期" titleCode="layout.in_order_page.eta" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="ata" title="实际到达日期" titleCode="layout.in_order_page.ata" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-text" name="container_type" title="集装箱类型" titleCode="layout.in_order_page.container_type" colspan="6" editable="true"/>
+    <field use="lw-text" name="total_pallets" title="总托数" titleCode="layout.in_order_page.total_pallets" colspan="6" editable="false"/>
+    <field use="lw-date" name="discharge_date" title="目的港实际卸船时间" titleCode="layout.in_order_page.discharge_date" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-text" name="bu" title="BU" titleCode="layout.in_order_page.bu" colspan="6" editable="true"/>
+    <field use="lw-text" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_page.wms_stock" colspan="6" editable="true"/>
+    <field use="lw-text" name="discharge_port_id" title="卸货港ID" titleCode="layout.in_order_page.discharge_port_id" colspan="6" editable="true"/>
+    <field use="lw-text" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="6" editable="true"/>
     <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="6" editable="true"/>
     <lw-textarea title="TSW Owner备注" titleCode="layout.in_order_page.owner_remark" use="lw-textarea" name="owner_remark" rows="3" enabled="true" labelWidth="120"/>
     <field use="lw-text" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" colspan="6" enabledJs="false"/>
@@ -138,13 +153,20 @@
       <field use="lw-list-text" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
       <field use="lw-list-text" name="weight" title="行总重" titleCode="layout.in_order_line_search.weight" width="100"/>
       <field use="lw-list-text" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/>
+      <field use="lw-list-text" name="so_tax" title="SO Tax" titleCode="layout.in_order_line_search.so_tax" width="100"/>
+      <field use="lw-list-text" name="release_count" title="放货次数" titleCode="layout.in_order_line_search.release_count" />
+      <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100"/>
+      <field use="lw-list-label" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
+      <field use="lw-list-label" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
+      <field use="lw-list-label" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100"/>
     </list>
     <dataset name="in_order_page__attachments" query="in_order_attachment">
       <default order_no="!$$.in_order_page.order_no"/>
     </dataset>
     <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="true" removeJs="true">
       <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150"/>
-      <field use="lw-list-select" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="150" category="attachment_type"/>
+      <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100"/>
+      <!-- <field use="lw-list-select" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="150" category="attachment_type"/> -->
       <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250"/>
     </list>
   </div>
@@ -173,6 +195,10 @@
           <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
           <field use="lw-list-label" name="weight" title="行总重" titleCode="layout.in_order_line_search.weight" width="100"/>
           <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/>
+          <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100"/>
+          <field use="lw-list-label" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
+          <field use="lw-list-label" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
+          <field use="lw-list-label" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100"/>
         </list>
         <paging use="lw-paging"/>
       </lw-form-card>

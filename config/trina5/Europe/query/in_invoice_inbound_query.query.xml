@@ -1,0 +1,17 @@
+<query name="in_invoice_inbound_query" model="in_invoice_inbound" verboseName="入库账单">
+    <join name="line_doc_fee_106i" model="in_invoice_item" localKey="id" referKey="invoice_id" fetch="amount" title="单证费">
+        <moreRelationKey value="in_invoice_inbound_query.invoice_type" referKey="invoice_type" />
+        <moreRelationKey value="'line_doc_fee_106i'" referKey="cost_type" />
+    </join>
+    <join name="thc" model="in_invoice_item" localKey="id" referKey="invoice_id" fetch="amount" title="码头操作费">
+        <moreRelationKey value="in_invoice_inbound_query.invoice_type" referKey="invoice_type" />
+        <moreRelationKey value="'thc'" referKey="cost_type" />
+    </join>
+    <join name="isps" model="in_invoice_item" localKey="id" referKey="invoice_id" fetch="amount" title="港口安全设施费">
+        <moreRelationKey value="in_invoice_inbound_query.invoice_type" referKey="invoice_type" />
+        <moreRelationKey value="'isps'" referKey="cost_type" />
+    </join>
+
+    <item name="items" model="in_invoice_item" localKey="id" referKey="invoice_id" orderBy="invoice_id" title="费用明细" >
+    </item>
+</query>

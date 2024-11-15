@@ -53,6 +53,20 @@
         <string name="dest_location_contact_tel" verboseName="目的地联系电话" length="100" titleCode="model.in_order.dest_location_contact_tel" nullable="true" />
         <string name="dest_location_contact_email" verboseName="目的地电邮" length="100" titleCode="model.in_order.dest_location_contact_email" nullable="true" />
         <string name="owner_remark" verboseName="TSW Owner备注" length="500" titleCode="model.in_order.owner_remark" />
+        <dateTime name="request_release_date" verboseName="要求放货日期" titleCode="model.in_order.request_release_date" nullable="true" />
+        <dateTime name="agent_sys_date" verboseName="发放日期" titleCode="model.in_order.agent_sys_date" />
+        <string name="agent_import" verboseName="导入货代字段" length="100" titleCode="model.in_order.agent_import" />
+        <dateTime name="etd" verboseName="计划发运日期" titleCode="model.in_order.etd" />
+        <dateTime name="atd" verboseName="实际发运日期" titleCode="model.in_order.atd" />
+        <dateTime name="eta" verboseName="计划到达日期" titleCode="model.in_order.eta" />
+        <dateTime name="ata" verboseName="实际到达日期" titleCode="model.in_order.ata" />
+        <string name="container_type" verboseName="集装箱类型" length="100" titleCode="model.in_order.container_type" />
+        <decimal name="total_pallets" verboseName="总托数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_pallets" />
+        <dateTime name="discharge_date" verboseName="目的港实际卸船时间" titleCode="model.in_order.discharge_date" />
+        <string name="bu" verboseName="BU" length="100" titleCode="model.in_order.bu" />
+        <string name="wms_stock" verboseName="WMS仓库" length="100" titleCode="model.in_order.wms_stock" />
+        <string name="discharge_port_id" verboseName="卸货港ID" length="100" titleCode="model.in_order.discharge_port_id" />
+        <string name="discharge_port_name" verboseName="卸货港" length="100" titleCode="model.in_order.discharge_port_name" />
     </fields>
     <indices>
         <index>

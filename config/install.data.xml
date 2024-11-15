@@ -63,7 +63,7 @@
   <choice category="system_type" seq="100" value="carrier" label="物流供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="system_type" seq="100" value="supplier" label="产品供应商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="system_type" seq="100" value="data_service" label="数据服务商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
- <!--基础数据-参与者md_player-参与人类型-->
+  <!--基础数据-参与者md_player-参与人类型-->
   <choice category="player_type" seq="100" value="driver" label="司机" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--接口-接口状态枚举-->
   <choice category="interface_status" seq="100" value="10" label="正常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -346,9 +346,16 @@
   <choice category="event_update_column" seq="100" value="actual_inbound_date" label="实际入仓时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="actual_inbound_wh_name" label="实际入仓仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="agent_remark" label="代理备注" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="actual_arrival_date" label="实际到港时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="clearance_date" label="清关完成时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="expected_pickup_date" label="预计提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="actual_pickup_date" label="实际提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="actual_empty_return_date" label="实际还空箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="lines.pod_file_url" label="明细.POD地址" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column" seq="100" value="lines.so_no" label="明细.SO号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column" seq="100" value="lines.sign_qty" label="明细.签收数量" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="lines.agent_outbound_no" label="明细.货代出库单号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column" seq="100" value="lines.agent_outbound_qty" label="明细.货代出库数量" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!--pod类型-->
   <choice category="pod类型" seq="100" value="0" label="自提" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pod类型" seq="100" value="1" label="货单编号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -367,9 +374,21 @@
   <choice category="scp_change_status" seq="100" value="UPDATED_HEAD_LINES" label="表头柜明细有更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="scp_change_status" seq="100" value="UPDATED_LINE_NO_LOT" label="无柜号明细有更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--基础订单节点-->
-  <choice category="bl_event_code" seq="0" value="booking_commission" label="订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="bl_event_code" seq="0" value="booking_cancel" label="取消订舱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="bl_event_code" seq="0" value="booking_confirmed" label="订舱确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="booking_commission" label="订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="booking_cancel" label="取消订舱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="booking_confirmed" label="订舱确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="empty_equipment_dispatched" label="已提空箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="truck_arrive" label="已到厂" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="truck_departure" label="仓库已发货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="truck_entry" label="进港(到目的地)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="loaded_on_vessel" label="装船完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="vessel_departure" label="开船" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="vessel_arrival" label="到达目的港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="customs_clearance" label="清关完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="out_gate" label="已提重箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="customer_sign" label="仓库/客户签收" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="empty_committed" label="已还箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_event_code" seq="100" value="on_way" label="在途位置" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!--数据来源-->
   <choice category="update_shipping_source" seq="0" value="elane" label="亿海蓝" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="update_shipping_source" seq="0" value="manual" label="人工修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

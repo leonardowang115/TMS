@@ -1,0 +1,38 @@
+<layout name="tm_pack_information_page" title="SRM装箱资料" titleCode="layout.tm_pack_information_page" use="lw-page-layout" query="tm_pack_information_query" searchLayout="tm_pack_information_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/tm_pack_information_query/save"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-tabs>
+       <lw-form labelWidth="100px" title="基本信息">
+          <lw-text name="pallet_number"  title="托盘号" titleCode="layout.tm_pack_information_page.field.pallet_number" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="project_code" title="项目编码" titleCode="layout.tm_pack_information_page.field.project_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="batch_no"  title="批次号" titleCode="layout.tm_pack_information_page.field.batch_no" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="site_no"  title="地块" titleCode="layout.tm_pack_information_page.field.site_no" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="supplier"  title="供应商" titleCode="layout.tm_pack_information_page.field.supplier" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="source_location_name"  title="提货地址" titleCode="layout.tm_pack_information_page.field.source_location_name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+          <lw-text name="number"  title="车数" titleCode="layout.tm_pack_information_page.field.number" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="equipment"  title="车型" titleCode="layout.tm_pack_information_page.field.equipment" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="package_type"  title="包装类型" titleCode="layout.tm_pack_information_page.field.package_type" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="total_weight"  title="毛重" titleCode="layout.tm_pack_information_page.field.total_weight" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="volume_per_allet"  title="体积" titleCode="layout.tm_pack_information_page.field.volume_per_allet" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="length"  title="长" titleCode="layout.tm_pack_information_page.field.length" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="width"  title="宽" titleCode="layout.tm_pack_information_page.field.width" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="height" title="高" titleCode="layout.tm_pack_information_page.field.height" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_pack_information_page.field.plastic_packaging_material" labelWidth="90px" colspan="6"  enabledJs="true"/>
+      </lw-form>
+    </lw-tabs>
+  <!-- <div use="lw-tabs" colspan="24">  
+    <lw-tabs height="320">
+        <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="装箱明细" use="lw-item-list" height="350">
+            <field name="product_name" title="料号" use="lw-list-text"  width="120" titleCode="layout.tm_pack_information_page.field.product_name"/>
+            <field name="item_goods" title="零件号" use="lw-list-text"  width="120" titleCode="layout.tm_pack_information_page.field.item_goods"/>
+            <field name="packing_specification" title="包装规格" use="lw-list-text"  width="120" titleCode="layout.tm_pack_information_page.field.packing_specification"/>
+            <field name="weight_per" title="单支重量" use="lw-list-number"  width="150" titleCode="layout.tm_pack_information_page.field.weight_per"/>
+            <field name="qty" title="数量" use="lw-list-number"  width="120" titleCode="layout.tm_pack_information_page.field.qty"/>
+            <field name="net_weight" title="净重(kg)" use="lw-list-number"  width="120" titleCode="layout.tm_pack_information_page.field.net_weight"/>
+            <field name="gross_weight" title="毛重(kg)" use="lw-list-number"  width="120" titleCode="layout.tm_pack_information_page.field.gross_weight"/>
+        </list>
+  </lw-tabs>
+ </div> -->
+</layout>

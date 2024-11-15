@@ -29,6 +29,8 @@
         <field use="lw-date" name="insert_date" title="创建时间" titleCode="layout.tm_transaction_demand_page.insert_date" colspan="6" enabledJs="false" editable="false" type="date"/>
         <field use="lw-text" name="update_user" title="更新人" titleCode="layout.tm_transaction_demand_page.update_user" colspan="6" editable="false " enabledJs="false"/>
         <field use="lw-date" name="update_date" title="更新时间" titleCode="layout.tm_transaction_demand_page.update_date" colspan="6" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-upload-file" name="tender_annex" title="招标附件" titleCode="layout.tm_transaction_demand_page.tender_annex" limit="1"/>
+
     </lw-form>
     <div use="lw-tabs">
         <list index="true" multiple="true" name="lines" height="300" use="lw-item-list" title="运力需求明细" addJs="true" removeJs="true">
@@ -74,7 +76,7 @@
             <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_transaction_demand_page.remark" width="100"/>
 <!--            <field use="lw-list-text" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_page.technical_appendix" width="100"/>-->
 <!--            <field use="lw-list-text" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_page.special_requirements_attachment" width="100"/>-->
-            <field use="lw-list-upload-file" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_page.technical_appendix" width="100" limit="1"/>
+<!--            <field use="lw-list-upload-file" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_page.technical_appendix" width="100" limit="1"/>-->
             <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_page.special_requirements_attachment" width="100" limit="1"/>
 
         </list>

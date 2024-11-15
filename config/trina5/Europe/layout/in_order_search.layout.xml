@@ -1,18 +1,31 @@
 <layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="true" pageLayout="in_order_page" query="in_order_query" keyFields="order_no">
   <toolbar use="lw-search-form" queryFieldsFromLayout="true">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
-    <button title="新增" titleCode="common.btn.new" event="new" use="lw-button"/>
-    <button title="导入" titleCode="common.btn.import" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="layout.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="">
+    <button title="新增" titleCode="common.btn.new" use="lw-button-group" permission="">
+      <button title="新增入仓订单" titleCode="layout.in_order_search.new_inbound" use="lw-button-group-item" url="/l/in_order_page_Inbound/new" />
+      <button title="新增出仓订单" titleCode="layout.in_order_search.new_outbound" use="lw-button-group-item" url="/l/in_order_page_Outbound/new" />
+      <button title="新增直发订单" titleCode="layout.in_order_search.new_direct" use="lw-button-group-item" url="/l/in_order_page_direct/new" />
+    </button>
+    <button title="导入" titleCode="common.btn.import" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="layout.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="" dialogSize="tiny">
+      <lw-free-div>
+        <attribute name="styleJs">
+          <![CDATA[
+            var style = {};
+              style = {position:'absolute',zIndex:'99999',margin:'-40px 0px 0px 80px'};
+              style;
+           ]]>
+        </attribute>
+        <button title="下载模板" titleCode="common.btn.download_template" use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp" datasetName="in_order_search" urlMode='window'/>
+      </lw-free-div>
       <form use="lw-form">
         <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true"/>
       </form>
     </button>
-    <button title="导出模板" titleCode="common.btn.download_template" use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp"/>
-    <button title="推送货代" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push"/>
-    <button title="推送撤销" titleCode="layout.in_order_search.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation"/>
-    <button title="合并发放" titleCode="layout.in_order_search.release" use="lw-button" url="/l/in_order_line_search" noSelection="true"/>
+
+    <button title="国内运单生成订单" titleCode="layout.in_order_search.cn_shipment_generation" use="lw-button" rawEvent="cn_shipment_panel.showDialog" noSelection="true"/>
+    <field use="lw-list-label" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
   </toolbar>
-  <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+  <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
     <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_order_search.data_source" width="100"/>
     <field use="lw-list-label" name="execute_bu_label" title="执行BU" titleCode="layout.in_order_search.execute_bu" width="100"/>
@@ -62,11 +75,109 @@
     <field use="lw-list-label" name="dest_location_contact" title="目的地联系人" titleCode="layout.in_order_search.dest_location_contact" width="100"/>
     <field use="lw-list-label" name="dest_location_contact_tel" title="目的地联系电话" titleCode="layout.in_order_search.dest_location_contact_tel" width="100"/>
     <field use="lw-list-label" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_order_search.dest_location_contact_email" width="100"/>
+    <field use="lw-list-label" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="agent_import" title="导入货代字段" titleCode="layout.in_order_search.agent_import" width="100"/>
+    <field use="lw-list-label" name="etd" title="计划发运日期" titleCode="layout.in_order_search.etd" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="atd" title="实际发运日期" titleCode="layout.in_order_search.atd" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="eta" title="计划到达日期" titleCode="layout.in_order_search.eta" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="ata" title="实际到达日期" titleCode="layout.in_order_search.ata" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="container_type" title="集装箱类型" titleCode="layout.in_order_search.container_type" width="100"/>
+    <field use="lw-list-label" name="total_pallets" title="总托数" titleCode="layout.in_order_search.total_pallets" width="100"/>
+    <field use="lw-list-label" name="discharge_date" title="目的港实际卸船时间" titleCode="layout.in_order_search.discharge_date" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="bu" title="BU" titleCode="layout.in_order_search.bu" width="100"/>
+    <field use="lw-list-label" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_search.wms_stock" width="100"/>
+    <field use="lw-list-label" name="discharge_port_id" title="卸货港ID" titleCode="layout.in_order_search.discharge_port_id" width="100"/>
+    <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_search.discharge_port_name" width="100"/>
     <field use="lw-list-label" name="owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="100"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
     <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right">
+      <attribute name="url">
+        <![CDATA[
+            <%
+              var url;
+              if($.lane_type=="Inbound" || $.lane_type=="Outbound" || $.lane_type=="direct")
+              {
+                url="/l/in_order_page_"+$.lane_type+"/edit?id="+$.id;
+              }else{url="/l/in_order_page/edit?id="+$.id;}
+              return url;
+            %>
+        ]]>
+      </attribute>
+    </button>
+    <button title="查看" titleCode="common.layout.view" use="lw-list-button" width="40" fixed="right">
+      <attribute name="url">
+        <![CDATA[
+            <%
+              var url;
+              if($.lane_type=="Inbound" || $.lane_type=="Outbound" || $.lane_type=="direct")
+              {
+                url="/l/in_order_page_"+$.lane_type+"/view?id="+$.id;
+              }else{url="/l/in_order_page/view?id="+$.id;}
+              return url;
+            %>
+        ]]>
+      </attribute>
+    </button>
   </list>
   <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+  <div use="lw-tabs">
+    <dataset name="in_order_line_innersearch" query="in_order_line_query" master="true" dynamic="true">
+      <restriction order_id.in.1="!var a= $$.in_order_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
+    </dataset>
+    <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
+      <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+        <button title="发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/manual_merge_release" auxJs="var aux = { data:$$.in_order_search.selection,type:'merge'}; aux"/>
+      </toolbar>
+      <list use="lw-list" subDatasetName="in_order_line_innersearch" index="true" editColumn="false" height="250" multiple="true" viewColumn="false" deleteColumn="false">
+        <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>
+        <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
+        <field use="lw-list-label" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>
+        <field use="lw-list-label" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
+        <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
+
+        <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
+        <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
+        <field use="lw-list-label" name="release_qty" title="已发放数量" titleCode="layout.in_order_line_search.release_qty" width="100"/>
+        <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="120"/>
+        <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_line_search.release_count" width="100"/>
+        <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100"/>
+        <field use="lw-list-label" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
+        <field use="lw-list-label" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
+        <field use="lw-list-label" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100"/>
+      </list>
+      <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+    </layout>
+  </div>
+  <lw-panel name="cn_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="生成订单对话框" dialogTitleCode="layout.in_order_search.cn_shipment_panel" showOnCreate="true">
+    <dataset name="tm_shipment_search" query="tm_shipment">
+      <!-- <restriction inco_term.eq.1="C"/> -->
+    </dataset>
+    <layout name="tm_shipment_search" title="待发放订单查询" titleCode="layout.tm_shipment_search.title" query="tm_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
+      <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
+        <button use="lw-button" title="选择" titleCode="layout.tm_shipment_search.select" event="action" enabledJs="true" action="cn_shipment_gen_eu" auxJs="var aux = { data:$$.in_order_search,type:'cn_shipment'}; aux"/>
+      </toolbar>
+      <lw-form-card title="国内运单" titleCode="layout.tm_shipment_search.form" expand="true">
+        <list name="tm_shipment_search_list" use="lw-list" subDatasetName="tm_shipment_search" index="true" multiple="true" height="400">
+          <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号"/>
+          <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
+          <field use="lw-list-label" width="120" name="current_node_label" title="当前节点"/>
+          <field use="lw-list-label" width="70" name="whether_subscribed_label" title="是否订阅"/>
+          <field use="lw-list-label" width="120" name="push_wms_flag_label" title="是否已推送WMS"/>
+          <field use="lw-list-label" width="70" name="log_email" title="物流邮件" ignoreNameCheck="true" dynamic="true"/>
+          <field use="lw-list-label" width="120" name="bl_no" title="提单号"/>
+          <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号"/>
+          <field use="lw-list-label" width="120" name="truck_no" title="车牌号"/>
+          <field use="lw-list-label" width="120" name="driver_name" title="司机"/>
+          <field use="lw-list-label" width="120" name="driver_tel" title="司机电话"/>
+          <field use="lw-list-label" width="120" name="container_no" title="集装箱号"/>
+          <field use="lw-list-label" width="120" name="seal_no" title="铅封号"/>
+        </list>
+        <paging use="lw-paging"/>
+      </lw-form-card>
+    </layout>
+  </lw-panel>
 </layout>

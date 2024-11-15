@@ -33,6 +33,8 @@
         <field use="lw-text" name="pod_file_url" title="POD文件下载地址" titleCode="layout.in_shipment_line_page.pod_file_url" colspan="6" editable="true"/>
         <field use="lw-text" name="pod_file" title="POD文件" titleCode="layout.in_shipment_line_page.pod_file" colspan="6" editable="true"/>
         <field use="lw-text" name="sign_qty" title="签收数量" titleCode="layout.in_shipment_line_page.sign_qty" colspan="6" editable="false"/>
+        <field use="lw-text" name="agent_outbound_no" title="货代出库单号" titleCode="layout.in_shipment_line_page.agent_outbound_no" colspan="6" editable="true"/>
+        <field use="lw-text" name="agent_outbound_qty" title="货代出库数量" titleCode="layout.in_shipment_line_page.agent_outbound_qty" colspan="6" editable="false"/>
         <field use="lw-text" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" colspan="6" enabledJs="false" />
         <field use="lw-date" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="6" enabledJs="false" />
         <field use="lw-text" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" colspan="6" enabledJs="false" />

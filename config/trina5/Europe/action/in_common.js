@@ -1,8 +1,9 @@
 // excel导入记录主表数据
-common.import_head = function ($, file_code, file_name) {
+common.import_head = function ($, import_type, file_code, file_name) {
     var importNew = common.hashMap();//导入记录主表map
+    importNew.import_type = import_type;
     importNew.file_name = file_name;
-    importNew.file_code = file_code;
+    importNew.file_code = file_name + "=" + file_code;
     $.queryService.insert("in_import", importNew);// 插入导入记录主表数据
     return importNew;
 }
@@ -21,4 +22,32 @@ common.import_line = function ($, import_id, excel_row, bill_no, lineErrorMsg) {
     }
     importLineNew.message = lineErrorMsg;
     return importLineNew;
+}
+
+// 通过url获取文件保存到服务器，返回符合upload-file格式的文件代码
+var Document = Java.type("logwire.web.service.document.Document");
+var File = Java.type("java.io.File");
+var FileInputStream = Java.type("java.io.FileInputStream");
+var ByteArrayOutputStream = Java.type("org.apache.tomcat.util.http.fileupload.ByteArrayOutputStream");
+var MimetypesFileTypeMap = Java.type("javax.activation.MimetypesFileTypeMap");
+var BASE64Encoder = Java.type("sun.misc.BASE64Encoder");
+common.downloadFileByUrl = function ($, url) {
+    var httpResponse = common.httpRequest.get(url).connectionTimeout(5000).timeout(5000).send();
+    var bytes = httpResponse.bodyBytes();
+    var Document = Java.type("logwire.web.service.document.Document");
+    var fileName = httpResponse.header("Content-Disposition").split(";")[1].split("=")[1];
+    var document = new Document(fileName, bytes, httpResponse.header("Content-Type"));
+    var code = $.documentService.save(document);
+    return fileName + "=" + code;
+}
+
+// 获取首选项
+common.get_preference = function ($, key, defeult_value) {
+    // $.getStringPreference失效，直接从数据库查数据
+    var row = $.queryService.select("preference").eq("key", key).find(); // 查询数据
+    if (row) {
+        return row.value;
+    } else {
+        return defeult_value
+    }
 }

@@ -5,6 +5,7 @@
     </toolbar>
     <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="true" deleteColumn="false">
         <field use="lw-list-label" name="import_no" title="导入编号" titleCode="layout.in_import_search.import_no" width="100"/>
+        <field use="lw-list-label" name="import_type" title="类型" titleCode="layout.in_import_search.import_type" width="300"/>
         <field use="lw-list-label" name="file_name" title="文件名称" titleCode="layout.in_import_search.file_name" width="300"/>
         <field use="lw-list-upload-file" name="file_code" title="文件编码" titleCode="layout.in_import_search.file_code" width="300" enabled="false"/>
         <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />

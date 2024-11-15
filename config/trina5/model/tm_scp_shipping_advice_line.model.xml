@@ -71,11 +71,11 @@
         <!-- 地址信息 -->
         <string decimalPlaces="0" length="200" name="ori_receiving_warehouse" titleCode="model.tm_scp_shipping_advice_line.ori_receiving_warehouse" nullable="true" primaryKey="false" verboseName="原始收货仓库"/>
         <string decimalPlaces="0" length="200" name="port_of_dest_location_name" titleCode="model.tm_scp_shipping_advice_line.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
-        <foreignKey decimalPlaces="0" length="200" name="port_of_dest_location_id" titleCode="model.tm_scp_shipping_advice_line.port_of_dest_location_id" nullable="true" otherModel="location" primaryKey="false" verboseName="目的港ID"/>
+        <foreignKey decimalPlaces="0" length="200" name="port_of_dest_location_id" titleCode="model.tm_scp_shipping_advice_line.port_of_dest_location_id" nullable="true" otherModel="md_location" primaryKey="false" verboseName="目的港ID"/>
         <string decimalPlaces="0" length="200" name="reservoir_area" titleCode="model.tm_scp_shipping_advice_line.reservoir_area" nullable="true" primaryKey="false" verboseName="库区"/>
-        <string decimalPlaces="0" length="200" name="reservoir_area_code" titleCode="model.tm_scp_shipping_advice_line.reservoir_area_code" nullable="true" otherModel="location" primaryKey="false" verboseName="库区编码"/>
-        <foreignKey decimalPlaces="0" length="200" name="reservoir_area_id" titleCode="model.tm_scp_shipping_advice_line.reservoir_area_id" nullable="true" otherModel="location" primaryKey="false" verboseName="库区ID"/>
-        <foreignKey decimalPlaces="0" length="200" name="dest_location_id" titleCode="model.tm_scp_shipping_advice_line.dest_location_id" nullable="true" otherModel="location" primaryKey="false" verboseName="目的地ID"/>
+        <string decimalPlaces="0" length="200" name="reservoir_area_code" titleCode="model.tm_scp_shipping_advice_line.reservoir_area_code" nullable="true" otherModel="md_location" primaryKey="false" verboseName="库区编码"/>
+        <foreignKey decimalPlaces="0" length="200" name="reservoir_area_id" titleCode="model.tm_scp_shipping_advice_line.reservoir_area_id" nullable="true" otherModel="md_location" primaryKey="false" verboseName="库区ID"/>
+        <foreignKey decimalPlaces="0" length="200" name="dest_location_id" titleCode="model.tm_scp_shipping_advice_line.dest_location_id" nullable="true" otherModel="md_location" primaryKey="false" verboseName="目的地ID"/>
         <string decimalPlaces="0" length="200" name="dest_location_name" titleCode="model.tm_scp_shipping_advice_line.dest_location_name" nullable="true" primaryKey="false" verboseName="目的地名称"/>
         <string decimalPlaces="0" length="200" name="dest_location_postal_code" titleCode="model.tm_scp_shipping_advice_line.dest_location_postal_code" nullable="true" primaryKey="false" verboseName="目的地邮编"/>
         <string length="100" name="dest_location_province" titleCode="model.tm_scp_shipping_advice_line.dest_location_province" nullable="true" primaryKey="false" verboseName="目的地省份"/>

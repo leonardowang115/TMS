@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="入库账单" managed="true">
+    <fields>
+        <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.in_invoice_inbound.data_source" choicesCategory="data_source" />
+        <string name="data_source_no" verboseName="数据来源单号" length="100" titleCode="model.in_invoice_inbound.data_source_no" />
+        <date name="invoice_month" verboseName="发票月份" titleCode="model.in_invoice_inbound.invoice_month" />
+        <date name="last_update_date" verboseName="更新时间" titleCode="model.in_invoice_inbound.last_update_date" />
+        <string name="invoice_type" verboseName="账单类型" length="50" titleCode="model.in_invoice_inbound.invoice_type" />
+        <string name="invoice_bill_no" verboseName="账单号" length="50" titleCode="model.in_invoice_inbound.invoice_bill_no" />
+        <string name="order_no" verboseName="订单号" length="100" titleCode="model.in_invoice_inbound.order_no" />
+        <string name="agent_order_no" verboseName="货代订单号" length="50" titleCode="model.in_invoice_inbound.agent_order_no" />
+        <string name="po_no_opi" verboseName="PO号OPI" length="100" titleCode="model.in_invoice_inbound.po_no_opi" />
+        <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.in_invoice_inbound.container_no" />
+        <string name="bl_no" verboseName="提货单号" length="100" titleCode="model.in_invoice_inbound.bl_no" />
+        <string name="batch_no" verboseName="批次号" length="100" titleCode="model.in_invoice_inbound.batch_no" />
+        <string name="inbound_type" verboseName="入库类型" length="100" titleCode="model.in_invoice_inbound.inbound_type" />
+        <string name="shipping_line" verboseName="船东" length="100" titleCode="model.in_invoice_inbound.shipping_line" />
+        <date name="inbound_date" verboseName="入仓日期" titleCode="model.in_invoice_inbound.inbound_date" />
+        <string name="channel" verboseName="渠道" length="100" titleCode="model.in_invoice_inbound.channel" />
+        <string name="warehouse_code" verboseName="仓库代码" length="100" titleCode="model.in_invoice_inbound.warehouse_code" />
+        <string name="location" verboseName="地址" length="100" titleCode="model.in_invoice_inbound.location" />
+        <string name="product_class" verboseName="产品分类" length="100" titleCode="model.in_invoice_inbound.product_class" />
+        <string name="product_type" verboseName="产品类型" length="100" titleCode="model.in_invoice_inbound.product_type" />
+        <decimal name="power" verboseName="单片功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_invoice_inbound.power" />
+        <decimal name="pallets" verboseName="托盘数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_invoice_inbound.pallets" />
+        <decimal name="pcs" verboseName="数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_invoice_inbound.pcs" />
+        <decimal name="wattage" verboseName="总功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_invoice_inbound.wattage" />
+        <decimal name="total_amount" verboseName="共计" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_invoice_inbound.total_amount" />
+        <decimal name="cost_per_watt" verboseName="每瓦成本" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_invoice_inbound.cost_per_watt" />
+        <string name="remark" verboseName="备注" length="500" titleCode="model.in_invoice_inbound.remark" />
+    </fields>
+</model>

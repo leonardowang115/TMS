@@ -9,6 +9,8 @@
         <string name="lot_no" verboseName="Lot No 柜号" length="100" titleCode="model.in_order_line.lot_no" />
         <string name="so_no" verboseName="ERP SO号" length="100" titleCode="model.in_order_line.so_no" />
         <string name="so_line_no" verboseName="ERP SO 行号" length="100" titleCode="model.in_order_line.so_line_no" />
+        <string name="so_tax" verboseName="SO Tax" length="100" titleCode="model.in_order_line.so_tax" />
+        <decimal name="release_count" verboseName="放货次数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.release_count" />
         <string name="product_id" verboseName="产品ID" length="100" titleCode="model.in_order_line.product_id" nullable="true" />
         <string name="product" verboseName="产品类型" length="100" titleCode="model.in_order_line.product" nullable="true" />
         <string name="product_category1" verboseName="产品一级大类" length="100" titleCode="model.in_order_line.product_category1" />
@@ -21,6 +23,10 @@
         <decimal name="line_mw" verboseName="行总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.line_mw" />
         <decimal name="weight" verboseName="行总重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.weight" />
         <decimal name="volumn" verboseName="行总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.volumn" />
+        <string name="customer_pi_no" verboseName="客户PI" length="100" titleCode="model.in_order_line.customer_pi_no" />
+        <string name="location" verboseName="地址" length="100" titleCode="model.in_order_line.location" />
+        <decimal name="watts" verboseName="功率W" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.watts" />
+        <string name="inter_company_po" verboseName="PO" length="100" titleCode="model.in_order_line.inter_company_po" />
     </fields>
     <indices>
         <index>

@@ -6,6 +6,42 @@
                 <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
+                <button title="批量更新明细" titleCode="button.tm_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                          var ena = true;
+                          var rows = $.selection;
+                          if(rows.length == 0){
+                            ena = false;
+                          }
+                          ena;
+                        ]]>
+                    </attribute>
+                </button>
+                <button title="回退发货通知明细" titleCode="button.tm_order_base_search_line.tm_back_shipment_advice_lines" use="lw-button" event="action" action="tm_back_shipment_advice_lines" afterActionEvents="line1.refresh,tm_order_base_search_main.refresh"/>
+                <button title="批量更新结算公司" titleCode="button.tm_order_base_search_line.tm_batch_update_sp_lines_open" use="lw-button" event="action" action="tm_batch_update_sp_lines_open" afterActionEvents="">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                          var aux = {
+                            ob_list:$$.tm_order_base_search_head.selection,
+                            selectAll:$$.line1.selectAll
+                          }
+                          aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button title="批量更新账套" titleCode="button.tm_order_base_search_line.tm_batch_update_new_ac_set_open" use="lw-button" event="action" action="tm_batch_update_new_ac_set_open" dialogSize="small" afterActionEvents="" >
+                    <attribute name="auxJs">
+                        <![CDATA[
+                          var aux = {
+                            ob_list:$$.tm_order_base_search_head.selection,
+                            selectAll:$$.line1.selectAll
+                          }
+                          aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button title="添加至运单" titleCode="button.tm_order_base_search_line.tm_add_to_shipment_open" use="lw-button" event="action" action="tm_add_to_shipment_open" afterActionEvents=""/>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
                 <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
@@ -21,9 +57,9 @@
                 <field use="lw-list-number" width="120" name="unreleased_qty" title="发放数量" ignoreNameCheck="true" enabledJs="true" required="true">
                     <attribute name="columnStyleJs">
                         <![CDATA[
-        var style='text-decoration:none; color:#20a0ff; font-size: 12px'
-        style;
-        ]]>
+                            var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+                            style;
+                        ]]>
                     </attribute>
                 </field>
                 <field use="lw-list-label" width="120" name="released_qty" title="已发放数量" ignoreNameCheck="true"/>
@@ -65,12 +101,12 @@
                 <field use="lw-list-label" width="120" name="released_pallets" title="已发放托盘数" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="package" title="大小包装" ignoreNameCheck="true"/>
 
-                <field use="lw-list-label" width="120" name="sour__code" title="始发地" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sour__name" title="始发地" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sour__province" title="发货省份" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sour__city" title="发货城市" ignoreNameCheck="true"/>
 
 
-                <field use="lw-list-label" width="120" name="dest__code" title="目的地" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="dest__name" title="目的地" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest__province" title="收货省份" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest__city" title="收货城市" ignoreNameCheck="true"/>
 

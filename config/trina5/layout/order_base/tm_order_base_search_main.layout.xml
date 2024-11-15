@@ -796,5 +796,125 @@
             <field use="lw-list-label" width="80" name="pallets" title="总托数" ignoreNameCheck="true"/>
         </list>
     </lw-panel>
+    <lw-panel name="BookingOperateLogOpenPanel" use="lw-panel" dialogTitle="订舱委托记录" isPanel="true" isDialog="true" query="" dialogSize="large" datasetName="BookingOperateLogOpenPanel">
+        <list datasetName="BookingOperateLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+            <field use="lw-list-label" name="type" title="类型" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="carrier" title="货代" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="require_etd" title="要求ETD" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="require_eta" title="要求ETA" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="f_etd" title="驳船ETD" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="f_eta" title="驳船ETA" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="destination_port_free_date" title="目的港免箱期" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="booking_remark" title="订舱备注" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="cancel_reason" title="取消/订舱原因" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="insert_user_label" title="修改人" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
+        </list>
+    </lw-panel>
+    <lw-panel name="oblBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新基础订单明细" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="tiny" datasetName="oblBatchUpdatePanel">
+        <dataset name="oblBatchUpdatePanel" create="true"/>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="oblBatchUpdatePanel" height="400" rowSpanNames="id">
+                <field name="sour__name" title="始发地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="source_location_id,sour__name"/>
+                </field>
+                <field name="dest__name" title="目的地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="dest_location_id,dest__name"/>
+                </field>
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="oblBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmOblBatchUpdatePanelSubmit" afterActionEvents="oblBatchUpdatePanel.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux = {
+                          oblBatchUpdatePanel:$$.oblBatchUpdatePanel,
+                          rows:$$.line1.selection,
+                          selectAll : $$.line1.selectAll,
+                          headrows:$$.tm_order_base_search_head.selection
+                        }
+                        aux;
+                      ]]>
+                    </attribute>
+                </button>
+                <button name="oblBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="oblBatchUpdatePanel.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-card>
+    </lw-panel>
+    <lw-panel name="reservoir_area_data" use="lw-panel" isDialog="true" query="tm_order_base_line_query" dialogSize="tiny" datasetName="reservoir_area_data">
+        <dataset name="reservoir_area_data" create="true"/>
+        <lw-form title="结算公司" colspan="24" >
+            <field width="100" name="ac_set" title="结算公司" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_erp_id_query/auto" valueField="des" matchFields="des"  copyFrom="des" copyTo="ac_set" template="${des}"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="tm_batch_update_ac_set" afterActionEvents="reservoir_area_data.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                    var aux = {
+                      ac_set:$$.reservoir_area_data,
+                      rows:$$.line1.selection,
+                      headrows:$$.tm_order_base_search_head.selection,
+                      selectAll:$$.line1.selectAll
+                    }
+                    aux;
+                  ]]>
+                </attribute>
+            </button>
+            <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="reservoir_area_data.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+    <lw-panel name="BatchUpdateNewAcSetPanel" use="lw-panel" dialogTitle="批量更新账套" isPanel="true" isDialog="true" query="tm_order_base_line_query" dialogSize="tiny" datasetName="BatchUpdateNewAcSetPanel">
+        <dataset name="BatchUpdateNewAcSetPanel" create="true"/>
+        <lw-form datasetName="BatchUpdateNewAcSetPanel" height="400" rowSpanNames="id">
+            <field width="100" name="new_ac_set" title="账套" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_erp_id_query/auto" valueField="des" matchFields="des"  copyFrom="des" copyTo="new_ac_set" template="${des}"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="BatchUpdateNewAcSetPanelSubmit" title="确认" use="lw-button" event="action" action="tmBatchUpdateNewAcSetPanelSubmit" afterActionEvents="BatchUpdateNewAcSetPanel.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                        var aux = {
+                          BatchUpdateNewAcSetPanel:$$.BatchUpdateNewAcSetPanel,
+                          rows:$$.line1.selection,
+                          headrows:$$.tm_order_base_search_head.selection,
+                          selectAll:$$.line1.selectAll
+                        }
+                        aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="BatchUpdateNewAcSetPanelCancel" title="取消" use="lw-button" rawEvent="BatchUpdateNewAcSetPanel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+    <lw-panel name="shipment_no_data" use="lw-panel" isDialog="true" dialogTitle="添加至运单" query="tm_shipment_query" dialogSize="tiny" datasetName="shipment_no_data">
+        <dataset name="shipment_no_data" create="true"/>
+        <lw-form title="运单号" colspan="24" >
+            <field width="100" name="shipment_no" title="运单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_shipment_query/auto" valueField="shipment_no" matchFields="shipment_no"  copyFrom="shipment_no" copyTo="shipment_no" template="${shipment_no}" dynamic="true">
+                <attribute name="restriction">
+                    <![CDATA[
+                        tm_shipment_query.order_base_id = '<%=$$.tm_order_base_search_head.selection[0].id%>'
+                    ]]>
+                </attribute>
+            </field>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="shipment_no_data_submit" title="确认" use="lw-button" event="action" action="tm_add_to_shipment_line" afterActionEvents="shipment_no_data.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                       var aux = {
+                          shipment_no_data:$$.shipment_no_data,
+                          rows:$$.line1.selection,
+                          headrows:$$.tm_order_base_search_head.selection,
+                          selectAll:$$.line1.selectAll
+                       }
+                       aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="shipment_no_data_cancel" title="取消" use="lw-button" rawEvent="shipment_no_data.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 
 </layout>

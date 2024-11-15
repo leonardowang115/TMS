@@ -375,6 +375,10 @@ common.update_pod = function ($, column_name, column_value, shipment_row, shipme
     var column_name_array = column_name.split(".");
     if (column_name_array.length == 2 && shipment_line_row) {// 判断是否配置了明细字段，判断接口是否传输了货代明细单号
         shipment_line_row.put(column_name_array[1], column_value);// 更新明细字段
+        if (column_name_array[1] == "pod_file_url") {
+            var file_code = common.downloadFileByUrl($, column_value);
+            shipment_line_row.put(pod_file, file_code);// 更新明细字段
+        }
     } else {
         shipment_row.put(column_name, column_value);
         if (column_name == "expected_inbound_wh_name" || column_name == "actual_inbound_wh_name") {

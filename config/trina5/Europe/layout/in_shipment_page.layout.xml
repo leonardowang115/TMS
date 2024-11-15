@@ -102,6 +102,11 @@
         ]]>
       </attribute>
     </field>
+    <field use="lw-date" name="actual_arrival_date" title="实际到港时间" titleCode="layout.in_shipment_page.actual_arrival_date" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="clearance_date" title="清关完成时间" titleCode="layout.in_shipment_page.clearance_date" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="expected_pickup_date" title="预计提重箱时间" titleCode="layout.in_shipment_page.expected_pickup_date" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="actual_pickup_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_pickup_date" colspan="6" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date" colspan="6" enabledJs="false" editable="false" type="date"/>
     <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_page.agent_remark" colspan="24" editable="true"/>
   </lw-form>
   <div use="lw-tabs">
@@ -135,6 +140,8 @@
       <field use="lw-list-label" name="pod_file_url" title="POD文件下载地址" titleCode="layout.in_shipment_line_search.pod_file_url" width="100"/>
       <field use="lw-list-label" name="pod_file" title="POD文件" titleCode="layout.in_shipment_line_search.pod_file" width="100"/>
       <field use="lw-list-label" name="sign_qty" title="签收数量" titleCode="layout.in_shipment_line_search.sign_qty" width="100"/>
+      <field use="lw-list-label" name="agent_outbound_no" title="货代出库单号" titleCode="layout.in_shipment_line_search.agent_outbound_no" width="100"/>
+      <field use="lw-list-label" name="agent_outbound_qty" title="货代出库数量" titleCode="layout.in_shipment_line_search.agent_outbound_qty" width="100"/>
       <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
       <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
       <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>

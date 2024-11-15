@@ -35,5 +35,12 @@
         <string decimalPlaces="0" length="500" name="description" titleCode="model.md_party.description" nullable="true" primaryKey="false" verboseName="详细地址描述"/>
         <string decimalPlaces="0" length="100" name="postal_code" titleCode="model.md_party.postal_code" nullable="true" primaryKey="false" verboseName="邮编"/>
         <string decimalPlaces="0" length="100" name="zone" titleCode="model.md_party.zone" nullable="true" primaryKey="false" verboseName="区域"/>
+     
+        <string decimalPlaces="0" length="100" name="sfid" titleCode="model.md_party.sfid" nullable="true" primaryKey="false" verboseName="Salesforce客户编码"/>
+        <string decimalPlaces="0" length="100" name="dmsid_rsvg" titleCode="model.md_party.dmsid_rsvg" nullable="true" primaryKey="false" verboseName="DMS-RSVG客户编码"/>
+        <string decimalPlaces="0" length="100" name="dmsid_svcgapae" titleCode="model.md_party.dmsid_svcgapae" nullable="true" primaryKey="false" verboseName="DMS-SVCG亚太客户编码"/>
+        <string decimalPlaces="0" length="100" name="erp_operating_unit" titleCode="model.md_party.erp_operating_unit" nullable="true" primaryKey="false" verboseName="ERP业务实体分配ID"/>
+        <string decimalPlaces="0" length="100" name="erp_operating_unit_en" titleCode="model.md_party.erp_operating_unit_en" nullable="true" primaryKey="false" verboseName="ERP业务实体分配Name"/>
+
     </fields>
 </model>

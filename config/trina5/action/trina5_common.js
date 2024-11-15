@@ -46,3 +46,24 @@ common.scpStrIsNullOrEmpty = function(str) {
     return false;
   }
 }
+// 获取时间字符串年月日时分秒
+common.getDateStr = function(dateStr){
+    return dateStr.toString().replace('T',' ').split('+')[0].split('.')[0];
+}
+
+
+//====base64解密=====
+common.base64String = function(body) {
+  var JSONObject = Java.type("com.alibaba.fastjson.JSON");
+  var json = JSONObject.parse(body);
+  var MD5Utils = Java.type("tools.MD5Utils");
+  for (var o in json) {
+      json[o] = MD5Utils.decoder(json[o]);
+  }
+  return json.toString();
+}
+
+//左补0方法
+common.PrefixInteger = function(num, length) {
+    return (Array(length).join('0') + num).slice(-length);
+}
