@@ -210,7 +210,7 @@
         <field use="lw-list-label" width="100" name="scp_onload_remark" title="换单备注"/>
         <field use="lw-list-label" width="100" name="m_vsl_voy" title="船名船次"/>
         <field use="lw-list-label" width="100" name="s_vsl_voy" title="甩箱船名船次"/>
-        <field use="lw-list-label" width="100" name="transit_port" title="中转港"/>
+        <field use="lw-list-label" width="100" name="transit_port_name" title="中转港"/>
         <field use="lw-list-label" width="180" name="transaction_path" title="交易路径"/>
         <field use="lw-list-label" width="100" name="terminal_trade_terms" title="终端贸易条款"/>
         <field use="lw-list-label" width="100" name="factory_trade_terms" title="工厂端贸易条款"/>

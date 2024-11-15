@@ -30,7 +30,18 @@
                         ]]>
                     </attribute>
                 </button>
-
+                <button title="批量更新账套" titleCode="button.tm_order_base_search_line.tm_batch_update_new_ac_set_open" use="lw-button" event="action" action="tm_batch_update_new_ac_set_open" dialogSize="small" afterActionEvents="" >
+                    <attribute name="auxJs">
+                        <![CDATA[
+                          var aux = {
+                            ob_list:$$.tm_order_base_search_head.selection,
+                            selectAll:$$.line1.selectAll
+                          }
+                          aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button title="添加至运单" titleCode="button.tm_order_base_search_line.tm_add_to_shipment_open" use="lw-button" event="action" action="tm_add_to_shipment_open" afterActionEvents=""/>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
                 <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>

@@ -89,8 +89,8 @@
                 <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_order_release_search.field.order_line_no" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_order_release_search.field.product_name" width="100"/>
                 <field use="lw-list-label" name="source_location_name" title="提货地" titleCode="layout.tm_order_release_search.field.source_location_name" width="100"/>
-                <field use="lw-list-label" name="put_away_zone_code" title="库区编码" titleCode="layout.tm_order_release_search.field.put_away_zone_code" width="100"/>
-                <field use="lw-list-label" name="warehouse_code" title="仓库编码" titleCode="layout.tm_order_release_search.field.warehouse_code" width="100"/>
+                <field use="lw-list-label" name="reservoir_area_code" title="库区编码" titleCode="layout.tm_order_release_search.field.reservoir_area_code" width="100"/>
+                <field use="lw-list-label" name="warehouse_refer_code" title="仓库编码" titleCode="layout.tm_order_release_search.field.warehouse_code" width="100"/>
                 <field use="lw-list-label" name="warehouse_name" title="仓库名称" titleCode="layout.tm_order_release_search.field.warehouse_name" width="100"/>
                 <field use="lw-list-label" name="lot_no" title="柜号" titleCode="layout.tm_order_release_search.field.lot_no" width="100"/>
                 <field use="lw-list-label" name="free_qty" title="免费片数" titleCode="layout.tm_order_release_search.field.free_qty" width="100"/>
