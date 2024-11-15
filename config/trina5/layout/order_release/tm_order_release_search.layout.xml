@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_order_release_search" title="运输订单" titleCode="layout.tm_order_release_search" use="lw-search-layout" query="tm_order_release_query" pageLayout="tm_transaction_demand_page" keyFields="" loadData="false" afterPagingRawEvent="line.refresh">
+<layout name="tm_order_release_search" title="运输订单" titleCode="layout.tm_order_release_search" use="lw-search-layout" query="tm_order_release_query" pageLayout="tm_transaction_demand_page" keyFields="" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
         <button title="订单确认" titleCode="button.tm_order_release_search.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_order_release_search.refresh" confirmMessage="确认操作？">
             <attribute name="enabledJs">
@@ -18,6 +18,25 @@
                   }
                   ena;
                 ]]>
+            </attribute>
+        </button>
+        <button title="取消确认" titleCode="button.tm_order_release_search.tm_support_or_confirm_cancel" use="lw-button" event="action" permission="" action="tm_support_or_confirm_cancel" dialogSize="tiny" afterActionEvents="tm_order_release_search.refresh" confirmMessage="确认取消？">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tm_order_release_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.confirm_status != 'OR_CONFIRMED'){
+                    ena = false;
+                  }
+                  if(row.dispatch_status == 'OR_PLANNED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
             </attribute>
         </button>
     </toolbar>

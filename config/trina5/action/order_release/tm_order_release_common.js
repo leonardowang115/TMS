@@ -151,53 +151,62 @@ actions.tm_support_or_confirm_cancel = function($,namespace, request, response) 
 
     for (var i = 0; i < rows.length; i++) {
         // 1、校验订单确认状态和批量调度状态
-        if (rows[i].user_defined1_icon_gid != 'TRINA.OR_CONFIRMED') {
-            error1_list.add(rows[i].order_release_xid);
+        if (rows[i].confirm_status != 'OR_CONFIRMED') {
+            error1_list.add(rows[i].order_no);
             continue;
         }
-        if (rows[i].user_defined2_icon_gid == 'TRINA.OR_PLANNED') {
-            error2_list.add(rows[i].order_release_xid);
+        if (rows[i].dispatch_status == 'OR_PLANNED') {
+            error2_list.add(rows[i].order_no);
             continue;
         }
         // 2、校验是否已生成运单
-        var shipment_list = $.queryService.select("tms_shipment").eq("order_release_gid",rows[i].order_release_gid).findAll("shipment_gid");
+        var shipment_list = $.queryService.select("tm_shipment").eq("order_release_id",rows[i].id).findAll("id");
         if (shipment_list.length > 0) {
-            error3_list.add(rows[i].order_release_xid);
+            error3_list.add(rows[i].order_no);
             continue;
         }
         // 3、构造更新数据
-        rows[i].user_defined1_icon_gid = 'TRINA.OR_CANCEL';
-        success_list.add(rows[i].order_release_xid);
+        rows[i].confirm_status = 'OR_CANCEL';
+        success_list.add(rows[i].order_no);
         update_list.add(rows[i]);
     }
     if (update_list.length <= 0) {
-        var message='操作失败：'
+        var message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm.operate_fail");
         if (error1_list.length > 0) {
-            message = message + '订单' + error1_list + '未确认，无法取消确认；'
+            //message = message + '订单' + error1_list + '未确认，无法取消确认；'
+            message+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm_cancel.not_confirmed",[error1_list],'默认内容');
         }
         if (error2_list.length > 0) {
-            message = message + '订单' + error2_list + '已调度，无法取消确认；'
+            //message = message + '订单' + error2_list + '已调度，无法取消确认；'
+            message+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm_cancel.beed_dispatched",[error2_list],'默认内容');
         }
         if (error3_list.length > 0) {
-            message = message + '订单' + error3_list + '已生成运单，无法取消确认；'
+            //message = message + '订单' + error3_list + '已生成运单，无法取消确认；'
+            message+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm_cancel.have_shipment",[error3_list],'默认内容');
         }
         response.message = message;
         response.code = "error";
     }else {
-        $.queryService.batchUpdate("tms_order_release",update_list,"user_defined1_icon_gid");
-        var message='操作成功';
+        $.queryService.batchUpdate("tm_order_release",update_list,"confirm_status");
+        var message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm.success")
         var code = "none";
         if (error1_list.length > 0 || error2_list.length > 0 || error3_list.length > 0) {
-            message = '订单' + success_list + '确认成功';
+            //message = '订单' + success_list + '确认成功';
+            message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm_cancel.confirm_success",[success_list],'默认内容')
             code = 'error';
             if (error1_list.length > 0) {
-                message = message + '订单' + error1_list + '未确认，无法取消确认；'
+                //message = message + '订单' + error1_list + '未确认，无法取消确认；'
+                message+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm_cancel.not_confirmed",[error1_list],'默认内容');
             }
             if (error2_list.length > 0) {
-                message = message + '订单' + error2_list + '已调度，无法取消确认；'
+                //message = message + '订单' + error2_list + '已调度，无法取消确认；'
+                message+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm_cancel.beed_dispatched",[error2_list],'默认内容');
+
             }
             if (error3_list.length > 0) {
-                message = message + '订单' + error3_list + '已生成运单，无法取消确认；'
+                //message = message + '订单' + error3_list + '已生成运单，无法取消确认；'
+                message+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm_cancel.have_shipment",[error3_list],'默认内容');
+
             }
         }
         response.message = message;
