@@ -396,7 +396,11 @@
 
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
-  <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" />
-  <event_handler namespace="md_system_query" event_name="QUERY_UPDATE_BEFORE" handler="mdSystemQueryUpdateBefore" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <event_handler namespace="md_system_query" event_name="QUERY_UPDATE_BEFORE" handler="mdSystemQueryUpdateBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <!-- 参数配置 -->
+  <event_handler namespace="md_base_data_query" event_name="QUERY_INSERT_BEFORE" handler="mdbasedataQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <!-- scp组件发货通知 -->
   <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" />
 </datas>
