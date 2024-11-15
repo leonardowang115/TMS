@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="运输订单">
+    <fields>
+       <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.md_pack_information.order_no" name="order_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+      
+      <!-- 业务信息 -->
+        <string length="200" name="pallet_number" titleCode="model.md_pack_information.pallet_number" nullable="true" primaryKey="false" verboseName="托盘号"/>
+        <string length="200" name="srm_id" titleCode="model.md_pack_information.srm_id" nullable="true" primaryKey="false" verboseName="SRM唯一标识"/>
+        <string length="200" name="business_type" titleCode="model.md_pack_information.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <string length="200" name="project_code" titleCode="model.md_pack_information.project_code" nullable="true" primaryKey="false" verboseName="项目编码"/>
+        <string length="200" name="batch_no" titleCode="model.md_pack_information.batch_no" nullable="true" primaryKey="false" verboseName="批次"/>
+        <string length="200" name="site_no" titleCode="model.md_pack_information.site_no" nullable="true" primaryKey="false" verboseName="地块"/>
+        <string length="200" name="supplier" titleCode="model.md_pack_information.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
+        <string length="200" name="source_location_name" titleCode="model.md_pack_information.source_location_name" nullable="true" primaryKey="false" verboseName="提货地址"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="number" titleCode="model.md_pack_information.number" nullable="true" primaryKey="false" verboseName="集装箱/车数"/>
+        <string length="200" name="equipment" titleCode="model.md_pack_information.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
+        <string length="200" name="package_type" titleCode="model.md_pack_information.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
+
+        <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.md_pack_information_line.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_allet" titleCode="model.md_pack_information_line.volume_per_allet" nullable="true" primaryKey="false" verboseName="单支重量"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.md_pack_information_line.length" nullable="true" primaryKey="false" verboseName="长"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.md_pack_information_line.width" nullable="true" primaryKey="false" verboseName="宽"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.md_pack_information_line.height" nullable="true" primaryKey="false" verboseName="高"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.md_pack_information_line.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量"/>
+        <string length="200" name="attribute1" titleCode="model.md_pack_information.attribute1" nullable="true" primaryKey="false" verboseName="备用字段"/>
+        <string length="200" name="attribute2" titleCode="model.md_pack_information.attribute2" nullable="true" primaryKey="false" verboseName="备用字段"/>
+        <string length="200" name="attribute3" titleCode="model.md_pack_information.attribute3" nullable="true" primaryKey="false" verboseName="备用字段"/>
+
+
+    </fields>
+</model>
