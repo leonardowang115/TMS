@@ -73,7 +73,7 @@
                <attribute name="copyTo" value="currency,currencyName"></attribute>
             </field>          
           <field name="remark" title="备注" use="lw-list-text"  width="150" titleCode="layout.tm_abnormal_event_page.field.remark"/>
-          <field name="files" title="文件" use="lw-list-upload-file"  width="150" titleCode="layout.tm_abnormal_event_page.field.files"/>
+          <field name="files" title="文件" use="lw-list-upload-file"  width="150" titleCode="layout.tm_abnormal_event_page.field.files" shadowColumn="true"/>
     </list>
   </lw-tabs>
     <lw-tabs filter="IncludeFilter" _include="tm_abnormal_event_correction_search" />
