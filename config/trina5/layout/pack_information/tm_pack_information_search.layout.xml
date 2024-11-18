@@ -5,8 +5,8 @@ keyFields="order_no,pallet_number" loadData="true">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_pack_information_query/new"/>
       <lw-button-group title="导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
-            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_vehicle_import" noSelection="true"/>
-            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\md_vehicle_import" noSelection="true" 
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\pack_information_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\pack_information_import" noSelection="true" 
             afterActionEvents="tm_pack_information_search.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
@@ -15,8 +15,13 @@ keyFields="order_no,pallet_number" loadData="true">
         </lw-button-group>
     </toolbar>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="true" viewColumn="true" height="350">
+        <attribute name="selectedJs">
+                <![CDATA[EventBus.$emit('lines.refresh');]]>
+        </attribute>
         <field use="lw-list-label" width="150" name="order_no" title="发货通知单号" titleCode="layout.tm_pack_information_search.field.order_no"/>
         <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_pack_information_search.field.pallet_number"/>
+        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_pack_information_search.field.business_type"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_pack_information_search.field.order_type"/>
         <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_pack_information_search.field.project_code" />
         <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_pack_information_search.field.batch_no"/>
         <field use="lw-list-label" width="150" name="site_no" title="地块" titleCode="layout.tm_pack_information_search.field.site_no"/>
@@ -40,9 +45,9 @@ keyFields="order_no,pallet_number" loadData="true">
      
     <div use="lw-tabs" colspan="24">
       <!-- 明细-->
-        <lw-inner-search name="cost" title="装箱明细" query="tm_pack_information_line" keyFields="product_name" loadData="true">
+        <lw-inner-search name="lines" title="装箱明细" query="tm_pack_information_line" keyFields="product_name" loadData="true">
             <dataset name="lines" query="tm_pack_information_line" master="true" dynamic="true">
-                <restriction abnormal_event_id.in.1="!var rows=$$.tm_pack_information_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
+                <restriction pack_information_id.in.1="!var rows=$$.tm_pack_information_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
             </dataset>
              <toolbar use="lw-search-form"></toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="pack_information_id">
