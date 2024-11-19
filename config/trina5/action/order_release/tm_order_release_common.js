@@ -296,3 +296,252 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update.update()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tmOrBatchUpdatePanelSubmit.success")
 }
+
+//运输订单-批量调度
+actions.tm_order_release_batch_scheduling = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("======选中的数据为"+common.toJson(rows))
+    rows.forEach(function (row) {
+        if (row.order_type.indexOf("国内")>=0){
+            //校验字段信息
+            common.tm_check_inland_batch_schedule($,row)
+            //分别生成运单
+            common.tm_inland_generate_shipment($,row)
+            //更新调度状态
+            $.queryService.createUpdate("tm_order_release").eq("id", row.id)
+                .set("dispatch_status", "OR_PLANNED").update()
+        }else{
+            //字段校验
+            common.tm_check_oversea_batch_schedule($,row)
+            //生成运单
+            common.tm_oversea_generate_shipment($,row)
+            //更新调度状态
+            $.queryService.createUpdate("tm_order_release").eq("id", row.id)
+                .set("dispatch_status", "OR_PLANNED").update()
+        }
+
+    })
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_scheduling.success");
+    response.code = "none";
+}
+//国内订单批量调度字段校验
+common.tm_check_inland_batch_schedule=function ($,row) {
+    var attribute_map=common.hashMap(
+        "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
+        "channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
+        "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.source_location_name"),
+        "dest_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.dest_location_name"),
+        "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"),
+        "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.transport_mode"),
+        "land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id"),
+        "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.cost_center"),
+        "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.order_type"),
+        "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.business_type")
+    )
+    attribute_map.forEach(function (key,value) {
+        if (common.isNullOrEmpty(row[key])){
+            //throw '订单号:'+row.order_release_xid+value+"不能为空"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
+        }
+    })
+
+    //判断是否已调度生成运单
+    var shipment_list=$.queryService.select("tm_shipment").eq("id",row.id).findAll("id");
+    if (shipment_list.length){
+        //throw '订单号:'+row.order_release_xid+"已调度完成,请刷新重试"
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no], "默认内容");
+
+    }
+}
+
+//国内订单生成运单的公共方法
+common.tm_inland_generate_shipment=function ($,row) {
+    var shipment_list=common.arrayList()
+    var shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
+    var shipment_map=common.tm_generate_shipment_body($,row)
+    shipment_map.put("shipment_no",shipment_no)
+    shipment_map.put("shipment_type","1")
+    shipment_map.put("source_location_id",row.source_location_id)
+    shipment_map.put("source_location_name",row.source_location_name)
+    shipment_map.put("dest_location_id",row.dest_location_id)
+    shipment_map.put("dest_location_name",row.dest_location_name)
+    shipment_map.put("port_of_source_location_id",row.port_of_source_location_id)
+    shipment_map.put("port_of_source_location_name",row.port_of_source_location_name)
+    shipment_map.put("port_of_dest_location_id",row.port_of_dest_location_id)
+    shipment_map.put("port_of_dest_location_name",row.port_of_dest_location_name)
+    shipment_map.put("or_remark",row.or_remark)
+    shipment_list.add(shipment_map)
+    logmsg("======生成的国内运单列表为"+common.toJson(shipment_list))
+    $.queryService.batchInsert("tm_shipment", shipment_list);
+}
+//构造运单的公共方法
+common.tm_generate_shipment_body=function($,row){
+    var shipment_map=common.hashMap()
+    shipment_map.put("order_release_id",row.id)
+    shipment_map.put("order_no",row.order_no)
+    shipment_map.put("order_base_id",row.order_base_id)
+    shipment_map.put("order_base_no",row.order_base_no)
+    shipment_map.put("clearing_company",row.clearing_company)
+    shipment_map.put("channel",row.channel)
+    shipment_map.put("project_id",row.project_id)
+    shipment_map.put("project_name",row.project_name)
+    shipment_map.put("project_code",row.project_code)
+    shipment_map.put("total_mw",row.total_mw)
+    shipment_map.put("pi_no",row.pi_no)
+    shipment_map.put("sub_pi",row.sub_pi)
+    shipment_map.put("supplier_id",row.supplier_id)
+    shipment_map.put("supplier_name",row.supplier_name)
+    shipment_map.put("carrier",row.carrier)
+    shipment_map.put("carrier_id",row.carrier_id)
+    shipment_map.put("bl_no",row.bl_no)
+    shipment_map.put("transport_mode",row.transport_mode)
+    shipment_map.put("cost_center",row.cost_center)
+    shipment_map.put("eflow",row.eflow)
+    shipment_map.put("order_type",row.order_type)
+    shipment_map.put("business_type",row.business_type)
+    shipment_map.put("early_pickup_date",row.early_pickup_date)
+    shipment_map.put("project_manager",row.project_manager)
+    shipment_map.put("equipment",row.equipment)
+    shipment_map.put("equipment_id",row.equipment_id)
+/*    shipment_map.put("land_rate_id",row.land_rate_id)
+    shipment_map.put("land_rate_remark",row.land_rate_remark)
+    shipment_map.put("land_rate_label",row.land_rate_label)*/
+    shipment_map.put("budget_number",row.budget_number)
+    shipment_map.put("currency",'CNY')
+    shipment_map.put("cost_center_attribute",row.cost_center_attribute)
+    shipment_map.put("item_goods",row.goods_info)
+    shipment_map.put("pallets",row.pallets)
+    shipment_map.put("weight_per_pallets",row.weight_per_pallets)
+    shipment_map.put("volume_per_pallets",row.volume_per_pallets)
+    shipment_map.put("lwh_per_pallets",row.lwh_per_pallets)
+    shipment_map.put("weight",row.weight)
+    shipment_map.put("volume",row.volume)
+    return shipment_map
+}
+
+//国际订单批量调度字段校验
+common.tm_check_oversea_batch_schedule=function ($,row) {
+    var attribute_map=common.hashMap(
+        "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
+        "channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
+        "sales_area",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sales_area"),
+        "module_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.module_type"),
+        "multimodal_transport",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.multimodal_transport"),
+        "inco_term",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.inco_term"),
+        "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.source_location_name"),
+        "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.carrier"),
+        "early_pickup_date",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.early_pickup_date"),
+        "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.bl_no"),
+        "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.transport_mode"),
+        "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.cost_center"),
+        "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.order_type"),
+        "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.business_type")
+    )
+    attribute_map.forEach(function (key,value) {
+        if (common.isNullOrEmpty(row[key])){
+            //throw '订单号:'+row.order_release_xid+value+"不能为空"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
+        }
+    })
+    //有项目号校验pi和sub_pi必填
+    if (!common.isNullOrEmpty(row.project_id)){
+        if (common.isNullOrEmpty(row.pi_number)){
+            //throw '订单号:'+row.order_release_xid+"PI不能为空"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.pi_not_empty", [row.order_no], "默认内容");
+
+        }else if(common.isNullOrEmpty(row.sub_pi_number)){
+            //throw '订单号:'+row.order_release_xid+"SUB_PI不能为空"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sub_pi_not_empty", [row.order_no], "默认内容");
+
+        }
+    }
+    //判断是否已调度生成运单
+    var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
+    if (shipment_list.length){
+        //throw '订单号:'+row.order_release_xid+"已调度完成,请刷新重试"
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.been_dispatched", [row.order_no], "默认内容");
+
+    }
+}
+//国际订单生成运单的公共方法
+common.tm_oversea_generate_shipment=function ($,row) {
+    var shipment_list=common.arrayList()
+    var shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
+    var shipment_map=common.tm_generate_oversea_shipment_body($,row)
+    shipment_map.put("shipment_no",shipment_no)
+    shipment_map.put("shipment_type","2")
+    shipment_map.put("source_location_id",row.source_location_id)
+    shipment_map.put("source_location_name",row.source_location_name)
+    shipment_map.put("dest_location_id",row.port_of_source_location_id)
+    shipment_map.put("dest_location_name",row.port_of_source_location_name)
+    shipment_map.put("currency",'CNY')
+    if (!common.isNullOrEmpty(row.tc_carrier_id)){
+        //订单拖车段承运商不为空时,拖车段运单承运商使用拖车承运商
+        shipment_map.put("carrier_id",row.tc_carrier_id)
+        shipment_map.put("carrier",row.tc_carrier)
+    }
+    shipment_list.add(shipment_map)
+    var shipment_map2=common.tm_generate_oversea_shipment_body($,row)
+    shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
+    shipment_map2.put("shipment_no",shipment_no)
+    shipment_map2.put("shipment_type","3")
+    shipment_map2.put("source_location_id",row.port_of_source_location_id)
+    shipment_map2.put("source_location_name",row.port_of_source_location_name)
+    shipment_map2.put("dest_location_id",row.port_of_dest_location_id)
+    shipment_map2.put("dest_location_name",row.port_of_dest_location_name)
+    shipment_map2.put("currency","USD")
+    shipment_list.add(shipment_map2)
+    var shipment_map3=common.tm_generate_oversea_shipment_body($,row)
+    shipment_no = "S"+$.businessNumberService.generateByCode("tms_shipment_xid");
+    shipment_map3.put("shipment_no",shipment_no)
+    shipment_map3.put("shipment_type","4")
+    shipment_map3.put("source_location_id",row.port_of_dest_location_id)
+    shipment_map3.put("source_location_name",row.port_of_dest_location_name)
+    shipment_map3.put("dest_location_id",row.dest_location_id)
+    shipment_map3.put("dest_location_name",row.dest_location_name)
+    shipment_map3.put("currency","USD")
+    shipment_list.add(shipment_map3)
+    logmsg("======生成的国际运单列表为"+common.toJson(shipment_list))
+    $.queryService.batchInsert("tm_shipment", shipment_list);
+}
+//国际运单体公共方法
+common.tm_generate_oversea_shipment_body=function ($,row) {
+    var shipment_map=common.hashMap()
+    shipment_map.put("order_release_id",row.id)
+    shipment_map.put("order_no",row.order_no)
+    shipment_map.put("order_base_id",row.order_base_id)
+    shipment_map.put("order_base_no",row.order_base_no)
+    shipment_map.put("clearing_company",row.clearing_company)
+    shipment_map.put("channel",row.channel)
+    shipment_map.put("project_id",row.project_id)
+    shipment_map.put("project_name",row.project_name)
+    shipment_map.put("project_code",row.project_code)
+    shipment_map.put("total_mw",row.total_mw)
+    shipment_map.put("pi_no",row.pi_no)
+    shipment_map.put("sub_pi",row.sub_pi)
+    shipment_map.put("supplier_id",row.supplier_id)
+    shipment_map.put("supplier_name",row.supplier_name)
+    shipment_map.put("carrier",row.carrier)
+    shipment_map.put("carrier_id",row.carrier_id)
+    shipment_map.put("bl_no",row.bl_no)
+    shipment_map.put("transport_mode",row.transport_mode)
+    shipment_map.put("cost_center",row.cost_center)
+    shipment_map.put("eflow",row.eflow)
+    shipment_map.put("order_type",row.order_type)
+    shipment_map.put("business_type",row.business_type)
+    shipment_map.put("early_pickup_date",row.early_pickup_date)
+    shipment_map.put("project_manager",row.project_manager)
+    shipment_map.put("equipment",row.equipment)
+    shipment_map.put("equipment_id",row.equipment_id)
+    shipment_map.put("budget_number",row.budget_number)
+    shipment_map.put("currency",'CNY')
+    shipment_map.put("cost_center_attribute",row.cost_center_attribute)
+    shipment_map.put("item_goods",row.goods_info)
+    shipment_map.put("pallets",row.pallets)
+    shipment_map.put("weight_per_pallets",row.weight_per_pallets)
+    shipment_map.put("volume_per_pallets",row.volume_per_pallets)
+    shipment_map.put("lwh_per_pallets",row.lwh_per_pallets)
+    shipment_map.put("weight",row.weight)
+    shipment_map.put("volume",row.volume)
+    return shipment_map
+}

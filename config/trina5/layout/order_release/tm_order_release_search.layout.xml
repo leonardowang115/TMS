@@ -67,6 +67,25 @@
                 ]]>
             </attribute>
         </button>
+        <button title="批量调度" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_order_release_search.refresh" confirmMessage="是否确认调度?">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_order_release_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.confirm_status != 'OR_CONFIRMED'){
+                        ena = false;
+                      }
+                      if(row.dispatch_status == 'OR_PLANNED'){
+                        ena = false;
+                      }
+                    })
+                  }
+                ena;
+            ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="true">

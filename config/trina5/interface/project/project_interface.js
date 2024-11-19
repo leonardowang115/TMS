@@ -31,6 +31,7 @@ actions.project_interface = function($, namespace, request, response){
             insert_project_map.put('project_code',data.projectCode)
             insert_project_map.put('description',data.description)
             insert_project_map.put('is_active',data.isActive)
+            insert_project_map.put('version',project_new[0].version)
             insert_project_map.put('effective_date',data.effectiveDate)
             insert_project_map.put('expiration_date',data.expirationDate)
             insert_project_map.put('data_source',"ERP")
