@@ -9,29 +9,29 @@
         <string name="last_update_date" verboseName="业务最后更新时间" length="100" titleCode="model.in_shipment.last_update_date" nullable="true" />
         <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.in_shipment.agent_id" nullable="true" />
         <string name="agent_name" verboseName="货代名称" length="100" titleCode="model.in_shipment.agent_name" nullable="true" />
-        <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.in_shipment.order_type" nullable="true" choicesCategory="order_type" />
-        <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.in_shipment.business_type" nullable="true" choicesCategory="business_type" />
-        <choice name="lane_type" verboseName="运输段类型" length="100" titleCode="model.in_shipment.lane_type" nullable="true" choicesCategory="lane_type" />
+        <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.in_shipment.order_type" nullable="true" choicesCategory="order_type_eumu" />
+        <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.in_shipment.business_type" nullable="true" choicesCategory="business_type_eumu" />
+        <choice name="lane_type" verboseName="运输段类型" length="100" titleCode="model.in_shipment.lane_type" nullable="true" choicesCategory="lane_type_eumu" />
         <string name="work_group" verboseName="物流工作组" length="100" titleCode="model.in_shipment.work_group" />
         <decimal name="total_qty" verboseName="总数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_qty" nullable="true" />
         <decimal name="total_volumn" verboseName="总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_volumn" />
         <decimal name="total_weight" verboseName="总毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_weight" />
         <decimal name="total_mw" verboseName="总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_mw" />
-        <choice name="transport_mode" verboseName="运输类型" length="100" titleCode="model.in_shipment.transport_mode" nullable="true" choicesCategory="transport_mode" />
+        <choice name="transport_mode" verboseName="运输类型" length="100" titleCode="model.in_shipment.transport_mode" nullable="true" choicesCategory="transport_mode_eumu" />
         <string name="truck_mode" verboseName="卡车类型" length="100" titleCode="model.in_shipment.truck_mode" nullable="true" />
         <string name="truck_no" verboseName="车牌" length="100" titleCode="model.in_shipment.truck_no" />
         <string name="driver_name" verboseName="司机" length="100" titleCode="model.in_shipment.driver_name" />
         <string name="driver_phone" verboseName="司机电话" length="100" titleCode="model.in_shipment.driver_phone" />
         <string name="source_location_id" verboseName="起运地ID" length="100" titleCode="model.in_shipment.source_location_id" nullable="true" />
         <string name="source_location_name" verboseName="起运地" length="100" titleCode="model.in_shipment.source_location_name" nullable="true" />
-        <choice name="sour_location_type" verboseName="起运地类型" length="100" titleCode="model.in_shipment.sour_location_type" choicesCategory="sour_location_type" />
+        <choice name="sour_location_type" verboseName="起运地类型" length="100" titleCode="model.in_shipment.sour_location_type" choicesCategory="location_type_eumu" />
         <string name="sour_stock_code" verboseName="起运仓代码" length="100" titleCode="model.in_shipment.sour_stock_code" />
         <string name="sour_location_country" verboseName="起运地国家" length="100" titleCode="model.in_shipment.sour_location_country" />
         <string name="sour_location_postal" verboseName="起运地邮编" length="100" titleCode="model.in_shipment.sour_location_postal" />
         <string name="sour_location_description" verboseName="起运地地址" length="100" titleCode="model.in_shipment.sour_location_description" />
         <string name="dest_location_id" verboseName="目的地ID" length="100" titleCode="model.in_shipment.dest_location_id" />
         <string name="dest_location_name" verboseName="目的地" length="100" titleCode="model.in_shipment.dest_location_name" nullable="true" />
-        <choice name="dest_location_type" verboseName="目的地类型" length="100" titleCode="model.in_shipment.dest_location_type" choicesCategory="dest_location_type" />
+        <choice name="dest_location_type" verboseName="目的地类型" length="100" titleCode="model.in_shipment.dest_location_type" choicesCategory="location_type_eumu" />
         <string name="dest_stock_code" verboseName="目的仓代码" length="100" titleCode="model.in_shipment.dest_stock_code" />
         <string name="dest_location_country" verboseName="目的地国家" length="100" titleCode="model.in_shipment.dest_location_country" nullable="true" />
         <string name="dest_location_postal" verboseName="目的地邮编" length="100" titleCode="model.in_shipment.dest_location_postal" nullable="true" />

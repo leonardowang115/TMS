@@ -137,3 +137,4 @@ httpHandlers.pack_information= {
     }
 }
 httpHandlers.pack_information.user = "DEFAULT.ADMIN"
+

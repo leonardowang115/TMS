@@ -9,27 +9,27 @@
     <field use="lw-list-select" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_search.execute_bu" width="100" category="bu" enabled="false"/>
     <field use="lw-list-date" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_shipment_search.last_update_date" width="120" type="date" enabled="false"/>
     <field use="lw-list-label" name="agent_name" title="货代名称" titleCode="layout.in_shipment_search.agent_name" width="100" enabled="false"/>
-    <field use="lw-list-select" name="order_type" title="订单类型" titleCode="layout.in_shipment_search.order_type" width="100" category="order_type" enabled="false"/>
-    <field use="lw-list-select" name="business_type" title="业务类型" titleCode="layout.in_shipment_search.business_type" width="100" category="business_type" enabled="false"/>
-    <field use="lw-list-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" width="100" category="lane_type" enabled="false"/>
+    <field use="lw-list-select" name="order_type" title="订单类型" titleCode="layout.in_shipment_search.order_type" width="100" category="order_type_eumu" enabled="false"/>
+    <field use="lw-list-select" name="business_type" title="业务类型" titleCode="layout.in_shipment_search.business_type" width="100" category="business_type_eumu" enabled="false"/>
+    <field use="lw-list-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" width="100" category="lane_type_eumu" enabled="false"/>
     <field use="lw-list-label" name="work_group" title="物流工作组" titleCode="layout.in_shipment_search.work_group" width="100" enabled="false"/>
     <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_shipment_search.total_qty" width="100"/>
     <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_shipment_search.total_volumn" width="100"/>
     <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.in_shipment_search.total_weight" width="100"/>
     <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_shipment_search.total_mw" width="100"/>
-    <field use="lw-list-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" width="100" category="transport_mode" enabled="false"/>
+    <field use="lw-list-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" width="100" category="transport_mode_eumu" enabled="false"/>
     <field use="lw-list-label" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_search.truck_mode" width="100"/>
     <field use="lw-list-label" name="truck_no" title="车牌" titleCode="layout.in_shipment_search.truck_no" width="100"/>
     <field use="lw-list-label" name="driver_name" title="司机" titleCode="layout.in_shipment_search.driver_name" width="100"/>
     <field use="lw-list-label" name="driver_phone" title="司机电话" titleCode="layout.in_shipment_search.driver_phone" width="100"/>
-    <field use="lw-list-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_search.sour_location_type" width="100" category="sour_location_type" enabled="false"/>
+    <field use="lw-list-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_search.sour_location_type" width="100" category="location_type_eumu" enabled="false"/>
     <field use="lw-list-label" name="source_location_name" title="起运地" titleCode="layout.in_shipment_search.source_location_name" width="100"/>
     <field use="lw-list-label" name="sour_stock_code" title="起运仓代码" titleCode="layout.in_shipment_search.sour_stock_code" width="100"/>
     <field use="lw-list-label" name="sour_location_country" title="起运地国家" titleCode="layout.in_shipment_search.sour_location_country" width="100"/>
     <field use="lw-list-label" name="sour_location_postal" title="起运地邮编" titleCode="layout.in_shipment_search.sour_location_postal" width="100"/>
     <field use="lw-list-label" name="sour_location_description" title="起运地地址" titleCode="layout.in_shipment_search.sour_location_description" width="100"/>
     <field use="lw-list-label" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_search.dest_location_name" width="100"/>
-    <field use="lw-list-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_shipment_search.dest_location_type" width="100" category="dest_location_type" enabled="false"/>
+    <field use="lw-list-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_shipment_search.dest_location_type" width="100" category="location_type_eumu" enabled="false"/>
     <field use="lw-list-label" name="dest_stock_code" title="目的仓代码" titleCode="layout.in_shipment_search.dest_stock_code" width="100"/>
     <field use="lw-list-label" name="dest_location_country" title="目的地国家" titleCode="layout.in_shipment_search.dest_location_country" width="100"/>
     <field use="lw-list-label" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_search.dest_location_postal" width="100"/>

@@ -37,7 +37,7 @@ actions.abnormal_event_handle = function($, namespace, request, response) {
     rows.forEach(function(row){
         //如果状态等于处理驳回
         if(row.status=="ProcessingReject"){
-             $.queryService.createUpdate("tm_abnormal_event").set("status","Submitted").set("processing_stage","Logistics").eq("id", row.id).update();
+             $.queryService.createUpdate("tm_abnormal_event").set("status","Submitted").set("processing_stage","TRINA.LOG_AUDIT").eq("id", row.id).update();
         }
         var map=common.hashMap();
         //处理时间为空，则为当前时间
@@ -90,21 +90,21 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
         }
         
         //===新建时承运商操作或者物流驳回，异常状态更新为[已提交]，处理阶段更新为[物流];
-        if((row.processing_stage=="Carrier" && row.status=="New") || row.status=="LogisticsReject"){
+        if((row.processing_stage=="TRINA.SER_AUDIT" && row.status=="New") || row.status=="LogisticsReject"){
             map.put("status","Submitted");//异常状态-已提交
-            map.put("processing_stage","Logistics");//处理阶段
+            map.put("processing_stage","TRINA.LOG_AUDIT");//处理阶段
         }
         
         if(row.status=="CustomsReject"){
             //单证/关务驳回
             map.put("status","Processing");//异常状态-处理中
-            map.put("processing_stage","Customs");//处理阶段
+            map.put("processing_stage","TRINA.CUSTOMOS_AUDIT");//处理阶段
         }
 
         if(row.status=="PurchaseReject"){
             //采购驳回
             map.put("status","Processing");//异常状态-处理中
-            map.put("processing_stage","Purchase");//处理阶段
+            map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段
         }
          //获取运单、订单用户信息；查询用户
          logger.info("=====row.shipment======"+row.shipment_id)
@@ -145,18 +145,18 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
         logger.info("=====row.shipment======"+aux.pass+"==="+aux.correction)
        if(aux.pass=="Reject"){
              customsMap.put("status","LogisticsReject");//状态-物流驳回
-             customsMap.put("processing_stage","Carrier");//处理阶段-承运商
+             customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商
         
         }else if(aux.pass=="Pass" && aux.correction=="Correction"){
              customsMap.put("status","ProcessingReject");//状态-处理中
-             customsMap.put("processing_stage","Carrier");//处理阶段-承运商  
+             customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商  
 
         }else if(aux.pass=="Pass" && aux.correction=="Pass"){//如果物流认同异常，并认同整改意见，则表示全部通过
             //查询是否有费用信息,如果不存在费用则直接关闭、处理阶段变成已完成
             var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
             if(dates.size()==0){
                 customsMap.put("status","Closed");
-                customsMap.put("processing_stage","Complete");
+                customsMap.put("processing_stage","TRINA.SH_FIN_APPROVED");
             }else{
              //在系统参数管理表中，查询单证/关无费用是否存在。
                var totleBill=0;
@@ -168,12 +168,12 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
                 //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
                 if(totleBill>0){
                     customsMap.put("status","Processing");
-                    customsMap.put("processing_stage","Customs");
+                    customsMap.put("processing_stage","TRINA.CUSTOMOS_AUDIT");
                     customsMap.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
                     customsMap.put("customs_approver_name",aux.approveruser);//单证、关务姓名
                 }else{
                     customsMap.put("status","Processing");
-                    customsMap.put("processing_stage","Purchase");
+                    customsMap.put("processing_stage","TRINA.PUR_AUDIT");
                     customsMap.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购用户
                     customsMap.put("purchase_approver_name",aux.purchaseuser);//采购姓名
                 }
@@ -224,12 +224,12 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
     
         if(row.status=="New"){
             //===新建时物流操作，根据是否有费用审批 将状态更新为[处理中]或[已关闭];
-             if(row.processing_stage=="Logistics"){
+             if(row.processing_stage=="TRINA.LOG_AUDIT"){
                  //查询是否有费用信息,如果不存在费用则直接关闭、处理阶段变成已完成
                 var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
                 if(dates.size()==0){
                     customsMap.put("status","Closed");
-                    customsMap.put("processing_stage","Complete");
+                    customsMap.put("processing_stage","TRINA.SH_FIN_APPROVED");
                 }else{
                     //在系统参数管理表中，查询单证/关无费用是否存在。
                     var totleBill=0;
@@ -243,12 +243,12 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
                     //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
                     if(totleBill>0){
                         map.put("status","Processing");
-                        map.put("processing_stage","Customs");
+                        map.put("processing_stage","TRINA.CUSTOMOS_AUDIT");
                         map.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
                         map.put("customs_approver_name",aux.approveruser);//单证、关务姓名
                     }else{
                         map.put("status","Processing");
-                        map.put("processing_stage","Purchase");
+                        map.put("processing_stage","TRINA.PUR_AUDIT");
                         map.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购用户
                         map.put("purchase_approver_name",aux.purchaseuser);//采购姓名
                     }    
@@ -259,13 +259,13 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
             if(row.status=="CustomsReject"){
                 //单证/关务驳回
                 map.put("status","Processing");//异常状态-处理中
-                map.put("processing_stage","Customs");//处理阶段
+                map.put("processing_stage","TRINA.CUSTOMOS_AUDIT");//处理阶段
             }
 
             if(row.status=="PurchaseReject"){
                 //采购驳回
                 map.put("status","Processing");//异常状态-处理中
-                map.put("processing_stage","Purchase");//处理阶段
+                map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段
             }
         }
 
@@ -302,19 +302,19 @@ actions.abnormal_event_customs__approver = function($, namespace, request, respo
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
         if(aux.pass=="Pass"){//审批通过
             map.put("status","Processing");//异常状态-处理中
-            map.put("processing_stage","Purchase");//处理阶段-采购
+            map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段-采购
         
         }else{
             if(userDate!=null){
                 //处理阶段
                 if(userDate.role__role_name=="承运商"){
-                    map.put("processing_stage","Carrier");
+                    map.put("processing_stage","TRINA.SER_AUDIT");
 
                 }else if(userDate.role__role_name=="物流"){
-                    map.put("processing_stage","Logistics");
+                    map.put("processing_stage","TRINA.LOG_AUDIT");
 
                 }else{
-                    map.put("processing_stage","Carrier");
+                    map.put("processing_stage","TRINA.SER_AUDIT");
                 }
             }
             //驳回操作
@@ -360,19 +360,19 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
         if(aux.pass=="Pass"){//审批通过
             map.put("status","Closed");//异常状态-关闭
-            map.put("processing_stage","Complete");//处理阶段-处理完成
+            map.put("processing_stage","TRINA.SH_FIN_APPROVED");//处理阶段-处理完成
         
         }else{
             if(userDate!=null){
                 //处理阶段
                 if(userDate.role__role_name=="承运商"){
-                    map.put("processing_stage","Carrier");
+                    map.put("processing_stage","TRINA.SER_AUDIT");
 
                 }else if(userDate.role__role_name=="物流"){
-                    map.put("processing_stage","Logistics");
+                    map.put("processing_stage","TRINA.LOG_AUDIT");
 
                 }else{
-                    map.put("processing_stage","Carrier");
+                    map.put("processing_stage","TRINA.SER_AUDIT");
                 }
             } 
             //驳回操作
@@ -430,13 +430,13 @@ actions.abnormal_new_save = function($, namespace, request, response) {
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
             if(userDate!=null){
                 if(userDate.role__role_name=="承运商"){
-                    headerMap.put("processing_stage","Carrier");
+                    headerMap.put("processing_stage","TRINA.SER_AUDIT");
     
                 }else if(userDate.role__role_name=="物流"){
-                    headerMap.put("processing_stage","Logistics");
+                    headerMap.put("processing_stage","TRINA.LOG_AUDIT");
 
                 }else{
-                   headerMap.put("processing_stage","Carrier");
+                   headerMap.put("processing_stage","TRINA.SER_AUDIT");
                 }
             }   
             headerMap.put("status","New");//异常状态

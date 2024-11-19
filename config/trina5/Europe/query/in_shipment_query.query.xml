@@ -8,4 +8,5 @@
     </item>
     <string name="source_type" isExp="true" dbColumn="''"/>
     <string name="dest_type" isExp="true" dbColumn="''"/>
+    <join name="execbu" model="md_org_businessunit_query" localKey="execute_bu" referKey="code" fetch="name"/>
 </query>
