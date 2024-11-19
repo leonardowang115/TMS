@@ -8,7 +8,10 @@
         <item title="交通港" link="/l/md_port_search"/>
         <item title="仓库库区" link="/l/md_warehouse_all_search"/>
         <item title="运输地点" link="/l/md_transportation_search"/>
-        <item title="系统参数管理" link="/l/md_base_data_search"/>
+      </menu>
+      <menu title="物料" icon="address-book" order="10">
+        <item title="物料" link="/l/md_product_search"/>
+
       </menu>
       <menu title="参与者" icon="address-book" order="10">
         <item title="参与者" link="/l/md_party_search"/>
@@ -37,11 +40,12 @@
         <item title="车辆" link="/l/md_vehicle_search"/>
       </menu>
       <item title="外部系统" link="/l/md_system_search"/>
+      <item title="系统参数管理" link="/l/md_base_data_search"/>
     </menu>
      <menu title="发货通知" icon="list" order="10">
        <item title="SCP发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
        <item title="SRM装箱资料" link="/l/tm_pack_information_search"/>
-       <item title="SRM发货通知" link="/l/tm_pack_information_search"/>
+       <item title="SRM国际支架发货通知" link="/l/tm_srm_shipping_advice_search"/>
     </menu>
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
     <item title="运输订单" link="/l/tm_order_release_search"/>

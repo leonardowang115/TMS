@@ -5,7 +5,7 @@
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_abnormal_event.code" name="code" nullable="true" primaryKey="false" verboseName="系统代码"/>
         <choice choicesCategory="abnormal_status" decimalPlaces="0" length="100" name="status" titleCode="model.tm_abnormal_event.status" nullable="true" primaryKey="false" verboseName="状态" defaultValue="New"/>
-        <choice choicesCategory="processing_stage" decimalPlaces="0" length="100" name="processing_stage" titleCode="model.tm_abnormal_event.processing_stage" nullable="true" primaryKey="false" verboseName="处理阶段" defaultValue="Carrier"/>
+        <choice choicesCategory="audit_stage" decimalPlaces="0" length="100" name="processing_stage" titleCode="model.tm_abnormal_event.processing_stage" nullable="true" primaryKey="false" verboseName="处理阶段" defaultValue="TRINA.SER_AUDIT"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>

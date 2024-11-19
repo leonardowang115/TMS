@@ -9,7 +9,7 @@
               var ret = false, totle=0;
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.processing_stage=='Carrier' || row.processing_stage=='Logistics' || row.processing_stage=='ProcessingReject') {
+                    if (row.processing_stage=='TRINA.SER_AUDIT' || row.processing_stage=='TRINA.LOG_AUDIT' || row.status=='ProcessingReject') {
                       totle = 0;
                     }else{
                       totle +=1;
@@ -36,7 +36,7 @@
               var ret = false, totle=0;
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if ((row.status=='New' && row.processing_stage=='Carrier') || row.status=='CustomsReject' || row.status=='PurchaseReject' || row.status=='LogisticsReject') {
+                    if ((row.status=='New' && row.processing_stage=='TRINA.SER_AUDIT') || row.status=='CustomsReject' || row.status=='PurchaseReject' || row.status=='LogisticsReject') {
                       totle = 0;
                     }else{
                       totle +=1;
@@ -56,7 +56,7 @@
                     var ret = false, totle=0;
                     if ($.selection.length >=1){
                         $.selection.forEach(function(row) {
-                          if (row.status=='Submitted' && row.processing_stage=='Logistics') {
+                          if (row.status=='Submitted' && row.processing_stage=='TRINA.LOG_AUDIT') {
                             totle = 0;
                           }else{
                             totle +=1;
@@ -108,7 +108,7 @@
               var ret = false, totle=0;
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if ((row.status=='New' && row.processing_stage=='Logistics') || row.status=='LogisticsReject') {
+                    if ((row.status=='New' && row.processing_stage=='TRINA.LOG_AUDIT') || row.status=='LogisticsReject') {
                       totle = 0;
                     }else{
                       totle +=1;
@@ -142,7 +142,7 @@
                   var ret = false, totle=0;
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
-                        if (row.status=='Processing' && row.processing_stage=='Customs') {
+                        if (row.status=='Processing' && row.processing_stage=='TRINA.CUSTOMOS_AUDIT') {
                           totle = 0;
                         }else{
                           totle +=1;
@@ -172,7 +172,7 @@
                   var ret = false, totle=0;
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
-                        if (row.status=='Processing' && row.processing_stage=='Purchase') {
+                        if (row.status=='Processing' && row.processing_stage=='TRINA.PUR_AUDIT') {
                           totle = 0;
                         }else{
                           totle +=1;
@@ -269,7 +269,7 @@
                 <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
                 <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                 <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
-                <field name="files"  title="文件" use="lw-list-upload-file" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files"/>
+                <field name="files"  title="文件" use="lw-list-upload-file" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files" shadowColumn="true" />
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>
@@ -285,7 +285,7 @@
                  <field name="processing_location"  title="处理地点" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.processing_location"/>
                  <field name="processing_person"  title="处理人" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.processing_person"/>
                  <field name="handling_measures"  title="处理措施" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.handling_measures"/>
-                 <field name="files"  title="文件" use="lw-list-upload-file" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files"/>
+                 <field name="files"  title="文件" use="lw-list-upload-file" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files" shadowColumn="true"/>
               </list>
             <paging use="lw-paging" />
         </lw-inner-search>
