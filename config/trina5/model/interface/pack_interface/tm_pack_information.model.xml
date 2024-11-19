@@ -11,12 +11,13 @@
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
-      
+        <string decimalPlaces="0" length="200" titleCode="model.md_pack_information.sale_notices_id" name="sale_notices_id" nullable="true" primaryKey="false" verboseName="销售发货通知id"/>
+        <string decimalPlaces="0" length="200" titleCode="model.md_pack_information.transfer_notices_id" name="transfer_notices_id" nullable="true" primaryKey="false" verboseName="调拨发货通知id"/>
       <!-- 业务信息 -->
         <string length="200" name="pallet_number" titleCode="model.md_pack_information.pallet_number" nullable="false" primaryKey="false" verboseName="托盘号"/>
         <string length="200" name="srm_id" titleCode="model.md_pack_information.srm_id" nullable="true" primaryKey="false" verboseName="SRM唯一标识"/>
-        <string length="200" name="order_type" titleCode="model.md_pack_information.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
-        <string length="200" name="business_type" titleCode="model.md_pack_information.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <string choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_srm_shipping_advice.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+        <choice choicesCategory="business_type" decimalPlaces="0" length="100" name="business_type" titleCode="model.md_pack_information.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
         <string length="200" name="project_code" titleCode="model.md_pack_information.project_code" nullable="true" primaryKey="false" verboseName="项目编码"/>
         <string length="200" name="batch_no" titleCode="model.md_pack_information.batch_no" nullable="true" primaryKey="false" verboseName="批次"/>
         <string length="200" name="site_no" titleCode="model.md_pack_information.site_no" nullable="true" primaryKey="false" verboseName="地块"/>
