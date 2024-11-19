@@ -11,22 +11,23 @@
     <field use="lw-text" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_page.agent_shipment_no" colspan="6" editable="true"/>
     <field use="lw-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_page.data_source" colspan="6" editable="true" category="data_source" enabled="false"/>
     <lw-date title="业务最后更新时间" titleCode="layout.in_shipment_page.last_update_date" use="lw-date" colspan="6" name="last_update_date" type="datetime" enabled="false" labelWidth="120"/>
-    <field use="lw-select" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_page.execute_bu" colspan="6" editable="true" category="bu" enabled="false"/>
+    <field use="lw-text" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_page.execute_bu" colspan="6" editable="true" />
+    <field use="lw-auto" name="execbu__name" title="执行BU名称" titleCode="layout.in_shipment_page.execbu__name" colspan="6" editable="true" api="md_org_businessunit_query/auto" template="${code!}-${name!}" copyFrom="code" copyTo="execute_bu" matchFields="code" valueField="code" optionLabelField="execbu__name" selectionOnly="true" enabledJs="true"/>
     <field use="lw-text" name="agent_name" title="货代名称" titleCode="layout.in_shipment_page.agent_name" colspan="6" editable="false" enabled="false"/>
-    <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_shipment_page.order_type" colspan="6" editable="true" category="order_type" enabled="false"/>
-    <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_shipment_page.business_type" colspan="6" editable="true" category="business_type" enabled="false"/>
-    <field use="lw-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_page.lane_type" colspan="6" editable="true" category="lane_type" enabled="false"/>
+    <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_shipment_page.order_type" colspan="6" editable="true" category="order_type_eumu" enabled="false"/>
+    <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_shipment_page.business_type" colspan="6" editable="true" category="business_type_eumu" enabled="false"/>
+    <field use="lw-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_page.lane_type" colspan="6" editable="true" category="lane_type_eumu" enabled="false"/>
     <field use="lw-auto" name="work_group" title="物流工作组" titleCode="layout.in_shipment_page.work_group" colspan="6" editable="true" api="md_org_workinggroup_query/auto" template="${code!}-${name!}" copyFrom="name" copyTo="work_group" matchFields="name" valueField="work_group" optionLabelField="work_group" selectionOnly="true" enabled="false"/>
     <field use="lw-text" name="total_qty" title="总数量" titleCode="layout.in_shipment_page.total_qty" colspan="6" editable="false" enabled="false"/>
     <field use="lw-text" name="total_volumn" title="总体积" titleCode="layout.in_shipment_page.total_volumn" colspan="6" editable="false" enabled="false"/>
     <field use="lw-text" name="total_weight" title="总毛重" titleCode="layout.in_shipment_page.total_weight" colspan="6" editable="false" enabled="false"/>
     <field use="lw-text" name="total_mw" title="总兆瓦" titleCode="layout.in_shipment_page.total_mw" colspan="6" editable="false" enabled="false"/>
-    <field use="lw-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_page.transport_mode" colspan="6" editable="true" category="transport_mode"/>
+    <field use="lw-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_page.transport_mode" colspan="6" editable="true" category="transport_mode_eumu"/>
     <field use="lw-auto" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_page.truck_mode" colspan="6" editable="true" api="md_equipment_truck_query/auto" template="${code!}-${name!}" copyFrom="name" copyTo="truck_mode" matchFields="name" valueField="truck_mode" optionLabelField="truck_mode" selectionOnly="true" enabledJs="true"/>
     <field use="lw-text" name="truck_no" title="车牌" titleCode="layout.in_shipment_page.truck_no" colspan="6" editable="true"/>
     <field use="lw-text" name="driver_name" title="司机" titleCode="layout.in_shipment_page.driver_name" colspan="6" editable="true"/>
     <field use="lw-text" name="driver_phone" title="司机电话" titleCode="layout.in_shipment_page.driver_phone" colspan="12" editable="true"/>
-    <field use="lw-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_page.sour_location_type" colspan="6" editable="true" category="sour_location_type"/>
+    <field use="lw-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_page.sour_location_type" colspan="6" editable="true" category="location_type_eumu"/>
     <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name" colspan="6" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code" enabled="false">
       <attribute name="masterFilter">
         <![CDATA[
@@ -45,7 +46,7 @@
     <field use="lw-text" name="sour_stock_code" title="起运仓代码" titleCode="layout.in_shipment_page.sour_stock_code" colspan="6" editable="false" enabled="false"/>
     <field use="lw-text" name="sour_location_postal" title="起运地邮编" titleCode="layout.in_shipment_page.sour_location_postal" colspan="6" editable="false" enabled="false"/>
     <field use="lw-text" name="sour_location_description" title="起运地地址" titleCode="layout.in_shipment_page.sour_location_description" colspan="18" editable="false" enabled="false"/>
-    <field use="lw-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_shipment_page.dest_location_type" colspan="6" editable="true" category="dest_location_type"/>
+    <field use="lw-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_shipment_page.dest_location_type" colspan="6" editable="true" category="location_type_eumu"/>
     <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name" colspan="6" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="true" afterSelectAction="set_sh_dest_warehouse_code" enabled="false">
       <attribute name="masterFilter">
         <![CDATA[
@@ -159,7 +160,7 @@
       <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100" category="data_source" enabled="false"/>
       <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_status_search.agent_shipment_no" width="100"/>
       <field use="lw-list-label" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_status_search.agent_shipment_line_no" width="100"/>
-      <field use="lw-list-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100" category="event_name" enabled="false"/>
+      <field use="lw-list-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100" category="ship_event_code_eumu" enabled="false"/>
       <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_search.agent_remark" width="100"/>
       <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="date"/>
       <field use="lw-list-label" name="event_date2" title="事件说明时间2" titleCode="layout.in_shipment_status_search.event_date2" width="100" enabledJs="false" editable="false" type="date"/>

@@ -428,12 +428,12 @@
     <choice category="business_type_eumu" seq="100" value="退运业务" label="退运业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="business_type_eumu" seq="100" value="售后业务" label="售后业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <!-- 附件类型 -->
-    <choice category="attachment_type" seq="100" value="BL" label="提单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <!-- <choice category="attachment_type" seq="100" value="BL" label="提单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="attachment_type" seq="100" value="PackingList" label="打包清单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="attachment_type" seq="100" value="Reservation" label="预留" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="attachment_type" seq="100" value="DeliveryInstruction" label="交货说明" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="attachment_type" seq="100" value="PerformaInvoice" label="形式发票" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-    <choice category="attachment_type" seq="100" value="CoomericalInvoice" label="正式发票" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="attachment_type" seq="100" value="CoomericalInvoice" label="正式发票" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" /> -->
     <!-- 运输业务类型 -->
     <choice category="transport_mode_eumu" seq="100" value="FTL" label="整车运输" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="transport_mode_eumu" seq="100" value="LTL" label="零担运输" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -725,4 +725,3 @@
   <!-- scp组件发货通知 -->
   <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" />
 </datas>
-

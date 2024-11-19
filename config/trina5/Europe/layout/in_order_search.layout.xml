@@ -28,7 +28,7 @@
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
     <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_order_search.data_source" width="100"/>
-    <field use="lw-list-label" name="execute_bu_label" title="执行BU" titleCode="layout.in_order_search.execute_bu" width="100"/>
+    <field use="lw-list-label" name="execbu__name" title="执行BU" titleCode="layout.in_order_search.execute_bu" width="100"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/>
     <field use="lw-list-label" name="opi_no" title="PO" titleCode="layout.in_order_search.opi_no" width="100"/>
