@@ -294,5 +294,5 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
         }
     }
     update.update()
-    response.message='更新成功'
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tmOrBatchUpdatePanelSubmit.success")
 }
