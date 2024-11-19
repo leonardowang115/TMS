@@ -721,3 +721,4 @@
   <!-- scp组件发货通知 -->
   <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" />
 </datas>
+
