@@ -296,6 +296,7 @@
   <choice category="channel" seq="100" value="Distribution" label="分销" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="channel" seq="100" value="Utiltiy" label="项目" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="channel" seq="100" value="RMA" label="RMA" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="channel" seq="100" value="Sample" label="Sample" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 附件类型 -->
   <choice category="attachment_type" seq="100" value="BL" label="提单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="attachment_type" seq="100" value="PackingList" label="打包清单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

@@ -214,3 +214,85 @@ actions.tm_support_or_confirm_cancel = function($,namespace, request, response) 
     }
 }
 
+//运输订单-信息确认-打开panel
+actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux=request.body.aux
+    if (aux.selectAll){
+        //throw '该功能不支持选择全部操作'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_or_BatchUpdateOpenPanel.not_select_all");
+    }
+    var map = common.hashMap();
+    if (rows.length > 1) {
+        map.put("clearing_company",null);
+        map.put("cost_center",null);
+        map.put("project_id",null);
+        map.put("supplier_id",null);
+        map.put("supplier_name",null);
+        map.put("source_location_name",null);
+        map.put("dest_location_name",null);
+        map.put("transport_mode",null);
+        map.put("remark",null);
+    }else {
+        map = rows[0];
+    }
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'oRBatchUpdatePanel',
+        'value': map
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'oRBatchUpdatePanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+//运输订单-信息更新-确认
+actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var rows=aux.rows
+    var panel=aux.oRBatchUpdatePanel
+    logmsg("====panel的值为"+common.toJson(panel))
+    var update_map=common.hashMap()
+    update_map.put("clearing_company",panel.clearing_company)
+    update_map.put("cost_center",panel.cost_center)
+    update_map.put("project_id",panel.project_id)
+    update_map.put("project_name",panel.project_name)
+    update_map.put("supplier_id",panel.supplier_id)
+    update_map.put("supplier_name",panel.supplier_name)
+    update_map.put("source_location_id",panel.source_location_id)
+    update_map.put("source_location_name",panel.source_location_name)
+    update_map.put("dest_location_id",panel.dest_location_id)
+    update_map.put("dest_location_name",panel.dest_location_name)
+    update_map.put("transport_mode",panel.transport_mode)
+    if (rows[0].order_type.indexOf("国际")>=0){
+        update_map.put("port_of_source_location_id",panel.port_of_source_location_id)
+        update_map.put("port_of_source_location_name",panel.port_of_source_location_name)
+        update_map.put("port_of_dest_location_id",panel.port_of_dest_location_id)
+        update_map.put("port_of_dest_location_name",panel.port_of_dest_location_name)
+    }
+    update_map.put("order_remark",panel.remark)
+    update_map.put("equipment_id",panel.equipment_id)
+    update_map.put("equipment",panel.equipment)
+    update_map.put("early_pickup_date",panel.early_pickup_date)
+    update_map.put("arrange_date",panel.arrange_date)
+    update_map.put("goods_info",panel.goods_info)
+    update_map.put("pi_no",panel.pi_number)
+    update_map.put("sub_pi",panel.sub_pi_number)
+    var order_release_id_list=common.arrayList()
+    rows.forEach(function (row) {
+        order_release_id_list.add(row.id)
+    })
+    var update = $.queryService.createUpdate("tm_order_release").in("id",order_release_id_list);
+    for (var key in update_map) {
+        if (order_release_id_list.size() > 1) {
+            if (!common.isNullOrEmpty(update_map[key])) {
+                update.set(key,update_map[key]);
+            }
+        }else {
+            update.set(key,update_map[key]);
+        }
+    }
+    update.update()
+    response.message='更新成功'
+}
