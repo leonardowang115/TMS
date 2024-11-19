@@ -128,7 +128,7 @@
     <dataset name="in_order_line_innersearch" query="in_order_line_query" master="true" dynamic="true">
       <restriction order_id.in.1="!var a= $$.in_order_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
     </dataset>
-    <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
+    <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.in_order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
       <toolbar use="lw-search-form" queryFieldsFromLayout="true">
         <button title="发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/manual_merge_release" auxJs="var aux = { data:$$.in_order_search.selection,type:'merge'}; aux"/>
       </toolbar>
