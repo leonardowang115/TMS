@@ -22,6 +22,7 @@
    <!-- 业务信息 -->
         <string length="200" name="order_type" titleCode="model.tm_shipment.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <string length="200" name="business_type" titleCode="model.tm_shipment.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <choice choicesCategory="delivery_mode" length="200" name="delivery_mode"  titleCode="model.tm_shipment.delivery_mode" nullable="false" primaryKey="false" verboseName="配送方式"/>
         <string length="200" name="channel" titleCode="model.tm_shipment.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
         <string length="200" name="project_id" titleCode="model.tm_shipment.project_id" nullable="true" primaryKey="false" verboseName="项目ID"/>
         <string length="200" name="project_code" titleCode="model.tm_shipment.project_code" nullable="true" primaryKey="false" verboseName="项目编号"/>

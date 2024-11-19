@@ -19,6 +19,7 @@
    <!-- 业务信息 -->
         <choice choicesCategory="order_base_status" length="200" name="status" titleCode="model.tm_order_base.status" nullable="false" primaryKey="false" verboseName="发放状态" defaultValue="new"/>
         <choice choicesCategory="order_release_type" length="200" name="order_type"  titleCode="model.tm_order_base.order_type" nullable="false" primaryKey="false" verboseName="订单类型"/>
+        <choice choicesCategory="delivery_mode" length="200" name="delivery_mode"  titleCode="model.tm_order_base.delivery_mode" nullable="false" primaryKey="false" verboseName="配送方式"/>
         <string length="200" name="business_type" titleCode="model.tm_order_base.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
         <string length="200" name="rr_quarter" titleCode="model.tm_order_base.rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
         <string length="200" name="channel" titleCode="model.tm_order_base.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
