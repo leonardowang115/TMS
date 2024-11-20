@@ -11,7 +11,6 @@
       </menu>
       <menu title="物料" icon="address-book" order="10">
         <item title="物料" link="/l/md_product_search"/>
-
       </menu>
       <menu title="参与者" icon="address-book" order="10">
         <item title="参与者" link="/l/md_party_search"/>
