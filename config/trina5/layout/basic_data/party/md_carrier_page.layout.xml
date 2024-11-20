@@ -11,10 +11,10 @@
       <lw-text name="english_name" title="英文全称" titleCode="layout.md_carrier_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>
 
-      <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_carrier_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" default="1" enabledJs="false"/>
-      <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_carrier_page.field.tbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
-      <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_carrier_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" default="1" enabledJs="false"/>
-      <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_carrier_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1" enabledJs="false"/>
+      <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_carrier_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" default="1" />
+      <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_carrier_page.field.tbu" labelWidth="90px" colspan="6" category="是否" default="1"  />
+      <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_carrier_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" default="1" />
+      <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_carrier_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1" />
       <lw-empty colspan="24"/>
 
       <lw-select name="type" title="参与者类型" titleCode="layout.md_carrier_page.field.party_type" labelWidth="90px" colspan="6" category="party_type" default="carrier" required="true" enabledJs="false"/>
