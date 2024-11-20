@@ -23,6 +23,7 @@
         <decimal name="event_number3" verboseName="事件说明数字3" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number3" />
         <decimal name="event_number4" verboseName="事件说明数字4" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number4" />
         <decimal name="event_number5" verboseName="事件说明数字5" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number5" />
+        <choice name="is_last" verboseName="是否最新" length="500" titleCode="model.in_shipment_status.is_last" choicesCategory="是否"/>
     </fields>
     <indices>
         <index>

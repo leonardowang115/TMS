@@ -33,6 +33,7 @@
         <field use="lw-list-label" name="event_number3" title="事件说明数字3" titleCode="layout.in_shipment_status_search.event_number3" width="100"/>
         <field use="lw-list-label" name="event_number4" title="事件说明数字4" titleCode="layout.in_shipment_status_search.event_number4" width="100"/>
         <field use="lw-list-label" name="event_number5" title="事件说明数字5" titleCode="layout.in_shipment_status_search.event_number5" width="100"/>
+        <field use="lw-list-label" name="is_last_label" title="是否最新" titleCode="layout.in_shipment_status_search.is_last" width="70"/>
         <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
         <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
         <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />

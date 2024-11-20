@@ -331,7 +331,9 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
             rowLineNew.event_number3 = row.eventNumber3 || null;
             rowLineNew.event_number4 = row.eventNumber4 || null;
             rowLineNew.event_number5 = row.eventNumber5 || null;
+            rowLineNew.is_last = "1";
             $.queryService.insert("in_shipment_status", rowLineNew);
+            $.queryService.createUpdate("in_shipment_status").set("is_last", "0").eq("shipment_id", rowLineNew.shipment_id).eq("agent_shipment_line_no", rowLineNew.agent_shipment_line_no).ne("id", rowLineNew.id).eq("is_last", "1").update();// 更新数据
             // 更新调度单或调度单明细
             // 查询节点字段配置
             var config_row = $.queryService.select("in_shipment_status_config").eq("event_name", row.eventName).find(); // 根据供应商运单号查询数据
@@ -377,7 +379,7 @@ common.update_pod = function ($, column_name, column_value, shipment_row, shipme
         shipment_line_row.put(column_name_array[1], column_value);// 更新明细字段
         if (column_name_array[1] == "pod_file_url") {
             var file_code = common.downloadFileByUrl($, column_value);
-            shipment_line_row.put(pod_file, file_code);// 更新明细字段
+            shipment_line_row.put("pod_file", file_code);// 更新明细字段
         }
     } else {
         shipment_row.put(column_name, column_value);

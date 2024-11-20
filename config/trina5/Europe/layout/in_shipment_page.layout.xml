@@ -152,34 +152,55 @@
       <!-- <field use="lw-list-label" name="order_id" title="TMS运输订单ID" titleCode="layout.in_shipment_line_search.order_id" width="100"/> -->
       <!-- <field use="lw-list-label" name="order_line_id" title="TMS运输订单行ID" titleCode="layout.in_shipment_line_search.order_line_id" width="100"/> -->
     </list>
-    <dataset name="in_shipment_page__statuses" query="in_shipment_status">
+    <layout name="in_shipment_status_innersearch" title="事件查询" titleCode="layout.in_shipment_status_innersearch" use="lw-inner-search" loadData="true" query="in_shipment_status" keyFields="id" relationField="shipment_id" tabClickEvent="in_shipment_status_innersearch.refresh">
+      <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+        <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+      </toolbar>
+      <lw-quick-filter-form expand="true">
+        <lw-multiple-select name="is_last" title="是否最新" titleCode="layout.in_shipment_status_search.is_last" colspan="12" ignoreNameCheck="true" quickFilterOperator="in" quickFilterField="is_last" category="是否">
+          <attribute name="initValueJs">
+            <![CDATA[
+              "1"
+            ]]>
+          </attribute>
+        </lw-multiple-select>
+
+      </lw-quick-filter-form>
+      <list use="lw-list" index="true" editColumn="false" height="200" multiple="true" viewColumn="false" deleteColumn="false">
+        <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100" category="data_source" enabled="false"/>
+        <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_status_search.agent_shipment_no" width="100"/>
+        <field use="lw-list-label" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_status_search.agent_shipment_line_no" width="100"/>
+        <field use="lw-list-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100" category="ship_event_code_eumu" enabled="false"/>
+        <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_search.agent_remark" width="100"/>
+        <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="event_date2" title="事件说明时间2" titleCode="layout.in_shipment_status_search.event_date2" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="event_date3" title="事件说明时间3" titleCode="layout.in_shipment_status_search.event_date3" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="event_date4" title="事件说明时间4" titleCode="layout.in_shipment_status_search.event_date4" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="event_date5" title="事件说明时间5" titleCode="layout.in_shipment_status_search.event_date5" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="event_string1" title="事件说明文本1" titleCode="layout.in_shipment_status_search.event_string1" width="100"/>
+        <field use="lw-list-label" name="event_string2" title="事件说明文本2" titleCode="layout.in_shipment_status_search.event_string2" width="100"/>
+        <field use="lw-list-label" name="event_string3" title="事件说明文本3" titleCode="layout.in_shipment_status_search.event_string3" width="100"/>
+        <field use="lw-list-label" name="event_string4" title="事件说明文本4" titleCode="layout.in_shipment_status_search.event_string4" width="100"/>
+        <field use="lw-list-label" name="event_string5" title="事件说明文本5" titleCode="layout.in_shipment_status_search.event_string5" width="100"/>
+        <field use="lw-list-label" name="event_number1" title="事件说明数字1" titleCode="layout.in_shipment_status_search.event_number1" width="100"/>
+        <field use="lw-list-label" name="event_number2" title="事件说明数字2" titleCode="layout.in_shipment_status_search.event_number2" width="100"/>
+        <field use="lw-list-label" name="event_number3" title="事件说明数字3" titleCode="layout.in_shipment_status_search.event_number3" width="100"/>
+        <field use="lw-list-label" name="event_number4" title="事件说明数字4" titleCode="layout.in_shipment_status_search.event_number4" width="100"/>
+        <field use="lw-list-label" name="event_number5" title="事件说明数字5" titleCode="layout.in_shipment_status_search.event_number5" width="100"/>
+        <field use="lw-list-label" name="is_last_label" title="是否最新" titleCode="layout.in_shipment_status_search.is_last" width="70"/>
+        <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
+        <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+      </list>
+      <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+    </layout>
+
+    <!-- <dataset name="in_shipment_page__statuses" query="in_shipment_status">
       <default shipment_no="!$$.in_shipment_page.shipment_no"/>
       <default data_source="manual"/>
-    </dataset>
-    <list index="true" multiple="true" name="statuses" height="200" use="lw-item-list" addJs="false" removeJs="false" title="事件" titleCode="layout.in_shipment_page.statuses">
-      <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100" category="data_source" enabled="false"/>
-      <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_status_search.agent_shipment_no" width="100"/>
-      <field use="lw-list-label" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_status_search.agent_shipment_line_no" width="100"/>
-      <field use="lw-list-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100" category="ship_event_code_eumu" enabled="false"/>
-      <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_search.agent_remark" width="100"/>
-      <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="date"/>
-      <field use="lw-list-label" name="event_date2" title="事件说明时间2" titleCode="layout.in_shipment_status_search.event_date2" width="100" enabledJs="false" editable="false" type="date"/>
-      <field use="lw-list-label" name="event_date3" title="事件说明时间3" titleCode="layout.in_shipment_status_search.event_date3" width="100" enabledJs="false" editable="false" type="date"/>
-      <field use="lw-list-label" name="event_date4" title="事件说明时间4" titleCode="layout.in_shipment_status_search.event_date4" width="100" enabledJs="false" editable="false" type="date"/>
-      <field use="lw-list-label" name="event_date5" title="事件说明时间5" titleCode="layout.in_shipment_status_search.event_date5" width="100" enabledJs="false" editable="false" type="date"/>
-      <field use="lw-list-label" name="event_string1" title="事件说明文本1" titleCode="layout.in_shipment_status_search.event_string1" width="100"/>
-      <field use="lw-list-label" name="event_string2" title="事件说明文本2" titleCode="layout.in_shipment_status_search.event_string2" width="100"/>
-      <field use="lw-list-label" name="event_string3" title="事件说明文本3" titleCode="layout.in_shipment_status_search.event_string3" width="100"/>
-      <field use="lw-list-label" name="event_string4" title="事件说明文本4" titleCode="layout.in_shipment_status_search.event_string4" width="100"/>
-      <field use="lw-list-label" name="event_string5" title="事件说明文本5" titleCode="layout.in_shipment_status_search.event_string5" width="100"/>
-      <field use="lw-list-label" name="event_number1" title="事件说明数字1" titleCode="layout.in_shipment_status_search.event_number1" width="100"/>
-      <field use="lw-list-label" name="event_number2" title="事件说明数字2" titleCode="layout.in_shipment_status_search.event_number2" width="100"/>
-      <field use="lw-list-label" name="event_number3" title="事件说明数字3" titleCode="layout.in_shipment_status_search.event_number3" width="100"/>
-      <field use="lw-list-label" name="event_number4" title="事件说明数字4" titleCode="layout.in_shipment_status_search.event_number4" width="100"/>
-      <field use="lw-list-label" name="event_number5" title="事件说明数字5" titleCode="layout.in_shipment_status_search.event_number5" width="100"/>
-      <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
-      <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
-    </list>
+    </dataset> -->
+    <!-- <list index="true" multiple="true" name="statuses" height="200" use="lw-item-list" addJs="false" removeJs="false" title="事件" titleCode="layout.in_shipment_page.statuses">
+  
+    </list> -->
   </div>
   <lw-panel name="add_order_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="添加订单对话框" dialogTitleCode="layout.in_shipment_page.add_order_panel" showOnCreate="true">
     <dataset name="order_line_release_search" query="in_order_line_query">
