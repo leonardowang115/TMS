@@ -19,15 +19,18 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         throw "无数据";
     }
 
+
+    // var order_list=common.arrayList();
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
         var lineErrorMsg = "";//当前行错误提示
         // row内容示例 :{header={_file_Name=订到导入测试.xlsx, _row_data=[VV004, null, null], bl=VV004, _row_num=2, _sheet_name=欧洲订单导入}}
         common.getLogger("***日志示例***").info("data:" + "CHANNEL【" + row.order__channel + "】DATE【" + common.dateFormart(row.order__request_release_date, "yyyy-mm-dd") + "】AGENT【" + row.order__agent_import + "】CUSTOMER【" + row.order__customer_name + "】Inter-Company PO【" + row.inter_company_po + "】Release Batch【" + row.releases_batch + "】Batch【" + row.lot_no + "】Customer PI 【" + row.customer_pi_no + "】");
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
-        var orderRow = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.order__request_release_date, "ууyy-mm-dd") + "' ").find(); // 
+        var orderRow = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.order__request_release_date, "yyyy-mm-dd") + "' ").find(); // 
         if (!orderRow) {
             var rowOrderNew = common.hashMap();
+            rowOrderNew.db_row_type = "I";
             rowOrderNew.data_source = "input";
             rowOrderNew.data_source_no = importNew.import_no;
             rowOrderNew.last_update_date = $.now();
@@ -83,10 +86,12 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             }
             else {
                 $.queryService.insert("in_order", rowOrderNew);
+                // order_list.add(orderRow);
                 orderRow = rowOrderNew;
             }
         }
         else {
+            orderRow.db_row_type = "U";
             orderRow.data_source = "input";
             orderRow.data_source_no = importNew.import_no;
             orderRow.last_update_date = $.now();
@@ -141,6 +146,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             }
             else {
                 $.queryService.update("in_order", orderRow);// 更新整行数据
+                // order_list.add(orderRow);
             }
         }
         if (orderRow) {
@@ -150,6 +156,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             if (orderLineRows.size() > 0) {
                 // lineErrorMsg += "Lot No.【" + row.lot_no + "】Customer Pi No.【" + row.customer_pi_no + "】已存在，不能重复导入。";
                 rowLineNew = orderLineRows[0];
+                rowLineNew.db_row_type = "U";
                 rowLineNew.last_update_date = $.now();
                 rowLineNew.releases_batch = row.releases_batch;
                 rowLineNew.lot_no = row.lot_no;
@@ -181,6 +188,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                     $.queryService.update("in_order_line", rowLineNew);// 更新整行数据
                 }
             } else {
+                rowLineNew.db_row_type = "I";
                 rowLineNew.order_id = orderRow.id;
                 rowLineNew.order_no = orderRow.order_no;
                 rowLineNew.last_update_date = $.now();

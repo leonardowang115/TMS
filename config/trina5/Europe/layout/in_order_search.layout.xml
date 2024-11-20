@@ -23,7 +23,7 @@
     </button>
 
     <button title="国内运单生成订单" titleCode="layout.in_order_search.cn_shipment_generation" use="lw-button" rawEvent="cn_shipment_panel.showDialog" noSelection="true"/>
-    <field use="lw-list-label" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="**" afterActionEvents="layout.refresh"/>
   </toolbar>
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
@@ -126,7 +126,7 @@
     </button>
   </list>
   <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
-  <div use="lw-tabs">
+  <!-- <div use="lw-tabs">
     <dataset name="in_order_line_innersearch" query="in_order_line_query" master="true" dynamic="true">
       <restriction order_id.in.1="!var a= $$.in_order_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
     </dataset>
@@ -153,7 +153,7 @@
       </list>
       <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
     </layout>
-  </div>
+  </div> -->
   <lw-panel name="cn_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="生成订单对话框" dialogTitleCode="layout.in_order_search.cn_shipment_panel" showOnCreate="true">
     <dataset name="tm_shipment_search" query="tm_shipment">
       <!-- <restriction inco_term.eq.1="C"/> -->

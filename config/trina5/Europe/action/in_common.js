@@ -62,5 +62,5 @@ common.dateFormart = function(date,type){
     var hour = (now.getHours() < 10 ? "0" + now.getHours() : now.getHours());
     var minute = (now.getMinutes() < 10 ? "e" + now.getMinutes() : now.getMinutes());
     var second = (now.getSeconds() < 10 ? "0" + now.getSeconds() : now.getSeconds());
-    return type.replace("ууyy", year).replace("mm", month).replace("dd", day).replace("hh", hour).replace("mi", minute).replace("ss", second);
+    return type.replace("yyyy", year).replace("mm", month).replace("dd", day).replace("hh", hour).replace("mi", minute).replace("ss", second);
 }
