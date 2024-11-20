@@ -23,7 +23,7 @@
     </button>
 
     <button title="国内运单生成订单" titleCode="layout.in_order_search.cn_shipment_generation" use="lw-button" rawEvent="cn_shipment_panel.showDialog" noSelection="true"/>
-    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="**" afterActionEvents="layout.refresh"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" enabledByStatus="edit" permission="**" afterActionEvents="layout.refresh"/>
   </toolbar>
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
