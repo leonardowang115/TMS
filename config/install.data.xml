@@ -724,4 +724,5 @@
   <event_handler namespace="md_base_data_query" event_name="QUERY_INSERT_BEFORE" handler="mdbasedataQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- scp组件发货通知 -->
   <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" />
+  <event_handler namespace="md_carrier_query" event_name="QUERY_INSERT_BEFORE" handler="md_carrier_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 </datas>

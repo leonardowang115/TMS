@@ -21,6 +21,7 @@
      <!-- 业务信息 -->
         <string length="200" name="order_type" titleCode="model.tm_order_release.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <string length="200" name="business_type" titleCode="model.tm_order_release.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <choice choicesCategory="delivery_mode" length="200" name="delivery_mode"  titleCode="model.tm_order_release.delivery_mode" nullable="false" primaryKey="false" verboseName="配送方式"/>
         <choice choicesCategory="support_sales_type" decimalPlaces="0" length="150" name="channel" titleCode="model.tm_order_release.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
         <string length="200" name="project_id" titleCode="model.tm_order_release.project_id" nullable="true" primaryKey="false" verboseName="项目ID"/>
         <string length="200" name="project_code" titleCode="model.tm_order_release.project_code" nullable="true" primaryKey="false" verboseName="项目编号"/>
@@ -157,8 +158,8 @@
         <string decimalPlaces="0" length="200" name="ocean_rate_id" titleCode="model.tm_order_release.ocean_rate_id" nullable="true" primaryKey="false" verboseName="海运费率id"/>
         <string decimalPlaces="0" length="500" name="ocean_rate_name" titleCode="model.tm_order_release.ocean_rate_name" nullable="true" primaryKey="false" verboseName="海运费率名称"/>
         <string decimalPlaces="0" length="500" name="ocean_rate_label" titleCode="model.tm_order_release.ocean_rate_label" nullable="true" primaryKey="false" verboseName="海运费率标号"/>
-        <choice choicesCategory="support_confirm_status"  length="150" name="confirm_status" titleCode="model.tm_order_release.confirm_status" nullable="true" primaryKey="false" verboseName="确认状态" defaultValue="OR_NEW"/>
-        <choice choicesCategory="support_dispatch_status" length="150" name="dispatch_status" titleCode="model.tm_order_release.dispatch_status" nullable="true" primaryKey="false" verboseName="调度状态" defaultValue="OR_NOT_PLANNED"/>
+        <choice choicesCategory="confirm_status"  length="150" name="confirm_status" titleCode="model.tm_order_release.confirm_status" nullable="true" primaryKey="false" verboseName="确认状态" defaultValue="NEW"/>
+        <choice choicesCategory="dispatch_status" length="150" name="dispatch_status" titleCode="model.tm_order_release.dispatch_status" nullable="true" primaryKey="false" verboseName="调度状态" defaultValue="OR_NOT_PLANNED"/>
         <string decimalPlaces="0" length="200" name="clearing_company" titleCode="model.tm_order_release.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
         <choice choicesCategory="报价形式" decimalPlaces="0" length="150" name="quotation_form" titleCode="model.tm_order_release.quotation_form" nullable="true" primaryKey="false" verboseName="报价形式"/>
         <string decimalPlaces="0" length="200" name="budget_number" titleCode="model.tm_order_release.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
