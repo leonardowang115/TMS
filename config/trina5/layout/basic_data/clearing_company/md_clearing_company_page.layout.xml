@@ -1,0 +1,15 @@
+<layout name="md_clearing_company_page" title="结算公司" titleCode="layout.md_clearing_company_page" use="lw-page-layout" query="md_clearing_company_query" searchLayout="md_clearing_company_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_clearing_company_query/save" checkRequired="true"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-tabs>
+        <lw-form labelWidth="100px" title="基本信息">
+            <lw-text name="code"  title="CODE" titleCode="layout.md_clearing_company_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+            <lw-text name="name" title="名称" titleCode="layout.md_clearing_company_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+            <lw-text name="erp_id" title="erp_id" titleCode="layout.md_clearing_company_page.field.erp_id" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+            <lw-select name="data_source" title="数据来源" titleCode="layout.md_clearing_company_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
+        </lw-form>
+    </lw-tabs>
+
+</layout>
