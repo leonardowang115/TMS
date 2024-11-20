@@ -41,6 +41,10 @@
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <field use="lw-text" name="total_pallets" title="总托数" titleCode="layout.in_order_page.total_pallets" colspan="8" editable="false" enabled="false"/>
     <field use="lw-text" name="total_qty" title="总数量" titleCode="layout.in_order_page.total_qty" colspan="8" editable="false" enabled="false"/>
+    <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="8" enabled="false" editable="false"/>
+    <field use="lw-text" name="release_count" title="放货次数" titleCode="layout.in_order_page.release_count" colspan="8" enabled="false" editable="false"/>
+    <field use="lw-text" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" colspan="8" enabled="false" />
+    <field use="lw-date" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="8" enabledJs="false" />
   </lw-form>
   <div use="lw-tabs">
     <dataset name="in_order_page_direct__lines" query="in_order_line">

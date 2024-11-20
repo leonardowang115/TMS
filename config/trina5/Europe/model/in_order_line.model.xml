@@ -11,6 +11,7 @@
         <string name="so_line_no" verboseName="ERP SO 行号" length="100" titleCode="model.in_order_line.so_line_no" />
         <string name="so_tax" verboseName="SO Tax" length="100" titleCode="model.in_order_line.so_tax" />
         <decimal name="release_count" verboseName="放货次数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.release_count" />
+        <!-- <string name="release_count" verboseName="放货次数" length="100" titleCode="model.in_order_line.release_count" /> -->
         <string name="product_id" verboseName="产品ID" length="100" titleCode="model.in_order_line.product_id" nullable="true" />
         <string name="product" verboseName="产品类型" length="100" titleCode="model.in_order_line.product" nullable="true" />
         <string name="product_category1" verboseName="产品一级大类" length="100" titleCode="model.in_order_line.product_category1" />

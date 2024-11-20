@@ -67,6 +67,8 @@
         <string name="wms_stock" verboseName="WMS仓库" length="100" titleCode="model.in_order.wms_stock" />
         <string name="discharge_port_id" verboseName="卸货港ID" length="100" titleCode="model.in_order.discharge_port_id" />
         <string name="discharge_port_name" verboseName="卸货港" length="100" titleCode="model.in_order.discharge_port_name" />
+        <!-- <string name="release_count" verboseName="放货次数" length="100" titleCode="model.in_order.release_count" /> -->
+        <decimal name="release_count" verboseName="放货次数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.release_count" />
     </fields>
     <indices>
         <index>

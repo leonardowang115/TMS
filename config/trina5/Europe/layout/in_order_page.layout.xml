@@ -127,6 +127,8 @@
     <field use="lw-text" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="6" editable="true"/>
     <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="6" editable="true"/>
     <lw-textarea title="TSW Owner备注" titleCode="layout.in_order_page.owner_remark" use="lw-textarea" name="owner_remark" rows="3" enabled="true" labelWidth="120"/>
+    <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="6" enabledJs="false" editable="false" />
+    <field use="lw-text" name="release_count" title="放货次数" titleCode="layout.in_order_page.release_count" colspan="6" editable="true"/>
     <field use="lw-text" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" colspan="6" enabledJs="false"/>
     <field use="lw-date" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="6" enabledJs="false"/>
     <field use="lw-text" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" colspan="6" enabledJs="false"/>
