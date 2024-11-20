@@ -14,7 +14,7 @@
             </attribute>
         </button>
     </toolbar>
-    <list use="lw-list" name="mdClearingCompanyData" index="true" multiple="true" editColumn="true" viewColumn="true">
+    <list use="lw-list" name="mdClearingCompanyData" index="true" multiple="true" editColumn="false" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="CODE" titleCode="layout.md_clearing_company_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="名称" titleCode="layout.md_clearing_company_search.field.name"/>
         <field use="lw-list-label" width="150" name="erp_id" title="ERP_ID" titleCode="layout.md_clearing_company_search.field.erp_id"/>

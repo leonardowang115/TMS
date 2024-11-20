@@ -14,7 +14,7 @@
             </attribute>
         </button>
     </toolbar>
-    <list use="lw-list" name="mdIncoTermData" index="true" multiple="true" editColumn="true" viewColumn="true">
+    <list use="lw-list" name="mdIncoTermData" index="true" multiple="true" editColumn="false" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="CODE" titleCode="layout.md_inco_term_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="名称" titleCode="layout.md_inco_term_search.field.name"/>
         <field use="lw-list-label" width="150" name="description" title="描述" titleCode="layout.md_inco_term_search.field.description" />
