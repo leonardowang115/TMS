@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_srm_shipment_query" model="tm_srm_shipment" verboseName="srm车次信息表" >
+    <item name="lines" model="tm_srm_packing" localKey="id" referKey="srm_shipment_id" title="srm装箱资料" >
+    </item>
+</query>

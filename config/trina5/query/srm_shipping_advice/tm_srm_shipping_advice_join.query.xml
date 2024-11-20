@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_srm_shipping_advice_join" model="tm_srm_shipping_advice" verboseName="SRM发货通知" >
+    <join name="lines" model="tm_srm_shipping_advice_line" localKey="id" referKey="shipping_advice_id" title="SRM发货通知明细" fetch="item"/>
+</query>
