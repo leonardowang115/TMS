@@ -67,7 +67,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="批量调度" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_order_release_search.refresh" confirmMessage="是否确认调度?">
+        <button title="批量调度" titleCode="button.tm_order_release_search.tm_order_release_batch_scheduling" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_order_release_search.refresh" confirmMessage="是否确认调度?">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -84,6 +84,61 @@
                   }
                 ena;
             ]]>
+            </attribute>
+        </button>
+        <button title="取消调度" titleCode="button.tm_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  rows.forEach(function(row){
+                      if(row.dispatch_status!='OR_PLANNED'){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="F条款修改承运商" titleCode="button.tm_order_release_search.tm_fob_change_carrier" use="lw-button" event="action" permission="" action="tm_fob_change_carrier" dialogSize="tiny" afterActionEvents="tm_order_release_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ena = true;
+                var rows = $$.tm_order_release_search.selection;
+                rows.forEach(function(row){
+                     if (row.inco_term && row.inco_term.indexOf('F')!=0){
+                           ena = false;
+                     }
+                     if(row.dispatch_status=='OR_PLANNED'){
+                            ena = false;
+                     }
+                })
+                ena;
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="carrier" title="承运商" use="lw-auto" valueField="name" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" enabled="true" dynamic="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="carrier_id,carrier"/>
+                </field>
+            </form>
+        </button>
+        <button title="删除" titleCode="layout.delete" event="action" permission="" action="delete" use="lw-button" afterActionEvents="tm_order_release_search.refresh" confirmMessage="确定要删除吗？" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows=$.selection
+                  if(rows.length<1){
+                    ena=false
+                  }
+                  rows.forEach(function(row) {
+                    if (row.confirm_status == 'OR_CONFIRMED' || row.dispatch_status=='OR_PLANNED') {
+                      ena = false;
+                    }
+                  })
+                  ena;
+                ]]>
             </attribute>
         </button>
 
