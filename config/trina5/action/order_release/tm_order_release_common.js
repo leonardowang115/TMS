@@ -576,3 +576,24 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
         .set("dispatch_status", "OR_PLANNED_CANCEL").update()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_schedule_cancel.cancel_success");
 }
+
+//运输订单-F条款修改承运商
+actions.tm_fob_change_carrier = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("====rows为"+common.toJson(rows))
+    logmsg("====aux为"+common.toJson(aux))
+
+    var or_id_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        or_id_list.add(rows[i].id);
+    }
+    var list=$.queryService.select("tm_shipment").in("order_release_id",or_id_list).findAll()
+    if (list.length){
+        //throw '勾选的订单存在已生成运单的订单,请检查'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fob_change_carrier.have_shipment");
+    }else{
+        $.queryService.createUpdate("tm_order_release").in("id",or_id_list).set("carrier",aux.carrier).set("carrier_id",aux.carrier_id).update()
+    }
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_fob_change_carrier.success");
+}
