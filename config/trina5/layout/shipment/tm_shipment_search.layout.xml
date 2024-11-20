@@ -164,8 +164,8 @@
         <field use="lw-list-label" width="120" name="push_wms_flag_label" title="是否已推送WMS"/>
         <field use="lw-list-label" width="120" name="serv__location_xid" title="承运商"/>
         <field use="lw-list-label" width="70" name="log_email" title="物流邮件" ignoreNameCheck="true" dynamic="true"/>
-        <field use="lw-list-label" width="120" name="sour__location_xid" title="始发地"/>
-        <field use="lw-list-label" width="120" name="dest__location_xid" title="目的地"/>
+        <field use="lw-list-label" width="120" name="source_location_name" title="始发地"/>
+        <field use="lw-list-label" width="120" name="dest_location_name" title="目的地"/>
         <field use="lw-list-label" width="120" name="rate__rate_geo_xid" title="运输价格标识"/>
         <field use="lw-list-label" width="120" name="equ__equipment_group_xid" title="运输工具"/>
         <field use="lw-list-label" width="80" name="vessel__vessel_xid" title="船公司"/>

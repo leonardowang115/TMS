@@ -86,6 +86,20 @@
             ]]>
             </attribute>
         </button>
+        <button title="取消调度" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  rows.forEach(function(row){
+                      if(row.dispatch_status!='OR_PLANNED'){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="true">

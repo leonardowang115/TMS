@@ -333,7 +333,6 @@ common.tm_check_inland_batch_schedule=function ($,row) {
         "dest_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.dest_location_name"),
         "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"),
         "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.transport_mode"),
-        "land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id"),
         "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.cost_center"),
         "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.order_type"),
         "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.business_type")
@@ -346,10 +345,10 @@ common.tm_check_inland_batch_schedule=function ($,row) {
     })
 
     //判断是否已调度生成运单
-    var shipment_list=$.queryService.select("tm_shipment").eq("id",row.id).findAll("id");
+    var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
     if (shipment_list.length){
         //throw '订单号:'+row.order_release_xid+"已调度完成,请刷新重试"
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no], "默认内容");
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.been_dispatched", [row.order_no], "默认内容");
 
     }
 }
@@ -544,4 +543,36 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("weight",row.weight)
     shipment_map.put("volume",row.volume)
     return shipment_map
+}
+//运输订单-取消调度
+actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var order_release_id_list=common.arrayList()
+    rows.forEach(function (row) {
+        order_release_id_list.add(row.id)
+    })
+    var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll("id","confirm_status","order_type","shipment_no","send_email_date","order_no","bs_close_time")
+    var shipment_id_list=common.arrayList()
+    shipments.forEach(function (shipment) {
+        shipment_id_list.add(shipment.id)
+        if (shipment.confirm_status=='CONFIRMED'){
+            //throw "订单["+ shipment.order_release_gid.toString().replace("TRINA","") +"]对应的运单["+shipment.shipment_xid+"]物流已确认,不能取消调度"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_schedule_cancel.shipment_confirmed", [shipment.order_no,shipment.shipment_no], "默认内容");
+        }else if(!common.isNullOrEmptyNew(shipment.bs_close_time)){
+            //throw "订单["+ shipment.order_release_gid.toString().replace("TRINA","") +"]对应的运单["+shipment.shipment_xid+"]"+"已关闭,不能取消调度"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_schedule_cancel.shipment_closed", [shipment.order_no,shipment.shipment_no], "默认内容");
+        }else if (shipment.order_type=="国内支架" && !common.isNullOrEmptyNew(shipment.send_email_date)) {
+            //throw "订单["+ shipment.order_release_gid.toString().replace("TRINA.","") +"]对应的运单["+shipment.shipment_xid+"]已发送委托书,不能取消调度"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_schedule_cancel.have_send_email_date", [shipment.order_no,shipment.shipment_no], "默认内容");
+        }
+    })
+    //删除节点明细
+    $.queryService.delete("tm_shipment_event").in("shipment_id",shipment_id_list).execute();
+
+    //删除运单
+    $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
+    //更新订单状态为取消调度
+    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+        .set("dispatch_status", "OR_PLANNED_CANCEL").update()
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_schedule_cancel.cancel_success");
 }
