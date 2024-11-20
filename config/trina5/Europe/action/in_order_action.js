@@ -573,11 +573,11 @@ actions.in_order_push = function ($, namespace, request, response) {
 
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    if (rows.size() > 1) {
-        response.code = "refresh";
-        response.message = "每次只能选择1条数据";
-        return;
-    }
+    // if (rows.size() > 1) {
+    //     response.code = "refresh";
+    //     response.message = "每次只能选择1条数据";
+    //     return;
+    // }
     rows.forEach(function (row) {
         row.isDelete = "0";
         var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
@@ -588,10 +588,9 @@ actions.in_order_push = function ($, namespace, request, response) {
         // var repData = httpRequestResult.bodyText();
         var jsonObj = JSON.parse(httpRequestResult);
         if (jsonObj.code == "200") {
-            $.queryService.createUpdate("in_order").set("agent_sys", "HIH").set("agent_sys_status", "Synchronized").eq("id", row.id).update();
+            $.queryService.createUpdate("in_order").set("agent_sys", "HIH").set("agent_sys_status", "Synchronized").set("agent_sys_date", $.now()).eq("id", row.id).update();
             response.code = "refresh";
             response.message = "推送完成";
-            return;
         } else {
             response.code = "refresh";
             response.message = "推送失败，错误提示：" + jsonObj.message;
@@ -601,15 +600,16 @@ actions.in_order_push = function ($, namespace, request, response) {
 }
 
 
+
 // 推送撤销订单给海航(HIH)-使用adapter
 actions.push_agent_revocation = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    if (rows.size() > 1) {
-        response.code = "refresh";
-        response.message = "每次只能选择1条数据";
-        return;
-    }
+    // if (rows.size() > 1) {
+    //     response.code = "refresh";
+    //     response.message = "每次只能选择1条数据";
+    //     return;
+    // }
     rows.forEach(function (row) {
         row.isDelete = "1";//删除标志为1-删除
         var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
@@ -620,10 +620,9 @@ actions.push_agent_revocation = function ($, namespace, request, response) {
         // 更新货代同步标志为未同步
         var jsonObj = JSON.parse(httpRequestResult);
         if (jsonObj.code == "200") {
-            $.queryService.createUpdate("in_order").set("agent_sys", "").set("agent_sys_status", "New").eq("id", row.id).update();
+            $.queryService.createUpdate("in_order").set("agent_sys", "").set("agent_sys_status", "New").set("agent_sys_date", null).eq("id", row.id).update();
             response.code = "refresh";
             response.message = "推送完成";
-            return;
         } else {
             response.code = "refresh";
             response.message = "推送失败，错误提示：" + jsonObj.message;
