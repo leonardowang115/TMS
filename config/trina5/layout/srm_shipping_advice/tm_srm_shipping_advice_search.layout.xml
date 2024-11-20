@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_srm_shipping_advice_search" title="SRM国际支架发货通知" titleCode="layout.tm_srm_shipping_advice_search" use="lw-search-layout" query="tm_srm_shipping_advice_query" pageLayout="tm_pack_information_page" 
+keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.refresh,tm_srm_packing_search.refresh">
+    <dataset name="lines" query="tm_srm_shipping_advice_line" master="true" dynamic="true">
+        <restriction shipping_advice_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
+    </dataset>
+    <dataset name="tm_srm_packing_search" query="tm_srm_packing" master="true" dynamic="true">
+        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});console.log('ids=====',ids);ids;" /> 
+    </dataset>
+     <dataset name="tm_srm_shipment_search" query="tm_srm_shipment" master="true" dynamic="true">
+        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});console.log('ids=====',ids);ids;" /> 
+    </dataset>
+    <toolbar use="lw-search-form">
+      <lw-button-group title="导入导出" >
+            <item title="导出托数据" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="导出物料" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="导出车/箱号" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_srm_shipping_advice_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_srm_shipping_advice_import,\tm_srm_shipping_advice_import_ac" noSelection="true" 
+              afterActionEvents="tm_srm_shipping_advice_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+    </toolbar>
+     <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*10);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="true" viewColumn="true" height="350">
+        <attribute name="selectedJs">
+                <![CDATA[
+                  EventBus.$emit('lines.refresh');
+                  EventBus.$emit('tm_srm_packing_search.refresh');
+                  EventBus.$emit('tm_srm_shipment_search.refresh');
+                ]]>
+        </attribute>
+        <field use="lw-list-label" width="140" name="shipping_advice_no" title="发货通知单号" titleCode="layout.tm_srm_shipping_advice_search.field.shipping_advice_no"/>
+        <field use="lw-list-label" width="130" name="customer_name" title="客户名称" titleCode="layout.tm_srm_shipping_advice_search.field.customer_name"/>
+        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_shipping_advice_search.field.business_type"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_shipping_advice_search.field.order_type"/>
+        <field use="lw-list-label" width="120" name="project_code" title="项目编码" titleCode="layout.tm_srm_shipping_advice_search.field.project_code" />
+        <field use="lw-list-label" width="130" name="project_name" title="项目名称" titleCode="layout.tm_srm_shipping_advice_search.field.project_name" />
+        <field use="lw-list-label" width="120" name="project_type" title="项目类型" titleCode="layout.tm_srm_shipping_advice_search.field.project_type" />
+        <field use="lw-list-label" width="120" name="project_classify" title="项目分类" titleCode="layout.tm_srm_shipping_advice_search.field.project_classify" />
+        <field use="lw-list-label" width="110" name="project_size" title="项目容量" titleCode="layout.tm_srm_shipping_advice_search.field.project_size" />
+        <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipping_advice_search.field.batch_no"/>
+        <field use="lw-list-label" width="130" name="pi_number" title="合同号" titleCode="layout.tm_srm_shipping_advice_search.field.pi_number"/>
+        <field use="lw-list-label" width="120" name="shipping_method" title="运输方式" titleCode="layout.tm_srm_shipping_advice_search.field.shipping_method"/>
+        <field use="lw-list-label" width="120" name="incoterm" title="贸易条款" titleCode="layout.tm_srm_shipping_advice_search.field.incoterm"/>
+        <field use="lw-list-label" width="150" name="port_of_loading" title="起运港" titleCode="layout.tm_srm_shipping_advice_search.field.port_of_loading"/>
+        <field use="lw-list-label" width="150" name="port_of_discharge" title="目的港" titleCode="layout.tm_srm_shipping_advice_search.field.port_of_discharge"/>
+        <field use="lw-list-label" width="150" name="dest_name" title="目的地名称" titleCode="layout.tm_srm_shipping_advice_search.field.dest_name"/>
+        <field use="lw-list-label" width="150" name="dest_detail" title="目的地详细地址" titleCode="layout.tm_srm_shipping_advice_search.field.dest_detail"/>
+        <field use="lw-list-label" width="150" name="dest_contact" title="目的点联系人" titleCode="layout.tm_srm_shipping_advice_search.field.dest_contact"/>
+        <field use="lw-list-label" width="120" name="phone" title="联系电话" titleCode="layout.tm_srm_shipping_advice_search.field.phone"/>
+        <field use="lw-list-label" width="120" name="email" title="邮箱" titleCode="layout.tm_srm_shipping_advice_search.field.email"/>
+        <field use="lw-list-label" width="110" name="payment_status" title="付款状态" titleCode="layout.tm_srm_shipping_advice_search.field.payment_status"/>
+        <field use="lw-list-label" width="120" name="free_days" title="目的港免用" titleCode="layout.tm_srm_shipping_advice_search.field.free_days"/>
+        <field use="lw-list-label" width="120" name="grace_period" title="宽限期" titleCode="layout.tm_srm_shipping_advice_search.field.grace_period"/>
+        <field use="lw-list-label" width="120" name="est_containers" title="合同预估箱量" titleCode="layout.tm_srm_shipping_advice_search.field.est_containers"/>
+        <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_srm_shipping_advice_search.field.sales_route"/>
+        <field use="lw-list-label" width="150" name="remark" title="备注" titleCode="layout.tm_srm_shipping_advice_search.field.remark"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_srm_shipping_advice_search.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_srm_shipping_advice_search.field.insert_user"/>
+    </list>
+    <paging use="lw-paging" />
+      <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_search,tm_srm_shipping_advice_line_search" />
+  
+</layout>

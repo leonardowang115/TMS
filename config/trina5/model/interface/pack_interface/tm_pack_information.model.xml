@@ -16,7 +16,7 @@
       <!-- 业务信息 -->
         <string length="200" name="pallet_number" titleCode="model.md_pack_information.pallet_number" nullable="false" primaryKey="false" verboseName="托盘号"/>
         <string length="200" name="srm_id" titleCode="model.md_pack_information.srm_id" nullable="true" primaryKey="false" verboseName="SRM唯一标识"/>
-        <string choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_srm_shipping_advice.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+        <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.md_pack_information.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <choice choicesCategory="business_type" decimalPlaces="0" length="100" name="business_type" titleCode="model.md_pack_information.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
         <string length="200" name="project_code" titleCode="model.md_pack_information.project_code" nullable="true" primaryKey="false" verboseName="项目编码"/>
         <string length="200" name="batch_no" titleCode="model.md_pack_information.batch_no" nullable="true" primaryKey="false" verboseName="批次"/>
@@ -26,9 +26,8 @@
         <decimal decimalPlaces="6" maxDigits="18" name="number" titleCode="model.md_pack_information.number" nullable="true" primaryKey="false" verboseName="集装箱/车数"/>
         <string length="200" name="equipment" titleCode="model.md_pack_information.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
         <string length="200" name="package_type" titleCode="model.md_pack_information.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
-
         <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.md_pack_information_line.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_allet" titleCode="model.md_pack_information_line.volume_per_allet" nullable="true" primaryKey="false" verboseName="单支重量"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_allet" titleCode="model.md_pack_information_line.volume_per_allet" nullable="true" primaryKey="false" verboseName="体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.md_pack_information_line.length" nullable="true" primaryKey="false" verboseName="长"/>
         <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.md_pack_information_line.width" nullable="true" primaryKey="false" verboseName="宽"/>
         <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.md_pack_information_line.height" nullable="true" primaryKey="false" verboseName="高"/>
@@ -36,7 +35,6 @@
         <string length="200" name="attribute1" titleCode="model.md_pack_information.attribute1" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string length="200" name="attribute2" titleCode="model.md_pack_information.attribute2" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string length="200" name="attribute3" titleCode="model.md_pack_information.attribute3" nullable="true" primaryKey="false" verboseName="备用字段"/>
-
-
+        <string length="200" name="already " titleCode="model.md_pack_information.already" nullable="false" primaryKey="false" verboseName="是否生成通知单"/>
     </fields>
 </model>
