@@ -126,7 +126,7 @@
     </button>
   </list>
   <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
-  <!-- <div use="lw-tabs">
+  <div use="lw-tabs">
     <dataset name="in_order_line_innersearch" query="in_order_line_query" master="true" dynamic="true">
       <restriction order_id.in.1="!var a= $$.in_order_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
     </dataset>
@@ -153,7 +153,7 @@
       </list>
       <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
     </layout>
-  </div> -->
+  </div>
   <lw-panel name="cn_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="生成订单对话框" dialogTitleCode="layout.in_order_search.cn_shipment_panel" showOnCreate="true">
     <dataset name="tm_shipment_search" query="tm_shipment">
       <!-- <restriction inco_term.eq.1="C"/> -->
