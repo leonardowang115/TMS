@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query name="md_inco_term_query" model="md_base_data" verboseName="贸易条款基础数据" sql="md_inco_term_query.query_type = 'INCO_TERM'">
-</query>

@@ -1,0 +1,10 @@
+<layout name="lines" title="物料明细" query="tm_srm_shipping_advice_line" use="lw-search-layout" keyFields="item" loadData="true">
+  <lw-search-form>
+  </lw-search-form>
+  <list  height="350" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
+      <field name="item"  title="物料类型" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_shipping_advice_search.field.product_name"/>
+      <field name="fob_date"  title="FOB条款的交期" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_shipping_advice_search.field.item_goods"/>
+      <field name="cif_date"  title="CIF条款的交期" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_shipping_advice_search.field.packing_specification"/>
+  </list>
+  <lw-paging />
+</layout>

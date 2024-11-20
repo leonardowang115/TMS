@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="md_inco_term_search" title="贸易条款" titleCode="layout.md_inco_term_search" use="lw-search-layout" query="md_inco_term_query" pageLayout="md_inco_term_page" keyFields="code,name" loadData="true">
+    <toolbar use="lw-search-form">
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_inco_term_query/new"/>
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <list use="lw-list" name="mdIncoTermData" index="true" multiple="true" editColumn="false" viewColumn="true">
+        <field use="lw-list-label" width="150" name="code" title="CODE" titleCode="layout.md_inco_term_search.field.code"/>
+        <field use="lw-list-label" width="150" name="name" title="名称" titleCode="layout.md_inco_term_search.field.name"/>
+        <field use="lw-list-label" width="150" name="description" title="描述" titleCode="layout.md_inco_term_search.field.description" />
+        <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_order_page.data_source" colspan="8" enabled="false" editable="false" default="manual" category="data_source"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_inco_term_search.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.md_inco_term_search.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.md_inco_term_search.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.md_inco_term_search.field.update_user"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

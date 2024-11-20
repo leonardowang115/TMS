@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="srm发货通知">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_srm_shipping_advice.shipping_advice_no" name="shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <!--业务信息-->
+        <string decimalPlaces="0" length="200" name="customer_name" titleCode="model.tm_srm_shipping_advice.customer_name" nullable="true" primaryKey="false" verboseName="客户名称"/>
+        <string decimalPlaces="0" length="200" name="project_code" titleCode="model.tm_srm_shipping_advice.project_code" nullable="true" primaryKey="false" verboseName="项目编码"/>
+        <string decimalPlaces="0" length="200" name="project_name" titleCode="model.tm_srm_shipping_advice.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
+        <string decimalPlaces="0" length="200" name="project_type" titleCode="model.tm_srm_shipping_advice.project_type" nullable="true" primaryKey="false" verboseName="项目类型"/>
+        <string decimalPlaces="0" length="200" name="project_classify" titleCode="model.tm_srm_shipping_advice.project_classify" nullable="true" primaryKey="false" verboseName="项目分类"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="project_size" titleCode="model.tm_srm_shipping_advice.project_size" nullable="true" primaryKey="false" verboseName="项目容量"/>
+        <string decimalPlaces="0" length="200" name="batch_no"  titleCode="model.tm_srm_shipping_advice.batch_no" nullable="true" primaryKey="false" verboseName="批次号"/>
+        <string decimalPlaces="0" length="200" name="pi_number" titleCode="model.tm_srm_shipping_advice.pi_number" nullable="true" primaryKey="false" verboseName="合同号"/>
+        <choice choicesCategory="transport_mode" decimalPlaces="0"  length="200" name="shipping_method" nullable="true" titleCode="model.tm_srm_shipping_advice.shipping_method" primaryKey="false" verboseName="运输方式"/>
+        <string decimalPlaces="0" length="200" name="incoterm" nullable="true" titleCode="model.tm_srm_shipping_advice.incoterm" primaryKey="false" verboseName="贸易条款"/>
+        <string decimalPlaces="0" length="200" name="port_of_discharge" titleCode="model.tm_srm_shipping_advice.port_of_discharge" nullable="true" primaryKey="false" verboseName="目的港"/>
+        <string decimalPlaces="0" length="200" name="port_of_loading" titleCode="model.tm_srm_shipping_advice.port_of_loading" nullable="true" primaryKey="false" verboseName="出发港"/>
+        <string decimalPlaces="0" length="200" name="dest_name" titleCode="model.tm_srm_shipping_advice.dest_name" nullable="true" primaryKey="false" verboseName="目的地名称"/>
+        <string decimalPlaces="0" length="500" name="dest_detail" titleCode="model.tm_srm_shipping_advice.dest_detail" nullable="true" primaryKey="false" verboseName="详细地址描述"/>
+        <string decimalPlaces="0" length="200" name="dest_contact" titleCode="model.tm_srm_shipping_advice.dest_contact" nullable="true" primaryKey="false" verboseName="目的点联系人"/>
+        <string decimalPlaces="0" length="200" name="phone" titleCode="model.tm_srm_shipping_advice.phone" nullable="true" primaryKey="false" verboseName="电话"/>
+        <string decimalPlaces="0" length="200" name="email" titleCode="model.tm_srm_shipping_advice.email" nullable="true" primaryKey="false" verboseName="邮箱"/>
+        <string decimalPlaces="0" length="200" name="payment_status" titleCode="model.tm_srm_shipping_advice.payment_status" nullable="true" primaryKey="false" verboseName="付款状态"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="free_days" titleCode="model.tm_srm_shipping_advice.free_days" nullable="true" primaryKey="false" verboseName="目的港免用"/>
+        <string decimalPlaces="0" length="200" name="grace_period" titleCode="model.tm_srm_shipping_advice.grace_period" nullable="true" primaryKey="false" verboseName="宽限期" />
+        <decimal decimalPlaces="0" maxDigits="15" name="est_containers" titleCode="model.tm_scp_shipping_advice.est_containers" nullable="true" primaryKey="false" verboseName="合同预估箱量"/>
+        <string decimalPlaces="0" length="200" name="sales_route" titleCode="model.tm_srm_shipping_advice.sales_route" nullable="true" primaryKey="false" verboseName="销售路径"/>
+        <string decimalPlaces="0" length="200" name="remark" nullable="true" titleCode="model.tm_srm_shipping_advice.remark" primaryKey="false" verboseName="备注"/>
+        <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_srm_shipping_advice.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+        <choice choicesCategory="business_type" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_srm_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
+        <choice choicesCategory="delivery_mode"  decimalPlaces="0" length="200" name="delivery_mode" titleCode="model.tm_srm_shipping_advice.delivery_mode" nullable="true" primaryKey="false" verboseName="配送方式"/>
+       <!--装卸-->
+        <string decimalPlaces="0" length="200" name="max_vehicle" titleCode="model.tm_srm_shipping_advice.max_vehicle" nullable="true" primaryKey="false" verboseName="最大通行车型"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="max_capacity" titleCode="model.tm_srm_shipping_advice.max_capacity" nullable="true" primaryKey="false" verboseName="最大装卸能力"/>
+        <string decimalPlaces="0" length="200" name="unload_method" titleCode="model.tm_srm_shipping_advice.unload_method" nullable="true" primaryKey="false" verboseName="卸货方式"/>
+        <string decimalPlaces="0" length="200" name="project_road" titleCode="model.tm_srm_shipping_advice.project_road" nullable="true" primaryKey="false" verboseName="项目地路况"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_affects_unload" titleCode="model.tm_srm_shipping_advice.is_affects_unload" nullable="true" primaryKey="false" verboseName="是否影响卸货" defaultValue="0"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_srm_update" titleCode="model.tm_srm_shipping_advice.is_srm_update" nullable="true" primaryKey="false" verboseName="是否满足发货条件" defaultValue="0"/>
+        <dateTime  name="start_shipping_time" titleCode="model.tm_srm_shipping_advice.start_shipping_time" nullable="true" primaryKey="false" verboseName="发运开始日期"/>
+        <dateTime  name="end_shipping_time" titleCode="model.tm_srm_shipping_advice.end_shipping_time" nullable="true" primaryKey="false" verboseName="发运结束日期"/>
+        <string decimalPlaces="0" length="200" name="shipping_materials" titleCode="model.tm_srm_shipping_advice.shipping_materials" nullable="true" primaryKey="false" verboseName="优先发运物料"/>
+
+    </fields>
+</model>
