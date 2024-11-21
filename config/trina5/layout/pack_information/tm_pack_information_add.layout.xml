@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_pack_information_add" title="SRM装箱资料" titleCode="layout.tm_pack_information_add" use="lw-search-layout" query="tm_pack_information_add" pageLayout="" 
+<layout name="tm_pack_information_add"  titleCode="layout.tm_pack_information_add" use="lw-search-layout" query="tm_pack_information_add" pageLayout="" 
 keyFields="order_no,pallet_number" loadData="true">
     <toolbar use="lw-search-form">
+    <button title="确定添加" event="action" action="add_packing_to_advice" use="lw-button"  titleCode="layout.tm_srm_shipping_advice_search.button.add_packing_to_advice"  
+           afterActionEvents="addPanel.hidePanel,tm_srm_shipping_advice_search.refresh">
+            <attribute name="auxJs">
+                <![CDATA[
+                var list=$$.tm_pack_information_add.selection;
+                var mainList = $$.tm_srm_shipping_advice_search.selection
+                var aux={lines:list,
+                          mian:mainList}
+                aux;
+                ]]>
+            </attribute>
+        </button>
     </toolbar>
-     
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
         <field use="lw-list-label" width="150" name="order_no" title="装箱单号" titleCode="layout.tm_pack_information_add.field.order_no"/>
         <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_pack_information_add.field.pallet_number"/>

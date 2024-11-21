@@ -11,8 +11,8 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.re
         <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});console.log('ids=====',ids);ids;" /> 
     </dataset>
     <toolbar use="lw-search-form">
-     <button title="添加装箱资料" use="lw-button"   event="action"  action="add_packing_to_advice" dialogSize="large"  titleCode="layout.tm_srm_shipping_advice_search.button.add_packing_to_advice" rawEvent="addPanel.showDialog" /> 
-     <button title="回退装箱资料" use="lw-button"  event="action" action="back_advice_to_packing" checkRequired="true" dialogSize="small" afterActionEvents="tm_srm_shipping_advice_search.refresh"
+     <button title="添加装箱资料" use="lw-button"  dialogSize="large" rawEvent="addPanel.showDialog" /> 
+     <button title="回退装箱资料" use="lw-button"  event="action" action="back_advice_to_packing" confirmMessage="确定要回退装箱资料吗！"  afterActionEvents="tm_srm_shipping_advice_search.refresh"
             titleCode="layout.tm_srm_shipping_advice_search.button.back_advice_to_packing" /> 
       <lw-button-group title="导入导出" >
             <item title="导出托数据" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
@@ -90,7 +90,4 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.re
     <lw-panel name="addPanel" dialogSize="large" dialogTitle="装箱资料" isDialog="true" isPanel="true" >
          <lw-tabs filter="IncludeFilter" _include="tm_pack_information_add" />
     </lw-panel>
-    <!--<lw-panel afterCloseEvents="tm_shippingordersection_njxny_near_search.refresh" dialogSize="large" dialogTitle="近程取货运次" isDialog="true" isPanel="true" name="tm_shippingordersection_njxny_near_search_service_NjaddToShipment_tm_sectionshipment_njxny_near_select_panel">
-            <lw-include _action="tm_shippingordersection_njxny_near_search_service_NjaddToShipment_tm_sectionshipment_njxny_near_select" _isButton="true" _layout="tm_sectionshipment_njxny_near_select" _multiple="true" _panelName="tm_shippingordersection_njxny_near_search_service_NjaddToShipment_tm_sectionshipment_njxny_near_select_panel" _parentLayout="tm_shippingordersection_njxny_near_search" _secondConfirm="false" filter="includeSelectLayout"/>
-        </lw-panel>-->
 </layout>
