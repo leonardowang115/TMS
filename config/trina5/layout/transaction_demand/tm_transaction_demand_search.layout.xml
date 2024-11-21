@@ -58,7 +58,7 @@
             EventBus.$emit('lines.refresh');
           ]]>
         </attribute>
-        <field use="lw-list-label" name="transaction_demand_no" title="编号" titleCode="layout.tm_transaction_demand_search.transaction_demand_no" width="100"/>
+        <field use="lw-list-label" name="transaction_demand_no" title="编号" titleCode="layout.tm_transaction_demand_search.transaction_demand_no" width="150"/>
         <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.tm_transaction_demand_search.data_source" width="100"/>
         <field use="lw-list-label" name="execute_bu" title="BU" titleCode="layout.tm_transaction_demand_search.execute_bu" width="100"/>
         <field use="lw-list-label" name="status" title="状态" titleCode="layout.tm_transaction_demand_search.status" width="100"/>
@@ -89,8 +89,8 @@
                 <field use="lw-list-label" name="source_location_name" title="起始地名称" titleCode="layout.tm_transaction_demand_search.source_location_name" width="100"/>
                 <field use="lw-list-label" name="source_location_description" title="起始地地址" titleCode="layout.tm_transaction_demand_search.source_location_description" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_transaction_demand_search.product_name" width="100"/>
-<!--                <field use="lw-list-label" name="equipment_id" title="车型/箱型ID" titleCode="layout.tm_transaction_demand_search.equipment_id" width="150"/>-->
-                <field use="lw-list-label" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_search.equipment_code" width="150"/>
+                <field use="lw-list-label" name="equipment_id" title="车型/箱型" titleCode="layout.tm_transaction_demand_search.equipment_id" width="150"/>
+<!--                <field use="lw-list-label" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_search.equipment_code" width="150"/>-->
                 <field use="lw-list-label" name="tender_quantity" title="招标数量" titleCode="layout.tm_transaction_demand_search.tender_quantity" width="100"/>
                 <field use="lw-list-label" name="max_model" title="最大车型" titleCode="layout.tm_transaction_demand_search.project_code" width="100"/>
                 <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_transaction_demand_search.packaging_specifications" width="100"/>
@@ -99,7 +99,8 @@
                 <field use="lw-list-label" name="hs_code" title="HS CODE" titleCode="layout.tm_transaction_demand_search.hs_code" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="estimated_value_of_goods" title="预计货值" titleCode="layout.tm_transaction_demand_search.estimated_value_of_goods" width="100" enabledJs="false" editable="false"/>
                 <field use="lw-list-label" name="weight" title="货重(KG)" titleCode="layout.tm_transaction_demand_search.weight" width="100" enabledJs="false" editable="false" />
-                <field use="lw-list-label" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_transaction_demand_search.dest_location_name" width="150"/>
+                <field use="lw-list-label" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_transaction_demand_search.port_of_source_location_name" width="150"/>
+                <field use="lw-list-label" name="port_of_dest_location_name" title="目的港/机场名称" titleCode="layout.tm_transaction_demand_search.port_of_dest_location_name" width="150"/>
                 <field use="lw-list-label" name="dest_location_name" title="目的地名称" titleCode="layout.tm_transaction_demand_search.data_source" width="100"/>
                 <field use="lw-list-label" name="dest_location_description" title="目的地地址" titleCode="layout.tm_transaction_demand_search.dest_location_description" width="100"/>
                 <field use="lw-list-label" name="is_high_speed" title="是否高速" titleCode="layout.tm_transaction_demand_search.is_high_speed" width="100"/>
