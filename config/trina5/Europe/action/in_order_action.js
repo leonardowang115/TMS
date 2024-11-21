@@ -25,19 +25,16 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         var row = rowHead.header;
 
         // 统计发货数量
-        var groupMap = common.ArrayFind(groupArray, row.order__channel);
-        common.getLogger("***日志示例***").info("groupMap:" + common.toJson(groupMap));
-        if (groupMap) {
-            groupMap.qty += row.qty;
-            common.getLogger("***日志示例***").info("data.channel.update:" + groupMap.channel);
-        }
-        else {
-            groupMap = new Object();
-            groupMap.channel = row.order__channel;
-            groupMap.qty = row.qty;
-            groupArray.push(groupMap);
-            common.getLogger("***日志示例***").info("groupMap.channel.add:" + groupMap.channel);
-        }
+        // var groupMap = common.ArrayFind(groupArray, row.order__channel);
+        // if (groupMap) {
+        //     groupMap.qty += row.qty;
+        // }
+        // else {
+        //     groupMap = new Object();
+        //     groupMap.channel = row.order__channel;
+        //     groupMap.qty = row.qty;
+        //     groupArray.push(groupMap);
+        // }
         if (row.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             row.order__lane_type = "direct";
         }
@@ -65,7 +62,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         return;
     }
 
-    common.getLogger("***日志示例***").info("groupArray:" + common.toJson(groupArray));
+    // common.getLogger("***日志示例***").info("groupArray:" + common.toJson(groupArray));
 
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
@@ -226,7 +223,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 common.ArrayFind = function (dataArray, channel) {
     dataArray.forEach(function (data) {
         if (data.channel == channel) {
-            common.getLogger("***日志示例***").info("data.channel:" + data.channel);
+            // common.getLogger("***日志示例***").info("data.channel:" + data.channel);
             return data;
         }
     });
