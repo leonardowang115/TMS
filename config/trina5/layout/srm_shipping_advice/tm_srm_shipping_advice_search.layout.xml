@@ -11,6 +11,9 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.re
         <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});console.log('ids=====',ids);ids;" /> 
     </dataset>
     <toolbar use="lw-search-form">
+     <button title="添加装箱资料" use="lw-button"  dialogSize="large" rawEvent="addPanel.showDialog" /> 
+     <button title="回退装箱资料" use="lw-button"  event="action" action="back_advice_to_packing" confirmMessage="确定要回退装箱资料吗！"  afterActionEvents="tm_srm_shipping_advice_search.refresh"
+            titleCode="layout.tm_srm_shipping_advice_search.button.back_advice_to_packing" /> 
       <lw-button-group title="导入导出" >
             <item title="导出托数据" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
             <item title="导出物料" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
@@ -83,5 +86,8 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.re
     </list>
     <paging use="lw-paging" />
       <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_search,tm_srm_shipping_advice_line_search" />
-  
+ 
+    <lw-panel name="addPanel" dialogSize="large" dialogTitle="装箱资料" isDialog="true" isPanel="true" >
+         <lw-tabs filter="IncludeFilter" _include="tm_pack_information_add" />
+    </lw-panel>
 </layout>

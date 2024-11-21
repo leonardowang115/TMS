@@ -18,9 +18,23 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     if (rows.size() < 0) {
         throw "无数据";
     }
+    var groupArray = new Array();
+
     // 先全部进行数据校验
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
+
+        // 统计发货数量
+        var groupMap = common.array_find(groupArray, row.order__channel);
+        if (groupMap) {
+            groupMap.qty += row.qty;
+        }
+        else {
+            groupMap = new Object();
+            groupMap.channel = row.order__channel;
+            groupMap.qty = row.qty;
+            groupArray.push(groupMap);
+        }
         if (row.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             row.order__lane_type = "direct";
         }
@@ -28,9 +42,11 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             row.order__lane_type = "Outbound";
             var agent_array = row.order__agent_import.split(" ");
             row.order__agent_name = agent_array[0];
-            if (agent_array.length > 1) {
-                row.order__agent_name = agent_array[1];
-            }
+            // if (agent_array.length > 1) {
+            //     row.order__agent_name = agent_array[1];
+            // 1.Direct to site delivery，lane_type(运输段类型)为direct(港口直发)
+            // 2.非Direct to site delivery，lane_type(运输段类型)为outbound(出仓)，货代+“ ”+仓库，空格拆分，前面货代做校验，后面仓库不校验
+            // }
         }
         var lineErrorMsg = common.order_import_check($, row);
         if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
@@ -43,7 +59,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
     $.queryService.batchInsert("in_import_line", importlines);// 批量插入导入记录明细表数据
     if (failCount > 0) {
-        throw "导入失败，共" + rows.length + "条数据，其中" + failCount + "条校验失败。详细校验信息请进入“导入记录查询”页面中查看。";
+        response.code = 'refresh';
+        response.message = "导入失败，共" + rows.length + "条数据，其中" + failCount + "条校验失败。详细校验信息请进入“导入记录查询”页面中查看。";
+        return;
     }
 
     rows.forEach(function (rowHead) {
@@ -55,6 +73,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
         var orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.order__request_release_date, "yyyy-mm-dd") + "' ").findAll(); // 
         if (orderRows.size() == 0) {
+            rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
             rowNew.last_update_date = $.now();
             rowNew.agent_sys_status = "New";
@@ -142,7 +161,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
         var rowLineNew = common.hashMap();
         // 根据lot_no，customer_pi_no，inter_company_po判断明细是否已经导入，如果已导入，不允许再次导入
-        var orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("customer_pi_no", row.customer_pi_no).eq("inter_company_po", row.inter_company_po).findAll();
+        var orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("customer_pi_no", row.customer_pi_no).eq("inter_company_po", row.inter_company_po).findAll();
         if (orderLineRows.size() > 0) {//更新数据
             rowLineNew = orderLineRows[0];
             rowLineNew.last_update_date = $.now();
@@ -200,6 +219,14 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         common.update_order_total($, rowNew);
     });
     response.message = "导入完成，共" + rows.length + "条。";
+}
+
+common.array_find = function (dataArray, channel) {
+    for (var index = 0; index < dataArray.length; index++) {
+        if (dataArray[index].channel == channel) {
+            return dataArray[index];
+        }
+    }
 }
 
 common.order_import_check = function ($, import_data) {

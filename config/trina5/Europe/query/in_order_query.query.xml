@@ -10,4 +10,5 @@
     <string name="dest_type" isExp="true" dbColumn="''"/>
     <join name="execbu" model="md_org_businessunit_query" localKey="execute_bu" referKey="code" fetch="name"/>
     <string name="line_count" isExp="true" dbColumn="select count(1) line_count from tri_in_order_line t2 where t2.order_id = in_order_query.id"/>
+    <string name="attachment_count" isExp="true" dbColumn="select count(1) line_count from tri_in_order_attachment t3 where t3.order_id = in_order_query.id"/>
 </query>

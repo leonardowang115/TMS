@@ -50,7 +50,8 @@
         <string length="200" name="customer_inco_term" titleCode="model.tm_order_release.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
         <string length="200" name="log_work_group" titleCode="model.tm_order_release.log_work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
         <string length="200" name="cms_work_gourp" titleCode="model.tm_order_release.cms_work_gourp" nullable="true" primaryKey="false" verboseName="单证关务工作组"/>
-     <!-- 地址信息 -->
+        <string length="200" name="release_batch" titleCode="model.tm_order_release.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
+      <!-- 地址信息 -->
         <string length="200" name="source_location_id" titleCode="model.tm_order_release.source_location_id" nullable="true" primaryKey="false" verboseName="提货地点(始发地)ID"/>
         <string length="200" name="source_location_name" titleCode="model.tm_order_release.source_location_name" nullable="true" primaryKey="false" verboseName="提货地点(始发地)"/>
         <string length="200" name="source_location_postal" titleCode="model.tm_order_release.source_location_postal" nullable="true" primaryKey="false" verboseName="提货点邮编"/>
