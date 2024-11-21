@@ -14,10 +14,11 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.re
      <button title="添加装箱资料" use="lw-button"  dialogSize="large" rawEvent="addPanel.showDialog" /> 
      <button title="回退装箱资料" use="lw-button"  event="action" action="back_advice_to_packing" confirmMessage="确定要回退装箱资料吗！"  afterActionEvents="tm_srm_shipping_advice_search.refresh"
             titleCode="layout.tm_srm_shipping_advice_search.button.back_advice_to_packing" /> 
+        
       <lw-button-group title="导入导出" >
-            <item title="导出托数据" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
-            <item title="导出物料" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
-            <item title="导出车/箱号" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="导出托数据" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_pallet" />
+            <item title="导出物料" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_goods" />
+            <item title="导出车/箱号" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_shipment" />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_srm_shipping_advice_import" noSelection="true"/>
             <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_srm_shipping_advice_import,\tm_srm_shipping_advice_import_ac" noSelection="true" 
               afterActionEvents="tm_srm_shipping_advice_search.refresh">
