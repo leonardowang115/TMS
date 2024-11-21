@@ -35,6 +35,6 @@
         <string length="200" name="attribute1" titleCode="model.md_pack_information.attribute1" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string length="200" name="attribute2" titleCode="model.md_pack_information.attribute2" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string length="200" name="attribute3" titleCode="model.md_pack_information.attribute3" nullable="true" primaryKey="false" verboseName="备用字段"/>
-        <string length="200" name="already " titleCode="model.md_pack_information.already" nullable="false" primaryKey="false" verboseName="是否生成通知单"/>
+        <string decimalPlaces="0" length="200" name="is_already" titleCode="model.md_pack_information.is_already" nullable="true" primaryKey="false" verboseName="是否生成通知单"/>
     </fields>
 </model>

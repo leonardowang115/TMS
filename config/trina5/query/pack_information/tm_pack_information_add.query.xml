@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_pack_information_add" model="tm_pack_information" verboseName="装箱资料" sql="tm_pack_information_add.is_already is null">
+
+</query>
