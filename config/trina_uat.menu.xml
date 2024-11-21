@@ -35,6 +35,14 @@
                 <item title="箱型" link="/l/md_equip_box_search"/>
                 <item title="车辆" link="/l/md_vehicle_search"/>
             </menu>
+            <menu title="物料" icon="address-book" order="10">
+                <item title="物料" link="/l/md_product_search"/>
+                <item title="ERP物料" link="/l/md_product_erp_search"/>
+                <item title="PBI产品" link="/l/md_product_pbi_search"/>
+                <item title="MDM物料" link="/l/md_product_mdm_search"/>
+            </menu>
+            <item title="贸易条款" link="/l/md_inco_term_search"/>
+            <item title="结算公司" link="/l/md_clearing_company_search"/>
             <item title="外部系统" link="/l/md_system_search"/>
             <item title="系统参数管理" link="/l/md_base_data_search"/>
         </menu>
