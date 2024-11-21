@@ -34,34 +34,47 @@
     </lw-form>
     <div use="lw-tabs">
         <list index="true" multiple="true" name="lines" height="300" use="lw-item-list" title="运力需求明细" addJs="true" removeJs="true">
-            <field use="lw-list-text" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_transaction_demand_page.transaction_demand_line_no" width="100" editable="false"/>
-            <field name="source_location_name" title="起始地名称" use="lw-list-auto" valueField="location_xid" colspan="6"  titleCode="layout.tm_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="location/auto" selectionOnly="true" enabled="true" required="true">
-                <attribute name="matchFields" value="location_xid"/>
-                <attribute name="copyFrom" value="location_xid,description"/>
+            <field use="lw-list-text" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_transaction_demand_page.transaction_demand_line_no" width="150" editable="false"/>
+            <field name="source_location_name" title="起始地名称" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="md_location/auto" selectionOnly="true" enabled="true" required="true">
+                <attribute name="matchFields" value="source_location_name"/>
+                <attribute name="copyFrom" value="code,description"/>
                 <attribute name="copyTo" value="source_location_name,source_location_description"/>
             </field>
             <field use="lw-list-text" name="source_location_description" title="起始地地址" titleCode="layout.tm_transaction_demand_page.source_location_description" width="100" editable="false" enabledJs="false"/>
             <field use="lw-list-text" name="product_name" title="货物名称" titleCode="layout.tm_transaction_demand_page.product_name" width="100"/>
-            <field name="equipment_id" title="车型/箱型ID" use="lw-list-auto" valueField="location_xid" colspan="6"  titleCode="layout.tm_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="location/auto" selectionOnly="true" enabled="true" required="true">
-                <attribute name="matchFields" value="location_xid"/>
-                <attribute name="copyFrom" value="location_xid"/>
+            <field use="lw-list-text" name="packaging_specifications" title="包装规格" titleCode="layout.tm_transaction_demand_page.packaging_specifications" width="100"/>
+            <field name="equipment_id" title="车型/箱型" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_transaction_demand_page.equipment_id" ignoreNameCheck="true" api="md_equipment/auto" selectionOnly="true" enabled="true" required="true">
+                <attribute name="matchFields" value="equipment_id"/>
+                <attribute name="copyFrom" value="code"/>
                 <attribute name="copyTo" value="equipment_id"/>
             </field>
-            <field use="lw-list-text" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_page.equipment_code" width="150"/>
-            <field use="lw-list-text" name="tender_quantity" title="招标数量" titleCode="layout.tm_transaction_demand_page.tender_quantity" width="100"/>
-            <field use="lw-list-text" name="max_model" title="最大车型" titleCode="layout.tm_transaction_demand_page.max_model" width="100"/>
-            <field use="lw-list-text" name="packaging_specifications" title="包装规格" titleCode="layout.tm_transaction_demand_page.packaging_specifications" width="100"/>
             <field use="lw-list-text" name="quantity" title="数量" titleCode="layout.tm_transaction_demand_page.quantity" width="100"/>
             <field use="lw-list-text" name="unit" title="单位" titleCode="layout.tm_transaction_demand_page.unit" width="100"/>
+            <field use="lw-list-text" name="max_model" title="最大车型" titleCode="layout.tm_transaction_demand_page.max_model" width="100"/>
             <field use="lw-list-text" name="hs_code" title="HS CODE" titleCode="layout.tm_transaction_demand_page.hs_code" width="100"/>
             <field use="lw-list-text" name="estimated_value_of_goods" title="预计货值(USD)" titleCode="layout.tm_transaction_demand_page.estimated_value_of_goods" width="100"/>
+            <field use="lw-list-text" name="tender_quantity" title="招标数量" titleCode="layout.tm_transaction_demand_page.tender_quantity" width="100"/>
             <field use="lw-list-text" name="weight" title="货重(KG)" titleCode="layout.tm_transaction_demand_page.weight" width="100"/>
-            <field use="lw-list-text" name="equipment_id" title="车型/箱型ID" titleCode="layout.tm_transaction_demand_page.equipment_id" width="100"/>
-            <field use="lw-list-text" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_page.equipment_code" width="150"/>
-            <field use="lw-list-text" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_transaction_demand_page.port_of_source_location_name" width="150"/>
-            <field use="lw-list-text" name="dest_location_name" title="目的地名称" titleCode="layout.tm_transaction_demand_page.dest_location_name" width="100"/>
-            <lw-list-select name="is_high_speed" title="是否高速" colspan="6"  titleCode="layout.tm_transaction_demand_page.is_high_speed"  enabled="true" category = "是否" required="true"/>
+<!--            <field use="lw-list-text" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_transaction_demand_page.port_of_source_location_name" width="150"/>-->
+<!--            <field use="lw-list-text" name="port_of_dest_location_name" title="目的港/机场名称" titleCode="layout.tm_transaction_demand_page.port_of_dest_location_name" width="150"/>-->
+            <field name="port_of_source_location_name" title="起运港/机场名称" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_transaction_demand_page.dest_location_name" ignoreNameCheck="true" api="md_port_query/auto" selectionOnly="true" enabled="true" required="true">
+                <attribute name="matchFields" value="port_of_source_location_name"/>
+                <attribute name="copyFrom" value="code"/>
+                <attribute name="copyTo" value="port_of_source_location_name"/>
+            </field>
+            <field name="port_of_dest_location_name" title="目的港/机场名称" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_transaction_demand_page.port_of_dest_location_name" ignoreNameCheck="true" api="md_port_query/auto" selectionOnly="true" enabled="true" required="true">
+                <attribute name="matchFields" value="port_of_dest_location_name"/>
+                <attribute name="copyFrom" value="code"/>
+                <attribute name="copyTo" value="port_of_dest_location_name"/>
+            </field>
+            <!--            <field use="lw-list-text" name="dest_location_name" title="目的地名称" titleCode="layout.tm_transaction_demand_page.dest_location_name" width="100"/>-->
+            <field name="dest_location_name" title="目的地名称" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_transaction_demand_page.dest_location_name" ignoreNameCheck="true" api="md_location/auto" selectionOnly="true" enabled="true" required="true">
+                <attribute name="matchFields" value="dest_location_name"/>
+                <attribute name="copyFrom" value="code,description"/>
+                <attribute name="copyTo" value="dest_location_name,dest_location_description"/>
+            </field>
             <field use="lw-list-text" name="dest_location_description" title="目的地地址" titleCode="layout.tm_transaction_demand_page.dest_location_description" width="100"/>
+            <lw-list-select name="is_high_speed" title="是否高速" colspan="6"  titleCode="layout.tm_transaction_demand_page.is_high_speed"  enabled="true" category = "是否" required="true"/>
             <field use="lw-list-text" name="inco_term" title="贸易条款" titleCode="layout.tm_transaction_demand_page.inco_term" width="100"/>
             <field use="lw-list-date" name="start_time" title="运输开始时间" titleCode="layout.tm_transaction_demand_page.start_time" width="100" type="date"/>
             <field use="lw-list-date" name="end_time" title="运输截至时间" titleCode="layout.tm_transaction_demand_page.end_time" width="100" type="date"/>
@@ -74,9 +87,6 @@
             <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_page.require_eta_site" width="150" />
             <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_transaction_demand_page.label" width="100"/>
             <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_transaction_demand_page.remark" width="100"/>
-<!--            <field use="lw-list-text" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_page.technical_appendix" width="100"/>-->
-<!--            <field use="lw-list-text" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_page.special_requirements_attachment" width="100"/>-->
-<!--            <field use="lw-list-upload-file" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_page.technical_appendix" width="100" limit="1"/>-->
             <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_page.special_requirements_attachment" shadowColumn="true"  limit="1"/>
 
         </list>

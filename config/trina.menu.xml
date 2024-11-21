@@ -11,13 +11,13 @@
       </menu>
       <menu title="物料" icon="address-book" order="10">
         <item title="物料" link="/l/md_product_search"/>
+        <item title="ERP物料" link="/l/md_product_erp_search"/>
+        <item title="PBI产品" link="/l/md_product_pbi_search"/>
+        <item title="MDM物料" link="/l/md_product_mdm_search"/>
       </menu>
-      <menu title="贸易条款" icon="address-book" order="10">
-        <item title="贸易条款" link="/l/md_inco_term_search"/>
-      </menu>
-      <menu title="结算公司" icon="address-book" order="10">
-        <item title="结算公司" link="/l/md_clearing_company_search"/>
-      </menu>
+      <item title="贸易条款" link="/l/md_inco_term_search"/>
+      <item title="结算公司" link="/l/md_clearing_company_search"/>
+
       <menu title="参与者" icon="address-book" order="10">
         <item title="参与者" link="/l/md_party_search"/>
         <item title="承运商" link="/l/md_carrier_search"/>

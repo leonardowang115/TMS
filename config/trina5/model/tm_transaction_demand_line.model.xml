@@ -28,6 +28,8 @@
         <string decimalPlaces="6" length="18" name="weight" titleCode="model.tm_transaction_demand_line.weight" nullable="true" primaryKey="false" verboseName="货重(KG)"/>
         <string length="200" name="port_of_source_location_id" titleCode="model.tm_transaction_demand_line.port_of_source_location_id" nullable="true" primaryKey="false" verboseName="起运港/机场"/>
         <string length="200" name="port_of_source_location_name" titleCode="model.tm_transaction_demand_line.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港/机场名称"/>
+        <string length="200" name="port_of_dest_location_id" titleCode="model.tm_transaction_demand_line.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="目的港/机场"/>
+        <string length="200" name="port_of_dest_location_name" titleCode="model.tm_transaction_demand_line.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港/机场名称"/>
         <string length="200" name="dest_location_id" titleCode="model.tm_transaction_demand_line.dest_location_id" nullable="true" primaryKey="false" verboseName="目的地ID"/>
         <string length="200" name="dest_location_name" titleCode="model.tm_transaction_demand_line.dest_location_name" nullable="true" primaryKey="false" verboseName="目的地名称"/>
         <string length="200" name="dest_location_description" titleCode="model.tm_transaction_demand_line.dest_location_description" nullable="true" primaryKey="false" verboseName="目的地地址"/>

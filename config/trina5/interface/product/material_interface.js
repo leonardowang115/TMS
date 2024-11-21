@@ -123,7 +123,8 @@ tasks.get_product_family = function($){
                     update_product_map.put('is_active',"Y");
                     update_product_map.put('version',product_code[0].version);
                     update_product_map.put('type',"产品");//类型
-                    update_product_map.put('description',data.ProductVersion);
+                    update_product_map.put('category1',"组件")
+                    update_product_map.put('description',data.Props.DescriptionShort);
                     update_product_map.put('width',data.Props.ModuleWidth);
                     update_product_map.put('length',data.Props.ModuleLength);
                     update_product_map.put('height',data.Props.ModuleHeight);
@@ -137,11 +138,12 @@ tasks.get_product_family = function($){
                     insert_product_map.put('name',data.CodeName)
                     insert_product_map.put('is_active',"Y")
                     insert_product_map.put('type',"产品");//类型
-                    insert_product_map.put('description',data.ProductVersion)
-                    insert_product_map.put('width',data.Props.ModuleWidth)
-                    insert_product_map.put('length',data.Props.ModuleLength)
-                    insert_product_map.put('height',data.Props.ModuleHeight)
-                    insert_product_map.put('weight',data.Props.ModuleWeight)
+                    insert_product_map.put('category1',"组件")//一级大类
+                    insert_product_map.put('description',data.Props.DescriptionShort)//产品描述
+                    insert_product_map.put('width',data.Props.ModuleWidth)//组件宽度
+                    insert_product_map.put('length',data.Props.ModuleLength)//长度
+                    insert_product_map.put('height',data.Props.ModuleHeight)//高度
+                    insert_product_map.put('weight',data.Props.ModuleWeight)//重量
                     insert_product_list.add(insert_product_map)
                 }
             }
@@ -153,7 +155,7 @@ tasks.get_product_family = function($){
         }
         //如果存在更新的产品列表，则批量更新
         if(update_product_list.length>0){
-            $.queryService.batchUpdate("md_product",update_product_list,"is_active","description","width","height","weight");
+            $.queryService.batchUpdate("md_product",update_product_list,"name","is_active","description","width","height","weight","category1");
         }
         //设置接口状态为正常
         interface_log_map.put("interface_status","10");	//接口状态-正常
