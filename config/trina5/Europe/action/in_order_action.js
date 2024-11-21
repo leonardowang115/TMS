@@ -231,8 +231,8 @@ common.array_find = function (dataArray, channel) {
 
 common.order_import_check = function ($, import_data) {
     var lineErrorMsg = "";
-    if (import_data.order__channel != "Distribution" && import_data.order__channel != "Utility") {
-        lineErrorMsg += common.messageTransport($, "message.order_import.chanel_check", "Chanel必须为Distribution或Utility；");
+    if (import_data.order__channel != "DISTRIBUTION" && import_data.order__channel != "UTILITY") {
+        lineErrorMsg += common.messageTransport($, "message.order_import.chanel_check", "CHANEL必须为DISTRIBUTION或UTILITY；");
     }
     var customer_rows = $.queryService.select("md_party").eq("name", import_data.order__customer_name).findAll(); // 查询数据
     if (customer_rows.size() == 1) {
