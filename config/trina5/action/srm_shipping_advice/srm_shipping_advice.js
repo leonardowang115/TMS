@@ -1,3 +1,4 @@
+var ReportData = Java.type("logwire.core.meta.report.ReportData")
 /**
 * srm导入
 * 描述: 1、srm国际支架发货通知单导入
@@ -47,6 +48,96 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
            
        }
 
+}
+
+
+/**
+* 导出托数据
+* 描述: 1、srm国际支架导出托数据
+* @param $
+* @auth hss 20241120
+*/
+reports.srm_export_pallet = function ($, actionData) {
+	logger.info("===========导出托数据=========");
+    var rows = actionData.selectedRows;//获取勾选数据
+    var list = common.arrayList();
+     //循环获取数据
+     rows.forEach(function(row){
+        //根据发货通知单信息，查询托盘信息
+         var data =$.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).findAll();
+         list.addAll(data);
+     });
+     if (list.size() == 0) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_export.reports");
+    }
+	 // ReportData 结构：
+    // 参数1:报表名称
+    // 参数2:主数据源
+    // 参数3:报表参数 Map
+    return new ReportData("srm_export_pallet", "SRM发货通知托盘信息", list, null);
+}
+
+/**
+* 导出物料
+* 描述: 1、srm国际支架导出物料
+* @param $
+* @auth hss 20241121
+*/
+reports.srm_export_goods = function ($, actionData) {
+	logger.info("===========导出物料=========");
+    var rows = actionData.selectedRows;//获取勾选数据
+    var list = common.arrayList();
+     //循环获取数据
+     rows.forEach(function(row){
+        //根据发货通知单信息，查询托盘信息
+         var data =$.queryService.select("tm_srm_shipping_advice_line").eq("shipping_advice_id", row.id).findAll();
+         data.forEach(function(aux){
+            var goodMap = common.hashMap();
+                goodMap.put("shipping_advice_no",row.shipping_advice_no);//发货单号
+                goodMap.put("project_code",row.project_code);//项目代码
+                goodMap.put("batch_no",row.batch_no);//批次
+                goodMap.put("item",aux.item);//物料
+                goodMap.put("fob_date",aux.fob_date);
+                goodMap.put("cif_date",aux.cif_date);
+                list.add(goodMap);
+         });   
+         
+     });
+     if (list.size() == 0) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_export.reports");
+    }
+	 // ReportData 结构：
+    // 参数1:报表名称
+    // 参数2:主数据源
+    // 参数3:报表参数 Map
+    return new ReportData("srm_export_goods", "SRM发货通知物料信息", list, null);
+}
+
+
+/**
+* 导出车/箱号
+* 描述: 1、srm国际支架导出车/箱号
+* @param $
+* @auth hss 20241121
+*/
+reports.srm_export_shipment = function ($, actionData) {
+	logger.info("===========导出车/箱号=========");
+    var rows = actionData.selectedRows;//获取勾选数据
+    var list = common.arrayList();
+     //循环获取数据
+     rows.forEach(function(row){
+        //根据发货通知单信息，查询托盘信息
+         var data =$.queryService.select("tm_srm_shipment").eq("sale_notices_id", row.id).findAll();
+         list.addAll(data);
+     });
+     if (list.size() == 0) {
+         throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_export.reports");
+     }
+	 // ReportData 结构：
+    // 参数1:报表名称
+    // 参数2:主数据源
+    // 参数3:报表参数 Map
+    return new ReportData("srm_export_shipment", "SRM发货通知车箱信息", list, null);
 }
 
 
