@@ -21,6 +21,7 @@ actions.md_base_data_query_import = function ($,ns,request, response) {
       var sou2 = row.sou2;
       var sou3 = row.sou3;
       var des = row.des;
+      var is_active = row.is_active;
       var execute_bu = row.execute_bu;
       //2、事业部字段数据有效性校验
       if (!buDataMap.get(execute_bu)) {
