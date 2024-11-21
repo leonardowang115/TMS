@@ -415,6 +415,7 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("lwh_per_pallets",row.lwh_per_pallets)
     shipment_map.put("weight",row.weight)
     shipment_map.put("volume",row.volume)
+    shipment_map.put("release_batch",row.release_batch)
     return shipment_map
 }
 
@@ -542,6 +543,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("lwh_per_pallets",row.lwh_per_pallets)
     shipment_map.put("weight",row.weight)
     shipment_map.put("volume",row.volume)
+    shipment_map.put("release_batch",row.release_batch)
     return shipment_map
 }
 //运输订单-取消调度
