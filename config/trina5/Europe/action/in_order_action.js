@@ -18,9 +18,26 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     if (rows.size() < 0) {
         throw "无数据";
     }
+    var groupArray = new Array();
+
     // 先全部进行数据校验
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
+
+        // 统计发货数量
+        var groupMap = common.ArrayFind(groupArray, row.order__channel);
+        common.getLogger("***日志示例***").info("groupMap:" + common.toJson(groupMap));
+        if (groupMap) {
+            groupMap.qty += row.qty;
+            common.getLogger("***日志示例***").info("data.channel.update:" + groupMap.channel);
+        }
+        else {
+            groupMap = new Object();
+            groupMap.channel = row.order__channel;
+            groupMap.qty = row.qty;
+            groupArray.push(groupMap);
+            common.getLogger("***日志示例***").info("groupMap.channel.add:" + groupMap.channel);
+        }
         if (row.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             row.order__lane_type = "direct";
         }
@@ -43,8 +60,12 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
     $.queryService.batchInsert("in_import_line", importlines);// 批量插入导入记录明细表数据
     if (failCount > 0) {
-        throw "导入失败，共" + rows.length + "条数据，其中" + failCount + "条校验失败。详细校验信息请进入“导入记录查询”页面中查看。";
+        response.code = 'refresh';
+        response.message = "导入失败，共" + rows.length + "条数据，其中" + failCount + "条校验失败。详细校验信息请进入“导入记录查询”页面中查看。";
+        return;
     }
+
+    common.getLogger("***日志示例***").info("groupArray:" + common.toJson(groupArray));
 
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
@@ -142,7 +163,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
         var rowLineNew = common.hashMap();
         // 根据lot_no，customer_pi_no，inter_company_po判断明细是否已经导入，如果已导入，不允许再次导入
-        var orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("customer_pi_no", row.customer_pi_no).eq("inter_company_po", row.inter_company_po).findAll();
+        var orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("customer_pi_no", row.customer_pi_no).eq("inter_company_po", row.inter_company_po).findAll();
         if (orderLineRows.size() > 0) {//更新数据
             rowLineNew = orderLineRows[0];
             rowLineNew.last_update_date = $.now();
@@ -200,6 +221,15 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         common.update_order_total($, rowNew);
     });
     response.message = "导入完成，共" + rows.length + "条。";
+}
+
+common.ArrayFind = function (dataArray, channel) {
+    dataArray.forEach(function (data) {
+        if (data.channel == channel) {
+            common.getLogger("***日志示例***").info("data.channel:" + data.channel);
+            return data;
+        }
+    });
 }
 
 common.order_import_check = function ($, import_data) {
