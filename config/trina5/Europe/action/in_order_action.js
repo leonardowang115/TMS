@@ -42,9 +42,11 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             row.order__lane_type = "Outbound";
             var agent_array = row.order__agent_import.split(" ");
             row.order__agent_name = agent_array[0];
-            if (agent_array.length > 1) {
-                row.order__agent_name = agent_array[1];
-            }
+            // if (agent_array.length > 1) {
+            //     row.order__agent_name = agent_array[1];
+            // 1.Direct to site delivery，lane_type(运输段类型)为direct(港口直发)
+            // 2.非Direct to site delivery，lane_type(运输段类型)为outbound(出仓)，货代+“ ”+仓库，空格拆分，前面货代做校验，后面仓库不校验
+            // }
         }
         var lineErrorMsg = common.order_import_check($, row);
         if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
