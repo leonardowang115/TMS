@@ -73,6 +73,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
         var orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.order__request_release_date, "yyyy-mm-dd") + "' ").findAll(); // 
         if (orderRows.size() == 0) {
+            rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
             rowNew.last_update_date = $.now();
             rowNew.agent_sys_status = "New";
