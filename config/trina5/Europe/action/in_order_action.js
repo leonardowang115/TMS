@@ -756,7 +756,7 @@ actions.manual_release = function ($, namespace, request, response) {
 
     // 判断是否选择数据，如果没有数据，给出错误提示
     if (rows.size() <= 0) {
-        throw "未选择数据";
+        throw common.messageTransport($, "common.message.no_data", "无数据");
     }
     // 判断选择的数据每一行的【行数量-已发放数量-本次发放数量】是否大于0，如果大于0，发放超额，给出错误提示
     var release_qty = 0;
@@ -914,8 +914,8 @@ actions.manual_release = function ($, namespace, request, response) {
     });
     $.queryService.batchInsert("in_shipment_line", lines);
     common.update_shipment_total($, rowshipmentNew)
-    response.code = 'refresh';
-    response.message = '操作完成';
+    response.code = "refresh";
+    throw common.messageTransport($, "common.message.success", "操作完成");
 }
 
 // 更新发放状态
@@ -1018,8 +1018,8 @@ actions.cn_shipment_gen_eu = function ($, namespace, request, response) {
         rowLineNew.volumn = row.volumn;
         $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
     });
-    response.code = 'refresh';
-    response.message = '操作完成';
+    response.code = "refresh";
+    throw common.messageTransport($, "common.message.success", "操作完成");
 }
 
 
@@ -1029,8 +1029,8 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
     var aux = actionData.aux;
     $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", rows[0].id).update();// 更新数据
-    response.code = 'refresh';
-    response.message = '操作完成';
+    response.code = "refresh";
+    throw common.messageTransport($, "common.message.success", "操作完成");
 }
 
 
@@ -1040,6 +1040,6 @@ actions.modify_carrier = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
     var aux = actionData.aux;
     $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新数据
-    response.code = 'refresh';
-    response.message = '操作完成';
+    response.code = "refresh";
+    throw common.messageTransport($, "common.message.success", "操作完成");
 }

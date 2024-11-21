@@ -1,7 +1,7 @@
 <layout name="in_order_line_search" title="订单明细查询" titleCode="layout.in_order_line_search" use="lw-search-layout" loadData="true" pageLayout="in_order_line_page" query="in_order_line_query" keyFields="order_line_no">
   <toolbar use="lw-search-form" queryFieldsFromLayout="true">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
-    <button title="发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/manual_merge_release" auxJs="var aux = { data:$$.in_order_page,type:'merge'}; aux"/>
+    <button title="发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/action/manual_release" auxJs="var aux = { data:$$.in_order_page,type:'merge'}; aux"/>
   </toolbar>
   <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>

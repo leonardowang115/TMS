@@ -1,13 +1,13 @@
 <layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="true" pageLayout="in_order_page" query="in_order_query" keyFields="order_no">
   <toolbar use="lw-search-form" queryFieldsFromLayout="true">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
-    <button title="新增" titleCode="common.btn.new" use="lw-button-group" permission="">
-      <button title="新增入仓订单" titleCode="layout.in_order_search.new_inbound" use="lw-button-group-item" url="/l/in_order_page_Inbound/new" />
-      <button title="新增出仓订单" titleCode="layout.in_order_search.new_outbound" use="lw-button-group-item" url="/l/in_order_page_Outbound/new" />
-      <button title="新增直发订单" titleCode="layout.in_order_search.new_direct" use="lw-button-group-item" url="/l/in_order_page_direct/new" />
+    <button title="新增" titleCode="common.btn.new" use="lw-button-group" permission="in_order_search/action/new">
+      <button title="新增入仓订单" titleCode="layout.in_order_search.new_inbound" use="lw-button-group-item" url="/l/in_order_page_Inbound/new" permission="in_order_search/action/inbound_new" />
+      <button title="新增出仓订单" titleCode="layout.in_order_search.new_outbound" use="lw-button-group-item" url="/l/in_order_page_Outbound/new" permission="in_order_search/action/outbound_new" />
+      <button title="新增直发订单" titleCode="layout.in_order_search.new_direct" use="lw-button-group-item" url="/l/in_order_page_direct/new" permission="in_order_search/action/direct_new" />
     </button>
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
-      <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="" dialogSize="tiny">
+      <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_search/action/exportimport" dialogSize="tiny">
         <!-- <lw-free-div>
           <attribute name="styleJs">
             <![CDATA[
@@ -22,19 +22,19 @@
           <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true"/>
         </form>
       </button>
-      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp" />
-      <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" />
+      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/download_template" />
+      <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_search/action/view_import_record" />
       <button title="功能测试" titleCode="layout.in_order_search.order_button_test" use="lw-button-group-item" rawEvent="cn_shipment_panel.showDialog" noSelection="true" />
     </button>
-    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny"/>
-    <button title="发放" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push" afterActionEvents="in_order_search.refresh"/>
-    <button title="撤销发放" titleCode="layout.in_order_page_Outbound.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation" afterActionEvents="in_order_search.refresh"/>
-    <button title="批量修改SO" titleCode="layout.in_order_page_Outbound.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1">
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_search/action/delete" />
+    <button title="发放" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh"/>
+    <button title="撤销发放" titleCode="layout.in_order_page_Outbound.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" afterActionEvents="in_order_search.refresh"/>
+    <button title="批量修改SO" titleCode="layout.in_order_page_Outbound.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/batch_modify_so">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
       </lw-form>
     </button>
-    <button title="修改承运商" titleCode="layout.in_order_page_Inbound.modify_carrier" event="action" action="modify_carrier" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1">
+    <button title="修改承运商" titleCode="layout.in_order_page_Inbound.modify_carrier" event="action" action="modify_carrier" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/modify_carrier">
       <lw-form>
         <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="22" editable="true" api="md_party/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" labelWidth="120" ignoreNameCheck="true"/>
       </lw-form>
@@ -148,7 +148,7 @@
     </dataset>
     <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.in_order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
       <toolbar use="lw-search-form" queryFieldsFromLayout="true">
-        <button title="发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/manual_merge_release" auxJs="var aux = { data:$$.in_order_search.selection,type:'merge'}; aux"/>
+        <button title="发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/action/manual_release" auxJs="var aux = { data:$$.in_order_search.selection,type:'merge'}; aux"/>
       </toolbar>
       <list use="lw-list" subDatasetName="in_order_line_innersearch" index="true" editColumn="false" height="250" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>

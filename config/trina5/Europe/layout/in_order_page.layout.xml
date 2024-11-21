@@ -1,12 +1,12 @@
 <layout name="in_order_page" title="订单详情" titleCode="layout.in_order_page" use="lw-page-layout" query="in_order_query" searchLayout="in_order_search" newDataAction="new_order_save_append">
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
-    <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
-    <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="layout_search/save_order" includeSubDatasets="true" afterActionEvents="in_order_page.refresh"/>
-    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page.back" enabledJs="$$.in_order_page.agent_sys_status=='New'"/>
+    <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit" permission="in_order_page/action/new"/>
+    <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_order_page.refresh"/>
+    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page.back" enabledJs="$$.in_order_page.agent_sys_status=='New'" permission="in_order_search/action/delete"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
-    <button title="推送货代" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/in_order_push" enabledByStatus="edit"/>
-    <button title="推送撤销" titleCode="layout.in_order_search.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/push_agent_revocation" enabledByStatus="edit"/>
-    <button title="手工发放" titleCode="layout.in_order_page.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit"/>
+    <button title="发放" titleCode="layout.in_order_search.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" enabledByStatus="edit"/>
+    <button title="撤销发放" titleCode="layout.in_order_search.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" enabledByStatus="edit"/>
+    <button title="手工发放" titleCode="layout.in_order_page.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit" permission="in_order_line_search/action/manual_release"/>
   </toolbar>
   <!-- <dataset name="in_order_page" create="true" multiRows="false">
     <fields>
