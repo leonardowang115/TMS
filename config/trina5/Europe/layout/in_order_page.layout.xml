@@ -179,7 +179,7 @@
     </dataset>
     <layout name="order_line_release_search" title="待发放订单查询" titleCode="layout.order_line_release_search.title" query="in_order_line_query" use="lw-search-layout" loadData="true" keyFields="order_line_no">
       <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
-        <button use="lw-button" title="发放" titleCode="layout.in_order_search.release" event="action" enabledJs="true" action="manual_release" auxJs="var aux = { data:$$.in_order_page,type:'release'}; aux"/>
+        <button use="lw-button" title="发放" titleCode="layout.in_order_search.release" event="action" enabledJs="true" action="manual_release" auxJs="var aux = { data:$$.in_order_page,type:'release',mode:'orderLine'}; aux"/>
       </toolbar>
       <lw-form-card title="订单明细" titleCode="layout.order_line_release_search.form" expand="true">
         <list name="order_line_release_list" use="lw-list" subDatasetName="order_line_release_search" index="true" multiple="true" height="400">

@@ -473,6 +473,7 @@
     <choice category="event_update_column_eumu" seq="100" value="expected_pickup_date" label="预计提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_update_column_eumu" seq="100" value="actual_pickup_date" label="实际提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_update_column_eumu" seq="100" value="actual_empty_return_date" label="实际还空箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+    <choice category="event_update_column_eumu" seq="100" value="truck_mode" label="卡车类型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_update_column_eumu" seq="100" value="lines.pod_file_url" label="明细.POD地址" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_update_column_eumu" seq="100" value="lines.sign_qty" label="明细.签收数量" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="event_update_column_eumu" seq="100" value="lines.agent_outbound_no" label="明细.货代出库单号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

@@ -627,8 +627,6 @@ actions.in_order_push = function ($, namespace, request, response) {
     });
 }
 
-
-
 // 推送撤销订单给海航(HIH)-使用adapter
 actions.push_agent_revocation = function ($, namespace, request, response) {
     var actionData = request.body;
@@ -758,9 +756,18 @@ actions.manual_release = function ($, namespace, request, response) {
     if (rows.size() <= 0) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
+    var layout_mode = actionData.aux.mode;// 页面的模式，order/orderLine/shipment
+    var line_datas;// 明细数据
+    if (layout_mode == "order") {
+        line_datas = actionData.aux.data;
+    } else {
+        line_datas = rows;
+    }
+
+
     // 判断选择的数据每一行的【行数量-已发放数量-本次发放数量】是否大于0，如果大于0，发放超额，给出错误提示
     var release_qty = 0;
-    rows.forEach(function (row) {
+    line_datas.forEach(function (row) {
         release_qty += (row.current_qty || 0);
         if (row.qty - (row.release_qty || 0) - (row.current_qty || 0) <= 0) {
             throw "订单行【" + row.order_line_no + "】超额发放";
@@ -775,11 +782,11 @@ actions.manual_release = function ($, namespace, request, response) {
     // 订单详情页面类型为：release，此时点击“发放”按钮，弹出对话框，只能选择相同订单的明细发放，可同时发放多个明细
     // 订单明细页面类型为：merge，此时点击“发放”按钮，弹出对话框，可选择不同订单的明细合并发放，可同时发放多个明细
     // 运单明细页面类型为：add，此时点击“添加”按钮，弹出对话框，可选择相同agent、BU、订单类型、业务类型、运输段类型的订单明细，可同时添加多个明细
-    var layout_data = actionData.aux.data;// 页面的数据
+    var layout_data = actionData.aux.data;// 运单页面的数据
 
-    if (layout_type == "add") {
+    if (layout_mode == "shipment" && layout_type == "add") {
         // 字段是否满足发放条件判断
-        rows.forEach(function (row) {
+        line_datas.forEach(function (row) {
             if (row.order__execute_bu != layout_data.execute_bu) {
                 throw "执行BU不同，不允许发放";
             }
@@ -803,15 +810,15 @@ actions.manual_release = function ($, namespace, request, response) {
             }
         });
     }
-    if (layout_type == "merge") {
-        // 已第一条数据未基准，判断是否能合并
-        var firstRow = rows[0];
-        rows.forEach(function (row) {
+    if (layout_type == "merge") {// 合并时需要判断明细对于的订单是否满足合并条件，非合并时，此时的订单相同，因此无需判断订单是否满足合并条件
+        // 已第一条数据为基准，判断是否能合并
+        var firstRow = line_datas[0];
+        line_datas.forEach(function (row) {
             if (firstRow.order_id != row.order_id) {// 订单号不相同，才需要判断其他条件
-                if (row.order__execute_bu != firstRow.order__execute_bu) {
+                if (row.order__bu != firstRow.order__bu) {
                     throw "执行BU不同，不允许合并发放";
                 }
-                if (row.order__agent_id != firstRow.order__agent_id) {
+                if (row.order__agent_name != firstRow.order__agent_name) {
                     throw "货代不同，不允许合并发放";
                 }
                 if (row.order__order_type != firstRow.order__order_type) {
@@ -834,17 +841,17 @@ actions.manual_release = function ($, namespace, request, response) {
     }
     var rowshipmentNew = common.hashMap();
 
-    if (layout_type == "add") {
+    if (layout_type == "add") {//从运单页面添加时，更新业务时间
         rowshipmentNew = layout_data;
         rowshipmentNew.last_update_date = $.now();
     }
-    else {
+    else {// 非添加时，需要先创建运单
 
         rowshipmentNew.data_source = "manual";
         rowshipmentNew.last_update_date = $.now();
 
         // 订单信息查询和赋值
-        var orderRow = $.queryService.select("in_order").eq("order_no", rows[0].order__order_no).find(); // 查询数据
+        var orderRow = $.queryService.select("in_order").eq("order_no", line_datas[0].order__order_no).find(); // 查询数据
         if (orderRow) {
             rowshipmentNew.execute_bu = orderRow.execute_bu;
             rowshipmentNew.agent_id = orderRow.agent_id;
@@ -880,7 +887,7 @@ actions.manual_release = function ($, namespace, request, response) {
         }
     }
     var lines = common.arrayList();
-    rows.forEach(function (row) {
+    line_datas.forEach(function (row) {
         if ((row.current_qty || 0) > 0) {// 本次发放数量大于0，需要生产运单
             var rowLineNew = common.hashMap();
             rowLineNew.data_source = "manual";//手工录入
@@ -915,7 +922,7 @@ actions.manual_release = function ($, namespace, request, response) {
     $.queryService.batchInsert("in_shipment_line", lines);
     common.update_shipment_total($, rowshipmentNew)
     response.code = "refresh";
-    throw common.messageTransport($, "common.message.success", "操作完成");
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
 // 更新发放状态
@@ -1019,7 +1026,7 @@ actions.cn_shipment_gen_eu = function ($, namespace, request, response) {
         $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
     });
     response.code = "refresh";
-    throw common.messageTransport($, "common.message.success", "操作完成");
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
 
@@ -1030,7 +1037,7 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     var aux = actionData.aux;
     $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", rows[0].id).update();// 更新数据
     response.code = "refresh";
-    throw common.messageTransport($, "common.message.success", "操作完成");
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
 
@@ -1041,5 +1048,5 @@ actions.modify_carrier = function ($, namespace, request, response) {
     var aux = actionData.aux;
     $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新数据
     response.code = "refresh";
-    throw common.messageTransport($, "common.message.success", "操作完成");
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
