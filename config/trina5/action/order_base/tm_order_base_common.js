@@ -1194,7 +1194,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
             }
         })
     }else if(code=='truck_vehicle_dispatching'){ //派车
-        if (common.isNullOrEmpty(aux.car_number)){
+        if (common.isNullOrEmpty(aux.truck_no)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.truck_no_not_empty");
         }
         if (common.isNullOrEmpty(aux.local_etd)){
@@ -1211,7 +1211,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
         if (common.isNullOrEmpty(aux.container_no)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.container_no_not_empty");
         }
-        if (rows.length>1&&(!scpStrIsNullOrEmpty(aux.container_no)||!scpStrIsNullOrEmpty(aux.lead_seal_number))){
+        if (rows.length>1&&(!scpStrIsNullOrEmpty(aux.container_no)||!scpStrIsNullOrEmpty(aux.seal_no))){
             //throw '箱号、封号不能批量录入!'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.container_no_seal_not_together");
         }
@@ -1229,7 +1229,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
             }
         })
     }else if(code=='truck_arrive'){ //已到厂
-        if (common.isNullOrEmpty(aux.actual_arrival_time)){
+        if (common.isNullOrEmpty(aux.actual_arrival_factory_time)){
             //throw '实际到厂时间为空'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.actual_arrival_time_not_empty");
         }
@@ -1248,7 +1248,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
             }
         })
     }else if(code=='truck_departure'){ //仓库已发货
-        if (common.isNullOrEmpty(aux.actual_delivery_time)){
+        if (common.isNullOrEmpty(aux.local_atd)){
             //throw '实际发货时间为空'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.actual_delivery_time_not_empty");
         }
@@ -1259,7 +1259,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
             }
         })
     }else if(code=='truck_entry'){ //进港(到目的地)
-        if (common.isNullOrEmpty(aux.actual_dest_port_time)){
+        if (common.isNullOrEmpty(aux.local_ata)){
             //throw '实际进港时间为空'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.actual_dest_port_time_not_empty");
         }
@@ -1289,7 +1289,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
             }
         })
     }else if(code=='vessel_departure'){ //开船
-        if (common.isNullOrEmpty(aux.actual_sail_time)){
+        if (common.isNullOrEmpty(aux.m_atd)){
             //throw '实际开船时间为空'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.actual_sail_time_not_empty");
         }
@@ -1300,7 +1300,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
             }
         })
     }else if(code=='vessel_arrival'){ //到达目的港
-        if (common.isNullOrEmpty(aux.actual_arrive_port_time)){
+        if (common.isNullOrEmpty(aux.m_ata)){
             //throw '实际到港时间为空'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.actual_arrive_port_time_not_empty");
         }

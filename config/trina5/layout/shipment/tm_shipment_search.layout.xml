@@ -36,7 +36,68 @@
                  ret
                ]]>
          </attribute>       
-        </button>    
+        </button>
+        <button title="进度更新" use="lw-button" event="action" permission="" action="tm_shipment_event_update" dialogSize="tiny"  afterActionEvents="tm_shipment_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true
+                  if ($.selection.length == 0) {
+                    ena = false
+                  }
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="ship_event_code_label" title="事件类型" use="lw-auto" valueField="label" labelWidth="90px" required="true" ignoreNameCheck="true" api="ship_event_code_query/auto" selectionOnly="true" enabled="true" dynamic="true">
+                    <attribute name="matchFields" value="label"/>
+                    <attribute name="copyFrom" value="label,choice_value"/>
+                    <attribute name="copyTo" value="ship_event_code_label,ship_event_code"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                        <%
+                          var rows = $$.tm_shipment_search.selection;
+                          var row = rows[0];
+                          var ss = '';
+                          if(row.shipment_type == 1 && (row.order_type.indexOf('国内')>=0)){
+                            ss ="ship_event_code_query.value in ('truck_vehicle_dispatching','truck_arrive','truck_departure','truck_entry')"
+                          }else if(row.shipment_type == 1 && (row.order_type.indexOf('国际')>=0)){
+                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','exception_feedback','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
+                          }else if(row.shipment_type == 2){
+                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','exception_feedback')"
+                          }else if(row.shipment_type == 3){
+                            ss = "ship_event_code_query.value in ('truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed','exception_feedback')"
+                          }
+                          return ss;
+                        %>
+                      ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="ship_event_code" title="layout.tm_shipment_search.filed.ship_event_code" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field use="lw-text" name="truck_no" title="车牌号" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-text" name="driver_name" title="司机" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-date" type="datetime" name="local_etd" title="预计提货时间" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-text" name="container_no" title="箱号" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
+                <field use="lw-text" name="seal_no" title="封号" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
+                <field use="lw-text" name="empty_container_address" title="提箱地点" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
+                <field use="lw-date" type="datetime" name="empty_container_finish_time" title="提箱时间" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
+                <field use="lw-date" type="datetime" name="actual_arrival_factory_time" title="实际到厂时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_arrive'"/>
+                <field use="lw-date" type="datetime" name="local_atd" title="实际发货时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_departure'"/>
+                <field use="lw-date" type="date" name="local_ata" title="实际进港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_entry'"/>
+                <field use="lw-date" type="date" name="actual_shipment_time" title="实际装船完成时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='loaded_on_vessel'"/>
+                <field use="lw-date" type="date" name="m_atd" title="实际开船时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='vessel_departure'"/>
+                <field use="lw-date" type="date" name="m_ata" title="实际到港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='vessel_arrival'"/>
+                <field use="lw-date" type="date" name="actual_clearance_time" title="实际清关时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customs_clearance'"/>
+                <field use="lw-date" type="date" name="destination_pickup_time" title="提重箱时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='out_gate'"/>
+                <field use="lw-date" type="datetime" name="customer_sign_time" title="签收时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customer_signature'"/>
+                <field use="lw-upload-file"  name="pod_file" title="POD文件" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customer_signature'"/>
+                <field use="lw-date" type="date" name="back_empty_box_time" title="实际还箱时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_committed'"/>
+                <field name="exception_type" title="异常类型" use="lw-select" category="exception_type" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'" required="true"/>
+                <field use="lw-text" name="exception_description" title="异常描述" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'" required="true"/>
+                <field use="lw-upload-image"  name="exception_image_addr" title="异常图片" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'"/>
+            </form>
+        </button>
+
     </toolbar>
 <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >
       <form use="lw-form" datasetName="addEvent">
@@ -133,7 +194,7 @@
             <attribute name="initValueJs">
                 <![CDATA[
                     var d = new Date(new Date().toLocaleDateString());
-                    var date1 = new Date(d.getTime() - 1000*60*60*24*10);
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*60);
                     date1;
                 ]]>
             </attribute>
