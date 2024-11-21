@@ -64,3 +64,13 @@ common.dateFormart = function(date,type){
     var second = (now.getSeconds() < 10 ? "0" + now.getSeconds() : now.getSeconds());
     return type.replace("yyyy", year).replace("mm", month).replace("dd", day).replace("hh", hour).replace("mi", minute).replace("ss", second);
 }
+
+// 信息国际化翻译方法
+common.messageTransport = function ($, messageCode, defaultMessage) {
+    return $.getProject().getMessageSourceAccessor().getMessage(messageCode, defaultMessage);
+}
+// 信息国际化翻译方法（带参数）
+common.messageTransportArgs = function ($, messageCode, args, defaultMessage) {
+    return $.getProject().getMessageSourceAccessor().getMessage(messageCode, args, defaultMessage);
+    // 示例：common.messageTransportArgs($, "message.a1", [arg1,arg2,arg3,arg4],"导入完成，总共{0} 条,成功{1} 条,失败 {2} 条,失败原因:{3}");
+}

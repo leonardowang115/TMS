@@ -16,7 +16,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     var importlines = common.arrayList();// 导入记录明细list
 
     if (rows.size() < 0) {
-        throw "无数据";
+        throw common.messageTransport($, "common.message.no_data", "无数据");
     }
     var groupArray = new Array();
 
@@ -60,7 +60,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     $.queryService.batchInsert("in_import_line", importlines);// 批量插入导入记录明细表数据
     if (failCount > 0) {
         response.code = 'refresh';
-        response.message = "导入失败，共" + rows.length + "条数据，其中" + failCount + "条校验失败。详细校验信息请进入“导入记录查询”页面中查看。";
+        response.message = common.messageTransportArgs($, "message.order_import.check_message", [rows.length, failCount], "导入失败，共{0}条数据，其中{1}条校验失败。详细校验信息请进入“导入记录查询”页面中查看。");
         return;
     }
 
@@ -218,7 +218,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         }
         common.update_order_total($, rowNew);
     });
-    response.message = "导入完成，共" + rows.length + "条。";
+    response.message = common.messageTransportArgs($, "message.order_import.success_message", [rows.length], "导入成功，共{0}条数据。");
 }
 
 common.array_find = function (dataArray, channel) {
@@ -232,7 +232,7 @@ common.array_find = function (dataArray, channel) {
 common.order_import_check = function ($, import_data) {
     var lineErrorMsg = "";
     if (import_data.order__channel != "Distribution" && import_data.order__channel != "Utility") {
-        lineErrorMsg += "Chanel必须为Distribution或Utility；";
+        lineErrorMsg += common.messageTransport($, "message.order_import.chanel_check", "Chanel必须为Distribution或Utility；");
     }
     var customer_rows = $.queryService.select("md_party").eq("name", import_data.order__customer_name).findAll(); // 查询数据
     if (customer_rows.size() == 1) {
@@ -249,18 +249,19 @@ common.order_import_check = function ($, import_data) {
             import_data.order__agent_id = agent_rows[0].id;
         }
         else {
-            lineErrorMsg += "查找货代【" + import_data.order__agent_name + "】出错，未维护此货代；";
+
+            lineErrorMsg += common.messageTransportArgs($, "message.order_import.agent_check", [import_data.order__agent_name], "查找货代【{0}】出错，未维护此货代；");
         }
     }
     // channel为Utility时，Releases Batch 必填
     if (import_data.order__business_typechannel == "Utility" && !import_data.releases_batch) {
-        lineErrorMsg += "Releases Batch 为空（Channel为Utility时，Releases Batch 必填）;";
+        lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch 为空（Channel为Utility时，Releases Batch 必填）");
     }
     // 直发时，为始发港。仓库发，不校验，保存供参考。
     if (import_data.order__lane_type == "direct") {
         var location_rows = $.queryService.select("md_location").eq("name", import_data.location).in("type", "port").findAll(); // 查询港口数据
         if (location_rows.size() == 0) {
-            lineErrorMsg += "Location【" + import_data.location + "】校验错误，未维护此地址。";
+            lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", [import_data.location], "Location【{0}】校验错误，未维护此地址;");
         }
     }
     return lineErrorMsg;
