@@ -11,7 +11,7 @@ keyFields="order_no,pallet_number" loadData="true">
        <lw-button-group title="导入导出配载" >
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\srm_import_stowage" noSelection="true"/>
             <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage,\srm_import_stowage_zc" noSelection="true" 
-              afterActionEvents="tm_srm_shipping_advice_search.refresh">
+              afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
