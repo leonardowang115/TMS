@@ -8,15 +8,12 @@ keyFields="shipment_no,batch_no" loadData="true">
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_shipment_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_shipment_search.field.order_type"/>
         <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_srm_shipment_search.field.project_code" />
-        <field use="lw-list-label" width="150" name="project_name" title="项目名称" titleCode="layout.tm_srm_shipment_search.field.project_name" />
+        <!-- <field use="lw-list-label" width="150" name="project_name" title="项目名称" titleCode="layout.tm_srm_shipment_search.field.project_name" /> -->
         <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipment_search.field.batch_no"/>
         <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_srm_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_srm_shipment_search.field.source_location_name"/>
         <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_srm_shipment_search.field.total_weight"/>
         <field use="lw-list-label" width="120" name="volume_per_allet" title="体积(m³)" titleCode="layout.tm_srm_shipment_search.field.volume_per_allet"/>
-        <!-- <field use="lw-list-label" width="120" name="length" title="长" titleCode="layout.tm_srm_shipment_search.field.length"/>
-        <field use="lw-list-label" width="120" name="width" title="宽" titleCode="layout.tm_srm_shipment_search.field.width"/>
-        <field use="lw-list-label" width="120" name="height" title="高" titleCode="layout.tm_srm_shipment_search.field.height"/> -->
         <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_srm_shipment_search.field.plastic_packaging_material"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_srm_shipment_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_srm_shipment_search.field.update_date" type="datetime"/>
