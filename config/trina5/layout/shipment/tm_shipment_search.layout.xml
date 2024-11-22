@@ -223,13 +223,13 @@
         <field use="lw-list-label" width="120" name="current_node_label" title="当前节点"/>
         <field use="lw-list-label" width="70" name="whether_subscribed_label" title="是否订阅"/>
         <field use="lw-list-label" width="120" name="push_wms_flag_label" title="是否已推送WMS"/>
-        <field use="lw-list-label" width="120" name="serv__location_xid" title="承运商"/>
+        <field use="lw-list-label" width="120" name="carrier" title="承运商"/>
         <field use="lw-list-label" width="70" name="log_email" title="物流邮件" ignoreNameCheck="true" dynamic="true"/>
         <field use="lw-list-label" width="120" name="source_location_name" title="始发地"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="目的地"/>
         <field use="lw-list-label" width="120" name="rate__rate_geo_xid" title="运输价格标识"/>
         <field use="lw-list-label" width="120" name="equ__equipment_group_xid" title="运输工具"/>
-        <field use="lw-list-label" width="80" name="vessel__vessel_xid" title="船公司"/>
+        <field use="lw-list-label" width="80" name="shipowner" title="船公司"/>
         <field use="lw-list-label" width="120" name="bl_no" title="提单号"/>
         <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号"/>
         <field use="lw-list-label" width="120" name="truck_no" title="车牌号"/>
@@ -256,9 +256,9 @@
         <field use="lw-list-label" width="125" name="actual_arrival_factory_time" title="实际到厂" type="datetime"/>
         <field use="lw-list-label" width="125" name="empty_container_finish_time" title="提空箱时间" type="datetime"/>
         <field use="lw-list-label" width="80" name="empty_container_address" title="提空箱地址"/>
-        <field use="lw-list-label" width="95" name="time_in_factory_t" title="在厂时长(天)"/>
+<!--        <field use="lw-list-label" width="95" name="time_in_factory_t" title="在厂时长(天)"/>
         <field use="lw-list-label" width="95" name="time_in_transit_t" title="在途时长(天)"/>
-        <field use="lw-list-label" width="125" name="goods_in_transit_t" title="提货在途时间(天)"/>
+        <field use="lw-list-label" width="125" name="goods_in_transit_t" title="提货在途时间(天)"/>-->
         <field use="lw-list-label" width="80" name="order_type" title="订单类型"/>
         <field use="lw-list-label" width="120" name="shipment_type_label" title="运单类型"/>
         <field use="lw-list-label" width="100" name="inco_term" title="贸易条款"/>

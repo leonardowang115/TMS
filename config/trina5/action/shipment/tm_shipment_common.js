@@ -130,7 +130,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
             event_update_map.put("identify",$.userName);
             event_update_map.put("shipment_id",shipment_list[i].shipment_id);
             event_update_map.put("shipment_no",shipment_list[i].shipment_no);
-            $.queryService.insert("ship_event",event_update_map);
+            $.queryService.insert("tm_shipment_event",event_update_map);
             //记录要更新的运单号
             shipment_id_list.add(shipment_list[i].id);
             //更新节点为派车或者已提空箱,记录更新日志
@@ -149,6 +149,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 $.queryService.insert("md_dispatch_change_log",insert_log_map);
             }
         }
+        logmsg("=====运单id列表为"+shipment_id_list)
         if (shipment_id_list.length>0){
             //要更新节点的运单列表
             var total_list=$.queryService.select("tm_shipment_query").in("id",shipment_id_list).findAll("id","is_outgoing")
@@ -176,7 +177,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 update.update();
             }
             if(shipment_id_list_part.length){
-                var update_part=$.queryService.createUpdate("tm_shipment").in("id",shipment_id_list_part)
+                var update_part=$.queryService.createUpdate("tm_shipment_query").in("id",shipment_id_list_part)
                 for (var k in update_map) {
                     if (!(k =='truck_no' || k =='container_no' || k =='seal_no')){
                         update_part.set(k,update_map.get(k))
@@ -184,7 +185,8 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 }
                 update_part.update();
             }
-            var shipment_list=$.queryService.select("tm_shipment_query").in("id",shipment_id_list).findAll()
+            logmsg("=====报错运单id列表为"+shipment_id_list)
+            var shipment_list=$.queryService.select("tm_shipment").in("id",shipment_id_list).findAll()
             shipment_list.forEach(function (item) {
                 //如果为派车或者已提空箱节点并且为运单类型为1或3,自动触发装车计划接口
                 if((aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ) && (item.shipment_type=='1' || item.shipment_type=='3')){
