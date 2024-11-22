@@ -32,7 +32,7 @@
                 var ena = true;
                 var rows = $$.tm_order_base_search_head.selection;
                 rows.forEach(function(row){
-                  if(row.order_type.indexOf('海外') < 0){
+                  if(row.order_type.indexOf('国际') < 0){
                     ena = false;
                   }
                   if(row.order_type != rows[0].order_type){
