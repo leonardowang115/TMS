@@ -2998,7 +2998,7 @@ function createTmSeaOrderRelease($,tmOrderBaseDataBase,cost_center,lines,booking
   //更新订单头信息
   order_release_map.put("qty",total_qty);
   order_release_map.put("power",total_w);//总功率
-  order_release_map.put("total_mw",total_w/1000000.toFixed(4));//总兆瓦
+  order_release_map.put("total_mw",(total_w/1000000).toFixed(4));//总兆瓦
   order_release_map.put("pallets",total_pallets);//总托数
   order_release_map.put("free_qty",total_free_qty_count);//总免费片数
   // order_release_map.put("ctr",total_free_qty_count);//CTR

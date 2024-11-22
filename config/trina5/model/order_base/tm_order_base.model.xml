@@ -40,7 +40,7 @@
         <string length="200" name="inco_term" titleCode="model.tm_order_base.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
         <string length="200" name="customer_inco_term" titleCode="model.tm_order_base.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
         <dateTime  name="arrange_date" titleCode="model.tm_order_base.arrange_date" nullable="true" primaryKey="false" verboseName="放货日期"/>
-        <dateTime  name="plan_arrange_date" titleCode="model.tm_order_base.plan_arrange_date" nullable="true" primaryKey="false" verboseName="计划放货日期
+        <dateTime  name="plan_arrange_date" titleCode="model.tm_order_base.plan_arrange_date" nullable="true" primaryKey="false" verboseName="计划放货日期"/>
         <string length="200" name="saler" titleCode="model.tm_order_base.saler" nullable="true" primaryKey="false" verboseName="销售."/>
         <string length="200" name="salesman_responsible_area" titleCode="model.tm_order_base.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售员负责区域"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_mw" titleCode="model.tm_order_base.total_mw" nullable="true" primaryKey="false" verboseName="兆瓦数(MW)(W)"/>
