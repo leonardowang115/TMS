@@ -12,9 +12,16 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.re
     </dataset>
     <toolbar use="lw-search-form">
      <button title="添加装箱资料" use="lw-button"  dialogSize="large" rawEvent="addPanel.showDialog" /> 
-     <button title="回退装箱资料" use="lw-button"  event="action" action="back_advice_to_packing" confirmMessage="确定要回退装箱资料吗！"  afterActionEvents="tm_srm_shipping_advice_search.refresh"
-            titleCode="layout.tm_srm_shipping_advice_search.button.back_advice_to_packing" /> 
-        
+     <button title="回退装箱资料" use="lw-button"  event="action" action="back_advice_to_packing" dialogSize="tiny" confirmMessage="确定要回退装箱资料吗！"  afterActionEvents="tm_srm_shipping_advice_search.refresh"
+            titleCode="layout.tm_srm_shipping_advice_search.button.back_advice_to_packing" > 
+         <attribute name="auxJs">
+            <![CDATA[
+                var list=$$.tm_srm_packing_search.selection;
+                var aux={rows:list}
+                aux;
+            ]]>
+        </attribute>
+      </button>  
       <lw-button-group title="导入导出" >
             <item title="导出托数据" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_pallet" />
             <item title="导出物料" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_goods" />
