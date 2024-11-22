@@ -177,7 +177,7 @@
         <string length="200" name="bl_no" titleCode="model.tm_shipment.bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
         <string length="200" name="booking_no" titleCode="model.tm_shipment.booking_no" nullable="true" primaryKey="false" verboseName="订舱号"/>
         <string length="200" name="container_no" titleCode="model.tm_shipment.container_no" nullable="true" primaryKey="false" verboseName="集装箱号"/>
-        <string length="200" name="seal_no" titleCode="model.tm_shipment.seal_no" nullable="true" primaryKey="false" verboseName="订舱号"/>
+        <string length="200" name="seal_no" titleCode="model.tm_shipment.seal_no" nullable="true" primaryKey="false" verboseName="铅封号"/>
         <dateTime name="send_email_date" titleCode="model.tm_shipment.send_email_date" nullable="true" primaryKey="false" verboseName="委托书发送时间"/>
     <!-- 运输节点 -->
         <choice choicesCategory="ship_event_code" length="200" name="current_node" titleCode="model.tm_shipment.current_node" nullable="true" primaryKey="false" verboseName="当前节点"/>
