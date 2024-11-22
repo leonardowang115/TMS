@@ -13,6 +13,8 @@
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
         <!-- 上游单据信息 -->
         <string decimalPlaces="0" length="200" name="shipping_advice_id" titleCode="model.tm_scp_shipping_advice_line.shipping_advice_id" nullable="true" primaryKey="false" verboseName="发货通知ID"/>
+        <string decimalPlaces="0" length="200" name="shipping_advice_refer_id" titleCode="model.tm_scp_shipping_advice_line.shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知行号"/>
+        <string decimalPlaces="0" length="200" name="shipping_advice_no" titleCode="model.tm_scp_shipping_advice_line.shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
         <string decimalPlaces="0" length="200" name="delivery_plan_id" titleCode="model.tm_scp_shipping_advice_line.delivery_plan_id" nullable="true" primaryKey="false" verboseName="发货计划ID"/>
         <!--业务信息-->
         <string length="100" name="out_so" titleCode="model.tm_scp_shipping_advice_line.out_so" nullable="true" primaryKey="false" verboseName="外部so"/>

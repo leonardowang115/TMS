@@ -49,7 +49,7 @@
         <string length="200" name="inco_term" titleCode="model.tm_order_release.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
         <string length="200" name="customer_inco_term" titleCode="model.tm_order_release.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
         <string length="200" name="log_work_group" titleCode="model.tm_order_release.log_work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
-        <string length="200" name="cms_work_gourp" titleCode="model.tm_order_release.cms_work_gourp" nullable="true" primaryKey="false" verboseName="单证关务工作组"/>
+        <string length="200" name="cms_work_group" titleCode="model.tm_order_release.cms_work_group" nullable="true" primaryKey="false" verboseName="单证关务工作组"/>
         <string length="200" name="release_batch" titleCode="model.tm_order_release.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
       <!-- 地址信息 -->
         <string length="200" name="source_location_id" titleCode="model.tm_order_release.source_location_id" nullable="true" primaryKey="false" verboseName="提货地点(始发地)ID"/>
@@ -100,7 +100,8 @@
         <string length="200" name="shipowner" titleCode="model.tm_order_release.shipowner" nullable="true" primaryKey="false" verboseName="船公司(船东)"/>
         <string length="200" name="carrier_id" titleCode="model.tm_order_release.carrier_id" nullable="true" primaryKey="false" verboseName="承运商(货代)ID"/>
         <string length="200" name="carrier" titleCode="model.tm_order_release.carrier" nullable="true" primaryKey="false" verboseName="承运商(货代)"/>
-        <string length="200" name="transport_mode" titleCode="model.tm_order_release.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
+        <!-- <string length="200" name="transport_mode" titleCode="model.tm_order_release.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/> -->
+        <choice choicesCategory="transport_mode" decimalPlaces="0" length="200" name="transport_mode" titleCode="model.tm_order_release.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
         <string length="200" name="equipment_id" titleCode="model.tm_order_release.equipment_id" nullable="true" primaryKey="false" verboseName="运输工具ID"/>
         <string length="200" name="equipment" titleCode="model.tm_order_release.equipment" nullable="true" primaryKey="false" verboseName="运输工具"/>
         <string length="200" name="bl_no" titleCode="model.tm_order_release.bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>

@@ -34,6 +34,7 @@ actions.md_base_data_query_import = function ($,ns,request, response) {
       map.put("sou2",sou2);
       map.put("sou3",sou3);
       map.put("des",des);
+      map.put("is_active",is_active);
       map.put("execute_bu",execute_bu);
       insertMap.put("header", map)
       $.queryService.insert("md_base_data_query",insertMap);
