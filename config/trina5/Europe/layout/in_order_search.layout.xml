@@ -26,10 +26,10 @@
       <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_search/action/view_import_record" />
       <button title="功能测试" titleCode="layout.in_order_search.order_button_test" use="lw-button-group-item" rawEvent="cn_shipment_panel.showDialog" noSelection="true" />
     </button>
-    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_search/action/delete" />
-    <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){a+=data.release_qty});a==0"/>
+    <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if(data.agent_sys &amp;&amp; data.agent_sys=='EUTMS')a++});a==0"/>
     <button title="撤销推送" titleCode="layout.in_order_page_Outbound.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" afterActionEvents="in_order_search.refresh"/>
-    <button title="手工发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/action/manual_release" auxJs="var aux = { data:$$.in_order_line_innersearch.selection,type:'merge',mode:'order'}; aux"/>
+    <button title="手工发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/action/manual_release" auxJs="var aux = { data:$$.in_order_line_innersearch.selection,type:'merge',mode:'order'}; aux" enabledJs="var a=0;$.selection.forEach(function (data){if(data.agent_sys &amp;&amp; data.agent_sys!='EUTMS')a++});a==0"/>
 
     <button title="批量修改SO" titleCode="layout.in_order_page_Outbound.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/batch_modify_so">
       <lw-form >
@@ -158,11 +158,11 @@
         <field use="lw-list-label" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>
         <field use="lw-list-label" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
         <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
-
         <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
         <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
-        <field use="lw-list-label" name="release_qty" title="已发放数量" titleCode="layout.in_order_line_search.release_qty" width="100"/>
-        <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="120"/>
+        <field use="lw-list-label" name="released_qty" title="已发放数量" titleCode="layout.in_order_line_search.released_qty" width="100"/>
+        <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
+        <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
         <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_line_search.release_count" width="100"/>
         <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100"/>
         <field use="lw-list-label" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>

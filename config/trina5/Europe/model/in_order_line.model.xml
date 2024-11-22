@@ -28,6 +28,8 @@
         <string name="location" verboseName="地址" length="100" titleCode="model.in_order_line.location" />
         <decimal name="watts" verboseName="功率W" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.watts" />
         <string name="inter_company_po" verboseName="PO" length="100" titleCode="model.in_order_line.inter_company_po" />
+        <decimal name="released_qty" verboseName="已发放数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.released_qty" />
+        <decimal name="loaded_qty" verboseName="已配载数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.loaded_qty" />
     </fields>
     <indices>
         <index>

@@ -598,33 +598,43 @@ actions.token_testing = function ($, namespace, request, response) {
 
 // 推送订单给海航(HIH)-使用adapter
 actions.in_order_push = function ($, namespace, request, response) {
-
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    // if (rows.size() > 1) {
-    //     response.code = "refresh";
-    //     response.message = "每次只能选择1条数据";
-    //     return;
-    // }
     rows.forEach(function (row) {
-        row.isDelete = "0";
-        var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
-        row.lines = lines;
-        var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
-        row.attachments = attachments;
-        var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
-        // var repData = httpRequestResult.bodyText();
-        var jsonObj = JSON.parse(httpRequestResult);
-        if (jsonObj.code == "200") {
-            $.queryService.createUpdate("in_order").set("agent_sys", "HIH").set("agent_sys_status", "Synchronized").set("agent_sys_date", $.now()).eq("id", row.id).update();
-            response.code = "refresh";
-            response.message = "推送完成";
-        } else {
-            response.code = "refresh";
-            response.message = "推送失败，错误提示：" + jsonObj.message;
-            return;
+        if(row.agent_sys && row.agent_sys=="EUTMS"){
+            throw "订单【" + row.order_no + "】已手工发放，不能再推送给承运商发放";
+        }
+        if (row.agent_name == "HIH") {
+            common.order_push_hih($, row,response);
+        }else {
+            throw "未对接承运商"+row.agent+"，请手工发放";
         }
     });
+}
+
+// 公共方法
+common.order_push_hih = function ($, row,response) {
+    row.isDelete = "0";
+    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+    row.lines = lines;
+    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+    row.attachments = attachments;
+    var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
+    // var repData = httpRequestResult.bodyText();
+    var jsonObj = JSON.parse(httpRequestResult);
+    if (jsonObj.code == "200") {
+        $.queryService.createUpdate("in_order").set("agent_sys", "HIH").set("agent_sys_status", "Synchronized").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        // 更新订单行的已发货数量=数量
+        lines.forEach(function (line) {
+            $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", line.qty).eq("id", line.id).update();//更新订单信息
+        });
+        response.code = "refresh";
+        response.message = "推送完成";
+    } else {
+        response.code = "refresh";
+        response.message = "推送失败，错误提示：" + jsonObj.message;
+        return;
+    }
 }
 
 // 推送撤销订单给海航(HIH)-使用adapter
@@ -647,6 +657,10 @@ actions.push_agent_revocation = function ($, namespace, request, response) {
         var jsonObj = JSON.parse(httpRequestResult);
         if (jsonObj.code == "200") {
             $.queryService.createUpdate("in_order").set("agent_sys", "").set("agent_sys_status", "New").set("agent_sys_date", null).eq("id", row.id).update();
+            // 更新订单行的已发货数量=0
+            lines.forEach(function (line) {
+                $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", 0).eq("id", line.id).update();//更新订单信息
+            });
             response.code = "refresh";
             response.message = "推送完成";
         } else {
@@ -667,8 +681,8 @@ common.order_data_toJson = function ($, request, data) {
     row.isDelete = data.isDelete;
     row.orderNo = data.order_no;
     row.incoTerm = data.inco_term;
-    row.opiNo = data.opi_no;
-    row.customerPiNo = data.customer_pi_no;
+    // row.opiNo = data.opi_no;
+    // row.customerPiNo = data.customer_pi_no;
     row.customerName = data.customer_name;
     row.orderType = data.order_type;
     row.businessType = data.business_type;
@@ -710,6 +724,18 @@ common.order_data_toJson = function ($, request, data) {
     row.destLocationContactTel = data.dest_location_contact_tel;
     row.destLocationContactEmail = data.dest_location_contact_email;
     row.ownerRemark = data.owner_remark;
+    row.requestReleaseDate = data.request_release_date;
+    row.etd = data.etd;
+    row.atd = data.atd;
+    row.eta = data.eta;
+    row.ata = data.ata;
+    row.containerType = data.container_type;
+    row.totalPallets = data.total_pallets;
+    row.dischargeDate = data.discharge_date;
+    row.bu = data.bu;
+    row.dischargePortId = data.discharge_port_id;
+    row.dischargePortName = data.discharge_port_name;
+
     var lineArray = common.arrayList();
     data.lines.forEach(function (line) {
         var line_row = common.hashMap();
@@ -729,6 +755,11 @@ common.order_data_toJson = function ($, request, data) {
         line_row.lineMw = line.line_mw;
         line_row.weight = line.weight;
         line_row.volumn = line.volumn;
+        line_row.soTax = line.so_tax;
+        line_row.customerPiNo = line.customer_pi_no;
+        line_row.location = line.location;
+        line_row.watts = line.watts;
+        line_row.interCompanyPo = line.inter_company_po;
         lineArray.add(line_row);
     });
     row.tmsOrderDetailItemList = lineArray;
@@ -764,12 +795,14 @@ actions.manual_release = function ($, namespace, request, response) {
         line_datas = rows;
     }
 
-
     // 判断选择的数据每一行的【行数量-已发放数量-本次发放数量】是否大于0，如果大于0，发放超额，给出错误提示
     var release_qty = 0;
     line_datas.forEach(function (row) {
+        if(row.order__agent_sys && row.order__agent_sys!="EUTMS"){
+            throw "订单【" + row.order_no + "】已推送承运商，不能再手工发放";
+        }
         release_qty += (row.current_qty || 0);
-        if (row.qty - (row.release_qty || 0) - (row.current_qty || 0) <= 0) {
+        if (row.qty - (row.released_qty || 0) - (row.current_qty || 0) <= 0) {
             throw "订单行【" + row.order_line_no + "】超额发放";
         }
     });
@@ -920,7 +953,14 @@ actions.manual_release = function ($, namespace, request, response) {
         }
     });
     $.queryService.batchInsert("in_shipment_line", lines);
-    common.update_shipment_total($, rowshipmentNew)
+    // 更新订单的已发放数量和已配载数量；
+    line_datas.forEach(function (line) {
+        // var shipment_lines = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_shipment_line where order_id = " + line.order_id + " "); // 查询所有运单明细的数据，合计数量
+        // $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", shipment_lines[0].qty).eq("id", line.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", (line.released_qty || 0) + line.current_qty).set("loaded_qty", (line.loaded_qty || 0) + line.current_qty).eq("id", line.id).update();
+        $.queryService.createUpdate("in_order").set("agent_sys", "EUTMS").eq("id", line.order_id).update();// 手工发放标记货代系统为EUTMS
+    });
+    common.update_shipment_total($, rowshipmentNew);
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }

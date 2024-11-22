@@ -436,9 +436,9 @@ httpHandlers.update_shipment_status = function ($, httpRequest, httpResponse) {
     response.put("dateTime", $.now());
     //集合
     var statusList = common.arrayList();
-    common.getLogger("***日志示例***").info("bodyJson:" + bodyJson);
+    // common.getLogger("***日志示例***").info("bodyJson:" + bodyJson);
     jsonTree.forEach(function (row) {
-        common.getLogger("***日志示例***").info("row:" + row);
+        // common.getLogger("***日志示例***").info("row:" + row);
         var statusMap = common.hashMap();
         var shipmentRow = $.queryService.select("in_shipment").eq("shipment_no", row.shipmentNo).find();
         if (shipmentRow) {
@@ -502,4 +502,26 @@ common.update_shipment_total = function ($, row) {
     row.total_mw = updateLists[0].line_mw;
     row.total_volumn = updateLists[0].volumn;
     $.queryService.update("in_shipment", row);// 更新整行数据
+}
+
+// 运单明细删除事件处理方法
+eventHandlers.in_shipment_line_delete = function ($, event) {
+    var data = event.data.data;
+    var line_row;
+    if (data.header != null) {
+        line_row = data.header;
+    }
+    else {
+        line_row = data;
+    }
+    // 删除手工运单的明细时更新订单的已发运数量和已配载数量
+    var shipment_row = $.queryService.select("in_shipment").eq("id", line_row.shipment_id).find(); // 查询数据
+    var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_shipment_line where order_line_id = " + line_row.order_line_id + " "); // 查询数据
+    var total_qty = updateLists[0].qty-line_row.qty;
+    if (shipment_row.data_source == "manual") {
+        $.queryService.createUpdate("in_order_line").set("released_qty", total_qty).set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
+    } else {
+        // 删除接口运单的明细时更新订单的已配载数量，已发运数量不需要处理
+        $.queryService.createUpdate("in_order_line").set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
+    }
 }

@@ -64,6 +64,8 @@
       <field use="lw-list-text" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
       <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
       <field use="lw-list-text" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
+      <field use="lw-list-label" name="released_qty" title="已发放数量" titleCode="layout.in_order_line_search.released_qty" width="100"/>
+      <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
     </list>
     <dataset name="in_order_page_direct__attachments" query="in_order_attachment">
       <default order_no="!$$.in_order_page_direct.order_no"/>
@@ -89,7 +91,8 @@
           <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
           <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
           <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
-          <field use="lw-list-label" name="release_qty" title="已发放数量" titleCode="layout.in_order_line_search.release_qty" width="100"/>
+          <field use="lw-list-label" name="released_qty" title="已发放数量" titleCode="layout.in_order_line_search.released_qty" width="100"/>
+          <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
           <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
           <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
         </list>
