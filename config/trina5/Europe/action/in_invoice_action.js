@@ -1,8 +1,3 @@
-// 导入方法引用包
-var ReportData = Java.type("logwire.core.meta.report.ReportData");
-var Maps = Java.type("com.google.common.collect.Maps");
-var Lists = Java.type("com.google.common.collect.Lists");
-var ListMapDataSource = Java.type("logwire.web.service.report.ListMapDataSource");
 
 // 费用导入
 actions.in_invoice_inbound_import = function ($, namespace, request, response) {
