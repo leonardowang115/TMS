@@ -133,6 +133,7 @@
         <string length="200" name="entry_ship_no" titleCode="model.tm_shipment.entry_ship_no" nullable="true" primaryKey="false" verboseName="进仓编号"/>
         <string length="200" name="carrier_no" titleCode="model.tm_shipment.carrier_no" nullable="true" primaryKey="false" verboseName="代理单号"/>
         <string length="200" name="ams_no" titleCode="model.tm_shipment.ams_no" nullable="true" primaryKey="false" verboseName="AMS单号"/>
+        <string length="200" name="rate_geo_id" titleCode="model.tm_shipment.rate_geo_id" nullable="true" primaryKey="false" verboseName="RATE_GEO_GID"/>
         <string decimalPlaces="0" length="150" name="driver_name"  titleCode="model.tm_shipment.driver_name" nullable="true" primaryKey="false" verboseName="司机姓名"/>
         <string decimalPlaces="0" length="150" name="driver_tel"  titleCode="model.tm_shipment.driver_tel" nullable="true" primaryKey="false" verboseName="司机电话"/>
         <string decimalPlaces="0" length="150" name="truck_no"  titleCode="model.tm_shipment.truck_no" nullable="true" primaryKey="false" verboseName="车牌号"/>
@@ -157,7 +158,6 @@
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_shipment.power" nullable="true" primaryKey="false" verboseName="总功率(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_mw" titleCode="model.tm_shipment.total_mw" nullable="true" primaryKey="false" verboseName="兆瓦数(MW)(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_shipment.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
-        <string length="200" name="rate_geo_id" titleCode="model.tm_shipment.rate_geo_id" nullable="true" primaryKey="false" verboseName="RATE_GEO_GID"/>
     <!-- 订舱信息 -->
         <string length="200" name="route" titleCode="model.tm_shipment.ship_name" nullable="true" primaryKey="false" verboseName="航线"/>
         <dateTime  name="require_etd" titleCode="model.tm_shipment.require_etd" nullable="true" primaryKey="false" verboseName="要求ETD"/>
@@ -239,6 +239,7 @@
         <decimal decimalPlaces="2" maxDigits="10" name="hainan_erp_id" titleCode="model.tm_shipment.hainan_erp_id" nullable="true" primaryKey="false" verboseName="ERPID"/>
         <decimal decimalPlaces="6" maxDigits="15" name="hainan_occupation_quota" titleCode="model.tm_shipment.hainan_occupation_quota" nullable="true" primaryKey="false" verboseName="占用额度"/>
         <decimal decimalPlaces="6" maxDigits="15" name="hainan_positive_exchange_rate" titleCode="model.tm_shipment.hainan_positive_exchange_rate" nullable="true" primaryKey="false" verboseName="正向汇率"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="hainan_reverse_exchange_rate" titleCode="model.tm_shipment.hainan_reverse_exchange_rate" nullable="true" primaryKey="false" verboseName="反向汇率"/>
         <decimal decimalPlaces="6" maxDigits="15" name="hainan_additive_ratio" titleCode="model.tm_shipment.hainan_additive_ratio" nullable="true" primaryKey="false" verboseName="加成比例"/>
         <decimal decimalPlaces="6" maxDigits="12" name="total_trans_cost" titleCode="model.tm_shipment.total_trans_cost" nullable="true" primaryKey="false" verboseName="加成后费用"/>
         <string length="150" name="currency" titleCode="model.tm_shipment.currency" nullable="true" primaryKey="false" verboseName="币种(运费)"/>
