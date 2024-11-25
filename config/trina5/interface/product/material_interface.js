@@ -46,12 +46,12 @@ actions.material_distribution = function($, namespace, request, response){
             product_map.put('m_exp_date',row.operatorData_cn.M_Exp_Date);//
             product_map.put('m_makeor_buy',row.operatorData_cn.M_MakeorBuy);//
             product_map.put('m_cost_category',row.operatorData_cn.M_CostCategory);//
-            product_map.put('seg1',row.operatorData_cn.M_EXTERNAL_CHINESE_NAME);//
-            product_map.put('seg2',row.operatorData_cn.M_EXTERNAL_ENGLISH_NAME);//
-            product_map.put('seg3',row.operatorData_cn.M_EXTERNAL_JAPANESE_NAME);//
-            product_map.put('seg4',row.operatorData_cn.M_COST_CATEGORY);//
-            product_map.put('seg5',row.operatorData_cn.M_WHETHER_ENABLE_LOT_CONTROL);//
-            product_map.put('seg_num',row.operatorData_cn.M_ITEM_STATUS);//
+            product_map.put('seg1',row.operatorData_cn.Seg1);//
+            product_map.put('seg2',row.operatorData_cn.Seg2);//
+            product_map.put('seg3',row.operatorData_cn.Seg3);//
+            product_map.put('seg4',row.operatorData_cn.Seg4);//
+            product_map.put('seg5',row.operatorData_cn.Seg5);//
+            product_map.put('seg_num',row.operatorData_cn.SegNUM);//
             // 根据操作类型进行新增或修改操作
             if(row.operatorType=='ADD' || row.operatorType=='UPDATE') {
 
@@ -191,6 +191,7 @@ tasks.get_erp_material = function($){
     logmsg("the json is " + json);
     var interface_log_map = common.hashMap();
     var insert_product_list = common.arrayList();
+    var update_product_list = common.arrayList();
     // 提取返回数据中的data部分
     var datas = JSON.parse(returnToken).data
     // 检查接口调用是否成功
@@ -204,20 +205,36 @@ tasks.get_erp_material = function($){
             // 如果物料不存在于系统中，则准备插入新物料
             if(product_code.length<=0){
                 product_map.put('data_source',"ERP");
-                // product_map.put('refer_id',data.ProductId)
+                product_map.put('refer_id',data.inventoryItemId)
                 product_map.put('code',data.itemNumber)
                 product_map.put('name',data.itemNumber)
                 product_map.put('is_active',"Y")
+                product_map.put('category1',row.data.category1);//一级分类
                 product_map.put('type',"残次品");//类型
                 product_map.put('description',data.description)
                 // 将新物料添加到插入列表中
                 insert_product_list.add(product_map)
+            }else{
+                product_map.put('id',product_code[0].id);
+                product_map.put('version',product_code[0].version);
+                product_map.put('data_source',"ERP");
+                product_map.put('refer_id',data.inventoryItemId)
+                product_map.put('code',data.itemNumber)
+                product_map.put('name',data.itemNumber)
+                product_map.put('is_active',"Y")
+                product_map.put('category1',data.category1);//一级分类
+                product_map.put('type',"残次品");//类型
+                product_map.put('description',data.description)
+                update_product_list.add(product_map)
             }
         })
         // 如果插入列表中有物料，则批量插入数据库
         if(insert_product_list.length>0){
             $.queryService.batchInsert("md_product", insert_product_list);
 
+        }
+        if(update_product_list.length>0){
+            $.queryService.batchUpdate("md_product",update_product_list,"name","is_active","description","category1","refer_id");
         }
         // 设置接口状态为正常
         interface_log_map.put("interface_status", "10");
