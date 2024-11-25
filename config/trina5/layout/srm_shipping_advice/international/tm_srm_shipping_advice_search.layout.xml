@@ -61,7 +61,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" name="date" index="true" multiple="true" editColumn="true" viewColumn="true" height="350">
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
         <attribute name="selectedJs">
                 <![CDATA[
                   EventBus.$emit('tm_srm_shipping_advice_line_search.refresh');
