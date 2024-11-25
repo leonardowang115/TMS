@@ -51,7 +51,25 @@ httpHandlers.pack_information= {
                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.pallet_mumber")
             }else if(common.isNullOrEmptyNew(businessType)){
                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.business_type")
-            }
+            }else if(common.isNullOrEmptyNew(projectCode)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_code")
+             }else if(common.isNullOrEmptyNew(packageType)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.package_type")
+             }else if(common.isNullOrEmptyNew(totalWeight)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.total_weight")
+             }else if(common.isNullOrEmptyNew(volumePerPallet)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.volume_per_pallet")
+             }else if(common.isNullOrEmptyNew(length)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.length")
+             }else if(common.isNullOrEmptyNew(width)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.width")
+             }else if(common.isNullOrEmptyNew(height)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.height")
+             }else if(common.isNullOrEmptyNew(supplier)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier")
+             }else if(common.isNullOrEmptyNew(sourceLocationName)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name")
+             }
          //===========更新标识信息，业务判断============
          var gkMap = common.hashMap();
               gkMap.put("srm_id",srmId); //SRM唯一标识
@@ -102,6 +120,19 @@ httpHandlers.pack_information= {
               logger.info("====mianId====="+mianId)
              //====明细数据=====
               DataList.forEach(function(row){
+                if(common.isNullOrEmptyNew(row.lineId)){
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.line_id")
+                 }else if(common.isNullOrEmptyNew(row.itemGoods)){
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.product_name")
+                 }else if(common.isNullOrEmptyNew(row.qty)){
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.qty")
+                 }else if(common.isNullOrEmptyNew(row.nw)){
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.nw")
+                 }else if(common.isNullOrEmptyNew(row.gw)){
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.gw")
+                 }else if(common.isNullOrEmptyNew(row.weightPer)){
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.weight_per")
+                 }
                  var detailMap = common.hashMap();
                      detailMap.put("line_id",row.lineId);//行
                      detailMap.put("product_name",row.productName);//料号（货物品名）
