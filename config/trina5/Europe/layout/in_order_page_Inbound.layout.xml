@@ -50,29 +50,35 @@
     <field use="lw-date" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="8" enabledJs="false" />
   </lw-form>
   <div use="lw-tabs">
-    <dataset name="in_order_page_Inbound__lines" query="in_order_line">
-      <default order_no="!$$.in_order_page_Inbound.order_no"/>
-    </dataset>
-    <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="货物明细" titleCode="layout.in_order_page.lines" addJs="true" removeJs="true">
-      <field use="lw-list-text" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100"/>
-      <field use="lw-list-text" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
-      <field use="lw-list-text" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>
-      <field use="lw-list-text" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
-      <field use="lw-list-text" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
-      <field use="lw-list-text" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
-      <field use="lw-list-text" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
-      <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
-      <field use="lw-list-label" name="released_qty" title="已发放数量" titleCode="layout.in_order_line_search.released_qty" width="100"/>
-      <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
-    </list>
-    <dataset name="in_order_page_Inbound__attachments" query="in_order_attachment">
-      <default order_no="!$$.in_order_page_Inbound.order_no"/>
-    </dataset>
-    <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="true" removeJs="true">
-      <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150"/>
-      <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100"/>
-      <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" />
-    </list>
+    <div use="lw-row" title="货物明细" titleCode="layout.in_order_page.lines">
+      <dataset name="in_order_page_Inbound__lines" query="in_order_line">
+        <default order_no="!$$.in_order_page_Inbound.order_no"/>
+      </dataset>
+      <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="货物明细" titleCode="layout.in_order_page.lines" addJs="true" removeJs="true">
+        <field use="lw-list-text" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100"/>
+        <field use="lw-list-text" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
+        <field use="lw-list-text" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>
+        <field use="lw-list-text" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
+        <field use="lw-list-text" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
+        <field use="lw-list-text" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
+        <field use="lw-list-text" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
+        <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
+        <field use="lw-list-label" name="released_qty" title="已发放数量" titleCode="layout.in_order_line_search.released_qty" width="100"/>
+        <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
+      </list>
+      <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="lines"/>
+    </div>
+    <div use="lw-row" title="附件明细" titleCode="layout.in_order_page.attachments">
+      <dataset name="in_order_page_Inbound__attachments" query="in_order_attachment">
+        <default order_no="!$$.in_order_page_Inbound.order_no"/>
+      </dataset>
+      <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="true" removeJs="true">
+        <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150"/>
+        <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100"/>
+        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" />
+      </list>
+      <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="attachments"/>
+    </div>
   </div>
   <lw-panel name="release_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="发放对话框" dialogTitleCode="layout.in_order_page.release_panel" showOnCreate="true">
     <dataset name="order_line_release_search" query="in_order_line_query">

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单明细" managed="true">
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单附件明细" managed="true">
   <fields>
     <bigInteger name="order_id" verboseName="运输订单ID" titleCode="model.in_order_attachment.order_id" nullable="false"/>
     <string name="order_no" verboseName="运输订单号" length="100" titleCode="model.in_order.order_no" nullable="true"/>
