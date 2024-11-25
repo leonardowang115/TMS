@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_pack_information_international"  titleCode="layout.tm_pack_information_international" use="lw-search-layout" query="tm_pack_information_add" pageLayout="" 
+keyFields="order_no,pallet_number" loadData="true">
+    <toolbar use="lw-search-form">
+    <button title="确定添加" event="action" action="add_packing_to_advice" use="lw-button"  titleCode="layout.tm_srm_shipping_advice_search.button.add_packing_to_advice"  
+           afterActionEvents="addPanel.hidePanel,tm_srm_shipping_advice_search.refresh">
+            <attribute name="auxJs">
+                <![CDATA[
+                var list=$$.tm_pack_information_international.selection;
+                var mainList = $$.tm_srm_shipping_advice_search.selection
+                var aux={lines:list,
+                          mian:mainList}
+                aux;
+                ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
+        <field use="lw-list-label" width="150" name="order_no" title="装箱单号" titleCode="layout.tm_pack_information_international.field.order_no"/>
+        <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_pack_information_international.field.pallet_number"/>
+        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_pack_information_international.field.business_type"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_pack_information_international.field.order_type"/>
+        <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_pack_information_international.field.project_code" />
+        <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_pack_information_international.field.batch_no"/>
+        <field use="lw-list-label" width="150" name="site_no" title="地块" titleCode="layout.tm_pack_information_international.field.site_no"/>
+        <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_pack_information_international.field.supplier"/>
+        <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_pack_information_international.field.source_location_name"/>
+        <field use="lw-list-label" width="120" name="number" title="集装箱/车数" titleCode="layout.tm_pack_information_international.field.number"/>
+        <field use="lw-list-label" width="150" name="equipment" title="车型/箱型" titleCode="layout.tm_pack_information_international.field.equipment"/>
+        <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_pack_information_international.field.package_type"/>
+        <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_pack_information_international.field.total_weight"/>
+        <field use="lw-list-label" width="120" name="volume_per_allet" title="体积(m³)" titleCode="layout.tm_pack_information_international.field.volume_per_allet"/>
+        <field use="lw-list-label" width="120" name="length" title="长" titleCode="layout.tm_pack_information_international.field.length"/>
+        <field use="lw-list-label" width="120" name="width" title="宽" titleCode="layout.tm_pack_information_international.field.width"/>
+        <field use="lw-list-label" width="120" name="height" title="高" titleCode="layout.tm_pack_information_international.field.height"/>
+        <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_pack_information_international.field.plastic_packaging_material"/>
+        <field use="lw-list-label" width="120" name="is_already" title="是否生成通知单" titleCode="layout.tm_pack_information_international.field.is_already"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_pack_information_international.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_pack_information_international.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_pack_information_international.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_pack_information_international.field.update_user"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

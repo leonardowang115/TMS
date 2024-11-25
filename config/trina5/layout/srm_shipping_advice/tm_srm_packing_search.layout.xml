@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_srm_packing_search" title="装箱资料" titleCode="layout.tm_srm_packing_search" use="lw-search-layout" query="tm_srm_packing_query"
 keyFields="order_no,pallet_number" loadData="true">
+    <dataset name="packingDetail" create="true" multiRows="true">
+	</dataset>
     <toolbar use="lw-search-form">
       <button title="生成车次" use="lw-button"  event="action" action="create_srm_shipment" dialogSize="tiny" confirmMessage="确定生成SRM车次吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.create_srm_shipment" /> 
@@ -19,19 +21,17 @@ keyFields="order_no,pallet_number" loadData="true">
         </lw-button-group>              
     </toolbar>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
-         <lw-list-expand  ignoreNameCheck="true" title="操作" >
-            <lw-card title="装箱表明细">
-                <lw-list  height="200" query="tm_srm_packing_line" filterField="pack_information_id" filterValueFromParentField="id" index="true" multiple="false"> 
-                    <field name="product_name"  title="料号" use="lw-list-label" ignoreNameCheck="true" width="150" />
-                    <!-- <field name="item_goods"  title="零件号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_search.field.item_goods"/>
-                    <field name="packing_specification"  title="包装规格" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_srm_packing_search.field.packing_specification"/>
-                    <field name="weight_per"  title="单支重量(kg)" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_packing_search.field.weight_per"/>
-                    <field name="qty"  title="数量" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_packing_search.field.qty"/>
-                    <field name="net_weight"  title="净重(kg)" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_packing_search.field.net_weight"/>
-                    <field name="gross_weight"  title="毛重(kg)" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_packing_search.field.gross_weight"/>  -->
-                </lw-list>
-            </lw-card>
-        </lw-list-expand> 
+        <button  title="明细" use="lw-list-button" event="action" action="pallet_line_view_detailed"  afterActionEvents="packLine.showDialog" 
+            width="40" titleCode="layout.tm_srm_packing_search.button.pallet_line_view_detailed">
+             <attribute name="auxJs">
+                <![CDATA[
+                    console.log($);
+                    var list=$.rows;
+                    var aux={rows:list}
+                    aux;
+                ]]>
+        </attribute>
+       </button>
         <field use="lw-list-label" width="150" name="order_no" title="装箱单号" titleCode="layout.tm_srm_packing_search.field.order_no"/>
         <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_srm_packing_search.field.pallet_number"/>
         <field use="lw-list-label" width="150" name="st__shipment_no" title="车/箱号" titleCode="layout.tm_srm_packing_search.field.st__shipment_no"/>
@@ -57,4 +57,24 @@ keyFields="order_no,pallet_number" loadData="true">
         <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_srm_packing_search.field.update_user"/>
     </list>
     <paging use="lw-paging" />
+    
+     <lw-panel name="packLine" dialogSize="large" dialogTitle="装箱表明细" isDialog="true" isPanel="true" >
+        <!-- <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_line_search" />   -->
+       <layout name="tm_srm_packing_line_search" use="lw-inner-search" query="tm_srm_packing_line" datasetName="packingDetail" colspan="16"  loaddata="false">        
+           <list use="lw-list" datasetName="packingDetail" name="date" index="true" multiple="true" editColumn="false" viewColumn="false">
+                <field name="product_name"  title="料号" use="lw-list-label" ignoreNameCheck="true" width="150"  titleCode="layout.tm_srm_packing_line_search.field.product_name" />
+                <field name="item_goods"  title="零件号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_packing_line_search.field.item_goods"/>
+                <field name="packing_specification"  title="包装规格" use="lw-list-label" ignoreNameCheck="true" width="130" titleCode="layout.tm_srm_packing_line_search.field.packing_specification"/>
+                <field name="weight_per"  title="单支重量(kg)" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.weight_per"/>
+                <field name="qty"  title="数量" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.qty"/>
+                <field name="net_weight"  title="净重(kg)" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.net_weight"/>
+                <field name="gross_weight"  title="毛重(kg)" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.gross_weight"/>
+                <field use="lw-list-label" width="137" name="insert_date" ignoreNameCheck="true" title="创建时间" titleCode="layout.tm_srm_packing_line_search.field.insert_date" type="datetime"/>
+                <field use="lw-list-label" width="137" name="update_date" ignoreNameCheck="true" title="更新时间" titleCode="layout.tm_srm_packing_line_search.field.update_date" type="datetime"/>
+                <field use="lw-list-label" width="130" name="insert_user" ignoreNameCheck="true" title="创建用户" titleCode="layout.tm_srm_packing_line_search.field.insert_user"/>
+                <field use="lw-list-label" width="130" name="update_user" ignoreNameCheck="true" title="更新用户" titleCode="layout.tm_srm_packing_line_search.field.update_user"/>
+            </list>
+            <paging use="lw-paging"/>
+         </layout> 
+    </lw-panel>
 </layout>

@@ -35,7 +35,7 @@
         <field use="lw-list-label" name="order__owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
         <field use="lw-list-label" name="order__owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="100"/>
         <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="100"/>
-        <field use="lw-list-select" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100" category="attachment_type" enabled="false"/>
+        <field use="lw-list-label" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100" enabled="false"/>
         <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="100" enabled="false"/>
         <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
         <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
