@@ -4,7 +4,9 @@ common.import_head = function ($, import_type, file_code, file_name) {
     importNew.import_type = import_type;
     importNew.file_name = file_name;
     importNew.file_code = file_name + "=" + file_code;
-    $.queryService.insert("in_import", importNew);// 插入导入记录主表数据
+    $.doInNewTransactionWithoutResult(function(status) {
+        $.queryService.insert("in_import", importNew);// 插入导入记录主表数据
+    }, 3000);
     return importNew;
 }
 

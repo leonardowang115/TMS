@@ -2,11 +2,11 @@
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit" permission="in_order_search/action/direct_new"/>
     <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_order_page_direct.refresh"/>
-    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_direct.back" enabledJs="($.release_qty||0)==0 &amp;&amp; ($.agent_sys_status||'New')=='New'" permission="in_order_search/action/delete"/>
+    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_direct.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
-    <button title="发放" titleCode="layout.in_order_page_direct.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" enabledByStatus="edit" enabledJs="($.agent_sys||'NEW')!= 'EUTMS'"/>
-    <button title="撤销发放" titleCode="layout.in_order_page_direct.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" enabledByStatus="edit" enabledJs="($.release_qty||0)==0 &amp;&amp; ($.agent_sys_status||'New')=='Synchronized'"/>
-    <button title="创建运单" titleCode="layout.in_order_page_direct.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit" permission="in_order_line_search/action/manual_release" enabledJs="($.agent_sys||'EUTMS')== 'EUTMS'"/>
+    <button title="发放" titleCode="layout.in_order_page_direct.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" enabledByStatus="edit" enabledJs="($.status||'New')=='New'"/>
+    <button title="撤销发放" titleCode="layout.in_order_page_direct.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" enabledByStatus="edit" enabledJs="$.status=='Released'"/>
+    <button title="创建运单" titleCode="layout.in_order_page_direct.release" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit" permission="in_order_line_search/action/manual_release" enabledJs="$.status=='Released'||$.status=='Loading'"/>
     <button title="批量修改SO" titleCode="layout.in_order_page_direct.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledByStatus="edit" permission="in_order_search/action/batch_modify_so">
       <lw-form>
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
@@ -65,7 +65,6 @@
         <field use="lw-list-text" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
         <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
         <field use="lw-list-text" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
-        <field use="lw-list-label" name="released_qty" title="已发放数量" titleCode="layout.in_order_line_search.released_qty" width="100"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="lines"/>
@@ -97,7 +96,6 @@
           <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
           <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
           <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
-          <field use="lw-list-label" name="released_qty" title="已发放数量" titleCode="layout.in_order_line_search.released_qty" width="100"/>
           <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
           <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
           <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>

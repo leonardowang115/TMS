@@ -5,7 +5,7 @@
     <item name="attachments" model="in_order_attachment" localKey="id" referKey="order_id" orderBy="attachment_line_no" title="附件明细">
         <!-- <moreRelationKey localKey="order_no" referKey="order_no" /> -->
     </item>
-    <string name="release_qty" isExp="true" dbColumn="select sum(qty) release_qty from tri_in_shipment_line t1 where t1.order_no = in_order_query.order_no"/>
+    <string name="loaded_qty" isExp="true" dbColumn="select sum(loaded_qty) loaded_qty from tri_in_order_line t1 where t1.order_id = in_order_query.id"/>
     <string name="source_type" isExp="true" dbColumn="''"/>
     <string name="dest_type" isExp="true" dbColumn="''"/>
     <join name="execbu" model="md_org_businessunit_query" localKey="execute_bu" referKey="code" fetch="name"/>

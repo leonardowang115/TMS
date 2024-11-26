@@ -515,13 +515,13 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
         line_row = data;
     }
     // 删除手工运单的明细时更新订单的已发运数量和已配载数量
-    var shipment_row = $.queryService.select("in_shipment").eq("id", line_row.shipment_id).find(); // 查询数据
+    // var shipment_row = $.queryService.select("in_shipment").eq("id", line_row.shipment_id).find(); // 查询数据
     var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_shipment_line where order_line_id = " + line_row.order_line_id + " "); // 查询数据
-    var total_qty = updateLists[0].qty-line_row.qty;
-    if (shipment_row.data_source == "manual") {
-        $.queryService.createUpdate("in_order_line").set("released_qty", total_qty).set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
-    } else {
-        // 删除接口运单的明细时更新订单的已配载数量，已发运数量不需要处理
-        $.queryService.createUpdate("in_order_line").set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
-    }
+    var total_qty = updateLists[0].qty - line_row.qty;
+    // if (shipment_row.data_source == "manual") {
+    //     $.queryService.createUpdate("in_order_line").set("released_qty", total_qty).set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
+    // } else {
+    // 删除接口运单的明细时更新订单的已配载数量，已发运数量不需要处理
+    $.queryService.createUpdate("in_order_line").set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
+    // }
 }
