@@ -1,6 +1,6 @@
 var ReportData = Java.type("logwire.core.meta.report.ReportData")
 /**
-* srm导入
+* srm导入国际
 * 描述: 1、srm国际支架发货通知单导入
 * @param $
 * @auth hss 20241120
@@ -44,15 +44,58 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                        .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
               });                     
             }
-           
        }
-
 }
+
+/**
+* srm导入国内
+* 描述: 1、srm国内支架发货通知单导入
+* @param $
+* @auth hss 20241122
+*/
+actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, request, response) {
+    logger.info("===================开始执行》srm国内支架发货通知单导入========================")
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    //对数据进行循环操作
+    for (var i = 0; i < rows.length; i++) {
+        var insertMap=common.hashMap();//插入的map构造
+        var row=rows[i].header //头数据
+        var number=i+1;
+           //查询头信息是否存
+           var shipDate =$.queryService.select("tm_srm_shipping_advice_join").eq("project_code", row.project_code)
+                                   .eq("batch_no",row.batch_no).count();   
+           
+            if(shipDate >0){
+                 var args= [number];
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
+            } else{
+                insertMap.put("header",row);//头
+                logger.info("导入之前的数据为==="+common.toJson(insertMap))
+                //查询明细和头数据
+                $.queryService.insert("tm_srm_shipping_advice_query", insertMap); 
+
+              //=====导入之后，根据头表信息：项目+批次号, 匹配srm装箱资料表的信息。
+              var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code)
+                                     .eq("batch_no",row.batch_no).isNull("is_already").findAll();
+              packDate.forEach(function(aux){
+                  aux.put("sale_notices_id",row.id);
+                 $.queryService.insert("tm_srm_packing", aux); 
+                //查询装箱资料明细数
+                var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
+                $.queryService.batchInsert("tm_srm_packing_line", data); //插入明细
+                 //==更新原表====
+                 $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", row.id).set("is_already", "Y")
+                       .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
+              });                     
+            }
+       }
+}
+
 
 
 /**
 * 添加装箱资料
-* 描述: 1、srm国际支架添加装箱资料到发货通知单
+* 描述: 1、srm国际、国内支架添加装箱资料到发货通知单
 * @param $
 * @auth hss 20241120
 */
@@ -65,6 +108,7 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
         //根据主表的批次+项目，查找装箱资料的数据，进行匹配添加
         lines.forEach(function(row){
               if(aux.project_code==row.project_code  && aux.batch_no==row.batch_no){
+                logger.info("111====="+aux.project_code+"==="+row.project_code)
                 row.put("sale_notices_id",aux.id);                
                 $.queryService.insert("tm_srm_packing", row); //插入头表
                 //查询装箱资料明细数
@@ -85,7 +129,7 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
 
 /**
 * 回退装箱资料
-* 描述: 1、srm国际支架取消回退装箱资料
+* 描述: 1、srm国际、国内支架取消回退装箱资料
 * @param $
 * @auth hss 20241120
 */
@@ -95,6 +139,7 @@ actions.back_advice_to_packing = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var zxList = request.body.aux.rows;
+    logger.info("11========="+zxList.size())
     //===循环处理提交记录====
     zxList.forEach(function(row){
           //查看是否生成车次信息
@@ -120,7 +165,7 @@ actions.back_advice_to_packing = function ($, namespace, request, response) {
 
 /**
 * 生成车次信息
-* 描述: 1、srm国际支架装箱资料生成车次
+* 描述: 1、srm国际、国内支架装箱资料生成车次
 * @param $
 * @auth hss 20241120
 */
@@ -170,7 +215,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
 
 /**
 * 取消车次信息
-* 描述: 1、srm国际支架装箱资料取消车次信息
+* 描述: 1、srm国际、国内支架装箱资料取消车次信息
 * @param $
 * @auth hss 20241121
 */
@@ -220,7 +265,7 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
 
 /**
 * 导出托数据
-* 描述: 1、srm国际支架导出托数据
+* 描述: 1、srm国际、国内支架导出托数据
 * @param $
 * @auth hss 20241120
 */
@@ -246,7 +291,7 @@ reports.srm_export_pallet = function ($, actionData) {
 
 /**
 * 导出物料
-* 描述: 1、srm国际支架导出物料
+* 描述: 1、srm国际、国内支架导出物料
 * @param $
 * @auth hss 20241121
 */
@@ -283,7 +328,7 @@ reports.srm_export_goods = function ($, actionData) {
 
 /**
 * 导出车/箱号
-* 描述: 1、srm国际支架导出车/箱号
+* 描述: 1、srm国际、国内支架导出车/箱号
 * @param $
 * @auth hss 20241121
 */
@@ -310,7 +355,7 @@ reports.srm_export_shipment = function ($, actionData) {
 
 /**
 * srm导入配载
-* 描述: 1、srm国际支架装箱资料,导入托盘,配载生成车次信息。
+* 描述: 1、srm国际、国内支架装箱资料,导入托盘,配载生成车次信息。
 * @param $
 * @auth hss 20241122
 */
@@ -385,3 +430,31 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
 }
 
 
+/**
+* 查看明细数据--》查看托盘明细
+* 描述: 点击查看，查看托盘明细数据
+* @param $
+* @auth hss 20241025
+*/
+actions.pallet_line_view_detailed = function($, namespace, request, response) {
+    logger.info("===================开始执行》查看明细数据========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var rows = aux.rows;
+    var list = common.arrayList(); //list存放dataset数据集
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+        //查询托盘明细
+       var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
+       list.addAll(data)
+    });
+    //查询参数返回给费用明细页面
+	response.code = "dataset";
+	response.data = {
+		name: "packingDetail",
+		value: {
+			"rows": list
+		}
+	};
+ }

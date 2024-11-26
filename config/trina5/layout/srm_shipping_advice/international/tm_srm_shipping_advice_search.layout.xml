@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_srm_shipping_advice_search" title="SRM国际支架发货通知" titleCode="layout.tm_srm_shipping_advice_search" use="lw-search-layout" query="tm_srm_shipping_advice_query" pageLayout="tm_pack_information_page" 
-keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.refresh,tm_srm_packing_search.refresh">
-    <dataset name="lines" query="tm_srm_shipping_advice_line" master="true" dynamic="true">
+keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_shipping_advice_line_search.refresh,tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh">
+    <!-- 国际支架条件 -->
+     <dataset name="tm_srm_shipping_advice_search" query="tm_srm_shipping_advice_query">
+      <restriction order_type.eq.1="\国际支架" />
+      <restriction sql="1" />
+    </dataset>
+    <!-- 其余页面条件 -->
+    <dataset name="tm_srm_shipping_advice_line_search" query="tm_srm_shipping_advice_line" master="true" dynamic="true">
         <restriction shipping_advice_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
     </dataset>
     <dataset name="tm_srm_packing_search" query="tm_srm_packing" master="true" dynamic="true">
-        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});console.log('ids=====',ids);ids;" /> 
+        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
     </dataset>
      <dataset name="tm_srm_shipment_search" query="tm_srm_shipment" master="true" dynamic="true">
-        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});console.log('ids=====',ids);ids;" /> 
+        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
     </dataset>
     <toolbar use="lw-search-form">
      <button title="添加装箱资料" use="lw-button"  dialogSize="large" rawEvent="addPanel.showDialog" /> 
@@ -55,10 +61,10 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.re
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" name="date" index="true" multiple="true" editColumn="true" viewColumn="true" height="350">
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
         <attribute name="selectedJs">
                 <![CDATA[
-                  EventBus.$emit('lines.refresh');
+                  EventBus.$emit('tm_srm_shipping_advice_line_search.refresh');
                   EventBus.$emit('tm_srm_packing_search.refresh');
                   EventBus.$emit('tm_srm_shipment_search.refresh');
                 ]]>
@@ -95,7 +101,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="lines.re
     <paging use="lw-paging" />
       <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_search,tm_srm_shipping_advice_line_search" />
  
-    <lw-panel name="addPanel" dialogSize="large" dialogTitle="装箱资料" isDialog="true" isPanel="true" >
-         <lw-tabs filter="IncludeFilter" _include="tm_pack_information_add" />
+    <lw-panel name="addPanel" dialogSize="large" dialogTitle="国际装箱资料" isDialog="true" isPanel="true" >
+         <lw-tabs filter="IncludeFilter" _include="tm_pack_information_international" />
     </lw-panel>
 </layout>
