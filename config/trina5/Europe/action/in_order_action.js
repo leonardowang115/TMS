@@ -233,6 +233,7 @@ common.array_find = function (dataArray, channel) {
     }
 }
 
+// 订单导入校验
 common.order_import_check = function ($, import_data) {
     var lineErrorMsg = "";
     if (import_data.order__channel != "DISTRIBUTION" && import_data.order__channel != "UTILITY") {
@@ -593,12 +594,7 @@ common.getHIHToken = function ($) {
     }
 }
 
-// token测试方法
-actions.token_testing = function ($, namespace, request, response) {
-    common.getHIHToken($);
-}
-
-// 推送订单给海航(HIH)-使用adapter
+// 订单发放
 actions.in_order_push = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -608,17 +604,11 @@ actions.in_order_push = function ($, namespace, request, response) {
             common.order_push_hih($, row, response);
         } else {//TMS内发放
             $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
-            // 更新订单行的已发货数量=数量
-            // var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
-            // lines.forEach(function (line) {
-            //     $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", line.qty).eq("id", line.id).update();//更新订单信息
-            // });
-            // throw common.messageTransportArgs($, "message.order_push.docking_carrier", [row.agent_name], "未对接承运商{0}，请手工发放");
         }
     });
 }
 
-// 推送HIH
+// 推送订单给海航(HIH)-使用adapter
 common.order_push_hih = function ($, row, response) {
     row.isDelete = "0";
     var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
@@ -640,7 +630,7 @@ common.order_push_hih = function ($, row, response) {
     }
 }
 
-// 推送撤销订单给供应商
+// 订单撤销发放
 actions.push_agent_revocation = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -791,14 +781,6 @@ common.order_data_toJson = function ($, request, data) {
         row.tmsOrderAttachmentItemList = attachmentArray;
     }
     request.bodyText(common.toJson(row), "application/json").header("Authorization", token);
-}
-
-// 更新发放状态
-common.update_release_status = function ($, aa, bb) {
-    // 检查已发放的数量
-    // 已发放的数量包括手工发放的数量和末端发放的数量
-    var sql = "select "
-
 }
 
 // 设置订单发货仓库编码
