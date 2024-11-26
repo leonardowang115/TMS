@@ -806,8 +806,10 @@ actions.manual_release = function ($, namespace, request, response) {
     }
     var layout_mode = actionData.aux.mode;// 页面的模式，order/orderLine/shipment
     var line_datas;// 明细数据
+    var head_datas;
     if (layout_mode == "order") {
         line_datas = actionData.aux.data;
+        head_datas = rows;
     } else {
         line_datas = rows;
     }
