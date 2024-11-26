@@ -727,6 +727,7 @@ actions.tmObBatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("m_pol",null);
         map.put("is_miscellaneous_transport",null);
         map.put("early_pickup_date",null);
+        map.put("business_type",null);
     }else {
         map = rows[0];
     }
@@ -780,7 +781,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     }
     for (var i = 0; i < rows.length; i++) {
         ob_id_list.add(rows[i].id);
-        if (rows[i].inco_term!="DDP" && rows[i].inco_term!="DAP" && (rows[i].order_type=='海外料件' || rows[i].order_type=='海外组件') && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_dest_location_id)){
+        if (rows[i].inco_term!="DDP" && rows[i].inco_term!="DAP" && (rows[i].order_type=='国际料件' || rows[i].order_type=='国际组件') && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_dest_location_id)){
             //表示可以更新基础订单明细的目的地
             $.queryService.createUpdate("tm_order_base_line").eq("order_base_id",rows[i].id).set("dest_location_gid",obBatchUpdatePanel.port_of_dest_location_id).ne("scp_deleted","Y").update()
         }
@@ -825,6 +826,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("port_of_dest_location_name",obBatchUpdatePanel.port_of_dest_location_name); //到货港
     update_map.put("equipment_group",obBatchUpdatePanel.equipment_group); //车厢车型
     update_map.put("quotation_form",obBatchUpdatePanel.quotation_form); //报价方式
+    update_map.put("business_type",obBatchUpdatePanel.business_type); //业务类型
     update_map.put("multimodal_transport",obBatchUpdatePanel.multimodal_transport); //MODE(多式联运)
     update_map.put("f_vsl_voy",obBatchUpdatePanel.f_vsl_voy); //F VSL/VOY
     update_map.put("m_vsl_voy",obBatchUpdatePanel.m_vsl_voy); //M VSL/VOY
@@ -947,7 +949,7 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
     //提单上传完成之后调用cms提单回传接口
 
     var list=common.arrayList()
-    if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("海外")>=0){
+    if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("国际")>=0){
         list.add(row)
         var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
         try {
@@ -2693,7 +2695,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     //   throw '目的地'+tmOrderBaseLines[k].dest_location_gid+'不存在'
     // }
 
-    //2.5、国际订单-校验：海外料件-非空运, 非陆运fob业务, dest_location在tri_md_base_data中需要有维护内部结算公司信息
+    //2.5、国际订单-校验：国际料件-非空运, 非陆运fob业务, dest_location在tri_md_base_data中需要有维护内部结算公司信息
     if (tmOrderBaseDataBase.order_release_type == '国际料件' && tmOrderBaseDataBase.transport_mode != '3' && (tmOrderBaseDataBase.transport_mode != '1' || tmOrderBaseDataBase.inco_term_gid != 'FOB')) {
       var check_sql1 = "SELECT COUNT(*) as countt FROM TRI_BASEMODEL T WHERE T.QUERY_TYPE = 'DEST_LOC_TO_CLEARING_COMPANY_INTERNAL' AND T.SOU1 = glog_util.remove_domain('"+ tmOrderBaseLines[k].dest_location_id +"')";
       var check_list1 = $.jdbcTemplate.queryForList(check_sql1);
@@ -2761,7 +2763,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoCostCenter", args, "默认内容");
       }
     }else {
-      // 3.3、海外订单，销售区域为空时，成本中心为0
+      // 3.3、国际订单，销售区域为空时，成本中心为0
       var cost_center_null = $.queryService.select("basemodel").eq("query_type","SALE_ZONE_TO_COST_CENTER").isNull("sou1").findAll();
       if (cost_center_null.size() > 0) {
         cost_center = cost_center_null[0].des;

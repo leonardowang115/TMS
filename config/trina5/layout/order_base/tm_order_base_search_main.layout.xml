@@ -455,7 +455,7 @@
                        ]]>
                     </attribute>
                 </field>
-                <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode_no_eu" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
                             var rows = $$.tm_order_base_search_head.selection;
@@ -585,7 +585,7 @@
                        ]]>
                     </attribute>
                 </field>
-                <field name="quotation_form" title="报价形式" use="lw-select" category="报价形式" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                <field name="quotation_form" title="报价形式" use="lw-select" category="quotation_form" colspan="6" labelWidth="90px" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
                             var rows = $$.tm_order_base_search_head.selection;
@@ -600,6 +600,20 @@
                     </attribute>
                 </field>
                 <field name="multimodal_transport" title="MODE(多式联运)" use="lw-select" category="multimodal_transport" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="business_type" title="业务类型" use="lw-select" category="business_type" colspan="6" labelWidth="90px" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
                             var rows = $$.tm_order_base_search_head.selection;
