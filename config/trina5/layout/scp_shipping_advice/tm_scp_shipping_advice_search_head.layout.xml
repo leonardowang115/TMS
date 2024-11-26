@@ -178,6 +178,7 @@
         <field use="lw-list-label" width="85" name="scp_change_status_label" title="取消状态" titleCode="layout.tm_scp_shipping_advice_search_head.field.scp_change_status_label"/>
         <field use="lw-list-label" width="100" name="zt_status_label" title="自提登记状态" titleCode="layout.tm_scp_shipping_advice_search_head.field.zt_status_label"/>
         <field use="lw-list-label" width="70" name="order_type" title="订单类型" titleCode="layout.tm_scp_shipping_advice_search_head.field.order_type"/>
+        <field use="lw-list-label" width="70" name="business_type" title="业务类型" titleCode="layout.tm_scp_shipping_advice_search_head.field.business_type"/>
         <field use="lw-list-label" width="90" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_scp_shipping_advice_search_head.field.rr_quarter"/>
         <field use="lw-list-label" width="100" name="channel" title="销售类型" titleCode="layout.tm_scp_shipping_advice_search_head.field.channel"/>
         <field use="lw-list-label" width="150" name="pi_number" title="合同PI" titleCode="layout.tm_scp_shipping_advice_search_head.field.pi_number"/>
