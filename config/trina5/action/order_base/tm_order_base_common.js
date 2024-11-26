@@ -3031,8 +3031,8 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
   var rows = request.body.selectedRows;
   var linesData = request.body.aux.linesData;
   var selectAll = request.body.aux.selectAll;
-  logmsg("=====obSeaReleaseToOrByLines-rows=====" + rows);
-  logmsg("=====obSeaReleaseToOrByLines-selectAll=====" + selectAll);
+  logmsg("=====tmObSeaReleaseToOrByLines-rows=====" + rows);
+  logmsg("=====tmObSeaReleaseToOrByLines-selectAll=====" + selectAll);
   var check_map = common.hashMap();
   var type_check_map = common.hashMap();
 
