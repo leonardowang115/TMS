@@ -146,10 +146,10 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
     var map = common.hashMap(); //记录汇总信息
     var type_check_map = common.hashMap();  //产品类型
     var acset_check_map = common.hashMap();  //库区基础数据
-    var acset_list=$.queryService.select("md_erp_id_query").findAll("des")//库区基础数据
+    var acset_list=$.queryService.select("md_clearing_company_query").findAll("code")//账套基础数据
     if(acset_list.length){
         acset_list.forEach(function (ac) {
-            acset_check_map.put(ac.des,"1")
+            acset_check_map.put(ac.code,"1")
         })
     }
     var total_power_count = 0;
