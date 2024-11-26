@@ -118,7 +118,7 @@ httpHandlers.china_district_division = {
             httpResponse.writer.println(common.toJson(respData));
         }
         //调用过公共日志接口方法
-        common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","china_district_division","行政区划中国省市区下发接口",jsonText,respData,"MDM")
+        common.insertInterfaceLogCommon ($,"tm_interface_log","china_district_division","行政区划中国省市区下发接口",jsonText,respData,"MDM")
 
     }
 }
@@ -213,7 +213,7 @@ httpHandlers.province_division = {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","province_division","行政区划省州郡下发接口",jsonText,respData,"MDM")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","province_division","行政区划省州郡下发接口",jsonText,respData,"MDM")
     }
 }
 httpHandlers.province_division.user = "DEFAULT.ADMIN"
@@ -309,7 +309,7 @@ httpHandlers.country_division = {
             httpResponse.writer.println(common.toJson(respData));
         }
        //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","country_division","行政区划国家下发接口",jsonText,respData,"MDM")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","country_division","行政区划国家下发接口",jsonText,respData,"MDM")
     }
 }
 httpHandlers.country_division.user = "DEFAULT.ADMIN"
