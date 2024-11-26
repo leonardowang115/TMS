@@ -287,5 +287,7 @@
         <string length="200" name="lwh_per_pallets" titleCode="model.tm_shipment.lwh_per_pallets"  nullable="true" primaryKey="false" verboseName="单拖长宽高"/>
         <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="serv_audit_user" titleCode="model.tm_shipment.serv_audit_user" nullable="true" primaryKey="false" verboseName="承运商审核人"/>
         <dateTime name="serv_audit_date" titleCode="model.tm_shipment.serv_audit_date" nullable="true" primaryKey="false" verboseName="承运商审核时间"/>
+    <!--新系统迁移使用-->
+        <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_old_system" titleCode="model.tm_shipment.is_old_system" nullable="true" primaryKey="false" verboseName="是否来源老系统" defaultValue="0"/>
     </fields>
 </model>
