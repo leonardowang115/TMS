@@ -3036,8 +3036,6 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
   var check_map = common.hashMap();
   var type_check_map = common.hashMap();
 
-  var order_release_no = $.businessNumberService.generateByCode("order_release_no");
-
   // 二、按明细发放时，判断是否勾选明细数据行，否则全部发放，是则按勾选的明细数据发放
   logmsg("(linesData.size() <= 0 || selectAll)============" + (linesData.size() <= 0 || selectAll));
   if (linesData.size() <= 0 || selectAll) {
@@ -3056,7 +3054,7 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBVersion", args, "默认内容");
       }
       //3.1、查询所有未发放完成的基础订单明细
-      var tmOrderBaseLinesDataBase = $.queryService.select("tm_order_base_line").eq("order_base_id",rows[i].id).ne("scp_deleted","Y").findAll();
+      var tmOrderBaseLinesDataBase = $.queryService.select("tm_order_base_line").eq("order_base_id",rows[i].id).gt("unreleased_qty",0).ne("scp_deleted","Y").findAll();
       logmsg("tmOrderBaseDataBase============" + tmOrderBaseDataBase);
       logmsg("tmOrderBaseDataBase.execute_bu============" + tmOrderBaseDataBase.execute_bu);
       //3.2、区分BU处理
@@ -3114,7 +3112,7 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
           var args=[tmOrderBaseDataBase.order_base_no]
           throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBVersion", args, "默认内容");
         }
-        head_map.put("tmOrderBaseDataBase",tmOrderBaseDataBase);
+        head_map.put(linesData[i].order_base_id,tmOrderBaseDataBase);
       }
       var tmOrderBaseDataBase = head_map[linesData[i].order_base_id];
       //4.1.2、分BU处理
@@ -3227,6 +3225,24 @@ actions.tmObSeaReleaseToOrByQty = function($,namespace, request, response) {
   if (scpListIsNullOrEmpty(linesData)) {
     throw '请勾选基础订单明细数据进行发放';
   }
+  // 1.5、校验明细数据及更新数量
+  for (var k = 0; k < linesData.length; k++) {
+    //1.5.1、数量
+    var total_released_qty = parseInt(linesData[k].unreleased_qty.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_qty) ? 0 : parseInt(linesData[k].released_qty));
+    //1.5.2、托盘数
+    var total_released_pallets = parseInt(linesData[k].unreleased_pallets.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_pallets) ? 0 : parseInt(linesData[k].released_pallets));
+    if (total_released_qty > linesData[k].qty) {
+      throw '基础订单明细：['+ linesData[k].order_base_line_no +']，填写的发放数量不能大于未发放数量';
+    }else {
+      // 更新已发放数量
+      var last_unreleased_qty = linesData[k].qty - total_released_qty;
+      var last_unreleased_pallets = linesData[k].pallets - total_released_pallets;
+      // $.queryService.createUpdate("tm_order_base_line").eq("id",linesData[k].id).set("released_qty",total_released_qty).set("unreleased_qty",last_unreleased_qty).set("released_pallets",total_released_pallets).set("unreleased_pallets",last_unreleased_pallets).update();
+      var updateObLineSql = "update tri_tm_order_base_line set released_qty = "+ total_released_qty +",unreleased_qty = "+ last_unreleased_qty +",released_pallets = "+ total_released_pallets +", unreleased_pallets = "+ last_unreleased_pallets +" where id = '"+ linesData[k].id +"'";
+      logmsg("updateObLineSql==============" + updateObLineSql);
+      $.queryService.jdbcTemplate.update(updateObLineSql);
+    }
+  }
   // 二、分BU发放
   if (tmOrderBaseDataBase.execute_bu == 'CMBU') {
     // 2.1、校验数据
@@ -3251,10 +3267,7 @@ actions.tmObSeaReleaseToOrByQty = function($,namespace, request, response) {
   }else {
     throw '暂不支持执行BU['+tmOrderBaseDataBase.execute_bu+']的数据发放'
   }
-  // 三、更新基础订单及明细数据
-  for (var k = 0; k < linesData.length; k++) {
-    $.queryService.createUpdate("tm_order_base_line").eq("id",linesData[k].id).set("released_qty",(linesData[k].unreleased_qty + linesData[k].released_qty)).set("unreleased_qty",(linesData[k].qty - (linesData[k].unreleased_qty + linesData[k].released_qty))).update();
-  }
+  // 三、更新基础订单头数据
   var select_obl_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id = '"+ rows[0].id +"'";
   logmsg("======select_obl_sql======" + select_obl_sql);
   var select_obl_list = $.queryService.jdbcTemplate.queryForList(select_obl_sql);
