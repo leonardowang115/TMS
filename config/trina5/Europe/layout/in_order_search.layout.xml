@@ -30,13 +30,15 @@
     <!-- 删除：已经推送、生成运单不能删除 。推送：已经手工生成运单不能推送。撤销：未推送、或者已生成运单不能撤销。手工发放：已经推送不能手工发放。-->
     <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/>
     <button title="撤销推送" titleCode="layout.in_order_page_Outbound.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'){a++;return false}});a==0"/>
-    <button title="配载订单" titleCode="layout.in_order_line_search.release" event="action" action="order_create_1_shipment" use="lw-button" permission="in_order_line_search/action/order_create_1_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" dialogSize="tiny">
+    <button title="配载订单" titleCode="layout.in_order_line_search.order_create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" dialogSize="tiny">
       <lw-form >
         <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" category="lane_type_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer"/>
         <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" />
         <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
     </button>
+    <button title="添加到运单" titleCode="layout.in_order_search.in_shipment_select_panel1" use="lw-button" rawEvent="in_shipment_select_panel1.showDialog" noSelection="false" />
+
     <button title="批量修改SO" titleCode="layout.in_order_page_Outbound.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/batch_modify_so">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
@@ -56,6 +58,7 @@
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
     <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/>
+    <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="150"/>
     <field use="lw-list-label" name="channel_label" title="渠道" titleCode="layout.in_order_search.channel" width="100"/>
     <field use="lw-list-label" name="agent_name" title="承运商" titleCode="layout.in_order_search.agent_name" width="100"/>
     <field use="lw-list-label" name="customer_name" title="客户名称" titleCode="layout.in_order_search.customer_name" width="100"/>
@@ -77,7 +80,6 @@
     <field use="lw-list-label" name="agent_sys" title="同步货代系统" titleCode="layout.in_order_search.agent_sys" width="100"/>
     <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.in_order_search.order_type" width="100"/>
     <field use="lw-list-label" name="business_type_label" title="业务类型" titleCode="layout.in_order_search.business_type" width="100"/>
-    <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="150"/>
     <field use="lw-list-label" name="work_group" title="物流工作组" titleCode="layout.in_order_search.work_group" width="100"/>
     <field use="lw-list-label" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_search.ship_line" width="100"/>
     <field use="lw-list-label" name="ship_name" title="船名" titleCode="layout.in_order_search.ship_name" width="100"/>
@@ -117,7 +119,7 @@
     <field use="lw-list-label" name="discharge_port_id" title="卸货港ID" titleCode="layout.in_order_search.discharge_port_id" width="100"/>
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_search.discharge_port_name" width="100"/>
     <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/> -->
-  
+
     <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right">
       <attribute name="url">
         <![CDATA[
@@ -154,7 +156,14 @@
     </dataset>
     <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.in_order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
       <toolbar use="lw-search-form" queryFieldsFromLayout="true">
-        <button title="发放" titleCode="layout.in_order_line_search.release" event="action" action="manual_release" use="lw-button" permission="in_order_line_search/action/manual_release" auxJs="var aux = { data:$$.in_order_search.selection,type:'merge',mode:'orderLine'}; aux"/>
+        <button title="发放" titleCode="layout.in_order_line_search.release" event="action" action="order_line_create_shipment" use="lw-button" permission="in_order_line_search/action/manual_release">
+          <lw-form >
+            <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" category="lane_type_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer"/>
+            <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" />
+            <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
+          </lw-form>
+        </button>
+        <button title="添加到已有运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" rawEvent="in_shipment_select_panel.showDialog" noSelection="false" />
       </toolbar>
       <list use="lw-list" subDatasetName="in_order_line_innersearch" index="true" editColumn="false" height="250" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>
@@ -173,8 +182,70 @@
         <field use="lw-list-label" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100"/>
       </list>
       <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+      <lw-panel name="in_shipment_select_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="选择已有运单" dialogTitleCode="layout.in_order_search.in_shipment_select_panel" showOnCreate="true">
+        <dataset name="in_shipment_select_search" query="in_shipment">
+          <restriction agent_name.eq.1="!$$.in_order_line_innersearch.selection[0].order__agent_name"/>
+          <restriction lane_type.eq.2="!$$.in_order_line_innersearch.selection[0].order__lane_type"/>
+        </dataset>
+        <layout name="in_shipment_select_search" title="已有运单查询" titleCode="layout.in_shipment_select_search.title" query="in_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
+          <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
+            <button use="lw-button" title="选择运单" titleCode="layout.tm_shipment_search.select" event="action" enabledJs="true" action="order_line_add_to_shipment" auxJs="var aux = { data:$$.in_order_line_innersearch.selection,type:'orderLine'}; aux"/>
+          </toolbar>
+          <lw-form-card title="国内运单" titleCode="layout.tm_shipment_search.form" expand="true">
+            <list name="tm_shipment_search_list" use="lw-list" subDatasetName="tm_shipment_search" index="true" multiple="true" height="400">
+              <field use="lw-list-label" name="shipment_no" title="运单号" titleCode="layout.in_shipment_search.shipment_no" width="100"/>
+              <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_search.agent_shipment_no" width="100"/>
+              <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_search.data_source" width="100" category="data_source" enabled="false"/>
+              <field use="lw-list-label" name="agent_name" title="货代名称" titleCode="layout.in_shipment_search.agent_name" width="100" enabled="false"/>
+              <field use="lw-list-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" width="100" category="lane_type_eumu" enabled="false"/>
+              <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_shipment_search.total_qty" width="100"/>
+              <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_shipment_search.total_mw" width="100"/>
+              <field use="lw-list-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" width="100" category="transport_mode_eumu" enabled="false"/>
+              <field use="lw-list-label" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_search.truck_mode" width="100"/>
+              <field use="lw-list-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_search.sour_location_type" width="100" category="location_type_eumu" enabled="false"/>
+              <field use="lw-list-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_shipment_search.dest_location_type" width="100" category="location_type_eumu" enabled="false"/>
+              <field use="lw-list-label" name="dest_location_description" title="目的地地址" titleCode="layout.in_shipment_search.dest_location_description" width="100"/>
+              <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
+              <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+            </list>
+            <paging use="lw-paging"/>
+          </lw-form-card>
+        </layout>
+      </lw-panel>
     </layout>
   </div>
+
+  <lw-panel name="in_shipment_select_panel1" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="选择已有运单" dialogTitleCode="layout.in_order_search.in_shipment_select_panel1" showOnCreate="true">
+    <dataset name="in_shipment_select_search" query="in_shipment">
+      <restriction agent_name.eq.1="!$$.in_order_search.selection[0].agent_name"/>
+      <restriction lane_type.eq.2="!$$.in_order_search.selection[0].lane_type"/>
+    </dataset>
+    <layout name="in_shipment_select_search" title="已有运单查询" titleCode="layout.in_shipment_select_search.title" query="in_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
+      <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
+        <button use="lw-button" title="选择运单" titleCode="layout.tm_shipment_search.select" event="action" enabledJs="true" action="order_add_to_shipment" auxJs="var aux = { data:$$.in_order_search.selection,type:'order'}; aux"/>
+      </toolbar>
+      <lw-form-card title="国内运单" titleCode="layout.tm_shipment_search.form" expand="true">
+        <list name="tm_shipment_search_list" use="lw-list" subDatasetName="tm_shipment_search" index="true" multiple="true" height="400">
+          <field use="lw-list-label" name="shipment_no" title="运单号" titleCode="layout.in_shipment_search.shipment_no" width="100"/>
+          <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_search.agent_shipment_no" width="100"/>
+          <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_search.data_source" width="100" category="data_source" enabled="false"/>
+          <field use="lw-list-label" name="agent_name" title="货代名称" titleCode="layout.in_shipment_search.agent_name" width="100" enabled="false"/>
+          <field use="lw-list-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" width="100" category="lane_type_eumu" enabled="false"/>
+          <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_shipment_search.total_qty" width="100"/>
+          <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_shipment_search.total_mw" width="100"/>
+          <field use="lw-list-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" width="100" category="transport_mode_eumu" enabled="false"/>
+          <field use="lw-list-label" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_search.truck_mode" width="100"/>
+          <field use="lw-list-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_search.sour_location_type" width="100" category="location_type_eumu" enabled="false"/>
+          <field use="lw-list-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_shipment_search.dest_location_type" width="100" category="location_type_eumu" enabled="false"/>
+          <field use="lw-list-label" name="dest_location_description" title="目的地地址" titleCode="layout.in_shipment_search.dest_location_description" width="100"/>
+          <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
+          <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+        </list>
+        <paging use="lw-paging"/>
+      </lw-form-card>
+    </layout>
+  </lw-panel>
+
   <lw-panel name="cn_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="生成订单对话框" dialogTitleCode="layout.in_order_search.cn_shipment_panel" showOnCreate="true">
     <dataset name="tm_shipment_search" query="tm_shipment">
       <!-- <restriction inco_term.eq.1="C"/> -->
