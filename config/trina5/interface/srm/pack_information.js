@@ -164,7 +164,7 @@ httpHandlers.pack_information= {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","pack_information","SRM装箱资料接口下放",jsonText,respData,"SRM")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","pack_information","SRM装箱资料接口下放",jsonText,respData,"SRM")
     }
 }
 httpHandlers.pack_information.user = "DEFAULT.ADMIN"

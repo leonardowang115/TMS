@@ -111,7 +111,7 @@ httpHandlers.customer_supplier_basic= {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","customer_supplier_basic","供应商/承运商信息接口下放",jsonText,respData,"ERP")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","customer_supplier_basic","供应商/承运商信息接口下放",jsonText,respData,"ERP")
     }
 }
 httpHandlers.customer_supplier_basic.user = "DEFAULT.ADMIN"

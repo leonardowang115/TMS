@@ -129,7 +129,7 @@ httpHandlers.customer_basic= {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","customer_basic","客户信息接口下放",jsonText,respData,"MDM")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","customer_basic","客户信息接口下放",jsonText,respData,"MDM")
     }
 }
 httpHandlers.customer_basic.user = "DEFAULT.ADMIN"

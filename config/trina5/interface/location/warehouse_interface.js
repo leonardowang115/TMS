@@ -156,7 +156,7 @@ httpHandlers.warehouse_address = {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","warehouse_address","仓库库区信息同步",jsonText,respData,"MDM")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","warehouse_address","仓库库区信息同步",jsonText,respData,"MDM")
     }
 }
 httpHandlers.warehouse_address.user = "DEFAULT.ADMIN"

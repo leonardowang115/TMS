@@ -94,7 +94,7 @@ httpHandlers.port_address = {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","port_address","交通岗下发接口",jsonText,respData,"MDM")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","port_address","交通岗下发接口",jsonText,respData,"MDM")
     }
 }
 httpHandlers.port_address.user = "DEFAULT.ADMIN"
