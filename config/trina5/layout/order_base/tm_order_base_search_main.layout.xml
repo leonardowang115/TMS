@@ -455,7 +455,7 @@
                        ]]>
                     </attribute>
                 </field>
-                <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode_no_eu" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode_head_quarter" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
                             var rows = $$.tm_order_base_search_head.selection;
