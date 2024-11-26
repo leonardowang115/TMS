@@ -32,7 +32,7 @@
     <button title="撤销推送" titleCode="layout.in_order_page_Outbound.push_agent_revocation" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'){a++;return false}});a==0"/>
     <button title="配载订单" titleCode="layout.in_order_line_search.release" event="action" action="order_create_1_shipment" use="lw-button" permission="in_order_line_search/action/order_create_1_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" dialogSize="tiny">
       <lw-form >
-        <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" category="lane_type_eumu" enabledJs="true" ignoreNameCheck="true"  editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer"/>
+        <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" category="lane_type_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer"/>
         <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" />
         <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
@@ -50,28 +50,35 @@
   </toolbar>
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
-    <field use="lw-list-label" name="status" title="订单状态" titleCode="layout.in_order_search.status" width="100"/>
     <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_order_search.data_source" width="100"/>
-    <!-- <field use="lw-list-label" name="execbu__name" title="执行BU" titleCode="layout.in_order_search.execute_bu" width="100"/> -->
+    <field use="lw-list-label" name="status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100"/>
+    <field use="lw-list-label" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_search.agent_sys_status" width="100"/>
+    <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
     <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/>
-    <!-- <field use="lw-list-label" name="opi_no" title="PO" titleCode="layout.in_order_search.opi_no" width="100"/> -->
-    <!-- <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_search.customer_pi_no" width="100"/> -->
+    <field use="lw-list-label" name="channel_label" title="渠道" titleCode="layout.in_order_search.channel" width="100"/>
+    <field use="lw-list-label" name="agent_name" title="承运商" titleCode="layout.in_order_search.agent_name" width="100"/>
     <field use="lw-list-label" name="customer_name" title="客户名称" titleCode="layout.in_order_search.customer_name" width="100"/>
-    <field use="lw-list-label" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_search.agent_sys_status" width="100"/>
+    <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_order_search.total_qty" width="100"/>
+    <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_search.loaded_qty" width="100"/>
+    <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_order_search.total_mw" width="100"/>
+    <field use="lw-list-label" name="line_count" title="明细行数" titleCode="layout.in_order_search.line_count" width="100"/>
+    <field use="lw-list-label" name="attachment_count" title="附件数" titleCode="layout.in_order_search.attachment_count" width="100"/>
+    <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_search.release_count" width="100"/>
+    <field use="lw-list-label" name="owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
+    <field use="lw-list-label" name="owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="100"/>
+    <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
+    <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+    <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
+    <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+
+    <!-- <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_order_search.total_volumn" width="100"/>
+    <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.in_order_search.total_weight" width="100"/>
     <field use="lw-list-label" name="agent_sys" title="同步货代系统" titleCode="layout.in_order_search.agent_sys" width="100"/>
     <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.in_order_search.order_type" width="100"/>
     <field use="lw-list-label" name="business_type_label" title="业务类型" titleCode="layout.in_order_search.business_type" width="100"/>
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="150"/>
     <field use="lw-list-label" name="work_group" title="物流工作组" titleCode="layout.in_order_search.work_group" width="100"/>
-    <field use="lw-list-label" name="owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
-    <field use="lw-list-label" name="agent_name" title="承运商" titleCode="layout.in_order_search.agent_name" width="100"/>
-    <field use="lw-list-label" name="channel_label" title="渠道" titleCode="layout.in_order_search.channel" width="100"/>
-    <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_order_search.total_qty" width="100"/>
-    <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_search.loaded_qty" width="100"/>
-    <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_order_search.total_volumn" width="100"/>
-    <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.in_order_search.total_weight" width="100"/>
-    <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_order_search.total_mw" width="100"/>
     <field use="lw-list-label" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_search.ship_line" width="100"/>
     <field use="lw-list-label" name="ship_name" title="船名" titleCode="layout.in_order_search.ship_name" width="100"/>
     <field use="lw-list-label" name="voyage_number" title="航次" titleCode="layout.in_order_search.voyage_number" width="100"/>
@@ -81,9 +88,7 @@
     <field use="lw-list-label" name="seal_no" title="铅封号" titleCode="layout.in_order_search.seal_no" width="100"/>
     <field use="lw-list-label" name="original_eta" title="原始预计到达日期" titleCode="layout.in_order_search.original_eta" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="latest_eta" title="最新预期到达日期" titleCode="layout.in_order_search.latest_eta" width="100" enabledJs="false" editable="false" type="date"/>
-    <!-- <field use="lw-list-label" name="source_port_id" title="中国起运港ID" titleCode="layout.in_order_search.source_port_id" width="100"/> -->
     <field use="lw-list-label" name="source_port_name" title="中国起运港" titleCode="layout.in_order_search.source_port_name" width="100"/>
-    <!-- <field use="lw-list-label" name="source_location_id" title="起运地ID" titleCode="layout.in_order_search.source_location_id" width="100"/> -->
     <field use="lw-list-label" name="source_location_name" title="起运地" titleCode="layout.in_order_search.source_location_name" width="100"/>
     <field use="lw-list-label" name="sour_location_type_label" title="起运地类型" titleCode="layout.in_order_search.sour_location_type" width="100"/>
     <field use="lw-list-label" name="sour_stock_code" title="起运仓代码" titleCode="layout.in_order_search.sour_stock_code" width="100"/>
@@ -91,7 +96,6 @@
     <field use="lw-list-label" name="sour_location_postal" title="起运地邮编" titleCode="layout.in_order_search.sour_location_postal" width="100"/>
     <field use="lw-list-label" name="sour_location_description" title="起运地地址" titleCode="layout.in_order_search.sour_location_description" width="100"/>
     <field use="lw-list-label" name="dest_location_type_label" title="目的地类型" titleCode="layout.in_order_search.dest_location_type" width="100"/>
-    <!-- <field use="lw-list-label" name="dest_location_id" title="目的地ID" titleCode="layout.in_order_search.dest_location_id" width="100"/> -->
     <field use="lw-list-label" name="dest_location_name" title="目的地" titleCode="layout.in_order_search.dest_location_name" width="100"/>
     <field use="lw-list-label" name="dest_stock_code" title="目的仓代码" titleCode="layout.in_order_search.dest_stock_code" width="100"/>
     <field use="lw-list-label" name="dest_location_country" title="目的地国家" titleCode="layout.in_order_search.dest_location_country" width="100"/>
@@ -101,7 +105,6 @@
     <field use="lw-list-label" name="dest_location_contact_tel" title="目的地联系电话" titleCode="layout.in_order_search.dest_location_contact_tel" width="100"/>
     <field use="lw-list-label" name="dest_location_contact_email" title="目的地电邮" titleCode="layout.in_order_search.dest_location_contact_email" width="100"/>
     <field use="lw-list-label" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="agent_import" title="导入货代字段" titleCode="layout.in_order_search.agent_import" width="100"/>
     <field use="lw-list-label" name="etd" title="计划发运日期" titleCode="layout.in_order_search.etd" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="atd" title="实际发运日期" titleCode="layout.in_order_search.atd" width="100" enabledJs="false" editable="false" type="date"/>
@@ -113,15 +116,8 @@
     <field use="lw-list-label" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_search.wms_stock" width="100"/>
     <field use="lw-list-label" name="discharge_port_id" title="卸货港ID" titleCode="layout.in_order_search.discharge_port_id" width="100"/>
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_search.discharge_port_name" width="100"/>
-    <field use="lw-list-label" name="owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="100"/>
-    <field use="lw-list-label" name="line_count" title="明细行数" titleCode="layout.in_order_search.line_count" width="100"/>
-    <field use="lw-list-label" name="attachment_count" title="附件数" titleCode="layout.in_order_search.attachment_count" width="100"/>
-    <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_search.release_count" width="100"/>
-    <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/>
-    <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
-    <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
-    <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
-    <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+    <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/> -->
+  
     <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right">
       <attribute name="url">
         <![CDATA[
@@ -170,7 +166,6 @@
         <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
         <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
-        <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_line_search.release_count" width="100"/>
         <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100"/>
         <field use="lw-list-label" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
         <field use="lw-list-label" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>

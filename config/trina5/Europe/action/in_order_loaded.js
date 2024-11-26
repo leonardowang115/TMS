@@ -124,10 +124,12 @@ actions.order_create_1_shipment = function ($, namespace, request, response) {
         });
         $.queryService.batchInsert("in_shipment_line", lines);//插入运单明细
         common.update_shipment_total($, rowshipmentNew);
-        line_datas.forEach(function (line) {
-            $.queryService.createUpdate("in_order_line").set("loaded_qty", line.qty).eq("id", line.id).update();//更新订单行的已配载数量
-        });
-        $.queryService.createUpdate("in_order").set("status", "loaded").eq("id", orderRow.id).update();//更新订单的状态为已配载
+        if (rowshipmentNew.lane_type == "Inbound" || rowshipmentNew.lane_type == "Outbound" || rowshipmentNew.dest_location_type == "customer") {
+            line_datas.forEach(function (line) {
+                $.queryService.createUpdate("in_order_line").set("loaded_qty", line.qty).eq("id", line.id).update();//更新订单行的已配载数量
+            });
+            $.queryService.createUpdate("in_order").set("status", "loaded").eq("id", orderRow.id).update();//更新订单的状态为已配载
+        }
     });
 
 
