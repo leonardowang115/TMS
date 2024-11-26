@@ -2530,15 +2530,15 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
   }
 
   //1.10、车型厢型
-  if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_id)) {
+  if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_group)) {
     var equipment_check_list = common.arrayList();
     if (!check_map.equipment) {
-      check_map.equipment = $.queryService.select("md_equipment_truck_query").findAll();
+      check_map.equipment = $.queryService.select("md_equipment_box_query").findAll();
     }
     equipment_check_list = check_map.equipment;
     var check_equipment = true;
     for (var i = 0; i < equipment_check_list.length; i++) {
-      if (equipment_check_list[i].id == tmOrderBaseDataBase.equipment_id) {
+      if (equipment_check_list[i].code == tmOrderBaseDataBase.equipment_group) {
         check_equipment = false;
         break;
       }
@@ -2869,7 +2869,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("carrier_id",tmOrderBaseDataBase.carrier_id);//承运商ID
   order_release_map.put("carrier",tmOrderBaseDataBase.carrier);//承运商
   order_release_map.put("transport_mode",tmOrderBaseDataBase.transport_mode);//运输方式
-  order_release_map.put("equipment_id",tmOrderBaseDataBase.equipment_id);//运输工具ID
+  // order_release_map.put("equipment_id",tmOrderBaseDataBase.equipment_id);//运输工具ID
   order_release_map.put("equipment",tmOrderBaseDataBase.equipment_group);//运输工具
   order_release_map.put("bl_no",_isNullOrEmpty(tmOrderBaseDataBase.bl_no) ? booking_no_str : tmOrderBaseDataBase.bl_no);//提单/托书号
   order_release_map.put("booking_no",_isNullOrEmpty(tmOrderBaseDataBase.booking_no) ? booking_no_str : tmOrderBaseDataBase.booking_no);//订舱号
@@ -3387,7 +3387,7 @@ common.tmObInlandCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBase
   }
 
   //1.10、车型厢型
-  if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_id)) {
+  if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_group)) {
     var equipment_check_list = common.arrayList();
     if (!check_map.equipment) {
       check_map.equipment = $.queryService.select("md_equipment_truck_query").findAll();
@@ -3395,7 +3395,7 @@ common.tmObInlandCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBase
     equipment_check_list = check_map.equipment;
     var check_equipment = true;
     for (var i = 0; i < equipment_check_list.length; i++) {
-      if (equipment_check_list[i].id == tmOrderBaseDataBase.equipment_id) {
+      if (equipment_check_list[i].code == tmOrderBaseDataBase.equipment_group) {
         check_equipment = false;
         break;
       }
