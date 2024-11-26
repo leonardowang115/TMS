@@ -96,7 +96,7 @@ function throwMapLine(throw_map,msg) {
 }
 // 发货通知明细字段转为大写
 function shippingAdviceLineUpper(line) {
-    line.port_of_dest_location_name=line.port_of_dest_location_name==null?null:line.port_of_dest_location_name.toString().toUpperCase(); //目的港
+    // line.port_of_dest_location_name=line.port_of_dest_location_name==null?null:line.port_of_dest_location_name.toString().toUpperCase(); //目的港
     line.inco_term=line.inco_term==null?null:line.inco_term.toString().toUpperCase();  //贸易条款
     line.product_code=line.product_code==null?null:line.product_code.toString().toUpperCase(); //产品
     line.max_model=line.max_model==null?null:line.max_model.toString().toUpperCase();  //最大车型
@@ -192,7 +192,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
         }
     }
 
-    check_list=$.queryService.select("md_inco_term_query").eq("des",line.inco_term).findAll()
+    check_list=$.queryService.select("md_inco_term_query").eq("code",line.inco_term).findAll()
     if (check_list.length<=0){
         var msg = "贸易条款填写错误！"
         throwMapLine(throw_map,msg);
@@ -205,13 +205,13 @@ function shippingAdviceLineCheckRequired($,header,line) {
         }
     }
     if(!common.isNullOrEmpty(line.max_model)){
-        check_list=$.queryService.select("md_equipment_truck_query").eq("name",line.max_model).findAll()
+        check_list=$.queryService.select("md_equipment_truck_query").eq("code",line.max_model).findAll()
         if (check_list.length<=0){
             var msg = "最大车型填写错误！"
             throwMapLine(throw_map,msg);
         }
     }
-    check_list=$.queryService.select("md_erp_id_query").eq("des",line.ac_set).findAll()
+    check_list=$.queryService.select("md_clearing_company_query").eq("code",line.ac_set).findAll()
     if (check_list.length<=0){
         var msg = "账套填写错误！"
         throwMapLine(throw_map,msg);
@@ -223,7 +223,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
             throwMapLine(throw_map,msg);
         }
     }
-    check_list=$.queryService.select("md_inco_term_query").eq("des",line.customer_inco_term).findAll()
+    check_list=$.queryService.select("md_inco_term_query").eq("code",line.customer_inco_term).findAll()
     if (check_list.length<=0){
         var msg = "客户贸易条款填写错误！"
         throwMapLine(throw_map,msg);
@@ -373,13 +373,13 @@ function checkShippingAdviceField($,header,lines,_row_nums) {
     var throw_map = common.hashMap();
     throw_map.put("_row_num",_row_nums);
     // 订单类型
-    var check_list = $.queryService.select("choice").eq("category","order_release_type").eq("label",header.order_type).findAll()
+    var check_list = $.queryService.select("choice").eq("category","order_type").eq("label",header.order_type).findAll()
     if (check_list.length<=0){
         var msg = "订单类型填写错误！";
         throwMapLine(throw_map,msg);
     }
     // 销售类型
-    var check_list = $.queryService.select("md_base_data").eq("query_type","SALE_TYPE_TO_SL_TYPE").eq("sou1",header.channel).findAll()
+    var check_list = $.queryService.select("choice").eq("category","channel").eq("label",header.channel).findAll()
     if (check_list.length<=0){
         var msg = "销售类型填写错误！";
         throwMapLine(throw_map,msg);
@@ -406,14 +406,14 @@ function checkShippingAdviceField($,header,lines,_row_nums) {
             throwMapLine(throw_map,msg);
         }
     }
-    if(scpStrIsNullOrEmpty(header.log_work_group)){
-        var msg ='物流工作组为空;'
-        throwMapLine(throw_map,msg);
-    }else{
-        check_list = $.queryService.select("md_work_group_query").eq("des",header.log_work_group).findAll("id");
-        if (check_list.length<=0){
-            var msg = '物流工作组填写不正确;'
-            throwMapLine(throw_map,msg);
-        }
-    }
+    // if(scpStrIsNullOrEmpty(header.log_work_group)){
+    //     var msg ='物流工作组为空;'
+    //     throwMapLine(throw_map,msg);
+    // }else{
+    //     check_list = $.queryService.select("md_work_group_query").eq("des",header.log_work_group).findAll("id");
+    //     if (check_list.length<=0){
+    //         var msg = '物流工作组填写不正确;'
+    //         throwMapLine(throw_map,msg);
+    //     }
+    // }
 }

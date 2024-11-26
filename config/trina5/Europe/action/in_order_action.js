@@ -56,8 +56,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "CHANNEL【" + row.order__channel + "】DATE【" + common.dateFormart(row.order__request_release_date, "yyyy-mm-dd") + "】AGENT【" + row.order__agent_import + "】CUSTOMER【" + row.order__customer_name + "】Inter-Company PO【" + row.inter_company_po + "】Release Batch【" + row.releases_batch + "】Batch【" + row.lot_no + "】Customer PI 【" + row.customer_pi_no + "】", lineErrorMsg);//导入记录明细map
         importlines.add(importLineNew);
     });
-
-    $.queryService.batchInsert("in_import_line", importlines);// 批量插入导入记录明细表数据
+    $.doInNewTransactionWithoutResult(function (status) {
+        $.queryService.batchInsert("in_import_line", importlines);// 批量插入导入记录明细表数据
+    }, 3000);
     if (failCount > 0) {
         response.code = 'refresh';
         response.message = common.messageTransportArgs($, "message.order_import.check_message", [rows.length, failCount], "导入失败，共{0}条数据，其中{1}条校验失败。详细校验信息请进入“导入记录查询”页面中查看。");
@@ -117,6 +118,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         }
         else {
             rowNew = orderRows[0];
+            if (rowNew.status || "New" != "New") {
+                throw "系统已经导入订单，且订单非新增状态，无法更新。"
+            }
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
             rowNew.last_update_date = $.now();
@@ -601,13 +605,17 @@ actions.in_order_push = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
-        if (row.agent_sys && row.agent_sys == "EUTMS") {
-            throw common.messageTransportArgs($, "message.order_push.check_manual", [row.order_no], "订单【{0}】已手工发放，不能再推送给承运商发放。");
-        }
-        if (row.agent_name == "HIH") {
+        // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
+        if (row.agent_name == "HIH") {//接口发放
             common.order_push_hih($, row, response);
-        } else {
-            throw common.messageTransportArgs($, "message.order_push.docking_carrier", [row.agent_name], "未对接承运商{0}，请手工发放");
+        } else {//TMS内发放
+            $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+            // 更新订单行的已发货数量=数量
+            // var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+            // lines.forEach(function (line) {
+            //     $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", line.qty).eq("id", line.id).update();//更新订单信息
+            // });
+            // throw common.messageTransportArgs($, "message.order_push.docking_carrier", [row.agent_name], "未对接承运商{0}，请手工发放");
         }
     });
 }
@@ -623,14 +631,11 @@ common.order_push_hih = function ($, row, response) {
     // var repData = httpRequestResult.bodyText();
     var jsonObj = JSON.parse(httpRequestResult);
     if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("agent_sys", "HIH").set("agent_sys_status", "Synchronized").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
-        // 更新订单行的已发货数量=数量
-        lines.forEach(function (line) {
-            $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", line.qty).eq("id", line.id).update();//更新订单信息
-        });
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", "HIH").set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
     } else {
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", "HIH").set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
         return;
@@ -642,13 +647,17 @@ actions.push_agent_revocation = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
-        if (row.agent_sys && row.agent_sys == "EUTMS") {
-            throw common.messageTransportArgs($, "message.order_push.revocation_check_manual", [row.order_no], "订单【{0}】已手工发放，不能撤销推送。");
+        if (row.agent_sys_status == "NoNeedSync" || row.agent_sys_status == "SyncFailed") {// 无需同步、同步失败 时不需要调用接口
+            $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        } else if (row.agent_sys_status == "Synchronized") {
+            if (row.agent_name == "HIH") {
+                common.order_push_hih_revocation($, row, response);
+            } else {
+                throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
+            }
         }
-        if (row.agent_name == "HIH") {
-            common.order_push_hih_revocation($, row, response);
-        } else {
-            throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
+        else {
+            throw "同步货代系统状态非已同步、同步失败、无需同步，不需要撤销发放。"
         }
     });
 }
@@ -664,14 +673,15 @@ common.order_push_hih_revocation = function ($, row, response) {
     // 更新货代同步标志为未同步
     var jsonObj = JSON.parse(httpRequestResult);
     if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("agent_sys", "").set("agent_sys_status", "New").set("agent_sys_date", null).eq("id", row.id).update();
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "撤销推送成功").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         // 更新订单行的已发货数量=0
-        lines.forEach(function (line) {
-            $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", 0).eq("id", line.id).update();//更新订单信息
-        });
+        // lines.forEach(function (line) {
+        //     $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", 0).eq("id", line.id).update();//更新订单信息
+        // });
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
-    } else {
+    } else {//不管撤销同步接口失败与否，都标记为未发放
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "撤销推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
         return;
@@ -796,8 +806,10 @@ actions.manual_release = function ($, namespace, request, response) {
     }
     var layout_mode = actionData.aux.mode;// 页面的模式，order/orderLine/shipment
     var line_datas;// 明细数据
+    var head_datas;
     if (layout_mode == "order") {
         line_datas = actionData.aux.data;
+        head_datas = rows;
     } else {
         line_datas = rows;
     }
@@ -826,28 +838,35 @@ actions.manual_release = function ($, namespace, request, response) {
 
     if (layout_mode == "shipment" && layout_type == "add") {
         // 字段是否满足发放条件判断
+        // 入仓订单和运单需一对一；出仓订单的发货仓需相同。
         line_datas.forEach(function (row) {
-            if (row.order__execute_bu != layout_data.execute_bu) {
-                throw "执行BU不同，不允许发放";
+            // if (row.order__execute_bu != layout_data.execute_bu) {
+            //     throw "执行BU不同，不允许发放";
+            // }
+            if (row.order__lane_type == "Inbound" && row.order_no != layout_data.order_no) {
+                throw "入库订单不能合并发放";
+            }
+            if (row.order__lane_type != layout_data.order__lane_type) {
+                throw "运输段类型不同，不能合并发放";
             }
             if (row.order__agent_id != layout_data.agent_id) {
-                throw "货代不同，不允许发放";
+                throw "货代不同，不能合并发放";
             }
-            if (row.order__order_type != layout_data.order_type) {
-                throw "订单类型不同，不允许发放";
-            }
-            if (row.order__business_type != layout_data.business_type) {
-                throw "业务类型不同，不允许发放";
-            }
-            if (row.order__lane_type != layout_data.lane_type) {
-                throw "运输段类型不同，不允许发放";
-            }
+            // if (row.order__order_type != layout_data.order_type) {
+            //     throw "订单类型不同，不允许发放";
+            // }
+            // if (row.order__business_type != layout_data.business_type) {
+            //     throw "业务类型不同，不允许发放";
+            // }
+            // if (row.order__lane_type != layout_data.lane_type) {
+            //     throw "运输段类型不同，不允许发放";
+            // }
             if (row.order__source_location_id != layout_data.source_location_id) {
                 throw "发货地不同，不允许发放";
             }
-            if (row.order__dest_location_id != layout_data.dest_location_id) {
-                throw "收货地不同，不允许发放";
-            }
+            // if (row.order__dest_location_id != layout_data.dest_location_id) {
+            //     throw "收货地不同，不允许发放";
+            // }
         });
     }
     if (layout_type == "merge") {// 合并时需要判断明细对于的订单是否满足合并条件，非合并时，此时的订单相同，因此无需判断订单是否满足合并条件
@@ -855,27 +874,30 @@ actions.manual_release = function ($, namespace, request, response) {
         var firstRow = line_datas[0];
         line_datas.forEach(function (row) {
             if (firstRow.order_id != row.order_id) {// 订单号不相同，才需要判断其他条件
-                if (row.order__bu != firstRow.order__bu) {
-                    throw "执行BU不同，不允许合并发放";
+                if (row.order__lane_type == "Inbound" && row.order_no != firstRow.order_no) {
+                    throw "入库订单不能合并发放";
+                }
+                if (row.order__lane_type != firstRow.order__lane_type) {
+                    throw "运输段类型不同，不能合并发放";
                 }
                 if (row.order__agent_name != firstRow.order__agent_name) {
                     throw "货代不同，不允许合并发放";
                 }
-                if (row.order__order_type != firstRow.order__order_type) {
-                    throw "订单类型不同，不允许合并发放";
-                }
-                if (row.order__business_type != firstRow.order__business_type) {
-                    throw "业务类型不同，不允许合并发放";
-                }
-                if (row.order__lane_type != firstRow.order__lane_type) {
-                    throw "运输段类型不同，不允许合并发放";
-                }
+                // if (row.order__order_type != firstRow.order__order_type) {
+                //     throw "订单类型不同，不允许合并发放";
+                // }
+                // if (row.order__business_type != firstRow.order__business_type) {
+                //     throw "业务类型不同，不允许合并发放";
+                // }
+                // if (row.order__lane_type != firstRow.order__lane_type) {
+                //     throw "运输段类型不同，不允许合并发放";
+                // }
                 if (row.order__source_location_id != firstRow.order__source_location_id) {
                     throw "发货地不同，不允许合并发放";
                 }
-                if (row.order__dest_location_id != firstRow.order__dest_location_id) {
-                    throw "收货地不同，不允许合并发放";
-                }
+                // if (row.order__dest_location_id != firstRow.order__dest_location_id) {
+                //     throw "收货地不同，不允许合并发放";
+                // }
             }
         });
     }
@@ -964,8 +986,8 @@ actions.manual_release = function ($, namespace, request, response) {
     line_datas.forEach(function (line) {
         // var shipment_lines = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_shipment_line where order_id = " + line.order_id + " "); // 查询所有运单明细的数据，合计数量
         // $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", shipment_lines[0].qty).eq("id", line.id).update();//更新订单信息
-        $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", (line.released_qty || 0) + line.current_qty).set("loaded_qty", (line.loaded_qty || 0) + line.current_qty).eq("id", line.id).update();
-        $.queryService.createUpdate("in_order").set("agent_sys", "EUTMS").eq("id", line.order_id).update();// 手工发放标记货代系统为EUTMS
+        $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("loaded_qty", (line.loaded_qty || 0) + line.current_qty).eq("id", line.id).update();
+        // $.queryService.createUpdate("in_order").set("agent_sys", "EUTMS").eq("id", line.order_id).update();// 手工发放标记货代系统为EUTMS
     });
     common.update_shipment_total($, rowshipmentNew);
     response.code = "refresh";
@@ -1096,4 +1118,25 @@ actions.modify_carrier = function ($, namespace, request, response) {
     $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新数据
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
+actions.send_carrier_email = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    row = rows[0];
+    if (carrier && carrier.email) {
+        var tos = common.arrayList();//收件人邮箱列表
+        tos.add(carrier.email);// 添加收件人邮箱
+        var title = "天合光能电子邮件推送承运商";// 邮件标题
+        var email_code = $.getStringPreference("天合光能电子邮件推送承运商", "send_carrier_email");// 邮件发送配置
+        var tms_url = $.getStringPreference("LogwireHost", "http://172.22.2.118:8080");
+        var content = "<p>***公司</p><p/><p>您好！你公司的订单已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
+        messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
+        response.code = 'refresh';
+        response.message = '操作完成';
+    }
+    else {
+        throw "未维护承运商邮箱";
+    }
+
 }

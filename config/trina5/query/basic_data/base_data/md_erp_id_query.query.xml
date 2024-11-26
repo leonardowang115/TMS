@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query name="md_erp_id_query" model="md_base_data" verboseName="账套基础数据" sql="md_erp_id_query.query_type = 'ERP_ID'">
-</query>

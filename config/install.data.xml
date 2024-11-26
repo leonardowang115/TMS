@@ -413,15 +413,35 @@
   <choice category="channel_eumu" seq="100" value="Sample" label="样品" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 运输段类型 -->
   <choice category="lane_type_eumu" seq="100" value="Inbound" label="入仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="lane_type_eumu" seq="100" value="TemporaryInbound" label="港口直发中转临时入库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="Outbound" label="出仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="lane_type_eumu" seq="100" value="TemporaryOutbound" label="港口直发中转临时发货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="lane_type_eumu" seq="100" value="direct" label="港口直发且不做临时中转" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="direct" label="港口直发客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="PortSendTransfer" label="港口发中转仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="PortSendYard" label="港口发堆场" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="TransferSendTransfer" label="中转仓发中转仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="TransferSendYard" label="中转仓发堆场" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="YardSendYard" label="堆场仓发堆场" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="YardSendTransfer" label="堆场发中转仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="TransferSendCustomer" label="中转仓发客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="YardSendCustomer" label="堆场发客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
+
   <!-- EUMU枚举-订单类型 -->
   <choice category="order_type_eumu" seq="100" value="组件" label="组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_type_eumu" seq="100" value="支架" label="支架" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_type_eumu" seq="100" value="储能" label="储能" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_type_eumu" seq="100" value="原材料" label="原材料" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!-- 货代同步状态 -->
+  <choice category="agent_sys_status_eumu" seq="100" value="New" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="agent_sys_status_eumu" seq="100" value="Synchronized" label="已同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="agent_sys_status_eumu" seq="100" value="SyncFailed" label="同步失败" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="agent_sys_status_eumu" seq="100" value="NoNeedSync" label="无需同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
+  <!-- 订单状态 -->
+  <choice category="order_status_eumu" seq="100" value="New" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_status_eumu" seq="100" value="Released" label="已发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_status_eumu" seq="100" value="Loading" label="部分配载" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_status_eumu" seq="100" value="Loaded" label="已配载" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!-- EUMU枚举-业务类型 -->
   <choice category="business_type_eumu" seq="100" value="销售业务" label="销售业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_eumu" seq="100" value="调拨业务" label="调拨业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -441,6 +461,7 @@
   <choice category="location_type_eumu" seq="100" value="Port" label="交通港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type_eumu" seq="100" value="Warehouse" label="仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type_eumu" seq="100" value="Transfer" label="中转仓/地" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="location_type_eumu" seq="100" value="Yard" label="堆场" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type_eumu" seq="100" value="Customer" label="客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 运输事件类型 -->
   <choice category="ship_event_code_eumu" seq="100" value="ATADP" label="到港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

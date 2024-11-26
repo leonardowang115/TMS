@@ -205,11 +205,12 @@
   </div>
   <lw-panel name="add_order_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="添加订单对话框" dialogTitleCode="layout.in_shipment_page.add_order_panel" showOnCreate="true">
     <dataset name="order_line_release_search" query="in_order_line_query">
-      <restriction order__execute_bu.eq.1="!$$.in_shipment_page.execute_bu"/>
-      <restriction order__agent_id.eq.1="!$$.in_shipment_page.agent_id"/>
-      <restriction order__order_type.eq.1="!$$.in_shipment_page.order_type"/>
-      <restriction order__business_type.eq.1="!$$.in_shipment_page.business_type"/>
+      <!-- <restriction order__execute_bu.eq.1="!$$.in_shipment_page.execute_bu"/> -->
+      <restriction order__agent_name.eq.1="!$$.in_shipment_page.agent_name"/>
+      <!-- <restriction order__order_type.eq.1="!$$.in_shipment_page.order_type"/> -->
+      <!-- <restriction order__business_type.eq.1="!$$.in_shipment_page.business_type"/> -->
       <restriction order__lane_type.eq.1="!$$.in_shipment_page.lane_type"/>
+      <restriction order__source_location_name.eq.1="!$$.in_shipment_page.source_location_name"/>
     </dataset>
     <layout name="order_line_release_search" title="待发放订单查询" titleCode="layout.order_line_release_search.title" query="in_order_line_query" use="lw-search-layout" loadData="true" keyFields="order_line_no">
       <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">

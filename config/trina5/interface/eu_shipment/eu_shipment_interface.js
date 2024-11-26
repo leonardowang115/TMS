@@ -166,7 +166,10 @@ httpHandlers.get_eu_shipment = {
                 insert_list.add(map)
             }else{
                 //表示需要删除
-                $.queryService.delete("tm_shipment").eq("shipment_no",row.SHIPMENT_XID).execute();
+                var sp_list=$.queryService.select("tm_shipment").eq("shipment_no",row.SHIPMENT_XID).findAll("id")
+                if (sp_list.size()>0){
+                    $.queryService.delete("tm_shipment").eq("shipment_no",row.SHIPMENT_XID).execute();
+                }
             }
         })
         logmsg("========插入数量为"+insert_list.length)
