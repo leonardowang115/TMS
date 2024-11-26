@@ -61,14 +61,17 @@
               <![CDATA[
                 var ena = true;
                 var rows = $$.tm_order_base_search_head.selection;
-                if(rows.length > 1){
-                  ena = false;
-                }
-                if(rows[0].status == 'released'){
-                  ena = false;
-                }
-                if(rows[0].order_type.indexOf('国际') < 0){
-                  ena = false;
+                if(rows != undefined || rows != null){
+                  if(rows.length > 1){
+                    ena = false;
+                  }else if(rows.length == 1){
+                    if(rows[0].status == 'released'){
+                      ena = false;
+                    }
+                    if(rows[0].order_type.indexOf('国际') < 0){
+                      ena = false;
+                    }
+                  }
                 }
                 ena;
               ]]>
@@ -121,15 +124,16 @@
               <![CDATA[
                 var ena = true;
                 var rows = $$.tm_order_base_search_head.selection;
-                if(rows.length > 1){
-                  ena = false;
-                }
-                if(rows[0].status == 'released'){
-                  ena = false;
-                }
-                if(rows[0].order_type.indexOf('国内') < 0){
-                  ena = false;
-                }
+                  if(rows.length > 1){
+                    ena = false;
+                  }else if(rows.length == 1){
+                    if(rows[0].status == 'released'){
+                      ena = false;
+                    }
+                    if(rows[0].order_type.indexOf('国内') < 0){
+                      ena = false;
+                    }
+                  }
                 ena;
               ]]>
             </attribute>
