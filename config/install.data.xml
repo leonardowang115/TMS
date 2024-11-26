@@ -457,6 +457,11 @@
   <!-- 运输业务类型 -->
   <choice category="transport_mode_eumu" seq="100" value="FTL" label="整车运输" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="transport_mode_eumu" seq="100" value="LTL" label="零担运输" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!-- 运输业务非欧洲 -->
+  <choice category="transport_mode_no_eu" seq="100" value="1" label="陆运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="transport_mode_no_eu" seq="100" value="2" label="海运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="transport_mode_no_eu" seq="100" value="3" label="空运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="transport_mode_no_eu" seq="100" value="4" label="铁运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 地址类型 -->
   <choice category="location_type_eumu" seq="100" value="Port" label="交通港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type_eumu" seq="100" value="Warehouse" label="仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -750,5 +755,8 @@
 
   <!-- EU -->
   <event_handler namespace="in_shipment_line" event_name="MODEL_DELETE_BEFORE" handler="in_shipment_line_delete" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
+  <!-- 运输订单 -->
+  <event_handler namespace="tm_order_release_query" event_name="QUERY_DELETE_BEFORE" handler="tmOrderReleaseQueryDeleteBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
 </datas>

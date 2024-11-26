@@ -163,6 +163,7 @@ httpHandlers.get_eu_shipment = {
                 map.put("subscription_date",common.isNullOrEmpty(row.SUBSCRIPTION_DATE) ? null :common.parseDateTime(row.SUBSCRIPTION_DATE, "yyyy-MM-dd HH:mm:ss"))
                 map.put("expected_arrival_factory_time",common.isNullOrEmpty(row.PLAN_ARRIVAL_TIME) ? null :common.parseDateTime(row.PLAN_ARRIVAL_TIME, "yyyy-MM-dd HH:mm:ss"))
                 map.put("pod_file",row.POD_FILE)
+                map.put("is_old_system","1")
                 insert_list.add(map)
             }else{
                 //表示需要删除

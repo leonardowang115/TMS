@@ -35,8 +35,8 @@ tasks.get_exchange_rate = function($) {
                     var exchange_rate_map = common.hashMap();
                     exchange_rate_map.put('currencya', data.from_currency)
                     exchange_rate_map.put('currencyb', data.to_currency)
-                    exchange_rate_map.put('effective_date', common.parseDateTime(data.creation_date, 'yyyy-MM-dd HH:mm:ss'))
-                    exchange_rate_map.put('expiration_date',common.parseDateTime(data.conversion_date, 'yyyy-MM-dd HH:mm:ss'))
+                    exchange_rate_map.put('effective_date',common.now())
+                    exchange_rate_map.put('expiration_date',common.now().plusDays(1))
                     exchange_rate_map.put('rate', data.conversion_rate);
                     // 将税点添加到插入列表中
                     insert_exchange_rate_list.add(exchange_rate_map)
@@ -67,8 +67,8 @@ tasks.get_exchange_rate = function($) {
                     var exchange_rate_map = common.hashMap();
                     exchange_rate_map.put('currencya', data.from_currency)
                     exchange_rate_map.put('currencyb', data.to_currency)
-                    exchange_rate_map.put('effective_date', common.parseDateTime(data.creation_date, 'yyyy-MM-dd HH:mm:ss'))
-                    exchange_rate_map.put('expiration_date',common.parseDateTime(data.conversion_date, 'yyyy-MM-dd HH:mm:ss'))
+                    exchange_rate_map.put('effective_date', common.now())
+                    exchange_rate_map.put('expiration_date',common.now().plusDays(1))
                     exchange_rate_map.put('rate', data.conversion_rate);
                     // 将税点添加到插入列表中
                     insert_exchange_rate_list.add(exchange_rate_map)
@@ -100,8 +100,8 @@ common.get_exchange_rate_request = function($, datas) {
         datas.forEach(function(data) {
             var erp_map = common.hashMap();
             // 设置查询汇率信息的时间范围，从昨天到今天
-            var conversion_date_from = common.formatDateTime(common.now().plusDays(-1), 'yyyy-MM-dd HH:mm:ss').toString();
-            var conversion_date_to = common.formatDateTime(common.now(), 'yyyy-MM-dd HH:mm:ss').toString();
+            var conversion_date_from = common.formatDateTime(common.now(), 'yyyy-MM-dd HH:mm:ss').toString();
+            var conversion_date_to = common.formatDateTime(common.now().plusDays(1), 'yyyy-MM-dd HH:mm:ss').toString();
             erp_map.put("conversion_date_from", conversion_date_from);
             erp_map.put("conversion_date_to", conversion_date_to);
             erp_map.put("pageSize", "1000");

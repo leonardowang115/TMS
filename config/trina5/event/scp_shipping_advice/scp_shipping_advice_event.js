@@ -23,6 +23,7 @@ eventHandlers.tm_scp_shipping_advice_query_insert_before = function ($, event) {
         header.shipping_advice_refer_id=$.businessNumberService.generateByCode("shipping_advice_refer_id");
     }
     var check_line_no_map = common.hashMap()
+
     for (var i = 0; i < lines.length; i++) {
         var line=lines[i]
         //发货通知行号也使用默认生成
@@ -80,11 +81,11 @@ eventHandlers.tm_scp_shipping_advice_query_insert_before = function ($, event) {
         header.power = 0;
         header.total_mw = 0;
     }
-
     // 头字段转为大写
     shippingAdviceUpper(header)
     // 校验字段
     checkShippingAdviceField($,header,lines,_row_nums);
+
 }
 function throwMapLine(throw_map,msg) {
     throw_map.put("msg",msg);
@@ -106,6 +107,33 @@ function shippingAdviceLineUpper(line) {
 function shippingAdviceLineCheckRequired($,header,line) {
     var check_list;
     var throw_map = common.hashMap();
+    if(common.isNullOrEmpty(header.sales_area)){
+        var msg = '销售区域不能为空;'
+        throwMapLine(throw_map,msg);
+    }else{
+        var list=$.queryService.select("md_sale_zone_query").eq("des",header.sales_area).eq("execute_bu","CMBU").findAll();
+        if (list.length<=0){
+            var msg = '销售区域填写不正确;'
+            throwMapLine(throw_map,msg);
+        }
+        //根据销售区域判断订单类型和业务类型
+        if (header.sales_area=='CHN' || header.sales_area=='CHNINA'){
+            header.order_type='国内组件'
+            header.business_type='销售业务'
+        }else{
+            header.order_type='国际组件'
+            if (header.sales_area.indexOf("RMA")>=0){
+                header.business_type='RMA业务'
+                if (common.isNullOrEmpty(header.area_sub_no)){
+                    var msg = '区域细分字段必填;'
+                    throwMapLine(throw_map,msg);
+                }
+            }else{
+                header.business_type='销售业务'
+                header.area_sub_no=null
+            }
+        }
+    }
     logmsg("=========line=======" + line);
     if (_isNullOrEmpty(line._row_num)) {
         throw_map.put("_row_num",null);
@@ -373,13 +401,13 @@ function checkShippingAdviceField($,header,lines,_row_nums) {
     var throw_map = common.hashMap();
     throw_map.put("_row_num",_row_nums);
     // 订单类型
-    var check_list = $.queryService.select("choice").eq("category","order_type").eq("label",header.order_type).findAll()
+    /*var check_list = $.queryService.select("choice").eq("category","order_type").eq("label",header.order_type).findAll()
     if (check_list.length<=0){
         var msg = "订单类型填写错误！";
         throwMapLine(throw_map,msg);
-    }
+    }*/
     // 销售类型
-    var check_list = $.queryService.select("choice").eq("category","channel").eq("label",header.channel).findAll()
+    var check_list = $.queryService.select("choice").eq("category","channel_cmbu").eq("label",header.channel).findAll()
     if (check_list.length<=0){
         var msg = "销售类型填写错误！";
         throwMapLine(throw_map,msg);
@@ -400,20 +428,37 @@ function checkShippingAdviceField($,header,lines,_row_nums) {
         var msg = '销售区域不能为空;'
         throwMapLine(throw_map,msg);
     }else{
-        var list=$.queryService.select("md_sale_zone_query").eq("des",header.sales_area).findAll();
+        var list=$.queryService.select("md_sale_zone_query").eq("des",header.sales_area).eq("execute_bu","CMBU").findAll();
         if (list.length<=0){
             var msg = '销售区域填写不正确;'
             throwMapLine(throw_map,msg);
         }
+        //根据销售区域判断订单类型和业务类型
+        /*if (header.sales_area=='CHN' || header.sales_area=='CHNINA'){
+            header.order_type='国内组件'
+            header.business_type='销售业务'
+        }else{
+            header.order_type='国际组件'
+            if (header.sales_area.indexOf("RMA")>=0){
+                header.business_type='RMA业务'
+                if (common.isNullOrEmpty(header.area_sub_no)){
+                    var msg = '区域细分字段必填;'
+                    throwMapLine(throw_map,msg);
+                }
+            }else{
+                header.business_type='销售业务'
+                header.area_sub_no=null
+            }
+        }*/
     }
-    // if(scpStrIsNullOrEmpty(header.log_work_group)){
-    //     var msg ='物流工作组为空;'
-    //     throwMapLine(throw_map,msg);
-    // }else{
-    //     check_list = $.queryService.select("md_work_group_query").eq("des",header.log_work_group).findAll("id");
-    //     if (check_list.length<=0){
-    //         var msg = '物流工作组填写不正确;'
-    //         throwMapLine(throw_map,msg);
-    //     }
-    // }
+    if(scpStrIsNullOrEmpty(header.log_work_group)){
+         var msg ='物流工作组为空;'
+         throwMapLine(throw_map,msg);
+    }else{
+         check_list = $.queryService.select("md_org_workinggroup_query").eq("bu__code","CMBU").eq("name",header.log_work_group).findAll("id");
+         if (check_list.length<=0){
+             var msg = '物流工作组填写不正确;'
+             throwMapLine(throw_map,msg);
+         }
+    }
 }

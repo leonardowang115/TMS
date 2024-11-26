@@ -28,7 +28,7 @@ actions.scpSaReleaseToObByLot = function($,namespace, request, response) {
             for (var key in check_term_map) {
                 check_term_map_length++;
             }
-            if (row.order_type.indexOf('海外') >= 0) {
+            if (row.order_type.indexOf('国际') >= 0) {
                 if (check_term_map_length > 1 && _isNullOrEmpty(check_term_map.get("EXW"))) {
                     // 有多种贸易条款，且不包含EXW，则报错
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByLot.multi_inco_term", args, "默认内容");
@@ -64,7 +64,7 @@ actions.scpSaReleaseToObByLot = function($,namespace, request, response) {
            line.put("unreleased_qty",0)
            line.put("released_pallets",line.pallets)
            line.put("unreleased_pallets",0)
-           if (row.order_type.indexOf('海外') >= 0) {
+           if (row.order_type.indexOf('国际') >= 0) {
                 if (line.inco_term!='EXW'){
                     update_line_list.add(line)
                 }
@@ -112,6 +112,7 @@ function scpCreateOrderBase($,head,line) {
     order_base_map.put("business_type",head.business_type); //业务类型
     order_base_map.put("area_sub_no",head.area_sub_no); //区域细分
     order_base_map.put("release_batch",head.release_batch); //发货批次
+    order_base_map.put("execute_bu",head.execute_bu); //执行bu
     if (line.inco_term != 'FCA') {
         order_base_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_base_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
@@ -160,7 +161,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
     // 23-02-09 gaoyang 增加校验国际业务-EXW条款不可发放；
     var is_oversea = false;
     var exw_code = common.arrayList();  //用于记录exw的的发货通知明细行号；
-    if (order_type == '海外料件' || order_type == '海外组件') {
+    if (order_type == '国际料件' || order_type == '国际组件') {
         is_oversea = true;
     }
     var updateSdlList = common.arrayList(); //用于记录需要更新目的地的发货通知明细行号；
@@ -222,7 +223,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("sizes",linesData[i].sizes);  //尺寸
         order_base_line_map.put("weight",linesData[i].weight) //重量
         order_base_line_map.put("execute_bu",linesData[i].execute_bu)
-        if (order_type == '海外料件' || order_type == '海外组件') {
+        if (order_type == '国际料件' || order_type == '国际组件') {
             order_base_line_map.put("ac_set",linesData[i].ac_set)
         }else{
             var index=common.isNullOrEmpty(linesData[i].gpi_no)?-1:linesData[i].gpi_no.indexOf("-")
@@ -429,7 +430,7 @@ actions.scpSaReleaseToObByQty = function($,namespace, request, response) {
 
     var exw_code = common.arrayList();
     var is_oversea = false;
-    if (rows[0].order_type.indexOf('海外') >= 0) {
+    if (rows[0].order_type.indexOf('国际') >= 0) {
         is_oversea = true;
     }
     // 0、校验头信息
@@ -497,7 +498,7 @@ actions.scpSaReleaseToObByQty = function($,namespace, request, response) {
             if (linesData[0].inco_term != linesData[i].inco_term ){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.no_different_inco_spl")
             }
-            if (rows[0].order_type == '海外料件' || rows[0].order_type == '海外组件') {
+            if (rows[0].order_type == '国际料件' || rows[0].order_type == '国际组件') {
                 if (linesData[0].port_of_dest_location_name != linesData[i].port_of_dest_location_name) {
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.no_different_des_port")
                 }

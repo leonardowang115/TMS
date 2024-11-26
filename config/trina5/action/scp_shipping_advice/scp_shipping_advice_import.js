@@ -12,8 +12,8 @@ actions.scp_shipping_advice_batch_import = function ($,ns,request, response) {
     //对每一条数据进行操作
     for (var i = 0; i < rows.length; i++) {
         row=rows[i].header //头数据
-        logmsg("开始的bu为"+rows[i].line.rows[0].execute_bu)
-        if ("CMBU".equals(rows[i].line.rows[0].execute_bu)){
+        logmsg("开始的bu为"+row.execute_bu)
+        if ("CMBU".equals(row.execute_bu)){
             //表示组件BU
             row.shipping_advice_refer_id=$.businessNumberService.generateByCode("shipping_advice_refer_id");
             line=rows[i].line.rows //明细数据
