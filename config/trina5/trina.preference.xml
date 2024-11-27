@@ -1,0 +1,11 @@
+<preferences>
+ <!-- 系统首选项设置 -->
+  <category name="TRINA" order="1">
+      <!-- YMS接口 -->
+        <preference name="ymsParkId" maxScope="system" type="string" order="1" helpText="YMS园区Id"/>
+      <!-- OCR接口 -->
+        <preference name="ocrAppKey" maxScope="system" type="string" order="2" helpText="OCR应用keY"/>
+        <preference name="ocrAppSecret" maxScope="system" type="string" order="3" helpText="OCR应用秘钥"/>
+        <preference name="ocrServiceType" maxScope="system" type="string" order="4" helpText="OCR业务类型"/>
+    </category>
+</preferences>

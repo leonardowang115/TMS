@@ -31,7 +31,7 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
 
     for (var i = 0; i < rows.length; i++) {
         // 1、状态校验
-        if (rows[i].confirm_status == 'OR_CONFIRMED') {
+        if (rows[i].confirm_status == 'CONFIRMED') {
             error1_list.add(rows[i].order_no);
             continue;
         }
@@ -49,13 +49,13 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
             continue;
         }
         // 3、订单类型、运输方式、箱型/车型、国际贸易条款、提货地、目的地、国际起运港、校验及分段
-        if (rows[i].order_type == '国内支架') {
-            // 3.1、国内支架为一段
-            rows[i].confirm_status = 'OR_CONFIRMED';
-            rows[i].support_line = '1LEG';
+        if (rows[i].order_type.indexOf("国内")>=0) {
+            // 3.1、改为国内订单
+            rows[i].confirm_status = 'CONFIRMED';
+            //rows[i].support_line = '1LEG';
             success_list.add(rows[i].order_no);
             update_list.add(rows[i]);
-        }else if (rows[i].order_type == '国际支架'){
+        }else if (rows[i].order_type.indexOf("国际")>=0){
             // 国际支架贸易条款非空校验
             if (_isNullOrEmpty(rows[i].inco_term)) {
                 //error_message = error_message + '订单['+ rows[i].order_no +']的贸易条款为空，无法确认;'
@@ -64,32 +64,32 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
             }
             if (rows[i].transport_mode == '陆运') {
                 // 3.2、陆运为一段
-                rows[i].confirm_status = 'OR_CONFIRMED';
-                rows[i].support_line = '1LEG';
+                rows[i].confirm_status = 'CONFIRMED';
+                //rows[i].support_line = '1LEG';
                 success_list.add(rows[i].order_no);
                 update_list.add(rows[i]);
             }else if (rows[i].equipment == 'LCL' || rows[i].equipment == 'AIR') {
                 // 3.3、空运/拼柜为一段
-                rows[i].confirm_status = 'OR_CONFIRMED';
-                rows[i].support_line = '1LEG';
+                rows[i].confirm_status = 'CONFIRMED';
+                //rows[i].support_line = '1LEG';
                 success_list.add(rows[i].order_no);
                 update_list.add(rows[i]);
             }else if (rows[i].inco_term.toString().indexOf('F')==0){
                 // 3.4、F条款为一段
-                rows[i].confirm_status = 'OR_CONFIRMED';
-                rows[i].support_line = '1LEG';
+                rows[i].confirm_status = 'CONFIRMED';
+                //rows[i].support_line = '1LEG';
                 success_list.add(rows[i].order_no);
                 update_list.add(rows[i]);
             }else if (rows[i].inco_term.toString().indexOf('D')==0) {
                 // 3.5、D条款为三段
-                rows[i].confirm_status = 'OR_CONFIRMED';
-                rows[i].support_line = '2LEG';
+                rows[i].confirm_status = 'CONFIRMED';
+                //rows[i].support_line = '2LEG';
                 success_list.add(rows[i].order_no);
                 update_list.add(rows[i]);
             }else {
                 // 3.6、其他为两段
-                rows[i].confirm_status = 'OR_CONFIRMED';
-                rows[i].support_line = '2LEG';
+                rows[i].confirm_status = 'CONFIRMED';
+                //rows[i].support_line = '2LEG';
                 success_list.add(rows[i].order_no);
                 update_list.add(rows[i]);
             }
