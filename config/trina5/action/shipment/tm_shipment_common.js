@@ -978,3 +978,12 @@ actions.tmDispatchChangeLogOpenPanel = function($,namespace, request, response) 
         'rawEventData': 'data'
     }))
 }
+//运单-运单确认
+actions.tm_shipment_confirm = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    rows.forEach(function (row){
+        row.put("confirm_status","CONFIRMED")
+    })
+    $.queryService.batchUpdate("tm_shipment", rows,"confirm_status")
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
+}

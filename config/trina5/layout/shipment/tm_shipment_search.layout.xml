@@ -132,6 +132,42 @@
                 ]]>
             </attribute>
         </button>
+        <button title="运单确认" use="lw-button" event="action" permission="tm_shipment_confirm" action="tm_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_shipment_search.refresh" confirmMessage="是否要确认?">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tm_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+            <attribute name="confirmMessageJs">
+                <![CDATA[
+                  var message = ""
+                  var rows = $$.tm_shipment_search.selection;
+                  if(rows.length == 0){
+                     message=""
+                  }else{
+                      rows.forEach(function(row) {
+                        if (row.order_type=='国内支架' && row.pod_file==null) {
+                            message='勾选的数据存在pod文件未上传的结算单,是否确认?';
+                        }else if(row.order_type=='国际支架' && row.inco_term && row.inco_term.indexOf("D")==0 && row.pod_file==null) {
+                            message='勾选的数据存在pod文件未上传的结算单,是否确认?';
+                        }else{
+                            message='是否确认?';
+                        }
+                      })
+                  }
+                  message;
+              ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >
