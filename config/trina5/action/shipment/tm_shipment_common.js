@@ -959,3 +959,22 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_update_fob.success");
 }
+//运单查询-查看派车信息修改记录--打开panel
+actions.tmDispatchChangeLogOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    //构造数据
+    var list=$.queryService.select("md_dispatch_change_log").eq("shipment_id",row.id).orderBy("insert_date", "DESC").findAll()
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'bsDispatchChangeLogPanel',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'bsDispatchChangeLogPanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}

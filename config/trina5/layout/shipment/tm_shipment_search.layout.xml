@@ -120,6 +120,18 @@
                 ]]>
             </attribute>
         </button>
+        <button title="查看派车信息修改记录" titleCode="button.tm_shipment_search.tmDispatchChangeLogOpenPanel" use="lw-button" event="action" permission="tmDispatchChangeLogOpenPanel" action="tmDispatchChangeLogOpenPanel" dialogSize="small" afterActionEvents=""  noSelection="true" showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_shipment_search.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >
@@ -332,6 +344,21 @@
             </button>
             <button name="update_dispatcher_infoCancel" title="取消" use="lw-button" rawEvent="update_dispatcher_info.hidePanel" fixed="right"/>
         </toolbar>
+    </lw-panel>
+    <lw-panel name="bsDispatchChangeLogPanel" use="lw-panel" dialogTitle="派车信息修改记录" isPanel="true" isDialog="true" query="" dialogSize="large" datasetName="bsDispatchChangeLogPanel">
+        <list datasetName="bsDispatchChangeLogPanel" use="lw-list" index="true" editColumn="false" multiple="false" viewColumn="false" >
+            <field use="lw-list-label" width="120" name="shipment_no" title="运单编号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="truck_no" title="车牌号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="driver_name" title="司机" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="driver_tel" title="司机电话" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="container_no" title="集装箱号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="seal_no" title="铅封号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="pallets" title="托盘数" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="empty_container_finish_time" title="实际提箱时间" type="date" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="empty_container_address" title="实际提箱地点" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="insert_user" title="操作人" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="140" name="insert_date" title="操作时间" ignoreNameCheck="true" type="datetime"/>
+        </list>
     </lw-panel>
 
 
