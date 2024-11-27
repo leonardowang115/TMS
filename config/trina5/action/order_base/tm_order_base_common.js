@@ -3230,7 +3230,6 @@ actions.tmObSeaReleaseToOrByQty = function($,namespace, request, response) {
   for (var k = 0; k < linesData.length; k++) {
     //1.5.1、数量
     var total_released_qty = parseInt(linesData[k].unreleased_qty.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_qty) ? 0 : parseInt(linesData[k].released_qty));
-    //1.5.2、托盘数
     var total_released_pallets = parseInt(linesData[k].unreleased_pallets.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_pallets) ? 0 : parseInt(linesData[k].released_pallets));
     if (total_released_qty > linesData[k].qty) {
       throw '基础订单明细：['+ linesData[k].order_base_line_no +']，填写的发放数量不能大于未发放数量';
@@ -3239,7 +3238,25 @@ actions.tmObSeaReleaseToOrByQty = function($,namespace, request, response) {
       var last_unreleased_qty = linesData[k].qty - total_released_qty;
       var last_unreleased_pallets = linesData[k].pallets - total_released_pallets;
       // $.queryService.createUpdate("tm_order_base_line").eq("id",linesData[k].id).set("released_qty",total_released_qty).set("unreleased_qty",last_unreleased_qty).set("released_pallets",total_released_pallets).set("unreleased_pallets",last_unreleased_pallets).update();
-      var updateObLineSql = "update tri_tm_order_base_line set released_qty = "+ total_released_qty +",unreleased_qty = "+ last_unreleased_qty +",released_pallets = "+ total_released_pallets +", unreleased_pallets = "+ last_unreleased_pallets +" where id = '"+ linesData[k].id +"'";
+      var updateObLineSql = "update tri_tm_order_base_line set released_qty = "+ total_released_qty +",unreleased_qty = "+ last_unreleased_qty
+      //1.5.2、托盘数-按每托片数处理
+      if (!_isNullOrEmpty(linesData[k].unreleased_pallets) && !_isNullOrEmpty(linesData[k].qty_per_pallet) && linesData[k].unreleased_pallets>0 && linesData[k].qty_per_pallet>0) {
+        // a、托片数/托数/未发放托盘数不为空且大于0
+        var multiple = Math.ceil(parseInt(linesData[k].unreleased_qty.toString())/parseInt(linesData[k].qty_per_pallet.toString())) //倍数-向上取整
+        if (multiple >= linesData[k].unreleased_pallets) {
+          // b、若算出的托数，大于等于未发放托数，则托数全部发放
+          updateObLineSql = updateObLineSql +",released_pallets = "+ linesData[k].pallets +", unreleased_pallets = 0";
+          // update.set("unreleased_pallets",0).set("released_pallets",linesData[k].pallets);
+        }else {
+          // c、若算出的托数，小于未发放托数，则按倍数发放托数
+          updateObLineSql = updateObLineSql +",released_pallets = "+ (linesData[k].released_pallets+multiple) +", unreleased_pallets = " + (linesData[k].unreleased_pallets-multiple);
+          // update.set("unreleased_pallets",linesData[k].unreleased_pallets-multiple).set("released_pallets",linesData[k].released_pallets+multiple);
+          linesData[k].unreleased_pallets = multiple;
+        }
+      }else {
+        updateObLineSql = updateObLineSql +",released_pallets = "+ total_released_pallets +", unreleased_pallets = "+ last_unreleased_pallets;
+      }
+       updateObLineSql = updateObLineSql +" where id = '"+ linesData[k].id +"'";
       logmsg("updateObLineSql==============" + updateObLineSql);
       $.queryService.jdbcTemplate.update(updateObLineSql);
     }
@@ -3768,7 +3785,6 @@ actions.tmObInlandReleaseToOrByQty = function($,namespace, request, response) {
   for (var k = 0; k < linesData.length; k++) {
     //1.5.1、数量
     var total_released_qty = parseInt(linesData[k].unreleased_qty.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_qty) ? 0 : parseInt(linesData[k].released_qty));
-    //1.5.2、托盘数-按每托片数处理
     var total_released_pallets = parseInt(linesData[k].unreleased_pallets.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_pallets) ? 0 : parseInt(linesData[k].released_pallets));
     if (total_released_qty > linesData[k].qty) {
       throw '基础订单明细：['+ linesData[k].order_base_line_no +']，填写的发放数量不能大于未发放数量';
@@ -3777,7 +3793,25 @@ actions.tmObInlandReleaseToOrByQty = function($,namespace, request, response) {
       var last_unreleased_qty = linesData[k].qty - total_released_qty;
       var last_unreleased_pallets = linesData[k].pallets - total_released_pallets;
       // $.queryService.createUpdate("tm_order_base_line").eq("id",linesData[k].id).set("released_qty",total_released_qty).set("unreleased_qty",last_unreleased_qty).set("released_pallets",total_released_pallets).set("unreleased_pallets",last_unreleased_pallets).update();
-      var updateObLineSql = "update tri_tm_order_base_line set released_qty = "+ total_released_qty +",unreleased_qty = "+ last_unreleased_qty +",released_pallets = "+ total_released_pallets +", unreleased_pallets = "+ last_unreleased_pallets +" where id = '"+ linesData[k].id +"'";
+      var updateObLineSql = "update tri_tm_order_base_line set released_qty = "+ total_released_qty +",unreleased_qty = "+ last_unreleased_qty
+      //1.5.2、托盘数-按每托片数处理
+      if (!_isNullOrEmpty(linesData[k].unreleased_pallets) && !_isNullOrEmpty(linesData[k].qty_per_pallet) && linesData[k].unreleased_pallets>0 && linesData[k].qty_per_pallet>0) {
+        // a、托片数/托数/未发放托盘数不为空且大于0
+        var multiple = Math.ceil(parseInt(linesData[k].unreleased_qty.toString())/parseInt(linesData[k].qty_per_pallet.toString())) //倍数-向上取整
+        if (multiple >= linesData[k].unreleased_pallets) {
+          // b、若算出的托数，大于等于未发放托数，则托数全部发放
+          updateObLineSql = updateObLineSql +",released_pallets = "+ linesData[k].pallets +", unreleased_pallets = 0";
+          // update.set("unreleased_pallets",0).set("released_pallets",linesData[k].pallets);
+        }else {
+          // c、若算出的托数，小于未发放托数，则按倍数发放托数
+          updateObLineSql = updateObLineSql +",released_pallets = "+ (linesData[k].released_pallets+multiple) +", unreleased_pallets = " + (linesData[k].unreleased_pallets-multiple);
+          // update.set("unreleased_pallets",linesData[k].unreleased_pallets-multiple).set("released_pallets",linesData[k].released_pallets+multiple);
+          linesData[k].unreleased_pallets = multiple;
+        }
+      }else {
+        updateObLineSql = updateObLineSql +",released_pallets = "+ total_released_pallets +", unreleased_pallets = "+ last_unreleased_pallets;
+      }
+       updateObLineSql = updateObLineSql +" where id = '"+ linesData[k].id +"'";
       logmsg("updateObLineSql==============" + updateObLineSql);
       $.queryService.jdbcTemplate.update(updateObLineSql);
     }
