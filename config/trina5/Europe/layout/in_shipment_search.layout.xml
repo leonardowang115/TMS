@@ -41,15 +41,11 @@
     <field use="lw-list-label" name="actual_discharge_date" title="实际卸港时间" titleCode="layout.in_shipment_search.actual_discharge_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="actual_loading_date" title="实际装车时间" titleCode="layout.in_shipment_search.actual_loading_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_search.expected_delivery_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="expected_inbound_date" title="预期入仓时间" titleCode="layout.in_shipment_search.expected_inbound_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="expected_inbound_wh_name" title="预期入仓仓库" titleCode="layout.in_shipment_search.expected_inbound_wh_name" width="140"/>
     <field use="lw-list-label" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_search.actual_delivery_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="actual_inbound_date" title="实际入仓时间" titleCode="layout.in_shipment_search.actual_inbound_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="actual_inbound_wh_name" title="实际入仓仓库" titleCode="layout.in_shipment_search.actual_inbound_wh_name" width="100"/>
     <field use="lw-list-label" name="actual_arrival_date" title="实际到港时间" titleCode="layout.in_shipment_search.actual_arrival_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="clearance_date" title="清关完成时间" titleCode="layout.in_shipment_search.clearance_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="expected_pickup_date" title="预计提重箱时间" titleCode="layout.in_shipment_search.expected_pickup_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="actual_pickup_date" title="实际提重箱时间" titleCode="layout.in_shipment_search.actual_pickup_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_search.actual_empty_return_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_search.agent_remark" width="100"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>

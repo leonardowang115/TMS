@@ -55,13 +55,14 @@
         <default order_no="!$$.in_order_page_Inbound.order_no"/>
       </dataset>
       <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="货物明细" titleCode="layout.in_order_page.lines" addJs="true" removeJs="true">
+        <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100"/>
         <field use="lw-list-text" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100"/>
         <field use="lw-list-text" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
         <field use="lw-list-text" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>
         <field use="lw-list-text" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
-        <field use="lw-list-text" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
-        <field use="lw-list-text" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
-        <field use="lw-list-text" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
+        <field use="lw-list-number" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100" positiveOnly="true" rowValueChangeJs="$.watts=$.power*$.qty;$.line_mw=$.watts/1000000"/>
+        <field use="lw-list-number" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100" positiveOnly="true" rowValueChangeJs="$.watts=$.power*$.qty;$.line_mw=$.watts/1000000"/>
+        <field use="lw-list-number" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100" enabledJs="false" />
         <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
       </list>
