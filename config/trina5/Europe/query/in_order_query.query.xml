@@ -1,4 +1,5 @@
-<query name="in_order_query" model="in_order" verboseName="订单">
+<query name="in_order_query" model="in_order" verboseName="订单" sql=" ((agent_id = (select u1.carrier from tri_user u1 where u1.user_gid=${user} and default_role_gid = 'DEFAULT.SERVPROV_PORTAL') and status in ('Released','Loading','Loaded')) or not exists ( select 1 from tri_user
+    where user_gid = ${user} and default_role_gid = 'DEFAULT.SERVPROV_PORTAL')) ">
     <item name="lines" model="in_order_line" localKey="id" referKey="order_id" orderBy="order_line_no" title="货物明细">
 
     </item>
