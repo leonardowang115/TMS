@@ -447,7 +447,9 @@ common.update_or_truck_no = function ($,shipment_id_list,truck_no) {
     if (or_list.length){
         var or_id_list=common.arrayList()
         or_list.forEach(function (or) {
-            or_id_list.add(or.order_release_id)
+            if(or.order_release_id){
+                or_id_list.add(or.order_release_id)
+            }
         })
         if (or_id_list.length){
             $.queryService.createUpdate("tm_order_release").in("id", or_id_list)
@@ -647,5 +649,231 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             /*event_update_map.put("order_base_gid",order_base_id)
             $.queryService.insert("bl_event",event_update_map);*/
         }
+    }
+}
+
+//运单-陆运调度信息导入方法
+actions.tm_dispatching_information_import = function($,namespace, request, response) {
+    var rows = request.body.selectedRows
+    var msg = common.arrayList()
+    var wrong_delivery = common.arrayList();
+    logmsg("=======rows=======" + rows);
+    var interface_list = common.arrayList();
+
+    if (_isNullOrEmpty(rows)) {
+        //throw '系统未读取到数据，请将导入的文件和系统提供的模板保持一致，删除无用的行或列';
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.no_data");
+    }
+    for (var i = 0; i < rows.length; i++) {
+        var header = rows[i].header;
+        var shipment_no = header.shipment_no; //运单号
+        var driver_name = header.driver_name; //司机
+        var driver_tel = header.driver_tel; //联系方式
+        var truck_no = header.truck_no; //车牌
+        var local_etd = header.local_etd; //预计提货时间
+        var container_no = header.container_no; //集装箱号
+        var pallets = header.pallets; //托数
+        var seal_no = header.seal_no; //铅封号
+        var empty_container_finish_time = header.empty_container_finish_time; //实际提箱时间
+        var empty_container_address = header.empty_container_address; //实际提箱地点
+        interface_list.add(header);
+
+
+        // 1、校验
+        // 1.1、运单号
+        var is_inland = true; //是否国内
+        var check_ship_list = common.arrayList();
+        if (shipment_no == null || shipment_no == "" || shipment_no == undefined) {
+            //msg.add("第" + (header._row_num+1) + "行的运单号不允许为空！");
+            msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.shipment_no_not_empty", [header._row_num+1], "默认内容"));
+            wrong_delivery.add(shipment_no);
+            continue;
+        }else {
+            check_ship_list = $.queryService.select("tm_shipment_query").eq("shipment_no",shipment_no).findAll();
+            if (check_ship_list.size() <= 0) {
+                //msg.add("第" + (header._row_num+1) + "行的运单号["+ shipment_no +"]失效！");
+                msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.invalid_shipment_no", [header._row_num+1,shipment_no], "默认内容"));
+                wrong_delivery.add(shipment_no);
+                continue;
+            }
+
+        }
+        // 车牌集装箱不能同时为空
+        if (_isNullOrEmpty(truck_no) && _isNullOrEmpty(container_no)) {
+            //msg.add("第" + (header._row_num+1) + "车牌号和集装箱号不能同时为空");
+            msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.truck_container_no_both_empty", [header._row_num+1], "默认内容"));
+            wrong_delivery.add(shipment_no);
+            continue;
+        }
+        if (_isNullOrEmpty(local_etd)) {
+            //msg.add("第" + (header._row_num+1) + "预计提货时间不能为空");
+            msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.local_etd_not_empty", [header._row_num+1], "默认内容"));
+            wrong_delivery.add(shipment_no);
+            continue;
+        }
+        // 1.2、司机
+        if (!_isNullOrEmpty(driver_name)) {
+            if (/\s/.test(driver_name.toString())) {
+                //msg.add("第" + (header._row_num+1) + "行的[司机姓名/驾驶证号]存在空字符，请检查内容！");
+                msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.driver_name_empty", [header._row_num+1], "默认内容"));
+                wrong_delivery.add(shipment_no);
+                continue;
+            }
+        }
+        // 1.3、联系方式
+        if (!_isNullOrEmpty(driver_tel)) {
+            if (/\s/.test(driver_tel.toString())) {
+                //msg.add("第" + (header._row_num+1) + "行的[手机号]存在空字符，请检查内容！");
+                msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.driver_tel_empty", [header._row_num+1], "默认内容"));
+                wrong_delivery.add(shipment_no);
+                continue;
+            }
+        }
+        // 1.4、车牌
+        if (!_isNullOrEmpty(truck_no)) {
+            if (/\s/.test(truck_no.toString())) {
+                //msg.add("第" + (header._row_num+1) + "行的[车牌号]存在空字符，请检查内容！");
+                msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.truck_no_empty", [header._row_num+1], "默认内容"));
+                wrong_delivery.add(shipment_no);
+                continue;
+            }
+            /*if (!common.checkTruckNo(truck_no)) {
+                msg.add("第" + (header._row_num+1) + "行的车牌不合规！");
+                wrong_delivery.add(shipment_no);
+                continue;
+            }*/
+        }
+
+        // 23-04-17 gaoyang 陆运调度导入更改为-派车、提空箱节点导入逻辑
+        // 2、判断更新节点
+        if (!_isNullOrEmpty(truck_no) && _isNullOrEmpty(container_no)) {
+            // 有车牌无集装箱-派车
+            if (check_ship_list[0].shipment_type == '3') {
+                //msg.add("第" + (header._row_num+1) + "行的运单["+ shipment_no +"]'为海运运单,不能更新公路节点");
+                msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.sea_shipment_no_road_node", [header._row_num+1,shipment_no], "默认内容"));
+                wrong_delivery.add(shipment_no);
+                continue;
+            }else {
+                var aux = common.hashMap();
+                aux.put("ship_event_code","truck_vehicle_dispatching");
+                aux.put("current_node",check_ship_list[0].current_node);
+                aux.put("truck_no",truck_no);  //车牌号
+                aux.put("driver_name",driver_name); //司机
+                aux.put("driver_tel",driver_tel); //司机电话
+                aux.put("local_etd",local_etd); //预计提货时间
+                common.tm_sp_update_progress($,check_ship_list,aux,"import");
+            }
+        }else if (_isNullOrEmpty(truck_no) && !_isNullOrEmpty(container_no)) {
+            // 无车牌有集装箱-提空箱
+            if (check_ship_list[0].shipment_type == '3') {
+                //msg.add("第" + (header._row_num+1) + "行的运单["+ shipment_no +"]'为海运运单,不能更新公路节点");
+                msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.sea_shipment_no_road_node", [header._row_num+1,shipment_no], "默认内容"));
+                wrong_delivery.add(shipment_no);
+                continue;
+            }else {
+                var aux1 = common.hashMap();
+                aux1.put("ship_event_code","empty_equipment_dispatched");
+                aux1.put("container_no",container_no);  //箱号
+                aux1.put("seal_no",seal_no); //封号
+                aux1.put("empty_container_address",empty_container_address); //提箱地点
+                aux1.put("empty_container_finish_time",empty_container_finish_time); //提箱时间
+                common.tm_sp_update_progress($,check_ship_list,aux1,"import");
+            }
+        }else {
+            // 有车牌有集装箱-派车+提空箱
+            if (check_ship_list[0].shipment_type == '3') {
+                //msg.add("第" + (header._row_num+1) + "行的运单["+ shipment_no +"]'为海运运单,不能更新公路节点");
+                msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.sea_shipment_no_road_node", [header._row_num+1,shipment_no], "默认内容"));
+                wrong_delivery.add(shipment_no);
+                continue;
+            }else {
+                // 派车
+                var aux = common.hashMap();
+                aux.put("ship_event_code","truck_vehicle_dispatching");
+                aux.put("current_node",check_ship_list[0].current_node);
+                aux.put("car_number",truck_no);  //车牌号
+                aux.put("driver_name",driver_name); //司机
+                aux.put("driver_tel",driver_tel); //司机电话
+                aux.put("local_etd",local_etd); //预计到厂时间
+                common.tm_sp_update_progress($,check_ship_list,aux,"import");
+                // 提空箱
+                var aux1 = common.hashMap();
+                aux1.put("ship_event_code","empty_equipment_dispatched");
+                aux1.put("container_no",container_no);  //箱号
+                aux1.put("seal_no",seal_no); //封号
+                aux1.put("empty_container_address",empty_container_address); //提箱地点
+                aux1.put("estimated_pickup_time",empty_container_finish_time); //提箱时间
+                for (var k = 0; k < check_ship_list.length; k++) {
+                    check_ship_list[k].current_node = 'truck_vehicle_dispatching';
+                }
+                common.tm_sp_update_progress($,check_ship_list,aux1,"import");
+            }
+        }
+        //更新托盘数
+        if (!common.isNullOrEmpty(pallets)){
+            $.queryService.createUpdate("tm_shipment").eq("shipment_no",shipment_no).eq("order_type","国内组件").set("pallets",pallets).update();
+            /*var equipments=$.queryService.select("shipment").eq("shipment_gid","TRINA."+shipment_no).eq("parcel_zone","国内组件").findAll("first_equipment_group_gid","pallets")
+            if (equipments.length && equipments[0].first_equipment_group_gid && equipments[0].first_equipment_group_gid.indexOf("按托")>=0){
+                //车型为按托类型的更新了托盘数重新计算运单费用
+                try {
+                    logmsg("=========运单号为"+shipment_no)
+                    common.recalculate_shipment_cost($, "TRINA."+shipment_no)
+                } catch (e) {
+                    logmsg("===========重新计算运单费用报错"+e)
+                }
+            }*/
+        }
+
+    }
+
+    // 返回信息
+    var msgs = org.apache.commons.lang.StringUtils.join(msg.toArray(), ",")
+    if (wrong_delivery.length <= 0) {
+        response.code = 'none';
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_success")
+    }else {
+        response.messageType = "error"
+        logger.debug('本次共导入'+rows.size()+'条数据，导入失败共'+wrong_delivery.length+'条，错误信息：'+msgs);
+        //response.message = '本次共导入'+rows.size()+'条数据，导入失败共'+wrong_delivery.length+'条，错误信息：'+msgs
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_report",[rows.size(),wrong_delivery.length,msgs],'默认内容')
+    }
+}
+
+// 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
+var _isNullOrEmpty = function(obj) {
+    if (typeof(obj) == "undefined") {
+        return true
+    }
+    else if (obj == null) {
+        return true
+    }
+    else {
+        if (obj instanceof String && obj.trim().length() == 0) {
+            return true
+        }
+        else {
+            return false
+        }
+    }
+}
+//运单-陆运调度信息导出
+common.mdGetLineDest=function ($,data) {
+
+    var source_location_name_list=  $.queryService.select("tm_shipment_line").eq("shipment_id",data.id).findAll("source_location_name")
+    logmsg("=======明细为"+common.toJson(source_location_name_list))
+    if (source_location_name_list.length){
+        //使用明细的始发地
+        var set = new java.util.HashSet()
+        source_location_name_list.forEach(function (xid) {
+            set.add(xid.source_location_name)
+        })
+        logmsg("=======set为"+common.toJson(set))
+        if (set.size()>0){
+            return  set.toString().replace("[","").replace("]","").replaceAll(",","/").replaceAll("\\s*","")
+        }else{
+            return data.source_location_name
+        }
+    }else{
+        return data.source_location_name
     }
 }
