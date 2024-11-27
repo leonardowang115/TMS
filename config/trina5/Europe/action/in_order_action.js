@@ -120,7 +120,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         else if (orderRows.size() > 1) { throw "系统已经导入多个订单。" }
         else {
             rowNew = orderRows[0];
-            if (rowNew.status || "New" != "New") {
+            if ((rowNew.status||"New") != "New") {
                 throw "系统已经导入订单" + rowNew.order_no + "且订单非新增状态，无法更新。"
             }
             rowNew.data_source = "input";
@@ -514,6 +514,7 @@ actions.new_order_save_append = function ($, namespace, request, response) {
         name: "in_order_page",
         value: {
             "data_source": "manual",
+            "status": "New",
             "agent_sys_status": "New",
             "last_update_date": $.now()
         }
@@ -529,6 +530,7 @@ actions.new_order_defualt_inbound = function ($, namespace, request, response) {
         name: "in_order_page_Inbound",
         value: {
             "data_source": "manual",
+            "status": "New",
             "agent_sys_status": "New",
             "lane_type": "Inbound",
             "bu": "EUMU",
@@ -546,6 +548,7 @@ actions.new_order_defualt_outbound = function ($, namespace, request, response) 
         name: "in_order_page_Outbound",
         value: {
             "data_source": "manual",
+            "status": "New",
             "agent_sys_status": "New",
             "lane_type": "Outbound",
             "bu": "EUMU",
@@ -563,6 +566,7 @@ actions.new_order_defualt_direct = function ($, namespace, request, response) {
         name: "in_order_page_direct",
         value: {
             "data_source": "manual",
+            "status": "New",
             "agent_sys_status": "New",
             "lane_type": "direct",
             "bu": "EUMU",
