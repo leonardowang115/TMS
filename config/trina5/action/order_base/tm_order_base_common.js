@@ -2530,15 +2530,15 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
   }
 
   //1.10、车型厢型
-  if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_id)) {
+  if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_group)) {
     var equipment_check_list = common.arrayList();
     if (!check_map.equipment) {
-      check_map.equipment = $.queryService.select("md_equipment_truck_query").findAll();
+      check_map.equipment = $.queryService.select("md_equipment_box_query").findAll();
     }
     equipment_check_list = check_map.equipment;
     var check_equipment = true;
     for (var i = 0; i < equipment_check_list.length; i++) {
-      if (equipment_check_list[i].id == tmOrderBaseDataBase.equipment_id) {
+      if (equipment_check_list[i].code == tmOrderBaseDataBase.equipment_group) {
         check_equipment = false;
         break;
       }
@@ -2869,7 +2869,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("carrier_id",tmOrderBaseDataBase.carrier_id);//承运商ID
   order_release_map.put("carrier",tmOrderBaseDataBase.carrier);//承运商
   order_release_map.put("transport_mode",tmOrderBaseDataBase.transport_mode);//运输方式
-  order_release_map.put("equipment_id",tmOrderBaseDataBase.equipment_id);//运输工具ID
+  // order_release_map.put("equipment_id",tmOrderBaseDataBase.equipment_id);//运输工具ID
   order_release_map.put("equipment",tmOrderBaseDataBase.equipment_group);//运输工具
   order_release_map.put("bl_no",_isNullOrEmpty(tmOrderBaseDataBase.bl_no) ? booking_no_str : tmOrderBaseDataBase.bl_no);//提单/托书号
   order_release_map.put("booking_no",_isNullOrEmpty(tmOrderBaseDataBase.booking_no) ? booking_no_str : tmOrderBaseDataBase.booking_no);//订舱号
@@ -3295,8 +3295,6 @@ actions.tmObSeaReleaseToOrByQty = function($,namespace, request, response) {
   response.message = "发放成功";
 }
 
-
-
 //CMBU国内基础订单发放校验公共方法
 common.tmObInlandCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLines,check_map,type_check_map){
   //1、基础订单校验
@@ -3389,7 +3387,7 @@ common.tmObInlandCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBase
   }
 
   //1.10、车型厢型
-  if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_id)) {
+  if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_group)) {
     var equipment_check_list = common.arrayList();
     if (!check_map.equipment) {
       check_map.equipment = $.queryService.select("md_equipment_truck_query").findAll();
@@ -3397,7 +3395,7 @@ common.tmObInlandCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBase
     equipment_check_list = check_map.equipment;
     var check_equipment = true;
     for (var i = 0; i < equipment_check_list.length; i++) {
-      if (equipment_check_list[i].id == tmOrderBaseDataBase.equipment_id) {
+      if (equipment_check_list[i].code == tmOrderBaseDataBase.equipment_group) {
         check_equipment = false;
         break;
       }
@@ -3717,4 +3715,120 @@ actions.tmObInlandReleaseToOrByLines = function($,namespace, request, response) 
       }
     }
   }
+}
+
+//基础订单-国际业务-按数量发放
+actions.tmObInlandReleaseToOrByQty = function($,namespace, request, response) {
+  //一、接收页面传来的数据
+  // 1.1、获取数据
+  var rows = request.body.selectedRows;
+  var linesData = request.body.aux.linesData;
+  var selectAll = request.body.aux.selectAll;
+  logmsg("=====tmObInlandReleaseToOrByQty-rows=====" + rows);
+  logmsg("=====tmObInlandReleaseToOrByQty-selectAll=====" + selectAll);
+  logmsg("=====tmObInlandReleaseToOrByQty-linesData=====" + linesData);
+  logmsg("=====tmObInlandReleaseToOrByQty-selectAll=====" + selectAll);
+  var check_map = common.hashMap();
+  var type_check_map = common.hashMap();
+  var is_refnum = true;
+
+  // 1.2、版本号校验
+  if (rows == null || rows.size() <= 0 || rows.size() > 1) {
+    throw '请勾选一条基础订单操作'
+  }
+  if (common.isNullOrEmptyNew(rows[0])) {
+    //请勾选基础订单进行操作
+    throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseIsNull", args, "默认内容");
+  }
+  var tmOrderBaseDataBase = $.queryService.select("tm_order_base").eq("id",rows[0].id).find();
+  if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[0].version) {
+    //基础订单[{0}]已被他人更新，请刷新后重试
+    var args=[tmOrderBaseDataBase.order_base_no]
+    throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBVersion", args, "默认内容");
+  }
+
+  // 1.3、若勾选了全部明细，则重新获取明细数据
+  if (selectAll) {
+    var obl_id_list = common.arrayList();
+    for (var i = 0; i < linesData.length; i++) {
+      obl_id_list.add(linesData[i].id);
+    }
+    var linesDataOther = $.queryService.select("tm_order_base_line_query").eq("order_base_id",tmOrderBaseDataBase.id).notIn("id",obl_id_list).ne("scp_deleted","Y").gt("unreleased_qty",0).findAll();
+    if (linesDataOther.length > 0) {
+      linesData.addAll(linesDataOther);
+    }
+    logmsg("=====linesData.length=====2=====" + linesData.length);
+  }
+
+  // 1.4、校验是否勾选发货通知明细
+  if (scpListIsNullOrEmpty(linesData)) {
+    throw '请勾选基础订单明细数据进行发放';
+  }
+  // 1.5、校验明细数据及更新数量
+  for (var k = 0; k < linesData.length; k++) {
+    //1.5.1、数量
+    var total_released_qty = parseInt(linesData[k].unreleased_qty.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_qty) ? 0 : parseInt(linesData[k].released_qty));
+    //1.5.2、托盘数-按每托片数处理
+    var total_released_pallets = parseInt(linesData[k].unreleased_pallets.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_pallets) ? 0 : parseInt(linesData[k].released_pallets));
+    if (total_released_qty > linesData[k].qty) {
+      throw '基础订单明细：['+ linesData[k].order_base_line_no +']，填写的发放数量不能大于未发放数量';
+    }else {
+      // 更新已发放数量
+      var last_unreleased_qty = linesData[k].qty - total_released_qty;
+      var last_unreleased_pallets = linesData[k].pallets - total_released_pallets;
+      // $.queryService.createUpdate("tm_order_base_line").eq("id",linesData[k].id).set("released_qty",total_released_qty).set("unreleased_qty",last_unreleased_qty).set("released_pallets",total_released_pallets).set("unreleased_pallets",last_unreleased_pallets).update();
+      var updateObLineSql = "update tri_tm_order_base_line set released_qty = "+ total_released_qty +",unreleased_qty = "+ last_unreleased_qty +",released_pallets = "+ total_released_pallets +", unreleased_pallets = "+ last_unreleased_pallets +" where id = '"+ linesData[k].id +"'";
+      logmsg("updateObLineSql==============" + updateObLineSql);
+      $.queryService.jdbcTemplate.update(updateObLineSql);
+    }
+  }
+  // 二、分BU发放
+  if (tmOrderBaseDataBase.execute_bu == 'CMBU') {
+    // 2.1、校验数据
+    var returnMap = common.tmObInlandCheckToReleaseCmbu($,tmOrderBaseDataBase,linesData,check_map,type_check_map);
+    var cost_center = returnMap.get("cost_center");
+    var booking_no_str = returnMap.get("booking_no_str");
+    // 2.2、构造头明细数据插表
+    // 2.2.1、检查是否已存在按票计费标记订单
+    var is_rate_bs_flag = 1;
+    var orCheckIsRate = $.queryService.select("tm_order_release").eq("is_rate_bs","1").eq("order_base_id",tmOrderBaseDataBase.id).findAll();
+    if (orCheckIsRate != null && orCheckIsRate.size() > 0) {
+      is_rate_bs_flag = 0;
+    }
+    // 2.2.2、合并生成一条订单数据
+    var order_release_id = createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,linesData,booking_no_str,is_rate_bs_flag,check_map)
+  }else if (tmOrderBaseDataBase.execute_bu == 'TBU') {
+    throw '暂不支持TBU数据发放'
+  }else if (tmOrderBaseDataBase.execute_bu == 'MMBU') {
+    throw '暂不支持MMBU数据发放'
+  }else if (tmOrderBaseDataBase.execute_bu == 'ESBU') {
+    throw '暂不支持ESBU数据发放'
+  }else {
+    throw '暂不支持执行BU['+tmOrderBaseDataBase.execute_bu+']的数据发放'
+  }
+  // 三、更新基础订单头数据
+  var select_obl_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id = '"+ rows[0].id +"'";
+  logmsg("======select_obl_sql======" + select_obl_sql);
+  var select_obl_list = $.queryService.jdbcTemplate.queryForList(select_obl_sql);
+  logmsg("======select_obl_list======" + select_obl_list);
+  if (select_obl_list.size() <= 0) {
+    throw '出错，请联系管理员处理'
+  }else {
+    // logmsg("======select_obl_list[0].released_sum======" + select_obl_list[0].released_sum);
+    // logmsg("======select_obl_list[0].qty_sum======" + select_obl_list[0].qty_sum);
+    // logmsg("======ssss======" + (select_obl_list[0].released_sum.toString() == select_obl_list[0].qty_sum.toString()));
+    if (select_obl_list[0].released_sum.toString() == select_obl_list[0].qty_sum.toString()) {
+      // 全部发放
+      $.queryService.createUpdate("tm_order_base").eq("id",rows[0].id).set("released_qty",select_obl_list[0].qty_sum).set("unreleased_qty",0).set("status","released").update();
+    }else if (select_obl_list[0].unreleased_sum.toString() == select_obl_list[0].qty_sum.toString()) {
+      // 未发放
+      $.queryService.createUpdate("tm_order_base").eq("id",rows[0].id).set("released_qty",select_obl_list[0].released_sum).set("unreleased_qty",select_obl_list[0].unreleased_sum).set("status","new").update();
+    }else {
+      // 部分发放
+      $.queryService.createUpdate("tm_order_base").eq("id",rows[0].id).set("released_qty",select_obl_list[0].released_sum).set("unreleased_qty",select_obl_list[0].unreleased_sum).set("status","partial_released").update();
+    }
+  }
+  // 10、返回信息
+  response.code = "none";
+  response.message = "发放成功";
 }
