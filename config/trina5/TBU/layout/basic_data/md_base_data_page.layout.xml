@@ -9,6 +9,7 @@
         <lw-text name="sou2" title="源字段B" colspan="10"  enabled="true"  titleCode="layout.md_base_data_search.field.sou2"/>
         <lw-text name="sou3" title="源字段C" colspan="10" enabled="true"  titleCode="layout.md_base_data_search.field.sou3"/>
         <lw-text name="des" title="TMS字段" colspan="10"  enabled="true"  titleCode="layout.md_base_data_search.field.des"/>
+        <lw-text name="execute_bu" title="事业部字段" colspan="10"  enabled="true"  titleCode="layout.md_base_data_search.field.execute_bu"/>
     </lw-form>
 
 </layout>

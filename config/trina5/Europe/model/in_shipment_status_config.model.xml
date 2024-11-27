@@ -19,5 +19,20 @@
         <choice name="event_number4" verboseName="数字2字段" length="100" titleCode="model.in_shipment_status_config.event_number4" choicesCategory="event_update_column_eumu"/>
         <choice name="event_number5" verboseName="数字2字段" length="100" titleCode="model.in_shipment_status_config.event_number5" choicesCategory="event_update_column_eumu"/>
         <string name="remark" verboseName="备注" length="500" titleCode="model.in_shipment_status_config.remark" />
+        <string name="event_date1_title" verboseName="时间1字段标题" length="100" titleCode="model.in_shipment_status_config.event_date1_title" />
+        <string name="event_date2_title" verboseName="时间2字段标题" length="100" titleCode="model.in_shipment_status_config.event_date2_title" />
+        <string name="event_date3_title" verboseName="时间3字段标题" length="100" titleCode="model.in_shipment_status_config.event_date3_title" />
+        <string name="event_date4_title" verboseName="时间4字段标题" length="100" titleCode="model.in_shipment_status_config.event_date4_title" />
+        <string name="event_date5_title" verboseName="时间5字段标题" length="100" titleCode="model.in_shipment_status_config.event_date5_title" />
+        <string name="event_string1_title" verboseName="文本1字段标题" length="100" titleCode="model.in_shipment_status_config.event_string1_title" />
+        <string name="event_string2_title" verboseName="文本2字段标题" length="100" titleCode="model.in_shipment_status_config.event_string2_title" />
+        <string name="event_string3_title" verboseName="文本3字段标题" length="100" titleCode="model.in_shipment_status_config.event_string3_title" />
+        <string name="event_string4_title" verboseName="文本4字段标题" length="100" titleCode="model.in_shipment_status_config.event_string4_title" />
+        <string name="event_string5_title" verboseName="文本5字段标题" length="100" titleCode="model.in_shipment_status_config.event_string5_title" />
+        <string name="event_number1_title" verboseName="数字1字段标题" length="100" titleCode="model.in_shipment_status_config.event_number1_title" />
+        <string name="event_number2_title" verboseName="数字2字段标题" length="100" titleCode="model.in_shipment_status_config.event_number2_title" />
+        <string name="event_number3_title" verboseName="数字3字段标题" length="100" titleCode="model.in_shipment_status_config.event_number3_title" />
+        <string name="event_number4_title" verboseName="数字4字段标题" length="100" titleCode="model.in_shipment_status_config.event_number4_title" />
+        <string name="event_number5_title" verboseName="数字5字段标题" length="100" titleCode="model.in_shipment_status_config.event_number5_title" />
     </fields>
 </model>

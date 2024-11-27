@@ -484,21 +484,17 @@
   <choice category="ship_event_code_eumu" seq="100" value="TRKTP" label="卡车类型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="ship_event_code_eumu" seq="100" value="ACPOD" label="POD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 事件更新字段 -->
-  <choice category="event_update_column_eumu" seq="100" value="expected_loading_date" label="预期装车时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="actual_discharge_date" label="实际卸港时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="actual_loading_date" label="实际装车时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="expected_delivery_date" label="预期送达时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="expected_inbound_date" label="预期入仓时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="expected_inbound_wh_name" label="预期入仓仓库名称" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="actual_delivery_date" label="实际送达时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="actual_inbound_date" label="实际入仓时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="actual_inbound_wh_name" label="实际入仓仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="agent_remark" label="代理备注" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column_eumu" seq="100" value="actual_arrival_date" label="实际到港时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column_eumu" seq="100" value="clearance_date" label="清关完成时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="expected_pickup_date" label="预计提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="event_update_column_eumu" seq="100" value="actual_pickup_date" label="实际提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column_eumu" seq="100" value="actual_discharge_date" label="实际卸港时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column_eumu" seq="100" value="expected_loading_date" label="预期装车/提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column_eumu" seq="100" value="actual_loading_date" label="实际装车/提重箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column_eumu" seq="100" value="actual_empty_return_date" label="实际还空箱时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column_eumu" seq="100" value="expected_delivery_date" label="预期入仓/送达时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column_eumu" seq="100" value="expected_inbound_wh_name" label="预期入仓仓库名称" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column_eumu" seq="100" value="actual_delivery_date" label="实际入仓/送达时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column_eumu" seq="100" value="actual_inbound_wh_name" label="实际入仓仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="event_update_column_eumu" seq="100" value="agent_remark" label="代理备注" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column_eumu" seq="100" value="truck_mode" label="卡车类型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column_eumu" seq="100" value="lines.pod_file_url" label="明细.POD地址" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column_eumu" seq="100" value="lines.sign_qty" label="明细.签收数量" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -746,16 +742,14 @@
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <event_handler namespace="md_system_query" event_name="QUERY_UPDATE_BEFORE" handler="mdSystemQueryUpdateBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 参数配置 -->
   <event_handler namespace="md_base_data_query" event_name="QUERY_INSERT_BEFORE" handler="mdbasedataQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- scp组件发货通知 -->
-  <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" />
-  <event_handler namespace="md_carrier_query" event_name="QUERY_INSERT_BEFORE" handler="md_carrier_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-
+  <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- EU -->
   <event_handler namespace="in_shipment_line" event_name="MODEL_DELETE_BEFORE" handler="in_shipment_line_delete" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-
+  <!--基础数据-->
+  <event_handler namespace="md_carrier_query" event_name="QUERY_INSERT_BEFORE" handler="md_carrier_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 运输订单 -->
   <event_handler namespace="tm_order_release_query" event_name="QUERY_DELETE_BEFORE" handler="tmOrderReleaseQueryDeleteBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 

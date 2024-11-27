@@ -77,6 +77,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
             rowNew.last_update_date = $.now();
+            rowNew.status = "New";
             rowNew.agent_sys_status = "New";
             rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
@@ -116,10 +117,13 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.customer_name = row.order__customer_name;
             $.queryService.insert("in_order", rowNew);
         }
+        else if (orderRows.size() > 1) {
+            throw "系统已经导入多个订单。";
+        }
         else {
             rowNew = orderRows[0];
-            if (rowNew.status || "New" != "New") {
-                throw "系统已经导入订单，且订单非新增状态，无法更新。"
+            if ((rowNew.status || "New") != "New") {
+                throw "系统已经导入订单" + rowNew.order_no + "且订单非新增状态，无法更新。"
             }
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
@@ -512,6 +516,7 @@ actions.new_order_save_append = function ($, namespace, request, response) {
         name: "in_order_page",
         value: {
             "data_source": "manual",
+            "status": "New",
             "agent_sys_status": "New",
             "last_update_date": $.now()
         }
@@ -527,6 +532,7 @@ actions.new_order_defualt_inbound = function ($, namespace, request, response) {
         name: "in_order_page_Inbound",
         value: {
             "data_source": "manual",
+            "status": "New",
             "agent_sys_status": "New",
             "lane_type": "Inbound",
             "bu": "EUMU",
@@ -544,6 +550,7 @@ actions.new_order_defualt_outbound = function ($, namespace, request, response) 
         name: "in_order_page_Outbound",
         value: {
             "data_source": "manual",
+            "status": "New",
             "agent_sys_status": "New",
             "lane_type": "Outbound",
             "bu": "EUMU",
@@ -561,6 +568,7 @@ actions.new_order_defualt_direct = function ($, namespace, request, response) {
         name: "in_order_page_direct",
         value: {
             "data_source": "manual",
+            "status": "New",
             "agent_sys_status": "New",
             "lane_type": "direct",
             "bu": "EUMU",
@@ -599,6 +607,9 @@ actions.in_order_push = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
+        if ((row.agent_name || "") == "") {
+            throw row.order_no + "未填写承运商，不能发放。"
+        }
         // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
         if (row.agent_name == "HIH") {//接口发放
             common.order_push_hih($, row, response);
