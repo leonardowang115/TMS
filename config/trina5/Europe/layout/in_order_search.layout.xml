@@ -8,16 +8,16 @@
     </button>
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_search/action/exportimport" dialogSize="tiny">
-        <!-- <lw-free-div>
+        <lw-free-div>
           <attribute name="styleJs">
             <![CDATA[
             var style = {};
               style = {position:'absolute',zIndex:'99999',margin:'-40px 0px 0px 80px'};
               style;
            ]]>
-</attribute>
-<button title="下载模板" titleCode="common.btn.download_template" use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp" datasetName="in_order_search" urlMode='window'/>
-</lw-free-div> -->
+          </attribute>
+          <!-- <button title="下载模板" titleCode="common.btn.download_template" use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp" datasetName="in_order_search" urlMode='window'/> -->
+        </lw-free-div>
         <form use="lw-form">
           <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true"/>
         </form>
@@ -39,14 +39,14 @@
       </lw-form>
     </button>
     <button title="添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" permission="in_order_search/action/add_to_shipment" rawEvent="order_shipment_panel.showDialog" noSelection="false" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" />
-    <button title="批量修改SO" titleCode="layout.in_order_search.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/batch_modify_so">
+    <button title="批量修改SO" titleCode="layout.in_order_search.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/batch_modify_so" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
       </lw-form>
     </button>
-    <button title="修改承运商" titleCode="layout.in_order_search.modify_carrier" event="action" action="modify_carrier" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1 &amp;&amp; ($.selection[0].agent_sys_status||'New')=='New'" permission="in_order_search/action/modify_carrier">
+    <button title="修改承运商" titleCode="layout.in_order_search.modify_carrier" event="action" action="modify_carrier" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1 &amp;&amp; ($.selection[0].agent_sys_status||'New')=='New'" permission="in_order_search/action/modify_carrier" afterActionEvents="in_order_search.refresh">
       <lw-form>
-        <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="22" editable="true" api="md_party/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" labelWidth="120" ignoreNameCheck="true"/>
+        <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="22" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" labelWidth="120" ignoreNameCheck="true"/>
       </lw-form>
     </button>
   </toolbar>
