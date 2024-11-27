@@ -29,7 +29,7 @@ httpHandlers.get_eu_shipment = {
                 map.put("update_user",row.UPDATE_USER)
                 map.put("execute_bu",row.BU)
                 map.put("order_base_no",row.ORDER_BASE_GID)
-                map.put("order_type",row.PARCEL_ZONE)
+                map.put("order_type",row.PARCEL_ZONE.replace("海外","国际"))
                 map.put("business_type",row.BUSINESS_TYPE)
                 map.put("channel",row.SHIP_SALE_TYPE)
                 map.put("quarter",row.RR_QUARTER)
