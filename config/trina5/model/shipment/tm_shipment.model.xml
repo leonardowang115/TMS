@@ -77,7 +77,7 @@
         <string length="200" name="quotation_form" titleCode="model.tm_shipment.quotation_form"  nullable="true" primaryKey="false" verboseName="是否生成对账单"/>
         <choice choicesCategory = "lane_type" titleCode="model.tm_shipment.shipment_type" decimalPlaces="0" length="200" name="shipment_type" nullable="true" primaryKey="false" verboseName="运单类型">
         </choice>
-        <choice choicesCategory ="confirm_status" decimalPlaces="0" length="200" name="confirm_status" titleCode="model.tm_shipment.confirm_status" nullable="true" primaryKey="false" verboseName="确认状态" />
+        <choice choicesCategory ="confirm_status" decimalPlaces="0" length="200" name="confirm_status" titleCode="model.tm_shipment.confirm_status" nullable="true" primaryKey="false" verboseName="确认状态" defaultValue="NEW" />
         <choice choicesCategory ="transport_status" decimalPlaces="0" length="200" name="transport_status" titleCode="model.tm_shipment.transport_status" nullable="true" primaryKey="false" verboseName="运输状态" />
         <choice choicesCategory ="settlement_stage" decimalPlaces="0" length="200" name="settlement_stage" titleCode="model.tm_shipment.settlement_stage" nullable="true" primaryKey="false" verboseName="结算单处理阶段" />
         <string decimalPlaces="0" length="1" name="log_email" titleCode="model.tm_shipment.log_email"  nullable="true" primaryKey="false" verboseName="物流邮件" defaultValue="N"/>
