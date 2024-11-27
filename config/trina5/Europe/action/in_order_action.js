@@ -117,10 +117,12 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.customer_name = row.order__customer_name;
             $.queryService.insert("in_order", rowNew);
         }
-        else if (orderRows.size() > 1) { throw "系统已经导入多个订单。" }
+        else if (orderRows.size() > 1) {
+            throw "系统已经导入多个订单。";
+        }
         else {
             rowNew = orderRows[0];
-            if ((rowNew.status||"New") != "New") {
+            if ((rowNew.status || "New") != "New") {
                 throw "系统已经导入订单" + rowNew.order_no + "且订单非新增状态，无法更新。"
             }
             rowNew.data_source = "input";
@@ -605,7 +607,7 @@ actions.in_order_push = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
-        if (row.agent_name || "" == "") {
+        if ((row.agent_name || "") == "") {
             throw row.order_no + "未填写承运商，不能发放。"
         }
         // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接

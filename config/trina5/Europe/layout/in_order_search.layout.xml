@@ -38,8 +38,7 @@
         <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
     </button>
-    <button title="添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" rawEvent="order_shipment_panel.showDialog" noSelection="false" />
-
+    <button title="添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" rawEvent="order_shipment_panel.showDialog" noSelection="false" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" />
     <button title="批量修改SO" titleCode="layout.in_order_search.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/batch_modify_so">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
@@ -56,7 +55,8 @@
     <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_order_search.data_source" width="100"/>
     <field use="lw-list-label" name="status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100"/>
     <field use="lw-list-label" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_search.agent_sys_status" width="100"/>
-        <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="100"/>
+    <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="100"/>
+    <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
     <!-- <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/> -->
