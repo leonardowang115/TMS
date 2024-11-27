@@ -72,10 +72,10 @@
     <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_search.release_count" width="100"/>
     <field use="lw-list-label" name="owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
     <field use="lw-list-label" name="owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="100"/>
-    <!-- <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
+    <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
-    <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/> -->
+    <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
 
     <!-- <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_order_search.total_volumn" width="100"/>
     <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.in_order_search.total_weight" width="100"/>
