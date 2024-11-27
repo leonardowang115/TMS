@@ -1,0 +1,32 @@
+<layout name="md_model_load_configQueryPage" title="车型装载配置" use="lw-page-layout" query="md_model_load_configQuery" searchLayout="md_model_load_configQuerySearch" >
+  <lw-toolbar>
+    <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
+    <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" afterActionEvents="md_model_load_configQueryPage.refresh"/>
+    <button title="返回" titleCode="layout.back" event="back" use="lw-button"/>
+  </lw-toolbar>
+  <lw-form>
+    <!-- <hr colspan="24"/>
+    <lw-empty colspan="24"/> -->
+
+    <field name="equipment_group" title="车型" use="lw-auto" valueField="code" colspan="6" enabledByStatus="new" api="md_equipment_truck_query/auto" selectionOnly="true" required="true" >
+      <attribute name="matchFields" value="code"/>
+      <attribute name="copyFrom" value="code"/>
+      <attribute name="copyTo" value="equipment_group"/>
+    </field>
+    <field name="product_code" title="产品" use="lw-auto" valueField="code" colspan="6" enabledByStatus="new" api="md_product_query/auto" selectionOnly="true" required="true">
+      <attribute name="matchFields" value="code"/>
+      <attribute name="copyFrom" value="id,code,name"/>
+      <attribute name="copyTo" value="product_id,product_code,product_name"/>
+    </field>
+
+    <!-- <lw-empty colspan="24"/>
+    <hr />
+    <lw-empty colspan="24"/> -->
+
+    <!-- <lw-number name="qty_per_pallets" title="每托片数" colspan="6" required="true"/> -->
+    <lw-number name="pallets" title="托数" colspan="6" required="true"/>
+
+    <!-- <lw-empty colspan="36"/>
+    <hr /> -->
+  </lw-form>
+</layout>
