@@ -8,7 +8,7 @@
                   var rows = $$.tm_order_release_search.selection;
                   if(rows.length > 0){
                     rows.forEach(function(row) {
-                      if(row.confirm_status == 'OR_CONFIRMED'){
+                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
                         ena = false;
                       }
                       if(row.dispatch_status == 'OR_PLANNED'){
@@ -74,7 +74,7 @@
                   var rows = $$.tm_order_release_search.selection;
                   if(rows.length > 0){
                     rows.forEach(function(row) {
-                      if(row.confirm_status != 'OR_CONFIRMED'){
+                      if(row.confirm_status != 'CONFIRMED'){
                         ena = false;
                       }
                       if(row.dispatch_status == 'OR_PLANNED'){
