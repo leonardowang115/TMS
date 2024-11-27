@@ -1,0 +1,4 @@
+<permissions>
+    <permission url="in_order_line_innersearch/action/create_shipment" title="订单-明细-创建运单"/>
+    <permission url="in_order_line_innersearch/action/add_to_shipment" title="订单-明细-添加到运单"/>
+</permissions>

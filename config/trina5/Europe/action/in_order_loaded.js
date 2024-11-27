@@ -133,7 +133,7 @@ common.get_loaction_type_by_lane_type = function (lane_type) {
         default:
             break;
     }
-    return_map.is_load = (lane_type == "Inbound" || lane_type == "Outbound" || return_map.dest_location_type == "customer");
+    return_map.is_load = (lane_type == "Inbound" || lane_type == "Outbound" || return_map.dest_location_type == "Customer");
     return return_map;
 }
 

@@ -31,14 +31,14 @@
     <button title="发放" titleCode="layout.in_order_search.release" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' || !data.agent_name){a++;return false}});a==0"/>
     <!-- <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/> -->
     <button title="撤销发放" titleCode="layout.in_order_search.cancel_release" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'){a++;return false}});a==0"/>
-    <button title="生成运单" titleCode="layout.in_order_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" dialogSize="tiny">
+    <button title="生成运单" titleCode="layout.in_order_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" dialogSize="tiny">
       <lw-form >
         <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" category="lane_type_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer"/>
         <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" />
         <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
     </button>
-    <button title="添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" rawEvent="order_shipment_panel.showDialog" noSelection="false" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" />
+    <button title="添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" permission="in_order_search/action/add_to_shipment" rawEvent="order_shipment_panel.showDialog" noSelection="false" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" />
     <button title="批量修改SO" titleCode="layout.in_order_search.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/batch_modify_so">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
@@ -158,14 +158,14 @@
     </dataset>
     <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.in_order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
       <toolbar use="lw-search-form" queryFieldsFromLayout="true">
-        <button title="创建运单" titleCode="layout.in_order_line_innersearch.create_shipment" event="action" action="order_line_create_shipment" use="lw-button" permission="in_order_line_search/action/manual_release">
+        <button title="明细创建运单" titleCode="layout.in_order_line_innersearch.create_shipment" event="action" action="order_line_create_shipment" use="lw-button" permission="in_order_line_innersearch/action/create_shipment">
           <lw-form >
             <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" category="lane_type_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer"/>
             <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" />
             <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
           </lw-form>
         </button>
-        <button title="添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" rawEvent="line_shipment_panel.showDialog" noSelection="false" />
+        <button title="明细添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" rawEvent="line_shipment_panel.showDialog" noSelection="false"  permission="in_order_line_innersearch/action/add_to_shipment"/>
       </toolbar>
       <list use="lw-list" subDatasetName="in_order_line_innersearch" index="true" editColumn="false" height="250" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>

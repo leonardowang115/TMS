@@ -1,4 +1,26 @@
 <layout name="in_shipment_page" title="运单详情" titleCode="layout.in_shipment_page" use="lw-page-layout" query="in_shipment_query" searchLayout="in_shipment_search">
+  <dataset name="insert_event_dataset" create="true">
+    <fields>
+      <string name="event_name" defaultValue=""/>
+      <string name="agent_shipment_line_no" defaultValue=""/>
+      <string name="agent_remark" defaultValue=""/>
+      <dateTime name="event_date1" defaultValue=""/>
+      <dateTime name="event_date2" defaultValue=""/>
+      <dateTime name="event_date3" defaultValue=""/>
+      <dateTime name="event_date4" defaultValue=""/>
+      <dateTime name="event_date5" defaultValue=""/>
+      <dateTime name="event_string1" defaultValue=""/>
+      <dateTime name="event_string2" defaultValue=""/>
+      <dateTime name="event_string3" defaultValue=""/>
+      <dateTime name="event_string4" defaultValue=""/>
+      <dateTime name="event_string5" defaultValue=""/>
+      <dateTime name="event_number1" defaultValue=""/>
+      <dateTime name="event_number2" defaultValue=""/>
+      <dateTime name="event_number3" defaultValue=""/>
+      <dateTime name="event_number4" defaultValue=""/>
+      <dateTime name="event_number5" defaultValue=""/>
+    </fields>
+  </dataset>
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <!-- <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/> -->
     <button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
@@ -6,6 +28,57 @@
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_page.back" enabledJs="$.data_source=='manual'"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_panel.showDialog" noSelection="true" enabledJs="$.data_source=='manual'"/>
+    <button title="添加事件" titleCode="layout.in_shipment_page.add_event" event="action" action="in_shipment_add_event" use="lw-button" dialogSize="medium" permission="in_shipment_page/action/add_event">
+      <lw-form datasetName="insert_event_dataset">
+        <field use="lw-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" category="ship_event_code_eumu" colspan="24" editable="true" ignoreNameCheck="true" />
+        <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_page.agent_remark" colspan="24" editable="true" ignoreNameCheck="true"/>
+        <field use="lw-date" name="event_date1" title="到港时间" titleCode="layout.in_shipment_status_page.event_date1_ATADP" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ATADP'"/>
+        <field use="lw-date" name="event_date1" title="清关时间" titleCode="layout.in_shipment_status_page.event_date1_ACTCC" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACTCC'"/>
+        <field use="lw-date" name="event_date1" title="卸港时间" titleCode="layout.in_shipment_status_page.event_date1_ULDDP" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ULDDP'"/>
+        <field use="lw-date" name="event_date1" title="预计提重箱时间" titleCode="layout.in_shipment_status_page.event_date1_EXPPK" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='EXPPK'"/>
+        <field use="lw-date" name="event_date1" title="实际提重箱时间" titleCode="layout.in_shipment_status_page.event_date1_ACTPK" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACTPK'"/>
+        <field use="lw-date" name="event_date1" title="还空箱时间" titleCode="layout.in_shipment_status_page.event_date1_ATCEP" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ATCEP'"/>
+        <field use="lw-date" name="event_date1" title="预计入仓时间" titleCode="layout.in_shipment_status_page.event_date1_EXPDW" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='EXPDW'"/>
+        <field use="lw-text" name="event_string1" title="预计入仓仓库" titleCode="layout.in_shipment_status_page.event_string1_EXPDW" colspan="24" enabled="true" editable="true" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='EXPDW'"/>
+        <field use="lw-date" name="event_date1" title="实际入仓时间" titleCode="layout.in_shipment_status_page.event_date1_ATCDW" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ATCDW'"/>
+        <field use="lw-text" name="event_string1" title="实际入仓仓库" titleCode="layout.in_shipment_status_page.event_string1_ATCDW" colspan="24" enabled="true" editable="true" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ATCDW'"/>
+        <field use="lw-date" name="event_date1" title="预计装车(出仓)时间" titleCode="layout.in_shipment_status_page.event_date1_EXPPK2" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='EXPPK2'"/>
+        <field use="lw-date" name="event_date1" title="实际装车(出仓)时间" titleCode="layout.in_shipment_status_page.event_date1_ATCPK" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ATCPK'"/>
+        <field use="lw-date" name="event_date1" title="预计送达时间" titleCode="layout.in_shipment_status_page.event_date1_EXPDL" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='EXPDL'"/>
+        <field use="lw-date" name="event_date1" title="实际送达时间" titleCode="layout.in_shipment_status_page.event_date1_ACTDL" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACTDL'"/>
+        <field use="lw-text" name="event_string1" title="卡车类型" titleCode="layout.in_shipment_status_page.event_string1_TRKTP" colspan="24" enabled="true" editable="true" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='TRKTP'"/>
+        <field use="lw-text" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_status_page.agent_shipment_line_no" colspan="24" editable="true" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACPOD'"/>
+        <field use="lw-text" name="event_string1" title="POD文件地址URL" titleCode="layout.in_shipment_status_page.event_string1_ACPOD" colspan="24" enabled="true" editable="true" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACPOD'"/>
+        <field use="lw-text" name="event_string2" title="出库单号" titleCode="layout.in_shipment_status_page.event_string2_ACPOD" colspan="24" enabled="true" editable="true" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACPOD'"/>
+        <field use="lw-text" name="event_number1" title="出库数量" titleCode="layout.in_shipment_status_page.event_number1_ACPOD" colspan="24" enabled="true" editable="true" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACPOD'"/>
+        <field use="lw-text" name="event_number2" title="签收数量" titleCode="layout.in_shipment_status_page.event_number2_ACPOD" colspan="24" enabled="true" editable="true" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACPOD'"/>
+      </lw-form>
+      <attribute name="auxJs">
+        <![CDATA[
+          var aux={
+            event_name:$$.insert_event_dataset.currentData.event_name,
+            agent_shipment_line_no:$$.insert_event_dataset.currentData.agent_shipment_line_no,
+            agent_remark:$$.insert_event_dataset.currentData.agent_remark,
+            event_date1:$$.insert_event_dataset.currentData.event_date1,
+            event_date2:$$.insert_event_dataset.currentData.event_date2,
+            event_date3:$$.insert_event_dataset.currentData.event_date3,
+            event_date4:$$.insert_event_dataset.currentData.event_date4,
+            event_date5:$$.insert_event_dataset.currentData.event_date5,
+            event_string1:$$.insert_event_dataset.currentData.event_string1,
+            event_string2:$$.insert_event_dataset.currentData.event_string2,
+            event_string3:$$.insert_event_dataset.currentData.event_string3,
+            event_string4:$$.insert_event_dataset.currentData.event_string4,
+            event_string5:$$.insert_event_dataset.currentData.event_string5,
+            event_number1:$$.insert_event_dataset.currentData.event_number1,
+            event_number2:$$.insert_event_dataset.currentData.event_number2,
+            event_number3:$$.insert_event_dataset.currentData.event_number3,
+            event_number4:$$.insert_event_dataset.currentData.event_number4,
+            event_number5:$$.insert_event_dataset.currentData.event_number5
+          }
+          aux;
+        ]]>
+      </attribute>
+    </button>
   </toolbar>
   <lw-form use="lw-form-card" title="运单详情" titleCode="layout.in_shipment_page">
     <field use="lw-text" name="shipment_no" title="TMS运单号" titleCode="layout.in_shipment_page.shipment_no" colspan="8" editable="true"/>
@@ -24,7 +97,7 @@
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
   </lw-form>
-  <lw-form use="lw-form-card" title="入库" titleCode="layout.in_shipment_page.inbound">
+  <lw-form use="lw-form-card" title="入库" titleCode="layout.in_shipment_page.inbound" visibleJs="$.lane_type=='Inbound'">
     <!-- 入库 -->
     <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_i" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code" enabled="false">
       <attribute name="masterFilter">
@@ -74,7 +147,7 @@
     <field use="lw-date" name="actual_delivery_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_delivery_date_i" colspan="8" editable="true" type="datetime" enabled="true"/>
     <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_i" colspan="8" enabledJs="false" editable="false" type="date"/>
   </lw-form>
-  <lw-form use="lw-form-card" title="出库" titleCode="layout.in_shipment_page.outbound">
+  <lw-form use="lw-form-card" title="出库" titleCode="layout.in_shipment_page.outbound" visibleJs="$.lane_type=='Outbound'">
     <!-- 出库 -->
     <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code" enabled="false">
       <attribute name="masterFilter">
@@ -227,7 +300,7 @@
         <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
       </toolbar>
       <lw-quick-filter-form expand="true">
-        <lw-multiple-select name="is_last" title="是否最新" titleCode="layout.in_shipment_status_search.is_last" colspan="12" ignoreNameCheck="true" quickFilterOperator="in" quickFilterField="is_last" category="是否">
+        <lw-multiple-select name="is_last" title="是否最新" titleCode="layout.in_shipment_status_search.is_last" colspan="24" ignoreNameCheck="true" quickFilterOperator="in" quickFilterField="is_last" category="是否">
           <attribute name="initValueJs">
             <![CDATA[
               "1"
@@ -241,7 +314,6 @@
         <field use="lw-list-label" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_status_search.agent_shipment_line_no" width="100"/>
         <field use="lw-list-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100" category="ship_event_code_eumu" enabled="false"/>
         <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_search.agent_remark" width="100"/>
-        
         <field use="lw-list-label" name="event_text" title="事件信息" titleCode="layout.in_shipment_status_search.event_text" width="300"/>
         <!-- <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="date"/>
         <field use="lw-list-label" name="event_date2" title="事件说明时间2" titleCode="layout.in_shipment_status_search.event_date2" width="100" enabledJs="false" editable="false" type="date"/>
