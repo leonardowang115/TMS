@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model xmlns="http://logwire.com/schema/model" verboseName="用户" verboseNameCode="model.user" includeDomainField="true" includeVersionField="true" includeAuditFields="true">
+  <fields>
+    <string name="carrier" verboseName="承运商id" length="100"/>
+    <string name="carrier_code" verboseName="承运商代码" length="100"/>
+    <string name="carrier_name" verboseName="承运商简称" length="100"/>
+    <string name="carrier_fullname" verboseName="承运商中文全称" length="100"/>
+  </fields>
+</model>
