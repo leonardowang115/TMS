@@ -912,20 +912,21 @@ actions.modify_carrier = function ($, namespace, request, response) {
 actions.send_carrier_email = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
+    if (rows.size() == 0) {
+        throw "未选择数据"
+    }
     row = rows[0];
-    if (carrier && carrier.email) {
-        var tos = common.arrayList();//收件人邮箱列表
-        tos.add(carrier.email);// 添加收件人邮箱
-        var title = "天合光能电子邮件推送承运商";// 邮件标题
-        var email_code = $.getStringPreference("天合光能电子邮件推送承运商", "send_carrier_email");// 邮件发送配置
-        var tms_url = $.getStringPreference("LogwireHost", "http://172.22.2.118:8080");
-        var content = "<p>***公司</p><p/><p>您好！你公司的订单已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
-        messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
-        response.code = 'refresh';
-        response.message = '操作完成';
-    }
-    else {
-        throw "未维护承运商邮箱";
-    }
+    var insert_user = $.queryService.select("user").eq("user_gid", row.insert_user).find(); // 查询数据
+
+    var tos = common.arrayList();//收件人邮箱列表
+    tos.add(insert_user.email);// 添加收件人邮箱
+    var title = "天合光能电子邮件推送承运商";// 邮件标题
+    var email_code = "eu_email_account";// 邮件发送配置
+    var tms_url = "http://172.22.2.118:8080";
+    var content = "<p>***公司</p><p/><p>您好！你公司的订单已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
+    messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
+    response.code = 'refresh';
+    response.message = '操作完成';
+
 
 }

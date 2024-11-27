@@ -186,7 +186,11 @@ actions.in_shipment_add_event = function ($, namespace, request, response) {
     newMap.is_last = "1";
     // <!-- visibleJs="$.lane_type!='Inbound'&amp;&amp;$.lane_type!='Outbound'" -->
     $.queryService.insert("in_shipment_status", newMap); // 插入数据
-    $.queryService.createUpdate("in_shipment_status").set("is_last", "0").eq("shipment_id", newMap.shipment_id).eq("event_name", newMap.event_name).eq("agent_shipment_line_no", newMap.agent_shipment_line_no).ne("id", newMap.id).eq("is_last", "1").update();// 更新数据
+    if (newMap.agent_shipment_line_no) {
+        $.queryService.createUpdate("in_shipment_status").set("is_last", "0").eq("shipment_id", newMap.shipment_id).eq("event_name", newMap.event_name).eq("agent_shipment_line_no", newMap.agent_shipment_line_no).ne("id", newMap.id).eq("is_last", "1").update();// 更新数据
+    } else {
+        $.queryService.createUpdate("in_shipment_status").set("is_last", "0").eq("shipment_id", newMap.shipment_id).eq("event_name", newMap.event_name).ne("id", newMap.id).eq("is_last", "1").update();// 更新数据
+    }
     var shipment = $.queryService.select("in_shipment").eq("id", newMap.shipment_id).find(); // 查询数据
     var line = $.queryService.select("in_shipment_line").eq("agent_shipment_line_no", newMap.agent_shipment_line_no).find();
     common.event_update_shipment($, shipment, line, newMap);
@@ -221,4 +225,18 @@ common.event_update_shipment = function ($, shipment, line, row) {
             $.queryService.update("in_shipment_line", line);// 更新整行数据
         }
     }
+}
+
+// 查询最新事件数据
+actions.query_last = function ($, namespace, request, response) {
+    var actionData = request.body;
+    // var rows = actionData.selectedRows;
+    var aux = actionData.aux;
+    var data = $.queryService.select("in_shipment_status_query").eq("is_last", "1").eq("shipment_id", aux.shipment_id).findAll(); // 查询数据
+    response.code = "dataset_set";
+    response.appendData ({
+        name:  "in_shipment_status_innersearch",
+        value:  data
+    });
+    response.message = '查询成功';
 }
