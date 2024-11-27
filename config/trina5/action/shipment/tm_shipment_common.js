@@ -987,3 +987,36 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
     $.queryService.batchUpdate("tm_shipment", rows,"confirm_status")
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
 }
+//运单-退回到订单
+actions.tm_back_to_order_release = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var order_release_id_list=common.arrayList()
+    rows.forEach(function (row) {
+        if(!common.isNullOrEmptyNew(row.order_release_id)){
+            order_release_id_list.add(row.order_release_id)
+        }
+    })
+    if (order_release_id_list.length<=0){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.no_order_release");
+    }
+    var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll("id","confirm_status","order_type","shipment_no","send_email_date")
+    var shipment_id_list=common.arrayList()
+    shipments.forEach(function (shipment) {
+        shipment_id_list.add(shipment.id)
+        if (shipment.confirm_status=='CONFIRMED'){
+            //throw "运单["+shipment.shipment_xid+"]已确认,不能退回"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.confirmed", [shipment.shipment_no], "默认内容");
+        }else if (shipment.order_type=="国内支架" && !_isNullOrEmpty(shipment.send_email_date)) {
+            //throw "运单["+shipment.shipment_xid+"]已发送委托书，不能退回"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.have_wts", [shipment.shipment_no], "默认内容");
+        }
+    })
+    //删除节点明细
+    $.queryService.delete("tm_shipment_event").in("shipment_id",shipment_id_list).execute();
+    //删除运单
+    $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
+    //更新订单状态为取消调度
+    $.queryService.createUpdate("tm_order_release").in("order_release_id", order_release_id_list)
+        .set("dispatch_status", "OR_PLANNED_CANCEL").update()
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.success")
+}
