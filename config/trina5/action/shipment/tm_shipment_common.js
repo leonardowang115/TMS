@@ -877,3 +877,85 @@ common.mdGetLineDest=function ($,data) {
         return data.source_location_name
     }
 }
+//运单查询-修改派车信息--打开panel
+actions.tm_open_update_pc_info_panel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+
+    //构造数据
+    var list = $.queryService.select("tm_shipment_query").eq("id",row.id).findAll("truck_no","driver_name","driver_tel","container_no","seal_no","empty_container_finish_time","empty_container_address","pallets");
+
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'update_dispatcher_info',
+        'value': list[0]
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'update_dispatcher_info.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+//运单-修改派车信息-确认
+actions.tm_update_dispatcher = function($,namespace,request,response){
+    var aux = request.body.aux;
+    var update_dispatcher_info=aux.update_dispatcher_info
+    logmsg("=====填写的信息为"+common.toJson(update_dispatcher_info))
+    //运单信息
+    var rows=aux.rows
+    //非海运段
+    if (rows[0].shipment_type!='3'){
+        var update_map=common.hashMap(
+            "truck_no",update_dispatcher_info.truck_no,
+            "driver_name",update_dispatcher_info.driver_name,
+            "driver_tel",update_dispatcher_info.driver_tel,
+            "container_no",update_dispatcher_info.container_no,
+            "seal_no",update_dispatcher_info.seal_no,
+            "pallets",update_dispatcher_info.pallets,
+            "empty_container_finish_time",update_dispatcher_info.empty_container_finish_time,
+            "empty_container_address",update_dispatcher_info.empty_container_address
+        )
+        //230421 gaoyang 增加派车信息修改记录
+        var log_map=common.hashMap(
+            "shipment_id",rows[0].id,
+            "shipment_no",rows[0].shipment_no,
+            "truck_no",update_dispatcher_info.truck_no,
+            "driver_name",update_dispatcher_info.driver_name,
+            "driver_tel",update_dispatcher_info.driver_tel,
+            "container_no",update_dispatcher_info.container_no,
+            "seal_no",update_dispatcher_info.seal_no,
+            "pallets",update_dispatcher_info.pallets,
+            "empty_container_finish_time",update_dispatcher_info.empty_container_finish_time,
+            "empty_container_address",update_dispatcher_info.empty_container_address
+        )
+        $.queryService.insert("md_dispatch_change_log",log_map);
+
+        logmsg("===更新的map为"+common.toJson(update_map))
+        var update = $.queryService.createUpdate("tm_shipment").eq("id",rows[0].id);
+        for (var key in update_map) {
+            if (key=="truck_no"){
+                //更新车牌号时更新对应的订单
+                var shipment_id_list_all=common.arrayList()
+                shipment_id_list_all.add(rows[0].id)
+                common.update_or_truck_no($,shipment_id_list_all,update_map[key])
+            }
+            update.set(key,update_map[key]);
+        }
+        update.update()
+    }
+
+    var update_list=common.arrayList()
+    if(rows[0].shipment_type=='1'){
+        update_list=$.queryService.select("tm_shipment_query").eq("id",rows[0].id).findAll()
+    }
+    try { //调用装车计划接口并生成日志
+       /* if (update_list.length && (update_list[0].attribute_number4=='1' || update_list[0].attribute_number4=='3')){
+            common.resolve_loading_plan_result($, update_list)
+        }*/
+    } catch (e) {
+        logmsg("=======修改派车信息调用装车计划接口报错为"+e)
+    }
+
+    response.code = "none";
+    response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_update_fob.success");
+}

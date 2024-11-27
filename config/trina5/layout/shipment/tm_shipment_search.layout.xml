@@ -17,7 +17,7 @@
 	</dataset>
     <toolbar use="lw-search-form">
        <!-- 新建异常 -->
-        <button title="新建异常" use="lw-button"  dialogSize="medium"  titleCode="layout.tm_shipment_search.button.new_shipment_abnormal_event" rawEvent="newPanel.showDialog"> 
+        <button title="新建异常" use="lw-button"  dialogSize="medium"  titleCode="button.tm_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">
                 <![CDATA[
                     $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
@@ -37,7 +37,7 @@
                ]]>
          </attribute>       
         </button>
-        <button title="进度更新" use="lw-button" event="action" permission="" action="tm_shipment_event_update" dialogSize="tiny"  afterActionEvents="tm_shipment_search.refresh">
+        <button title="进度更新" use="lw-button" event="action" permission="" titleCode="button.tm_shipment_search.tm_shipment_event_update" action="tm_shipment_event_update" dialogSize="tiny"  afterActionEvents="tm_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true
@@ -97,15 +97,32 @@
                 <field use="lw-upload-image"  name="exception_image_addr" title="异常图片" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'"/>
             </form>
         </button>
-        <lw-button title="陆运调度信息导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" />
-        <button title="陆运调度信息导入" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_shipment_search.refresh">
+        <lw-button title="陆运调度信息导出" titleCode="button.tm_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" />
+        <button title="陆运调度信息导入" titleCode="button.tm_shipment_search.dispatching_information_import" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_shipment_search.refresh">
             <form use="lw-form">
                 <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
             </form>
         </button>
+        <button title="修改派车信息" titleCode="button.tm_shipment_search.tm_open_update_pc_info_panel" use="lw-button" event="action" permission="" action="tm_open_update_pc_info_panel" dialogSize="small" afterActionEvents=""  noSelection="true" showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_shipment_search.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  rows.forEach(function(row){
+                       if (row.shipment_type=='3' || row.shipment_type=='4'){
+                             ena = false;
+                       }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
-<lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >
+    <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >
       <form use="lw-form" datasetName="addEvent">
                <layout name="tm_abnormal_event_page" use="lw-inner-page" title="运输订单"  query="tm_abnormal_event_query">
                     <toolbar use="lw-toolbar">
@@ -289,6 +306,33 @@
 
     </list>
     <paging use="lw-paging" />
+    <lw-panel name="update_dispatcher_info" use="lw-panel" dialogTitle="修改派车信息" isPanel="true" isDialog="true" query="tm_shipment_query" dialogSize="tiny" datasetName="update_dispatcher_info">
+        <dataset name="update_dispatcher_info" create="true" />
+        <lw-form datasetName="update_dispatcher_info" height="400" rowSpanNames="id">
+            <field name="truck_no" title="车牌号"  use="lw-text" labelWidth="90px" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="driver_name" title="司机" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="driver_tel" title="司机电话" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="container_no" title="集装箱号" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="seal_no" title="铅封号" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="pallets" title="托盘数" ignoreNameCheck="true"/>
+            <field use="lw-date" labelWidth="90px" name="empty_container_finish_time" title="实际提空箱时间" type="datetime" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="empty_container_address" title="实际提空箱地点" ignoreNameCheck="true"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="update_dispatcher_firm" title="确认" use="lw-button" event="action" action="tm_update_dispatcher" afterActionEvents="update_dispatcher_info.hidePanel,shipment_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                    var aux = {
+                      update_dispatcher_info:$$.update_dispatcher_info,
+                      rows:$$.tm_shipment_search.selection,
+                    }
+                    aux;
+              ]]>
+                </attribute>
+            </button>
+            <button name="update_dispatcher_infoCancel" title="取消" use="lw-button" rawEvent="update_dispatcher_info.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 
 
     <!--<div use="lw-tabs" colspan="24">
