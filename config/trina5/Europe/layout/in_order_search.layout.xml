@@ -28,7 +28,7 @@
     </button>
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' ){a++;return false}});a==0"/>
     <!-- 删除：已经推送、生成运单不能删除 。推送：已经手工生成运单不能推送。撤销：未推送、或者已生成运单不能撤销。手工发放：已经推送不能手工发放。-->
-    <button title="发放" titleCode="layout.in_order_search.release" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/>
+    <button title="发放" titleCode="layout.in_order_search.release" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' || !data.agent_name){a++;return false}});a==0"/>
     <!-- <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/> -->
     <button title="撤销发放" titleCode="layout.in_order_search.cancel_release" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'){a++;return false}});a==0"/>
     <button title="生成运单" titleCode="layout.in_order_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" dialogSize="tiny">
@@ -65,7 +65,7 @@
     <field use="lw-list-label" name="agent_name" title="承运商" titleCode="layout.in_order_search.agent_name" width="100"/>
     <field use="lw-list-label" name="customer_name" title="客户名称" titleCode="layout.in_order_search.customer_name" width="100"/>
     <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_order_search.total_qty" width="100"/>
-    <!-- <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_search.loaded_qty" width="100"/> -->
+    <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_search.loaded_qty" width="100"/>
     <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_order_search.total_mw" width="100"/>
     <!-- <field use="lw-list-label" name="line_count" title="明细行数" titleCode="layout.in_order_search.line_count" width="100"/> -->
     <field use="lw-list-label" name="attachment_count" title="附件数" titleCode="layout.in_order_search.attachment_count" width="100"/>

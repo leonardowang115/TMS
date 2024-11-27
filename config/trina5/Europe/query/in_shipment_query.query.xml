@@ -4,7 +4,8 @@
     </item>
 
     <item name="statuses" model="in_shipment_status" localKey="id" referKey="shipment_id" orderBy="shipment_id" title="状态事件">
-
+        <!-- <join name="cfg" model="in_shipment_status_config" localKey="event_name" referKey="event_name" fetch="event_date1_title,event_date2_title,event_date3_title,event_date4_title,event_date5_title,event_string1_title,event_string2_title,event_string3_title,event_string4_title,event_string5_title,event_number1_title,event_number2_title,event_number3_title,event_number4_title,event_number5_title"/>
+        <string name="event_text" isExp="true" dbColumn="cfg.event_date1_title||statuses.event_date1||cfg.event_date2_title||statuses.event_date2||cfg.event_string1_title||statuses.event_string1||cfg.event_string2_title||statuses.event_string2||cfg.event_string3_title||statuses.event_string3||cfg.event_number1_title||statuses.event_number1||cfg.event_number2_title||statuses.event_number2"/> -->
     </item>
     <string name="source_type" isExp="true" dbColumn="''"/>
     <string name="dest_type" isExp="true" dbColumn="''"/>
