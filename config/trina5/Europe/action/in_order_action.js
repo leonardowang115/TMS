@@ -616,6 +616,7 @@ actions.in_order_push = function ($, namespace, request, response) {
         } else {//TMS内发放
             $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         }
+        common.send_release_email_to_carrier($, row);
     });
 }
 
@@ -648,9 +649,12 @@ actions.push_agent_revocation = function ($, namespace, request, response) {
     rows.forEach(function (row) {
         if (row.agent_sys_status == "NoNeedSync" || row.agent_sys_status == "SyncFailed") {// 无需同步、同步失败 时不需要调用接口
             $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+
+            common.send_cancel_release_email_to_carrier($, row);
         } else if (row.agent_sys_status == "Synchronized") {
             if (row.agent_name == "HIH") {
                 common.order_push_hih_revocation($, row, response);
+                common.send_cancel_release_email_to_carrier($, row);
             } else {
                 throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
             }
@@ -909,24 +913,36 @@ actions.modify_carrier = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-actions.send_carrier_email = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    if (rows.size() == 0) {
-        throw "未选择数据"
+common.send_release_email_to_carrier = function ($, row) {
+    if (row) {
+        var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
+        var tos = common.arrayList();//收件人邮箱列表
+        agent_users.forEach(function (agent_user) {
+            tos.add(agent_user.email);// 添加收件人邮箱
+        });
+        var title = "天合光能订单【" + row.order_no + "】已发放";// 邮件标题
+        var email_code = "eu_email_account";// 邮件发送配置
+        if (agent_users.size() > 0 && email_code) {
+            var tms_url = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080");
+            var content = "<p>" + row.agent_name + "：</p><p/><p>您好！你公司的订单【" + row.order_no + "】已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
+            messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
+        }
     }
-    row = rows[0];
-    var insert_user = $.queryService.select("user").eq("user_gid", row.insert_user).find(); // 查询数据
+}
 
-    var tos = common.arrayList();//收件人邮箱列表
-    tos.add(insert_user.email);// 添加收件人邮箱
-    var title = "天合光能电子邮件推送承运商";// 邮件标题
-    var email_code = "eu_email_account";// 邮件发送配置
-    var tms_url = "http://172.22.2.118:8080";
-    var content = "<p>***公司</p><p/><p>您好！你公司的订单已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
-    messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
-    response.code = 'refresh';
-    response.message = '操作完成';
-
-
+common.send_cancel_release_email_to_carrier = function ($, row) {
+    if (row) {
+        var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
+        var tos = common.arrayList();//收件人邮箱列表
+        agent_users.forEach(function (agent_user) {
+            tos.add(agent_user.email);// 添加收件人邮箱
+        });
+        var title = "天合光能订单【" + row.order_no + "】已撤销";// 邮件标题
+        var email_code = "eu_email_account";// 邮件发送配置
+        if (agent_users.size() > 0 && email_code) {
+            var tms_url = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080");
+            var content = "<p>" + row.agent_name + "：</p><p/><p>您好！你公司的订单【" + row.order_no + "】已撤销，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
+            messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
+        }
+    }
 }

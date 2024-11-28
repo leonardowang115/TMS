@@ -7,7 +7,7 @@
     <button title="发放" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" enabledByStatus="edit" enabledJs="($.status||'New')=='New'"/>
     <button title="撤销发放" titleCode="layout.in_order_page_Outbound.cancel_release" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/cancel_release" enabledByStatus="edit" enabledJs="$.status=='Released'"/>
     <button title="创建运单" titleCode="layout.in_order_page_Outbound.create_shipment" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit" permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'||$.status=='Loading'"/>
-    <button title="批量修改SO" titleCode="layout.in_order_page_Outbound.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledByStatus="edit" permission="in_order_search/action/batch_modify_so" >
+    <button title="批量修改SO" titleCode="layout.in_order_page_Outbound.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledByStatus="edit" permission="in_order_search/action/batch_modify_so">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
       </lw-form>
@@ -15,19 +15,25 @@
   </toolbar>
   <lw-form use="lw-form-card" title="订单详情" titleCode="layout.in_order_page">
     <field use="lw-text" name="order_no" title="运输订单号" titleCode="layout.in_order_page.order_no" colspan="8" enabled="false" editable="false"/>
-    <field use="lw-date" name="agent_sys_date" title="日期" titleCode="layout.in_order_page.agent_sys_date" colspan="8" enabledJs="$.status||'New'=='New'" editable="true" type="date"/>
+    <field use="lw-date" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_page.request_release_date" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
+    <field use="lw-date" name="agent_sys_date" title="日期" titleCode="layout.in_order_page.agent_sys_date" colspan="8" enabled="false" editable="false" type="date"/>
+
     <field use="lw-select" name="data_source" title="数据来源" titleCode="layout.in_order_page.data_source" colspan="8" enabled="false" editable="false" default="manual" category="data_source"/>
     <field use="lw-text" name="bu" title="BU" titleCode="layout.in_order_page.bu" colspan="8" editable="false" enabled="false" category="bu"/>
-    <field use="lw-select" name="channel" title="渠道" titleCode="layout.in_order_page.channel" colspan="8" editable="true" category="channel_eumu" />
+    <field use="lw-select" name="channel" title="渠道" titleCode="layout.in_order_page.channel" colspan="8" editable="true" category="channel_eumu" enabledJs="($.status||'New')=='New'"/>
+
     <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="8" editable="true" api="md_customer_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="true" enabledJs="true"/>
     <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" editable="true"/>
-    <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="8" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="$.data_source=='manual'" />
-    <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="8" editable="true"/>
-    <field use="lw-text" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_page.wms_stock" colspan="8" editable="true"/>
-    <field use="lw-text" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true"/>
+    <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="8" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
+
+    <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+    <field use="lw-text" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_page.wms_stock" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+    <field use="lw-text" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+
     <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="8" enabled="false" editable="false"/>
     <field use="lw-text" name="attachment_count" title="附件数" titleCode="layout.in_order_page.attachment_count" colspan="8" enabledJs="false" editable="false" />
-    <field use="lw-text" name="release_count" title="放货次数" titleCode="layout.in_order_page.release_count" colspan="8" enabled="false" editable="false"/>
+    <field use="lw-text" name="release_count" title="放货次数" titleCode="layout.in_order_page.release_count" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
+
     <field use="lw-text" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" colspan="8" enabled="false" />
     <field use="lw-date" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="8" enabledJs="false" />
     <field use="lw-text" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" colspan="8" enabledJs="false" />
@@ -38,17 +44,17 @@
       <dataset name="in_order_page_Outbound__lines" query="in_order_line">
         <default order_no="!$$.in_order_page_Outbound.order_no"/>
       </dataset>
-      <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="货物明细" titleCode="layout.in_order_page.lines" addJs="true" removeJs="true">
-        <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100"/>
-        <field use="lw-list-text" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="130"/>
-        <field use="lw-list-text" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
-        <field use="lw-list-text" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>
-        <field use="lw-list-text" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
-        <field use="lw-list-number" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100" positiveOnly="true" rowValueChangeJs="$.watts=$.power*$.qty;$.line_mw=$.watts/1000000"/>
-        <field use="lw-list-number" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100" positiveOnly="true" rowValueChangeJs="$.watts=$.power*$.qty;$.line_mw=$.watts/1000000"/>
+      <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="货物明细" titleCode="layout.in_order_page.lines" addJs="($.status||'New')=='New'" removeJs="($.status||'New')=='New'">
+        <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100" enabled="false"/>
+        <field use="lw-list-text" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="130" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
+        <field use="lw-list-number" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100" positiveOnly="true" rowValueChangeJs="$.watts=$.power*$.qty;$.line_mw=$.watts/1000000" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
+        <field use="lw-list-number" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100" positiveOnly="true" rowValueChangeJs="$.watts=$.power*$.qty;$.line_mw=$.watts/1000000" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
         <field use="lw-list-number" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100" enabledJs="false" />
-        <field use="lw-list-number" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
-        <field use="lw-list-text" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
+        <field use="lw-list-number" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="lines"/>
@@ -57,10 +63,10 @@
       <dataset name="in_order_page_Outbound__attachments" query="in_order_attachment">
         <default order_no="!$$.in_order_page_Outbound.order_no"/>
       </dataset>
-      <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="true" removeJs="true">
-        <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150"/>
-        <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100"/>
-        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" />
+      <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="($.status||'New')=='New'" removeJs="($.status||'New')=='New'">
+        <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150" enabled="false"/>
+        <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
+        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="attachments"/>
     </div>
