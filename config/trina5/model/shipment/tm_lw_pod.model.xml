@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="false" includeVersionField="true" managed="true" verboseName="运单装箱装车信息">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--业务信息-->
+        <string decimalPlaces="0" length="200" name="pod_no" nullable="false" primaryKey="false" verboseName="回单号">
+            <helpText>货单编号或提单号</helpText>
+        </string>
+        <string decimalPlaces="0" length="200" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+        <string decimalPlaces="0" length="200" name="shipment_id" nullable="true" primaryKey="false" verboseName="运单id"/>
+        <choice choicesCategory="pod类型" decimalPlaces="0" length="200" name="pod_type" nullable="true" primaryKey="false" verboseName="POD Type">
+            <helpText>国内货单/海外提单</helpText>
+        </choice>
+        <integer decimalPlaces="0" length="200" name="pod_count" nullable="true" defaultValue="0" primaryKey="false" verboseName="回单数量"/>
+        <choice choicesCategory="POD收集状态" decimalPlaces="0" defaultValue="0" length="200" name="pod_status" nullable="true" primaryKey="false" verboseName="POD Status">
+            <helpText>已收集/未收集</helpText>
+        </choice>
+        <string  length="200" name="erp_status" defaultValue="未提交" verboseName="状态"/>
+        <string  length="300" name="reason"  verboseName="驳回理由"/>
+        <string  length="300" name="return_user"  verboseName="驳回人员"/>
+        <string decimalPlaces="0" length="4000" name="image_group" nullable="true" primaryKey="false" verboseName="图片集合"/>
+        <string decimalPlaces="0" length="4000" name="source_location_name" nullable="true" primaryKey="false" verboseName="始发地"/>
+        <string decimalPlaces="0" length="4000" name="dest_location_name" nullable="true" primaryKey="false" verboseName="目的地"/>
+        <string decimalPlaces="0" length="4000" name="servprov_name" nullable="true" primaryKey="false" verboseName="承运商"/>
+        <string decimalPlaces="0" length="200" name="pi" nullable="true" primaryKey="false" verboseName="PI"/>
+        <string decimalPlaces="0" length="200" name="so" nullable="true" primaryKey="false" verboseName="SO"/>
+        <string name="create_user" verboseName="创建人"  length="100"/>
+
+        <!--2021-05-14 gaoyang 新增实际签收数量字段 -->
+        <decimal decimalPlaces="0" maxDigits="18" name="sign_qty" nullable="true" primaryKey="false" verboseName="sign_qty"/>
+        <!-- 2023-06-01 gaoyang 增加sf提交状态 -->
+        <string  length="200" name="sf_status" defaultValue="未提交" verboseName="状态"/>
+        <string  length="400" name="sf_return" verboseName="SF接口返回信息"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_old_system" titleCode="model.tm_shipment.is_old_system" nullable="true" primaryKey="false" verboseName="是否来源老系统" defaultValue="0"/>
+    </fields>
+</model>

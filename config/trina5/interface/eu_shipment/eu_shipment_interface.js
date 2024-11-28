@@ -186,3 +186,201 @@ httpHandlers.get_eu_shipment = {
         //调用过公共日志接口方法
     }
 }
+
+httpHandlers.get_old_lw_pod = {
+    post: function ($, httpRequest, httpResponse) {
+        var logger = common.getLogger("===========eu_shipment_interface");
+        var jsonText;//接收参数
+        //返回报文map
+        var respData = common.hashMap()
+        var map = common.hashMap();
+        //获取上游传输过来的运单信息
+        jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
+        logger.info("==============接收到pod参数为================" + jsonText)
+
+        var rows = JSON.parse(jsonText);
+        var insert_list=common.arrayList()
+        rows.forEach(function (row) {
+            var map=common.hashMap();
+            map.put("pod_no",row.POD_NO)
+            map.put("shipment_no",common.isNullOrEmpty(row.SHIPMENT_GID) ? null :row.SHIPMENT_GID.toString().replace("TRINA.",""))
+            map.put("pod_type",row.POD_TYPE)
+            map.put("pod_count",row.POD_COUNT)
+            map.put("pod_status",row.POD_STATUS)
+            map.put("erp_status",row.ERP_STATUS)
+            map.put("reason",row.REASON)
+            map.put("return_user",row.RETURN_USER)
+            map.put("image_group",row.IMAGE_GROUP)
+            map.put("source_location_name",row.SOURCE_LOCATION_NAME)
+            map.put("dest_location_name",row.DEST_LOCATION_NAME)
+            map.put("servprov_name",row.SERVPROV_NAME)
+            map.put("pi",row.PI)
+            map.put("so",row.SO)
+            map.put("create_user",row.CREATE_USER)
+            map.put("sign_qty",row.SIGN_QTY)
+            map.put("sf_status",row.SF_STATUS)
+            map.put("sf_return",row.SF_RETURN)
+            map.put("insert_date",common.isNullOrEmpty(row.INSERT_DATE) ? null :common.parseDateTime(row.INSERT_DATE, "yyyy-MM-dd HH:mm:ss"))
+            map.put("update_date",common.isNullOrEmpty(row.UPDATE_DATE) ? null :common.parseDateTime(row.UPDATE_DATE, "yyyy-MM-dd HH:mm:ss"))
+            map.put("insert_user",row.INSERT_USER)
+            map.put("update_user",row.UPDATE_USER)
+            insert_list.add(map)
+        })
+        logmsg("========插入pod数量为"+insert_list.length)
+        if (insert_list.length){
+           $.queryService.batchInsert("tm_lw_pod", insert_list);
+        }
+        //定义返回数据参数
+        respData.put("Result",'200');
+        respData.put("Message",'操作成功');
+        //返回报文
+        httpResponse.addHeader('Content-Type', 'application/json');
+        httpResponse.writer.println(common.toJson(respData));
+    }
+}
+
+httpHandlers.get_shipment_loadbox_otm = {
+    post: function ($, httpRequest, httpResponse) {
+        var logger = common.getLogger("===========eu_shipment_interface");
+        var jsonText;//接收参数
+        //返回报文map
+        var respData = common.hashMap()
+        var map = common.hashMap();
+        //获取上游传输过来的运单信息
+        jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
+        logger.info("==============接收到装箱明细otm参数为================" + jsonText)
+
+        var rows = JSON.parse(jsonText);
+        var insert_list=common.arrayList()
+        rows.forEach(function (row) {
+            var map=common.hashMap();
+            map.put("shipment_no",row.SHIPMENTID)
+            map.put("bl",row.BL)
+            map.put("lotno",row.LOTNO)
+            map.put("pi",row.PI)
+            map.put("type",row.TYPE)
+            map.put("power",row.POWER)
+            map.put("qty",row.QTY)
+            map.put("partno",row.PARTNO)
+            map.put("totalvol",row.TOTALVOL)
+            map.put("warehouse",row.WAREHOUSE)
+            map.put("warehouse_type",row.WAREHOUSE_TYPE)
+            map.put("containerno",row.CONTAINERNO)
+            map.put("sealno",row.SEALNO)
+            map.put("tareweight",row.TAREWEIGHT)
+            map.put("truckno",row.TRUCKNO)
+            map.put("loadtime",common.isNullOrEmpty(row.LOADTIME) ? null :common.parseDateTime(row.LOADTIME, "yyyy-MM-dd HH:mm:ss"))
+            map.put("leavetime",common.isNullOrEmpty(row.LEAVETIME) ? null :common.parseDateTime(row.LEAVETIME, "yyyy-MM-dd HH:mm:ss"))
+            map.put("pkgs",row.PKGS)
+            map.put("gw",row.GW)
+            map.put("mea",row.MEA)
+            map.put("remark",row.REMARK)
+            map.put("destlocation",row.DESTLOCATION)
+            map.put("podno",row.PODNO)
+            map.put("parcel_zone",row.PARCEL_ZONE)
+            map.put("clearing_company",row.CLEARING_COMPANY)
+            map.put("clearing_company_erpid",row.CLEARING_COMPANY_ERPID)
+            map.put("clearing_company_name",row.CLEARING_COMPANY_NAME)
+            map.put("so",row.SO)
+            map.put("so_line",row.SO_LINE)
+            map.put("bill_type",row.BILL_TYPE)
+            map.put("creat_team",row.CREAT_TEAM)
+            map.put("create_user",row.CREATE_USER)
+            map.put("servprov",row.SERVPROV)
+            map.put("servprov_name",row.SERVPROV_NAME)
+            map.put("wms_servprov",row.WMS_SERVPROV)
+            map.put("wms_servprov_name",row.WMS_SERVPROV_NAME)
+            map.put("agent_code",row.AGENT_CODE)
+            map.put("agent_name",row.AGENT_NAME)
+            map.put("insert_date",common.isNullOrEmpty(row.INSERT_DATE) ? null :common.parseDateTime(row.INSERT_DATE, "yyyy-MM-dd HH:mm:ss"))
+            map.put("update_date",common.isNullOrEmpty(row.UPDATE_DATE) ? null :common.parseDateTime(row.UPDATE_DATE, "yyyy-MM-dd HH:mm:ss"))
+            map.put("insert_user",row.INSERT_USER)
+            map.put("update_user",row.UPDATE_USER)
+            insert_list.add(map)
+        })
+        logmsg("========插入装箱明细otm数量为"+insert_list.length)
+        if (insert_list.length){
+            $.queryService.batchInsert("tm_shipment_loadbox_otm", insert_list);
+        }
+        //定义返回数据参数
+        respData.put("Result",'200');
+        respData.put("Message",'操作成功');
+        //返回报文
+        httpResponse.addHeader('Content-Type', 'application/json');
+        httpResponse.writer.println(common.toJson(respData));
+    }
+}
+
+httpHandlers.get_shipment_loadbox = {
+    post: function ($, httpRequest, httpResponse) {
+        var logger = common.getLogger("===========eu_shipment_interface");
+        var jsonText;//接收参数
+        //返回报文map
+        var respData = common.hashMap()
+        var map = common.hashMap();
+        //获取上游传输过来的运单信息
+        jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
+        logger.info("==============接收到装箱明细参数为================" + jsonText)
+
+        var rows = JSON.parse(jsonText);
+        var insert_list=common.arrayList()
+        rows.forEach(function (row) {
+            var map=common.hashMap();
+            map.put("shipment_no",row.SHIPMENTID)
+            map.put("bl_no",row.BL)
+            map.put("lot_no",row.LOTNO)
+            map.put("pi_number",row.PI)
+            map.put("type",row.TYPE)
+            map.put("power",row.POWER)
+            map.put("qty",row.QTY)
+            map.put("part_no",row.PARTNO)
+            map.put("total_vol",row.TOTALVOL)
+            map.put("warehouse",row.WAREHOUSE)
+            map.put("reservoir_area",row.WAREHOUSE_TYPE)
+            map.put("container_no",row.CONTAINERNO)
+            map.put("seal_no",row.SEALNO)
+            map.put("tare_weight",row.TAREWEIGHT)
+            map.put("truck_no",row.TRUCKNO)
+            map.put("load_start_time",common.isNullOrEmpty(row.LOADTIME) ? null :common.parseDateTime(row.LOADTIME, "yyyy-MM-dd HH:mm:ss"))
+            map.put("leave_time",common.isNullOrEmpty(row.LEAVETIME) ? null :common.parseDateTime(row.LEAVETIME, "yyyy-MM-dd HH:mm:ss"))
+            map.put("pkgs",row.PKGS)
+            map.put("gw",row.GW)
+            map.put("volume",row.MEA)
+            map.put("remark",row.REMARK)
+            map.put("dest_location_name",row.DESTLOCATION)
+            map.put("pod_no",row.PODNO)
+            map.put("parcel_zone",row.PARCEL_ZONE)
+            map.put("clearing_company",row.CLEARING_COMPANY)
+            map.put("clearing_company_erpid",row.CLEARING_COMPANY_ERPID)
+            map.put("clearing_company_name",row.CLEARING_COMPANY_NAME)
+            map.put("so",row.SO)
+            map.put("so_line",row.SO_LINE)
+            map.put("bill_type",row.BILL_TYPE)
+            map.put("creat_team",row.CREAT_TEAM)
+            map.put("create_user",row.CREATE_USER)
+            map.put("servprov",row.SERVPROV)
+            map.put("servprov_name",row.SERVPROV_NAME)
+            map.put("wms_servprov",row.WMS_SERVPROV)
+            map.put("wms_servprov_name",row.WMS_SERVPROV_NAME)
+            map.put("agent_code",row.AGENT_CODE)
+            map.put("agent_name",row.AGENT_NAME)
+            map.put("customer",row.CUSTOMER)
+            map.put("reservation_number",row.RESERVATION_NUMBER)
+            map.put("insert_date",common.isNullOrEmpty(row.INSERT_DATE) ? null :common.parseDateTime(row.INSERT_DATE, "yyyy-MM-dd HH:mm:ss"))
+            map.put("update_date",common.isNullOrEmpty(row.UPDATE_DATE) ? null :common.parseDateTime(row.UPDATE_DATE, "yyyy-MM-dd HH:mm:ss"))
+            map.put("insert_user",row.INSERT_USER)
+            map.put("update_user",row.UPDATE_USER)
+            insert_list.add(map)
+        })
+        logmsg("========插入装箱明细数量为"+insert_list.length)
+        if (insert_list.length){
+            $.queryService.batchInsert("tm_shipment_loadbox", insert_list);
+        }
+        //定义返回数据参数
+        respData.put("Result",'200');
+        respData.put("Message",'操作成功');
+        //返回报文
+        httpResponse.addHeader('Content-Type', 'application/json');
+        httpResponse.writer.println(common.toJson(respData));
+    }
+}
