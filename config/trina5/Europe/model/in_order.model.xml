@@ -67,7 +67,6 @@
         <string name="wms_stock" verboseName="WMS仓库" length="100" titleCode="model.in_order.wms_stock" />
         <string name="discharge_port_id" verboseName="卸货港ID" length="100" titleCode="model.in_order.discharge_port_id" />
         <string name="discharge_port_name" verboseName="卸货港" length="100" titleCode="model.in_order.discharge_port_name" />
-        <!-- <string name="release_count" verboseName="放货次数" length="100" titleCode="model.in_order.release_count" /> -->
         <decimal name="release_count" verboseName="放货次数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.release_count" />
         <choice name="status" verboseName="订单状态" length="100" titleCode="model.in_order.status" choicesCategory="order_status_eumu"/>
         <string name="agent_sys_msg" verboseName="同步货代信息" length="1000" titleCode="model.in_order.agent_sys_msg" />

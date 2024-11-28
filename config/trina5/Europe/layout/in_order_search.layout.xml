@@ -24,21 +24,25 @@
       </button>
       <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/download_template" />
       <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_search/action/view_import_record" />
-      <button title="功能测试" titleCode="layout.in_order_search.order_button_test" use="lw-button-group-item" event="action" action="send_carrier_email" noSelection="true" />
+      <!-- <button title="功能测试" titleCode="layout.in_order_search.order_button_test" use="lw-button-group-item" event="action" action="send_carrier_email" noSelection="true" /> -->
     </button>
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' ){a++;return false}});a==0"/>
     <!-- 删除：已经推送、生成运单不能删除 。推送：已经手工生成运单不能推送。撤销：未推送、或者已生成运单不能撤销。手工发放：已经推送不能手工发放。-->
-    <button title="发放" titleCode="layout.in_order_search.release" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' || !data.agent_name){a++;return false}});a==0"/>
-    <!-- <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_push" use="lw-button" permission="in_order_search/action/in_order_push" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/> -->
-    <button title="撤销发放" titleCode="layout.in_order_search.cancel_release" event="action" action="push_agent_revocation" use="lw-button" permission="in_order_search/action/push_agent_revocation" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'){a++;return false}});a==0"/>
-    <button title="生成运单" titleCode="layout.in_order_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" dialogSize="tiny">
+    <!-- 发放：非新增状态不允许，未填货代不允许， -->
+    <button title="发放" titleCode="layout.in_order_search.in_order_release" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' || !data.agent_name){a++;return false}}); if($.selection.length==0){a++;} a==0"/>
+    <!-- <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/> -->
+    <!-- 发放：非已发放不允许，已生成运单不允许 -->
+    <button title="撤销发放" titleCode="layout.in_order_search.in_order_release" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'||data.shipment_line_count>0){a++;return false}}); if($.selection.length==0){a++;} a==0"/>
+    <!-- 生成运单：不同段类型不允许，非已发放且非部分配载不允许， -->
+    <button title="生成运单" titleCode="layout.in_order_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++} }); if($.selection.length==0){a++;} a==0" dialogSize="tiny">
       <lw-form >
         <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" category="lane_type_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer"/>
         <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" />
         <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
     </button>
-    <button title="添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" permission="in_order_search/action/add_to_shipment" rawEvent="order_shipment_panel.showDialog" noSelection="false" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}if (data.lane_type == 'Inbound' &amp;&amp; data.status!='Released'){a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} }); a==0" />
+    <!-- 添加到运单：不同段类型不允许，非已发放且非部分配载不允许，入库不允许，直发未出港（运单数量=0）不允许 -->
+    <button title="添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" permission="in_order_search/action/add_to_shipment" rawEvent="order_shipment_panel.showDialog" noSelection="false" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} else if (data.lane_type == 'Inbound' ){a++;} else if(data.lane_type == 'direct' &amp;&amp; data.shipment_line_count==0){a++}}); if($.selection.length==0){a++;} a==0" />
     <button title="批量修改SO" titleCode="layout.in_order_search.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/batch_modify_so" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
@@ -158,14 +162,17 @@
     </dataset>
     <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.in_order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
       <toolbar use="lw-search-form" queryFieldsFromLayout="true">
-        <button title="明细创建运单" titleCode="layout.in_order_line_innersearch.create_shipment" event="action" action="order_line_create_shipment" use="lw-button" permission="in_order_line_innersearch/action/create_shipment">
+        <!-- 明细创建运单：不同段类型不允许，非已发放、部分配载不允许，入库不允许，直发且未出港（运单数量为0）不允许 -->
+        <button title="明细创建运单" titleCode="layout.in_order_line_innersearch.create_shipment" event="action" action="order_line_create_shipment" use="lw-button" permission="in_order_line_innersearch/action/create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].order__lane_type != data.order__lane_type) { a++;}else if(data.order__status!='Released' &amp;&amp; data.order__status!='Loading'){a++;} else if (data.order__lane_type == 'Inbound' ){a++;} else if(data.order__lane_type == 'direct' &amp;&amp; data.shipment_line_count==0){a++}}); if($.selection.length==0){a++;} a==0">
           <lw-form >
             <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" category="lane_type_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer"/>
             <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" />
             <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
           </lw-form>
         </button>
-        <button title="明细添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" rawEvent="line_shipment_panel.showDialog" noSelection="false" permission="in_order_line_innersearch/action/add_to_shipment"/>
+
+        <!-- 明细创建运单：不同段类型不允许，非已发放、部分配载不允许，入库不允许，直发且未出港（运单数量为0）不允许 -->
+        <button title="明细添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" rawEvent="line_shipment_panel.showDialog" noSelection="false" permission="in_order_line_innersearch/action/add_to_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].order__lane_type != data.order__lane_type) { a++;}else if(data.order__status!='Released' &amp;&amp; data.order__status!='Loading'){a++;} else if (data.order__lane_type == 'Inbound' ){a++;} else if(data.order__lane_type == 'direct' &amp;&amp; data.shipment_line_count==0){a++}}); if($.selection.length==0){a++;}a==0"/>
       </toolbar>
       <list use="lw-list" subDatasetName="in_order_line_innersearch" index="true" editColumn="false" height="250" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>
