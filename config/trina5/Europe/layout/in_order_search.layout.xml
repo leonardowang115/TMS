@@ -6,7 +6,7 @@
       <string name="truck_mode" defaultValue=""/>
     </fields>
   </dataset>
-  <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+  <toolbar name="in_order_search_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="true">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="新增" titleCode="common.btn.new" use="lw-button-group" permission="in_order_search/action/new">
       <button title="新增入仓订单" titleCode="layout.in_order_search.new_inbound" use="lw-button-group-item" url="/l/in_order_page_Inbound/new" permission="in_order_search/action/inbound_new" />
@@ -16,10 +16,11 @@
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_search/action/exportimport" dialogSize="tiny">
         <lw-free-div>
+          <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." closable="false" showIcon="true" type="warning"/>
           <attribute name="styleJs">
             <![CDATA[
             var style = {};
-              style = {position:'absolute',zIndex:'99999',margin:'-40px 0px 0px 80px'};
+              style = {position:'absolute',zIndex:'99999',margin:'40px 40px 40px 40px'};
               style;
            ]]>
           </attribute>
@@ -50,7 +51,7 @@
       </attribute>
       <lw-form datasetName="create_shipment_dataset">
         <!-- lane_type -->
-        <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" choicesJs="var choices; if($$.in_order_search.selection[0].shipment_line_count==0){choices=[{label: '港口直发客户', value: 'direct'}, {label: '港口发中转仓', value:'PortSendTransfer'}, {label: '港口发堆场', value:'PortSendYard'}];}else{choices=[{label: '中转仓发中转仓', value: 'TransferSendTransfer'}, {label: '中转仓发堆场', value:'TransferSendYard'}, {label: '堆场仓发堆场', value:'YardSendYard'}, {label: '堆场发中转仓', value:'YardSendTransfer'}, {label: '中转仓发客户', value:'TransferSendCustomer'}, {label: '堆场发客户', value:'YardSendCustomer'}];}choices;"/>
+        <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" choicesJs="var choices; if($$.in_order_search.selection[0].shipment_line_count==0){choices=[{label: 'direct', value: 'direct'}, {label: 'PortSendTransfer', value:'PortSendTransfer'}, {label: 'PortSendYard', value:'PortSendYard'}];}else{choices=[{label: 'TransferSendTransfer', value: 'TransferSendTransfer'}, {label: 'TransferSendYard', value:'TransferSendYard'}, {label: 'YardSendYard', value:'YardSendYard'}, {label: 'YardSendTransfer', value:'YardSendTransfer'}, {label: 'TransferSendCustomer', value:'TransferSendCustomer'}, {label: 'YardSendCustomer', value:'YardSendCustomer'}];}choices;"/>
         <!--category="lane_type_eumu" choicesJs="var choices=[{label: '是', value: 'T'}, {label: '否', value:'F'}];choices;" defaultValueJs="var a1=''; if($$.in_order_search.selection[0].lane_type!='direct'){a1=$.selection[0].lane_type;}a1;"-->
         <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="$$.in_order_search.selection[0].lane_type=='Outbound'||($$.in_order_search.selection[0].lane_type=='direct' &amp;&amp; $$.in_order_search.selection[0].shipment_line_count>0)" ignoreNameCheck="true" editable="true" />
         <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
@@ -178,7 +179,7 @@
       <restriction order_id.in.1="!var a= $$.in_order_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
     </dataset>
     <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.in_order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
-      <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+      <toolbar name="in_order_line_innersearch_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="true">
         <!-- 明细创建运单：不同段类型不允许，非已发放、部分配载不允许，入库不允许，直发且未出港（运单数量为0）不允许 -->
         <button title="明细创建运单" titleCode="layout.in_order_line_innersearch.create_shipment" event="action" action="order_line_create_shipment" use="lw-button" permission="in_order_line_innersearch/action/create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].order__lane_type != data.order__lane_type) { a++;}else if(data.order__status!='Released' &amp;&amp; data.order__status!='Loading'){a++;} else if (data.order__lane_type == 'Inbound' ){a++;} else if(data.order__lane_type == 'direct' &amp;&amp; data.shipment_line_count==0){a++}}); if($.selection.length==0){a++;} a==0">
           <lw-form>
@@ -251,7 +252,7 @@
       <restriction lane_type.eq.2="!$$.in_order_search.selection[0].lane_type"/>
     </dataset>
     <layout name="order_shipment_search" title="运单查询" titleCode="layout.order_shipment_search" query="in_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
-      <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
+      <toolbar name="order_shipment_search_component" use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
         <button use="lw-button" title="确认" titleCode="layout.order_shipment_search.confirmed" event="action" enabledJs="true" action="order_add_to_shipment" auxJs="var aux = { data:$$.in_order_search.selection,type:'order'}; aux"/>
       </toolbar>
       <lw-form-card title="运单" titleCode="layout.order_shipment_search.form" expand="true">
@@ -280,8 +281,8 @@
     <dataset name="tm_shipment_search" query="tm_shipment">
       <!-- <restriction inco_term.eq.1="C"/> -->
     </dataset>
-    <layout name="tm_shipment_search" title="待发放订单查询" titleCode="layout.tm_shipment_search.title" query="tm_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
-      <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
+    <layout  name="tm_shipment_search" title="待发放订单查询" titleCode="layout.tm_shipment_search.title" query="tm_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
+      <toolbar name="tm_shipment_search_component" use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
         <button use="lw-button" title="选择" titleCode="layout.tm_shipment_search.select" event="action" enabledJs="true" action="cn_shipment_gen_eu" auxJs="var aux = { data:$$.in_order_search,type:'cn_shipment'}; aux"/>
       </toolbar>
       <lw-form-card title="国内运单" titleCode="layout.tm_shipment_search.form" expand="true">

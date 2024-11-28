@@ -296,9 +296,9 @@
       <!-- <field use="lw-list-label" name="order_line_id" title="TMS运输订单行ID" titleCode="layout.in_shipment_line_search.order_line_id" width="100"/> -->
     </list>
     <layout name="in_shipment_status_innersearch" title="事件查询" titleCode="layout.in_shipment_status_innersearch" use="lw-inner-search" loadData="true" query="in_shipment_status_query" keyFields="id" relationField="shipment_id" tabClickEvent="in_shipment_status_innersearch.refresh">
-      <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+      <toolbar name="in_shipment_status_innersearch_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="true">
         <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
-        <!-- <button title="查询最新" titleCode="titleCode" event="action" action="query_last" use="lw-button" permission="in_shipment_status_innersearch/action/query_last" auxJs="new Object({shipment_id:$.id})" noSelection="true"/> -->
+        <!-- <button title="查询最新" titleCode="titleCode" event="action" action="query_last" use="lw-button" permission="in_shipment_status_innersearch/action/query_last" auxJs="new Object({shipment_id:$$.in_shipment_page.id})" noSelection="true"/> -->
       </toolbar>
       <!-- <lw-quick-filter-form expand="true">
         <lw-multiple-select name="is_last" title="是否最新" titleCode="layout.in_shipment_status_search.is_last" colspan="24" ignoreNameCheck="true" quickFilterOperator="in" quickFilterField="is_last" category="是否">
@@ -306,9 +306,9 @@
             <![CDATA[
               "1"
             ]]>
-          </attribute>
-        </lw-multiple-select>
-      </lw-quick-filter-form> -->
+</attribute>
+</lw-multiple-select>
+</lw-quick-filter-form> -->
       <list use="lw-list" index="true" editColumn="false" height="200" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100" category="data_source" enabled="false"/>
         <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_status_search.agent_shipment_no" width="100"/>

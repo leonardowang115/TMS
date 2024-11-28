@@ -233,10 +233,13 @@ actions.query_last = function ($, namespace, request, response) {
     // var rows = actionData.selectedRows;
     var aux = actionData.aux;
     var data = $.queryService.select("in_shipment_status_query").eq("is_last", "1").eq("shipment_id", aux.shipment_id).findAll(); // 查询数据
+    common.getLogger("***日志示例***").info("data:"+common.toJson(data));
     response.code = "dataset_set";
     response.appendData ({
         name:  "in_shipment_status_innersearch",
-        value:  data
+        value:  {
+            'rows': data
+        }
     });
     response.message = '查询成功';
 }
