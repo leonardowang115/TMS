@@ -9,7 +9,7 @@
     <!-- 撤销发放：已发放状态 -->
     <button title="撤销发放" titleCode="layout.in_order_page_Inbound.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh"/>
     <!-- 创建运单：已发放状态 -->
-    <button title="创建运单" titleCode="layout.in_order_page_Inbound.create_shipment" use="lw-button" rawEvent="release_panel.showDialog" noSelection="true" enabledByStatus="edit" permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh"/>
+    <button title="创建运单" titleCode="layout.in_order_page_Inbound.create_shipment" event="action" action="order_create_shipment"  use="lw-button"  permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh"/>
     <button title="修改承运商" titleCode="layout.in_order_page_Inbound.modify_carrier" event="action" action="modify_carrier" use="lw-button" dialogSize="tiny" enabledByStatus="edit" permission="in_order_search/action/modify_carrier" enabledJs="($.status||'New')=='New'">
       <lw-form>
         <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="22" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" ignoreNameCheck="true"/>
@@ -90,27 +90,5 @@
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="attachments"/>
     </div>
   </div>
-  <lw-panel name="release_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="发放对话框" dialogTitleCode="layout.in_order_page.release_panel" showOnCreate="true">
-    <dataset name="order_line_release_search" query="in_order_line_query">
-      <restriction order_id.eq.1="!$$.in_order_page_Inbound.id"/>
-    </dataset>
-    <layout name="order_line_release_search" title="待发放订单查询" titleCode="layout.order_line_release_search.title" query="in_order_line_query" use="lw-search-layout" loadData="true" keyFields="order_line_no">
-      <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
-        <button use="lw-button" title="发放" titleCode="layout.in_order_search.release" event="action" enabledJs="true" action="manual_release" auxJs="var aux = { data:$$.in_order_page_Inbound,type:'release'}; aux"/>
-      </toolbar>
-      <lw-form-card title="订单明细" titleCode="layout.order_line_release_search.form" expand="true">
-        <list name="order_line_release_list" use="lw-list" subDatasetName="order_line_release_search" index="true" multiple="true" height="400">
-          <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100"/>
-          <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
-          <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
-          <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
-          <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
-          <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
-          <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
-          <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
-        </list>
-        <paging use="lw-paging"/>
-      </lw-form-card>
-    </layout>
-  </lw-panel>
+ 
 </layout>
