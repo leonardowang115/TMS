@@ -2,8 +2,8 @@
 <layout name="line" use="lw-search-layout" title="BPM发货通知明细" titleCode="layout.tm_bpm_shipping_advice_search_line" query="tm_bpm_shipping_advice_query" keyFields="shipping_advice_line_no" loadData="true" aggregationFields="">
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line1" title="明细行" query="tm_bpm_shipping_advice_line_query" keyFields="" loadData="true">
-            <dataset name="line1" query="shipping_advice_line_query" master="true" dynamic="true">
-                <restriction shipping_advice_id.in.1="!var a= $$.tm_bpm_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细1的gid=====',b);console.log('$$bbb=====',$$);b;"/>
+            <dataset name="line1" query="tri_bpm_shipping_advice_line_query" master="true" dynamic="true">
+                <restriction shipping_advice_no.in.1="!var a= $$.tm_bpm_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细1的gid=====',b);console.log('$$bbb=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
 
@@ -26,14 +26,7 @@
                 <field use="lw-list-label" width="120" name="lot_no" title="柜号" titleCode="layout.tm_bpm_shipping_advice_search_line.field.lot_no" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="200" name="qty" title="数量" titleCode="layout.tm_bpm_shipping_advice_search_line.field.qty" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="pallets" title="托盘数" titleCode="layout.tm_bpm_shipping_advice_search_line.field.pallets" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="qty_per_pallet" title="单拖片数" titleCode="layout.tm_bpm_shipping_advice_search_line.field.qty_per_pallet" ignoreNameCheck="true" enabledJs="true" required="true">
-                    <attribute name="columnStyleJs">
-                        <![CDATA[
-                              var style='text-decoration:none; color:#20a0ff; font-size: 12px'
-                              style;
-                        ]]>
-                    </attribute>
-                </field>
+                <field use="lw-list-label" width="120" name="qty_per_pallet" title="单拖片数" titleCode="layout.tm_bpm_shipping_advice_search_line.field.qty_per_pallet" ignoreNameCheck="true" enabledJs="true" required="true"/>
                 <field use="lw-list-label" width="120" name="ctr" title="CTR" titleCode="layout.tm_bpm_shipping_advice_search_line.field.ctr" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="vehicle_transfer_volume" title="整车调拨量（玻璃参考）" titleCode="layout.tm_bpm_shipping_advice_search_line.field.vehicle_transfer_volume" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="length" title="长度" titleCode="layout.tm_bpm_shipping_advice_search_line.field.length" ignoreNameCheck="true"/>

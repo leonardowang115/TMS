@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_bpm_shipping_advice_search" title="运力需求" use="lw-search-layout" query="tm_transaction_demand_query" pageLayout="tm_transaction_demand_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="lines.refresh">
+<layout name="tm_bpm_shipping_advice_search" title="BPM发货通知" use="lw-search-layout" query="tm_bpm_shipping_advice_query" pageLayout="tm_bpm_shipping_advice_page" keyFields="" loadData="true" afterPagingRawEvent="">
     <toolbar use="lw-search-form">
         <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\transaction_demand_batch_import" ></button>
         <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
@@ -29,7 +29,6 @@
         <field use="lw-list-label" name="business_type" title="业务类型" titleCode="layout.tm_bpm_shipping_advice_search.business_type" width="100"/>
         <field use="lw-list-label" name="channel" title="销售类型" titleCode="layout.tm_bpm_shipping_advice_search.channel" width="100"/>
         <field use="lw-list-label" name="sales_area" title="项目" titleCode="layout.tm_bpm_shipping_advice_search.sales_area" width="100"/>
-        <field use="lw-list-label" name="total_recruitment_amount" title="合计招标量" titleCode="layout.tm_bpm_shipping_advice_search.total_recruitment_amount" width="100"/>
         <field use="lw-list-label" name="channel" title="销售类型" titleCode="layout.tm_bpm_shipping_advice_search.channel" width="100"/>
         <field use="lw-list-label" name="sales_area" title="销售区域" titleCode="layout.tm_bpm_shipping_advice_search.sales_area" width="100"/>
         <field use="lw-list-label" name="ctr" title="CTR" titleCode="layout.tm_bpm_shipping_advice_search.ctr" width="100"/>
