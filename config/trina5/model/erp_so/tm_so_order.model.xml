@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="so订单">
+    <fields>
+       <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+      <!-- 业务信息 -->
+        <string length="200" name="header_id" titleCode="model.tm_so_order.header_id" nullable="true" primaryKey="false" verboseName="订单头id"/>
+        <string length="200" name="org_id" titleCode="model.tm_so_order.org_id" nullable="true" primaryKey="false" verboseName="订单org_id"/>
+        <string length="200" name="ou_name" titleCode="model.tm_so_order.ou_name" nullable="true" primaryKey="false" verboseName="账套/业务实体"/>
+        <string length="200" name="order_type_id" titleCode="model.tm_so_order.order_type_id" nullable="true" primaryKey="false" verboseName="订单类型id"/>
+        <string length="200" name="order_type" titleCode="model.tm_so_order.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+        <dateTime  name="creation_date" titleCode="model.tm_so_order.creation_date" nullable="true" primaryKey="false" verboseName="上游订单创建时间"/>
+        <dateTime  name="last_update_date" titleCode="model.tm_so_order.last_update_date" nullable="true" primaryKey="false" verboseName="上游订单最后更新时间"/>
+        <string length="200" name="order_number" titleCode="model.tm_so_order.order_number" nullable="true" primaryKey="false" verboseName="销售订单号"/>
+        <string length="200" name="sold_to_org_id" titleCode="model.tm_so_order.sold_to_org_id" nullable="true" primaryKey="false" verboseName="客户orgid(天合内部客户)"/>
+        <string length="200" name="party_id" titleCode="model.tm_so_order.party_id" nullable="true" primaryKey="false" verboseName="客户party_id"/>
+        <string length="200" name="party_number" titleCode="model.tm_so_order.party_number" nullable="true" primaryKey="false" verboseName="客户号"/>
+        <string length="200" name="party_name" titleCode="model.tm_so_order.party_name" nullable="true" primaryKey="false" verboseName="客户名称"/>
+        <string length="200" name="account_number" titleCode="model.tm_so_order.account_number" nullable="true" primaryKey="false" verboseName="MDM编码"/>
+        <string length="200" name="booked_flag" titleCode="model.tm_so_order.booked_flag" nullable="true" primaryKey="false" verboseName="订单状态"/>
+        <dateTime  name="ordered_date" titleCode="model.tm_so_order.ordered_date" nullable="true" primaryKey="false" verboseName="登记时间"/>
+        <string length="200" name="open_flag" titleCode="model.tm_so_order.open_flag" nullable="true" primaryKey="false" verboseName="openFlag"/>
+        <string length="200" name="flow_status_code" titleCode="model.tm_so_order.flow_status_code" nullable="true" primaryKey="false" verboseName="flowStatusCode"/>
+        <string length="200" name="flow_status" titleCode="model.tm_so_order.flow_status" nullable="true" primaryKey="false" verboseName="flowStatus"/>
+        <string length="200" name="salesrep_id" titleCode="model.tm_so_order.salesrep_id" nullable="true" primaryKey="false" verboseName="销售人员id"/>
+        <string length="200" name="salers_name" titleCode="model.tm_so_order.salers_name" nullable="true" primaryKey="false" verboseName="销售名称"/>
+        <string length="200" name="cust_po_number" titleCode="model.tm_so_order.cust_po_number" nullable="true" primaryKey="false" verboseName="合同号"/>
+        <string length="200" name="price_list_id" titleCode="model.tm_so_order.price_list_id" nullable="true" primaryKey="false" verboseName="价目表id"/>
+        <string length="200" name="price_list_name" titleCode="model.tm_so_order.price_list_name" nullable="true" primaryKey="false" verboseName="价目表"/>
+        <string length="200" name="currency_code" titleCode="model.tm_so_order.currency_code" nullable="true" primaryKey="false" verboseName="币种"/>
+        <string length="200" name="payment_term_id" titleCode="model.tm_so_order.payment_term_id" nullable="true" primaryKey="false" verboseName="付款条件id"/>
+        <string length="200" name="term_name" titleCode="model.tm_so_order.term_name" nullable="true" primaryKey="false" verboseName="付款条件"/>
+        <string length="200" name="fob_point_code" titleCode="model.tm_so_order.fob_point_code" nullable="true" primaryKey="false" verboseName="贸易条款"/>
+        <string length="200" name="ship_to_org_id" titleCode="model.tm_so_order.ship_to_org_id" nullable="true" primaryKey="false" verboseName="客户收货方地址id"/>
+        <string length="200" name="ship_to_adress" titleCode="model.tm_so_order.ship_to_adress" nullable="true" primaryKey="false" verboseName="客户收货方地址"/>
+        <string length="200" name="bill_to_org_id" titleCode="model.tm_so_order.bill_to_org_id" nullable="true" primaryKey="false" verboseName="客户开单方地址id"/>
+        <string length="200" name="bill_to_adress" titleCode="model.tm_so_order.bill_to_adress" nullable="true" primaryKey="false" verboseName="客户开单方地址"/>
+        <string length="200" name="shipping_method_code" titleCode="model.tm_so_order.shipping_method_code" nullable="true" primaryKey="false" verboseName="shippingMethodCode"/>
+        <string length="200" name="conversion_type_code" titleCode="model.tm_so_order.conversion_type_code" nullable="true" primaryKey="false" verboseName="conversionTypeCode"/>
+        <string length="200" name="ship_from_org_code" titleCode="model.tm_so_order.ship_from_org_code" nullable="true" primaryKey="false" verboseName="销售发货方"/>
+        <string length="200" name="ship_from_org_name" titleCode="model.tm_so_order.ship_from_org_name" nullable="true" primaryKey="false" verboseName="销售发货方账套名"/>
+    </fields>
+</model>
