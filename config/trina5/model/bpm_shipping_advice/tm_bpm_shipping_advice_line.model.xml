@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="bpm发货通知明细">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_bpm_shipping_advice_line.shipping_advice_no" name="shipping_advice_no" nullable="true" primaryKey="false" verboseName="bpm发货通知单号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_bpm_shipping_advice_line.shipping_advice_no" name="shipping_advice_line_no" nullable="true" primaryKey="false" verboseName="bpm发货通知行单号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--业务信息-->
+        <string decimalPlaces="0" length="200" name="product_code" titleCode="model.tm_bpm_shipping_advice_line.product_code" nullable="true" primaryKey="false" verboseName="料号"/>
+        <string decimalPlaces="0" length="200" name="product_name" titleCode="model.tm_bpm_shipping_advice_line.product_name" nullable="true" primaryKey="false" verboseName="货物名称"/>
+        <string decimalPlaces="0" length="200" name="description" titleCode="model.tm_bpm_shipping_advice_line.description" nullable="true" primaryKey="false" verboseName="货物描述"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_bpm_shipping_advice_line.power" nullable="true" primaryKey="false" verboseName="功率"/>
+        <string decimalPlaces="0" length="200" name="lot_no" titleCode="model.tm_bpm_shipping_advice_line.lot_no" nullable="true" primaryKey="false" verboseName="柜号"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_bpm_shipping_advice_line.qty" nullable="true" primaryKey="false" verboseName="数量"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_bpm_shipping_advice_line.pallets" nullable="true" primaryKey="false" verboseName="托盘数"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="qty_per_pallet" titleCode="model.tm_bpm_shipping_advice_line.qty_per_pallet" nullable="true" primaryKey="false" verboseName="单拖片数"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_bpm_shipping_advice_line.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="vehicle_transfer_volume" titleCode="model.tm_bpm_shipping_advice_line.vehicle_transfer_volume" nullable="true" primaryKey="false" verboseName="整车调拨量（玻璃参考）"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.tm_bpm_shipping_advice_line.length" nullable="true" primaryKey="false" verboseName="长度"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.tm_bpm_shipping_advice_line.width" nullable="true" primaryKey="false" verboseName="宽度"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_bpm_shipping_advice_line.height" nullable="true" primaryKey="false" verboseName="高度"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.tm_bpm_shipping_advice_line.volume" nullable="true" primaryKey="false" verboseName="体积"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="gross_weight" titleCode="model.tm_bpm_shipping_advice_line.gross_weight" nullable="true" primaryKey="false" verboseName="毛重"/>
+        <dateTime name="delivery_time" titleCode="model.tm_bpm_shipping_advice_line.delivery_time" nullable="true" primaryKey="false" verboseName="货好时间"/>
+        <string decimalPlaces="0" length="200" name="cost_center" titleCode="model.tm_bpm_shipping_advice_line.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
+        <string decimalPlaces="0" length="200" name="ac_set" titleCode="model.tm_bpm_shipping_advice_line.ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
+        <string decimalPlaces="0" length="200" name="budget_number" titleCode="model.tm_bpm_shipping_advice_line.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
+        <string decimalPlaces="0" length="200" name="transport_mode" titleCode="model.tm_bpm_shipping_advice_line.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
+        <string decimalPlaces="0" length="200" name="terminal_customer" titleCode="model.tm_bpm_shipping_advice_line.terminal_customer" nullable="true" primaryKey="false" verboseName="终端客户"/>
+        <string decimalPlaces="0" length="200" name="inco_term" titleCode="model.tm_bpm_shipping_advice_line.inco_term" nullable="true" primaryKey="false" verboseName="运输贸易条款"/>
+        <string decimalPlaces="0" length="200" name="customer_pi_number" titleCode="model.tm_bpm_shipping_advice_line.customer_pi_number" nullable="true" primaryKey="false" verboseName="PI号"/>
+        <string decimalPlaces="0" length="200" name="out_so" titleCode="model.tm_bpm_shipping_advice_line.out_so" nullable="true" primaryKey="false" verboseName="外部SO"/>
+        <string decimalPlaces="0" length="200" name="out_so_line_no" titleCode="model.tm_bpm_shipping_advice_line.out_so_line_no" nullable="true" primaryKey="false" verboseName="外部SO行"/>
+        <string decimalPlaces="0" length="200" name="so" titleCode="model.tm_bpm_shipping_advice_line.so" nullable="true" primaryKey="false" verboseName="内部SO"/>
+        <string decimalPlaces="0" length="200" name="so_line_no" titleCode="model.tm_bpm_shipping_advice_line.so_line_no" nullable="true" primaryKey="false" verboseName="内部SO行"/>
+        <string decimalPlaces="0" length="200" name="sales_path" titleCode="model.tm_bpm_shipping_advice_line.sales_path" nullable="true" primaryKey="false" verboseName="交易路径"/>
+        <string decimalPlaces="0" length="200" name="source_location_name" titleCode="model.tm_bpm_shipping_advice_line.source_location_name" nullable="true" primaryKey="false" verboseName="提货地名称"/>
+        <string decimalPlaces="0" length="200" name="source_location_postal_code" titleCode="model.tm_bpm_shipping_advice_line.source_location_postal_code" nullable="true" primaryKey="false" verboseName="提货地邮编"/>
+        <string decimalPlaces="0" length="200" name="source_location_province" titleCode="model.tm_bpm_shipping_advice_line.source_location_province" nullable="true" primaryKey="false" verboseName="提货地省"/>
+        <string decimalPlaces="0" length="200" name="source_location_city" titleCode="model.tm_bpm_shipping_advice_line.source_location_city" nullable="true" primaryKey="false" verboseName="提货地市"/>
+        <string decimalPlaces="0" length="200" name="source_location_district" titleCode="model.tm_bpm_shipping_advice_line.source_location_district" nullable="true" primaryKey="false" verboseName="提货地区/县"/>
+        <string decimalPlaces="0" length="200" name="source_location_detail" titleCode="model.tm_bpm_shipping_advice_line.source_location_detail" nullable="true" primaryKey="false" verboseName="提货地详细地址"/>
+        <string decimalPlaces="0" length="200" name="source_location_contact" titleCode="model.tm_bpm_shipping_advice_line.source_location_contact" nullable="true" primaryKey="false" verboseName="提货联系人姓名"/>
+        <string decimalPlaces="0" length="200" name="source_location_contact_phone" titleCode="model.tm_bpm_shipping_advice_line.source_location_contact_phone" nullable="true" primaryKey="false" verboseName="提货联系人电话"/>
+        <string decimalPlaces="0" length="200" name="port_of_dest_location_name" titleCode="model.tm_bpm_shipping_advice_line.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
+        <string decimalPlaces="0" length="200" name="dest_location_name" titleCode="model.tm_bpm_shipping_advice_line.dest_location_name" nullable="true" primaryKey="false" verboseName="送货地名称"/>
+        <string decimalPlaces="0" length="200" name="dest_location_postal_code" titleCode="model.tm_bpm_shipping_advice_line.dest_location_postal_code" nullable="true" primaryKey="false" verboseName="送货地邮编"/>
+        <string decimalPlaces="0" length="200" name="dest_location_province" titleCode="model.tm_bpm_shipping_advice_line.dest_location_province" nullable="true" primaryKey="false" verboseName="送货地省"/>
+        <string decimalPlaces="0" length="200" name="dest_location_city" titleCode="model.tm_bpm_shipping_advice_line.dest_location_city" nullable="true" primaryKey="false" verboseName="送货地市"/>
+        <string decimalPlaces="0" length="200" name="dest_location_district" titleCode="model.tm_bpm_shipping_advice_line.dest_location_district" nullable="true" primaryKey="false" verboseName="送货地区/县"/>
+        <string decimalPlaces="0" length="200" name="dest_location_detail" titleCode="model.tm_bpm_shipping_advice_line.dest_location_detail" nullable="true" primaryKey="false" verboseName="送货地详细地址"/>
+        <string decimalPlaces="0" length="200" name="dest_location_contact" titleCode="model.tm_bpm_shipping_advice_line.dest_location_contact" nullable="true" primaryKey="false" verboseName="送货联系人姓名"/>
+        <string decimalPlaces="0" length="200" name="dest_location_contact_phone" titleCode="model.tm_bpm_shipping_advice_line.dest_location_contact_phone" nullable="true" primaryKey="false" verboseName="送货联系人电话"/>
+        <dateTime name="required_delivery_date" titleCode="model.tm_bpm_shipping_advice_line.required_delivery_date" nullable="true" primaryKey="false" verboseName="要求交货日期"/>
+        <string decimalPlaces="0" length="200" name="package" titleCode="model.tm_bpm_shipping_advice_line.package" nullable="true" primaryKey="false" verboseName="大小包装"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="cargo_value" titleCode="model.tm_bpm_shipping_advice_line.cargo_value" nullable="true" primaryKey="false" verboseName="货值"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free" titleCode="model.tm_bpm_shipping_advice_line.is_free" nullable="true" primaryKey="false" verboseName="是否免费"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_breakable" titleCode="model.tm_bpm_shipping_advice_line.is_breakable" nullable="true" primaryKey="false" verboseName="是否易碎"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_tackable" titleCode="model.tm_bpm_shipping_advice_line.is_tackable" nullable="true" primaryKey="false" verboseName="是否可堆叠"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_carpooling" titleCode="model.tm_bpm_shipping_advice_line.is_carpooling" nullable="true" primaryKey="false" verboseName="是否可拼车"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_highspeed" titleCode="model.tm_bpm_shipping_advice_line.is_highspeed" nullable="true" primaryKey="false" verboseName="是否全程高速"/>
+        <string decimalPlaces="0" length="200" name="pcs_source" titleCode="model.tm_bpm_shipping_advice_line.pcs_source" nullable="true" primaryKey="false" verboseName="片源"/>
+        <string decimalPlaces="0" length="200" name="color" titleCode="model.tm_bpm_shipping_advice_line.color" nullable="true" primaryKey="false" verboseName="COLOR"/>
+        <string decimalPlaces="0" length="200" name="max_model" titleCode="model.tm_bpm_shipping_advice_line.max_model" nullable="true" primaryKey="false" verboseName="最大车型"/>
+        <string decimalPlaces="0" length="200" name="packing_requirement" titleCode="model.tm_bpm_shipping_advice_line.packing_requirement" nullable="true" primaryKey="false" verboseName="包装要求"/>
+        <string decimalPlaces="0" length="200" name="other_requirements" titleCode="model.tm_bpm_shipping_advice_line.other_requirements" nullable="true" primaryKey="false" verboseName="其他要求"/>
+    </fields>
+</model>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="bpm发货通知">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_bpm_shipping_advice.shipping_advice_no" name="shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <choice choicesCategory="abnormal_status" decimalPlaces="0" length="100" name="status" titleCode="model.tm_bpm_shipping_advice.status" nullable="true" primaryKey="false" verboseName="状态" defaultValue="New"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <!--业务信息-->
+        <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_bpm_shipping_advice.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+        <choice choicesCategory="business_type" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_bpm_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
+        <choice choicesCategory="channel" decimalPlaces="0" length="100" name="channel" titleCode="model.tm_bpm_shipping_advice.channel" nullable="true" primaryKey="false" verboseName="销售类型" defaultValue="销售类型"/>
+        <string decimalPlaces="0" length="200" name="sales_area" titleCode="model.tm_bpm_shipping_advice.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_power" titleCode="model.tm_bpm_shipping_advice.total_power" nullable="true" primaryKey="false" verboseName="总功率"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_bpm_shipping_advice.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_number" titleCode="model.tm_bpm_shipping_advice.total_number" nullable="true" primaryKey="false" verboseName="总数量"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.tm_bpm_shipping_advice.total_weight" nullable="true" primaryKey="false" verboseName="总毛重"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_pallets" titleCode="model.tm_bpm_shipping_advice.total_pallets" nullable="true" primaryKey="false" verboseName="总托数"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_volume" titleCode="model.tm_bpm_shipping_advice.total_volume" nullable="true" primaryKey="false" verboseName="总体积"/>
+        <string decimalPlaces="0" length="200" name="remark" titleCode="model.tm_bpm_shipping_advice.remark" nullable="true" primaryKey="false" verboseName="备注"/>
+        <string decimalPlaces="0" length="200" name="sales_quarter" titleCode="model.tm_bpm_shipping_advice.sales_quarter" nullable="true" primaryKey="false" verboseName="销售季度"/>
+        <string decimalPlaces="0" length="200" name="work_group" titleCode="model.tm_bpm_shipping_advice.work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
+
+    </fields>
+</model>
