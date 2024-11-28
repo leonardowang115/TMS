@@ -1,4 +1,4 @@
-// 订单一对一运单发放
+// 订单发放
 actions.order_create_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -8,6 +8,15 @@ actions.order_create_shipment = function ($, namespace, request, response) {
     if (rows.size() <= 0) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
+    // 生成运单：不同段类型不允许，非已发放且非部分配载不允许， 
+    rows.forEach(function (data) {
+        if (rows[0].lane_type != data.lane_type) {
+            throw "运输段类型不同";
+        }
+        else if (data.status != 'Released' && data.status != 'Loading') {
+            throw "订单状态非已发放或部分配载";
+        }
+    });
     var lane_type = aux.lane_type || rows[0].lane_type;
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);
     rows.forEach(function (orderRow) {
@@ -21,7 +30,7 @@ actions.order_create_shipment = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-// 手工发放订单方法
+// 订单行方法
 actions.order_line_create_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -30,6 +39,8 @@ actions.order_line_create_shipment = function ($, namespace, request, response) 
     if (rows.size() <= 0) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
+
+
 
     var lane_type = aux.lane_type || rows[0].order__lane_type;
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);
@@ -55,16 +66,22 @@ actions.order_line_create_shipment = function ($, namespace, request, response) 
     rows.forEach(function (row) {
         if (firstRow.order_id != row.order_id) {// 订单号不相同，才需要判断其他条件
             if (row.order__lane_type != firstRow.order__lane_type) {
-                throw "运输段类型不同，不能合并发放";
+                throw "运输段类型不同，不能合并创建运单";
             }
-            if (row.order__lane_type == "Inbound") {
-                throw "入库订单不能按货物明细发放";
+            else if (data.order__status != 'Released' && data.order__status != 'Loading') {
+                throw "订单状态非已发放或部分配载";
             }
-            if (row.order__sour_location_type == "Port") {
-                throw "发货地类型为港口的订单，不能按货物明细发放";
+            else if (row.order__lane_type == "Inbound") {
+                throw "运输段类型为Inbound需整单配载，不能按货物明细创建运单";
             }
-            if (row.order__agent_name != firstRow.order__agent_name) {
-                throw "货代不同，不允许合并发放";
+            else if (data.order__lane_type == 'direct' && data.shipment_line_count == 0) {
+                throw "运输段类型为direct第一段需整单配载，不能按货物明细创建运单";
+            }
+            else if (row.order__sour_location_type == "Port") {
+                throw "发货地类型为港口的订单，不能按货物明细创建运单";
+            }
+            else if (row.order__agent_name != firstRow.order__agent_name) {
+                throw "货代不同，不允许合并创建运单";
             }
         }
     });
@@ -236,7 +253,7 @@ common.create_shipment = function ($, location_type_map, aux, orderRow, lineRows
     }
 }
 
-
+// 订单添加到运单
 actions.order_add_to_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -250,6 +267,22 @@ actions.order_add_to_shipment = function ($, namespace, request, response) {
     if (orderRows.size() <= 0) {
         throw "未选择订单";
     }
+
+    orderRows.forEach(function (data) {
+        if (orderRows[0].lane_type != data.lane_type) {
+            throw "运输段类型不同";
+        }
+        else if (data.status != 'Released' && data.status != 'Loading') {
+            throw "订单状态非已发放或部分配载";
+        }
+        else if (data.lane_type == 'Inbound') {
+            throw "运输段类型为Inbound需整单配载，不能使用添加到运单功能";
+        }
+        else if (data.lane_type == 'direct' && data.shipment_line_count == 0) {
+            throw "运输段类型为direct第一段需整单配载，不能使用添加到运单功能";
+        }
+    });
+
     var lane_type = rows[0].lane_type;
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);
 
@@ -273,7 +306,7 @@ actions.order_add_to_shipment = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-// 添加到运单
+// 订单行添加到运单
 actions.order_line_add_to_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -289,6 +322,46 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
     }
     var lane_type = rows[0].lane_type;
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);
+    // 判断选择的数据每一行的【行数量-已发放数量-本次发放数量】是否大于0，如果大于0，发放超额，给出错误提示
+    var release_qty = 0;
+    rows.forEach(function (row) {
+        if (row.order__status != "Released" && row.order__status != "Loading") {
+            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
+        }
+        release_qty += (row.current_qty || 0);
+        if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) <= 0)) {
+            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额发放。")
+        }
+    });
+    // 判断选择的数据的总本次发放数量是否大于0，如果等于零，本次没有发放数量，给出错误提示
+    if (release_qty <= 0) {
+        throw common.messageTransport($, "message.manual_release.no_current_qty", "未填写本次发放数量。")
+    }
+
+    var firstRow = rows[0];
+    rows.forEach(function (row) {
+        if (firstRow.order_id != row.order_id) {// 订单号不相同，才需要判断其他条件
+            if (row.order__lane_type != firstRow.order__lane_type) {
+                throw "运输段类型不同，不能合并创建运单";
+            }
+            else if (data.order__status != 'Released' && data.order__status != 'Loading') {
+                throw "订单状态非已发放或部分配载";
+            }
+            else if (row.order__lane_type == "Inbound") {
+                throw "运输段类型为Inbound需整单配载，不能按货物明细创建运单";
+            }
+            else if (data.order__lane_type == 'direct' && data.shipment_line_count == 0) {
+                throw "运输段类型为direct第一段需整单配载，不能按货物明细创建运单";
+            }
+            else if (row.order__sour_location_type == "Port") {
+                throw "发货地类型为港口的订单，不能按货物明细创建运单";
+            }
+            else if (row.order__agent_name != firstRow.order__agent_name) {
+                throw "货代不同，不允许合并创建运单";
+            }
+        }
+    });
+
 
     // 判断选择的数据每一行的【行数量-已发放数量-本次发放数量】是否大于0，如果大于0，发放超额，给出错误提示
     var release_qty = 0;
@@ -312,6 +385,7 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
+// 根据订单行生成运单行
 common.order_line_add_to_shipment_line = function ($, rowshipmentNew, lineRows, type, is_load) {
     var lines = common.arrayList();
     var order_id_array = common.arrayList();

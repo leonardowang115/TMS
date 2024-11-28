@@ -424,12 +424,11 @@
   <choice category="lane_type_eumu" seq="100" value="TransferSendCustomer" label="中转仓发客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="YardSendCustomer" label="堆场发客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
-
   <!-- EUMU枚举-订单类型 -->
-  <choice category="order_type_eumu" seq="100" value="组件" label="组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="order_type_eumu" seq="100" value="支架" label="支架" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="order_type_eumu" seq="100" value="储能" label="储能" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="order_type_eumu" seq="100" value="原材料" label="原材料" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_type_eumu" seq="100" value="Module" label="组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_type_eumu" seq="100" value="Tracker" label="支架" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_type_eumu" seq="100" value="Storage" label="储能" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_type_eumu" seq="100" value="Material" label="原料" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 货代同步状态 -->
   <choice category="agent_sys_status_eumu" seq="100" value="New" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="agent_sys_status_eumu" seq="100" value="Synchronized" label="已同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -443,10 +442,10 @@
   <choice category="order_status_eumu" seq="100" value="Loaded" label="已配载" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!-- EUMU枚举-业务类型 -->
-  <choice category="business_type_eumu" seq="100" value="销售业务" label="销售业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="business_type_eumu" seq="100" value="调拨业务" label="调拨业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="business_type_eumu" seq="100" value="退运业务" label="退运业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="business_type_eumu" seq="100" value="售后业务" label="售后业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_eumu" seq="100" value="Sales" label="备货和销售" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_eumu" seq="100" value="Transfer" label="调拨" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_eumu" seq="100" value="Return" label="退货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_eumu" seq="100" value="AfterSales" label="RMA" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 附件类型 -->
   <!-- <choice category="attachment_type" seq="100" value="BL" label="提单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="attachment_type" seq="100" value="PackingList" label="打包清单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

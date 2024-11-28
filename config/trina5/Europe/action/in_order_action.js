@@ -82,9 +82,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
             rowNew.inco_term = row.order__inco_term;
-            rowNew.execute_bu = row.order__execute_bu;
-            rowNew.order_type = row.order__order_type;
-            rowNew.business_type = row.order__business_type;
+            // rowNew.execute_bu = row.order__execute_bu;
+            rowNew.order_type = "Module";// 订单类型默认组件
+            rowNew.business_type = "Sales";
             rowNew.lane_type = row.order__lane_type;
             rowNew.work_group = row.order__work_group;
             rowNew.owner = row.order__owner;
@@ -518,7 +518,10 @@ actions.new_order_save_append = function ($, namespace, request, response) {
             "data_source": "manual",
             "status": "New",
             "agent_sys_status": "New",
-            "last_update_date": $.now()
+            "bu": "EUMU",
+            "last_update_date": $.now(),
+            "order_type" : "Module",
+            "business_type" : "Sales"
         }
     });
 }
@@ -536,7 +539,9 @@ actions.new_order_defualt_inbound = function ($, namespace, request, response) {
             "agent_sys_status": "New",
             "lane_type": "Inbound",
             "bu": "EUMU",
-            "last_update_date": $.now()
+            "last_update_date": $.now(),
+            "order_type" : "Module",
+            "business_type" : "Sales"
         }
     });
 }
@@ -554,7 +559,9 @@ actions.new_order_defualt_outbound = function ($, namespace, request, response) 
             "agent_sys_status": "New",
             "lane_type": "Outbound",
             "bu": "EUMU",
-            "last_update_date": $.now()
+            "last_update_date": $.now(),
+            "order_type" : "Module",
+            "business_type" : "Sales"
         }
     });
 }
@@ -572,227 +579,13 @@ actions.new_order_defualt_direct = function ($, namespace, request, response) {
             "agent_sys_status": "New",
             "lane_type": "direct",
             "bu": "EUMU",
-            "last_update_date": $.now()
+            "last_update_date": $.now(),
+            "order_type" : "Module",
+            "business_type" : "Sales"
         }
     });
 }
 
-//获取海航（HIH）的token，在推送订单给海航时需要的token
-common.getHIHToken = function ($) {
-    // 查询是否已经有token
-    var token_row = $.queryService.select("adapter_token").eq("title", "订单推送海航Token").and("update_date >sysdate-1").find(); // 查询token数据
-    if (token_row) {
-        return token_row.token;
-    }
-    else {
-        var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "getHIHToken", common.hashMap());
-        result = JSON.parse(result);
-        var token = result.data.access_token;
-        var token_row_update = $.queryService.select("adapter_token").eq("title", "订单推送海航Token").find(); // 查询token数据
-        if (token_row_update) {
-            $.queryService.createUpdate("adapter_token").set("token", token).eq("id", token_row_update.id).update();// 更新token数据
-        }
-        else {
-            var token_map = common.hashMap();
-            token_map.title = "订单推送海航Token";
-            token_map.token = token;
-            $.queryService.insert("adapter_token", token_map); // 插入数据
-        }
-        return token;
-    }
-}
-
-// 订单发放
-actions.in_order_push = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    rows.forEach(function (row) {
-        if ((row.agent_name || "") == "") {
-            throw row.order_no + "未填写承运商，不能发放。"
-        }
-        // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
-        if (row.agent_name == "HIH") {//接口发放
-            common.order_push_hih($, row, response);
-        } else {//TMS内发放
-            $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
-        }
-    });
-}
-
-// 推送订单给海航(HIH)-使用adapter
-common.order_push_hih = function ($, row, response) {
-    row.isDelete = "0";
-    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
-    row.lines = lines;
-    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
-    row.attachments = attachments;
-    var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
-    // var repData = httpRequestResult.bodyText();
-    var jsonObj = JSON.parse(httpRequestResult);
-    if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", "HIH").set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
-        response.code = "refresh";
-        response.message = common.messageTransport($, "common.message.success", "操作完成");
-    } else {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", "HIH").set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
-        response.code = "refresh";
-        response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
-        return;
-    }
-}
-
-// 订单撤销发放
-actions.push_agent_revocation = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    rows.forEach(function (row) {
-        if (row.agent_sys_status == "NoNeedSync" || row.agent_sys_status == "SyncFailed") {// 无需同步、同步失败 时不需要调用接口
-            $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
-        } else if (row.agent_sys_status == "Synchronized") {
-            if (row.agent_name == "HIH") {
-                common.order_push_hih_revocation($, row, response);
-            } else {
-                throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
-            }
-        }
-        else {
-            throw "同步货代系统状态非已同步、同步失败、无需同步，不需要撤销发放。"
-        }
-    });
-}
-
-// 推送撤销订单给海航(HIH)
-common.order_push_hih_revocation = function ($, row, response) {
-    row.isDelete = "1";//删除标志为1-删除
-    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
-    row.lines = lines;
-    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
-    row.attachments = attachments;
-    var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
-    // 更新货代同步标志为未同步
-    var jsonObj = JSON.parse(httpRequestResult);
-    if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "撤销推送成功").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
-        // 更新订单行的已发货数量=0
-        // lines.forEach(function (line) {
-        //     $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", 0).eq("id", line.id).update();//更新订单信息
-        // });
-        response.code = "refresh";
-        response.message = common.messageTransport($, "common.message.success", "操作完成");
-    } else {//不管撤销同步接口失败与否，都标记为未发放
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "撤销推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
-        response.code = "refresh";
-        response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
-        return;
-    }
-}
-
-// 推送订单给海航(HIH)时将订单的map转换为json，在adapter接口配置中使用
-common.order_data_toJson = function ($, request, data) {
-    var token = "Bearer " + common.getHIHToken($);
-    var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
-    // var bodyArray = common.arrayList();
-    // datas.forEach(function (data) {
-    var row = common.hashMap();
-    row.isDelete = data.isDelete;
-    row.orderNo = data.order_no;
-    row.incoTerm = data.inco_term;
-    // row.opiNo = data.opi_no;
-    // row.customerPiNo = data.customer_pi_no;
-    row.customerName = data.customer_name;
-    row.orderType = data.order_type;
-    row.businessType = data.business_type;
-    row.laneType = data.lane_type;
-    row.workGroup = data.work_group;
-    row.executeBu = data.execute_bu;
-    row.owner = data.owner;
-    row.agentName = data.agent_name;
-    row.channel = data.channel;
-    row.totalQty = data.total_qty;
-    row.totalVolumn = data.total_volumn;
-    row.totalWeight = data.total_weight;
-    row.totalMw = data.total_mw;
-    row.shipLine = data.ship_line;
-    row.shipName = data.ship_name;
-    row.voyageNumber = data.voyage_number;
-    row.blNo = data.bl_no;
-    row.containerNo = data.container_no;
-    row.sealNo = data.seal_no;
-    row.originalEta = data.original_eta;
-    row.latestEta = data.latest_eta;
-    row.portOfSourceLocationName = data.source_port_name;
-    row.portOfSourceLocationCode = data.source_port_code;
-    row.sourceLocationId = data.source_location_id;
-    row.sourceLocationName = data.source_location_name;
-    row.sourLocationType = data.sour_location_type;
-    row.sourStockCode = data.sour_stock_code;
-    row.sourLocationCountry = data.sour_location_country;
-    row.sourLocationPostal = data.sour_location_postal;
-    row.sourLocationDescription = data.sour_location_description;
-    row.destLocationId = data.dest_location_id;
-    row.destLocationName = data.dest_location_name;
-    row.destLocationType = data.dest_location_type;
-    row.destStockCode = data.dest_stock_code;
-    row.destLocationCountry = data.dest_location_country;
-    row.destLocationPostal = data.dest_location_postal;
-    row.destLocationDescription = data.dest_location_description;
-    row.destLocationContact = data.dest_location_contact;
-    row.destLocationContactTel = data.dest_location_contact_tel;
-    row.destLocationContactEmail = data.dest_location_contact_email;
-    row.ownerRemark = data.owner_remark;
-    row.requestReleaseDate = data.request_release_date;
-    row.etd = data.etd;
-    row.atd = data.atd;
-    row.eta = data.eta;
-    row.ata = data.ata;
-    row.containerType = data.container_type;
-    row.totalPallets = data.total_pallets;
-    row.dischargeDate = data.discharge_date;
-    row.bu = data.bu;
-    row.dischargePortId = data.discharge_port_id;
-    row.dischargePortName = data.discharge_port_name;
-
-    var lineArray = common.arrayList();
-    data.lines.forEach(function (line) {
-        var line_row = common.hashMap();
-        line_row.orderLineNo = line.order_line_no;
-        line_row.releasesBatch = line.releases_batch;
-        line_row.lotNo = line.lot_no;
-        line_row.soNo = line.so_no;
-        line_row.soLineNo = line.so_line_no;
-        line_row.product = line.product;
-        line_row.productCategory1 = line.product_category1;
-        line_row.productCategory2 = line.product_category2;
-        line_row.productCategory3 = line.product_category3;
-        line_row.power = line.power;
-        line_row.pallets = line.pallets;
-        line_row.qtyPerPallet = line.qty_per_pallet;
-        line_row.qty = line.qty;
-        line_row.lineMw = line.line_mw;
-        line_row.weight = line.weight;
-        line_row.volumn = line.volumn;
-        line_row.soTax = line.so_tax;
-        line_row.customerPiNo = line.customer_pi_no;
-        line_row.location = line.location;
-        line_row.watts = line.watts;
-        line_row.interCompanyPo = line.inter_company_po;
-        lineArray.add(line_row);
-    });
-    row.tmsOrderDetailItemList = lineArray;
-    var attachmentArray = common.arrayList();
-    data.attachments.forEach(function (attachment) {
-        var attachment_row = common.hashMap();
-        attachment_row.attachmentLineNo = attachment.attachment_line_no;
-        attachment_row.attachmentType = attachment.attachment_type;
-        var file_list = attachment.attachment.split("=");
-        attachment_row.attachment = down_api + file_list[1];
-        attachmentArray.add(attachment_row);
-    });
-    if (attachmentArray.size() > 0) {
-        row.tmsOrderAttachmentItemList = attachmentArray;
-    }
-    request.bodyText(common.toJson(row), "application/json").header("Authorization", token);
-}
 
 // 设置订单发货仓库编码
 actions.set_sour_warehouse_code = function ($, namespace, request, reponse) {
@@ -808,7 +601,7 @@ actions.set_sour_warehouse_code = function ($, namespace, request, reponse) {
     }
 }
 
-// 设置订单收获仓库编码
+// 设置订单收货仓库编码
 actions.set_dest_warehouse_code = function ($, namespace, request, reponse) {
     var actionData = request.body;
     var rows = actionData.selectedRows;//当前页面的数据
@@ -820,6 +613,26 @@ actions.set_dest_warehouse_code = function ($, namespace, request, reponse) {
             value: rows[0]
         });
     }
+}
+
+// 批量修改SO
+actions.batch_modify_so = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;
+    $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", rows[0].id).update();// 更新数据
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
+// 修改承运商
+actions.modify_carrier = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;
+    $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新数据
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
 // 根据国内运单生产EU订单
@@ -887,46 +700,4 @@ actions.cn_shipment_gen_eu = function ($, namespace, request, response) {
     });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
-}
-
-// 批量修改SO
-actions.batch_modify_so = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    var aux = actionData.aux;
-    $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", rows[0].id).update();// 更新数据
-    response.code = "refresh";
-    response.message = common.messageTransport($, "common.message.success", "操作完成");
-}
-
-// 修改承运商
-actions.modify_carrier = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    var aux = actionData.aux;
-    $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新数据
-    response.code = "refresh";
-    response.message = common.messageTransport($, "common.message.success", "操作完成");
-}
-
-actions.send_carrier_email = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    if (rows.size() == 0) {
-        throw "未选择数据"
-    }
-    row = rows[0];
-    var insert_user = $.queryService.select("user").eq("user_gid", row.insert_user).find(); // 查询数据
-
-    var tos = common.arrayList();//收件人邮箱列表
-    tos.add(insert_user.email);// 添加收件人邮箱
-    var title = "天合光能电子邮件推送承运商";// 邮件标题
-    var email_code = "eu_email_account";// 邮件发送配置
-    var tms_url = "http://172.22.2.118:8080";
-    var content = "<p>***公司</p><p/><p>您好！你公司的订单已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
-    messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
-    response.code = 'refresh';
-    response.message = '操作完成';
-
-
 }

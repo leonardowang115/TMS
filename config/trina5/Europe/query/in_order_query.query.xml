@@ -1,5 +1,5 @@
-<query name="in_order_query" model="in_order" verboseName="订单" sql=" ((agent_id = (select u1.carrier from tri_user u1 where u1.user_gid=${user} and default_role_gid = 'DEFAULT.SERVPROV_PORTAL') and status in ('Released','Loading','Loaded')) or not exists ( select 1 from tri_user
-    where user_gid = ${user} and default_role_gid = 'DEFAULT.SERVPROV_PORTAL')) ">
+<query name="in_order_query" model="in_order" verboseName="订单" sql=" ((agent_id = (select u1.carrier from tri_user u1 where u1.user_gid=${user} and default_role_gid = 'DEFAULT.Europe_货代') and status in ('Released','Loading','Loaded')) or not exists ( select 1 from tri_user
+    where user_gid = ${user} and default_role_gid = 'DEFAULT.Europe_货代')) ">
     <item name="lines" model="in_order_line" localKey="id" referKey="order_id" orderBy="order_line_no" title="货物明细">
 
     </item>
@@ -12,4 +12,5 @@
     <join name="execbu" model="md_org_businessunit_query" localKey="execute_bu" referKey="code" fetch="name"/>
     <string name="line_count" isExp="true" dbColumn="(select count(1) line_count from tri_in_order_line t2 where t2.order_id = in_order_query.id)"/>
     <string name="attachment_count" isExp="true" dbColumn="(select count(1) line_count from tri_in_order_attachment t3 where t3.order_id = in_order_query.id)"/>
+    <string name="shipment_line_count" isExp="true" dbColumn="(select count(1) shipment_line_count from tri_in_shipment_line t4 where t4.order_id = in_order_query.id)"/>
 </query>

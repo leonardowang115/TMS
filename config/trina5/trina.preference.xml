@@ -7,5 +7,8 @@
         <preference name="ocrAppKey" maxScope="system" type="string" order="2" helpText="OCR应用keY"/>
         <preference name="ocrAppSecret" maxScope="system" type="string" order="3" helpText="OCR应用秘钥"/>
         <preference name="ocrServiceType" maxScope="system" type="string" order="4" helpText="OCR业务类型"/>
+      <!-- 国际so订单接口(erp) -->
+        <preference name="headMaxTime" maxScope="system" type="string" order="5" helpText="so头获取接口最新时间"/>
+        <preference name="lineMaxTime" maxScope="system" type="string" order="6" helpText="so明细获取接口最新时间"/>
     </category>
 </preferences>

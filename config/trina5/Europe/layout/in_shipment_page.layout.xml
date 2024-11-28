@@ -300,7 +300,7 @@
         <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
         <!-- <button title="查询最新" titleCode="titleCode" event="action" action="query_last" use="lw-button" permission="in_shipment_status_innersearch/action/query_last" auxJs="new Object({shipment_id:$.id})" noSelection="true"/> -->
       </toolbar>
-      <lw-quick-filter-form expand="true">
+      <!-- <lw-quick-filter-form expand="true">
         <lw-multiple-select name="is_last" title="是否最新" titleCode="layout.in_shipment_status_search.is_last" colspan="24" ignoreNameCheck="true" quickFilterOperator="in" quickFilterField="is_last" category="是否">
           <attribute name="initValueJs">
             <![CDATA[
@@ -308,7 +308,7 @@
             ]]>
           </attribute>
         </lw-multiple-select>
-      </lw-quick-filter-form>
+      </lw-quick-filter-form> -->
       <list use="lw-list" index="true" editColumn="false" height="200" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100" category="data_source" enabled="false"/>
         <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_status_search.agent_shipment_no" width="100"/>
