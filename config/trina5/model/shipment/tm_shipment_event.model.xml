@@ -11,7 +11,8 @@
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
-   <!-- 事件信息 -->
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+    <!-- 事件信息 -->
         <choice choicesCategory="ship_event_code" titleCode="model.tm_shipment_event.current_code"  length="200" name="current_code" nullable="true" primaryKey="false" verboseName="节点类型"/>
         <dateTime name="event_time" titleCode="model.tm_shipment_event.event_time" nullable="true" primaryKey="false" verboseName="节点时间"/>
         <string length="200" name="business_type" titleCode="model.tm_shipment_event.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
@@ -51,7 +52,6 @@
         <dateTime  name="arrive_customer_time" titleCode="model.tm_shipment_event.arrive_customer_time" nullable="true" primaryKey="false" verboseName="到达客户时间"/>        
         <dateTime  name="customer_sign_time" titleCode="model.tm_shipment_event.customer_sign_time" nullable="true" primaryKey="false" verboseName="客户签收时间"/>                
         <string length="200" name="remark" titleCode="model.tm_shipment_event.remark" nullable="true" primaryKey="false" verboseName="备注"/>
-        <string length="200" name="data_source" titleCode="model.tm_shipment_event.data_source" nullable="true" primaryKey="false" verboseName="数据来源"/>
         <string length="200" name="identify" titleCode="model.tm_shipment_event.identify" nullable="true" primaryKey="false" verboseName="身份验证"/>
         <dateTime  name="event_received_date" titleCode="model.tm_shipment_event.event_received_date" nullable="true" primaryKey="false" verboseName="上传时间"/>                
         <string length="200" name="image" titleCode="model.tm_shipment_event.image" nullable="true" primaryKey="false" verboseName="图片附件"/>
