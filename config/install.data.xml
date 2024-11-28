@@ -735,7 +735,12 @@
   <choice category="ding_task_result" seq="100" value="REFUSE" label="拒绝" insert_user="admin" domain_name="DEFAULT" />
   <choice category="ding_task_result" seq="100" value="REDIRECTED" label="转交" insert_user="admin" domain_name="DEFAULT" />
 
-
+  <!-- 业务区域 -->
+  <choice category="business_area" seq="100" value="中国" label="中国" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_area" seq="100" value="亚太" label="亚太" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_area" seq="100" value="中东非" label="中东非" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_area" seq="100" value="欧洲" label="欧洲" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_area" seq="100" value="北美" label="北美" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->

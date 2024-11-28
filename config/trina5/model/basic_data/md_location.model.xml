@@ -67,6 +67,7 @@
         <string length="100" name="country_es" titleCode="model.md_location.country_es" nullable="true" primaryKey="false" verboseName="国家西班牙语"/>
         <string length="100" name="country_it" titleCode="model.md_location.country_it" nullable="true" primaryKey="false" verboseName="国家意大利语"/>
         <string length="100" name="time_zone" titleCode="model.md_location.time_zone" nullable="true" primaryKey="false" verboseName="时区"/>
+        <string length="200" name="proxy_code" titleCode="model.md_location.proxy_code" nullable="true" primaryKey="false" verboseName="代理代码"/>
 
         <!--亿海蓝信息-->
         <string decimalPlaces="0" length="100" name="elane_code" titleCode="model.md_location.elane_code" nullable="true" primaryKey="false" verboseName="亿海蓝地点编码"/>

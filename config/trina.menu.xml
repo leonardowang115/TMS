@@ -52,7 +52,8 @@
        <item title="SRM装箱资料" link="/l/tm_pack_information_search"/>
        <item title="SRM国际支架发货通知" link="/l/tm_srm_shipping_advice_search"/>
        <item title="SRM国内支架发货通知" link="/l/tm_srm_shipping_advice_in_search"/>
-    </menu>
+       <item title="BPM发货通知" link="/l/tm_bpm_shipping_advice_search_main"/>
+     </menu>
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
     <item title="运输订单" link="/l/tm_order_release_search"/>
     <item title="运单" link="/l/tm_shipment_search"/>

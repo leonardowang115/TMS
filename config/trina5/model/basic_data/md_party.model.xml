@@ -41,6 +41,7 @@
         <string decimalPlaces="0" length="100" name="dmsid_svcgapae" titleCode="model.md_party.dmsid_svcgapae" nullable="true" primaryKey="false" verboseName="DMS-SVCG亚太客户编码"/>
         <string decimalPlaces="0" length="100" name="erp_operating_unit" titleCode="model.md_party.erp_operating_unit" nullable="true" primaryKey="false" verboseName="ERP业务实体分配ID"/>
         <string decimalPlaces="0" length="100" name="erp_operating_unit_en" titleCode="model.md_party.erp_operating_unit_en" nullable="true" primaryKey="false" verboseName="ERP业务实体分配Name"/>
+        <choice choicesCategory="business_area" decimalPlaces="0" length="100" name="business_area" titleCode="model.md_party.business_area" nullable="true" primaryKey="false" verboseName="业务区域"/>
 
     </fields>
 </model>
