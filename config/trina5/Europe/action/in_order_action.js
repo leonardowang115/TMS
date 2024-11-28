@@ -82,9 +82,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
             rowNew.inco_term = row.order__inco_term;
-            rowNew.execute_bu = row.order__execute_bu;
-            rowNew.order_type = row.order__order_type;
-            rowNew.business_type = row.order__business_type;
+            // rowNew.execute_bu = row.order__execute_bu;
+            rowNew.order_type = "Module";// 订单类型默认组件
+            rowNew.business_type = "Sales";
             rowNew.lane_type = row.order__lane_type;
             rowNew.work_group = row.order__work_group;
             rowNew.owner = row.order__owner;
@@ -518,7 +518,10 @@ actions.new_order_save_append = function ($, namespace, request, response) {
             "data_source": "manual",
             "status": "New",
             "agent_sys_status": "New",
-            "last_update_date": $.now()
+            "bu": "EUMU",
+            "last_update_date": $.now(),
+            "order_type" : "Module",
+            "business_type" : "Sales"
         }
     });
 }
@@ -536,7 +539,9 @@ actions.new_order_defualt_inbound = function ($, namespace, request, response) {
             "agent_sys_status": "New",
             "lane_type": "Inbound",
             "bu": "EUMU",
-            "last_update_date": $.now()
+            "last_update_date": $.now(),
+            "order_type" : "Module",
+            "business_type" : "Sales"
         }
     });
 }
@@ -554,7 +559,9 @@ actions.new_order_defualt_outbound = function ($, namespace, request, response) 
             "agent_sys_status": "New",
             "lane_type": "Outbound",
             "bu": "EUMU",
-            "last_update_date": $.now()
+            "last_update_date": $.now(),
+            "order_type" : "Module",
+            "business_type" : "Sales"
         }
     });
 }
@@ -572,7 +579,9 @@ actions.new_order_defualt_direct = function ($, namespace, request, response) {
             "agent_sys_status": "New",
             "lane_type": "direct",
             "bu": "EUMU",
-            "last_update_date": $.now()
+            "last_update_date": $.now(),
+            "order_type" : "Module",
+            "business_type" : "Sales"
         }
     });
 }

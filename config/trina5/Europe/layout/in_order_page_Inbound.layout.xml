@@ -9,7 +9,7 @@
     <!-- 撤销发放：已发放状态 -->
     <button title="撤销发放" titleCode="layout.in_order_page_Inbound.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh"/>
     <!-- 创建运单：已发放状态 -->
-    <button title="创建运单" titleCode="layout.in_order_page_Inbound.create_shipment" event="action" action="order_create_shipment"  use="lw-button"  permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh"/>
+    <button title="创建运单" titleCode="layout.in_order_page_Inbound.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh"/>
     <button title="修改承运商" titleCode="layout.in_order_page_Inbound.modify_carrier" event="action" action="modify_carrier" use="lw-button" dialogSize="tiny" enabledByStatus="edit" permission="in_order_search/action/modify_carrier" enabledJs="($.status||'New')=='New'">
       <lw-form>
         <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="22" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" ignoreNameCheck="true"/>
@@ -45,15 +45,21 @@
     <field use="lw-text" name="container_type" title="集装箱类型" titleCode="layout.in_order_page.container_type" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'"/>
     <field use="lw-text" name="container_no" title="集装箱号" titleCode="layout.in_order_page.container_no" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'"/>
     <field use="lw-text" name="seal_no" title="铅封号" titleCode="layout.in_order_page.seal_no" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'"/>
+
     <field use="lw-text" name="bl_no" title="提单号" titleCode="layout.in_order_page.bl_no" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'"/>
     <field use="lw-text" name="voyage_number" title="航次" titleCode="layout.in_order_page.voyage_number" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'"/>
     <field use="lw-date" name="discharge_date" title="目的港实际卸船时间" titleCode="layout.in_order_page.discharge_date" colspan="8" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" editable="true" type="date" labelWidth="120"/>
+
     <field use="lw-text" name="total_pallets" title="总托数" titleCode="layout.in_order_page.total_pallets" colspan="8" editable="false" enabled="false"/>
     <field use="lw-text" name="total_qty" title="总数量" titleCode="layout.in_order_page.total_qty" colspan="8" editable="false" enabled="false"/>
     <field use="lw-text" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'"/>
+
     <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="8" enabled="false" editable="false"/>
     <field use="lw-text" name="attachment_count" title="附件数" titleCode="layout.in_order_page.attachment_count" colspan="8" enabledJs="false" editable="false" />
     <field use="lw-text" name="release_count" title="放货次数" titleCode="layout.in_order_page.release_count" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
+
+    <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_order_page.order_type" colspan="8" editable="true" category="order_type_eumu" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
+    <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_order_page.business_type" colspan="8" editable="true" category="business_type_eumu" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
     <field use="lw-text" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" colspan="8" enabled="false" />
     <field use="lw-date" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="8" enabledJs="false" />
     <field use="lw-text" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" colspan="8" enabledJs="false" />
@@ -90,5 +96,5 @@
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="attachments"/>
     </div>
   </div>
- 
+
 </layout>

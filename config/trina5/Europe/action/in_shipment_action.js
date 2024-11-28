@@ -332,9 +332,9 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
     var shipment_row = $.queryService.select("in_shipment").eq("id", line_row.shipment_id).find(); // 查询数据
     // 判断运单运输段类型是否为入库、出库或者收货地类型是否为客户
     if (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.dest_location_type == "Customer") {
-        var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_shipment_line where order_line_id = " + line_row.order_line_id + " "); // 查询数据
-        var total_qty = updateLists[0].qty - line_row.qty;
-        // 删除接口运单的明细时更新订单的已配载数量，已发运数量不需要处理
+        var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_shipment_line where order_line_id = " + line_row.order_line_id + " "); // 查询数据订单行已配载的件数
+        var total_qty = updateLists[0].qty - line_row.qty;//订单行已配载的件数-当前运单行的件数=剩下已配载的件数
+        // 删除接口运单的明细时更新订单的已配载数量
         $.queryService.createUpdate("in_order_line").set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
         var order_row = $.queryService.select("in_order_query").eq("id", line_row.order_id).find(); // 查询订单数据
         if (order_row.loaded_qty || 0 == 0) {
@@ -342,6 +342,14 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
         }
         else {
             $.queryService.createUpdate("in_order").set("status", "Loading").eq("id", line_row.order_id).update();// 更新数据
+        }
+    }
+    else {
+        // 如果时直发（从港口发出）
+        if (shipment_row.lane_type == "PortSendTransfer" || shipment_row.lane_type == "PortSendYard")
+            var lines = $.queryService.select("in_shipment_line").eq("order_id", line_row.order_id).ne("id",line_row.id).findAll(); // 查询订单数据
+        if(lines.size()>0){
+            throw "需要先删除后续执行的运单，最后才能删除港口发出的运单。"
         }
     }
 }

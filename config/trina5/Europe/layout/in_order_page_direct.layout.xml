@@ -7,7 +7,7 @@
     <!-- 发放：新增状态，且已填写承运商 -->
     <button title="发放" titleCode="layout.in_order_page_direct.in_order_release" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_direct.refresh"/>
     <!-- 撤销发放：已发放状态，且未生成运单 -->
-    <button title="撤销发放" titleCode="layout.in_order_page_direct.cancel_release" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/cancel_release" enabledByStatus="edit" enabledJs="$.status=='Released' &amp;&amp; $.shipment_line_count==0" afterActionEvents="in_order_page_direct.refresh"/>
+    <button title="撤销发放" titleCode="layout.in_order_page_direct.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit" enabledJs="$.status=='Released' &amp;&amp; $.shipment_line_count==0" afterActionEvents="in_order_page_direct.refresh"/>
     <!-- 创建运单：已发放状态，部分配载状态 -->
     <button title="创建运单" titleCode="layout.in_order_page_direct.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'||$.status=='Loading'" afterActionEvents="in_order_page_direct.refresh"/>
     <button title="批量修改SO" titleCode="layout.in_order_page_direct.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledByStatus="edit" permission="in_order_search/action/batch_modify_so">
@@ -32,24 +32,34 @@
     <field use="lw-auto" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'"/>
     <field use="lw-auto" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="discharge_port_id,discharge_port_name" matchFields="name" valueField="discharge_port_id" optionLabelField="discharge_port_name" selectionOnly="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+
     <field use="lw-date" name="etd" title="计划发运日期" titleCode="layout.in_order_page.etd" colspan="8" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" editable="true" type="date"/>
     <field use="lw-date" name="atd" title="实际发运日期" titleCode="layout.in_order_page.atd" colspan="8" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+
     <field use="lw-date" name="eta" title="计划到达日期" titleCode="layout.in_order_page.eta" colspan="8" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" editable="true" type="date"/>
     <field use="lw-date" name="ata" title="实际到达日期" titleCode="layout.in_order_page.ata" colspan="8" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+
     <field use="lw-text" name="container_type" title="集装箱类型" titleCode="layout.in_order_page.container_type" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-text" name="container_no" title="集装箱号" titleCode="layout.in_order_page.container_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-text" name="seal_no" title="铅封号" titleCode="layout.in_order_page.seal_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+
     <field use="lw-text" name="bl_no" title="提单号" titleCode="layout.in_order_page.bl_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-text" name="voyage_number" title="航次" titleCode="layout.in_order_page.voyage_number" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+
     <field use="lw-text" name="total_pallets" title="总托数" titleCode="layout.in_order_page.total_pallets" colspan="8" editable="false" enabled="false"/>
     <field use="lw-text" name="total_qty" title="总数量" titleCode="layout.in_order_page.total_qty" colspan="8" editable="false" enabled="false"/>
     <field use="lw-text" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true"/>
+
     <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="8" enabled="false" editable="false"/>
     <field use="lw-text" name="attachment_count" title="附件数" titleCode="layout.in_order_page.attachment_count" colspan="8" enabledJs="false" editable="false"/>
     <field use="lw-text" name="release_count" title="放货次数" titleCode="layout.in_order_page.release_count" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
+
+    <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_order_page.order_type" colspan="8" editable="true" category="order_type_eumu" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
+    <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_order_page.business_type" colspan="8" editable="true" category="business_type_eumu" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
+
     <field use="lw-text" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" colspan="8" enabled="false"/>
     <field use="lw-date" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="8" enabledJs="false"/>
     <field use="lw-text" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" colspan="8" enabledJs="false"/>

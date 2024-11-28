@@ -39,7 +39,7 @@
     <button title="发放" titleCode="layout.in_order_search.in_order_release" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' || !data.agent_name){a++;return false}}); if($.selection.length==0){a++;} a==0"/>
     <!-- <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/> -->
     <!-- 发放：非已发放不允许，已生成运单不允许 -->
-    <button title="撤销发放" titleCode="layout.in_order_search.in_order_release" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'||data.shipment_line_count>0){a++;return false}}); if($.selection.length==0){a++;} a==0"/>
+    <button title="撤销发放" titleCode="layout.in_order_search.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'||data.shipment_line_count>0){a++;return false}}); if($.selection.length==0){a++;} a==0"/>
     <!-- 生成运单：不同段类型不允许，非已发放且非部分配载不允许， -->
     <button title="生成运单" titleCode="layout.in_order_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++} }); if($.selection.length==0){a++;} a==0" dialogSize="tiny" auxJs="$$.create_shipment_dataset.currentData">
       <attribute name="onClickJs">
@@ -50,9 +50,8 @@
       </attribute>
       <lw-form datasetName="create_shipment_dataset">
         <!-- lane_type -->
-        <field use="lw-select" name="lane_type" title="运输段类型" colspan="24"  ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" choicesJs="var choices;
-        if($$.in_order_search.selection[0].shipment_line_count==0){choices=[{label: '港口直发客户', value: 'direct'}, {label: '港口发中转仓', value:'PortSendTransfer'}, {label: '港口发堆场', value:'PortSendYard'}];}else{choices=[{label: '中转仓发中转仓', value: 'TransferSendTransfer'}, {label: '中转仓发堆场', value:'TransferSendYard'}, {label: '堆场仓发堆场', value:'YardSendYard'}, {label: '堆场发中转仓', value:'YardSendTransfer'}, {label: '中转仓发客户', value:'TransferSendCustomer'}, {label: '堆场发客户', value:'YardSendCustomer'}];}choices;"/>
-        <!--category="lane_type_eumu"  choicesJs="var choices=[{label: '是', value: 'T'}, {label: '否', value:'F'}];choices;" defaultValueJs="var a1=''; if($$.in_order_search.selection[0].lane_type!='direct'){a1=$.selection[0].lane_type;}a1;"-->
+        <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" choicesJs="var choices; if($$.in_order_search.selection[0].shipment_line_count==0){choices=[{label: '港口直发客户', value: 'direct'}, {label: '港口发中转仓', value:'PortSendTransfer'}, {label: '港口发堆场', value:'PortSendYard'}];}else{choices=[{label: '中转仓发中转仓', value: 'TransferSendTransfer'}, {label: '中转仓发堆场', value:'TransferSendYard'}, {label: '堆场仓发堆场', value:'YardSendYard'}, {label: '堆场发中转仓', value:'YardSendTransfer'}, {label: '中转仓发客户', value:'TransferSendCustomer'}, {label: '堆场发客户', value:'YardSendCustomer'}];}choices;"/>
+        <!--category="lane_type_eumu" choicesJs="var choices=[{label: '是', value: 'T'}, {label: '否', value:'F'}];choices;" defaultValueJs="var a1=''; if($$.in_order_search.selection[0].lane_type!='direct'){a1=$.selection[0].lane_type;}a1;"-->
         <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="$$.in_order_search.selection[0].lane_type=='Outbound'||($$.in_order_search.selection[0].lane_type=='direct' &amp;&amp; $$.in_order_search.selection[0].shipment_line_count>0)" ignoreNameCheck="true" editable="true" />
         <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
@@ -80,6 +79,8 @@
     <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
+    <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.in_order_search.order_type" width="100"/>
+    <field use="lw-list-label" name="business_type_label" title="业务类型" titleCode="layout.in_order_search.business_type" width="100"/>
     <!-- <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/> -->
 
     <field use="lw-list-label" name="channel_label" title="渠道" titleCode="layout.in_order_search.channel" width="100"/>
@@ -101,8 +102,7 @@
     <!-- <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_order_search.total_volumn" width="100"/>
     <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.in_order_search.total_weight" width="100"/>
     <field use="lw-list-label" name="agent_sys" title="同步货代系统" titleCode="layout.in_order_search.agent_sys" width="100"/>
-    <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.in_order_search.order_type" width="100"/>
-    <field use="lw-list-label" name="business_type_label" title="业务类型" titleCode="layout.in_order_search.business_type" width="100"/>
+
     <field use="lw-list-label" name="work_group" title="物流工作组" titleCode="layout.in_order_search.work_group" width="100"/>
     <field use="lw-list-label" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_search.ship_line" width="100"/>
     <field use="lw-list-label" name="ship_name" title="船名" titleCode="layout.in_order_search.ship_name" width="100"/>
@@ -200,8 +200,8 @@
         <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
         <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
         <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
-        <field use="lw-list-label" name="line_mw" title="MW" titleCode="layout.in_order_line_search.line_mw" width="100"/>
         <field use="lw-list-label" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
+        <field use="lw-list-label" name="line_mw" title="MW" titleCode="layout.in_order_line_search.line_mw" width="100"/>
         <field use="lw-list-label" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
         <field use="lw-list-label" name="so_tax" title="TAX" titleCode="layout.in_order_line_search.so_tax" width="100"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>

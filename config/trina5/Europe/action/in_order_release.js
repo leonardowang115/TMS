@@ -228,11 +228,13 @@ common.send_release_email_to_carrier = function ($, row) {
         var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
         var tos = common.arrayList();//收件人邮箱列表
         agent_users.forEach(function (agent_user) {
-            tos.add(agent_user.email);// 添加收件人邮箱
+            if (agent_user.email) {
+                tos.add(agent_user.email);// 添加收件人邮箱
+            }
         });
-        var title = "天合光能订单【" + row.order_no + "】已发放";// 邮件标题
-        var email_code = "eu_email_account";// 邮件发送配置
-        if (agent_users.size() > 0 && email_code) {
+        if (tos.size() > 0) {
+            var title = "天合光能订单【" + row.order_no + "】已发放";// 邮件标题
+            var email_code = "eu_email_account";// 邮件发送配置
             var tms_url = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080");
             var content = "<p>" + row.agent_name + "：</p><p/><p>您好！你公司的订单【" + row.order_no + "】已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
             messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
@@ -246,11 +248,13 @@ common.send_cancel_release_email_to_carrier = function ($, row) {
         var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
         var tos = common.arrayList();//收件人邮箱列表
         agent_users.forEach(function (agent_user) {
-            tos.add(agent_user.email);// 添加收件人邮箱
+            if (agent_user.email) {
+                tos.add(agent_user.email);// 添加收件人邮箱
+            }
         });
-        var title = "天合光能订单【" + row.order_no + "】已撤销";// 邮件标题
-        var email_code = "eu_email_account";// 邮件发送配置
-        if (agent_users.size() > 0 && email_code) {
+        if (tos.size() > 0) {
+            var title = "天合光能订单【" + row.order_no + "】已撤销";// 邮件标题
+            var email_code = "eu_email_account";// 邮件发送配置
             var tms_url = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080");
             var content = "<p>" + row.agent_name + "：</p><p/><p>您好！你公司的订单【" + row.order_no + "】已撤销，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
             messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码

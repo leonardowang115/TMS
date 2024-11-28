@@ -37,6 +37,8 @@
     <field use="lw-text" name="attachment_count" title="附件数" titleCode="layout.in_order_page.attachment_count" colspan="8" enabledJs="false" editable="false" />
     <field use="lw-text" name="release_count" title="放货次数" titleCode="layout.in_order_page.release_count" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
 
+    <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_order_page.order_type" colspan="8" editable="true" category="order_type_eumu" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
+    <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_order_page.business_type" colspan="8" editable="true" category="business_type_eumu" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
     <field use="lw-text" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" colspan="8" enabled="false" />
     <field use="lw-date" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="8" enabledJs="false" />
     <field use="lw-text" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" colspan="8" enabledJs="false" />
