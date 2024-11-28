@@ -4,67 +4,62 @@
         <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit,view"  />
     </lw-toolbar>
     <lw-form>
-        <lw-text name="ob__order_base_xid" title="基础订单号" colspan="6"  enabled="true"  />
-        <lw-text name="shipment_xid" title="运单编号" colspan="6" enabled="true"  />
+        <lw-text name="order_base_no" title="基础订单号" colspan="6"  enabled="true"  />
+        <lw-text name="shipment_no" title="运单编号" colspan="6" enabled="true"  />
         <lw-text name="current_node_label" title="当前节点" colspan="6"  enabled="true" />
-        <lw-text name="serv__location_xid" title="承运商" colspan="6" enabled="true"  />
-        <lw-text name="sour__location_xid" title="始发地" colspan="6"  enabled="true"  />
-        <lw-text name="dest__location_xid" title="目的地" colspan="6" enabled="true"   />
+        <lw-text name="carrier" title="承运商" colspan="6" enabled="true"  />
+        <lw-text name="source_location_name" title="始发地" colspan="6"  enabled="true"  />
+        <lw-text name="dest_location_name" title="目的地" colspan="6" enabled="true"   />
         <lw-text name="rate__rate_geo_xid" title="运输价格标识" colspan="6"  enabled="true"/>
         <lw-text name="equ__equipment_group_xid" title="运输工具" colspan="6" enabled="true"/>
-        <lw-text name="vessel__vessel_xid" title="船公司" colspan="6"  enabled="true"/>
-        <lw-text name="attribute1" title="提单号" colspan="6"  enabled="true"  />
-        <lw-text name="attribute12" title="托书/订舱号" colspan="6" enabled="true"  />
-        <lw-text name="attribute11" title="车牌号" colspan="6"  enabled="true" />
-        <lw-text name="attribute9" title="司机" colspan="6" enabled="true"  />
-        <lw-text name="attribute10" title="司机电话" colspan="6"  enabled="true"  />
-        <lw-text name="attribute13" title="集装箱号" colspan="6" enabled="true"   />
-        <lw-text name="attribute16" title="铅封号" colspan="6"  enabled="true"/>
+        <lw-text name="shipowner" title="船公司" colspan="6"  enabled="true"/>
+        <lw-text name="bl_no" title="提单号" colspan="6"  enabled="true"  />
+        <lw-text name="booking_no" title="托书/订舱号" colspan="6" enabled="true"  />
+        <lw-text name="truck_no" title="车牌号" colspan="6"  enabled="true" />
+        <lw-text name="driver_name" title="司机" colspan="6" enabled="true"  />
+        <lw-text name="driver_tel" title="司机电话" colspan="6"  enabled="true"  />
+        <lw-text name="container_no" title="集装箱号" colspan="6" enabled="true"   />
+        <lw-text name="seal_no" title="铅封号" colspan="6"  enabled="true"/>
         <lw-text name="equ__equipment_group_xid" title="运输工具" colspan="6" enabled="true"/>
-        <lw-text name="attribute8" title="船名船次" colspan="6"  enabled="true"/>
-        <lw-text name="total_weight" title="总毛重" colspan="6"  enabled="true"/>
-        <lw-text name="total_volume" title="总体积" colspan="6"  enabled="true"  />
-        <lw-text name="total_item_package_count" title="总数量" colspan="6" enabled="true"   />
-        <lw-text name="total_ship_unit_count" title="总托数" colspan="6"  enabled="true"/>
-        <lw-text name="attribute3" title="结算公司" colspan="6" enabled="true"/>
-        <lw-text name="attribute4" title="成本中心" colspan="6"  enabled="true"/>
-        <lw-date name="attribute_date2"  title="预计提货时间" colspan="6"  />
-        <lw-date name="attribute_date3" title="实际提货时间" colspan="6" enabled="true" />
-        <lw-date name="attribute_date4" title="预计到达时间" colspan="6" enabled="true" />
-        <lw-date name="attribute_date5" title="实际到达时间" colspan="6" enabled="true" />
+        <lw-text name="m_vsl_voy" title="船名船次" colspan="6"  enabled="true"/>
+        <lw-text name="weight" title="总毛重" colspan="6"  enabled="true"/>
+        <lw-text name="volume" title="总体积" colspan="6"  enabled="true"  />
+        <lw-text name="qty" title="总数量" colspan="6" enabled="true"   />
+        <lw-text name="pallets" title="总托数" colspan="6"  enabled="true"/>
+        <lw-text name="clearing_company" title="结算公司" colspan="6" enabled="true"/>
+        <lw-text name="cost_center" title="成本中心" colspan="6"  enabled="true"/>
+        <lw-date name="local_etd"  title="预计提货时间" colspan="6"  />
+        <lw-date name="local_atd" title="实际提货时间" colspan="6" enabled="true" />
+        <lw-date name="local_eta" title="预计到达时间" colspan="6" enabled="true" />
+        <lw-date name="local_ata" title="实际到达时间" colspan="6" enabled="true" />
         <lw-date name="m_etd" title="预计开船时间" colspan="6" enabled="true" />
-        <lw-date name="attribute_date8" title="预计到港时间" colspan="6"  enabled="true"/>
-        <lw-date name="attribute_date6" title="驳船预计开船时间" colspan="6" enabled="true" />
+        <lw-date name="m_eta" title="预计到港时间" colspan="6"  enabled="true"/>
+        <lw-date name="f_etd" title="驳船预计开船时间" colspan="6" enabled="true" />
         <lw-date name="f_eta" title="驳船预计到港时间" colspan="6"  enabled="true"/>
         <lw-date name="m_atd" title="实际开船时间" colspan="6"  enabled="true"/>
-        <lw-date name="attribute_date9" title="实际到港时间" colspan="6"  enabled="true"/>
+        <lw-date name="m_ata" title="实际到港时间" colspan="6"  enabled="true"/>
         <lw-date name="actual_arrival_factory_time" title="实际到厂时间" colspan="6"  enabled="true"/>
         <lw-date name="empty_container_finish_time" title="提空箱时间" colspan="6"  enabled="true"/>
         <lw-text name="empty_container_address" title="提空箱地址" colspan="6"  enabled="true"/>
-        <lw-text name="parcel_zone" title="订单类型" colspan="6" enabled="true"  />
-        <lw-text name="attribute_number4_label" title="运单类型" colspan="6"  enabled="true" />
-        <lw-text name="time_in_factory_t" title="在厂时长(天)" colspan="6" enabled="true"/>
-        <lw-text name="time_in_transit_t" title="在途时长(天)" colspan="6"  enabled="true"/>
-        <lw-text name="goods_in_transit_t" title="提货在途时间(天)"   colspan="6"  enabled="true"  />
-        <lw-text name="transit_port" title="中转港"   colspan="6"  enabled="true"  />
+        <lw-text name="order_type" title="订单类型" colspan="6" enabled="true"  />
+        <lw-text name="shipment_type_label" title="运单类型" colspan="6"  enabled="true" />
+        <lw-text name="transit_port_name" title="中转港"   colspan="6"  enabled="true"  />
 
     </lw-form>
     <div use="lw-tabs" colspan="24">
-        <lw-inner-search name="node_details" title="节点明细" query="ship_event" keyFields="" relationField="shipment_gid" loadData="true">
+        <lw-inner-search name="node_details" title="节点明细" query="tm_shipment_event" keyFields="" relationField="shipment_id" loadData="true">
             <list use="lw-list" multiple="false" index="true" height="260" addJs="false" removeJs="false">
-                <field use="lw-list-label" width="120" name="id" title="唯一编号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="data_source_label" title="数据来源" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="bl_event_code_label" title="节点类型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="event_date" title="节点时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="time_type_label" title="时间类型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="elane_event_code" title="亿海蓝节点代码" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="container_status_label" title="集装箱状态" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="event_status_label" title="港口类型" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="event_type_label" title="运输工具类型" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="150" name="location_code" title="门户编码" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="container_status" title="集装箱状态" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="event_status" title="港口类型" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="equipment_type" title="运输工具类型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="location_name" title="运输点名称" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="car_number" title="车牌号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="driver" title="司机" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="truck_no" title="车牌号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="driver_name" title="司机" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="driver_tel" title="司机电话" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="container_no" title="集装箱号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="lead_seal_number" title="铅封号" ignoreNameCheck="true"/>
@@ -75,12 +70,12 @@
                 <field use="lw-list-label" width="150" name="actual_delivery_time" title="实际出厂时间" ignoreNameCheck="true" type="datetime"/>
                 <field use="lw-list-label" width="150" name="actual_dest_port_time" title="实际到达时间(进港)" ignoreNameCheck="true" type="datetime"/>
                 <field use="lw-list-label" width="120" name="actual_shipment_time" title="实际装船日期" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="actual_sail_time" title="实际开船时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="atd" title="实际开船时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="etd" title="预计开船时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="f_etd" title="驳船预计开船时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="eta" title="预计到港时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="f_eta" title="驳船预计到港时间" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="actual_arrive_port_time" title="实际到港时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="ata" title="实际到港时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="actual_clearance_time" title="实际清关时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="destination_pickup_time" title="目的港提箱时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="back_empty_box_time" title="还空箱时间" ignoreNameCheck="true" type="date"/>
