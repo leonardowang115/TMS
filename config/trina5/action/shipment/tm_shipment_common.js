@@ -128,7 +128,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
             event_update_map.put("data_source",data_source);
             event_update_map.put("business_type",shipment_list[i].business_type);
             event_update_map.put("identify",$.userName);
-            event_update_map.put("shipment_id",shipment_list[i].shipment_id);
+            event_update_map.put("shipment_id",shipment_list[i].id);
             event_update_map.put("shipment_no",shipment_list[i].shipment_no);
             $.queryService.insert("tm_shipment_event",event_update_map);
             //记录要更新的运单号
