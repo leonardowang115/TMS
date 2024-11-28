@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_bpm_shipping_advice_line" name="tm_bpm_shipping_advice_line_query" verboseName="tm_bpm_shipping_advice_line_query" sql="">
+</query>

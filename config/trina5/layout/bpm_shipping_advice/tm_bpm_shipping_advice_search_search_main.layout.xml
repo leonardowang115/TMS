@@ -1,0 +1,10 @@
+<layout title="发货通知" titleCode="layout.tm_bpm_shipping_advice_search_main" use="lw-layouts">
+    <dataset name="line1" query="tm_bpm_shipping_advice_line" master="true" dynamic="true">
+        <restriction shipping_advice_id.in.1="!var a= $$.tm_bpm_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细1为=====',b);console.log('$$=====',$$);b;"/>
+    </dataset>
+    <layout name="tm_bpm_shipping_advice_search_main" query="tm_bpm_shipping_advice_query" use="lw-inner-page">
+        <lw-tabs filter="IncludeFilter" _include="tm_bpm_shipping_advice_search_head"/>
+        <lw-tabs filter="IncludeFilter" _include="tm_bpm_shipping_advice_search_line"/>
+    </layout>
+
+</layout>
