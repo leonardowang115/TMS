@@ -13,6 +13,7 @@
         <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_warehouse_all_search.field.english_name"/>
         <field use="lw-list-label" width="100" name="type_label" title="位置类型" titleCode="layout.md_warehouse_all_search.field.type"/>
         <field use="lw-list-label" width="100" name="is_active_label" title="是否生效" titleCode="layout.md_warehouse_all_search.field.is_active"/>
+        <field use="lw-list-label" width="120" name="proxy_code" title="代理代码" titleCode="layout.md_warehouse_all_search.field.proxy_code"/>
         <field use="lw-list-label" width="100" name="data_source_label" title="数据来源" titleCode="layout.md_warehouse_all_search.field.data_source"/>
         <field use="lw-list-label" width="150" name="warehouse_code" title="所属仓库代码" titleCode="layout.md_warehouse_all_search.field.warehouse_code"/>
         <field use="lw-list-label" width="150" name="warehouse_name" title="所属仓库名称" titleCode="layout.md_warehouse_all_search.field.warehouse_name"/>
