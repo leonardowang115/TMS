@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="line" use="lw-search-layout" title="BPM发货通知明细" titleCode="layout.tm_bpm_shipping_advice_search_line" query="tm_bpm_shipping_advice_query" keyFields="shipping_advice_line_no" loadData="true" aggregationFields="">
+<layout name="line" use="lw-search-layout" title="BPM发货通知明细" titleCode="layout.tm_bpm_shipping_advice_search_line" query="tm_bpm_shipping_advice_query" keyFields="shipping_advice_line_no" loadData="true">
+
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line" title="明细行" query="tm_bpm_shipping_advice_line_query" keyFields="" loadData="true">
             <dataset name="line" query="tm_bpm_shipping_advice_query" master="true" dynamic="true">
@@ -19,7 +20,7 @@
                 <field use="lw-list-label" width="120" name="pallets" title="托盘数" titleCode="layout.tm_bpm_shipping_advice_search_line.field.pallets" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="qty_per_pallet" title="单拖片数" titleCode="layout.tm_bpm_shipping_advice_search_line.field.qty_per_pallet" ignoreNameCheck="true" enabledJs="true" required="true"/>
                 <field use="lw-list-label" width="120" name="ctr" title="CTR" titleCode="layout.tm_bpm_shipping_advice_search_line.field.ctr" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="vehicle_transfer_volume" title="整车调拨量（玻璃参考）" titleCode="layout.tm_bpm_shipping_advice_search_line.field.vehicle_transfer_volume" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="200" name="vehicle_transfer_volume" title="整车调拨量（玻璃参考）" titleCode="layout.tm_bpm_shipping_advice_search_line.field.vehicle_transfer_volume" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="length" title="长度" titleCode="layout.tm_bpm_shipping_advice_search_line.field.length" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="width" title="宽度" titleCode="layout.tm_bpm_shipping_advice_search_line.field.width" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="height" title="高度" titleCode="layout.tm_bpm_shipping_advice_search_line.field.height" ignoreNameCheck="true"/>
@@ -43,9 +44,9 @@
                 <field use="lw-list-label" width="120" name="source_location_province" title="提货地省份" titleCode="layout.tm_bpm_shipping_advice_search_line.field.source_location_province" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_city" title="提货地市" titleCode="layout.tm_bpm_shipping_advice_search_line.field.source_location_city" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_district" title="提货地区/县" titleCode="layout.tm_bpm_shipping_advice_search_line.field.source_location_district" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="source_location_detail" title="提货地详细地址" titleCode="layout.tm_bpm_shipping_advice_search_line.field.source_location_detail" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="source_location_detail" title="提货地详细地址" titleCode="layout.tm_bpm_shipping_advice_search_line.field.source_location_detail" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_contact" title="提货联系人姓名" titleCode="layout.tm_bpm_shipping_advice_search_line.field.source_location_contact" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="source_location_contact_phone" title="提货联系人电话" titleCode="layout.tm_bpm_shipping_advice_search_line.field.source_location_contact_phone" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="source_location_contact_phone" title="提货联系人电话" titleCode="layout.tm_bpm_shipping_advice_search_line.field.source_location_contact_phone" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_bpm_shipping_advice_search_line.field.port_of_dest_location_name" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_name" title="送货地名称" titleCode="layout.tm_bpm_shipping_advice_search_line.field.dest_location_name" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_postal_code" title="送货地邮编" titleCode="layout.tm_bpm_shipping_advice_search_line.field.dest_location_postal_code" ignoreNameCheck="true"/>
@@ -54,7 +55,7 @@
                 <field use="lw-list-label" width="120" name="dest_location_district" title="送货地区/县" titleCode="layout.tm_bpm_shipping_advice_search_line.field.dest_location_district" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_detail" title="送货地详细地址" titleCode="layout.tm_bpm_shipping_advice_search_line.field.dest_location_detail" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_contact" title="送货联系人姓名" titleCode="layout.tm_bpm_shipping_advice_search_line.field.dest_location_contact" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="dest_location_contact_phone" title="送货联系人电话" titleCode="layout.tm_bpm_shipping_advice_search_line.field.dest_location_contact_phone" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="170" name="dest_location_contact_phone" title="送货联系人电话" titleCode="layout.tm_bpm_shipping_advice_search_line.field.dest_location_contact_phone" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" titleCode="layout.tm_bpm_shipping_advice_search_line.field.required_delivery_date" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="package" title="大小包装" titleCode="layout.tm_bpm_shipping_advice_search_line.field.package" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="cargo_value" title="货值" titleCode="layout.tm_bpm_shipping_advice_search_line.field.cargo_value" ignoreNameCheck="true"/>
@@ -68,7 +69,7 @@
                 <field use="lw-list-label" width="120" name="max_model" title="最大车型" titleCode="layout.tm_bpm_shipping_advice_search_line.field.max_model" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="packing_requirement" title="包装要求" titleCode="layout.tm_bpm_shipping_advice_search_line.field.packing_requirement" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="other_requirements" title="其他要求" titleCode="layout.tm_bpm_shipping_advice_search_line.field.other_requirements" ignoreNameCheck="true"/>            </list>
-            <lw-list-footer pagingOptions="50,100,200"/>
+            <lw-list-footer pagingOptions="50,100,200" />
         </lw-inner-search>
     </div>
 
