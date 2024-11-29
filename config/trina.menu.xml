@@ -47,13 +47,13 @@
       <item title="车型装载配置" link="/l/md_model_load_configQuerySearch"/>
       <item title="系统参数管理" link="/l/md_base_data_search"/>
     </menu>
-     <menu title="发货通知" icon="list" order="10">
-       <item title="SCP发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
-       <item title="SRM装箱资料" link="/l/tm_pack_information_search"/>
-       <item title="SRM国际支架发货通知" link="/l/tm_srm_shipping_advice_search"/>
-       <item title="SRM国内支架发货通知" link="/l/tm_srm_shipping_advice_in_search"/>
-       <item title="BPM发货通知" link="/l/tm_bpm_shipping_advice_search_main"/>
-     </menu>
+    <menu title="发货通知" icon="list" order="10">
+      <item title="SCP发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
+      <item title="SRM装箱资料" link="/l/tm_pack_information_search"/>
+      <item title="SRM国际支架发货通知" link="/l/tm_srm_shipping_advice_search"/>
+      <item title="SRM国内支架发货通知" link="/l/tm_srm_shipping_advice_in_search"/>
+      <item title="BPM发货通知" link="/l/tm_bpm_shipping_advice_search_main"/>
+    </menu>
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
     <item title="运输订单" link="/l/tm_order_release_search"/>
     <item title="运单" link="/l/tm_shipment_search"/>
@@ -250,13 +250,15 @@
     <item title="订单查询" titleCode="menu.in_order_search" link="/l/in_order_search"/>
     <item title="订单手明细" titleCode="menu.in_order_line_search" link="/l/in_order_line_search"/>
     <item title="订单附件明细" titleCode="menu.in_order_attachment_search" link="/l/in_order_attachment_search"/>
+    <item title="提单查询" titleCode="menu.in_bl_search" link="/l/in_bl_search"/>
+    <item title="提单附件查询" titleCode="menu.in_bl_attachment_search" link="/l/in_bl_attachment_search"/>
     <item title="运单查询" titleCode="menu.in_shipment_search" link="/l/in_shipment_search"/>
     <item title="运单明细查询" titleCode="menu.in_shipment_line_search" link="/l/in_shipment_line_search"/>
     <item title="运单事件查询" titleCode="menu.in_shipment_status_search" link="/l/in_shipment_status_search"/>
-    <item title="账单查询" titleCode="menu.eu_invoice_search" link="/l/eu_invoice_search"/>
+    <!-- <item title="账单查询" titleCode="menu.eu_invoice_search" link="/l/eu_invoice_search"/> -->
     <item title="导入记录" titleCode="menu.in_import_search" link="/l/in_import_search"/>
     <item title="运单事件配置" titleCode="menu.in_shipment_status_config_search" link="/l/in_shipment_status_config_search"/>
-    <item title="入库账单查询" titleCode="menu.in_invoice_inbound_search" link="/l/in_invoice_inbound_search"/>
+    <!-- <item title="入库账单查询" titleCode="menu.in_invoice_inbound_search" link="/l/in_invoice_inbound_search"/> -->
   </menu>
 
 </menu>

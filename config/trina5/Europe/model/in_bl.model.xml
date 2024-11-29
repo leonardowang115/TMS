@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="提单" managed="true">
+<fields><string name="bl_no" verboseName="提单号" length="100" titleCode="model.in_bl.bl_no" />
+<string name="remark" verboseName="备注" length="500" titleCode="model.in_bl.remark" />
+</fields>
+</model>

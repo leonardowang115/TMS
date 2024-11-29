@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="in_bl_page" title="提单详情" titleCode="layout.in_bl_page" use="lw-page-layout" query="in_bl_query" searchLayout="in_bl_search">
+    <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
+        <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit"/>
+        <button title="保存" titleCode="common.btn.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
+        <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_bl_page.back"/>
+        <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
+    </toolbar>
+    <lw-form use="lw-form-card" title="提单详情" titleCode="layout.in_bl_page">
+        <field use="lw-text" name="bl_no" title="提单号" titleCode="layout.in_bl_page.bl_no" colspan="8" editable="true"/>
+        <!-- <field use="lw-text" name="remark" title="备注" titleCode="layout.in_bl_page.remark" colspan="6" editable="true"/> -->
+    </lw-form>
+    <div use="lw-tabs">
+        <list index="true" multiple="true" name="atts" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="true" removeJs="true">
+            <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_bl_attachment_search.attachment_type" width="100"/>
+            <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_bl_attachment_search.attachment" width="250"/>
+            <field use="lw-list-label" name="remark" title="备注" titleCode="layout.in_bl_attachment_search.remark" width="100"/>
+        </list>
+    </div>
+</layout>
