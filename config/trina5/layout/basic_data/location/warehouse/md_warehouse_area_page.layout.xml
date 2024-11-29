@@ -5,7 +5,7 @@
     </lw-toolbar>
   <lw-tabs>
     <lw-form labelWidth="100px" title="基本信息">
-      <lw-text name="code"  title="库区代码" titleCode="layout.md_warehouse_area_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-text name="code"  title="库区代码" titleCode="layout.md_warehouse_area_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
       <lw-text name="name" title="库区名称" titleCode="layout.md_warehouse_area_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
       <lw-text name="full_name" title="中文全称" titleCode="layout.md_warehouse_area_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-text name="english_name" title="英文全称" titleCode="layout.md_warehouse_area_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>

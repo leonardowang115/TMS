@@ -5,7 +5,7 @@
     </lw-toolbar>
     <lw-tabs>
        <lw-form labelWidth="100px" title="基本信息">
-        <lw-text name="code"  title="船公司代码" titleCode="layout.md_shipowner_page.field.code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+        <lw-text name="code"  title="船公司代码" titleCode="layout.md_shipowner_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
         <lw-text name="name" title="船公司名称" titleCode="layout.md_shipowner_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
         <lw-text name="full_name" title="中文全称" titleCode="layout.md_shipowner_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
         <lw-text name="english_name" title="英文全称" titleCode="layout.md_shipowner_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
@@ -56,5 +56,6 @@
           <lw-textarea name="description" title="详细地址" titleCode="layout.md_shipowner_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>
       </lw-form>
     </lw-tabs>
-
+ <!--联系人-->
+  <lw-tabs filter="IncludeFilter" _include="md_contact_item_search" /> 
 </layout>
