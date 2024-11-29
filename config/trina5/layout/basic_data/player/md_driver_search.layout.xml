@@ -14,7 +14,7 @@
         </lw-button-group>
     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_driver_query/delete" afterActionEvents="md_driver_search.refresh"/>
     </toolbar>
-    <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="false" viewColumn="false">
+    <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="司机代码" titleCode="layout.md_driver_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="司机姓名" titleCode="layout.md_driver_search.field.name"/>
         <field use="lw-list-label" width="150" name="english_name" title="英文名称" titleCode="layout.md_driver_search.field.english_name"/>

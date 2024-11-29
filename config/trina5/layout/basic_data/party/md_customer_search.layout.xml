@@ -14,7 +14,7 @@
         </lw-button-group>
       <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_customer_query/delete" afterActionEvents="md_customer_search.refresh"/>
     </toolbar>
-    <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="false" viewColumn="false">
+    <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="客户代码" titleCode="layout.md_customer_search.field.code"/>
         <!-- <field use="lw-list-label" width="150" name="refer_id" title="外部系统ID" titleCode="layout.md_customer_search.field.refer_id"/>
         <field use="lw-list-label" width="150" name="refer_code" title="外部系统代码" titleCode="layout.md_customer_search.field.refer_code"/> -->
