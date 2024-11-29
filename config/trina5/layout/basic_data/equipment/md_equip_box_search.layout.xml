@@ -2,6 +2,7 @@
 <layout name="md_equip_box_search" title="箱型" titleCode="layout.md_equip_box_search" use="lw-search-layout" query="md_equipment_box_query" pageLayout="md_equip_box_page" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_equipment_box_query/new"/>
+     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_equipment_box_query/delete" afterActionEvents="md_equip_box_search.refresh"/>
     </toolbar>
     <list use="lw-list" name="mdEquipmentBoxData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="代码" titleCode="layout.md_equip_box_search.field.code"/>

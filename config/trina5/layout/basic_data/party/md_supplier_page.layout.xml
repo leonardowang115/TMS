@@ -17,7 +17,7 @@
       <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_supplier_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
        <lw-empty colspan="24"/>
 
-      <lw-select name="type" title="参与者类型" titleCode="layout.md_supplier_page.field.party_type" labelWidth="90px" colspan="6" category="party_type" default="carrier" required="true" enabledJs="false"/>
+      <lw-select name="type" title="参与者类型" titleCode="layout.md_supplier_page.field.party_type" labelWidth="90px" colspan="6" category="party_type" default="supplier" required="true" enabledJs="false"/>
       <lw-select name="data_source" title="数据来源" titleCode="layout.md_supplier_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>   
     </lw-form>
    </lw-tabs>

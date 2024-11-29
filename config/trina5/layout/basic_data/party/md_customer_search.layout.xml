@@ -2,6 +2,17 @@
 <layout name="md_customer_search" title="客户" titleCode="layout.md_customer_search" use="lw-search-layout" query="md_customer_query" pageLayout="md_customer_page" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_customer_query/new"/>
+       <lw-button-group title="导入导出" >
+            <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_customer_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\md_customer_import" noSelection="true" 
+            afterActionEvents="md_customer_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+      <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_customer_query/delete" afterActionEvents="md_customer_search.refresh"/>
     </toolbar>
     <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="150" name="code" title="客户代码" titleCode="layout.md_customer_search.field.code"/>
@@ -10,7 +21,7 @@
         <field use="lw-list-label" width="150" name="name" title="客户名称" titleCode="layout.md_customer_search.field.name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_customer_search.field.full_name"/>
         <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_customer_search.field.english_name"/>
-        <!-- <field use="lw-list-label" width="70" name="type_label" title="参与者类型" titleCode="layout.md_customer_search.field.type"/> -->
+        <field use="lw-list-label" width="120" name="type_label" title="参与者类型" titleCode="layout.md_customer_search.field.type"/> 
         <field use="lw-list-label" width="100" name="is_active_label" title="是否生效" titleCode="layout.md_customer_search.field.is_active"/>
         <field use="lw-list-label" width="100" name="data_source_label" title="数据来源" titleCode="layout.md_customer_search.field.data_source"/>
 
