@@ -17,9 +17,9 @@
       </lw-button-group>
      <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_contact/delete" afterActionEvents="md_contact_search.refresh"/>
     </toolbar>
-    <list use="lw-list" name="mdContactData" index="true" multiple="true" editColumn="true" viewColumn="true">
-        <field use="lw-list-label" width="150" name="code" title="系统代码" titleCode="layout.md_contact_search.field.code"/>
-        <field use="lw-list-label" width="150" name="name" title="姓名" titleCode="layout.md_contact_search.field.name"/>
+    <list use="lw-list" name="mdContactData" index="true" multiple="true" editColumn="false" viewColumn="false">
+        <field use="lw-list-label" width="150" name="code" title="联系人代码" titleCode="layout.md_contact_search.field.code"/>
+        <field use="lw-list-label" width="150" name="name" title="联系人姓名" titleCode="layout.md_contact_search.field.name"/>
         <field use="lw-list-label" width="150" name="phone" title="手机号" titleCode="layout.md_contact_search.field.phone"/>
         <field use="lw-list-label" width="150" name="email" title="邮箱" titleCode="layout.md_contact_search.field.email"/>
         <field use="lw-list-label" width="150" name="type_label" title="联系人类型" titleCode="layout.md_contact_search.field.type"/>

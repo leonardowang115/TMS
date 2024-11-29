@@ -14,7 +14,7 @@
         </lw-button-group>
       <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_carrier_query/delete" afterActionEvents="md_carrier_search.refresh"/>
     </toolbar>
-    <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="false" viewColumn="false">
+    <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="承运商代码" titleCode="layout.md_carrier_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="承运商名称" titleCode="layout.md_carrier_search.field.name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_carrier_search.field.full_name"/>

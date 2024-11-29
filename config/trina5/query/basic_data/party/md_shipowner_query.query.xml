@@ -1,3 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="md_shipowner_query" model="md_party" verboseName="船公司" sql="md_shipowner_query.type = 'shipowner'">
+ <item name="contant" model="md_contact" localKey="id" referKey="party_id" title="参与者" >
+    </item>
 </query>
