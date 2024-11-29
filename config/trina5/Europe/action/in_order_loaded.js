@@ -18,7 +18,7 @@ actions.order_create_shipment = function ($, namespace, request, response) {
         }
     });
     var lane_type = aux.lane_type || rows[0].lane_type;
-    if (lane_type == "Inbound") {
+    if (lane_type == "Inbound") {// 入库默认为整车
         aux.transport_mode = "FTL";
     }
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);

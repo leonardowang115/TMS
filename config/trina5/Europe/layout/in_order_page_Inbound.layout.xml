@@ -5,11 +5,11 @@
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_Inbound.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     <!-- 发放：新增状态，且已填写承运商 -->
-    <button title="发放" titleCode="layout.in_order_page_Inbound.in_order_release" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_Inbound.refresh"/>
+    <button title="发放" titleCode="layout.in_order_page_Inbound.in_order_release" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" includeSubDatasets="true" afterActionEvents="in_order_page_Inbound.refresh"/>
     <!-- 撤销发放：已发放状态 -->
     <button title="撤销发放" titleCode="layout.in_order_page_Inbound.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh"/>
     <!-- 创建运单：已发放状态 -->
-    <button title="创建运单" titleCode="layout.in_order_page_Inbound.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh">
+    <button title="创建运单" titleCode="layout.in_order_page_Inbound.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh" dialogSize="tiny">
       <lw-form>
         <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
@@ -30,7 +30,7 @@
     <field use="lw-select" name="channel" title="渠道" titleCode="layout.in_order_page.channel" colspan="8" editable="true" enabledJs="($.status||'New')=='New'" category="channel_eumu" />
 
     <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="8" editable="true" api="md_customer_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="true" enabledJs="($.status||'New')=='New'" />
-    <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="8" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" labelWidth="120"/>
+    <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="8" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
     <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" enabled="false" editable="false" />
 
 

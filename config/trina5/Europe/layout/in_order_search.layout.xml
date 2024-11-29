@@ -16,7 +16,7 @@
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_search/action/exportimport" dialogSize="tiny">
         <lw-free-div>
-          <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." closable="false" showIcon="true" type="warning"/>
+          <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." titleCode="common.alert.excel_formulas_message" closable="false" showIcon="true" type="warning"/>
           <attribute name="styleJs">
             <![CDATA[
             var style = {};
@@ -27,7 +27,7 @@
           <!-- <button title="下载模板" titleCode="common.btn.download_template" use="lw-button" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/exportTmp" datasetName="in_order_search" urlMode='window'/> -->
         </lw-free-div>
         <form use="lw-form">
-          <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true"/>
+          <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
         </form>
       </button>
       <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/download_template" />
@@ -177,6 +177,16 @@
     </dataset>
     <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.in_order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
       <toolbar name="in_order_line_innersearch_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="true">
+        <button title="修改SO" titleCode="layout.in_order_line_innersearch.modify_so" event="action" action="modify_so" use="lw-button" permission="in_order_line_innersearch/modify_so" afterActionEvents="in_order_line_innersearch.refresh" dialogSize="tiny">
+          <lw-form>
+            <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_line_search.so_no" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
+          </lw-form>
+        </button>
+        <button title="修改Tax" titleCode="layout.in_order_line_innersearch.modify_tax" event="action" action="modify_tax" use="lw-button" permission="in_order_line_innersearch/modify_tax" afterActionEvents="in_order_line_innersearch.refresh" dialogSize="tiny">
+          <lw-form>
+            <field use="lw-text" name="so_tax" title="Tax" titleCode="layout.in_order_line_search.so_tax" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
+          </lw-form>
+        </button>
         <!-- 明细创建运单：不同段类型不允许，非已发放、部分配载不允许，入库不允许，直发且未出港（运单数量为0）不允许 -->
         <button title="明细创建运单" titleCode="layout.in_order_line_innersearch.create_shipment" event="action" action="order_line_create_shipment" use="lw-button" permission="in_order_line_innersearch/action/create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].order__lane_type != data.order__lane_type) { a++;}else if(data.order__status!='Released' &amp;&amp; data.order__status!='Loading'){a++;} else if (data.order__lane_type == 'Inbound' ){a++;} else if(data.order__lane_type == 'direct' &amp;&amp; data.shipment_line_count==0){a++}}); if($.selection.length==0){a++;} a==0">
           <lw-form>
@@ -184,9 +194,7 @@
             <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" />
             <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
           </lw-form>
-
         </button>
-
         <!-- 明细创建运单：不同段类型不允许，非已发放、部分配载不允许，入库不允许，直发且未出港（运单数量为0）不允许 -->
         <button title="明细添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" rawEvent="line_shipment_panel.showDialog" noSelection="false" permission="in_order_line_innersearch/action/add_to_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].order__lane_type != data.order__lane_type) { a++;}else if(data.order__status!='Released' &amp;&amp; data.order__status!='Loading'){a++;} else if (data.order__lane_type == 'Inbound' ){a++;} else if(data.order__lane_type == 'direct' &amp;&amp; data.shipment_line_count==0){a++}}); if($.selection.length==0){a++;}a==0"/>
       </toolbar>

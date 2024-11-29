@@ -123,7 +123,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         else {
             rowNew = orderRows[0];
             if ((rowNew.status || "New") != "New") {
-                throw common.messageTransportArgs($, "message.order_import.check_order_new", [rowNew.order_no ], "系统已经导入订单【{0}】且订单非新增状态，无法更新。");
+                throw common.messageTransportArgs($, "message.order_import.check_order_new", [rowNew.order_no], "系统已经导入订单【{0}】且订单非新增状态，无法更新。");
             }
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
@@ -585,7 +585,6 @@ actions.new_order_defualt_direct = function ($, namespace, request, response) {
     });
 }
 
-
 // 设置订单发货仓库编码
 actions.set_sour_warehouse_code = function ($, namespace, request, reponse) {
     var actionData = request.body;
@@ -620,6 +619,36 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
     var aux = actionData.aux;
     $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", rows[0].id).update();// 更新数据
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
+// 修改SO
+actions.modify_so = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    if (rows.size() <= 0) {
+        throw common.messageTransport($, "common.message.no_data", "无数据");
+    }
+    var aux = actionData.aux;
+    rows.forEach(function (row) {
+        $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("id", row.id).update();// 更新数据
+    });
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
+// 修改Tax
+actions.modify_tax = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    if (rows.size() <= 0) {
+        throw common.messageTransport($, "common.message.no_data", "无数据");
+    }
+    var aux = actionData.aux;
+    rows.forEach(function (row) {
+        $.queryService.createUpdate("in_order_line").set("so_tax", aux.so_tax).set("last_update_date", $.now()).eq("id", row.id).update();// 更新数据
+    });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
