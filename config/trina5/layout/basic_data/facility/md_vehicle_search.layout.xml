@@ -12,6 +12,7 @@
                 </lw-form>
             </item>
         </lw-button-group>
+       <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_vehicle_query/delete" afterActionEvents="md_vehicle_search.refresh"/>    
     </toolbar>
     <list use="lw-list" name="mdEquipmentTruckData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="车牌号" titleCode="layout.md_vehicle_search.field.code"/>

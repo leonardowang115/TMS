@@ -15,6 +15,7 @@
               </lw-form>
           </item>
       </lw-button-group>
+     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_contact/delete" afterActionEvents="md_contact_search.refresh"/>
     </toolbar>
     <list use="lw-list" name="mdContactData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="系统代码" titleCode="layout.md_contact_search.field.code"/>

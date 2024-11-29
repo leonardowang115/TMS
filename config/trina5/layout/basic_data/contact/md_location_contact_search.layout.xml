@@ -2,13 +2,14 @@
 <layout name="md_location_contact_search" title="位置联系人" titleCode="layout.md_location_contact_search" use="lw-search-layout" query="md_location_contact_query" pageLayout="md_location_contact_page" keyFields="code,name,location_name" loadData="true">
     <toolbar use="lw-search-form">
         <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_location_contact_query/new"/>
+        <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_location_contact_query/delete" afterActionEvents="md_location_contact_search.refresh"/>
     </toolbar>
     <list use="lw-list" name="mdLocationContactData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="系统代码" titleCode="layout.md_location_contact_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="姓名" titleCode="layout.md_location_contact_search.field.name"/>
         <field use="lw-list-label" width="150" name="phone" title="手机号" titleCode="layout.md_location_contact_search.field.phone"/>
         <field use="lw-list-label" width="150" name="email" title="邮箱" titleCode="layout.md_location_contact_search.field.email"/>
-        <!-- <field use="lw-list-label" width="150" name="type_label" title="联系人类型" titleCode="layout.md_location_contact_search.field.type"/> -->
+        <field use="lw-list-label" width="120" name="type_label" title="联系人类型" titleCode="layout.md_location_contact_search.field.type_label"/>
         <field use="lw-list-label" width="150" name="user_xid" title="系统用户名" titleCode="layout.md_location_contact_search.field.user_xid"/>
         <field use="lw-list-label" width="150" name="role_xid" title="系统角色" titleCode="layout.md_location_contact_search.field.role_xid"/>
         <field use="lw-list-label" width="150" name="location_code" title="所属位置代码" titleCode="layout.md_location_contact_search.field.location_code"/>
