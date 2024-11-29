@@ -2,6 +2,16 @@
 <layout name="md_transportation_search" title="运输地点" titleCode="layout.md_transportation_search" use="lw-search-layout" query="md_transportation_query" pageLayout="md_transportation_page" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_transportation_query/new"/>
+      <lw-button-group title="导入导出" >
+            <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_transportation_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\md_transportation_import" noSelection="true" 
+            afterActionEvents="md_transportation_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
       <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_transportation_query/delete" afterActionEvents="md_transportation_search.refresh"/>
     </toolbar>
     <list use="lw-list" name="mdTransportationData" index="true" multiple="true" editColumn="true" viewColumn="true">
@@ -9,19 +19,21 @@
         <field use="lw-list-label" width="150" name="name" title="地址名称" titleCode="layout.md_transportation_search.field.name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_transportation_search.field.full_name"/>
         <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_transportation_search.field.english_name"/>
-        <field use="lw-list-label" width="70" name="type_label" title="位置类型" titleCode="layout.md_transportation_search.field.type"/>
-        <field use="lw-list-label" width="70" name="is_active_label" title="是否生效" titleCode="layout.md_transportation_search.field.is_active"/>
-        <field use="lw-list-label" width="70" name="data_source_label" title="数据来源" titleCode="layout.md_transportation_search.field.data_source"/>
+        <field use="lw-list-label" width="100" name="type_label" title="位置类型" titleCode="layout.md_transportation_search.field.type"/>
+        <field use="lw-list-label" width="100" name="is_active_label" title="是否生效" titleCode="layout.md_transportation_search.field.is_active"/>
+        <field use="lw-list-label" width="100" name="data_source_label" title="数据来源" titleCode="layout.md_transportation_search.field.data_source"/>
+        <field use="lw-list-label" width="120" name="party_name" title="所属参与者" titleCode="layout.md_transportation_search.field.party_name"/>
+        <field use="lw-list-label" width="120" name="owner_location_name" title="上级地址" titleCode="layout.md_transportation_search.field.owner_location_name"/>
 
-        <field use="lw-list-label" width="70" name="postal_code" title="邮政编码" titleCode="layout.md_transportation_search.field.postal_code"/>
-        <field use="lw-list-label" width="50" name="country_code" title="国家代码" titleCode="layout.md_transportation_search.field.country_code"/>
-        <field use="lw-list-label" width="50" name="country" title="国家" titleCode="layout.md_transportation_search.field.country"/>
-        <field use="lw-list-label" width="50" name="province_code" title="省州郡代码" titleCode="layout.md_transportation_search.field.province_code"/>
-        <field use="lw-list-label" width="50" name="province" title="省州郡" titleCode="layout.md_transportation_search.field.province"/>
-        <field use="lw-list-label" width="50" name="city_code" title="城市代码" titleCode="layout.md_transportation_search.field.city_code"/>
-        <field use="lw-list-label" width="50" name="city" title="城市" titleCode="layout.md_transportation_search.field.city"/>
-        <field use="lw-list-label" width="50" name="district_code" title="区县代码" titleCode="layout.md_transportation_search.field.district_code"/>
-        <field use="lw-list-label" width="50" name="district" title="区县" titleCode="layout.md_transportation_search.field.district"/>
+        <field use="lw-list-label" width="100" name="postal_code" title="邮政编码" titleCode="layout.md_transportation_search.field.postal_code"/>
+        <field use="lw-list-label" width="100" name="country_code" title="国家代码" titleCode="layout.md_transportation_search.field.country_code"/>
+        <field use="lw-list-label" width="120" name="country" title="国家" titleCode="layout.md_transportation_search.field.country"/>
+        <field use="lw-list-label" width="100" name="province_code" title="省州郡代码" titleCode="layout.md_transportation_search.field.province_code"/>
+        <field use="lw-list-label" width="120" name="province" title="省州郡" titleCode="layout.md_transportation_search.field.province"/>
+        <field use="lw-list-label" width="100" name="city_code" title="城市代码" titleCode="layout.md_transportation_search.field.city_code"/>
+        <field use="lw-list-label" width="120" name="city" title="城市" titleCode="layout.md_transportation_search.field.city"/>
+        <field use="lw-list-label" width="100" name="district_code" title="区县代码" titleCode="layout.md_transportation_search.field.district_code"/>
+        <field use="lw-list-label" width="120" name="district" title="区县" titleCode="layout.md_transportation_search.field.district"/>
 
         <field use="lw-list-label" width="70" name="longitude" title="经度" titleCode="layout.md_transportation_search.field.longitude"/>
         <field use="lw-list-label" width="70" name="latitude" title="纬度" titleCode="layout.md_transportation_search.field.latitude"/>

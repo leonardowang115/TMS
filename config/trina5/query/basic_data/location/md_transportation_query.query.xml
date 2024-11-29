@@ -1,3 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="md_transportation_query" model="md_location" verboseName="运输地点" sql="md_transportation_query.type = 'transportation'">
+    <join fetch="id,name,code" localKey="party_id" model="md_party" name="cyz" referKey="id" title="参与者"/>
+    <join fetch="id,name,code" localKey="owner_location_id" model="md_location" name="ln" referKey="id" title="上级地址"/>
 </query>
