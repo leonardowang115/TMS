@@ -1,5 +1,6 @@
 <query name="in_import_query" model="in_import" verboseName="导入记录">
     <item name="lines" model="in_import_line" localKey="id" referKey="import_id" orderBy="import_id" title="明细">
-
     </item>
+    <string name="line_count" isExp="true" dbColumn="(select count(1) line_count from tri_in_import_line t2 where t2.import_id = in_import_query.id)"/>
+    <string name="error_count" isExp="true" dbColumn="(select count(1) error_count from tri_in_import_line t2 where t2.import_id = in_import_query.id and t2.import_status='FAIL')"/>
 </query>
