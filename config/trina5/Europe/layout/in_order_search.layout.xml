@@ -82,15 +82,12 @@
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
     <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.in_order_search.order_type" width="100"/>
     <field use="lw-list-label" name="business_type_label" title="业务类型" titleCode="layout.in_order_search.business_type" width="100"/>
-    <!-- <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/> -->
-
     <field use="lw-list-label" name="channel_label" title="渠道" titleCode="layout.in_order_search.channel" width="100"/>
     <field use="lw-list-label" name="agent_name" title="承运商" titleCode="layout.in_order_search.agent_name" width="100"/>
     <field use="lw-list-label" name="customer_name" title="客户名称" titleCode="layout.in_order_search.customer_name" width="100"/>
     <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_order_search.total_qty" width="100"/>
     <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_search.loaded_qty" width="100"/>
     <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_order_search.total_mw" width="100"/>
-    <!-- <field use="lw-list-label" name="line_count" title="明细行数" titleCode="layout.in_order_search.line_count" width="100"/> -->
     <field use="lw-list-label" name="attachment_count" title="附件数" titleCode="layout.in_order_search.attachment_count" width="100"/>
     <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_search.release_count" width="100"/>
     <field use="lw-list-label" name="owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
@@ -99,11 +96,11 @@
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
     <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
-
+    <!-- <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/> -->
+    <!-- <field use="lw-list-label" name="line_count" title="明细行数" titleCode="layout.in_order_search.line_count" width="100"/> -->
     <!-- <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_order_search.total_volumn" width="100"/>
     <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.in_order_search.total_weight" width="100"/>
     <field use="lw-list-label" name="agent_sys" title="同步货代系统" titleCode="layout.in_order_search.agent_sys" width="100"/>
-
     <field use="lw-list-label" name="work_group" title="物流工作组" titleCode="layout.in_order_search.work_group" width="100"/>
     <field use="lw-list-label" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_search.ship_line" width="100"/>
     <field use="lw-list-label" name="ship_name" title="船名" titleCode="layout.in_order_search.ship_name" width="100"/>
@@ -281,7 +278,7 @@
     <dataset name="tm_shipment_search" query="tm_shipment">
       <!-- <restriction inco_term.eq.1="C"/> -->
     </dataset>
-    <layout  name="tm_shipment_search" title="待发放订单查询" titleCode="layout.tm_shipment_search.title" query="tm_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
+    <layout name="tm_shipment_search" title="待发放订单查询" titleCode="layout.tm_shipment_search.title" query="tm_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
       <toolbar name="tm_shipment_search_component" use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
         <button use="lw-button" title="选择" titleCode="layout.tm_shipment_search.select" event="action" enabledJs="true" action="cn_shipment_gen_eu" auxJs="var aux = { data:$$.in_order_search,type:'cn_shipment'}; aux"/>
       </toolbar>
