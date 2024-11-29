@@ -464,7 +464,7 @@
   <!-- 地址类型 -->
   <choice category="location_type_eumu" seq="100" value="Port" label="交通港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type_eumu" seq="100" value="Warehouse" label="仓库" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="location_type_eumu" seq="100" value="Transfer" label="中转仓/地" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="location_type_eumu" seq="100" value="Transfer" label="中转仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type_eumu" seq="100" value="Yard" label="堆场" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type_eumu" seq="100" value="Customer" label="客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 运输事件类型 -->
