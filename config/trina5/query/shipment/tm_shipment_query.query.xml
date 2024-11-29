@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tm_shipment_query" model="tm_shipment">
+<query  xmlns="http://logwire.com/schema/query" name="tm_shipment_query" model="tm_shipment" sql="tm_shipment_query.is_old_system='0'">
 
 <!--
     &lt;!&ndash; 在厂时长 = 出厂时间-到厂时间&ndash;&gt;

@@ -14,15 +14,15 @@
       <lw-auto name="country" title="国家" titleCode="layout.md_district_page.field.country" api="md_country_query/auto"  labelWidth="90px" colspan="6" required="true" enabledJs="true">
             <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
             <attribute name="matchFields" value="name,code"/>
-            <attribute name="copyFrom" value="name,code"></attribute>
-            <attribute name="copyTo" value="country,country_code"></attribute>
+            <attribute name="copyFrom" value="name,code,'','','',''"></attribute>
+            <attribute name="copyTo" value="country,country_code,province,province_code,city,city_code"></attribute>
       </lw-auto>
       <lw-text name="country_code" title="国家代码" titleCode="layout.md_district_page.field.country_code" labelWidth="90px" colspan="6" required="true" enabledJs="false"/>
       <lw-auto name="province" title="省州郡" titleCode="layout.md_district_page.field.province" api="md_province_query/auto" labelWidth="90px" colspan="6" required="true" enabledJs="true" queryFields="country_code" queryFieldsFrom="country_code">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
-          <attribute name="copyFrom" value="name,code"></attribute>
-          <attribute name="copyTo" value="province,province_code"></attribute>
+          <attribute name="copyFrom" value="name,code,'',''"></attribute>
+          <attribute name="copyTo" value="province,province_code,city,city_code"></attribute>
       </lw-auto>
       <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_district_page.field.province_code" labelWidth="90px" colspan="6" required="true" enabledJs="false"/>
       <lw-empty colspan="24"/>

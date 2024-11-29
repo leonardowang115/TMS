@@ -174,6 +174,7 @@ httpHandlers.get_eu_shipment = {
             }
         })
         logmsg("========插入数量为"+insert_list.length)
+        logmsg("========插入数据为"+common.toJson(insert_list))
         if (insert_list.length){
             $.queryService.batchInsert("tm_shipment", insert_list);
         }
