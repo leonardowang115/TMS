@@ -118,12 +118,12 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             $.queryService.insert("in_order", rowNew);
         }
         else if (orderRows.size() > 1) {
-            throw "系统已经导入多个订单。";
+            throw common.messageTransportArgs($, "message.order_import.check_order_repeat", "系统已经存在多个订单。");
         }
         else {
             rowNew = orderRows[0];
             if ((rowNew.status || "New") != "New") {
-                throw "系统已经导入订单" + rowNew.order_no + "且订单非新增状态，无法更新。"
+                throw common.messageTransportArgs($, "message.order_import.check_order_new", [rowNew.order_no ], "系统已经导入订单【{0}】且订单非新增状态，无法更新。");
             }
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
@@ -443,7 +443,6 @@ actions.in_order_interface_import = function ($, namespace, request, response) {
 actions.save_order = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    common.getLogger("***日志示例***").info("msg");
     /*
     page中按钮配置includeSubDatasets="true"，会将明细数据一并传后台，结构参考如下：
     {
@@ -520,8 +519,8 @@ actions.new_order_save_append = function ($, namespace, request, response) {
             "agent_sys_status": "New",
             "bu": "EUMU",
             "last_update_date": $.now(),
-            "order_type" : "Module",
-            "business_type" : "Sales"
+            "order_type": "Module",
+            "business_type": "Sales"
         }
     });
 }
@@ -540,8 +539,8 @@ actions.new_order_defualt_inbound = function ($, namespace, request, response) {
             "lane_type": "Inbound",
             "bu": "EUMU",
             "last_update_date": $.now(),
-            "order_type" : "Module",
-            "business_type" : "Sales"
+            "order_type": "Module",
+            "business_type": "Sales"
         }
     });
 }
@@ -560,8 +559,8 @@ actions.new_order_defualt_outbound = function ($, namespace, request, response) 
             "lane_type": "Outbound",
             "bu": "EUMU",
             "last_update_date": $.now(),
-            "order_type" : "Module",
-            "business_type" : "Sales"
+            "order_type": "Module",
+            "business_type": "Sales"
         }
     });
 }
@@ -580,8 +579,8 @@ actions.new_order_defualt_direct = function ($, namespace, request, response) {
             "lane_type": "direct",
             "bu": "EUMU",
             "last_update_date": $.now(),
-            "order_type" : "Module",
-            "business_type" : "Sales"
+            "order_type": "Module",
+            "business_type": "Sales"
         }
     });
 }
@@ -646,10 +645,8 @@ actions.cn_shipment_gen_eu = function ($, namespace, request, response) {
         var rowOrderNew = common.hashMap();
         rowOrderNew.data_source = "TMS-CN";// 数据来源固定值
         rowOrderNew.last_update_date = $.now();
-
         rowOrderNew.opi_no = row.erp_return_pos;//PO号 
         rowOrderNew.customer_pi_no = row.pi_no;
-
         rowOrderNew.inco_term = row.inco_term;
         rowOrderNew.customer_id = row.customer_id;
         rowOrderNew.customer_name = row.customer_name;

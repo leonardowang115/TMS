@@ -11,10 +11,10 @@ actions.order_create_shipment = function ($, namespace, request, response) {
     // 生成运单：不同段类型不允许，非已发放且非部分配载不允许， 
     rows.forEach(function (data) {
         if (rows[0].lane_type != data.lane_type) {
-            throw "运输段类型不同";
+            throw common.messageTransport($, "message.order_create_shipment.lane_type_diff", "运输段类型不同");
         }
         else if (data.status != 'Released' && data.status != 'Loading') {
-            throw "订单状态非已发放或部分配载";
+            throw common.messageTransport($, "message.order_create_shipment.released_check", "订单状态非已发放或部分配载");
         }
     });
     var lane_type = aux.lane_type || rows[0].lane_type;
@@ -66,22 +66,23 @@ actions.order_line_create_shipment = function ($, namespace, request, response) 
     rows.forEach(function (row) {
         if (firstRow.order_id != row.order_id) {// 订单号不相同，才需要判断其他条件
             if (row.order__lane_type != firstRow.order__lane_type) {
-                throw "运输段类型不同，不能合并创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.lane_type_diff", "运输段类型不同");
             }
             else if (data.order__status != 'Released' && data.order__status != 'Loading') {
-                throw "订单状态非已发放或部分配载";
+                throw common.messageTransport($, "message.order_create_shipment.released_check", "订单状态非已发放或部分配载");
             }
             else if (row.order__lane_type == "Inbound") {
-                throw "运输段类型为Inbound需整单配载，不能按货物明细创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.Inbound_check", "运输段类型为Inbound需整单配载，不能按货物明细创建运单");
             }
             else if (data.order__lane_type == 'direct' && data.shipment_line_count == 0) {
-                throw "运输段类型为direct第一段需整单配载，不能按货物明细创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.direct_check", "运输段类型为direct第一段需整单配载，不能按货物明细创建运单");
             }
             else if (row.order__sour_location_type == "Port") {
-                throw "发货地类型为港口的订单，不能按货物明细创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.sour_location_type_check", "发货地类型为港口的订单，不能按货物明细创建运单");
             }
             else if (row.order__agent_name != firstRow.order__agent_name) {
-                throw "货代不同，不允许合并创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.agent_check", "货代不同，不允许合并创建运单");
+
             }
         }
     });
@@ -265,21 +266,21 @@ actions.order_add_to_shipment = function ($, namespace, request, response) {
 
     var orderRows = aux.data;
     if (orderRows.size() <= 0) {
-        throw "未选择订单";
+        throw common.messageTransport($, "common.message.no_data", "无数据");
     }
 
     orderRows.forEach(function (data) {
         if (orderRows[0].lane_type != data.lane_type) {
-            throw "运输段类型不同";
+            throw common.messageTransport($, "message.order_create_shipment.lane_type_diff", "运输段类型不同");
         }
         else if (data.status != 'Released' && data.status != 'Loading') {
-            throw "订单状态非已发放或部分配载";
+            throw common.messageTransport($, "message.order_create_shipment.released_check", "订单状态非已发放或部分配载");
         }
         else if (data.lane_type == 'Inbound') {
-            throw "运输段类型为Inbound需整单配载，不能使用添加到运单功能";
+            throw common.messageTransport($, "message.order_create_shipment.Inbound_check", "运输段类型为Inbound需整单配载，不能按货物明细创建运单");
         }
         else if (data.lane_type == 'direct' && data.shipment_line_count == 0) {
-            throw "运输段类型为direct第一段需整单配载，不能使用添加到运单功能";
+            throw common.messageTransport($, "message.order_create_shipment.direct_check", "运输段类型为direct第一段需整单配载，不能按货物明细创建运单");
         }
     });
 
@@ -318,7 +319,7 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
 
     var lineRows = aux.data;
     if (lineRows.size() <= 0) {
-        throw "未选择订单明细";
+        throw common.messageTransport($, "common.message.no_data", "无数据");
     }
     var lane_type = rows[0].lane_type;
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);
@@ -342,22 +343,22 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
     rows.forEach(function (row) {
         if (firstRow.order_id != row.order_id) {// 订单号不相同，才需要判断其他条件
             if (row.order__lane_type != firstRow.order__lane_type) {
-                throw "运输段类型不同，不能合并创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.lane_type_diff", "运输段类型不同");
             }
             else if (data.order__status != 'Released' && data.order__status != 'Loading') {
-                throw "订单状态非已发放或部分配载";
+                throw common.messageTransport($, "message.order_create_shipment.released_check", "订单状态非已发放或部分配载");
             }
             else if (row.order__lane_type == "Inbound") {
-                throw "运输段类型为Inbound需整单配载，不能按货物明细创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.Inbound_check", "运输段类型为Inbound需整单配载，不能按货物明细创建运单");
             }
             else if (data.order__lane_type == 'direct' && data.shipment_line_count == 0) {
-                throw "运输段类型为direct第一段需整单配载，不能按货物明细创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.direct_check", "运输段类型为direct第一段需整单配载，不能按货物明细创建运单");
             }
             else if (row.order__sour_location_type == "Port") {
-                throw "发货地类型为港口的订单，不能按货物明细创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.sour_location_type_check", "发货地类型为港口的订单，不能按货物明细创建运单");
             }
             else if (row.order__agent_name != firstRow.order__agent_name) {
-                throw "货代不同，不允许合并创建运单";
+                throw common.messageTransport($, "message.order_create_shipment.agent_check", "货代不同，不允许合并创建运单");
             }
         }
     });
