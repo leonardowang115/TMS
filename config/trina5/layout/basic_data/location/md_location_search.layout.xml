@@ -13,6 +13,7 @@
           <button title="区县" use="lw-button-group-item" url="/l/md_district_page" noSelection="true" permission="query/md_district_query/new"/>
         </button>
       </button>
+     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_location/delete" afterActionEvents="md_location_search.refresh"/>
     </toolbar>
     <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="150" name="code" title="地址代码" titleCode="layout.md_location_search.field.code"/>

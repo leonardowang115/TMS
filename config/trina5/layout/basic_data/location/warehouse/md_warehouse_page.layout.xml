@@ -12,7 +12,7 @@
         <lw-empty colspan="24"/>
          <lw-text name="proxy_code" title="代理代码" titleCode="layout.md_warehouse_area_page.field.proxy_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
         <lw-select name="is_active" title="是否激活" titleCode="layout.md_warehouse_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
-        <lw-select name="type" title="位置类型" titleCode="layout.md_warehouse_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="location" required="true" enabledJs="false"/>
+        <lw-select name="type" title="位置类型" titleCode="layout.md_warehouse_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="warehouse" required="true" enabledJs="false"/>
         <lw-select name="data_source" title="数据来源" titleCode="layout.md_warehouse_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
         <!-- <lw-auto name="owner_location_name" title="上级地址" titleCode="layout.md_warehouse_page.field.owner_location_name" api="md_location/auto" copyFrom="id,name,code" copyTo="owner_location_id,owner_location_name,owner_location_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
         <lw-text name="owner_location_code" title="上级地址代码" titleCode="layout.md_warehouse_page.field.owner_location_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/> -->
