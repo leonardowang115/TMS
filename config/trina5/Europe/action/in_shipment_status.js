@@ -19,6 +19,8 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
             rowLineNew.data_source = row.dataSource;//数据来源接口中提供
             rowLineNew.shipment_id = shipment_row.id;
             rowLineNew.shipment_no = shipment_row.shipment_no;
+            rowLineNew.shipment_line_id = shipment_line_row.id;
+            rowLineNew.shipment_line_no = shipment_line_row.shipment_no;
             rowLineNew.agent_shipment_no = row.agentShipmentNo;
             rowLineNew.agent_shipment_line_no = row.agentShipmentLineNo;
             rowLineNew.event_name = row.eventName;
@@ -84,7 +86,7 @@ common.update_pod = function ($, column_name, column_value, shipment_row, shipme
     var column_name_array = column_name.split(".");
     if (column_name_array.length == 2 && shipment_line_row) {// 判断是否配置了明细字段，判断接口是否传输了货代明细单号
         shipment_line_row.put(column_name_array[1], column_value);// 更新明细字段
-        if (column_name_array[1] == "pod_file_url") {
+        if (column_value && column_name_array[1] == "pod_file_url") {
             var file_code = common.downloadFileByUrl($, column_value);
             shipment_line_row.put("pod_file", file_code);// 更新明细字段
         }
@@ -178,21 +180,19 @@ actions.in_shipment_add_event = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
     var aux = actionData.aux;
     var newMap = aux;
-
     newMap.data_source = "manual";
-    newMap.shipment_id = rows[0].id;
-    newMap.shipment_no = rows[0].shipment_no;
-    newMap.agent_shipment_no = rows[0].agent_shipment_no;
+    // newMap.shipment_id = rows[0].id;
+    // newMap.shipment_no = rows[0].shipment_no;
+    // newMap.agent_shipment_no = rows[0].agent_shipment_no;
     newMap.is_last = "1";
-    // <!-- visibleJs="$.lane_type!='Inbound'&amp;&amp;$.lane_type!='Outbound'" -->
     $.queryService.insert("in_shipment_status", newMap); // 插入数据
-    if (newMap.agent_shipment_line_no) {
-        $.queryService.createUpdate("in_shipment_status").set("is_last", "0").eq("shipment_id", newMap.shipment_id).eq("event_name", newMap.event_name).eq("agent_shipment_line_no", newMap.agent_shipment_line_no).ne("id", newMap.id).eq("is_last", "1").update();// 更新数据
+    if (newMap.shipment_line_id) {
+        $.queryService.createUpdate("in_shipment_status").set("is_last", "0").eq("shipment_id", newMap.shipment_id).eq("event_name", newMap.event_name).eq("shipment_line_id", newMap.shipment_line_id).ne("id", newMap.id).eq("is_last", "1").update();// 更新数据
     } else {
         $.queryService.createUpdate("in_shipment_status").set("is_last", "0").eq("shipment_id", newMap.shipment_id).eq("event_name", newMap.event_name).ne("id", newMap.id).eq("is_last", "1").update();// 更新数据
     }
     var shipment = $.queryService.select("in_shipment").eq("id", newMap.shipment_id).find(); // 查询数据
-    var line = $.queryService.select("in_shipment_line").eq("agent_shipment_line_no", newMap.agent_shipment_line_no).find();
+    var line = $.queryService.select("in_shipment_line").eq("id", newMap.shipment_line_id).find();
     common.event_update_shipment($, shipment, line, newMap);
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
@@ -233,11 +233,11 @@ actions.query_last = function ($, namespace, request, response) {
     // var rows = actionData.selectedRows;
     var aux = actionData.aux;
     var data = $.queryService.select("in_shipment_status_query").eq("is_last", "1").eq("shipment_id", aux.shipment_id).findAll(); // 查询数据
-    common.getLogger("***日志示例***").info("data:"+common.toJson(data));
+    common.getLogger("***日志示例***").info("data:" + common.toJson(data));
     response.code = "dataset_set";
-    response.appendData ({
-        name:  "in_shipment_status_innersearch",
-        value:  {
+    response.appendData({
+        name: "in_shipment_status_innersearch",
+        value: {
             'rows': data
         }
     });

@@ -2,10 +2,10 @@
 <model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="运单明细" managed="true">
     <fields>
         <bigInteger name="shipment_id" verboseName="运单ID" titleCode="model.in_shipment_line.shipment_id" nullable="false" />
-        <string name="agent_shipment_no" verboseName="货代运单号" length="100" titleCode="model.in_shipment_line.agent_shipment_no" />
-        <string name="agent_shipment_line_no" verboseName="货代运单行号" length="100" titleCode="model.in_shipment_line.agent_shipment_line_no" />
         <string name="shipment_no" verboseName="TMS运单号" length="100" titleCode="model.in_shipment_line.shipment_no" nullable="false" />
         <string name="shipment_line_no" verboseName="TMS运单行号" length="100" titleCode="model.in_shipment_line.shipment_line_no" nullable="false" />
+        <string name="agent_shipment_no" verboseName="货代运单号" length="100" titleCode="model.in_shipment_line.agent_shipment_no" />
+        <string name="agent_shipment_line_no" verboseName="货代运单行号" length="100" titleCode="model.in_shipment_line.agent_shipment_line_no" />
         <string name="order_id" verboseName="TMS运输订单ID" length="100" titleCode="model.in_shipment_line.order_id" nullable="true" />
         <string name="order_no" verboseName="TMS运输订单号" length="100" titleCode="model.in_shipment_line.order_no" nullable="true" />
         <string name="order_line_id" verboseName="TMS运输订单行ID" length="100" titleCode="model.in_shipment_line.order_line_id" nullable="true" />

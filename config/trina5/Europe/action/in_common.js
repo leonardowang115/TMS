@@ -4,7 +4,7 @@ common.import_head = function ($, import_type, file_code, file_name) {
     importNew.import_type = import_type;
     importNew.file_name = file_name;
     importNew.file_code = file_name + "=" + file_code;
-    $.doInNewTransactionWithoutResult(function(status) {
+    $.doInNewTransactionWithoutResult(function (status) {
         $.queryService.insert("in_import", importNew);// 插入导入记录主表数据
     }, 3000);
     return importNew;
@@ -37,7 +37,12 @@ common.downloadFileByUrl = function ($, url) {
     var httpResponse = common.httpRequest.get(url).connectionTimeout(5000).timeout(5000).send();
     var bytes = httpResponse.bodyBytes();
     var Document = Java.type("logwire.web.service.document.Document");
-    var fileName = httpResponse.header("Content-Disposition").split(";")[1].split("=")[1];
+    var content_disposition = httpResponse.header("Content-Disposition");
+    var fileName = "url文件";
+    if (content_disposition) {
+        fileName = content_disposition.split(";")[1].split("=")[1];
+    }
+
     var document = new Document(fileName, bytes, httpResponse.header("Content-Type"));
     var code = $.documentService.save(document);
     return fileName + "=" + code;
@@ -55,8 +60,8 @@ common.get_preference = function ($, key, defeult_value) {
 }
 
 // 日期转字符
-common.dateFormart = function(date,type){
-	var now = new Date(date);
+common.dateFormart = function (date, type) {
+    var now = new Date(date);
     type = type.toLowerCase();
     var year = now.getFullYear();
     var month = (now.getMonth() + 1 < 10 ? "0" + (now.getMonth() + 1) : now.getMonth() + 1);
