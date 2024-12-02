@@ -38,12 +38,9 @@ common.getHIHToken = function ($) {
 
 // 订单发放
 actions.in_order_release = function ($, namespace, request, response) {
-
-    actions.save_order($, namespace, request, response);
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    rows.forEach(function (rowhead) {
-        var row = rowhead.header;
+    rows.forEach(function (row) {
         if ((row.agent_name || "") == "") {
             throw row.order_no + "未填写承运商，不能发放。"
         }

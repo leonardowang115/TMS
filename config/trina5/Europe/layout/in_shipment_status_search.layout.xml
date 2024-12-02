@@ -18,8 +18,8 @@
         <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100" category="data_source" enabled="false"/>
         <field use="lw-list-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100" category="event_name" enabled="false"/>
         <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_search.agent_remark" width="100"/>
-        <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="date"/>
-        <field use="lw-list-label" name="event_date2" title="事件说明时间2" titleCode="layout.in_shipment_status_search.event_date2" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="datetime"/>
+        <field use="lw-list-label" name="event_date2" title="事件说明时间2" titleCode="layout.in_shipment_status_search.event_date2" width="100" enabledJs="false" editable="false" type="datetime"/>
         <field use="lw-list-label" name="event_date3" title="事件说明时间3" titleCode="layout.in_shipment_status_search.event_date3" width="100" enabledJs="false" editable="false" type="date"/>
         <field use="lw-list-label" name="event_date4" title="事件说明时间4" titleCode="layout.in_shipment_status_search.event_date4" width="100" enabledJs="false" editable="false" type="date"/>
         <field use="lw-list-label" name="event_date5" title="事件说明时间5" titleCode="layout.in_shipment_status_search.event_date5" width="100" enabledJs="false" editable="false" type="date"/>

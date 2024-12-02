@@ -5,7 +5,7 @@
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_direct.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     <!-- 发放：新增状态，且已填写承运商 -->
-    <button title="发放" titleCode="layout.in_order_page_direct.in_order_release" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" includeSubDatasets="true" afterActionEvents="in_order_page_direct.refresh"/>
+    <button title="发放" titleCode="layout.in_order_page_direct.in_order_release" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_direct.refresh"/>
     <!-- 撤销发放：已发放状态，且未生成运单 -->
     <button title="撤销发放" titleCode="layout.in_order_page_direct.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit" enabledJs="$.status=='Released' &amp;&amp; $.shipment_line_count==0" afterActionEvents="in_order_page_direct.refresh"/>
     <!-- 创建运单：已发放状态，部分配载状态 -->
