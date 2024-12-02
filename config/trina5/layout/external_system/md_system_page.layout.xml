@@ -12,6 +12,11 @@
 
       <lw-select name="type" title="系统类型" titleCode="layout.md_system_page.field.type" labelWidth="90px" colspan="6" category="system_type" default="" required="true" enabledJs="true"/>
       <lw-select name="is_active" title="是否激活" titleCode="layout.md_system_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
+      <lw-text name="user_name" title="用户名" titleCode="layout.md_system_page.field.user_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="password" title="密码" titleCode="layout.md_system_page.field.password" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-empty colspan="24"/>
+
+      <lw-text name="token" title="token" titleCode="layout.md_system_page.field.token" labelWidth="90px" colspan="12" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>
 
       <lw-textarea name="remark" title="备注" titleCode="layout.md_system_page.field.remark" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>

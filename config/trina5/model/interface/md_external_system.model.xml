@@ -8,6 +8,10 @@
         <string decimalPlaces="0" length="200" name="full_name" titleCode="model.md_external_system.full_name" nullable="true" primaryKey="false" verboseName="中文全称"/>
         <string decimalPlaces="0" length="200" name="english_name" titleCode="model.md_external_system.english_name" nullable="true" primaryKey="false" verboseName="英文全称"/>
         <choice choicesCategory="system_type" decimalPlaces="0" length="200" name="type" titleCode="model.md_external_system.type" nullable="true" primaryKey="false" verboseName="系统类型"/>
+        <string decimalPlaces="0" length="200" name="user_name" titleCode="model.md_external_system.user_name" nullable="true" primaryKey="false" verboseName="用户名"/>
+        <string decimalPlaces="0" length="200" name="password" titleCode="model.md_external_system.password" nullable="true" primaryKey="false" verboseName="密码"/>
+        <string decimalPlaces="0" length="200" name="token" titleCode="model.md_external_system.token" nullable="true" primaryKey="false" verboseName="token"/>
+
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_external_system.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
         <string decimalPlaces="0" length="200" name="bu" titleCode="model.md_interface_management.bu" nullable="true" primaryKey="false" verboseName="所属BU"/>
         <string decimalPlaces="0" length="500" name="remark" titleCode="model.md_interface_management.remark" nullable="true" primaryKey="false" verboseName="备注"/>
