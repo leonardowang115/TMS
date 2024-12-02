@@ -1,4 +1,16 @@
 
+// 判断是否已与承运商对接
+common.judge_carrier_connected = function ($, agent_name) {
+    // 根据承运商查找承运商是否已配置外部系统
+    // 判断外部系统中是否配置了推送订单的接口
+    var s = $.queryService.select("md_external_system").eq("code", agent_name).find(); // 查询数据
+    if (s || s.is_active == "是") {
+        return true;
+    } else {
+        return true;
+    }
+}
+
 //获取海航（HIH）的token，在推送订单给海航时需要的token
 common.getHIHToken = function ($) {
     // 查询是否已经有token
@@ -24,18 +36,37 @@ common.getHIHToken = function ($) {
     }
 }
 
-// 订单发放
+// 运单查询订单发放
 actions.in_order_release = function ($, namespace, request, response) {
-
-    actions.save_order($, namespace, request, response);
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    rows.forEach(function (rowhead) {
-        var row = rowhead.header;
+    rows.forEach(function (row) {
         if ((row.agent_name || "") == "") {
             throw row.order_no + "未填写承运商，不能发放。"
         }
         // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
+        // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
+        if (row.agent_name == "HIH") {//接口发放
+            common.order_push_hih($, row, response);
+        } else {//TMS内发放
+            $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        }
+        common.send_release_email_to_carrier($, row);
+    });
+}
+
+// 运单详情订单发放
+actions.in_order_page_release = function ($, namespace, request, response) {
+    actions.save_order($, namespace, request, response);
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    rows.forEach(function (row1) {
+        var row = row1.header;
+        if ((row.agent_name || "") == "") {
+            throw row.order_no + "未填写承运商，不能发放。"
+        }
+        // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
+        // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
         if (row.agent_name == "HIH") {//接口发放
             common.order_push_hih($, row, response);
         } else {//TMS内发放

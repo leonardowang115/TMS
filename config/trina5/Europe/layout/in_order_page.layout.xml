@@ -194,7 +194,7 @@
           <field use="lw-list-label" name="qty_per_pallet" title="每托片数" titleCode="layout.in_order_line_search.qty_per_pallet" width="100"/>
           <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
           <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
-          <field use="lw-list-text" name="current_qty" title="本次发放数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
+          <field use="lw-list-text" name="current_qty" title="本次配载数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
           <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
           <field use="lw-list-label" name="weight" title="行总重" titleCode="layout.in_order_line_search.weight" width="100"/>
           <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/>
