@@ -12,6 +12,7 @@
       <button title="新增入仓订单" titleCode="layout.in_order_search.new_inbound" use="lw-button-group-item" url="/l/in_order_page_Inbound/new" permission="in_order_search/action/inbound_new" />
       <button title="新增出仓订单" titleCode="layout.in_order_search.new_outbound" use="lw-button-group-item" url="/l/in_order_page_Outbound/new" permission="in_order_search/action/outbound_new" />
       <button title="新增直发订单" titleCode="layout.in_order_search.new_direct" use="lw-button-group-item" url="/l/in_order_page_direct/new" permission="in_order_search/action/direct_new" />
+      <button title="引用国内运单生成" titleCode="layout.in_order_search.refer_cn_shipment" use="lw-button-group-item" rawEvent="cn_shipment_panel.showDialog" noSelection="true" enabledJs="true"/>
     </button>
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_search/action/exportimport" dialogSize="tiny">
@@ -208,7 +209,7 @@
       <lw-panel name="line_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="选择已有运单" dialogTitleCode="layout.in_shipment_select_panel" showOnCreate="true">
         <dataset name="line_shipment_search" query="in_shipment">
           <restriction agent_name.eq.1="!$$.in_order_line_innersearch.selection[0].order__agent_name"/>
-          <restriction lane_type.eq.2="!$$.in_order_line_innersearch.selection[0].order__lane_type"/>
+          <restriction order_lane_type.eq.2="!$$.in_order_line_innersearch.selection[0].order__lane_type"/>
         </dataset>
         <layout name="line_shipment_search" title="运单查询" titleCode="layout.in_shipment_select_search.title" query="in_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
           <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
@@ -269,18 +270,19 @@
     </layout>
   </lw-panel>
 
-  <lw-panel name="cn_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="生成订单对话框" dialogTitleCode="layout.in_order_search.cn_shipment_panel" showOnCreate="true">
-    <dataset name="tm_shipment_search" query="tm_shipment">
-      <!-- <restriction inco_term.eq.1="C"/> -->
+  <lw-panel name="cn_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="国内运单查询对话框" dialogTitleCode="layout.in_order_search.cn_shipment_panel" showOnCreate="true">
+    <dataset name="cn_shipment_innersearch" query="tm_shipment">
+      <restriction shipment_type.eq.1="\3"/>
     </dataset>
-    <layout name="tm_shipment_search" title="待发放订单查询" titleCode="layout.tm_shipment_search.title" query="tm_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
-      <toolbar name="tm_shipment_search_component" use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
-        <button use="lw-button" title="选择" titleCode="layout.tm_shipment_search.select" event="action" enabledJs="true" action="cn_shipment_gen_eu" auxJs="var aux = { data:$$.in_order_search,type:'cn_shipment'}; aux"/>
+    <layout name="cn_shipment_innersearch" title="国内海运运单查询" titleCode="layout.cn_shipment_innersearch.title" query="tm_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
+      <toolbar name="cn_shipment_innersearch_component" use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
+        <button use="lw-button" title="选择" titleCode="layout.cn_shipment_innersearch.select" event="action" enabledJs="true" action="cn_shipment_gen_eu_order"/>
       </toolbar>
-      <lw-form-card title="国内运单" titleCode="layout.tm_shipment_search.form" expand="true">
-        <list name="tm_shipment_search_list" use="lw-list" subDatasetName="tm_shipment_search" index="true" multiple="true" height="400">
+      <lw-form-card title="国内运单" titleCode="layout.cn_shipment_innersearch.form" expand="true">
+        <list name="cn_shipment_innersearch_list" use="lw-list" subDatasetName="cn_shipment_innersearch" index="true" multiple="true" height="400">
           <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号"/>
           <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
+          <field use="lw-list-label" width="120" name="shipment_type" title="运单编号"/>
           <field use="lw-list-label" width="120" name="current_node_label" title="当前节点"/>
           <field use="lw-list-label" width="70" name="whether_subscribed_label" title="是否订阅"/>
           <field use="lw-list-label" width="120" name="push_wms_flag_label" title="是否已推送WMS"/>

@@ -11,6 +11,7 @@
         <string name="agent_name" verboseName="货代名称" length="100" titleCode="model.in_shipment.agent_name" nullable="true" />
         <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.in_shipment.order_type" nullable="true" choicesCategory="order_type_eumu" />
         <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.in_shipment.business_type" nullable="true" choicesCategory="business_type_eumu" />
+        <choice name="order_lane_type" verboseName="订单运输段类型" length="100" titleCode="model.in_shipment.order_lane_type" nullable="true" choicesCategory="lane_type_eumu" />
         <choice name="lane_type" verboseName="运输段类型" length="100" titleCode="model.in_shipment.lane_type" nullable="true" choicesCategory="lane_type_eumu" />
         <string name="work_group" verboseName="物流工作组" length="100" titleCode="model.in_shipment.work_group" />
         <decimal name="total_qty" verboseName="总数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment.total_qty" nullable="true" />

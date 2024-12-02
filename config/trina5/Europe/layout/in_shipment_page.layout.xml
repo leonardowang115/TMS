@@ -32,8 +32,8 @@
     <!-- <button title="保存" titleCode="common.btn.save" event="action" action="save_shipment" use="lw-button" enabledByStatus="edit" checkRequired="true" visibleByStatus="edit" permission="in_shipment_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_shipment_page.refresh"/> -->
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_page.back" enabledJs="$.data_source=='manual'"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
-    <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_panel.showDialog" noSelection="true" enabledJs="$.data_source=='manual'"/>
-    <button title="添加事件" titleCode="layout.in_shipment_page.add_event" event="action" action="in_shipment_add_event" use="lw-button" dialogSize="medium" permission="in_shipment_page/action/add_event">
+    <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_line_panel.showDialog" noSelection="true" />
+    <button title="添加事件" titleCode="layout.in_shipment_page.add_event" event="action" action="in_shipment_add_event" use="lw-button" dialogSize="medium" permission="in_shipment_page/action/add_event" afterActionEvents="in_shipment_page.refresh">
       <lw-form datasetName="insert_event_dataset">
         <field use="lw-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" category="ship_event_code_eumu" colspan="24" editable="true" ignoreNameCheck="true" />
         <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_page.agent_remark" colspan="24" editable="true" ignoreNameCheck="true"/>
@@ -121,7 +121,7 @@
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
   </lw-form>
-  <lw-form use="lw-form-card" title="入库" titleCode="layout.in_shipment_page.inbound" visibleJs="$.lane_type=='Inbound'">
+  <lw-form use="lw-form-card" title="入库" titleCode="layout.in_shipment_page.inbound" visibleJs="$.order_lane_type=='Inbound'">
     <!-- 入库 -->
     <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_i" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code" enabled="false">
       <attribute name="masterFilter">
@@ -171,7 +171,7 @@
     <field use="lw-date" name="actual_delivery_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_delivery_date_i" colspan="8" editable="true" type="datetime" enabled="true"/>
     <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_i" colspan="8" enabledJs="false" editable="false" type="date"/>
   </lw-form>
-  <lw-form use="lw-form-card" title="出库" titleCode="layout.in_shipment_page.outbound" visibleJs="$.lane_type=='Outbound'">
+  <lw-form use="lw-form-card" title="出库" titleCode="layout.in_shipment_page.outbound" visibleJs="$.order_lane_type=='Outbound'">
     <!-- 出库 -->
     <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code" enabled="false">
       <attribute name="masterFilter">
@@ -209,7 +209,7 @@
     <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date_o" colspan="8" editable="true" type="datetime" enabled="true"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
   </lw-form>
-  <lw-form use="lw-form-card" title="直发" titleCode="layout.in_shipment_page.direct" visibleJs="$.lane_type!='Inbound'&amp;&amp;$.lane_type!='Outbound'">
+  <lw-form use="lw-form-card" title="直发" titleCode="layout.in_shipment_page.direct" visibleJs="$.order_lane_type=='direct'">
     <!-- 直发 -->
     <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_d" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code" enabled="false">
       <attribute name="masterFilter">
@@ -399,20 +399,17 @@
   
     </list> -->
   </div>
-  <lw-panel name="add_order_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="添加订单对话框" dialogTitleCode="layout.in_shipment_page.add_order_panel" showOnCreate="true">
-    <dataset name="order_line_release_search" query="in_order_line_query">
-      <!-- <restriction order__execute_bu.eq.1="!$$.in_shipment_page.execute_bu"/> -->
+  <lw-panel name="add_order_line_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="添加订单对话框" dialogTitleCode="layout.add_order_line_panel" showOnCreate="true">
+    <dataset name="add_order_line_innersearch" query="in_order_line_query">
       <restriction order__agent_name.eq.1="!$$.in_shipment_page.agent_name"/>
-      <!-- <restriction order__order_type.eq.1="!$$.in_shipment_page.order_type"/> -->
-      <!-- <restriction order__business_type.eq.1="!$$.in_shipment_page.business_type"/> -->
-      <restriction order__lane_type.eq.1="!$$.in_shipment_page.lane_type"/>
-      <restriction order__source_location_name.eq.1="!$$.in_shipment_page.source_location_name"/>
+      <restriction order__status.in.2="\Released,Loading"/>
+      <restriction order__lane_type.eq.3="!$$.in_shipment_page.order_lane_type"/>
     </dataset>
-    <layout name="order_line_release_search" title="待发放订单查询" titleCode="layout.order_line_release_search.title" query="in_order_line_query" use="lw-search-layout" loadData="true" keyFields="order_line_no">
-      <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
-        <button use="lw-button" title="发放" titleCode="layout.order_line_release_search.release" event="action" enabledJs="true" action="manual_release" auxJs="var aux = { data:$$.in_shipment_page,type:'add',mode:'orderLine'}; aux"/>
+    <layout name="add_order_line_innersearch" title="订单明细查询" titleCode="layout.add_order_line_innersearch" query="in_order_line_query" use="lw-inner-search" loadData="true" keyFields="order_line_no">
+      <toolbar name="add_order_line_innersearch_component" use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
+        <button use="lw-button" title="添加到运单" titleCode="layout.add_order_line_innersearch.add_order_line" event="action" enabledJs="true" action="shipment_add_order_line" auxJs="var aux = { data:$$.in_shipment_page}; aux" afterActionEvents="add_order_line_panel.hidePanel,in_shipment_page.refresh"/>
       </toolbar>
-      <lw-form-card title="订单明细" titleCode="layout.order_line_release_search.form" expand="true">
+      <lw-form-card title="订单明细" titleCode="layout.add_order_line_innersearch.form" expand="true">
         <list name="order_line_release_list" use="lw-list" subDatasetName="order_line_release_search" index="true" multiple="true" height="400">
           <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100"/>
           <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
@@ -420,15 +417,15 @@
           <field use="lw-list-label" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
           <field use="lw-list-label" name="so_line_no" title="ERP SO 行号" titleCode="layout.in_order_line_search.so_line_no" width="100"/>
           <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
-          <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
+          <!-- <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100"/>
           <field use="lw-list-label" name="pallets" title="行托盘数" titleCode="layout.in_order_line_search.pallets" width="100"/>
-          <field use="lw-list-label" name="qty_per_pallet" title="每托片数" titleCode="layout.in_order_line_search.qty_per_pallet" width="100"/>
+          <field use="lw-list-label" name="qty_per_pallet" title="每托片数" titleCode="layout.in_order_line_search.qty_per_pallet" width="100"/> -->
           <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
-          <field use="lw-list-label" name="release_qty" title="已发放数量" titleCode="layout.in_order_line_search.release_qty" width="100"/>
+          <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
           <field use="lw-list-text" name="current_qty" title="本次配载数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
-          <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
+          <!-- <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_order_line_search.line_mw" width="100"/>
           <field use="lw-list-label" name="weight" title="行总重" titleCode="layout.in_order_line_search.weight" width="100"/>
-          <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/>
+          <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/> -->
         </list>
         <paging use="lw-paging"/>
       </lw-form-card>

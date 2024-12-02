@@ -43,8 +43,6 @@ actions.order_line_create_shipment = function ($, namespace, request, response) 
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
 
-
-
     var lane_type = aux.lane_type || rows[0].order__lane_type;
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);
 
@@ -186,7 +184,7 @@ common.create_shipment = function ($, location_type_map, aux, orderRow, lineRows
     rowshipmentNew.dest_location_contact = orderRow.dest_location_contact;
     rowshipmentNew.dest_location_contact_tel = orderRow.dest_location_contact_tel;
     rowshipmentNew.dest_location_contact_email = orderRow.dest_location_contact_email;
-
+    rowshipmentNew.order_lane_type = orderRow.lane_type;
     rowshipmentNew.lane_type = location_type_map.lane_type;
     rowshipmentNew.transport_mode = aux.transport_mode;
     rowshipmentNew.truck_mode = aux.truck_mode;
@@ -329,7 +327,7 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);
     // 判断选择的数据每一行的【行数量-已发放数量-本次配载数量】是否大于0，如果大于0，发放超额，给出错误提示
     var release_qty = 0;
-    rows.forEach(function (row) {
+    lineRows.forEach(function (row) {
         if (row.order__status != "Released" && row.order__status != "Loading") {
             throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
         }
@@ -343,8 +341,8 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
         throw common.messageTransport($, "message.manual_release.no_current_qty", "未填写本次配载数量。")
     }
 
-    var firstRow = rows[0];
-    rows.forEach(function (row) {
+    var firstRow = lineRows[0];
+    lineRows.forEach(function (row) {
         if (firstRow.order_id != row.order_id) {// 订单号不相同，才需要判断其他条件
             if (row.order__lane_type != firstRow.order__lane_type) {
                 throw common.messageTransport($, "message.order_create_shipment.lane_type_diff", "运输段类型不同");
@@ -450,4 +448,80 @@ common.order_line_add_to_shipment_line = function ($, rowshipmentNew, lineRows, 
     else {
         $.queryService.createUpdate("in_order").set("status", "Loading").eq("status", "Released").in("id", order_id_array).update();//更新订单的状态为部分配载
     }
+}
+
+// 订单行添加到运单
+actions.shipment_add_order_line = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;// 订单明细数据（多条数据）
+    var aux = actionData.aux;
+    var shipment_row = aux.data;// 运单数据（1个运单）
+    // 判断是否选择数据，如果没有数据，给出错误提示
+    if (rows.size() <= 0) {
+        throw common.messageTransport($, "common.message.no_data", "无数据");
+    }
+
+    var is_load = (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.dest_location_type == "Customer");
+    // 判断选择的数据每一行的【行数量-已超额数量-本次配载数量】是否大于0，如果大于0，超额超额，给出错误提示
+    var release_qty = 0;
+    rows.forEach(function (row) {
+        if (row.order__status != "Released" && row.order__status != "Loading") {
+            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
+        }
+        release_qty += (row.current_qty || 0);
+        if (is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) <= 0)) {
+            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额配载。")
+        }
+    });
+    // 判断选择的数据的总本次配载数量是否大于0，如果等于零，本次没有超额数量，给出错误提示
+    if (release_qty <= 0) {
+        throw common.messageTransport($, "message.manual_release.no_current_qty", "未填写本次配载数量。")
+    }
+
+    var firstRow = rows[0];
+    rows.forEach(function (row) {
+        if (firstRow.order_id != row.order_id) {// 订单号不相同，才需要判断其他条件
+            // if (row.order__lane_type != firstRow.order__lane_type) {
+            //     throw common.messageTransport($, "message.order_create_shipment.lane_type_diff", "运输段类型不同");
+            // }
+            // else
+            if (data.order__status != 'Released' && data.order__status != 'Loading') {
+                throw common.messageTransport($, "message.order_create_shipment.released_check", "订单状态非已发放或部分配载");
+            }
+            // else if (row.order__lane_type == "Inbound") {
+            //     throw common.messageTransport($, "message.order_create_shipment.Inbound_check", "运输段类型为Inbound需整单配载，不能按货物明细创建运单");
+            // }
+            else if (data.order__lane_type == 'direct' && data.shipment_line_count == 0) {
+                throw common.messageTransport($, "message.order_create_shipment.direct_check", "运输段类型为direct第一段需整单配载，不能按货物明细创建运单");
+            }
+            else if (row.order__sour_location_type == "Port") {
+                throw common.messageTransport($, "message.order_create_shipment.sour_location_type_check", "发货地类型为港口的订单，不能按货物明细创建运单");
+            }
+            else if (row.order__agent_name != firstRow.order__agent_name) {
+                throw common.messageTransport($, "message.order_create_shipment.agent_check", "货代不同，不允许合并创建运单");
+            }
+        }
+    });
+
+
+    // 判断选择的数据每一行的【行数量-已发放数量-本次配载数量】是否大于0，如果大于0，发放超额，给出错误提示
+    var release_qty = 0;
+    rows.forEach(function (row) {
+        if (row.order__status != "Released" && row.order__status != "Loading") {
+            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
+        }
+        release_qty += (row.current_qty || 0);
+        if (is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) <= 0)) {
+            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额发放。")
+        }
+    });
+    // 判断选择的数据的总本次配载数量是否大于0，如果等于零，本次没有发放数量，给出错误提示
+    if (release_qty <= 0) {
+        throw common.messageTransport($, "message.manual_release.no_current_qty", "未填写本次配载数量。")
+    }
+
+    common.order_line_add_to_shipment_line($, shipment_row, rows, "orderLine", is_load);
+
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }

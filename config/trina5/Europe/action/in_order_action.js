@@ -671,7 +671,7 @@ actions.modify_carrier = function ($, namespace, request, response) {
 }
 
 // 根据国内运单生产EU订单
-actions.cn_shipment_gen_eu = function ($, namespace, request, response) {
+actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
     // C条款的销售区域为EU的海运运单，自动生成
     // 只有从中国去欧洲仓备货的运单，可以直接生成欧洲订单；中国直发欧洲客户(不是备货)的运单，需要放货运营手工生成订单。
     var actionData = request.body;
