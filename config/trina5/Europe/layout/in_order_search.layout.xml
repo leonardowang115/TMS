@@ -177,14 +177,11 @@
     </dataset>
     <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.in_order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
       <toolbar name="in_order_line_innersearch_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="true">
-        <button title="修改SO" titleCode="layout.in_order_line_innersearch.modify_so" event="action" action="modify_so" use="lw-button" permission="in_order_line_innersearch/modify_so" afterActionEvents="in_order_line_innersearch.refresh" dialogSize="tiny">
+        <button title="批量修改明细" titleCode="layout.in_order_line_innersearch.batch_modify_line" event="action" action="batch_modify_line" use="lw-button" permission="in_order_line_innersearch/batch_modify_line" afterActionEvents="in_order_line_innersearch.refresh" dialogSize="tiny">
           <lw-form>
             <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_line_search.so_no" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
-          </lw-form>
-        </button>
-        <button title="修改Tax" titleCode="layout.in_order_line_innersearch.modify_tax" event="action" action="modify_tax" use="lw-button" permission="in_order_line_innersearch/modify_tax" afterActionEvents="in_order_line_innersearch.refresh" dialogSize="tiny">
-          <lw-form>
             <field use="lw-text" name="so_tax" title="Tax" titleCode="layout.in_order_line_search.so_tax" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
+            <lw-alert use="lw-alert" title="不修改的字段留空即可。" titleCode="in_order_line_innersearch.alert.batch_modify_none" closable="false" showIcon="true" type="warning"/>
           </lw-form>
         </button>
         <!-- 明细创建运单：不同段类型不允许，非已发放、部分配载不允许，入库不允许，直发且未出港（运单数量为0）不允许 -->

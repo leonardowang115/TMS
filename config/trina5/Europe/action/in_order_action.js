@@ -624,34 +624,41 @@ actions.batch_modify_so = function ($, namespace, request, response) {
 }
 
 // 修改SO
-actions.modify_so = function ($, namespace, request, response) {
+actions.batch_modify_line = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     if (rows.size() <= 0) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
     var aux = actionData.aux;
-    rows.forEach(function (row) {
-        $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("id", row.id).update();// 更新数据
-    });
-    response.code = "refresh";
-    response.message = common.messageTransport($, "common.message.success", "操作完成");
+    if (aux.so_no || aux.so_tax) {
+        var order_ids = common.arrayList();
+        rows.forEach(function (row) {
+            if (aux.so_no) {
+                $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("id", row.id).update();// 更新so数据
+            }
+            if (aux.so_tax) {
+                $.queryService.createUpdate("in_order_line").set("so_tax", aux.so_tax).set("last_update_date", $.now()).eq("id", row.id).update();// 更新tax数据
+            }
+            order_ids.add(row.order_id);
+        });
+        var orders = $.queryService.select("in_order").in("id", order_ids).findAll(); // 查询数据
+        orders.forEach(function (order) {
+            if (order.status == "New") {
+                if (row.agent_name == "HIH") {//推送最新信息给承运商
+                    common.order_push_hih($, row, response);
+                }
+            }
+        });
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.success", "操作完成");
+    }
+    else {
+        response.code = "none";
+        response.message = common.messageTransport($, "message.order_modify.no_input", "未填写要修改的字段信息。");
+    }
 }
 
-// 修改Tax
-actions.modify_tax = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    if (rows.size() <= 0) {
-        throw common.messageTransport($, "common.message.no_data", "无数据");
-    }
-    var aux = actionData.aux;
-    rows.forEach(function (row) {
-        $.queryService.createUpdate("in_order_line").set("so_tax", aux.so_tax).set("last_update_date", $.now()).eq("id", row.id).update();// 更新数据
-    });
-    response.code = "refresh";
-    response.message = common.messageTransport($, "common.message.success", "操作完成");
-}
 
 // 修改承运商
 actions.modify_carrier = function ($, namespace, request, response) {
