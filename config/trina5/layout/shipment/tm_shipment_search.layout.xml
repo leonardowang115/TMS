@@ -186,6 +186,38 @@
               ]]>
             </attribute>
         </button>
+        <button title="节点信息导出" titleCode="button.tm_shipment_search.tm_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_node_export" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+        <button title="运单关闭" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_shipment_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_shipment_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.confirm_status == 'CLOSED'){
+                        ena = false;
+                      }
+                    })
+                  }else{
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
+            </form>
+        </button>
 
 
     </toolbar>

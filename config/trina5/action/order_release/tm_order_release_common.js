@@ -445,11 +445,11 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
     })
     //有项目号校验pi和sub_pi必填
     if (!common.isNullOrEmpty(row.project_id)){
-        if (common.isNullOrEmpty(row.pi_number)){
+        if (common.isNullOrEmpty(row.pi_no)){
             //throw '订单号:'+row.order_release_xid+"PI不能为空"
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.pi_not_empty", [row.order_no], "默认内容");
 
-        }else if(common.isNullOrEmpty(row.sub_pi_number)){
+        }else if(common.isNullOrEmpty(row.sub_pi)){
             //throw '订单号:'+row.order_release_xid+"SUB_PI不能为空"
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sub_pi_not_empty", [row.order_no], "默认内容");
 
@@ -492,7 +492,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
     shipment_map2.put("currency","USD")
     shipment_list.add(shipment_map2)
     var shipment_map3=common.tm_generate_oversea_shipment_body($,row)
-    shipment_no = "S"+$.businessNumberService.generateByCode("tms_shipment_xid");
+    shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
     shipment_map3.put("shipment_no",shipment_no)
     shipment_map3.put("shipment_type","4")
     shipment_map3.put("source_location_id",row.port_of_dest_location_id)

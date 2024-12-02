@@ -1020,3 +1020,75 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
         .set("dispatch_status", "OR_PLANNED_CANCEL").update()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.success")
 }
+
+//运单管理-运单关闭
+actions.tm_close_shipment = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+
+    var close_reason = aux.close_reason;
+    if (_isNullOrEmpty(close_reason)) {
+        //throw '关闭原因不能为空'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_close_shipment.close_reason_not_empty")
+    }
+
+    // 1、国际国内支架运单分离，分别判断是否生成结算单，处理阶段不为承运商的报错
+    var orIdList = common.arrayList();
+    var blNoList = new java.util.HashSet();
+    for (var i = 0; i < rows.length; i++) {
+        orIdList.add(rows[i].order_release_id);
+        blNoList.add(rows[i].bl_no);
+    }
+    var settlementList = $.queryService.select("tm_settlement").in("order_release_id",orIdList).findAll();
+    var shipment_noList = common.arrayList();
+    if (settlementList.length > 0) {
+        var bsXidList = common.arrayList();
+        for (var i = 0; i < settlementList.length; i++) {
+            shipment_noList.add(settlementList[i].shipment_no);
+            if (settlementList[i].settlement_stage != 'SER_AUDIT') {
+                bsXidList.add(settlementList[i].shipment_xid);
+            }
+        }
+        if (bsXidList.length > 0) {
+            //throw '运单'+ bsXidList +'已发起审批，请联系审批人员驳回至承运商'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_close_shipment.shipment_settled", [bsXidList], "默认内容");
+        }
+    }
+    // 2、删除结算单
+    if (shipment_noList.length > 0) {
+        $.queryService.delete("tm_settlement_cost").in("shipment_no",shipment_noList).execute();
+        $.queryService.delete("tm_settlement").in("shipment_no",shipment_noList).execute();
+    }
+    // 3、更新状态，记录关闭处理人、处理时间、关闭原因
+    $.queryService.createUpdate("tm_shipment").in("order_release_id",orIdList)
+        .set("confirm_status","CLOSED")
+        .set("bs_close_reason",close_reason)
+        .set("bs_close_user",$.userName)
+        .set("bs_close_time",common.now())
+        .set("is_rate_bs",null)
+        .update();
+    $.queryService.createUpdate("tm_order_release").in("id",orIdList)
+        .set("is_rate_bs",null)
+        .update();
+    // 4、检查按票计费单据
+    blNoList.forEach(function (bl_no) {
+        // 4.1、检查订单是否存在按票计费订单，有则退出，无则继续
+        var check1 = $.queryService.select("tm_order_release").eq("bl_no",bl_no).eq("is_rate_bs","1").findAll();
+        if (check1.length <= 0) {
+            // 4.2、检查是否存在未生成结算单的订单，无则退出，有则更新
+            var check2_sql = "select id from tri_tm_order_release s where not exists(select 'Y' from tri_tm_settlement se where se.order_release_id = s.id) and not exists(select 'Y' from tri_tm_shipment bs where bs.order_release_id = s.id and bs.confirm_status = 'CLOSED') and s.bl_no = '"+ bl_no +"'";
+            var check2 = $.queryService.jdbcTemplate.queryForList(check2_sql);
+            if (check2.length > 0) {
+                $.queryService.createUpdate("tm_order_release").eq("id",check2[0].id)
+                    .set("is_rate_bs","1")
+                    .update();
+                $.queryService.createUpdate("tm_shipment").eq("order_release_id",check2[0].id)
+                    .set("is_rate_bs","1")
+                    .update();
+            }
+        }
+    })
+
+    response.none = 'none'
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_close_shipment.closed_success");
+}
