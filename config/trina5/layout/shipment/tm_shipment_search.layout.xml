@@ -186,6 +186,17 @@
               ]]>
             </attribute>
         </button>
+        <button title="节点信息导出" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_node_export" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
 
 
     </toolbar>

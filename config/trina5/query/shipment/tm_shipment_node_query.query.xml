@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_shipment" name="tm_shipment_node_query" verboseName="运单节点query">
+    <item name="node" model="tm_shipment_event" localKey="id" referKey="shipment_id"/>
+</query>
