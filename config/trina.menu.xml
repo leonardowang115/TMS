@@ -46,6 +46,7 @@
       <item title="外部系统" link="/l/md_system_search"/>
       <item title="车型装载配置" link="/l/md_model_load_configQuerySearch"/>
       <item title="系统参数管理" link="/l/md_base_data_search"/>
+      <item title="项目信息管理" link="/l/md_project_search"/>
     </menu>
     <menu title="发货通知" icon="list" order="10">
       <item title="SCP发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
