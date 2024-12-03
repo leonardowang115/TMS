@@ -2,6 +2,7 @@
     where user_gid = ${user} and default_role_gid = 'DEFAULT.Europe_货代')) ">
     <item name="lines" model="in_shipment_line" localKey="id" referKey="shipment_id" orderBy="shipment_line_no" title="明细">
         <join name="order" model="in_order" localKey="order_id" referKey="id" fetch="customer_name"/>
+        <join name="sh" model="in_shipment" localKey="shipment_id" referKey="id" fetch="order_lane_type"/>
     </item>
     <item name="statuses" model="in_shipment_status" localKey="id" referKey="shipment_id" orderBy="shipment_id" title="状态事件">
     </item>

@@ -70,6 +70,11 @@
         <decimal name="release_count" verboseName="放货次数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.release_count" />
         <choice name="status" verboseName="订单状态" length="100" titleCode="model.in_order.status" choicesCategory="order_status_eumu"/>
         <string name="agent_sys_msg" verboseName="同步货代信息" length="1000" titleCode="model.in_order.agent_sys_msg" />
+        <bigInteger name="cn_shipment_id" verboseName="国内运单ID" titleCode="model.in_order.cn_shipment_id" />
+        <string name="cn_shipment_no" verboseName="国内运单号" length="100" titleCode="model.in_order.cn_shipment_no" nullable="true" />
+        <string name="booking_no" verboseName="订舱号" length="100" titleCode="model.in_order.booking_no" />
+        <dateTime name="source_port_etd" verboseName="中国港口预计离港时间" titleCode="model.in_order.source_port_etd" />
+        <dateTime name="source_port_atd" verboseName="中国港口实际离港时间" titleCode="model.in_order.source_port_atd" />
     </fields>
     <indices>
         <index>
