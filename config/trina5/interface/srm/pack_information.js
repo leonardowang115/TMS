@@ -70,11 +70,6 @@ httpHandlers.pack_information= {
              }else if(common.isNullOrEmptyNew(sourceLocationName)){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name")
              }
-         //新增业务，判断提货地是否存在(详细地址)12/03
-         var orgLocation = $.queryService.select("md_location").eq("description",sourceLocationName).count();
-         if(orgLocation==0){
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty")
-         }
          //===========更新标识信息，业务判断============
          var gkMap = common.hashMap();
               gkMap.put("srm_id",srmId); //SRM唯一标识

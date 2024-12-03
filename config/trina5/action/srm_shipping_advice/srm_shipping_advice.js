@@ -490,6 +490,7 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
             oreMap.put("arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
             oreMap.put("delivery_time",adviceDate.start_shipping_time);//货好日期（发运开始日期）
             oreMap.put("shipping_advice_no",adviceDate.shipping_advice_no);
+            oreMap.put("shipping_advice_id",adviceDate.id);
          //===写入基础订单表===
           $.queryService.insert("tm_order_release", oreMap);   
          //写入明细表,根据车次查询托盘信息
@@ -507,7 +508,11 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
                 lineMap.put("shipping_advice_id",adviceDate.id);//
                 lineMap.put("shipping_advice_no",adviceDate.shipping_advice_no);//发货通知单号
                 //提货地
-                var org = $.queryService.select("md_location").eq("description",aux.source_location_name).find();     
+                var org = $.queryService.select("md_location").eq("description",aux.source_location_name).find(); 
+                if(org==null){
+                    var args= [aux.source_location_name];
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.location_name", args, "默认内容");   
+                }    
                 lineMap.put("source_location_id",org.id);//提货地id
                 lineMap.put("source_location_name",org.name);//提货地名称
                 lineMap.put("pallets",1);//总托数1
@@ -553,17 +558,23 @@ actions.srm_cancel_create_order = function($, namespace, request, response) {
      //===循环处理车次信息====
      rows.forEach(function(row){
         
-        var oreDate =$.queryService.select("tm_order_release").eq("id", row.shipping_advice_no).find();
+        var oreDate =$.queryService.select("tm_order_release").eq("shipping_advice_id", row.sale_notices_id).find();
         if(oreDate!=null && oreDate.confirm_status!="NEW"){
-             throw ''
+            var args= [oreDate.order_no];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.order_no", args, "默认内容");   
         }
          //根据车次查询托盘信息
          var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
          dataList.forEach(function(aux){
-            //删除运输订单明细
-            $.queryService.delete('tm_order_release_line').eq("pallet_number", aux.pallet_number).execute();
+             //删除运输订单明细
+             $.queryService.delete('tm_order_release_line').eq("pallet_number", aux.pallet_number).execute();
+             //更新发放状态
+             $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id).update();
          });
          //===删除运输订单===
-         $.queryService.insert("tm_order_release", oreMap);   
+         $.queryService.delete('tm_order_release').eq("id", oreDate.id).execute();
      });  
+      //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");     
 }  
