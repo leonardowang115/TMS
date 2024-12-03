@@ -44,28 +44,5 @@
         <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     </list>
     <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
-    <lw-panel name="bpm_work_group_data" use="lw-panel" isDialog="true" query="tm_bpm_shipping_advice" dialogSize="tiny" datasetName="bpm_work_group_data">
-        <dataset name="bpm_work_group_data" create="true" multiRows="true"/>
-        <lw-form title="物流工作组" colspan="24" >
-
-            <field width="300" name="log_work_group" title="物流工作组" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_work_group_query/auto" valueField="des" matchFields="des"  copyFrom="des" copyTo="log_work_group" template="${des}"/>
-        </lw-form>
-        <lw-form title="确认取消" colspan="24">
-            <toolbar use="lw-toolbar">
-                <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="update_bpm_work_group" afterActionEvents="bpm_work_group_data.hidePanel,tm_bpm_shipping_advice_search_head.refresh" fixed="right" noSelection="true">
-                    <attribute name="auxJs">
-                        <![CDATA[
-                var aux = {
-                  bpm_work_group_data:$$.bpm_work_group_data,
-                  rows:$$.tm_bpm_shipping_advice_search_head.selection,
-                }
-                aux;
-              ]]>
-                    </attribute>
-                </button>
-                <button name="bpm_work_group_cancel" title="取消" use="lw-button" rawEvent="bpm_work_group_data.hidePanel" fixed="right"/>
-            </toolbar>
-        </lw-form>
-    </lw-panel>
 
 </layout>
