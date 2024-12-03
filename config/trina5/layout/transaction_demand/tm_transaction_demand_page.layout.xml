@@ -7,7 +7,7 @@
     <lw-form >
         <field use="lw-text" name="transaction_demand_no" title="编号" titleCode="layout.tm_transaction_demand_page.transaction_demand_no" colspan="6" editable="false" enabledJs="false"/>
         <lw-select name="data_source" title="数据来源" colspan="6"  titleCode="layout.tm_transaction_demand_page.data_source"  enabled="true" category = "td_data_source" required="true"/>
-        <field name="execute_bu" title="BU" use="lw-auto" valueField="code" colspan="6"  titleCode="layout.tm_transaction_demand_page.execute_bu"  ignoreNameCheck="true" api="md_organization/auto" selectionOnly="true" enabled="true" required="true">
+        <field name="execute_bu" title="BU" use="lw-auto" valueField="code" colspan="6"  titleCode="layout.tm_transaction_demand_page.execute_bu"  ignoreNameCheck="true" api="md_org_businessunit_query/auto" selectionOnly="true" enabled="true" required="true">
             <attribute name="matchFields" value="code"/>
             <attribute name="copyFrom" value="code"/>
             <attribute name="copyTo" value="code"/>
@@ -16,12 +16,12 @@
         <lw-select name="transportation_type" title="运输类型" titleCode="layout.tm_transaction_demand_page.transportation_type" colspan="6"  enabled="true" required="true"  category ="transportation_type"  />
         <field use="lw-text" name="expected_recruitment_volume" title="预计招标量" titleCode="layout.tm_transaction_demand_page.expected_recruitment_volume" colspan="6" editable="true"/>
         <field use="lw-text" name="transportation_requirements" title="运输要求" titleCode="layout.tm_transaction_demand_page.transportation_requirements" colspan="6" editable="true"/>
-        <field name="project_code" title="项目" use="lw-auto" valueField="project_code" colspan="6"  titleCode="layout.tm_transaction_demand_page.project_code"  ignoreNameCheck="true" api="md_project/auto" selectionOnly="true" enabled="true" required="true">
+        <field name="project_code" title="项目" use="lw-auto" valueField="project_code" colspan="6"  titleCode="layout.tm_transaction_demand_page.project_code"  ignoreNameCheck="true" api="md_project/auto" selectionOnly="true" enabled="true" required="false">
             <attribute name="matchFields" value="project_code"/>
             <attribute name="copyFrom" value="project_code"/>
             <attribute name="copyTo" value="project_code"/>
         </field>
-        <lw-select name="channel" title="销售类型" titleCode="layout.tm_transaction_demand_page.channel" colspan="6"  enabled="true" required="true"  category ="td_channel"  />
+        <lw-select name="channel" title="销售类型" titleCode="layout.tm_transaction_demand_page.channel" colspan="6"  enabled="true" required="false"  category ="channel"  />
         <lw-select name="is_attachment_bidding" title="是否附件招标" titleCode="layout.tm_transaction_demand_page.is_attachment_bidding" colspan="6"  enabled="true" required="true"  category ="是否"  />
         <field use="lw-text" name="total_recruitment_amount" title="合计招标量" titleCode="layout.tm_transaction_demand_page.total_recruitment_amount" colspan="6" editable="true"/>
         <field use="lw-text" name="srm_order_number" title="SRM单号" titleCode="layout.tm_transaction_demand_page.srm_order_number" colspan="6" editable="true"/>
