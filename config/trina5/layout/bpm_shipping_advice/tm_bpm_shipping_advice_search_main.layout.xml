@@ -6,5 +6,4 @@
         <lw-tabs filter="IncludeFilter" _include="tm_bpm_shipping_advice_search_head"/>
         <lw-tabs filter="IncludeFilter" _include="tm_bpm_shipping_advice_search_line"/>
     </layout>
-
 </layout>

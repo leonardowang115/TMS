@@ -756,5 +756,7 @@
   <event_handler namespace="md_carrier_query" event_name="QUERY_INSERT_BEFORE" handler="md_carrier_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />-->
   <!-- 运输订单 -->
   <event_handler namespace="tm_order_release_query" event_name="QUERY_DELETE_BEFORE" handler="tmOrderReleaseQueryDeleteBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!-- 运力需求-->
+  <event_handler namespace="tm_transaction_demand_query" event_name="QUERY_INSERT_BEFORE" handler="insert_transaction_demand_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
 </datas>

@@ -5,27 +5,35 @@
         <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit,view"  />
     </lw-toolbar>
     <lw-form>
-        <lw-text name="shipping_advice_no" title="BPM发货通知单号" titleCode="layout.tm_bpm_shipping_advice_page_main.shipping_advice_no" colspan="6" labelWidth="90px"  enabledByStatus="new"  />
-        <lw-select name="data_source" title="数据来源" titleCode="layout.tm_bpm_shipping_advice_page_main.data_source" colspan="6" labelWidth="90px" enabled="false"  required="true"  category="data_source"/>
-        <lw-select name="status" title="状态" titleCode="layout.tm_bpm_shipping_advice_page_main.status" colspan="6" labelWidth="90px" enabled="false" required="true"  category = "abnormal_status"/>
-        <lw-select name="order_type" title="订单类型" titleCode="layout.tm_bpm_shipping_advice_page_main.order_type" colspan="6" labelWidth="90px"  category="order_type_tbu" required="true"/>
-        <lw-select name="business_type" title="业务类型" titleCode="layout.tm_bpm_shipping_advice_page_main.business_type" colspan="6" labelWidth="90px"  category="business_type" required="true"/>
-        <lw-select name="channel" title="销售类型" titleCode="layout.tm_bpm_shipping_advice_page_main.channel" colspan="6" labelWidth="90px"  category="channel" required="true"/>
-        <field name="sales_area" title="销售区域" titleCode="layout.tm_bpm_shipping_advice_page_main.sales_area" use="lw-auto" valueField="des" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"  selectionOnly="true" enabled="true"/>
-        <lw-number name="total_power" title="总功率" titleCode="layout.tm_bpm_shipping_advice_page_main.total_power" colspan="6" labelWidth="90px" dynamic="true" enabled="true"/>
-        <lw-number name="ctr" title="CTR" titleCode="layout.tm_bpm_shipping_advice_page_main.ctr" colspan="6" labelWidth="90px" dynamic="true" enabled="true"/>
-        <lw-number name="total_number" title="总数量" titleCode="layout.tm_bpm_shipping_advice_page_main.total_number" colspan="6" labelWidth="90px" dynamic="true" enabled="true"/>
-        <lw-number name="total_power" title="总毛重"  titleCode="layout.tm_bpm_shipping_advice_page_main.total_power" colspan="6" labelWidth="90px" dynamic="true" enabled="true"/>
-        <lw-number name="total_pallets" title="总托数" titleCode="layout.tm_bpm_shipping_advice_page_main.total_pallets" colspan="6" labelWidth="90px" dynamic="true" enabled="true"/>
-        <lw-number name="total_volume" title="总体积" titleCode="layout.tm_bpm_shipping_advice_page_main.total_volume" colspan="6" labelWidth="90px" dynamic="true" enabled="true"/>
-        <lw-text name="remark" title="备注" titleCode="layout.tm_bpm_shipping_advice_page_main.remark" colspan="6" labelWidth="90px" enabled="true"/>
-        <lw-text name="sales_quarter" title="销售季度" titleCode="layout.tm_bpm_shipping_advice_page_main.sales_quarter" colspan="6" labelWidth="90px" enabled="true"/>
-        <lw-text name="work_group" title="物流工作组" titleCode="layout.tm_bpm_shipping_advice_page_main.work_group" colspan="6" labelWidth="90px" enabled="true"/>
+        <lw-text name="shipping_advice_no" title="BPM发货通知单号" titleCode="layout.tm_bpm_shipping_advice_page_main.shipping_advice_no" colspan="6" enabled="false" enabledByStatus="new"  />
+        <lw-select name="data_source" title="数据来源" titleCode="layout.tm_bpm_shipping_advice_page_main.data_source" colspan="6" enabled="false"  required="true"  category="data_source"/>
+        <lw-select name="status" title="状态" titleCode="layout.tm_bpm_shipping_advice_page_main.status" colspan="6" enabled="false" required="true"  category = "abnormal_status"/>
+        <lw-select name="order_type" title="订单类型" titleCode="layout.tm_bpm_shipping_advice_page_main.order_type" colspan="6" enabled="true"  category="order_type_tbu" required="true"/>
+        <lw-select name="business_type" title="业务类型" titleCode="layout.tm_bpm_shipping_advice_page_main.business_type" colspan="6" enabled="true"  labelWidth="90px"  category="business_type" required="true"/>
+        <lw-select name="channel" title="销售类型" titleCode="layout.tm_bpm_shipping_advice_page_main.channel" colspan="6"  category="channel" required="true"/>
+        <field name="sales_area" title="销售区域" use="lw-auto" valueField="des" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_sale_zone_query/auto" dynamic="true" selectionOnly="true" required="true">
+            <attribute name="matchFields" value="des"/>
+            <attribute name="copyFrom" value="des"/>
+            <attribute name="copyTo" value="sales_area"/>
+        </field>
+        <lw-number name="total_power" title="总功率" titleCode="layout.tm_bpm_shipping_advice_page_main.total_power" colspan="6" dynamic="true" enabled="true"/>
+        <lw-number name="ctr" title="CTR" titleCode="layout.tm_bpm_shipping_advice_page_main.ctr" colspan="6" enabled="true"/>
+        <lw-number name="total_number" title="总数量" titleCode="layout.tm_bpm_shipping_advice_page_main.total_number" colspan="6" dynamic="true" enabled="true"/>
+        <lw-number name="total_power" title="总毛重"  titleCode="layout.tm_bpm_shipping_advice_page_main.total_power" colspan="6"  dynamic="true" enabled="true"/>
+        <lw-number name="total_pallets" title="总托数" titleCode="layout.tm_bpm_shipping_advice_page_main.total_pallets" colspan="6"  dynamic="true" enabled="true"/>
+        <lw-number name="total_volume" title="总体积" titleCode="layout.tm_bpm_shipping_advice_page_main.total_volume" colspan="6"  dynamic="true" enabled="true"/>
+        <lw-text name="remark" title="备注" titleCode="layout.tm_bpm_shipping_advice_page_main.remark" colspan="6" enabled="true"/>
+        <lw-text name="sales_quarter" title="销售季度" titleCode="layout.tm_bpm_shipping_advice_page_main.sales_quarter" colspan="6"  enabled="true"/>
+        <lw-text name="log_work_group" title="物流工作组" titleCode="layout.tm_bpm_shipping_advice_page_main.work_group" colspan="6"  enabled="true"/>
     </lw-form>
 
     <item use="lw-item-list" name="line" title="发货通知明细" height="550" multiple="true">
         <field use="lw-list-text" width="120" name="shipping_advice_line_no" titleCode="layout.tm_bpm_shipping_advice_page_main.shipping_advice_line_no" title="发货通知行号" enabledJs="false"/>
-        <field use="lw-list-text" width="120" name="product_code" titleCode="layout.tm_bpm_shipping_advice_page_main.product_code" title="料号" enabledJs="true"/>
+        <field name="product_code" title="料号" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_bpm_shipping_advice_page_main.product_code" ignoreNameCheck="true" api="md_product_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="code"/>
+            <attribute name="copyFrom" value="code,name,description"/>
+            <attribute name="copyTo" value="product_code,product_name,description"/>
+        </field>
         <field use="lw-list-text" width="120" name="product_name" titleCode="layout.tm_bpm_shipping_advice_page_main.product_name" title="货物名称" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="description" titleCode="layout.tm_bpm_shipping_advice_page_main.description" title="货物描述" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="power" titleCode="layout.tm_bpm_shipping_advice_page_main.power" title="功率" enabledJs="true"/>
@@ -46,6 +54,11 @@
         <field use="lw-list-text" width="120" name="budget_number" titleCode="layout.tm_bpm_shipping_advice_page_main.budget_number" title="预算号" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="transport_mode" titleCode="layout.tm_bpm_shipping_advice_page_main.transport_mode" title="运输方式" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="terminal_customer" titleCode="layout.tm_bpm_shipping_advice_page_main.terminal_customer" title="运输贸易条款" enabledJs="true"/>
+        <field name="terminal_customer" title="运输贸易条款" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_bpm_shipping_advice_page_main.product_code" ignoreNameCheck="true" api="md_inco_term_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="code"/>
+            <attribute name="copyFrom" value="code"/>
+            <attribute name="copyTo" value="terminal_customer"/>
+        </field>
         <field use="lw-list-text" width="120" name="inco_term" titleCode="layout.tm_bpm_shipping_advice_page_main.inco_term" title="终端客户" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="customer_pi_number" titleCode="layout.tm_bpm_shipping_advice_page_main.customer_pi_number" title="PI号" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="out_so" titleCode="layout.tm_bpm_shipping_advice_page_main.out_so" title="外部SO" enabledJs="true"/>
@@ -73,11 +86,11 @@
         <field use="lw-list-text" width="120" name="required_delivery_date" titleCode="layout.tm_bpm_shipping_advice_page_main.required_delivery_date" title="要求交货日期" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="package" titleCode="layout.tm_bpm_shipping_advice_page_main.package" title="大小包装" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="cargo_value" titleCode="layout.tm_bpm_shipping_advice_page_main.cargo_value" title="货值" enabledJs="true"/>
-        <field use="lw-list-text" width="120" name="is_free" titleCode="layout.tm_bpm_shipping_advice_page_main.is_free" title="是否免费" enabledJs="true"/>
-        <field use="lw-list-text" width="120" name="is_breakable" titleCode="layout.tm_bpm_shipping_advice_page_main.is_breakable" title="是否易碎" enabledJs="true"/>
-        <field use="lw-list-text" width="120" name="is_tackable" titleCode="layout.tm_bpm_shipping_advice_page_main.is_tackable" title="是否可堆叠" enabledJs="true"/>
-        <field use="lw-list-text" width="120" name="is_carpooling" titleCode="layout.tm_bpm_shipping_advice_page_main.is_carpooling" title="是否可拼车" enabledJs="true"/>
-        <field use="lw-list-text" width="120" name="is_highspeed" titleCode="layout.tm_bpm_shipping_advice_page_main.is_highspeed" title="是否全程高速" enabledJs="true"/>
+        <lw-list-select name="is_free" title="是否免费" titleCode="layout.tm_bpm_shipping_advice_page_main.is_free" colspan="6"   enabled="true" category ="是否"  />
+        <lw-list-select name="is_breakable" title="是否免费" titleCode="layout.tm_bpm_shipping_advice_page_main.is_breakable" colspan="6"   enabled="true" category ="是否"  />
+        <lw-list-select name="is_tackable" title="是否可堆叠" titleCode="layout.tm_bpm_shipping_advice_page_main.is_tackable" colspan="6"  enabled="true"  category ="是否"  />
+        <lw-list-select name="is_carpooling" title="是否可拼车" titleCode="layout.tm_bpm_shipping_advice_page_main.is_carpooling" colspan="6"  enabled="true"  category ="是否"  />
+        <lw-list-select name="is_highspeed" title="是否全程高速" titleCode="layout.tm_bpm_shipping_advice_page_main.is_highspeed" colspan="6"  enabled="true"  category ="是否"  />
         <field use="lw-list-text" width="120" name="pcs_source" titleCode="layout.tm_bpm_shipping_advice_page_main.pcs_source" title="片源" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="color" titleCode="layout.tm_bpm_shipping_advice_page_main.color" title="COLOR" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="max_model" titleCode="layout.tm_bpm_shipping_advice_page_main.max_model" title="最大车型" enabledJs="true"/>
