@@ -757,7 +757,10 @@
   <choice category="support_shipment_complete_status" seq="100" value="NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="support_shipment_complete_status" seq="100" value="COMPLETED" label="已完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="support_shipment_complete_status" seq="100" value="CLOSED" label="关闭" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-
+  <!-- srm托盘发放状态 -->
+  <choice category="grant_status" seq="100" value="已发放" label="已发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="grant_status" seq="100" value="未发放" label="未发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

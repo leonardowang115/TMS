@@ -11,13 +11,13 @@
       <lw-text name="english_name" title="英文全称" titleCode="layout.md_warehouse_area_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>
 
-      <lw-auto name="warehouse_name" title="所属仓库" titleCode="layout.md_transportation_page.field.warehouse_name" api="md_warehouse_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true">
+      <lw-auto name="warehouse_name" title="所属仓库" titleCode="layout.md_warehouse_area_page.field.warehouse_name" api="md_warehouse_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
-          <attribute name="matchFields" value="id,name,code"/>
+          <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="id,name,code"></attribute>
           <attribute name="copyTo" value="warehouse_id,warehouse_name,warehouse_code"></attribute>
       </lw-auto>
-      <lw-text name="warehouse_code" title="所属仓库代码" titleCode="layout.md_transportation_page.field.warehouse_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-text name="warehouse_code" title="所属仓库代码" titleCode="layout.md_warehouse_area_page.field.warehouse_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
       <lw-select name="is_active" title="是否激活" titleCode="layout.md_warehouse_area_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
       <lw-select name="type" title="位置类型" titleCode="layout.md_warehouse_area_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="warehouse_area" required="true" enabledJs="false"/>
       <lw-empty colspan="24"/> 
