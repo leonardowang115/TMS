@@ -1,6 +1,10 @@
 
 // 接口接收运单事件更新-adapter
 actions.in_shipment_status_update = function ($, namespace, request, response) {
+    var url = "/interface/adapter/in_shipment_update"; //请求地址，com后面部分
+    var sys_cfg = common.interface_sign_check($, request, url, "in_shipment_update");
+    var data_source = sys_cfg.code;
+
     var actionData = request.body;
     var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
     response.code == "200";
@@ -8,15 +12,15 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
     bodys.forEach(function (row) {
         // 判断运单号是否已经在EU-TMS中存在
 
-        var shipment_row = $.queryService.select("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).find(); // 根据供应商运单号查询数据
+        var shipment_row = $.queryService.select("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).find(); // 根据供应商运单号查询数据
         var shipment_line_row;
         if (row.agentShipmentNo && row.agentShipmentNo != "") {
-            shipment_line_row = $.queryService.select("in_shipment_line").eq("agent_shipment_line_no", row.agentShipmentLineNo).eq("data_source", row.dataSource).find();
+            shipment_line_row = $.queryService.select("in_shipment_line").eq("agent_shipment_line_no", row.agentShipmentLineNo).find();
         }
         if (shipment_row) {
             var rowLineNew = common.hashMap();
 
-            rowLineNew.data_source = row.dataSource;//数据来源接口中提供
+            rowLineNew.data_source = data_source;//数据来源接口中提供
             rowLineNew.shipment_id = shipment_row.id;
             rowLineNew.shipment_no = shipment_row.shipment_no;
             rowLineNew.shipment_line_id = shipment_line_row.id;
