@@ -1,4 +1,3 @@
-var ReportData = Java.type("logwire.core.meta.report.ReportData")
 /**
 * srm导入国际
 * 描述: 1、srm国际支架发货通知单导入

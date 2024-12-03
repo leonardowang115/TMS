@@ -67,3 +67,9 @@ common.base64String = function(body) {
 common.PrefixInteger = function(num, length) {
     return (Array(length).join('0') + num).slice(-length);
 }
+
+
+//日志公共方法
+common.getLogger = function (name) {
+  return Java.type('org.slf4j.LoggerFactory').getLogger(name)
+}
