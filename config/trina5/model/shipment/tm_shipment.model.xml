@@ -250,7 +250,7 @@
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="whether_subscribed" titleCode="model.tm_shipment.whether_subscribed" nullable="true" primaryKey="false" verboseName="是否已订阅" defaultValue="0"/>
         <dateTime  length="200" name="subscription_date" titleCode="model.tm_shipment.subscription_date" nullable="true" primaryKey="false" verboseName="订阅日期"/>
     <!--支架需要字段-->
-        <choice choicesCategory="support_shipment_complete_status" titleCode="model.tm_shipment.support_shipment_complete_status" decimalPlaces="0" length="150" name="complete_status" nullable="true" primaryKey="false" verboseName="运单完成状态" defaultValue="BS_NEW"/>
+        <choice choicesCategory="support_shipment_complete_status" titleCode="model.tm_shipment.support_shipment_complete_status" decimalPlaces="0" length="150" name="complete_status" nullable="true" primaryKey="false" verboseName="运单完成状态" defaultValue="NEW"/>
         <string length="200" name="module_type" titleCode="model.tm_shipment.module_type" nullable="true" primaryKey="false" verboseName="产品型号"/>
         <dateTime name="expected_arrival_factory_time" titleCode="model.tm_shipment.expected_arrival_factory_time" nullable="true" primaryKey="false" verboseName="预计到厂时间"/>
         <dateTime name="expected_leave_factory_time" titleCode="model.tm_shipment.expected_leave_factory_time" nullable="true" primaryKey="false" verboseName="预计离厂时间"/>

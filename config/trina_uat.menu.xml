@@ -45,6 +45,7 @@
             <item title="结算公司" link="/l/md_clearing_company_search"/>
             <item title="外部系统" link="/l/md_system_search"/>
             <item title="系统参数管理" link="/l/md_base_data_search"/>
+            <item title="项目信息管理" link="/l/md_project_search"/>
         </menu>
         <menu title="发货通知" icon="list" order="10">
             <item title="BPM发货通知" link="/l/tm_bpm_shipping_advice_search_main"/>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="true" verboseName="支架结算单审批记录">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string name="shipment_no" verboseName="运单号" length="100"/>
+
+        <choice choicesCategory="audit_status" decimalPlaces="0" length="200" name="status" nullable="true" primaryKey="false" verboseName="审批操作"/>
+        <choice choicesCategory="settlement_stage" decimalPlaces="0" length="200" name="stage1" nullable="true" primaryKey="false" verboseName="操作处理阶段"/>
+        <choice choicesCategory="settlement_stage" decimalPlaces="0" length="200" name="stage2" nullable="true" primaryKey="false" verboseName="下一个处理阶段"/>
+        <string decimalPlaces="0" length="2000" name="remark" nullable="true" primaryKey="false" verboseName="审批意见"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="audit_user" nullable="true" primaryKey="false" verboseName="审核人" />
+        <dateTime name="audit_date" nullable="true" primaryKey="false" verboseName="审核时间"/>
+
+        <string  length="200" name="execute_bu" nullable="true" primaryKey="false" verboseName="执行bu"/>
+    </fields>
+</model>

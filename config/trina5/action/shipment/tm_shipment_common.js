@@ -1061,7 +1061,7 @@ actions.tm_close_shipment = function($,namespace, request, response) {
     }
     // 3、更新状态，记录关闭处理人、处理时间、关闭原因
     $.queryService.createUpdate("tm_shipment").in("order_release_id",orIdList)
-        .set("confirm_status","CLOSED")
+        .set("complete_status","CLOSED")
         .set("bs_close_reason",close_reason)
         .set("bs_close_user",$.userName)
         .set("bs_close_time",common.now())

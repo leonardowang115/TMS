@@ -204,7 +204,7 @@
                   var rows = $$.tm_shipment_search.selection;
                   if(rows.length > 0){
                     rows.forEach(function(row) {
-                      if(row.confirm_status == 'CLOSED'){
+                      if(row.complete_status == 'CLOSED'){
                         ena = false;
                       }
                     })
