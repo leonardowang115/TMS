@@ -30,7 +30,6 @@
         <field use="lw-text" name="update_user" title="更新人" titleCode="layout.tm_transaction_demand_page.update_user" colspan="6" editable="false " enabledJs="false"/>
         <field use="lw-date" name="update_date" title="更新时间" titleCode="layout.tm_transaction_demand_page.update_date" colspan="6" enabledJs="false" editable="false" type="date"/>
         <field use="lw-upload-file" name="tender_annex" title="招标附件" titleCode="layout.tm_transaction_demand_page.tender_annex" limit="1"/>
-
     </lw-form>
     <div use="lw-tabs">
         <list index="true" multiple="true" name="lines" height="300" use="lw-item-list" title="运力需求明细" addJs="true" removeJs="true">
