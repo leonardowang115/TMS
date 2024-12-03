@@ -1,0 +1,3 @@
+<query name="cn_shipment_query" model="tm_shipment" verboseName="国内运单" >
+    <string name="lane_type" isExp="true" dbColumn="''"/>
+</query>

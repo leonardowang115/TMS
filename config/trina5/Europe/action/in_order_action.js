@@ -690,6 +690,7 @@ actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
         rowOrderNew.booking_no = row.booking_no //订舱号
         rowOrderNew.source_port_etd = row.m_etd;// 中国港口预计离港时间
         rowOrderNew.source_port_atd = row.m_atd;// 中国港口实际离港时间
+        rowOrderNew.lane_type = row.lane_type;// 运输段类型
          
         rowOrderNew.inco_term = row.inco_term;
         rowOrderNew.customer_id = row.customer_id;

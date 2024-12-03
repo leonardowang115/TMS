@@ -281,15 +281,17 @@
   </lw-panel>
 
   <lw-panel name="cn_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="国内运单查询对话框" dialogTitleCode="layout.in_order_search.cn_shipment_panel" showOnCreate="true">
-    <dataset name="cn_shipment_innersearch" query="tm_shipment">
+    <dataset name="cn_shipment_innersearch" query="cn_shipment_query">
       <restriction shipment_type.eq.1="\3"/>
     </dataset>
-    <layout name="cn_shipment_innersearch" title="国内海运运单查询" titleCode="layout.cn_shipment_innersearch.title" query="tm_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
+    <layout name="cn_shipment_innersearch" title="国内海运运单查询" titleCode="layout.cn_shipment_innersearch.title" query="cn_shipment_query" use="lw-search-layout" loadData="true" keyFields="shipment_no">
       <toolbar name="cn_shipment_innersearch_component" use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
-        <button use="lw-button" title="选择" titleCode="layout.cn_shipment_innersearch.select" event="action" enabledJs="true" action="cn_shipment_gen_eu_order"/>
+        <button use="lw-button" title="引用国内运单生成订单" titleCode="layout.cn_shipment_innersearch.select" event="action" enabledJs="true" action="cn_shipment_gen_eu_order" permission="in_order_search/action/cn_shipment_gen_eu_order" dialogSize="tiny">
+        </button>
       </toolbar>
       <lw-form-card title="国内运单" titleCode="layout.cn_shipment_innersearch.form" expand="true">
         <list name="cn_shipment_innersearch_list" use="lw-list" subDatasetName="cn_shipment_innersearch" index="true" multiple="true" height="400">
+          <field use="lw-list-select" width="120" name="lane_type" title="运输段类型" ignoreNameCheck="true" editable="true" category="lane_type_eumu" visibleOptions="Inbound,direct" />
           <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号"/>
           <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
           <field use="lw-list-label" width="120" name="shipment_type" title="运单编号"/>
