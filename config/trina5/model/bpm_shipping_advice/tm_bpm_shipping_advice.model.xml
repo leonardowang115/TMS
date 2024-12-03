@@ -25,7 +25,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="total_volume" titleCode="model.tm_bpm_shipping_advice.total_volume" nullable="true" primaryKey="false" verboseName="总体积"/>
         <string decimalPlaces="0" length="200" name="remark" titleCode="model.tm_bpm_shipping_advice.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <string decimalPlaces="0" length="200" name="sales_quarter" titleCode="model.tm_bpm_shipping_advice.sales_quarter" nullable="true" primaryKey="false" verboseName="销售季度"/>
-        <string decimalPlaces="0" length="200" name="work_group" titleCode="model.tm_bpm_shipping_advice.work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
+        <string decimalPlaces="0" length="200" name="log_work_group" titleCode="model.tm_bpm_shipping_advice.work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
 
     </fields>
 </model>

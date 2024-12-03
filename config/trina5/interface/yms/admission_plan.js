@@ -19,6 +19,8 @@ common.admission_plan_to_yms = function ($, shipments, type) {
             shipmentMap.put("bizIdentificationNo",row.shipment_no);//业务识别号
             shipmentMap.put("plateNo",row.truck_no);//车牌号 
             shipmentMap.put("queueBizType","PKP");//排队业务类型: PKP-提货; DLV-送货
+            shipmentMap.put("queueType","BOK");
+            shipmentMap.put("queueState","CFM");
             if(row.local_etd!=null){
                 planArriveTime =common.formatDateTime(row.local_etd, "yyyy-MM-dd HH:mm:ss");
             }
@@ -103,5 +105,5 @@ actions.admission_plan_test = function($, namespace, request, response){
     var rows = actionData.selectedRows;
     logger.info("rows======="+rows.size());
     //===循环处理提交记录====
-     common.admission_plan_to_yms ($, rows, "ADD");
+     common.admission_plan_to_yms ($, rows, "CNC");
 }  

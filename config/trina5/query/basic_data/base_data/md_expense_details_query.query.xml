@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_expense_details_query" model="md_base_data" verboseName="TBU费用明细" sql="md_expense_details_query.query_type = 'expense_details'">
+</query>

@@ -146,7 +146,7 @@ httpHandlers.warehouse_address = {
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
             
-      } catch (e) {
+     } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             //构造返回数据
              dataMap.put("code","400");

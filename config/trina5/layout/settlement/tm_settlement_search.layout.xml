@@ -8,7 +8,7 @@
                   if ($.selection.length == 0) {
                     ret = false
                   }else {
-                      var rows=$$.selection
+                      var rows=$.selection
                       $.selection.forEach(function(row) {
                         if (row.audit_status != null) {
                            if (row.settlement_stage_label != '承运商') {
@@ -23,6 +23,34 @@
                   ret
               ]]>
             </attribute>
+        </button>
+        <button title="物流审核" use="lw-button" event="action" permission="" action="tm_log_audit" dialogSize="tiny" afterActionEvents="tm_settlement_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                            if (row.settlement_stage_label != '物流'){
+                              ret = false
+                            }
+                            if(row.execute_bu != rows[0].execute_bu){
+                            ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+            </form>
         </button>
 
     </toolbar>

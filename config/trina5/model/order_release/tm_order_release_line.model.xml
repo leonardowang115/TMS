@@ -71,5 +71,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_order_release_line.height" nullable="true" primaryKey="false" verboseName="包装尺寸-高(mm)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_order_release_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="单托体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight_per_pallet" titleCode="model.tm_order_release_line.weight_per_pallet" nullable="true" primaryKey="false" verboseName="单托重量"/>
+        <string length="200" name="pallet_number" titleCode="model.tm_order_release_line.pallet_number" nullable="true" primaryKey="false" verboseName="托盘号"/>
+
     </fields>
 </model>
