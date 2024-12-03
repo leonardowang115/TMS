@@ -56,7 +56,13 @@
       <item title="BPM发货通知" link="/l/tm_bpm_shipping_advice_search_main"/>
     </menu>
     <item title="基础订单" link="/l/tm_order_base_search_main"/>
-    <item title="运输订单" link="/l/tm_order_release_search"/>
+    <menu title="运输订单" icon="list" order="10">
+      <item title="运输订单" link="/l/tm_order_release_search"/>
+      <item title="CMBU运输订单" link="/l/tm_cmbu_order_release_search"/>
+      <item title="TBU运输订单" link="/l/tm_tbu_order_release_search"/>
+      <item title="MMBU运输订单" link="/l/tm_mmbu_order_release_search"/>
+      <item title="ESBU运输订单" link="/l/tm_esbu_order_release_search"/>
+    </menu>
     <item title="运单" link="/l/tm_shipment_search"/>
     <item title="结算单" link="/l/tm_settlement_search"/>
     <item title="对账单" link="/l/tm_checkbook_search"/>
