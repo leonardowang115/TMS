@@ -1,3 +1,4 @@
+
 // 保存运单方法-暂时没有使用
 actions.save_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
@@ -42,6 +43,9 @@ actions.save_shipment = function ($, namespace, request, response) {
 
 // 接口接收运单数据
 actions.in_shipment_insert = function ($, namespace, request, response) {
+    var url = "/interface/adapter/in_shipment_insert"; //请求地址，com后面部分
+    var sys_cfg = common.interface_sign_check($, request, url, "in_shipment_insert");
+    var data_source = sys_cfg.code;
     var actionData = request.body;
     var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
     var message = ""
@@ -59,14 +63,14 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
         dataMap.agentShipmentNo = row.agentShipmentNo;
         var dataLines = common.arrayList();//存放本条货代运单行信息
         if (row.isDelete == "1") {
-            $.queryService.delete("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).execute();// 删除运单数据
-            $.queryService.delete("in_shipment_line").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).execute();// 删除运单明细数据
-            $.queryService.delete("in_shipment_status").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).execute();// 删除运单明细数据
-            dataMap.message = "删除" + row.dataSource + "单据【" + row.agentShipmentNo + "】成功；";
-            message += "删除" + row.dataSource + "单据【" + row.agentShipmentNo + "】成功；";
+            $.queryService.delete("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", data_source).execute();// 删除运单数据
+            $.queryService.delete("in_shipment_line").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", data_source).execute();// 删除运单明细数据
+            $.queryService.delete("in_shipment_status").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", data_source).execute();// 删除运单明细数据
+            dataMap.message = "删除" + data_source + "单据【" + row.agentShipmentNo + "】成功；";
+            message += "删除" + data_source + "单据【" + row.agentShipmentNo + "】成功；";
         }
         else {
-            var shmList = $.queryService.select("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", row.dataSource).findAll(); // 查询数据，EU是否已经生成运单，如果已经生成运单，则更新明细
+            var shmList = $.queryService.select("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", data_source).findAll(); // 查询数据，EU是否已经生成运单，如果已经生成运单，则更新明细
             if (shmList.size() > 0) {
                 var rowNew = shmList[0];
                 // 更新运单数据
@@ -120,7 +124,7 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                         rowLineNew.agent_shipment_no = rowNew.agent_shipment_no;
                         rowLineNew.agent_shipment_line_no = line.agentShipmentLineNo;
                         rowLineNew.last_update_date = $.now();
-                        rowLineNew.data_source = "interface test";
+                        rowLineNew.data_source = data_source;
                         rowLineNew.qty = line.qty;
 
                         // 订单行信息查询和赋值
@@ -165,7 +169,7 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
             }
             else {
                 var rowNew = common.hashMap();
-                rowNew.data_source = row.dataSource;
+                rowNew.data_source = data_source;
                 rowNew.last_update_date = $.now();
                 rowNew.transport_mode = row.transportMode;
                 rowNew.truck_mode = row.truckMode;
@@ -229,7 +233,7 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                     rowLineNew.agent_shipment_no = rowNew.agent_shipment_no;
                     rowLineNew.agent_shipment_line_no = line.agentShipmentLineNo;
                     rowLineNew.last_update_date = $.now();
-                    rowLineNew.data_source = row.dataSource;
+                    rowLineNew.data_source = data_source;
                     rowLineNew.qty = line.qty;
 
                     // 订单行信息查询和赋值
@@ -347,8 +351,8 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
     else {
         // 如果时直发（从港口发出）
         if (shipment_row.lane_type == "PortSendTransfer" || shipment_row.lane_type == "PortSendYard")
-            var lines = $.queryService.select("in_shipment_line").eq("order_id", line_row.order_id).ne("id",line_row.id).findAll(); // 查询订单数据
-        if(lines.size()>0){
+            var lines = $.queryService.select("in_shipment_line").eq("order_id", line_row.order_id).ne("id", line_row.id).findAll(); // 查询订单数据
+        if (lines.size() > 0) {
             throw common.messageTransport($, "message.in_shipment_line_delete.shipment_line_check", "需要先删除后续执行的运单，最后才能删除港口发出的运单。");
         }
     }

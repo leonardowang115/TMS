@@ -33,7 +33,7 @@ actions.order_create_shipment = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-// 订单行方法
+// 订单行创建运单方法
 actions.order_line_create_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -50,11 +50,11 @@ actions.order_line_create_shipment = function ($, namespace, request, response) 
     var release_qty = 0;
     rows.forEach(function (row) {
         if (row.order__status != "Released" && row.order__status != "Loading") {
-            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
+            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能配载。")
         }
         release_qty += (row.current_qty || 0);
-        if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) <= 0)) {
-            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额发放。")
+        if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
+            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额配载。")
         }
     });
     // 判断选择的数据的总本次配载数量是否大于0，如果等于零，本次没有发放数量，给出错误提示
@@ -329,11 +329,11 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
     var release_qty = 0;
     lineRows.forEach(function (row) {
         if (row.order__status != "Released" && row.order__status != "Loading") {
-            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
+            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能配载。")
         }
         release_qty += (row.current_qty || 0);
-        if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) <= 0)) {
-            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额发放。")
+        if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
+            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额配载。")
         }
     });
     // 判断选择的数据的总本次配载数量是否大于0，如果等于零，本次没有发放数量，给出错误提示
