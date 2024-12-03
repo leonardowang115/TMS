@@ -40,6 +40,10 @@
     <field use="lw-auto" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="discharge_port_id,discharge_port_name" matchFields="name" valueField="discharge_port_id" optionLabelField="discharge_port_name" selectionOnly="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
 
+    <field use="lw-text" name="booking_no" title="订舱号" titleCode="layout.in_order_page.booking_no" colspan="8" editable="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'"/>
+    <field use="lw-date" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_page.source_port_etd" colspan="8" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" editable="true" type="date"/>
+    <field use="lw-date" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_page.source_port_atd" colspan="8" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" editable="true" type="date"/>
+    
     <field use="lw-date" name="etd" title="计划发运日期" titleCode="layout.in_order_page.etd" colspan="8" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" editable="true" type="date"/>
     <field use="lw-date" name="atd" title="实际发运日期" titleCode="layout.in_order_page.atd" colspan="8" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>

@@ -23,7 +23,7 @@ actions.order_create_shipment = function ($, namespace, request, response) {
     }
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);
     rows.forEach(function (orderRow) {
-        var lineRows = $.queryService.select("in_order_line").eq("order_id", orderRow.id).findAll(); // 查询数据
+        var lineRows = $.queryService.select("in_order_line").eq("order_id", orderRow.id).orderBy("order_line_no", "ASC").findAll(); // 查询数据
         lineRows.forEach(function (line) {
             line.current_qty = line.qty - (line.loaded_qty || 0)
         });

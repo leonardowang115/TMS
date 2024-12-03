@@ -285,9 +285,20 @@
     <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" addJs="false" removeJs="false" title="明细" titleCode="layout.in_shipment_page.lines">
       <field use="lw-list-text" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_line_search.agent_shipment_line_no" width="100"/>
       <field use="lw-list-label" name="shipment_line_no" title="TMS运单行号" titleCode="layout.in_shipment_line_search.shipment_line_no" width="100"/>
+      <field use="lw-list-free" title="TMS运输订单号" titleCode="layout.in_shipment_line_search.order_no" width="160" shadowColumn="true">
+        <attribute name="tmpl">
+          <![CDATA[
+            <%
+            var host=document.location.host ;
+            var url= "/#/l/in_order_page_" + $.sh__order_lane_type + "/edit?id=" + $.order_id;
+            var style = '<a href="' +url+'" style="display:inline-block;  white-space:nowrap;  overflow:hidden;vertical-align:middle">'+ $.order_no + "</a>";
+            return style;
+          %>
+          ]]>
+        </attribute>
+      </field>
       <field use="lw-list-label" name="order_line_no" title="TMS运输订单行号" titleCode="layout.in_shipment_line_search.order_line_no" width="100"/>
       <field use="lw-list-label" name="order__customer_name" title="Customer" titleCode="layout.in_shipment_line_search.order__customer_name" width="100"/>
-
       <field use="lw-list-label" name="qty" title="发运数量" titleCode="layout.in_shipment_line_search.qty" width="100"/>
       <field use="lw-list-label" name="lot_no" title="Lot No 柜号" titleCode="layout.in_shipment_line_search.lot_no" width="100"/>
       <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_shipment_line_search.product" width="100"/>
@@ -359,14 +370,24 @@
             var date3_str = $.event_date3? dataformat($.event_date3):"";
             var date4_str = $.event_date4? dataformat($.event_date4):"";
             var date5_str = $.event_date5? dataformat($.event_date5):"";
-            var msg = '<div style="display:inline-block;  white-space:nowrap;  overflow:hidden;vertical-align:middle">'+ $.cfg__event_date1_title + date1_str+ $.cfg__event_date2_title + date2_str+ $.cfg__event_date3_title + date3_str+ $.cfg__event_date4_title + date4_str+ $.cfg__event_date5_title + date5_str + $.cfg__event_string1_title+$.event_string1 + $.cfg__event_string2_title+$.event_string2 + $.cfg__event_string3_title+$.event_string3 + $.cfg__event_string4_title+$.event_string4 + $.cfg__event_string5_title+$.event_string5 + $.cfg__event_number1_title + $.event_number1 + $.cfg__event_numbe2_title + $.event_number2 + $.cfg__event_number3_title + $.event_number3 + $.cfg__event_number4_title + $.event_number4 + $.cfg__event_number5_title + $.event_number5 + "</div>";
+            var str1_str = $.event_string1? $.event_string1:"";
+            var str2_str = $.event_string2? $.event_string2:"";
+            var str3_str = $.event_string3? $.event_string3:"";
+            var str4_str = $.event_string4? $.event_string4:"";
+            var str5_str = $.event_string5? $.event_string5:"";
+            var num1_str = $.event_number1? $.event_number1:"";
+            var num2_str = $.event_number2? $.event_number2:"";
+            var num3_str = $.event_number3? $.event_number3:"";
+            var num4_str = $.event_number4? $.event_number4:"";
+            var num5_str = $.event_number5? $.event_number5:"";
+            var msg = '<div style="display:inline-block;  white-space:nowrap;  overflow:hidden;vertical-align:middle">'+ $.cfg__event_date1_title + date1_str+ $.cfg__event_date2_title + date2_str+ $.cfg__event_date3_title + date3_str+ $.cfg__event_date4_title + date4_str+ $.cfg__event_date5_title + date5_str + $.cfg__event_string1_title+str1_str + $.cfg__event_string2_title + str2_str+ $.cfg__event_string3_title + str3_str+ $.cfg__event_string4_title + str4_str + $.cfg__event_string5_title + str5_str + $.cfg__event_number1_title + num1_str + $.cfg__event_numbe2_title + num2_str + $.cfg__event_number3_title + num3_str + $.cfg__event_number4_title + num4_str + $.cfg__event_number5_title + num5_str + "</div>";
             msg+='<div _v-1e338646="" class="copy-icon copy-icon_list" _v-a1e3f616="" style="display: none;"><i title="复制" _v-1e338646="" class="icon iconfont iconfuzhi"></i></div>';
             return msg;
           %>
           ]]>
           </attribute>
         </field>
-        <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="datetime"/>
+        <!-- <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="datetime"/> -->
         <!-- <field use="lw-list-label" name="event_text" title="事件信息" titleCode="layout.in_shipment_status_search.event_text" width="300"/> -->
         <!-- <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_status_search.agent_shipment_no" width="100"/> -->
         <!-- <field use="lw-list-label" name="event_date1" title="事件说明时间1" titleCode="layout.in_shipment_status_search.event_date1" width="100" enabledJs="false" editable="false" type="datetime"/>

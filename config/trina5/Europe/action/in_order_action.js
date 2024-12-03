@@ -79,13 +79,12 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.last_update_date = $.now();
             rowNew.status = "New";
             rowNew.agent_sys_status = "New";
+            rowNew.bu = "EUMU";//执行BU默认EUMU
             rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
             rowNew.inco_term = row.order__inco_term;
-            // rowNew.execute_bu = row.order__execute_bu;
             rowNew.order_type = "Module";// 订单类型默认组件
             rowNew.business_type = "Sales";
-            rowNew.lane_type = row.order__lane_type;
             rowNew.work_group = row.order__work_group;
             rowNew.owner = row.order__owner;
             rowNew.channel = row.order__channel;
@@ -109,7 +108,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.agent_import = row.order__agent_import;
             rowNew.wms_stock = row.order__wms_stock;
             rowNew.release_count = row.order__release_count;
-            rowNew.bu = "EUMU";
             rowNew.lane_type = row.order__lane_type;
             rowNew.agent_id = row.order__agent_id;
             rowNew.agent_name = row.order__agent_name;
@@ -128,17 +126,15 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
             rowNew.last_update_date = $.now();
-            rowNew.agent_sys_status = "New";
+
             rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
             rowNew.inco_term = row.order__inco_term;
             rowNew.execute_bu = row.order__execute_bu;
             rowNew.order_type = row.order__order_type;
             rowNew.business_type = row.order__business_type;
-            rowNew.lane_type = row.order__lane_type;
             rowNew.work_group = row.order__work_group;
             rowNew.owner = row.order__owner;
-            // orderRow.channel = row.order__channel;
             rowNew.ship_line = row.order__ship_line;
             rowNew.ship_name = row.order__ship_name;
             rowNew.voyage_number = row.order__voyage_number;
@@ -155,15 +151,18 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.dest_location_contact_tel = row.order__dest_location_contact_tel;
             rowNew.dest_location_contact_email = row.order__dest_location_contact_email;
             rowNew.owner_remark = row.order__owner_remark;
-            // orderRow.request_release_date = row.order__request_release_date;
-            // orderRow.agent_import = row.order__agent_import;
             rowNew.wms_stock = row.order__wms_stock;
             rowNew.release_count = row.order__release_count;
             rowNew.lane_type = row.order__lane_type;
+
+            // rowNew.agent_sys_status = "New";
+            // rowNew.bu = "EUMU";
+            // orderRow.channel = row.order__channel;
+            // orderRow.request_release_date = row.order__request_release_date;
+            // orderRow.agent_import = row.order__agent_import;
             // orderRow.agent_id = row.order__agent_id;
             // orderRow.agent_name = row.order__agent_name;
             // orderRow.customer_id = row.order__customer_id;
-            rowNew.bu = "EUMU";
             $.queryService.update("in_order", rowNew);// 更新整行数据
         }
 
@@ -679,10 +678,19 @@ actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
     rows.forEach(function (row) {
         // 订单主表数据
         var rowOrderNew = common.hashMap();
-        rowOrderNew.data_source = "TMS-CN";// 数据来源固定值
+        rowOrderNew.data_source = "TMS";// 数据来源固定值
+        rowOrderNew.data_source_no = row.shipment_no;// 数据来源业务单号取运单号
         rowOrderNew.last_update_date = $.now();
-        rowOrderNew.opi_no = row.erp_return_pos;//PO号 
-        rowOrderNew.customer_pi_no = row.pi_no;
+        rowOrderNew.status = "New";
+        rowOrderNew.agent_sys_status = "New";
+        rowOrderNew.bu = "EUMU";//执行BU默认EUMU
+        rowOrderNew.cn_shipment_id = row.id;
+        rowOrderNew.cn_shipment_no = row.shipment_no;// 记录国内运单id和单号
+        rowOrderNew.opi_no = row.pi_no;// PO号 
+        rowOrderNew.booking_no = row.booking_no //订舱号
+        rowOrderNew.source_port_etd = row.m_etd;// 中国港口预计离港时间
+        rowOrderNew.source_port_atd = row.m_atd;// 中国港口实际离港时间
+         
         rowOrderNew.inco_term = row.inco_term;
         rowOrderNew.customer_id = row.customer_id;
         rowOrderNew.customer_name = row.customer_name;
@@ -692,7 +700,6 @@ actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
         rowOrderNew.order_type = row.order_type;
         rowOrderNew.business_type = row.business_type;
         rowOrderNew.channel = row.channel;
-        rowOrderNew.data_source_no = row.shipment_no;// 数据单元业务单号取运单号
         rowOrderNew.source_port_id = row.port_of_source_location_id;
         rowOrderNew.source_port_name = row.port_of_source_location_name;// 国内发货港
         rowOrderNew.ship_line = row.shipowner;// 船东
@@ -705,31 +712,37 @@ actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
         rowOrderNew.total_volume = row.volume;
         rowOrderNew.total_qty = row.qty;
         rowOrderNew.total_weight = row.weight;
+        // rowOrderNew.customer_pi_no = row.pi_no;
         $.queryService.insert("in_order", rowOrderNew);
-
-        // 订单货物明细
-        var rowLineNew = common.hashMap();
-        rowLineNew.order_id = rowOrderNew.id;
-        rowLineNew.order_no = rowOrderNew.order_no;
-        rowLineNew.data_source = rowOrderNew.data_source;
-        rowLineNew.last_update_date = $.now();
-        // rowLineNew.releases_batch = row.releasesBatch;
-        // rowLineNew.lot_no = row.lotNo;
-        // rowLineNew.so_no = row.soNo;
-        // rowLineNew.so_line_no = row.soLineNo;
-        rowLineNew.product_id = row.product_id;
-        rowLineNew.product = row.product;
-        rowLineNew.product_category1 = row.product_category1;
-        rowLineNew.product_category2 = row.product_category2;
-        rowLineNew.product_category3 = row.product_category3;
-        rowLineNew.power = row.power;
-        rowLineNew.pallets = row.pallets;
-        rowLineNew.qty_per_pallet = row.qty_per_pallet;
-        rowLineNew.qty = row.qty;
-        rowLineNew.line_mw = row.total_mw;
-        rowLineNew.weight = row.weight;
-        rowLineNew.volumn = row.volumn;
-        $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
+        var lines = $.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll(); // 查询数据
+        lines.forEach(function (line) {
+            // 订单货物明细
+            var rowLineNew = common.hashMap();
+            rowLineNew.order_id = rowOrderNew.id;
+            rowLineNew.order_no = rowOrderNew.order_no;
+            rowLineNew.cn_shipment_line_id = line.id;
+            rowLineNew.data_source = rowOrderNew.data_source;
+            rowLineNew.last_update_date = $.now();
+            rowLineNew.lot_no = row.lot_no;
+            rowLineNew.so_no = row.so;
+            rowLineNew.so_line_no = row.so_line_no;
+            rowLineNew.customer_pi = row.customer_pi;
+            rowLineNew.product_id = row.product_id;
+            rowLineNew.product = row.product_name;
+            rowLineNew.product_category1 = row.category1;
+            rowLineNew.product_category2 = row.category2;
+            rowLineNew.product_category3 = row.category3;
+            rowLineNew.power = row.power;
+            rowLineNew.pallets = row.pallets;
+            rowLineNew.weight = row.weight;
+            rowLineNew.volumn = row.volumn;
+            rowLineNew.qty = row.qty;
+            rowLineNew.watts = row.qty * row.power;
+            rowLineNew.line_mw = rowLineNew.watts / 1000000;
+            // rowLineNew.releases_batch = row.releasesBatch;
+            // rowLineNew.qty_per_pallet = row.qty_per_pallet;
+            $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
+        });
     });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");

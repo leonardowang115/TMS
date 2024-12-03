@@ -337,7 +337,7 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
         // 删除接口运单的明细时更新订单的已配载数量
         $.queryService.createUpdate("in_order_line").set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
         var order_row = $.queryService.select("in_order_query").eq("id", line_row.order_id).find(); // 查询订单数据
-        if (order_row.loaded_qty || 0 == 0) {
+        if (order_row && (order_row.loaded_qty || 0) == 0) {
             $.queryService.createUpdate("in_order").set("status", "Released").eq("id", line_row.order_id).update();// 更新数据
         }
         else {
