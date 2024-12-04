@@ -29,10 +29,17 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
         logmsg("===syncIdentifier===" +item.syncIdentifier)
         if (item.syncIdentifier=='I'){
             logmsg("===新增数据===")
-            $.queryService.insert("tm_bpm_shipping_advice", bpm_shipping_advice_map);
-            $.queryService.batchInsert("tm_bpm_shipping_advice_line", bpm_shipping_advice_line_list);
-            code = "200";
-            message = "新增成功";
+            var bpm_shipping_advice_list=$.queryService.select("tm_bpm_shipping_advice").eq("shipping_advice_no",item.bpmId).findAll()
+            if(bpm_shipping_advice_list.length<0){
+                $.queryService.insert("tm_bpm_shipping_advice", bpm_shipping_advice_map);
+                $.queryService.batchInsert("tm_bpm_shipping_advice_line", bpm_shipping_advice_line_list);
+                code = "200";
+                message = "新增成功";
+            }else{
+                message="发货通知号为"+shipping_advice_no+"数据已存在";
+                code = "400";
+            }
+
         }else if(item.syncIdentifier=='U'){
             logmsg("===修改数据===")
             $.queryService.update("tm_bpm_shipping_advice", bpm_shipping_advice_map);
@@ -70,8 +77,10 @@ function create_bpm_shipping_advice_head($,item) {
     var bpm_shipping_advice_map  = common.hashMap();
         // 填充物料数据
         bpm_shipping_advice_map.put('syncIdentifier',item.syncIdentifier);//同步标识
-        bpm_shipping_advice_map.put('id',bpm_shipping_advice_id[0].id);
-        bpm_shipping_advice_map.put('version',bpm_shipping_advice_id[0].version);
+    if(bpm_shipping_advice_id.length>0){
+        bpm_shipping_advice_map.put("id",bpm_shipping_advice_id[0].id)
+        bpm_shipping_advice_map.put("version",bpm_shipping_advice_id[0].version)
+        }
         bpm_shipping_advice_map.put('data_source',"BPM");//数据来源
         bpm_shipping_advice_map.put('bpm_shipping_advice_id',item.bpmId);//BPM ID
         bpm_shipping_advice_map.put('shipping_advice_no',item.bpmId);
@@ -96,8 +105,10 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
     lines.forEach(function (line) {
         var map=common.hashMap()
         map.put("line_syncIdentifier",line.lineSyncIdentifier)//同步标识
-        map.put("id",bpm_shipping_advice_line_id[0].id)
-        map.put("version",bpm_shipping_advice_line_id[0].version)
+        if(bpm_shipping_advice_line_id.length>0){
+            map.put("id",bpm_shipping_advice_line_id[0].id)
+            map.put("version",bpm_shipping_advice_line_id[0].version)
+        }
         map.put("shipping_advice_no",shipping_advice_no)
         map.put("product",line.product)//料号
         map.put("product_name ",line.productName)//货物名称
