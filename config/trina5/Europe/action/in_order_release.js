@@ -151,6 +151,8 @@ common.order_push_hih_revocation = function ($, row, response) {
 // 推送订单给海航(HIH)时将订单的map转换为json，在adapter接口配置中使用
 common.order_data_toJson = function ($, request, data) {
     var token = "Bearer " + common.getHIHToken($);
+    // var down_api = $.getStringPreference("LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
+    // common.getLogger("***日志示例***").info("down_api:"+down_api);
     var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // var bodyArray = common.arrayList();
     // datas.forEach(function (data) {
@@ -212,7 +214,9 @@ common.order_data_toJson = function ($, request, data) {
     row.bu = data.bu;
     row.dischargePortId = data.discharge_port_id;
     row.dischargePortName = data.discharge_port_name;
-
+    row.bookingNo = data.booking_no;
+    row.sourcePortEtd = data.source_port_etd;
+    row.sourcePortAtd = data.source_port_atd;
     var lineArray = common.arrayList();
     data.lines.forEach(function (line) {
         var line_row = common.hashMap();
