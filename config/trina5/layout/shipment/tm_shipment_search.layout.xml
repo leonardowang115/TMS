@@ -218,8 +218,6 @@
         <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
       </form>
     </button>
-    <button use="lw-button" title="生成EU入库订单" titleCode="button.tm_shipment_search.eu_inbound_order" event="action" enabledJs="true" action="cn_shipment_gen_eu_inbound_order" permission="tm_shipment_search/action/eu_inbound_order"/>
-    <button use="lw-button" title="生成EU直发订单" titleCode="button.tm_shipment_search.eu_direct_order" event="action" enabledJs="true" action="cn_shipment_gen_eu_direct_order" permission="tm_shipment_search/action/eu_direct_order"/>
   </toolbar>
   <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium">
     <form use="lw-form" datasetName="addEvent">

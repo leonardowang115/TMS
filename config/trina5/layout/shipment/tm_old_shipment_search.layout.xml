@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_old_shipment_search" title="运单查询" titleCode="layout.tm_old_shipment_search" use="lw-search-layout" query="tm_old_shipment_query" pageLayout="" keyFields="shipment_no,order_base_no,bl_no,booking_no" loadData="false" afterPagingRawEvent="line.refresh,line2.refresh">
     <toolbar use="lw-search-form">
+        <button use="lw-button" title="生成EU入库订单" titleCode="button.tm_old_shipment_search.eu_inbound_order" event="action" enabledJs="true" action="cn_shipment_gen_eu_inbound_order" permission="tm_old_shipment_search/action/eu_inbound_order"/>
+        <button use="lw-button" title="生成EU直发订单" titleCode="button.tm_old_shipment_search.eu_direct_order" event="action" enabledJs="true" action="cn_shipment_gen_eu_direct_order" permission="tm_old_shipment_search/action/eu_direct_order"/>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="运单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -52,9 +54,11 @@
         <field use="lw-list-label" width="120" name="seal_no" title="铅封号"/>
         <field use="lw-list-label" width="120" name="pi_no" title="OPINO"/>
         <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
-        <field use="lw-list-label" width="125" name="local_atd" title="实际提货时间" type="datetime"/><!-- 实际出厂 -->
+        <field use="lw-list-label" width="125" name="local_atd" title="实际提货时间" type="datetime"/>
+        <!-- 实际出厂 -->
         <field use="lw-list-label" width="125" name="local_eta" title="预计到达时间" type="datetime"/>
-        <field use="lw-list-label" width="125" name="local_ata" title="实际到达时间" type="datetime"/><!-- 实际进港 -->
+        <field use="lw-list-label" width="125" name="local_ata" title="实际到达时间" type="datetime"/>
+        <!-- 实际进港 -->
         <field use="lw-list-label" width="125" name="m_etd" title="预计开船时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="f_etd" title="驳船预计开船时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="m_atd" title="实际开船时间" type="datetime"/>
@@ -133,27 +137,27 @@
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipmentid">
-                <field name="shipment_no" title="运单号" width="180"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="parcel_zone" title="区域"  use="lw-list-label" width="150" ignoreNameCheck="true"/>
-                <field name="bl_no" title="提单号"  use="lw-list-label" width="150" ignoreNameCheck="true"/>
-                <field name="lot_no" title="柜号"  use="lw-list-label" width="150" ignoreNameCheck="true"/>
-                <field name="pi_number" title="合同号"  use="lw-list-label" width="150" ignoreNameCheck="true"/>
-                <field name="type" title="销售料号"  use="lw-list-label" width="150" ignoreNameCheck="true"/>
+                <field name="shipment_no" title="运单号" width="180" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="parcel_zone" title="区域" use="lw-list-label" width="150" ignoreNameCheck="true"/>
+                <field name="bl_no" title="提单号" use="lw-list-label" width="150" ignoreNameCheck="true"/>
+                <field name="lot_no" title="柜号" use="lw-list-label" width="150" ignoreNameCheck="true"/>
+                <field name="pi_number" title="合同号" use="lw-list-label" width="150" ignoreNameCheck="true"/>
+                <field name="type" title="销售料号" use="lw-list-label" width="150" ignoreNameCheck="true"/>
                 <field name="power" title="组件功率" use="lw-list-label" ignoreNameCheck="true"/>
                 <field name="qty" title="数量" use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="part_no" title="生产料号"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="total_vol" title="瓦数"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="warehouse" title="发货仓库"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="reservoir_area" title="库区"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="container_no" title="集装箱号"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="seal_no" title="封号"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="tare_weight" title="空箱重"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="truck_no" title="车牌号"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="load_start_time" title="装载开始时间"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="leave_time" title="装载结束时间"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="pkgs" title="托数"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="gw" title="毛重"  use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="volume" title="体积"  use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="part_no" title="生产料号" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="total_vol" title="瓦数" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="warehouse" title="发货仓库" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="reservoir_area" title="库区" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="container_no" title="集装箱号" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="seal_no" title="封号" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="tare_weight" title="空箱重" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="truck_no" title="车牌号" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="load_start_time" title="装载开始时间" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="leave_time" title="装载结束时间" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="pkgs" title="托数" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="gw" title="毛重" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="volume" title="体积" use="lw-list-label" ignoreNameCheck="true"/>
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>
