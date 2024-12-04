@@ -384,7 +384,7 @@
 
             </lw-form>
             <toolbar use="lw-toolbar">
-                <button name="oRBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmOrBatchUpdatePanelSubmit" afterActionEvents="oRBatchUpdatePanel.hidePanel,tms_order_release_search.refresh" fixed="right" noSelection="true">
+                <button name="oRBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmOrBatchUpdatePanelSubmit" afterActionEvents="oRBatchUpdatePanel.hidePanel,tm_order_release_search.refresh" fixed="right" noSelection="true">
                     <attribute name="auxJs">
                         <![CDATA[
                          var aux = {
