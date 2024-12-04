@@ -26,8 +26,9 @@ keyFields="order_no,pallet_number" loadData="true">
              <attribute name="auxJs">
                 <![CDATA[
                     console.log($);
-                    var list=$.rows;
-                    var aux={rows:list}
+                    var id=$.currentRow.id;
+                    var aux={ids:id}
+                    console.log(aux);
                     aux;
                 ]]>
         </attribute>
