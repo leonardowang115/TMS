@@ -29,6 +29,7 @@ actions.project_interface = function($, namespace, request, response){
         if(project_new.length>0){
             insert_project_map.put('id',project_new[0].id)
             insert_project_map.put('project_code',data.projectCode)
+            insert_project_map.put('project_name',data.projectCode)
             insert_project_map.put('description',data.description)
             insert_project_map.put('is_active',data.isActive)
             insert_project_map.put('version',project_new[0].version)

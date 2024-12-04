@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="md_project_search" title="项目信息管理" titleCode="layout.md_project_search" use="lw-search-layout" query="md_project_query" pageLayout="tms_project_page" keyFields="project_code,description" loadData="true">
     <toolbar use="lw-search-form">
-
+        <button title="导出excel" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     </toolbar>
     <list use="lw-list" name="DeliveryPlanData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.md_project_search.filed.project_code"/>
+        <field use="lw-list-label" width="150" name="project_name" title="项目名称" titleCode="layout.md_project_search.filed.project_code"/>
         <field use="lw-list-label" width="150" name="description" title="项目说明" titleCode="layout.md_project_search.filed.description"/>
         <field use="lw-list-label" width="80" name="is_active_label" title="是否启用" titleCode="layout.md_project_search.filed.is_active_label"/>
         <field use="lw-list-label" width="130" name="effective_date" title="生效日期" type="datetime" titleCode="layout.md_project_search.filed.effective_date"/>
