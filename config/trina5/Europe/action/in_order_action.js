@@ -669,13 +669,54 @@ actions.modify_carrier = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
+// 根据国内运单生产EU入库订单
+actions.cn_shipment_gen_eu_inbound_order = function ($, namespace, request, response) {
+    // C条款的销售区域为EU的海运运单，自动生成
+    // 只有从中国去欧洲仓备货的运单，可以直接生成欧洲订单；中国直发欧洲客户(不是备货)的运单，需要放货运营手工生成订单。
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    if (rows.size() > 0) {
+        common.cn_shipment_gen_eu_order($, rows, "Inbound");
+    }
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
+// 根据国内运单生产EU出库订单
+actions.cn_shipment_gen_eu_direct_order = function ($, namespace, request, response) {
+    // C条款的销售区域为EU的海运运单，自动生成
+    // 只有从中国去欧洲仓备货的运单，可以直接生成欧洲订单；中国直发欧洲客户(不是备货)的运单，需要放货运营手工生成订单。
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    if (rows.size() > 0) {
+        common.cn_shipment_gen_eu_order($, rows, "direct");
+    }
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
 // 根据国内运单生产EU订单
 actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
     // C条款的销售区域为EU的海运运单，自动生成
     // 只有从中国去欧洲仓备货的运单，可以直接生成欧洲订单；中国直发欧洲客户(不是备货)的运单，需要放货运营手工生成订单。
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    rows.forEach(function (row) {
+    if (rows.size() > 0) {
+        common.cn_shipment_gen_eu_order($, rows, rows[0].lane_type);
+    }
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
+// 根据国内运单生产EU订单
+common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
+    shipment_rows.forEach(function (row) {
+
+        // 已生成EU订单的运单不能再次生成
+        var in_orders = $.queryService.select("in_order").eq("cn_shipment_id", row.id).findAll(); // 查询数据
+        if (in_orders.size() > 0) {
+            throw common.messageTransport($, "message.cn_shipment_gen_eu_order.exist_check", [in_orders[0].order_no], "选择的运单已生成EU订单{0}不能再次生成。");
+        }
         // 订单主表数据
         var rowOrderNew = common.hashMap();
         rowOrderNew.data_source = "TMS";// 数据来源固定值
@@ -690,8 +731,7 @@ actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
         rowOrderNew.booking_no = row.booking_no //订舱号
         rowOrderNew.source_port_etd = row.m_etd;// 中国港口预计离港时间
         rowOrderNew.source_port_atd = row.m_atd;// 中国港口实际离港时间
-        rowOrderNew.lane_type = row.lane_type;// 运输段类型
-         
+        rowOrderNew.lane_type = lane_type;// 运输段类型
         rowOrderNew.inco_term = row.inco_term;
         rowOrderNew.customer_id = row.customer_id;
         rowOrderNew.customer_name = row.customer_name;
@@ -745,6 +785,4 @@ actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
             $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
         });
     });
-    response.code = "refresh";
-    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }

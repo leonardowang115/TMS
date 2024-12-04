@@ -12,7 +12,7 @@
       <button title="新增入仓订单" titleCode="layout.in_order_search.new_inbound" use="lw-button-group-item" url="/l/in_order_page_Inbound/new" permission="in_order_search/action/inbound_new" />
       <button title="新增出仓订单" titleCode="layout.in_order_search.new_outbound" use="lw-button-group-item" url="/l/in_order_page_Outbound/new" permission="in_order_search/action/outbound_new" />
       <button title="新增直发订单" titleCode="layout.in_order_search.new_direct" use="lw-button-group-item" url="/l/in_order_page_direct/new" permission="in_order_search/action/direct_new" />
-      <button title="引用国内运单生成" titleCode="layout.in_order_search.refer_cn_shipment" use="lw-button-group-item" rawEvent="cn_shipment_panel.showDialog" noSelection="true" enabledJs="true"/>
+      <!-- <button title="引用国内运单生成" titleCode="layout.in_order_search.refer_cn_shipment" use="lw-button-group-item" rawEvent="cn_shipment_panel.showDialog" noSelection="true" enabledJs="true"/> -->
     </button>
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_search/action/exportimport" dialogSize="tiny">
@@ -286,7 +286,7 @@
     </dataset>
     <layout name="cn_shipment_innersearch" title="国内海运运单查询" titleCode="layout.cn_shipment_innersearch.title" query="cn_shipment_query" use="lw-search-layout" loadData="true" keyFields="shipment_no">
       <toolbar name="cn_shipment_innersearch_component" use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
-        <button use="lw-button" title="引用国内运单生成订单" titleCode="layout.cn_shipment_innersearch.select" event="action" enabledJs="true" action="cn_shipment_gen_eu_order" permission="in_order_search/action/cn_shipment_gen_eu_order" dialogSize="tiny">
+        <button use="lw-button" title="引用国内运单生成订单" titleCode="layout.cn_shipment_innersearch.select" event="action" enabledJs="true" action="cn_shipment_gen_eu_order" permission="in_order_search/action/cn_shipment_gen_eu_order">
         </button>
       </toolbar>
       <lw-form-card title="国内运单" titleCode="layout.cn_shipment_innersearch.form" expand="true">
