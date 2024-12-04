@@ -65,7 +65,7 @@
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
     <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_order_search.data_source" width="100"/>
-    <field use="lw-list-label" name="data_source_no" title="数据来源业务单号" titleCode="layout.in_order_search.data_source" width="100"/>
+    <field use="lw-list-label" name="data_source_no" title="数据来源业务单号" titleCode="layout.in_order_search.data_source_no" width="100"/>
     <field use="lw-list-label" name="status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100"/>
     <field use="lw-list-label" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_search.agent_sys_status" width="100"/>
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="100"/>
@@ -91,6 +91,7 @@
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
     <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+    <field use="lw-list-hidden" name="is_last" title="最新" titleCode="common.model.is_last"/>
     <!-- <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/> -->
     <!-- <field use="lw-list-label" name="line_count" title="明细行数" titleCode="layout.in_order_search.line_count" width="100"/> -->
     <!-- <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_order_search.total_volumn" width="100"/>
@@ -136,7 +137,7 @@
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_search.discharge_port_name" width="100"/>
     <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/> -->
 
-    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right">
+    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right" enabledJs="$.status=='New'">
       <attribute name="url">
         <![CDATA[
             <%

@@ -65,6 +65,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         return;
     }
 
+    $.queryService.createUpdate("in_order").set("is_last", "0").eq("is_last", "1").eq("insert_user", $.userName).update();// 更新数据
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
         // row内容示例 :{header={_file_Name=订到导入测试.xlsx, _row_data=[VV004, null, null], bl=VV004, _row_num=2, _sheet_name=欧洲订单导入}}
@@ -113,7 +114,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.agent_name = row.order__agent_name;
             rowNew.customer_id = row.order__customer_id;
             rowNew.customer_name = row.order__customer_name;
+            rowNew.is_last = "1";
             $.queryService.insert("in_order", rowNew);
+
         }
         else if (orderRows.size() > 1) {
             throw common.messageTransportArgs($, "message.order_import.check_order_repeat", "系统已经存在多个订单。");
@@ -154,7 +157,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.wms_stock = row.order__wms_stock;
             rowNew.release_count = row.order__release_count;
             rowNew.lane_type = row.order__lane_type;
-
+            rowNew.is_last = "1";
             // rowNew.agent_sys_status = "New";
             // rowNew.bu = "EUMU";
             // orderRow.channel = row.order__channel;
@@ -755,7 +758,7 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
         rowOrderNew.total_weight = row.weight;
         // rowOrderNew.customer_pi_no = row.pi_no;
         $.queryService.insert("in_order", rowOrderNew);
-        var lines = $.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll(); // 查询数据
+        var lines = $.queryService.select("tm_shipment_loadbox").eq("shipment_id", row.id).findAll(); // 查询数据
         lines.forEach(function (line) {
             // 订单货物明细
             var rowLineNew = common.hashMap();
@@ -766,16 +769,16 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             rowLineNew.last_update_date = $.now();
             rowLineNew.lot_no = row.lot_no;
             rowLineNew.so_no = row.so;
-            rowLineNew.so_line_no = row.so_line_no;
-            rowLineNew.customer_pi = row.customer_pi;
-            rowLineNew.product_id = row.product_id;
-            rowLineNew.product = row.product_name;
-            rowLineNew.product_category1 = row.category1;
-            rowLineNew.product_category2 = row.category2;
-            rowLineNew.product_category3 = row.category3;
+            rowLineNew.so_line_no = row.so_line;
+            // rowLineNew.customer_pi = row.customer_pi;
+            // rowLineNew.product_id = row.product_id;
+            rowLineNew.product = row.type;
+            // rowLineNew.product_category1 = row.category1;
+            // rowLineNew.product_category2 = row.category2;
+            // rowLineNew.product_category3 = row.category3;
             rowLineNew.power = row.power;
-            rowLineNew.pallets = row.pallets;
-            rowLineNew.weight = row.weight;
+            rowLineNew.pallets = row.pkgs;
+            rowLineNew.weight = row.gw;
             rowLineNew.volumn = row.volumn;
             rowLineNew.qty = row.qty;
             rowLineNew.watts = row.qty * row.power;

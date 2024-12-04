@@ -7,9 +7,9 @@
     <!-- 发放：新增状态，且已填写承运商 -->
     <button title="发放" titleCode="layout.in_order_page_Inbound.in_order_release" event="action" action="in_order_page_release" includeSubDatasets="true" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_Inbound.refresh"/>
     <!-- 撤销发放：已发放状态 -->
-    <button title="撤销发放" titleCode="layout.in_order_page_Inbound.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh"/>
+    <button title="撤销发放" titleCode="layout.in_order_page_Inbound.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit,view" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh"/>
     <!-- 创建运单：已发放状态 -->
-    <button title="创建运单" titleCode="layout.in_order_page_Inbound.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh" dialogSize="tiny">
+    <!-- <button title="创建运单" titleCode="layout.in_order_page_Inbound.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Inbound.refresh" dialogSize="tiny">
       <lw-form>
         <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
@@ -18,7 +18,7 @@
       <lw-form>
         <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="22" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
-    </button>
+    </button> -->
   </toolbar>
   <lw-form use="lw-form-card" title="订单详情" titleCode="layout.in_order_page">
     <field use="lw-text" name="order_no" title="运输订单号" titleCode="layout.in_order_page.order_no" colspan="8" enabled="false" editable="false"/>

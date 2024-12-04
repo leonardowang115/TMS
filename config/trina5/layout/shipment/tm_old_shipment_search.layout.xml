@@ -132,7 +132,7 @@
         </lw-inner-search>
         <lw-inner-search name="line2" title="出库结果明细" query="tm_shipment_loadbox" keyFields="shipment_no" loadData="true">
             <dataset name="line2" query="tm_shipment_loadbox" master="true" dynamic="true">
-                <restriction shipment_no.in.1="!var a= $$.shipment_search.selection;var c='NO_DATA';a.forEach(function(row){if(c=='NO_DATA'){c=row.shipment_no}else{c=c+','+row.shipment_no}});console.log('c=====',c);console.log('$$=====',$$);c;"/>
+                <restriction shipment_no.in.1="!var a= $$.tm_old_shipment_search.selection;var c='NO_DATA';a.forEach(function(row){if(c=='NO_DATA'){c=row.shipment_no}else{c=c+','+row.shipment_no}});console.log('c=====',c);console.log('$$=====',$$);c;"/>
             </dataset>
             <toolbar use="lw-search-form">
             </toolbar>

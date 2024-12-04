@@ -75,6 +75,7 @@
         <string name="booking_no" verboseName="订舱号" length="100" titleCode="model.in_order.booking_no" />
         <dateTime name="source_port_etd" verboseName="中国港口预计离港时间" titleCode="model.in_order.source_port_etd" />
         <dateTime name="source_port_atd" verboseName="中国港口实际离港时间" titleCode="model.in_order.source_port_atd" />
+        <choice name="is_last" verboseName="是否最新" length="500" titleCode="model.in_order.is_last" choicesCategory="是否"/>
     </fields>
     <indices>
         <index>
