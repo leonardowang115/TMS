@@ -177,7 +177,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
     var volume=0,weight=0,totleMaterial=0;
      //===循环处理提交记录====
      rows.forEach(function(row){
-        if(!common.isNullOrEmptyNew(row.srm_shipment_id)){
+        if(row.srm_shipment_id!=null && row.srm_shipment_id!=""){
           var args= [row.pallet_number];
           throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.create", args, "默认内容"); 
         }
@@ -440,14 +440,11 @@ actions.pallet_line_view_detailed = function($, namespace, request, response) {
     var queryService = $.getQueryService()
     var actionData = request.body;
     var aux = actionData.aux;//获取弹出框数据
-    var rows = aux.rows;
+    var ids = aux.ids;
     var list = common.arrayList(); //list存放dataset数据集
-    //===循环处理提交记录====
-    rows.forEach(function(row){
-        //查询托盘明细
-       var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
-       list.addAll(data)
-    });
+    //查询托盘明细
+    var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", ids).findAll();
+    list.addAll(data)
     //查询参数返回给费用明细页面
 	response.code = "dataset";
 	response.data = {
