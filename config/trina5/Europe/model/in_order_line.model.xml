@@ -29,7 +29,7 @@
         <decimal name="watts" verboseName="功率W" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.watts" />
         <string name="inter_company_po" verboseName="PO" length="100" titleCode="model.in_order_line.inter_company_po" />
         <decimal name="loaded_qty" verboseName="已配载数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.loaded_qty" />
-        <bigInteger name="cn_shipment_line_id" verboseName="国内运单行ID" titleCode="model.in_shipment_line.cn_shipment_line_id" />
+        <bigInteger name="cn_shipment_landbox_id" verboseName="国内运单装箱ID" titleCode="model.in_shipment_line.cn_shipment_landbox_id" />
 
     </fields>
     <indices>

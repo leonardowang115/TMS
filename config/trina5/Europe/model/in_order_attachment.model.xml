@@ -6,6 +6,7 @@
     <string name="attachment_line_no" verboseName="附件明细行号" length="100" titleCode="model.in_order_attachment.attachment_line_no"/>
     <string name="attachment_type" verboseName="附件类型" length="100" titleCode="model.in_order_attachment.attachment_type" />
     <string name="attachment" verboseName="附件" length="500" titleCode="model.in_order_attachment.attachment"/>
+    <bigInteger name="cn_shipment_pod_id" verboseName="国内运单POD-ID" titleCode="model.in_order_attachment.cn_shipment_pod_id" nullable="true"/>
   </fields>
   <indices>
     <index>

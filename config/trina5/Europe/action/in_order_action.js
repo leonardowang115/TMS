@@ -84,8 +84,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
             rowNew.inco_term = row.order__inco_term;
-            rowNew.order_type = "Module";// 订单类型默认组件
-            rowNew.business_type = "Sales";
+            rowNew.order_type = row.order__order_type;
+            rowNew.business_type = row.order__business_type;
             rowNew.work_group = row.order__work_group;
             rowNew.owner = row.order__owner;
             rowNew.channel = row.order__channel;
@@ -129,7 +129,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
             rowNew.last_update_date = $.now();
-
             rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
             rowNew.inco_term = row.order__inco_term;
@@ -764,7 +763,7 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             var rowLineNew = common.hashMap();
             rowLineNew.order_id = rowOrderNew.id;
             rowLineNew.order_no = rowOrderNew.order_no;
-            rowLineNew.cn_shipment_line_id = line.id;
+            rowLineNew.cn_shipment_landbox_id = line.id;
             rowLineNew.data_source = rowOrderNew.data_source;
             rowLineNew.last_update_date = $.now();
             rowLineNew.lot_no = row.lot_no;
@@ -787,5 +786,24 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             // rowLineNew.qty_per_pallet = row.qty_per_pallet;
             $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
         });
+
+        var url = $.getStringPreference("Phase4Host", "http://172.22.2.118:8080") + "/handler/fileDownload?path=";
+        var attrs = $.queryService.select("tm_lw_pod").eq("shipment_no", row.shipment_no).findAll(); // 查询数据
+        attrs.forEach(function (attr) {
+            if (attr.image_group) {
+                var imgs = attr.image_group.split("|");// 多个图片文件是拆分
+                imgs.forEach(function (img) {
+                    // 订单货物明细
+                    var rowAttrNew = common.hashMap();
+                    var file_code = common.downloadFileByUrl($, url + img);
+                    rowAttrNew.cn_shipment_pod_id = attr.id;
+                    rowAttrNew.order_id = rowOrderNew.id;
+                    rowAttrNew.order_no = rowOrderNew.order_no;
+                    rowAttrNew.attachment = file_code;
+                    $.queryService.insert("in_order_attachment", rowAttrNew);// 批量插入数据
+                });
+            }
+        });
+
     });
 }
