@@ -231,6 +231,10 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
             var args= [row.st__shipment_no];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.empty", args, "默认内容"); 
          }
+         if(row.grant_status=="已发放"){
+            var args= [row.pallet_number];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.repeat", args, "默认内容"); 
+         } 
          //2、解除车次和装箱表的关系
          $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", null).eq("id", row.id).update(); 
         //3、查询装箱资料是否全部取消完成
