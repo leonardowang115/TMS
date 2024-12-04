@@ -27,7 +27,7 @@
               var rows = $$.tm_tbu_order_release_search.selection;
               if(rows.length > 0){
                 rows.forEach(function(row) {
-                  if(row.confirm_status != 'OR_CONFIRMED'){
+                  if(row.confirm_status != 'CONFIRMED'){
                     ena = false;
                   }
                   if(row.dispatch_status == 'OR_PLANNED'){
@@ -287,7 +287,7 @@
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="dest_location_id,dest_location_name"/>
                 </field>
-                <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                <field name="transport_mode_label" title="运输方式" use="lw-select" category="transport_mode" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
                 </field>
                 <field use="lw-text" width="120" name="remark" title="备注" colspan="6" labelWidth="90px" ignoreNameCheck="true"/>
                 <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" required="true">
