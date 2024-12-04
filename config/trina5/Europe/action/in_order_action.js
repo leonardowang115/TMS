@@ -714,7 +714,6 @@ actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
 // 根据国内运单生产EU订单
 common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
     shipment_rows.forEach(function (row) {
-
         // 已生成EU订单的运单不能再次生成
         var in_orders = $.queryService.select("in_order").eq("cn_shipment_id", row.id).findAll(); // 查询数据
         if (in_orders.size() > 0) {
@@ -756,9 +755,10 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
         rowOrderNew.total_volume = row.volume;
         rowOrderNew.total_qty = row.qty;
         rowOrderNew.total_weight = row.weight;
+        rowOrderNew.is_last = "0";
         // rowOrderNew.customer_pi_no = row.pi_no;
         $.queryService.insert("in_order", rowOrderNew);
-        var lines = $.queryService.select("tm_shipment_loadbox").eq("shipment_id", row.id).findAll(); // 查询数据
+        var lines = $.queryService.select("tm_shipment_loadbox").eq("shipment_no", row.shipment_no).findAll(); // 查询数据
         lines.forEach(function (line) {
             // 订单货物明细
             var rowLineNew = common.hashMap();

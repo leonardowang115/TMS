@@ -36,7 +36,26 @@
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
     <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
     <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
-
+    <button title="订单" titleCode="layout.in_order_line_search.order" use="lw-list-button" width="70" fixed="right">
+      <attribute name="url">
+        <![CDATA[
+            <%
+              var url;
+              var detail_mode="view";
+              if($.order__status=="New"){
+                detail_mode="edit";
+              }
+              if($.order__lane_type=="Inbound" || $.order__lane_type=="Outbound" || $.order__lane_type=="direct")
+              {
+                url="/l/in_order_page_"+$.order__lane_type+"/"+detail_mode+"?id="+$.order_id;
+              }else{
+                url="/l/in_order_page/"+detail_mode+"?id="+$.order_id;
+              }
+              return url;
+            %>
+        ]]>
+      </attribute>
+    </button>
     <!-- <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
     <field use="lw-list-text" name="current_qty" title="本次配载数量" titleCode="layout.in_order_line_search.current_qty" width="120"/> -->
 
