@@ -257,3 +257,96 @@ var _isNullOrEmpty = function(obj) {
         }
     }
 }
+
+//结算单-单证/关务审核
+actions.tm_cus_audit = function($,namespace,request,response){
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg('========选中的数据为=============' +common.toJson(rows))
+    logmsg('========aux=============' + aux)
+    var nowdate = $.now();
+    var user = $.userName
+    var user_num = $.queryService.select("choice").eq("category","user_id").eq("value",user).findAll()
+    if(user_num.size()>0){
+        var user1  = user_num[0].label
+    }else{
+        var user1 = user
+    }
+    var status = aux.status
+    var remark= aux.remark;
+    var reject=aux.reject;
+    var execute_bu=rows[0].execute_bu
+    if (execute_bu=='CMBU'){
+        //组件
+    }else if(execute_bu=='TBU'){
+        //支架
+        // 1、数据状态校验
+        var shipment_no_ist = common.arrayList();
+        for (var i = 0; i < rows.length; i++) {
+            // 1.1、审批通过时构造通过数据
+            if (status==1) {
+                rows[i].audit_status = "TRINA.SH_CUSTOMOS_APPROVED";
+                rows[i].settlement_stage = "TRINA.FIN1_AUDIT";
+                rows[i].cus_audit_user = user;
+                rows[i].cus_audit_date = nowdate;
+            }else {
+                // 1.2、驳回时校验aux数据，并构造驳回数据
+                if (reject == null || reject == '' || reject == undefined) {
+                    //throw '驳回时，请选择驳回对象'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.choose_reject_object");
+                }
+                if (remark == null || remark == '' || remark == undefined) {
+                    //throw '驳回时，请填写备注'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.reject_add_remark");
+                }
+                rows[i].audit_status = "TRINA.SH_CUSTOMOS_REJECT";
+                rows[i].settlement_stage = reject;
+                rows[i].cus_audit_user = user;
+                rows[i].cus_audit_date = nowdate;
+            }
+            remark = _isNullOrEmpty(remark) ? remark : (user1+':'+remark);
+            rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+            shipment_no_ist.add(rows[i].shipment_no);
+        }
+        // 1.3、校验勾选数据是否全部为单证关务处理阶段
+        var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.CUSTOMOS_AUDIT").eq("execute_bu","TBU").findAll();
+        if (checkList.length == shipment_no_ist.length) {
+            // 2、批量更新
+            $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","cus_audit_user","cus_audit_date");
+            if (status==1) {
+                $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_ist)
+                    .set("audit_status", "TRINA.SH_CUSTOMOS_APPROVED")
+                    .set("settlement_stage", "TRINA.FIN1_AUDIT")
+                    .set("cus_audit_user",user)
+                    .set("cus_audit_date",nowdate)
+                    .update()
+            }else {
+                $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_ist)
+                    .set("audit_status", "TRINA.SH_CUSTOMOS_REJECT")
+                    .set("settlement_stage", reject)
+                    .set("customs_audit_user",user)
+                    .set("customs_audit_time",nowdate)
+                    .update()
+            }
+        }else {
+            //throw '勾选的数据中，已被他人更新，请刷新后重试'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
+        }
+
+    }else if(execute_bu=='MMBU'){
+        //主材
+    }else if(execute_bu=='ESBU'){
+        //储能
+    }else{
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
+    }
+    if (status == '1') {
+        tm_settlement_record($,shipment_no_ist,"TRINA.SH_FIN_APPROVED","TRINA.CUSTOMOS_AUDIT","TRINA.FIN1_AUDIT",user,aux.remark)
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
+    }else {
+        tm_settlement_record($,shipment_no_ist,"TRINA.SH_CUSTOMOS_REJECT","TRINA.CUSTOMOS_AUDIT",reject,user,aux.remark);
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
+    }
+}
