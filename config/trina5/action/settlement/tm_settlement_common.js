@@ -350,3 +350,177 @@ actions.tm_cus_audit = function($,namespace,request,response){
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
     }
 }
+
+//结算单-一级财务审核
+actions.tm_fin1_audit = function($,namespace,request,response){
+    logmsg("========tms_fin1_audit============start=========")
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg('========选中的数据为=============' +common.toJson(rows))
+    logmsg('========aux=============' + aux)
+    var nowdate = $.now();
+    var user=$.userName
+    var user_num = $.queryService.select("choice").eq("category","user_id").eq("value",user).findAll()
+    if(user_num.size()>0){
+        var user1 = user_num[0].label
+    }else{
+        var user1 = user
+    }
+    var status = aux.status
+    var remark = aux.remark;
+    var reject = aux.reject;
+    var execute_bu=rows[0].execute_bu
+    if (execute_bu=="CMBU"){
+        logmsg("==========组件bu进来了"+execute_bu)
+    }else if(execute_bu=="TBU"){
+        //支架
+        // 1、数据状态校验
+        var shipment_no_list = common.arrayList();
+        // 查询结算公司ID，用于更新结算单数据
+        var erpIdDatas = $.queryService.select("md_clearing_company_query").findAll();
+        var erpIdCheckMap = common.hashMap();
+        if (erpIdDatas.length <= 0) {
+            //throw '结算公司基础数据丢失，请联系管理员处理'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.clearing_company_data_lost");
+        }else {
+            for (var i = 0; i < erpIdDatas.length; i++) {
+                erpIdCheckMap.put(erpIdDatas[i].code,erpIdDatas[i].id);
+            }
+        }
+        for (var i = 0; i < rows.length; i++) {
+            if (status==1) {
+                // 1.1、审批通过时构造通过数据
+                rows[i].audit_status = "TRINA.SH_FIN1_APPROVED";
+                rows[i].settlement_stage = "TRINA.PUR_AUDIT";
+                rows[i].fin1_audit_user = user;
+                rows[i].fin1_audit_date = nowdate;
+                if (_isNullOrEmpty(rows[i].budget_number)) {
+                    //throw '运单['+ rows[i].shipment_xid +']的预算号为空，请先更新后再审批'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.budget_number_empty", [rows[i].shipment_no], "默认内容");
+                }
+                if (_isNullOrEmpty(rows[i].cost_center)) {
+                    //throw '运单['+ rows[i].shipment_xid +']的成本中心为空，请先更新后再审批'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_empty", [rows[i].shipment_no], "默认内容");
+                }
+                // 获取结算公司Id
+                if (_isNullOrEmpty(rows[i].clearing_company)) {
+                    //throw '运单['+ rows[i].shipment_xid +']的结算公司为空，请先更新后再审批'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_empty", [rows[i].shipment_no], "默认内容");
+
+                }else {
+                    if (rows[i].clearing_company == 'TCZ[N]') {
+                        rows[i].clearing_company_erpid = erpIdCheckMap.get('TCZ');
+                    }else if (rows[i].clearing_company == 'TST[N]') {
+                        rows[i].clearing_company_erpid = erpIdCheckMap.get('TST');
+                    }else {
+                        rows[i].clearing_company_erpid = erpIdCheckMap.get(rows[i].clearing_company);
+                    }
+                }
+                if (_isNullOrEmpty(rows[i].clearing_company_erpid)) {
+                    //throw '根据运单['+ rows[i].shipment_xid +']的结算公司['+ rows[i].clearing_company +']，查询不到结算公司ERPID，请联系系统管理员处理'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.clearing_company_no_erpid", [rows[i].shipment_no,rows[i].clearing_company], "默认内容");
+                }
+            }else {
+                // 1.2、驳回时校验aux数据，并构造驳回数据
+                if (reject == null || reject == '' || reject == undefined) {
+                   //throw '驳回时，请选择驳回对象'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.choose_reject_object");
+                }
+                if (remark == null || remark == '' || remark == undefined) {
+                    //throw '驳回时，请填写备注'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.reject_add_remark");
+
+                }
+                rows[i].audit_status = "TRINA.SH_REJECT";
+                rows[i].settlement_stage = reject;
+                rows[i].fin1_audit_user = user;
+                rows[i].fin1_audit_date = nowdate;
+            }
+            remark = _isNullOrEmpty(remark) ? remark : (user1+':'+remark);
+            rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+            shipment_no_list.add(rows[i].shipment_no);
+        }
+        // 1.3、校验勾选数据是否全部为一级财务处理阶段
+        var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.FIN1_AUDIT").eq("execute_bu","TBU").findAll();
+        if (checkList.length == shipment_no_list.length) {
+            // 2、批量更新
+            $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","fin1_audit_user","fin1_audit_date","clearing_company_erpid")
+            if (status==1) {
+                // 3、校验费用明细的会计科目、ERP费用类型是否全部不为空
+                var checkCostList = $.queryService.select("tm_settlement_cost").in("shipment_no",shipment_no_list).and("accounting_subject is null or erp_cost_type is null or tax_rate is null").findAll();
+                if (checkCostList.length > 0) {
+                    // 有为空的情况，则循环按结算单分组，分别查询会计科目和ERP费用类型，查询不到则报错
+                    var cost_attribute_basemodel_map = common.tm_get_cost_attribute($)
+                    var checkCostMap = common.hashMap();
+                    for (var i = 0; i < checkCostList.length; i++) {
+                        if (!checkCostMap.get(checkCostList[i].shipment_no)) {
+                            // 循环取成本中心
+                            for (var j = 0; j < checkList.length; j++) {
+                                if (checkList[j].shipment_no == checkCostList[i].shipment_no) {
+                                    checkCostMap.put(checkCostList[i].shipment_no,checkList[j].cost_center);
+                                    break;
+                                }
+                            }
+                        }
+                        var cost_center = checkCostMap.get(checkCostList[i].shipment_no);
+                        // 取成本中心属性
+                        var cost_attribute=cost_attribute_basemodel_map.cost_center_attribute_map.get(cost_center);
+                        logmsg(checkCostList[i].shipment_no+"====成本中心属性为====="+cost_attribute);
+                        // 获取税率、会计科目、ERP费用类型
+                        var map=common.tm_get_cost_erp_type(checkCostList[i].rate_item,cost_attribute,cost_attribute_basemodel_map,checkCostList[i].currency)
+                        logmsg("====map为"+common.toJson(map))
+                        if (_isNullOrEmpty(map.accounting_subject)) {
+                            //throw '根据运单['+ checkCostList[i].shipment_gid +']的成本中心['+ cost_center +']，查询不到费用类型['+ checkCostList[i].rate_item +']的会计科目，请维护参数配置或更换费用类型或更换成本中心'
+                            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_not_find_accounting_subject", [checkCostList[i].shipment_no,cost_center,checkCostList[i].rate_item], "默认内容");
+                        }
+                        if (_isNullOrEmpty(map.erp_cost_type)) {
+                            //throw '根据运单['+ checkCostList[i].shipment_gid +']的成本中心['+ cost_center +']，查询不到费用类型['+ checkCostList[i].rate_item +']的erp费用类型，请维护参数配置或更换费用类型或更换成本中心'
+                            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_not_find_erp_cost_type", [checkCostList[i].shipment_no,cost_center,checkCostList[i].rate_item], "默认内容");
+                        }
+                        if (_isNullOrEmpty(map.tax_rate)) {
+                            //throw '根据运单['+ checkCostList[i].shipment_gid +']的费用类型['+ checkCostList[i].rate_item +']的查询不到税率，请维护参数配置'
+                            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_not_find_tax_rate", [checkCostList[i].shipment_no,cost_center,checkCostList[i].rate_item], "默认内容");
+                        }
+                        checkCostList[i].put("accounting_subject",map.accounting_subject)
+                        checkCostList[i].put("erp_cost_type",map.erp_cost_type)
+                        checkCostList[i].put("tax_rate",map.tax_rate)
+                    }
+                    $.queryService.batchUpdate("tm_settlement_cost",checkCostList);
+                }
+                $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_list)
+                    .set("audit_status", "TRINA.SH_FIN1_APPROVED")
+                    .set("settlement_stage", "TRINA.PUR_AUDIT")
+                    .set("fin1_audit_user",user)
+                    .set("fin1_audit_time",nowdate)
+                    .update()
+            }else {
+                $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_list)
+                    .set("audit_status", "TRINA.SH_REJECT")
+                    .set("settlement_stage", reject)
+                    .set("fin1_audit_user",user)
+                    .set("fin1_audit_time",nowdate)
+                    .update()
+            }
+        }else {
+            //throw '勾选的数据中，已被他人更新，请刷新后重试'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
+        }
+    }else if(execute_bu=="MMBU"){
+
+    }else if(execute_bu=="ESBU"){
+
+    }else{
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
+    }
+
+    logmsg("========tms_fin1_audit=============end==========")
+    if (status == '1') {
+        tm_settlement_record($,shipment_no_list,"TRINA.SH_FIN1_APPROVED","TRINA.FIN1_AUDIT","TRINA.PUR_AUDIT",user,aux.remark);
+        response.code = 'none'
+        response.message = '审核通过'
+    }else {
+        tm_settlement_record($,shipment_no_list,"TRINA.SH_REJECT","TRINA.LOG_AUDIT",reject,user,aux.remark);
+        response.code = 'none'
+        response.message = '驳回成功'
+    }
+}

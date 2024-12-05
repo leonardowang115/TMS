@@ -73,3 +73,49 @@ common.PrefixInteger = function(num, length) {
 common.getLogger = function (name) {
   return Java.type('org.slf4j.LoggerFactory').getLogger(name)
 }
+// 获取成本中心属性、费用类型、会计科目+ERP类型
+common.tm_get_cost_attribute = function($){
+    var map = common.hashMap();
+    var cost_center_attribute_map = common.hashMap();  //成本中心属性
+    var cost_attribute_map = common.hashMap(); //费用类型
+    var erp_type_map = common.hashMap();  //会计科目+ERP类型
+    var cost_center_attribute_list = $.queryService.select("md_base_data").isNull("is_active").eq("query_type","COST_CENTER_TO_CC_TYPE").eq("execute_bu","TBU").findAll();
+    var cost_attribute_list = $.queryService.select("md_base_data").isNull("is_active").eq("query_type","COST_TYPE_FOR_ZHIJIA").eq("execute_bu","TBU").findAll();
+    var erp_type_base_list = $.queryService.select("md_base_data").isNull("is_active").eq("query_type","COST_TYPE_TO_ERP_TYPE").eq("execute_bu","TBU").findAll();
+    for (var i = 0; i < cost_center_attribute_list.length; i++) {
+        cost_center_attribute_map.put(cost_center_attribute_list[i].sou1,cost_center_attribute_list[i].des);
+    }
+    for (var i = 0; i < cost_attribute_list.length; i++) {
+        cost_attribute_map.put(cost_attribute_list[i].sou1,cost_attribute_list[i]);
+    }
+    for (var i = 0; i < erp_type_base_list.length; i++) {
+        erp_type_map.put(erp_type_base_list[i].sou1+erp_type_base_list[i].sou2,erp_type_base_list[i].sou3+'||'+erp_type_base_list[i].des);
+    }
+
+    map.put("cost_center_attribute_map",cost_center_attribute_map);
+    map.put("cost_attribute_map",cost_attribute_map);
+    map.put("erp_type_map",erp_type_map);
+    return map;
+}
+// 根据费用类型+成本中心属性，获取会计科目和ERP类型
+common.tm_get_cost_erp_type = function(rate_item,cost_center_attribute,cost_attribute_basemodel_map,currency){
+    var cost_center_attribute_map = cost_attribute_basemodel_map.cost_center_attribute_map;  //成本中心属性
+    var cost_attribute_map = cost_attribute_basemodel_map.cost_attribute_map; //费用类型
+    var erp_type_map = cost_attribute_basemodel_map.erp_type_map;  //会计科目+ERP类型
+
+    var cost_attribute =  cost_attribute_map.get(rate_item).des;  //费用类型属性
+    var tax_rate =  cost_attribute_map.get(rate_item).sou3;  //税率
+    tax_rate = _isNullOrEmpty(tax_rate) ? '0' : tax_rate;  //税率
+    if (currency == 'CNY' || currency == 'RMB') {
+        tax_rate = '0'
+    }
+    var aaa = erp_type_map.get(cost_attribute+cost_center_attribute);
+    var accounting_subject = (_isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[0]);  //会计科目
+    var erp_cost_type = (_isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[1]);  //erp费用类型
+
+    var map = common.hashMap();
+    map.put("accounting_subject",accounting_subject);
+    map.put("erp_cost_type",erp_cost_type);
+    map.put("tax_rate",tax_rate);
+    return map;
+}
