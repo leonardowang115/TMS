@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_old_shipment_search" title="运单查询" titleCode="layout.tm_old_shipment_search" use="lw-search-layout" query="tm_old_shipment_query" pageLayout="" keyFields="shipment_no,order_base_no,bl_no,booking_no" loadData="false" afterPagingRawEvent="line.refresh,line2.refresh">
     <toolbar use="lw-search-form">
-        <button use="lw-button" title="生成EU入库订单" titleCode="button.tm_old_shipment_search.eu_inbound_order" event="action" enabledJs="true" action="cn_shipment_gen_eu_inbound_order" permission="tm_old_shipment_search/action/eu_inbound_order"/>
-        <button use="lw-button" title="生成EU直发订单" titleCode="button.tm_old_shipment_search.eu_direct_order" event="action" enabledJs="true" action="cn_shipment_gen_eu_direct_order" permission="tm_old_shipment_search/action/eu_direct_order"/>
+        <button use="lw-button" title="生成EU入库订单" titleCode="button.tm_old_shipment_search.eu_inbound_order" event="action" action="cn_shipment_gen_eu_inbound_order" permission="tm_old_shipment_search/action/eu_inbound_order" enabledJs="var a = 0; $.selection.forEach(function (data) { if (data.shipment_type != 3) { a++;return;} }); if($.selection.length==0){a++;} a==0" />
+        <button use="lw-button" title="生成EU直发订单" titleCode="button.tm_old_shipment_search.eu_direct_order" event="action" action="cn_shipment_gen_eu_direct_order" permission="tm_old_shipment_search/action/eu_direct_order" enabledJs="var a = 0; $.selection.forEach(function (data) { if (data.shipment_type != 3) { a++;return;} }); if($.selection.length==0){a++;} a==0" />
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="运单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
