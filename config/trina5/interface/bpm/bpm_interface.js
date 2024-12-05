@@ -16,7 +16,7 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
     try{
         var shipping_advice_no=datas.data.bpmId;
         var bpm_shipping_advice_list = $.queryService.select("tm_bpm_shipping_advice").eq("shipping_advice_no", item.bpmId).findAll()
-        if (bpm_shipping_advice_list.length >= 0) {
+        if (bpm_shipping_advice_list.length >0) {
             throw '发货通知号为'+ shipping_advice_no +'数据已存在';
             code = "400";
         }
