@@ -491,6 +491,7 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
             oreMap.put("delivery_time",adviceDate.start_shipping_time);//货好日期（发运开始日期）
             oreMap.put("shipping_advice_no",adviceDate.shipping_advice_no);
             oreMap.put("shipping_advice_id",adviceDate.id);
+            oreMap.put("execute_bu","TBU");//默认bo
          //===写入基础订单表===
           $.queryService.insert("tm_order_release", oreMap);   
          //写入明细表,根据车次查询托盘信息
@@ -520,6 +521,7 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
                 lineMap.put("weight",row.total_weight);//单个重量
                 lineMap.put("volume_per_pallet",row.volume_per_allet);//单托体积
                 lineMap.put("weight_per_pallet",row.total_weight);//单托重量
+                lineMap.put("execute_bu","TBU");//默认bo
               $.queryService.insert("tm_order_release_line", lineMap);   
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_allet;

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_ocr_image_query" model="document" verboseName="图片信息" >
+   <join name="de" title="图表存储" model="document_storage" localKey="external_code" referKey="code" fetch="data,code" />
+</query>

@@ -30,8 +30,7 @@ common.get_ocr_token = function ($) {
         var newTime = new Date(time).getTime();
         var timestamp = new Date().getTime();//当前时间戳
         var diffTime = timestamp - newTime
-        logger.info("result====="+timestamp+"==2=="+newTime);
-        logger.info("diffTime====="+diffTime);
+        logger.info("result====="+timestamp+"==2=="+newTime+"diffTime====="+diffTime);
         if(diffTime>7200*1000){//超过两小时调用接口
             var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "get_ocr_token", rowMap);
             result= JSON.parse(result);
@@ -41,6 +40,7 @@ common.get_ocr_token = function ($) {
             token= row.token;
         }
     }
+    logger.info("token=="+token)
     return token;
 }
 
@@ -48,31 +48,80 @@ common.get_ocr_token = function ($) {
 /**
 * OCR--调用OCR服务
 * 描述: TMS->OCR; 签收单上传图片时候, 把回单单图片传输给OCR。
-* @param $ 
+* @param $  image (string类型的图片字段)
 * @auth hss 20241127
 */
-common.sign_image_to_ocr = function ($, order) {
+common.sign_image_to_ocr = function ($, image) {
+    var appKey = $.getStringPreference('ocrAppKey', '');
+    logger.info("appKey===:"+appKey)
     // 查询是否已经有token
-    var row = $.queryService.select("adapter_token").eq("title", "OCR获取Token").find();//查询token数据
-    var ocrMap = common.hashMap();
-    ocrMap.put("appKey",row.appKey);//应用key,必填
-    ocrMap.put("type","OutboundOrder");//成品出库单OutboundOrder
-    ocrMap.put("Content",row.token);//图片二进制流
-    ocrMap.put("channelCode","custom");//渠道,固定custom
-    var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "get_ocr_token", ocrMap);
+    var pairs = image.split('|'); // 按照'|'拆分
+    pairs.forEach(function(img) {
+         //获取回单信息
+        var ocrMap = common.hashMap();
+        var parts = img.split('='); // 按照'='拆分
+        //查询图片信息,将BLOB转换为字节数组
+         logger.info("code===:"+parts[1]);
+         var doc = $.documentService.get(parts[1]);
+         if (doc == null) {
+            httpResponse.setStatus(Java.type("javax.servlet.http.HttpServletResponse").SC_NOT_FOUND);
+             return;
+         }
+         var bytes = doc.getBytes();
+         //================调用接口============
+         ocrMap.put("appKey",appKey);//应用key,必填
+         ocrMap.put("type","OutboundOrder");//成品出库单OutboundOrder
+         ocrMap.put("Content",bytes);//图片二进制流
+         ocrMap.put("channelCode","custom");//渠道,固定custom
+         var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "sign_image_to_ocr", ocrMap);
+        /*var response = common.httpRequest.post("http://10.180.71.82/service/ocr").header("token", row.token)
+            .form("appKey",appKey).form("type","OutboundOrder").form("Content",bytes).form("channelCode","custom")
+            .contentType("application/json", "UTF-8").timeout(15000).send();*/
+         logger.info("result==:"+result);
+     //返回参数：{"bizcode":10000,"bizmsg":"SUCCESS","data":{"trackId":"c1c7056f-eea0-4173-ac55-7bc9756ad4ee","requestDate":"2024-12-05T01:20:39.052+00:00","responseDate":"2024-12-05T01:20:40.338+00:00","apiData":{"ocrType":"成品出库单","ocrTypeCode":"OutboundOrder"}}}
+    });
 
-    return token;
+}
+
+/**
+* OCR接口befor方法: 获取动态的json的数据
+* @param $ 
+* @auth hss 20241128
+*/
+common.image_to_ocr_before = function ($, request, data) {
+    var row = $.queryService.select("adapter_token").eq("title", "OCR获取Token").find();//查询token数据   
+     request.form("appKey",data.appKey)
+            .form("type",data.type)
+            .form("Content",data.Content)
+            .form("channelCode",data.channelCode)
+            .header("token", row.token)
+            .contentType("multipart/form-data", "UTF-8");  
 }
 
 
 /**
- * 测试入园接口
- */
-actions.admission_plan_test122 = function($, namespace, request, response){
-    var queryService = $.getQueryService()
+* 定时任务: 定时执行
+* @param $ 
+* @auth hss 20241128
+*/
+tasks.ocr_get_token_task = function ($, taskContext, args) {
+    logger.info("=========定时获取ocr token=============");
+      //调用公共方法
+      common.get_ocr_token ($);
+}  
+tasks.ocr_get_token_task.transaction = true;//加入事务控制
+
+
+/**
+* 测试接口action
+* @param $ 
+* @auth hss 20241128
+*/
+actions.ocr_interface_test = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    logger.info("rows======="+rows.size());
-    //===循环处理提交记录====
-     common.get_ocr_token ($);
-}  
+      //循环获取数据
+      rows.forEach(function(row){
+          common.sign_image_to_ocr($, row.image_group);
+      });
+}

@@ -11,7 +11,7 @@ keyFields="order_no,pallet_number" loadData="true">
        <button title="SRM更新按钮" use="lw-button"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment" /> 
        <lw-button-group title="导入导出配载" >
-            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\srm_import_stowage" noSelection="true"/>
+            <item title="模板导出" titleCode="templateDownload" event="export" action="adaptExport" queryFields="code" queryFieldsFrom="\srm_import_stowage" />
             <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage,\srm_import_stowage_zc" noSelection="true" 
               afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh">
                 <lw-form colspan="10">
