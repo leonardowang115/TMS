@@ -187,7 +187,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.so_tax = row.so_tax;
             rowLineNew.watts = row.watts;
             rowLineNew.release_count = row.release_count;
-            rowLineNew.bl_no=row.bl_no;
+            rowLineNew.bl_no = row.bl_no;
             // rowLineNew.request_release_date = row.request_release_date;
             // rowLineNew.customer_pi_no = row.customer_pi_no;
             // rowLineNew.inter_company_po = row.inter_company_po;
@@ -219,7 +219,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.release_count = row.release_count;
             rowLineNew.inter_company_po = row.inter_company_po;
             rowLineNew.location = row.location;
-            rowLineNew.bl_no=row.bl_no;
+            rowLineNew.bl_no = row.bl_no;
             // rowLineNew.customer_pi_no = row.customer_pi_no;
             $.queryService.insert("in_order_line", rowLineNew);
         }
@@ -349,9 +349,9 @@ common.update_order_total = function ($, orderRow) {
     orderRow.total_weight = updateLists[0].weight;
     orderRow.total_mw = updateLists[0].line_mw;
     orderRow.total_volumn = updateLists[0].volumn;
-    orderRow.locations = updateLists[0].locations.substring(0, 1000);
-    orderRow.products = updateLists[0].products.substring(0, 1000);
-    orderRow.inter_company_pos = updateLists[0].inter_company_pos.substring(0, 1000);
+    orderRow.locations = updateLists[0].locations?updateLists[0].locations.substring(0, 1000):"";
+    orderRow.products = updateLists[0].products?updateLists[0].products.substring(0, 1000):"";
+    orderRow.inter_company_pos = updateLists[0].inter_company_pos?updateLists[0].inter_company_pos.substring(0, 1000):"";
     $.queryService.update("in_order", orderRow);// 更新整行数据
 }
 
