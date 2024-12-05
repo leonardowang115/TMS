@@ -17,56 +17,63 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
     logmsg("-----------datas---------"+ common.toJson(datas))
     logmsg("-----------lines---------"+ common.toJson(lines))
 
-    // try{
+    try{
         var shipping_advice_no=datas.data.bpmId;
     logmsg("----------shipping_advice_no---------"+ shipping_advice_no)
-
+        if ("D".equals(item.syncidentifier)) {
+            logmsg("=======删除不校验======")
+        }else {
+            //发货通知数据校验
+            common.check_bom_shipping_advice_params($,item)
+        }
     var bpm_shipping_advice_map = create_bpm_shipping_advice_head($, item);
         logmsg("=========头数据=========" + bpm_shipping_advice_map);
         var bpm_shipping_advice_line_list=create_bpm_shipping_advice_lines($,lines,shipping_advice_no)
         logmsg("=========明细数据=========" + common.toJson(bpm_shipping_advice_line_list));
             // 根据操作类型进行新增或修改操作
         logmsg("===syncIdentifier===" +item.syncIdentifier)
-        if (item.syncIdentifier=='I'){
+        if (item.syncIdentifier=='I') {
             logmsg("===新增数据===")
-            var bpm_shipping_advice_list=$.queryService.select("tm_bpm_shipping_advice").eq("shipping_advice_no",item.bpmId).findAll()
-            if(bpm_shipping_advice_list.length<0){
+            var bpm_shipping_advice_list = $.queryService.select("tm_bpm_shipping_advice").eq("shipping_advice_no", item.bpmId).findAll()
+            logmsg("===bpm_shipping_advice_list===" + bpm_shipping_advice_list.length)
+
+            if (bpm_shipping_advice_list.length <= 0) {
                 $.queryService.insert("tm_bpm_shipping_advice", bpm_shipping_advice_map);
                 $.queryService.batchInsert("tm_bpm_shipping_advice_line", bpm_shipping_advice_line_list);
                 code = "200";
                 message = "新增成功";
-            }else{
-                message="发货通知号为"+shipping_advice_no+"数据已存在";
+            } else {
+                throw '发货通知号为"+shipping_advice_no+"数据已存在';
                 code = "400";
             }
-
-        }else if(item.syncIdentifier=='U'){
-            logmsg("===修改数据===")
-            $.queryService.update("tm_bpm_shipping_advice", bpm_shipping_advice_map);
-            $.queryService.batchUpdate("tm_bpm_shipping_advice_line", bpm_shipping_advice_line_list);
-            code = "200";
-            message = "修改成功";
-        }else if(item.syncIdentifier=='D'){
-            logmsg("===删除数据===")
-            $.queryService.delete("tm_bpm_shipping_advice").eq("shipping_advice_no",item.bpmId).execute()
-            $.queryService.delete("tm_bpm_shipping_advice_line").eq("shipping_advice_no",item.bpmId).execute()
-
-            code = "200";
-            message = "删除成功";
         }
+        // }else if(item.syncIdentifier=='U'){
+        //     logmsg("===修改数据===")
+        //     $.queryService.update("tm_bpm_shipping_advice", bpm_shipping_advice_map);
+        //     $.queryService.batchUpdate("tm_bpm_shipping_advice_line", bpm_shipping_advice_line_list);
+        //     code = "200";
+        //     message = "修改成功";
+        // }else if(item.syncIdentifier=='D'){
+        //     logmsg("===删除数据===")
+        //     $.queryService.delete("tm_bpm_shipping_advice").eq("shipping_advice_no",item.bpmId).execute()
+        //     $.queryService.delete("tm_bpm_shipping_advice_line").eq("shipping_advice_no",item.bpmId).execute()
+        //
+        //     code = "200";
+        //     message = "删除成功";
+        // }
 
             response.code = code;
             response.message = message;
 
-    // }catch (e) {
-    //     // 异常处理
-    //     response.code ="400";
-    //     response.message = message;
-    // }
+    }catch (e) {
+        // 异常处理
+        response.code ="400";
+        response.message = e;
+    }
 
 
     // 插入接口日志
-    //common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","material_distribution","MDM物料下发",jsonData,response,"MDM")
+    common.insertInterfaceLogCommon ($,"tm_bdm_interface_log","material_distribution","MDM物料下发",jsonData,response,"BPM")
 
 }
 //创建bpm发货通知头map
@@ -171,4 +178,80 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         list.add(map)
     })
     return list
+}
+//bpm发货通知基础数据校验
+common.check_bom_shipping_advice_params=function($,item){
+    if (common.isNullOrEmpty(item.syncIdentifier)){
+        throw '同步标识不能为空;'
+    }
+    if (common.isNullOrEmpty(item.bpmId)){
+        throw '发货通知单号不能为空;'
+    }
+    if (common.isNullOrEmpty(item.executeBu)){
+        throw '发货通知行号不能为空;'
+    }
+    if (common.isNullOrEmpty(item.orderType)){
+        throw '订单类型不能为空;'
+    }if (common.isNullOrEmpty(item.businessType)){
+        throw '业务类型不能为空;'
+    }
+    if (common.isNullOrEmpty(item.applicant)){
+        throw '申请人不能为空;'
+    }
+    if (common.isNullOrEmpty(item.logWorkGroup)){
+        throw '物流工作组不能为空;'
+    }
+    var lines = item.detailInfo;
+        logmsg("=====lines======"+ lines)
+    if (common.isNullOrEmpty(lines[0].lineSyncIdentifier)){
+        throw '明细同步标识不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].product)){
+        throw '料号不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].productName)){
+        throw '货物名称不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].description)){
+        throw '货物描述不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].length)){
+        throw '长度不能为空'
+    }
+    if (common.isNullOrEmpty(lines[0].width)){
+        throw '宽度不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].height)){
+        throw '高度不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].deliveryTime)){
+        throw '货好时间不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].transportMode)){
+        throw '运输方式不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].sourceLocationName)){
+        throw '提货地名称不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].sourceLocationDetail)){
+        throw '提货地详细地址不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].sourceLocationContact)){
+        throw '提货联系人姓名不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].sourceLocationContactPhone)){
+        throw '提货联系人电话不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].destLocationName)){
+        throw '送货地名称不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].destLocationDetail)){
+        throw '送货地详细地址不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].destLocationContact)){
+        throw '送货联系人姓名不能为空;'
+    }
+    if (common.isNullOrEmpty(lines[0].destLocationContactPhone)){
+        throw '送货联系人电话不能为空;'
+    }
 }
