@@ -183,6 +183,17 @@
             ]]>
             </attribute>
         </button>
+        <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_settlement_cost_export" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-quick-filter-form expand="true">
