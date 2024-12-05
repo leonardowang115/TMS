@@ -13,19 +13,10 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
     var lines = datas.data.detailInfo;
     var message;
     var code;
-
-    logmsg("-----------datas---------"+ common.toJson(datas))
-    logmsg("-----------lines---------"+ common.toJson(lines))
-
     try{
         var shipping_advice_no=datas.data.bpmId;
     logmsg("----------shipping_advice_no---------"+ shipping_advice_no)
-        if ("D".equals(item.syncidentifier)) {
-            logmsg("=======删除不校验======")
-        }else {
-            //发货通知数据校验
-            common.check_bom_shipping_advice_params($,item)
-        }
+        common.check_bpm_shipping_advice_params($,item)
     var bpm_shipping_advice_map = create_bpm_shipping_advice_head($, item);
         logmsg("=========头数据=========" + bpm_shipping_advice_map);
         var bpm_shipping_advice_line_list=create_bpm_shipping_advice_lines($,lines,shipping_advice_no)
@@ -43,24 +34,10 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
                 code = "200";
                 message = "新增成功";
             } else {
-                throw '发货通知号为"+shipping_advice_no+"数据已存在';
+                throw '发货通知号为'+ shipping_advice_no +'数据已存在';
                 code = "400";
             }
         }
-        // }else if(item.syncIdentifier=='U'){
-        //     logmsg("===修改数据===")
-        //     $.queryService.update("tm_bpm_shipping_advice", bpm_shipping_advice_map);
-        //     $.queryService.batchUpdate("tm_bpm_shipping_advice_line", bpm_shipping_advice_line_list);
-        //     code = "200";
-        //     message = "修改成功";
-        // }else if(item.syncIdentifier=='D'){
-        //     logmsg("===删除数据===")
-        //     $.queryService.delete("tm_bpm_shipping_advice").eq("shipping_advice_no",item.bpmId).execute()
-        //     $.queryService.delete("tm_bpm_shipping_advice_line").eq("shipping_advice_no",item.bpmId).execute()
-        //
-        //     code = "200";
-        //     message = "删除成功";
-        // }
 
             response.code = code;
             response.message = message;
@@ -73,7 +50,7 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
 
 
     // 插入接口日志
-    common.insertInterfaceLogCommon ($,"tm_bdm_interface_log","material_distribution","MDM物料下发",jsonData,response,"BPM")
+    common.insertInterfaceLogCommon ($,"tm_bpm_interface_log","material_distribution","MDM物料下发",jsonData,response,"BPM")
 
 }
 //创建bpm发货通知头map
@@ -132,7 +109,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("height",line.height)//高度
         map.put("volume",line.volume)//体积
         map.put("gross_weight",line.sw)//毛重
-        map.put("delivery_time",line.deliveryTime)//货好时间
+        map.put("delivery_time",common.parseDateTime(line.deliveryTime,"yyyy-MM-dd HH:mm:ss"))//货好时间
         map.put("cost_center",line.costCenter)//成本中心
         map.put("ac_set",line.acSet)//账套
         map.put("budget_number",line.budgetNumber)//预算号
@@ -162,8 +139,8 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("dest_location_detail",line.destLocationDetail)//详细地址
         map.put("dest_location_contact",line.destLocationContact)//送货联系人姓名
         map.put("dest_location_contact_phone",line.destLocationContactPhone)//送货联系人电话
-        map.put("required_delivery_date",line.requiredDeliveryDate)//要求交货日期
-        map.put("package",line.package)//大小包装
+        map.put("required_delivery_date",common.parseDateTime(line.requiredDeliveryDate,"yyyy-MM-dd HH:mm:ss"))//要求交货日期
+        map.put("package",line.pack)//大小包装
         map.put("cargo_value",line.usd)//货值
         map.put("is_free",line.isFree)//是否免费
         map.put("is_breakable",line.isBreakable)//是否易碎
@@ -180,7 +157,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
     return list
 }
 //bpm发货通知基础数据校验
-common.check_bom_shipping_advice_params=function($,item){
+common.check_bpm_shipping_advice_params=function($,item){
     if (common.isNullOrEmpty(item.syncIdentifier)){
         throw '同步标识不能为空;'
     }
@@ -188,7 +165,7 @@ common.check_bom_shipping_advice_params=function($,item){
         throw '发货通知单号不能为空;'
     }
     if (common.isNullOrEmpty(item.executeBu)){
-        throw '发货通知行号不能为空;'
+        throw 'BU不能为空;'
     }
     if (common.isNullOrEmpty(item.orderType)){
         throw '订单类型不能为空;'
@@ -208,6 +185,11 @@ common.check_bom_shipping_advice_params=function($,item){
     }
     if (common.isNullOrEmpty(lines[0].product)){
         throw '料号不能为空;'
+    }else{
+        var product=$.queryService.select("md_product").eq("code",lines[0].product).findAll();
+        if (product.length<=0){
+            throw '料号'+lines[0].product+'不存在;'
+        }
     }
     if (common.isNullOrEmpty(lines[0].productName)){
         throw '货物名称不能为空;'
