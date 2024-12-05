@@ -53,7 +53,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             failCount++;
             errorMsg += "第" + row._row_num + 1 + "行 " + lineErrorMsg;
         }
-        var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "CHANNEL【" + row.order__channel + "】DATE【" + common.dateFormart(row.order__request_release_date, "yyyy-mm-dd") + "】AGENT【" + row.order__agent_import + "】CUSTOMER【" + row.order__customer_name + "】Inter-Company PO【" + row.inter_company_po + "】Release Batch【" + row.releases_batch + "】Batch【" + row.lot_no + "】Customer PI 【" + row.customer_pi_no + "】", lineErrorMsg);//导入记录明细map
+        var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "CHANNEL【" + row.order__channel + "】DATE【" + common.dateFormart(row.request_release_date, "yyyy-mm-dd") + "】AGENT【" + row.order__agent_import + "】CUSTOMER【" + row.order__customer_name + "】Inter-Company PO【" + row.inter_company_po + "】Release Batch【" + row.releases_batch + "】Batch【" + row.lot_no + "】Customer PI 【" + row.order__customer_pi_no + "】", lineErrorMsg);//导入记录明细map
         importlines.add(importLineNew);
     });
     $.doInNewTransactionWithoutResult(function (status) {
@@ -65,15 +65,11 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         return;
     }
 
-    $.queryService.createUpdate("in_order").set("is_last", "0").eq("is_last", "1").eq("insert_user", $.userName).update();// 更新数据
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
-        // row内容示例 :{header={_file_Name=订到导入测试.xlsx, _row_data=[VV004, null, null], bl=VV004, _row_num=2, _sheet_name=欧洲订单导入}}
-        // common.getLogger("***日志示例***").info("data:" + "CHANNEL【" + row.order__channel + "】DATE【" + common.dateFormart(row.order__request_release_date, "yyyy-mm-dd") + "】AGENT【" + row.order__agent_import + "】CUSTOMER【" + row.order__customer_name + "】Inter-Company PO【" + row.inter_company_po + "】Release Batch【" + row.releases_batch + "】Batch【" + row.lot_no + "】Customer PI 【" + row.customer_pi_no + "】");
-
         var rowNew = common.hashMap();
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
-        var orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.order__request_release_date, "yyyy-mm-dd") + "' ").findAll(); // 
+        var orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
         if (orderRows.size() == 0) {
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
@@ -114,7 +110,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.agent_name = row.order__agent_name;
             rowNew.customer_id = row.order__customer_id;
             rowNew.customer_name = row.order__customer_name;
-            rowNew.is_last = "1";
             $.queryService.insert("in_order", rowNew);
 
         }
@@ -156,7 +151,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.wms_stock = row.order__wms_stock;
             rowNew.release_count = row.order__release_count;
             rowNew.lane_type = row.order__lane_type;
-            rowNew.is_last = "1";
             // rowNew.agent_sys_status = "New";
             // rowNew.bu = "EUMU";
             // orderRow.channel = row.order__channel;
@@ -170,7 +164,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
         var rowLineNew = common.hashMap();
         // 根据lot_no，customer_pi_no，inter_company_po判断明细是否已经导入，如果已导入，不允许再次导入
-        var orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("customer_pi_no", row.customer_pi_no).eq("inter_company_po", row.inter_company_po).findAll();
+        var orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("inter_company_po", row.inter_company_po).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.request_release_date, "yyyy-mm-dd") + "' ").findAll();
         if (orderLineRows.size() > 0) {//更新数据
             rowLineNew = orderLineRows[0];
             rowLineNew.last_update_date = $.now();
@@ -193,6 +187,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.so_tax = row.so_tax;
             rowLineNew.watts = row.watts;
             rowLineNew.release_count = row.release_count;
+            rowLineNew.bl_no=row.bl_no;
+            // rowLineNew.request_release_date = row.request_release_date;
             // rowLineNew.customer_pi_no = row.customer_pi_no;
             // rowLineNew.inter_company_po = row.inter_company_po;
             rowLineNew.location = row.location;
@@ -202,6 +198,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.order_no = rowNew.order_no;
             rowLineNew.last_update_date = $.now();
             rowLineNew.releases_batch = row.releases_batch;
+            rowLineNew.request_release_date = row.request_release_date;
             rowLineNew.lot_no = row.lot_no;
             rowLineNew.so_no = row.so_no;
             rowLineNew.so_line_no = row.so_line_no;
@@ -220,9 +217,10 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.so_tax = row.so_tax;
             rowLineNew.watts = row.watts;
             rowLineNew.release_count = row.release_count;
-            rowLineNew.customer_pi_no = row.customer_pi_no;
             rowLineNew.inter_company_po = row.inter_company_po;
             rowLineNew.location = row.location;
+            rowLineNew.bl_no=row.bl_no;
+            // rowLineNew.customer_pi_no = row.customer_pi_no;
             $.queryService.insert("in_order_line", rowLineNew);
         }
         common.update_order_total($, rowNew);
@@ -713,6 +711,9 @@ actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
 // 根据国内运单生产EU订单
 common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
     shipment_rows.forEach(function (row) {
+        if (row.shipment_type != "3") {
+            throw "不能引用国内非海运段运单生成欧洲订单";
+        }
         // 已生成EU订单的运单不能再次生成
         var in_orders = $.queryService.select("in_order").eq("cn_shipment_id", row.id).findAll(); // 查询数据
         if (in_orders.size() > 0) {
@@ -754,7 +755,6 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
         rowOrderNew.total_volume = row.volume;
         rowOrderNew.total_qty = row.qty;
         rowOrderNew.total_weight = row.weight;
-        rowOrderNew.is_last = "0";
         // rowOrderNew.customer_pi_no = row.pi_no;
         $.queryService.insert("in_order", rowOrderNew);
         var lines = $.queryService.select("tm_shipment_loadbox").eq("shipment_no", row.shipment_no).findAll(); // 查询数据
