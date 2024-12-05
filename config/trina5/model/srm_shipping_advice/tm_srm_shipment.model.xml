@@ -23,5 +23,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.tm_srm_shipment.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_allet" titleCode="model.tm_srm_shipment.volume_per_allet" nullable="true" primaryKey="false" verboseName="体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.tm_srm_shipment.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量"/>
+        <choice choicesCategory="grant_status" decimalPlaces="0" length="100" name="grant_status" titleCode="model.tm_srm_shipment.grant_status" nullable="true" primaryKey="false" verboseName="发放状态" defaultValue="未发放"/>
+
     </fields>
 </model>
