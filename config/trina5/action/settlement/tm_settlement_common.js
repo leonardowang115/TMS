@@ -134,9 +134,6 @@ actions.tm_log_audit = function($,namespace,request,response){
         }else {
             overseaIdList.add(rows[i].id)
         }
-    }
-    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.LOG_AUDIT").eq("execute_bu","TBU").findAll();
-    if (checkList.length == shipment_no_ist.length){
         if (status==1){
             //审核通过
             rows[i].audit_status = "TRINA.SH_LOG_APPROVED";
@@ -156,10 +153,8 @@ actions.tm_log_audit = function($,namespace,request,response){
             rows[i].log_audit_time = nowdate;
             reject_no_list.add(rows[i].shipment_no);
         }
-    }else {
-        //throw '勾选的数据中，已被他人更新，请刷新后重试'
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
     }
+
     if (execute_bu=='CMBU'){
         //组件
     }else if(execute_bu=='TBU'){
@@ -209,30 +204,36 @@ actions.tm_log_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
     }
     //更新
-    $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date")
-    if (updateCusNoList.length > 0) {
-        $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",updateCusNoList)
-            .set("audit_status", "TRINA.SH_LOG_APPROVED")
-            .set("settlement_stage", "TRINA.CUSTOMOS_AUDIT")
-            .set("log_audit_user",user)
-            .set("log_audit_time",nowdate)
-            .update()
-    }
-    if (updateFin1NoList.length > 0) {
-        $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",updateFin1NoList)
-            .set("audit_status", "TRINA.SH_LOG_APPROVED")
-            .set("settlement_stage", "TRINA.FIN1_AUDIT")
-            .set("log_audit_user",user)
-            .set("log_audit_time",nowdate)
-            .update()
-    }
-    if(reject_no_list.length >0){
-        $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",reject_no_list)
-            .set("audit_status", "TRINA.SH_LOG_REJECT")
-            .set("settlement_stage", "TRINA.SER_AUDIT")
-            .set("log_audit_user",user)
-            .set("log_audit_time",nowdate)
-            .update()
+    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.LOG_AUDIT").eq("execute_bu","TBU").findAll();
+    if (checkList.length == shipment_no_ist.length){
+        $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date")
+        if (updateCusNoList.length > 0) {
+            $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",updateCusNoList)
+                .set("audit_status", "TRINA.SH_LOG_APPROVED")
+                .set("settlement_stage", "TRINA.CUSTOMOS_AUDIT")
+                .set("log_audit_user",user)
+                .set("log_audit_time",nowdate)
+                .update()
+        }
+        if (updateFin1NoList.length > 0) {
+            $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",updateFin1NoList)
+                .set("audit_status", "TRINA.SH_LOG_APPROVED")
+                .set("settlement_stage", "TRINA.FIN1_AUDIT")
+                .set("log_audit_user",user)
+                .set("log_audit_time",nowdate)
+                .update()
+        }
+        if(reject_no_list.length >0){
+            $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",reject_no_list)
+                .set("audit_status", "TRINA.SH_LOG_REJECT")
+                .set("settlement_stage", "TRINA.SER_AUDIT")
+                .set("log_audit_user",user)
+                .set("log_audit_time",nowdate)
+                .update()
+        }
+    }else {
+        //throw '勾选的数据中，已被他人更新，请刷新后重试'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
     }
     if (status == '1') {
         tm_settlement_record($,updateCusNoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.CUSTOMOS_AUDIT",user,aux.remark);
@@ -525,7 +526,7 @@ actions.tm_fin1_audit = function($,namespace,request,response){
                 .set("fin1_audit_time",nowdate)
                 .update()
         }
-        if (reject_no_list){
+        if (reject_no_list.length>0){
             $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",reject_no_list)
                 .set("audit_status", "TRINA.SH_REJECT")
                 .set("settlement_stage", reject)
