@@ -343,12 +343,15 @@ common.complete_order_information = function ($, order_row) {
 // 合计订单总数量、总体积、总重量、总功率
 common.update_order_total = function ($, orderRow) {
     // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
-    var updateLists = $.jdbcTemplate.queryForList("select sum(pallets) pallets,sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_order_line where order_id = " + orderRow.id + " "); // 查询数据
+    var updateLists = $.jdbcTemplate.queryForList("select sum(pallets) pallets,sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn,listagg(DISTINCT location,',') within group(order by order_line_no) as locations,listagg(DISTINCT product,',') within group(order by order_line_no) as products,listagg(DISTINCT inter_company_po,',') within group(order by order_line_no) as inter_company_pos from tri_in_order_line where order_id = " + orderRow.id + " "); // 查询数据
     orderRow.total_pallets = updateLists[0].pallets;
     orderRow.total_qty = updateLists[0].qty;
     orderRow.total_weight = updateLists[0].weight;
     orderRow.total_mw = updateLists[0].line_mw;
     orderRow.total_volumn = updateLists[0].volumn;
+    orderRow.locations = updateLists[0].locations.substring(0, 1000);
+    orderRow.products = updateLists[0].products.substring(0, 1000);
+    orderRow.inter_company_pos = updateLists[0].inter_company_pos.substring(0, 1000);
     $.queryService.update("in_order", orderRow);// 更新整行数据
 }
 
@@ -708,7 +711,7 @@ actions.cn_shipment_gen_eu_order = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-// 根据国内运单生产EU订单
+// 根据国内运单生成EU订单
 common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
     shipment_rows.forEach(function (row) {
         if (row.shipment_type != "3") {
