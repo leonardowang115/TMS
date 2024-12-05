@@ -1,4 +1,4 @@
-<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner">
+<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner,customer_pi_no,locations,inter_company_pos,products">
   <dataset name="create_shipment_dataset" create="true">
     <fields>
       <string name="lane_type" defaultValue=""/>
@@ -42,10 +42,10 @@
       </attribute>
       <lw-form datasetName="create_shipment_dataset">
         <!-- lane_type -->
-        <field use="lw-select" name="lane_type" title="运输段类型" colspan="24" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" choicesJs="var choices; if($$.in_order_search.selection[0].shipment_line_count==0){choices=[{label: 'direct', value: 'direct'}, {label: 'PortSendTransfer', value:'PortSendTransfer'}, {label: 'PortSendYard', value:'PortSendYard'}];}else{choices=[{label: 'TransferSendTransfer', value: 'TransferSendTransfer'}, {label: 'TransferSendYard', value:'TransferSendYard'}, {label: 'YardSendYard', value:'YardSendYard'}, {label: 'YardSendTransfer', value:'YardSendTransfer'}, {label: 'TransferSendCustomer', value:'TransferSendCustomer'}, {label: 'YardSendCustomer', value:'YardSendCustomer'}];}choices;"/>
+        <field use="lw-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" colspan="24" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" choicesJs="var choices; if($$.in_order_search.selection[0].shipment_line_count==0){choices=[{label: 'direct', value: 'direct'}, {label: 'PortSendTransfer', value:'PortSendTransfer'}, {label: 'PortSendYard', value:'PortSendYard'}];}else{choices=[{label: 'TransferSendTransfer', value: 'TransferSendTransfer'}, {label: 'TransferSendYard', value:'TransferSendYard'}, {label: 'YardSendYard', value:'YardSendYard'}, {label: 'YardSendTransfer', value:'YardSendTransfer'}, {label: 'TransferSendCustomer', value:'TransferSendCustomer'}, {label: 'YardSendCustomer', value:'YardSendCustomer'}];}choices;"/>
         <!--category="lane_type_eumu" choicesJs="var choices=[{label: '是', value: 'T'}, {label: '否', value:'F'}];choices;" defaultValueJs="var a1=''; if($$.in_order_search.selection[0].lane_type!='direct'){a1=$.selection[0].lane_type;}a1;"-->
-        <field use="lw-select" name="transport_mode" title="运输类型" colspan="24" category="transport_mode_eumu" enabledJs="$$.in_order_search.selection[0].lane_type=='Outbound'||($$.in_order_search.selection[0].lane_type=='direct' &amp;&amp; $$.in_order_search.selection[0].shipment_line_count>0)" ignoreNameCheck="true" editable="true" />
-        <field use="lw-text" name="truck_mode" title="卡车类型" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
+        <field use="lw-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" colspan="24" category="transport_mode_eumu" enabledJs="$$.in_order_search.selection[0].lane_type=='Outbound'||($$.in_order_search.selection[0].lane_type=='direct' &amp;&amp; $$.in_order_search.selection[0].shipment_line_count>0)" ignoreNameCheck="true" editable="true" />
+        <field use="lw-text" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_search.truck_mode" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
       </lw-form>
 
     </button>

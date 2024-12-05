@@ -75,6 +75,9 @@
         <string name="booking_no" verboseName="订舱号" length="100" titleCode="model.in_order.booking_no" />
         <dateTime name="source_port_etd" verboseName="中国港口预计离港时间" titleCode="model.in_order.source_port_etd" />
         <dateTime name="source_port_atd" verboseName="中国港口实际离港时间" titleCode="model.in_order.source_port_atd" />
+        <string name="locations" verboseName="地址集" length="1000" titleCode="model.in_order.locations" />
+        <string name="inter_company_pos" verboseName="po集" length="1000" titleCode="model.in_order.pos" />
+        <string name="products" verboseName="product集" length="1000" titleCode="model.in_order.product" />
     </fields>
     <indices>
         <index>

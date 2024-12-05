@@ -1,4 +1,4 @@
-<layout name="in_order_line_search" title="订单明细查询" titleCode="layout.in_order_line_search" use="lw-search-layout" loadData="false" pageLayout="in_order_line_page" query="in_order_line_query" keyFields="order_line_no,order__customer_name,order__owner,customer_pi_no,lot_no,product,inter_company_po,location">
+<layout name="in_order_line_search" title="订单明细查询" titleCode="layout.in_order_line_search" use="lw-search-layout" loadData="false" pageLayout="in_order_line_page" query="in_order_line_query" keyFields="order_line_no,order__customer_name,order__owner,order__customer_pi_no,lot_no,product,inter_company_po,location">
   <toolbar use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="false">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
