@@ -18,7 +18,6 @@
         <string length="200" name="equipment_id" titleCode="model.tm_transaction_demand_line.equipment_id" nullable="true" primaryKey="false" verboseName="车型/箱型ID"/>
         <string length="200" name="equipment_code" titleCode="model.tm_transaction_demand_line.equipment_code" nullable="true" primaryKey="false" verboseName="车型/箱型code"/>
         <string length="200" name="equipment_name" titleCode="model.tm_transaction_demand_line.equipment_name" nullable="true" primaryKey="false" verboseName="车型/箱型名称"/>
-        <string decimalPlaces="0" length="18" name="tender_quantity" titleCode="model.tm_transaction_demand_line.tender_quantity" nullable="true" primaryKey="false" verboseName="招标数量"/>
         <string length="200" name="max_model" titleCode="model.tm_transaction_demand_line.max_model" nullable="true" primaryKey="false" verboseName="最大车型"/>
         <string length="200" name="packaging_specifications" titleCode="model.tm_transaction_demand_line.packaging_specifications" nullable="true" primaryKey="false" verboseName="包装规格"/>
         <string decimalPlaces="0" length="18" name="quantity" titleCode="model.tm_transaction_demand_line.quantity" nullable="true" primaryKey="false" verboseName="数量"/>
