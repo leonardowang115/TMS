@@ -76,7 +76,7 @@
       <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="($.status||'New')=='New'" removeJs="($.status||'New')=='New'">
         <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150" enabled="false"/>
         <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
-        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
+        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'" multiple="true" limit="5"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="attachments"/>
     </div>
