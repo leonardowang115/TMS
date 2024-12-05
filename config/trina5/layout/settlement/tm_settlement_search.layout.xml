@@ -142,6 +142,47 @@
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
         </button>
+        <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_fin_audit" dialogSize="tiny" afterActionEvents="tm_settlement_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                           if(row.settlement_stage_label != '二级财务'){
+                            ret = false
+                           }
+                           if(row.execute_bu != rows[0].execute_bu){
+                              ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true" />
+                <field use="lw-empty" colspan="24"/>
+                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.PUR_AUDIT,TRINA.FIN1_AUDIT,TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+            </form>
+        </button>
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ret = true
+              if ($.selection.length == 0) {
+                ret = false
+              }
+              ret
+            ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-quick-filter-form expand="true">
