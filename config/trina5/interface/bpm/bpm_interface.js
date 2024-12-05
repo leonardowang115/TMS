@@ -15,7 +15,13 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
     var code;
     try{
         var shipping_advice_no=datas.data.bpmId;
-    logmsg("----------shipping_advice_no---------"+ shipping_advice_no)
+        var bpm_shipping_advice_list = $.queryService.select("tm_bpm_shipping_advice").eq("shipping_advice_no", item.bpmId).findAll()
+        if (bpm_shipping_advice_list.length >= 0) {
+            throw '发货通知号为'+ shipping_advice_no +'数据已存在';
+            code = "400";
+        }
+    logmsg("----------shipping_advice_no---------"+ shipping_advice_no);
+        // 校验参数
         common.check_bpm_shipping_advice_params($,item)
     var bpm_shipping_advice_map = create_bpm_shipping_advice_head($, item);
         logmsg("=========头数据=========" + bpm_shipping_advice_map);
@@ -25,18 +31,10 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
         logmsg("===syncIdentifier===" +item.syncIdentifier)
         if (item.syncIdentifier=='I') {
             logmsg("===新增数据===")
-            var bpm_shipping_advice_list = $.queryService.select("tm_bpm_shipping_advice").eq("shipping_advice_no", item.bpmId).findAll()
-            logmsg("===bpm_shipping_advice_list===" + bpm_shipping_advice_list.length)
-
-            if (bpm_shipping_advice_list.length <= 0) {
                 $.queryService.insert("tm_bpm_shipping_advice", bpm_shipping_advice_map);
                 $.queryService.batchInsert("tm_bpm_shipping_advice_line", bpm_shipping_advice_line_list);
                 code = "200";
                 message = "新增成功";
-            } else {
-                throw '发货通知号为'+ shipping_advice_no +'数据已存在';
-                code = "400";
-            }
         }
 
             response.code = code;
@@ -56,15 +54,10 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
 //创建bpm发货通知头map
 function create_bpm_shipping_advice_head($,item) {
         // 创建物料映射对象
-    var bpm_shipping_advice_id=$.queryService.select("tm_bpm_shipping_advice").eq("shipping_advice_no",item.bpmId).findAll()
 
     var bpm_shipping_advice_map  = common.hashMap();
         // 填充物料数据
         bpm_shipping_advice_map.put('syncIdentifier',item.syncIdentifier);//同步标识
-    if(bpm_shipping_advice_id.length>0){
-        bpm_shipping_advice_map.put("id",bpm_shipping_advice_id[0].id)
-        bpm_shipping_advice_map.put("version",bpm_shipping_advice_id[0].version)
-        }
         bpm_shipping_advice_map.put('data_source',"BPM");//数据来源
         bpm_shipping_advice_map.put('bpm_shipping_advice_id',item.bpmId);//BPM ID
         bpm_shipping_advice_map.put('shipping_advice_no',item.bpmId);
@@ -85,14 +78,9 @@ function create_bpm_shipping_advice_head($,item) {
 //创建bpm发货通知明细map
 function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
     var list=common.arrayList()
-    var bpm_shipping_advice_line_id=$.queryService.select("tm_bpm_shipping_advice_line").eq("shipping_advice_no",shipping_advice_no).findAll()
     lines.forEach(function (line) {
         var map=common.hashMap()
         map.put("line_syncIdentifier",line.lineSyncIdentifier)//同步标识
-        if(bpm_shipping_advice_line_id.length>0){
-            map.put("id",bpm_shipping_advice_line_id[0].id)
-            map.put("version",bpm_shipping_advice_line_id[0].version)
-        }
         map.put("shipping_advice_no",shipping_advice_no)
         map.put("product",line.product)//料号
         map.put("product_name ",line.productName)//货物名称
@@ -109,7 +97,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("height",line.height)//高度
         map.put("volume",line.volume)//体积
         map.put("gross_weight",line.sw)//毛重
-        map.put("delivery_time",common.parseDateTime(line.deliveryTime,"yyyy-MM-dd HH:mm:ss"))//货好时间
+        map.put("delivery_time",common.isNullOrEmpty(line.deliveryTime)?null:common.parseDateTime(line.deliveryTime,"yyyy-MM-dd HH:mm:ss"))//货好时间
         map.put("cost_center",line.costCenter)//成本中心
         map.put("ac_set",line.acSet)//账套
         map.put("budget_number",line.budgetNumber)//预算号
@@ -139,7 +127,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("dest_location_detail",line.destLocationDetail)//详细地址
         map.put("dest_location_contact",line.destLocationContact)//送货联系人姓名
         map.put("dest_location_contact_phone",line.destLocationContactPhone)//送货联系人电话
-        map.put("required_delivery_date",common.parseDateTime(line.requiredDeliveryDate,"yyyy-MM-dd HH:mm:ss"))//要求交货日期
+        map.put("required_delivery_date",common.isNullOrEmpty(line.requiredDeliveryDate)?null:common.parseDateTime(line.requiredDeliveryDate,"yyyy-MM-dd HH:mm:ss"))//要求交货日期
         map.put("package",line.pack)//大小包装
         map.put("cargo_value",line.usd)//货值
         map.put("is_free",line.isFree)//是否免费
