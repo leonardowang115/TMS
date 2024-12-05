@@ -19,10 +19,8 @@ httpHandlers.port_address = {
             if (common.isNullOrEmptyNew(jsonText)) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
             }
-            var rows = JSON.parse(jsonText);
-            var DataList = rows.Data;
-            DataList.forEach(function(row){
-                  //=========获取json中的参数============
+            var row = JSON.parse(jsonText);
+            //=========获取json中的参数============
             var MdMid = row.MDMID;//MDMID
             var PortMDMcode = row.PortMDMcode;	//港口代码
             var PortCode = row.PortCode;//港口编码
@@ -36,13 +34,13 @@ httpHandlers.port_address = {
             var CountryCode  = row.CountryCode;//国家区域编码
             var CountryNameEn = row.CountryName_EN;//国家区域英文名称
             var CountryNameCn = row.CountryName_CN;//国家区域中文名称
-            var ProvinceName = row.ProvinceName;//省州郡
+            var ProvinceName = row.ProvinceName==undefined?"":row.ProvinceName;//省州郡
             var CityName = row.CityName;//市名称
-            var IsActive = row.IsActive;//有效/失效
+            var PortState = row.PortState;//有效/失效
             var DeactiveTime = row.DeactiveTime;//失效日期
          //===========更新标识信息，业务判断============
          // 3、根据同步标识符执行操作
-         if(IsActive=='有效'){IsActive=1}else{IsActive=0}
+         if(PortState=='有效'){PortState=1}else{PortState=0}
          if(SeaLandAir=="空"){ 
              SeaLandAir="空港";
           }else if(SeaLandAir=="海"){
@@ -56,8 +54,8 @@ httpHandlers.port_address = {
               gkMap.put("refer_id",MdMid); //MDMID
               gkMap.put("port_code",PortCode); //港口编码（国际）
               gkMap.put("code",PortMDMcode); //港口编码
-              gkMap.put("name",PortEnglishname); //名称
-              gkMap.put("english_name",Originalnameofport); //英文全称
+              gkMap.put("name",PortChinesename); //名称
+              gkMap.put("english_name",PortEnglishname); //英文全称
               gkMap.put("full_name",AttributeSplicing); //拼接显示
               gkMap.put("port_type",SeaLandAir); //港口类型
               gkMap.put("route",Route); //航线
@@ -66,7 +64,7 @@ httpHandlers.port_address = {
               gkMap.put("province",ProvinceName); //省州郡
               gkMap.put("city",CityName); //城市
               gkMap.put("time_zone",TimeZone);//时区
-              gkMap.put("is_active",IsActive); //是否启用
+              gkMap.put("is_active",PortState); //是否启用
               gkMap.put("type","port"); //港口类别(port)
               gkMap.put("data_source","MDM");//数据来源
             //====查询港口数据是否存在===
@@ -78,7 +76,6 @@ httpHandlers.port_address = {
                $.queryService.createUpdate("md_port_query").set(gkMap).eq("refer_id", MdMid).update(); 
 
              }
-         })
           //定义返回数据参数
           respData.put("Result",'200');
           respData.put("Message",'操作成功');
