@@ -246,14 +246,18 @@ common.order_data_toJson = function ($, request, data) {
     row.tmsOrderDetailItemList = lineArray;
     var attachmentArray = common.arrayList();
     data.attachments.forEach(function (attachment) {
-        var attachment_row = common.hashMap();
-        attachment_row.attachmentLineNo = attachment.attachment_line_no;
-        attachment_row.attachmentType = attachment.attachment_type;
         if (attachment.attachment) {
-            var file_list = attachment.attachment.split("=");
-            attachment_row.attachment = down_api + file_list[1];
+            var file_list = attachment.attachment.split("|");
+            file_list.forEach(function (file) {
+                var attachment_row = common.hashMap();
+                attachment_row.attachmentLineNo = attachment.attachment_line_no;
+                attachment_row.attachmentType = attachment.attachment_type;
+                var file_split = file.split("=");
+                attachment_row.attachment = down_api + file_split[1];
+                attachmentArray.add(attachment_row);
+            });
         }
-        attachmentArray.add(attachment_row);
+
     });
     if (attachmentArray.size() > 0) {
         row.tmsOrderAttachmentItemList = attachmentArray;

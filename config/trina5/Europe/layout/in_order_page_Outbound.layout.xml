@@ -32,7 +32,20 @@
 
     <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="8" editable="true" api="md_customer_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="true" enabledJs="true"/>
     <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" editable="false" enabled="false"/>
-    <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="8" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'" />
+    <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="8" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="$.data_source=='manual'&amp;&amp;($.status||'New')=='New'">
+      <attribute name="masterFilter">
+        <![CDATA[
+            <%
+               var masterFilter = {};
+               masterFilter.logic = "1";
+               masterFilter.restrictions=[
+                 {"num":1, "name":"business_area", "restriction":"like", "value":"欧洲"}
+               ];
+               return masterFilter;
+            %>
+          ]]>
+      </attribute>
+    </field>
 
     <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-text" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_page.wms_stock" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
@@ -76,7 +89,7 @@
       <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="($.status||'New')=='New'" removeJs="($.status||'New')=='New'">
         <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150" enabled="false"/>
         <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
-        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
+        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'" multiple="true" limit="5"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="attachments"/>
     </div>

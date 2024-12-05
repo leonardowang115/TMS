@@ -7,7 +7,25 @@ keyFields="order_no,pallet_number" loadData="true">
       <button title="生成车次" use="lw-button"  event="action" action="create_srm_shipment" dialogSize="tiny" confirmMessage="确定生成SRM车次吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.create_srm_shipment" /> 
       <button title="取消车次" use="lw-button"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
-            titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment" />    
+            titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment" /> 
+       <button title="添加到车次" use="lw-button"  dialogSize="large" rawEvent="addSrmShipment.showDialog" >  
+         <attribute name="enabledJs">
+            <![CDATA[
+              var ret = false, totle=0;
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (row.st__shipment_no ==null || row.st__shipment_no =="") {
+                      totle = 0;
+                    }else{
+                      totle +=1;
+                    }
+                  })
+                }
+              if(totle==0){ret=true}
+              ret
+            ]]>
+         </attribute>
+       </button>       
        <button title="SRM更新按钮" use="lw-button"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment" /> 
        <lw-button-group title="导入导出配载" >
@@ -25,10 +43,8 @@ keyFields="order_no,pallet_number" loadData="true">
             width="40" titleCode="layout.tm_srm_packing_search.button.pallet_line_view_detailed">
              <attribute name="auxJs">
                 <![CDATA[
-                    console.log($);
                     var id=$.currentRow.id;
                     var aux={ids:id}
-                    console.log(aux);
                     aux;
                 ]]>
         </attribute>
@@ -59,7 +75,6 @@ keyFields="order_no,pallet_number" loadData="true">
         <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_srm_packing_search.field.update_user"/>
     </list>
     <paging use="lw-paging" />
-    
      <lw-panel name="packLine" dialogSize="large" dialogTitle="装箱表明细" isDialog="true" isPanel="true" >
         <!-- <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_line_search" />   -->
        <layout name="tm_srm_packing_line_search" use="lw-inner-search" query="tm_srm_packing_line" datasetName="packingDetail" colspan="16"  loaddata="false">        
@@ -78,5 +93,8 @@ keyFields="order_no,pallet_number" loadData="true">
             </list>
             <paging use="lw-paging"/>
          </layout> 
+    </lw-panel>
+     <lw-panel name="addSrmShipment" dialogSize="large" dialogTitle="添加到车次" isDialog="true" isPanel="true" >
+         <lw-tabs filter="IncludeFilter" _include="tm_srm_shipment_add_search" />
     </lw-panel>
 </layout>

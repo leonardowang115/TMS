@@ -537,6 +537,8 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
          upMap.put("volume",totleVolume);//总体积
          //更新订单
          $.queryService.createUpdate("tm_order_release").set(upMap).eq("id", oreMap.id).update()
+         //更新车次表发放状态
+         $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "已发放").eq("id", row.id).update();
      });  
  
     //返回信息
@@ -575,6 +577,8 @@ actions.srm_cancel_create_order = function($, namespace, request, response) {
          });
          //===删除运输订单===
          $.queryService.delete('tm_order_release').eq("id", oreDate.id).execute();
+          //更新车次表发放状态
+          $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", row.id).update();
      });  
       //返回信息
     response.code = "none";

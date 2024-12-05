@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_srm_shipment_add_query" model="tm_srm_shipment" verboseName="srm未发放车次信息表" sql="grant_status='未发放'">
+</query>

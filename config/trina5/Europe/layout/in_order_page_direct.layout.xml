@@ -5,7 +5,7 @@
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_direct.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     <!-- 发放：新增状态，且已填写承运商 -->
-    <button title="发放" titleCode="layout.in_order_page_direct.in_order_release" event="action" action="in_order_page_release"  includeSubDatasets="true" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_direct.refresh"/>
+    <button title="发放" titleCode="layout.in_order_page_direct.in_order_release" event="action" action="in_order_page_release" includeSubDatasets="true" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_direct.refresh"/>
     <!-- 撤销发放：已发放状态，且未生成运单 -->
     <button title="撤销发放" titleCode="layout.in_order_page_direct.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit,view" enabledJs="$.status=='Released' &amp;&amp; $.shipment_line_count==0" afterActionEvents="in_order_page_direct.refresh"/>
     <!-- 创建运单：已发放状态，部分配载状态 -->
@@ -32,7 +32,20 @@
     <field use="lw-select" name="channel" title="渠道" titleCode="layout.in_order_page.channel" colspan="8" editable="true" category="channel_eumu" enabledJs="($.status||'New')=='New'" />
 
     <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="8" editable="true" api="md_customer_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="true" enabledJs="($.status||'New')=='New'"/>
-    <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="8" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="($.status||'New')=='New'" editable="false"/>
+    <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="8" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="($.status||'New')=='New'" editable="false">
+      <attribute name="masterFilter">
+        <![CDATA[
+            <%
+               var masterFilter = {};
+               masterFilter.logic = "1";
+               masterFilter.restrictions=[
+                 {"num":1, "name":"business_area", "restriction":"like", "value":"欧洲"}
+               ];
+               return masterFilter;
+            %>
+          ]]>
+      </attribute>
+    </field>
     <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" enabled="false" editable="false"/>
 
     <field use="lw-auto" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New'"/>
@@ -42,7 +55,7 @@
     <field use="lw-text" name="booking_no" title="订舱号" titleCode="layout.in_order_page.booking_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-date" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_page.source_port_etd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
     <field use="lw-date" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_page.source_port_atd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
-    
+
     <field use="lw-date" name="etd" title="计划发运日期" titleCode="layout.in_order_page.etd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
     <field use="lw-date" name="atd" title="实际发运日期" titleCode="layout.in_order_page.atd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
@@ -103,7 +116,7 @@
       <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="($.status||'New')=='New'" removeJs="($.status||'New')=='New'">
         <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150" enabled="false"/>
         <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New'"/>
-        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" enabledJs="($$.in_order_page_direct.status||'New')=='New'"/>
+        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" enabledJs="($$.in_order_page_direct.status||'New')=='New'" multiple="true" limit="5"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="attachments"/>
     </div>
