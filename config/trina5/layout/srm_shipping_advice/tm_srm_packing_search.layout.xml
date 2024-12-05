@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_srm_packing_search" title="装箱资料" titleCode="layout.tm_srm_packing_search" use="lw-search-layout" query="tm_srm_packing_query"
-keyFields="order_no,pallet_number" loadData="true">
+keyFields="order_no,pallet_number" loadData="true" >
     <dataset name="packingDetail" create="true" multiRows="true">
-	</dataset>
+	  </dataset>
     <toolbar use="lw-search-form">
       <button title="生成车次" use="lw-button"  event="action" action="create_srm_shipment" dialogSize="tiny" confirmMessage="确定生成SRM车次吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.create_srm_shipment" /> 
