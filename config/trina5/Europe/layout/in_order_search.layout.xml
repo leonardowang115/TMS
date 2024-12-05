@@ -58,7 +58,20 @@
     </button>
     <button title="修改承运商" titleCode="layout.in_order_search.modify_carrier" event="action" action="modify_carrier" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1 &amp;&amp; ($.selection[0].agent_sys_status||'New')=='New'" permission="in_order_search/action/modify_carrier" afterActionEvents="in_order_search.refresh">
       <lw-form>
-        <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="22" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" labelWidth="120" ignoreNameCheck="true"/>
+        <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="22" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" labelWidth="120" ignoreNameCheck="true">
+          <attribute name="masterFilter">
+            <![CDATA[
+            <%
+               var masterFilter = {};
+               masterFilter.logic = "1";
+               masterFilter.restrictions=[
+                 {"num":1, "name":"business_area", "restriction":"like", "value":"欧洲"}
+               ];
+               return masterFilter;
+            %>
+          ]]>
+          </attribute>
+        </field>
       </lw-form>
     </button>
   </toolbar>
@@ -137,7 +150,7 @@
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_search.discharge_port_name" width="100"/>
     <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/> -->
 
-    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right" enabledJs="$.status=='New'">
+    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right" enabledJs="($.status||'New')=='New'">
       <attribute name="url">
         <![CDATA[
             <%
