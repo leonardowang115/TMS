@@ -30,6 +30,8 @@
         <string name="inter_company_po" verboseName="PO" length="100" titleCode="model.in_order_line.inter_company_po" />
         <decimal name="loaded_qty" verboseName="已配载数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.loaded_qty" />
         <bigInteger name="cn_shipment_landbox_id" verboseName="国内运单装箱ID" titleCode="model.in_shipment_line.cn_shipment_landbox_id" />
+        <dateTime name="request_release_date" verboseName="要求放货日期" titleCode="model.in_order.request_release_date" nullable="true" />
+        <string name="bl_no" verboseName="提单号" length="100" titleCode="model.in_order.bl_no" nullable="true" />
 
     </fields>
     <indices>

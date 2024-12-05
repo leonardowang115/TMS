@@ -1,5 +1,5 @@
-<layout name="in_order_line_search" title="订单明细查询" titleCode="layout.in_order_line_search" use="lw-search-layout" loadData="true" pageLayout="in_order_line_page" query="in_order_line_query" keyFields="order_line_no,order__customer_name,order__owner,customer_pi_no,lot_no,product,inter_company_po,location">
-  <toolbar use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="true">
+<layout name="in_order_line_search" title="订单明细查询" titleCode="layout.in_order_line_search" use="lw-search-layout" loadData="false" pageLayout="in_order_line_page" query="in_order_line_query" keyFields="order_line_no,order__customer_name,order__owner,customer_pi_no,lot_no,product,inter_company_po,location">
+  <toolbar use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="false">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_search/action/exportimport" dialogSize="tiny">
@@ -18,7 +18,7 @@
     <field use="lw-list-label" name="order__status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100" enabled="false"/>
     <field use="lw-list-select" name="order__data_source" title="数据来源" titleCode="layout.in_order_search.data_source" width="100" category="data_source" enabled="false"/>
     <field use="lw-list-select" name="order__channel" title="渠道" titleCode="layout.in_order_search.channel" width="100" category="business_type" enabled="false" />
-    <field use="lw-list-label" name="order__request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="order__agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="order__last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
     <field use="lw-list-label" name="order__agent_name" title="承运商" titleCode="layout.in_order_search.agent_name" width="100"/>
@@ -33,7 +33,7 @@
     <field use="lw-list-label" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
     <field use="lw-list-text" name="location" title="Location" titleCode="layout.in_order_line_search.location" width="100" enabledJs="$.order__status=='New'" autoSave="true"/>
     <field use="lw-list-label" name="order__customer_name" title="客户名称" titleCode="layout.in_order_search.customer_name" width="100"/>
-    <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100" enabledJs="$.order__status=='New'" autoSave="true"/>
+    <field use="lw-list-label" name="order__customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100" enabledJs="$.order__status=='New'" autoSave="true"/>
     <field use="lw-list-label" name="order__inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/>
     <field use="lw-list-text" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100" enabledJs="$.order__status=='New'" autoSave="true"/>
     <field use="lw-list-text" name="so_tax" title="SO Tax" titleCode="layout.in_order_line_search.so_tax" width="100" enabledJs="$.order__status=='New'" autoSave="true"/>

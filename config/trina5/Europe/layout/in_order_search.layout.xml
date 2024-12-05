@@ -1,4 +1,4 @@
-<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="true" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner">
+<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner">
   <dataset name="create_shipment_dataset" create="true">
     <fields>
       <string name="lane_type" defaultValue=""/>
@@ -6,7 +6,7 @@
       <string name="truck_mode" defaultValue=""/>
     </fields>
   </dataset>
-  <toolbar name="in_order_search_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="true">
+  <toolbar name="in_order_search_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="false">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="新增" titleCode="common.btn.new" use="lw-button-group" permission="in_order_search/action/new">
       <button title="新增入仓订单" titleCode="layout.in_order_search.new_inbound" use="lw-button-group-item" url="/l/in_order_page_Inbound/new" permission="in_order_search/action/inbound_new" />
@@ -82,9 +82,10 @@
     <field use="lw-list-label" name="status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100"/>
     <field use="lw-list-label" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_search.agent_sys_status" width="100"/>
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="100"/>
-    <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
+    <!-- <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/> -->
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
+    <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100" autoSave="true"/>
     <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.in_order_search.order_type" width="100"/>
     <field use="lw-list-label" name="business_type_label" title="业务类型" titleCode="layout.in_order_search.business_type" width="100"/>
     <field use="lw-list-label" name="channel_label" title="渠道" titleCode="layout.in_order_search.channel" width="100"/>
@@ -104,7 +105,6 @@
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
     <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
-    <field use="lw-list-hidden" name="is_last" title="最新" titleCode="common.model.is_last"/>
     <!-- <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/> -->
     <!-- <field use="lw-list-label" name="line_count" title="明细行数" titleCode="layout.in_order_search.line_count" width="100"/> -->
     <!-- <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_order_search.total_volumn" width="100"/>
