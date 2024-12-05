@@ -21,7 +21,7 @@
         <string length="200" name="upstream_data_source" titleCode="model.tm_order_release.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/> -->
      <!-- 业务信息 -->
         <string length="200" name="order_type" titleCode="model.tm_order_release.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
-        <string length="200" name="business_type" titleCode="model.tm_order_release.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <choice choicesCategory="business_type" length="200" name="business_type"  titleCode="model.tm_order_release.business_type"  primaryKey="false" verboseName="业务类型"/>
         <choice choicesCategory="delivery_mode" length="200" name="delivery_mode"  titleCode="model.tm_order_release.delivery_mode"  primaryKey="false" verboseName="配送方式"/>
         <choice choicesCategory="support_sales_type" decimalPlaces="0" length="150" name="channel" titleCode="model.tm_order_release.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
         <string length="200" name="project_id" titleCode="model.tm_order_release.project_id" nullable="true" primaryKey="false" verboseName="项目ID"/>

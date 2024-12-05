@@ -2,4 +2,6 @@
 <query xmlns="http://logwire.com/schema/query" model="tm_order_release" name="tm_order_release_query" verboseName="tm_order_release_query" sql="">
     <item name="line" model="tm_order_release_line" localKey="id" referKey="order_release_id"  title="明细">
     </item>
+    <join fetch="code,name,province,city,district,description" localKey="source_location_id" model="md_location" name="sour" referKey="id"  title="起始地"/>
+    <join fetch="code,name,province,city,district,description" localKey="dest_location_id" model="md_location" name="dest" referKey="id"  title="目的地"/>
 </query>
