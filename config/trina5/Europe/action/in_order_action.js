@@ -247,6 +247,9 @@ common.order_import_check = function ($, import_data) {
     else if (import_data.order__channel.toUpperCase() == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
         lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch 为空（Channel为Utility时，Releases Batch 必填）");
     }
+    if(!import_data.releases_batch && !import_data.lot_no){
+        lineErrorMsg += common.messageTransport($, "message.order_import.lot_no_check", "Releases Batch 和 Batch不能同时为空。");
+    }
     var customer_rows = $.queryService.select("md_party").eq("name", import_data.order__customer_name).findAll(); // 查询数据
     if (customer_rows.size() == 1) {
         import_data.order__customer_id = customer_rows[0].id;
