@@ -79,6 +79,7 @@
         <string name="inter_company_pos" verboseName="po集" length="1000" titleCode="model.in_order.inter_company_pos" />
         <string name="products" verboseName="product集" length="1000" titleCode="model.in_order.products" />
         <string name="lot_nos" verboseName="Lot集" length="1000" titleCode="model.in_order.lot_nos" />
+        <text name="email_content" verboseName="邮件内容" titleCode="model.in_order.email_content" />
     </fields>
     <indices>
         <index>

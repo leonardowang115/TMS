@@ -247,7 +247,7 @@ common.order_import_check = function ($, import_data) {
     else if (import_data.order__channel.toUpperCase() == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
         lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch 为空（Channel为Utility时，Releases Batch 必填）");
     }
-    if(!import_data.releases_batch && !import_data.lot_no){
+    if (!import_data.releases_batch && !import_data.lot_no) {
         lineErrorMsg += common.messageTransport($, "message.order_import.lot_no_check", "Releases Batch 和 Batch不能同时为空。");
     }
     var customer_rows = $.queryService.select("md_party").eq("name", import_data.order__customer_name).findAll(); // 查询数据
@@ -446,6 +446,21 @@ actions.in_order_interface_import = function ($, namespace, request, response) {
     response.message = '推送成功';
 }
 
+//将字符串转换成二进制形式，中间用空格隔开
+common.strToBinary = function (str) {
+    var result = [];
+    var list = str.split("");
+    for (var i = 0; i < list.length; i++) {
+        if (i != 0) {
+            result.push(" ");
+        }
+        var item = list[i];
+        var binaryStr = item.charCodeAt().toString(2);
+        result.push(binaryStr);
+    }
+    return result.join("");
+}
+
 // 保存订单方法-新增和修改订单是保存
 actions.save_order = function ($, namespace, request, response) {
     var actionData = request.body;
@@ -466,6 +481,8 @@ actions.save_order = function ($, namespace, request, response) {
     */
     var order_id = "";
     rows.forEach(function (row) {
+        // row.header.email_content = common.strToBinary(row.header.email_content);
+        // row.header.email_content=new java.lang.String(row.header.email_content.getBytes("ISO-8859-1"), "UTF-8");
         if (row.header.id) {//如果已经有ID，则表示此单需要更新，如果没有，则需要新增
             order_id = row.header.id;
             row.header.last_update_date = $.now();
