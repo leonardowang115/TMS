@@ -75,10 +75,10 @@
         <string name="booking_no" verboseName="订舱号" length="100" titleCode="model.in_order.booking_no" />
         <dateTime name="source_port_etd" verboseName="中国港口预计离港时间" titleCode="model.in_order.source_port_etd" />
         <dateTime name="source_port_atd" verboseName="中国港口实际离港时间" titleCode="model.in_order.source_port_atd" />
-        <string name="locations" verboseName="地址集" length="1000" titleCode="model.in_order.locations" />
-        <string name="inter_company_pos" verboseName="po集" length="1000" titleCode="model.in_order.inter_company_pos" />
-        <string name="products" verboseName="product集" length="1000" titleCode="model.in_order.products" />
-        <string name="lot_nos" verboseName="Lot集" length="1000" titleCode="model.in_order.lot_nos" />
+        <string name="locations" verboseName="行Location" length="1000" titleCode="model.in_order.locations" />
+        <string name="inter_company_pos" verboseName="行PO" length="1000" titleCode="model.in_order.inter_company_pos" />
+        <string name="products" verboseName="行产品类型" length="1000" titleCode="model.in_order.products" />
+        <string name="lot_nos" verboseName="行批次Lot" length="1000" titleCode="model.in_order.lot_nos" />
         <text name="email_content" verboseName="邮件内容" titleCode="model.in_order.email_content" />
     </fields>
     <indices>

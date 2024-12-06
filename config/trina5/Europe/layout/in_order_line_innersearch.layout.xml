@@ -26,6 +26,7 @@
     </toolbar>
     <list use="lw-list" subDatasetName="in_order_line_innersearch" index="true" editColumn="false" height="250" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>
+        <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
         <field use="lw-list-label" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100"/>
         <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
         <field use="lw-list-label" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100"/>

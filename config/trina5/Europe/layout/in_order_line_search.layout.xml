@@ -40,9 +40,9 @@
     <field use="lw-list-label" name="order__owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="120"/>
     <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
+    <field use="lw-list-label" name="insert_user_common_name" title="创建人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
-    <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
-    <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
+    <field use="lw-list-label" name="order__last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
     <button title="订单" titleCode="layout.in_order_line_search.order" use="lw-list-button" width="70" fixed="right">
       <attribute name="url">
         <![CDATA[
@@ -63,7 +63,8 @@
         ]]>
       </attribute>
     </button>
-    <!-- <field use="lw-list-label" name="order__last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/> -->
+    <!-- <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
+    <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" /> -->
     <!-- <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/> -->
     <!-- <field use="lw-list-label" name="order__agent_import" title="导入货代字段" titleCode="layout.in_order_search.agent_import" width="100"/> -->
     <!--<field use="lw-list-text" name="current_qty" title="本次配载数量" titleCode="layout.in_order_line_search.current_qty" width="120"/> -->
