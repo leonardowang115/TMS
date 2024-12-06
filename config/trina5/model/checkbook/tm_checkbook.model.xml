@@ -16,7 +16,7 @@
             <string length="200" name="carrier" titleCode="model.tm_checkbook.carrier" nullable="true" primaryKey="false" verboseName="承运商(货代)"/>
             <string length="200" name="clearing_company_erpid" titleCode="model.tm_settlement.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
             <string length="200" name="clearing_company" titleCode="model.tm_settlement.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
-            <choice choicesCategory="settlement_status" length="100" name="settlement_status" titleCode="model.tm_checkbook.settlement_status" verboseName="审批状态" />
+            <choice choicesCategory="audit_status" length="100" name="audit_status" titleCode="model.tm_checkbook.audit_status" verboseName="审批状态" />
             <choice choicesCategory="settlement_stage" length="100" name="settlement_stage" titleCode="model.tm_checkbook.settlement_stage" verboseName="审批阶段" defaultValue="FIN1_AUDIT"/>
             <string name="business_type" titleCode="model.tm_checkbook.business_type" verboseName="业务类型" length="100" />
             <decimal name="cost" titleCode="model.tm_checkbook.cost" verboseName="不含税总金额"  decimalPlaces="2" maxDigits="18" />

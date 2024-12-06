@@ -70,5 +70,9 @@
         <string decimalPlaces="0" length="200" name="max_model" titleCode="model.tm_bpm_shipping_advice_line.max_model" nullable="true" primaryKey="false" verboseName="最大车型"/>
         <string decimalPlaces="0" length="200" name="packing_requirement" titleCode="model.tm_bpm_shipping_advice_line.packing_requirement" nullable="true" primaryKey="false" verboseName="包装要求"/>
         <string decimalPlaces="0" length="200" name="other_requirements" titleCode="model.tm_bpm_shipping_advice_line.other_requirements" nullable="true" primaryKey="false" verboseName="其他要求"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="released_qty" titleCode="model.tm_bpm_shipping_advice_line.released_qty" nullable="true" primaryKey="false" verboseName="已发放数量"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="unreleased_qty" titleCode="model.tm_bpm_shipping_advice_line.unreleased_qty" nullable="true" primaryKey="false" verboseName="未发放数量"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="released_pallets" titleCode="model.tm_bpm_shipping_advice_line.released_pallets" nullable="true" primaryKey="false" verboseName="已发放托盘数"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="unreleased_pallets" titleCode="model.tm_bpm_shipping_advice_line.unreleased_pallets" nullable="true" primaryKey="false" verboseName="未发放托盘数"/>
     </fields>
 </model>

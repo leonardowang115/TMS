@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_bpm_shipping_advice_search_head" title="BPM发货通知" use="lw-search-layout" query="tm_bpm_shipping_advice_query" pageLayout="tm_bpm_shipping_advice_page_main" keyFields="" loadData="true" afterPagingRawEvent="">
     <toolbar use="lw-search-form">
+        <button title="发放" use="lw-button-group">
+            <button title="按通知发放" use="lw-button-group-item" event="action" action="bpmSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_bpm_shipping_advice_search_head.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_bpm_shipping_advice_search_head.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+            </button>
+
+        </button>
+        <button title="取消发放" use="lw-button" event="action" action="bpmSaReleaseCancel" dialogSize="tiny" confirmMessage="确定取消发放？" afterActionEvents="tm_bpm_shipping_advice_search_head.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_bpm_shipping_advice_search_head.selection;
+                      if(rows.length > 0){
+                        rows.forEach(function(row) {
+                          if (row.status == 'partial_released' || row.status == 'released') {
+                            ena = true;
+                          }
+                        })
+                      }
+                      ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                    var aux = {
+                      linesData : $$.line.selection
+                    }
+                    aux;
+                ]]>
+            </attribute>
+        </button>
+
         <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\bpm_shipping_advice_import" ></button>
         <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
         <button title="工作组变更"  use="lw-button" event="action" action="open_bpm_work_group_panel" permission=""  dialogSize="tiny"/>
