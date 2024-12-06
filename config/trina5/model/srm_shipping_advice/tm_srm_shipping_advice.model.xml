@@ -49,5 +49,10 @@
         <dateTime  name="end_shipping_time" titleCode="model.tm_srm_shipping_advice.end_shipping_time" nullable="true" primaryKey="false" verboseName="发运结束日期"/>
         <string decimalPlaces="0" length="200" name="shipping_materials" titleCode="model.tm_srm_shipping_advice.shipping_materials" nullable="true" primaryKey="false" verboseName="优先发运物料"/>
 
+        <decimal decimalPlaces="6" maxDigits="18" name="totle_weight" titleCode="model.tm_srm_shipping_advice.totle_weight" nullable="true" primaryKey="false" verboseName="总毛重"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_volume" titleCode="model.tm_srm_shipping_advice.total_volume" nullable="true" primaryKey="false" verboseName="总体积"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="totle_plastic_packaging" titleCode="model.tm_srm_shipping_advice.totle_plastic_packaging" nullable="true" primaryKey="false" verboseName="总塑料包材含量"/>
+
+
     </fields>
 </model>

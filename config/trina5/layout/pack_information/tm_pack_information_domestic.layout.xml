@@ -7,9 +7,9 @@ keyFields="order_no,pallet_number" loadData="true">
             <attribute name="auxJs">
                 <![CDATA[
                 var list=$$.tm_pack_information_domestic.selection;
-                var mainList = $$.tm_srm_shipping_advice_in_search.selection
+                var mians = $$.tm_srm_shipping_advice_in_search.selection[0]
                 var aux={lines:list,
-                          mian:mainList}
+                          mian:mians}
                 aux;
                 ]]>
             </attribute>

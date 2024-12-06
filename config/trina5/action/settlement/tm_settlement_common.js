@@ -737,3 +737,277 @@ actions.tm_fin_audit = function($,namespace,request,response){
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
     }
 }
+
+
+//结算单-费用录入
+actions.tm_expense_entry = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    if (aux.cost_classification=='basic'){
+        //throw '不能录入基础费用'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.no_basic_fees");
+    }else if (aux.cost_classification=='difference' && rows[0].settlement_stage != 'TRINA.SH_FIN_APPROVED') {
+        //throw '未审批完成，不能录入补差费用'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.audit_not_finish_no_difference_fees");
+    }
+    if(isNaN(aux.cost)){
+        //throw '金额必须为数字';
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.cost_must_be_number");
+    }else if (aux.cost == 0) {
+        //throw '金额不能为0';
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.cost_can_not_be_zero");
+    }
+    var execute_bu=rows[0].execute_bu
+    var settlement_cost_list=common.arrayList()
+    var shipment_no_list=common.arrayList()
+    var cost_attribute_basemodel_map = common.tm_get_cost_attribute($)
+    logmsg("=====成本中心map为"+common.toJson(cost_attribute_basemodel_map))
+    rows.forEach(function (row) {
+        var shipment_cost_map=common.hashMap()
+        shipment_cost_map.put("shipment_no",row.shipment_no)
+        shipment_cost_map.put("settlement_id",row.id)
+        shipment_cost_map.put("cost_classification",aux.cost_classification)
+        shipment_cost_map.put("rate_item",aux.rate_item)
+        shipment_cost_map.put("currency",aux.currency)
+        shipment_cost_map.put("cost",aux.cost)
+        shipment_cost_map.put("cost_remark",aux.remark)
+        shipment_cost_map.put("person_responsible",aux.person_responsible)
+        var cost_attribute=cost_attribute_basemodel_map.cost_center_attribute_map.get(row.cost_center)
+        //成本中心属性
+        logmsg("=====成本中心属性为"+cost_attribute)
+        var map=common.tm_get_cost_erp_type(aux.rate_item,cost_attribute,cost_attribute_basemodel_map,aux.currency)
+        logmsg("=========会计科目和erp类型的map为"+common.toJson(map))
+        shipment_cost_map.put("accounting_subject",map.accounting_subject)
+        shipment_cost_map.put("erp_cost_type",map.erp_cost_type)
+        shipment_cost_map.put("cost_center",aux.cost_center)
+        if (common.isNullOrEmpty(aux.tax_rate)){
+            shipment_cost_map.put("tax_rate",map.tax_rate)  //税率
+        }else{
+            shipment_cost_map.put("tax_rate",aux.tax_rate)  //税率
+        }
+        logmsg("====费用明细为"+common.toJson(shipment_cost_map))
+        settlement_cost_list.add(shipment_cost_map)
+        shipment_no_list.add(row.shipment_no)
+
+    })
+    if (settlement_cost_list.length){
+        //批量插入费用明细
+        $.queryService.batchInsert("tm_settlement_cost", settlement_cost_list);
+    }
+    if (execute_bu=='CMBU'){
+        //组件
+    }else if(execute_bu=='TBU'){
+        //支架
+        var map = common.tm_calculate_settlement_total_cost($,shipment_no_list);
+        for (var key1 in map) {
+            logmsg("=========key1=======" + key1);
+            var exchange_rate_map = map.get(key1).exchange_rate_map
+            var total_amount = map.get(key1).total_amount
+            var total_basic_expenses = map.get(key1).total_basic_expenses
+            $.queryService.createUpdate("tm_settlement")
+                .eq("shipment_no",key1)
+                .set("total_actual_cost",total_amount)
+                .set("total_base_cost",total_basic_expenses)
+                .update();
+            $.queryService.createUpdate("tm_shipment")
+                .eq("shipment_no",key1)
+                .set("total_actual_cost",total_amount)
+                .set("total_base_cost",total_basic_expenses)
+                .update();
+            for (var key2 in exchange_rate_map) {
+                logmsg("=========key2=======" + key2);
+                $.queryService.createUpdate("tm_settlement_cost")
+                    .eq("shipment_no",key1)
+                    .eq("currency",key2)
+                    .set("exchange_rate",exchange_rate_map.get(key2))
+                    .update();
+            }
+        }
+    }else if(execute_bu=='MMBU'){
+        //主材
+    }else if(execute_bu=='ESBU'){
+        //储能
+    }else{
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
+    }
+    logmsg("=====aux为"+common.toJson(aux))
+    response.message='新增成功'
+}
+
+
+//结算单-打开批量更新
+actions.tm_sp_BatchUpdateOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux=request.body.aux
+    if (aux.selectAll){
+        //throw '该功能不支持全选操作'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.not_select_all");
+    }
+    var map = common.hashMap();
+    if (rows.length > 1) {
+        map.put("clearing_company",null);
+        map.put("cost_center",null);
+        map.put("budget_number",null);
+    }else {
+        map = rows[0];
+    }
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'SpBatchUpdatePanel',
+        'value': map
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'SpBatchUpdatePanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//结算单-批量更新-确认
+actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var rows=aux.rows
+    var panel=aux.SpBatchUpdatePanel
+    logmsg("====panel为"+common.toJson(panel))
+    logmsg("====rows为"+common.toJson(rows))
+    var cost_attribute_basemodel_map = common.tm_get_cost_attribute($)
+    logmsg("=====成本中心map为"+common.toJson(cost_attribute_basemodel_map))
+    var cost_attribute=cost_attribute_basemodel_map.cost_center_attribute_map.get(panel.cost_center)
+    logmsg("====要改的成本中心属性为"+cost_attribute)
+    var update_map=common.hashMap()
+    update_map.put("cost_center",panel.cost_center)
+    update_map.put("cost_center_attribute",cost_attribute)
+    update_map.put("budget_number",panel.budget_number)
+    update_map.put("clearing_company",panel.clearing_company)
+    update_map.put("clearing_company_name",panel.clearing_company_name)
+    update_map.put("clearing_company_erpid",panel.clearing_company_erp_id)
+    update_map.put("project_id",panel.project_id)
+    update_map.put("project_name",panel.project_name)
+    update_map.put("project_code",panel.project_code)
+    var shipment_no_list=common.arrayList()
+    var order_no_list=common.arrayList()
+    logmsg("=====rows的长度"+rows.length)
+    rows.forEach(function (row){
+        logmsg("====改之前的成本中心属性为"+row.cost_center_attribute)
+        logmsg("成本中心属性是否一致:"+(cost_attribute==row.cost_center_attribute))
+        if (rows.length==1 || (rows.length>1 && !common.isNullOrEmpty(panel.cost_center) )){
+            if (cost_attribute!=row.cost_center_attribute){
+                //成本中心属性变了,费用类型需要重新匹配会计科目和erp类型
+                var shipment_cost_list=$.queryService.select("tm_settlement_cost").eq("shipment_no",row.shipment_no).findAll()
+                if (shipment_cost_list.length){
+                    shipment_cost_list.forEach(function (shipment_cost){
+                        var map=common.tm_get_cost_erp_type(shipment_cost.rate_item,cost_attribute,cost_attribute_basemodel_map)
+                        logmsg("====map为"+common.toJson(map))
+                        shipment_cost.put("accounting_subject",map.accounting_subject)
+                        shipment_cost.put("erp_cost_type",map.erp_cost_type)
+                    })
+                    $.queryService.batchUpdate("tm_settlement_cost", shipment_cost_list,"accounting_subject","erp_cost_type")
+                }
+            }
+        }
+        shipment_no_list.add(row.shipment_no)
+        order_no_list.add(row.order_no)
+    })
+    var update = $.queryService.createUpdate("tm_settlement").in("shipment_no",shipment_no_list)
+    var update2 = $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
+    var update3 = $.queryService.createUpdate("tm_order_release").in("order_no",order_no_list)
+    for (var key in update_map) {
+        if (shipment_no_list.size() > 1) {
+            if (!common.isNullOrEmpty(update_map[key])) {
+                update.set(key,update_map[key]);
+                update2.set(key,update_map[key]);
+                if(key!='clearing_company_erpid' && key!='clearing_company_name'){
+                    update3.set(key,update_map[key]);
+                }
+            }
+        }else {
+            update.set(key,update_map[key]);
+            update2.set(key,update_map[key]);
+            if(key!='clearing_company_erpid' && key!='clearing_company_name'){
+                update3.set(key,update_map[key]);
+            }
+        }
+    }
+    update.update()
+    update2.update()
+    update3.update()
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
+}
+
+
+//结算单-手动生成对账单
+actions.tmShipmentCheck = function($,namespace,request,response){
+    logmsg("手动生成对账单----开始")
+    var rows = request.body.selectedRows;
+    var ids = new java.util.ArrayList();
+    var userName = $.userName;
+    var message = '';
+    var check_count = 0; //校验勾选的数据中，是否全部不能生成对账单
+    var shipment_no_list = common.arrayList();
+    for(var i=0;i<rows.length;i++){
+        shipment_no_list.add(rows[i].shipment_no);
+        //验证承运商，结算公司，业务类型，币种，采购审核人
+        var settlement_list = $.queryService.select("tm_settlement").eq("shipment_no", rows[i].shipment_no).findAll()
+        if (settlement_list.length>0){
+            check_generate_checkbook_param($,settlement_list[0])
+        }
+        // 检查是否存在未审核完成的费用明细
+        var cost_check1 = $.queryService.select("tm_settlement_cost")
+            .eq("shipment_no", rows[i].shipment_no)
+            .eq("execute_bu","TBU")
+            .eq("audit_status", "TRINA.SH_FIN_APPROVED")
+            .isNull("checkbook")
+            .ne("cost",0)
+            .findAll();
+        if (cost_check1.length > 0 ) {
+            //message = message + '运单['+ shipment_xid +']，存在部分未审核完成的费用明细，对应的费用明细无法生成对账单；';
+            message+=$.getProject().getMessageSourceAccessor().getMessage("response.tmShipmentCheck.audit_not_finish_no_check",[rows[i].shipment_no] , "默认内容");
+        }else if (cost_check1.length <= 0) {
+            //message = message + '运单['+ shipment_xid +']，没有可生成对账单的费用明细；';
+            message+=$.getProject().getMessageSourceAccessor().getMessage("response.tmShipmentCheck.shipment_no_checkbook_line",[rows[i].shipment_no] , "默认内容");
+            check_count++;
+        }
+    }
+    if (check_count == shipment_no_list.length) {
+        //throw '勾选的数据中，没有可生成对账单的数据'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmShipmentCheck.select_data_no_checkbook_data")
+    }
+    $.queryService.createUpdate("tm_settlement_cost")
+        .in("shipment_no",shipment_no_list)
+        .eq("execute_bu","TBU")
+        .eq("audit_status", "TRINA.SH_FIN_APPROVED")
+        .isNull("checkbook")
+        .ne("cost",0)
+        .set("checkbook",rows[i].version+1)
+        .update();
+
+    /*调用生成对账单方法*/
+    //$.jdbcTemplate.update("call tms_checkbook_create(" +cb_version+ ",'支架','"+ userName +"')")
+
+    if (message == '') {
+        response.code = 'none';
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("common.message.success");
+    }else {
+        response.code = 'error';
+        response.message = message;
+    }
+}
+/*生成对账单字段校验*/
+function check_generate_checkbook_param($,settlement){
+    if(settlement.execute_bu=='TBU'){
+        var check_map=common.hashMap(
+            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.carrier"),
+            "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.clearing_company"),
+            "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.business_type"),
+            "currency",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.currency"),
+            "pur_audit_user",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.pur_audit_user"),
+            "budget_number",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.budget_number")
+        )
+        for (var k in check_map) {
+            if (common.isNullOrEmptyNew(settlement[k])){
+               throw $.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.filed_empty_no_checkbook", [settlement.shipment_no,check_map[k]], "默认内容");
+            }
+        }
+    }
+
+}

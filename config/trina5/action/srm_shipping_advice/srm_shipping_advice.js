@@ -21,6 +21,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                  var args= [number];
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
+                var totleVolume=0,totleWeight=0;totlePlastic=0;
                 var lineMap=common.hashMap();//明细map
                 lineMap.put("rows",line);
                 insertMap.put("header",row);//头
@@ -41,7 +42,17 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                  //==更新原表====
                  $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", row.id).set("is_already", "Y")
                        .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
-              });                     
+               //求和      
+                totleWeight += aux.total_weight;
+                totleVolume += aux.volume_per_allet;  
+                totlePlastic += aux.plastic_packaging_material;      
+              }); 
+              //===更新重量体积====
+              var upMap = common.hashMap();
+              upMap.put("totle_weight",totleWeight);//总重量
+              upMap.put("total_volume",totleVolume);//总体积
+              upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
+              $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", insertMap.id).update()
             }
        }
 }
@@ -68,6 +79,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                  var args= [number];
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
+                var totleVolume=0,totleWeight=0;totlePlastic=0;
                 insertMap.put("header",row);//头
                 logger.info("导入之前的数据为==="+common.toJson(insertMap))
                 //查询明细和头数据
@@ -85,7 +97,17 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                  //==更新原表====
                  $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", row.id).set("is_already", "Y")
                        .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
-              });                     
+                //求和      
+                totleWeight += aux.total_weight;
+                totleVolume += aux.volume_per_allet;  
+                totlePlastic += aux.plastic_packaging_material;      
+              }); 
+               //===更新重量体积====
+               var upMap = common.hashMap();
+               upMap.put("totle_weight",totleWeight);//总重量
+               upMap.put("total_volume",totleVolume);//总体积
+               upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
+               $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", insertMap.id).update()                    
             }
        }
 }
@@ -103,23 +125,34 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
     var queryService = $.getQueryService();
     var mian = request.body.aux.mian;
     var lines = request.body.aux.lines;
-     mian.forEach(function(aux){
+    var totleVolume=0,totleWeight=0;totlePlastic=0;
         //根据主表的批次+项目，查找装箱资料的数据，进行匹配添加
         lines.forEach(function(row){
-              if(aux.project_code==row.project_code  && aux.batch_no==row.batch_no){
-                logger.info("111====="+aux.project_code+"==="+row.project_code)
-                row.put("sale_notices_id",aux.id);                
+              if(mian.project_code==row.project_code  && mian.batch_no==row.batch_no){
+                logger.info("111====="+mian.project_code+"==="+row.project_code)
+                row.put("sale_notices_id",mian.id);                
                 $.queryService.insert("tm_srm_packing", row); //插入头表
                 //查询装箱资料明细数
                var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
                 $.queryService.batchInsert("tm_srm_packing_line", data); //插入明细
                 
                  //==更新原表====
-                 $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", aux.id).set("is_already", "Y")
+                 $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", mian.id).set("is_already", "Y")
                        .eq("id", row.id).update();
-              }
+                //求和      
+                totleWeight += row.total_weight;
+                totleVolume += row.volume_per_allet;  
+                totlePlastic += row.plastic_packaging_material;           
+              }else{
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.add_packing_to_advice.difference")
+              };     
          });
-     });
+            //===更新重量体积====
+            var upMap = common.hashMap();
+            upMap.put("totle_weight",mian.totle_weight+totleWeight);//总重量
+            upMap.put("total_volume",mian.total_volume+totleVolume);//总体积
+            upMap.put("totle_plastic_packaging",mian.totle_plastic_packaging+totlePlastic);//总塑料包材含量
+         $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", mian.id).update()         
      //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
@@ -138,23 +171,50 @@ actions.back_advice_to_packing = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var zxList = request.body.aux.rows;
+    var result =common.hashMap();
     logger.info("11========="+zxList.size())
+     if(zxList.size()==0){
+         throw $.getProject().getMessageSourceAccessor().getMessage("response.back_advice_to_packing.size");
+      }
     //===循环处理提交记录====
     zxList.forEach(function(row){
+        logger.info("row========="+common.toJson(row))
           //查看是否生成车次信息
-            logger.info("11======"+common.toJson(row))
              if(row.srm_shipment_id !=null && row.srm_shipment_id!=""){
                 var args= [row.st__shipment_no];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.back_advice_to_packing.repeat", args, "默认内容"); 
-             }
+             } 
+           
+            //===根据发货通知id分组求和====
+            var  saleNoticesId = row.sale_notices_id;
+            if (!result[saleNoticesId]) {
+                result[saleNoticesId] = {totalVolume: 0, totalWeight: 0, totlePlastic:0, 
+                                      wt: 0, vo: 0, pp: 0};
+            }
+            // 累加体积和重量、塑料包材含量  
+            result[saleNoticesId].totalVolume += row.volume_per_allet;
+            result[saleNoticesId].totalWeight += row.total_weight;
+            result[saleNoticesId].totlePlastic += row.plastic_packaging_material; 
+            result[saleNoticesId].wt = row.sa__totle_weight;
+            result[saleNoticesId].vo = row.sa__total_volume;
+            result[saleNoticesId].pp = row.sa__totle_plastic_packaging;
+            
            //如果没有生成车次，直接回退; 1、先删除tm_srm_packing_line; 
            $.queryService.delete('tm_srm_packing_line').eq("pack_information_id", row.id).execute();
            //2、更新tm_pack_information表
            $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", null)
                      .eq("id", row.id).update();
            //3、在删除tm_srm_packing;
-           $.queryService.delete('tm_srm_packing').eq("id", row.id).execute();       
+           $.queryService.delete('tm_srm_packing').eq("id", row.id).execute(); 
     });
+    //根据车次信息分组之后,生成srm车次
+    for (var key in result) {
+        var upMap = common.hashMap();
+            upMap.put("totle_weight",result[key].wt-result[key].totalWeight);//总重量
+            upMap.put("total_volume",result[key].vo-result[key].totalVolume);//总体积
+            upMap.put("totle_plastic_packaging",result[key].pp-result[key].totlePlastic);//总塑料包材含量  
+     $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", key).update()
+    }  
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
