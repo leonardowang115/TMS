@@ -25,6 +25,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         var row = rowHead.header;
 
         // 统计发货数量
+        /*
         var groupMap = common.array_find(groupArray, row.order__channel);
         if (groupMap) {
             groupMap.qty += row.qty;
@@ -35,6 +36,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             groupMap.qty = row.qty;
             groupArray.push(groupMap);
         }
+        */
         if (row.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             row.order__lane_type = "direct";
         }
@@ -211,11 +213,11 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.pallets = row.pallets;
             rowLineNew.qty_per_pallet = row.qty_per_pallet;
             rowLineNew.qty = row.qty;
-            rowLineNew.line_mw = row.watts / 1000000;
+            rowLineNew.watts = row.watts || (rowLineNew.power || 0) * (rowLineNew.qty || 0);
+            rowLineNew.line_mw = rowLineNew.watts / 1000000;
             rowLineNew.weight = row.weight;
             rowLineNew.volumn = row.volumn;
             rowLineNew.so_tax = row.so_tax;
-            rowLineNew.watts = row.watts;
             rowLineNew.release_count = row.release_count;
             rowLineNew.inter_company_po = row.inter_company_po;
             rowLineNew.location = row.location;
@@ -242,6 +244,9 @@ common.order_import_check = function ($, import_data) {
     if (import_data.order__channel != "DISTRIBUTION" && import_data.order__channel != "UTILITY") {
         lineErrorMsg += common.messageTransport($, "message.order_import.chanel_check", "CHANEL必须为DISTRIBUTION或UTILITY；");
     }
+    else if (import_data.order__channel.toUpperCase() == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
+        lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch 为空（Channel为Utility时，Releases Batch 必填）");
+    }
     var customer_rows = $.queryService.select("md_party").eq("name", import_data.order__customer_name).findAll(); // 查询数据
     if (customer_rows.size() == 1) {
         import_data.order__customer_id = customer_rows[0].id;
@@ -257,14 +262,10 @@ common.order_import_check = function ($, import_data) {
             import_data.order__agent_id = agent_rows[0].id;
         }
         else {
-
             lineErrorMsg += common.messageTransportArgs($, "message.order_import.agent_check", [import_data.order__agent_name], "查找货代【{0}】出错，未维护此货代；");
         }
     }
-    // channel为Utility时，Releases Batch 必填
-    if (import_data.order__business_typechannel == "Utility" && !import_data.releases_batch) {
-        lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch 为空（Channel为Utility时，Releases Batch 必填）");
-    }
+
     // 直发时，为始发港。仓库发，不校验，保存供参考。
     if (import_data.order__lane_type == "direct") {
         var location_rows = $.queryService.select("md_location").eq("name", import_data.location).in("type", "port").findAll(); // 查询港口数据
@@ -343,15 +344,16 @@ common.complete_order_information = function ($, order_row) {
 // 合计订单总数量、总体积、总重量、总功率
 common.update_order_total = function ($, orderRow) {
     // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
-    var updateLists = $.jdbcTemplate.queryForList("select sum(pallets) pallets,sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn,listagg(DISTINCT location,',') within group(order by order_line_no) as locations,listagg(DISTINCT product,',') within group(order by order_line_no) as products,listagg(DISTINCT inter_company_po,',') within group(order by order_line_no) as inter_company_pos from tri_in_order_line where order_id = " + orderRow.id + " "); // 查询数据
+    var updateLists = $.jdbcTemplate.queryForList("select sum(pallets) pallets,sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn,listagg(DISTINCT location,',') within group(order by order_line_no) as locations,listagg(DISTINCT product,',') within group(order by order_line_no) as products,listagg(DISTINCT inter_company_po,',') within group(order by order_line_no) as inter_company_pos,listagg(DISTINCT lot_no,',') within group(order by order_line_no) as lot_nos from tri_in_order_line where order_id = " + orderRow.id + " group by order_id"); // 查询数据
     orderRow.total_pallets = updateLists[0].pallets;
     orderRow.total_qty = updateLists[0].qty;
     orderRow.total_weight = updateLists[0].weight;
     orderRow.total_mw = updateLists[0].line_mw;
     orderRow.total_volumn = updateLists[0].volumn;
-    orderRow.locations = updateLists[0].locations?updateLists[0].locations.substring(0, 1000):"";
-    orderRow.products = updateLists[0].products?updateLists[0].products.substring(0, 1000):"";
-    orderRow.inter_company_pos = updateLists[0].inter_company_pos?updateLists[0].inter_company_pos.substring(0, 1000):"";
+    orderRow.locations = updateLists[0].locations ? updateLists[0].locations.substring(0, 1000) : "";
+    orderRow.products = updateLists[0].products ? updateLists[0].products.substring(0, 1000) : "";
+    orderRow.inter_company_pos = updateLists[0].inter_company_pos ? updateLists[0].inter_company_pos.substring(0, 1000) : "";
+    orderRow.lot_nos = updateLists[0].lot_nos ? updateLists[0].lot_nos.substring(0, 1000) : "";
     $.queryService.update("in_order", orderRow);// 更新整行数据
 }
 
