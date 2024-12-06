@@ -833,3 +833,103 @@ actions.tm_expense_entry = function($,namespace, request, response) {
     logmsg("=====aux为"+common.toJson(aux))
     response.message='新增成功'
 }
+
+
+//结算单-打开批量更新
+actions.tm_sp_BatchUpdateOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux=request.body.aux
+    if (aux.selectAll){
+        //throw '该功能不支持全选操作'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.not_select_all");
+    }
+    var map = common.hashMap();
+    if (rows.length > 1) {
+        map.put("clearing_company",null);
+        map.put("cost_center",null);
+        map.put("budget_number",null);
+    }else {
+        map = rows[0];
+    }
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'SpBatchUpdatePanel',
+        'value': map
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'SpBatchUpdatePanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//结算单-批量更新-确认
+actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var rows=aux.rows
+    var panel=aux.SpBatchUpdatePanel
+    logmsg("====panel为"+common.toJson(panel))
+    logmsg("====rows为"+common.toJson(rows))
+    var cost_attribute_basemodel_map = common.tm_get_cost_attribute($)
+    logmsg("=====成本中心map为"+common.toJson(cost_attribute_basemodel_map))
+    var cost_attribute=cost_attribute_basemodel_map.cost_center_attribute_map.get(panel.cost_center)
+    logmsg("====要改的成本中心属性为"+cost_attribute)
+    var update_map=common.hashMap()
+    update_map.put("cost_center",panel.cost_center)
+    update_map.put("cost_center_attribute",cost_attribute)
+    update_map.put("budget_number",panel.budget_number)
+    update_map.put("clearing_company",panel.clearing_company)
+    update_map.put("clearing_company_name",panel.clearing_company_name)
+    update_map.put("clearing_company_erpid",panel.clearing_company_erp_id)
+    update_map.put("project_id",panel.project_id)
+    update_map.put("project_name",panel.project_name)
+    update_map.put("project_code",panel.project_code)
+    var shipment_no_list=common.arrayList()
+    var order_no_list=common.arrayList()
+    logmsg("=====rows的长度"+rows.length)
+    rows.forEach(function (row){
+        logmsg("====改之前的成本中心属性为"+row.cost_center_attribute)
+        logmsg("成本中心属性是否一致:"+(cost_attribute==row.cost_center_attribute))
+        if (rows.length==1 || (rows.length>1 && !common.isNullOrEmpty(panel.cost_center) )){
+            if (cost_attribute!=row.cost_center_attribute){
+                //成本中心属性变了,费用类型需要重新匹配会计科目和erp类型
+                var shipment_cost_list=$.queryService.select("tm_settlement_cost").eq("shipment_no",row.shipment_no).findAll()
+                if (shipment_cost_list.length){
+                    shipment_cost_list.forEach(function (shipment_cost){
+                        var map=common.tm_get_cost_erp_type(shipment_cost.rate_item,cost_attribute,cost_attribute_basemodel_map)
+                        logmsg("====map为"+common.toJson(map))
+                        shipment_cost.put("accounting_subject",map.accounting_subject)
+                        shipment_cost.put("erp_cost_type",map.erp_cost_type)
+                    })
+                    $.queryService.batchUpdate("tm_settlement_cost", shipment_cost_list,"accounting_subject","erp_cost_type")
+                }
+            }
+        }
+        shipment_no_list.add(row.shipment_no)
+        order_no_list.add(row.order_no)
+    })
+    var update = $.queryService.createUpdate("tm_settlement").in("shipment_no",shipment_no_list)
+    var update2 = $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
+    var update3 = $.queryService.createUpdate("tm_order_release").in("order_no",order_no_list)
+    for (var key in update_map) {
+        if (shipment_no_list.size() > 1) {
+            if (!common.isNullOrEmpty(update_map[key])) {
+                update.set(key,update_map[key]);
+                update2.set(key,update_map[key]);
+                if(key!='clearing_company_erpid' && key!='clearing_company_name'){
+                    update3.set(key,update_map[key]);
+                }
+            }
+        }else {
+            update.set(key,update_map[key]);
+            update2.set(key,update_map[key]);
+            if(key!='clearing_company_erpid' && key!='clearing_company_name'){
+                update3.set(key,update_map[key]);
+            }
+        }
+    }
+    update.update()
+    update2.update()
+    update3.update()
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
+}
