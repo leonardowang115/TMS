@@ -737,3 +737,99 @@ actions.tm_fin_audit = function($,namespace,request,response){
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
     }
 }
+
+
+//结算单-费用录入
+actions.tm_expense_entry = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    if (aux.cost_classification=='basic'){
+        //throw '不能录入基础费用'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.no_basic_fees");
+    }else if (aux.cost_classification=='difference' && rows[0].settlement_stage != 'TRINA.SH_FIN_APPROVED') {
+        //throw '未审批完成，不能录入补差费用'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.audit_not_finish_no_difference_fees");
+    }
+    if(isNaN(aux.cost)){
+        //throw '金额必须为数字';
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.cost_must_be_number");
+    }else if (aux.cost == 0) {
+        //throw '金额不能为0';
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.cost_can_not_be_zero");
+    }
+    var execute_bu=rows[0].execute_bu
+    var settlement_cost_list=common.arrayList()
+    var shipment_no_list=common.arrayList()
+    var cost_attribute_basemodel_map = common.tm_get_cost_attribute($)
+    logmsg("=====成本中心map为"+common.toJson(cost_attribute_basemodel_map))
+    rows.forEach(function (row) {
+        var shipment_cost_map=common.hashMap()
+        shipment_cost_map.put("shipment_no",row.shipment_no)
+        shipment_cost_map.put("settlement_id",row.id)
+        shipment_cost_map.put("cost_classification",aux.cost_classification)
+        shipment_cost_map.put("rate_item",aux.rate_item)
+        shipment_cost_map.put("currency",aux.currency)
+        shipment_cost_map.put("cost",aux.cost)
+        shipment_cost_map.put("cost_remark",aux.remark)
+        shipment_cost_map.put("person_responsible",aux.person_responsible)
+        var cost_attribute=cost_attribute_basemodel_map.cost_center_attribute_map.get(row.cost_center)
+        //成本中心属性
+        logmsg("=====成本中心属性为"+cost_attribute)
+        var map=common.tm_get_cost_erp_type(aux.rate_item,cost_attribute,cost_attribute_basemodel_map,aux.currency)
+        logmsg("=========会计科目和erp类型的map为"+common.toJson(map))
+        shipment_cost_map.put("accounting_subject",map.accounting_subject)
+        shipment_cost_map.put("erp_cost_type",map.erp_cost_type)
+        shipment_cost_map.put("cost_center",aux.cost_center)
+        if (common.isNullOrEmpty(aux.tax_rate)){
+            shipment_cost_map.put("tax_rate",map.tax_rate)  //税率
+        }else{
+            shipment_cost_map.put("tax_rate",aux.tax_rate)  //税率
+        }
+        logmsg("====费用明细为"+common.toJson(shipment_cost_map))
+        settlement_cost_list.add(shipment_cost_map)
+        shipment_no_list.add(row.shipment_no)
+
+    })
+    if (settlement_cost_list.length){
+        //批量插入费用明细
+        $.queryService.batchInsert("tm_settlement_cost", settlement_cost_list);
+    }
+    if (execute_bu=='CMBU'){
+        //组件
+    }else if(execute_bu=='TBU'){
+        //支架
+        var map = common.tm_calculate_settlement_total_cost($,shipment_no_list);
+        for (var key1 in map) {
+            logmsg("=========key1=======" + key1);
+            var exchange_rate_map = map.get(key1).exchange_rate_map
+            var total_amount = map.get(key1).total_amount
+            var total_basic_expenses = map.get(key1).total_basic_expenses
+            $.queryService.createUpdate("tm_settlement")
+                .eq("shipment_no",key1)
+                .set("total_actual_cost",total_amount)
+                .set("total_base_cost",total_basic_expenses)
+                .update();
+            $.queryService.createUpdate("tm_shipment")
+                .eq("shipment_no",key1)
+                .set("total_actual_cost",total_amount)
+                .set("total_base_cost",total_basic_expenses)
+                .update();
+            for (var key2 in exchange_rate_map) {
+                logmsg("=========key2=======" + key2);
+                $.queryService.createUpdate("tm_settlement_cost")
+                    .eq("shipment_no",key1)
+                    .eq("currency",key2)
+                    .set("exchange_rate",exchange_rate_map.get(key2))
+                    .update();
+            }
+        }
+    }else if(execute_bu=='MMBU'){
+        //主材
+    }else if(execute_bu=='ESBU'){
+        //储能
+    }else{
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
+    }
+    logmsg("=====aux为"+common.toJson(aux))
+    response.message='新增成功'
+}

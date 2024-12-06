@@ -194,6 +194,65 @@
             ]]>
             </attribute>
         </button>
+        <button title="费用录入" use="lw-button" event="action" action="tm_expense_entry" dialogSize="tiny" afterActionEvents="tm_settlement_search.refresh" checkRequired="true" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  if(rows.length < 1){
+                    ena=false
+                  }
+                  rows.forEach(function(row){
+                    if(row.settlement_stage!='TRINA.SER_AUDIT' && row.settlement_stage!='TRINA.SH_FIN_APPROVED'){
+                      ena = false;
+                    }
+                    if(row.settlement_stage != rows[0].settlement_stage){
+                      ena = false;
+                    }
+                    if(row.execute_bu != rows[0].execute_bu){
+                      ena = false
+                    }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <lw-select name="cost_classification" title="费用大类" colspan="24" labelWidth="90px"  required="true" category="cost_classification" ignoreNameCheck="true" enabledValues="addition,exception" visibleJs=" $$.tm_settlement_search.selection[0].settlement_stage != 'TRINA.SH_FIN_APPROVED'"/>
+                <lw-select name="cost_classification" title="费用大类" colspan="24" labelWidth="90px"  required="true" category="cost_classification" ignoreNameCheck="true" enabledValues="difference" visibleJs=" $$.tm_settlement_search.selection[0].settlement_stage == 'TRINA.SH_FIN_APPROVED'"/>
+                <field name="rate_item" title="费用类型" use="lw-auto" valueField="sou1" labelWidth="90px" required="true" ignoreNameCheck="true" api="tm_base_active_query/auto" selectionOnly="true" enabled="true" dynamic="true" afterSelectEvents="">
+                    <attribute name="matchFields" value="sou1"/>
+                    <attribute name="copyFrom" value="sou1,sou3"/>
+                    <attribute name="copyTo" value="rate_item,tax_rate"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                        <%
+                          var ss = "tm_base_active_query.query_type='COST_TYPE' and tm_base_active_query.execute_bu='TBU'";
+                          return ss;
+                        %>
+                      ]]>
+                    </attribute>
+                </field>
+                <field use="lw-number" name="tax_rate" colspan="24" title="税率" required="true" labelWidth="90px"  ignoreNameCheck="true" enabledJs="false"/>
+                <field name="currency" title="币种" use="lw-auto" valueField="label" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="tm_currency_query/auto" selectionOnly="true" required="true" afterSelectEvents="">
+                    <attribute name="matchFields" value="label"/>
+                    <attribute name="copyFrom" value="label"/>
+                    <attribute name="copyTo" value="currency"/>
+                </field>
+                <field use="lw-number" name="cost" colspan="24" title="金额" required="true" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field use="lw-text" name="person_responsible" title="责任人" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+                <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" ignoreNameCheck="true" colspan="24" labelWidth="90px" api="tm_base_active_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="sou1"/>
+                    <attribute name="copyFrom" value="sou1"/>
+                    <attribute name="copyTo" value="cost_center"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                          tm_base_active_query.query_type = 'COST_CENTER_TO_CC_TYPE'
+                        ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="remark" title="备注" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+            </form>
+        </button>
 
     </toolbar>
     <lw-quick-filter-form expand="true">
