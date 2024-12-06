@@ -51,8 +51,8 @@
             <item title="BPM发货通知" link="/l/tm_bpm_shipping_advice_search_main"/>
             <item title="SCP发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
             <item title="SRM装箱资料表" link="/l/tm_pack_information_search"/>
-            <item title="SRM国际支架发货通知" link="/l/tm_srm_shipping_advice_search"/>
-            <item title="SRM国内支架发货通知" link="/l/tm_srm_shipping_advice_in_search"/>
+            <item title="国际支架发货通知" link="/l/tm_srm_shipping_advice_search"/>
+            <item title="国内支架发货通知" link="/l/tm_srm_shipping_advice_in_search"/>
         </menu>
         <item title="基础订单" link="/l/tm_order_base_search_main"/>
         <menu title="运输订单" icon="list" order="10">
