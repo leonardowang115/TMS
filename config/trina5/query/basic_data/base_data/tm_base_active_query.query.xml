@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="md_base_data" name="tm_base_active_query" verboseName="有效基础数据" sql="is_active is null">
+</query>

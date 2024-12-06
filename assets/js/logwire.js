@@ -25,3 +25,32 @@ window.logwire = {
     //高德 api key : 'eb6e3cdee41ea81142ff24f1e9b15182'
   }
 }
+/**
+ * 绑定富文本编辑器和当前表单下的某个表单组件。
+ * 当这个表单组件进入不可编辑状态时，callback 会触发并传入参数 { disabled: true }
+ * 当这个表单组件进入不可编辑状态时，callback 会触发并传入参数 { disabled: false }
+ * @param formName 表单的 name 属性名
+ * @param fieldName 表单项的 name 属性名
+ * @param callback 状态变化时的回调函数，开发者在调用这个方法时，需要自己写回调如何根据状态改变富文本编辑器的状态
+ */
+window.bindRichTextEditorToFormItemComponent = function (formName, fieldName, callback) {
+  for (let dom of document.querySelectorAll('.form-wrapper')) {
+    if (dom &&
+      dom['__vue__'] &&
+      window._.get(dom['__vue__'], 'attributes.name') === formName
+    ) {
+      var elFormVm = dom['__vue__'].$children[0]
+      for (var elColVm of elFormVm.$children) {
+        for (var elFormItemVm of elColVm.$children) {
+          if (window._.get(elFormItemVm, 'attributes.name') === fieldName) {
+            elFormItemVm.$watch('disabled', function (value) {
+              callback({ disabled: value })
+            }, { immediate: true})
+            return
+          }
+        }
+      }
+    }
+  }
+  console.error(`[RichTextEditor] 未发现合适的组件，formName: ${formName}, fieldName: ${fieldName}`)
+}

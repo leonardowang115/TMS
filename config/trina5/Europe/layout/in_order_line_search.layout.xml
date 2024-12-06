@@ -20,7 +20,6 @@
     <field use="lw-list-select" name="order__channel" title="渠道" titleCode="layout.in_order_search.channel" width="100" category="business_type" enabled="false" />
     <field use="lw-list-label" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="order__agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="order__last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
     <field use="lw-list-label" name="order__agent_name" title="承运商" titleCode="layout.in_order_search.agent_name" width="100"/>
     <field use="lw-list-label" name="order__owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
     <field use="lw-list-label" name="order__wms_stock" title="WMS仓库" titleCode="layout.in_order_search.wms_stock" width="100"/>
@@ -64,7 +63,7 @@
         ]]>
       </attribute>
     </button>
-
+    <!-- <field use="lw-list-label" name="order__last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/> -->
     <!-- <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/> -->
     <!-- <field use="lw-list-label" name="order__agent_import" title="导入货代字段" titleCode="layout.in_order_search.agent_import" width="100"/> -->
     <!--<field use="lw-list-text" name="current_qty" title="本次配载数量" titleCode="layout.in_order_line_search.current_qty" width="120"/> -->
