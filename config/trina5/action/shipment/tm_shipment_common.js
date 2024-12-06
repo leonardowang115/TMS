@@ -981,10 +981,68 @@ actions.tmDispatchChangeLogOpenPanel = function($,namespace, request, response) 
 //运单-运单确认
 actions.tm_shipment_confirm = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
-    rows.forEach(function (row){
-        row.put("confirm_status","CONFIRMED")
-    })
-    $.queryService.batchUpdate("tm_shipment", rows,"confirm_status")
+    var execute_bu=rows[0].execute_bu
+    //判断执行bu
+    var shipment_id_list=common.arrayList()
+    if (execute_bu=='TBU'){
+        //支架的当做物料确认
+        var f_lcl_shipment_gid_list=common.arrayList()
+        var f_air_shipment_gid_list=common.arrayList()
+        var d_shipment_gid_list=common.arrayList()
+        var c_lcl_shipment_gid_list=common.arrayList()
+        var c_air_shipment_gid_list=common.arrayList()
+        rows.forEach(function (row) {
+            shipment_id_list.add(row.id)
+            if (row.order_type=='国内支架' && row.current_node!='customer_sign'){
+                //国内运单已签收才能物流确认
+                //throw row.shipment_xid+"节点为已签收才能确认,请检查"
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.current_node_not_customer_sign", [row.shipment_no], "默认内容");
+            }
+            if (row.inco_term&& row.inco_term.indexOf("F")==0){
+                if (row.equipment == 'LCL'){
+                    //拼柜
+                    f_lcl_shipment_gid_list.add(row.id)
+                }else if(row.equipment == 'AIR'){
+                    //空运
+                    f_air_shipment_gid_list.add(row.id)
+                }
+            }else if(row.inco_term && row.inco_term.indexOf("D")==0){
+                if (row.equipment == 'LCL' || row.equipment == 'AIR'){
+                    //拼柜或者空运
+                    d_shipment_gid_list.add(row.id)
+                }
+            }else if(row.inco_term && row.inco_term.indexOf("C")==0){
+                if (row.equipment == 'LCL'){
+                    //拼柜
+                    c_lcl_shipment_gid_list.add(row.id)
+                }else if(row.equipment == 'AIR'){
+                    //空运
+                    c_air_shipment_gid_list.add(row.id)
+                }
+            }
+
+        })
+        //都更新为确认状态
+        $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
+            .set("confirm_status", "CONFIRMED")
+            .set("log_confirm_status", "CONFIRMED")
+            .set("log_confirm_user", $.userName)
+            .set("log_confirm_time", common.now())
+            .update()
+        common.tm_check_update_current_node($,f_lcl_shipment_gid_list,"loaded_on_vessel")
+        common.tm_check_update_current_node($,f_air_shipment_gid_list,"已起飞")
+        common.tm_check_update_current_node($,d_shipment_gid_list,"customer_sign")
+        common.tm_check_update_current_node($,c_lcl_shipment_gid_list,"vessel_arrival")
+        common.tm_check_update_current_node($,c_air_shipment_gid_list,"已降落")
+        //判断是否要生成结算单
+        var base_manage_list=$.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
+        common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
+    }else{
+        rows.forEach(function (row) {
+            shipment_id_list.add(row.id)
+        })
+        common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
+    }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
 }
 //运单-退回到订单
@@ -1091,4 +1149,75 @@ actions.tm_close_shipment = function($,namespace, request, response) {
 
     response.none = 'none'
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_close_shipment.closed_success");
+}
+//物流确认更新节点
+common.tm_check_update_current_node=function ($,shipment_id_list,node){
+    if (shipment_id_list.length){
+        var list=$.queryService.select("tm_shipment_event").eq("current_node","truck_vehicle_dispatching").in("shipment_id", shipment_id_list).findAll("id")
+        if (list.length){
+            $.queryService.createUpdate("tm_shipment").in("shipment_id", shipment_id_list)
+                .set("current_node",node)
+                .update()
+        }else{
+            //throw shipment_id_list+'没有派车,不能进行确认'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.not_dispatch_can_not_confirm");
+        }
+    }
+}
+
+//生成结算单的公共方法
+common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manage_list){
+    var list=$.queryService.select("tm_shipment").in("id", shipment_id_list).findAll()
+    var settlement_list=common.arrayList()
+    var finish_shipment_no_list=common.arrayList()
+    list.forEach(function (item){
+        item.insert_date=common.now()
+        item.update_date=null
+        item.update_user=null
+        if (execute_bu=='TBU'){
+            //支架BU
+            if (item.order_type=='国内支架'){
+                var flag=true;
+                base_manage_list.forEach(function (base){
+                    if (base.des==item.business_type){
+                        flag=false;
+                    }
+                })
+                if (!flag && item.log_confirm_time && item.opr_confirm_time){
+                    //业务类型在其中的,两个都确认才生成结算单
+                    settlement_list.add(item)
+                    finish_shipment_no_list.add(item.shipment_no)
+                }else if(flag && item.user_defined1_time){
+                    settlement_list.add(item)
+                    finish_shipment_no_list.add(item.shipment_no)
+                }
+            }else if(item.order_type=='国际支架'){
+                //确认状态都为已确认则生成结算单
+                if (item.inco_term && item.inco_term.indexOf("D")==0){
+                    if(item.log_confirm_time && item.opr_confirm_time){
+                        settlement_list.add(item)
+                        finish_shipment_no_list.add(item.shipment_no)
+                    }
+                }else{
+                    if (item.log_confirm_time){
+                        settlement_list.add(item)
+                        finish_shipment_no_list.add(item.shipment_no)
+                    }
+                }
+            }
+        }else{
+            //其他BU
+            settlement_list.add(item)
+            finish_shipment_no_list.add(item.shipment_no)
+        }
+
+    })
+    logmsg("===要生成的结算单列表为"+common.toJson(settlement_list))
+    if (settlement_list.length){
+        $.queryService.batchInsert("tm_settlement", settlement_list);
+    }
+    if (finish_shipment_no_list.length){
+        $.queryService.createUpdate("tm_shipment").in("shipment_no", finish_shipment_no_list)
+            .set("complete_status", "COMPLETED").update()
+    }
 }
