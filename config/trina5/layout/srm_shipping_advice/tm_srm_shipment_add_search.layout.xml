@@ -1,24 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_srm_shipment_add_search" title="车次信息" titleCode="layout.tm_srm_shipment_add_search" use="lw-search-layout" query="tm_srm_shipment_add_query"
 keyFields="shipment_no,batch_no" loadData="true">
-      <!-- 国际支架条件 -->
-     <dataset name="tm_srm_shipment_add_search" query="tm_srm_shipment_add_query">
-      <restriction order_type.eq.1="\国内支架" />
-      <restriction sql="1" />
-    </dataset>
     <toolbar use="lw-search-form">
-      <button title="确定添加" event="action" action="add_packing_to_advice11" use="lw-button"  titleCode="layout.tm_srm_shipment_add_search.button.add_packing_to_advice11"  
-           afterActionEvents="addSrmShipment.hidePanel,tm_srm_shipment_add_search.refresh">
-            <attribute name="auxJs">
+      <button title="确定添加" event="action" action="srm_shipment_add" use="lw-button"  titleCode="layout.tm_srm_shipment_add_search.button.srm_shipment_add"  
+           afterActionEvents="addSrmShipment.hidePanel,tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh">
+          <attribute name="auxJs">
                 <![CDATA[
-                console.log($$.tm_srm_packing_search.selection[0].order_type)
+                console.log($$.tm_srm_shipment_add_search)
                 var list=$$.tm_srm_packing_search.selection;
-                var mainList = $$.tm_srm_shipment_add_search.selection
-                var aux={lines:list,
-                          mian:mainList}
+                var shipment = $$.tm_srm_shipment_add_search.selection[0]
+                var aux={ pallet:list,
+                          shipment:shipment}
                 aux;
                 ]]>
             </attribute>
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ret = false
+              if ($.selection.length ==1){
+                  ret=true
+                }
+              ret
+            ]]>
+         </attribute>
         </button>
     </toolbar>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">

@@ -213,6 +213,54 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
 }  
 
 /**
+* 添加车次信息
+* 描述: 1、srm国际、国内支架装箱资料添加车次信息
+* @param $
+* @auth hss 20241205
+*/
+actions.srm_shipment_add = function ($, namespace, request, response) {
+    logger.info("===================添加车次信息========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var shipment = request.body.aux.shipment;//车次信息
+    var palletList = request.body.aux.pallet;//托盘
+    logger.info(common.toJson(shipment));
+    logger.info(common.toJson(palletList));
+
+    var volume=0,weight=0,totleMaterial=0;
+    //===明细循环处理提交记录====
+    palletList.forEach(function(row){
+        //判断是否已经配载
+        if(row.srm_shipment_id!=null && row.srm_shipment_id!=""){
+        var args= [row.pallet_number];
+           throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.create", args, "默认内容"); 
+        }
+        //查询是否是一个批次和项目
+        if(shipment.project_code !=row.project_code  || shipment.batch_no!=row.batch_no){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_shipment_add.difference")
+        }
+        var totalWeight=row.total_weight==null?0:row.total_weight;
+        var totalVolume=row.volume_per_allet==null?0:row.volume_per_allet;
+        var totalMaterial=row.plastic_packaging_material==null?0:row.plastic_packaging_material;
+        weight += totalWeight;
+        volume += totalVolume;
+        totleMaterial += totalMaterial;
+       //更新关联关系
+        $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", shipment.id).eq("id", row.id).update();
+    });
+    var stMap = common.hashMap()
+        stMap.put("total_weight",shipment.total_weight+weight);
+        stMap.put("volume_per_allet",shipment.volume_per_allet+volume);
+        stMap.put("plastic_packaging_material",shipment.plastic_packaging_material+totleMaterial);
+    //更新车次信息
+    $.queryService.createUpdate("tm_srm_shipment").set(stMap).eq("id", shipment.id).update();
+   //返回信息
+   response.code = "none";
+   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+}
+
+
+/**
 * 取消车次信息
 * 描述: 1、srm国际、国内支架装箱资料取消车次信息
 * @param $
@@ -370,9 +418,13 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
     for (var i = 0; i < rows.length; i++) {
         var row=rows[i].header //头数据 
          //查询托盘对应的装箱资料数据
-         var dataM =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).find();
+         var dataM =$.queryService.select("tm_srm_packing_query").eq("pallet_number", row.pallet_number).find();
         //根据运单号分组
        if(dataM!=null) {
+            if(dataM.st__shipment_no){
+                var args= [row.pallet_number];
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.create", args, "默认内容"); 
+            }
             var shipmentNo = row.order_no;
             var detailMap = common.hashMap();
                 detailMap.put("shipment_no",shipmentNo);

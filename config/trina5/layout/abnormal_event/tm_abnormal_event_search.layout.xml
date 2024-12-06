@@ -213,7 +213,7 @@
           </lw-form>
         </button>
         <!-- <button title="新增" titleCode="layout.new" use="lw-button" event="new" permission="tm_abnormal_event_search/new" /> -->
-        <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="tm_abnormal_event_search.refresh" permission="tm_abnormal_event_search/delete"/>
+        <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="tm_abnormal_event_search.refresh,cost.refresh,correction.refresh" permission="tm_abnormal_event_search/delete"/>
         <lw-button-group title="导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })"  />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\abnormal_event_import" noSelection="true"/>

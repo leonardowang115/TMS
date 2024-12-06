@@ -16,6 +16,9 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
      <dataset name="tm_srm_shipment_search" query="tm_srm_shipment" master="true" dynamic="true">
         <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
     </dataset>
+     <dataset name="tm_srm_shipment_add_search" query="tm_srm_shipment_add_query" master="true" dynamic="true">
+        <restriction order_type.eq.1="!var order_type=$$.tm_srm_shipping_advice_search.selection[0].order_type;order_type" /> 
+    </dataset>
     <toolbar use="lw-search-form">
      <button title="添加装箱资料" use="lw-button"  dialogSize="large" rawEvent="addPanel.showDialog" /> 
      <button title="回退装箱资料" use="lw-button"  event="action" action="back_advice_to_packing" dialogSize="tiny" confirmMessage="确定要回退装箱资料吗！"  afterActionEvents="tm_srm_shipping_advice_search.refresh"
@@ -67,6 +70,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                   EventBus.$emit('tm_srm_shipping_advice_line_search.refresh');
                   EventBus.$emit('tm_srm_packing_search.refresh');
                   EventBus.$emit('tm_srm_shipment_search.refresh');
+                  EventBus.$emit('tm_srm_shipment_add_search.refresh');
                 ]]>
         </attribute>
         <field use="lw-list-label" width="140" name="shipping_advice_no" title="发货通知单号" titleCode="layout.tm_srm_shipping_advice_search.field.shipping_advice_no"/>
