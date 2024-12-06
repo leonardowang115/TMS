@@ -933,3 +933,81 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     update3.update()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
+
+
+//结算单-手动生成对账单
+actions.tmShipmentCheck = function($,namespace,request,response){
+    logmsg("手动生成对账单----开始")
+    var rows = request.body.selectedRows;
+    var ids = new java.util.ArrayList();
+    var userName = $.userName;
+    var message = '';
+    var check_count = 0; //校验勾选的数据中，是否全部不能生成对账单
+    var shipment_no_list = common.arrayList();
+    for(var i=0;i<rows.length;i++){
+        shipment_no_list.add(rows[i].shipment_no);
+        //验证承运商，结算公司，业务类型，币种，采购审核人
+        var settlement_list = $.queryService.select("tm_settlement").eq("shipment_no", rows[i].shipment_no).findAll()
+        if (settlement_list.length>0){
+            check_generate_checkbook_param($,settlement_list[0])
+        }
+        // 检查是否存在未审核完成的费用明细
+        var cost_check1 = $.queryService.select("tm_settlement_cost")
+            .eq("shipment_no", rows[i].shipment_no)
+            .eq("execute_bu","TBU")
+            .eq("audit_status", "TRINA.SH_FIN_APPROVED")
+            .isNull("checkbook")
+            .ne("cost",0)
+            .findAll();
+        if (cost_check1.length > 0 ) {
+            //message = message + '运单['+ shipment_xid +']，存在部分未审核完成的费用明细，对应的费用明细无法生成对账单；';
+            message+=$.getProject().getMessageSourceAccessor().getMessage("response.tmShipmentCheck.audit_not_finish_no_check",[rows[i].shipment_no] , "默认内容");
+        }else if (cost_check1.length <= 0) {
+            //message = message + '运单['+ shipment_xid +']，没有可生成对账单的费用明细；';
+            message+=$.getProject().getMessageSourceAccessor().getMessage("response.tmShipmentCheck.shipment_no_checkbook_line",[rows[i].shipment_no] , "默认内容");
+            check_count++;
+        }
+    }
+    if (check_count == shipment_no_list.length) {
+        //throw '勾选的数据中，没有可生成对账单的数据'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmShipmentCheck.select_data_no_checkbook_data")
+    }
+    $.queryService.createUpdate("tm_settlement_cost")
+        .in("shipment_no",shipment_no_list)
+        .eq("execute_bu","TBU")
+        .eq("audit_status", "TRINA.SH_FIN_APPROVED")
+        .isNull("checkbook")
+        .ne("cost",0)
+        .set("checkbook",rows[i].version+1)
+        .update();
+
+    /*调用生成对账单方法*/
+    //$.jdbcTemplate.update("call tms_checkbook_create(" +cb_version+ ",'支架','"+ userName +"')")
+
+    if (message == '') {
+        response.code = 'none';
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("common.message.success");
+    }else {
+        response.code = 'error';
+        response.message = message;
+    }
+}
+/*生成对账单字段校验*/
+function check_generate_checkbook_param($,settlement){
+    if(settlement.execute_bu=='TBU'){
+        var check_map=common.hashMap(
+            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.carrier"),
+            "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.clearing_company"),
+            "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.business_type"),
+            "currency",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.currency"),
+            "pur_audit_user",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.pur_audit_user"),
+            "budget_number",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.budget_number")
+        )
+        for (var k in check_map) {
+            if (common.isNullOrEmptyNew(settlement[k])){
+               throw $.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.filed_empty_no_checkbook", [settlement.shipment_no,check_map[k]], "默认内容");
+            }
+        }
+    }
+
+}
