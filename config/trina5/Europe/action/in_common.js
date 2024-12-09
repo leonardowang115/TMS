@@ -61,15 +61,19 @@ common.get_preference = function ($, key, defeult_value) {
 
 // 日期转字符
 common.dateFormart = function (date, type) {
-    var now = new Date(date);
-    type = type.toLowerCase();
-    var year = now.getFullYear();
-    var month = (now.getMonth() + 1 < 10 ? "0" + (now.getMonth() + 1) : now.getMonth() + 1);
-    var day = (now.getDate() < 10 ? "0" + now.getDate() : now.getDate());
-    var hour = (now.getHours() < 10 ? "0" + now.getHours() : now.getHours());
-    var minute = (now.getMinutes() < 10 ? "0" + now.getMinutes() : now.getMinutes());
-    var second = (now.getSeconds() < 10 ? "0" + now.getSeconds() : now.getSeconds());
-    return type.replace("yyyy", year).replace("mm", month).replace("dd", day).replace("hh", hour).replace("mi", minute).replace("ss", second);
+    if (date) {
+        var now = new Date(date);
+        type = type.toLowerCase();
+        var year = now.getFullYear();
+        var month = (now.getMonth() + 1 < 10 ? "0" + (now.getMonth() + 1) : now.getMonth() + 1);
+        var day = (now.getDate() < 10 ? "0" + now.getDate() : now.getDate());
+        var hour = (now.getHours() < 10 ? "0" + now.getHours() : now.getHours());
+        var minute = (now.getMinutes() < 10 ? "0" + now.getMinutes() : now.getMinutes());
+        var second = (now.getSeconds() < 10 ? "0" + now.getSeconds() : now.getSeconds());
+        return type.replace("yyyy", year).replace("mm", month).replace("dd", day).replace("hh", hour).replace("mi", minute).replace("ss", second);
+    } else {
+        return date;
+    }
 }
 
 // 信息国际化翻译方法
@@ -94,7 +98,7 @@ common.insert_interface_log = function ($, code, type, status, error_type, reque
     if (status == "ERROR") {
         logMap.error_count = 1;
         logMap.details_error_count = 1;
-    }else{
+    } else {
         logMap.error_count = 0;
         logMap.details_error_count = 0;
     }
@@ -106,7 +110,7 @@ common.insert_interface_log = function ($, code, type, status, error_type, reque
     logLineMap.error_type = error_type;
     if (status == "ERROR") {
         logLineMap.error_count = 1;
-    }else{
+    } else {
         logLineMap.error_count = 0;
     }
     logLineMap.request_data = request_data;
