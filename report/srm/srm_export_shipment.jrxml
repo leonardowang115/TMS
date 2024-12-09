@@ -16,7 +16,7 @@
 		<![CDATA[]]>
 	</queryString>
 	<field name="shipment_no" class="java.lang.String">
-		<fieldDescription><![CDATA[车/箱号]]></fieldDescription>
+		<fieldDescription><![CDATA[虚拟车号]]></fieldDescription>
 	</field>
 	<field name="business_type" class="java.lang.String">
 		<fieldDescription><![CDATA[业务类型]]></fieldDescription>
