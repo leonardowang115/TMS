@@ -44,7 +44,7 @@
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_send_email" titleCode="model.tm_scp_shipping_advice.is_send_email" nullable="true" primaryKey="false" verboseName="是否发送自提邮件" defaultValue="0"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_scp_update" titleCode="model.tm_scp_shipping_advice.is_scp_update" nullable="true" primaryKey="false" verboseName="是否scp接口更新" defaultValue="0"/>
         <string decimalPlaces="0" length="200" name="terminal_customer" nullable="true" titleCode="model.tm_scp_shipping_advice.terminal_customer" primaryKey="false" verboseName="终端客户"/>
-        <choice choicesCategory="scp_change_status" length="200" name="scp_change_status"  titleCode="model.tm_scp_shipping_advice.scp_change_status" nullable="true" primaryKey="false" verboseName="改单状态" defaultValue="none"/>
+        <choice choicesCategory="change_status" length="200" name="scp_change_status"  titleCode="model.tm_scp_shipping_advice.scp_change_status" nullable="true" primaryKey="false" verboseName="改单状态" defaultValue="none"/>
         <choice choicesCategory="zt_status" length="200" name="zt_status" nullable="false"  titleCode="model.tm_scp_shipping_advice.zt_status" primaryKey="false" verboseName="自提状态" defaultValue="0"/>
         <string length="200" name="release_batch" titleCode="model.tm_scp_shipping_advice.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
         <!-- 地址信息 -->
