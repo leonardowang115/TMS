@@ -107,7 +107,7 @@ common.insert_interface_log = function ($, code, type, status, error_type, reque
     $.queryService.insert("adapter_log", logMap); // 插入数据
     var logLineMap = common.hashMap();
     logLineMap.log = logMap.id;
-    logLineMap.error_type = error_type;
+    logLineMap.error_type = error_type||"";
     if (status == "ERROR") {
         logLineMap.error_count = 1;
     } else {

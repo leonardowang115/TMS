@@ -116,7 +116,10 @@ actions.in_order_cancel = function ($, namespace, request, response) {
             if (row.agent_name == "HIH") {
                 common.order_push_hih_revocation($, row, response);
                 common.send_cancel_release_email_to_carrier($, row);
-            } else {
+            }if (row.agent_name == "EasySent") {
+                common.order_push_es_cancel($, row, response);
+                common.send_cancel_release_email_to_carrier($, row);
+            }  else {
                 throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
             }
         }
@@ -311,6 +314,44 @@ common.order_push_es = function ($, row, response) {
     common.insert_interface_log($, "order_release_es", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
 }
 
+// 推送撤销订单给ES
+common.order_push_es_cancel = function ($, row, response) {
+    row.isDelete = "1";
+    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+    row.lines = lines;
+    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+    row.attachments = attachments;
+
+    var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_es").find(); // 查询数据
+    var body_json = common.order_data_toJson_es2($, row)
+    var appKey = common.get_preference($, "ESappKey", "aaaa");
+    var appSecret = common.get_preference($, "ESappSecret", "aaaa");
+
+    var dt = common.dateFormart((new Date()), "yyyy-mm-dd hh:mi:ss");
+    var sign = common.getSignMD5(body_json + appSecret + dt);
+
+    var httpRespone = HTTPREQUEST.post(adapt_url.url).header("Content-Type", "application/json").header("appKey", appKey).header("requestDate", dt).header("signature", sign).bodyText(body_json, "application/json").timeout(900000).send();
+    var httpRequestResult = httpRespone.bodyText();
+    var jsonObj = JSON.parse(httpRequestResult);
+
+    var log_type = "OUTPUT", log_status, log_error_type, error_data;
+    if (jsonObj.code == "200") {
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.success", "操作完成");
+        log_status = "SUCCESS";
+    } else {
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送撤销发运失败，承运商系统返回信息：{0}");
+        log_status = "ERROR";
+        log_error_type = "BILL_ERROR_TYPE";
+        error_data = httpRequestResult;
+
+    }
+    common.insert_interface_log($, "order_release_es", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+}
+
 common.order_data_toJson_es2 = function ($, data) {
     var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // var bodyArray = common.arrayList();
@@ -327,7 +368,7 @@ common.order_data_toJson_es2 = function ($, data) {
     row.laneType = data.lane_type;
     row.workGroup = data.work_group;
     row.executeBu = data.execute_bu;
-    row.owner = "trina";// 固定值trina
+    row.owner = "Trina";// 固定值Trina
     row.agentName = data.agent_name;
     row.channel = data.channel;
     row.totalQty = data.total_qty;
