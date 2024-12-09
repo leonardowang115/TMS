@@ -33,8 +33,8 @@
     //工具栏上的所有的功能按钮和下拉框，可以在new编辑器的实例时选择自己需要的重新定义
     toolbars: [
       [
-        // "fullscreen",
-        // "source",
+        "fullscreen",
+        "source",
         // "|",
         "undo",
         "redo",
@@ -86,13 +86,13 @@
         // "imageright",
         // "imagecenter",
         // "|",
-        // "simpleupload",
-        // "insertimage",
+        "simpleupload",
+        "insertimage",
         // "emotion",
         // "scrawl",
         // "insertvideo",
         // "music",
-        // "attachment",
+        "attachment",
         // "map",
         // "gmap",
         // "insertframe",

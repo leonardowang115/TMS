@@ -332,7 +332,7 @@ function scpStrIsNullOrEmpty(str) {
 common.get_dest_location_id=function($,contacts,tel,detail_address,customer,province,city){
 
     // 23-02-25 gaoyang customer去除特殊字符/截取15位字符
-    if (common.isNull(customer)!="") {
+    if (common.isNullOrEmpty(customer)!="") {
         customer = (common.excludeSpecial(customer)).substring(0,15);
     }
     var list=$.queryService.select("md_location_with_contact_query")
@@ -460,5 +460,23 @@ function checkShippingAdviceField($,header,lines,_row_nums) {
              var msg = '物流工作组填写不正确;'
              throwMapLine(throw_map,msg);
          }
+    }
+}
+
+// 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
+var _isNullOrEmpty = function(obj) {
+    if (typeof(obj) == "undefined") {
+        return true
+    }
+    else if (obj == null) {
+        return true
+    }
+    else {
+        if (obj instanceof String && obj.trim().length() == 0) {
+            return true
+        }
+        else {
+            return false
+        }
     }
 }
