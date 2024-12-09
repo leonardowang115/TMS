@@ -316,7 +316,8 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
             updateSdlList.add(linesData[i]);
         }
         logmsg("========linesData[i].dest_location_id======" + linesData[i].dest_location_id);
-        if (!_isNullOrEmpty(linesData[i].dest_location_id)) {
+        logmsg("========dest_location_id是否为空======" + _isNullOrEmpty(linesData[i].dest_location_id));
+        if (!common.isNullOrEmpty(linesData[i].dest_location_id)) {
             if (_isNullOrEmpty(location_map[linesData[i].dest_location_id])) {
                 var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].dest_location_id).findAll();
                 if (location_check_list.size() > 0) {
