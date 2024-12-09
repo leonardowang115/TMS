@@ -26,6 +26,31 @@
                 <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
             </form>
         </button>
+        <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_checkbookQuerySearch.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                else {
+                    $.selection.forEach(function(row) {
+                      if (row.settlement_stage != null) {
+                          if (row.settlement_stage != "TRINA.FIN_AUDIT") {
+                            ret = false
+                          }
+                      }
+                    })
+                  }
+                ret
+            ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+            </form>
+        </button>
 
     </toolbar>
     <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="true" viewColumn="false">
