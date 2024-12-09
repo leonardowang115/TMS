@@ -6,6 +6,11 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
       <restriction order_type.eq.1="\国内支架" />
       <restriction sql="1" />
     </dataset>
+     <dataset name="title" create="true">
+        <fields>
+            <string name="name" defaultValue="国内支架" />
+        </fields>
+    </dataset>
      <!-- 其余页面条件 -->
     <dataset name="tm_srm_shipping_advice_line_search" query="tm_srm_shipping_advice_line" master="true" dynamic="true">
         <restriction shipping_advice_id.in.1="!var rows=$$.tm_srm_shipping_advice_in_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 

@@ -30,6 +30,8 @@ actions.scp_shipping_advice_batch_import = function ($,ns,request, response) {
             //处理头region和合同PI不赋值的问题
             row.region=line[0].region
             row.pi_number=line[0].gpi_no
+            row.inco_term=line[0].inco_term
+            row.customer_inco_term=line[0].customer_inco_term
             //判断是否已存在
             var list=$.queryService.select("tm_scp_shipping_advice_query").eq("shipping_advice_refer_id",row.shipping_advice_refer_id).findAll()
             if (list.length>0){

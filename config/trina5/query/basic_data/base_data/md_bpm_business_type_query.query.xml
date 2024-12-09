@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_bpm_business_type_query" model="md_base_data" verboseName="业务类型" sql="md_bpm_business_type_query.query_type = 'BPM_BUSINESS_TYPE'">
+</query>
