@@ -105,7 +105,7 @@
 					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<text><![CDATA[车/箱号]]></text>
+				<text><![CDATA[虚拟车号]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="450" y="0" width="90" height="20" uuid="e9ba5db0-90f2-4646-a0d5-dc5549db6b7c">

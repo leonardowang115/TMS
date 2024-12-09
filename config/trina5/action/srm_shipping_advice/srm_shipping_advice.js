@@ -438,13 +438,13 @@ reports.srm_export_goods = function ($, actionData) {
 
 
 /**
-* 导出车/箱号
-* 描述: 1、srm国际、国内支架导出车/箱号
+* 导出虚拟车号
+* 描述: 1、srm国际、国内支架导出虚拟车号
 * @param $
 * @auth hss 20241121
 */
 reports.srm_export_shipment = function ($, actionData) {
-	logger.info("===========导出车/箱号=========");
+	logger.info("===========导出虚拟车号=========");
     var rows = actionData.selectedRows;//获取勾选数据
     var list = common.arrayList();
      //循环获取数据
