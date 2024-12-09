@@ -6,7 +6,7 @@
     </lw-wrapper>
   </lw-row>
    <list addable="true" index="true" multiple="true" name="contant" removeable="true" title="联系人" use="lw-raw-item-list" height="320" subDatasetName="contant">
-        <lw-list-text name="code"  title="联系人代码" titleCode="layout.md_contact_item_search.field.party_code" api="md_contact/auto"  labelWidth="90px" colspan="6" required="false" />
+        <lw-list-text name="code"  title="联系人代码" titleCode="layout.md_contact_item_search.field.party_code"  labelWidth="90px" colspan="6" required="false" enabledJs="false" />
         <lw-list-text name="name" title="联系人姓名" titleCode="layout.md_contact_item_search.field.party_name" labelWidth="90px" colspan="6" required="false" />
         <lw-list-text name="phone" title="手机号" titleCode="layout.md_contact_item_search.field.phone" labelWidth="90px" colspan="6" required="false"/>
         <lw-list-text name="email" title="邮箱" titleCode="layout.md_contact_item_search.field.email" labelWidth="90px" colspan="6" required="false"/>

@@ -3,7 +3,7 @@
 keyFields="order_no,pallet_number" loadData="true" >
     <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
-    <toolbar use="lw-search-form">
+    <toolbar use="lw-search-form"> 
       <button title="生成车次" use="lw-button"  event="action" action="create_srm_shipment" dialogSize="tiny" confirmMessage="确定生成SRM车次吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.create_srm_shipment" /> 
       <button title="取消车次" use="lw-button"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
@@ -26,8 +26,10 @@ keyFields="order_no,pallet_number" loadData="true" >
             ]]>
          </attribute>
        </button>       
-       <button title="SRM更新按钮" use="lw-button"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
+       <button title="SRM更新按钮" use="lw-button"  event="action" action="srm_"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment" /> 
+        <button title="生成调拨单" use="lw-button"  event="action" action="create_transfer_order"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
+            titleCode="layout.tm_srm_packing_search.button.create_transfer_order" />      
        <lw-button-group title="导入导出配载" >
             <item title="模板导出" titleCode="templateDownload" event="export" action="adaptExport" queryFields="code" queryFieldsFrom="\srm_import_stowage" />
             <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage,\srm_import_stowage_zc" noSelection="true" 
@@ -56,7 +58,19 @@ keyFields="order_no,pallet_number" loadData="true" >
        </button>
         <field use="lw-list-label" width="150" name="order_no" title="TMS单号" titleCode="layout.tm_srm_packing_search.field.order_no"/>
         <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_srm_packing_search.field.pallet_number"/>
-        <field use="lw-list-label" width="150" name="st__shipment_no" title="虚拟车号" titleCode="layout.tm_srm_packing_search.field.st__shipment_no"/>
+        <field use="lw-list-label" width="150" name="st__shipment_no" title="虚拟车号" titleCode="layout.tm_srm_packing_search.field.st__shipment_no">
+          <attribute name="titleJs">
+                <![CDATA[
+                	var title =  "虚拟车号111";
+                  var orderType = $$.title.name;
+                  if(orderType=="国际支架"){
+                     title =  "虚拟箱号"
+                  }
+                  console.log(title);
+		             title;
+                ]]>
+          </attribute>
+        </field>
         <field use="lw-list-label" width="110" name="grant_status" title="是否发放" titleCode="layout.tm_srm_packing_search.field.grant_status"/>
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_packing_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_packing_search.field.order_type"/>
