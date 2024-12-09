@@ -76,8 +76,42 @@ common.dateFormart = function (date, type) {
 common.messageTransport = function ($, messageCode, defaultMessage) {
     return $.getProject().getMessageSourceAccessor().getMessage(messageCode, defaultMessage);
 }
+
 // 信息国际化翻译方法（带参数）
 common.messageTransportArgs = function ($, messageCode, args, defaultMessage) {
     return $.getProject().getMessageSourceAccessor().getMessage(messageCode, args, defaultMessage);
     // 示例：common.messageTransportArgs($, "message.a1", [arg1,arg2,arg3,arg4],"导入完成，总共{0} 条,成功{1} 条,失败 {2} 条,失败原因:{3}");
+}
+
+// 插入接口日志
+common.insert_interface_log = function ($, code, type, status, error_type, request_data, response_data, error_data, biz_key) {
+    var logMap = common.hashMap();
+    logMap.code = code;
+    logMap.type = type;
+    logMap.status = status;
+    logMap.count = 1;
+    logMap.details_count = 1;
+    if (status == "ERROR") {
+        logMap.error_count = 1;
+        logMap.details_error_count = 1;
+    }else{
+        logMap.error_count = 0;
+        logMap.details_error_count = 0;
+    }
+    logMap.max_retry_count = 1;
+    logMap.retry_count = 1;
+    $.queryService.insert("adapter_log", logMap); // 插入数据
+    var logLineMap = common.hashMap();
+    logLineMap.log = logMap.id;
+    logLineMap.error_type = error_type;
+    if (status == "ERROR") {
+        logLineMap.error_count = 1;
+    }else{
+        logLineMap.error_count = 0;
+    }
+    logLineMap.request_data = request_data;
+    logLineMap.response_data = response_data;
+    logLineMap.error_data = error_data;
+    logLineMap.biz_key = biz_key;
+    $.queryService.insert("adapter_log_line", logLineMap); // 插入数据
 }

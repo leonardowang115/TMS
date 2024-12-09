@@ -1,3 +1,4 @@
+var HTTPREQUEST = Java.type("jodd.http.HttpRequest");
 
 // 判断是否已与承运商对接
 common.judge_carrier_connected = function ($, agent_name) {
@@ -48,6 +49,8 @@ actions.in_order_release = function ($, namespace, request, response) {
         // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
         if (row.agent_name == "HIH") {//接口发放
             common.order_push_hih($, row, response);
+        } else if (row.agent_name == "EasySent") {//接口发放
+            common.order_push_es($, row, response);
         } else {//TMS内发放
             $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         }
@@ -69,6 +72,8 @@ actions.in_order_page_release = function ($, namespace, request, response) {
         // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
         if (row.agent_name == "HIH") {//接口发放
             common.order_push_hih($, row, response);
+        } else if (row.agent_name == "EasySent") {//接口发放
+            common.order_push_es($, row, response);
         } else {//TMS内发放
             $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         }
@@ -161,7 +166,7 @@ common.order_data_toJson = function ($, request, data) {
     row.orderNo = data.order_no;
     row.incoTerm = data.inco_term;
     // row.opiNo = data.opi_no;
-    // row.customerPiNo = data.customer_pi_no;
+    row.customerPiNo = data.customer_pi_no;
     row.customerName = data.customer_name;
     row.orderType = data.order_type;
     row.businessType = data.business_type;
@@ -237,7 +242,7 @@ common.order_data_toJson = function ($, request, data) {
         line_row.weight = line.weight;
         line_row.volumn = line.volumn;
         line_row.soTax = line.so_tax;
-        line_row.customerPiNo = line.customer_pi_no;
+        // line_row.customerPiNo = line.customer_pi_no;
         line_row.location = line.location;
         line_row.watts = line.watts;
         line_row.interCompanyPo = line.inter_company_po;
@@ -263,6 +268,281 @@ common.order_data_toJson = function ($, request, data) {
         row.tmsOrderAttachmentItemList = attachmentArray;
     }
     request.bodyText(common.toJson(row), "application/json").header("Authorization", token);
+}
+
+// 推送订单给ES
+common.order_push_es = function ($, row, response) {
+    row.isDelete = "0";
+    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+    row.lines = lines;
+    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+    row.attachments = attachments;
+
+    var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_es").find(); // 查询数据
+    var body_json = common.order_data_toJson_es2($, row)
+    var appKey = common.get_preference($, "ESappKey", "aaaa");
+    var appSecret = common.get_preference($, "ESappSecret", "aaaa");
+
+    var dt = common.dateFormart((new Date()), "yyyy-mm-dd hh:mi:ss");
+    var sign = common.getSignMD5(body_json + appSecret + dt);
+
+    var httpRespone = HTTPREQUEST.post(adapt_url.url).header("Content-Type", "application/json").header("appKey", appKey).header("requestDate", dt).header("signature", sign).bodyText(body_json, "application/json").timeout(900000).send();
+    var httpRequestResult = httpRespone.bodyText();
+    // common.getLogger("***日志示例***").info("httpRequestResult:" + httpRequestResult);
+    // var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release_es", row);
+    // var repData = httpRequestResult.bodyText();
+    var jsonObj = JSON.parse(httpRequestResult);
+
+    var log_type = "OUTPUT", log_status, log_error_type, error_data;
+    if (jsonObj.code == "200") {
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", "ES").set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.success", "操作完成");
+        log_status = "SUCCESS";
+    } else {
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", "ES").set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
+        log_status = "ERROR";
+        log_error_type = "BILL_ERROR_TYPE";
+        error_data = httpRequestResult;
+
+    }
+    common.insert_interface_log($, "order_release_es", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+}
+
+common.order_data_toJson_es2 = function ($, data) {
+
+
+    var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
+    // var bodyArray = common.arrayList();
+    // datas.forEach(function (data) {
+    var row = common.hashMap();
+    row.isDelete = data.isDelete;
+    row.orderNo = data.order_no;
+    row.incoTerm = data.inco_term;
+    // row.opiNo = data.opi_no;
+    row.customerPiNo = data.customer_pi_no;
+    row.customerName = data.customer_name;
+    row.orderType = data.order_type;
+    row.businessType = data.business_type;
+    row.laneType = data.lane_type;
+    row.workGroup = data.work_group;
+    row.executeBu = data.execute_bu;
+    row.owner = data.owner;
+    row.agentName = data.agent_name;
+    row.channel = data.channel;
+    row.totalQty = data.total_qty;
+    row.totalVolumn = data.total_volumn;
+    row.totalWeight = data.total_weight;
+    row.totalMw = data.total_mw;
+    row.shipLine = data.ship_line;
+    row.shipName = data.ship_name;
+    row.voyageNumber = data.voyage_number;
+    row.blNo = data.bl_no;
+    row.containerNo = data.container_no;
+    row.sealNo = data.seal_no;
+    row.originalEta = data.original_eta;
+    row.latestEta = data.latest_eta;
+    row.portOfSourceLocationName = data.source_port_name;
+    row.portOfSourceLocationCode = data.source_port_code;
+    row.sourceLocationId = data.source_location_id;
+    row.sourceLocationName = data.source_location_name;
+    row.sourLocationType = data.sour_location_type;
+    row.sourStockCode = data.sour_stock_code;
+    row.sourLocationCountry = data.sour_location_country;
+    row.sourLocationPostal = data.sour_location_postal;
+    row.sourLocationDescription = data.sour_location_description;
+    row.destLocationId = data.dest_location_id;
+    row.destLocationName = data.dest_location_name;
+    row.destLocationType = data.dest_location_type;
+    row.destStockCode = data.dest_stock_code;
+    row.destLocationCountry = data.dest_location_country;
+    row.destLocationPostal = data.dest_location_postal;
+    row.destLocationDescription = data.dest_location_description;
+    row.destLocationContact = data.dest_location_contact;
+    row.destLocationContactTel = data.dest_location_contact_tel;
+    row.destLocationContactEmail = data.dest_location_contact_email;
+    row.ownerRemark = data.owner_remark;
+    row.requestReleaseDate = data.request_release_date;
+    row.etd = data.etd;
+    row.atd = data.atd;
+    row.eta = data.eta;
+    row.ata = data.ata;
+    row.containerType = data.container_type;
+    row.totalPallets = data.total_pallets;
+    row.dischargeDate = data.discharge_date;
+    row.bu = data.bu;
+    row.dischargePortId = data.discharge_port_id;
+    row.dischargePortName = data.discharge_port_name;
+    row.bookingNo = data.booking_no;
+    row.sourcePortEtd = data.source_port_etd;
+    row.sourcePortAtd = data.source_port_atd;
+    var lineArray = common.arrayList();
+    data.lines.forEach(function (line) {
+        var line_row = common.hashMap();
+        line_row.orderLineNo = line.order_line_no;
+        line_row.releasesBatch = line.releases_batch;
+        line_row.lotNo = line.lot_no;
+        line_row.soNo = line.so_no;
+        line_row.soLineNo = line.so_line_no;
+        line_row.product = line.product;
+        line_row.productCategory1 = line.product_category1;
+        line_row.productCategory2 = line.product_category2;
+        line_row.productCategory3 = line.product_category3;
+        line_row.power = line.power;
+        line_row.pallets = line.pallets;
+        line_row.qtyPerPallet = line.qty_per_pallet;
+        line_row.qty = line.qty;
+        line_row.lineMw = line.line_mw;
+        line_row.weight = line.weight;
+        line_row.volumn = line.volumn;
+        line_row.soTax = line.so_tax;
+        // line_row.customerPiNo = line.customer_pi_no;
+        line_row.location = line.location;
+        line_row.watts = line.watts;
+        line_row.interCompanyPo = line.inter_company_po;
+        lineArray.add(line_row);
+    });
+    row.orderLineList = lineArray;
+    var attachmentArray = common.arrayList();
+    data.attachments.forEach(function (attachment) {
+        if (attachment.attachment) {
+            var file_list = attachment.attachment.split("|");
+            file_list.forEach(function (file) {
+                var attachment_row = common.hashMap();
+                attachment_row.attachmentLineNo = attachment.attachment_line_no;
+                attachment_row.attachmentType = attachment.attachment_type;
+                var file_split = file.split("=");
+                attachment_row.attachment = down_api + file_split[1];
+                attachmentArray.add(attachment_row);
+            });
+        }
+
+    });
+    if (attachmentArray.size() > 0) {
+        row.orderAttachmentList = attachmentArray;
+    }
+    return common.toJson(row);
+}
+
+common.order_data_toJson_es = function ($, request, data) {
+    var appKey = common.get_preference($, "ESappKey", "aaaa");
+    var appSecret = common.get_preference($, "ESappSecret", "aaaa");
+
+    var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
+    // var bodyArray = common.arrayList();
+    // datas.forEach(function (data) {
+    var row = common.hashMap();
+    row.isDelete = data.isDelete;
+    row.orderNo = data.order_no;
+    row.incoTerm = data.inco_term;
+    // row.opiNo = data.opi_no;
+    row.customerPiNo = data.customer_pi_no;
+    row.customerName = data.customer_name;
+    row.orderType = data.order_type;
+    row.businessType = data.business_type;
+    row.laneType = data.lane_type;
+    row.workGroup = data.work_group;
+    row.executeBu = data.execute_bu;
+    row.owner = data.owner;
+    row.agentName = data.agent_name;
+    row.channel = data.channel;
+    row.totalQty = data.total_qty;
+    row.totalVolumn = data.total_volumn;
+    row.totalWeight = data.total_weight;
+    row.totalMw = data.total_mw;
+    row.shipLine = data.ship_line;
+    row.shipName = data.ship_name;
+    row.voyageNumber = data.voyage_number;
+    row.blNo = data.bl_no;
+    row.containerNo = data.container_no;
+    row.sealNo = data.seal_no;
+    row.originalEta = data.original_eta;
+    row.latestEta = data.latest_eta;
+    row.portOfSourceLocationName = data.source_port_name;
+    row.portOfSourceLocationCode = data.source_port_code;
+    row.sourceLocationId = data.source_location_id;
+    row.sourceLocationName = data.source_location_name;
+    row.sourLocationType = data.sour_location_type;
+    row.sourStockCode = data.sour_stock_code;
+    row.sourLocationCountry = data.sour_location_country;
+    row.sourLocationPostal = data.sour_location_postal;
+    row.sourLocationDescription = data.sour_location_description;
+    row.destLocationId = data.dest_location_id;
+    row.destLocationName = data.dest_location_name;
+    row.destLocationType = data.dest_location_type;
+    row.destStockCode = data.dest_stock_code;
+    row.destLocationCountry = data.dest_location_country;
+    row.destLocationPostal = data.dest_location_postal;
+    row.destLocationDescription = data.dest_location_description;
+    row.destLocationContact = data.dest_location_contact;
+    row.destLocationContactTel = data.dest_location_contact_tel;
+    row.destLocationContactEmail = data.dest_location_contact_email;
+    row.ownerRemark = data.owner_remark;
+    row.requestReleaseDate = data.request_release_date;
+    row.etd = data.etd;
+    row.atd = data.atd;
+    row.eta = data.eta;
+    row.ata = data.ata;
+    row.containerType = data.container_type;
+    row.totalPallets = data.total_pallets;
+    row.dischargeDate = data.discharge_date;
+    row.bu = data.bu;
+    row.dischargePortId = data.discharge_port_id;
+    row.dischargePortName = data.discharge_port_name;
+    row.bookingNo = data.booking_no;
+    row.sourcePortEtd = data.source_port_etd;
+    row.sourcePortAtd = data.source_port_atd;
+    var lineArray = common.arrayList();
+    data.lines.forEach(function (line) {
+        var line_row = common.hashMap();
+        line_row.orderLineNo = line.order_line_no;
+        line_row.releasesBatch = line.releases_batch;
+        line_row.lotNo = line.lot_no;
+        line_row.soNo = line.so_no;
+        line_row.soLineNo = line.so_line_no;
+        line_row.product = line.product;
+        line_row.productCategory1 = line.product_category1;
+        line_row.productCategory2 = line.product_category2;
+        line_row.productCategory3 = line.product_category3;
+        line_row.power = line.power;
+        line_row.pallets = line.pallets;
+        line_row.qtyPerPallet = line.qty_per_pallet;
+        line_row.qty = line.qty;
+        line_row.lineMw = line.line_mw;
+        line_row.weight = line.weight;
+        line_row.volumn = line.volumn;
+        line_row.soTax = line.so_tax;
+        // line_row.customerPiNo = line.customer_pi_no;
+        line_row.location = line.location;
+        line_row.watts = line.watts;
+        line_row.interCompanyPo = line.inter_company_po;
+        lineArray.add(line_row);
+    });
+    row.orderLineList = lineArray;
+    var attachmentArray = common.arrayList();
+    data.attachments.forEach(function (attachment) {
+        if (attachment.attachment) {
+            var file_list = attachment.attachment.split("|");
+            file_list.forEach(function (file) {
+                var attachment_row = common.hashMap();
+                attachment_row.attachmentLineNo = attachment.attachment_line_no;
+                attachment_row.attachmentType = attachment.attachment_type;
+                var file_split = file.split("=");
+                attachment_row.attachment = down_api + file_split[1];
+                attachmentArray.add(attachment_row);
+            });
+        }
+
+    });
+    if (attachmentArray.size() > 0) {
+        row.orderAttachmentList = attachmentArray;
+    }
+    var body_json = common.toJson(row);
+    var dt = common.dateFormart((new Date()), "yyyy-mm-dd hh:mi:ss");
+    var sign = common.getSignMD5(body_json + appSecret + dt);
+    request.bodyText(body_json, "application/json").header("appKey", appKey).header("requestDate", dt).header("signature", sign);
 }
 
 // 推送订单发放邮件给承运商

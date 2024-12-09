@@ -9,6 +9,7 @@ var DESKeySpec = Java.type("javax.crypto.spec.DESKeySpec");
 var SecretKeyFactory = Java.type("javax.crypto.SecretKeyFactory");
 var SecretKey = Java.type("javax.crypto.SecretKey");
 var Cipher = Java.type("javax.crypto.Cipher");
+var DigestUtils = Java.type("org.apache.commons.codec.digest.DigestUtils");
 
 common.getSign = function (sign_text, secret) {
     var secretKey_bytes = secret.getBytes(StandardCharsets.UTF_8);
@@ -19,6 +20,10 @@ common.getSign = function (sign_text, secret) {
     var sign = mac.doFinal(sign_bytes);
     sign = new String(Base64.getEncoder().encode(sign), StandardCharsets.UTF_8);
     return sign;
+}
+
+common.getSignMD5 = function (sign_text) {
+    return DigestUtils.md5Hex(sign_text);
 }
 
 common.external_interface_check = function ($, interface_code, user, password) {
