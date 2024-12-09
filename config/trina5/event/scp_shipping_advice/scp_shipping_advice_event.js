@@ -332,7 +332,7 @@ function scpStrIsNullOrEmpty(str) {
 common.get_dest_location_id=function($,contacts,tel,detail_address,customer,province,city){
 
     // 23-02-25 gaoyang customer去除特殊字符/截取15位字符
-    if (common.isNull(customer)!="") {
+    if (common.isNullOrEmpty(customer)!="") {
         customer = (common.excludeSpecial(customer)).substring(0,15);
     }
     var list=$.queryService.select("md_location_with_contact_query")
