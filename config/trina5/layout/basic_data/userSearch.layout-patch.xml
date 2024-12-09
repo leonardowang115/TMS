@@ -1,3 +1,0 @@
-<layout name="userSearch" listAutoHeight="true" title="用户管理" titleCode="menu.user-management" use="lw-search-layout" pageLayout="userPage" query="userQuery" keyFields="username">
-  <field patchType="override" patchTarget="common_name" name="common_name" title="姓名" use="lw-list-label" titleCode="model.common_name"/>
-</layout>

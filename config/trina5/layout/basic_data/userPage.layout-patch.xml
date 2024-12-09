@@ -1,5 +1,4 @@
 <layout name="userPage" title="用户管理" titleCode="menu.user-management" use="lw-page-layout" query="userQuery" searchLayout="userSearch">
-  <field patchType="override" patchTarget="common_name" name="common_name" title="姓名" use="lw-text" labelWidth="80px" titleCode="model.common_name"/>
   <form patchType="addAfter" patchTarget="lw-form" use="lw-form" title="关联信息">
     <field colspan="8" name="carrier_name" title="承运商" use="lw-auto" api="md_carrier_query/auto" selectionOnly="true" required="true">
       <attribute name="changedJs">

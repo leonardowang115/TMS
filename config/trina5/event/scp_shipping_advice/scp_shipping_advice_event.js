@@ -462,3 +462,21 @@ function checkShippingAdviceField($,header,lines,_row_nums) {
          }
     }
 }
+
+// 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
+var _isNullOrEmpty = function(obj) {
+    if (typeof(obj) == "undefined") {
+        return true
+    }
+    else if (obj == null) {
+        return true
+    }
+    else {
+        if (obj instanceof String && obj.trim().length() == 0) {
+            return true
+        }
+        else {
+            return false
+        }
+    }
+}

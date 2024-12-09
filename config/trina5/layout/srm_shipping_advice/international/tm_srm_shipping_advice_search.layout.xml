@@ -44,7 +44,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
       <lw-button-group title="导入导出" >
             <item title="导出托数据" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_pallet" />
             <item title="导出物料" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_goods" />
-            <item title="导出车/箱号" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_shipment" />
+            <item title="导出虚拟车次" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_shipment" />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_srm_shipping_advice_import" noSelection="true"/>
             <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_srm_shipping_advice_import,\tm_srm_shipping_advice_import_ac" noSelection="true" 
               afterActionEvents="tm_srm_shipping_advice_search.refresh">
@@ -115,9 +115,12 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_srm_shipping_advice_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_srm_shipping_advice_search.field.insert_user"/>
     </list>
-    <paging use="lw-paging" />
-      <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_search,tm_srm_shipping_advice_line_search" />
- 
+    <!-- <paging use="lw-paging" /> -->
+      <lw-list-footer pagingOptions="250,20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${ totle_weight.toFixed(3)}; 总体积=${ total_volume.toFixed(3)}; 塑料包材总含量=${ totle_plastic_packaging.toFixed(3)} " summaryFields="totle_weight,total_volume,totle_plastic_packaging" 
+         aggregationFields="totle_weight||sum,total_volume||sum,totle_plastic_packaging||sum" />
+
+    <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_search,tm_srm_shipping_advice_line_search" />
+
     <lw-panel name="addPanel" dialogSize="large" dialogTitle="国际装箱资料" isDialog="true" isPanel="true" >
          <lw-tabs filter="IncludeFilter" _include="tm_pack_information_international" />
     </lw-panel>

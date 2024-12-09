@@ -3,7 +3,7 @@
     <fields>
         <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
-        <string decimalPlaces="0" length="200" titleCode="model.tm_srm_shipment.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="车/箱号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_srm_shipment.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="虚拟车号"/>
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
