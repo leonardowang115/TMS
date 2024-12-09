@@ -546,13 +546,13 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
 
 
 /**
-* 查看明细数据--》查看托盘明细
-* 描述: 点击查看，查看托盘明细数据
+* 查看物料明细
+* 描述: 点击托盘查看，查看托盘对应的物料明细数据
 * @param $
 * @auth hss 20241025
 */
 actions.pallet_line_view_detailed = function($, namespace, request, response) {
-    logger.info("===================开始执行》查看明细数据========================")
+    logger.info("===================开始执行》查看物料明细数据========================")
     var queryService = $.getQueryService()
     var actionData = request.body;
     var aux = actionData.aux;//获取弹出框数据
@@ -560,6 +560,7 @@ actions.pallet_line_view_detailed = function($, namespace, request, response) {
     var list = common.arrayList(); //list存放dataset数据集
     //查询托盘明细
     var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", ids).findAll();
+    logger.info(data.size())
     list.addAll(data)
     //查询参数返回给费用明细页面
 	response.code = "dataset";
@@ -571,6 +572,33 @@ actions.pallet_line_view_detailed = function($, namespace, request, response) {
 	};
  }
 
+
+ /**
+* 托盘明细
+* 描述: 点击车次查看，查看托盘明细数据
+* @param $
+* @auth hss 20241025
+*/
+actions.shipment_pallet_detailed = function($, namespace, request, response) {
+    logger.info("===================开始执行》查看托盘明细数据========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var ids = aux.ids;
+    var list = common.arrayList(); //list存放dataset数据集
+    logger.info("ids==="+ids)
+    //查询托盘明细
+    var data =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", ids).findAll();
+    list.addAll(data)
+    //查询参数返回给托盘明细页面
+	response.code = "dataset";
+	response.data = {
+		name: "palletDetail",
+		value: {
+			"rows": list
+		}
+	};
+ }
 
  
 /**

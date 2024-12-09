@@ -1,13 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_srm_shipment_search" title="车次信息" titleCode="layout.tm_srm_shipment_search" use="lw-search-layout" query="tm_srm_shipment_query"
 keyFields="shipment_no,batch_no" loadData="true">
+      <dataset name="palletDetail" create="true" multiRows="true">
+	  </dataset>
     <toolbar use="lw-search-form">
      <button title="发放" use="lw-button"  event="action" action="srm_grant_create_order" dialogSize="tiny" confirmMessage="确定发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_shipment_search.button.srm_grant_create_order" /> 
     <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_shipment_search.button.srm_cancel_create_order" />         
     </toolbar>
-    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
+    <list use="lw-list" name="date" index="true" multiple="false" editColumn="false" viewColumn="false" height="350">
+      <button  title="明细" use="lw-list-button" event="action" action="shipment_pallet_detailed"  afterActionEvents="palletShipment.showDialog" 
+            width="40" titleCode="layout.tm_srm_shipment_search.button.shipment_pallet_detailed">
+            <attribute name="onClickJs">
+                <![CDATA[
+                    $$.tm_srm_shipment_search.id=$.id;
+                      ]]>
+            </attribute>
+             <attribute name="auxJs">
+                <![CDATA[
+                    console.log("===auxJs====")
+                    var id=$$.tm_srm_shipment_search.id;
+                    var aux={ids:id}
+                    aux;
+                ]]>
+        </attribute>
+       </button>
         <field use="lw-list-label" width="150" name="shipment_no" title="车/箱号" titleCode="layout.tm_srm_shipment_search.field.shipment_no"/>
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_shipment_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_shipment_search.field.order_type"/>
@@ -25,4 +43,32 @@ keyFields="shipment_no,batch_no" loadData="true">
         <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_srm_shipment_search.field.update_user"/>
     </list>
     <paging use="lw-paging" />
+    <!-- 托盘明细-->
+     <lw-panel name="palletShipment" dialogSize="large" dialogTitle="托盘明细" isDialog="true" isPanel="true" >
+       <layout name="tm_srm_shipment_pallet_search" use="lw-inner-search" query="tm_srm_packing" datasetName="palletDetail" colspan="16"  loaddata="false">        
+           <list use="lw-list" datasetName="palletDetail" name="date" index="true" multiple="true" editColumn="false" viewColumn="false">
+                <field use="lw-list-label" width="150" name="order_no" title="装箱单号" titleCode="layout.tm_srm_shipment_pallet_search.field.order_no" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_srm_shipment_pallet_search.field.pallet_number" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="st__shipment_no" title="车/箱号" titleCode="layout.tm_srm_shipment_pallet_search.field.st__shipment_no" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="110" name="grant_status" title="是否发放" titleCode="layout.tm_srm_shipment_pallet_search.field.grant_status" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_shipment_pallet_search.field.business_type" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_shipment_pallet_search.field.order_type" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_srm_shipment_pallet_search.field.project_code" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipment_pallet_search.field.batch_no" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="site_no" title="地块" titleCode="layout.tm_srm_shipment_pallet_search.field.site_no" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_srm_shipment_pallet_search.field.supplier" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_srm_shipment_pallet_search.field.source_location_name" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="number" title="集装箱/车数" titleCode="layout.tm_srm_shipment_pallet_search.field.number" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="equipment" title="车型/箱型" titleCode="layout.tm_srm_shipment_pallet_search.field.equipment" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_srm_shipment_pallet_search.field.package_type" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_srm_shipment_pallet_search.field.total_weight" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="volume_per_allet" title="体积(m³)" titleCode="layout.tm_srm_shipment_pallet_search.field.volume_per_allet" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="length" title="长" titleCode="layout.tm_srm_shipment_pallet_search.field.length" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="width" title="宽" titleCode="layout.tm_srm_shipment_pallet_search.field.width" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="height" title="高" titleCode="layout.tm_srm_shipment_pallet_search.field.height" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_srm_shipment_pallet_search.field.plastic_packaging_material" ignoreNameCheck="true"/>
+            </list>
+            <paging use="lw-paging"/>
+         </layout> 
+    </lw-panel>
 </layout>
