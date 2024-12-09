@@ -295,12 +295,12 @@ common.order_push_es = function ($, row, response) {
 
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
     if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", "ES").set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", "EasySent").set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
         log_status = "SUCCESS";
     } else {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", "ES").set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", "EasySent").set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
         log_status = "ERROR";
@@ -329,7 +329,7 @@ common.order_data_toJson_es2 = function ($, data) {
     row.laneType = data.lane_type;
     row.workGroup = data.work_group;
     row.executeBu = data.execute_bu;
-    row.owner = data.owner;
+    row.owner = "trina";// 固定值trina
     row.agentName = data.agent_name;
     row.channel = data.channel;
     row.totalQty = data.total_qty;
@@ -559,8 +559,8 @@ common.send_release_email_to_carrier = function ($, row) {
             var title = "天合光能订单【" + row.order_no + "】已发放";// 邮件标题
             var email_code = "eu_email_account";// 邮件发送配置
             var tms_url = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080");
-            var content = row.email_content;
-            // var content = "<p>" + row.agent_name + "：</p><p/><p>您好！你公司的订单【" + row.order_no + "】已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
+            // var content = row.email_content;
+            var content = "<p>" + row.agent_name + "：</p><p/><p>您好！你公司的订单【" + row.order_no + "】已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系。</p>";// 邮件内容设置
             messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
         }
     }
