@@ -115,7 +115,7 @@ common.insert_interface_log = function ($, code, type, status, error_type, reque
     }
     logLineMap.request_data = request_data;
     logLineMap.response_data = response_data;
-    logLineMap.error_data = error_data;
+    logLineMap.error_data = error_data||"";
     logLineMap.biz_key = biz_key;
     $.queryService.insert("adapter_log_line", logLineMap); // 插入数据
 }
