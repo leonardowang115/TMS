@@ -17,6 +17,8 @@
                 <field use="lw-list-label" width="120" name="power" title="功率" titleCode="layout.tm_bpm_shipping_advice_search_line.field.power" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="lot_no" title="柜号" titleCode="layout.tm_bpm_shipping_advice_search_line.field.lot_no" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="200" name="qty" title="数量" titleCode="layout.tm_bpm_shipping_advice_search_line.field.qty" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="200" name="released_qty" title="已发放数量" titleCode="layout.tm_bpm_shipping_advice_search_line.field.released_qty" ignoreNameCheck="true"/>
+                <field use="lw-list-number" width="200" name="unreleased_qty" title="发放数量" titleCode="layout.tm_bpm_shipping_advice_search_line.field.unreleased_qty" ignoreNameCheck="true" enabledJs="true" required="true"/>
                 <field use="lw-list-label" width="120" name="pallets" title="托盘数" titleCode="layout.tm_bpm_shipping_advice_search_line.field.pallets" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="qty_per_pallet" title="单拖片数" titleCode="layout.tm_bpm_shipping_advice_search_line.field.qty_per_pallet" ignoreNameCheck="true" enabledJs="true" required="true"/>
                 <field use="lw-list-label" width="120" name="ctr" title="CTR" titleCode="layout.tm_bpm_shipping_advice_search_line.field.ctr" ignoreNameCheck="true"/>

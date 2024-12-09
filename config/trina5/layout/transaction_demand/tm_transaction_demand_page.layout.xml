@@ -10,7 +10,7 @@
         <field name="execute_bu" title="BU" use="lw-auto" valueField="code" colspan="6"  titleCode="layout.tm_transaction_demand_page.execute_bu"  ignoreNameCheck="true" api="md_org_businessunit_query/auto" selectionOnly="true" enabled="true" required="true">
             <attribute name="matchFields" value="code"/>
             <attribute name="copyFrom" value="code"/>
-            <attribute name="copyTo" value="code"/>
+            <attribute name="copyTo" value="execute_bu"/>
         </field>
         <lw-select name="status" title="状态" titleCode="layout.tm_transaction_demand_page.status" colspan="6"  enabled="false" required="true"  category ="transaction_demand_status"  />
         <lw-select name="transportation_type" title="运输类型" titleCode="layout.tm_transaction_demand_page.transportation_type" colspan="6"  enabled="true" required="true"  category ="transportation_type"  />
