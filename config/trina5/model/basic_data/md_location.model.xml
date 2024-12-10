@@ -40,6 +40,9 @@
         <string decimalPlaces="0" length="200" name="warehouse_id" titleCode="model.md_location.warehouse_id" nullable="true" primaryKey="false" verboseName="所属仓库ID"/>
         <string decimalPlaces="0" length="200" name="warehouse_name" titleCode="model.md_location.warehouse_name" nullable="true" primaryKey="false" verboseName="所属仓库名称"/>
         <string decimalPlaces="0" length="200" name="warehouse_code" titleCode="model.md_location.warehouse_code" nullable="true" primaryKey="false" verboseName="所属仓库编码"/>
+        <string decimalPlaces="0" length="200" name="supplier_id" titleCode="model.md_location.supplier_id" nullable="true" primaryKey="false" verboseName="所属供应商ID"/>
+        <string decimalPlaces="0" length="200" name="supplier_name" titleCode="model.md_location.supplier_name" nullable="true" primaryKey="false" verboseName="所属供应商名称"/>
+        <string decimalPlaces="0" length="200" name="supplier_code" titleCode="model.md_location.supplier_code" nullable="true" primaryKey="false" verboseName="所属供应商编码"/>
         <string decimalPlaces="0" length="200" name="party_id" titleCode="model.md_location.party_id" nullable="true" primaryKey="false" verboseName="参与者ID"/>
         <string decimalPlaces="0" length="200" name="party_name" titleCode="model.md_location.party_name" nullable="true" primaryKey="false" verboseName="参与者名称"/>
         <string decimalPlaces="0" length="200" name="party_code" titleCode="model.md_location.party_code" nullable="true" primaryKey="false" verboseName="参与者代码"/>

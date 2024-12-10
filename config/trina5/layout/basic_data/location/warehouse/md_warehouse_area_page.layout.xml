@@ -11,7 +11,7 @@
       <lw-text name="english_name" title="英文全称" titleCode="layout.md_warehouse_area_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
       <lw-empty colspan="24"/>
 
-      <lw-auto name="warehouse_name" title="所属仓库" titleCode="layout.md_warehouse_area_page.field.warehouse_name" api="md_warehouse_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true">
+      <lw-auto name="warehouse_name" title="所属仓库" titleCode="layout.md_warehouse_area_page.field.warehouse_name" api="md_warehouse_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" selectionOnly="true">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="id,name,code"></attribute>

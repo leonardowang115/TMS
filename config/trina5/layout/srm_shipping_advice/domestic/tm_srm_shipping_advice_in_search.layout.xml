@@ -46,6 +46,8 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
             ]]>
         </attribute>
       </button>  
+       <button title="生成调拨单(国内)" use="lw-button"  event="action" action="create_transfer_order_in"  dialogSize="tiny" confirmMessage="确定生成调拨单吗！" afterActionEvents="tm_srm_shipping_advice_in_search.refresh"
+            titleCode="layout.tm_srm_shipping_advice_in_search.button.create_transfer_order_in" />   
       <lw-button-group title="导入导出" >
             <item title="导出托数据" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_pallet" />
             <item title="导出物料" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_goods" />

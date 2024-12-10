@@ -600,7 +600,115 @@ actions.shipment_pallet_detailed = function($, namespace, request, response) {
 	};
  }
 
+
+/**
+* 生成调拨单(国际)
+* 描述: 国际支架调拨把发货通知的头和明细都复制到国内发货通知页面，业务类型改成调拨业务，订单类型改为国内支架
+* @param $
+* @auth hss 20241202
+*/
+actions.create_transfer_order_out = function($, namespace, request, response) {
+    logger.info("===================生成调拨单(国际)========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var headMap = common.hashMap();
+    logger.info("国际========="+rows.size())
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+         //生成发货通知表、托盘明细表、物料明细表
+         row.put("order_type","国内支架");//国际变成国内
+         row.put("business_type","调拨业务");//业务变成调拨
+         //1、插入头数据
+         $.queryService.insert("tm_srm_shipping_advice", row); 
+         //2、查询物料明细,并插入
+         var linesList =$.queryService.select("tm_srm_shipping_advice_line").eq("shipping_advice_id", row.id).findAll();
+         $.queryService.batchInsert("tm_srm_shipping_advice_line", linesList);
+        //3、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
+        var palletLits =$.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).findAll();
+        $.queryService.insert("tm_srm_packing", packDate); 
+        //4、插入对应托盘料号
+        palletLits.forEach(function(aux){
+            //查询装箱资料料号明细，并插入
+            var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
+            $.queryService.batchInsert("tm_srm_packing_line", data);
+        });
+     });
+}
+
+/**
+* 生成调拨单(国内)
+* 描述: 国内支架调拨只在对应的头下面复制生成明细，业务类型改为调拨业务。原明细保留
+* @param $
+* @auth hss 20241202
+*/
+actions.create_transfer_order_in = function($, namespace, request, response) {
+    logger.info("===================生成调拨单(国内)========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    logger.info("国内========="+rows.size())
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+        //生成发货通知表、托盘明细表
+        //1、查询物料明细,并插入
+        var linesList =$.queryService.select("tm_srm_shipping_advice_line").eq("shipping_advice_id", row.id).findAll();
+        $.queryService.batchInsert("tm_srm_shipping_advice_line", linesList);
+        //3、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
+        var palletLits =$.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).findAll();
+        $.queryService.insert("tm_srm_packing", packDate); 
+        //4、插入对应托盘料号
+        palletLits.forEach(function(aux){
+            //查询装箱资料料号明细，并插入
+            var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
+            $.queryService.batchInsert("tm_srm_packing_line", data);
+        });
+        //业务类型改为调拨业务
+        $.queryService.createUpdate("tm_srm_packing").set("business_type", "调拨业务").eq("id", row.id).update();
+    });
+
+}
  
+/**
+* srm装箱更新
+* 描述: TMS->SRM; TMS请求SRM接口,更新srm装箱表相关信息;
+* @param $ 
+* @auth hss 20241209
+*/
+actions.srm_update_packing = function($, namespace, request, response) {
+    logger.info("===================srm装箱更新========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    logger.info("国内========="+rows.size())
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+       //===调用公共方法====
+       common.srm_update_pack_information ($, row, "dismiss");
+    });
+}
+
+/**
+* srm装箱更新-公共方法
+* 描述: TMS->SRM; TMS请求SRM接口,更新srm装箱表相关信息;
+* @param $ 
+* @auth hss 20241209
+*/
+common.srm_update_pack_information = function ($, srmP, status) {
+    logger.info("=========srm_update_pack_information=============");
+    var srmMap = common.hashMap();
+        srmMap.put("packingId", Number(srmP.srm_id));//Long  packingId;装箱资料唯一标识
+        srmMap.put("status", status);//dismiss驳回;pass审核通过
+      logger.info("=========srmMap============="+common.toJson(srmMap));
+         //调用接口
+       var result = $.getSpringBean("AdapterProtocolService").output("", "srm_pack_information_update",srmMap);
+        result= JSON.parse(result);
+        logger.info("=========srmMap============="+common.toJson(result));
+     //调用过公共日志接口方法   
+    common.insertInterfaceLogCommon ($,"tm_interface_log","srm_pack_information_update","SRM装箱资料表更新",common.toJson(srmMap),result,"SRM")   
+}
+
+  
 /**
 * srm发放--》发放(根据srm车次信息发放)
 * 描述: 选择车次信息,根据srm车次信息进行发放,生成运输订单(仅限国内, 国外生成order_base)

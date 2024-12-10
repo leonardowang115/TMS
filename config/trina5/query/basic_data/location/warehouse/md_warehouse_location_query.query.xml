@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_warehouse_location_query" model="md_location" verboseName="库位" sql="md_warehouse_location_query.type = 'warehouse_location'">
+    <join fetch="id,code,name" localKey="supplier_id" model="md_party" name="sp" referKey="id" title="供应商">
+       <moreRelationKey referKey="type" value=" 'supplier' "/>
+    </join>
+    <join fetch="id,name,code" localKey="id" model="md_warehouse_area_auto" name="kq" referKey="warehouse_id" title="库位"/>
+</query>
