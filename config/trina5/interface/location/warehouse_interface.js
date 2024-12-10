@@ -160,3 +160,4 @@ httpHandlers.warehouse_address = {
     }
 }
 httpHandlers.warehouse_address.user = "DEFAULT.ADMIN"
+httpHandlers.warehouse_address.transaction = true

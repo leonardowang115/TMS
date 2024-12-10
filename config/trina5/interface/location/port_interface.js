@@ -95,3 +95,4 @@ httpHandlers.port_address = {
     }
 }
 httpHandlers.port_address.user = "DEFAULT.ADMIN"
+httpHandlers.port_address.transaction = true

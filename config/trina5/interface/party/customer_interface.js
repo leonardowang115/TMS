@@ -133,3 +133,4 @@ httpHandlers.customer_basic= {
     }
 }
 httpHandlers.customer_basic.user = "DEFAULT.ADMIN"
+httpHandlers.customer_basic.transaction = true
