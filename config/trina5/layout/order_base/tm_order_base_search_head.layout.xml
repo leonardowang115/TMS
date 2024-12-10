@@ -489,11 +489,11 @@
         <field use="lw-list-label" width="100" name="on_board_time" title="On board 日期" type="date" titleCode="layout.tm_order_base_search_head.field.on_board_time"/>
         <field use="lw-list-label" width="100" name="loading_upload_status_label" title="提单上传状态" titleCode="layout.tm_order_base_search_head.field.loading_upload_status_label"/>
 
-        <field use="lw-list-label" width="100" name="portofl__code" title="起运港" titleCode="layout.tm_order_base_search_head.field.portofl__code"/>
-        <field use="lw-list-label" width="100" name="portofd__code" title="目的港" titleCode="layout.tm_order_base_search_head.field.portofd__code"/>
+        <field use="lw-list-label" width="100" name="portofl__name" title="起运港" titleCode="layout.tm_order_base_search_head.field.portofl__code"/>
+        <field use="lw-list-label" width="100" name="portofd__name" title="目的港" titleCode="layout.tm_order_base_search_head.field.portofd__code"/>
         <field use="lw-list-label" width="100" name="portofd__route" title="航线" titleCode="layout.tm_order_base_search_head.field.portofd__route"/>
-        <field use="lw-list-label" width="100" name="sour__code" title="始发地" titleCode="layout.tm_order_base_search_head.field.sour__code"/>
-        <field use="lw-list-label" width="100" name="dest__code" title="目的地" titleCode="layout.tm_order_base_search_head.field.dest__code"/>
+        <field use="lw-list-label" width="100" name="sour__name" title="始发地" titleCode="layout.tm_order_base_search_head.field.sour__code"/>
+        <field use="lw-list-label" width="100" name="dest__name" title="目的地" titleCode="layout.tm_order_base_search_head.field.dest__code"/>
         <field use="lw-list-label" width="120" name="require_etd" type="date" title="要求ETD" titleCode="layout.tm_order_base_search_head.field.require_etd"/>
         <field use="lw-list-label" width="120" name="require_eta" type="date" title="要求ETA" titleCode="layout.tm_order_base_search_head.field.require_eta"/>
         <field use="lw-list-label" width="120" name="destination_port_free_date" title="目的港免箱期" titleCode="layout.tm_order_base_search_head.field.destination_port_free_date"/>
