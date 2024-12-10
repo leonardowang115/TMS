@@ -66,7 +66,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.status = "New";
             rowNew.agent_sys_status = "New";
             rowNew.bu = "EUMU";//执行BU默认EUMU
-            rowNew.opi_no = row.order__opi_no;
+            // rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
             rowNew.inco_term = row.order__inco_term;
             rowNew.order_type = row.order__order_type;
@@ -113,10 +113,10 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
             rowNew.last_update_date = $.now();
-            rowNew.opi_no = row.order__opi_no;
+            // rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
             rowNew.inco_term = row.order__inco_term;
-            rowNew.execute_bu = row.order__execute_bu;
+            // rowNew.execute_bu = row.order__execute_bu;
             rowNew.order_type = row.order__order_type;
             rowNew.business_type = row.order__business_type;
             rowNew.work_group = row.order__work_group;
@@ -240,7 +240,7 @@ common.order_import_check = function ($, import_data) {
         else if (import_data.order__channel == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
             lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch为空（Channel为UTILITY时，Releases Batch 必填）");
         }
-        else if (import_data.order__channel != "UTILITY" && !import_data.batch) {// channel为Utility时，Releases Batch 必填
+        else if (import_data.order__channel == "DISTRIBUTION" && !import_data.lot_no) {// channel为DISTRIBUTION时，lot_no(Batch) 必填
             lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel为DISTRIBUTION时，Batch必填）");
         }
     }
@@ -401,10 +401,10 @@ actions.in_order_interface_import = function ($, namespace, request, response) {
         rowOrderNew.last_update_date = $.now();
         rowOrderNew.agent_sys_status = "New";
         rowOrderNew.inco_term = row.incoTerm;
-        rowOrderNew.opi_no = row.opiNo;
+        // rowOrderNew.opi_no = row.opiNo;
         rowOrderNew.customer_pi_no = row.customerPiNo;
         rowOrderNew.customer_name = row.customerName;
-        rowOrderNew.execute_bu = row.executeBu;
+        rowOrderNew.bu = row.executeBu;
         rowOrderNew.work_group = row.workGroup;
         rowOrderNew.order_type = row.orderType;
         rowOrderNew.business_type = row.businessType;
@@ -784,7 +784,7 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
         rowOrderNew.bu = "EUMU";//执行BU默认EUMU
         rowOrderNew.cn_shipment_id = row.id;
         rowOrderNew.cn_shipment_no = row.shipment_no;// 记录国内运单id和单号
-        rowOrderNew.opi_no = row.pi_no;// PO号 
+        // rowOrderNew.opi_no = row.pi_no;// PO号 
         rowOrderNew.booking_no = row.booking_no //订舱号
         rowOrderNew.source_port_etd = row.m_etd;// 中国港口预计离港时间
         rowOrderNew.source_port_atd = row.m_atd;// 中国港口实际离港时间
