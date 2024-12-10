@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="tm_order_base" name="tm_order_base_query" verboseName="tm_order_base_query" sql="">
 
-    <join fetch="code" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地ID"/>
-    <join fetch="code" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地ID"/>
-    <join fetch="code,port_code" localKey="port_of_source_location_id" model="md_location" name="portofl" referKey="id" title="起运港ID"/>
-    <join fetch="code,route,port_code" localKey="port_of_dest_location_id" model="md_location" name="portofd" referKey="id" title="到货港ID"/>
+    <join fetch="code,name" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地ID"/>
+    <join fetch="code,name" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地ID"/>
+    <join fetch="code,port_code,name" localKey="port_of_source_location_id" model="md_location" name="portofl" referKey="id" title="起运港ID"/>
+    <join fetch="code,route,port_code,name" localKey="port_of_dest_location_id" model="md_location" name="portofd" referKey="id" title="到货港ID"/>
 
     <join fetch="code" localKey="equipment_group" model="md_equipment" name="equipment" referKey="id" title="车厢车型"/>
 

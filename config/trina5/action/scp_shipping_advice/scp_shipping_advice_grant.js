@@ -215,8 +215,9 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("max_model",linesData[i].max_model) //最大车型
         order_base_line_map.put("arrival_quantity",linesData[i].arrival_quantity) //每天到货量
         order_base_line_map.put("is_mixed",linesData[i].is_mixed) //能否混装
-        order_base_line_map.put("reservoir_area_name",linesData[i].reservoir_area) //库区
+        order_base_line_map.put("reservoir_area",linesData[i].reservoir_area) //库区
         order_base_line_map.put("reservoir_area_id",linesData[i].reservoir_area_id) //库区id
+        order_base_line_map.put("reservoir_area_code",linesData[i].reservoir_area_code) //库区code
         order_base_line_map.put("terminal_customer",linesData[i].terminal_customer);  //最终客户
         order_base_line_map.put("new_ac_set",linesData[i].ac_set) //账套
         order_base_line_map.put("supplier",linesData[i].supplier_name) //供应商
