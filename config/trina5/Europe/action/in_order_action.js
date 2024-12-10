@@ -240,8 +240,8 @@ common.order_import_check = function ($, import_data) {
         else if (import_data.order__channel == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
             lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch为空（Channel为UTILITY时，Releases Batch 必填）");
         }
-        else if (import_data.order__channel != "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
-            lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel非UTILITY时，Batch必填）");
+        else if (import_data.order__channel != "UTILITY" && !import_data.batch) {// channel为Utility时，Releases Batch 必填
+            lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel为DISTRIBUTION时，Batch必填）");
         }
     }
     if (!import_data.request_release_date) {
