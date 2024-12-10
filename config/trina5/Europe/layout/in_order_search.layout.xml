@@ -97,9 +97,6 @@
     <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_search.release_count" width="100"/>
     <field use="lw-list-label" name="owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
     <field use="lw-list-label" name="owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="120"/>
-    <field use="lw-list-label" name="booking_no" title="订舱号" titleCode="layout.in_order_search.booking_no" width="100"/>
-    <field use="lw-list-label" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_search.source_port_etd" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
-    <field use="lw-list-label" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_search.source_port_atd" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
     <field use="lw-list-label" name="insert_user_common_name" title="创建人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
@@ -229,6 +226,7 @@
           <field use="lw-list-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_search.sour_location_type" width="100" category="location_type_eumu" enabled="false"/>
           <field use="lw-list-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_shipment_search.dest_location_type" width="100" category="location_type_eumu" enabled="false"/>
           <field use="lw-list-label" name="dest_location_description" title="目的地地址" titleCode="layout.in_shipment_search.dest_location_description" width="100"/>
+        
           <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
           <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
         </list>

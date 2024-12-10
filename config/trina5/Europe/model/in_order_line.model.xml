@@ -32,7 +32,24 @@
         <bigInteger name="cn_shipment_landbox_id" verboseName="国内运单装箱ID" titleCode="model.in_shipment_line.cn_shipment_landbox_id" />
         <dateTime name="request_release_date" verboseName="要求放货日期" titleCode="model.in_order.request_release_date" nullable="true" />
         <string name="bl_no" verboseName="提单号" length="100" titleCode="model.in_order.bl_no" nullable="true" />
-
+        <string name="ship_line" verboseName="航线(船公司)" length="100" titleCode="model.in_order_line.ship_line" />
+        <string name="ship_name" verboseName="船名" length="100" titleCode="model.in_order_line.ship_name" />
+        <string name="voyage_number" verboseName="航次" length="100" titleCode="model.in_order_line.voyage_number" />
+        <string name="booking_no" verboseName="订舱号" length="100" titleCode="model.in_order_line.booking_no" />
+        <string name="container_type" verboseName="集装箱类型" length="100" titleCode="model.in_order_line.container_type" />
+        <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.in_order_line.container_no" />
+        <string name="seal_no" verboseName="铅封号" length="100" titleCode="model.in_order_line.seal_no" />
+        <dateTime name="original_eta" verboseName="原始预计到达日期" titleCode="model.in_order_line.original_eta" />
+        <dateTime name="latest_eta" verboseName="最新预期到达日期" titleCode="model.in_order_line.latest_eta" />
+        <string name="cn_source_port_id" verboseName="中国起运港ID" length="100" titleCode="model.in_order_line.cn_source_port_id" />
+        <string name="cn_source_port_name" verboseName="中国起运港" length="100" titleCode="model.in_order_line.cn_source_port_name" />
+        <dateTime name="source_port_etd" verboseName="中国港口预计离港时间" titleCode="model.in_order_line.source_port_etd" />
+        <dateTime name="source_port_atd" verboseName="中国港口实际离港时间" titleCode="model.in_order_line.source_port_atd" />
+        <string name="rma_work_order_id" verboseName="工单号" length="100" titleCode="model.in_order_line.rma_work_order_id" />
+        <string name="rma_reservation_no" verboseName="RMA号" length="100" titleCode="model.in_order_line.rma_reservation_no" />
+        <string name="rma_stock_type" verboseName="仓库类型" length="100" titleCode="model.in_order_line.rma_stock_type" />
+        <string name="rma_whseid" verboseName="仓库编码" length="100" titleCode="model.in_order_line.rma_whseid" />
+        <string name="rma_currency" verboseName="币种" length="100" titleCode="model.in_order_line.rma_currency" />
     </fields>
     <indices>
         <index>

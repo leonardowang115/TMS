@@ -161,7 +161,7 @@ common.create_shipment = function ($, location_type_map, aux, orderRow, lineRows
     var rowshipmentNew = common.hashMap();
     rowshipmentNew.data_source = "manual";
     rowshipmentNew.last_update_date = $.now();
-    rowshipmentNew.execute_bu = orderRow.execute_bu;
+    rowshipmentNew.execute_bu = orderRow.bu;
     rowshipmentNew.agent_id = orderRow.agent_id;
     rowshipmentNew.agent_name = orderRow.agent_name;
     rowshipmentNew.order_type = orderRow.order_type;
@@ -190,8 +190,6 @@ common.create_shipment = function ($, location_type_map, aux, orderRow, lineRows
     rowshipmentNew.truck_mode = aux.truck_mode;
     rowshipmentNew.sour_location_type = location_type_map.sour_location_type;
     rowshipmentNew.dest_location_type = location_type_map.dest_location_type;
-
-
     $.queryService.insert("in_shipment", rowshipmentNew);
 
     var lines = common.arrayList();

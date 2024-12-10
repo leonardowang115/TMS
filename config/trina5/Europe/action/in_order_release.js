@@ -116,10 +116,10 @@ actions.in_order_cancel = function ($, namespace, request, response) {
             if (row.agent_name == "HIH") {
                 common.order_push_hih_revocation($, row, response);
                 common.send_cancel_release_email_to_carrier($, row);
-            }if (row.agent_name == "EasySent") {
+            } if (row.agent_name == "EasySent") {
                 common.order_push_es_cancel($, row, response);
                 common.send_cancel_release_email_to_carrier($, row);
-            }  else {
+            } else {
                 throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
             }
         }
@@ -168,14 +168,11 @@ common.order_data_toJson = function ($, request, data) {
     row.isDelete = data.isDelete;
     row.orderNo = data.order_no;
     row.incoTerm = data.inco_term;
-    // row.opiNo = data.opi_no;
     row.customerPiNo = data.customer_pi_no;
     row.customerName = data.customer_name;
     row.orderType = data.order_type;
     row.businessType = data.business_type;
     row.laneType = data.lane_type;
-    row.workGroup = data.work_group;
-    row.executeBu = data.execute_bu;
     row.owner = data.owner;
     row.agentName = data.agent_name;
     row.channel = data.channel;
@@ -183,26 +180,14 @@ common.order_data_toJson = function ($, request, data) {
     row.totalVolumn = data.total_volumn;
     row.totalWeight = data.total_weight;
     row.totalMw = data.total_mw;
-    row.shipLine = data.ship_line;
-    row.shipName = data.ship_name;
-    row.voyageNumber = data.voyage_number;
-    row.blNo = data.bl_no;
-    row.containerNo = data.container_no;
-    row.sealNo = data.seal_no;
-    row.originalEta = data.original_eta;
-    row.latestEta = data.latest_eta;
-    row.portOfSourceLocationName = data.source_port_name;
-    row.portOfSourceLocationCode = data.source_port_code;
-    row.sourceLocationId = data.source_location_id;
     row.sourceLocationName = data.source_location_name;
+    row.sourceStockCode = data.sour_stock_code;
+    row.sourcePortCode = data.source_port_code;
     row.sourLocationType = data.sour_location_type;
-    row.sourStockCode = data.sour_stock_code;
     row.sourLocationCountry = data.sour_location_country;
     row.sourLocationPostal = data.sour_location_postal;
     row.sourLocationDescription = data.sour_location_description;
-    row.destLocationId = data.dest_location_id;
     row.destLocationName = data.dest_location_name;
-    row.destLocationType = data.dest_location_type;
     row.destStockCode = data.dest_stock_code;
     row.destLocationCountry = data.dest_location_country;
     row.destLocationPostal = data.dest_location_postal;
@@ -211,24 +196,17 @@ common.order_data_toJson = function ($, request, data) {
     row.destLocationContactTel = data.dest_location_contact_tel;
     row.destLocationContactEmail = data.dest_location_contact_email;
     row.ownerRemark = data.owner_remark;
-    row.requestReleaseDate = data.request_release_date;
-    row.etd = data.etd;
-    row.atd = data.atd;
-    row.eta = data.eta;
-    row.ata = data.ata;
-    row.containerType = data.container_type;
-    row.totalPallets = data.total_pallets;
-    row.dischargeDate = data.discharge_date;
-    row.bu = data.bu;
-    row.dischargePortId = data.discharge_port_id;
-    row.dischargePortName = data.discharge_port_name;
-    row.bookingNo = data.booking_no;
-    row.sourcePortEtd = data.source_port_etd;
-    row.sourcePortAtd = data.source_port_atd;
+    //RMA
+    row.SNID = data.rma_sn_id;
+    row.RMANo = data.rma_no;
+    row.destLocationContact2 = data.rma_dest_contact2;
+    row.destLocationContact3 = data.rma_dest_contact3;
+    row.CsCode = data.rma_cs_code;
     var lineArray = common.arrayList();
     data.lines.forEach(function (line) {
         var line_row = common.hashMap();
         line_row.orderLineNo = line.order_line_no;
+        line_row.requestReleaseDate = common.dateFormart(line.request_release_date, "yyyy-mm-dd hh:mi:ss");
         line_row.releasesBatch = line.releases_batch;
         line_row.lotNo = line.lot_no;
         line_row.soNo = line.so_no;
@@ -245,10 +223,27 @@ common.order_data_toJson = function ($, request, data) {
         line_row.weight = line.weight;
         line_row.volumn = line.volumn;
         line_row.soTax = line.so_tax;
-        // line_row.customerPiNo = line.customer_pi_no;
         line_row.location = line.location;
         line_row.watts = line.watts;
-        line_row.interCompanyPo = line.inter_company_po;
+        line_row.opiNo = line.inter_company_po;
+        line_row.shipLine = line.ship_line;
+        line_row.shipName = line.ship_name;
+        line_row.voyageNumber = line.voyage_number;
+        line_row.blNo = line.bl_no;
+        line_row.bookingNo = line.booking_no;
+        line_row.containerNo = line.container_no;
+        line_row.sealNo = line.seal_no;
+        line_row.originalETA = common.dateFormart(line.original_eta, "yyyy-mm-dd hh:mi:ss");
+        line_row.latestETA = common.dateFormart(line.latest_eta, "yyyy-mm-dd hh:mi:ss");
+        line_row.portOfSourceLocationCode = line.cn_source_port_id;
+        line_row.portOfSourceLocationName = line.cn_source_port_name;
+        line_row.SourcePortEtd = common.dateFormart(line.source_port_etd, "yyyy-mm-dd hh:mi:ss");
+        line_row.SourcePortAtd = common.dateFormart(line.source_port_atd, "yyyy-mm-dd hh:mi:ss");
+        line_row.WorkOrderID = line.rma_work_order_id;
+        line_row.ReservationNo = line.rma_reservation_no;
+        line_row.StockType = line.rma_stock_type;
+        line_row.Whseid = line.rma_whseid;
+        line_row.Currency = line.rma_currency;
         lineArray.add(line_row);
     });
     row.tmsOrderDetailItemList = lineArray;
@@ -352,6 +347,7 @@ common.order_push_es_cancel = function ($, row, response) {
     common.insert_interface_log($, "order_release_es", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
 }
 
+// 推送订单给ES时将订单的map转换为json,使用HTTPREQUEST推送
 common.order_data_toJson_es2 = function ($, data) {
     var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // var bodyArray = common.arrayList();
@@ -360,14 +356,11 @@ common.order_data_toJson_es2 = function ($, data) {
     row.isDelete = data.isDelete;
     row.orderNo = data.order_no;
     row.incoTerm = data.inco_term;
-    // row.opiNo = data.opi_no;
     row.customerPiNo = data.customer_pi_no;
     row.customerName = data.customer_name;
     row.orderType = data.order_type;
     row.businessType = data.business_type;
     row.laneType = data.lane_type;
-    row.workGroup = data.work_group;
-    row.executeBu = data.execute_bu;
     row.owner = "Trina";// 固定值Trina
     row.agentName = data.agent_name;
     row.channel = data.channel;
@@ -375,26 +368,14 @@ common.order_data_toJson_es2 = function ($, data) {
     row.totalVolumn = data.total_volumn;
     row.totalWeight = data.total_weight;
     row.totalMw = data.total_mw;
-    row.shipLine = data.ship_line;
-    row.shipName = data.ship_name;
-    row.voyageNumber = data.voyage_number;
-    row.blNo = data.bl_no;
-    row.containerNo = data.container_no;
-    row.sealNo = data.seal_no;
-    row.originalEta = common.dateFormart(data.eta, "yyyy-mm-dd hh:mi:ss");
-    row.latestEta = common.dateFormart(data.eta, "yyyy-mm-dd hh:mi:ss");
-    row.portOfSourceLocationName = data.source_port_name;
-    row.portOfSourceLocationCode = data.source_port_code;
-    row.sourceLocationId = data.source_location_id;
     row.sourceLocationName = data.source_location_name;
+    row.sourceStockCode = data.sour_stock_code;
+    row.sourcePortCode = data.source_port_code;
     row.sourLocationType = data.sour_location_type;
-    row.sourStockCode = data.sour_stock_code;
     row.sourLocationCountry = data.sour_location_country;
     row.sourLocationPostal = data.sour_location_postal;
     row.sourLocationDescription = data.sour_location_description;
-    row.destLocationId = data.dest_location_id;
     row.destLocationName = data.dest_location_name;
-    row.destLocationType = data.dest_location_type;
     row.destStockCode = data.dest_stock_code;
     row.destLocationCountry = data.dest_location_country;
     row.destLocationPostal = data.dest_location_postal;
@@ -403,24 +384,34 @@ common.order_data_toJson_es2 = function ($, data) {
     row.destLocationContactTel = data.dest_location_contact_tel;
     row.destLocationContactEmail = data.dest_location_contact_email;
     row.ownerRemark = data.owner_remark;
-    row.requestReleaseDate = common.dateFormart(data.request_release_date, "yyyy-mm-dd hh:mi:ss");
-    row.etd = common.dateFormart(data.etd, "yyyy-mm-dd hh:mi:ss");
-    row.atd = common.dateFormart(data.atd, "yyyy-mm-dd hh:mi:ss");
-    row.eta = common.dateFormart(data.eta, "yyyy-mm-dd hh:mi:ss");
-    row.ata = common.dateFormart(data.ata, "yyyy-mm-dd hh:mi:ss");
-    row.containerType = data.container_type;
-    row.totalPallets = data.total_pallets;
-    row.dischargeDate = common.dateFormart(data.discharge_date, "yyyy-mm-dd hh:mi:ss");
-    row.bu = data.bu;
-    row.dischargePortId = data.discharge_port_id;
-    row.dischargePortName = data.discharge_port_name;
-    row.bookingNo = data.booking_no;
-    row.sourcePortEtd = common.dateFormart(data.source_port_etd, "yyyy-mm-dd hh:mi:ss");
-    row.sourcePortAtd = common.dateFormart(data.source_port_atd, "yyyy-mm-dd hh:mi:ss");
+    //RMA
+    row.SNID = data.rma_sn_id;
+    row.RMANo = data.rma_no;
+    row.destLocationContact2 = data.rma_dest_contact2;
+    row.destLocationContact3 = data.rma_dest_contact3;
+    row.CsCode = data.rma_cs_code;
+
+    // row.workGroup = data.work_group;
+    // row.executeBu = data.execute_bu;
+    // row.portOfSourceLocationName = data.source_port_name;
+    // row.sourceLocationId = data.source_location_id;
+    // row.destLocationId = data.dest_location_id;
+    // row.destLocationType = data.dest_location_type;
+    // row.requestReleaseDate = common.dateFormart(data.request_release_date, "yyyy-mm-dd hh:mi:ss");
+    // row.etd = common.dateFormart(data.etd, "yyyy-mm-dd hh:mi:ss");
+    // row.atd = common.dateFormart(data.atd, "yyyy-mm-dd hh:mi:ss");
+    // row.eta = common.dateFormart(data.eta, "yyyy-mm-dd hh:mi:ss");
+    // row.ata = common.dateFormart(data.ata, "yyyy-mm-dd hh:mi:ss");
+    // row.containerType = data.container_type;
+    // row.totalPallets = data.total_pallets;
+    // row.dischargeDate = common.dateFormart(data.discharge_date, "yyyy-mm-dd hh:mi:ss");
+    // row.bu = data.bu;
+
     var lineArray = common.arrayList();
     data.lines.forEach(function (line) {
         var line_row = common.hashMap();
         line_row.orderLineNo = line.order_line_no;
+        line_row.requestReleaseDate = common.dateFormart(line.request_release_date, "yyyy-mm-dd hh:mi:ss");
         line_row.releasesBatch = line.releases_batch;
         line_row.lotNo = line.lot_no;
         line_row.soNo = line.so_no;
@@ -437,10 +428,27 @@ common.order_data_toJson_es2 = function ($, data) {
         line_row.weight = line.weight;
         line_row.volumn = line.volumn;
         line_row.soTax = line.so_tax;
-        // line_row.customerPiNo = line.customer_pi_no;
         line_row.location = line.location;
         line_row.watts = line.watts;
-        line_row.interCompanyPo = line.inter_company_po;
+        line_row.opiNo = line.inter_company_po;
+        line_row.shipLine = line.ship_line;
+        line_row.shipName = line.ship_name;
+        line_row.voyageNumber = line.voyage_number;
+        line_row.blNo = line.bl_no;
+        line_row.bookingNo = line.booking_no;
+        line_row.containerNo = line.container_no;
+        line_row.sealNo = line.seal_no;
+        line_row.originalETA = common.dateFormart(line.original_eta, "yyyy-mm-dd hh:mi:ss");
+        line_row.latestETA = common.dateFormart(line.latest_eta, "yyyy-mm-dd hh:mi:ss");
+        line_row.portOfSourceLocationCode = line.cn_source_port_id;
+        line_row.portOfSourceLocationName = line.cn_source_port_name;
+        line_row.SourcePortEtd = common.dateFormart(line.source_port_etd, "yyyy-mm-dd hh:mi:ss");
+        line_row.SourcePortAtd = common.dateFormart(line.source_port_atd, "yyyy-mm-dd hh:mi:ss");
+        line_row.WorkOrderID = line.rma_work_order_id;
+        line_row.ReservationNo = line.rma_reservation_no;
+        line_row.StockType = line.rma_stock_type;
+        line_row.Whseid = line.rma_whseid;
+        line_row.Currency = line.rma_currency;
         lineArray.add(line_row);
     });
     row.orderLineList = lineArray;
@@ -465,6 +473,7 @@ common.order_data_toJson_es2 = function ($, data) {
     return common.toJson(row);
 }
 
+// 推送订单给ES时将订单的map转换为json，在adapter接口配置中使用使用Adapter
 common.order_data_toJson_es = function ($, request, data) {
     var appKey = common.get_preference($, "ESappKey", "aaaa");
     var appSecret = common.get_preference($, "ESappSecret", "aaaa");
@@ -476,41 +485,26 @@ common.order_data_toJson_es = function ($, request, data) {
     row.isDelete = data.isDelete;
     row.orderNo = data.order_no;
     row.incoTerm = data.inco_term;
-    // row.opiNo = data.opi_no;
     row.customerPiNo = data.customer_pi_no;
     row.customerName = data.customer_name;
     row.orderType = data.order_type;
     row.businessType = data.business_type;
     row.laneType = data.lane_type;
-    row.workGroup = data.work_group;
-    row.executeBu = data.bu;
-    row.owner = data.owner;
+    row.owner = "Trina";// 固定值Trina
     row.agentName = data.agent_name;
     row.channel = data.channel;
     row.totalQty = data.total_qty;
     row.totalVolumn = data.total_volumn;
     row.totalWeight = data.total_weight;
     row.totalMw = data.total_mw;
-    row.shipLine = data.ship_line;
-    row.shipName = data.ship_name;
-    row.voyageNumber = data.voyage_number;
-    row.blNo = data.bl_no;
-    row.containerNo = data.container_no;
-    row.sealNo = data.seal_no;
-    row.originalEta = common.dateFormart(data.eta, "yyyy-mm-dd hh:mi:ss");
-    row.latestEta = common.dateFormart(data.eta, "yyyy-mm-dd hh:mi:ss");
-    row.portOfSourceLocationName = data.source_port_name;
-    row.portOfSourceLocationCode = data.source_port_code;
-    row.sourceLocationId = data.source_location_id;
     row.sourceLocationName = data.source_location_name;
+    row.sourceStockCode = data.sour_stock_code;
+    row.sourcePortCode = data.source_port_code;
     row.sourLocationType = data.sour_location_type;
-    row.sourStockCode = data.sour_stock_code;
     row.sourLocationCountry = data.sour_location_country;
     row.sourLocationPostal = data.sour_location_postal;
     row.sourLocationDescription = data.sour_location_description;
-    row.destLocationId = data.dest_location_id;
     row.destLocationName = data.dest_location_name;
-    row.destLocationType = data.dest_location_type;
     row.destStockCode = data.dest_stock_code;
     row.destLocationCountry = data.dest_location_country;
     row.destLocationPostal = data.dest_location_postal;
@@ -519,24 +513,17 @@ common.order_data_toJson_es = function ($, request, data) {
     row.destLocationContactTel = data.dest_location_contact_tel;
     row.destLocationContactEmail = data.dest_location_contact_email;
     row.ownerRemark = data.owner_remark;
-    row.requestReleaseDate = common.dateFormart(data.request_release_date, "yyyy-mm-dd hh:mi:ss");
-    row.etd = common.dateFormart(data.etd, "yyyy-mm-dd hh:mi:ss");
-    row.atd = common.dateFormart(data.atd, "yyyy-mm-dd hh:mi:ss");
-    row.eta = common.dateFormart(data.eta, "yyyy-mm-dd hh:mi:ss");
-    row.ata = common.dateFormart(data.ata, "yyyy-mm-dd hh:mi:ss");
-    row.containerType = data.container_type;
-    row.totalPallets = data.total_pallets;
-    row.dischargeDate = common.dateFormart(data.discharge_date, "yyyy-mm-dd hh:mi:ss");
-    row.bu = data.bu;
-    row.dischargePortId = data.discharge_port_id;
-    row.dischargePortName = data.discharge_port_name;
-    row.bookingNo = data.booking_no;
-    row.sourcePortEtd = common.dateFormart(data.source_port_etd, "yyyy-mm-dd hh:mi:ss");
-    row.sourcePortAtd = common.dateFormart(data.source_port_atd, "yyyy-mm-dd hh:mi:ss");
+    //RMA
+    row.SNID = data.rma_sn_id;
+    row.RMANo = data.rma_no;
+    row.destLocationContact2 = data.rma_dest_contact2;
+    row.destLocationContact3 = data.rma_dest_contact3;
+    row.CsCode = data.rma_cs_code;
     var lineArray = common.arrayList();
     data.lines.forEach(function (line) {
         var line_row = common.hashMap();
         line_row.orderLineNo = line.order_line_no;
+        line_row.requestReleaseDate = common.dateFormart(line.request_release_date, "yyyy-mm-dd hh:mi:ss");
         line_row.releasesBatch = line.releases_batch;
         line_row.lotNo = line.lot_no;
         line_row.soNo = line.so_no;
@@ -553,10 +540,27 @@ common.order_data_toJson_es = function ($, request, data) {
         line_row.weight = line.weight;
         line_row.volumn = line.volumn;
         line_row.soTax = line.so_tax;
-        // line_row.customerPiNo = line.customer_pi_no;
         line_row.location = line.location;
         line_row.watts = line.watts;
-        line_row.interCompanyPo = line.inter_company_po;
+        line_row.opiNo = line.inter_company_po;
+        line_row.shipLine = line.ship_line;
+        line_row.shipName = line.ship_name;
+        line_row.voyageNumber = line.voyage_number;
+        line_row.blNo = line.bl_no;
+        line_row.bookingNo = line.booking_no;
+        line_row.containerNo = line.container_no;
+        line_row.sealNo = line.seal_no;
+        line_row.originalETA = common.dateFormart(line.original_eta, "yyyy-mm-dd hh:mi:ss");
+        line_row.latestETA = common.dateFormart(line.latest_eta, "yyyy-mm-dd hh:mi:ss");
+        line_row.portOfSourceLocationCode = line.cn_source_port_id;
+        line_row.portOfSourceLocationName = line.cn_source_port_name;
+        line_row.SourcePortEtd = common.dateFormart(line.source_port_etd, "yyyy-mm-dd hh:mi:ss");
+        line_row.SourcePortAtd = common.dateFormart(line.source_port_atd, "yyyy-mm-dd hh:mi:ss");
+        line_row.WorkOrderID = line.rma_work_order_id;
+        line_row.ReservationNo = line.rma_reservation_no;
+        line_row.StockType = line.rma_stock_type;
+        line_row.Whseid = line.rma_whseid;
+        line_row.Currency = line.rma_currency;
         lineArray.add(line_row);
     });
     row.orderLineList = lineArray;
@@ -598,8 +602,7 @@ common.send_release_email_to_carrier = function ($, row) {
             var title = "天合光能订单【" + row.order_no + "】已发放";// 邮件标题
             var email_code = "eu_email_account";// 邮件发送配置
             var tms_url = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080");
-            // var content = row.email_content;
-            var content = "<p>" + row.agent_name + "：</p><p/><p>您好！你公司的订单【" + row.order_no + "】已发放，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系。</p>";// 邮件内容设置
+            var content = '<p>' + row.agent_name + '：</p><p><br/></p><p>&nbsp; &nbsp; 您好！你公司的订单【' + row.order_no + '】已发放，可通过链接：【' + tms_url + '/#/l/in_order_search】，登录天合光能TMS系统，了解详情。</p><p><br/></p><p  style="text-align: right;">发件人：天合光能TMS团队</p><hr/><p/><span style="font-size: 14px; color: #0070C0;">温馨提示：此邮件为系统自动发出，请勿直接回复，如有问题可与您专属对接人联系。</span></p>';// 邮件内容设置
             messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
         }
     }
@@ -619,7 +622,7 @@ common.send_cancel_release_email_to_carrier = function ($, row) {
             var title = "天合光能订单【" + row.order_no + "】已撤销";// 邮件标题
             var email_code = "eu_email_account";// 邮件发送配置
             var tms_url = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080");
-            var content = "<p>" + row.agent_name + "：</p><p/><p>您好！你公司的订单【" + row.order_no + "】已撤销，请登录天合光能TMS系统【" + tms_url + "  】，打开订单查询，或通过链接：【" + tms_url + "/#/l/in_order_search，进行访问。</p><p/><p>发件人：天合光能TMS系统</p><p/><p>此邮件为系统自动发出，请勿直接回复，如有异常可与您专属对接人联系</p>";// 邮件内容设置
+            var content = '<p>' + row.agent_name + '：</p><p><br/></p><p>&nbsp; &nbsp; 您好！你公司的订单【' + row.order_no + '】已撤销，可通过链接：【' + tms_url + '/#/l/in_order_search】，登录天合光能TMS系统，了解详情。</p><p><br/></p><p  style="text-align: right;">发件人：天合光能TMS团队</p><hr/><p/><span style="font-size: 14px; color: #0070C0;">温馨提示：此邮件为系统自动发出，请勿直接回复，如有问题可与您专属对接人联系。</span></p>';// 邮件内容设置
             messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
         }
     }

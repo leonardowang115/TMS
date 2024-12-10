@@ -197,7 +197,7 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                 // 订单信息查询和赋值
                 var orderRow = $.queryService.select("in_order").eq("order_no", row.lines[0].orderNo).find(); // 查询数据
                 if (orderRow) {
-                    rowNew.execute_bu = orderRow.execute_bu;
+                    rowNew.execute_bu = orderRow.bu;
                     rowNew.agent_id = orderRow.agent_id;
                     rowNew.agent_name = orderRow.agent_name;
                     rowNew.order_type = orderRow.order_type;
