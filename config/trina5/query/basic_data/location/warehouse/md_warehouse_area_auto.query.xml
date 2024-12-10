@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_warehouse_area_auto" model="md_location" verboseName="库区" sql="md_warehouse_area_auto.type = 'warehouse_area'">
+</query>

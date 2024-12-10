@@ -33,7 +33,7 @@
         <string length="100" name="position" titleCode="model.md_contact.position" nullable="true" primaryKey="false" verboseName="职务"/>
         <string length="100" name="phone" titleCode="model.md_contact.phone" nullable="true" primaryKey="false" verboseName="手机号"/>
         <string length="100" name="tel" titleCode="model.md_contact.tel" nullable="true" primaryKey="false" verboseName="固号"/>
-        <string length="100" name="email" titleCode="model.md_contact.email" nullable="true" primaryKey="false" verboseName="邮箱"/>
+        <string length="500" name="email" titleCode="model.md_contact.email" nullable="true" primaryKey="false" verboseName="邮箱"/>
         <string length="100" name="fax" titleCode="model.md_contact.fax" nullable="true" primaryKey="false" verboseName="传真号"/>
         <string length="100" name="contact_address" titleCode="model.md_contact.contact_address" nullable="true" primaryKey="false" verboseName="通讯地址"/>
         <!--移动端信息-->

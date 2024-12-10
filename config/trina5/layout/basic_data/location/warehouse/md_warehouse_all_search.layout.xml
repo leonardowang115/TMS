@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_warehouse_all_search" title="仓库库区" titleCode="layout.md_warehouse_all_search" use="lw-search-layout" query="md_warehouse_all_query" pageLayout="" keyFields="code,name" loadData="true">
+<layout name="md_warehouse_all_search" title="仓库库区库位" titleCode="layout.md_warehouse_all_search" use="lw-search-layout" query="md_warehouse_all_query" pageLayout="" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" use="lw-button-group">
         <button title="仓库" use="lw-button-group-item" url="/l/md_warehouse_page" permission="query/md_warehouse_query/new" noSelection="true"/>
         <button title="库区" use="lw-button-group-item" url="/l/md_warehouse_area_page" permission="query/md_warehouse_area_query/new" noSelection="true"/>
+        <button title="库位" use="lw-button-group-item" url="/l/md_warehouse_location_page" permission="query/md_warehouse_location_query/new" noSelection="true"/>
       </button>
       <lw-button-group title="仓库导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
@@ -25,11 +26,21 @@
                 </lw-form>
             </item>
         </lw-button-group>
+         <lw-button-group title="库位导入导出" >
+            <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_warehouse_location_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\md_warehouse_location_import" noSelection="true" 
+            afterActionEvents="md_warehouse_all_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_warehouse_all_query/delete" afterActionEvents="md_warehouse_all_search.refresh"/>
     </toolbar>
     <list use="lw-list" name="mdWarehouseData" index="true" multiple="true" editColumn="false" viewColumn="false">
-        <field use="lw-list-label" width="150" name="code" title="仓库代码" titleCode="layout.md_warehouse_all_search.field.code"/>
-        <field use="lw-list-label" width="150" name="name" title="仓库名称" titleCode="layout.md_warehouse_all_search.field.name"/>
+        <field use="lw-list-label" width="150" name="code" title="系统代码" titleCode="layout.md_warehouse_all_search.field.code"/>
+        <field use="lw-list-label" width="150" name="name" title="系统名称" titleCode="layout.md_warehouse_all_search.field.name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_warehouse_all_search.field.full_name"/>
         <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_warehouse_all_search.field.english_name"/>
         <field use="lw-list-label" width="100" name="type_label" title="位置类型" titleCode="layout.md_warehouse_all_search.field.type"/>
@@ -38,6 +49,7 @@
         <field use="lw-list-label" width="100" name="data_source_label" title="数据来源" titleCode="layout.md_warehouse_all_search.field.data_source"/>
         <field use="lw-list-label" width="150" name="warehouse_code" title="所属仓库代码" titleCode="layout.md_warehouse_all_search.field.warehouse_code"/>
         <field use="lw-list-label" width="150" name="warehouse_name" title="所属仓库名称" titleCode="layout.md_warehouse_all_search.field.warehouse_name"/>
+        <field use="lw-list-label" width="150" name="supplier_name" title="所属供应商" titleCode="layout.md_warehouse_all_search.field.supplier_name"/>
         <field use="lw-list-label" width="130" name="warehouse_type" title="类型" titleCode="layout.md_warehouse_all_search.field.warehouse_type"/>
         <field use="lw-list-label" width="100" name="postal_code" title="邮政编码" titleCode="layout.md_warehouse_all_search.field.postal_code"/>
         <field use="lw-list-label" width="120" name="country" title="国家" titleCode="layout.md_warehouse_all_search.field.country"/>

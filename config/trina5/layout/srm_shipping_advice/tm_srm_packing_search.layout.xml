@@ -4,32 +4,32 @@ keyFields="order_no,pallet_number" loadData="true" >
     <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
     <toolbar use="lw-search-form"> 
-      <button title="生成车次" use="lw-button"  event="action" action="create_srm_shipment" dialogSize="tiny" confirmMessage="确定生成SRM车次吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
-            titleCode="layout.tm_srm_packing_search.button.create_srm_shipment" /> 
-      <button title="取消车次" use="lw-button"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
-            titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment" /> 
-       <button title="添加到车次" use="lw-button"  dialogSize="large" rawEvent="addSrmShipment.showDialog" >  
-         <attribute name="enabledJs">
-            <![CDATA[
-              var ret = false, totle=0;
-              if ($.selection.length >=1){
-                  $.selection.forEach(function(row) {
-                    if (row.st__shipment_no ==null || row.st__shipment_no =="") {
-                      totle = 0;
-                    }else{
-                      totle +=1;
+       <lw-button-group title="生成取消车次" >
+         <item title="生成车次" event="action" action="create_srm_shipment" dialogSize="tiny" confirmMessage="确定生成SRM车次吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
+            titleCode="layout.tm_srm_packing_search.button.create_srm_shipment"/>
+         <item title="取消车次"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
+            titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment"/>
+          <item title="添加到车次" dialogSize="large" rawEvent="addSrmShipment.showDialog" >
+            <attribute name="enabledJs">
+              <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if (row.st__shipment_no ==null || row.st__shipment_no =="") {
+                          totle = 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
                     }
-                  })
-                }
-              if(totle==0){ret=true}
-              ret
-            ]]>
-         </attribute>
-       </button>       
-       <button title="SRM更新按钮" use="lw-button"  event="action" action="srm_"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
-            titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment" /> 
-        <button title="生成调拨单" use="lw-button"  event="action" action="create_transfer_order"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
-            titleCode="layout.tm_srm_packing_search.button.create_transfer_order" />      
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+            </attribute>
+          </item>   
+        </lw-button-group> 
+       <button title="SRM更新按钮" use="lw-button"  event="action" action="srm_update_packing"  dialogSize="tiny" confirmMessage="SRM更新按钮!" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
+            titleCode="layout.tm_srm_packing_search.button.srm_update_packing" />   
        <lw-button-group title="导入导出配载" >
             <item title="模板导出" titleCode="templateDownload" event="export" action="adaptExport" queryFields="code" queryFieldsFrom="\srm_import_stowage" />
             <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage,\srm_import_stowage_zc" noSelection="true" 
@@ -61,7 +61,7 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="150" name="st__shipment_no" title="虚拟车号" titleCode="layout.tm_srm_packing_search.field.st__shipment_no">
           <attribute name="titleJs">
                 <![CDATA[
-                	var title =  "虚拟车号111";
+                	var title =  "虚拟车号";
                   var orderType = $$.title.name;
                   if(orderType=="国际支架"){
                      title =  "虚拟箱号"
