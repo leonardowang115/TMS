@@ -26,7 +26,7 @@
                 <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
             </form>
         </button>
-        <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_checkbookQuerySearch.refresh" >
+        <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_checkbook_search.refresh" >
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
@@ -50,6 +50,29 @@
                 <field use="lw-empty" colspan="24"/>
                 <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
             </form>
+        </button>
+        <button title="对账完成" use="lw-button" event="action" permission="" action="tm_erp_po" dialogSize="tiny" afterActionEvents="tm_checkbook_search.refresh" confirmMessage="确认提交？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows = $.selection;
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                          if (row.audit_status_label != "发送失败" &&row.audit_status_label != "二级财务通过" && !(row.audit_status_label == "初始状态")) {
+                            ret = false
+                          }
+                          if(row.execute_bu!=rows[0].execute_bu){
+                            ret = false;
+                          }
+                        }
+                      })
+                    }
+                  ret
+                  ]]>
+            </attribute>
         </button>
 
     </toolbar>
