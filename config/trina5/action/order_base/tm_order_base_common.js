@@ -1868,7 +1868,7 @@ actions.tm_batch_update_sp_lines_open = function($,namespace, request, response)
                     $.queryService.createUpdate("tm_order_base").eq("id",ob_id).set("clearing_company",ac_set).update()
                 }
             }
-            var update_sql = "UPDATE tri_tm_order_base_line SET ac_set='"+ ac_set +"' " +"'WHERE (order_base_id = '"+ ob_id +"' ) AND (ac_set <> '"+ ac_set +"' or ac_set is null) and scp_deleted <> 'Y' and (released_qty <= 0 or released_qty is null)"
+            var update_sql = "UPDATE tri_tm_order_base_line SET ac_set='"+ ac_set +"' " +"WHERE (order_base_id = '"+ ob_id +"' ) AND (ac_set <> '"+ ac_set +"' or ac_set is null) and scp_deleted <> 'Y' and (released_qty <= 0 or released_qty is null)"
             logmsg("===========update_sql==========" + update_sql);
             $.queryService.jdbcTemplate.update(update_sql)
             //msg = msg + "基础订单["+ (_isNullOrEmpty(ob_id) ? '' : ob_id.toString().replace("TRINA.","")) +"]下明细结算公司已同步为["+ ac_set +"]，BU已同步为["+ bu +"];\n\t";
