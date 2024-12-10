@@ -37,19 +37,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             groupArray.push(groupMap);
         }
         */
-        if (row.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
-            row.order__lane_type = "direct";
-        }
-        else {
-            row.order__lane_type = "Outbound";
-            var agent_array = row.order__agent_import.split(" ");
-            row.order__agent_name = agent_array[0];
-            // if (agent_array.length > 1) {
-            //     row.order__agent_name = agent_array[1];
-            // 1.Direct to site delivery，lane_type(运输段类型)为direct(港口直发)
-            // 2.非Direct to site delivery，lane_type(运输段类型)为outbound(出仓)，货代+“ ”+仓库，空格拆分，前面货代做校验，后面仓库不校验
-            // }
-        }
         var lineErrorMsg = common.order_import_check($, row);
         if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
             failCount++;
@@ -242,48 +229,83 @@ common.array_find = function (dataArray, channel) {
 common.order_import_check = function ($, import_data) {
     var lineErrorMsg = "";
     // 非空判断
+    if (!import_data.order__channel) {
+        lineErrorMsg += common.messageTransport($, "message.order_import.channel_check", "Channel不能为空；");
+    }
+    else {
+        import_data.order__channel = import_data.order__channel.toUpperCase();
+        if (import_data.order__channel != "DISTRIBUTION" && import_data.order__channel != "UTILITY") {
+            lineErrorMsg += common.messageTransport($, "message.order_import.chanel_check", "CHANEL必须为DISTRIBUTION或UTILITY；");
+        }
+        else if (import_data.order__channel == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
+            lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch为空（Channel为UTILITY时，Releases Batch 必填）");
+        }
+        else if (import_data.order__channel != "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
+            lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel非UTILITY时，Batch必填）");
+        }
+    }
+    if (!import_data.request_release_date) {
+        lineErrorMsg += common.messageTransport($, "message.order_import.request_release_date_check", "Date不能为空；");
+    }
+    if (!import_data.order__agent_import) {
+        lineErrorMsg += common.messageTransport($, "message.order_import.agent_import_check", "Agent不能为空；");
+    }
+    else {
+        if (import_data.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
+            import_data.order__lane_type = "direct";
+            // 直发时，为始发港，校验location是否为港口基础数据。
+            var location_rows = $.queryService.select("md_location").eq("name", import_data.location).in("type", "port").findAll(); // 查询港口数据
+            if (location_rows.size() == 0) {
+                lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", [import_data.location], "Location【{0}】校验错误，未维护此地址;");
+            }
+        }
+        else {// 货代导入非Direct to site delivery需要校验货代，根据货代名称写入货代id
+            import_data.order__lane_type = "Outbound";
+            var agent_array = import_data.order__agent_import.split(" ");
+            import_data.order__agent_name = agent_array[0];
+            // if (agent_array.length > 1) {
+            //     import_data.order__agent_name = agent_array[1];
+            // 1.Direct to site delivery，lane_type(运输段类型)为direct(港口直发)
+            // 2.非Direct to site delivery，lane_type(运输段类型)为outbound(出仓)，货代+“ ”+仓库，空格拆分，前面货代做校验，后面仓库不校验
+            // }
+            var agent_rows = $.queryService.select("md_party").eq("name", import_data.order__agent_name).findAll(); // 查询数据
+            if (agent_rows.size() == 1) {
+                import_data.order__agent_id = agent_rows[0].id;
+            }
+            else {
+                lineErrorMsg += common.messageTransportArgs($, "message.order_import.agent_check", [import_data.order__agent_name], "查找货代【{0}】出错，未维护此货代；");
+            }
+        }
+    }
+    if (!import_data.inter_company_po) {
+        lineErrorMsg += common.messageTransport($, "message.order_import.inter_company_po_check", "Inter-Company PO不能为空；");
+    }
+    if (!import_data.order__customer_name) {
+        lineErrorMsg += common.messageTransport($, "message.order_import.customer_check", "Customer不能为空；");
+    }
+    else {
+        var customer_rows = $.queryService.select("md_party").eq("name", import_data.order__customer_name).findAll(); // 查询数据
+        if (customer_rows.size() == 1) {
+            import_data.order__customer_id = customer_rows[0].id;
+        }
+        else {
+            // 暂时不校验客户
+            // lineErrorMsg += "查找客户【" + import_data.order__customer_name + "】出错，未维护客户或维护了相同的客户。";
+        }
+    }
+    if (!import_data.order__customer_pi_no) {
+        lineErrorMsg += common.messageTransport($, "message.order_import.customer_pi_no_check", "Customer PI不能为空；");
+    }
     if ((!import_data.power) && import_data.power != 0) {// power为空（空但不为0）
-        lineErrorMsg += common.messageTransport($, "message.order_import.power_check", "power不能为空；");
+        // if (!import_data.power) {
+        lineErrorMsg += common.messageTransport($, "message.order_import.power_check", "Power不能为空；");
     }
-
-    if (import_data.order__channel != "DISTRIBUTION" && import_data.order__channel != "UTILITY") {
-        lineErrorMsg += common.messageTransport($, "message.order_import.chanel_check", "CHANEL必须为DISTRIBUTION或UTILITY；");
-    }
-    else if (import_data.order__channel.toUpperCase() == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
-        lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch为空（Channel为UTILITY时，Releases Batch 必填）");
-    }
-    else if (import_data.order__channel.toUpperCase() != "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
-        lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel非UTILITY时，Batch必填）");
+    if (!import_data.qty) {
+        lineErrorMsg += common.messageTransport($, "message.order_import.qty_check", "QTY不能为空；");
     }
     // if (!import_data.releases_batch && !import_data.lot_no) {
     //     lineErrorMsg += common.messageTransport($, "message.order_import.lot_no_check", "Releases Batch 和 Batch不能同时为空。");
     // }
-    var customer_rows = $.queryService.select("md_party").eq("name", import_data.order__customer_name).findAll(); // 查询数据
-    if (customer_rows.size() == 1) {
-        import_data.order__customer_id = customer_rows[0].id;
-    }
-    else {
-        // 暂时不校验客户
-        // lineErrorMsg += "查找客户【" + import_data.order__customer_name + "】出错，未维护客户或维护了相同的客户。";
-    }
-    // 货代导入非Direct to site delivery需要校验货代，根据货代名称写入货代id
-    if (import_data.order__agent_import != "Direct to site delivery") {
-        var agent_rows = $.queryService.select("md_party").eq("name", import_data.order__agent_name).findAll(); // 查询数据
-        if (agent_rows.size() == 1) {
-            import_data.order__agent_id = agent_rows[0].id;
-        }
-        else {
-            lineErrorMsg += common.messageTransportArgs($, "message.order_import.agent_check", [import_data.order__agent_name], "查找货代【{0}】出错，未维护此货代；");
-        }
-    }
-
-    // 直发时，为始发港。仓库发，不校验，保存供参考。
-    if (import_data.order__lane_type == "direct") {
-        var location_rows = $.queryService.select("md_location").eq("name", import_data.location).in("type", "port").findAll(); // 查询港口数据
-        if (location_rows.size() == 0) {
-            lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", [import_data.location], "Location【{0}】校验错误，未维护此地址;");
-        }
-    }
     return lineErrorMsg;
 }
 

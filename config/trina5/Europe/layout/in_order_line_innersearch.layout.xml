@@ -39,9 +39,9 @@
         <field use="lw-list-label" name="so_tax" title="TAX" titleCode="layout.in_order_line_search.so_tax" width="100"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
         <field use="lw-list-text" name="current_qty" title="本次配载数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
+        <field use="lw-list-label" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
         <!-- <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100"/> -->
-        <!-- <field use="lw-list-label" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
-        <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_shipment_line_search.line_mw" width="100"/> -->
+        <!-- <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_shipment_line_search.line_mw" width="100"/> -->
 
     </list>
     <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
