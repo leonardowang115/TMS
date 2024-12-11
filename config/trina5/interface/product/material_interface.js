@@ -209,7 +209,7 @@ tasks.get_erp_material = function($){
                 product_map.put('code',data.itemNumber)
                 product_map.put('name',data.itemNumber)
                 product_map.put('is_active',"Y")
-                product_map.put('category1',row.data.category1);//一级分类
+                product_map.put('category1',"物料");//一级分类
                 product_map.put('type',"残次品");//类型
                 product_map.put('description',data.description)
                 // 将新物料添加到插入列表中
@@ -222,7 +222,7 @@ tasks.get_erp_material = function($){
                 product_map.put('code',data.itemNumber)
                 product_map.put('name',data.itemNumber)
                 product_map.put('is_active',"Y")
-                product_map.put('category1',data.category1);//一级分类
+                product_map.put('category1',"物料");//一级分类
                 product_map.put('type',"残次品");//类型
                 product_map.put('description',data.description)
                 update_product_list.add(product_map)
