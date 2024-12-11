@@ -55,7 +55,7 @@
           ]]>
       </attribute>
     </field>
-    <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="8" editable="true" api="md_customer_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="true" enabledJs="true"/>
+    <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="8" editable="true" api="md_customer_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="false" enabledJs="true"/>
     <!-- <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" editable="false" enabled="false"/> -->
 
 

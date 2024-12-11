@@ -56,6 +56,8 @@ actions.in_order_release = function ($, namespace, request, response) {
         }
         common.send_release_email_to_carrier($, row);
     });
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
 // 运单详情订单发放
@@ -79,6 +81,8 @@ actions.in_order_page_release = function ($, namespace, request, response) {
         }
         common.send_release_email_to_carrier($, row);
     });
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
 // 推送订单给海航(HIH)-使用adapter
@@ -128,6 +132,8 @@ actions.in_order_cancel = function ($, namespace, request, response) {
             throw "同步货代系统状态非已同步、同步失败、无需同步，不需要撤销发放。"
         }
     });
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
 // 推送撤销订单给海航(HIH)
