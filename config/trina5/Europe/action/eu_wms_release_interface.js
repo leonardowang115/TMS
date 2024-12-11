@@ -22,6 +22,14 @@ common.eu_wms_search_interface = function ($, releaseBatch, customerPiNo, lotNo)
       dataList.forEach(function(row){  
          returnList.addAll(row.result);
       });
-      
+
      return returnList;
 }
+
+
+tasks.so_order_header_task_test = function ($, taskContext, args) {
+   logger.info("=========eu_wms_search_interface=============");
+     //调用头公共方法
+     common.eu_wms_search_interface($, orgId); 
+ }  
+ tasks.so_order_header_task.transaction = true;//加入事务控制
