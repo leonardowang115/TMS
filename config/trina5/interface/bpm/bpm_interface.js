@@ -83,8 +83,8 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         var map=common.hashMap()
         // map.put("line_syncIdentifier",line.lineSyncIdentifier)//同步标识
         map.put("shipping_advice_no",shipping_advice_no)
-        map.put("product",line.product)//料号
-        map.put("product_name ",line.productName)//货物名称
+        map.put("product_code",line.product)//料号
+        map.put("product_name",line.productName)//货物名称
         map.put("description",line.description)//货物描述
         map.put("power",line.power)//功率
         map.put("lot_no",line.lotNo)//柜号

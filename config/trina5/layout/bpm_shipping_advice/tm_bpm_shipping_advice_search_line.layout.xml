@@ -12,7 +12,7 @@
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false">
                 <field use="lw-list-label" width="120" name="shipping_advice_line_no" title="发货通知行号" titleCode="layout.tm_bpm_shipping_advice_search_line.field.shipping_advice_line_no" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="product_code" title="料号" titleCode="layout.tm_bpm_shipping_advice_search_line.field.product_code" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="product_name" title="货物名称" titleCode="layout.tm_bpm_shipping_advice_search_line.field.reservoir_area" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="product_name" title="货物名称" titleCode="layout.tm_bpm_shipping_advice_search_line.field.product_name" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="description" title="货物描述" titleCode="layout.tm_bpm_shipping_advice_search_line.field.description" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="power" title="功率" titleCode="layout.tm_bpm_shipping_advice_search_line.field.power" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="lot_no" title="柜号" titleCode="layout.tm_bpm_shipping_advice_search_line.field.lot_no" ignoreNameCheck="true"/>
