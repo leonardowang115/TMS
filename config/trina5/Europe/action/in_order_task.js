@@ -1,16 +1,46 @@
-// 计划任务
-tasks.cn_shipment_gen_eu_order = function ($, taskContext) {
-    var lockService = $.getLockService();
-    var lock = lockService.getLock(taskContext.handlerName + ".lock");
-    var lockOn = lock.tryLock(1800, java.util.concurrent.TimeUnit.SECONDS);
-    if (!lockOn) {
-        throw "任务执行中,请等待任务执行完成！";
-    }
-    try {
+// 根据欧洲订单生成直发订单
+tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
+    // 2.1.1、定时捞取-未生成欧洲订单的、总部发往欧洲的、有出库结果的海运运单，随机选取出库结果中的任意一个lot去查询WMS接口【该接口暂未开发(等待WMS确认)】，查询结果中的字段[channel]如果不带[-V]字符串，则该运单认定为备货性质的海运运单，可以生成欧洲订单；
+    // 2.1.2、检查备货运单所属的提单号下所有运单，是否均已有出库结果，是则按提单维度生成一个欧洲订单。
 
-    } catch (e) {
-        throw e;
-    } finally {
-        lock.unlock();
-    }
-};
+    var sql = "select * from tri_tm_shipment t1 where t1.sales_area='EU' and t1.shipment_type='3' and exists (select 1 from tri_tm_shipment_loadbox b1 where  b1.shipment_no=t1.shipment_no) and nvl(t1.in_order_no,'')='')";
+    var shRows = $.jdbcTemplate.queryForList(sql); // 查询运单数据
+    var lotArray = common.arrayList();
+
+    shRows.forEach(function (shRow) {
+        var boxs = $.queryService.select("tm_shipment_loadbox").eq("shipment_no", shRow.shipment_no).findAll(); // 查询数据
+        var channel = common.wms_chanel($, boxs[0].lot_no);
+        if (channel.indexOf("-V") == -1) {
+            lotArray.add(boxs[0].lot_no);
+        }
+    });
+    common.cn_shipment_gen_eu_order_in($, lotArray);
+
+
+}
+tasks.cn_shipment_gen_eu_order.transaction = true;//加入事务控制
+
+// 根据欧洲订单生成提单附件表任务
+tasks.cn_shipment_gen_bl = function ($, taskContext, args) {
+    common.cn_shipment_gen_bl_attachemnt();
+}
+tasks.cn_shipment_gen_bl.transaction = true;//加入事务控制
+
+// 根据欧洲订单生成提单附件表
+common.cn_shipment_gen_bl_attachemnt = function ($) {
+    var sql = "select distinct bl_no from tri_tm_shipment t1 where t1.sales_area='EU' and t1.shipment_type='3' and exists (select 1 from tri_tm_shipment_loadbox b1 where  b1.shipment_no=t1.shipment_no) and not exists (select 1 from tri_in_bl_attachment b2 where b2.bl_no=t1.bl_no)";
+    var blRows = $.jdbcTemplate.queryForList(sql); // 查询数据
+    // common.getLogger("***日志示例***").info("sql:" + sql);
+    // common.getLogger("***日志示例***").info("blRows:" + common.toJson(blRows));
+    blRows.forEach(function (blRow) {
+        var laNew = common.hashMap();
+        laNew.bl_no = blRow.bl_no;
+        $.queryService.insert("in_bl_attachment", laNew); // 插入数据
+    });
+}
+
+common.wms_chanel = function ($, lot_no) {
+    var returnMap = common.hasnMap();
+    returnMap.channel = "";
+    return returnMap.channel;
+}

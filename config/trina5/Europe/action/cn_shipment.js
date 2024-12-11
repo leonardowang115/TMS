@@ -142,12 +142,12 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
 }
 
 // 根据国内运单生成EU入库订单
-common.cn_shipment_gen_eu_order_in = function ($, bls) {
+common.cn_shipment_gen_eu_order_in = function ($, blArray) {
     // 入库订单根据定时任务生成
     // 可先查找出所有未生成入库订单的运单，根据提单号合并，再根据提单号来进行生成入库订单操作，入参未提单号集合
 
     var lane_type = "Inbound";
-    bls.forEach(function (bl) {
+    blArray.forEach(function (bl) {
         // 根据提单号查找运单集合
         var shipment_rows = $.queryService.select("tm_shipment").eq("bl_no", bl).eq("shipment_type", "3").eq("sales_area", "EU").findAll(); // 查询数据
         if (shipment_rows.size() > 0) {// 理论上一定会有数据
