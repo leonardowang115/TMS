@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="in_order_log_innersearch" title="订单日志查询" titleCode="layout.in_order_log_search" use="lw-inner-search" loadData="true" pageLayout="in_order_log_page" query="in_order_log_query" keyFields="">
+    <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+        <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
+        <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_log_search.order_no" width="100"/>
+        <field use="lw-list-label" name="operator" title="操作人" titleCode="layout.in_order_log_search.operator" width="100"/>
+        <field use="lw-list-label" name="operator_name" title="操作人姓名" titleCode="layout.in_order_log_search.operator_name" width="100"/>
+        <field use="lw-list-label" name="operation_time" title="操作时间" titleCode="layout.in_order_log_search.operation_time" width="120" enabledJs="false" editable="false" type="datetime"/>
+        <field use="lw-list-label" name="operation_mode" title="操作方式" titleCode="layout.in_order_log_search.operation_mode" width="100"/>
+        <field use="lw-list-label" name="pre_operation_carrier" title="操作前承运商" titleCode="layout.in_order_log_search.pre_operation_carrier" width="100"/>
+        <field use="lw-list-label" name="post_operation_carrier" title="操作后承运商" titleCode="layout.in_order_log_search.post_operation_carrier" width="100"/>
+        <field use="lw-list-label" name="operation_message" title="详细信息" titleCode="layout.in_order_log_search.operation_message" width="300"/>
+    </list>
+    <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+</layout>

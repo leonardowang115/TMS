@@ -74,6 +74,7 @@
         </field>
       </lw-form>
     </button>
+    <button title="查看修改日志" titleCode="layout.in_order_search.view_order_log" use="lw-button" permission="in_order_search/action/view_order_log" rawEvent="order_log_panel.showDialog" noSelection="false" enabledJs="$.selection.length==1" />
   </toolbar>
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
@@ -194,13 +195,14 @@
               return url;
             %>
         ]]>
-      </attribute>
-    </button> -->
+</attribute>
+</button> -->
   </list>
   <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
   <dataset name="in_order_line_innersearch" query="in_order_line_query" master="true" dynamic="true">
     <restriction order_id.in.1="!var a= $$.in_order_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
   </dataset>
+
   <lw-tabs filter="IncludeFilter" _include="in_order_line_innersearch"/>
 
   <lw-panel name="order_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="选择已有运单" dialogTitleCode="layout.order_shipment_panel" showOnCreate="true">
@@ -226,13 +228,20 @@
           <field use="lw-list-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_search.sour_location_type" width="100" category="location_type_eumu" enabled="false"/>
           <field use="lw-list-select" name="dest_location_type" title="目的地类型" titleCode="layout.in_shipment_search.dest_location_type" width="100" category="location_type_eumu" enabled="false"/>
           <field use="lw-list-label" name="dest_location_description" title="目的地地址" titleCode="layout.in_shipment_search.dest_location_description" width="100"/>
-        
+
           <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
           <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
         </list>
         <paging use="lw-paging"/>
       </lw-form-card>
     </layout>
+  </lw-panel>
+
+  <lw-panel name="order_log_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="订单修改日志" dialogTitleCode="layout.in_order_search.order_log_panel" showOnCreate="true">
+    <dataset name="in_order_log_innersearch" query="in_order_log_query" master="true" dynamic="true">
+      <restriction order_id.in.1="!$$.in_order_search.currentRow ? $$.in_order_search.currentRow.id : null"/>
+    </dataset>
+    <lw-tabs filter="IncludeFilter" _include="in_order_log_innersearch"/>
   </lw-panel>
 
   <lw-panel name="cn_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="国内运单查询对话框" dialogTitleCode="layout.in_order_search.cn_shipment_panel" showOnCreate="true">

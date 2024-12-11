@@ -314,9 +314,9 @@ common.order_import_check = function ($, import_data) {
     // 导入后，SO是否存在及放货数量校验：
     // 1.3.1、按SO+货物代码分组，并查询历史中相同SO+货物的订单行数量，进行数量汇总；
     // 1.3.2、查询SO接口数据，校验SO号是否存在，不存在则不允许导入；
-	// 1.3.3、查询SO接口数据，SO+货物的汇总数量是否已超过SO接口数据的数量，是则不允许导入；
+    // 1.3.3、查询SO接口数据，SO+货物的汇总数量是否已超过SO接口数据的数量，是则不允许导入；
 
-    var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='"+import_data.product+"' and so_no='"+import_data.so_no+"'"); // 查询数据
+    var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + import_data.product + "' and so_no='" + import_data.so_no + "'"); // 查询数据
 
     return lineErrorMsg;
 }
@@ -731,7 +731,23 @@ actions.modify_carrier = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var aux = actionData.aux;
-    $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新数据
+    if (rows[0].agent_name != aux.agent_name) {
+        $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新数据
+
+        // 插入订单日志记录变更
+        var logMap = common.hashMap();
+        logMap.order_id = rows[0].id;
+        logMap.order_no = rows[0].order_no;
+        logMap.operator = $.getUserName();
+        var user = $.queryService.select("user").eq("user_gid", $.getUserName()).find(); // 查询数据
+        logMap.operator_name = user.common_name;
+        logMap.operation_time = $.now();
+        logMap.pre_operation_carrier = rows[0].agent_name;
+        logMap.post_operation_carrier = aux.agent_name;
+        logMap.operation_message = "承运商：修改前【" + rows[0].agent_name + "】修改后【" + aux.agent_name + "】";
+        logMap.operation_mode = "Re-assign [EU Logistic]";
+        $.queryService.insert("in_order_log", logMap); // 插入数据
+    }
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }

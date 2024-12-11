@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单日志" managed="true">
+    <fields>
+        <bigInteger name="order_id" verboseName="运输订单ID" titleCode="model.in_order_log.order_id" nullable="false" />
+        <string name="order_no" verboseName="运输订单号" length="100" titleCode="model.in_order_log.order_no" />
+        <string name="operator" verboseName="操作人" length="100" titleCode="model.in_order_log.operator" />
+        <string name="operator_name" verboseName="操作人姓名" length="100" titleCode="model.in_order_log.operator_name" />
+        <dateTime name="operation_time" verboseName="操作时间" titleCode="model.in_order_log.operation_time" />
+        <string name="pre_operation_carrier" verboseName="操作前承运商" length="100" titleCode="model.in_order_log.pre_operation_carrier" />
+        <string name="post_operation_carrier" verboseName="操作后承运商" length="100" titleCode="model.in_order_log.post_operation_carrier" />
+        <string name="operation_message" verboseName="详细信息" length="1000" titleCode="model.in_order_log.operation_message" />
+        <string name="operation_mode" verboseName="操作方式" length="100" titleCode="model.in_order_log.operation_mode" />
+    </fields>
+</model>
