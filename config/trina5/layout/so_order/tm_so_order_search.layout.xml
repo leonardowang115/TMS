@@ -4,7 +4,7 @@ keyFields="order_no,pallet_number" loadData="true" >
     
     <!-- 其余页面条件 -->
     <dataset name="tm_so_order_line_search" query="tm_so_order_line" master="true" dynamic="true">
-        <restriction header_id.in.1="!var rows=$$.tm_so_order_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
+        <restriction header_id.in.1="!var rows=$$.tm_so_order_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.header_id}else{ids= ids+','+row.header_id}});ids;" /> 
     </dataset>
   
     <toolbar use="lw-search-form">

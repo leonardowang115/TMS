@@ -10,7 +10,7 @@ common.so_order_header_to_erp = function ($, orgId) {
    var headTime = $.getStringPreference('headMaxTime', '');//最后执行时间
    var nowTime = common.formatDateTime($.now(), "yyyy-MM-dd HH:mm:ss");//当前时间
    var rowMap = common.hashMap();
-       rowMap.put("lastUpdateDateFrom",headTime);
+       rowMap.put("lastUpdateDateFrom",headTime);//"2024-04-01 09:10:44"
        rowMap.put("pageSize",1000);
        rowMap.put("orgId", orgId);
        rowMap.put("pageNum",1);
@@ -87,11 +87,11 @@ common.so_order_line_to_erp = function ($, orgId) {
    var lineTime = $.getStringPreference('lineMaxTime', '');//最后执行时间
    var nowTime = common.formatDateTime($.now(), "yyyy-MM-dd HH:mm:ss");//当前时间
    var rowMap = common.hashMap();
-       rowMap.put("lastUpdateDateFrom",lineTime);//"2024-06-05 09:10:44"
+       rowMap.put("lastUpdateDateFrom",lineTime);//"2024-04-01 09:10:44"
        rowMap.put("pageSize",1000);
        rowMap.put("orgId",orgId);
        rowMap.put("pageNum",1);
-       rowMap.put("lastUpdateDateTo",nowTime);//"2024-06-06 09:10:44"
+       rowMap.put("lastUpdateDateTo",nowTime);//"2024-04-03 09:10:44"
        logger.info("=========rowMap============="+common.toJson(rowMap));
        //调用接口
      var result = $.getSpringBean("AdapterProtocolService").output("", "so_order_line_interface",rowMap);
