@@ -16,47 +16,45 @@ actions.material_distribution = function($, namespace, request, response){
     logmsg("-----------rows---------"+ common.toJson(rows.operatorType))
     try{
         // 遍历物料数据
-        rows.forEach(function(row){
             // 创建物料映射对象
             var product_map  = common.hashMap();
-
             // 填充物料数据
             product_map.put('data_source',"MDM");//数据来源
-            product_map.put('refer_id',row.operatorData_cn.M_ItemID);//外部系统CODE
-            product_map.put('code',row.operatorData_cn.M_ItemCode);//代码
-            product_map.put('name',row.operatorData_cn.M_ExternalChineseName);//名称
+            product_map.put('refer_id',rows.operatorData_cn.M_ItemID);//外部系统CODE
+            product_map.put('code',rows.operatorData_cn.M_ItemCode);//代码
+            product_map.put('name',rows.operatorData_cn.M_ExternalChineseName);//名称
             product_map.put('is_active',"Y");//是否生效
             product_map.put('type',"物料");//类型
-            product_map.put('category1',row.operatorData_cn.M_Level1);//一级分类
-            product_map.put('category2',row.operatorData_cn.M_Level2);//二级分类'
-            product_map.put('category3',row.operatorData_cn.M_Level3);//三级分类
-            product_map.put('category4',row.operatorData_cn.M_Level4);//四级分类
-            product_map.put('description',row.operatorData_cn.M_ItemCategoryDesc);//
-            product_map.put('m_item_category_desc',row.operatorData_cn.M_ItemCategoryDesc);//
-            product_map.put('m_external_japanese_name',row.operatorData_cn.M_ExternalJapaneseName);//
-            product_map.put('m_external_english_name',row.operatorData_cn.M_ExternalEnglishName);//
-            product_map.put('m_external_chinese_name',row.operatorData_cn.M_ExternalChineseName);//
-            product_map.put('m_uom',row.operatorData_cn.M_UOM);//
-            product_map.put('m_item_status',row.operatorData_cn.M_ItemStatus);//
-            product_map.put('m_item_template',row.operatorData_cn.M_ItemTemplate);//
-            product_map.put('m_whether_purchase',row.operatorData_cn.M_WhetherPurchase);//
-            product_map.put('m_is_request_inspection',row.operatorData_cn.M_IsRequestInspection);//
-            product_map.put('m_whether_enable_the_avl',row.operatorData_cn.M_WHETHER_ENABLE_THE_AVL);//
-            product_map.put('m_whether_enable_lot_control',row.operatorData_cn.M_WhetherEnableLotControl);//
-            product_map.put('m_exp_date',row.operatorData_cn.M_Exp_Date);//
-            product_map.put('m_makeor_buy',row.operatorData_cn.M_MakeorBuy);//
-            product_map.put('m_cost_category',row.operatorData_cn.M_CostCategory);//
-            product_map.put('seg1',row.operatorData_cn.Seg1);//
-            product_map.put('seg2',row.operatorData_cn.Seg2);//
-            product_map.put('seg3',row.operatorData_cn.Seg3);//
-            product_map.put('seg4',row.operatorData_cn.Seg4);//
-            product_map.put('seg5',row.operatorData_cn.Seg5);//
-            product_map.put('seg_num',row.operatorData_cn.SegNUM);//
+            product_map.put('category1',rows.operatorData_cn.M_Level1);//一级分类
+            product_map.put('category2',rows.operatorData_cn.M_Level2);//二级分类'
+            product_map.put('category3',rows.operatorData_cn.M_Level3);//三级分类
+            product_map.put('category4',rows.operatorData_cn.M_Level4);//四级分类
+            product_map.put('description',rows.operatorData_cn.M_ItemCategoryDesc);//
+            product_map.put('m_item_category_desc',rows.operatorData_cn.M_ItemCategoryDesc);//
+            product_map.put('m_external_japanese_name',rows.operatorData_cn.M_ExternalJapaneseName);//
+            product_map.put('m_external_english_name',rows.operatorData_cn.M_ExternalEnglishName);//
+            product_map.put('m_external_chinese_name',rows.operatorData_cn.M_ExternalChineseName);//
+            product_map.put('m_uom',rows.operatorData_cn.M_UOM);//
+            product_map.put('m_item_status',rows.operatorData_cn.M_ItemStatus);//
+            product_map.put('m_item_template',rows.operatorData_cn.M_ItemTemplate);//
+            product_map.put('m_whether_purchase',rows.operatorData_cn.M_WhetherPurchase);//
+            product_map.put('m_is_request_inspection',rows.operatorData_cn.M_IsRequestInspection);//
+            product_map.put('m_whether_enable_the_avl',rows.operatorData_cn.M_WhetherEnabletheAVL);//
+            product_map.put('m_whether_enable_lot_control',rows.operatorData_cn.M_WhetherEnableLotControl);//
+            product_map.put('m_exp_date',rows.operatorData_cn.M_Exp_Date);//
+            product_map.put('m_makeor_buy',rows.operatorData_cn.M_MakeorBuy);//
+            product_map.put('m_cost_category',rows.operatorData_cn.M_CostCategory);//
+            product_map.put('seg1',rows.operatorData_cn.Seg1);//
+            product_map.put('seg2',rows.operatorData_cn.Seg2);//
+            product_map.put('seg3',rows.operatorData_cn.Seg3);//
+            product_map.put('seg4',rows.operatorData_cn.Seg4);//
+            product_map.put('seg5',rows.operatorData_cn.Seg5);//
+            product_map.put('seg_num',rows.operatorData_cn.SegNUM);//
             // 根据操作类型进行新增或修改操作
-            if(row.operatorType=='ADD' || row.operatorType=='UPDATE') {
+            if(rows.operatorType=='ADD' || rows.operatorType=='UPDATE') {
 
                 // 查询物料代码是否存在
-                var product_code = $.queryService.select("md_product").eq("code", row.operatorData_cn.M_ItemCode).find();
+                var product_code = $.queryService.select("md_product").eq("code", rows.operatorData_cn.M_ItemCode).find();
                 if (product_code == null) {
                     // 新增物料
                     $.queryService.insert("md_product", product_map);
@@ -64,7 +62,7 @@ actions.material_distribution = function($, namespace, request, response){
                     code = "200";
                 } else {
                     // 修改物料
-                    $.queryService.createUpdate("md_product").set(product_map).eq("code", row.operatorData_cn.M_ItemCode).update();
+                    $.queryService.createUpdate("md_product").set(product_map).eq("code", rows.operatorData_cn.M_ItemCode).update();
                     message = "修改成功";
                     code = "200";
                 }
@@ -72,11 +70,10 @@ actions.material_distribution = function($, namespace, request, response){
             // 设置响应信息
             response.code = code;
             response.message = message;
-        })
     }catch (e) {
         // 异常处理
         response.code ="400";
-        response.message = message;
+        response.message = e;
     }
 
 
