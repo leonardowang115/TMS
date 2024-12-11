@@ -18,6 +18,7 @@
         <choice choicesCategory="channel" decimalPlaces="0" length="100" name="channel" titleCode="model.tm_bpm_shipping_advice.channel" nullable="true" primaryKey="false" verboseName="销售类型" />
         <string decimalPlaces="0" length="200" name="sales_area" titleCode="model.tm_bpm_shipping_advice.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
         <string decimalPlaces="0" length="200" name="applicant" titleCode="model.tm_bpm_shipping_advice.applicant" nullable="true" primaryKey="false" verboseName="申请人"/>
+        <string decimalPlaces="0" length="200" name="applicant_name" titleCode="model.tm_bpm_shipping_advice.applicant_name" nullable="true" primaryKey="false" verboseName="申请人名称"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_power" titleCode="model.tm_bpm_shipping_advice.total_power" nullable="true" primaryKey="false" verboseName="总功率"/>
         <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_bpm_shipping_advice.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_number" titleCode="model.tm_bpm_shipping_advice.total_number" nullable="true" primaryKey="false" verboseName="总数量"/>
