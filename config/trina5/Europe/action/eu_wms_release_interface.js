@@ -6,6 +6,7 @@
 */
 common.eu_wms_search_interface = function ($, releaseBatch, customerPiNo, lotNo) {
      //循环获取数据
+      var returnList = common.arrayList();
       var wmsList = common.arrayList();
       var map = common.hashMap(); 
           map.put("releaseBatch",releaseBatch);//放货批次
@@ -15,5 +16,12 @@ common.eu_wms_search_interface = function ($, releaseBatch, customerPiNo, lotNo)
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "wms_search_interface",wmsList);
          logger.info("result==="+result);
-     
+         result= JSON.parse(result);
+       var dataList = result.data;
+       //===循环处理提交记录====
+      dataList.forEach(function(row){  
+         returnList.addAll(row.result);
+      });
+      
+     return returnList;
 }
