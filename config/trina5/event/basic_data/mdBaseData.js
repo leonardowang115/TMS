@@ -54,7 +54,7 @@ eventHandlers.mdbasedataQueryInsertBefore = function ($, event) {
   if(execute_bu == 'CMBU'){
     // 2022-06-09 gaoyang 新增海南月度额度校验，不能有重复
     if (query_type == 'HAINAN_INVOICING_QUOTA') {
-      if (_isNullOrEmpty(sou1)) {
+      if (common.isNullOrEmptyNew(sou1)) {
         throw '海南月度额度信息需要维护海南天合结算账套'
       }
       var hainan_check = $.queryService.select("md_base_data").eq("query_type",query_type).eq("sou1",sou1).eq("execute_bu","CMBU").findAll();
@@ -72,15 +72,15 @@ eventHandlers.mdbasedataQueryInsertBefore = function ($, event) {
     }else if (query_type == 'HAINAN_AC_SET') {
       // 2023-05-16 gaoyang 新增海南天合结算账套校验
       // 校验sou1(优先级)不能为空且为正整数
-      if (_isNullOrEmpty(sou1)) {
+      if (common.isNullOrEmptyNew(sou1)) {
         throw '新增海南天合结算账套的优先级不能为空'
       }else if (!/^[+]{0,1}(\d+)$/.test(sou1)) {
         throw '新增海南天合结算账套的优先级必须为正整数'
       }
-      if (_isNullOrEmpty(sou2)) {
+      if (common.isNullOrEmptyNew(sou2)) {
         throw '新增海南天合结算账套的ERPID不能为空'
       }
-      if (_isNullOrEmpty(sou3)) {
+      if (common.isNullOrEmptyNew(sou3)) {
         throw '新增海南天合结算账套的预算号不能为空'
       }
       // 校验目标字段(账套)是否重复
