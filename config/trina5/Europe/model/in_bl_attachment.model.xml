@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="提单附件" managed="true">
-<fields><string name="bl_no" verboseName="提单号" length="100" titleCode="model.in_bl_attachment.bl_no" />
-<string name="attachment_type" verboseName="附件类型" length="100" titleCode="model.in_bl_attachment.attachment_type" />
-<string name="attachment" verboseName="附件" length="500" titleCode="model.in_bl_attachment.attachment" />
-<string name="remark" verboseName="备注" length="500" titleCode="model.in_bl_attachment.remark" />
-</fields>
+    <fields>
+        <string name="bl_no" verboseName="提单号" length="100" titleCode="model.in_bl_attachment.bl_no" />
+        <string name="attachment_type" verboseName="附件类型" length="100" titleCode="model.in_bl_attachment.attachment_type" />
+        <string name="attachment" verboseName="附件" length="2000" titleCode="model.in_bl_attachment.attachment" />
+        <string name="remark" verboseName="备注" length="500" titleCode="model.in_bl_attachment.remark" />
+    </fields>
 </model>

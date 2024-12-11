@@ -1,4 +1,0 @@
-<query name="in_bl_query" model="in_bl" verboseName="提单">
-    <item name="atts" model="in_bl_attachment" localKey="bl_no" referKey="bl_no" orderBy="id" title="附件">
-    </item>
-</query>

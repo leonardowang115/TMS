@@ -332,8 +332,57 @@ common.order_import_check = function ($, import_data) {
         }
         var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + import_data.product + "' and so_no='" + import_data.so_no + "'"); // 查询数据
         var so_interface_qty = common.so_check_total(import_data.so_no);
-        if (import_data.qty + arr1[0].qty > so_interface_qty){
+        if (import_data.qty + arr1[0].qty > so_interface_qty) {
             lineErrorMsg += common.messageTransport($, "message.order_import.so_no_qty_check", "已导入的数量大于在SO接口汇总数量；");
+        }
+    }
+    else {
+        // 按照订单导入的情况，去查询WMS接口【该接口待WMS确认，本周三前完成确认】：
+        // 	3.3.1、有batch信息的，按照batch信息去查询WMS接口，按返回结果补充订单行信息，一个batch对应一个订单号；
+        // 	3.3.2、无batch信息的，按照release_batch+customerPI去查询WMS接口，按返回结果补充订单行信息，一个release_batch+customerPI可能会有多个batch，查询到的信息，每个batch对应一个订单行。【有多个时，和订单行的对应关系？】
+
+        var batchArray = common.eu_wms_search_interface(import_data.release_batch, import_data.order__customer_pi_no, import_data.lot_no);
+        if (batchArray && batchArray.size() > 0) {
+            import_data.aaa = batchArray[0].aaa;
+        }
+
+        // 3.4、获取总部运单的航运信息：
+        // 	3.4.1、在获取到所有订单行的信息后，依次使用batch字段去查询总部运单的出库数据、运单明细数据(先查出库，查不到查运单明细)【欧洲订单行.batch = 出库结果.lotNo；欧洲订单行.batch = 运单明细.lotNo;】【查到出库还要车运单明细吗？】
+        // 	3.4.2、根据查到的总部运单出库结果或总部运单明细，获取对应运单的海运信息：提单号、订舱号、箱封号、船公司、船名、航次、中国港口、中国港口etd、中国港口ata等信息；【会出现找到多个的情况吗？】
+        var shipmentBoxArray = $.queryService.select("tm_shipment_loadbox").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
+        if (shipmentBoxArray && shipmentBoxArray.size() > 0) {
+            import_data.bl_no = shipmentLineArray[0].bl_no;
+            import_data.booking_no = shipmentLineArray[0].booking_no;
+            import_data.ship_line = shipmentLineArray[0].ship_line;
+            import_data.ship_name = shipmentLineArray[0].ship_name;
+            import_data.voyage_number = shipmentLineArray[0].voyage_number;
+            // import_data.container_type = shipmentLineArray[0].container_type;
+            import_data.container_no = shipmentLineArray[0].container_no;
+            import_data.seal_no = shipmentLineArray[0].seal_no;
+            import_data.original_eta = shipmentLineArray[0].original_eta;
+            import_data.latest_eta = shipmentLineArray[0].latest_eta;
+            import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
+            import_data.cn_source_port_name = shipmentLineArray[0].source_port_name;
+            import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
+            import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
+        } else {
+            var shipmentLineArray = $.queryService.select("tm_shipment_line").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
+            if (shipmentLineArray && shipmentLineArray.size() > 0) {
+                import_data.bl_no = shipmentLineArray[0].bl_no;
+                import_data.booking_no = shipmentLineArray[0].booking_no;
+                import_data.ship_line = shipmentLineArray[0].ship_line;
+                import_data.ship_name = shipmentLineArray[0].ship_name;
+                import_data.voyage_number = shipmentLineArray[0].voyage_number;
+                // import_data.container_type = shipmentLineArray[0].container_type;
+                import_data.container_no = shipmentLineArray[0].container_no;
+                import_data.seal_no = shipmentLineArray[0].seal_no;
+                import_data.original_eta = shipmentLineArray[0].original_eta;
+                import_data.latest_eta = shipmentLineArray[0].latest_eta;
+                import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
+                import_data.cn_source_port_name = shipmentLineArray[0].source_port_name;
+                import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
+                import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
+            }
         }
     }
     return lineErrorMsg;
@@ -775,4 +824,12 @@ actions.modify_carrier = function ($, namespace, request, response) {
     }
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
+
+// 生成提单附件
+actions.gen_bl_attachemnt = function ($, namespace, request, response) {
+    common.cn_shipment_gen_bl_attachemnt($);
+    response.code = 'refresh';
+    response.message = '操作完成';
 }
