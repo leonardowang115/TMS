@@ -81,7 +81,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
     var list=common.arrayList()
     lines.forEach(function (line) {
         var map=common.hashMap()
-        map.put("line_syncIdentifier",line.lineSyncIdentifier)//同步标识
+        // map.put("line_syncIdentifier",line.lineSyncIdentifier)//同步标识
         map.put("shipping_advice_no",shipping_advice_no)
         map.put("product",line.product)//料号
         map.put("product_name ",line.productName)//货物名称
