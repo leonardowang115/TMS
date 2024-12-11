@@ -61,6 +61,7 @@
             <item title="TBU运输订单" link="/l/tm_tbu_order_release_search"/>
             <item title="MMBU运输订单" link="/l/tm_mmbu_order_release_search"/>
             <item title="ESBU运输订单" link="/l/tm_esbu_order_release_search"/>
+            <item title="SO订单" link="/l/tm_so_order_search"/>
         </menu>
         <item title="运单" link="/l/tm_shipment_search"/>
         <item title="结算单" link="/l/tm_settlement_search"/>
