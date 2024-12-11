@@ -168,4 +168,6 @@ httpHandlers.pack_information= {
     }
 }
 httpHandlers.pack_information.user = "DEFAULT.ADMIN"
+httpHandlers.pack_information.transaction = true
+
 

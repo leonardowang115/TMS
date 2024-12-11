@@ -22,7 +22,8 @@ httpHandlers.customer_supplier_basic= {
             }
           
             var rowDate = common.base64String(jsonText);//解密报文信息
-            var row= JSON.parse(rowDate);     
+            var row= JSON.parse(rowDate);    
+            logger.info("row==="+row) 
             //=========获取json中的参数============
             var locationId = row.locationid;//简称
             var locationName = row.locationname;//供应商/承运商名称
@@ -115,6 +116,8 @@ httpHandlers.customer_supplier_basic= {
     }
 }
 httpHandlers.customer_supplier_basic.user = "DEFAULT.ADMIN"
+httpHandlers.customer_supplier_basic.transaction = true
+
 
 
 

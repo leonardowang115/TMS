@@ -7,11 +7,23 @@
     <lw-form>
         <lw-text name="shipping_advice_no" title="BPM发货通知单号" titleCode="layout.tm_bpm_shipping_advice_page_main.shipping_advice_no" colspan="6" enabled="false" enabledByStatus="new"  />
         <lw-select name="data_source" title="数据来源" titleCode="layout.tm_bpm_shipping_advice_page_main.data_source" colspan="6" enabled="false"  required="true"  category="data_source"/>
-        <lw-select name="status" title="状态" titleCode="layout.tm_bpm_shipping_advice_page_main.status" colspan="6" enabled="false" required="true"  category = "abnormal_status"/>
+        <lw-select name="status" title="状态" titleCode="layout.tm_bpm_shipping_advice_page_main.status" colspan="6" enabled="false" required="true"  category = "release_status"/>
         <field name="execute_bu" title="BU" use="lw-auto" valueField="code" colspan="6"  titleCode="layout.tm_bpm_shipping_advice_page_main.execute_bu"  ignoreNameCheck="true" api="md_org_businessunit_query/auto" selectionOnly="true" enabled="true" required="true">
             <attribute name="matchFields" value="code"/>
             <attribute name="copyFrom" value="code"/>
             <attribute name="copyTo" value="execute_bu"/>
+
+        </field>
+        <field name="business_type" title="业务类型" use="lw-auto" colspan="6" api="md_bpm_business_type_query/auto" required="true" dynamic="true" titleCode="layout.tm_bpm_shipping_advice_page_main.business_type" >
+            <attribute name="template"><![CDATA[${des!}]]></attribute>
+            <attribute name="matchFields" value="des,sou1"/>
+            <attribute name="copyFrom" value="des,sou1"></attribute>
+            <attribute name="copyTo" value="business_type"></attribute>
+            <attribute name="restriction">
+                <![CDATA[
+                     md_bpm_business_type_query.execute_bu = '<%=$.execute_bu %>'
+                  ]]>
+            </attribute>
 
         </field>
         <field name="order_type" title="订单类型" use="lw-auto" colspan="6" api="md_bpm_order_type_query/auto" required="true" dynamic="true" titleCode="layout.tm_bpm_shipping_advice_page_main.order_type" >
@@ -28,19 +40,8 @@
         </field>
 <!--        <lw-select name="order_type" title="订单类型" titleCode="layout.tm_bpm_shipping_advice_page_main.order_type" colspan="6" enabled="true"  category="order_type_tbu" required="true"/>-->
 <!--        <lw-select name="business_type" title="业务类型" titleCode="layout.tm_bpm_shipping_advice_page_main.business_type" colspan="6" enabled="true"  labelWidth="90px"  category="business_type" required="true"/>-->
-        <field name="business_type" title="业务类型" use="lw-auto" colspan="6" api="md_bpm_business_type_query/auto" required="true" dynamic="true" titleCode="layout.tm_bpm_shipping_advice_page_main.business_type" >
-            <attribute name="template"><![CDATA[${des!}]]></attribute>
-            <attribute name="matchFields" value="des,sou1"/>
-            <attribute name="copyFrom" value="des,sou1"></attribute>
-            <attribute name="copyTo" value="business_type"></attribute>
-            <attribute name="restriction">
-                <![CDATA[
-                     md_bpm_business_type_query.execute_bu = '<%=$.execute_bu %>'
-                  ]]>
-            </attribute>
 
-        </field>
-        <lw-select name="channel" title="销售类型" titleCode="layout.tm_bpm_shipping_advice_page_main.channel" colspan="6"  category="channel" required="true"/>
+        <lw-select name="channel" title="销售类型" titleCode="layout.tm_bpm_shipping_advice_page_main.channel" colspan="6"  category="channel" required="false"/>
         <field name="sales_area" title="销售区域" use="lw-auto" valueField="des" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_sale_zone_query/auto" dynamic="true" selectionOnly="true" required="true">
             <attribute name="matchFields" value="des"/>
             <attribute name="copyFrom" value="des"/>
@@ -86,7 +87,9 @@
         <field use="lw-list-text" width="120" name="cost_center" titleCode="layout.tm_bpm_shipping_advice_page_main.cost_center" title="成本中心" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="ac_set" titleCode="layout.tm_bpm_shipping_advice_page_main.ac_set" title="账套" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="budget_number" titleCode="layout.tm_bpm_shipping_advice_page_main.budget_number" title="预算号" enabledJs="true" required="true"/>
-        <field use="lw-list-text" width="120" name="transport_mode" titleCode="layout.tm_bpm_shipping_advice_page_main.transport_mode" title="运输方式" enabledJs="true" required="true"/>
+<!--        <field use="lw-list-text" width="120" name="transport_mode" titleCode="layout.tm_bpm_shipping_advice_page_main.transport_mode" title="运输方式" enabledJs="true" required="true"/>-->
+        <lw-list-select name="transport_mode" title="运输方式" titleCode="layout.tm_bpm_shipping_advice_page_main.transport_mode" colspan="6"   required="true" enabled="true" category ="transport_mode"  />
+
         <field use="lw-list-text" width="120" name="terminal_customer" titleCode="layout.tm_bpm_shipping_advice_page_main.terminal_customer" title="运输贸易条款" enabledJs="true"/>
         <field name="terminal_customer" title="运输贸易条款" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_bpm_shipping_advice_page_main.product_code" ignoreNameCheck="true" api="md_inco_term_query/auto" selectionOnly="true" enabled="true" required="true">
             <attribute name="matchFields" value="code"/>
@@ -100,7 +103,12 @@
         <field use="lw-list-text" width="120" name="so" titleCode="layout.tm_bpm_shipping_advice_page_main.so" title="内部SO" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="so_line_no" titleCode="layout.tm_bpm_shipping_advice_page_main.so_line_no" title="内部SO行" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="sales_path" titleCode="layout.tm_bpm_shipping_advice_page_main.sales_path" title="交易路径" enabledJs="true"/>
-        <field use="lw-list-text" width="120" name="source_location_name" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_name" title="提货地名称" enabledJs="true" required="true"/>
+<!--        <field use="lw-list-text" width="120" name="source_location_name" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_name" title="提货地名称" enabledJs="true" required="true"/>-->
+        <field name="source_location_name" title="提货地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="name"/>
+            <attribute name="copyTo" value="source_location_name"/>
+        </field>
         <field use="lw-list-text" width="120" name="source_location_postal_code" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_postal_code" title="提货地邮编" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="source_location_province" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_province" title="提货地省" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="source_location_city" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_city" title="提货地市" enabledJs="true" required="true"/>
@@ -109,7 +117,12 @@
         <field use="lw-list-text" width="120" name="source_location_contact" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_contact" title="提货联系人姓名" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="source_location_contact_phone" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_contact_phone" title="提货联系人电话" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="port_of_dest_location_name" titleCode="layout.tm_bpm_shipping_advice_page_main.port_of_dest_location_name" title="目的港" enabledJs="true" required="true"/>
-        <field use="lw-list-text" width="120" name="dest_location_name" titleCode="layout.tm_bpm_shipping_advice_page_main.dest_location_name" title="送货地名称" enabledJs="true" required="true"/>
+<!--        <field use="lw-list-text" width="120" name="dest_location_name" titleCode="layout.tm_bpm_shipping_advice_page_main.dest_location_name" title="送货地名称" enabledJs="true" required="true"/>-->
+        <field name="dest_location_name" title="送货地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_bpm_shipping_advice_page_main.dest_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="true">
+        <attribute name="matchFields" value="name"/>
+        <attribute name="copyFrom" value="name"/>
+        <attribute name="copyTo" value="dest_location_name"/>
+        </field>
         <field use="lw-list-text" width="120" name="dest_location_postal_code" titleCode="layout.tm_bpm_shipping_advice_page_main.dest_location_postal_code" title="送货地邮编" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="dest_location_province" titleCode="layout.tm_bpm_shipping_advice_page_main.dest_location_province" title="送货地省" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="dest_location_city" titleCode="layout.tm_bpm_shipping_advice_page_main.dest_location_city" title="送货地市" enabledJs="true" required="true"/>

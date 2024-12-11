@@ -73,7 +73,7 @@ httpHandlers.customer_basic= {
             //====查询客户数据是否存在===
             var customerId;
             var data = $.queryService.select("md_customer_query").eq("refer_id",ProductId).findAll("id");
-             if(data==0){
+             if(data.size()==0){
                customerId= gkMap.id;//获取id
                 $.queryService.insert("md_customer_query",gkMap);
 
@@ -133,3 +133,4 @@ httpHandlers.customer_basic= {
     }
 }
 httpHandlers.customer_basic.user = "DEFAULT.ADMIN"
+httpHandlers.customer_basic.transaction = true

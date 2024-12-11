@@ -311,7 +311,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
     line.dest_location_id=dest_location_id
     //如果每托片数和托数不为空且大于0，则未发放托数(unreleased_pallets)默认值=托数，已发放托数(released_pallets)默认值=0；否则两个字段默认值都=0
     if (!scpStrIsNullOrEmpty(line.pallets)&&!scpStrIsNullOrEmpty(line.qty_per_pallet)&&line.pallets>0&&line.qty_per_pallet>0){
-        line.unreleased_pallets=line.pallets
+        line.unreleased_pallets=common.isNullOrEmpty(line.pallets)?0:line.pallets
         line.released_pallets=0
     }else{
         line.unreleased_pallets=0

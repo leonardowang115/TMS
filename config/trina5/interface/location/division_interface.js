@@ -123,6 +123,7 @@ httpHandlers.china_district_division = {
     }
 }
 httpHandlers.china_district_division.user = "DEFAULT.ADMIN"
+httpHandlers.china_district_division.transaction = true
 
 
 
@@ -217,6 +218,7 @@ httpHandlers.province_division = {
     }
 }
 httpHandlers.province_division.user = "DEFAULT.ADMIN"
+httpHandlers.province_division.transaction = true
 
 
 
@@ -313,6 +315,7 @@ httpHandlers.country_division = {
     }
 }
 httpHandlers.country_division.user = "DEFAULT.ADMIN"
+httpHandlers.country_division.transaction = true
 
 /**
 * 公共返回参数设置
