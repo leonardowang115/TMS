@@ -54,28 +54,28 @@
     <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" enabled="false" editable="false" />
 
 
-    <field use="lw-auto" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New'" />
+    <field use="lw-auto" name="source_port_name" title="起运地港口" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New'" />
     <field use="lw-auto" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="discharge_port_id,discharge_port_name" matchFields="name" valueField="discharge_port_id" optionLabelField="discharge_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New'" />
-    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+    <!-- <lw-empty title="lw-empty" use="lw-empty" colspan="8"/> -->
 
-    <field use="lw-text" name="booking_no" title="订舱号" titleCode="layout.in_order_page.booking_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+    <!-- <field use="lw-text" name="booking_no" title="订舱号" titleCode="layout.in_order_page.booking_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-date" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_page.source_port_etd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
-    <field use="lw-date" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_page.source_port_atd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
+    <field use="lw-date" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_page.source_port_atd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/> -->
 
-    <field use="lw-date" name="etd" title="计划发运日期" titleCode="layout.in_order_page.etd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
+    <!-- <field use="lw-date" name="etd" title="计划发运日期" titleCode="layout.in_order_page.etd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
     <field use="lw-date" name="atd" title="实际发运日期" titleCode="layout.in_order_page.atd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
 
     <field use="lw-date" name="eta" title="计划到达日期" titleCode="layout.in_order_page.eta" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
     <field use="lw-date" name="ata" title="实际到达日期" titleCode="layout.in_order_page.ata" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
-    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/> -->
 
-    <field use="lw-text" name="container_type" title="集装箱类型" titleCode="layout.in_order_page.container_type" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+    <!-- <field use="lw-text" name="container_type" title="集装箱类型" titleCode="layout.in_order_page.container_type" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-text" name="container_no" title="集装箱号" titleCode="layout.in_order_page.container_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
-    <field use="lw-text" name="seal_no" title="铅封号" titleCode="layout.in_order_page.seal_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+    <field use="lw-text" name="seal_no" title="铅封号" titleCode="layout.in_order_page.seal_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/> -->
 
-    <field use="lw-text" name="bl_no" title="提单号" titleCode="layout.in_order_page.bl_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
-    <field use="lw-text" name="voyage_number" title="航次" titleCode="layout.in_order_page.voyage_number" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+    <!-- <field use="lw-text" name="bl_no" title="提单号" titleCode="layout.in_order_page.bl_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+    <field use="lw-text" name="voyage_number" title="航次" titleCode="layout.in_order_page.voyage_number" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/> -->
     <field use="lw-date" name="discharge_date" title="目的港实际卸船时间" titleCode="layout.in_order_page.discharge_date" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date" labelWidth="120"/>
 
     <field use="lw-text" name="total_pallets" title="总托数" titleCode="layout.in_order_page.total_pallets" colspan="8" editable="false" enabled="false"/>
@@ -112,6 +112,15 @@
         <field use="lw-list-number" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100" enabledJs="false" />
         <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
+        <field use="lw-list-text" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_line_search.ship_line" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="ship_name" title="船名" titleCode="layout.in_order_line_search.ship_name" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="voyage_number" title="航次" titleCode="layout.in_order_line_search.voyage_number" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="container_type" title="集装箱类型" titleCode="layout.in_order_line_search.container_type" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="container_no" title="集装箱号" titleCode="layout.in_order_line_search.container_no" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="seal_no" title="铅封号" titleCode="layout.in_order_line_search.seal_no" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
+        <field use="lw-list-text" name="booking_no" title="订舱号" titleCode="layout.in_order_line_search.booking_no" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
+        <field use="lw-list-date" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_line_search.source_port_etd" width="140" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'" editable="true" type="datetime"/>
+        <field use="lw-list-date" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_line_search.source_port_atd" width="140" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'" editable="true" type="datetime"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="lines"/>
     </div>

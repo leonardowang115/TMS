@@ -40,6 +40,26 @@
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
         <field use="lw-list-text" name="current_qty" title="本次配载数量" titleCode="layout.in_order_line_search.current_qty" width="100"/>
         <field use="lw-list-label" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
+        <field use="lw-list-label" name="booking_no" title="订舱号" titleCode="layout.in_order_line_search.booking_no" width="100"/>
+        <field use="lw-list-label" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_line_search.ship_line" width="100"/>
+        <field use="lw-list-label" name="ship_name" title="船名" titleCode="layout.in_order_line_search.ship_name" width="100"/>
+        <field use="lw-list-label" name="voyage_number" title="航次" titleCode="layout.in_order_line_search.voyage_number" width="100"/>
+        <field use="lw-list-label" name="booking_no" title="订舱号" titleCode="layout.in_order_line_search.booking_no" width="100"/>
+        <field use="lw-list-label" name="container_no" title="集装箱号" titleCode="layout.in_order_line_search.container_no" width="100"/>
+        <field use="lw-list-label" name="seal_no" title="铅封号" titleCode="layout.in_order_line_search.seal_no" width="100"/>
+        <field use="lw-list-label" name="original_eta" title="原始预计到达日期" titleCode="layout.in_order_line_search.original_eta" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="latest_eta" title="最新预期到达日期" titleCode="layout.in_order_line_search.latest_eta" width="100" enabledJs="false" editable="false" type="date"/>
+        <!-- <field use="lw-list-label" name="cn_source_port_id" title="中国起运港ID" titleCode="layout.in_order_line_search.cn_source_port_id" width="100"/> -->
+        <field use="lw-list-label" name="cn_source_port_name" title="中国起运港" titleCode="layout.in_order_line_search.cn_source_port_name" width="100"/>
+        <field use="lw-list-label" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_line_search.source_port_etd" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+        <field use="lw-list-label" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_line_search.source_port_atd" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+        <!-- <field use="lw-list-label" name="rma_work_order_id" title="工单号" titleCode="layout.in_order_line_search.rma_work_order_id" width="100"/>
+        <field use="lw-list-label" name="rma_reservation_no" title="RMA号" titleCode="layout.in_order_line_search.rma_reservation_no" width="100"/>
+        <field use="lw-list-label" name="rma_stock_type" title="仓库类型" titleCode="layout.in_order_line_search.rma_stock_type" width="100"/>
+        <field use="lw-list-label" name="rma_whseid" title="仓库编码" titleCode="layout.in_order_line_search.rma_whseid" width="100"/>
+        <field use="lw-list-label" name="rma_currency" title="币种" titleCode="layout.in_order_line_search.rma_currency" width="100"/> -->
+
+        <!-- <field use="lw-list-label" name="container_type" title="集装箱类型" titleCode="layout.in_order_line_search.container_type" width="100"/> -->
         <!-- <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100"/> -->
         <!-- <field use="lw-list-label" name="line_mw" title="行总兆瓦" titleCode="layout.in_shipment_line_search.line_mw" width="100"/> -->
 

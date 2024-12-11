@@ -2,12 +2,16 @@
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit" permission="in_order_search/action/outbound_new"/>
     <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_order_page_Outbound.refresh" onClickJs="$.email_content=UE.getEditor('container').getContent()">
-      <attribute name="afterActionJs">
+      <!-- <attribute name="afterActionJs">
         <![CDATA[
-        UE.getEditor('container').setContent($$.in_order_page_Inbound.email_content,true);
+          console.log("email_content"+$$.in_order_page_Outbound.email_content);
+          var ue=UE.getEditor('container');
+          ue.addListener("ready", function () {
+            ue.setContent($$.in_order_page_Outbound.email_content,false);
+          });             
         }
       ]]>
-      </attribute>
+      </attribute> -->
     </button>
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_Outbound.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete" />
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
@@ -108,7 +112,7 @@
       <lw-free-div colspan="24" height="600">
         <attribute name='tmplJs'>
           <![CDATA[
-        var dom = '<script id="container" name="content" type="text/plain" style="width:100%">'+($$.in_order_page_Outbound.email_content||"")+'</script>';
+        var dom = '<script id="container" name="content" type="text/plain" style="width:100%">'+_.escape($$.in_order_page_Outbound.email_content||"")+'</script>';
         var scripts = [
           '/assets/ueditor.config.js',
           '/assets/ueditor.all.js',
