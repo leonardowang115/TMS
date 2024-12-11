@@ -18,5 +18,21 @@
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string decimalPlaces="0" length="200" name="parent_value_set_name" titleCode="model.md_project.parent_value_set_name" nullable="true" primaryKey="false" verboseName="值集名称"/>
+        <string decimalPlaces="0" length="200" name="flex_value_rule_name" titleCode="model.md_project.flex_value_rule_name" nullable="true" primaryKey="false" verboseName="规则名称"/>
+        <string decimalPlaces="0" length="200" name="rule_description" titleCode="model.md_project.rule_description" nullable="true" primaryKey="false" verboseName="规则描述"/>
+        <string decimalPlaces="0" length="200" name="range" titleCode="model.md_project.range" nullable="true" primaryKey="false" verboseName="项目号是否涵盖在内"/>
+        <string decimalPlaces="0" length="200" name="flex_value_low" titleCode="model.md_project.flex_value_low" nullable="true" primaryKey="false" verboseName="项目号范围下限"/>
+        <string decimalPlaces="0" length="200" name="flex_value_high" titleCode="model.md_project.flex_value_high" nullable="true" primaryKey="false" verboseName="项目号范围上限"/>
+        <string decimalPlaces="0" length="200" name="develop_regional_code" titleCode="model.md_project.develop_regional_code" nullable="true" primaryKey="false" verboseName="开发区域代码"/>
+        <string decimalPlaces="0" length="200" name="develop_regional_description" titleCode="model.md_project.develop_regional_description" nullable="true" primaryKey="false" verboseName="开发区域描述"/>
+        <string decimalPlaces="0" length="200" name="ledger_name" titleCode="model.md_project.ledger_name" nullable="true" primaryKey="false" verboseName="帐套名称"/>
+        <string decimalPlaces="0" length="200" name="ledger_code" titleCode="model.md_project.ledger_code" nullable="true" primaryKey="false" verboseName="帐套编码"/>
+        <string decimalPlaces="0" length="200" name="ledger_state" titleCode="model.md_project.ledger_state" nullable="true" primaryKey="false" verboseName="账套状态"/>
+        <string decimalPlaces="0" length="200" name="enabled_flag" titleCode="model.md_project.enabled_flag" nullable="true" primaryKey="false" verboseName="是否有效"/>
+        <string decimalPlaces="0" length="200" name="last_update_date" titleCode="model.md_project.last_update_date" nullable="true" primaryKey="false" verboseName="最后更新人日期"/>
+        <string decimalPlaces="0" length="200" name="set_of_books_id" titleCode="model.md_project.set_of_books_id" nullable="true" primaryKey="false" verboseName="帐套ID"/>
+        <string decimalPlaces="0" length="200" name="organization_id" titleCode="model.md_project.organization_id" nullable="true" primaryKey="false" verboseName="业务实体ID"/>
+        <string decimalPlaces="0" length="200" name="currency_code" titleCode="model.md_project.currency_code" nullable="true" primaryKey="false" verboseName="本位币"/>
     </fields>
 </model>
