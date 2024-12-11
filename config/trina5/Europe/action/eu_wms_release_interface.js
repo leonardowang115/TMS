@@ -1,27 +1,27 @@
 /**
 * 欧洲-WMS查询接口
 * 描述: 1、TMS根据releaseBatch+customerPI+lot批量查询数据;TMS->WMS
-* @param $ 包含参数releaseBatch, customerPiNo, lotNo;(暂时传输一个)
+* @param $  1、多个customerPI+releaseBatch组合,lotNo无值
+            2、多个lotNo, customerPI和releaseBatch无值
 * @auth hss 20241210
 */
-common.eu_wms_search_interface = function ($, releaseBatch, customerPiNo, lotNo) {
+common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
      //循环获取数据
       var totleMap = common.hashMap(); 
+      var BatchPiList = common.arrayList();
        //==分页参数===
       var pageMap = common.hashMap(); 
           pageMap.put("pageSize",1000);
           pageMap.put("pageNum",1);
       //==请求参数===
       var map = common.hashMap(); 
-        if(releaseBatch!=null){
-           map.put("releaseBatch",releaseBatch);//放货批次
+        if(batchPiList.size()>0){
+           map.put("releaseBatchPiList",batchPiList);//customerPI+releaseBatch组合数组
         }
-         if(customerPiNo!=null){
-            map.put("customerPiNo",customerPiNo);//PI
+         if(lotNoList.size()>0){
+            map.put("lotNoList",lotNoList);//lotNo数组
          }
-         if(lotNo!=null){
-            map.put("lotNo",lotNo);//Lot No.
-         }
+        
       totleMap.put("pageDto",pageMap);  
       totleMap.put("wmsEuReservationInfo",map);   
       logger.info("===totleMap==="+common.toJson(totleMap));         
