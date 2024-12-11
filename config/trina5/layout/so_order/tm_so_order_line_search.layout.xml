@@ -24,7 +24,7 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="150" name="unit_selling_price" title="行价格" titleCode="layout.tm_so_order_line_search.field.unit_selling_price"/>
         <field use="lw-list-label" width="130" name="order_quantity_uom" title="单位" titleCode="layout.tm_so_order_line_search.field.order_quantity_uom"/>
         <field use="lw-list-label" width="100" name="customer_production_line" title="W数量" titleCode="layout.tm_so_order_line_search.field.customer_production_line"/>
-        <!-- <field use="lw-list-label" width="100" name="userItem_description" title="W单价" titleCode="layout.tm_so_order_line_search.field.userItem_description"/> -->
+        <field use="lw-list-label" width="100" name="useritem_description" title="W单价" titleCode="layout.tm_so_order_line_search.field.userItem_description"/> 
         <field use="lw-list-label" width="137" name="request_date" title="需求日期" titleCode="layout.tm_so_order_line_search.field.request_date"/>
         <field use="lw-list-label" width="137" name="schedule_ship_date" title="计划发运日期" titleCode="layout.tm_so_order_line_search.field.schedule_ship_date"/>
         <field use="lw-list-label" width="137" name="schedule_arrival_date" title="计划到达日期" titleCode="layout.tm_so_order_line_search.field.schedule_arrival_date"/>

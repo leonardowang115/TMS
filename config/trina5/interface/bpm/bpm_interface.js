@@ -81,10 +81,10 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
     var list=common.arrayList()
     lines.forEach(function (line) {
         var map=common.hashMap()
-        map.put("line_syncIdentifier",line.lineSyncIdentifier)//同步标识
+        // map.put("line_syncIdentifier",line.lineSyncIdentifier)//同步标识
         map.put("shipping_advice_no",shipping_advice_no)
-        map.put("product",line.product)//料号
-        map.put("product_name ",line.productName)//货物名称
+        map.put("product_code",line.product)//料号
+        map.put("product_name",line.productName)//货物名称
         map.put("description",line.description)//货物描述
         map.put("power",line.power)//功率
         map.put("lot_no",line.lotNo)//柜号
@@ -169,9 +169,9 @@ common.check_bpm_shipping_advice_params=function($,item){
     }
     var lines = item.detailInfo;
         logmsg("=====lines======"+ lines)
-    if (common.isNullOrEmpty(lines[0].lineSyncIdentifier)){
-        throw '明细同步标识不能为空;'
-    }
+    // if (common.isNullOrEmpty(lines[0].lineSyncIdentifier)){
+    //     throw '明细同步标识不能为空;'
+    // }
     if (common.isNullOrEmpty(lines[0].product)){
         throw '料号不能为空;'
     }else{
