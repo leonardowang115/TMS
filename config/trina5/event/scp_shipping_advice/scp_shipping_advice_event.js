@@ -268,7 +268,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
     }
     //1.根据导入方式判断是否为国内外,国内添加签收人/联系方式/收货省份/收货城市/收货联系地址的校验
     //2.给目的地赋值
-    var dest_location_id=""
+    var dest_location_return_map;
     if(header.data_source=='input' || header.data_source=='manual'){
         if (header.order_type.indexOf('国内') >= 0){
             //说明为国内，校验联系人、电话、收货详细地址、省份、城市必填
@@ -281,13 +281,14 @@ function shippingAdviceLineCheckRequired($,header,line) {
                 var msg = "国内组件电流分档不能为空"
                 throwMapLine(throw_map,msg);
             }
-            dest_location_id= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
+            dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
         }else{
             if (line.inco_term=="DDP" || line.inco_term=="DAP"){
-                dest_location_id= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
+                dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
             }else{
                 //贸易条款不在上面三种的，直接取目的港的值
-                dest_location_id=line.port_of_dest_location_id
+                dest_location_return_map.put("id",line.port_of_dest_location_id)
+                dest_location_return_map.put("name",line.port_of_dest_location_name)
             }
         }
     }else{
@@ -298,17 +299,19 @@ function shippingAdviceLineCheckRequired($,header,line) {
                 var msg = "国内订单:签收人/联系方式/收货省份/收货城市/收货联系地址都不能为空！"
                 throwMapLine(throw_map,msg);
             }
-            dest_location_id= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
+            dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
         }else{
             if (line.inco_term=="DDP" || line.inco_termd=="DAP"){
-                dest_location_id= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
+                dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
             }else{
                 //贸易条款不在上面三种的，直接取目的港的值
-                dest_location_id=line.port_of_dest_location_id
+                dest_location_return_map.put("id",line.port_of_dest_location_id)
+                dest_location_return_map.put("name",line.port_of_dest_location_name)
             }
         }
     }
-    line.dest_location_id=dest_location_id
+    line.dest_location_id=dest_location_return_map.id
+    line.dest_location_name=dest_location_return_map.name
     //如果每托片数和托数不为空且大于0，则未发放托数(unreleased_pallets)默认值=托数，已发放托数(released_pallets)默认值=0；否则两个字段默认值都=0
     if (!scpStrIsNullOrEmpty(line.pallets)&&!scpStrIsNullOrEmpty(line.qty_per_pallet)&&line.pallets>0&&line.qty_per_pallet>0){
         line.unreleased_pallets=common.isNullOrEmpty(line.pallets)?0:line.pallets
@@ -353,10 +356,11 @@ common.get_dest_location_id=function($,contacts,tel,detail_address,customer,prov
     }
     list=list.findAll("id","name","is_active")
     var update_list=common.arrayList()
-    var return_id=""
+    var return_map = common.hashMap();
     if (list.length==1){
         //如果匹配出一条数据，则直接返回目的地gid
-        return_id=list[0].id
+        return_map.put("id",list[0].id)
+        return_map.put("name",list[0].name)
         //如果该地址没激活需要激活
         if(list[0].is_active!='1'){
             list[0].is_active='1'
@@ -368,7 +372,8 @@ common.get_dest_location_id=function($,contacts,tel,detail_address,customer,prov
         for (var i = 0; i < list.length; i++) {
             var item=list[i];
             if(item.name.indexOf(customer)>=0){
-                return_id=item.id
+                return_map.put("id",item.id)
+                return_map.put("name",item.name)
                 if(item.is_active!='1'){
                     item.is_active='1'
                     update_list.add(item)
@@ -384,7 +389,7 @@ common.get_dest_location_id=function($,contacts,tel,detail_address,customer,prov
     if(update_list.length>0){
         $.queryService.batchUpdate("md_location", update_list,"IS_ACTIVE")
     }
-    return return_id
+    return return_map
 
 }
 

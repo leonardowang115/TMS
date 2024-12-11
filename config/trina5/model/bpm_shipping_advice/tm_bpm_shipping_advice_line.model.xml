@@ -51,6 +51,8 @@
         <string decimalPlaces="0" length="200" name="source_location_contact" titleCode="model.tm_bpm_shipping_advice_line.source_location_contact" nullable="true" primaryKey="false" verboseName="提货联系人姓名"/>
         <string decimalPlaces="0" length="200" name="source_location_contact_phone" titleCode="model.tm_bpm_shipping_advice_line.source_location_contact_phone" nullable="true" primaryKey="false" verboseName="提货联系人电话"/>
         <string decimalPlaces="0" length="200" name="port_of_dest_location_name" titleCode="model.tm_bpm_shipping_advice_line.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
+        <string decimalPlaces="0" length="200" name="port_of_dest_location_id" titleCode="model.tm_bpm_shipping_advice_line.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="目的港ID"/>
+        <string decimalPlaces="0" length="200" name="dest_location_id" titleCode="model.tm_bpm_shipping_advice_line.dest_location_id" nullable="true" primaryKey="false" verboseName="送货地ID"/>
         <string decimalPlaces="0" length="200" name="dest_location_name" titleCode="model.tm_bpm_shipping_advice_line.dest_location_name" nullable="true" primaryKey="false" verboseName="送货地名称"/>
         <string decimalPlaces="0" length="200" name="dest_location_postal_code" titleCode="model.tm_bpm_shipping_advice_line.dest_location_postal_code" nullable="true" primaryKey="false" verboseName="送货地邮编"/>
         <string decimalPlaces="0" length="200" name="dest_location_province" titleCode="model.tm_bpm_shipping_advice_line.dest_location_province" nullable="true" primaryKey="false" verboseName="送货地省"/>
