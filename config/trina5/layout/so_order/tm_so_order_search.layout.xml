@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_so_order_search" title="SO订单" titleCode="layout.tm_so_order_search" use="lw-search-layout" query="tm_so_order_query" pageLayout="" 
+keyFields="order_no,pallet_number" loadData="true" >
+    
+    <!-- 其余页面条件 -->
+    <dataset name="tm_so_order_line_search" query="tm_so_order_line" master="true" dynamic="true">
+        <restriction header_id.in.1="!var rows=$$.tm_so_order_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
+    </dataset>
+  
+    <toolbar use="lw-search-form">
+    </toolbar>
+     <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*10);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
+        <attribute name="selectedJs">
+                <![CDATA[
+                  EventBus.$emit('tm_so_order_line_search.refresh');
+                ]]>
+        </attribute>
+        <field use="lw-list-label" width="130" name="header_id" title="订单头ID" titleCode="layout.tm_so_order_search.field.header_id"/>
+        <field use="lw-list-label" width="130" name="org_id" title="订单ORG_ID" titleCode="layout.tm_so_order_search.field.org_id"/>
+        <field use="lw-list-label" width="120" name="ou_name" title="账套/业务实体" titleCode="layout.tm_so_order_search.field.ou_name"/>
+        <field use="lw-list-label" width="120" name="order_type_id" title="订单类型ID" titleCode="layout.tm_so_order_search.field.order_type_id"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_so_order_search.field.order_type" />
+        <field use="lw-list-label" width="137" name="creation_date" title="上游订单创建时间" titleCode="layout.tm_so_order_search.field.creation_date" type="datetime"/>
+        <field use="lw-list-label" width="137" name="last_update_date" title="上游订单创建时间" titleCode="layout.tm_so_order_search.field.last_update_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="order_number" title="销售订单号" titleCode="layout.tm_so_order_search.field.order_number" />
+        <field use="lw-list-label" width="120" name="sold_to_org_id" title="客户ORG_ID" titleCode="layout.tm_so_order_search.field.sold_to_org_id" />
+        <field use="lw-list-label" width="120" name="party_id" title="客户PARTY_ID" titleCode="layout.tm_so_order_search.field.party_id" />
+        <field use="lw-list-label" width="110" name="party_number" title="客户号" titleCode="layout.tm_so_order_search.field.party_number" />
+        <field use="lw-list-label" width="150" name="party_name" title="客户号名称" titleCode="layout.tm_so_order_search.field.party_name"/>
+        <field use="lw-list-label" width="100" name="account_number" title="MDM编码" titleCode="layout.tm_so_order_search.field.account_number"/>
+        <field use="lw-list-label" width="100" name="booked_flag" title="订单状态" titleCode="layout.tm_so_order_search.field.booked_flag"/>
+        <field use="lw-list-label" width="137" name="ordered_date" title="登记时间" titleCode="layout.tm_so_order_search.field.ordered_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="open_flag" title="OpenFlag" titleCode="layout.tm_so_order_search.field.open_flag"/>
+        <field use="lw-list-label" width="150" name="flow_status_code" title="FlowStatusCode" titleCode="layout.tm_so_order_search.field.flow_status_code"/>
+        <field use="lw-list-label" width="150" name="flow_status" title="FlowStatus" titleCode="layout.tm_so_order_search.field.flow_status"/>
+        <field use="lw-list-label" width="150" name="salesrep_id" title="销售人员ID" titleCode="layout.tm_so_order_search.field.salesrep_id"/>
+        <field use="lw-list-label" width="150" name="salers_name" title="销售名称" titleCode="layout.tm_so_order_search.field.salers_name"/>
+        <field use="lw-list-label" width="150" name="cust_po_number" title="合同号" titleCode="layout.tm_so_order_search.field.cust_po_number"/>
+        <field use="lw-list-label" width="150" name="price_list_id" title="价目表ID" titleCode="layout.tm_so_order_search.field.price_list_id"/>
+        <field use="lw-list-label" width="120" name="price_list_name" title="价目表" titleCode="layout.tm_so_order_search.field.price_list_name"/>
+        <field use="lw-list-label" width="120" name="currency_code" title="币种" titleCode="layout.tm_so_order_search.field.currency_code"/>
+        <field use="lw-list-label" width="110" name="payment_term_id" title="付款条件ID" titleCode="layout.tm_so_order_search.field.payment_term_id"/>
+        <field use="lw-list-label" width="120" name="term_name" title="付款条件" titleCode="layout.tm_so_order_search.field.term_name"/>
+        <field use="lw-list-label" width="120" name="fob_point_code" title="贸易条款" titleCode="layout.tm_so_order_search.field.fob_point_code"/>
+        <field use="lw-list-label" width="120" name="ship_to_org_id" title="客户收货方地址ID" titleCode="layout.tm_so_order_search.field.ship_to_org_id"/>
+        <field use="lw-list-label" width="120" name="ship_to_adress" title="客户收货方地址" titleCode="layout.tm_so_order_search.field.ship_to_adress"/>
+        <field use="lw-list-label" width="120" name="bill_to_org_id" title="客户开单方地址ID" titleCode="layout.tm_so_order_search.field.bill_to_org_id"/>
+        <field use="lw-list-label" width="120" name="bill_to_adress" title="客户开单方地址" titleCode="layout.tm_so_order_search.field.bill_to_adress"/>
+        <field use="lw-list-label" width="120" name="shipping_method_code" title="总塑料包材含量" titleCode="layout.tm_so_order_search.field.totle_plastic_packaging"/>
+        <field use="lw-list-label" width="120" name="conversion_type_code" title="备注" titleCode="layout.tm_so_order_search.field.remark"/>
+        <field use="lw-list-label" width="120" name="ship_from_org_code" title="销售发货方" titleCode="layout.tm_so_order_search.field.insert_user"/>
+        <field use="lw-list-label" width="130" name="ship_from_org_code" title="销售发货方账套名" titleCode="layout.tm_so_order_search.field.insert_user"/>
+
+    </list>
+     <paging use="lw-paging" /> 
+     
+    <lw-tabs filter="IncludeFilter" _include="tm_so_order_line_search" />
+</layout>

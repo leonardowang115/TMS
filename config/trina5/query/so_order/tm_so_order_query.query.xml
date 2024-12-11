@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_so_order_query" model="tm_so_order" verboseName="so订单查询" >
+    <item name="lines" model="tm_so_order_line" localKey="header_id" referKey="header_id" title="so订单明细" >
+    </item>
+</query>

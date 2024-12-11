@@ -1,0 +1,19 @@
+/**
+* 欧洲-WMS查询接口
+* 描述: 1、TMS根据releaseBatch+customerPI+lot批量查询数据;TMS->WMS
+* @param $ 包含参数releaseBatch, customerPiNo, lotNo;(暂时传输一个)
+* @auth hss 20241210
+*/
+common.eu_wms_search_interface = function ($, releaseBatch, customerPiNo, lotNo) {
+     //循环获取数据
+      var wmsList = common.arrayList();
+      var map = common.hashMap(); 
+          map.put("releaseBatch",releaseBatch);//放货批次
+          map.put("customerPiNo",customerPiNo);//PI
+          map.put("lotNo",lotNo);//Lot No.
+        wmsList.add(map)
+         //返回json
+         var result = $.getSpringBean("AdapterProtocolService").output("", "wms_search_interface",wmsList);
+         logger.info("result==="+result);
+     
+}

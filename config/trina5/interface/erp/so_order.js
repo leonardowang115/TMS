@@ -54,7 +54,7 @@ common.so_order_header_to_erp = function ($, orgId) {
             oreMap.put("ship_to_adress",row.shipToAdress);//客户收货方地址
             oreMap.put("bill_to_org_id",row.billToOrgId);//客户开单方地址id
             oreMap.put("bill_to_adress",row.billToAdress);//客户开单方地址
-            oreMap.put("shipping_method_code",row.shippingMethodCode);//shippingMethodCode
+            oreMap.put("shipping_method_code",row.shippingMethodCode===undefined?"":row.shippingMethodCode);//shippingMethodCode
             oreMap.put("conversion_type_code",row.conversionTypeCode);//conversionTypeCode
             oreMap.put("ship_from_org_code",row.shipFromOrgCode===undefined?"":row.shipFromOrgCode);//销售发货方
             oreMap.put("ship_from_org_name",row.shipFromOrgName===undefined?"":row.shipFromOrgName);//销售发货方账套名

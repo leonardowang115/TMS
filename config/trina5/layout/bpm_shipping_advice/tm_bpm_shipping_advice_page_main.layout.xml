@@ -55,9 +55,9 @@
         <lw-number name="total_volume" title="总体积" titleCode="layout.tm_bpm_shipping_advice_page_main.total_volume" colspan="6"  dynamic="true" enabled="true"/>
         <lw-text name="remark" title="备注" titleCode="layout.tm_bpm_shipping_advice_page_main.remark" colspan="6" enabled="true"/>
         <lw-text name="sales_quarter" title="销售季度" titleCode="layout.tm_bpm_shipping_advice_page_main.sales_quarter" colspan="6"  enabled="true"/>
-        <field name="log_work_group" title="物流工作组" use="lw-auto" valueField="des" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_work_group_query/auto" dynamic="true" selectionOnly="true" required="true">
-            <attribute name="matchFields" value="des"/>
-            <attribute name="copyFrom" value="des"/>
+        <field name="log_work_group" title="物流工作组" use="lw-auto" valueField="name" colspan="6" titleCode="layout.tm_bpm_shipping_advice_page_main.log_work_group"  ignoreNameCheck="true" api="md_org_workinggroup_query/auto" dynamic="true" selectionOnly="true" required="true">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="name"/>
             <attribute name="copyTo" value="log_work_group"/>
         </field>
     </lw-form>
@@ -83,14 +83,14 @@
         <field use="lw-list-text" width="120" name="height" titleCode="layout.tm_bpm_shipping_advice_page_main.height" title="高度" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="volume" titleCode="layout.tm_bpm_shipping_advice_page_main.volume" title="体积" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="gross_weight" titleCode="layout.tm_bpm_shipping_advice_page_main.gross_weight" title="毛重" enabledJs="true" required="true"/>
-        <field use="lw-list-text" width="120" name="delivery_time" titleCode="layout.tm_bpm_shipping_advice_page_main.delivery_time" title="货好时间" enabledJs="true" required="true"/>
+        <field use="lw-list-date" width="120" name="delivery_time" titleCode="layout.tm_bpm_shipping_advice_page_main.delivery_time" title="货好时间" enabledJs="true" required="true" type="date"/>
         <field use="lw-list-text" width="120" name="cost_center" titleCode="layout.tm_bpm_shipping_advice_page_main.cost_center" title="成本中心" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="ac_set" titleCode="layout.tm_bpm_shipping_advice_page_main.ac_set" title="账套" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="budget_number" titleCode="layout.tm_bpm_shipping_advice_page_main.budget_number" title="预算号" enabledJs="true" required="true"/>
 <!--        <field use="lw-list-text" width="120" name="transport_mode" titleCode="layout.tm_bpm_shipping_advice_page_main.transport_mode" title="运输方式" enabledJs="true" required="true"/>-->
         <lw-list-select name="transport_mode" title="运输方式" titleCode="layout.tm_bpm_shipping_advice_page_main.transport_mode" colspan="6"   required="true" enabled="true" category ="transport_mode"  />
 
-        <field use="lw-list-text" width="120" name="terminal_customer" titleCode="layout.tm_bpm_shipping_advice_page_main.terminal_customer" title="运输贸易条款" enabledJs="true"/>
+<!--        <field use="lw-list-text" width="120" name="terminal_customer" titleCode="layout.tm_bpm_shipping_advice_page_main.terminal_customer" title="运输贸易条款" enabledJs="true"/>-->
         <field name="terminal_customer" title="运输贸易条款" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_bpm_shipping_advice_page_main.product_code" ignoreNameCheck="true" api="md_inco_term_query/auto" selectionOnly="true" enabled="true" required="true">
             <attribute name="matchFields" value="code"/>
             <attribute name="copyFrom" value="code"/>
@@ -130,7 +130,7 @@
         <field use="lw-list-text" width="120" name="dest_location_detail" titleCode="layout.tm_bpm_shipping_advice_page_main.shipping_advice_line_no" title="送货地详细地址" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="dest_location_contact" titleCode="layout.tm_bpm_shipping_advice_page_main.dest_location_contact" title="送货联系人姓名" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="dest_location_contact_phone" titleCode="layout.tm_bpm_shipping_advice_page_main.dest_location_contact_phone" title="送货联系人电话" enabledJs="true" required="true"/>
-        <field use="lw-list-text" width="120" name="required_delivery_date" titleCode="layout.tm_bpm_shipping_advice_page_main.required_delivery_date" title="要求交货日期" enabledJs="true" required="true"/>
+        <field use="lw-list-date" width="120" name="required_delivery_date" titleCode="layout.tm_bpm_shipping_advice_page_main.required_delivery_date" title="要求交货日期" enabledJs="true" required="true" type="date"/>
         <field use="lw-list-text" width="120" name="package" titleCode="layout.tm_bpm_shipping_advice_page_main.package" title="大小包装" enabledJs="true"/>
         <field use="lw-list-text" width="120" name="cargo_value" titleCode="layout.tm_bpm_shipping_advice_page_main.cargo_value" title="货值" enabledJs="true"/>
         <lw-list-select name="is_free" title="是否免费" titleCode="layout.tm_bpm_shipping_advice_page_main.is_free" colspan="6"   enabled="true" category ="是否"  />

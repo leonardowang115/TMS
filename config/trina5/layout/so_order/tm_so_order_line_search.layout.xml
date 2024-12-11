@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_so_order_line_search" title="SO订单明细" titleCode="layout.tm_so_order_line_search" use="lw-search-layout" query="tm_so_order_line" pageLayout="" 
+keyFields="order_no,pallet_number" loadData="true" >
+    <toolbar use="lw-search-form">
+    </toolbar>
+    
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
+        <field use="lw-list-label" width="130" name="line_id" title="订单行ID" titleCode="layout.tm_so_order_line_search.field.line_id"/>
+        <field use="lw-list-label" width="130" name="org_id" title="订单ORG_ID" titleCode="layout.tm_so_order_line_search.field.org_id"/>
+        <field use="lw-list-label" width="130" name="header_id" title="订单头ID" titleCode="layout.tm_so_order_line_search.field.header_id"/>
+        <field use="lw-list-label" width="137" name="creation_date" title="上游订单创建时间" titleCode="layout.tm_so_order_line_search.field.creation_date" type="datetime"/>
+        <field use="lw-list-label" width="137" name="last_update_date" title="上游订单创建时间" titleCode="layout.tm_so_order_line_search.field.last_update_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="inventory_item_id" title="物料ID" titleCode="layout.tm_so_order_line_search.field.inventory_item_id" />
+        <field use="lw-list-label" width="120" name="item_num" title="物料号" titleCode="layout.tm_so_order_line_search.field.item_num" />
+        <field use="lw-list-label" width="120" name="item_desc" title="物料描述" titleCode="layout.tm_so_order_line_search.field.item_desc" />
+        <field use="lw-list-label" width="110" name="line_number" title="行号" titleCode="layout.tm_so_order_line_search.field.line_number" />
+        <field use="lw-list-label" width="120" name="shipment_number" title="发运行号" titleCode="layout.tm_so_order_line_search.field.shipment_number"/>
+        <field use="lw-list-label" width="130" name="line_type_id" title="行类型ID" titleCode="layout.tm_so_order_line_search.field.line_type_id"/>
+        <field use="lw-list-label" width="120" name="line_type_name" title="行类型" titleCode="layout.tm_so_order_line_search.field.line_type_name"/>
+        <field use="lw-list-label" width="100" name="ordered_quantity" title="行数量" titleCode="layout.tm_so_order_line_search.field.ordered_quantity" />
+        <field use="lw-list-label" width="100" name="shipped_quantity" title="shippedQuantity" titleCode="layout.tm_so_order_line_search.field.shipped_quantity"/>
+        <field use="lw-list-label" width="100" name="cancelled_quantity" title="取消数量" titleCode="layout.tm_so_order_line_search.field.cancelled_quantity"/>
+        <field use="lw-list-label" width="150" name="invoiced_quantity" title="invoicedQuantity" titleCode="layout.tm_so_order_line_search.field.invoiced_quantity"/>
+        <field use="lw-list-label" width="150" name="unit_selling_price" title="行价格" titleCode="layout.tm_so_order_line_search.field.unit_selling_price"/>
+        <field use="lw-list-label" width="130" name="order_quantity_uom" title="单位" titleCode="layout.tm_so_order_line_search.field.order_quantity_uom"/>
+        <field use="lw-list-label" width="100" name="customer_production_line" title="W数量" titleCode="layout.tm_so_order_line_search.field.customer_production_line"/>
+        <!-- <field use="lw-list-label" width="100" name="userItem_description" title="W单价" titleCode="layout.tm_so_order_line_search.field.userItem_description"/> -->
+        <field use="lw-list-label" width="137" name="request_date" title="需求日期" titleCode="layout.tm_so_order_line_search.field.request_date"/>
+        <field use="lw-list-label" width="137" name="schedule_ship_date" title="计划发运日期" titleCode="layout.tm_so_order_line_search.field.schedule_ship_date"/>
+        <field use="lw-list-label" width="137" name="schedule_arrival_date" title="计划到达日期" titleCode="layout.tm_so_order_line_search.field.schedule_arrival_date"/>
+        <field use="lw-list-label" width="120" name="cust_po_number" title="合同号" titleCode="layout.tm_so_order_line_search.field.cust_po_number"/>
+        <field use="lw-list-label" width="100" name="cancelled_flag" title="取消状态" titleCode="layout.tm_so_order_line_search.field.cancelled_flag"/>
+        <field use="lw-list-label" width="100" name="booked_flag" title="登记状态" titleCode="layout.tm_so_order_line_search.field.booked_flag"/>
+        <field use="lw-list-label" width="120" name="open_flag" title="openFlag" titleCode="layout.tm_so_order_line_search.field.open_flag"/>
+        <field use="lw-list-label" width="120" name="flow_status_code" title="行状态CODE" titleCode="layout.tm_so_order_line_search.field.flow_status_code"/>
+        <field use="lw-list-label" width="100" name="flow_status" title="行状态" titleCode="layout.tm_so_order_line_search.field.flow_status"/>
+        <field use="lw-list-label" width="120" name="ship_from_org_code" title="销售发货方" titleCode="layout.tm_so_order_line_search.field.ship_from_org_code"/>
+        <field use="lw-list-label" width="150" name="ship_from_org_name" title="销售发货方账套名" titleCode="layout.tm_so_order_line_search.field.ship_from_org_name"/>
+        <field use="lw-list-label" width="100" name="attribute1" title="W功率" titleCode="layout.tm_so_order_line_search.field.attribute1"/>
+        <field use="lw-list-label" width="100" name="tp_attribute1" title="SFid" titleCode="layout.tm_so_order_line_search.field.tp_attribute1"/>
+        <field use="lw-list-label" width="100" name="attribute5" title="attribute5" titleCode="layout.tm_so_order_line_search.field.attribute5"/>
+        <field use="lw-list-label" width="100" name="first_oe_line_id" title="订单行id" titleCode="layout.tm_so_order_line_search.field.first_oe_line_id"/>
+        <field use="lw-list-label" width="100" name="last_oe_line_id" title="订单行id" titleCode="layout.tm_so_order_line_search.field.last_oe_line_id"/>
+
+    </list>
+   <paging use="lw-paging" /> 
+</layout>
