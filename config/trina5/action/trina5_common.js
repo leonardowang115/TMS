@@ -201,3 +201,20 @@ var _isNullOrEmpty = function(obj) {
         }
     }
 }
+
+common.response2Map = function(result){
+    var data = result.toString().replaceAll("\"", "");
+    var reg = /^\{/gi;
+    var reg2 = /\}$/gi;
+    data = data.toString().replace(reg, "");
+    data = data.toString().replace(reg2, "");
+    var map =common.hashMap();
+    var arr = data.split(",");
+
+    for(var i=0;i<arr.length;i++){
+        var tmp = arr[i].split(":");
+
+        map.put(tmp[0],tmp[1]);
+    }
+    return map
+}
