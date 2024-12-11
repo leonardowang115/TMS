@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_rma_order_line_search" title="RMA订单明细" titleCode="layout.tm_rma_order_line_search" use="lw-search-layout" query="eu_rma_order_line" pageLayout="" 
+keyFields="work_order_id,reservation_no" loadData="true" >
+    <toolbar use="lw-search-form">
+    </toolbar>
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
+        <field use="lw-list-label" width="130" name="work_order_id" title="工单号" titleCode="layout.tm_rma_order_line_search.field.work_order_id"/>
+        <field use="lw-list-label" width="130" name="reservation_no" title="RMA号" titleCode="layout.tm_rma_order_line_search.field.rma_no"/>
+        <field use="lw-list-label" width="137" name="product_type" title="产品型号" titleCode="layout.tm_rma_order_line_search.field.product_type"/>
+        <field use="lw-list-label" width="130" name="power" title="单片瓦数" titleCode="layout.tm_rma_order_line_search.field.power" />
+        <field use="lw-list-label" width="100" name="qty" title="片数" titleCode="layout.tm_rma_order_line_search.field.qty" />
+        <field use="lw-list-label" width="120" name="batch" title="Batch号" titleCode="layout.tm_rma_order_line_search.field.batch" />
+        <field use="lw-list-label" width="100" name="stock_type" title="仓库类型" titleCode="layout.tm_rma_order_line_search.field.stock_type" />
+        <field use="lw-list-label" width="120" name="lock" title="货主" titleCode="layout.tm_rma_order_line_search.field.lock"/>
+        <field use="lw-list-label" width="100" name="whse_id" title="仓库编码" titleCode="layout.tm_rma_order_line_search.field.whse_id"/>
+        <field use="lw-list-label" width="100" name="total_kwp" title="总瓦数" titleCode="layout.tm_rma_order_line_search.field.total_kwp"/>
+        <field use="lw-list-label" width="100" name="amount" title="总金额" titleCode="layout.tm_rma_order_line_search.field.amount"/>
+        <field use="lw-list-label" width="100" name="currency" title="币种" titleCode="layout.tm_rma_order_line_search.field.currency"/>
+    </list>
+     <paging use="lw-paging" /> 
+     
+</layout>

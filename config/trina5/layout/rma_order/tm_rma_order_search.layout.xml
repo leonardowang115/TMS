@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_rma_order_search" title="RMA订单" titleCode="layout.tm_rma_order_search" use="lw-search-layout" query="tm_rma_order_query" pageLayout="" 
+keyFields="order_no,pallet_number" loadData="true" >
+    
+    <!-- 其余页面条件 -->
+    <dataset name="tm_rma_order_line_search" query="eu_rma_order_line" master="true" dynamic="true">
+        <restriction rma_order_id.in.1="!var rows=$$.tm_rma_order_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
+    </dataset>
+  
+    <toolbar use="lw-search-form">
+    </toolbar>
+     <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*10);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
+        <attribute name="selectedJs">
+                <![CDATA[
+                  EventBus.$emit('tm_rma_order_line_search.refresh');
+                ]]>
+        </attribute>
+        <field use="lw-list-label" width="130" name="release_order" title="SNID" titleCode="layout.tm_rma_order_search.field.release_order"/>
+        <field use="lw-list-label" width="130" name="rma_no" title="RMA指令编号" titleCode="layout.tm_rma_order_search.field.rma_no"/>
+        <field use="lw-list-label" width="100" name="status" title="状态" titleCode="layout.tm_rma_order_search.field.status"/>
+        <field use="lw-list-label" width="100" name="is_cancel" title="是否取消" titleCode="layout.tm_rma_order_search.field.is_cancel"/>
+        <field use="lw-list-label" width="100" name="is_push" title="是否推送" titleCode="layout.tm_rma_order_search.field.is_push"/>
+        <field use="lw-list-label" width="137" name="date" title="指令日期" titleCode="layout.tm_rma_order_search.field.date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="company" title="收货人全称" titleCode="layout.tm_rma_order_search.field.company" />
+        <field use="lw-list-label" width="120" name="notes" title="备注" titleCode="layout.tm_rma_order_search.field.notes" />
+        <field use="lw-list-label" width="120" name="vat_number" title="税号" titleCode="layout.tm_rma_order_search.field.vat_number" />
+        <field use="lw-list-label" width="150" name="address" title="收货人地址" titleCode="layout.tm_rma_order_search.field.address" />
+        <field use="lw-list-label" width="100" name="contact_person" title="联系人" titleCode="layout.tm_rma_order_search.field.contact_person"/>
+        <field use="lw-list-label" width="100" name="tele_phone1" title="联系电话1" titleCode="layout.tm_rma_order_search.field.tele_phone1"/>
+        <field use="lw-list-label" width="100" name="tele_phone2" title="联系电话2" titleCode="layout.tm_rma_order_search.field.tele_phone2"/>
+        <field use="lw-list-label" width="100" name="tele_phone3" title="联系电话3" titleCode="layout.tm_rma_order_search.field.tele_phone3"/>
+        <field use="lw-list-label" width="100" name="cs_code" title="仓库项目分类" titleCode="layout.tm_rma_order_search.field.cs_code"/>
+        <field use="lw-list-label" width="100" name="country" title="国家" titleCode="layout.tm_rma_order_search.field.country"/>
+        <field use="lw-list-label" width="120" name="email" title="电子邮箱" titleCode="layout.tm_rma_order_search.field.email"/>
+        <field use="lw-list-label" width="150" name="msg" title="反馈信息描述" titleCode="layout.tm_rma_order_search.field.msg"/>
+        <field use="lw-list-label" width="120" name="whseid" title="仓库ID" titleCode="layout.tm_rma_order_search.field.whseid"/>
+       
+    </list>
+     <paging use="lw-paging" /> 
+     
+    <lw-tabs filter="IncludeFilter" _include="tm_rma_order_line_search" />
+</layout>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_rma_order_query" model="eu_rma_order" verboseName="RMA订单" >
+    <item name="lines" model="eu_rma_order_line" localKey="id" referKey="rma_order_id" title="RMA订单明细" >
+    </item>
+</query>
