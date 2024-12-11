@@ -58,6 +58,17 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         var row = rowHead.header;
         var rowNew = common.hashMap();
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
+        var orderRows;
+        if (row.lane_type == "Outbound") {
+            // 出库订单-----使用excel导入订单数据：
+            // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI]
+            // 1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
+            orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+        } else {
+            // 港口直发订单
+            // 按customerPI分组，一个customerPI为一个欧洲港口直发订单；
+            orderRows = $.queryService.select("in_order").eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+        }
         var orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
         if (orderRows.size() == 0) {
             rowNew.data_source = "input";
@@ -315,10 +326,24 @@ common.order_import_check = function ($, import_data) {
     // 1.3.1、按SO+货物代码分组，并查询历史中相同SO+货物的订单行数量，进行数量汇总；
     // 1.3.2、查询SO接口数据，校验SO号是否存在，不存在则不允许导入；
     // 1.3.3、查询SO接口数据，SO+货物的汇总数量是否已超过SO接口数据的数量，是则不允许导入；
-
-    var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + import_data.product + "' and so_no='" + import_data.so_no + "'"); // 查询数据
-
+    if (import_data.lane_type == "Outbound") {
+        if (!common.so_check_by_so(import_data.so_no)) {
+            lineErrorMsg += common.messageTransport($, "message.order_import.so_no_check", "SO号在SO接口数据中不存在；");
+        }
+        var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + import_data.product + "' and so_no='" + import_data.so_no + "'"); // 查询数据
+        var so_interface_qty = common.so_check_total(import_data.so_no);
+        if (import_data.qty + arr1[0].qty > so_interface_qty){
+            lineErrorMsg += common.messageTransport($, "message.order_import.so_no_qty_check", "已导入的数量大于在SO接口汇总数量；");
+        }
+    }
     return lineErrorMsg;
+}
+
+common.so_check_by_so = function (so) {
+    return true;
+}
+common.so_check_total = function (so) {
+    return 99999;
 }
 
 // 完善订单信息、同时检验数据-根据各名称更新客户ID、货代ID、港口ID、发货地信息、收货地信息
