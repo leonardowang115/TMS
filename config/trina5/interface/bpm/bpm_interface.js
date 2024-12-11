@@ -169,9 +169,9 @@ common.check_bpm_shipping_advice_params=function($,item){
     }
     var lines = item.detailInfo;
         logmsg("=====lines======"+ lines)
-    if (common.isNullOrEmpty(lines[0].lineSyncIdentifier)){
-        throw '明细同步标识不能为空;'
-    }
+    // if (common.isNullOrEmpty(lines[0].lineSyncIdentifier)){
+    //     throw '明细同步标识不能为空;'
+    // }
     if (common.isNullOrEmpty(lines[0].product)){
         throw '料号不能为空;'
     }else{
