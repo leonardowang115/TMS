@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_rma_order_search" title="RMA订单" titleCode="layout.tm_rma_order_search" use="lw-search-layout" query="tm_rma_order_query" pageLayout="" 
-keyFields="order_no,pallet_number" loadData="true" >
-    
+<layout name="tm_rma_order_search" title="RMA订单" titleCode="layout.tm_rma_order_search" use="lw-search-layout" query="tm_rma_order_query" pageLayout="" keyFields="order_no,pallet_number" loadData="true">
+
     <!-- 其余页面条件 -->
     <dataset name="tm_rma_order_line_search" query="eu_rma_order_line" master="true" dynamic="true">
-        <restriction rma_order_id.in.1="!var rows=$$.tm_rma_order_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
+        <restriction rma_order_id.in.1="!var rows=$$.tm_rma_order_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" />
     </dataset>
-  
+
     <toolbar use="lw-search-form">
+        <button title="生成欧洲订单" titleCode="layout.tm_rma_order_search.generate_eu_order" event="action" action="rma_order_gen_euorder_action" use="lw-button" enabledJs="$.selection.length==1" permission="rma_order_gen_euorder_action/rma_order_gen_euorder"/>
     </toolbar>
-     <lw-quick-filter-form expand="true">
+    <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
             <attribute name="initValueJs">
                 <![CDATA[
@@ -31,7 +31,7 @@ keyFields="order_no,pallet_number" loadData="true" >
     </lw-quick-filter-form>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
         <attribute name="selectedJs">
-                <![CDATA[
+            <![CDATA[
                   EventBus.$emit('tm_rma_order_line_search.refresh');
                 ]]>
         </attribute>
@@ -54,9 +54,9 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="120" name="email" title="电子邮箱" titleCode="layout.tm_rma_order_search.field.email"/>
         <field use="lw-list-label" width="150" name="msg" title="反馈信息描述" titleCode="layout.tm_rma_order_search.field.msg"/>
         <field use="lw-list-label" width="120" name="whseid" title="仓库ID" titleCode="layout.tm_rma_order_search.field.whseid"/>
-       
+
     </list>
-     <paging use="lw-paging" /> 
-     
+    <paging use="lw-paging" />
+
     <lw-tabs filter="IncludeFilter" _include="tm_rma_order_line_search" />
 </layout>

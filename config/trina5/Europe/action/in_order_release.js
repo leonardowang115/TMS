@@ -60,7 +60,7 @@ actions.in_order_release = function ($, namespace, request, response) {
     rows.forEach(function (row) {
         common.in_order_release_common($, row, response);
         if (row.lane_type == "Outbound") {
-            common.gen_transfer_order($, row,response);
+            common.gen_transfer_order($, row, response);
         }
     });
     response.code = "refresh";
@@ -99,7 +99,16 @@ common.order_push_hih = function ($, row, response) {
     row.lines = lines;
     var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
     row.attachments = attachments;
-    var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
+    var httpRequestResult;
+    try {
+        httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
+    }
+    catch (e) {
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", "HIH").set("agent_sys_msg", "推送失败：" + e.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.push_interface_fail", "接口推送失败");
+        return;
+    }
     // var repData = httpRequestResult.bodyText();
     var jsonObj = JSON.parse(httpRequestResult);
     if (jsonObj.code == "200") {
