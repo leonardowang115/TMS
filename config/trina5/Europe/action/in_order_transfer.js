@@ -4,7 +4,7 @@ actions.gen_db = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
-        common.gen_transfer_order($, row)
+        common.gen_transfer_order($, row);
     });
     response.code = 'refresh';
     response.message = '操作完成';
@@ -25,20 +25,25 @@ common.gen_transfer_order = function ($, data) {
     // 			d、其他字段信息保持一致；
     // 	2.4、调拨订单自动发放
 
-
     var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询数据
     if (dbrow) {
+        common.messageTransport($, "message.gen_transfer_order.repeat_check", [dbrow.order_no], "已生成调拨订单【{0}】。")
         return;
     }
     else {
-        var lineRows = $.queryService.select("in_order_line").eq("order_id", data.order_id).findAll(); // 查询数据
+        var lineRows = $.queryService.select("in_order_line").eq("order_id", data.id).findAll(); // 查询数据
         var lineArray = common.arrayList();
         var warehouse1;
         lineRows.forEach(function (lineRow) {
-            var batchRows = common.eu_wms_search_interface($, null, null, lineRow.lot_no);
+            var lotArray = common.arrayList();
+            lotArray.add(lineRow.lot_no);
+            var batchRows = common.eu_wms_search_interface($, null, lotArray);
             if (batchRows.size() > 0) {
-                var ware = $.queryService.select("md_warehouse_location_query").eq("name", batchRows[0].warehouse_name).find(); // 查询数据
-                if (ware.supplier_name != data.agent_name) {
+                // 仓库			DB_ALIAS
+                // 库区			PUTAWAY_ZONE
+                // 库位			LOC
+                var ware = $.queryService.select("md_warehouse_location_query").eq("name", batchRows[0].loc).find(); // 查询数据
+                if (ware && ware.supplier_name != data.agent_name) {
                     if (!warehouse1) {
                         warehouse1 = ware;
                     }
@@ -54,13 +59,14 @@ common.gen_transfer_order = function ($, data) {
             // d、其他字段信息保持一致；
             var orderMap = data;
             orderMap.id = null;
+            orderMap.data_source_no = data.order_no + "";
             orderMap.order_no = null;
             orderMap.lane_type = "调拨";
+            orderMap.data_source = "manual";
             orderMap.dest_location_id = data.source_location_id;
             orderMap.dest_location_name = data.dest_location_name;
             orderMap.source_location_id = warehouse1.id;
             orderMap.source_location_name = warehouse1.name;
-            warehouse1
             $.queryService.insert("in_order", orderMap); // 插入数据
             lineArray.forEach(function (line) {
                 line.id = null;
@@ -68,7 +74,7 @@ common.gen_transfer_order = function ($, data) {
                 line.order_id = orderMap.id;
                 line.order_no = orderMap.order_no;
             });
-            $.queryService.insert("in_order_line", lineArray); // 插入数据
+            $.queryService.batchInsert("in_order_line", lineArray); // 插入数据
             // 调拨单自动发放
             common.in_order_release_common($, [orderMap]);
         }
