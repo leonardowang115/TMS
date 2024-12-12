@@ -44,7 +44,6 @@ common.productFamilyInformation= function ($, resultData, map) {
             var insert_item_map  = common.hashMap();
             //if(data.UpdateTime == yesterday ){
             logmsg("------当前数据为--------" +common.toJson(data))
-            if( data.Status == "ACTIVE" || data.Status=='NPI-P' || data.Status =='EOP' ){
                 var name=$.queryService.select("packaged_item").eq("packaged_item_xid",data.CodeName).findAll();
                 if(name.length>0){
                     insert_packaged_item_map.put('packaged_item_gid',"TRINA." + data.CodeName)
@@ -57,23 +56,22 @@ common.productFamilyInformation= function ($, resultData, map) {
                     insert_item_map.put('attribute1',"组件")
                     insert_item_map.put('attribute2',data.Props.ModuleWeight +'/'+ data.Props.ModuleLength + '/'+ data.Props.ModuleWidth + '/' + data.Props.ModuleHeight)
                     update_item_list.add(insert_item_map)
-                }else{
-                    insert_packaged_item_map.put('packaged_item_xid',data.CodeName)
-                    insert_packaged_item_map.put('packaged_item_gid',"TRINA." + data.CodeName)
-                    insert_packaged_item_map.put('item_gid',"TRINA." + data.CodeName)
-                    insert_packaged_item_map.put('is_allow_mixed_freight',"Y")
-                    insert_packaged_item_map.put('attribute1',"组件")
-                    insert_packaged_item_map.put('attribute2',data.Props.ModuleWeight +'/'+ data.Props.ModuleLength + '/'+ data.Props.ModuleWidth + '/' + data.Props.ModuleHeight)
+                }else {
+                    insert_packaged_item_map.put('packaged_item_xid', data.CodeName)
+                    insert_packaged_item_map.put('packaged_item_gid', "TRINA." + data.CodeName)
+                    insert_packaged_item_map.put('item_gid', "TRINA." + data.CodeName)
+                    insert_packaged_item_map.put('is_allow_mixed_freight', "Y")
+                    insert_packaged_item_map.put('attribute1', "组件")
+                    insert_packaged_item_map.put('attribute2', data.Props.ModuleWeight + '/' + data.Props.ModuleLength + '/' + data.Props.ModuleWidth + '/' + data.Props.ModuleHeight)
                     insert_packaged_item_list.add(insert_packaged_item_map)
-                    insert_item_map.put('item_gid',"TRINA." + data.CodeName)
+                    insert_item_map.put('item_gid', "TRINA." + data.CodeName)
                     insert_item_map.put('item_xid', data.CodeName)
-                    insert_item_map.put('item_name',data.CodeName)
-                    insert_item_map.put('effective_date',common.parseDateTime(data.UpdateTime+" 00:00:00", 'yyyy-MM-dd HH:mm:ss'))
-                    insert_item_map.put('attribute1',"组件")
-                    insert_item_map.put('attribute2',data.Props.ModuleWeight +'/'+ data.Props.ModuleLength + '/'+ data.Props.ModuleWidth + '/' + data.Props.ModuleHeight)
+                    insert_item_map.put('item_name', data.CodeName)
+                    insert_item_map.put('effective_date', common.parseDateTime(data.UpdateTime + " 00:00:00", 'yyyy-MM-dd HH:mm:ss'))
+                    insert_item_map.put('attribute1', "组件")
+                    insert_item_map.put('attribute2', data.Props.ModuleWeight + '/' + data.Props.ModuleLength + '/' + data.Props.ModuleWidth + '/' + data.Props.ModuleHeight)
                     insert_item_list.add(insert_item_map)
                 }
-            }
             //}
         })
         //调用成功

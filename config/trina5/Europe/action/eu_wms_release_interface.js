@@ -21,7 +21,11 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
          if(lotNoList && lotNoList.size()>0){
             map.put("lotNoList",lotNoList);//lotNo数组
          }
-    
+       //两者都不能为空
+      /* if(map.size() == 0){
+         throw $.getProject().getMessageSourceAccessor().getMessage("response.eu_wms_search_interface.lotNo")
+
+       }*/
       totleMap.put("pageDto",pageMap);  
       totleMap.put("wmsEuReservationInfo",map);   
       logger.info("===totleMap==="+common.toJson(totleMap));         
@@ -45,6 +49,6 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
        list.add("DFVH893")
        logger.info(list)
      //调用头公共方法
-     common.eu_wms_search_interface($, common.arrayList(), list); 
- }*/
-
+     common.eu_wms_search_interface($, common.arrayList(), common.arrayList()); 
+ }
+*/
