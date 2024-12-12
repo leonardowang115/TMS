@@ -145,7 +145,7 @@ common.order_push_cancel_common = function ($, row, response) {
         if (row.agent_name == "HIH") {
             common.order_push_hih_revocation($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
-        } if (row.agent_name == "EasySent") {
+        } else if (row.agent_name == "EasySent") {
             common.order_push_es_cancel($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
         } else {
