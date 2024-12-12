@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_supplier_location_query" model="md_party" verboseName="供应商\承运商" sql="md_supplier_location_query.type in('supplier','carrier')">
+</query>

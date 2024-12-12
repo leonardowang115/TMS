@@ -34,12 +34,11 @@
     <button title="撤销发放" titleCode="layout.in_order_search.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'||data.shipment_line_count>0){a++;return false}}); if($.selection.length==0){a++;} a==0"/>
     <!-- 生成运单：不同段类型不允许，非已发放且非部分配载不允许， -->
     <button title="生成运单" titleCode="layout.in_order_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++} }); if($.selection.length==0){a++;} a==0" dialogSize="tiny" auxJs="$$.create_shipment_dataset.currentData">
-      <!--<attribute name="onClickJs">
+      <attribute name="onClickJs">
         <![CDATA[
-          $$.create_shipment_dataset.currentData.lane_type = $$.in_order_search.selection[0].lane_type=='direct'?'':$$.in_order_search.selection[0].lane_type;
           $$.create_shipment_dataset.currentData.transport_mode = ($$.in_order_search.selection[0].lane_type=='Inbound'||($$.in_order_search.selection[0].lane_type=='direct' && $$.in_order_search.selection[0].shipment_line_count==0))?'FTL':'';
         ]]>
-</attribute>-->
+      </attribute>
       <lw-form datasetName="create_shipment_dataset">
         <!-- lane_type -->
         <field use="lw-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" colspan="24" ignoreNameCheck="true" editable="true" visibleOptions="direct,PortSendTransfer,PortSendYard,TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" choicesJs="var choices; if($$.in_order_search.selection[0].shipment_line_count==0){choices=[{label: 'direct', value: 'direct'}, {label: 'PortSendTransfer', value:'PortSendTransfer'}, {label: 'PortSendYard', value:'PortSendYard'}];}else{choices=[{label: 'TransferSendTransfer', value: 'TransferSendTransfer'}, {label: 'TransferSendYard', value:'TransferSendYard'}, {label: 'YardSendYard', value:'YardSendYard'}, {label: 'YardSendTransfer', value:'YardSendTransfer'}, {label: 'TransferSendCustomer', value:'TransferSendCustomer'}, {label: 'YardSendCustomer', value:'YardSendCustomer'}];}choices;"/>
