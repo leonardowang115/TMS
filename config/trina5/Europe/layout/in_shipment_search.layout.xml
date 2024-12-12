@@ -34,7 +34,7 @@
 <!--
         <field use="lw-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" category="ship_event_code_eumu" colspan="24" editable="true" ignoreNameCheck="true" />
 -->
-        <field name="event_name_label" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" use="lw-auto" valueField="label" labelWidth="90px" required="true" ignoreNameCheck="true" api="ship_eu_event_code/auto" selectionOnly="true" enabled="true" dynamic="true">
+        <field name="event_name_label" title="事件类型" titleCode="layout.in_shipment_status_page.event_type" use="lw-auto" valueField="label" labelWidth="90px" required="true" ignoreNameCheck="true" api="ship_eu_event_code/auto" selectionOnly="true" enabled="true" dynamic="true">
           <attribute name="matchFields" value="label"/>
           <attribute name="copyFrom" value="label,choice_value"/>
           <attribute name="copyTo" value="event_name_label,event_name"/>
