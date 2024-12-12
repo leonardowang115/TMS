@@ -425,7 +425,7 @@
   <choice category="lane_type_eumu" seq="100" value="YardSendTransfer" label="堆场发中转仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="TransferSendCustomer" label="中转仓发客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="YardSendCustomer" label="堆场发客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-
+  <choice category="lane_type_eumu" seq="100" value="transfer" label="调拨" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- EUMU枚举-订单类型 -->
   <choice category="order_type_eumu" seq="100" value="Module" label="组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_type_eumu" seq="100" value="Tracker" label="支架" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -483,7 +483,7 @@
   <choice category="ship_event_code_eumu" seq="11" value="EXPDL" label="预计送达" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="ship_event_code_eumu" seq="12" value="ACTDL" label="实际送达" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="ship_event_code_eumu" seq="13" value="TRKTP" label="卡车类型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-<!--
+  <!--
   <choice category="ship_event_code_eumu" seq="100" value="ACPOD" label="POD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 -->
   <!-- 事件更新字段 -->
