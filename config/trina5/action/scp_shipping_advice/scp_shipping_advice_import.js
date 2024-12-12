@@ -36,7 +36,7 @@ actions.scp_shipping_advice_batch_import = function ($,ns,request, response) {
             var list=$.queryService.select("tm_scp_shipping_advice_query").eq("shipping_advice_refer_id",row.shipping_advice_refer_id).findAll()
             if (list.length>0){
                 //已存在
-                message+='第'+ _row_nums + '发货通知单号为'+row.shipping_advice_refer_id+'的数据已存在,不能重复导入;'
+                message+='第'+ _row_nums + '发货通知行号为'+row.shipping_advice_refer_id+'的数据已存在,不能重复导入;'
             }else {
                 //执行新增
                 try {
@@ -50,7 +50,7 @@ actions.scp_shipping_advice_batch_import = function ($,ns,request, response) {
                     if (!_isNullOrEmpty(e._row_num)) {
                         message+='第'+(e._row_num)+'行发货通知'+e.msg;
                     }else {
-                        message+='发货通知单号为'+row.shipping_advice_refer_id+'的发货通知'+e;
+                        message+='发货通知行号为'+row.shipping_advice_refer_id+'的发货通知'+e;
                     }
                 }
             }

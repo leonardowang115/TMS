@@ -423,7 +423,8 @@ common.order_import_check = function ($, import_data) {
             import_data.lot_no = batchArray[0].lotNo;
             import_data.product = batchArray[0].type;
             import_data.location = batchArray[0].loc;
-            import_data.power = batchArray[0].power.replace(/[^d]/g, '');;
+            var power = batchArray[0].power.trim();
+            import_data.power = power.substring(0, power.length - 1)
             import_data.qty = batchArray[0].qty;
         }
 

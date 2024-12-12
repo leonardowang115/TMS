@@ -61,11 +61,11 @@
                 <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" titleCode="layout.tm_bpm_shipping_advice_search_line.field.required_delivery_date" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="package" title="大小包装" titleCode="layout.tm_bpm_shipping_advice_search_line.field.package" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="cargo_value" title="货值" titleCode="layout.tm_bpm_shipping_advice_search_line.field.cargo_value" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="is_free" title="是否免费" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_free" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="is_breakable" title="是否易碎" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_breakable" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="is_tackable" title="是否可堆叠" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_tackable" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="is_carpooling" title="是否可拼车" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_carpooling" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="is_highspeed" title="是否全程高速" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_highspeed" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_free" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="is_breakable_label" title="是否易碎" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_breakable" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="is_tackable_label" title="是否可堆叠" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_tackable" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="is_carpooling_label" title="是否可拼车" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_carpooling" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="is_highspeed_label" title="是否全程高速" titleCode="layout.tm_bpm_shipping_advice_search_line.field.is_highspeed" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="pcs_source" title="片源" titleCode="layout.tm_bpm_shipping_advice_search_line.field.pcs_source" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="color" title="COLOR" titleCode="layout.tm_bpm_shipping_advice_search_line.field.color" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="max_model" title="最大车型" titleCode="layout.tm_bpm_shipping_advice_search_line.field.max_model" ignoreNameCheck="true"/>
