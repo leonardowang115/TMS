@@ -340,18 +340,37 @@ common.order_import_check = function ($, import_data) {
         }
     }
     else {
-        // 按照订单导入的情况，去查询WMS接口【该接口待WMS确认，本周三前完成确认】：
+        // 3.2、订单导入时校验release_batch和batch字段不能同时为空；
+        // 3.3、按照订单导入的情况，去查询WMS接口【该接口待WMS确认，本周三前完成确认】：
         // 	3.3.1、有batch信息的，按照batch信息去查询WMS接口，按返回结果补充订单行信息，一个batch对应一个订单号；
-        // 	3.3.2、无batch信息的，按照release_batch+customerPI去查询WMS接口，按返回结果补充订单行信息，一个release_batch+customerPI可能会有多个batch，查询到的信息，每个batch对应一个订单行。【有多个时，和订单行的对应关系？】
+        // 	3.3.2、无batch信息的，按照release_batch+customerPI去查询WMS接口，按返回结果补充订单行信息，一个release_batch+customerPI可能会有多个batch，查询到的信息，每个batch对应一个订单行。
 
-        var batchArray = common.eu_wms_search_interface(import_data.release_batch, import_data.order__customer_pi_no, import_data.lot_no);
+        var batchArray;
+        if (import_data.lot_no) {
+            var lotArray = common.arrayList();
+            lotArray.add(import_data.lot_no)
+            batchArray = common.eu_wms_search_interface($, null, lotArray);
+        } else if (import_data.releases_batch) {
+            var releaseBatchPI = common.hashMap();
+            releaseBatchPI.releaseBatch = import_data.releases_batch;
+            releaseBatchPI.pi = import_data.customer_pi_no;
+            var releaseBatchPIArray = common.arrayList();
+            releaseBatchPIArray.add(releaseBatchPI)
+            batchArray = common.eu_wms_search_interface($, releaseBatchPIArray, null);
+        }
         if (batchArray && batchArray.size() > 0) {
-            import_data.aaa = batchArray[0].aaa;
+            import_data.releases_batch = batchArray[0].releaseBatch;
+            import_data.customer_pi_no = batchArray[0].pi;
+            import_data.lot_no = batchArray[0].lotNo;
+            import_data.product = batchArray[0].type;
+            import_data.location = batchArray[0].loc;
+            import_data.power = batchArray[0].power.replace(/[^d]/g, ' ');;
+            import_data.qty = batchArray[0].qty;
         }
 
         // 3.4、获取总部运单的航运信息：
         // 	3.4.1、在获取到所有订单行的信息后，依次使用batch字段去查询总部运单的出库数据、运单明细数据(先查出库，查不到查运单明细)【欧洲订单行.batch = 出库结果.lotNo；欧洲订单行.batch = 运单明细.lotNo;】【查到出库还要车运单明细吗？】
-        // 	3.4.2、根据查到的总部运单出库结果或总部运单明细，获取对应运单的海运信息：提单号、订舱号、箱封号、船公司、船名、航次、中国港口、中国港口etd、中国港口ata等信息；【会出现找到多个的情况吗？】
+        // 	3.4.2、根据查到的总部运单出库结果或总部运单明细，获取对应运单的海运信息：提单号、订舱号、箱封号、船公司、船名、航次、中国港口、中国港口etd、中国港口ata等信息；【多个随机取】
         var shipmentBoxArray = $.queryService.select("tm_shipment_loadbox").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
         if (shipmentBoxArray && shipmentBoxArray.size() > 0) {
             import_data.bl_no = shipmentLineArray[0].bl_no;
