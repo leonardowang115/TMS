@@ -57,5 +57,15 @@
       </lw-form>
     </lw-tabs>
  <!--联系人-->
-  <lw-tabs filter="IncludeFilter" _include="md_contact_item_search" /> 
+  <div use="lw-row">
+    <list multiple="true" name="contant" height="200" use="lw-item-list" title="联系人" >
+        <lw-list-text name="code"  title="联系人代码" titleCode="layout.md_shipowner_page.field.code"  labelWidth="90px" colspan="6" required="false" enabledJs="false" />
+        <lw-list-text name="name" title="联系人姓名" titleCode="layout.md_shipowner_page.field.name" labelWidth="90px" colspan="6" required="false" />
+        <lw-list-text name="phone" title="手机号" titleCode="layout.md_shipowner_page.field.phone" labelWidth="90px" colspan="6" required="false"/>
+        <lw-list-text name="email" title="邮箱" titleCode="layout.md_shipowner_page.field.email" labelWidth="90px" colspan="6" required="false"/>
+        <lw-list-select name="type" title="联系人类型" titleCode="layout.md_shipowner_page.field.type" labelWidth="90px" colspan="6" category="contact_type" default="party_contact" required="true" enabledJs="true" />
+        <lw-list-label name="party_code" title="参与者代码" titleCode="layout.md_shipowner_page.field.party_code" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.md_shipowner_page.code" visibleJs="false"/>
+        <lw-list-label name="party_name" title="参与者名称" titleCode="layout.md_shipowner_page.field.party_name" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.md_shipowner_page.name" visibleJs="false"/>
+    </list>
+  </div>
 </layout>
