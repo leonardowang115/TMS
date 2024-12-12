@@ -2,4 +2,5 @@
 <query name="tm_so_order_query" model="tm_so_order" verboseName="so订单查询" >
     <item name="lines" model="tm_so_order_line" localKey="header_id" referKey="header_id" title="so订单明细" >
     </item>
+   <integer name="total_qty" dbColumn="select sum(p.ordered_quantity) from tri_tm_so_order_line p where p.header_id=tm_so_order_query.header_id" verboseName="总数量" />
 </query>
