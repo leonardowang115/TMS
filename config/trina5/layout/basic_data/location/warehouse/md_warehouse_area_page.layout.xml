@@ -6,12 +6,12 @@
   <lw-tabs>
     <lw-form labelWidth="100px" title="基本信息">
       <lw-text name="code"  title="库区代码" titleCode="layout.md_warehouse_area_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
-      <lw-text name="name" title="库区名称" titleCode="layout.md_warehouse_area_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-      <lw-text name="full_name" title="中文全称" titleCode="layout.md_warehouse_area_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-text name="english_name" title="英文全称" titleCode="layout.md_warehouse_area_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="name" title="库区名称" titleCode="layout.md_warehouse_area_page.field.name" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
+      <lw-text name="full_name" title="中文全称" titleCode="layout.md_warehouse_area_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+      <lw-text name="english_name" title="英文全称" titleCode="layout.md_warehouse_area_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
       <lw-empty colspan="24"/>
 
-      <lw-auto name="warehouse_name" title="所属仓库" titleCode="layout.md_warehouse_area_page.field.warehouse_name" api="md_warehouse_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" selectionOnly="true">
+      <lw-auto name="warehouse_name" title="所属仓库" titleCode="layout.md_warehouse_area_page.field.warehouse_name" api="md_warehouse_query/auto"  labelWidth="90px" colspan="6" required="false"  selectionOnly="true" enabledByStatus="new">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="id,name,code"></attribute>
@@ -21,23 +21,23 @@
       <lw-select name="is_active" title="是否激活" titleCode="layout.md_warehouse_area_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
       <lw-select name="type" title="位置类型" titleCode="layout.md_warehouse_area_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="warehouse_area" required="true" enabledJs="false"/>
       <lw-empty colspan="24"/> 
-       <lw-text name="proxy_code" title="代理代码" titleCode="layout.md_warehouse_area_page.field.proxy_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+       <lw-text name="proxy_code" title="代理代码" titleCode="layout.md_warehouse_area_page.field.proxy_code" labelWidth="90px" colspan="6" required="false" />
       <lw-select name="data_source" title="数据来源" titleCode="layout.md_warehouse_area_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
-      <!-- <lw-auto name="owner_location_name" title="上级地址" titleCode="layout.md_warehouse_area_page.field.owner_location_name" api="md_location/auto" copyFrom="id,name,code" copyTo="owner_location_id,owner_location_name,owner_location_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <!-- <lw-auto name="owner_location_name" title="上级地址" titleCode="layout.md_warehouse_area_page.field.owner_location_name" api="md_location/auto" copyFrom="id,name,code" copyTo="owner_location_id,owner_location_name,owner_location_code" labelWidth="90px" colspan="6" required="false" />
       <lw-text name="owner_location_code" title="上级地址代码" titleCode="layout.md_warehouse_area_page.field.owner_location_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/> -->
   </lw-form>
 </lw-tabs>
 
 <lw-tabs>
     <lw-form labelWidth="100px" title="地址信息">
-      <lw-auto name="country" title="国家" titleCode="layout.md_warehouse_area_page.field.country" api="md_country_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" selectionOnly="true">
+      <lw-auto name="country" title="国家" titleCode="layout.md_warehouse_area_page.field.country" api="md_country_query/auto"  labelWidth="90px" colspan="6" required="false"  selectionOnly="true" enabledByStatus="new">
          <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
         <attribute name="matchFields" value="name,code"/>
         <attribute name="copyFrom" value="name,code,'','','','','',''"></attribute>
         <attribute name="copyTo" value="country,country_code,province,province_code,city,city_code,district,district_code"></attribute>
       </lw-auto>
       <lw-text name="country_code" title="国家代码" titleCode="layout.md_warehouse_area_page.field.country_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-auto name="province" title="省州郡" titleCode="layout.md_warehouse_area_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="country_code" queryFieldsFrom="country_code" selectionOnly="true">
+      <lw-auto name="province" title="省州郡" titleCode="layout.md_warehouse_area_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="country_code" queryFieldsFrom="country_code" selectionOnly="true" enabledByStatus="new">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code,'','','',''"></attribute>
@@ -46,14 +46,14 @@
       <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_warehouse_area_page.field.province_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
-      <lw-auto name="city" title="城市" titleCode="layout.md_warehouse_area_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="province_code" queryFieldsFrom="province_code" selectionOnly="true">
+      <lw-auto name="city" title="城市" titleCode="layout.md_warehouse_area_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false"  queryFields="province_code" queryFieldsFrom="province_code" selectionOnly="true" enabledByStatus="new">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code,'',''"></attribute>
           <attribute name="copyTo" value="city,city_code,district,district_code"></attribute>
       </lw-auto>
       <lw-text name="city_code" title="城市代码" titleCode="layout.md_warehouse_area_page.field.city_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-auto name="district" title="区县" titleCode="layout.md_warehouse_area_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="city_code" queryFieldsFrom="city_code" selectionOnly="true">
+      <lw-auto name="district" title="区县" titleCode="layout.md_warehouse_area_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="city_code" queryFieldsFrom="city_code" selectionOnly="true" enabledByStatus="new">
          <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code"></attribute>
@@ -62,11 +62,11 @@
       <lw-text name="district_code" title="区县代码" titleCode="layout.md_warehouse_area_page.field.district_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
-      <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_warehouse_area_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-number name="longitude" title="中心经度" titleCode="layout.md_warehouse_area_page.field.longitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-number name="latitude" title="中心纬度" titleCode="layout.md_warehouse_area_page.field.latitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_warehouse_area_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+      <lw-number name="longitude" title="中心经度" titleCode="layout.md_warehouse_area_page.field.longitude" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+      <lw-number name="latitude" title="中心纬度" titleCode="layout.md_warehouse_area_page.field.latitude" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
      <lw-empty colspan="24"/>
-      <lw-textarea name="description" title="详细地址" titleCode="layout.md_warehouse_area_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>
+      <lw-textarea name="description" title="详细地址" titleCode="layout.md_warehouse_area_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledByStatus="new"/>
     </lw-form>
   </lw-tabs>
  <!--联系人-->
@@ -76,7 +76,7 @@
         <lw-list-text name="name" title="联系人姓名" titleCode="layout.md_warehouse_area_page.field.party_name" labelWidth="90px" colspan="6" required="false" />
         <lw-list-text name="phone" title="手机号" titleCode="layout.md_warehouse_area_page.field.phone" labelWidth="90px" colspan="6" required="false"/>
         <lw-list-text name="email" title="邮箱" titleCode="layout.md_warehouse_area_page.field.email" labelWidth="90px" colspan="6" required="false"/>
-        <lw-list-select name="type" title="联系人类型" titleCode="layout.md_warehouse_area_page.field.type" labelWidth="90px" colspan="6" category="contact_type" default="party_contact" required="true" enabledJs="true" />
+        <lw-list-select name="type" title="联系人类型" titleCode="layout.md_warehouse_area_page.field.type" labelWidth="90px" colspan="6" category="contact_type" default="party_contact" required="true"  />
         <lw-list-label name="location_code" title="参与者代码" titleCode="layout.md_warehouse_area_page.field.location_code" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.md_warehouse_area_page.code" visibleJs="false"/>
         <lw-list-label name="location_name" title="参与者名称" titleCode="layout.md_warehouse_area_page.field.location_name" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.md_warehouse_area_page.name" visibleJs="false"/>
     </list>

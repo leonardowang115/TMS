@@ -6,32 +6,32 @@
     <lw-tabs>
       <lw-form labelWidth="100px" title="基本信息">
         <lw-text name="code"  title="交通港代码" titleCode="layout.md_port_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
-        <lw-text name="name" title="交通港名称" titleCode="layout.md_port_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-        <lw-text name="full_name" title="中文全称" titleCode="layout.md_port_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-        <lw-text name="english_name" title="英文全称" titleCode="layout.md_port_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+        <lw-text name="name" title="交通港名称" titleCode="layout.md_port_page.field.name" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
+        <lw-text name="full_name" title="中文全称" titleCode="layout.md_port_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+        <lw-text name="english_name" title="英文全称" titleCode="layout.md_port_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
         <lw-empty colspan="24"/>
 
-        <lw-select name="port_type" title="港口类型" titleCode="layout.md_port_page.field.port_type" labelWidth="90px" colspan="6" category="port_type" default="" required="true" enabledJs="true"/>
-        <lw-select name="is_active" title="是否激活" titleCode="layout.md_port_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
+        <lw-select name="port_type" title="港口类型" titleCode="layout.md_port_page.field.port_type" labelWidth="90px" colspan="6" category="port_type" default="" required="true"  enabledByStatus="new"/>
+        <lw-select name="is_active" title="是否激活" titleCode="layout.md_port_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledByStatus="new"/>
         <lw-select name="type" title="位置类型" titleCode="layout.md_port_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="port" required="true" enabledJs="false"/>
         <lw-select name="data_source" title="数据来源" titleCode="layout.md_port_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
         <lw-empty colspan="24"/>
-        <lw-text name="route" title="航线" titleCode="layout.md_port_page.field.route" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-        <lw-text name="port_code" title="港口国际代码(MDM)" titleCode="layout.md_port_page.field.port_code" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+        <lw-text name="route" title="航线" titleCode="layout.md_port_page.field.route" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
+        <lw-text name="port_code" title="港口国际代码(MDM)" titleCode="layout.md_port_page.field.port_code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
         <lw-text name="elane_port_code" title="港口国际代码(ELANE)" titleCode="layout.md_port_page.field.elane_port_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
       </lw-form>
     </lw-tabs>
 
     <lw-tabs>
       <lw-form labelWidth="100px" title="地址信息">
-       <lw-auto name="country" title="国家" titleCode="layout.md_port_page.field.country" api="md_country_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" selectionOnly="true">
+       <lw-auto name="country" title="国家" titleCode="layout.md_port_page.field.country" api="md_country_query/auto"  labelWidth="90px" colspan="6" required="false"  selectionOnly="true" enabledByStatus="new">
          <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
         <attribute name="matchFields" value="name,code"/>
         <attribute name="copyFrom" value="name,code,'','','','','',''"></attribute>
         <attribute name="copyTo" value="country,country_code,province,province_code,city,city_code,district,district_code"></attribute>
       </lw-auto>
       <lw-text name="country_code" title="国家代码" titleCode="layout.md_port_page.field.country_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-auto name="province" title="省州郡" titleCode="layout.md_port_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="country_code" queryFieldsFrom="country_code" selectionOnly="true">
+      <lw-auto name="province" title="省州郡" titleCode="layout.md_port_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="country_code" queryFieldsFrom="country_code" selectionOnly="true" enabledByStatus="new">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code,'','','',''"></attribute>
@@ -40,14 +40,14 @@
       <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_port_page.field.province_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
-      <lw-auto name="city" title="城市" titleCode="layout.md_port_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="province_code" queryFieldsFrom="province_code" selectionOnly="true">
+      <lw-auto name="city" title="城市" titleCode="layout.md_port_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false"  queryFields="province_code" queryFieldsFrom="province_code" selectionOnly="true" enabledByStatus="new">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code,'',''"></attribute>
           <attribute name="copyTo" value="city,city_code,district,district_code"></attribute>
       </lw-auto>
         <lw-text name="city_code" title="城市代码" titleCode="layout.md_port_page.field.city_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-        <lw-auto name="district" title="区县" titleCode="layout.md_port_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="city_code" queryFieldsFrom="city_code" selectionOnly="true">
+        <lw-auto name="district" title="区县" titleCode="layout.md_port_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="city_code" queryFieldsFrom="city_code" selectionOnly="true" enabledByStatus="new">
             <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
             <attribute name="matchFields" value="name,code"/>
             <attribute name="copyFrom" value="name,code"></attribute>
@@ -56,12 +56,12 @@
         <lw-text name="district_code" title="区县代码" titleCode="layout.md_port_page.field.district_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
         <lw-empty colspan="24"/>
         
-        <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_port_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-       <lw-number name="longitude" title="中心经度" titleCode="layout.md_port_page.field.longitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-        <lw-number name="latitude" title="中心纬度" titleCode="layout.md_port_page.field.latitude" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+        <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_port_page.field.postal_code" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+       <lw-number name="longitude" title="中心经度" titleCode="layout.md_port_page.field.longitude" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+        <lw-number name="latitude" title="中心纬度" titleCode="layout.md_port_page.field.latitude" labelWidth="90px" colspan="6" required="false" enabledByStatus="new" />
         <lw-empty colspan="24"/>
 
-        <lw-textarea name="description" title="详细地址" titleCode="layout.md_port_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>
+        <lw-textarea name="description" title="详细地址" titleCode="layout.md_port_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledByStatus="new"/>
 
     </lw-form>
   </lw-tabs>
