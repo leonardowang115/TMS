@@ -37,33 +37,32 @@ common.getHIHToken = function ($) {
     }
 }
 
-common.in_order_release_common = function ($, rows, response) {
-    rows.forEach(function (row) {
-        if ((row.agent_name || "") == "") {
-            throw row.order_no + "未填写承运商，不能发放。"
-        }
-        // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
-        // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
-        if (row.agent_name == "HIH") {//接口发放
-            common.order_push_hih($, row, response);
-        } else if (row.agent_name == "EasySent") {//接口发放
-            common.order_push_es($, row, response);
-        } else {//TMS内发放
-            $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
-        }
-        common.send_release_email_to_carrier($, row);
-
-        if (row.lane_type == "Outbound") {
-            common.gen_transfer_order($, row);
-        }
-    });
+common.in_order_release_common = function ($, row, response) {
+    if ((row.agent_name || "") == "") {
+        throw row.order_no + "未填写承运商，不能发放。"
+    }
+    // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
+    // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
+    if (row.agent_name == "HIH") {//接口发放
+        common.order_push_hih($, row, response);
+    } else if (row.agent_name == "EasySent") {//接口发放
+        common.order_push_es($, row, response);
+    } else {//TMS内发放
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+    }
+    common.send_release_email_to_carrier($, row);
 }
 
 // 运单查询订单发放
 actions.in_order_release = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    common.in_order_release_common($, rows, response);
+    rows.forEach(function (row) {
+        common.in_order_release_common($, row, response);
+        if (row.lane_type == "Outbound") {
+            common.gen_transfer_order($, row,response);
+        }
+    });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
@@ -120,30 +119,34 @@ actions.in_order_cancel = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
-        if (row.agent_sys_status == "NoNeedSync" || row.agent_sys_status == "SyncFailed") {// 无需同步、同步失败 时不需要调用接口
-            $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
-
-            common.send_cancel_release_email_to_carrier($, row);
-        } else if (row.agent_sys_status == "Synchronized") {
-            if (row.agent_name == "HIH") {
-                common.order_push_hih_revocation($, row, response);
-                common.send_cancel_release_email_to_carrier($, row);
-            } if (row.agent_name == "EasySent") {
-                common.order_push_es_cancel($, row, response);
-                common.send_cancel_release_email_to_carrier($, row);
-            } else {
-                throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
-            }
-        }
-        else {
-            common.messageTransport($, "message.in_order_cancel.agent_sys_status_check", "同步货代系统状态非已同步、同步失败、无需同步，不需要撤销发放。");
-            throw "同步货代系统状态非已同步、同步失败、无需同步，不需要撤销发放。"
+        common.order_push_cancel_common($, row, response);
+        if (row.lane_type == "Outbound") {
+            common.cancel_transfer_order($, row, response);
         }
     });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
+common.order_push_cancel_common = function ($, row, response) {
+    if (row.agent_sys_status == "NoNeedSync" || row.agent_sys_status == "SyncFailed") {// 无需同步、同步失败 时不需要调用接口
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        common.send_cancel_release_email_to_carrier($, row);
+    } else if (row.agent_sys_status == "Synchronized") {
+        if (row.agent_name == "HIH") {
+            common.order_push_hih_revocation($, row, response);
+            common.send_cancel_release_email_to_carrier($, row);
+        } if (row.agent_name == "EasySent") {
+            common.order_push_es_cancel($, row, response);
+            common.send_cancel_release_email_to_carrier($, row);
+        } else {
+            throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
+        }
+    }
+    else {
+        throw common.messageTransport($, "message.in_order_cancel.agent_sys_status_check", "同步货代系统状态非已同步、同步失败、无需同步，不需要撤销发放。");
+    }
+}
 // 推送撤销订单给海航(HIH)
 common.order_push_hih_revocation = function ($, row, response) {
     row.isDelete = "1";//删除标志为1-删除

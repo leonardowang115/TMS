@@ -4,14 +4,14 @@ actions.gen_db = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
-        common.gen_transfer_order($, row);
+        common.gen_transfer_order($, row, response);
     });
     response.code = 'refresh';
     response.message = '操作完成';
 }
 
 // 生成调拨单
-common.gen_transfer_order = function ($, data) {
+common.gen_transfer_order = function ($, data, response) {
     // 2、新增调拨订单逻辑(用于出库订单)：
     // 	2.1、检查该出库订单是否已存在调拨订单，不存在，则执行下列逻辑，已存在则跳过下列逻辑；
     // 	2.2、获取该订单下所有batch数据，并查询WMS接口，获取该batch当前所在仓库、库区、库位信息；
@@ -76,9 +76,21 @@ common.gen_transfer_order = function ($, data) {
             });
             $.queryService.batchInsert("in_order_line", lineArray); // 插入数据
             // 调拨单自动发放
-            common.in_order_release_common($, [orderMap]);
+            common.in_order_release_common($, orderMap, response);
         }
     }
 }
 
 
+// 撤销调拨单
+common.cancel_transfer_order = function ($, data, response) {
+    // 2、新增调拨订单逻辑：
+    // 	2.1、调拨订单可单独操作取消发放；
+    // 	2.2、出库订单在取消发放时，调拨订单应自动取消发放；
+
+
+    var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询数据
+    if (dbrow) {
+        common.order_push_cancel_common($, dbrow, response);
+    }
+}
