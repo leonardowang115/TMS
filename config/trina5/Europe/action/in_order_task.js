@@ -8,9 +8,11 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
     shRows.forEach(function (shRow) {
         // 随机选取出库结果中的任意一个lot去查询WMS接口【该接口暂未开发(等待WMS确认)】，查询结果中的字段[channel]如果不带[-V]字符串，则该运单认定为备货性质的海运运单，可以生成欧洲订单；
         var boxs = $.queryService.select("tm_shipment_loadbox").eq("shipment_no", shRow.shipment_no).findAll(); // 查询数据
-        var channels = common.eu_wms_search_interface($, null, null, boxs[0].lot_no);
+        var lotArray = common.arrayList();
+        lotArray.add(boxs[0].lot_no)
+        batchArray = common.eu_wms_search_interface($, null, lotArray);
         for (var index = 0; index < channels.length; index++) {
-            if (channels[index].indexOf("-V") == -1) {
+            if (batchArray[index].channel.indexOf("-V") == -1) {
                 blArray.add(boxs[0].bl_no);
                 break;
             }

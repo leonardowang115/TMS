@@ -19,7 +19,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
     var groupArray = new Array();
-
+    var outArray = common.arrayList()
     // 先全部进行数据校验
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
@@ -38,6 +38,23 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         }
         */
         var lineErrorMsg = common.order_import_check($, row);
+        if (row.order__lane_type == "Outbound") {
+            var outMap = common.outArray_find(outArray, row.so_no, row.product);
+            if (outMap) {
+                outMap.qty += row.qty;
+                var excel_num = row._row_num + 1
+                outMap.rownumstr += "," + excel_num;
+            } else {
+                var outMapNew = common.hashMap();
+                outMapNew.so_no = row.so_no;
+                outMapNew.product = row.product;
+                outMapNew.qty = row.qty;
+                outMapNew.excel_num = row._row_num + 1
+                var excel_num = row._row_num + 1
+                outMapNew.rownumstr = excel_num
+                outArray.add(outMapNew);
+            }
+        }
         if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
             failCount++;
             errorMsg += "第" + row._row_num + 1 + "行 " + lineErrorMsg;
@@ -45,9 +62,28 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "CHANNEL【" + row.order__channel + "】DATE【" + common.dateFormart(row.request_release_date, "yyyy-mm-dd") + "】AGENT【" + row.order__agent_import + "】CUSTOMER【" + row.order__customer_name + "】Inter-Company PO【" + row.inter_company_po + "】Release Batch【" + row.releases_batch + "】Batch【" + row.lot_no + "】Customer PI 【" + row.order__customer_pi_no + "】", lineErrorMsg);//导入记录明细map
         importlines.add(importLineNew);
     });
+
+
     $.doInNewTransactionWithoutResult(function (status) {
         $.queryService.batchInsert("in_import_line", importlines);// 批量插入导入记录明细表数据
     }, 3000);
+    outArray.forEach(function (outrow) {
+        var lineErrorMsg = common.order_import_so_qty_check($, outrow);
+        if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
+
+            errorMsg += "第" + outrow.rownumstr + "行 " + lineErrorMsg;
+            var import_line = $.queryService.select("in_import_line").eq("import_id", importNew.id).eq("excel_row", outrow.excel_num).find(); // 查询数据
+            if (import_line) {
+                if (import_line.import_status = "SUCCESS") { failCount++; }
+                $.queryService.createUpdate("in_import_line").set("import_status", "FAIL").set("message", (import_line.message || "") + lineErrorMsg).eq("id", import_line.id).update();// 更新数据
+            } else {
+                failCount++;
+                var importLineNew = common.import_line($, importNew.id, outrow.excel_num, "So No【" + row.so_no + "】product【" + row.product + "】", lineErrorMsg);//导入记录明细map
+                $.queryService.insert("in_import_line", importLineNew); // 插入数据
+            }
+        }
+    });
+
     if (failCount > 0) {
         response.code = 'refresh';
         response.message = common.messageTransportArgs($, "message.order_import.check_message", [rows.length, failCount], "导入失败，共{0}条数据，其中{1}条校验失败。详细校验信息请进入“导入记录查询”页面中查看。");
@@ -228,9 +264,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     response.message = common.messageTransportArgs($, "message.order_import.success_message", [rows.length], "导入成功，共{0}条数据。");
 }
 
-common.array_find = function (dataArray, channel) {
+common.outArray_find = function (dataArray, so_no, product) {
     for (var index = 0; index < dataArray.length; index++) {
-        if (dataArray[index].channel == channel) {
+        if (dataArray[index].so_no == so_no && dataArray[index].product == product) {
             return dataArray[index];
         }
     }
@@ -331,12 +367,6 @@ common.order_import_check = function ($, import_data) {
             lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_check", [import_data.so_no], "SO号[{0}]在SO接口数据中不存在；");
         }
         else {
-            var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + import_data.product + "' and so_no='" + import_data.so_no + "'"); // 查询数据
-            var so_interface_qty = common.so_total_qty($, import_data.so_no);
-            // common.getLogger("***日志示例***").info(common.messageTransportArgs($, "message.order_import.so_no_qty_check", [arr1[0].qty, import_data.qty, so_interface_qty], "已导入数量[{0}]本次数量[{1}]大于在SO接口表汇总数量[{2}]；"));
-            if ((import_data.qty || 0) + (arr1[0].qty || 0) > (so_interface_qty || 0)) {
-                lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_qty_check", [arr1[0].qty || 0, import_data.qty || 0, so_interface_qty || 0], "已导入数量[{0}]与本次数量[{1}]之和大于在SO接口表汇总数量[{2}]；");
-            }
         }
     }
     else {
@@ -358,6 +388,7 @@ common.order_import_check = function ($, import_data) {
             releaseBatchPIArray.add(releaseBatchPI)
             batchArray = common.eu_wms_search_interface($, releaseBatchPIArray, null);
         }
+        common.getLogger("***日志示例***").info("msg:" + common.toJson(batchArray));
         if (batchArray && batchArray.size() > 0) {
             import_data.releases_batch = batchArray[0].releaseBatch;
             import_data.customer_pi_no = batchArray[0].pi;
@@ -406,6 +437,17 @@ common.order_import_check = function ($, import_data) {
                 import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
             }
         }
+    }
+    return lineErrorMsg;
+}
+
+// 判断数量是否超SO合计数量
+common.order_import_so_qty_check = function ($, outrow) {
+    var lineErrorMsg = "";
+    var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + outrow.product + "' and so_no='" + outrow.so_no + "'"); // 查询数据
+    var so_interface_qty = common.so_total_qty($, outrow.so_no);
+    if ((outrow.qty || 0) + (arr1[0].qty || 0) > (so_interface_qty || 0)) {
+        lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_qty_check", [arr1[0].qty || 0, outrow.rownumstr, outrow.qty || 0, so_interface_qty || 0], "已导入数量合计[{0}]与本次导入行[{1}]数量合计[{2}]之和大于在SO接口表汇总数量[{3}]；");
     }
     return lineErrorMsg;
 }
