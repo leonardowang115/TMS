@@ -162,7 +162,7 @@ common.so_order_line_to_erp = function ($, orgId) {
 tasks.so_order_header_task = function ($, taskContext, args) {
   logger.info("=========so_order_header_task=============");
     //调用头公共方法
-    var orgId="1798";
+    var orgId = $.getStringPreference('orgId', '');//订单ORG_ID
     common.so_order_header_to_erp($, orgId); 
 }  
 tasks.so_order_header_task.transaction = true;//加入事务控制
@@ -175,7 +175,7 @@ tasks.so_order_header_task.transaction = true;//加入事务控制
 tasks.so_order_line_task = function ($, taskContext, args) {
   logger.info("=========so_order_line_task=============");
     //调用明细公共方法
-    var orgId="1798";
+    var orgId = $.getStringPreference('orgId', '');//订单ORG_ID 1798;
     common.so_order_line_to_erp($, orgId); 
 }  
 tasks.so_order_line_task.transaction = true;//加入事务控制
