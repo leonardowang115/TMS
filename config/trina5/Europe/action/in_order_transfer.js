@@ -1,3 +1,15 @@
+
+// action方法
+actions.gen_db = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    rows.forEach(function (row) {
+        common.gen_transfer_order($, row)
+    });
+    response.code = 'refresh';
+    response.message = '操作完成';
+}
+
 // 生成调拨单
 common.gen_transfer_order = function ($, data) {
     // 2、新增调拨订单逻辑(用于出库订单)：

@@ -417,7 +417,7 @@ common.order_import_check = function ($, import_data) {
         } else if (import_data.releases_batch) {
             var releaseBatchPI = common.hashMap();
             releaseBatchPI.releaseBatch = import_data.releases_batch;
-            releaseBatchPI.pi = import_data.customer_pi_no;
+            releaseBatchPI.pi = import_data.order__customer_pi_no;
             var releaseBatchPIArray = common.arrayList();
             releaseBatchPIArray.add(releaseBatchPI)
             common.getLogger("***日志示例***").info("releaseBatchPIArray:" + common.toJson(releaseBatchPIArray));
