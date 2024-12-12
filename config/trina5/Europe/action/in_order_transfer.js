@@ -1,0 +1,66 @@
+// 生成调拨单
+common.gen_transfer_order = function ($, data) {
+    // 2、新增调拨订单逻辑(用于出库订单)：
+    // 	2.1、检查该出库订单是否已存在调拨订单，不存在，则执行下列逻辑，已存在则跳过下列逻辑；
+    // 	2.2、获取该订单下所有batch数据，并查询WMS接口，获取该batch当前所在仓库、库区、库位信息；
+    // 	2.3、根据库位信息，检查是否存在batch所在的库区不属于当前订单所指定的agent，是则生成调拨订单：
+    // 		2.3.1、每个出库订单，仅生成一个调拨订单；
+    // 		2.3.2、订单行数据为所有、当前不位于订单所指定的货代的库位内的订单行；
+    // 		2.3.3、订单头信息：
+    // 			a、起运地取订单行任意一个，根据WMS查询结果的库位数据；
+    // 			b、目的地取出库订单的起运地；
+    // 			c、运输段类型为[调拨]；
+    // 			d、其他字段信息保持一致；
+    // 	2.4、调拨订单自动发放
+
+
+    var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询数据
+    if (dbrow) {
+        return;
+    }
+    else {
+        var lineRows = $.queryService.select("in_order_line").eq("order_id", data.order_id).findAll(); // 查询数据
+        var lineArray = common.arrayList();
+        var warehouse1;
+        lineRows.forEach(function (lineRow) {
+            var batchRows = common.eu_wms_search_interface($, null, null, lineRow.lot_no);
+            if (batchRows.size() > 0) {
+                var ware = $.queryService.select("md_warehouse_location_query").eq("name", batchRows[0].warehouse_name).find(); // 查询数据
+                if (ware.supplier_name != data.agent_name) {
+                    if (!warehouse1) {
+                        warehouse1 = ware;
+                    }
+                    lineArray.add(lineRow);
+                }
+            }
+        });
+        if (lineArray.size() > 0) {
+            // 2.3.3、订单头信息：
+            // a、起运地取订单行任意一个，根据WMS查询结果的库位数据；
+            // b、目的地取出库订单的起运地；
+            // c、运输段类型为[调拨]；
+            // d、其他字段信息保持一致；
+            var orderMap = data;
+            orderMap.id = null;
+            orderMap.order_no = null;
+            orderMap.lane_type = "调拨";
+            orderMap.dest_location_id = data.source_location_id;
+            orderMap.dest_location_name = data.dest_location_name;
+            orderMap.source_location_id = warehouse1.id;
+            orderMap.source_location_name = warehouse1.name;
+            warehouse1
+            $.queryService.insert("in_order", orderMap); // 插入数据
+            lineArray.forEach(function (line) {
+                line.id = null;
+                line.order_line_no = null;
+                line.order_id = orderMap.id;
+                line.order_no = orderMap.order_no;
+            });
+            $.queryService.insert("in_order_line", lineArray); // 插入数据
+            // 调拨单自动发放
+            common.in_order_release_common($, [orderMap]);
+        }
+    }
+}
+
+

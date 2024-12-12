@@ -326,14 +326,17 @@ common.order_import_check = function ($, import_data) {
     // 1.3.1、按SO+货物代码分组，并查询历史中相同SO+货物的订单行数量，进行数量汇总；
     // 1.3.2、查询SO接口数据，校验SO号是否存在，不存在则不允许导入；
     // 1.3.3、查询SO接口数据，SO+货物的汇总数量是否已超过SO接口数据的数量，是则不允许导入；
-    if (import_data.lane_type == "Outbound") {
-        if (!common.so_check_by_so(import_data.so_no)) {
-            lineErrorMsg += common.messageTransport($, "message.order_import.so_no_check", "SO号在SO接口数据中不存在；");
+    if (import_data.order__lane_type == "Outbound") {
+        if (!common.so_check_by_so($, import_data.so_no)) {
+            lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_check", [import_data.so_no], "SO号[{0}]在SO接口数据中不存在；");
         }
-        var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + import_data.product + "' and so_no='" + import_data.so_no + "'"); // 查询数据
-        var so_interface_qty = common.so_check_total(import_data.so_no);
-        if (import_data.qty + arr1[0].qty > so_interface_qty) {
-            lineErrorMsg += common.messageTransport($, "message.order_import.so_no_qty_check", "已导入的数量大于在SO接口汇总数量；");
+        else {
+            var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + import_data.product + "' and so_no='" + import_data.so_no + "'"); // 查询数据
+            var so_interface_qty = common.so_total_qty($, import_data.so_no);
+            // common.getLogger("***日志示例***").info(common.messageTransportArgs($, "message.order_import.so_no_qty_check", [arr1[0].qty, import_data.qty, so_interface_qty], "已导入数量[{0}]本次数量[{1}]大于在SO接口表汇总数量[{2}]；"));
+            if ((import_data.qty || 0) + (arr1[0].qty || 0) > (so_interface_qty || 0)) {
+                lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_qty_check", [arr1[0].qty || 0, import_data.qty || 0, so_interface_qty || 0], "已导入数量[{0}]与本次数量[{1}]之和大于在SO接口表汇总数量[{2}]；");
+            }
         }
     }
     else {
@@ -388,11 +391,17 @@ common.order_import_check = function ($, import_data) {
     return lineErrorMsg;
 }
 
-common.so_check_by_so = function (so) {
-    return true;
+// 判断是否存在SO
+common.so_check_by_so = function ($, so_no) {
+    var soList = $.queryService.select("tm_so_order").eq("order_number", so_no).findAll(); // 查询数据
+    return soList.size() > 0;
 }
-common.so_check_total = function (so) {
-    return 99999;
+
+// 获取SO合计数量
+common.so_total_qty = function ($, so_no) {
+    var sql = "select sum(ordered_quantity)qty from tri_tm_so_order_line where header_id in (select header_id from tri_tm_so_order where order_number='" + so_no + "')";
+    var arr1 = $.jdbcTemplate.queryForList(sql); // 查询数据
+    return arr1[0].qty;
 }
 
 // 完善订单信息、同时检验数据-根据各名称更新客户ID、货代ID、港口ID、发货地信息、收货地信息
@@ -464,16 +473,18 @@ common.complete_order_information = function ($, order_row) {
 common.update_order_total = function ($, orderRow) {
     // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
     var updateLists = $.jdbcTemplate.queryForList("select sum(pallets) pallets,sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn,listagg(DISTINCT location,',') within group(order by order_line_no) as locations,listagg(DISTINCT product,',') within group(order by order_line_no) as products,listagg(DISTINCT inter_company_po,',') within group(order by order_line_no) as inter_company_pos,listagg(DISTINCT lot_no,',') within group(order by order_line_no) as lot_nos from tri_in_order_line where order_id = " + orderRow.id + " group by order_id"); // 查询数据
-    orderRow.total_pallets = updateLists[0].pallets;
-    orderRow.total_qty = updateLists[0].qty;
-    orderRow.total_weight = updateLists[0].weight;
-    orderRow.total_mw = updateLists[0].line_mw;
-    orderRow.total_volumn = updateLists[0].volumn;
-    orderRow.locations = updateLists[0].locations ? updateLists[0].locations.substring(0, 1000) : "";
-    orderRow.products = updateLists[0].products ? updateLists[0].products.substring(0, 1000) : "";
-    orderRow.inter_company_pos = updateLists[0].inter_company_pos ? updateLists[0].inter_company_pos.substring(0, 1000) : "";
-    orderRow.lot_nos = updateLists[0].lot_nos ? updateLists[0].lot_nos.substring(0, 1000) : "";
-    $.queryService.update("in_order", orderRow);// 更新整行数据
+    if (updateLists.size() > 0) {
+        orderRow.total_pallets = updateLists[0].pallets;
+        orderRow.total_qty = updateLists[0].qty;
+        orderRow.total_weight = updateLists[0].weight;
+        orderRow.total_mw = updateLists[0].line_mw;
+        orderRow.total_volumn = updateLists[0].volumn;
+        orderRow.locations = updateLists[0].locations ? updateLists[0].locations.substring(0, 1000) : "";
+        orderRow.products = updateLists[0].products ? updateLists[0].products.substring(0, 1000) : "";
+        orderRow.inter_company_pos = updateLists[0].inter_company_pos ? updateLists[0].inter_company_pos.substring(0, 1000) : "";
+        orderRow.lot_nos = updateLists[0].lot_nos ? updateLists[0].lot_nos.substring(0, 1000) : "";
+        $.queryService.update("in_order", orderRow);// 更新整行数据
+    }
 }
 
 // 接收订单数据-通过adapter接收订单数据
