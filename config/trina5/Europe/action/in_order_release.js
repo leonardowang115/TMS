@@ -149,7 +149,7 @@ common.order_push_cancel_common = function ($, row, response) {
             common.order_push_es_cancel($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
         } else {
-            throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
+            // throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
         }
     }
     else {

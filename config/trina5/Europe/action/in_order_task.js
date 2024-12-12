@@ -1,4 +1,4 @@
-// 根据欧洲订单生成直发订单
+// 根据欧洲运单生成入库订单
 tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
     // 2.1.1、定时捞取-未生成欧洲订单的、总部发往欧洲的、有出库结果的海运运单，随机选取出库结果中的任意一个lot去查询WMS接口【该接口暂未开发(等待WMS确认)】，查询结果中的字段[channel]如果不带[-V]字符串，则该运单认定为备货性质的海运运单，可以生成欧洲订单；
 
@@ -13,7 +13,9 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
         batchArray = common.eu_wms_search_interface($, null, lotArray);
         for (var index = 0; index < channels.length; index++) {
             if (batchArray[index].channel.indexOf("-V") == -1) {
-                blArray.add(boxs[0].bl_no);
+                if(blArray.indexOf(boxs[0].bl_no)==-1){
+                    blArray.add(boxs[0].bl_no);
+                }
                 break;
             }
         }

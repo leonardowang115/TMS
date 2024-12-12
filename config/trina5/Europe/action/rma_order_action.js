@@ -153,3 +153,9 @@ common.rma_order_gen_euorder = function ($, row, response) {
         throw common.messageTransport($, "message.rma_order_gen_euorder.rma_order_type_check", "非欧洲RMA订单，无需生成欧洲出库订单。");
     }
 }
+
+common.rma_order_delete_euorder = function ($, row, response) {
+// 运单，删除运单
+// 订单，撤销发放，发送撤销信息给承运商，再删除订单
+
+}
