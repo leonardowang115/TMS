@@ -102,24 +102,7 @@
             shipment_line_id:$$.insert_event_dataset.currentData.shipment_line_id,
             shipment_line_no:$$.insert_event_dataset.currentData.shipment_line_no,
             agent_shipment_no:$$.in_shipment_search.selection[0].agent_shipment_no,
-            agent_shipment_line_no:$$.insert_event_dataset.currentData.agent_shipment_line_no,
-            event_name:$$.insert_event_dataset.currentData.event_name,
-            agent_remark:$$.insert_event_dataset.currentData.agent_remark,
-            event_date1:$$.insert_event_dataset.currentData.event_date1,
-            event_date2:$$.insert_event_dataset.currentData.event_date2,
-            event_date3:$$.insert_event_dataset.currentData.event_date3,
-            event_date4:$$.insert_event_dataset.currentData.event_date4,
-            event_date5:$$.insert_event_dataset.currentData.event_date5,
-            event_string1:$$.insert_event_dataset.currentData.event_string1,
-            event_string2:$$.insert_event_dataset.currentData.event_string2,
-            event_string3:$$.insert_event_dataset.currentData.event_string3,
-            event_string4:$$.insert_event_dataset.currentData.event_string4,
-            event_string5:$$.insert_event_dataset.currentData.event_string5,
-            event_number1:$$.insert_event_dataset.currentData.event_number1,
-            event_number2:$$.insert_event_dataset.currentData.event_number2,
-            event_number3:$$.insert_event_dataset.currentData.event_number3,
-            event_number4:$$.insert_event_dataset.currentData.event_number4,
-            event_number5:$$.insert_event_dataset.currentData.event_number5
+            agent_shipment_line_no:$$.insert_event_dataset.currentData.agent_shipment_line_no
           }
           aux;
         ]]>
