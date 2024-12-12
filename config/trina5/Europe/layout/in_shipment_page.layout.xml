@@ -290,7 +290,13 @@
           <![CDATA[
             <%
             var host=document.location.host ;
-            var url= "/#/l/in_order_page_" + $.sh__order_lane_type + "/edit?id=" + $.order_id;
+            var url;
+            if($.sh__order_lane_type=="transfer" ){
+              url="/l/in_order_page_Outbound/view?id="+$.order_id; 
+            }
+            else{
+              url= "/#/l/in_order_page_" + $.sh__order_lane_type + "/edit?id=" + $.order_id;
+            }
             var style = '<a href="' +url+'" style="display:inline-block;  white-space:nowrap;  overflow:hidden;vertical-align:middle">'+ $.order_no + "</a>";
             return style;
           %>

@@ -75,7 +75,7 @@
       </lw-form>
     </button>
     <button title="查看修改日志" titleCode="layout.in_order_search.view_order_log" use="lw-button" permission="in_order_search/action/view_order_log" rawEvent="order_log_panel.showDialog" noSelection="false" enabledJs="$.selection.length==1" />
-    <button title="生成调拨" titleCode="layout.in_order_search.gen_db" event="action" action="gen_db" use="lw-button" enabledJs="$.selection.length==1 &amp;&amp; $$lane_type='Outbound'" permission="in_order_search/gen_db"/>
+    <button title="生成调拨" titleCode="layout.in_order_search.gen_db" event="action" action="gen_db" use="lw-button" enabledJs="$.selection.length==1 &amp;&amp; $.selection[0].lane_type=='Outbound'" permission="in_order_search/gen_db"/>
   </toolbar>
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
@@ -164,6 +164,9 @@
               if($.lane_type=="Inbound" || $.lane_type=="Outbound" || $.lane_type=="direct")
               {
                 url="/l/in_order_page_"+$.lane_type+"/edit?id="+$.id;
+              }
+              else if($.lane_type=="transfer"){
+                url="/l/in_order_page_Outbound/edit?id="+$.id; 
               }else{url="/l/in_order_page/edit?id="+$.id;}
               return url;
             %>
@@ -178,6 +181,8 @@
               if($.lane_type=="Inbound" || $.lane_type=="Outbound" || $.lane_type=="direct")
               {
                 url="/l/in_order_page_"+$.lane_type+"/view?id="+$.id;
+              }else if($.lane_type=="transfer" ){
+                url="/l/in_order_page_Outbound/view?id="+$.id; 
               }else{url="/l/in_order_page/view?id="+$.id;}
               return url;
             %>
