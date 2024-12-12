@@ -35,7 +35,7 @@
     <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_line_panel.showDialog" noSelection="true" />
     <button title="添加事件" titleCode="layout.in_shipment_page.add_event" event="action" action="in_shipment_add_event" use="lw-button" dialogSize="medium" permission="in_shipment_page/action/add_event" afterActionEvents="in_shipment_page.refresh">
       <lw-form datasetName="insert_event_dataset">
-        <field use="lw-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" category="ship_event_code_eumu" colspan="24" editable="true" ignoreNameCheck="true" />
+        <field use="lw-select" name="event_name" title="事件类型" titleCode="layout.in_shipment_status_page.event_type" category="ship_event_code_eumu" colspan="24" editable="true" ignoreNameCheck="true" />
         <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_page.agent_remark" colspan="24" editable="true" ignoreNameCheck="true"/>
         <field use="lw-date" name="event_date1" title="到港时间" titleCode="layout.in_shipment_status_page.event_date1_ATADP" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ATADP'"/>
         <field use="lw-date" name="event_date1" title="清关时间" titleCode="layout.in_shipment_status_page.event_date1_ACTCC" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACTCC'"/>
@@ -350,7 +350,7 @@
         <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_status_search.data_source" width="100" category="data_source" enabled="false"/>
         <field use="lw-list-label" name="agent_shipment_line_no" title="货代运单行号" titleCode="layout.in_shipment_status_search.agent_shipment_line_no" width="100"/>
         <field use="lw-list-label" name="shipment_line_no" title="TMS运单行号" titleCode="layout.in_shipment_status_search.shipment_line_no" width="100"/>
-        <field use="lw-list-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_search.event_name" width="100" category="ship_event_code_eumu" enabled="false"/>
+        <field use="lw-list-select" name="event_name" title="事件类型" titleCode="layout.in_shipment_status_search.event_type" width="100" category="ship_event_code_eumu" enabled="false"/>
         <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_search.agent_remark" width="100"/>
         <field use="lw-list-free" title="事件信息" titleCode="layout.in_shipment_status_search.event_text" width="160" shadowColumn="true">
           <attribute name="tmpl">

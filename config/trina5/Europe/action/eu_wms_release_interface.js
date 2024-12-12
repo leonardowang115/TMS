@@ -18,10 +18,10 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
         if(batchPiList && batchPiList.size()>0){
            map.put("releaseBatchPiList",batchPiList);//customerPI+releaseBatch组合数组
         }
-         if(batchPiList && lotNoList.size()>0){
+         if(lotNoList && lotNoList.size()>0){
             map.put("lotNoList",lotNoList);//lotNo数组
          }
-        
+    
       totleMap.put("pageDto",pageMap);  
       totleMap.put("wmsEuReservationInfo",map);   
       logger.info("===totleMap==="+common.toJson(totleMap));         

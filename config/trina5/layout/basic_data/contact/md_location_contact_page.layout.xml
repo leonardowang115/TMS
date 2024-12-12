@@ -6,25 +6,25 @@
      <lw-tabs>
        <lw-form labelWidth="100px" title="基本信息">
         <lw-text name="code"  title="系统代码" titleCode="layout.md_location_contact_page.field.code" labelWidth="90px" colspan="6" required="true" enabledJs="false" enabledByStatus="new"/>
-        <lw-text name="name" title="姓名" titleCode="layout.md_location_contact_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-        <lw-text name="phone" title="手机号" titleCode="layout.md_location_contact_page.field.phone" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-        <lw-text name="email" title="邮箱" titleCode="layout.md_location_contact_page.field.email" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+        <lw-text name="name" title="姓名" titleCode="layout.md_location_contact_page.field.name" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
+        <lw-text name="phone" title="手机号" titleCode="layout.md_location_contact_page.field.phone" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+        <lw-text name="email" title="邮箱" titleCode="layout.md_location_contact_page.field.email" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
         <lw-empty colspan="24"/>
 
         <lw-select name="type" title="联系人类型" titleCode="layout.md_location_contact_page.field.type" labelWidth="90px" colspan="6" category="contact_type" default="location_contact" required="true" enabledJs="false"/>
-        <lw-auto name="role_xid" title="角色" titleCode="layout.md_party_contact_page.field.role_xid" api="role/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true">
+        <lw-auto name="role_xid" title="角色" titleCode="layout.md_party_contact_page.field.role_xid" api="role/auto"  labelWidth="90px" colspan="6" required="false" enabledByStatus="new">
             <attribute name="template"><![CDATA[${role_name!}(${role_xid!})]]></attribute>
             <attribute name="matchFields" value="role_gid,role_xid"/>
             <attribute name="copyFrom" value="role_gid,role_xid"></attribute>
             <attribute name="copyTo" value="role_gid,role_xid"></attribute>
         </lw-auto>
-        <lw-auto name="user_xid" title="用户" titleCode="layout.md_party_contact_page.field.user_xid" api="user/auto" copyFrom="user_gid,user_xid" copyTo="user_gid,user_xid" labelWidth="90px" colspan="6" required="false" enabledJs="true">
+        <lw-auto name="user_xid" title="用户" titleCode="layout.md_party_contact_page.field.user_xid" api="user/auto" copyFrom="user_gid,user_xid" copyTo="user_gid,user_xid" labelWidth="90px" colspan="6" required="false" enabledByStatus="new">
             <attribute name="template"><![CDATA[${common_name!}(${user_xid!})]]></attribute>
             <attribute name="matchFields" value="user_gid,user_xid"/>
             <attribute name="copyFrom" value="user_gid,user_xid"></attribute>
             <attribute name="copyTo" value="user_gid,user_xid"></attribute>
         </lw-auto>
-        <lw-auto name="location_name" title="位置" titleCode="layout.md_location_contact_page.field.location_name" api="md_location/auto" copyFrom="id,name,code" copyTo="location_id,location_name,location_code" labelWidth="90px" colspan="6" required="false" enabledJs="true">
+        <lw-auto name="location_name" title="位置" titleCode="layout.md_location_contact_page.field.location_name" api="md_location/auto" copyFrom="id,name,code" copyTo="location_id,location_name,location_code" labelWidth="90px" colspan="6" required="false" enabledByStatus="new" >
            <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
             <attribute name="matchFields" value="name,code"/>
             <attribute name="copyFrom" value="name,code,id"></attribute>

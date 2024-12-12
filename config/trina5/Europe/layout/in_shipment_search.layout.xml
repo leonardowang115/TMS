@@ -34,7 +34,7 @@
 <!--
         <field use="lw-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" category="ship_event_code_eumu" colspan="24" editable="true" ignoreNameCheck="true" />
 -->
-        <field name="event_name_label" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" use="lw-auto" valueField="label" labelWidth="90px" required="true" ignoreNameCheck="true" api="ship_eu_event_code/auto" selectionOnly="true" enabled="true" dynamic="true">
+        <field name="event_name_label" title="事件类型" titleCode="layout.in_shipment_status_page.event_type" use="lw-auto" valueField="label" labelWidth="90px" required="true" ignoreNameCheck="true" api="ship_eu_event_code/auto" selectionOnly="true" enabled="true" dynamic="true">
           <attribute name="matchFields" value="label"/>
           <attribute name="copyFrom" value="label,choice_value"/>
           <attribute name="copyTo" value="event_name_label,event_name"/>
@@ -73,7 +73,11 @@
         <field use="lw-date" name="event_date1" title="实际装车(出仓)时间" titleCode="layout.in_shipment_status_page.event_date1_ATCPK" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ATCPK'"/>
         <field use="lw-date" name="event_date1" title="预计送达时间" titleCode="layout.in_shipment_status_page.event_date1_EXPDL" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='EXPDL'"/>
         <field use="lw-date" name="event_date1" title="实际送达时间" titleCode="layout.in_shipment_status_page.event_date1_ACTDL" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACTDL'"/>
+<!--
         <field use="lw-text" name="event_string1" title="卡车类型" titleCode="layout.in_shipment_status_page.event_string1_TRKTP" colspan="24" enabled="true" editable="true" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='TRKTP'"/>
+-->
+        <field use="lw-auto" name="event_string1" title="卡车类型" titleCode="layout.in_shipment_status_page.event_string1_TRKTP" colspan="24" enabledJs="true" ignoreNameCheck="true" api="md_equipment_eu_truck/auto" template="${name!}" copyFrom="name" copyTo="event_string1" matchFields="name" valueField="truck_mode" optionLabelField="truck_mode" selectionOnly="false" visibleJs="$$.insert_event_dataset.currentData.event_name=='TRKTP'"  />
+
         <field use="lw-auto" name="shipment_line_no" title="运单行号" titleCode="layout.in_shipment_line_search.shipment_line_no" colspan="24" editable="true" api="in_shipment_line/auto" template="Line No.:${shipment_line_no!};Agent Line No.:${agent_shipment_line_no!}" copyFrom="shipment_id,shipment_no,id,shipment_line_no,agent_shipment_line_no" copyTo="shipment_id,shipment_no,shipment_line_id,shipment_line_no,agent_shipment_line_no" matchFields="shipment_line_no" valueField="id" optionLabelField="shipment_line_no" selectionOnly="true" enabledJs="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACPOD'" ignoreNameCheck="true" suggestionWidth="450px">
           <attribute name="masterFilter">
             <![CDATA[
@@ -102,7 +106,24 @@
             shipment_line_id:$$.insert_event_dataset.currentData.shipment_line_id,
             shipment_line_no:$$.insert_event_dataset.currentData.shipment_line_no,
             agent_shipment_no:$$.in_shipment_search.selection[0].agent_shipment_no,
-            agent_shipment_line_no:$$.insert_event_dataset.currentData.agent_shipment_line_no
+            agent_shipment_line_no:$$.insert_event_dataset.currentData.agent_shipment_line_no,
+            event_name:$$.insert_event_dataset.currentData.event_name,
+            agent_remark:$$.insert_event_dataset.currentData.agent_remark,
+            event_date1:$$.insert_event_dataset.currentData.event_date1,
+            event_date2:$$.insert_event_dataset.currentData.event_date2,
+            event_date3:$$.insert_event_dataset.currentData.event_date3,
+            event_date4:$$.insert_event_dataset.currentData.event_date4,
+            event_date5:$$.insert_event_dataset.currentData.event_date5,
+            event_string1:$$.insert_event_dataset.currentData.event_string1,
+            event_string2:$$.insert_event_dataset.currentData.event_string2,
+            event_string3:$$.insert_event_dataset.currentData.event_string3,
+            event_string4:$$.insert_event_dataset.currentData.event_string4,
+            event_string5:$$.insert_event_dataset.currentData.event_string5,
+            event_number1:$$.insert_event_dataset.currentData.event_number1,
+            event_number2:$$.insert_event_dataset.currentData.event_number2,
+            event_number3:$$.insert_event_dataset.currentData.event_number3,
+            event_number4:$$.insert_event_dataset.currentData.event_number4,
+            event_number5:$$.insert_event_dataset.currentData.event_number5
           }
           aux;
         ]]>
