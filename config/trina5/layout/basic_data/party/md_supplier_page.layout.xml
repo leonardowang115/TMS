@@ -6,15 +6,15 @@
   <lw-tabs>
     <lw-form labelWidth="100px" title="基本信息">
       <lw-text name="code"  title="供应商代码" titleCode="layout.md_supplier_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
-      <lw-text name="name" title="供应商名称" titleCode="layout.md_supplier_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-      <lw-text name="full_name" title="中文全称" titleCode="layout.md_supplier_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-      <lw-text name="english_name" title="英文全称" titleCode="layout.md_supplier_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+      <lw-text name="name" title="供应商名称" titleCode="layout.md_supplier_page.field.name" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
+      <lw-text name="full_name" title="中文全称" titleCode="layout.md_supplier_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+      <lw-text name="english_name" title="英文全称" titleCode="layout.md_supplier_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
       <lw-empty colspan="24"/>
 
-      <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_supplier_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
-      <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_supplier_page.field.tbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
-      <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_supplier_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" default="1" enabledJs="false"/>
-      <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_supplier_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledJs="false"/>
+      <lw-select name="cmbu" title="是否组件参与者" titleCode="layout.md_supplier_page.field.cmbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledByStatus="new"/>
+      <lw-select name="tbu" title="是否支架参与者" titleCode="layout.md_supplier_page.field.tbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledByStatus="new"/>
+      <lw-select name="mmbu" title="是否主材参与者" titleCode="layout.md_supplier_page.field.mmbu" labelWidth="90px" colspan="6" category="是否" default="1" enabledByStatus="new"/>
+      <lw-select name="esbu" title="是否储能参与者" titleCode="layout.md_supplier_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1"  enabledByStatus="new"/>
        <lw-empty colspan="24"/>
 
       <lw-select name="type" title="参与者类型" titleCode="layout.md_supplier_page.field.party_type" labelWidth="90px" colspan="6" category="party_type" default="supplier" required="true" enabledJs="false"/>
@@ -24,14 +24,14 @@
    
    <lw-tabs>
     <lw-form labelWidth="100px" title="地址信息">
-      <lw-auto name="country" title="国家" titleCode="layout.md_supplier_page.field.country" api="md_country_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" selectionOnly="true">
+      <lw-auto name="country" title="国家" titleCode="layout.md_supplier_page.field.country" api="md_country_query/auto"  labelWidth="90px" colspan="6" required="false"  selectionOnly="true" enabledByStatus="new">
          <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
         <attribute name="matchFields" value="name,code"/>
         <attribute name="copyFrom" value="name,code,'','','','','',''"></attribute>
         <attribute name="copyTo" value="country,country_code,province,province_code,city,city_code,district,district_code"></attribute>
       </lw-auto>
       <lw-text name="country_code" title="国家代码" titleCode="layout.md_supplier_page.field.country_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-auto name="province" title="省州郡" titleCode="layout.md_supplier_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="country_code" queryFieldsFrom="country_code" selectionOnly="true">
+      <lw-auto name="province" title="省州郡" titleCode="layout.md_supplier_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="country_code" queryFieldsFrom="country_code" selectionOnly="true" enabledByStatus="new">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code,'','','',''"></attribute>
@@ -40,14 +40,14 @@
       <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_supplier_page.field.province_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
-      <lw-auto name="city" title="城市" titleCode="layout.md_supplier_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="province_code" queryFieldsFrom="province_code" selectionOnly="true">
+      <lw-auto name="city" title="城市" titleCode="layout.md_supplier_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false"  queryFields="province_code" queryFieldsFrom="province_code" selectionOnly="true" enabledByStatus="new">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code,'',''"></attribute>
           <attribute name="copyTo" value="city,city_code,district,district_code"></attribute>
       </lw-auto>
       <lw-text name="city_code" title="城市代码" titleCode="layout.md_supplier_page.field.city_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-auto name="district" title="区县" titleCode="layout.md_supplier_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false" enabledJs="true" queryFields="city_code" queryFieldsFrom="city_code" selectionOnly="true">
+      <lw-auto name="district" title="区县" titleCode="layout.md_supplier_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="city_code" queryFieldsFrom="city_code" selectionOnly="true" enabledByStatus="new">
          <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code"></attribute>
@@ -56,10 +56,20 @@
       <lw-text name="district_code" title="区县代码" titleCode="layout.md_supplier_page.field.district_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
-      <lw-textarea name="description" title="详细地址" titleCode="layout.md_supplier_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>
+      <lw-textarea name="description" title="详细地址" titleCode="layout.md_supplier_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledByStatus="new"/>
 
     </lw-form>
   </lw-tabs>
- <!--联系人-->
-  <lw-tabs filter="IncludeFilter" _include="md_contact_item_search" /> 
+  <!--联系人-->
+  <div use="lw-row">
+    <list multiple="true" name="contant" height="200" use="lw-item-list" title="联系人" >
+        <lw-list-text name="code"  title="联系人代码" titleCode="layout.md_supplier_page.field.code"  labelWidth="90px" colspan="6" required="false" enabledJs="false" />
+        <lw-list-text name="name" title="联系人姓名" titleCode="layout.md_supplier_page.field.name" labelWidth="90px" colspan="6" required="false" />
+        <lw-list-text name="phone" title="手机号" titleCode="layout.md_supplier_page.field.phone" labelWidth="90px" colspan="6" required="false"/>
+        <lw-list-text name="email" title="邮箱" titleCode="layout.md_supplier_page.field.email" labelWidth="90px" colspan="6" required="false"/>
+        <lw-list-select name="type" title="联系人类型" titleCode="layout.md_supplier_page.field.type" labelWidth="90px" colspan="6" category="contact_type" default="party_contact" required="true"  />
+        <lw-list-label name="party_code" title="参与者代码" titleCode="layout.md_supplier_page.field.party_code" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.md_supplier_page.code" visibleJs="false"/>
+        <lw-list-label name="party_name" title="参与者名称" titleCode="layout.md_supplier_page.field.party_name" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.md_supplier_page.name" visibleJs="false"/>
+    </list>
+  </div>
 </layout>

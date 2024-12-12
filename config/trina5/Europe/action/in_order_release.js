@@ -37,7 +37,7 @@ common.getHIHToken = function ($) {
     }
 }
 
-common.in_order_release_common = function ($, rows) {
+common.in_order_release_common = function ($, rows,response) {
     rows.forEach(function (row) {
         if ((row.agent_name || "") == "") {
             throw row.order_no + "未填写承运商，不能发放。"
@@ -58,7 +58,7 @@ common.in_order_release_common = function ($, rows) {
 actions.in_order_release = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    common.in_order_release_common($, rows);
+    common.in_order_release_common($, rows,response);
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }

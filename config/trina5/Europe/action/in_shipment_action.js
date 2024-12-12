@@ -350,11 +350,13 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
     }
     else {
         // 如果时直发（从港口发出）
-        if (shipment_row.lane_type == "PortSendTransfer" || shipment_row.lane_type == "PortSendYard")
+        if (shipment_row.lane_type == "PortSendTransfer" || shipment_row.lane_type == "PortSendYard"){
             var lines = $.queryService.select("in_shipment_line").eq("order_id", line_row.order_id).ne("id", line_row.id).findAll(); // 查询订单数据
-        if (lines.size() > 0) {
-            throw common.messageTransport($, "message.in_shipment_line_delete.shipment_line_check", "需要先删除后续执行的运单，最后才能删除港口发出的运单。");
+            if (lines.size() > 0) {
+                throw common.messageTransport($, "message.in_shipment_line_delete.shipment_line_check", "需要先删除后续执行的运单，最后才能删除港口发出的运单。");
+            }
         }
+
     }
 }
 
