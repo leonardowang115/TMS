@@ -66,6 +66,9 @@
                           if (row.status == 'partial_released' || row.status == 'released') {
                             ena = true;
                           }
+                          if (row.order_type != rows[0].order_type) {
+                            ena = false;
+                          }
                         })
                       }
                       ena;
