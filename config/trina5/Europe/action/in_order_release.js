@@ -37,7 +37,7 @@ common.getHIHToken = function ($) {
     }
 }
 
-common.in_order_release_common = function ($, rows,response) {
+common.in_order_release_common = function ($, rows, response) {
     rows.forEach(function (row) {
         if ((row.agent_name || "") == "") {
             throw row.order_no + "未填写承运商，不能发放。"
@@ -52,13 +52,18 @@ common.in_order_release_common = function ($, rows,response) {
             $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         }
         common.send_release_email_to_carrier($, row);
+
+        if (row.lane_type == "Outbound") {
+            common.gen_transfer_order($, row);
+        }
     });
 }
+
 // 运单查询订单发放
 actions.in_order_release = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    common.in_order_release_common($, rows,response);
+    common.in_order_release_common($, rows, response);
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
