@@ -42,16 +42,16 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             var outMap = common.outArray_find(outArray, row.so_no, row.product);
             if (outMap) {
                 outMap.qty += row.qty;
-                var excel_num = row._row_num + 1
+                var excel_num = row._row_num + 1;
                 outMap.rownumstr += "," + excel_num;
             } else {
                 var outMapNew = common.hashMap();
                 outMapNew.so_no = row.so_no;
                 outMapNew.product = row.product;
                 outMapNew.qty = row.qty;
-                outMapNew.excel_num = row._row_num + 1
-                var excel_num = row._row_num + 1
-                outMapNew.rownumstr = excel_num
+                outMapNew.excel_num = row._row_num + 1;
+                var excel_num = row._row_num + 1;
+                outMapNew.rownumstr = excel_num;
                 outArray.add(outMapNew);
             }
         }
@@ -199,8 +199,20 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         }
 
         var rowLineNew = common.hashMap();
-        // 根据lot_no，customer_pi_no，inter_company_po判断明细是否已经导入，如果已导入，不允许再次导入
-        var orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("inter_company_po", row.inter_company_po).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.request_release_date, "yyyy-mm-dd") + "' ").findAll();
+        var orderLineRows = common.arrayList();
+        if (row.order__order_type == "Outbound") {
+            // 根据lot_no，customer_pi_no，inter_company_po判断明细是否已经导入，如果已导入，不允许再次导入
+
+            orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("inter_company_po", row.inter_company_po).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.request_release_date, "yyyy-mm-dd") + "' ").findAll();
+        } else {
+            // 根据lot_no判断明细是否已经导入，如果已导入，不允许再次导入
+            if (row.lot_no) {
+                orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).findAll();
+            }
+            else {
+                orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("releases_batch", row.releases_batch).findAll();
+            }
+        }
         if (orderLineRows.size() > 0) {//更新数据
             rowLineNew = orderLineRows[0];
             rowLineNew.last_update_date = $.now();
@@ -237,9 +249,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.seal_no = row.seal_no;
             rowLineNew.original_eta = row.original_eta;
             rowLineNew.latest_eta = row.latest_eta;
-            rowLineNew.cn_source_port_id = row.source_port_id;
-            rowLineNew.cn_source_port_name = row.source_port_name;
-            rowLineNew.cn_source_port_id = row.source_port_id;
+            rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
             $.queryService.update("in_order_line", rowLineNew);// 更新整行数据
         } else {
@@ -269,7 +279,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.inter_company_po = row.inter_company_po;
             rowLineNew.location = row.location;
             rowLineNew.bl_no = row.bl_no;
-            rowLineNew.bl_no = row.bl_no;
             rowLineNew.booking_no = row.booking_no;
             rowLineNew.ship_line = row.ship_line;
             rowLineNew.ship_name = row.ship_name;
@@ -278,9 +287,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.seal_no = row.seal_no;
             rowLineNew.original_eta = row.original_eta;
             rowLineNew.latest_eta = row.latest_eta;
-            rowLineNew.cn_source_port_id = row.source_port_id;
-            rowLineNew.cn_source_port_name = row.source_port_name;
-            rowLineNew.cn_source_port_id = row.source_port_id;
+            rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
             // rowLineNew.customer_pi_no = row.customer_pi_no;
             $.queryService.insert("in_order_line", rowLineNew);
@@ -432,40 +439,32 @@ common.order_import_check = function ($, import_data) {
         // 	3.4.1、在获取到所有订单行的信息后，依次使用batch字段去查询总部运单的出库数据、运单明细数据(先查出库，查不到查运单明细)【欧洲订单行.batch = 出库结果.lotNo；欧洲订单行.batch = 运单明细.lotNo;】【查到出库还要车运单明细吗？】
         // 	3.4.2、根据查到的总部运单出库结果或总部运单明细，获取对应运单的海运信息：提单号、订舱号、箱封号、船公司、船名、航次、中国港口、中国港口etd、中国港口ata等信息；【多个随机取】
         var shipmentBoxArray = $.queryService.select("tm_shipment_loadbox").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
+        var shipment_no;
         common.getLogger("***日志示例***").info("shipmentBoxArray:" + common.toJson(shipmentBoxArray));
         if (shipmentBoxArray && shipmentBoxArray.size() > 0) {
-            import_data.bl_no = shipmentBoxArray[0].bl_no;
-            import_data.booking_no = shipmentBoxArray[0].booking_no;
-            import_data.ship_line = shipmentBoxArray[0].ship_line;
-            import_data.ship_name = shipmentBoxArray[0].ship_name;
-            import_data.voyage_number = shipmentBoxArray[0].voyage_number;
-            // import_data.container_type = shipmentBoxArray[0].container_type;
-            import_data.container_no = shipmentBoxArray[0].container_no;
-            import_data.seal_no = shipmentBoxArray[0].seal_no;
-            import_data.original_eta = shipmentBoxArray[0].original_eta;
-            import_data.latest_eta = shipmentBoxArray[0].latest_eta;
-            import_data.cn_source_port_id = shipmentBoxArray[0].source_port_id;
-            import_data.cn_source_port_name = shipmentBoxArray[0].source_port_name;
-            import_data.cn_source_port_id = shipmentBoxArray[0].source_port_id;
-            import_data.cn_source_port_name = shipmentBoxArray[0].cn_source_port_name;
+            shipment_no = shipmentBoxArray[0].shipment_no;
         } else {
             var shipmentLineArray = $.queryService.select("tm_shipment_line").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
             common.getLogger("***日志示例***").info("shipmentLineArray:" + common.toJson(shipmentLineArray));
             if (shipmentLineArray && shipmentLineArray.size() > 0) {
-                import_data.bl_no = shipmentLineArray[0].bl_no;
-                import_data.booking_no = shipmentLineArray[0].booking_no;
-                import_data.ship_line = shipmentLineArray[0].ship_line;
-                import_data.ship_name = shipmentLineArray[0].ship_name;
-                import_data.voyage_number = shipmentLineArray[0].voyage_number;
-                // import_data.container_type = shipmentLineArray[0].container_type;
-                import_data.container_no = shipmentLineArray[0].container_no;
-                import_data.seal_no = shipmentLineArray[0].seal_no;
-                import_data.original_eta = shipmentLineArray[0].original_eta;
-                import_data.latest_eta = shipmentLineArray[0].latest_eta;
-                import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
-                import_data.cn_source_port_name = shipmentLineArray[0].source_port_name;
-                import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
-                import_data.cn_source_port_id = shipmentLineArray[0].source_port_id;
+                shipment_no = shipmentLineArray[0].shipment_no;
+            }
+        }
+        if (shipment_no) {
+            var shipmentrow = $.queryService.select("tm_shipment").eq("shipment_no", shipment_no).find(); // 查询数据
+            if (shipmentrow) {
+                import_data.bl_no = shipmentrow.bl_no;
+                import_data.booking_no = shipmentrow.booking_no;
+                import_data.ship_line = shipmentrow.ship_line;
+                import_data.ship_name = shipmentrow.ship_name;
+                import_data.voyage_number = shipmentrow.voyage_number;
+                // import_data.container_type = shipmentrow.container_type;
+                import_data.container_no = shipmentrow.container_no;
+                import_data.seal_no = shipmentrow.seal_no;
+                import_data.original_eta = shipmentrow.original_eta;
+                import_data.latest_eta = shipmentrow.latest_eta;
+                import_data.cn_source_port_id = shipmentrow.port_of_source_location_id;
+                import_data.cn_source_port_name = shipmentrow.port_of_source_location_name;
             }
         }
     }

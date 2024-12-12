@@ -78,12 +78,12 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
         rowOrderNew.channel = row.channel;
         rowOrderNew.source_port_id = row.port_of_source_location_id;
         rowOrderNew.source_port_name = row.port_of_source_location_name;// 国内发货港
-        rowOrderNew.ship_line = row.shipowner;// 船东
-        rowOrderNew.ship_name = row.ship_name;
-        rowOrderNew.voyage_number = row.voyage_number;
-        rowOrderNew.bl_no = row.bl_no;
-        rowOrderNew.container_no = row.container_no;
-        rowOrderNew.seal_no = row.seal_no;
+        // rowOrderNew.ship_line = row.shipowner;// 船东
+        // rowOrderNew.ship_name = row.ship_name;
+        // rowOrderNew.voyage_number = row.voyage_number;
+        // rowOrderNew.bl_no = row.bl_no;
+        // rowOrderNew.container_no = row.container_no;
+        // rowOrderNew.seal_no = row.seal_no;
         rowOrderNew.total_mw = row.total_mw;
         rowOrderNew.total_volume = row.volume;
         rowOrderNew.total_qty = row.qty;
@@ -117,6 +117,16 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             rowLineNew.line_mw = rowLineNew.watts / 1000000;
             // rowLineNew.releases_batch = row.releasesBatch;
             // rowLineNew.qty_per_pallet = row.qty_per_pallet;
+            rowLineNew.bl_no = row.bl_no;
+            rowLineNew.inter_company_po = row.pi_no;// PO号 
+            rowLineNew.booking_no = row.booking_no //订舱号
+            rowLineNew.ship_line = row.shipowner;// 船东
+            rowLineNew.ship_name = row.ship_name;
+            rowLineNew.voyage_number = row.voyage_number;
+            rowLineNew.container_no = row.container_no;
+            rowLineNew.seal_no = row.seal_no;
+            rowLineNew.cn_source_port_id = row.port_of_source_location_id;
+            rowLineNew.cn_source_port_name = row.port_of_source_location_name;// 国内发货港
             $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
         });
 
@@ -234,8 +244,8 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                     rowLineNew.voyage_number = row.voyage_number;
                     rowLineNew.container_no = row.container_no;
                     rowLineNew.seal_no = row.seal_no;
-                    rowOrderNew.cn_source_port_id = row.port_of_source_location_id;
-                    rowOrderNew.cn_source_port_name = row.port_of_source_location_name;// 国内发货港
+                    rowLineNew.cn_source_port_id = row.port_of_source_location_id;
+                    rowLineNew.cn_source_port_name = row.port_of_source_location_name;// 国内发货港
                     $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
                 });
 
