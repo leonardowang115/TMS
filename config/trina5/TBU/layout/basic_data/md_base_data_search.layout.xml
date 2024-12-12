@@ -25,8 +25,8 @@
         ]]>
             </attribute>
         </button>
-        <button title="启用/失效"  use="lw-button" event="action" action="active_base_model" permission="active_base_model"
-        afterActionEvents="md_base_data_search.refresh" dialogSize="tiny" titleCode="layout.md_base_data_search.button.active_base_model">
+        <button title="启用/失效"  use="lw-button" event="action" action="active_md_base_data" permission="active_md_base_data"
+        afterActionEvents="md_base_data_search.refresh" dialogSize="tiny" titleCode="layout.md_base_data_search.button.active_md_base_data">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;

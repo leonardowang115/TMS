@@ -18,7 +18,7 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="130" name="line_type_id" title="行类型ID" titleCode="layout.tm_so_order_line_search.field.line_type_id"/>
         <field use="lw-list-label" width="120" name="line_type_name" title="行类型" titleCode="layout.tm_so_order_line_search.field.line_type_name"/>
         <field use="lw-list-label" width="100" name="ordered_quantity" title="行数量" titleCode="layout.tm_so_order_line_search.field.ordered_quantity" />
-        <field use="lw-list-label" width="100" name="shipped_quantity" title="shippedQuantity" titleCode="layout.tm_so_order_line_search.field.shipped_quantity"/>
+        <field use="lw-list-label" width="120" name="shipped_quantity" title="shippedQuantity" titleCode="layout.tm_so_order_line_search.field.shipped_quantity"/>
         <field use="lw-list-label" width="100" name="cancelled_quantity" title="取消数量" titleCode="layout.tm_so_order_line_search.field.cancelled_quantity"/>
         <field use="lw-list-label" width="150" name="invoiced_quantity" title="invoicedQuantity" titleCode="layout.tm_so_order_line_search.field.invoiced_quantity"/>
         <field use="lw-list-label" width="150" name="unit_selling_price" title="行价格" titleCode="layout.tm_so_order_line_search.field.unit_selling_price"/>

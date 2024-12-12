@@ -218,3 +218,27 @@ common.response2Map = function(result){
     }
     return map
 }
+
+//发货通知判断省份城市正确性
+common.checkCity=function($,province,city){
+  if (common.isNullOrEmpty(city)) {
+    throw '城市不能为空'
+  }else {
+    var checkCityList = $.queryService.select("md_division_query").eq("division_type","city").eq("name",city).findAll();
+    if (checkCityList == null || checkCityList.size() <= 0) {
+      throw '城市['+ city +']不在行政区-城市基础数据中，请检查是否填写有误'
+    }else {
+      if (!common.isNullOrEmpty(province)) {
+        var checkProvinceList = $.queryService.select("md_division_query").eq("division_type","province").eq("name",province).findAll();
+        if (checkCityList == null || checkCityList.size() <= 0) {
+          throw '省份['+ province +']不在行政区-省州郡基础数据中，请检查是否填写有误'
+        }else {
+          if (province != checkCityList[0].province) {
+            throw '省份['+ province +']，和行政区-城市基础数据中维护的城市['+ city +']对应省州郡['+ checkCityList[0].province +']不一致，请检查是否填写有误'
+          }
+        }
+      }
+    }
+    return checkCityList[0];
+  }
+}
