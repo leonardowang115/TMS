@@ -1,7 +1,7 @@
 function logmsg(msg) {
     common.getLogger("**********md_base_data_query_import.js**********").info(msg);
 }
-//SCP发货通知导入功能
+//参数配置导入功能
 actions.md_base_data_query_import = function ($,ns,request, response) {
     var rows = request.getBody().selectedRows;//Excel里所有的行
 

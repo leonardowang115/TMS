@@ -31,7 +31,33 @@
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_search" dialogSize="tiny" permission="in_shipment_search/action/delete" enabledJs="$.selection.length>0"/>
     <button title="添加事件" titleCode="layout.in_shipment_search.add_event" event="action" action="in_shipment_add_event" use="lw-button" dialogSize="medium" permission="in_shipment_search/action/add_event" enabledJs="$.selection.length==1">
       <lw-form datasetName="insert_event_dataset">
+<!--
         <field use="lw-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" category="ship_event_code_eumu" colspan="24" editable="true" ignoreNameCheck="true" />
+-->
+        <field name="event_name_label" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" use="lw-auto" valueField="label" labelWidth="90px" required="true" ignoreNameCheck="true" api="ship_eu_event_code/auto" selectionOnly="true" enabled="true" dynamic="true">
+          <attribute name="matchFields" value="label"/>
+          <attribute name="copyFrom" value="label,choice_value"/>
+          <attribute name="copyTo" value="event_name_label,event_name"/>
+          <attribute name="restriction">
+            <![CDATA[
+                        <%
+                          var rows = $$.in_shipment_search.selection;
+                          var row = rows[0];
+                          var ss = '';
+                          if(row.lane_type == 'Inbound' || row.lane_type =='PortSendTransfer'){
+                            ss ="ship_eu_event_code.value in ('ATADP','ACTCC','ULDDP','EXPPK','ACTPK','ATCEP','EXPDW','ATCDW','TRKTP')"
+                          }else if(row.lane_type == 'Outbound' || row.lane_type == 'PortSendYard'){
+                            ss ="ship_eu_event_code.value in ('EXPPK2','ATCPK','EXPDL','ACTDL','TRKTP')"
+                          }else if(row.lane_type == 'direct'){
+                            ss ="ship_eu_event_code.value in ('ATADP','ACTCC','ULDDP','EXPPK','ACTPK','ATCEP','EXPDL','ACTDL','TRKTP')"
+                          }else{
+                            ss ="ship_eu_event_code.value in ('ATADP','ACTCC','ULDDP','EXPPK','ACTPK','ATCEP','EXPDW','ATCDW','EXPPK2','ATCPK','EXPDL','ACTDL','TRKTP')"
+                          }
+                          return ss;
+                        %>
+                      ]]>
+          </attribute>
+        </field>
         <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_page.agent_remark" colspan="24" editable="true" ignoreNameCheck="true"/>
         <field use="lw-date" name="event_date1" title="到港时间" titleCode="layout.in_shipment_status_page.event_date1_ATADP" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ATADP'"/>
         <field use="lw-date" name="event_date1" title="清关时间" titleCode="layout.in_shipment_status_page.event_date1_ACTCC" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACTCC'"/>
@@ -101,12 +127,12 @@
     </button>
   </toolbar>
   <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
-    <field use="lw-list-select" name="data_source" title="数据来源" titleCode="layout.in_shipment_search.data_source" width="100" category="data_source" enabled="false"/>
+    <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_shipment_search.data_source" width="100" enabled="false"/>
     <field use="lw-list-label" name="agent_name" title="货代名称" titleCode="layout.in_shipment_search.agent_name" width="100" enabled="false"/>
     <field use="lw-list-label" name="shipment_no" title="运单号" titleCode="layout.in_shipment_search.shipment_no" width="100"/>
     <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_search.agent_shipment_no" width="100"/>
-    <field use="lw-list-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" width="100" category="lane_type_eumu" enabled="false"/>
-    <field use="lw-list-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" width="100" category="transport_mode_eumu" enabled="false"/>
+    <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" width="100" enabled="false"/>
+    <field use="lw-list-label" name="transport_mode_label" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" width="100" enabled="false"/>
     <field use="lw-list-label" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_search.truck_mode" width="100"/>
     <field use="lw-list-label" name="actual_loading_date" title="实际装车/提重箱时间" titleCode="layout.in_shipment_search.actual_loading_date" width="130" enabledJs="false" editable="false" type="datetime"/>
     <field use="lw-list-label" name="actual_delivery_date" title="实际入仓/送达时间" titleCode="layout.in_shipment_search.actual_delivery_date" width="120" enabledJs="false" editable="false" type="datetime"/>
@@ -117,7 +143,7 @@
     <field use="lw-list-label" name="dest_location_description" title="目的地地址" titleCode="layout.in_shipment_search.dest_location_description" width="100"/>
     <field use="lw-list-label" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_search.dest_location_postal" width="100"/>
     <field use="lw-list-label" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_search.agent_remark" width="100"/>
-    <field use="lw-list-select" name="business_type" title="业务类型" titleCode="layout.in_shipment_search.business_type" width="100" category="business_type_eumu" enabled="false"/>
+    <field use="lw-list-label" name="business_type_label" title="业务类型" titleCode="layout.in_shipment_search.business_type" width="100"/>
     <field use="lw-list-label" name="total_qty" title="总数量" titleCode="layout.in_shipment_search.total_qty" width="100"/>
     <field use="lw-list-label" name="total_mw" title="总兆瓦" titleCode="layout.in_shipment_search.total_mw" width="100"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />

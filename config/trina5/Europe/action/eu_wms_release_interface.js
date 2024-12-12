@@ -15,10 +15,10 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
           pageMap.put("pageNum",1);
       //==请求参数===
       var map = common.hashMap(); 
-        if(batchPiList.size()>0){
+        if(batchPiList && batchPiList.size()>0){
            map.put("releaseBatchPiList",batchPiList);//customerPI+releaseBatch组合数组
         }
-         if(lotNoList.size()>0){
+         if(batchPiList && lotNoList.size()>0){
             map.put("lotNoList",lotNoList);//lotNo数组
          }
         

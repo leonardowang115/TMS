@@ -69,5 +69,6 @@
       <lw-textarea name="description" title="详细地址" titleCode="layout.md_warehouse_area_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledJs="true"/>
     </lw-form>
   </lw-tabs>
-
+ <!--联系人-->
+  <lw-tabs filter="IncludeFilter" _include="md_contact_item_search" /> 
 </layout>

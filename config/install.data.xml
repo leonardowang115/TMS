@@ -470,20 +470,22 @@
   <choice category="location_type_eumu" seq="100" value="Yard" label="堆场" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type_eumu" seq="100" value="Customer" label="客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 运输事件类型 -->
-  <choice category="ship_event_code_eumu" seq="100" value="ATADP" label="到港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="ACTCC" label="清关" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="ULDDP" label="卸港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="EXPPK" label="预计提重箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="ACTPK" label="实际提重箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="ATCEP" label="还空箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="EXPDW" label="预计入仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="ATCDW" label="实际入仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="EXPPK2" label="预计装车(出仓)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="ATCPK" label="实际装车(出仓)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="EXPDL" label="预计送达" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="ACTDL" label="实际送达" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="ship_event_code_eumu" seq="100" value="TRKTP" label="卡车类型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="1" value="ATADP" label="到港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="2" value="ACTCC" label="清关" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="3" value="ULDDP" label="卸港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="4" value="EXPPK" label="预计提重箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="5" value="ACTPK" label="实际提重箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="6" value="ATCEP" label="还空箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="7" value="EXPDW" label="预计入仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="8" value="ATCDW" label="实际入仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="9" value="EXPPK2" label="预计装车(出仓)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="10" value="ATCPK" label="实际装车(出仓)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="11" value="EXPDL" label="预计送达" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="12" value="ACTDL" label="实际送达" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="ship_event_code_eumu" seq="13" value="TRKTP" label="卡车类型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+<!--
   <choice category="ship_event_code_eumu" seq="100" value="ACPOD" label="POD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+-->
   <!-- 事件更新字段 -->
   <choice category="event_update_column_eumu" seq="100" value="actual_arrival_date" label="实际到港时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column_eumu" seq="100" value="clearance_date" label="清关完成时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

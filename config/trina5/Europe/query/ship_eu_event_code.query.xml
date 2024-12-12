@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="choice" name="ship_eu_event_code" verboseName="ship_eu_event_code" sql="ship_eu_event_code.category='ship_event_code_eumu'" orderBy="seq" ASC="true">
+  <string name="choice_value" dbColumn="(ship_eu_event_code.value)" />
+</query>
