@@ -483,7 +483,9 @@
   <choice category="ship_event_code_eumu" seq="100" value="EXPDL" label="预计送达" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="ship_event_code_eumu" seq="100" value="ACTDL" label="实际送达" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="ship_event_code_eumu" seq="100" value="TRKTP" label="卡车类型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+<!--
   <choice category="ship_event_code_eumu" seq="100" value="ACPOD" label="POD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+-->
   <!-- 事件更新字段 -->
   <choice category="event_update_column_eumu" seq="100" value="actual_arrival_date" label="实际到港时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="event_update_column_eumu" seq="100" value="clearance_date" label="清关完成时间" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
