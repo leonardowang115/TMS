@@ -33,7 +33,11 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
          var result = $.getSpringBean("AdapterProtocolService").output("", "wms_search_interface",totleMap);
          logger.info("===result==="+result);
          result= JSON.parse(result);
-         var dataList = result.data.records;  
+         var dataList = result.data.records; 
+         //如果返回空则直接返回空数组
+         if(common.isNullOrEmptyNew(dataList)){
+              return returnPiList;
+         }
          //循环返回
           dataList.forEach(function(row){
              returnPiList.add(row)
@@ -45,10 +49,16 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
 
 /*tasks.so_order_header_task_test1 = function ($, taskContext, args) {
    logger.info("=========eu_wms_search_interface=============");
+   var list2 = common.arrayList();
    var list = common.arrayList();
-       list.add("DFVH893")
+   var map = common.hashMap()
+   map.put("pi","TSW-A11043-2401-TSI-01678-30");
+   map.put("releaseBatch","Lantania, S.A.U.-Batch2 靠架")
+       list.add(map)
+       logger.info(list)
+       list2.add("DFVH893")
        logger.info(list)
      //调用头公共方法
-     common.eu_wms_search_interface($, common.arrayList(), common.arrayList()); 
+     common.eu_wms_search_interface($, common.arrayList(), list2); 
  }
 */
