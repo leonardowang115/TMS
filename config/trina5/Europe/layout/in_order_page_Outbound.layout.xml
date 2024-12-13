@@ -61,7 +61,7 @@
 
     <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-text" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_page.wms_stock" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
-    <field use="lw-text" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+   <field use="lw-auto" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true" api="md_inco_term_query/auto" template="${name!}" copyFrom="name" copyTo="inco_term" matchFields="name" valueField="inco_term" optionLabelField="inco_term" selectionOnly="true" enabledJs="($.status||'New')=='New'" />
 
     <!-- <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="8" enabled="false" editable="false"/>
     <field use="lw-text" name="attachment_count" title="附件数" titleCode="layout.in_order_page.attachment_count" colspan="8" enabledJs="false" editable="false" />

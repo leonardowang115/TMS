@@ -55,8 +55,8 @@
     </field>
     <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" enabled="false" editable="false"/>
 
-    <field use="lw-auto" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New'"/>
-    <field use="lw-auto" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="discharge_port_id,discharge_port_name" matchFields="name" valueField="discharge_port_id" optionLabelField="discharge_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New'" />
+    <field use="lw-auto" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${port_code!}-${name!}" copyFrom="id,port_code" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New'"/>
+    <field use="lw-auto" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${port_code!}-${name!}" copyFrom="id,port_code" copyTo="discharge_port_id,discharge_port_name" matchFields="name" valueField="discharge_port_id" optionLabelField="discharge_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New'" />
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
 
     <!-- <field use="lw-text" name="booking_no" title="订舱号" titleCode="layout.in_order_page.booking_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
@@ -81,7 +81,7 @@
 
     <field use="lw-text" name="total_pallets" title="总托数" titleCode="layout.in_order_page.total_pallets" colspan="8" editable="false" enabled="false"/>
     <field use="lw-text" name="total_qty" title="总数量" titleCode="layout.in_order_page.total_qty" colspan="8" editable="false" enabled="false"/>
-    <field use="lw-text" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true"/>
+    <field use="lw-auto" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true" api="md_inco_term_query/auto" template="${name!}" copyFrom="name" copyTo="inco_term" matchFields="name" valueField="inco_term" optionLabelField="inco_term" selectionOnly="true" enabledJs="($.status||'New')=='New'" />
 
     <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="8" enabled="false" editable="false"/>
     <field use="lw-text" name="attachment_count" title="附件数" titleCode="layout.in_order_page.attachment_count" colspan="8" enabledJs="false" editable="false"/>
