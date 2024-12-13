@@ -97,6 +97,8 @@ common.rma_order_status_forward_hih = function ($, orderList) {
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "order_status_forward_hih",statusMap);
          logger.info("result==="+result);
+      //调用过公共日志接口方法
+     common.insertInterfaceLogCommon ($,"tm_interface_log","order_status_forward_hih","欧洲-RMA订单反馈转发WMS接口",common.toJson(statusMap),result,"WMS") 
      });  
 }
 
@@ -256,12 +258,15 @@ common.rma_order_forward_wms = function ($, orderList) {
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "rma_order_wms_interface",shipmentMap);
          logger.info("result==="+result);
+
+      //调用过公共日志接口方法
+     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",common.toJson(shipmentMap),result,"HIH")       
      };  
 
 }
 
 
-tasks.so_order_header_task_test1 = function ($, taskContext, args) {
+tasks.so_order_rms_task_test1 = function ($, taskContext, args) {
    logger.info("=========so_order_header_task_test1=============");
    //查询rma订单信息
    var orderList = $.queryService.select("eu_rma_order").eq("release_order",row.ReleaseOrder).eq("is_cancel","0").findAll();

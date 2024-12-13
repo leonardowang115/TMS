@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_so_order_search" title="SO订单" titleCode="layout.tm_so_order_search" use="lw-search-layout" query="tm_so_order_query" pageLayout="" 
-keyFields="order_no,pallet_number" loadData="true" >
+keyFields="order_number" loadData="true" >
     
     <!-- 其余页面条件 -->
     <dataset name="tm_so_order_line_search" query="tm_so_order_line" master="true" dynamic="true">
