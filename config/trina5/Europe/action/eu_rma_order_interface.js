@@ -33,21 +33,23 @@ httpHandlers.hih_to_tms_order_status= {
             var status = row.status;//状态
             var whseId = row.whseid;//仓库ID
          //===========更新标识信息，业务判断============
+         logger.info("==============status================" + row.status)
          var hihMap = common.hashMap();
              hihMap.put("msg",msg); //反馈信息描述
-             hihMap.put("status",status); //状态
              hihMap.put("whseid",whseId); //仓库ID
-            //====查询订单状态数据是否存在===
-            var dataList = $.queryService.select("eu_rma_order").eq("release_order",deliveryId).ne("is_cancel","是").find();
+            //====查询订单状态数据是否存在,不等于删除的===
+            var dataList = $.queryService.select("eu_rma_order").eq("release_order",deliveryId).ne("is_cancel","1").find();
              if(dataList ==null){
                 var args= [deliveryId];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.hih_to_tms_order_status.statusRepeat", args, "默认内容"); 
              }else{
                 if(status=="取消"){
-                  hihMap.put("is_cancel","是"); //取消状态
+                  hihMap.put("is_cancel","1"); //取消状态，删除
                 }
                 if(dataList.status!="完成"){
-                  $.queryService.createUpdate("eu_rma_order").set(hihMap).eq("release_order", deliveryId).ne("is_cancel","是").update(); 
+                  var rmaStatus = status=="取消"?"CANCEL":status=="完成"?"COMPLETED":"";//要么取消，要么完成
+                  hihMap.put("status",rmaStatus); //状态
+                  $.queryService.createUpdate("eu_rma_order").set(hihMap).eq("release_order", deliveryId).ne("is_cancel","1").update(); 
                 }else{
                   throw $.getProject().getMessageSourceAccessor().getMessage("response.hih_to_tms_order_status.finish") 
                 }
@@ -88,7 +90,8 @@ common.rma_order_status_forward_hih = function ($, orderList) {
         var statusMap = common.hashMap();  
             statusMap.put("deliveryId",row.delivery_id); //SNID
             statusMap.put("msg",row.msg); //反馈信息描述
-            statusMap.put("status",row.status); //状态
+            var rmaStatus = row.status=="CANCEL"?"取消":row.status=="COMPLETED"?"完成":row.status=="NEW"?"新建":"";//要么取消，要么完成
+            statusMap.put("status",rmaStatus); //状态
             statusMap.put("whseid",row.whseid); //仓库ID
             logger.info("==="+common.toJson(statusMap))
          //返回json
@@ -107,7 +110,7 @@ common.rma_order_status_forward_hih = function ($, orderList) {
 */
 httpHandlers.wms_to_tms_rma_order= {
    post: function ($, httpRequest, httpResponse) {
-       var logger = common.getLogger("===========hih_to_tms_order_status");
+       var logger = common.getLogger("===========wms_to_tms_rma_order");
        var jsonText;//接收参数
        //返回报文map
        var respData = common.hashMap()
@@ -142,10 +145,11 @@ httpHandlers.wms_to_tms_rma_order= {
                headMap.put("country",row.Country); //国家
                headMap.put("email",row.Email); //电子邮箱
                headMap.put("data_source","WMS");//数据来源
-               headMap.put("status","新建");//状态
-               headMap.put("is_cancel","否");
+               headMap.put("status","NEW");//状态
+               headMap.put("is_cancel","0");//是否删除：默认否
+               headMap.put("is_push","0");//是否推送：默认否
             //====查询订单数据是否存在===
-            var data = $.queryService.select("eu_rma_order").eq("release_order",row.ReleaseOrder).ne("is_cancel","是").count();
+            var data = $.queryService.select("eu_rma_order").eq("release_order",row.ReleaseOrder).ne("is_cancel","1").count();
             if(data==0){
                $.queryService.insert("eu_rma_order",headMap);
             }else{
@@ -211,10 +215,6 @@ common.rma_order_forward_wms = function ($, orderList) {
      //循环获取数据
       for(var i=0; i<orderList.size();i++){
          var row = orderList.get(i);
-         //为美国业务，把订单信息转发海航，欧洲的时候不需要
-         if(row.cs_code=="HIH_EU"){
-            continue;
-         }
         var shipmentMap = common.hashMap(); 
         var goodList = common.arrayList();
             shipmentMap.put("ReleaseOrder",row.release_order); //SNID
@@ -259,3 +259,12 @@ common.rma_order_forward_wms = function ($, orderList) {
      };  
 
 }
+
+
+tasks.so_order_header_task_test1 = function ($, taskContext, args) {
+   logger.info("=========so_order_header_task_test1=============");
+   //查询rma订单信息
+   var orderList = $.queryService.select("eu_rma_order").eq("release_order",row.ReleaseOrder).eq("is_cancel","0").findAll();
+     //调用头公共方法
+     common.rma_order_status_forward_hih($, orderList);
+ }
