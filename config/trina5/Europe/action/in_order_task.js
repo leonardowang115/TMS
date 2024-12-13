@@ -11,7 +11,7 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
         var lotArray = common.arrayList();
         lotArray.add(boxs[0].lot_no)
         batchArray = common.eu_wms_search_interface($, null, lotArray);
-        for (var index = 0; index < channels.length; index++) {
+        for (var index = 0; index < batchArray.length; index++) {
             if (batchArray[index].channel.indexOf("-V") == -1) {
                 if(blArray.indexOf(boxs[0].bl_no)==-1){
                     blArray.add(boxs[0].bl_no);
