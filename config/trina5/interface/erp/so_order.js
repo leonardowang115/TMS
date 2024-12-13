@@ -19,9 +19,8 @@ common.so_order_header_to_erp = function ($, orgId) {
        logger.info("=========rowMap============="+common.toJson(rowMap));
        //调用接口
      var result = $.getSpringBean("AdapterProtocolService").output("", "so_order_interface",rowMap);
-     logger.info("=========result============="+result);
+     //logger.info("=========result.total_records============="+common.toJson(result));
       result= JSON.parse(result);
-      logger.info("=========result.total_records============="+result.total_records);
      if(result.bizcode ==10000){
         var dataList = result.data;//获取数组
         if(result.total_records>0){
@@ -35,7 +34,7 @@ common.so_order_header_to_erp = function ($, orgId) {
                 oreMap.put("order_type",row.orderType);//订单类型
                 oreMap.put("creation_date",row.creationDate==null?"":common.parseDateTime(row.creationDate, "yyyy-MM-dd HH:mm:ss"));//上游订单创建时间
                 oreMap.put("last_update_date",row.lastUpdateDate==null?"":common.parseDateTime(row.lastUpdateDate, "yyyy-MM-dd HH:mm:ss"));//上游订单最后更新时间
-                oreMap.put("order_number",row.orderNumber);//销售订单号
+                oreMap.put("order_number",row.orderNumber!=null?row.orderNumber.toString():"");//销售订单号
                 oreMap.put("sold_to_org_id",row.soldToOrgId);//客户orgid(天合内部客户)
                 oreMap.put("party_id",row.partyId);//客户party_id
                 oreMap.put("party_number",row.partyNumber);//客户号
