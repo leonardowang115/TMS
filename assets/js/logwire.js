@@ -8,7 +8,23 @@ window.logwire = {
     },
 
     console: {
-        title: ''
+        title: '',
+		image: '/assets/img/trina_log.png',
+		headerLeftTitleStyle: {
+            backgroundImage: 'url(/assets/img/trina_log.png)',
+            backgroundRepeat: 'no-repeat',
+            backgroundSize: '120px',
+            backgroundPosition: 'left',
+            paddingLeft: '245px',
+            marginLeft: '20px'
+			//fontSize: '16px'
+        },
+        headerLeftCustomStyle: {
+            flex: '1',
+            alignSelf: 'flex-end',
+            marginLeft: '-77px',
+            height: '70px'
+        }
     },
     // },
 
