@@ -357,6 +357,8 @@ common.get_dest_location_id=function($,contacts,tel,detail_address,customer,prov
     list=list.findAll("id","name","is_active")
     var update_list=common.arrayList()
     var return_map = common.hashMap();
+    return_map.put("id",null);
+    return_map.put("name",null);
     if (list.length==1){
         //如果匹配出一条数据，则直接返回目的地gid
         return_map.put("id",list[0].id)
