@@ -134,7 +134,7 @@ httpHandlers.wms_to_tms_rma_order= {
            var headMap = common.hashMap();
                headMap.put("release_order",row.ReleaseOrder); //SNID
                headMap.put("rma_no",row.RMANo); //RMA指令编号
-               headMap.put("date",row.Date); //指令日期
+               headMap.put("date",row.Date==null?"":common.parseDateTime(row.Date, "yyyy-MM-dd HH:mm:ss")); //指令日期
                headMap.put("company",row.Company); //收货人全称
                headMap.put("notes",row.Notes); //备注
                headMap.put("vat_number",row.VATNumber); //税号

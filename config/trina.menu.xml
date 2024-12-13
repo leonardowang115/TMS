@@ -74,6 +74,7 @@
       <item title="异常管理" link="/l/tm_abnormal_event_search"/>
     </menu>
     <item title="四期运单" link="/l/tm_old_shipment_search"/>
+      <item title="接口日志" link="/l/tm_interface_log_search"/>
   </menu>
   <menu title="OTM定制" icon="list" order="10">
     <item title="轨迹跟踪" link="/l/map_vehicle_track_search_main"/>
@@ -265,6 +266,7 @@
     <item title="运单事件查询" titleCode="menu.in_shipment_status_search" link="/l/in_shipment_status_search"/>
     <item title="导入记录" titleCode="menu.in_import_search" link="/l/in_import_search"/>
     <item title="运单事件配置" titleCode="menu.in_shipment_status_config_search" link="/l/in_shipment_status_config_search"/>
+    <item title="欧洲全节点查询" titleCode="menu.eu_all_goods_view_search" link="/l/eu_all_goods_view_search"/>
   </menu>
 
 </menu>
