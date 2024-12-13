@@ -1,3 +1,5 @@
+var ResponseData = Java.type("logwire.web.service.ResponseData");
+
 // WMS推送RMA数据到TMS
 // TMS收到数据后根据销售区域处理
 // 1）美国
@@ -33,7 +35,7 @@ actions.rma_order_gen_euorder_action = function ($, namespace, request, response
 
 // 生成出库订单
 common.rma_order_gen_euorder = function ($, row, response) {
-    if (row.cs_code == "HIH_EU") {//cs_code有两种值HIH_EU-欧洲，HIH_US-美国
+    if (row.cs_code == "HIH_EU" && (row.is_push || "0") == "0") {//cs_code有两种值HIH_EU-欧洲，HIH_US-美国
         var lineRows = $.queryService.select("eu_rma_order_line").eq("rma_order_id", row.id).findAll(); // 查询数据
         if (lineRows.size() == 0) {
             throw common.messageTransport($, "message.rma_order_gen_euorder.rma_order_line_check", "RMA订单无明细");
@@ -93,6 +95,7 @@ common.rma_order_gen_euorder = function ($, row, response) {
                 // rowNew.wms_stock = row.order__wms_stock;
                 // rowNew.release_count = row.order__release_count;
                 $.queryService.insert("in_order", rowNew);
+                $.queryService.createUpdate("eu_rma_order").set("is_push", "1").eq("id", row.id).update();// 更新是否推送标志未1（是）数据
 
             }
             else if (orderRows.size() > 0) {
@@ -154,8 +157,39 @@ common.rma_order_gen_euorder = function ($, row, response) {
     }
 }
 
+// RMA订单删除
 common.rma_order_delete_euorder = function ($, row, response) {
-// 运单，删除运单
-// 订单，撤销发放，发送撤销信息给承运商，再删除订单
+    // 查找订单
+    var eu_order = $.queryService.select("in_order").eq("rma_sn_id", row.release_order).find(); // 查询数据
+    // 查找运单
+    var shipments = $.jdbcTemplate.queryForList("select shipment_no,count(1) line_count from tri_in_shipment_line t1 where order_id=" + eu_order.id + " group by shipment_no"); // 查询数据
+    // var sh_lines = $.queryService.select("in_shipment_line").eq("order_id", eu_order.id).findAll(); // 查询数据
+    // 删除运单明细
+    $.queryService.delete("in_shipment_line").eq("order_id", eu_order.id).execute();// 删除
+    // 判断运单的明细是否全部被删除了
+    shipments.forEach(function (shipment) {
+        var line_count = $.jdbcTemplate.queryForList("select count(1) line_count from tri_in_shipment_line t1 where shipment_no='" + shipment.shipment_no + "'"); // 查询运单是否有明细数据，没有则删除运单和运单状态事件
+        if (!line_count[0].line_count || line_count[0].line_count == 0) {
+            $.queryService.delete("in_shipment").eq("shipment_no", shipment.shipment_no).execute();// 删除运单数据
+            $.queryService.delete("in_shipment_status").eq("shipment_no", shipment.shipment_no).execute();// 删除运单明细数据
+        }
+    });
 
+    // 订单，撤销发放，发送撤销信息给承运商，再删除订单
+    common.order_push_cancel_common($, eu_order, response);
+    $.queryService.delete("in_order").eq("id", eu_order.id).execute();// 删除订单
+    $.queryService.delete("in_order_line").eq("order_id", eu_order.id).execute();// 删除订单行
+    $.queryService.delete("in_order_attachment").eq("order_id", eu_order.id).execute();// 删除订单附件
 }
+
+// RMA订单处理计划任务
+tasks.rma_order_push_task = function ($, taskContext) {
+    var rmas = $.queryService.select("eu_rma_order").eq("is_push", "0").eq("is_cancel", "0").findAll(); // 查询数据，未推送、未删除
+    var response = new ResponseData();
+    rmas.forEach(function (rma) {
+        if (rma.cs_code == "HIH_EU") {
+            common.rma_order_gen_euorder($, rma, response);// 欧洲处理
+        }
+    });
+    common.rma_order_forward_wms($, rmas);// 美国处理
+};
