@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="md_location_with_contact_query" model="md_location" verboseName="运输地点带联系人信息" sql="">
-    <join fetch="name,phone" localKey="id" model="md_contact" name="contact" referKey="location_id" title="联系人"/>
+    <join fetch="id,name,phone" localKey="id" model="md_contact" name="contact" referKey="location_id" title="联系人"/>
 </query>
