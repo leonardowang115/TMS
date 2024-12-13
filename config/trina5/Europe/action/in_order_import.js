@@ -486,5 +486,5 @@ common.so_check_by_so = function ($, so_no) {
 common.so_total_qty = function ($, so_no) {
     var sql = "select sum(ordered_quantity)qty from tri_tm_so_order_line where header_id in (select header_id from tri_tm_so_order where order_number='" + so_no + "')";
     var arr1 = $.jdbcTemplate.queryForList(sql); // 查询数据
-    return arr1[0].qty;
+    return arr1[0].qty || 0;
 }

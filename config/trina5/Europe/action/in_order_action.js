@@ -371,6 +371,20 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var aux = actionData.aux;
+    // 判断SO是否超量
+    var order_sql = "select sum(qty) qty from tri_in_order_line where so_no='" + aux.so_no + "' and order_id <>" + rows[0].id;
+    var arr1 = $.jdbcTemplate.queryForList(order_sql); // 查询除本单外订单行中SO的数量合计
+    var order_qty = arr1[0].qty || 0;
+
+    var current_sql = "select sum(qty) qty from tri_in_order_line where order_id =" + rows[0].id;
+    var arr2 = $.jdbcTemplate.queryForList(current_sql); // 查询本单订单行中数量合计
+    var current_qty = arr2[0].qty || 0;
+
+    var so_qty = common.so_total_qty($, aux.so_no);// 查询SO表中数量合计
+
+    if (order_qty + current_qty > so_qty) {
+        throw common.messageTransportArgs($, "message.batch_modify_so.so_qty_check", [aux.so_no, order_qty, current_qty, so_qty], "SO[{0}]已生成订单数量[{1}]与本单数量[{2}]大于SO订单汇总数量[{3}]。");
+    }
     $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", rows[0].id).update();// 更新数据
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
@@ -386,21 +400,48 @@ actions.batch_modify_line = function ($, namespace, request, response) {
     var aux = actionData.aux;
     if (aux.so_no || aux.so_tax) {
         var order_ids = common.arrayList();
+        var line_str;
+        var lineArray = common.arrayList();
+        var current_qty = 0;
         rows.forEach(function (row) {
-            if (aux.so_no) {
-                $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("id", row.id).update();// 更新so数据
+            lineArray.add(row.id);
+            if (order_ids.indexOf(row.order_id) == -1) {
+                order_ids.add(row.order_id);
             }
-            if (aux.so_tax) {
-                $.queryService.createUpdate("in_order_line").set("so_tax", aux.so_tax).set("last_update_date", $.now()).eq("id", row.id).update();// 更新tax数据
+            if (!line_str) {
+                line_str = row.id;
+            } else {
+                line_str += "," + row.id;
             }
-            order_ids.add(row.order_id);
+            current_qty += row.qty;
         });
+        common.getLogger("***日志示例***").info("lineArray：" + common.toJson(lineArray));
+        common.getLogger("***日志示例***").info("order_ids：" + common.toJson(order_ids));
+        common.getLogger("***日志示例***").info("line_str：" + line_str);
+        common.getLogger("***日志示例***").info("current_qty：" + current_qty);
+        if (aux.so_no) {
+
+            // 判断SO数量
+            var order_sql = "select sum(qty) qty from tri_in_order_line where so_no='" + aux.so_no + "' and id not in(" + line_str + ")";
+            var arr1 = $.jdbcTemplate.queryForList(order_sql); // 查询除本单外订单行中SO的数量合计
+            var order_qty = arr1[0].qty || 0;
+
+            var so_qty = common.so_total_qty($, aux.so_no);// 查询SO表中数量合计
+
+            if (order_qty + current_qty > so_qty) {
+                throw common.messageTransportArgs($, "message.batch_modify_so.so_qty_check", [aux.so_no, order_qty, current_qty, so_qty], "SO[{0}]已生成订单数量[{1}]与本单数量[{2}]大于SO订单汇总数量[{3}]。");
+            }
+
+            $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).in("id", lineArray).update();// 更新so数据
+
+        }
+        if (aux.so_tax) {
+            $.queryService.createUpdate("in_order_line").set("so_tax", aux.so_tax).set("last_update_date", $.now()).in("id", lineArray).update();// 更新tax数据
+        }
         var orders = $.queryService.select("in_order").in("id", order_ids).findAll(); // 查询数据
         orders.forEach(function (order) {
-            if (order.status == "New") {
-                if (row.agent_name == "HIH") {//推送最新信息给承运商
-                    common.order_push_hih($, row, response);
-                }
+            if (order.status == "New" || order.status == "Released") {
+                common.in_order_release_common($, order, response);
             }
         });
         response.code = "refresh";
