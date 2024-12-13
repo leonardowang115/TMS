@@ -28,7 +28,7 @@
         <choice choicesCategory="是否" titleCode="model.eu_rma_order.is_cancel" length="200" name="is_cancel" nullable="true" primaryKey="false" verboseName="是否取消"/>
       <!-- 订单状态 -->
         <string length="200" name="msg" titleCode="model.eu_rma_order.msg" nullable="true" primaryKey="false" verboseName="反馈信息描述"/>
-        <string choicesCategory="rma_status" length="200" name="status" titleCode="model.eu_rma_order.status" nullable="true" primaryKey="false" verboseName="状态"/>
+        <choice choicesCategory="rma_status" length="200" name="status" titleCode="model.eu_rma_order.status" nullable="true" primaryKey="false" verboseName="状态"/>
         <string length="200" name="whseid" titleCode="model.eu_rma_order.whseid" nullable="true" primaryKey="false" verboseName="仓库ID"/>
     </fields>
 </model>
