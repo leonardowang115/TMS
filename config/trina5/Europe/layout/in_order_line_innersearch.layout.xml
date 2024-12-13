@@ -13,12 +13,56 @@
                 <![CDATA[
               $$.create_shipment_dataset.currentData.lane_type = $$.in_order_search.selection[0].lane_type=='direct'?'':$$.in_order_search.selection[0].lane_type;
            ]]>
-            </attribute>-->
+</attribute>-->
 
             <lw-form datasetName="create_shipment_dataset">
                 <field use="lw-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" colspan="24" category="lane_type_eumu" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" ignoreNameCheck="true" editable="true" visibleOptions="TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer" />
                 <field use="lw-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true" />
                 <field use="lw-auto" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_search.truck_mode" colspan="24" enabledJs="true" ignoreNameCheck="true" api="md_equipment_eu_truck/auto" template="${name!}" copyFrom="name" copyTo="truck_mode" matchFields="name" valueField="truck_mode" optionLabelField="truck_mode" selectionOnly="false" />
+                <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_i" colspan="24" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="false" enabledJs="true" ignoreNameCheck="true" visibleJs="$$.in_order_search.selection[0].lane_type!='Outbound'">
+                    <attribute name="masterFilter">
+                        <![CDATA[
+            <%
+            var masterFilter = {};
+            masterFilter.logic = "1";
+            masterFilter.restrictions=[
+              {"num":1, "name":"type", "restriction":"in", "value":"location,transportation,warehouse"}
+            ];
+            return masterFilter;
+            %>
+          ]]>
+                    </attribute>
+                </field>
+                <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_o" colspan="24" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="false" enabledJs="true" ignoreNameCheck="true" visibleJs="$$.in_order_search.selection[0].lane_type=='Outbound'">
+                    <attribute name="masterFilter">
+                        <![CDATA[
+            <%
+            var masterFilter = {};
+            masterFilter.logic = "1";
+            masterFilter.restrictions=[
+              {"num":1, "name":"type", "restriction":"in", "value":"location,transportation,warehouse"}
+            ];
+            return masterFilter;
+            %>
+          ]]>
+                    </attribute>
+                </field>
+                <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name_d" colspan="24" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="false" afterSelectAction="set_sh_dest_warehouse_code" enabledJs="true" ignoreNameCheck="true">
+                    <attribute name="masterFilter">
+                        <![CDATA[
+                            <%
+                                var masterFilter = {};
+                                    masterFilter.logic = "1";
+                                masterFilter.restrictions=[
+                                    {"num":1, "name":"type", "restriction":"in", "value":"location,transportation,warehouse"}
+                                ];
+                                return masterFilter;
+                            %>
+                        ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_d" colspan="24" editable="true" enabled="true" ignoreNameCheck="true"/>
+                <field use="lw-text" name="country" title="国家" titleCode="layout.in_shipment_page.country" colspan="24" editable="true" enabled="true" ignoreNameCheck="true"/>
             </lw-form>
         </button>
         <!-- 明细创建运单：不同段类型不允许，非已发放、部分配载不允许，入库不允许，直发且未出港（运单数量为0）不允许 -->

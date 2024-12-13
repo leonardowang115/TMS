@@ -118,12 +118,12 @@
     <field use="lw-text" name="driver_name" title="司机" titleCode="layout.in_shipment_page.driver_name" colspan="8" editable="true"/>
     <field use="lw-text" name="driver_phone" title="司机电话" titleCode="layout.in_shipment_page.driver_phone" colspan="8" editable="true"/>
     <lw-date title="业务最后更新时间" titleCode="layout.in_shipment_page.last_update_date" use="lw-date" colspan="8" name="last_update_date" type="datetime" enabled="false" labelWidth="120"/>
-    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+    <field use="lw-text" name="country" title="国家" titleCode="layout.in_shipment_page.country" colspan="8" editable="true"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
   </lw-form>
   <lw-form use="lw-form-card" title="入库" titleCode="layout.in_shipment_page.inbound" visibleJs="$.order_lane_type=='Inbound'">
     <!-- 入库 -->
-    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_i" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code" enabled="false">
+    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_i" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -169,11 +169,11 @@
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <field use="lw-date" name="expected_delivery_date" title="预期入仓时间" titleCode="layout.in_shipment_page.expected_delivery_date_i" colspan="8" editable="true" type="datetime" enabled="true"/>
     <field use="lw-date" name="actual_delivery_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_delivery_date_i" colspan="8" editable="true" type="datetime" enabled="true"/>
-    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_i" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_i" colspan="8" enabledJs="true" editable="true" type="date"/>
   </lw-form>
   <lw-form use="lw-form-card" title="出库" titleCode="layout.in_shipment_page.outbound" visibleJs="$.order_lane_type=='Outbound'">
     <!-- 出库 -->
-    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code" enabled="false">
+    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -187,7 +187,7 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="true" afterSelectAction="set_sh_dest_warehouse_code" enabled="false">
+    <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="true" afterSelectAction="set_sh_dest_warehouse_code" enabledJs="true">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -201,7 +201,7 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_o" colspan="8" editable="false" enabled="false"/>
+    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_o" colspan="8" editable="true" enabled="true"/>
     <field use="lw-date" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_page.expected_loading_date_o" colspan="8" editable="true" type="datetime" enabled="true"/>
     <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date_o" colspan="8" editable="true" type="datetime" enabled="true"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
@@ -211,7 +211,7 @@
   </lw-form>
   <lw-form use="lw-form-card" title="直发" titleCode="layout.in_shipment_page.direct" visibleJs="$.order_lane_type=='direct'">
     <!-- 直发 -->
-    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_d" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code" enabled="false">
+    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_d" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -225,7 +225,7 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name_d" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="true" afterSelectAction="set_sh_dest_warehouse_code" enabled="false">
+    <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name_d" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="true" afterSelectAction="set_sh_dest_warehouse_code" enabled="true">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -239,9 +239,9 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_d" colspan="8" editable="false" enabled="false"/>
-    <field use="lw-date" name="actual_loading_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_loading_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_d" colspan="8" editable="true" enabled="true"/>
+    <field use="lw-date" name="actual_loading_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_loading_date_d" colspan="8" enabledJs="true" editable="true" type="date"/>
+    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_d" colspan="8" enabledJs="true" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="true"/>
     <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="true"/>
