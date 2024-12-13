@@ -15,7 +15,7 @@
            ]]>
 </attribute>-->
       <lw-form datasetName="create_shipment_dataset">
-        <field use="lw-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" colspan="24" category="lane_type_eumu" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" ignoreNameCheck="true" editable="true" visibleOptions="TransferSendTransfer,TransferSendYard,YardSendYard,YardSendTransfer,TransferSendCustomer,YardSendCustomer"/>
+        <field use="lw-select" name="lane_type" title="运输段类型" titleCode="layout.in_shipment_search.lane_type" colspan="24" category="lane_type_eumu" enabledJs="$$.in_order_search.selection[0].lane_type=='direct'" ignoreNameCheck="true" editable="true" visibleOptions="TransferToTransfer,TransferToYard,YardToYard,YardToTransfer,TransferToCustomer,YardToCustomer"/>
         <field use="lw-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_search.transport_mode" colspan="24" category="transport_mode_eumu" enabledJs="true" ignoreNameCheck="true" editable="true"/>
         <field use="lw-auto" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_search.truck_mode" colspan="24" enabledJs="true" ignoreNameCheck="true" api="md_equipment_eu_truck/auto" template="${name!}" copyFrom="name" copyTo="truck_mode" matchFields="name" valueField="truck_mode" optionLabelField="truck_mode" selectionOnly="false"/>
         <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_i" colspan="24" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="false" enabledJs="true" ignoreNameCheck="true" visibleJs="$$.in_order_search.selection[0].lane_type!='Outbound'">
@@ -108,10 +108,10 @@
   <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
   <lw-panel name="line_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="选择已有运单" dialogTitleCode="layout.order_shipment_panel" showOnCreate="true">
     <dataset name="line_shipment_search" query="in_shipment">
-      <restriction agent_name.eq.1="!$$.in_order_line_innersearch.selection[0].order__agent_name"/>
-      <restriction order_lane_type.eq.2="!$$.in_order_line_innersearch.selection[0].order__lane_type"/>
+      <restriction agent_name.eq.1="!$$.in_order_search.selection[0].agent_name"/>
+      <restriction order_lane_type.eq.2="!$$.in_order_search.selection[0].lane_type"/>
     </dataset>
-    <layout name="line_shipment_search" title="运单查询" titleCode="layout.in_shipment_select_search.title" query="in_shipment" use="lw-search-layout" loadData="true" keyFields="shipment_no">
+    <layout name="line_shipment_search" title="运单查询" titleCode="layout.in_shipment_select_search.title" query="in_shipment" use="lw-inner-search" loadData="true" keyFields="shipment_no">
       <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
         <button use="lw-button" title="确认" titleCode="layout.line_shipment_search.confirmed" event="action" enabledJs="true" action="order_line_add_to_shipment" auxJs="var aux = { data:$$.in_order_line_innersearch.selection,type:'orderLine'}; aux"/>
       </toolbar>
