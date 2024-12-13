@@ -472,7 +472,7 @@ actions.modify_carrier = function ($, namespace, request, response) {
         logMap.operation_time = $.now();
         logMap.pre_operation_carrier = rows[0].agent_name;
         logMap.post_operation_carrier = aux.agent_name;
-        logMap.operation_message = "承运商：修改前【" + rows[0].agent_name + "】修改后【" + aux.agent_name + "】";
+        logMap.operation_message = "Carrier: Before Modification [" + rows[0].agent_name + "], After Modification [" + aux.agent_name + "]";
         logMap.operation_mode = "Re-assign [EU Logistic]";
         $.queryService.insert("in_order_log", logMap); // 插入数据
     }
