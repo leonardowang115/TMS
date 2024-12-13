@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_so_order_search" title="SO订单" titleCode="layout.tm_so_order_search" use="lw-search-layout" query="tm_so_order_query" pageLayout="" 
-keyFields="order_no,pallet_number" loadData="true" >
+keyFields="order_number" loadData="true" >
     
     <!-- 其余页面条件 -->
     <dataset name="tm_so_order_line_search" query="tm_so_order_line" master="true" dynamic="true">
@@ -40,6 +40,7 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="120" name="ou_name" title="账套/业务实体" titleCode="layout.tm_so_order_search.field.ou_name"/>
         <field use="lw-list-label" width="120" name="order_type_id" title="订单类型ID" titleCode="layout.tm_so_order_search.field.order_type_id"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_so_order_search.field.order_type" />
+        <field use="lw-list-label" width="130" name="total_qty" title="总行数" titleCode="layout.tm_so_order_search.field.total_qty"/>
         <field use="lw-list-label" width="137" name="creation_date" title="上游订单创建时间" titleCode="layout.tm_so_order_search.field.creation_date" type="datetime"/>
         <field use="lw-list-label" width="137" name="last_update_date" title="上游订单创建时间" titleCode="layout.tm_so_order_search.field.last_update_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="order_number" title="销售订单号" titleCode="layout.tm_so_order_search.field.order_number" />
@@ -66,10 +67,10 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="120" name="ship_to_adress" title="客户收货方地址" titleCode="layout.tm_so_order_search.field.ship_to_adress"/>
         <field use="lw-list-label" width="120" name="bill_to_org_id" title="客户开单方地址ID" titleCode="layout.tm_so_order_search.field.bill_to_org_id"/>
         <field use="lw-list-label" width="120" name="bill_to_adress" title="客户开单方地址" titleCode="layout.tm_so_order_search.field.bill_to_adress"/>
-        <field use="lw-list-label" width="120" name="shipping_method_code" title="总塑料包材含量" titleCode="layout.tm_so_order_search.field.totle_plastic_packaging"/>
-        <field use="lw-list-label" width="120" name="conversion_type_code" title="备注" titleCode="layout.tm_so_order_search.field.remark"/>
-        <field use="lw-list-label" width="120" name="ship_from_org_code" title="销售发货方" titleCode="layout.tm_so_order_search.field.insert_user"/>
-        <field use="lw-list-label" width="130" name="ship_from_org_code" title="销售发货方账套名" titleCode="layout.tm_so_order_search.field.insert_user"/>
+        <field use="lw-list-label" width="120" name="shipping_method_code" title="总塑料包材含量" titleCode="layout.tm_so_order_search.field.shipping_method_code"/>
+        <field use="lw-list-label" width="120" name="conversion_type_code" title="备注" titleCode="layout.tm_so_order_search.field.conversion_type_code"/>
+        <field use="lw-list-label" width="120" name="ship_from_org_code" title="销售发货方" titleCode="layout.tm_so_order_search.field.ship_from_org_code"/>
+        <field use="lw-list-label" width="130" name="ship_from_org_name" title="销售发货方账套名" titleCode="layout.tm_so_order_search.field.ship_from_org_name"/>
 
     </list>
      <paging use="lw-paging" /> 

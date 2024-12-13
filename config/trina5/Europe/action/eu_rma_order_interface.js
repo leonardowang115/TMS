@@ -33,21 +33,22 @@ httpHandlers.hih_to_tms_order_status= {
             var status = row.status;//状态
             var whseId = row.whseid;//仓库ID
          //===========更新标识信息，业务判断============
+         logger.info("==============status================" + row.status)
          var hihMap = common.hashMap();
              hihMap.put("msg",msg); //反馈信息描述
-             hihMap.put("status",status); //状态
              hihMap.put("whseid",whseId); //仓库ID
-            //====查询订单状态数据是否存在===
-            var dataList = $.queryService.select("eu_rma_order").eq("release_order",deliveryId).ne("is_cancel","是").find();
+             hihMap.put("status",status); //状态
+            //====查询订单状态数据是否存在,不等于删除的===
+            var dataList = $.queryService.select("eu_rma_order").eq("release_order",deliveryId).ne("is_cancel","1").find();
              if(dataList ==null){
                 var args= [deliveryId];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.hih_to_tms_order_status.statusRepeat", args, "默认内容"); 
              }else{
-                if(status=="取消"){
-                  hihMap.put("is_cancel","是"); //取消状态
+                if(status=="Invalid"){
+                  hihMap.put("is_cancel","1"); //取消状态，删除
                 }
-                if(dataList.status!="完成"){
-                  $.queryService.createUpdate("eu_rma_order").set(hihMap).eq("release_order", deliveryId).ne("is_cancel","是").update(); 
+                if(dataList.status!="Completed"){
+                  $.queryService.createUpdate("eu_rma_order").set(hihMap).eq("release_order", deliveryId).ne("is_cancel","1").update(); 
                 }else{
                   throw $.getProject().getMessageSourceAccessor().getMessage("response.hih_to_tms_order_status.finish") 
                 }
@@ -86,7 +87,7 @@ common.rma_order_status_forward_hih = function ($, orderList) {
      //循环获取数据
      orderList.forEach(function(row){
         var statusMap = common.hashMap();  
-            statusMap.put("deliveryId",row.delivery_id); //SNID
+            statusMap.put("deliveryId",row.release_order); //SNID
             statusMap.put("msg",row.msg); //反馈信息描述
             statusMap.put("status",row.status); //状态
             statusMap.put("whseid",row.whseid); //仓库ID
@@ -94,6 +95,8 @@ common.rma_order_status_forward_hih = function ($, orderList) {
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "order_status_forward_hih",statusMap);
          logger.info("result==="+result);
+      //调用过公共日志接口方法
+     common.insertInterfaceLogCommon ($,"tm_interface_log","order_status_forward_hih","欧洲-RMA订单反馈转发WMS接口",common.toJson(statusMap),result,"WMS") 
      });  
 }
 
@@ -107,7 +110,7 @@ common.rma_order_status_forward_hih = function ($, orderList) {
 */
 httpHandlers.wms_to_tms_rma_order= {
    post: function ($, httpRequest, httpResponse) {
-       var logger = common.getLogger("===========hih_to_tms_order_status");
+       var logger = common.getLogger("===========wms_to_tms_rma_order");
        var jsonText;//接收参数
        //返回报文map
        var respData = common.hashMap()
@@ -129,7 +132,7 @@ httpHandlers.wms_to_tms_rma_order= {
            var headMap = common.hashMap();
                headMap.put("release_order",row.ReleaseOrder); //SNID
                headMap.put("rma_no",row.RMANo); //RMA指令编号
-               headMap.put("date",row.Date); //指令日期
+               headMap.put("date",row.Date==null?"":common.parseDateTime(row.Date, "yyyy-MM-dd HH:mm:ss")); //指令日期
                headMap.put("company",row.Company); //收货人全称
                headMap.put("notes",row.Notes); //备注
                headMap.put("vat_number",row.VATNumber); //税号
@@ -142,10 +145,11 @@ httpHandlers.wms_to_tms_rma_order= {
                headMap.put("country",row.Country); //国家
                headMap.put("email",row.Email); //电子邮箱
                headMap.put("data_source","WMS");//数据来源
-               headMap.put("status","新建");//状态
-               headMap.put("is_cancel","否");
+               headMap.put("status","NEW");//状态
+               headMap.put("is_cancel","0");//是否删除：默认否
+               headMap.put("is_push","0");//是否推送：默认否
             //====查询订单数据是否存在===
-            var data = $.queryService.select("eu_rma_order").eq("release_order",row.ReleaseOrder).ne("is_cancel","是").count();
+            var data = $.queryService.select("eu_rma_order").eq("release_order",row.ReleaseOrder).ne("is_cancel","1").count();
             if(data==0){
                $.queryService.insert("eu_rma_order",headMap);
             }else{
@@ -211,10 +215,6 @@ common.rma_order_forward_wms = function ($, orderList) {
      //循环获取数据
       for(var i=0; i<orderList.size();i++){
          var row = orderList.get(i);
-         //为美国业务，把订单信息转发海航，欧洲的时候不需要
-         if(row.cs_code=="HIH_EU"){
-            continue;
-         }
         var shipmentMap = common.hashMap(); 
         var goodList = common.arrayList();
             shipmentMap.put("ReleaseOrder",row.release_order); //SNID
@@ -256,6 +256,18 @@ common.rma_order_forward_wms = function ($, orderList) {
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "rma_order_wms_interface",shipmentMap);
          logger.info("result==="+result);
+
+      //调用过公共日志接口方法
+     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",common.toJson(shipmentMap),result,"HIH")       
      };  
 
 }
+
+
+tasks.so_order_rms_task_test1 = function ($, taskContext, args) {
+   logger.info("=========so_order_header_task_test1=============");
+   //查询rma订单信息
+   var orderList = $.queryService.select("eu_rma_order").eq("release_order","DF-20241114-1088_A2024110719714").eq("is_cancel","0").findAll();
+     //调用头公共方法
+     common.rma_order_status_forward_hih($, orderList);
+ }

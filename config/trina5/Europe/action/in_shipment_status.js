@@ -15,7 +15,7 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
         var shipment_row = $.queryService.select("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).find(); // 根据供应商运单号查询数据
         var shipment_line_row;
         if (row.agentShipmentNo && row.agentShipmentNo != "") {
-            shipment_line_row = $.queryService.select("in_shipment_line").eq("agent_shipment_line_no", row.agentShipmentLineNo).find();
+            shipment_line_row = $.queryService.select("in_shipment_line").eq("agent_shipment_no", row.agentShipmentNo).eq("agent_shipment_line_no", row.agentShipmentLineNo).find();
         }
         if (shipment_row) {
             var rowLineNew = common.hashMap();

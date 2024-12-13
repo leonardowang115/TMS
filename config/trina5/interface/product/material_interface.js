@@ -107,7 +107,6 @@ tasks.get_product_family = function($){
             var insert_product_map = common.hashMap();
             logmsg("------当前数据为--------" +common.toJson(data))
             //如果产品状态为有效
-            if( data.Status == "ACTIVE" || data.Status=='NPI-P' || data.Status =='EOP' ){
                 //查询产品是否已存在
                 var product_code=$.queryService.select("md_product").eq("code",data.CodeName).findAll();
                 //如果产品已存在，则更新产品信息
@@ -143,7 +142,6 @@ tasks.get_product_family = function($){
                     insert_product_map.put('weight',data.Props.ModuleWeight)//重量
                     insert_product_list.add(insert_product_map)
                 }
-            }
         })
         //调用成功
         //如果存在插入的产品列表，则批量插入

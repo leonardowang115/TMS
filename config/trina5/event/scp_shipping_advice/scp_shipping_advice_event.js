@@ -277,6 +277,11 @@ function shippingAdviceLineCheckRequired($,header,line) {
                 var msg = "国内订单:签收人/联系方式/收货省份/收货城市/收货联系地址都不能为空！"
                 throwMapLine(throw_map,msg);
             }
+            try {
+                common.checkCity($, line.dest_location_province, line.dest_location_city)
+            } catch (e) {
+                throwMapLine(throw_map,e);
+            }
             if (header.order_type=='国内组件'&&common.isNullOrEmpty(line.current_grading)){
                 var msg = "国内组件电流分档不能为空"
                 throwMapLine(throw_map,msg);
@@ -298,6 +303,11 @@ function shippingAdviceLineCheckRequired($,header,line) {
                 || common.isNullOrEmpty(line.dest_location_city) || common.isNullOrEmpty(line.dest_location_detail)){
                 var msg = "国内订单:签收人/联系方式/收货省份/收货城市/收货联系地址都不能为空！"
                 throwMapLine(throw_map,msg);
+            }
+            try {
+                common.checkCity($, line.dest_location_province, line.dest_location_city)
+            } catch (e) {
+                throwMapLine(throw_map,e);
             }
             dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
         }else{

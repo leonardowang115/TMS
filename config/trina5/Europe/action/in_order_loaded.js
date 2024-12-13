@@ -170,17 +170,21 @@ common.create_shipment = function ($, location_type_map, aux, orderRow, lineRows
     rowshipmentNew.truck_no = orderRow.truck_no;
     rowshipmentNew.driver_name = orderRow.driver_name;
     rowshipmentNew.driver_phone = orderRow.driver_phone;
-    rowshipmentNew.source_location_id = orderRow.source_location_id;
-    rowshipmentNew.source_location_name = orderRow.source_location_name;
-    rowshipmentNew.sour_stock_code = orderRow.sour_stock_code;
-    rowshipmentNew.sour_location_country = orderRow.sour_location_country;
-    rowshipmentNew.sour_location_description = orderRow.sour_location_description;
-    rowshipmentNew.dest_location_id = orderRow.dest_location_id;
-    rowshipmentNew.dest_location_name = orderRow.dest_location_name;
-    rowshipmentNew.dest_stock_code = orderRow.dest_stock_code;
-    rowshipmentNew.dest_location_country = orderRow.dest_location_country;
-    rowshipmentNew.dest_location_postal = orderRow.dest_location_postal;
-    rowshipmentNew.dest_location_description = orderRow.dest_location_description;
+
+
+
+    rowshipmentNew.country = aux.country;
+    rowshipmentNew.source_location_id = aux.source_location_id || orderRow.source_location_id;
+    rowshipmentNew.source_location_name = aux.source_location_name || orderRow.source_location_name;
+    // rowshipmentNew.sour_stock_code = aux.dest_location_id || orderRow.sour_stock_code;
+    rowshipmentNew.sour_location_country = aux.sour_location_country || orderRow.sour_location_country;
+    rowshipmentNew.sour_location_description = aux.sour_location_description || orderRow.sour_location_description;
+    rowshipmentNew.dest_location_id = aux.dest_location_id || orderRow.dest_location_id;
+    rowshipmentNew.dest_location_name = aux.dest_location_name || orderRow.dest_location_name;
+    // rowshipmentNew.dest_stock_code = aux.dest_location_id || orderRow.dest_stock_code;
+    rowshipmentNew.dest_location_country = aux.dest_location_country || orderRow.dest_location_country;
+    rowshipmentNew.dest_location_postal = aux.dest_location_postal || orderRow.dest_location_postal;
+    rowshipmentNew.dest_location_description = aux.dest_location_description || orderRow.dest_location_description;
     rowshipmentNew.dest_location_contact = orderRow.dest_location_contact;
     rowshipmentNew.dest_location_contact_tel = orderRow.dest_location_contact_tel;
     rowshipmentNew.dest_location_contact_email = orderRow.dest_location_contact_email;
@@ -371,7 +375,7 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
             throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
         }
         release_qty += (row.current_qty || 0);
-        if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) <= 0)) {
+        if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
             throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额发放。")
         }
     });
@@ -467,7 +471,7 @@ actions.shipment_add_order_line = function ($, namespace, request, response) {
             throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
         }
         release_qty += (row.current_qty || 0);
-        if (is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) <= 0)) {
+        if (is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
             throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额配载。")
         }
     });
@@ -509,7 +513,7 @@ actions.shipment_add_order_line = function ($, namespace, request, response) {
             throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
         }
         release_qty += (row.current_qty || 0);
-        if (is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) <= 0)) {
+        if (is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
             throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额发放。")
         }
     });

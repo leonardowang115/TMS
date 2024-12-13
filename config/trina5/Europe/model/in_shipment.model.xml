@@ -55,7 +55,9 @@
         <dateTime name="expected_delivery_date" verboseName="预期送达/入仓时间" titleCode="model.in_shipment.expected_delivery_date" />
         <dateTime name="actual_delivery_date" verboseName="实际送达/入仓时间" titleCode="model.in_shipment.actual_delivery_date" />
         <string name="agent_remark" verboseName="代理备注" length="500" titleCode="model.in_shipment.agent_remark" />
-        <!-- <dateTime name="expected_inbound_date" verboseName="预期入仓时间" titleCode="model.in_shipment.expected_inbound_date" /> -->
+        <string name="country" verboseName="国家" length="100" titleCode="model.in_shipment.country" />
+        
+                <!-- <dateTime name="expected_inbound_date" verboseName="预期入仓时间" titleCode="model.in_shipment.expected_inbound_date" /> -->
         <!-- <dateTime name="actual_inbound_date" verboseName="实际入仓时间" titleCode="model.in_shipment.actual_inbound_date" /> -->
         <!-- <dateTime name="expected_pickup_date" verboseName="预计提重箱时间" titleCode="model.in_shipment.expected_pickup_date" /> -->
         <!-- <dateTime name="actual_pickup_date" verboseName="实际提重箱时间" titleCode="model.in_shipment.actual_pickup_date" /> -->

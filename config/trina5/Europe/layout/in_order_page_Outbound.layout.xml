@@ -61,7 +61,7 @@
 
     <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-text" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_page.wms_stock" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
-    <field use="lw-text" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
+   <field use="lw-auto" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true" api="md_inco_term_query/auto" template="${name!}" copyFrom="name" copyTo="inco_term" matchFields="name" valueField="inco_term" optionLabelField="inco_term" selectionOnly="true" enabledJs="($.status||'New')=='New'" />
 
     <!-- <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="8" enabled="false" editable="false"/>
     <field use="lw-text" name="attachment_count" title="附件数" titleCode="layout.in_order_page.attachment_count" colspan="8" enabledJs="false" editable="false" />
@@ -104,7 +104,7 @@
       <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addJs="($.status||'New')=='New'" removeJs="($.status||'New')=='New'">
         <field use="lw-list-label" name="attachment_line_no" title="附件明细行号" titleCode="layout.in_order_attachment_search.attachment_line_no" width="150" enabled="false"/>
         <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" width="100" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'"/>
-        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'" multiple="true" limit="5"/>
+        <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" enabledJs="($$.in_order_page_Outbound.status||'New')=='New'" multiple="true" limit="10"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="attachments"/>
     </div>

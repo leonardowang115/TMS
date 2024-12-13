@@ -8,7 +8,7 @@
         <button title="工作组" use="lw-button-group-item" url="/l/md_org_workinggroup_page" noSelection="true" permission="query/md_org_workinggroup_query/new"/>
       </button>
     </toolbar>
-    <list use="lw-list" name="mdOrganizationData" index="true" multiple="true" editColumn="true" viewColumn="true">
+    <list use="lw-list" name="mdOrganizationData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="150" name="code" title="代码" titleCode="layout.md_organization_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="名称" titleCode="layout.md_organization_search.field.name"/>
         <field use="lw-list-label" width="70" name="type_label" title="机构类型" titleCode="layout.md_organization_search.field.type"/>

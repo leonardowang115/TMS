@@ -1,28 +1,33 @@
-// 根据欧洲订单生成直发订单
+// 根据欧洲运单生成入库订单
 tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
     // 2.1.1、定时捞取-未生成欧洲订单的、总部发往欧洲的、有出库结果的海运运单，随机选取出库结果中的任意一个lot去查询WMS接口【该接口暂未开发(等待WMS确认)】，查询结果中的字段[channel]如果不带[-V]字符串，则该运单认定为备货性质的海运运单，可以生成欧洲订单；
-    // 2.1.2、检查备货运单所属的提单号下所有运单，是否均已有出库结果，是则按提单维度生成一个欧洲订单。
 
     var sql = "select * from tri_tm_shipment t1 where t1.sales_area='EU' and t1.shipment_type='3' and exists (select 1 from tri_tm_shipment_loadbox b1 where  b1.shipment_no=t1.shipment_no) and nvl(t1.in_order_no,'')='')";
     var shRows = $.jdbcTemplate.queryForList(sql); // 查询运单数据
-    var lotArray = common.arrayList();
-
+    var blArray = common.arrayList();
     shRows.forEach(function (shRow) {
+        // 随机选取出库结果中的任意一个lot去查询WMS接口【该接口暂未开发(等待WMS确认)】，查询结果中的字段[channel]如果不带[-V]字符串，则该运单认定为备货性质的海运运单，可以生成欧洲订单；
         var boxs = $.queryService.select("tm_shipment_loadbox").eq("shipment_no", shRow.shipment_no).findAll(); // 查询数据
-        var channel = common.wms_chanel($, boxs[0].lot_no);
-        if (channel.indexOf("-V") == -1) {
-            lotArray.add(boxs[0].lot_no);
+        var lotArray = common.arrayList();
+        lotArray.add(boxs[0].lot_no)
+        batchArray = common.eu_wms_search_interface($, null, lotArray);
+        for (var index = 0; index < batchArray.length; index++) {
+            if (batchArray[index].channel.indexOf("-V") == -1) {
+                if(blArray.indexOf(boxs[0].bl_no)==-1){
+                    blArray.add(boxs[0].bl_no);
+                }
+                break;
+            }
         }
     });
-    common.cn_shipment_gen_eu_order_in($, lotArray);
-
-
+    // 2.1.2、检查备货运单所属的提单号下所有运单，是否均已有出库结果，是则按提单维度生成一个欧洲订单。
+    common.cn_shipment_gen_eu_order_in($, blArray);
 }
 tasks.cn_shipment_gen_eu_order.transaction = true;//加入事务控制
 
 // 根据欧洲订单生成提单附件表任务
 tasks.cn_shipment_gen_bl = function ($, taskContext, args) {
-    common.cn_shipment_gen_bl_attachemnt();
+    common.cn_shipment_gen_bl_attachemnt($);
 }
 tasks.cn_shipment_gen_bl.transaction = true;//加入事务控制
 
@@ -37,10 +42,4 @@ common.cn_shipment_gen_bl_attachemnt = function ($) {
         laNew.bl_no = blRow.bl_no;
         $.queryService.insert("in_bl_attachment", laNew); // 插入数据
     });
-}
-
-common.wms_chanel = function ($, lot_no) {
-    var returnMap = common.hasnMap();
-    returnMap.channel = "";
-    return returnMap.channel;
 }

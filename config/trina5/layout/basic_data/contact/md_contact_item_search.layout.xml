@@ -11,5 +11,16 @@
         <lw-list-text name="phone" title="手机号" titleCode="layout.md_contact_item_search.field.phone" labelWidth="90px" colspan="6" required="false"/>
         <lw-list-text name="email" title="邮箱" titleCode="layout.md_contact_item_search.field.email" labelWidth="90px" colspan="6" required="false"/>
         <lw-list-select name="type" title="联系人类型" titleCode="layout.md_contact_item_search.field.type" labelWidth="90px" colspan="6" category="contact_type" default="party_contact" required="true" enabledJs="true" />
+        <lw-list-text name="location_code" title="参与者代码" titleCode="layout.md_contact_item_search.field.location_code" labelWidth="90px" colspan="6" required="false" dynamic="true">
+               <attribute name="defaultJs">
+                <![CDATA[
+                   console.log('11=====')
+                   console.log($)
+                   console.log($$)
+                   console.log($.code)
+                   return 
+                ]]>
+             </attribute>
+        </lw-list-text>
     </list> 
 </layout>

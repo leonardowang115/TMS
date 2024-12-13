@@ -4,19 +4,18 @@
         <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
     <lw-form>
-      <lw-text name="code"  title="系统代码" titleCode="layout.md_org_department_page.field.code" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-      <lw-text name="name" title="名称" titleCode="layout.md_org_department_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-      <lw-auto name="owner_name" title="所属事业部" titleCode="layout.md_org_department_page.field.owner_name" api="md_org_businessunit_query/auto" labelWidth="90px" colspan="6" required="true" enabledJs="true">
+      <lw-text name="code"  title="系统代码" titleCode="layout.md_org_department_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
+      <lw-text name="name" title="名称" titleCode="layout.md_org_department_page.field.name" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
+      <lw-auto name="owner_name" title="所属事业部" titleCode="layout.md_org_department_page.field.owner_name" api="md_org_businessunit_query/auto" labelWidth="90px" colspan="6" required="true" enabledByStatus="new">
         <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
         <attribute name="matchFields" value="name"/>
         <attribute name="copyFrom" value="id,name,code"></attribute>
         <attribute name="copyTo" value="owner_id,owner_name,owner_code"></attribute>
       </lw-auto>
       <lw-text name="owner_code" title="所属事业部代码" titleCode="layout.md_org_department_page.field.owner_code" labelWidth="90px" colspan="6" required="true" enabledJs="false"/>
-      <lw-empty colspan="24"/>
-
+     
       <lw-select name="type" title="机构类型" titleCode="layout.md_org_department_page.field.type" labelWidth="90px" colspan="6" category="organization_type" default="Department" required="true" enabledJs="false"/>
-      <lw-select name="is_active" title="是否激活" titleCode="layout.md_org_department_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
+      <lw-select name="is_active" title="是否激活" titleCode="layout.md_org_department_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledByStatus="new"/>
       <lw-empty colspan="24"/>
 
   </lw-form>

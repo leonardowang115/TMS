@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="eu_all_goods_view_search" title="欧洲全节点查询" titleCode="layout.eu_all_goods_view_search" use="lw-search-layout" loadData="true" pageLayout="" query="eu_all_goods_view" keyFields="bl,bookingno,containerno,lotno">
+    <toolbar use="lw-search-form" queryFieldsFromLayout="true">
+        <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
+        <field use="lw-list-label" name="bl" title="提单号" titleCode="layout.eu_all_goods_view_search.bl" width="100"/>
+        <field use="lw-list-label" name="bookingno" title="订舱号" titleCode="layout.eu_all_goods_view_search.bookingno" width="100"/>
+        <field use="lw-list-label" name="containerno" title="集装箱号" titleCode="layout.eu_all_goods_view_search.containerno" width="100"/>
+        <field use="lw-list-label" name="lotno" title="Lot No 柜号" titleCode="layout.eu_all_goods_view_search.lotno" width="100"/>
+        <field use="lw-list-label" name="producttype" title="产品类型" titleCode="layout.eu_all_goods_view_search.producttype" width="100"/>
+        <field use="lw-list-label" name="powerclass" title="功率" titleCode="layout.eu_all_goods_view_search.powerclass" width="100"/>
+        <field use="lw-list-label" name="pallets" title="托数" titleCode="layout.eu_all_goods_view_search.pallets" width="100"/>
+        <field use="lw-list-label" name="quantity" title="数量" titleCode="layout.eu_all_goods_view_search.quantity" width="100"/>
+        <field use="lw-list-label" name="volumewatt" title="总功率" titleCode="layout.eu_all_goods_view_search.volumewatt" width="100"/>
+        <field use="lw-list-label" name="channel" title="销售类型" titleCode="layout.eu_all_goods_view_search.channel" width="100"/>
+        <field use="lw-list-label" name="agentinchargebl" title="AgentInChargeBL" titleCode="layout.eu_all_goods_view_search.agentinchargebl" width="100"/>
+        <field use="lw-list-label" name="originaleta" title="OriginalETA" titleCode="layout.eu_all_goods_view_search.originaleta" width="100"/>
+        <field use="lw-list-label" name="lastesteta" title="预计到港日期" titleCode="layout.eu_all_goods_view_search.lastesteta" width="100" type="date"/>
+        <field use="lw-list-label" name="unlaodingdate" title="UnlaodingDate" titleCode="layout.eu_all_goods_view_search.unlaodingdate" width="100" type="date"/>
+        <field use="lw-list-label" name="warehouseeta" title="预期送达/入仓时间" titleCode="layout.eu_all_goods_view_search.warehouseeta" width="100" type="date"/>
+        <field use="lw-list-label" name="actualinbounddate" title="实际送达/入仓时间" titleCode="layout.eu_all_goods_view_search.actualinbounddate" width="100" type="date"/>
+        <field use="lw-list-label" name="expectedlocation" title="预期入仓仓库代码" titleCode="layout.eu_all_goods_view_search.expectedlocation" width="100"/>
+        <field use="lw-list-label" name="actuallocation" title="实际入仓仓库代码" titleCode="layout.eu_all_goods_view_search.actuallocation" width="100"/>
+        <field use="lw-list-label" name="agent" title="货代名称" titleCode="layout.eu_all_goods_view_search.agent" width="100"/>
+        <field use="lw-list-label" name="incoterm" title="贸易条款" titleCode="layout.eu_all_goods_view_search.incoterm" width="100"/>
+        <field use="lw-list-label" name="so" title="so_no" titleCode="layout.eu_all_goods_view_search.so" width="100"/>
+        <field use="lw-list-label" name="customerpi" title="客户PI" titleCode="layout.eu_all_goods_view_search.customerpi" width="100"/>
+        <field use="lw-list-label" name="customername" title="客户" titleCode="layout.eu_all_goods_view_search.customername" width="100"/>
+        <field use="lw-list-label" name="trinahqoperator" title="TSW Owner" titleCode="layout.eu_all_goods_view_search.trinahqoperator" width="100"/>
+        <field use="lw-list-label" name="hihoperator" title="HIHoperator" titleCode="layout.eu_all_goods_view_search.hihoperator" width="100"/>
+        <field use="lw-list-label" name="countryofdestination" title="目的地国家" titleCode="layout.eu_all_goods_view_search.countryofdestination" width="100"/>
+        <field use="lw-list-label" name="releasedate" title="发放日期" titleCode="layout.eu_all_goods_view_search.releasedate" width="100" type="date"/>
+        <field use="lw-list-label" name="goodsstatus" title="订单状态" titleCode="layout.eu_all_goods_view_search.goodsstatus" width="100"/>
+        <field use="lw-list-label" name="expectedloadingdate" title="预期装车时间" titleCode="layout.eu_all_goods_view_search.expectedloadingdate" width="100" type="date"/>
+        <field use="lw-list-label" name="expecteddeliverydate" title="预期送达/入仓时间" titleCode="layout.eu_all_goods_view_search.actualloadingdate" width="100" type="date"/>
+        <field use="lw-list-label" name="actualloadingdate" title="实际装车时间间" titleCode="layout.eu_all_goods_view_search.actualloadingdate" width="100" type="date"/>
+        <field use="lw-list-label" name="actualdeliverydate" title="实际送达/入仓时间" titleCode="layout.eu_all_goods_view_search.actualdeliverydate" width="100" type="date"/>
+        <field use="lw-list-label" name="remarksofagent" title="代理备注" titleCode="layout.eu_all_goods_view_search.remarksofagent" width="100"/>
+        <field use="lw-list-label" name="cmrstatus" title="CMRstatus" titleCode="layout.eu_all_goods_view_search.cmrstatus" width="100"/>
+        <field use="lw-list-label" name="exist_shipment" title="是否生成运单" titleCode="layout.eu_all_goods_view_search.exist_shipment" width="100"/>
+
+    </list>
+    <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+</layout>

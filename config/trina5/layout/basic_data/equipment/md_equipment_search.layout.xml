@@ -17,7 +17,7 @@
         </lw-button-group>
    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_equipment/delete" afterActionEvents="md_equipment_search.refresh"/>
     </toolbar>
-    <list use="lw-list" name="mdEquipmentData" index="true" multiple="true" editColumn="true" viewColumn="true">
+    <list use="lw-list" name="mdEquipmentData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="150" name="code" title="代码" titleCode="layout.md_equipment_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="名称" titleCode="layout.md_equipment_search.field.name"/>
         <field use="lw-list-label" width="150" name="description" title="描述" titleCode="layout.md_equipment_search.field.description"/>

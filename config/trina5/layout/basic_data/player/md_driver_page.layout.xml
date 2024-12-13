@@ -6,13 +6,13 @@
      <lw-tabs>
        <lw-form labelWidth="100px" title="基本信息">
         <lw-text name="code"  title="司机代码" titleCode="layout.md_driver_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
-        <lw-text name="name" title="司机姓名" titleCode="layout.md_driver_page.field.name" labelWidth="90px" colspan="6"  required="true"/>
-        <lw-text name="english_name" title="英文名称" titleCode="layout.md_driver_page.field.english_name" labelWidth="90px" colspan="6" />
-        <lw-number name="tel" title="电话" titleCode="layout.md_driver_page.field.tel" labelWidth="90px" colspan="6"  required="true"/>
+        <lw-text name="name" title="司机姓名" titleCode="layout.md_driver_page.field.name" labelWidth="90px" colspan="6"  required="true" enabledByStatus="new"/>
+        <lw-text name="english_name" title="英文名称" titleCode="layout.md_driver_page.field.english_name" labelWidth="90px" colspan="6" enabledByStatus="new"/>
+        <lw-number name="tel" title="电话" titleCode="layout.md_driver_page.field.tel" labelWidth="90px" colspan="6"  required="true" enabledByStatus="new"/>
         <lw-empty colspan="24"/>
 
         <lw-select name="type" title="参与者类型" titleCode="layout.md_driver_page.field.type" labelWidth="90px" colspan="6" category="player_type" default="driver" enabledJs="false"/>
-        <lw-auto name="party_name" title="所属机构名称" titleCode="layout.md_driver_page.field.party_name" labelWidth="90px" colspan="6" api="md_carrier_query/auto">
+        <lw-auto name="party_name" title="所属机构名称" titleCode="layout.md_driver_page.field.party_name" labelWidth="90px" colspan="6" api="md_carrier_query/auto" enabledByStatus="new">
               <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
               <attribute name="matchFields" value="code,name"/>
               <attribute name="copyFrom" value="name,code,id"></attribute>
@@ -23,33 +23,33 @@
 
       <lw-tabs>
         <lw-form labelWidth="100px" title="身份证">
-          <lw-text name="id_card" title="身份证号码" titleCode="layout.md_driver_page.field.id_card" labelWidth="90px" colspan="7" />
-          <lw-date name="id_card_effective_date" title="身份证生效日期" titleCode="layout.md_driver_page.field.id_card_effective_date" labelWidth="90px" colspan="7"  />
-          <lw-date name="id_card_expiration_date" title="身份证失效日期" titleCode="layout.md_driver_page.field.id_card_expiration_date" labelWidth="90px" colspan="7"  />
+          <lw-text name="id_card" title="身份证号码" titleCode="layout.md_driver_page.field.id_card" labelWidth="90px" colspan="7" enabledByStatus="new"/>
+          <lw-date name="id_card_effective_date" title="身份证生效日期" titleCode="layout.md_driver_page.field.id_card_effective_date" labelWidth="90px" colspan="7"  enabledByStatus="new"/>
+          <lw-date name="id_card_expiration_date" title="身份证失效日期" titleCode="layout.md_driver_page.field.id_card_expiration_date" labelWidth="90px" colspan="7"  enabledByStatus="new"/>
           <lw-empty colspan="24"/>
-          <lw-upload-image  name="id_card_face_image" title="身份证人像面" titleCode="layout.md_driver_page.field.id_card_face_image" labelWidth="90px" colspan="7" />
-          <lw-upload-image  name="id_card_back_image" title="身份证国徽面" titleCode="layout.md_driver_page.field.id_card_back_image" labelWidth="90px" colspan="7" />
+          <lw-upload-image  name="id_card_face_image" title="身份证人像面" titleCode="layout.md_driver_page.field.id_card_face_image" labelWidth="90px" colspan="7" enabledByStatus="new"/>
+          <lw-upload-image  name="id_card_back_image" title="身份证国徽面" titleCode="layout.md_driver_page.field.id_card_back_image" labelWidth="90px" colspan="7" enabledByStatus="new"/>
         </lw-form>
     </lw-tabs>
       
      <lw-tabs>
         <lw-form labelWidth="100px" title="驾驶证">
-          <lw-text name="driver_license" title="驾驶证号" titleCode="layout.md_driver_page.field.country"  labelWidth="90px" colspan="7" />
-          <lw-date name="license_effective_date" title="驾驶证生效日期" titleCode="layout.md_driver_page.field.country_code" labelWidth="90px" colspan="7" />
-          <lw-date name="license_expiration_date" title="驾驶证失效日期" titleCode="layout.md_driver_page.field.province" labelWidth="90px" colspan="7"/>
+          <lw-text name="driver_license" title="驾驶证号" titleCode="layout.md_driver_page.field.country"  labelWidth="90px" colspan="7" enabledByStatus="new"/>
+          <lw-date name="license_effective_date" title="驾驶证生效日期" titleCode="layout.md_driver_page.field.country_code" labelWidth="90px" colspan="7" enabledByStatus="new"/>
+          <lw-date name="license_expiration_date" title="驾驶证失效日期" titleCode="layout.md_driver_page.field.province" labelWidth="90px" colspan="7" enabledByStatus="new"/>
            <lw-empty colspan="24"/>
-          <lw-upload-image  name="driver_license_image" title="驾驶证照片" titleCode="layout.md_driver_page.field.province_code" labelWidth="90px" colspan="7" />
+          <lw-upload-image  name="driver_license_image" title="驾驶证照片" titleCode="layout.md_driver_page.field.province_code" labelWidth="90px" colspan="7" enabledByStatus="new"/>
         </lw-form>
     </lw-tabs>    
       
       
      <lw-tabs>
         <lw-form labelWidth="100px" title="从业资格证">
-            <lw-text name="driver_job_certificate" title="从业资格证号" titleCode="layout.md_driver_page.field.country"  labelWidth="90px" colspan="7" />
-            <lw-date name="job_effective_date" title="从业资格生效日期" titleCode="layout.md_driver_page.field.country_code" labelWidth="90px" colspan="7" />
-            <lw-date name="job_expiration_date" title="从业资格失效日期" titleCode="layout.md_driver_page.field.province" labelWidth="90px" colspan="7"/>
+            <lw-text name="driver_job_certificate" title="从业资格证号" titleCode="layout.md_driver_page.field.country"  labelWidth="90px" colspan="7" enabledByStatus="new"/>
+            <lw-date name="job_effective_date" title="从业资格生效日期" titleCode="layout.md_driver_page.field.country_code" labelWidth="90px" colspan="7" enabledByStatus="new"/>
+            <lw-date name="job_expiration_date" title="从业资格失效日期" titleCode="layout.md_driver_page.field.province" labelWidth="90px" colspan="7" enabledByStatus="new"/>
              <lw-empty colspan="24"/>
-            <lw-upload-image  name="job_certificate_image" title="从业资格证件照片" titleCode="layout.md_driver_page.field.province_code" labelWidth="90px" colspan="7" />
+            <lw-upload-image  name="job_certificate_image" title="从业资格证件照片" titleCode="layout.md_driver_page.field.province_code" labelWidth="90px" colspan="7" enabledByStatus="new"/>
         </lw-form>
     </lw-tabs>    
     
