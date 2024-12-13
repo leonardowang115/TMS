@@ -34,14 +34,13 @@
 <!--
         <field use="lw-select" name="event_name" title="事件名称" titleCode="layout.in_shipment_status_page.event_name" category="ship_event_code_eumu" colspan="24" editable="true" ignoreNameCheck="true" />
 -->
-        <field name="event_name_label" title="事件类型" titleCode="layout.in_shipment_status_page.event_type" use="lw-auto" valueField="label" labelWidth="90px" required="true" ignoreNameCheck="true" api="ship_eu_event_code/auto" selectionOnly="true" enabled="true" dynamic="true">
+        <!--<field name="event_name_label" title="事件类型" titleCode="layout.in_shipment_status_page.event_type" use="lw-auto" valueField="label" labelWidth="90px" required="true" ignoreNameCheck="true" api="choice/auto" selectionOnly="true" enabled="true" dynamic="true">
           <attribute name="matchFields" value="label"/>
-          <attribute name="copyFrom" value="label,choice_value"/>
+          <attribute name="copyFrom" value="label,value"/>
           <attribute name="copyTo" value="event_name_label,event_name"/>
           <attribute name="restriction">
             <![CDATA[
-                        <%
-                          var rows = $$.in_shipment_search.selection;
+                         <%
                           var row = rows[0];
                           var ss = '';
                           if(row.lane_type == 'Inbound' || row.lane_type =='PortSendTransfer'){
@@ -57,8 +56,9 @@
                         %>
                       ]]>
           </attribute>
-        </field>
-        <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_page.agent_remark" colspan="24" editable="true" ignoreNameCheck="true"/>
+        </field>-->
+         <field use="lw-select" name="event_name_label" title="事件类型" titleCode="layout.in_shipment_status_page.event_type" colspan="24" ignoreNameCheck="true" editable="true" visibleOptions="ATADP,ACTCC,ULDDP,EXPPK,ACTPK,ATCEP,EXPDW,ATCDW,EXPPK2,ATCPK,ACTDL,TRKTP" choicesJs="var choices; if($$.in_shipment_search.selection[0].lane_type=='Inbound' || $$.in_shipment_search.selection[0].lane_type=='PortSendTransfer'){choices=[{value: 'ATADP', label: 'Arrive Port'}, {value: 'ACTCC', label:'Clearance'}, {value: 'ULDDP', label:'Unloading Port'},{value: 'EXPPK', label:'Expected Lifting Box'},{value: 'ACTPK', label:'Actual Lifting Box'},{value: 'ATCEP', label:'Retur Empty Box'},{value: 'EXPDW', label:'Expected Warehousing'},{value: 'ATCDW', label:'Actual Warehousing'},{value: 'TRKTP', label:'Truck Type'}];}else if($$.in_shipment_search.selection[0].lane_type=='Outbound' || $$.in_shipment_search.selection[0].lane_type=='PortSendYard'){choices=[{value: 'EXPPK2', label: 'Expected Loading'},{value: 'ATCPK', label: 'Actual Loading'},{value: 'EXPDL', label: 'Expected Delivery'},{value: 'ACTDL', label: 'Actual Delivery'},{value: 'TRKTP', label: 'Truck Type'}];}else if($$.in_shipment_search.selection[0].lane_type=='direct'){choices=[{value: 'ATADP', label: 'Arrive Port'}, {value: 'ACTCC', label:'Clearance'}, {value: 'ULDDP', label:'Unloading Port'},{value: 'EXPPK', label:'Expected Lifting Box'},{value: 'ACTPK', label:'Actual Lifting Box'},{value: 'ATCEP', label:'Retur Empty Box'},{value: 'EXPDL', label: 'Expected Delivery'},{value: 'ACTDL', label: 'Actual Delivery'},{value: 'TRKTP', label: 'Truck Type'}];}else{choices=[{value: 'ATADP', label: 'Arrive Port'}, {value: 'ACTCC', label:'Clearance'}, {value: 'ULDDP', label:'Unloading Port'},{value: 'EXPPK', label:'Expected Lifting Box'},{value: 'ACTPK', label:'Actual Lifting Box'},{value: 'ATCEP', label:'Retur Empty Box'},{value: 'EXPDW', label:'Expected Warehousing'},{value: 'ATCDW', label:'Actual Warehousing'},{value: 'EXPPK2', label: 'Expected Loading'},{value: 'ATCPK', label: 'Actual Loading'},{value: 'EXPDL', label: 'Expected Delivery'},{value: 'ACTDL', label: 'Actual Delivery'},{value: 'TRKTP', label: 'Truck Type'}];}choices;"/>
+         <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_page.agent_remark" colspan="24" editable="true" ignoreNameCheck="true"/>
         <field use="lw-date" name="event_date1" title="到港时间" titleCode="layout.in_shipment_status_page.event_date1_ATADP" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ATADP'"/>
         <field use="lw-date" name="event_date1" title="清关时间" titleCode="layout.in_shipment_status_page.event_date1_ACTCC" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ACTCC'"/>
         <field use="lw-date" name="event_date1" title="卸港时间" titleCode="layout.in_shipment_status_page.event_date1_ULDDP" colspan="24" enabled="true" editable="true" type="datetime" ignoreNameCheck="true" visibleJs="$$.insert_event_dataset.currentData.event_name=='ULDDP'"/>
