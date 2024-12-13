@@ -267,7 +267,10 @@
   </dataset>
 
   <lw-tabs filter="IncludeFilter" _include="in_order_line_innersearch"/>
-
+    <dataset name="line_shipment_search" query="in_shipment">
+        <restriction agent_name.eq.1="!$$.in_order_search.selection[0].agent_name"/>
+        <restriction order_lane_type.eq.2="!$$.in_order_search.selection[0].lane_type"/>
+    </dataset>
   <lw-panel name="order_shipment_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="选择已有运单" dialogTitleCode="layout.order_shipment_panel" showOnCreate="true">
     <dataset name="order_shipment_search" query="in_shipment">
       <restriction agent_name.eq.1="!$$.in_order_search.selection[0].agent_name"/>
