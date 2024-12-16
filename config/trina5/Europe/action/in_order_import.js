@@ -97,9 +97,10 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         } else {
             // 港口直发订单
             // 按customerPI分组，一个customerPI为一个欧洲港口直发订单；
-            orderRows = $.queryService.select("in_order").eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+            // 如果没有订单则新增，如果未发放的订单则更新其中一个，如果只有已发放的订单则更新，所以只需要找状态新增的订单
+            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
         }
-        var orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+
         if (orderRows.size() == 0) {
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
