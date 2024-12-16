@@ -32,8 +32,8 @@
     <!-- <button title="保存" titleCode="common.btn.save" event="action" action="save_shipment" use="lw-button" enabledByStatus="edit" checkRequired="true" visibleByStatus="edit" permission="in_shipment_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_shipment_page.refresh"/> -->
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_page.back" enabledJs="$.data_source=='manual'"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
-    <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_line_panel.showDialog" noSelection="true" />
-    <button title="添加事件" titleCode="layout.in_shipment_page.add_event" event="action" action="in_shipment_add_event" use="lw-button" dialogSize="medium" permission="in_shipment_page/action/add_event" afterActionEvents="in_shipment_page.refresh">
+    <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_line_panel.showDialog" noSelection="true" enabledByStatus="edit"/>
+    <button title="添加事件" titleCode="layout.in_shipment_page.add_event" event="action" action="in_shipment_add_event" use="lw-button" dialogSize="medium" permission="in_shipment_page/action/add_event" afterActionEvents="in_shipment_page.refresh" enabledByStatus="edit">
       <lw-form datasetName="insert_event_dataset">
         <field use="lw-select" name="event_name" title="事件类型" titleCode="layout.in_shipment_status_page.event_type" category="ship_event_code_eumu" colspan="24" editable="true" ignoreNameCheck="true" />
         <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_status_page.agent_remark" colspan="24" editable="true" ignoreNameCheck="true"/>
@@ -112,7 +112,7 @@
     <field use="lw-text" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_page.agent_shipment_no" colspan="8" editable="true"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <field use="lw-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_page.transport_mode" colspan="8" editable="true" category="transport_mode_eumu"/>
-    <field use="lw-auto" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_page.truck_mode" colspan="8" editable="true" api="md_equipment_truck_query/auto" template="${code!}-${name!}" copyFrom="name" copyTo="truck_mode" matchFields="name" valueField="truck_mode" optionLabelField="truck_mode" selectionOnly="true" enabledJs="true"/>
+    <field use="lw-auto" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_page.truck_mode" colspan="8" editable="true" api="md_equipment_truck_query/auto" template="${code!}-${name!}" copyFrom="name" copyTo="truck_mode" matchFields="name" valueField="truck_mode" optionLabelField="truck_mode" selectionOnly="true" enabledJs="this.pageMode!='view'"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <field use="lw-text" name="truck_no" title="车牌" titleCode="layout.in_shipment_page.truck_no" colspan="8" editable="true"/>
     <field use="lw-text" name="driver_name" title="司机" titleCode="layout.in_shipment_page.driver_name" colspan="8" editable="true"/>
@@ -173,7 +173,7 @@
   </lw-form>
   <lw-form use="lw-form-card" title="出库" titleCode="layout.in_shipment_page.outbound" visibleJs="$.order_lane_type=='Outbound'">
     <!-- 出库 -->
-    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code">
+    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="this.pageMode!='view'" afterSelectAction="set_sh_sour_warehouse_code">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -187,7 +187,7 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="true" afterSelectAction="set_sh_dest_warehouse_code" enabledJs="true">
+    <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="true" afterSelectAction="set_sh_dest_warehouse_code" enabledJs="this.pageMode!='view'">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -201,17 +201,17 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_o" colspan="8" editable="true" enabled="true"/>
-    <field use="lw-date" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_page.expected_loading_date_o" colspan="8" editable="true" type="datetime" enabled="true"/>
-    <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date_o" colspan="8" editable="true" type="datetime" enabled="true"/>
+    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_o" colspan="8" editable="true" enabledJs="this.pageMode!='view'"/>
+    <field use="lw-date" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_page.expected_loading_date_o" colspan="8" editable="true" type="datetime" enabledJs="this.pageMode!='view'"/>
+    <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date_o" colspan="8" editable="true" type="datetime" enabledJs="this.pageMode!='view'"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
-    <field use="lw-date" name="actual_loading_date" title="实际装车时间" titleCode="layout.in_shipment_page.actual_loading_date_o" colspan="8" editable="true" type="datetime" enabled="true"/>
-    <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date_o" colspan="8" editable="true" type="datetime" enabled="true"/>
+    <field use="lw-date" name="actual_loading_date" title="实际装车时间" titleCode="layout.in_shipment_page.actual_loading_date_o" colspan="8" editable="true" type="datetime" enabledJs="this.pageMode!='view'"/>
+    <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date_o" colspan="8" editable="true" type="datetime" enabledJs="this.pageMode!='view'"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
   </lw-form>
   <lw-form use="lw-form-card" title="直发" titleCode="layout.in_shipment_page.direct" visibleJs="$.order_lane_type=='direct'">
     <!-- 直发 -->
-    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_d" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="true" afterSelectAction="set_sh_sour_warehouse_code">
+    <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_d" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="this.pageMode!='view'" afterSelectAction="set_sh_sour_warehouse_code">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -225,7 +225,7 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name_d" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="true" afterSelectAction="set_sh_dest_warehouse_code" enabled="true">
+    <field use="lw-auto" name="dest_location_name" title="目的地" titleCode="layout.in_shipment_page.dest_location_name_d" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="dest_location_id,dest_location_country,dest_location_name,dest_location_postal,dest_location_description,dest_stock_code,dest_type" matchFields="name" valueField="dest_location_id" optionLabelField="dest_location_name" selectionOnly="true" afterSelectAction="set_sh_dest_warehouse_code" enabledJs="this.pageMode!='view'">
       <attribute name="masterFilter">
         <![CDATA[
           <%
@@ -239,12 +239,12 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_d" colspan="8" editable="true" enabled="true"/>
-    <field use="lw-date" name="actual_loading_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_loading_date_d" colspan="8" enabledJs="true" editable="true" type="date"/>
-    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_d" colspan="8" enabledJs="true" editable="true" type="date"/>
+    <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_d" colspan="8" editable="true" enabledJs="this.pageMode!='view'"/>
+    <field use="lw-date" name="actual_loading_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_loading_date_d" colspan="8" enabledJs="this.pageMode!='view'" editable="true" type="date"/>
+    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_d" colspan="8" enabledJs="this.pageMode!='view'" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
-    <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="true"/>
-    <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="true"/>
+    <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date_d" colspan="8" editable="true" type="datetime" enabledJs="this.pageMode!='view'"/>
+    <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date_d" colspan="8" editable="true" type="datetime" enabledJs="this.pageMode!='view'"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
   </lw-form>
   <!-- 

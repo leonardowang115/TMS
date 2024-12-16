@@ -184,9 +184,15 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
 
     var lane_type = "Inbound";
     blArray.forEach(function (bl) {
-        // 根据提单号查找运单集合
-        var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl).eq("shipment_type", "3").eq("sales_area", "EU").findAll(); // 查询数据
-        if (shipment_rows.size() == 0) {// 理论上一定会有数据
+        // 根据提单号查找运单号集合
+        var arr1 = $.jdbcTemplate.queryForList("select distinct shipment_no from tri_tm_shipment_loadbox where bl_no='" + bl + "'"); // 查询数据
+        var sh_no_arr = common.arrayList();
+        arr1.forEach(function (arr) {
+            sh_no_arr.add(arr.shipment_no);
+        });
+        common.getLogger("***日志示例***").info("msg"+common.toJson(sh_no_arr));
+        var shipment_rows = $.queryService.select("cn_shipment_query").in("shipment_no", sh_no_arr).eq("shipment_type", "3").eq("sales_area", "EU").findAll(); // 查询数据
+        if (shipment_rows.size() > 0) {// 理论上一定会有数据
 
             var shipment_no_array = common.arrayList();
             var is_out_line = true;
@@ -294,8 +300,10 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                         });
                     }
                 });
-                $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).eq("bl_no", bl).eq("shipment_type", "3").eq("sales_area", "EU").update();// 更新国内运单数据的欧洲订单号字段
+                $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).in("shipment_no", sh_no_arr).eq("shipment_type", "3").eq("sales_area", "EU").update();// 更新国内运单数据的欧洲订单号字段
             }
+        } else {
+            throw common.messageTransport($, "message.cn_shipment_gen_eu_order_in.bl_check", bl, "根据BL[{0}]未找到运单。");
         }
     });
 }
