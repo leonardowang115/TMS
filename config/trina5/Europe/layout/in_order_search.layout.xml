@@ -37,6 +37,7 @@
       </button>
       <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/download_template" />
       <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_search/action/view_import_record" />
+
       <!-- <button title="功能测试" titleCode="layout.in_order_search.order_button_test" use="lw-button-group-item" event="action" action="send_carrier_email" noSelection="true" /> -->
     </button>
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' ){a++;return false}});a==0"/>
