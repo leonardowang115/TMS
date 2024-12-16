@@ -73,6 +73,7 @@ common.so_order_header_to_erp = function ($, orgId) {
             }
           });  
         }
+        result.code=200;
        //更新首选最新时间
        $.queryService.createUpdate("preference").set("value",nowTime).eq("key", "headMaxTime").update();  
      } 
@@ -156,6 +157,7 @@ common.so_order_line_to_erp = function ($, orgId) {
             }
         });  
       }
+      result.code=200;
       //更新首选最新时间
       $.queryService.createUpdate("preference").set("value",nowTime).eq("key", "lineMaxTime").update(); 
     }
