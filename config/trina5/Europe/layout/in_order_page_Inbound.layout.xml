@@ -112,6 +112,7 @@
         <field use="lw-list-number" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100" enabledJs="false" />
         <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
+        <field use="lw-list-text" name="bl_no" title="提单号" titleCode="layout.in_order_line_search.bl_no" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
         <field use="lw-list-text" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_line_search.ship_line" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
         <field use="lw-list-text" name="ship_name" title="船名" titleCode="layout.in_order_line_search.ship_name" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
         <field use="lw-list-text" name="voyage_number" title="航次" titleCode="layout.in_order_line_search.voyage_number" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New'"/>
