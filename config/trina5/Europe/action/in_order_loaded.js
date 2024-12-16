@@ -158,6 +158,9 @@ common.get_loaction_type_by_lane_type = function (lane_type) {
 
 // 创建运单
 common.create_shipment = function ($, location_type_map, aux, orderRow, lineRows, type) {
+    if (!lineRows || lineRows.size() == 0) {
+        throw common.messageTransport($, "message.order_create_shipment.lines_check", "已全部配载，无法生成运单。");
+    }
     var rowshipmentNew = common.hashMap();
     rowshipmentNew.data_source = "manual";
     rowshipmentNew.last_update_date = $.now();

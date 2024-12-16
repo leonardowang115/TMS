@@ -9,21 +9,27 @@ actions.cn_shipment_gen_eu_inbound_order = function ($, namespace, request, resp
         // 随机选取出库结果中的任意一个lot去查询WMS接口【该接口暂未开发(等待WMS确认)】，查询结果中的字段[channel]如果不带[-V]字符串，则该运单认定为备货性质的海运运单，可以生成欧洲订单；
         var boxs = $.queryService.select("tm_shipment_loadbox").eq("shipment_no", rows[0].shipment_no).findAll(); // 查询数据
         var lotArray = common.arrayList();
-        lotArray.add(boxs[0].lot_no);
-        batchArray = common.eu_wms_search_interface($, null, lotArray);
-        var blArray = common.arrayList();
+        if (boxs.size() > 0) {
+            lotArray.add(boxs[0].lot_no);
+            batchArray = common.eu_wms_search_interface($, null, lotArray);
+            var blArray = common.arrayList();
 
-        for (var index = 0; index < batchArray.length; index++) {
-            if (batchArray[index].channel.indexOf("-V") == -1) {
-                blArray.add(boxs[0].bl_no);
-                break;
+            for (var index = 0; index < batchArray.length; index++) {
+                if (batchArray[index].channel.indexOf("-V") == -1) {
+                    blArray.add(boxs[0].bl_no);
+                    break;
+                }
+            }
+            if (blArray.size()) {
+                common.cn_shipment_gen_eu_order_in($, blArray);
+            }
+            else {
+                throw common.messageTransport($, "message.cn_shipment_gen_eu_inbound_order.v_check", "WMS接口中数据的channel带-V")
             }
         }
-        if (blArray.size()) {
-            common.cn_shipment_gen_eu_order_in($, blArray);
-        }
-        else{
-            throw common.messageTransport($, "message.cn_shipment_gen_eu_inbound_order.v_check", "WMS接口中数据的channel带-V")
+        else {
+            throw common.messageTransport($, "message.cn_shipment_gen_eu_inbound_order.out_check", "无出库记录")
+
         }
     }
     response.code = "refresh";
