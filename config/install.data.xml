@@ -419,7 +419,7 @@
   <choice category="lane_type_eumu" seq="100" value="direct" label="港口直发客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="PortToTransfer" label="港口发中转仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="PortToYard" label="港口发堆场" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="lane_type_eumu" seq="100" value="TransferToransfer" label="中转仓发中转仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="lane_type_eumu" seq="100" value="TransferToTransfer" label="中转仓发中转仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="TransferToYard" label="中转仓发堆场" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="YardToYard" label="堆场仓发堆场" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="YardToTransfer" label="堆场发中转仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
