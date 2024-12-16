@@ -33,11 +33,12 @@
         <field use="lw-list-label" name="releasedate" title="发放日期" titleCode="layout.eu_all_goods_view_search.releasedate" width="100" type="date"/>
         <field use="lw-list-label" name="goodsstatus" title="订单状态" titleCode="layout.eu_all_goods_view_search.goodsstatus" width="100"/>
         <field use="lw-list-label" name="expectedloadingdate" title="预期装车时间" titleCode="layout.eu_all_goods_view_search.expectedloadingdate" width="100" type="date"/>
-        <field use="lw-list-label" name="expecteddeliverydate" title="预期送达/入仓时间" titleCode="layout.eu_all_goods_view_search.actualloadingdate" width="100" type="date"/>
+        <field use="lw-list-label" name="expecteddeliverydate" title="预期送达/入仓时间" titleCode="layout.eu_all_goods_view_search.expecteddeliverydate" width="100" type="date"/>
         <field use="lw-list-label" name="actualloadingdate" title="实际装车时间间" titleCode="layout.eu_all_goods_view_search.actualloadingdate" width="100" type="date"/>
         <field use="lw-list-label" name="actualdeliverydate" title="实际送达/入仓时间" titleCode="layout.eu_all_goods_view_search.actualdeliverydate" width="100" type="date"/>
         <field use="lw-list-label" name="remarksofagent" title="代理备注" titleCode="layout.eu_all_goods_view_search.remarksofagent" width="100"/>
         <field use="lw-list-label" name="cmrstatus" title="CMRstatus" titleCode="layout.eu_all_goods_view_search.cmrstatus" width="100"/>
+        <field use="lw-list-label" name="lanetype" title="laneType" titleCode="layout.eu_all_goods_view_search.lanetype" width="100"/>
         <field use="lw-list-label" name="exist_shipment" title="是否生成运单" titleCode="layout.eu_all_goods_view_search.exist_shipment" width="100"/>
 
     </list>
