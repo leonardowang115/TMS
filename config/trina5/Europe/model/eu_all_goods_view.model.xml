@@ -37,6 +37,7 @@
         <dateTime name="actualdeliverydate" nullable="true" primaryKey="false" verboseName="实际送达/入仓时间"/>
         <string name="remarksofagent" verboseName="代理备注"  primaryKey = "false" length="100"/>
         <string name="cmrstatus" verboseName="CMRstatus"  primaryKey = "false" length="100"/>
+        <string name="lanetype" verboseName="运输段类型"  primaryKey = "false" length="100"/>
         <string name="exist_shipment" verboseName="是否生成运单"  primaryKey = "false" length="1"/>
     </fields>
 </model>
