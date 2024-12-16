@@ -151,6 +151,8 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             rowLineNew.seal_no = row.seal_no;
             rowLineNew.cn_source_port_id = row.port_of_source_location_id;
             rowLineNew.cn_source_port_name = row.port_of_source_location_name;// 国内发货港
+            rowLineNew.original_eta = row.m_eta;// 原始预计到达日期
+            rowLineNew.latest_eta = row.m_eta;// 最新预期到达日期
             $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
         });
 
@@ -171,7 +173,7 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
                 });
             }
         });
-
+        $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).eq("id", row.id).update();// 更新国内运单数据的欧洲订单号字段
     });
 }
 
@@ -270,6 +272,8 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                     rowLineNew.seal_no = row.seal_no;
                     rowLineNew.cn_source_port_id = row.port_of_source_location_id;
                     rowLineNew.cn_source_port_name = row.port_of_source_location_name;// 国内发货港
+                    rowLineNew.original_eta = row.m_eta;// 原始预计到达日期
+                    rowLineNew.latest_eta = row.m_eta;// 最新预期到达日期
                     $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
                 });
 
