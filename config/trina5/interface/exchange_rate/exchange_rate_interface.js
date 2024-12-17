@@ -59,29 +59,30 @@ tasks.get_exchange_rate = function($) {
                 returnToken = $.getSpringBean("AdapterProtocolService").output(null, "exchange_rate", erp_data_map);
                 // 记录当前页汇率信息的查询结果
                 logmsg("第"+page+"页的返回结果为---" + returnToken);
-            }
-            if (JSON.parse(returnToken).bizcode == 10000) {
-                var datas = JSON.parse(returnToken).data
-                // 遍历返回的物料数据
-                datas.forEach(function (data) {
-                    var exchange_rate_map = common.hashMap();
-                    exchange_rate_map.put('currencya', data.from_currency)
-                    exchange_rate_map.put('currencyb', data.to_currency)
-                    exchange_rate_map.put('effective_date', common.now())
-                    exchange_rate_map.put('expiration_date',common.now().plusDays(1))
-                    exchange_rate_map.put('rate', data.conversion_rate);
-                    // 将税点添加到插入列表中
-                    insert_exchange_rate_list.add(exchange_rate_map)
-                })
-                if(insert_exchange_rate_list.length>0){
-                    $.queryService.batchInsert("rate_currency_exchange", insert_exchange_rate_list);
-                    interface_log_map.put("interface_status", "10");
+                if (JSON.parse(returnToken).bizcode == 10000) {
+                    var datas = JSON.parse(returnToken).data
+                    // 遍历返回的物料数据
+                    datas.forEach(function (data) {
+                        var exchange_rate_map = common.hashMap();
+                        exchange_rate_map.put('currencya', data.from_currency)
+                        exchange_rate_map.put('currencyb', data.to_currency)
+                        exchange_rate_map.put('effective_date', common.now())
+                        exchange_rate_map.put('expiration_date',common.now().plusDays(1))
+                        exchange_rate_map.put('rate', data.conversion_rate);
+                        // 将税点添加到插入列表中
+                        insert_exchange_rate_list.add(exchange_rate_map)
+                    })
+                    if(insert_exchange_rate_list.length>0){
+                        $.queryService.batchInsert("rate_currency_exchange", insert_exchange_rate_list);
+                        interface_log_map.put("interface_status", "10");
+                    }
+                    else{
+                        interface_log_map.put("error_message",returnToken.msg);	//异常信息
+                        interface_log_map.put("interface_status","20");	//接口状态-异常
+                    }
                 }
-                else{
-                    interface_log_map.put("error_message",returnToken.msg);	//异常信息
-                    interface_log_map.put("interface_status","20");	//接口状态-异常
-                }
             }
+
             // 所有页的汇率信息查询成功后，记录总页数
             logmsg("查询的总页数为" + totalPages);
         }
