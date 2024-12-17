@@ -33,10 +33,12 @@ tasks.get_organization_information = function($) {
                     organization_information_map.put("erp_id",data.organizationId);
                     organization_information_map.put("name",data.name);
                     organization_information_map.put("code",data.code);
+                    organization_information_map.put("data_source","ERP接口");
                     insert_organization_information_list.add(organization_information_map)
                 }
             })
-            if(insert_exchange_rate_list.length>0){
+
+            if(insert_organization_information_list.length>0){
                 $.queryService.batchInsert("md_clearing_company", insert_organization_information_list);
             }else{
                 interface_log_map.put("error_message",returnToken.msg);	//异常信息
