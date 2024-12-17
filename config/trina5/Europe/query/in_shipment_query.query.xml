@@ -9,5 +9,5 @@
     <string name="source_type" isExp="true" dbColumn="''"/>
     <string name="dest_type" isExp="true" dbColumn="''"/>
     <join name="execbu" model="md_org_businessunit_query" localKey="execute_bu" referKey="code" fetch="name"/>
-    <join name="agg" model="eu_shipment_listagg_view" localKey="id" referKey="shipment_id" fetch="order_nos,lot_nos,customer_pi_nos,owners,products,inter_company_pos,locations"/>
+    <join name="agg" model="eu_shipment_listagg_view" localKey="id" referKey="shipment_id" fetch="order_nos,lot_nos,customer_pi_nos,owners,products,inter_company_pos,locations,booking_nos,bl_nos,container_nos"/>
 </query>

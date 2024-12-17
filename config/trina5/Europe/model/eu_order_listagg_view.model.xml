@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" dbTable="eu_order_listagg_view" verboseName="欧洲订单拼接查询字符串">
+    <fields>
+        <bigInteger name="order_id" verboseName="运单ID" primaryKey="true"/>
+        <string name="order_no" verboseName="TMS运单号" length="100" titleCode="model.eu_order_listagg_view.shipment_no" nullable="false" />
+        <decimal name="qty" verboseName="数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order_listagg_view.qty" />
+        <decimal name="volumn" verboseName="体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order_listagg_view.volumn" />
+        <decimal name="weight" verboseName="毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order_listagg_view.weight" />
+        <decimal name="line_mw" verboseName="功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_order_listagg_view.line_mw" />
+        <string name="lot_nos" verboseName="批次号" length="1000" titleCode="model.eu_order_listagg_view.truck_mode" />
+        <string name="products" verboseName="产品" length="1000" titleCode="model.eu_order_listagg_view.truck_mode" />
+        <string name="inter_company_pos" verboseName="inter_company_po" length="1000" titleCode="model.eu_order_listagg_view.inter_company_pos" />
+        <string name="locations" verboseName="location" length="1000" titleCode="model.eu_order_listagg_view.truck_mode" />
+        <string name="booking_nos" verboseName="订舱号" length="1000" titleCode="model.eu_order_listagg_view.booking_nos" />
+        <string name="bl_nos" verboseName="提单号" length="1000" titleCode="model.eu_order_listagg_view.bl_nos" />
+        <string name="container_nos" verboseName="集装箱号" length="1000" titleCode="model.eu_order_listagg_view.container_nos" />
+    </fields>
+</model>

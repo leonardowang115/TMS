@@ -192,10 +192,13 @@
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
 
-    <field use="lw-list-hidden" name="lot_nos" title="行批次Lot" titleCode="layout.in_order_search.lot_nos" width="150"/>
-    <field use="lw-list-hidden" name="locations" title="行Location" titleCode="layout.in_order_search.locations" width="150"/>
-    <field use="lw-list-hidden" name="inter_company_pos" title="行PO" titleCode="layout.in_order_search.inter_company_pos" width="150"/>
-    <field use="lw-list-hidden" name="products" title="行产品类型" titleCode="layout.in_order_search.products" width="150"/>
+    <field use="lw-list-hidden" name="agg__lot_nos" title="批次Lot" titleCode="layout.in_order_search.lot_nos" width="150"/>
+    <field use="lw-list-hidden" name="agg__locations" title="Location" titleCode="layout.in_order_search.locations" width="150"/>
+    <field use="lw-list-hidden" name="agg__inter_company_pos" title="PO" titleCode="layout.in_order_search.inter_company_pos" width="150"/>
+    <field use="lw-list-hidden" name="agg__products" title="产品类型" titleCode="layout.in_order_search.products" width="150"/>
+    <field use="lw-list-hidden" name="agg__booking_nos" title="订舱号" titleCode="layout.in_order_search.booking_nos" width="150"/>
+    <field use="lw-list-hidden" name="agg__bl_nos" title="提单号" titleCode="layout.in_order_search.bl_nos" width="150"/>
+    <field use="lw-list-hidden" name="agg__container_nos" title="集装箱号" titleCode="layout.in_order_search.container_nos" width="150"/>
     <!-- <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
     <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/> -->
     <!-- <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/> -->
