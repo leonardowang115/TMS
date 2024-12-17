@@ -19,7 +19,7 @@ common.so_order_header_to_erp = function ($, orgId) {
   logger.info("=========newTimeString============="+newTimeString);
    var rowMap = common.hashMap();
        rowMap.put("lastUpdateDateFrom",headTime.value);//"2024-04-01 09:10:44"
-       rowMap.put("pageSize",1000);
+       rowMap.put("pageSize",3000);
        rowMap.put("orgId", orgId);
        rowMap.put("pageNum",1);
        rowMap.put("lastUpdateDateTo",newTimeString);
@@ -108,7 +108,7 @@ common.so_order_line_to_erp = function ($, orgId) {
    var newTimeString = common.TimeStampToDataStr(endUpdate);
    var rowMap = common.hashMap();
        rowMap.put("lastUpdateDateFrom",lineTime.value);//"2024-04-01 09:10:44"
-       rowMap.put("pageSize",1000);
+       rowMap.put("pageSize",3000);
        rowMap.put("orgId",orgId);
        rowMap.put("pageNum",1);
        rowMap.put("lastUpdateDateTo",newTimeString);//"2024-04-03 09:10:44"
