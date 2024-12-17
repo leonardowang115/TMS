@@ -153,7 +153,7 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             rowLineNew.bl_no = row.bl_no;
             rowLineNew.inter_company_po = row.pi_no;// PO号 
             rowLineNew.booking_no = row.booking_no //订舱号
-            rowOrderNew.customer_pi_no = row.pi_number;
+            rowOrderNew.customer_pi_no = line.pi_number;
             var m_vsl_voy = row.m_vsl_voy.trim();
             var lo = m_vsl_voy.lastIndexOf("/");
             if (lo == -1) {
@@ -172,16 +172,15 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             rowLineNew.container_type = row.container_no;
             rowLineNew.container_no = row.container_no;
             rowLineNew.seal_no = row.seal_no;
-            rowLineNew.cn_source_port_id = row.port_of_source_location_id;
-            rowLineNew.cn_source_port_name = row.port_of_source_location_name;// 国内发货港
+            rowLineNew.cn_source_port_id = row.source_location_id;
+            rowLineNew.cn_source_port_name = row.source_location_name.replace("TRINA.","");// 国内发货港
             rowLineNew.original_eta = row.m_eta;// 原始预计到达日期
             rowLineNew.latest_eta = row.m_eta;// 最新预期到达日期
             rowLineNew.source_port_etd = row.m_etd;
             rowLineNew.source_port_atd = row.m_atd;
             $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
         });
-
-        $.queryService.createUpdate("in_order").set("customer_pi_no", rowOrderNew.customer_pi_no).eq("id", rowOrderNew.id).update();// 更新数据
+        $.queryService.update("in_order", rowOrderNew);// 更新整行数据
         var url = $.getStringPreference("Phase4Host", "http://172.22.2.118:8080") + "/handler/fileDownload?path=";
         var attrs = $.queryService.select("tm_lw_pod").eq("shipment_no", row.shipment_no).findAll(); // 查询数据
         attrs.forEach(function (attr) {
@@ -199,6 +198,7 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
                 });
             }
         });
+        common.update_order_total($, rowOrderNew);
         $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).eq("id", row.id).update();// 更新国内运单数据的欧洲订单号字段
     });
 }
@@ -332,15 +332,16 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                     rowLineNew.container_type = row.container_no;
                     rowLineNew.container_no = row.container_no;
                     rowLineNew.seal_no = row.seal_no;
-                    rowLineNew.cn_source_port_id = row.port_of_source_location_id;
-                    rowLineNew.cn_source_port_name = row.port_of_source_location_name;// 国内发货港
+                    rowLineNew.cn_source_port_id = row.source_location_id;
+                    rowLineNew.cn_source_port_name = row.source_location_name.replace("TRINA.","");// 国内发货港
                     rowLineNew.original_eta = row.m_eta;// 原始预计到达日期
                     rowLineNew.latest_eta = row.m_eta;// 最新预期到达日期
                     rowLineNew.source_port_etd = row.m_etd;
                     rowLineNew.source_port_atd = row.m_atd;
+                    rowOrderNew.customer_pi_no = line.pi_number;
                     $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
                 });
-
+                $.queryService.update("in_order", rowOrderNew);// 更新整行数据
                 var url = $.getStringPreference("Phase4Host", "http://172.22.2.118:8080") + "/handler/fileDownload?path=";
                 var attrs = $.queryService.select("tm_lw_pod").eq("shipment_no", row.shipment_no).findAll(); // 查询数据
                 attrs.forEach(function (attr) {
@@ -358,6 +359,7 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                         });
                     }
                 });
+                common.update_order_total($, rowOrderNew);
                 $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).eq("bl_no", bl).eq("shipment_type", "3").eq("sales_area", "EU").update();// 更新国内运单数据的欧洲订单号字段
             }
         } else {
