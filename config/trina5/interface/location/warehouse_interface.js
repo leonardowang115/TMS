@@ -19,7 +19,7 @@ httpHandlers.warehouse_address = {
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
+               throw "报文信息为空";
             }
             var row = JSON.parse(jsonText);
             //=========获取json中的参数============
@@ -37,27 +37,27 @@ httpHandlers.warehouse_address = {
             var description = row.Description;//详细地址
          //检查数据是否为空，因数据必填
         if (common.isNullOrEmptyNew(LocationXid)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.locationXid")
+            throw "仓库编码不能为空";
           }else if (common.isNullOrEmptyNew(SyncIdentifier)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.syncIdentifier")
+            throw "同步标识不能为空";
           }else if (common.isNullOrEmptyNew(LocationName)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.locationName")
+            throw "仓库名称不能为空";
           }else if (common.isNullOrEmptyNew(isActive)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.isActive")
+            throw "是否启用不能为空";
           }else if (common.isNullOrEmptyNew(PutawayZone)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.putawayzone")
+            throw "库区编码不能为空";
           }else if (common.isNullOrEmptyNew(descr)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.descr")
+            throw "库区名称不能为空";
           }else if (isActive != 'Y' && isActive != 'N') {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.isActive_err")
+            throw "是否启用填写错误";
           }else if (common.isNullOrEmptyNew(type)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.type")
+            throw "类型不能为空";
           }else if (common.isNullOrEmptyNew(country)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.country")
+            throw "国家不能为空";
           }else if (common.isNullOrEmptyNew(province)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.province")
+            throw "省份不能为空";
           }else if (common.isNullOrEmptyNew(description)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.description")
+            throw "详细地址不能为空";
           }
          //===========更新标识信息，业务判断============
          // 3、根据同步标识符执行操作
@@ -76,8 +76,7 @@ httpHandlers.warehouse_address = {
             warehouseMap.putAll(wmsMap);//相同参数赋值仓库map
          if ("I".equals(SyncIdentifier)){//新增
             if (warehouseData > 0) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.new_err", args, "默认内容");                   
-
+                throw "新增状态下，库区编码已存在["+PutawayZone+"]";  
               }else {
                   //新增库位信息
                   wmsMap.put("type","warehouse_area"); //仓库类别:库区(warehouse_area)
@@ -130,12 +129,12 @@ httpHandlers.warehouse_address = {
 
          }else if("D".equals(SyncIdentifier)){//删除/作废
             if (warehouseData <= 0) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.delete_err", args, "默认内容");                   
+                throw "删除状态下，库区编码不存在["+PutawayZone+"]";               
             }else{
                 $.queryService.createUpdate("md_location").set("is_active","N").eq("code",PutawayZone).update();
             }
          }else{
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.warehouse_address.syncIdentifier_err")
+            throw "同步标识错误";
          }
             //定义返回数据参数
              dataMap.put("code",'200');

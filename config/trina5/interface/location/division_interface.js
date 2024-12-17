@@ -17,7 +17,7 @@ httpHandlers.china_district_division = {
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
+                throw "报文信息为空";
             }
             var row = JSON.parse(jsonText);
             //=========获取json中的参数============
@@ -147,7 +147,7 @@ httpHandlers.province_division = {
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
+                throw "报文信息为空";
             }
             var row = JSON.parse(jsonText);
             //=========获取json中的参数============
@@ -241,7 +241,7 @@ httpHandlers.country_division = {
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
+                throw "报文信息为空";
             }
             var row = JSON.parse(jsonText);
             //=========获取json中的参数============

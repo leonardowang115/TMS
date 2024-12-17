@@ -16,16 +16,16 @@ httpHandlers.hih_to_tms_order_status= {
            //logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
-                throw "报文信息为空"
+                throw "报文信息为空";
             }
             var row = JSON.parse(jsonText);         
             //为空判断
             if(common.isNullOrEmptyNew(row.deliveryId)){
-               throw "SNID不能为空"
+               throw "SNID不能为空";
             }else if(common.isNullOrEmptyNew(row.status)){
-               throw "状态信息不能为空"
+               throw "状态信息不能为空";
             }else if(common.isNullOrEmptyNew(row.whseid)){
-               throw "仓库ID不能为空"
+               throw "仓库ID不能为空";
             }
             //=========获取json中的参数============
             var deliveryId = row.deliveryId;//SNID
@@ -124,14 +124,14 @@ httpHandlers.wms_to_tms_rma_order= {
             jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
            //增加报文原始信息存储
            if (common.isNullOrEmptyNew(jsonText)) {
-               throw "报文信息为空"
+               throw "报文信息为空";
            }
            var row = JSON.parse(jsonText);         
            //为空判断
            if(common.isNullOrEmptyNew(row.ReleaseOrder)){
-               throw "SNID不能为空"
+               throw "SNID不能为空";
             }else if(common.isNullOrEmptyNew(row.RMANo)){
-               throw "RMA指令编号不能为空"
+               throw "RMA指令编号不能为空";
             }
          //=========获取json中的参数============
            var headMap = common.hashMap();
@@ -158,7 +158,7 @@ httpHandlers.wms_to_tms_rma_order= {
             if(data==0){
                $.queryService.insert("eu_rma_order",headMap);
             }else{
-               throw "SNID["+row.ReleaseOrder+"]已经存在，请勿重复传输"           
+               throw "SNID["+row.ReleaseOrder+"]已经存在，请勿重复传输";         
              }       
             //===明细===
             var ItemList = row.ItemList;//明细数据
