@@ -16,7 +16,7 @@ httpHandlers.pack_information= {
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
+               throw "报文信息为空";
             }
             logger.info("jsonText============:"+jsonText)
             var row = JSON.parse(jsonText); 
@@ -46,29 +46,29 @@ httpHandlers.pack_information= {
             logger.info("=====palletNumber===="+palletNumber)
             //判断数据是否为空
             if (common.isNullOrEmptyNew(srmId)) {
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.srm_id")
+               throw "SRM唯一标识不能为空";
             } else if(common.isNullOrEmptyNew(palletNumber)){
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.pallet_mumber")
+               throw "托盘号不能为空";
             }else if(common.isNullOrEmptyNew(businessType)){
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.business_type")
+               throw "业务类型不能为空";
             }else if(common.isNullOrEmptyNew(projectCode)){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_code")
+                throw "项目编码不能为空";
              }else if(common.isNullOrEmptyNew(packageType)){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.package_type")
+                throw "包装类型不能为空";
              }else if(common.isNullOrEmptyNew(totalWeight)){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.total_weight")
+                throw "毛重/按件不能为空";
              }else if(common.isNullOrEmptyNew(volumePerPallet)){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.volume_per_pallet")
+                throw "体积不能为空";
              }else if(common.isNullOrEmptyNew(length)){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.length")
+                throw "长不能为空";
              }else if(common.isNullOrEmptyNew(width)){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.width")
+                throw "宽不能为空"
              }else if(common.isNullOrEmptyNew(height)){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.height")
+                throw "高不能为空";
              }else if(common.isNullOrEmptyNew(supplier)){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier")
+                throw "供应商不能为空";
              }else if(common.isNullOrEmptyNew(sourceLocationName)){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name")
+                throw "提货地址不能为空";
              }
          //===========更新标识信息，业务判断============
          var gkMap = common.hashMap();
@@ -104,13 +104,13 @@ httpHandlers.pack_information= {
               var dataM = $.queryService.select("tm_pack_information").eq("srm_id",srmId).findAll("id");
               if(syncIdentifier=="I"){//==新增==
                   if(dataM.size()>0){
-                      throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.new_status");
+                      throw "新增状态下，托盘号已存在";
                   }
                 $.queryService.insert("tm_pack_information",gkMap);
                 mianId=gkMap.id;
               }else if(syncIdentifier=="U"){//==更新==
                   if(dataM.size()==0){
-                     throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.update_status"); 
+                     throw "更新状态下，托盘号不存在，请先发送新增"; 
                   }
                 $.queryService.createUpdate("tm_pack_information").set(gkMap).eq("srm_id", srmId).update(); 
                 //更新状态下: 明细是重新发送，原数据需要全部删除。重新插入。
@@ -121,17 +121,17 @@ httpHandlers.pack_information= {
              //====明细数据=====
               DataList.forEach(function(row){
                 if(common.isNullOrEmptyNew(row.lineId)){
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.line_id")
+                    throw "行id不能为空";
                  }else if(common.isNullOrEmptyNew(row.itemGoods)){
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.product_name")
+                    throw "料号不能为空";
                  }else if(common.isNullOrEmptyNew(row.qty)){
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.qty")
+                    throw "数量不能为空";
                  }else if(common.isNullOrEmptyNew(row.nw)){
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.nw")
+                    throw "净重不能为空";
                  }else if(common.isNullOrEmptyNew(row.gw)){
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.gw")
+                    throw "毛重不能为空";
                  }else if(common.isNullOrEmptyNew(row.weightPer)){
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.weight_per")
+                    throw "单支重量不能为空";
                  }
                  var detailMap = common.hashMap();
                      detailMap.put("line_id",row.lineId);//行

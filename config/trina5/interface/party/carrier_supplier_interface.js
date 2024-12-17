@@ -18,7 +18,7 @@ httpHandlers.customer_supplier_basic= {
            //logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
+                throw "报文信息为空";
             }
           
             var rowDate = common.base64String(jsonText);//解密报文信息
