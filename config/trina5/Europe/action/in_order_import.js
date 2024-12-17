@@ -131,6 +131,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.dest_location_contact = row.order__dest_location_contact;
             rowNew.dest_location_contact_tel = row.order__dest_location_contact_tel;
             rowNew.dest_location_contact_email = row.order__dest_location_contact_email;
+            rowNew.discharge_port_id = row.order__discharge_port_id;
+            rowNew.discharge_port_name = row.order__discharge_port_name;
             rowNew.owner_remark = row.order__owner_remark;
             rowNew.request_release_date = row.order__request_release_date;
             rowNew.agent_import = row.order__agent_import;
@@ -182,6 +184,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.wms_stock = row.order__wms_stock;
             rowNew.release_count = row.order__release_count;
             rowNew.lane_type = row.order__lane_type;
+            rowNew.discharge_port_id = rowNew.discharge_port_id || row.order__discharge_port_id;
+            rowNew.discharge_port_name = rowNew.discharge_port_name || row.order__discharge_port_name;
             // rowNew.agent_sys_status = "New";
             // rowNew.bu = "EUMU";
             // orderRow.channel = row.order__channel;
@@ -479,6 +483,8 @@ common.order_import_check = function ($, import_data) {
                 import_data.latest_eta = shipmentrow.latest_eta;
                 import_data.cn_source_port_id = shipmentrow.port_of_source_location_id;
                 import_data.cn_source_port_name = shipmentrow.port_of_source_location_name;
+                import_data.order__discharge_port_id = shipmentrow.dest_location_id;
+                import_data.order__discharge_port_name = shipmentrow.dest_location_name;
             }
         }
     }
