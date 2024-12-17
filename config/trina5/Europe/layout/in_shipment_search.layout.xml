@@ -159,7 +159,7 @@
     <field use="lw-list-hidden" name="agg__owners" title="owner" titleCode="layout.in_shipment_search.owners" width="150"/>
     <field use="lw-list-hidden" name="agg__lot_nos" title="Lot" titleCode="layout.in_shipment_search.lot_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__locations" title="Location" titleCode="layout.in_shipment_search.locations" width="150"/>
-    <field use="lw-list-hidden" name="agg__inter_company_pos" title="PO" titleCode="layout.in_shipment_search.inter_company_pos" width="150"/>
+    <!-- <field use="lw-list-hidden" name="agg__inter_company_pos" title="PO" titleCode="layout.in_shipment_search.inter_company_pos" width="150"/> -->
     <field use="lw-list-hidden" name="agg__products" title="产品类型" titleCode="layout.in_shipment_search.products" width="150"/>
     <field use="lw-list-hidden" name="agg__booking_nos" title="订舱号" titleCode="layout.in_shipment_search.booking_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__bl_nos" title="提单号" titleCode="layout.in_shipment_search.bl_nos" width="150"/>
