@@ -83,7 +83,7 @@
             var masterFilter = {};
             masterFilter.logic = "1";
             masterFilter.restrictions=[
-              {"num":1, "name":"type", "restriction":"in", "value":"location,transportation,warehouse"}
+              {"num":1, "name":"type", "restriction":"in", "value":"port"}
             ];
             return masterFilter;
             %>
