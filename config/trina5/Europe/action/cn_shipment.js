@@ -159,16 +159,16 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             if (lo == -1) {
                 lo = m_vsl_voy.lastIndexOf(" ");
                 if (lo == -1) {
-                    rowLineNew.ship_line = m_vsl_voy.trim();
+                    rowLineNew.ship_name = m_vsl_voy.trim();
                 } else {
-                    rowLineNew.ship_line = m_vsl_voy.substring(0, lo).trim();
-                    rowLineNew.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                    rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
+                    rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                 }
             } else {
-                rowLineNew.ship_line = m_vsl_voy.substring(0, lo).trim();
-                rowLineNew.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
+                rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
             }
-            rowLineNew.voyage_number = row.voyage_number;
+            // rowLineNew.ship_line = m_vsl_voy.trim();
             rowLineNew.container_type = row.container_no;
             rowLineNew.container_no = row.container_no;
             rowLineNew.seal_no = row.seal_no;
@@ -319,16 +319,15 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                     if (lo == -1) {
                         lo = m_vsl_voy.lastIndexOf(" ");
                         if (lo == -1) {
-                            rowLineNew.ship_line = m_vsl_voy.trim();
+                            rowLineNew.ship_name = m_vsl_voy.trim();
                         } else {
-                            rowLineNew.ship_line = m_vsl_voy.substring(0, lo).trim();
-                            rowLineNew.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                            rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
+                            rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                         }
                     } else {
-                        rowLineNew.ship_line = m_vsl_voy.substring(0, lo).trim();
-                        rowLineNew.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                        rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
+                        rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                     }
-                    rowLineNew.voyage_number = row.voyage_number;
                     rowLineNew.container_type = row.container_no;
                     rowLineNew.container_no = row.container_no;
                     rowLineNew.seal_no = row.seal_no;

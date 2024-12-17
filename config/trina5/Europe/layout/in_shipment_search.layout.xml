@@ -1,4 +1,4 @@
-<layout name="in_shipment_search" title="运单查询" titleCode="layout.in_shipment_search" use="lw-search-layout" loadData="true" pageLayout="in_shipment_page" query="in_shipment_query" keyFields="shipment_no,agent_shipment_no,agg__order_nos,agg__owners,agg__lot_nos,agg__locations,agg__products,agg__booking_nos,agg__bl_nos,agg__container_nos">
+<layout name="in_shipment_search" title="运单查询" titleCode="layout.in_shipment_search" use="lw-search-layout" loadData="true" pageLayout="in_shipment_page" query="in_shipment_query" keyFields="shipment_no,agent_shipment_no,agg__order_nos,agg__owners,agg__lot_nos,agg__locations,agg__products,agg__booking_nos,agg__bl_nos,agg__container_nos,agg__customer_pi_nos">
   <dataset name="insert_event_dataset" create="true">
     <fields>
       <bigInteger name="shipment_id" defaultValue=""/>
@@ -164,6 +164,8 @@
     <field use="lw-list-hidden" name="agg__booking_nos" title="订舱号" titleCode="layout.in_shipment_search.booking_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__bl_nos" title="提单号" titleCode="layout.in_shipment_search.bl_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__container_nos" title="集装箱号" titleCode="layout.in_shipment_search.container_nos" width="150"/>
+    <field use="lw-list-hidden" name="agg__customer_pi_nos" title="集装箱号" titleCode="layout.in_shipment_search.customer_pi_nos" width="150"/>
+    
     <!-- <field use="lw-list-date" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_shipment_search.last_update_date" width="120" type="date" enabled="false"/> -->
     <!-- <field use="lw-list-select" name="order_type" title="订单类型" titleCode="layout.in_shipment_search.order_type" width="100" category="order_type_eumu" enabled="false"/> -->
     <!-- <field use="lw-list-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_search.sour_location_type" width="100" category="location_type_eumu" enabled="false"/> -->

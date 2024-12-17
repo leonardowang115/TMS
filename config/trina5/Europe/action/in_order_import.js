@@ -470,16 +470,15 @@ common.order_import_check = function ($, import_data) {
                 if (lo == -1) {
                     lo = m_vsl_voy.lastIndexOf(" ");
                     if (lo == -1) {
-                        import_data.ship_line = m_vsl_voy.trim();
+                        import_data.ship_name = m_vsl_voy.trim();
                     } else {
-                        import_data.ship_line = m_vsl_voy.substring(0, lo).trim();
-                        import_data.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                        import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
+                        import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                     }
                 } else {
-                    import_data.ship_line = m_vsl_voy.substring(0, lo).trim();
-                    import_data.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                    import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
+                    import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                 }
-                import_data.voyage_number = shipmentrow.voyage_number;
                 import_data.container_type = shipmentrow.container_no;
                 import_data.container_no = shipmentrow.container_no;
                 import_data.seal_no = shipmentrow.seal_no;
