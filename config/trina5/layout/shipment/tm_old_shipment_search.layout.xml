@@ -111,8 +111,8 @@
             <dataset name="line" query="tm_lw_pod" master="true" dynamic="true">
                 <restriction shipment_no.in.1="!var a= $$.tm_old_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
-            <toolbar use="lw-search-form">
-            </toolbar>
+            <!--<toolbar use="lw-search-form">
+            </toolbar>-->
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no">
                 <field use="lw-list-label" width="110" name="shipment_no" title="运单号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="pod_no" title="货单编号" ignoreNameCheck="true"/>
@@ -137,8 +137,8 @@
             <dataset name="line2" query="tm_shipment_loadbox" master="true" dynamic="true">
                 <restriction shipment_no.in.1="!var a= $$.tm_old_shipment_search.selection;var c='NO_DATA';a.forEach(function(row){if(c=='NO_DATA'){c=row.shipment_no}else{c=c+','+row.shipment_no}});console.log('c=====',c);console.log('$$=====',$$);c;"/>
             </dataset>
-            <toolbar use="lw-search-form">
-            </toolbar>
+           <!-- <toolbar use="lw-search-form">
+            </toolbar>-->
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipmentid">
                 <field name="shipment_no" title="运单号" width="180" use="lw-list-label" ignoreNameCheck="true"/>
                 <field name="parcel_zone" title="区域" use="lw-list-label" width="150" ignoreNameCheck="true"/>

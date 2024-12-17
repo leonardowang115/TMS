@@ -2,11 +2,18 @@ window.logwire = {
 
     loadDivisions: false,
 
-    login: {
-        title: '',
-        useDefaultUser: false
-    },
 
+	 login: {
+		title: '',
+		headerLogoImage: "/assets/img/trina_dl.png",
+		headerLogoStyle: {
+			width: "100%",
+			height: "100px",
+			marginLeft: "58px",
+			backgroundPosition: "left center",
+			backgroundColor: "transparent",
+		}
+	},
     console: {
         title: '',
 		image: '/assets/img/trina_log.png',
