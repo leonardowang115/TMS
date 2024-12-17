@@ -291,19 +291,21 @@ common.order_data_toJson = function ($, request, data) {
         }
 
     });
-    data.blArr.forEach(function (attachment) {
-        if (attachment.attachment) {
-            var file_list = attachment.attachment.split("|");
-            file_list.forEach(function (file) {
-                var attachment_row = common.hashMap();
-                attachment_row.attachmentLineNo = attachment.bl_no;
-                attachment_row.attachmentType = attachment.attachment_type;
-                var file_split = file.split("=");
-                attachment_row.attachment = down_api + file_split[1];
-                attachmentArray.add(attachment_row);
-            });
-        }
-    });
+    if (data.blArr) {
+        data.blArr.forEach(function (attachment) {
+            if (attachment.attachment) {
+                var file_list = attachment.attachment.split("|");
+                file_list.forEach(function (file) {
+                    var attachment_row = common.hashMap();
+                    attachment_row.attachmentLineNo = attachment.bl_no;
+                    attachment_row.attachmentType = attachment.attachment_type;
+                    var file_split = file.split("=");
+                    attachment_row.attachment = down_api + file_split[1];
+                    attachmentArray.add(attachment_row);
+                });
+            }
+        });
+    }
     if (attachmentArray.size() > 0) {
         row.orderAttachmentList = attachmentArray;
     }
@@ -514,20 +516,21 @@ common.order_data_toJson_es2 = function ($, data) {
         }
 
     });
-
-    data.blArr.forEach(function (attachment) {
-        if (attachment.attachment) {
-            var file_list = attachment.attachment.split("|");
-            file_list.forEach(function (file) {
-                var attachment_row = common.hashMap();
-                attachment_row.attachmentLineNo = attachment.bl_no;
-                attachment_row.attachmentType = attachment.attachment_type;
-                var file_split = file.split("=");
-                attachment_row.attachment = down_api + file_split[1];
-                attachmentArray.add(attachment_row);
-            });
-        }
-    });
+    if (data.blArr) {
+        data.blArr.forEach(function (attachment) {
+            if (attachment.attachment) {
+                var file_list = attachment.attachment.split("|");
+                file_list.forEach(function (file) {
+                    var attachment_row = common.hashMap();
+                    attachment_row.attachmentLineNo = attachment.bl_no;
+                    attachment_row.attachmentType = attachment.attachment_type;
+                    var file_split = file.split("=");
+                    attachment_row.attachment = down_api + file_split[1];
+                    attachmentArray.add(attachment_row);
+                });
+            }
+        });
+    }
     if (attachmentArray.size() > 0) {
         row.orderAttachmentList = attachmentArray;
     }
