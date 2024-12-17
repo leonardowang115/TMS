@@ -154,7 +154,13 @@
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
     <field use="lw-list-label" name="insert_user_common_name" title="创建人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
-
+    
+    <field use="lw-list-hidden" name="agg__order_nos" title="订单号" titleCode="layout.in_shipment_search.order_nos" width="150"/>
+    <field use="lw-list-hidden" name="agg__owners" title="owner" titleCode="layout.in_shipment_search.owners" width="150"/>
+    <field use="lw-list-hidden" name="agg__lot_nos" title="Lot" titleCode="layout.in_shipment_search.lot_nos" width="150"/>
+    <field use="lw-list-hidden" name="agg__locations" title="Location" titleCode="layout.in_shipment_search.locations" width="150"/>
+    <field use="lw-list-hidden" name="agg__inter_company_pos" title="PO" titleCode="layout.in_shipment_search.inter_company_pos" width="150"/>
+    <field use="lw-list-hidden" name="agg__products" title="产品类型" titleCode="layout.in_shipment_search.products" width="150"/>
     <!-- <field use="lw-list-date" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_shipment_search.last_update_date" width="120" type="date" enabled="false"/> -->
     <!-- <field use="lw-list-select" name="order_type" title="订单类型" titleCode="layout.in_shipment_search.order_type" width="100" category="order_type_eumu" enabled="false"/> -->
     <!-- <field use="lw-list-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_search.sour_location_type" width="100" category="location_type_eumu" enabled="false"/> -->
