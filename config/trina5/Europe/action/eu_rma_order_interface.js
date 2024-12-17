@@ -16,16 +16,16 @@ httpHandlers.hih_to_tms_order_status= {
            //logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
+                throw "报文信息为空"
             }
             var row = JSON.parse(jsonText);         
             //为空判断
             if(common.isNullOrEmptyNew(row.deliveryId)){
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.hih_to_tms_order_status.deliveryId")
+               throw "SNID不能为空"
             }else if(common.isNullOrEmptyNew(row.status)){
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.hih_to_tms_order_status.status")
+               throw "状态信息不能为空"
             }else if(common.isNullOrEmptyNew(row.whseid)){
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.hih_to_tms_order_status.whseid")
+               throw "仓库ID不能为空"
             }
             //=========获取json中的参数============
             var deliveryId = row.deliveryId;//SNID
@@ -42,7 +42,7 @@ httpHandlers.hih_to_tms_order_status= {
             var dataList = $.queryService.select("eu_rma_order").eq("release_order",deliveryId).ne("is_cancel","1").find();
              if(dataList ==null){
                 var args= [deliveryId];
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.hih_to_tms_order_status.statusRepeat", args, "默认内容"); 
+                throw "SNID["+deliveryId+"]不存在,请先下发订单"; 
              }else{
                 if(status=="Invalid"){
                   hihMap.put("is_cancel","1"); //取消状态，删除
@@ -50,7 +50,7 @@ httpHandlers.hih_to_tms_order_status= {
                 if(dataList.status!="Completed"){
                   $.queryService.createUpdate("eu_rma_order").set(hihMap).eq("release_order", deliveryId).ne("is_cancel","1").update(); 
                 }else{
-                  throw $.getProject().getMessageSourceAccessor().getMessage("response.hih_to_tms_order_status.finish") 
+                  throw "该订单已经完成,无法修改状态"; 
                 }
              }   
           //定义返回数据参数
@@ -83,8 +83,8 @@ httpHandlers.hih_to_tms_order_status.transaction = true
 * @param $ orderStatusList 订单状态数组;
 * @auth hss 20241210
 */
-common.rma_order_status_forward_hih = function ($, orderList) {
-   logger.info("===rma_order_status_forward_hih===");
+common.rma_order_status_forward_wms = function ($, orderList) {
+   logger.info("===rma_order_status_forward_wms===");
      //循环获取数据
      orderList.forEach(function(aux){
         var statusMap = common.hashMap();  
@@ -96,6 +96,10 @@ common.rma_order_status_forward_hih = function ($, orderList) {
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "order_status_forward_hih",statusMap);
          logger.info("result==="+result);
+         result= JSON.parse(result);
+         if(result.status==0){
+            result.code=200
+         }
       //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","order_status_forward_hih","欧洲-RMA订单反馈转发WMS接口",common.toJson(statusMap),result,"WMS") 
      });  
@@ -120,14 +124,14 @@ httpHandlers.wms_to_tms_rma_order= {
             jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
            //增加报文原始信息存储
            if (common.isNullOrEmptyNew(jsonText)) {
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.httpHandlers.message_is_null")
+               throw "报文信息为空"
            }
            var row = JSON.parse(jsonText);         
            //为空判断
            if(common.isNullOrEmptyNew(row.ReleaseOrder)){
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.wms_to_tms_order.ReleaseOrder")
+               throw "SNID不能为空"
             }else if(common.isNullOrEmptyNew(row.RMANo)){
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.wms_to_tms_order.RMANo")
+               throw "RMA指令编号不能为空"
             }
          //=========获取json中的参数============
            var headMap = common.hashMap();
@@ -154,9 +158,8 @@ httpHandlers.wms_to_tms_rma_order= {
             if(data==0){
                $.queryService.insert("eu_rma_order",headMap);
             }else{
-               var args= [row.ReleaseOrder];
-               throw $.getProject().getMessageSourceAccessor().getMessage("response.wms_to_tms_order.ReleaseOrderRepeat", args, "默认内容"); 
-            }       
+               throw "SNID["+row.ReleaseOrder+"]已经存在，请勿重复传输"           
+             }       
             //===明细===
             var ItemList = row.ItemList;//明细数据
             ItemList.forEach(function(aux){
@@ -257,11 +260,11 @@ common.rma_order_forward_hih = function ($, orderList) {
             logger.info("==="+common.toJson(shipmentMap))
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "rma_order_wms_interface",shipmentMap);
+         logger.info("result==="+result);
          result= JSON.parse(result);
          if(result.status==200){
             result.code=200
          }
-         logger.info("result==="+result);
       //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",shipmentMap,result,"HIH")       
      };  
