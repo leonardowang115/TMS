@@ -9,7 +9,7 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="130" name="org_id" title="订单ORG_ID" titleCode="layout.tm_so_order_line_search.field.org_id"/>
         <field use="lw-list-label" width="130" name="header_id" title="订单头ID" titleCode="layout.tm_so_order_line_search.field.header_id"/>
         <field use="lw-list-label" width="137" name="creation_date" title="上游订单创建时间" titleCode="layout.tm_so_order_line_search.field.creation_date" type="datetime"/>
-        <field use="lw-list-label" width="137" name="last_update_date" title="上游订单创建时间" titleCode="layout.tm_so_order_line_search.field.last_update_date" type="datetime"/>
+        <field use="lw-list-label" width="137" name="last_update_date" title="上游订单更新时间" titleCode="layout.tm_so_order_line_search.field.last_update_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="inventory_item_id" title="物料ID" titleCode="layout.tm_so_order_line_search.field.inventory_item_id" />
         <field use="lw-list-label" width="120" name="item_num" title="物料号" titleCode="layout.tm_so_order_line_search.field.item_num" />
         <field use="lw-list-label" width="120" name="item_desc" title="物料描述" titleCode="layout.tm_so_order_line_search.field.item_desc" />
