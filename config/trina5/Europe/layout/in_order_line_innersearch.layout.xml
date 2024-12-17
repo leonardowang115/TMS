@@ -116,7 +116,6 @@
         <field use="lw-list-label" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_line_search.ship_line" width="100"/>
         <field use="lw-list-label" name="ship_name" title="船名" titleCode="layout.in_order_line_search.ship_name" width="100"/>
         <field use="lw-list-label" name="voyage_number" title="航次" titleCode="layout.in_order_line_search.voyage_number" width="100"/>
-        <field use="lw-list-label" name="booking_no" title="订舱号" titleCode="layout.in_order_line_search.booking_no" width="100"/>
         <field use="lw-list-label" name="container_no" title="集装箱号" titleCode="layout.in_order_line_search.container_no" width="100"/>
         <field use="lw-list-label" name="seal_no" title="铅封号" titleCode="layout.in_order_line_search.seal_no" width="100"/>
         <field use="lw-list-label" name="original_eta" title="原始预计到达日期" titleCode="layout.in_order_line_search.original_eta" width="100" enabledJs="false" editable="false" type="date"/>
