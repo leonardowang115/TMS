@@ -1,0 +1,3 @@
+<query name="in_order_bl_query" model="in_bl_attachment" verboseName="提单附件">
+    <join name="oline" model="in_order_line" localKey="bl_no" referKey="bl_no" fetch="order_id,order_no"/>
+</query>

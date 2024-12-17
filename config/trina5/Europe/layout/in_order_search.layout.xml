@@ -163,6 +163,7 @@
       </lw-form>
     </button>
     <button title="查看修改日志" titleCode="layout.in_order_search.view_order_log" use="lw-button" permission="in_order_search/action/view_order_log" rawEvent="order_log_panel.showDialog" noSelection="false" enabledJs="$.selection.length==1" />
+    <button title="查看BL附件" titleCode="layout.in_order_search.view_bl_attachment" use="lw-button" permission="in_order_search/action/view_bl_attachment" rawEvent="order_bl_panel.showDialog" noSelection="false" enabledJs="$.selection.length==1" />
     <button title="生成调拨" titleCode="layout.in_order_search.gen_db" event="action" action="gen_db" use="lw-button" enabledJs="$.selection.length==1 &amp;&amp; $.selection[0].lane_type=='Outbound'" permission="in_order_search/gen_db"/>
   </toolbar>
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
@@ -370,6 +371,32 @@
           <field use="lw-list-label" width="120" name="driver_tel" title="司机电话"/>
           <field use="lw-list-label" width="120" name="container_no" title="集装箱号"/>
           <field use="lw-list-label" width="120" name="seal_no" title="铅封号"/>
+        </list>
+        <paging use="lw-paging"/>
+      </lw-form-card>
+    </layout>
+  </lw-panel>
+
+
+  <lw-panel name="order_log_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="订单修改日志" dialogTitleCode="layout.in_order_search.order_log_panel" showOnCreate="true">
+    <dataset name="in_order_log_innersearch" query="in_order_log_query" master="true" dynamic="true">
+      <restriction order_id.in.1="!$$.in_order_search.currentRow ? $$.in_order_search.currentRow.id : null"/>
+    </dataset>
+    <lw-tabs filter="IncludeFilter" _include="in_order_log_innersearch"/>
+  </lw-panel>
+
+  <lw-panel name="order_bl_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="提单附件对话框" dialogTitleCode="layout.in_order_search.order_bl_panel" showOnCreate="true">
+    <dataset name="order_bl_innersearch" query="in_order_bl_query">
+      <restriction oline__order_no.eq.1="!$$.in_order_search.selection[0].order_no"/>
+    </dataset>
+    <layout name="order_bl_innersearch" title="提单附件查询" titleCode="layout.order_bl_innersearch.title" query="in_order_bl_query" use="lw-search-layout" loadData="true" keyFields="bl_no">
+      <toolbar name="order_bl_innersearch_component" use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
+      </toolbar>
+      <lw-form-card title="提单附件查询" titleCode="layout.order_bl_innersearch.form" expand="true">
+        <list name="order_bl_innersearch_list" use="lw-list" subDatasetName="order_bl_innersearch" index="true" multiple="true" height="400">
+          <field use="lw-list-label" name="bl_no" title="提单号" titleCode="layout.in_bl_attachment_search.bl_no" width="140"/>
+          <field use="lw-list-label" name="attachment_type" title="附件类型" titleCode="layout.in_bl_attachment_search.attachment_type" width="100"/>
+          <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_bl_attachment_search.attachment" width="200" shadowColumn="true" enabledJs="false"/>
         </list>
         <paging use="lw-paging"/>
       </lw-form-card>

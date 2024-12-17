@@ -112,6 +112,7 @@
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
         <field use="lw-list-text" name="current_qty" title="本次配载数量" titleCode="layout.in_order_line_search.current_qty" width="100" columnStyle="{color: 'blue'}"/>
         <field use="lw-list-label" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100"/>
+        <field use="lw-list-label" name="bl_no" title="提单号" titleCode="layout.in_order_line_search.bl_no" width="100"/>
         <field use="lw-list-label" name="booking_no" title="订舱号" titleCode="layout.in_order_line_search.booking_no" width="100"/>
         <field use="lw-list-label" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_line_search.ship_line" width="100"/>
         <field use="lw-list-label" name="ship_name" title="船名" titleCode="layout.in_order_line_search.ship_name" width="100"/>

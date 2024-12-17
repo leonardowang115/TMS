@@ -89,16 +89,16 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         var rowNew = common.hashMap();
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
         var orderRows;
-        if (row.lane_type == "Outbound") {
+        if (row.order__lane_type == "Outbound") {
             // 出库订单-----使用excel导入订单数据：
             // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI]
             // 1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
-            orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+            orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).eq("lane_type", row.order__lane_type).findAll(); // 
         } else {
             // 港口直发订单
             // 按customerPI分组，一个customerPI为一个欧洲港口直发订单；
             // 如果没有订单则新增，如果未发放的订单则更新其中一个，如果只有已发放的订单则更新，所以只需要找状态新增的订单
-            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_no", row.order__customer_pi_no).eq("lane_type", row.order__lane_type).findAll(); // 
         }
 
         if (orderRows.size() == 0) {
@@ -195,7 +195,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
         var rowLineNew = common.hashMap();
         var orderLineRows = common.arrayList();
-        if (row.order__order_type == "Outbound") {
+        if (row.order__lane_type == "Outbound") {
             // 根据lot_no，customer_pi_no，inter_company_po判断明细是否已经导入，如果已导入，不允许再次导入
 
             orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("inter_company_po", row.inter_company_po).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.request_release_date, "yyyy-mm-dd") + "' ").findAll();

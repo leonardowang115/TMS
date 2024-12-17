@@ -99,6 +99,9 @@ common.order_push_hih = function ($, row, response) {
     row.lines = lines;
     var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
     row.attachments = attachments;
+    // 查找提单附件
+    var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
+    row.blArr = blArr;
     var httpRequestResult;
     try {
         httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
@@ -288,6 +291,22 @@ common.order_data_toJson = function ($, request, data) {
         }
 
     });
+    data.blArr.forEach(function (attachment) {
+        if (attachment.attachment) {
+            var file_list = attachment.attachment.split("|");
+            file_list.forEach(function (file) {
+                var attachment_row = common.hashMap();
+                attachment_row.attachmentLineNo = attachment.bl_no;
+                attachment_row.attachmentType = attachment.attachment_type;
+                var file_split = file.split("=");
+                attachment_row.attachment = down_api + file_split[1];
+                attachmentArray.add(attachment_row);
+            });
+        }
+    });
+    if (attachmentArray.size() > 0) {
+        row.orderAttachmentList = attachmentArray;
+    }
     if (attachmentArray.size() > 0) {
         row.tmsOrderAttachmentItemList = attachmentArray;
     }
@@ -301,7 +320,9 @@ common.order_push_es = function ($, row, response) {
     row.lines = lines;
     var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
     row.attachments = attachments;
-
+    // 查找提单附件
+    var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
+    row.blArr = blArr;
     var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_es").find(); // 查询数据
     var body_json = common.order_data_toJson_es2($, row)
     var appKey = common.get_preference($, "ESappKey", "aaaa");
@@ -447,12 +468,12 @@ common.order_data_toJson_es2 = function ($, data) {
         line_row.productCategory2 = line.product_category2;
         line_row.productCategory3 = line.product_category3;
         line_row.power = line.power;
-        line_row.pallets = line.pallets;
-        line_row.qtyPerPallet = line.qty_per_pallet;
+        line_row.pallets = line.pallets || 0;
+        line_row.qtyPerPallet = line.qty_per_pallet || 0;
         line_row.qty = line.qty;
         line_row.lineMw = line.line_mw;
-        line_row.weight = line.weight;
-        line_row.volumn = line.volumn;
+        line_row.weight = line.weight || 0;
+        line_row.volumn = line.volumn || 0;
         line_row.soTax = line.so_tax;
         line_row.location = line.location;
         line_row.watts = line.watts;
@@ -492,6 +513,20 @@ common.order_data_toJson_es2 = function ($, data) {
             });
         }
 
+    });
+
+    data.blArr.forEach(function (attachment) {
+        if (attachment.attachment) {
+            var file_list = attachment.attachment.split("|");
+            file_list.forEach(function (file) {
+                var attachment_row = common.hashMap();
+                attachment_row.attachmentLineNo = attachment.bl_no;
+                attachment_row.attachmentType = attachment.attachment_type;
+                var file_split = file.split("=");
+                attachment_row.attachment = down_api + file_split[1];
+                attachmentArray.add(attachment_row);
+            });
+        }
     });
     if (attachmentArray.size() > 0) {
         row.orderAttachmentList = attachmentArray;
