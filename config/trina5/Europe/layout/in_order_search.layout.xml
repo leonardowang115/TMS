@@ -1,4 +1,4 @@
-<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner,customer_pi_no,locations,inter_company_pos,products,lot_nos">
+<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner,customer_pi_no,agg__locations,agg__products,agg__lot_nos,agg__booking_nos,agg__bl_nos,agg__container_nos">
   <dataset name="create_shipment_dataset" create="true">
     <fields>
       <string name="lane_type" defaultValue=""/>

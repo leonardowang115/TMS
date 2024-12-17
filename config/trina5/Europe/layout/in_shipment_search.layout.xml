@@ -1,4 +1,4 @@
-<layout name="in_shipment_search" title="运单查询" titleCode="layout.in_shipment_search" use="lw-search-layout" loadData="true" pageLayout="in_shipment_page" query="in_shipment_query" keyFields="shipment_no,agent_shipment_no">
+<layout name="in_shipment_search" title="运单查询" titleCode="layout.in_shipment_search" use="lw-search-layout" loadData="true" pageLayout="in_shipment_page" query="in_shipment_query" keyFields="shipment_no,agent_shipment_no,agg__order_nos,agg__owners,agg__lot_nos,agg__locations,agg__products,agg__booking_nos,agg__bl_nos,agg__container_nos">
   <dataset name="insert_event_dataset" create="true">
     <fields>
       <bigInteger name="shipment_id" defaultValue=""/>

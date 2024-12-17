@@ -153,7 +153,7 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             rowLineNew.bl_no = row.bl_no;
             rowLineNew.inter_company_po = row.pi_no;// PO号 
             rowLineNew.booking_no = row.booking_no //订舱号
-
+            rowOrderNew.customer_pi_no = row.pi_number;
             var m_vsl_voy = row.m_vsl_voy.trim();
             var lo = m_vsl_voy.lastIndexOf("/");
             if (lo == -1) {
@@ -181,6 +181,7 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
         });
 
+        $.queryService.createUpdate("in_order").set("customer_pi_no", rowOrderNew.customer_pi_no).eq("id", rowOrderNew.id).update();// 更新数据
         var url = $.getStringPreference("Phase4Host", "http://172.22.2.118:8080") + "/handler/fileDownload?path=";
         var attrs = $.queryService.select("tm_lw_pod").eq("shipment_no", row.shipment_no).findAll(); // 查询数据
         attrs.forEach(function (attr) {
@@ -291,21 +292,21 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                     rowLineNew.cn_shipment_landbox_id = line.id;
                     rowLineNew.data_source = rowOrderNew.data_source;
                     rowLineNew.last_update_date = $.now();
-                    rowLineNew.lot_no = row.lot_no;
-                    rowLineNew.so_no = row.so;
-                    rowLineNew.so_line_no = row.so_line;
+                    rowLineNew.lot_no = line.lot_no;
+                    rowLineNew.so_no = line.so;
+                    rowLineNew.so_line_no = line.so_line;
                     // rowLineNew.customer_pi = row.customer_pi;
                     // rowLineNew.product_id = row.product_id;
-                    rowLineNew.product = row.type;
+                    rowLineNew.product = line.type;
                     // rowLineNew.product_category1 = row.category1;
                     // rowLineNew.product_category2 = row.category2;
                     // rowLineNew.product_category3 = row.category3;
-                    rowLineNew.power = row.power;
-                    rowLineNew.pallets = row.pkgs;
-                    rowLineNew.weight = row.gw;
-                    rowLineNew.volumn = row.volumn;
-                    rowLineNew.qty = row.qty;
-                    rowLineNew.watts = row.total_vol || (row.qty * row.power);
+                    rowLineNew.power = line.power;
+                    rowLineNew.pallets = line.pkgs;
+                    rowLineNew.weight = line.gw;
+                    rowLineNew.volumn = line.volumn;
+                    rowLineNew.qty = line.qty;
+                    rowLineNew.watts = line.total_vol || (line.qty * row.power);
                     rowLineNew.line_mw = rowLineNew.watts / 1000000;
                     // rowLineNew.releases_batch = row.releasesBatch;
                     // rowLineNew.qty_per_pallet = row.qty_per_pallet;
