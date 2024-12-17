@@ -10,19 +10,24 @@ common.so_order_header_to_erp = function ($, orgId) {
   logger.info("=========so_order_header_to_erp=============");
    //获取系统参数最新时间
    var headTime = $.queryService.select("preference").eq("key", "headMaxTime").find();
-   var headeEndTime = $.queryService.select("preference").eq("key", "headeEndTime").find();
-   var nowTime = common.formatDateTime($.now(), "yyyy-MM-dd HH:mm:ss");//当前时间
+   var headNextTime = $.queryService.select("preference").eq("key", "headNextTime").find();
+   var time = new Date(headTime.value);
+    // 添加几个小时
+    var endUpdate = time.getTime() + headNextTime.value * 60 * 60 * 1000;
+    // 将时间转换回字符串
+    var newTimeString = common.TimeStampToDataStr(endUpdate);
+  logger.info("=========newTimeString============="+newTimeString);
    var rowMap = common.hashMap();
        rowMap.put("lastUpdateDateFrom",headTime.value);//"2024-04-01 09:10:44"
        rowMap.put("pageSize",1000);
        rowMap.put("orgId", orgId);
        rowMap.put("pageNum",1);
-       rowMap.put("lastUpdateDateTo",headeEndTime.value);
+       rowMap.put("lastUpdateDateTo",newTimeString);
        logger.info("=========rowMap============="+common.toJson(rowMap));
        //调用接口
      var result = $.getSpringBean("AdapterProtocolService").output("", "so_order_interface",rowMap);
-     //logger.info("=========result.total_records============="+common.toJson(result));
       result= JSON.parse(result);
+      logger.info("=========result============="+result.bizcode);
      if(result.bizcode ==10000){
         var dataList = result.data;//获取数组
         if(result.total_records>0){
@@ -77,8 +82,7 @@ common.so_order_header_to_erp = function ($, orgId) {
         }
         result.code=200;
        //更新首选最新时间
-       $.queryService.createUpdate("preference").set("value",headeEndTime.value).eq("key", "headMaxTime").update();  
-       $.queryService.createUpdate("preference").set("value",nowTime).eq("key", "headeEndTime").update(); 
+       $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "headMaxTime").update();  
      } 
    //调用过公共日志接口方法   
   common.insertInterfaceLogCommon ($,"tm_interface_log","so_order_header_to_erp","SO订单头接口",common.toJson(rowMap),result,"ERP")   
@@ -96,15 +100,18 @@ common.so_order_line_to_erp = function ($, orgId) {
    //获取系统参数最新时间
    //var lineTime = $.getStringPreference('lineMaxTime', '');//最后执行时间
    var lineTime = $.queryService.select("preference").eq("key", "lineMaxTime").find();
-   var lineEndTime = $.queryService.select("preference").eq("key", "lineEndTime").find();
-
-   var nowTime = common.formatDateTime($.now(), "yyyy-MM-dd HH:mm:ss");//当前时间
+   var lineNextTime = $.queryService.select("preference").eq("key", "lineNextTime").find();
+   var time = new Date(lineTime.value);
+   // 添加几个小时
+   var endUpdate = time.getTime() + lineNextTime.value * 60 * 60 * 1000;
+   // 将时间转换回字符串
+   var newTimeString = common.TimeStampToDataStr(endUpdate);
    var rowMap = common.hashMap();
        rowMap.put("lastUpdateDateFrom",lineTime.value);//"2024-04-01 09:10:44"
        rowMap.put("pageSize",1000);
        rowMap.put("orgId",orgId);
        rowMap.put("pageNum",1);
-       rowMap.put("lastUpdateDateTo",lineEndTime.value);//"2024-04-03 09:10:44"
+       rowMap.put("lastUpdateDateTo",newTimeString);//"2024-04-03 09:10:44"
        logger.info("=========rowMap============="+common.toJson(rowMap));
        //调用接口
      var result = $.getSpringBean("AdapterProtocolService").output("", "so_order_line_interface",rowMap);
@@ -164,8 +171,7 @@ common.so_order_line_to_erp = function ($, orgId) {
       }
       result.code=200;
       //更新首选最新时间
-      $.queryService.createUpdate("preference").set("value",lineEndTime.value).eq("key", "lineMaxTime").update(); 
-      $.queryService.createUpdate("preference").set("value",nowTime).eq("key", "lineEndTime").update(); 
+      $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "lineMaxTime").update(); 
 
     }
     
