@@ -317,12 +317,15 @@ common.order_import_check = function ($, import_data) {
         if (import_data.order__channel != "DISTRIBUTION" && import_data.order__channel != "UTILITY") {
             lineErrorMsg += common.messageTransport($, "message.order_import.chanel_check", "CHANEL必须为DISTRIBUTION或UTILITY；");
         }
-        else if (import_data.order__channel == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
-            lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch为空（Channel为UTILITY时，Releases Batch 必填）");
+        // else if (import_data.order__channel == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
+        //     lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch为空（Channel为UTILITY时，Releases Batch 必填）");
+        // }
+        // else if (import_data.order__channel == "DISTRIBUTION" && !import_data.lot_no) {// channel为DISTRIBUTION时，lot_no(Batch) 必填
+        //     lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel为DISTRIBUTION时，Batch必填）");
         }
-        else if (import_data.order__channel == "DISTRIBUTION" && !import_data.lot_no) {// channel为DISTRIBUTION时，lot_no(Batch) 必填
-            lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel为DISTRIBUTION时，Batch必填）");
-        }
+    }
+    if ( !import_data.releases_batch && !import_data.lot_no) {// channel为Utility时，Releases Batch 必填
+        lineErrorMsg += "Releases Batch 和 Batch不能同时为空";
     }
     if (!import_data.request_release_date) {
         lineErrorMsg += common.messageTransport($, "message.order_import.request_release_date_check", "Date不能为空；");
