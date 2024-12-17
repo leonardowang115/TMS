@@ -28,7 +28,7 @@
         <!-- <string name="ship_line" verboseName="航线(船公司)" length="100" titleCode="model.in_order.ship_line" nullable="true" /> -->
         <!-- <string name="ship_name" verboseName="船名" length="100" titleCode="model.in_order.ship_name" nullable="true" /> -->
         <!-- <string name="voyage_number" verboseName="航次" length="100" titleCode="model.in_order.voyage_number" nullable="true" /> -->
-        <!-- <string name="bl_no" verboseName="提单号" length="100" titleCode="model.in_order.bl_no" nullable="true" /> -->
+        <string name="bl_no" verboseName="提单号" length="100" titleCode="model.in_order.bl_no" nullable="true" />
         <!-- <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.in_order.container_no" nullable="true" /> -->
         <!-- <string name="seal_no" verboseName="铅封号" length="100" titleCode="model.in_order.seal_no" nullable="true" /> -->
         <!-- <dateTime name="original_eta" verboseName="原始预计到达日期" titleCode="model.in_order.original_eta" nullable="true" /> -->
