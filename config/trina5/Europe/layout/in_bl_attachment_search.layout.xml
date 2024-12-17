@@ -2,7 +2,7 @@
 <layout name="in_bl_attachment_search" title="提单附件查询" titleCode="layout.in_bl_attachment_search" use="lw-search-layout" loadData="true" pageLayout="in_bl_attachment_page" query="in_bl_attachment_query" keyFields="">
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
         <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
-        <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
+        <!-- <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" /> -->
         <button title="获取提单" titleCode="titleCode" event="action" action="gen_bl_attachemnt" use="lw-button" noSelection="true" permission="in_bl_attachment_search/gen_bl_attachemnt"/>
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">

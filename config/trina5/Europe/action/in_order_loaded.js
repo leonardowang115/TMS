@@ -117,47 +117,50 @@ common.get_loaction_type_by_lane_type = function (lane_type) {
             return_map.sour_location_type = "Port";
             return_map.dest_location_type = "Customer";
             break;
-        case "PortSendTransfer":
+        case "PortToTransfer":
             return_map.sour_location_type = "Port";
             return_map.dest_location_type = "Transfer";
             break;
-        case "PortSendYard":
+        case "PortToYard":
             return_map.sour_location_type = "Port";
             return_map.dest_location_type = "Yard";
             break;
-        case "TransferSendTransfer":
+        case "TransferToTransfer":
             return_map.sour_location_type = "Transfer";
             return_map.dest_location_type = "Transfer";
             break;
-        case "TransferSendYard":
+        case "TransferToYard":
             return_map.sour_location_type = "Transfer";
             return_map.dest_location_type = "Yard";
             break;
-        case "YardSendYard":
+        case "YardToYard":
             return_map.sour_location_type = "Yard";
             return_map.dest_location_type = "Yard";
             break;
-        case "YardSendTransfer":
+        case "YardToTransfer":
             return_map.sour_location_type = "Yard";
             return_map.dest_location_type = "Transfer";
             break;
-        case "TransferSendCustomer":
+        case "TransferToCustomer":
             return_map.sour_location_type = "Transfer";
             return_map.dest_location_type = "Customer";
             break;
-        case "YardSendCustomer":
+        case "YardToCustomer":
             return_map.sour_location_type = "";
             return_map.dest_location_type = "Customer";
             break;
         default:
             break;
     }
-    return_map.is_load = (lane_type == "Inbound" || lane_type == "Outbound" || return_map.dest_location_type == "Customer");
+    return_map.is_load = (lane_type == "Inbound" || lane_type == "Outbound" || lane_type == "direct" || lane_type == "TransferToCustomer" || lane_type == "YardToCustomer");
     return return_map;
 }
 
 // 创建运单
 common.create_shipment = function ($, location_type_map, aux, orderRow, lineRows, type) {
+    if (!lineRows || lineRows.size() == 0) {
+        throw common.messageTransport($, "message.order_create_shipment.lines_check", "已全部配载，无法生成运单。");
+    }
     var rowshipmentNew = common.hashMap();
     rowshipmentNew.data_source = "manual";
     rowshipmentNew.last_update_date = $.now();

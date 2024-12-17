@@ -42,6 +42,7 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
           dataList.forEach(function(row){
              returnPiList.add(row)
           });
+          result.code=200;
      //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","wms_search_interface","欧洲-WMS查询接口",common.toJson(totleMap),result,"WMS")       
       //===循环处理提交记录====

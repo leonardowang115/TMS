@@ -32,23 +32,23 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         }
         */
         var lineErrorMsg = common.order_import_check($, row);
-        if (row.order__lane_type == "Outbound") {
-            var outMap = common.outArray_find(outArray, row.so_no, row.product);
-            if (outMap) {
-                outMap.qty += row.qty;
-                var excel_num = row._row_num + 1;
-                outMap.rownumstr += "," + excel_num;
-            } else {
-                var outMapNew = common.hashMap();
-                outMapNew.so_no = row.so_no;
-                outMapNew.product = row.product;
-                outMapNew.qty = row.qty;
-                outMapNew.excel_num = row._row_num + 1;
-                var excel_num = row._row_num + 1;
-                outMapNew.rownumstr = excel_num;
-                outArray.add(outMapNew);
-            }
+        // if (row.order__lane_type == "Outbound") {// 出库和直发导入时都需要判断SO数量，取消出库的判断
+        var outMap = common.outArray_find(outArray, row.so_no, row.product);
+        if (outMap) {
+            outMap.qty += row.qty;
+            var excel_num = row._row_num + 1;
+            outMap.rownumstr += "," + excel_num;
+        } else {
+            var outMapNew = common.hashMap();
+            outMapNew.so_no = row.so_no;
+            outMapNew.product = row.product;
+            outMapNew.qty = row.qty;
+            outMapNew.excel_num = row._row_num + 1;
+            var excel_num = row._row_num + 1;
+            outMapNew.rownumstr = excel_num;
+            outArray.add(outMapNew);
         }
+        // }
         if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
             failCount++;
             errorMsg += "第" + row._row_num + 1 + "行 " + lineErrorMsg;
@@ -97,9 +97,10 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         } else {
             // 港口直发订单
             // 按customerPI分组，一个customerPI为一个欧洲港口直发订单；
-            orderRows = $.queryService.select("in_order").eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+            // 如果没有订单则新增，如果未发放的订单则更新其中一个，如果只有已发放的订单则更新，所以只需要找状态新增的订单
+            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
         }
-        var orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+
         if (orderRows.size() == 0) {
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
@@ -470,6 +471,7 @@ common.order_import_so_qty_check = function ($, outrow) {
     var lineErrorMsg = "";
     var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + outrow.product + "' and so_no='" + outrow.so_no + "'"); // 查询数据
     var so_interface_qty = common.so_total_qty($, outrow.so_no);
+    // common.getLogger("***日志示例***").info("msg:"+common.messageTransportArgs($, "message.order_import.so_no_qty_check", [arr1[0].qty || 0, outrow.rownumstr, outrow.qty || 0, so_interface_qty || 0], "已导入数量合计[{0}]与本次导入行[{1}]数量合计[{2}]之和大于在SO接口表汇总数量[{3}]；"));
     if ((outrow.qty || 0) + (arr1[0].qty || 0) > (so_interface_qty || 0)) {
         lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_qty_check", [arr1[0].qty || 0, outrow.rownumstr, outrow.qty || 0, so_interface_qty || 0], "已导入数量合计[{0}]与本次导入行[{1}]数量合计[{2}]之和大于在SO接口表汇总数量[{3}]；");
     }

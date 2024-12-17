@@ -43,9 +43,9 @@ common.in_order_release_common = function ($, row, response) {
     }
     // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
     // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
-    if (row.agent_name == "HIH") {//接口发放
+    if (row.agent_name.toUpperCase() == "HIH") {//接口发放
         common.order_push_hih($, row, response);
-    } else if (row.agent_name == "EasySent") {//接口发放
+    } else if (row.agent_name.toUpperCase() == "EASYSENT") {//接口发放
         common.order_push_es($, row, response);
     } else {//TMS内发放
         $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
@@ -79,9 +79,9 @@ actions.in_order_page_release = function ($, namespace, request, response) {
         }
         // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
         // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
-        if (row.agent_name == "HIH") {//接口发放
+        if (row.agent_name.toUpperCase() == "HIH") {//接口发放
             common.order_push_hih($, row, response);
-        } else if (row.agent_name == "EasySent") {//接口发放
+        } else if (row.agent_name.toUpperCase() == "EASYSENT") {//接口发放
             common.order_push_es($, row, response);
         } else {//TMS内发放
             $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
@@ -104,7 +104,7 @@ common.order_push_hih = function ($, row, response) {
         httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
     }
     catch (e) {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", "HIH").set("agent_sys_msg", "推送失败：" + e.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败：" + e.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.push_interface_fail", "接口推送失败");
         return;
@@ -112,11 +112,11 @@ common.order_push_hih = function ($, row, response) {
     // var repData = httpRequestResult.bodyText();
     var jsonObj = JSON.parse(httpRequestResult);
     if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", "HIH").set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
     } else {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", "HIH").set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
         return;
@@ -142,10 +142,10 @@ common.order_push_cancel_common = function ($, row, response) {
         $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         common.send_cancel_release_email_to_carrier($, row);
     } else if (row.agent_sys_status == "Synchronized") {
-        if (row.agent_name == "HIH") {
+        if (row.agent_name.toUpperCase() == "HIH") {
             common.order_push_hih_revocation($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
-        } else if (row.agent_name == "EasySent") {
+        } else if (row.agent_name.toUpperCase() == "EASYSENT") {
             common.order_push_es_cancel($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
         } else {
@@ -319,12 +319,12 @@ common.order_push_es = function ($, row, response) {
 
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
     if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", "EasySent").set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
         log_status = "SUCCESS";
     } else {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", "EasySent").set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
         log_status = "ERROR";

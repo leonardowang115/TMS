@@ -84,13 +84,14 @@ httpHandlers.hih_to_tms_order_status.transaction = true
 * @auth hss 20241210
 */
 common.rma_order_status_forward_hih = function ($, orderList) {
+   logger.info("===rma_order_status_forward_hih===");
      //循环获取数据
-     orderList.forEach(function(row){
+     orderList.forEach(function(aux){
         var statusMap = common.hashMap();  
-            statusMap.put("deliveryId",row.release_order); //SNID
-            statusMap.put("msg",row.msg); //反馈信息描述
-            statusMap.put("status",row.status); //状态
-            statusMap.put("whseid",row.whseid); //仓库ID
+            statusMap.put("deliveryId",aux.release_order); //SNID
+            statusMap.put("msg",aux.msg); //反馈信息描述
+            statusMap.put("status",aux.status); //状态
+            statusMap.put("whseid",aux.whseid); //仓库ID
             logger.info("==="+common.toJson(statusMap))
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "order_status_forward_hih",statusMap);
@@ -206,12 +207,13 @@ httpHandlers.wms_to_tms_rma_order.transaction = true
 
 
 /**
-* 欧洲-RMA订单接口(转发给海航)
+* 欧洲-RMA订单接口(转发给海航)-公共方法
 * 描述: 1、TMS转发RMA订单信息给海航;TMS->HIH
 * @param $
 * @auth hss 20241210
 */
-common.rma_order_forward_wms = function ($, orderList) {
+common.rma_order_forward_hih = function ($, orderList) {
+
      //循环获取数据
       for(var i=0; i<orderList.size();i++){
          var row = orderList.get(i);
@@ -258,16 +260,48 @@ common.rma_order_forward_wms = function ($, orderList) {
          logger.info("result==="+result);
 
       //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",common.toJson(shipmentMap),result,"HIH")       
+     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",shipmentMap,result,"HIH")       
      };  
 
 }
 
+
+
+/**
+* 海航token
+* 描述: 1、获取海航的token, 在推送RMA订单给海航时需要的token
+* @param $
+* @auth hss 20241210
+*/
+common.hih_rma_token = function ($) {
+   // 查询是否已经有token
+   var tokenRow = $.queryService.select("adapter_token").eq("title", "RMA海航Token").and("update_date >sysdate-1").find(); // 查询token数据
+   if (tokenRow) {
+       return tokenRow.token;
+   }else {
+      //调用接口
+       var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "hih_rma_token", common.hashMap());
+       logger.info("hih_rma_token======"+result)
+       result = JSON.parse(result);
+       var token = result.SignToken;
+       var tokenUpdate = $.queryService.select("adapter_token").eq("title", "RMA海航Token").find(); // 查询token数据
+       if (tokenUpdate) {
+           $.queryService.createUpdate("adapter_token").set("token", token).eq("id", tokenUpdate.id).update();// 更新token数据
+       }else {
+           var tokenMap = common.hashMap();
+           tokenMap.title = "RMA海航Token";
+           tokenMap.token = token;
+           $.queryService.insert("adapter_token", tokenMap); // 插入数据
+       }
+       return token;
+   }
+}
 
 tasks.so_order_rms_task_test1 = function ($, taskContext, args) {
    logger.info("=========so_order_header_task_test1=============");
    //查询rma订单信息
    var orderList = $.queryService.select("eu_rma_order").eq("release_order","DF-20241114-1088_A2024110719714").eq("is_cancel","0").findAll();
      //调用头公共方法
-     common.rma_order_status_forward_hih($, orderList);
+    // common.rma_order_status_forward_hih($, orderList);
+    common.rma_order_forward_hih ($, orderList);
  }
