@@ -303,11 +303,8 @@ common.hih_rma_token = function ($) {
    }
 }
 
-tasks.so_order_rms_task_test1 = function ($, taskContext, args) {
-   logger.info("=========so_order_header_task_test1=============");
-   //查询rma订单信息
-   var orderList = $.queryService.select("eu_rma_order").eq("release_order","DF-20241114-1088_A2024110719714").eq("is_cancel","0").findAll();
-     //调用头公共方法
-     //common.rma_order_status_forward_hih($, orderList);
-    common.rma_order_forward_hih ($, orderList);
+//定时获取海航token
+tasks.hih_rma_token_task = function ($, taskContext, args) {
+   logger.info("=========定时获取海航数据=============");
+    common.hih_rma_token($);
  }
