@@ -9,9 +9,9 @@
     <preference name="ocrServiceType" maxScope="system" type="string" order="4" helpText="OCR业务类型"/>
     <!-- 国际so订单接口(erp) -->
     <preference name="headMaxTime" maxScope="system" type="string" order="5" helpText="SO头获取接口开始时间"/>
-    <preference name="headeEndTime" maxScope="system" type="string" order="6" helpText="SO头获取接口结束时间"/>
+    <preference name="headNextTime" maxScope="system" type="string" order="6" helpText="SO头拉取间隔时间"/>
     <preference name="lineMaxTime" maxScope="system" type="string" order="7" helpText="SO明细获取开始时间"/>
-    <preference name="lineEndTime" maxScope="system" type="string" order="8" helpText="SO明细获取结束时间"/>
+    <preference name="lineNextTime" maxScope="system" type="string" order="8" helpText="SO明细拉取间隔时间"/>
 
     <preference name="orgId" maxScope="system" type="string" order="9" helpText="SO订单ORG_ID"/>
 
