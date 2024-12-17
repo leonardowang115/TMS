@@ -186,10 +186,14 @@ common.rma_order_delete_euorder = function ($, row, response) {
 tasks.rma_order_push_task = function ($, taskContext) {
     var rmas = $.queryService.select("eu_rma_order").eq("is_push", "0").eq("is_cancel", "0").findAll(); // 查询数据，未推送、未删除
     var response = new ResponseData();
+    var rma_us=common.arrayList();
     rmas.forEach(function (rma) {
         if (rma.cs_code == "HIH_EU") {
             common.rma_order_gen_euorder($, rma, response);// 欧洲处理
         }
+        else if(rma.cs_code == "HIH_US") {
+            rma_us.add(rma);
+        }
     });
-    common.rma_order_forward_wms($, rmas);// 美国处理
+    common.rma_order_forward_hih($, rma_us);// 美国处理
 };
