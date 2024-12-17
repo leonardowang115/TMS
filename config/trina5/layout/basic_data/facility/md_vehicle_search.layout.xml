@@ -20,10 +20,10 @@
         <field use="lw-list-label" width="150" name="party_name" title="所属机构名称" titleCode="layout.md_vehicle_search.field.party_name" />
         <field use="lw-list-label" width="150" name="party_code" title="所属机构代码" titleCode="layout.md_vehicle_search.field.party_code"/>
         <field use="lw-list-label" width="150" name="is_active_label" title="是否生效" titleCode="layout.md_vehicle_search.field.is_active"/>
-        <field use="lw-list-label" width="150" name="cmbu" title="是否组件车型" titleCode="layout.md_vehicle_search.field.cmbu"/>
-        <field use="lw-list-label" width="150" name="tbu" title="是否支架车型" titleCode="layout.md_vehicle_search.field.tbu"/>
-        <field use="lw-list-label" width="150" name="mmbu" title="是否主材车型" titleCode="layout.md_vehicle_search.field.mmbu"/>
-        <field use="lw-list-label" width="150" name="esbu" title="是否储能车型" titleCode="layout.md_vehicle_search.field.esbu"/>
+        <field use="lw-list-label" width="150" name="cmbu_label" title="是否组件车型" titleCode="layout.md_vehicle_search.field.cmbu"/>
+        <field use="lw-list-label" width="150" name="tbu_label" title="是否支架车型" titleCode="layout.md_vehicle_search.field.tbu"/>
+        <field use="lw-list-label" width="150" name="mmbu_label" title="是否主材车型" titleCode="layout.md_vehicle_search.field.mmbu"/>
+        <field use="lw-list-label" width="150" name="esbu_label" title="是否储能车型" titleCode="layout.md_vehicle_search.field.esbu"/>
         <field use="lw-list-label" width="150" name="description" title="描述" titleCode="layout.md_vehicle_search.field.description"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_vehicle_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.md_vehicle_search.field.update_date" type="datetime"/>

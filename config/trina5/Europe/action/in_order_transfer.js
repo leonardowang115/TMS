@@ -38,11 +38,15 @@ common.gen_transfer_order = function ($, data, response) {
             var lotArray = common.arrayList();
             lotArray.add(lineRow.lot_no);
             var batchRows = common.eu_wms_search_interface($, null, lotArray);
+            common.getLogger("***日志***").info("出库订单行："+common.toJson(lineRow));
             if (batchRows.size() > 0) {
                 // 仓库			DB_ALIAS
                 // 库区			PUTAWAY_ZONE
                 // 库位			LOC
                 var ware = $.queryService.select("md_warehouse_location_query").eq("name", batchRows[0].loc).find(); // 查询数据
+                common.getLogger("***日志***").info("WMS返回batch数据："+common.toJson(batchRows));
+                common.getLogger("***日志***").info("WMS返回batch库位数据："+common.toJson(ware));
+                common.getLogger("***日志***").info("库位的承运商："+ware.supplier_name+"货代："+data.agent_name);
                 if (ware && ware.supplier_name != data.agent_name) {
                     if (!warehouse1) {
                         warehouse1 = ware;

@@ -68,7 +68,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             errorMsg += "第" + outrow.rownumstr + "行 " + lineErrorMsg;
             var import_line = $.queryService.select("in_import_line").eq("import_id", importNew.id).eq("excel_row", outrow.excel_num).find(); // 查询数据
             if (import_line) {
-                if (import_line.import_status = "SUCCESS") { failCount++; }
+                if (import_line.import_status == "SUCCESS") { failCount++; }
                 $.queryService.createUpdate("in_import_line").set("import_status", "FAIL").set("message", (import_line.message || "") + lineErrorMsg).eq("id", import_line.id).update();// 更新数据
             } else {
                 failCount++;
@@ -89,16 +89,16 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         var rowNew = common.hashMap();
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
         var orderRows;
-        if (row.lane_type == "Outbound") {
+        if (row.order__lane_type == "Outbound") {
             // 出库订单-----使用excel导入订单数据：
             // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI]
             // 1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
-            orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+            orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).eq("lane_type", row.order__lane_type).findAll(); // 
         } else {
             // 港口直发订单
             // 按customerPI分组，一个customerPI为一个欧洲港口直发订单；
             // 如果没有订单则新增，如果未发放的订单则更新其中一个，如果只有已发放的订单则更新，所以只需要找状态新增的订单
-            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_no", row.order__customer_pi_no).findAll(); // 
+            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_no", row.order__customer_pi_no).eq("lane_type", row.order__lane_type).findAll(); // 
         }
 
         if (orderRows.size() == 0) {
@@ -195,7 +195,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
         var rowLineNew = common.hashMap();
         var orderLineRows = common.arrayList();
-        if (row.order__order_type == "Outbound") {
+        if (row.order__lane_type == "Outbound") {
             // 根据lot_no，customer_pi_no，inter_company_po判断明细是否已经导入，如果已导入，不允许再次导入
 
             orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("inter_company_po", row.inter_company_po).and(" to_char(request_release_date,'yyyy-mm-dd')='" + common.dateFormart(row.request_release_date, "yyyy-mm-dd") + "' ").findAll();
@@ -317,12 +317,15 @@ common.order_import_check = function ($, import_data) {
         if (import_data.order__channel != "DISTRIBUTION" && import_data.order__channel != "UTILITY") {
             lineErrorMsg += common.messageTransport($, "message.order_import.chanel_check", "CHANEL必须为DISTRIBUTION或UTILITY；");
         }
-        else if (import_data.order__channel == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
-            lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch为空（Channel为UTILITY时，Releases Batch 必填）");
-        }
-        else if (import_data.order__channel == "DISTRIBUTION" && !import_data.lot_no) {// channel为DISTRIBUTION时，lot_no(Batch) 必填
-            lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel为DISTRIBUTION时，Batch必填）");
-        }
+        // else if (import_data.order__channel == "UTILITY" && !import_data.releases_batch) {// channel为Utility时，Releases Batch 必填
+        //     lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_check", "Releases Batch为空（Channel为UTILITY时，Releases Batch 必填）");
+        // }
+        // else if (import_data.order__channel == "DISTRIBUTION" && !import_data.lot_no) {// channel为DISTRIBUTION时，lot_no(Batch) 必填
+        //     lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel为DISTRIBUTION时，Batch必填）");
+        // }
+    }
+    if (!import_data.releases_batch && !import_data.lot_no) {// channel为Utility时，Releases Batch 必填
+        lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_batch_check", "Releases Batch 和 Batch不能同时为空。");
     }
     if (!import_data.request_release_date) {
         lineErrorMsg += common.messageTransport($, "message.order_import.request_release_date_check", "Date不能为空；");
@@ -428,6 +431,9 @@ common.order_import_check = function ($, import_data) {
             var power = batchArray[0].power.trim();
             import_data.power = power.substring(0, power.length - 1)
             import_data.qty = batchArray[0].qty;
+        }
+        else {
+            lineErrorMsg += common.messageTransport($, "message.order_import.wms_interface_check", "未找到WMS接口数据；");
         }
 
         // 3.4、获取总部运单的航运信息：

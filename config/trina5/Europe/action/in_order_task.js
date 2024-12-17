@@ -2,7 +2,7 @@
 tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
     // 2.1.1、定时捞取-未生成欧洲订单的、总部发往欧洲的、有出库结果的海运运单，随机选取出库结果中的任意一个lot去查询WMS接口【该接口暂未开发(等待WMS确认)】，查询结果中的字段[channel]如果不带[-V]字符串，则该运单认定为备货性质的海运运单，可以生成欧洲订单；
 
-    var sql = "select * from tri_tm_shipment t1 where t1.sales_area='EU' and t1.shipment_type='3' and exists (select 1 from tri_tm_shipment_loadbox b1 where  b1.shipment_no=t1.shipment_no) and nvl(t1.in_order_no,'')='')";
+    var sql = "select * from tri_tm_shipment t1 where t1.sales_area='EU' and t1.shipment_type='3' and exists (select 1 from tri_tm_shipment_loadbox b1 where b1.shipment_no=t1.shipment_no and nvl(t1.in_order_no,'')='')";
     var shRows = $.jdbcTemplate.queryForList(sql); // 查询运单数据
     var blArray = common.arrayList();
     shRows.forEach(function (shRow) {
@@ -13,8 +13,8 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
         batchArray = common.eu_wms_search_interface($, null, lotArray);
         for (var index = 0; index < batchArray.length; index++) {
             if (batchArray[index].channel.indexOf("-V") == -1) {
-                if(blArray.indexOf(boxs[0].bl_no)==-1){
-                    blArray.add(boxs[0].bl_no);
+                if(blArray.indexOf(shRow.bl_no)==-1){
+                    blArray.add(shRow.bl_no);// 使用运单表BL NO
                 }
                 break;
             }
@@ -33,7 +33,7 @@ tasks.cn_shipment_gen_bl.transaction = true;//加入事务控制
 
 // 根据欧洲订单生成提单附件表
 common.cn_shipment_gen_bl_attachemnt = function ($) {
-    var sql = "select distinct bl_no from tri_tm_shipment t1 where t1.sales_area='EU' and t1.shipment_type='3' and exists (select 1 from tri_tm_shipment_loadbox b1 where  b1.shipment_no=t1.shipment_no) and not exists (select 1 from tri_in_bl_attachment b2 where b2.bl_no=t1.bl_no)";
+    var sql = "select distinct bl_no from tri_tm_shipment t1 where t1.sales_area='EU' and t1.shipment_type='3' and exists (select 1 from tri_tm_shipment_loadbox b1 where  b1.shipment_no=t1.shipment_no and not exists (select 1 from tri_in_bl_attachment b2 where b2.bl_no=t1.bl_no)";
     var blRows = $.jdbcTemplate.queryForList(sql); // 查询数据
     // common.getLogger("***日志示例***").info("sql:" + sql);
     // common.getLogger("***日志示例***").info("blRows:" + common.toJson(blRows));

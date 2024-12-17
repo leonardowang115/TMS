@@ -34,6 +34,7 @@
     <field use="lw-list-label" name="order__customer_name" title="客户名称" titleCode="layout.in_order_search.customer_name" width="100"/>
     <field use="lw-list-label" name="order__customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100" enabledJs="$.order__status=='New'" autoSave="true"/>
     <field use="lw-list-label" name="order__inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/>
+    <field use="lw-list-text" name="bl_no" title="提单号" titleCode="layout.in_order_line_search.bl_no" width="100" enabledJs="$.order__status=='New'" autoSave="true"/>
     <field use="lw-list-text" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100" enabledJs="$.order__status=='New'" autoSave="true"/>
     <field use="lw-list-text" name="so_tax" title="SO Tax" titleCode="layout.in_order_line_search.so_tax" width="100" enabledJs="$.order__status=='New'" autoSave="true"/>
     <field use="lw-list-label" name="order__release_count" title="放货次数" titleCode="layout.in_order_line_search.release_count" width="100"/>

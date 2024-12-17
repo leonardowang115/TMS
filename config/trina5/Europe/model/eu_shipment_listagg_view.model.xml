@@ -3,16 +3,19 @@
     <fields>
         <bigInteger name="shipment_id" verboseName="运单ID" primaryKey="true"/>
         <string name="shipment_no" verboseName="TMS运单号" length="100" titleCode="model.eu_shipment_listagg.shipment_no" nullable="false" />
-        <decimal name="qty" verboseName="数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_listagg.qty" nullable="true" />
+        <decimal name="qty" verboseName="数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_listagg.qty" />
         <decimal name="volumn" verboseName="体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_listagg.volumn" />
         <decimal name="weight" verboseName="毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_listagg.weight" />
         <decimal name="line_mw" verboseName="功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.eu_shipment_listagg.line_mw" />
-        <string name="order_nos" verboseName="订单号" length="1000" titleCode="model.eu_shipment_listagg.truck_mode" nullable="true" />
-        <string name="lot_nos" verboseName="batch" length="1000" titleCode="model.eu_shipment_listagg.truck_mode" nullable="true" />
-        <string name="customer_pi_nos" verboseName="客户PI" length="1000" titleCode="model.eu_shipment_listagg.truck_mode" nullable="true" />
-        <string name="owners" verboseName="owner" length="1000" titleCode="model.eu_shipment_listagg.truck_mode" nullable="true" />
-        <string name="products" verboseName="产品" length="1000" titleCode="model.eu_shipment_listagg.truck_mode" nullable="true" />
-        <string name="inter_company_pos" verboseName="inter_company_po" length="1000" titleCode="model.eu_shipment_listagg.inter_company_pos" nullable="true" />
-        <string name="locations" verboseName="location" length="1000" titleCode="model.eu_shipment_listagg.truck_mode" nullable="true" />
+        <string name="order_nos" verboseName="订单号" length="2000" titleCode="model.eu_shipment_listagg.truck_mode" />
+        <string name="lot_nos" verboseName="batch" length="2000" titleCode="model.eu_shipment_listagg.truck_mode" />
+        <string name="customer_pi_nos" verboseName="客户PI" length="2000" titleCode="model.eu_shipment_listagg.truck_mode" />
+        <string name="owners" verboseName="owner" length="2000" titleCode="model.eu_shipment_listagg.truck_mode" />
+        <string name="products" verboseName="产品" length="2000" titleCode="model.eu_shipment_listagg.truck_mode" />
+        <string name="inter_company_pos" verboseName="inter_company_po" length="2000" titleCode="model.eu_shipment_listagg.inter_company_pos" />
+        <string name="locations" verboseName="location" length="2000" titleCode="model.eu_shipment_listagg.truck_mode" />
+        <string name="booking_nos" verboseName="booking_no" length="2000" titleCode="model.eu_shipment_listagg.booking_nos" />
+        <string name="bl_nos" verboseName="bl_no" length="2000" titleCode="model.eu_shipment_listagg.bl_nos" />
+        <string name="container_nos" verboseName="container_no" length="2000" titleCode="model.eu_shipment_listagg.container_nos" />
     </fields>
 </model>
