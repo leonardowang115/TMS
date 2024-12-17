@@ -123,7 +123,7 @@ common.so_order_line_to_erp = function ($, orgId) {
           dataList.forEach(function(row){  
             var lineMap = common.hashMap();
                 lineMap.put("line_id",row.lineId);//订单行id
-                lineMap.put("org_id",row.orgId);//订单行org_id
+                lineMap.put("org_id",row.orgId===undefined?"":row.orgId);//订单行org_id
                 lineMap.put("header_id",row.headerId);//订单头id
                 lineMap.put("creation_date",row.creationDate==null?"":common.parseDateTime(row.creationDate, "yyyy-MM-dd HH:mm:ss"));//上游订单创建时间
                 lineMap.put("last_update_date",row.lastUpdateDate==null?"":common.parseDateTime(row.lastUpdateDate, "yyyy-MM-dd HH:mm:ss"));//上游订单最后更新时间
