@@ -70,7 +70,7 @@ httpHandlers.hih_to_tms_order_status= {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","hih_to_tms_order_status","欧洲-RMA订单反馈状态接口",jsonText,respData,"HIH")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","hih_to_tms_order_status","欧洲-海航反馈RMA订单状态接口",jsonText,respData,"HIH")
     }
 }
 httpHandlers.hih_to_tms_order_status.user = "DEFAULT.ADMIN"
@@ -198,7 +198,7 @@ httpHandlers.wms_to_tms_rma_order= {
            httpResponse.writer.println(common.toJson(respData));
        }
     //调用过公共日志接口方法
-    common.insertInterfaceLogCommon ($,"tm_interface_log","wms_to_tms_rma_order","欧洲-RMA订单接口",jsonText,respData,"WMS")
+    common.insertInterfaceLogCommon ($,"tm_interface_log","wms_to_tms_rma_order","欧洲-WMS下发RMA订单接口",jsonText,respData,"WMS")
    }
 }
 httpHandlers.wms_to_tms_rma_order.user = "DEFAULT.ADMIN"
@@ -221,7 +221,7 @@ common.rma_order_forward_hih = function ($, orderList) {
         var goodList = common.arrayList();
             shipmentMap.put("ReleaseOrder",row.release_order); //SNID
             shipmentMap.put("RMANo",row.rma_no); //RMA指令编号
-            shipmentMap.put("Date",row.date); //指令日期
+            shipmentMap.put("Date",row.date==null?"":common.formatDateTime(row.date, "yyyy-MM-dd HH:mm:ss")); //指令日期
             shipmentMap.put("Company",row.company); //收货人全称
             shipmentMap.put("Notes",row.notes); //备注
             shipmentMap.put("VATNumber",row.vat_number); //税号
@@ -257,8 +257,11 @@ common.rma_order_forward_hih = function ($, orderList) {
             logger.info("==="+common.toJson(shipmentMap))
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "rma_order_wms_interface",shipmentMap);
+         result= JSON.parse(result);
+         if(result.status==200){
+            result.code=200
+         }
          logger.info("result==="+result);
-
       //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",shipmentMap,result,"HIH")       
      };  
@@ -302,6 +305,6 @@ tasks.so_order_rms_task_test1 = function ($, taskContext, args) {
    //查询rma订单信息
    var orderList = $.queryService.select("eu_rma_order").eq("release_order","DF-20241114-1088_A2024110719714").eq("is_cancel","0").findAll();
      //调用头公共方法
-    // common.rma_order_status_forward_hih($, orderList);
+     //common.rma_order_status_forward_hih($, orderList);
     common.rma_order_forward_hih ($, orderList);
  }
