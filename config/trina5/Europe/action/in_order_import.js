@@ -147,7 +147,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
         }
         else if (orderRows.size() > 1) {
-            throw common.messageTransportArgs($, "message.order_import.check_order_repeat", "系统已经存在多个订单。");
+            throw common.messageTransport($, "message.order_import.check_order_repeat", "系统已经存在多个订单。");
         }
         else {
             rowNew = orderRows[0];
@@ -248,6 +248,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.seal_no = row.seal_no;
             rowLineNew.original_eta = row.original_eta;
             rowLineNew.latest_eta = row.latest_eta;
+            rowLineNew.source_port_etd = row.source_port_etd;
+            rowLineNew.source_port_atd = row.source_port_atd;
             rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
             $.queryService.update("in_order_line", rowLineNew);// 更新整行数据
@@ -286,6 +288,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.seal_no = row.seal_no;
             rowLineNew.original_eta = row.original_eta;
             rowLineNew.latest_eta = row.latest_eta;
+            rowLineNew.source_port_etd = row.source_port_etd;
+            rowLineNew.source_port_atd = row.source_port_atd;
             rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
             // rowLineNew.customer_pi_no = row.customer_pi_no;
@@ -483,8 +487,8 @@ common.order_import_check = function ($, import_data) {
                 import_data.latest_eta = shipmentrow.m_eta;
                 import_data.source_port_etd = shipmentrow.m_etd;
                 import_data.source_port_atd = shipmentrow.m_atd;
-                import_data.cn_source_port_id = shipmentrow.port_of_source_location_id;
-                import_data.cn_source_port_name = shipmentrow.port_of_source_location_name;
+                import_data.cn_source_port_id = shipmentrow.source_location_id;
+                import_data.cn_source_port_name = shipmentrow.source_location_name.replace("TRINA.","");// 国内发货港
                 import_data.order__discharge_port_id = shipmentrow.dest_location_id;
                 import_data.order__discharge_port_name = shipmentrow.dest_location_name;
             }
