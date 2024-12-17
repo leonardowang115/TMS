@@ -444,10 +444,11 @@
   <choice category="order_status_eumu" seq="100" value="Loaded" label="已配载" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!-- EUMU枚举-业务类型 -->
-  <choice category="business_type_eumu" seq="100" value="Sales" label="备货和销售" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_eumu" seq="100" value="Sales" label="销售" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_eumu" seq="100" value="Transfer" label="调拨" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_eumu" seq="100" value="Return" label="退货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_eumu" seq="100" value="AfterSales" label="RMA" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_eumu" seq="100" value="Stock" label="备货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 附件类型 -->
   <!-- <choice category="attachment_type" seq="100" value="BL" label="提单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
     <choice category="attachment_type" seq="100" value="PackingList" label="打包清单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -768,7 +769,7 @@
   <choice category="币种" seq="100" value="CNY" label="CNY" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="币种" seq="100" value="EUR" label="EUR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="币种" seq="100" value="USD" label="USD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
- <!--RMA订单状态状态-->
+  <!--RMA订单状态状态-->
   <choice category="rma_status" seq="100" value="NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="rma_status" seq="100" value="Completed" label="完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="rma_status" seq="100" value="Invalid" label="取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

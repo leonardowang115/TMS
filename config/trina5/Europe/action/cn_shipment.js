@@ -98,7 +98,13 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
         // rowOrderNew.agent_name = row.carrier;// 货代
         rowOrderNew.work_group = row.log_work_group;
         rowOrderNew.order_type = row.order_type;
-        rowOrderNew.business_type = row.business_type;
+
+        if (lane_type == "Inbound") {
+            rowOrderNew.business_type = "Stock";// 备货
+        }
+        else {
+            rowOrderNew.business_type = row.business_type;
+        }
         rowOrderNew.channel = row.channel;
         rowOrderNew.source_port_id = row.port_of_source_location_id;
         rowOrderNew.source_port_name = row.port_of_source_location_name;// 国内发货港
