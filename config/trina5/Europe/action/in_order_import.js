@@ -325,7 +325,7 @@ common.order_import_check = function ($, import_data) {
         // }
     }
     if (!import_data.releases_batch && !import_data.lot_no) {// channel为Utility时，Releases Batch 必填
-        lineErrorMsg += "Releases Batch 和 Batch不能同时为空";
+        lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_batch_check", "Releases Batch 和 Batch不能同时为空。");
     }
     if (!import_data.request_release_date) {
         lineErrorMsg += common.messageTransport($, "message.order_import.request_release_date_check", "Date不能为空；");
