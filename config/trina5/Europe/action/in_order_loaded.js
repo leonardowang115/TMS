@@ -56,10 +56,13 @@ actions.order_line_create_shipment = function ($, namespace, request, response) 
         if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
             throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额配载。")
         }
+        if (row.current_qty < 0) {
+            throw common.messageTransport($, "message.manual_release.negative_check", "本次配载数量需填写正数。");
+        }
     });
     // 判断选择的数据的总本次配载数量是否大于0，如果等于零，本次没有发放数量，给出错误提示
     if (release_qty <= 0) {
-        throw common.messageTransport($, "message.manual_release.no_current_qty", "未填写本次配载数量。")
+        throw common.messageTransport($, "message.manual_release.no_current_qty", "未填写本次配载数量。");
     }
 
     // 已第一条数据为基准，判断是否能合并
@@ -203,7 +206,7 @@ common.create_shipment = function ($, location_type_map, aux, orderRow, lineRows
     var order_id_array = common.arrayList();
     lineRows.forEach(function (line) {
         if (line.current_qty > 0) {
-            if (order_id_array.indexOf(line.order_id) === -1) {
+            if (order_id_array.indexOf(line.order_id) == -1) {
                 order_id_array.add(line.order_id);
             }
             var rowLineNew = common.hashMap();
