@@ -49,7 +49,7 @@ httpHandlers.customer_basic= {
             var Cattr3 = row.C_Attr3;//联系电话
          //===========更新标识信息，业务判断============
          var gkMap = common.hashMap();//交通港map
-              gkMap.put("refer_id",ProductId); //MDMID
+             // gkMap.put("refer_id",ProductId); //MDMID
               gkMap.put("name",CcustomerName); //客户名称
               gkMap.put("code",CcustomerCode); //客户编码
               gkMap.put("sfid",Csfid); //Salesforce客户编码
@@ -72,14 +72,14 @@ httpHandlers.customer_basic= {
               gkMap.put("esbu",1);//是否储能参与者
             //====查询客户数据是否存在===
             var customerId;
-            var data = $.queryService.select("md_customer_query").eq("refer_id",ProductId).findAll("id");
+            var data = $.queryService.select("md_customer_query").eq("code",CcustomerCode).findAll("id");
              if(data.size()==0){
                customerId= gkMap.id;//获取id
                 $.queryService.insert("md_customer_query",gkMap);
 
              }else{
                customerId= data.get(0).id;
-               $.queryService.createUpdate("md_customer_query").set(gkMap).eq("refer_id", ProductId).update(); 
+               $.queryService.createUpdate("md_customer_query").set(gkMap).eq("code", CcustomerCode).update(); 
 
              }
              logger.info("customerId=============="+customerId)
