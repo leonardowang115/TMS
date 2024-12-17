@@ -68,7 +68,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             errorMsg += "第" + outrow.rownumstr + "行 " + lineErrorMsg;
             var import_line = $.queryService.select("in_import_line").eq("import_id", importNew.id).eq("excel_row", outrow.excel_num).find(); // 查询数据
             if (import_line) {
-                if (import_line.import_status = "SUCCESS") { failCount++; }
+                if (import_line.import_status == "SUCCESS") { failCount++; }
                 $.queryService.createUpdate("in_import_line").set("import_status", "FAIL").set("message", (import_line.message || "") + lineErrorMsg).eq("id", import_line.id).update();// 更新数据
             } else {
                 failCount++;
@@ -431,6 +431,9 @@ common.order_import_check = function ($, import_data) {
             var power = batchArray[0].power.trim();
             import_data.power = power.substring(0, power.length - 1)
             import_data.qty = batchArray[0].qty;
+        }
+        else {
+            lineErrorMsg += common.messageTransport($, "message.order_import.wms_interface_check", "未找到WMS接口数据；");
         }
 
         // 3.4、获取总部运单的航运信息：
