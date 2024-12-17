@@ -94,7 +94,7 @@ common.cancel_transfer_order = function ($, data, response) {
 
 
     var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询数据
-    if (dbrow) {
+    if (dbrow && dbrow.status=="Released") {
         common.order_push_cancel_common($, dbrow, response);
     }
 }
