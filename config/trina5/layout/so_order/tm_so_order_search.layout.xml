@@ -42,7 +42,7 @@ keyFields="order_number" loadData="true" >
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_so_order_search.field.order_type" />
         <field use="lw-list-label" width="130" name="total_qty" title="总行数" titleCode="layout.tm_so_order_search.field.total_qty"/>
         <field use="lw-list-label" width="137" name="creation_date" title="上游订单创建时间" titleCode="layout.tm_so_order_search.field.creation_date" type="datetime"/>
-        <field use="lw-list-label" width="137" name="last_update_date" title="上游订单创建时间" titleCode="layout.tm_so_order_search.field.last_update_date" type="datetime"/>
+        <field use="lw-list-label" width="137" name="last_update_date" title="上游订单更新时间" titleCode="layout.tm_so_order_search.field.last_update_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="order_number" title="销售订单号" titleCode="layout.tm_so_order_search.field.order_number" />
         <field use="lw-list-label" width="120" name="sold_to_org_id" title="客户ORG_ID" titleCode="layout.tm_so_order_search.field.sold_to_org_id" />
         <field use="lw-list-label" width="120" name="party_id" title="客户PARTY_ID" titleCode="layout.tm_so_order_search.field.party_id" />
