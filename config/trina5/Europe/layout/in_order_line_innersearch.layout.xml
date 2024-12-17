@@ -142,7 +142,7 @@
 
         <layout name="line_shipment_search" title="运单查询" titleCode="layout.in_shipment_select_search.title" query="in_shipment" use="lw-inner-search" loadData="true" keyFields="shipment_no">
             <toolbar use="lw-search-form" keyPlaceholder="" queryFieldsFromLayout="true">
-                <button use="lw-button" title="确认" titleCode="layout.line_shipment_search.confirmed" event="action" enabledJs="true" action="order_line_add_to_shipment" auxJs="var aux = { data:$$.in_order_line_innersearch.selection,type:'orderLine'}; aux"/>
+                <button use="lw-button" title="确认" titleCode="layout.line_shipment_search.confirmed" event="action" enabledJs="true" action="order_line_add_to_shipment" auxJs="var aux = { data:$$.in_order_line_innersearch.selection,type:'orderLine'}; aux" afterActionEvents="line_shipment_panel.hidePanel,in_order_line_innersearch.refresh"/>
             </toolbar>
             <lw-form-card title="运单" titleCode="layout.line_shipment_search.form" expand="true">
                 <list name="line_shipment_search_list" use="lw-list" subDatasetName="line_shipment_search" index="true" multiple="true" height="400">
