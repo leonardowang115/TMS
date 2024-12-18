@@ -115,7 +115,7 @@
     <field use="lw-text" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_page.agent_shipment_no" colspan="8" editable="false" enabled="false"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <field use="lw-select" name="transport_mode" title="运输类型" titleCode="layout.in_shipment_page.transport_mode" colspan="8" editable="true" category="transport_mode_eumu" enabledJs="this.pageMode!='view' &amp;&amp;(!$.actual_delivery_date)"/>
-    <field use="lw-auto" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_page.truck_mode" colspan="8" editable="true" api="md_equipment_truck_query/auto" template="${code!}-${name!}" copyFrom="name" copyTo="truck_mode" matchFields="name" valueField="truck_mode" optionLabelField="truck_mode" selectionOnly="true" enabledJs="this.pageMode!='view' &amp;&amp;(!$.actual_delivery_date)"/>
+    <field use="lw-auto" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_page.truck_mode" colspan="8" editable="true" api="md_equipment_eu_truck/auto" template="${code!}-${name!}" copyFrom="name" copyTo="truck_mode" matchFields="name" valueField="truck_mode" optionLabelField="truck_mode" selectionOnly="true" enabledJs="this.pageMode!='view' &amp;&amp;(!$.actual_delivery_date)"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <field use="lw-text" name="truck_no" title="车牌" titleCode="layout.in_shipment_page.truck_no" colspan="8" editable="true" enabledJs="this.pageMode!='view' &amp;&amp;(!$.actual_delivery_date)"/>
     <field use="lw-text" name="driver_name" title="司机" titleCode="layout.in_shipment_page.driver_name" colspan="8" editable="true" enabledJs="this.pageMode!='view' &amp;&amp;(!$.actual_delivery_date)"/>
@@ -197,7 +197,7 @@
             var masterFilter = {};
             masterFilter.logic = "1";
             masterFilter.restrictions=[
-              {"num":1, "name":"type", "restriction":"in", "value":"location,transportation,warehouse"}
+              {"num":1, "name":"type", "restriction":"in", "value":"warehouse"}
             ];
             return masterFilter;
           %>
@@ -211,7 +211,7 @@
             var masterFilter = {};
             masterFilter.logic = "1";
             masterFilter.restrictions=[
-              {"num":1, "name":"type", "restriction":"in", "value":"location,transportation,warehouse"}
+              {"num":1, "name":"type", "restriction":"in", "value":"port,transportation,warehouse"}
             ];
             return masterFilter;
           %>
@@ -235,7 +235,7 @@
             var masterFilter = {};
             masterFilter.logic = "1";
             masterFilter.restrictions=[
-              {"num":1, "name":"type", "restriction":"in", "value":"location,transportation,warehouse"}
+              {"num":1, "name":"type", "restriction":"in", "value":"port"}
             ];
             return masterFilter;
           %>
@@ -249,7 +249,7 @@
             var masterFilter = {};
             masterFilter.logic = "1";
             masterFilter.restrictions=[
-              {"num":1, "name":"type", "restriction":"in", "value":"location,transportation,warehouse"}
+              {"num":1, "name":"type", "restriction":"in", "value":"port,transportation,warehouse"}
             ];
             return masterFilter;
           %>

@@ -352,10 +352,7 @@ common.order_import_check = function ($, import_data) {
         }
         else {// 货代导入非Direct to site delivery需要校验货代，根据货代名称写入货代id
             import_data.order__lane_type = "Outbound";
-            var agent_array = import_data.order__agent_import.split(" ");
-            import_data.order__agent_name = agent_array[0];
-            // if (agent_array.length > 1) {
-            //     import_data.order__agent_name = agent_array[1];
+            import_data.order__agent_name = import_data.order__agent_import;
             // 1.Direct to site delivery，lane_type(运输段类型)为direct(港口直发)
             // 2.非Direct to site delivery，lane_type(运输段类型)为outbound(出仓)，货代+“ ”+仓库，空格拆分，前面货代做校验，后面仓库不校验
             // }
@@ -487,7 +484,7 @@ common.order_import_check = function ($, import_data) {
                 import_data.source_port_etd = shipmentrow.m_etd;
                 import_data.source_port_atd = shipmentrow.m_atd;
                 import_data.cn_source_port_id = shipmentrow.source_location_id;
-                import_data.cn_source_port_name = shipmentrow.source_location_name.replace("TRINA.","");// 国内发货港
+                import_data.cn_source_port_name = shipmentrow.source_location_name.replace("TRINA.", "");// 国内发货港
                 import_data.order__discharge_port_id = shipmentrow.dest_location_id;
                 import_data.order__discharge_port_name = shipmentrow.dest_location_name;
             }

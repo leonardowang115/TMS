@@ -49,7 +49,34 @@ common.external_interface_check = function ($, interface_code, user, password) {
     return sys_cfg;
 }
 
-common.interface_sign_check = function($, request, url, interface_code){
+// 推送外部系统
+common.external_interface_send_check = function ($, interface_code, agent_name) {
+    var sys_cfg = $.queryService.select("md_system_query").eq("name", agent_name).find(); // 查询数据
+    if (!sys_cfg) {
+        // throw "未配置外部系统";
+        return null;
+    }
+    else if (sys_cfg.is_active == "0") {
+        // throw "外部系统未开放";
+        return null;
+    }
+    else {
+        var sys_line_cfg = $.queryService.select("md_interface_management").eq("system_id", sys_cfg.id).eq("code", interface_code).find();
+        if (!sys_line_cfg) {
+            // throw "接口未配置";
+            return null;
+        }
+        else if (sys_line_cfg.is_active == "0") {
+            // throw "接口未开放";
+            return null;
+        }
+        else{
+            return sys_line_cfg;
+        }
+    }
+}
+
+common.interface_sign_check = function ($, request, url, interface_code) {
     var reqheader = request.getRequest();
     var timestamp = reqheader.getHeader("timestamp");  //取时间戳
     var nonce = reqheader.getHeader("nonce"); //取随机码
