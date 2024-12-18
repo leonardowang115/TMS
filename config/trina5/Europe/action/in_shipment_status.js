@@ -74,15 +74,24 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
             }
         }
         else {
-            response.code == "400";
-            message = "供应商运单没有推送到TMS。";
+            response.code = "data";
+            var data = common.hashMap();
+            data.code = "400";
+            data.success = false;
+            data.put("message", "供应商运单没有推送到TMS。");
+            response.setData(data);
         }
     });
     if (response.code == "200") {
         response.message = "接口处理数据成功";
     }
     else {
-        response.message = message;
+        response.code = "data";
+        var data = common.hashMap();
+        data.code = "200";
+        data.success = true;
+        data.put("message", "请求成功");
+        response.setData(data);
     }
 }
 // 更新pdo信息到运单及明细
