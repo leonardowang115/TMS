@@ -102,6 +102,7 @@ actions.in_order_interface_import = function ($, namespace, request, response) {
         rowOrderNew.inco_term = row.incoTerm;
         // rowOrderNew.opi_no = row.opiNo;
         rowOrderNew.customer_pi_no = row.customerPiNo;
+        rowOrderNew.customer_pi_real = common.get_customer_pi_real(row.customerPiNo);
         rowOrderNew.customer_name = row.customerName;
         rowOrderNew.bu = row.executeBu;
         rowOrderNew.work_group = row.workGroup;

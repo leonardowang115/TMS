@@ -9,6 +9,7 @@
         <string name="inco_term" verboseName="贸易条款" length="100" titleCode="model.in_order.inco_term" nullable="true" />
         <!-- <string name="opi_no" verboseName="PO" length="100" titleCode="model.in_order.opi_no" nullable="true" /> -->
         <string name="customer_pi_no" verboseName="客户PI" length="100" titleCode="model.in_order.customer_pi_no" nullable="true" />
+        <string name="customer_pi_real" verboseName="客户真实PI" length="100" titleCode="model.in_order.customer_pi_no"/>
         <string name="customer_id" verboseName="客户ID" length="100" titleCode="model.in_order.customer_id" />
         <string name="customer_name" verboseName="客户名称" length="100" titleCode="model.in_order.customer_name" nullable="true" />
         <choice name="agent_sys_status" verboseName="货代同步状态" length="100" titleCode="model.in_order.agent_sys_status" choicesCategory="agent_sys_status_eumu" />

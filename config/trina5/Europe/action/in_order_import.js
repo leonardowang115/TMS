@@ -98,7 +98,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             // 港口直发订单
             // 按customerPI分组，一个customerPI为一个欧洲港口直发订单；
             // 如果没有订单则新增，如果未发放的订单则更新其中一个，如果只有已发放的订单则更新，所以只需要找状态新增的订单
-            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_no", row.order__customer_pi_no).eq("lane_type", row.order__lane_type).findAll(); // 
+            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); // 
         }
 
         if (orderRows.size() == 0) {
@@ -110,6 +110,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.bu = "EUMU";//执行BU默认EUMU
             // rowNew.opi_no = row.order__opi_no;
             rowNew.customer_pi_no = row.order__customer_pi_no;
+            rowNew.customer_pi_real = row.order__customer_pi_real;
             rowNew.inco_term = row.order__inco_term;
             rowNew.order_type = row.order__order_type;
             rowNew.business_type = row.order__business_type;
@@ -383,6 +384,8 @@ common.order_import_check = function ($, import_data) {
     }
     if (!import_data.order__customer_pi_no) {
         lineErrorMsg += common.messageTransport($, "message.order_import.customer_pi_no_check", "Customer PI不能为空；");
+    } else {
+        import_data.order__customer_pi_real =common.get_customer_pi_real(import_data.order__customer_pi_no);
     }
     if ((!import_data.power) && import_data.power != 0) {// power为空（空但不为0）
         // if (!import_data.power) {
@@ -420,7 +423,7 @@ common.order_import_check = function ($, import_data) {
         } else if (import_data.releases_batch) {
             var releaseBatchPI = common.hashMap();
             releaseBatchPI.releaseBatch = import_data.releases_batch;
-            releaseBatchPI.pi = import_data.order__customer_pi_no;
+            releaseBatchPI.pi = import_data.order__customer_pi_real;
             var releaseBatchPIArray = common.arrayList();
             releaseBatchPIArray.add(releaseBatchPI)
             common.getLogger("***日志示例***").info("releaseBatchPIArray:" + common.toJson(releaseBatchPIArray));
@@ -477,7 +480,7 @@ common.order_import_check = function ($, import_data) {
                     import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
                     import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                 }
-                import_data.ship_line = shipmentrow.shipowner.replace("TRINA.","");
+                import_data.ship_line = shipmentrow.shipowner.replace("TRINA.", "");
                 import_data.container_type = shipmentrow.container_no;
                 import_data.container_no = shipmentrow.container_no;
                 import_data.seal_no = shipmentrow.seal_no;
