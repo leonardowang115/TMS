@@ -17,12 +17,9 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
             if (batchArray[index].channel.indexOf("-V") == -1) {
                 if (blArray.indexOf(shRow.bl_no) == -1) {
                     blArray.add(shRow.bl_no);// 使用运单表BL NO
-                    eu_order_stock = "Y";
+                    shRow.eu_order_stock = "Y";
                     shRow.eu_order_process = "NEW";
                     break;
-                }
-                else{
-                    
                 }
             }
         }
