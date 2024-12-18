@@ -22,7 +22,7 @@ actions.material_distribution = function($, namespace, request, response){
             product_map.put('data_source',"MDM");//数据来源
             product_map.put('refer_id',rows.operatorData_cn.M_ItemID);//外部系统CODE
             product_map.put('code',rows.operatorData_cn.M_ItemCode);//代码
-            product_map.put('name',rows.operatorData_cn.M_ExternalChineseName);//名称
+            product_map.put('name',common.isNullOrEmpty(rows.operatorData_cn.M_ExternalChineseName) ? rows.operatorData_cn.M_ItemCode :rows.operatorData_cn.M_ExternalChineseName);//名称
             product_map.put('is_active',"Y");//是否生效
             product_map.put('type',"物料");//类型
             product_map.put('category1',rows.operatorData_cn.M_Level1);//一级分类
