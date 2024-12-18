@@ -359,7 +359,7 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                     }
                 });
                 common.update_order_total($, rowOrderNew);
-                $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).eq("bl_no", bl).eq("shipment_type", "3").eq("sales_area", "EU").update();// 更新国内运单数据的欧洲订单号字段
+                $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl).eq("shipment_type", "3").eq("sales_area", "EU").update();// 更新国内运单数据的欧洲订单号字段
             }
         } else {
             throw common.messageTransport($, "message.cn_shipment_gen_eu_order_in.bl_check", bl, "根据BL[{0}]未找到运单。");

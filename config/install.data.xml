@@ -773,6 +773,14 @@
   <choice category="rma_status" seq="100" value="NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="rma_status" seq="100" value="Completed" label="完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="rma_status" seq="100" value="Invalid" label="取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
+  <!--海运运单生成欧洲订单状态-->
+  <choice category="eu_order_process" seq="100" value="NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eu_order_process" seq="100" value="COMPLETED" label="完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eu_order_process" seq="100" value="NONEED" label="无需" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--海运运单是否备货-->
+  <choice category="eu_order_stock" seq="100" value="Y" label="是" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eu_order_stock" seq="100" value="N" label="否" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
