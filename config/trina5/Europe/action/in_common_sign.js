@@ -49,7 +49,7 @@ common.external_interface_check = function ($, interface_code, user, password) {
     return sys_cfg;
 }
 
-// 推送外部系统
+// 推送外部系统检查
 common.external_interface_send_check = function ($, interface_code, agent_name) {
     var sys_cfg = $.queryService.select("md_system_query").eq("name", agent_name).find(); // 查询数据
     if (!sys_cfg) {

@@ -436,6 +436,7 @@ common.order_import_check = function ($, import_data) {
             var power = batchArray[0].power.trim();
             import_data.power = power.substring(0, power.length - 1)
             import_data.qty = batchArray[0].qty;
+            import_data.watts = batchArray[0].wattage;
         }
         else {
             lineErrorMsg += common.messageTransport($, "message.order_import.wms_interface_check", "未找到WMS接口数据；");

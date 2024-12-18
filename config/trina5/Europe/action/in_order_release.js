@@ -42,10 +42,10 @@ common.in_order_release_common = function ($, row, response) {
         throw row.order_no + "未填写承运商，不能发放。"
     }
     // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
-    // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
-    if (row.agent_name.toUpperCase() == "HIH") {//接口发放
+    var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
+    if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
         common.order_push_hih($, row, response);
-    } else if (row.agent_name.toUpperCase() == "EASYSENT") {//接口发放
+    } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
         common.order_push_es($, row, response);
     } else {//TMS内发放
         $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
