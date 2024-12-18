@@ -19,6 +19,7 @@ actions.material_distribution = function($, namespace, request, response){
             // 创建物料映射对象
             var product_map  = common.hashMap();
             // 填充物料数据
+        if (rows.operatorData_cn.M_Level1_ID!='MR' && rows.operatorData_cn.M_Level1!='非BOM类物料' ){
             product_map.put('data_source',"MDM");//数据来源
             product_map.put('refer_id',rows.operatorData_cn.M_ItemID);//外部系统CODE
             product_map.put('code',rows.operatorData_cn.M_ItemCode);//代码
@@ -67,6 +68,11 @@ actions.material_distribution = function($, namespace, request, response){
                     code = "200";
                 }
             }
+
+        }else{
+            code="200";
+            message="操作成功";
+        }
             // 设置响应信息
             response.code = code;
             response.message = message;
