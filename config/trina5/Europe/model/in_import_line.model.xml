@@ -4,7 +4,7 @@
         <bigInteger name="import_id" verboseName="导入ID" titleCode="model.in_import_line.import_id" nullable="false" />
         <integer name="excel_row" verboseName="excel行号" titleCode="model.in_import_line.excel_row" />
         <string name="bill_no" verboseName="业务主键" length="500" titleCode="model.in_import_line.bill_no" />
-        <string name="message" verboseName="提示信息" length="500" titleCode="model.in_import_line.message" />
+        <string name="message" verboseName="提示信息" length="2000" titleCode="model.in_import_line.message" />
         <string name="import_status" verboseName="导入状态" length="10" titleCode="model.in_import_line.import_status" />
     </fields>
     <indices>
