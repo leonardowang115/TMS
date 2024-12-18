@@ -68,7 +68,6 @@ actions.material_distribution = function($, namespace, request, response){
                     code = "200";
                 }
             }
-
         }else{
             code="200";
             message="操作成功";
