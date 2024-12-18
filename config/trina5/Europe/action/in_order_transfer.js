@@ -49,7 +49,7 @@ common.gen_transfer_order = function ($, data, response) {
                 var ware = $.queryService.select("md_warehouse_location_query").eq("name", batchRows[0].loc).find(); // 查询数据
                 common.getLogger("***日志***").info("WMS返回batch数据：" + common.toJson(batchRows));
                 common.getLogger("***日志***").info("WMS返回batch库位数据：" + common.toJson(ware));
-                common.getLogger("***日志***").info("库位的承运商：" + ware.supplier_name + "货代：" + data.agent_name);
+                common.getLogger("***日志***").info("货代：" + data.agent_name);
                 if (ware && ware.supplier_name != data.agent_name) {
                     if (!warehouse1) {
                         warehouse1 = ware;
