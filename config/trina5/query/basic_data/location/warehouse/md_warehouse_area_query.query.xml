@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="md_warehouse_area_query" model="md_location" verboseName="库区" sql="md_warehouse_area_query.type = 'warehouse_area'">
     <join fetch="name,phone" localKey="id" model="md_contact" name="contact" referKey="location_id" title="联系人"/>
-    <join fetch="id,name,code" localKey="code" model="md_warehouse_query" name="ck" referKey="warehouse_code" title="仓库"/>
+    <join fetch="id,name,code" localKey="id" model="md_warehouse_query" name="ck" referKey="warehouse_id" title="仓库"/>
      <item name="contant" model="md_contact" localKey="id" referKey="location_id" title="参与者" >
     </item>
 </query>
