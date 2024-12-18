@@ -345,7 +345,7 @@ common.order_import_check = function ($, import_data) {
         if (import_data.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             import_data.order__lane_type = "direct";
             // 直发时，为始发港，校验location是否为港口基础数据。
-            var location_rows = $.queryService.select("md_location").eq("name", import_data.location).in("type", "port").findAll(); // 查询港口数据
+            var location_rows = $.queryService.select("md_location").eq("port_code", import_data.location).in("type", "port").findAll(); // 查询港口数据
             if (location_rows.size() == 0) {
                 lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", [import_data.location], "Location【{0}】校验错误，未维护此地址;");
             }
