@@ -8,7 +8,7 @@
           <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
         </form>
       </button>
-      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/download_template" />
+      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptExportTmp"  queryFields="code,filename" queryFieldsFrom="\eu_order_line_import,\tms_oversea_order_release" permission="in_order_search/action/download_template" />
       <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_search/action/view_import_record" />
     </button>
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_line_search.refresh" dialogSize="tiny" permission="in_order_line_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.order__status||'New')!='New'){a++;return false;}});if($.selection.length==0){a++;}a==0"/>
