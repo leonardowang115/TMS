@@ -401,3 +401,89 @@ tasks.so_order_line_task630 = function ($, taskContext, args) {
 }  
 tasks.so_order_line_task630.transaction = true;//加入事务控制
 
+
+/**
+* 获取so明细
+* 描述: 根据头获取明细数据
+* @param $
+* @auth hss 20241025
+*/
+actions.obtain_so_order_line = function($, namespace, request, response) {
+  logger.info("===================开始执行》获取so明细========================")
+  var queryService = $.getQueryService()
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+
+  //===循环处理提交记录====
+  rows.forEach(function(row){
+    var rowMap = common.hashMap();
+        rowMap.put("pageSize",1000);
+        rowMap.put("headerId",row.header_id);
+        rowMap.put("pageNum",1);
+        logger.info("=========rowMap============="+rowMap);
+        //调用接口
+      var result = $.getSpringBean("AdapterProtocolService").output("", "so_order_line_interface",rowMap);
+      logger.info("=========rowMap============="+common.toJson(result));
+       result= JSON.parse(result);
+     if(result.bizcode ==10000){
+       var dataList = result.data;//获取数组
+       if(result.total_records>0){ 
+           //===循环处理提交记录====
+           dataList.forEach(function(row){  
+             var lineMap = common.hashMap();
+                 lineMap.put("line_id",row.lineId);//订单行id
+                 lineMap.put("org_id",common.isNullOrEmptyNew(row.orgId)==true?"":row.orgId);//订单行org_id
+                 lineMap.put("header_id",row.headerId);//订单头id
+                 lineMap.put("creation_date",row.creationDate==null?"":common.parseDateTime(row.creationDate, "yyyy-MM-dd HH:mm:ss"));//上游订单创建时间
+                 lineMap.put("last_update_date",row.lastUpdateDate==null?"":common.parseDateTime(row.lastUpdateDate, "yyyy-MM-dd HH:mm:ss"));//上游订单最后更新时间
+                 lineMap.put("inventory_item_id",row.inventoryItemId);//物料id
+                 lineMap.put("item_num",row.itemNum);//物料号
+                 lineMap.put("item_desc",row.itemDesc);//物料描述
+                 lineMap.put("line_number",row.lineNumber);//行号
+                 lineMap.put("shipment_number",row.shipmentNumber);//发运行号
+                 lineMap.put("line_type_id",row.lineTypeId);//行类型id
+                 lineMap.put("line_type_name",row.lineTypeName);//行类型
+                 lineMap.put("ordered_quantity",common.isNullOrEmptyNew(row.orderedQuantity)==true?0:row.orderedQuantity);//行数量
+                 lineMap.put("shipped_quantity",common.isNullOrEmptyNew(row.shippedQuantity)==true?0:row.shippedQuantity);
+                 lineMap.put("cancelled_quantity",row.cancelledQuantity);//取消数量
+                 lineMap.put("invoiced_quantity",common.isNullOrEmptyNew(row.invoicedQuantity)==true?0:row.invoicedQuantity);
+                 lineMap.put("unit_selling_price",row.unitSellingPrice);//行价格
+                 lineMap.put("order_quantity_uom",row.orderQuantityUom);//单位
+                 lineMap.put("customer_production_line",common.isNullOrEmptyNew(row.customerProductionLine)==true?"":row.customerProductionLine);//W数量
+                 lineMap.put("useritem_description",common.isNullOrEmptyNew(row.userItemDescription)==true?"":row.userItemDescription);//W单价
+                 lineMap.put("request_date",row.requestDate==null?"":common.parseDateTime(row.requestDate, "yyyy-MM-dd HH:mm:ss"));//需求日期
+                 lineMap.put("schedule_ship_date",row.scheduleShipDate==null?"":common.parseDateTime(row.scheduleShipDate, "yyyy-MM-dd HH:mm:ss"));//计划发运日期
+                 lineMap.put("schedule_arrival_date",row.scheduleArrivalDate==null?"":common.parseDateTime(row.scheduleArrivalDate, "yyyy-MM-dd HH:mm:ss"));//计划到达日期
+                 lineMap.put("cust_po_number",row.custPoNumber);//合同号
+                 lineMap.put("cancelled_flag",row.cancelledFlag);//取消状态
+                 lineMap.put("booked_flag",row.bookedFlag);//登记状态
+                 lineMap.put("open_flag",row.openFlag);//openFlag
+                 lineMap.put("flow_status_code",row.flowStatusCode);//行状态CODE
+                 lineMap.put("flow_status",row.flowStatus);//行状态
+                 lineMap.put("ship_from_org_code",common.isNullOrEmptyNew(row.shipFromOrgCode)==true?"":row.shipFromOrgCode);//销售发货方
+                 lineMap.put("ship_from_org_name",common.isNullOrEmptyNew(row.shipFromOrgName)==true?"":row.shipFromOrgName);//销售发货方账套名
+                 lineMap.put("attribute1",common.isNullOrEmptyNew(row.attribute1)==true?"":row.attribute1);//W功率
+                 lineMap.put("tp_attribute1",common.isNullOrEmptyNew(row.tpAttribute1)==true?"":row.tpAttribute1);//SFid
+                 lineMap.put("attribute5",common.isNullOrEmptyNew(row.attribute5)==true?"":row.attribute5);//attribute5
+                 lineMap.put("first_oe_line_id",row.firstOeLineId);//订单行id
+                 lineMap.put("last_oe_line_id",row.lastOeLineId);//订单行id
+                 lineMap.put("data_source","ERP");//数据来源
+                 lineMap.put("execute_bu",row.orgId);//执行BU
+             //查询数据是否存在，存在则更新数据。
+             var lineDate = $.queryService.select("tm_so_order_line").eq("line_id", row.lineId).find();
+             if(lineDate ==null){
+               $.queryService.insert("tm_so_order_line", lineMap); 
+             }else{
+               $.queryService.createUpdate("tm_so_order_line").set(lineMap).eq("line_id", row.lineId).update(); 
+             }
+         });  
+       }
+       result.code=200;
+     }
+    //调用过公共日志接口方法   
+   common.insertInterfaceLogCommon ($,"tm_interface_log","so_order_line_to_erp","SO订单明细接口",common.toJson(rowMap),result,"ERP")
+  });
+    //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+}
