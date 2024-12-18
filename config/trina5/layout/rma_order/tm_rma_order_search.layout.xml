@@ -49,7 +49,7 @@
         <field use="lw-list-label" width="100" name="tele_phone1" title="联系电话1" titleCode="layout.tm_rma_order_search.field.tele_phone1"/>
         <field use="lw-list-label" width="100" name="tele_phone2" title="联系电话2" titleCode="layout.tm_rma_order_search.field.tele_phone2"/>
         <field use="lw-list-label" width="100" name="tele_phone3" title="联系电话3" titleCode="layout.tm_rma_order_search.field.tele_phone3"/>
-        <field use="lw-list-label" width="100" name="cs_code" title="仓库项目分类" titleCode="layout.tm_rma_order_search.field.cs_code"/>
+        <field use="lw-list-label" width="100" name="cs_code" title="账套" titleCode="layout.tm_rma_order_search.field.cs_code"/>
         <field use="lw-list-label" width="100" name="country" title="国家" titleCode="layout.tm_rma_order_search.field.country"/>
         <field use="lw-list-label" width="120" name="email" title="电子邮箱" titleCode="layout.tm_rma_order_search.field.email"/>
         <field use="lw-list-label" width="150" name="msg" title="反馈信息描述" titleCode="layout.tm_rma_order_search.field.msg"/>
