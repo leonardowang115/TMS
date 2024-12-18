@@ -54,9 +54,9 @@ httpHandlers.port_address = {
               gkMap.put("refer_id",MdMid); //MDMID
               gkMap.put("port_code",PortCode); //港口编码（国际）
               gkMap.put("code",PortMDMcode); //港口编码
-              gkMap.put("name",PortChinesename); //名称
+              gkMap.put("name",PortEnglishname); //名称（放英文名称）
               gkMap.put("english_name",PortEnglishname); //英文全称
-              gkMap.put("full_name",AttributeSplicing); //拼接显示
+              gkMap.put("full_name",PortChinesename); //中文名称
               gkMap.put("port_type",SeaLandAir); //港口类型
               gkMap.put("route",Route); //航线
               gkMap.put("country_code",CountryCode); //国家区域编码

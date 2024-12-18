@@ -56,7 +56,7 @@
 
     <field use="lw-auto" name="source_port_name" title="起运地港口" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${port_code!}-${name!}" copyFrom="id,port_code" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" />
     <field use="lw-auto" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${port_code!}-${name!}" copyFrom="id,port_code" copyTo="discharge_port_id,discharge_port_name" matchFields="name" valueField="discharge_port_id" optionLabelField="discharge_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" />
-    <!-- <lw-empty title="lw-empty" use="lw-empty" colspan="8"/> -->
+    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
 
     <!-- <field use="lw-text" name="booking_no" title="订舱号" titleCode="layout.in_order_page.booking_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-date" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_page.source_port_etd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
@@ -76,7 +76,7 @@
 
     <!-- <field use="lw-text" name="bl_no" title="提单号" titleCode="layout.in_order_page.bl_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-text" name="voyage_number" title="航次" titleCode="layout.in_order_page.voyage_number" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/> -->
-    <field use="lw-date" name="discharge_date" title="目的港实际卸船时间" titleCode="layout.in_order_page.discharge_date" colspan="8" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" editable="true" type="date" labelWidth="120"/>
+    <!-- <field use="lw-date" name="discharge_date" title="目的港实际卸船时间" titleCode="layout.in_order_page.discharge_date" colspan="8" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" editable="true" type="date" labelWidth="120"/> -->
 
     <field use="lw-text" name="total_pallets" title="总托数" titleCode="layout.in_order_page.total_pallets" colspan="8" editable="false" enabled="false"/>
     <field use="lw-text" name="total_qty" title="总数量" titleCode="layout.in_order_page.total_qty" colspan="8" editable="false" enabled="false"/>
@@ -84,7 +84,8 @@
 
     <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="8" enabled="false" editable="false"/>
     <field use="lw-text" name="attachment_count" title="附件数" titleCode="layout.in_order_page.attachment_count" colspan="8" enabledJs="false" editable="false" />
-    <field use="lw-text" name="release_count" title="放货次数" titleCode="layout.in_order_page.release_count" colspan="8" editable="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" />
+    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+    <!-- <field use="lw-text" name="release_count" title="放货次数" titleCode="layout.in_order_page.release_count" colspan="8" editable="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" /> -->
 
     <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_order_page.order_type" colspan="8" editable="true" category="order_type_eumu" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" />
     <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_order_page.business_type" colspan="8" editable="true" category="business_type_eumu" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" />
@@ -102,7 +103,7 @@
       </dataset>
       <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="货物明细" titleCode="layout.in_order_page.lines" addJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" removeJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'">
         <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100" enabled="false"/>
-        <field use="lw-list-date" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_page.request_release_date" width="120" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'" type="date"/>
+        <!-- <field use="lw-list-date" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_page.request_release_date" width="120" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'" type="date"/> -->
         <field use="lw-list-text" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-text" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-text" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
@@ -110,7 +111,7 @@
         <field use="lw-list-number" name="power" title="单片功率" titleCode="layout.in_order_line_search.power" width="100" positiveOnly="true" rowValueChangeJs="$.watts=$.power*$.qty;$.line_mw=$.watts/1000000" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-number" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100" positiveOnly="true" rowValueChangeJs="$.watts=$.power*$.qty;$.line_mw=$.watts/1000000" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-number" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100" enabledJs="false" />
-        <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
+        <!-- <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/> -->
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
         <field use="lw-list-text" name="bl_no" title="提单号" titleCode="layout.in_order_line_search.bl_no" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-text" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_line_search.ship_line" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>

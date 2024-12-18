@@ -131,6 +131,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.dest_location_contact = row.order__dest_location_contact;
             rowNew.dest_location_contact_tel = row.order__dest_location_contact_tel;
             rowNew.dest_location_contact_email = row.order__dest_location_contact_email;
+            rowNew.discharge_port_id = row.order__discharge_port_id;
+            rowNew.discharge_port_name = row.order__discharge_port_name;
             rowNew.owner_remark = row.order__owner_remark;
             rowNew.request_release_date = row.order__request_release_date;
             rowNew.agent_import = row.order__agent_import;
@@ -145,7 +147,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
         }
         else if (orderRows.size() > 1) {
-            throw common.messageTransportArgs($, "message.order_import.check_order_repeat", "系统已经存在多个订单。");
+            throw common.messageTransport($, "message.order_import.check_order_repeat", "系统已经存在多个订单。");
         }
         else {
             rowNew = orderRows[0];
@@ -182,6 +184,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.wms_stock = row.order__wms_stock;
             rowNew.release_count = row.order__release_count;
             rowNew.lane_type = row.order__lane_type;
+            rowNew.discharge_port_id = rowNew.discharge_port_id || row.order__discharge_port_id;
+            rowNew.discharge_port_name = rowNew.discharge_port_name || row.order__discharge_port_name;
             // rowNew.agent_sys_status = "New";
             // rowNew.bu = "EUMU";
             // orderRow.channel = row.order__channel;
@@ -244,6 +248,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.seal_no = row.seal_no;
             rowLineNew.original_eta = row.original_eta;
             rowLineNew.latest_eta = row.latest_eta;
+            rowLineNew.source_port_etd = row.source_port_etd;
+            rowLineNew.source_port_atd = row.source_port_atd;
             rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
             $.queryService.update("in_order_line", rowLineNew);// 更新整行数据
@@ -282,6 +288,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.seal_no = row.seal_no;
             rowLineNew.original_eta = row.original_eta;
             rowLineNew.latest_eta = row.latest_eta;
+            rowLineNew.source_port_etd = row.source_port_etd;
+            rowLineNew.source_port_atd = row.source_port_atd;
             rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
             // rowLineNew.customer_pi_no = row.customer_pi_no;
@@ -337,7 +345,7 @@ common.order_import_check = function ($, import_data) {
         if (import_data.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             import_data.order__lane_type = "direct";
             // 直发时，为始发港，校验location是否为港口基础数据。
-            var location_rows = $.queryService.select("md_location").eq("name", import_data.location).in("type", "port").findAll(); // 查询港口数据
+            var location_rows = $.queryService.select("md_location").eq("port_code", import_data.location).in("type", "port").findAll(); // 查询港口数据
             if (location_rows.size() == 0) {
                 lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", [import_data.location], "Location【{0}】校验错误，未维护此地址;");
             }
@@ -456,16 +464,32 @@ common.order_import_check = function ($, import_data) {
             if (shipmentrow) {
                 import_data.bl_no = shipmentrow.bl_no;
                 import_data.booking_no = shipmentrow.booking_no;
-                import_data.ship_line = shipmentrow.ship_line;
-                import_data.ship_name = shipmentrow.ship_name;
-                import_data.voyage_number = shipmentrow.voyage_number;
-                // import_data.container_type = shipmentrow.container_type;
+
+                var m_vsl_voy = shipmentrow.m_vsl_voy.trim();
+                var lo = m_vsl_voy.lastIndexOf("/");
+                if (lo == -1) {
+                    lo = m_vsl_voy.lastIndexOf(" ");
+                    if (lo == -1) {
+                        import_data.ship_name = m_vsl_voy.trim();
+                    } else {
+                        import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
+                        import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                    }
+                } else {
+                    import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
+                    import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                }
+                import_data.container_type = shipmentrow.container_no;
                 import_data.container_no = shipmentrow.container_no;
                 import_data.seal_no = shipmentrow.seal_no;
-                import_data.original_eta = shipmentrow.original_eta;
-                import_data.latest_eta = shipmentrow.latest_eta;
-                import_data.cn_source_port_id = shipmentrow.port_of_source_location_id;
-                import_data.cn_source_port_name = shipmentrow.port_of_source_location_name;
+                import_data.original_eta = shipmentrow.m_eta;
+                import_data.latest_eta = shipmentrow.m_eta;
+                import_data.source_port_etd = shipmentrow.m_etd;
+                import_data.source_port_atd = shipmentrow.m_atd;
+                import_data.cn_source_port_id = shipmentrow.source_location_id;
+                import_data.cn_source_port_name = shipmentrow.source_location_name.replace("TRINA.","");// 国内发货港
+                import_data.order__discharge_port_id = shipmentrow.dest_location_id;
+                import_data.order__discharge_port_name = shipmentrow.dest_location_name;
             }
         }
     }

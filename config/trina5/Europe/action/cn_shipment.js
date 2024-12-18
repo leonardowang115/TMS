@@ -108,8 +108,8 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
         rowOrderNew.channel = row.channel;
         rowOrderNew.source_port_id = row.port_of_source_location_id;
         rowOrderNew.source_port_name = row.port_of_source_location_name;// 国内发货港
-        rowOrderNew.discharge_port_id = row.dest_location_id
-        rowOrderNew.discharge_port_name = row.dest_location_name
+        rowOrderNew.discharge_port_id = row.dest_location_id;
+        rowOrderNew.discharge_port_name = row.dest_location_name;
         // rowOrderNew.discharge_date=
         // rowOrderNew.ship_line = row.shipowner;// 船东
         // rowOrderNew.ship_name = row.ship_name;
@@ -153,34 +153,34 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
             rowLineNew.bl_no = row.bl_no;
             rowLineNew.inter_company_po = row.pi_no;// PO号 
             rowLineNew.booking_no = row.booking_no //订舱号
-
+            rowOrderNew.customer_pi_no = line.pi_number;
             var m_vsl_voy = row.m_vsl_voy.trim();
             var lo = m_vsl_voy.lastIndexOf("/");
             if (lo == -1) {
                 lo = m_vsl_voy.lastIndexOf(" ");
                 if (lo == -1) {
-                    rowLineNew.ship_line = m_vsl_voy.trim();
+                    rowLineNew.ship_name = m_vsl_voy.trim();
                 } else {
-                    rowLineNew.ship_line = m_vsl_voy.substring(0, lo).trim();
-                    rowLineNew.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                    rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
+                    rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                 }
             } else {
-                rowLineNew.ship_line = m_vsl_voy.substring(0, lo).trim();
-                rowLineNew.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
+                rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
             }
-            rowLineNew.voyage_number = row.voyage_number;
+            // rowLineNew.ship_line = m_vsl_voy.trim();
             rowLineNew.container_type = row.container_no;
             rowLineNew.container_no = row.container_no;
             rowLineNew.seal_no = row.seal_no;
-            rowLineNew.cn_source_port_id = row.port_of_source_location_id;
-            rowLineNew.cn_source_port_name = row.port_of_source_location_name;// 国内发货港
+            rowLineNew.cn_source_port_id = row.source_location_id;
+            rowLineNew.cn_source_port_name = row.source_location_name.replace("TRINA.","");// 国内发货港
             rowLineNew.original_eta = row.m_eta;// 原始预计到达日期
             rowLineNew.latest_eta = row.m_eta;// 最新预期到达日期
             rowLineNew.source_port_etd = row.m_etd;
             rowLineNew.source_port_atd = row.m_atd;
             $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
         });
-
+        $.queryService.update("in_order", rowOrderNew);// 更新整行数据
         var url = $.getStringPreference("Phase4Host", "http://172.22.2.118:8080") + "/handler/fileDownload?path=";
         var attrs = $.queryService.select("tm_lw_pod").eq("shipment_no", row.shipment_no).findAll(); // 查询数据
         attrs.forEach(function (attr) {
@@ -198,6 +198,7 @@ common.cn_shipment_gen_eu_order = function ($, shipment_rows, lane_type) {
                 });
             }
         });
+        common.update_order_total($, rowOrderNew);
         $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).eq("id", row.id).update();// 更新国内运单数据的欧洲订单号字段
     });
 }
@@ -291,21 +292,21 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                     rowLineNew.cn_shipment_landbox_id = line.id;
                     rowLineNew.data_source = rowOrderNew.data_source;
                     rowLineNew.last_update_date = $.now();
-                    rowLineNew.lot_no = row.lot_no;
-                    rowLineNew.so_no = row.so;
-                    rowLineNew.so_line_no = row.so_line;
+                    rowLineNew.lot_no = line.lot_no;
+                    rowLineNew.so_no = line.so;
+                    rowLineNew.so_line_no = line.so_line;
                     // rowLineNew.customer_pi = row.customer_pi;
                     // rowLineNew.product_id = row.product_id;
-                    rowLineNew.product = row.type;
+                    rowLineNew.product = line.type;
                     // rowLineNew.product_category1 = row.category1;
                     // rowLineNew.product_category2 = row.category2;
                     // rowLineNew.product_category3 = row.category3;
-                    rowLineNew.power = row.power;
-                    rowLineNew.pallets = row.pkgs;
-                    rowLineNew.weight = row.gw;
-                    rowLineNew.volumn = row.volumn;
-                    rowLineNew.qty = row.qty;
-                    rowLineNew.watts = row.total_vol || (row.qty * row.power);
+                    rowLineNew.power = line.power;
+                    rowLineNew.pallets = line.pkgs;
+                    rowLineNew.weight = line.gw;
+                    rowLineNew.volumn = line.volumn;
+                    rowLineNew.qty = line.qty;
+                    rowLineNew.watts = line.total_vol || (line.qty * row.power);
                     rowLineNew.line_mw = rowLineNew.watts / 1000000;
                     // rowLineNew.releases_batch = row.releasesBatch;
                     // rowLineNew.qty_per_pallet = row.qty_per_pallet;
@@ -318,28 +319,28 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                     if (lo == -1) {
                         lo = m_vsl_voy.lastIndexOf(" ");
                         if (lo == -1) {
-                            rowLineNew.ship_line = m_vsl_voy.trim();
+                            rowLineNew.ship_name = m_vsl_voy.trim();
                         } else {
-                            rowLineNew.ship_line = m_vsl_voy.substring(0, lo).trim();
-                            rowLineNew.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                            rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
+                            rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                         }
                     } else {
-                        rowLineNew.ship_line = m_vsl_voy.substring(0, lo).trim();
-                        rowLineNew.ship_name = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                        rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
+                        rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                     }
-                    rowLineNew.voyage_number = row.voyage_number;
                     rowLineNew.container_type = row.container_no;
                     rowLineNew.container_no = row.container_no;
                     rowLineNew.seal_no = row.seal_no;
-                    rowLineNew.cn_source_port_id = row.port_of_source_location_id;
-                    rowLineNew.cn_source_port_name = row.port_of_source_location_name;// 国内发货港
+                    rowLineNew.cn_source_port_id = row.source_location_id;
+                    rowLineNew.cn_source_port_name = row.source_location_name.replace("TRINA.","");// 国内发货港
                     rowLineNew.original_eta = row.m_eta;// 原始预计到达日期
                     rowLineNew.latest_eta = row.m_eta;// 最新预期到达日期
                     rowLineNew.source_port_etd = row.m_etd;
                     rowLineNew.source_port_atd = row.m_atd;
+                    rowOrderNew.customer_pi_no = line.pi_number;
                     $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
                 });
-
+                $.queryService.update("in_order", rowOrderNew);// 更新整行数据
                 var url = $.getStringPreference("Phase4Host", "http://172.22.2.118:8080") + "/handler/fileDownload?path=";
                 var attrs = $.queryService.select("tm_lw_pod").eq("shipment_no", row.shipment_no).findAll(); // 查询数据
                 attrs.forEach(function (attr) {
@@ -357,7 +358,8 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                         });
                     }
                 });
-                $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).eq("bl_no", bl).eq("shipment_type", "3").eq("sales_area", "EU").update();// 更新国内运单数据的欧洲订单号字段
+                common.update_order_total($, rowOrderNew);
+                $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl).eq("shipment_type", "3").eq("sales_area", "EU").update();// 更新国内运单数据的欧洲订单号字段
             }
         } else {
             throw common.messageTransport($, "message.cn_shipment_gen_eu_order_in.bl_check", bl, "根据BL[{0}]未找到运单。");

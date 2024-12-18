@@ -1,4 +1,4 @@
-<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner,customer_pi_no,locations,inter_company_pos,products,lot_nos">
+<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner,customer_pi_no,agg__locations,agg__products,agg__lot_nos,agg__booking_nos,agg__bl_nos,agg__container_nos">
   <dataset name="create_shipment_dataset" create="true">
     <fields>
       <string name="lane_type" defaultValue=""/>
@@ -35,7 +35,7 @@
           <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
         </form>
       </button>
-      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptexporttmp" queryFields="code" queryFieldsFrom="\eu_order_line_import" permission="in_order_search/action/download_template" />
+      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptExportTmp" queryFields="code,filename" queryFieldsFrom="\eu_order_line_import,\tms_oversea_order_release" permission="in_order_search/action/download_template" />
       <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_search/action/view_import_record" />
 
       <!-- <button title="功能测试" titleCode="layout.in_order_search.order_button_test" use="lw-button-group-item" event="action" action="send_carrier_email" noSelection="true" /> -->
@@ -83,7 +83,7 @@
             var masterFilter = {};
             masterFilter.logic = "1";
             masterFilter.restrictions=[
-              {"num":1, "name":"type", "restriction":"in", "value":"location,transportation,warehouse"}
+              {"num":1, "name":"type", "restriction":"in", "value":"port"}
             ];
             return masterFilter;
             %>
