@@ -188,9 +188,9 @@ common.order_push_hih_revocation = function ($, row, response) {
 // 推送订单给海航(HIH)时将订单的map转换为json，在adapter接口配置中使用
 common.order_data_toJson = function ($, request, data) {
     var token = "Bearer " + common.getHIHToken($);
-    // var down_api = $.getStringPreference("LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
+    // var down_api = $.getStringPreference("Phase5Host", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // common.getLogger("***日志示例***").info("down_api:"+down_api);
-    var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
+    var down_api = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // var bodyArray = common.arrayList();
     // datas.forEach(function (data) {
     var row = common.hashMap();
@@ -398,7 +398,7 @@ common.order_push_es_cancel = function ($, row, response) {
 
 // 推送订单给ES时将订单的map转换为json,使用HTTPREQUEST推送
 common.order_data_toJson_es2 = function ($, data) {
-    var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
+    var down_api = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // var bodyArray = common.arrayList();
     // datas.forEach(function (data) {
     var row = common.hashMap();
@@ -542,7 +542,7 @@ common.order_data_toJson_es = function ($, request, data) {
     var appKey = common.get_preference($, "ESappKey", "aaaa");
     var appSecret = common.get_preference($, "ESappSecret", "aaaa");
 
-    var down_api = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080") + "/handler/download_file?key=";
+    var down_api = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // var bodyArray = common.arrayList();
     // datas.forEach(function (data) {
     var row = common.hashMap();
@@ -665,7 +665,7 @@ common.send_release_email_to_carrier = function ($, row) {
         if (tos.size() > 0) {
             var title = "天合光能订单【" + row.order_no + "】已发放";// 邮件标题
             var email_code = "eu_email_account";// 邮件发送配置
-            var tms_url = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080");
+            var tms_url = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
             var content = '<p>' + row.agent_name + '：</p><p><br/></p><p>&nbsp; &nbsp; 您好！你公司的订单【' + row.order_no + '】已发放，可通过链接：【' + tms_url + '/#/l/in_order_search】，登录天合光能TMS系统，了解详情。</p><p><br/></p><p  style="text-align: right;">发件人：天合光能TMS团队</p><hr/><p/><span style="font-size: 14px; color: #0070C0;">温馨提示：此邮件为系统自动发出，请勿直接回复，如有问题可与您专属对接人联系。</span></p>';// 邮件内容设置
             messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
         }
@@ -685,7 +685,7 @@ common.send_cancel_release_email_to_carrier = function ($, row) {
         if (tos.size() > 0) {
             var title = "天合光能订单【" + row.order_no + "】已撤销";// 邮件标题
             var email_code = "eu_email_account";// 邮件发送配置
-            var tms_url = common.get_preference($, "LogwireHost", "http://172.22.2.118:8080");
+            var tms_url = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
             var content = '<p>' + row.agent_name + '：</p><p><br/></p><p>&nbsp; &nbsp; 您好！你公司的订单【' + row.order_no + '】已撤销，可通过链接：【' + tms_url + '/#/l/in_order_search】，登录天合光能TMS系统，了解详情。</p><p><br/></p><p  style="text-align: right;">发件人：天合光能TMS团队</p><hr/><p/><span style="font-size: 14px; color: #0070C0;">温馨提示：此邮件为系统自动发出，请勿直接回复，如有问题可与您专属对接人联系。</span></p>';// 邮件内容设置
             messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
         }
