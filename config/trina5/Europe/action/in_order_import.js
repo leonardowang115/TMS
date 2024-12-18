@@ -357,7 +357,7 @@ common.order_import_check = function ($, import_data) {
             // 1.Direct to site delivery，lane_type(运输段类型)为direct(港口直发)
             // 2.非Direct to site delivery，lane_type(运输段类型)为outbound(出仓)，货代+“ ”+仓库，空格拆分，前面货代做校验，后面仓库不校验
             // }
-            var agent_rows = $.queryService.select("md_party").eq("name", import_data.order__agent_name).findAll(); // 查询数据
+            var agent_rows = $.queryService.select("md_carrier_query").eq("name", import_data.order__agent_name).findAll(); // 查询数据
             if (agent_rows.size() == 1) {
                 import_data.order__agent_id = agent_rows[0].id;
             }
@@ -373,7 +373,7 @@ common.order_import_check = function ($, import_data) {
         lineErrorMsg += common.messageTransport($, "message.order_import.customer_check", "Customer不能为空；");
     }
     else {
-        var customer_rows = $.queryService.select("md_party").eq("name", import_data.order__customer_name).findAll(); // 查询数据
+        var customer_rows = $.queryService.select("md_customer_query").eq("name", import_data.order__customer_name).findAll(); // 查询数据
         if (customer_rows.size() == 1) {
             import_data.order__customer_id = customer_rows[0].id;
         }
