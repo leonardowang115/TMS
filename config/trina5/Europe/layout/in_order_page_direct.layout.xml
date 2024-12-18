@@ -23,7 +23,7 @@
   </toolbar>
   <lw-form use="lw-form-card" title="直发订单详情" titleCode="layout.in_order_page_direct">
     <field use="lw-text" name="order_no" title="运输订单号" titleCode="layout.in_order_page.order_no" colspan="8" enabled="false" editable="false"/>
-    <field use="lw-text" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" colspan="8" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" editable="false"/>
+    <field use="lw-text" name="customer_pi_real" title="客户PI" titleCode="layout.in_order_search.customer_pi_real" colspan="8" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" editable="false"/>
     <field use="lw-date" name="agent_sys_date" title="日期" titleCode="layout.in_order_page.agent_sys_date" colspan="8" enabled="false" editable="false" type="date"/>
 
     <field use="lw-select" name="data_source" title="数据来源" titleCode="layout.in_order_page.data_source" colspan="8" enabled="false" editable="false" default="manual" category="data_source"/>
@@ -97,6 +97,7 @@
       <list index="true" multiple="true" name="lines" height="200" use="lw-item-list" title="货物明细" titleCode="layout.in_order_page.lines" addJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" removeJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'">
         <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="100" enabled="false"/>
         <field use="lw-list-date" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_page.request_release_date" width="120" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'" type="date"/>
+        <field use="lw-list-label" name="head__customer_pi_no" title="客户PI" titleCode="layout.in_order_line_search.customer_pi_no" width="100"/>
         <field use="lw-list-text" name="inter_company_po" title="PO" titleCode="layout.in_order_line_search.inter_company_po" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-text" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-text" name="lot_no" title="Lot No 柜号" titleCode="layout.in_order_line_search.lot_no" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
