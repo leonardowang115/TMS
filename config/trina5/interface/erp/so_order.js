@@ -158,7 +158,7 @@ common.so_order_line_to_erp = function ($, orgId) {
                 lineMap.put("shipment_number",row.shipmentNumber);//发运行号
                 lineMap.put("line_type_id",row.lineTypeId);//行类型id
                 lineMap.put("line_type_name",row.lineTypeName);//行类型
-                lineMap.put("ordered_quantity",row.orderedQuantity);//行数量
+                lineMap.put("ordered_quantity",common.isNullOrEmptyNew(row.orderedQuantity)==true?0:row.orderedQuantity);//行数量
                 lineMap.put("shipped_quantity",common.isNullOrEmptyNew(row.shippedQuantity)==true?0:row.shippedQuantity);
                 lineMap.put("cancelled_quantity",row.cancelledQuantity);//取消数量
                 lineMap.put("invoiced_quantity",common.isNullOrEmptyNew(row.invoicedQuantity)==true?0:row.invoicedQuantity);

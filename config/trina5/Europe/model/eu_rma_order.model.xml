@@ -21,7 +21,7 @@
         <string length="200" name="tele_phone1" titleCode="model.eu_rma_order.tele_phone1" nullable="true" primaryKey="false" verboseName="联系电话1"/>
         <string length="200" name="tele_phone2" titleCode="model.eu_rma_order.tele_phone2" nullable="true" primaryKey="false" verboseName="联系电话2"/>
         <string length="200" name="tele_phone3" titleCode="model.eu_rma_order.tele_phone3" nullable="true" primaryKey="false" verboseName="联系电话3"/>
-        <string length="200" name="cs_code" titleCode="model.eu_rma_order.cs_code" nullable="true" primaryKey="false" verboseName="仓库项目分类"/>
+        <string length="200" name="cs_code" titleCode="model.eu_rma_order.cs_code" nullable="true" primaryKey="false" verboseName="账套"/>
         <string length="200" name="country" titleCode="model.eu_rma_order.country" nullable="true" primaryKey="false" verboseName="国家"/>
         <string length="200" name="email" titleCode="model.eu_rma_order.email" nullable="true" primaryKey="false" verboseName="电子邮箱"/>
         <choice choicesCategory="是否" titleCode="model.eu_rma_order.is_push" length="200" name="is_push" nullable="true" primaryKey="false" verboseName="是否推送"/>
