@@ -1,7 +1,7 @@
 <layout name="in_order_page_Outbound" title="出仓订单详情" titleCode="layout.in_order_page_Outbound" use="lw-page-layout" query="in_order_query" searchLayout="in_order_search" newDataAction="new_order_defualt_outbound">
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
-    <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit" permission="in_order_search/action/outbound_new"/>
-    <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_order_page_Outbound.refresh" onClickJs="$.email_content=UE.getEditor('container').getContent()">
+    <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" visibleByStatus="edit" permission="in_order_search/action/outbound_new"/>
+    <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_order_page_Outbound.refresh" onClickJs="$.email_content=UE.getEditor('container').getContent()">
       <!-- <attribute name="afterActionJs">
         <![CDATA[
           console.log("email_content"+$$.in_order_page_Outbound.email_content);
@@ -11,14 +11,14 @@
           });             
         }
       ]]>
-      </attribute> -->
+</attribute> -->
     </button>
-    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_Outbound.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete" />
+    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" visibleByStatus="new,edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_Outbound.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete" />
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     <!-- 发放：新增状态，且已填写承运商 -->
-    <button title="发放" titleCode="layout.in_order_page_Outbound.in_order_release" event="action" action="in_order_page_release" includeSubDatasets="true" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_Outbound.refresh"/>
+    <button title="发放" titleCode="layout.in_order_page_Outbound.in_order_release" event="action" action="in_order_page_release" includeSubDatasets="true" use="lw-button" permission="in_order_search/action/in_order_release" visibleByStatus="new,edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_Outbound.refresh"/>
     <!-- 撤销发放：已发放状态 -->
-    <button title="撤销发放" titleCode="layout.in_order_page_Outbound.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit,view" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Outbound.refresh"/>
+    <button title="撤销发放" titleCode="layout.in_order_page_Outbound.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" visibleByStatus="new,edit" enabledJs="$.status=='Released'" afterActionEvents="in_order_page_Outbound.refresh"/>
     <!-- 创建运单：已发放状态或部分配载状态 -->
     <!-- <button title="创建运单" titleCode="layout.in_order_page_Outbound.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_line_search/action/create_shipment" enabledJs="$.status=='Released'||$.status=='Loading'" afterActionEvents="in_order_page_Outbound.refresh" dialogSize="tiny">
       <lw-form>
@@ -61,7 +61,7 @@
 
     <field use="lw-text" name="owner" title="TSW Owner" titleCode="layout.in_order_page.owner" colspan="8" editable="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
     <field use="lw-text" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_page.wms_stock" colspan="8" editable="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
-   <field use="lw-auto" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true" api="md_inco_term_query/auto" template="${name!}" copyFrom="name" copyTo="inco_term" matchFields="name" valueField="inco_term" optionLabelField="inco_term" selectionOnly="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" />
+    <field use="lw-auto" name="inco_term" title="贸易条款" titleCode="layout.in_order_page.inco_term" colspan="8" editable="true" api="md_inco_term_query/auto" template="${name!}" copyFrom="name" copyTo="inco_term" matchFields="name" valueField="inco_term" optionLabelField="inco_term" selectionOnly="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" />
 
     <!-- <field use="lw-text" name="line_count" title="明细行数" titleCode="layout.in_order_page.line_count" colspan="8" enabled="false" editable="false"/>
     <field use="lw-text" name="attachment_count" title="附件数" titleCode="layout.in_order_page.attachment_count" colspan="8" enabledJs="false" editable="false" />

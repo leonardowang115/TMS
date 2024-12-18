@@ -1,6 +1,6 @@
 <layout name="in_order_page_direct" title="直发订单详情" titleCode="layout.in_order_page_direct" use="lw-page-layout" query="in_order_query" searchLayout="in_order_search" newDataAction="new_order_defualt_direct">
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
-    <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit" permission="in_order_search/action/direct_new"/>
+    <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" visibleByStatus="edit" permission="in_order_search/action/direct_new"/>
     <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_order_page_direct.refresh" onClickJs="$.email_content=UE.getEditor('container').getContent()">
       <attribute name="afterActionJs">
         <![CDATA[
@@ -9,13 +9,13 @@
       ]]>
       </attribute>
     </button>
-    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_direct.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete"/>
+    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" visibleByStatus="new,edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_direct.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     <!-- 发放：新增状态，且已填写承运商 -->
-    <button title="发放" titleCode="layout.in_order_page_direct.in_order_release" event="action" action="in_order_page_release" includeSubDatasets="true" use="lw-button" permission="in_order_search/action/in_order_release" enabledByStatus="edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_direct.refresh"/>
+    <button title="发放" titleCode="layout.in_order_page_direct.in_order_release" event="action" action="in_order_page_release" includeSubDatasets="true" use="lw-button" permission="in_order_search/action/in_order_release" visibleByStatus="new,edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_direct.refresh"/>
     <!-- 撤销发放：已发放状态，且未生成运单 -->
-    <button title="撤销发放" titleCode="layout.in_order_page_direct.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" enabledByStatus="edit,view" enabledJs="$.status=='Released' &amp;&amp; $.shipment_line_count==0" afterActionEvents="in_order_page_direct.refresh"/>
-    <button title="批量修改SO" titleCode="layout.in_order_page_direct.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledByStatus="edit" permission="in_order_search/action/batch_modify_so">
+    <button title="撤销发放" titleCode="layout.in_order_page_direct.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" visibleByStatus="new,edit" enabledJs="$.status=='Released' &amp;&amp; $.shipment_line_count==0" afterActionEvents="in_order_page_direct.refresh"/>
+    <button title="批量修改SO" titleCode="layout.in_order_page_direct.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" visibleByStatus="new,edit" permission="in_order_search/action/batch_modify_so">
       <lw-form>
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
       </lw-form>
