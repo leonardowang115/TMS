@@ -99,7 +99,28 @@ common.so_order_line_to_erp = function ($, orgId) {
   logger.info("=========so_order_line_to_erp=============");
    //获取系统参数最新时间
    //var lineTime = $.getStringPreference('lineMaxTime', '');//最后执行时间
-   var lineTime = $.queryService.select("preference").eq("key", "lineMaxTime").find();
+    //更新首选最新时间
+    var lineTime;
+    if(orgId == "4209"){
+       lineTime = $.queryService.select("preference").eq("key", "lineStrTime4209").find();
+
+    }else if(orgId == "1930"){
+       lineTime = $.queryService.select("preference").eq("key", "lineStrTime1930").find(); 
+
+    }else if(orgId == "626"){
+       lineTime = $.queryService.select("preference").eq("key", "lineStrTime626").find(); 
+
+    }else if(orgId == "624"){
+       lineTime = $.queryService.select("preference").eq("key", "lineStrTime624").find();
+
+    }else if(orgId == "632"){
+       lineTime = $.queryService.select("preference").eq("key", "lineStrTime632").find(); 
+
+    }else if(orgId == "630"){
+       lineTime = $.queryService.select("preference").eq("key", "lineStrTime630").find();
+
+    }
+   //var lineTime = $.queryService.select("preference").eq("key", "lineMaxTime").find();
    var lineNextTime = $.queryService.select("preference").eq("key", "lineNextTime").find();
    var time = new Date(lineTime.value);
    // 添加几个小时
@@ -171,10 +192,27 @@ common.so_order_line_to_erp = function ($, orgId) {
       }
       result.code=200;
       //更新首选最新时间
-      $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "lineMaxTime").update(); 
+      if(orgId == "4209"){
+        $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "lineStrTime4209").update(); 
+
+      }else if(orgId == "1930"){
+        $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "lineStrTime1930").update(); 
+
+      }else if(orgId == "626"){
+        $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "lineStrTime626").update(); 
+
+      }else if(orgId == "624"){
+        $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "lineStrTime624").update(); 
+
+      }else if(orgId == "632"){
+        $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "lineStrTime632").update(); 
+
+      }else if(orgId == "630"){
+        $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "lineStrTime630").update(); 
+
+      }
 
     }
-    
    //调用过公共日志接口方法   
   common.insertInterfaceLogCommon ($,"tm_interface_log","so_order_line_to_erp","SO订单明细接口",common.toJson(rowMap),result,"ERP")
    
@@ -189,21 +227,147 @@ common.so_order_line_to_erp = function ($, orgId) {
 tasks.so_order_header_task = function ($, taskContext, args) {
   logger.info("=========so_order_header_task=============");
     //调用头公共方法
-    var orgId = $.getStringPreference('orgId', '');//订单ORG_ID
-    common.so_order_header_to_erp($, orgId); 
+    var orgIdList = $.getStringPreference('orgId', '');//订单ORG_ID
+    var paramsList = orgIdList.split(',');
+
+    for (var i = 0; i < paramsList.length; i++) {
+       var orgId = paramsList[i]; // 输出每个参数
+       //循环调用
+       common.so_order_header_to_erp($, orgId); 
+    }
+   
 }  
 tasks.so_order_header_task.transaction = true;//加入事务控制
 
+
 /**
-* 明细定时任务: 定时执行获取so订单明细信息
+* 明细定时任务: 定时执行获取so订单明细信息---4209
+* @param $ 
+* @auth hss 20241128
+*/
+tasks.so_order_line_task4209 = function ($, taskContext, args) {
+  logger.info("=========so_order_line_task=============");
+    //调用明细公共方法
+    var orgIdList = $.getStringPreference('orgId', '');//订单ORG_ID
+    var paramsList = orgIdList.split(',');
+
+    for (var i = 0; i < paramsList.length; i++) {
+       var orgId = paramsList[i]; // 输出每个参数
+       if(orgId == "4209"){
+        logger.info("=========orgId============="+orgId);
+        common.so_order_line_to_erp($, orgId); 
+       }
+    }
+}  
+tasks.so_order_line_task.transaction = true;//加入事务控制
+
+
+/**
+* 明细定时任务: 定时执行获取so订单明细信息--1930
+* @param $ 
+* @auth hss 20241128
+*/
+tasks.so_order_line_task1930 = function ($, taskContext, args) {
+  logger.info("=========so_order_line_task=============");
+    //调用明细公共方法
+    var orgIdList = $.getStringPreference('orgId', '');//订单ORG_ID
+    var paramsList = orgIdList.split(',');
+
+    for (var i = 0; i < paramsList.length; i++) {
+       var orgId = paramsList[i]; // 输出每个参数
+       if(orgId == "1930"){
+        logger.info("=========orgId============="+orgId);
+       common.so_order_line_to_erp($, orgId); 
+      }
+    }
+}  
+tasks.so_order_line_task.transaction = true;//加入事务控制
+
+
+
+/**
+* 明细定时任务: 定时执行获取so订单明细信息--626
+* @param $ 
+* @auth hss 20241128
+*/
+tasks.so_order_line_task626 = function ($, taskContext, args) {
+  logger.info("=========so_order_line_task=============");
+    //调用明细公共方法
+    var orgIdList = $.getStringPreference('orgId', '');//订单ORG_ID
+    var paramsList = orgIdList.split(',');
+
+    for (var i = 0; i < paramsList.length; i++) {
+       var orgId = paramsList[i]; // 输出每个参数
+      if(orgId == "626"){
+        logger.info("=========orgId============="+orgId);
+       common.so_order_line_to_erp($, orgId); 
+    }
+  }
+}  
+tasks.so_order_line_task.transaction = true;//加入事务控制
+
+
+/**
+* 明细定时任务: 定时执行获取so订单明细信息--624
+* @param $ 
+* @auth hss 20241128
+*/
+tasks.so_order_line_task624 = function ($, taskContext, args) {
+  logger.info("=========so_order_line_task=============");
+    //调用明细公共方法
+    var orgIdList = $.getStringPreference('orgId', '');//订单ORG_ID
+    var paramsList = orgIdList.split(',');
+
+    for (var i = 0; i < paramsList.length; i++) {
+       var orgId = paramsList[i]; // 输出每个参数
+      if(orgId == "624"){
+        logger.info("=========orgId============="+orgId);
+       common.so_order_line_to_erp($, orgId); 
+      }
+    }
+}  
+tasks.so_order_line_task.transaction = true;//加入事务控制
+
+
+/**
+* 明细定时任务: 定时执行获取so订单明细信息--632
+* @param $ 
+* @auth hss 20241128
+*/
+tasks.so_order_line_task632 = function ($, taskContext, args) {
+  logger.info("=========so_order_line_task=============");
+    //调用明细公共方法
+    var orgIdList = $.getStringPreference('orgId', '');//订单ORG_ID
+    var paramsList = orgIdList.split(',');
+
+    for (var i = 0; i < paramsList.length; i++) {
+       var orgId = paramsList[i]; // 输出每个参数
+      if(orgId == "632"){
+       common.so_order_line_to_erp($, orgId);
+    }
+  } 
+}  
+tasks.so_order_line_task.transaction = true;//加入事务控制
+
+
+
+/**
+* 明细定时任务: 定时执行获取so订单明细信息--630
 * @param $ 
 * @auth hss 20241128
 */
 tasks.so_order_line_task = function ($, taskContext, args) {
   logger.info("=========so_order_line_task=============");
     //调用明细公共方法
-    var orgId = $.getStringPreference('orgId', '');//订单ORG_ID 1798;
-    common.so_order_line_to_erp($, orgId); 
+    var orgIdList = $.getStringPreference('orgId', '');//订单ORG_ID
+    var paramsList = orgIdList.split(',');
+
+    for (var i = 0; i < paramsList.length; i++) {
+       var orgId = paramsList[i]; // 输出每个参数
+     if(orgId == "630"){
+       common.so_order_line_to_erp($, orgId); 
+     }
+  }
 }  
 tasks.so_order_line_task.transaction = true;//加入事务控制
 
