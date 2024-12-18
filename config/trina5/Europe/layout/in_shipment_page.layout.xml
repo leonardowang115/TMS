@@ -188,7 +188,7 @@
     <field use="lw-date" name="actual_delivery_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_delivery_date_i" colspan="8" editable="true" type="datetime" enabled="false"/>
     <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_i" colspan="8" enabledJs="false" editable="true" type="date"/>
   </lw-form>
-  <lw-form use="lw-form-card" title="出库" titleCode="layout.in_shipment_page.outbound" visibleJs="$.order_lane_type=='Outbound'">
+  <lw-form use="lw-form-card" title="出库" titleCode="layout.in_shipment_page.outbound" visibleJs="$.order_lane_type=='Outbound'||$.order_lane_type=='transfer'">
     <!-- 出库 -->
     <field use="lw-auto" name="source_location_name" title="起运地" titleCode="layout.in_shipment_page.source_location_name_o" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,iso1,name,postal_code,description,code,type" copyTo="source_location_id,sour_location_country,source_location_name,sour_location_postal,sour_location_description,sour_stock_code,source_type" matchFields="name" valueField="source_location_id" optionLabelField="source_location_name" selectionOnly="true" enabledJs="this.pageMode!='view' &amp;&amp;(!$.actual_delivery_date)" afterSelectAction="set_sh_sour_warehouse_code">
       <attribute name="masterFilter">

@@ -78,12 +78,13 @@ actions.in_order_page_release = function ($, namespace, request, response) {
             throw row.order_no + "未填写承运商，不能发放。"
         }
         // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
-        // if (common.judge_carrier_connected($, row.agent_name)) {//接口发放
-        if (row.agent_name.toUpperCase() == "HIH") {//接口发放
+        var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
+        if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
             common.order_push_hih($, row, response);
-        } else if (row.agent_name.toUpperCase() == "EASYSENT") {//接口发放
+        } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
             common.order_push_es($, row, response);
-        } else {//TMS内发放
+        }
+        else {//TMS内发放
             $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         }
         common.send_release_email_to_carrier($, row);
@@ -145,13 +146,15 @@ common.order_push_cancel_common = function ($, row, response) {
         $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         common.send_cancel_release_email_to_carrier($, row);
     } else if (row.agent_sys_status == "Synchronized") {
-        if (row.agent_name.toUpperCase() == "HIH") {
+
+        var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
+        if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
             common.order_push_hih_revocation($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
-        } else if (row.agent_name.toUpperCase() == "EASYSENT") {
+        } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
             common.order_push_es_cancel($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
-        } else {
+        }        else {
             // throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
         }
     }
