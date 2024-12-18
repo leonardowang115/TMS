@@ -93,7 +93,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             // 出库订单-----使用excel导入订单数据：
             // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI]
             // 1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
-            orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_no", row.order__customer_pi_no).eq("lane_type", row.order__lane_type).findAll(); // 
+            orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); // 
         } else {
             // 港口直发订单
             // 按customerPI分组，一个customerPI为一个欧洲港口直发订单；

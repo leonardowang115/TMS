@@ -276,6 +276,7 @@ common.order_data_toJson = function ($, request, data) {
         line_row.StockType = line.rma_stock_type;
         line_row.Whseid = line.rma_whseid;
         line_row.Currency = line.rma_currency;
+        line_row.Amount = line.rma_amount;
         lineArray.add(line_row);
     });
     row.tmsOrderDetailItemList = lineArray;
@@ -628,6 +629,7 @@ common.order_data_toJson_es = function ($, request, data) {
         line_row.StockType = line.rma_stock_type;
         line_row.Whseid = line.rma_whseid;
         line_row.Currency = line.rma_currency;
+        line_row.Amount = line.rma_amount;
         lineArray.add(line_row);
     });
     row.orderLineList = lineArray;
