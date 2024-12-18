@@ -226,7 +226,7 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                 if (row.box_count > 0) {
                     if (row.in_order_no) {
                         // 已生成EU订单的运单不能再次生成
-                        throw common.messageTransport($, "message.cn_shipment_gen_eu_order.exist_check", [in_orders[0].order_no], "选择的运单已生成EU订单{0}不能再次生成。");
+                        throw common.messageTransportArgs($, "message.cn_shipment_gen_eu_order.exist_check", [row.in_order_no], "选择的运单已生成EU订单{0}不能再次生成。");
                     }
                     shipment_no_array.add(row.shipment_no);
                 }

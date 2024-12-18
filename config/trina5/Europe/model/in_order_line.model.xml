@@ -50,6 +50,7 @@
         <string name="rma_stock_type" verboseName="仓库类型" length="100" titleCode="model.in_order_line.rma_stock_type" />
         <string name="rma_whseid" verboseName="仓库编码" length="100" titleCode="model.in_order_line.rma_whseid" />
         <string name="rma_currency" verboseName="币种" length="100" titleCode="model.in_order_line.rma_currency" />
+        <string name="rma_amount" verboseName="货值" length="100" titleCode="model.in_order_line.rma_amount" />
     </fields>
     <indices>
         <index>
