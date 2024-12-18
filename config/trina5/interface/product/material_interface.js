@@ -50,7 +50,7 @@ actions.material_distribution = function($, namespace, request, response){
             product_map.put('seg3',rows.operatorData_cn.Seg3);//
             product_map.put('seg4',rows.operatorData_cn.Seg4);//
             product_map.put('seg5',rows.operatorData_cn.Seg5);//
-            product_map.put('seg_num',rows.operatorData_cn.SegNUM);//
+            product_map.put('seg_num',common.isNullOrEmpty(rows.operatorData_cn.SegNum) ? null :rows.operatorData_cn.SegNum);//
             // 根据操作类型进行新增或修改操作
             if(rows.operatorType=='ADD' || rows.operatorType=='UPDATE') {
 
