@@ -35,7 +35,7 @@ actions.rma_order_gen_euorder_action = function ($, namespace, request, response
 
 // 生成出库订单
 common.rma_order_gen_euorder = function ($, row, response) {
-    if (row.cs_code == "HIH_EU" && (row.is_push || "0") == "0") {//cs_code有两种值HIH_EU-欧洲，HIH_US-美国
+    if (row.cs_code == "TSW" && (row.is_push || "0") == "0") {//cs_code有两种值HIH_EU-欧洲，HIH_US-美国
         var lineRows = $.queryService.select("eu_rma_order_line").eq("rma_order_id", row.id).findAll(); // 查询数据
         if (lineRows.size() == 0) {
             throw common.messageTransport($, "message.rma_order_gen_euorder.rma_order_line_check", "RMA订单无明细");
@@ -51,10 +51,10 @@ common.rma_order_gen_euorder = function ($, row, response) {
                 rowNew.agent_sys_status = "New";
                 rowNew.bu = "EUMU";//执行BU默认EUMU
                 rowNew.lane_type = "Outbound";
-                rowNew.agent_name = "HIH";
-                var agent_rows = $.queryService.select("md_party").eq("name", "HIH").findAll(); // 查询数据
+                var agent_rows = $.queryService.select("md_party").llike("name", "HIH").like("business_area", "欧洲").findAll(); // 查询数据
                 if (agent_rows.size() == 1) {
                     rowNew.agent_id = agent_rows[0].id;
+                    rowNew.agent_name = agent_rows[0].name;
                 }
                 else {
                     throw common.messageTransport($, "message.rma_order_gen_euorder.agent_check", "货代【HIH】维护出错。");
@@ -189,10 +189,10 @@ tasks.rma_order_push_task = function ($, taskContext) {
     var response = new ResponseData();
     var rma_us = common.arrayList();
     rmas.forEach(function (rma) {
-        if (rma.cs_code == "HIH_EU") {
+        if (rma.cs_code == "TSW") {
             common.rma_order_gen_euorder($, rma, response);// 欧洲处理
         }
-        else if (rma.cs_code == "HIH_US") {
+        else if (rma.cs_code == "TUS") {
             rma_us.add(rma);
         }
     });
