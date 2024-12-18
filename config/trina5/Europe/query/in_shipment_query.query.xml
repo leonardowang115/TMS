@@ -1,5 +1,5 @@
-<query name="in_shipment_query" model="in_shipment" verboseName="运单" sql=" (agent_id = (select u1.carrier from tri_user u1 where u1.user_gid=${user} and default_role_gid = 'DEFAULT.Europe_货代') or not exists ( select 1 from tri_user
-    where user_gid = ${user} and default_role_gid = 'DEFAULT.Europe_货代')) ">
+<query name="in_shipment_query" model="in_shipment" verboseName="运单" sql=" (agent_id = (select u1.carrier from tri_user u1 where u1.user_gid=${user} and default_role_gid = 'DEFAULT.EU-Logistic') or not exists ( select 1 from tri_user
+    where user_gid = ${user} and default_role_gid = 'DEFAULT.EU-Logistic')) ">
     <item name="lines" model="in_shipment_line" localKey="id" referKey="shipment_id" orderBy="shipment_line_no" title="明细">
         <join name="order" model="in_order" localKey="order_id" referKey="id" fetch="customer_name"/>
         <join name="sh" model="in_shipment" localKey="shipment_id" referKey="id" fetch="order_lane_type"/>

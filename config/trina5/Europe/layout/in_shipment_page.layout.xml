@@ -32,7 +32,7 @@
     <!-- <button title="保存" titleCode="common.btn.save" event="action" action="save_shipment" use="lw-button" enabledByStatus="edit" checkRequired="true" visibleByStatus="edit" permission="in_shipment_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_shipment_page.refresh"/> -->
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" enabledByStatus="edit" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_page.back" enabledJs="$.data_source=='manual'"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
-    <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_line_panel.showDialog" noSelection="true" enabledByStatus="edit"/>
+    <button title="添加订单" titleCode="layout.in_shipment_page.add_order" use="lw-button" rawEvent="add_order_line_panel.showDialog" noSelection="true" enabledByStatus="edit" permission="in_shipment_page/action/add_order" />
     <button title="添加事件" titleCode="layout.in_shipment_page.add_event" event="action" action="in_shipment_add_event" use="lw-button" dialogSize="medium" permission="in_shipment_page/action/add_event" afterActionEvents="in_shipment_page.refresh" enabledByStatus="edit">
       <lw-form datasetName="insert_event_dataset">
         <!--

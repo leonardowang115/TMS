@@ -27,7 +27,7 @@
     </fields>
   </dataset>
   <toolbar name="in_shipment_search_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="true">
-    <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+    <button title="导出" titleCode="common.btn.export" event="export" permission="in_shipment_search/action/export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_shipment_search.refresh" dialogSize="tiny" permission="in_shipment_search/action/delete" enabledJs="$.selection.length>0"/>
     <button title="添加事件" titleCode="layout.in_shipment_search.add_event" event="action" action="in_shipment_add_event" use="lw-button" dialogSize="medium" permission="in_shipment_search/action/add_event" enabledJs="$.selection.length==1">
       <lw-form datasetName="insert_event_dataset">
@@ -165,7 +165,7 @@
     <field use="lw-list-hidden" name="agg__bl_nos" title="提单号" titleCode="layout.in_shipment_search.bl_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__container_nos" title="集装箱号" titleCode="layout.in_shipment_search.container_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__customer_pi_nos" title="集装箱号" titleCode="layout.in_shipment_search.customer_pi_nos" width="150"/>
-    
+
     <!-- <field use="lw-list-date" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_shipment_search.last_update_date" width="120" type="date" enabled="false"/> -->
     <!-- <field use="lw-list-select" name="order_type" title="订单类型" titleCode="layout.in_shipment_search.order_type" width="100" category="order_type_eumu" enabled="false"/> -->
     <!-- <field use="lw-list-select" name="sour_location_type" title="起运地类型" titleCode="layout.in_shipment_search.sour_location_type" width="100" category="location_type_eumu" enabled="false"/> -->

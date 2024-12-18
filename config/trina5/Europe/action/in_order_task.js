@@ -19,8 +19,11 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
                     blArray.add(shRow.bl_no);// 使用运单表BL NO
                     eu_order_stock = "Y";
                     shRow.eu_order_process = "NEW";
+                    break;
                 }
-                break;
+                else{
+                    
+                }
             }
         }
         $.queryService.createUpdate("tm_shipment").set("eu_order_stock", shRow.eu_order_stock).set("eu_order_process", shRow.eu_order_process).eq("id", shRow.id).update();// 更新数据
