@@ -477,6 +477,7 @@ common.order_import_check = function ($, import_data) {
                     import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
                     import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                 }
+                import_data.ship_line = shipmentrow.shipowner.replace("TRINA.","");
                 import_data.container_type = shipmentrow.container_no;
                 import_data.container_no = shipmentrow.container_no;
                 import_data.seal_no = shipmentrow.seal_no;
