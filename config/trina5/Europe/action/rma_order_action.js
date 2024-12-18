@@ -110,13 +110,14 @@ common.rma_order_gen_euorder = function ($, row, response) {
                 lineNew.lot_no = lineRow.batch;
                 lineNew.power = lineRow.power;
                 lineNew.qty = lineRow.qty;
-                lineNew.watts = lineRow.watts || (lineNew.power || 0) * (lineNew.qty || 0);
+                lineNew.watts = lineRow.amount || (lineNew.power || 0) * (lineNew.qty || 0);
                 lineNew.line_mw = lineNew.watts / 1000000;
                 lineNew.rma_work_order_id = lineRow.work_order_id;
                 lineNew.rma_reservation_no = lineRow.reservation_no;
                 lineNew.rma_stock_type = lineRow.stock_type;
                 lineNew.rma_whseid = lineRow.whse_id;
                 lineNew.rma_currency = lineRow.currency;
+                lineNew.rma_amount = lineRow.amount;
                 // lineNew.releases_batch = row.releases_batch;
                 // lineNew.request_release_date = row.request_release_date;
                 // lineNew.so_no = row.so_no;
@@ -186,12 +187,12 @@ common.rma_order_delete_euorder = function ($, row, response) {
 tasks.rma_order_push_task = function ($, taskContext) {
     var rmas = $.queryService.select("eu_rma_order").eq("is_push", "0").eq("is_cancel", "0").findAll(); // 查询数据，未推送、未删除
     var response = new ResponseData();
-    var rma_us=common.arrayList();
+    var rma_us = common.arrayList();
     rmas.forEach(function (rma) {
         if (rma.cs_code == "HIH_EU") {
             common.rma_order_gen_euorder($, rma, response);// 欧洲处理
         }
-        else if(rma.cs_code == "HIH_US") {
+        else if (rma.cs_code == "HIH_US") {
             rma_us.add(rma);
         }
     });

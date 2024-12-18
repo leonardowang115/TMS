@@ -107,7 +107,7 @@ common.insert_interface_log = function ($, code, type, status, error_type, reque
     $.queryService.insert("adapter_log", logMap); // 插入数据
     var logLineMap = common.hashMap();
     logLineMap.log = logMap.id;
-    logLineMap.error_type = error_type||"";
+    logLineMap.error_type = error_type || "";
     if (status == "ERROR") {
         logLineMap.error_count = 1;
     } else {
@@ -115,7 +115,43 @@ common.insert_interface_log = function ($, code, type, status, error_type, reque
     }
     logLineMap.request_data = request_data;
     logLineMap.response_data = response_data;
-    logLineMap.error_data = error_data||"";
+    logLineMap.error_data = error_data || "";
     logLineMap.biz_key = biz_key;
     $.queryService.insert("adapter_log_line", logLineMap); // 插入数据
+}
+
+common.get_customer_pi_real = function (customer_pi) {
+    var _index0, _index1, _index2, _index4, customer_pi_real;
+    var _index0 = customer_pi.indexOf('-');
+    if (_index0 > -1) {
+        _index1 = customer_pi.indexOf('-', _index0 + 1);
+        if (_index1 > -1) {
+            _index2 = customer_pi.indexOf('-', _index1 + 1);
+            if (_index2 > -1) {
+                _index3 = customer_pi.indexOf('-', _index2 + 1);
+                if (_index3 > -1) {
+                    _index4 = customer_pi.indexOf('-', _index3 + 1);
+                    if (_index4 > -1) {
+                        customer_pi_real = customer_pi.substring(_index0 + 1,_index4);
+                    }
+                    else {
+                        customer_pi_real = customer_pi.substring(_index0 + 1);
+                    }
+                }
+                else {
+                    customer_pi_real = customer_pi.substring(_index0 + 1);
+                }
+            }
+            else {
+                customer_pi_real = customer_pi.substring(_index0 + 1);
+            }
+        }
+        else {
+            customer_pi_real = customer_pi.substring(_index0 + 1);
+        }
+    }
+    else {
+        customer_pi_real = customer_pi;
+    }
+    return customer_pi_real;
 }
