@@ -46,7 +46,7 @@ common.gen_transfer_order = function ($, data, response) {
                 // 仓库			DB_ALIAS
                 // 库区			PUTAWAY_ZONE
                 // 库位			LOC
-                var ware = $.queryService.select("md_warehouse_location_query").eq("name", batchRows[0].loc).find(); // 查询数据
+                var ware = $.queryService.select("md_warehouse_location_query").eq("code", batchRows[0].loc).find(); // 查询数据
                 common.getLogger("***日志***").info("WMS返回batch数据：" + common.toJson(batchRows));
                 common.getLogger("***日志***").info("WMS返回batch库位数据：" + common.toJson(ware));
                 common.getLogger("***日志***").info("货代：" + data.agent_name);
