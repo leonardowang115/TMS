@@ -376,6 +376,7 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
     var aux = actionData.aux;
     // 判断SO是否超量
+    /*
     var order_sql = "select sum(qty) qty from tri_in_order_line where so_no='" + aux.so_no + "' and order_id <>" + rows[0].id;
     var arr1 = $.jdbcTemplate.queryForList(order_sql); // 查询除本单外订单行中SO的数量合计
     var order_qty = arr1[0].qty || 0;
@@ -389,6 +390,7 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     if (order_qty + current_qty > so_qty) {
         throw common.messageTransportArgs($, "message.batch_modify_so.so_qty_check", [aux.so_no, order_qty, current_qty, so_qty], "SO[{0}]已生成订单数量[{1}]与本单数量[{2}]大于SO订单汇总数量[{3}]。");
     }
+    */
     $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", rows[0].id).update();// 更新数据
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
@@ -426,6 +428,7 @@ actions.batch_modify_line = function ($, namespace, request, response) {
         if (aux.so_no) {
 
             // 判断SO数量
+            /*
             var order_sql = "select sum(qty) qty from tri_in_order_line where so_no='" + aux.so_no + "' and id not in(" + line_str + ")";
             var arr1 = $.jdbcTemplate.queryForList(order_sql); // 查询除本单外订单行中SO的数量合计
             var order_qty = arr1[0].qty || 0;
@@ -435,7 +438,7 @@ actions.batch_modify_line = function ($, namespace, request, response) {
             if (order_qty + current_qty > so_qty) {
                 throw common.messageTransportArgs($, "message.batch_modify_so.so_qty_check", [aux.so_no, order_qty, current_qty, so_qty], "SO[{0}]已生成订单数量[{1}]与本单数量[{2}]大于SO订单汇总数量[{3}]。");
             }
-
+            */
             $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).in("id", lineArray).update();// 更新so数据
 
         }

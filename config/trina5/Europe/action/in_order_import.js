@@ -18,19 +18,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
 
-        // 统计发货数量
-        /*
-        var groupMap = common.array_find(groupArray, row.order__channel);
-        if (groupMap) {
-            groupMap.qty += row.qty;
-        }
-        else {
-            groupMap = new Object();
-            groupMap.channel = row.order__channel;
-            groupMap.qty = row.qty;
-            groupArray.push(groupMap);
-        }
-        */
         var lineErrorMsg = common.order_import_check($, row);
         // if (row.order__lane_type == "Outbound") {// 出库和直发导入时都需要判断SO数量，取消出库的判断
         var outMap = common.outArray_find(outArray, row.so_no, row.product);
@@ -61,6 +48,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     $.doInNewTransactionWithoutResult(function (status) {
         $.queryService.batchInsert("in_import_line", importlines);// 批量插入导入记录明细表数据
     }, 3000);
+    /*暂时取消SO数量校验
     outArray.forEach(function (outrow) {
         var lineErrorMsg = common.order_import_so_qty_check($, outrow);
         if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
@@ -76,7 +64,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                 $.queryService.insert("in_import_line", importLineNew); // 插入数据
             }
         }
-    });
+    });*/
 
     if (failCount > 0) {
         response.code = 'refresh';
@@ -403,12 +391,13 @@ common.order_import_check = function ($, import_data) {
         import_data.order__order_type = "Module";
         import_data.order__business_type = "Sales";
         import_data.order__channel = "Excel";
-
-        if (!common.so_check_by_so($, import_data.so_no)) {
-            lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_check", [import_data.so_no], "SO号[{0}]在SO接口数据中不存在；");
-        }
-        else {
-        }
+        /*
+                if (!common.so_check_by_so($, import_data.so_no)) {
+                    lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_check", [import_data.so_no], "SO号[{0}]在SO接口数据中不存在；");
+                }
+                else {
+                }
+                */
     }
     else if (import_data.order__lane_type == "direct") {
         // 24-12-19:港口直发订单，订单类型=组件，业务类型=销售，渠道=Excel导入数据
@@ -524,12 +513,14 @@ common.order_import_so_qty_check = function ($, outrow) {
 
 // 判断是否存在SO
 common.so_check_by_so = function ($, so_no) {
+    return true;
     var soList = $.queryService.select("tm_so_order").eq("order_number", so_no).findAll(); // 查询数据
     return soList.size() > 0;
 }
 
 // 获取SO合计数量
 common.so_total_qty = function ($, so_no) {
+    return 9999999999;
     var sql = "select sum(ordered_quantity)qty from tri_tm_so_order_line where header_id in (select header_id from tri_tm_so_order where order_number='" + so_no + "')";
     var arr1 = $.jdbcTemplate.queryForList(sql); // 查询数据
     return arr1[0].qty || 0;
