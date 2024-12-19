@@ -8,7 +8,7 @@
 
     <toolbar use="lw-search-form">
         <button title="生成欧洲订单" titleCode="layout.tm_rma_order_search.generate_eu_order" event="action" action="rma_order_gen_euorder_action" use="lw-button" enabledJs="$.selection.length==1" permission="rma_order_gen_euorder_action/rma_order_gen_euorder"/>
-        <button title="发送海航RMA" titleCode="layout.tm_rma_order_search.send_rma_hih" event="action" action="send_rma_hih" use="lw-button" enabledJs="$.selection.length==1" permission="send_rma_hih/send_rma_hih_euorder"/>
+        <button title="发送海航RMA" titleCode="layout.tm_rma_order_search.send_rma_hih" event="action" action="send_rma_hih" use="lw-button" dialogSize="tiny" confirmMessage="是否发送RMA订单？" enabledJs="$.selection.length==1" permission="send_rma_hih/send_rma_hih_euorder"/>
 
     </toolbar>
     <lw-quick-filter-form expand="true">
@@ -40,8 +40,8 @@
         <field use="lw-list-label" width="130" name="release_order" title="SNID" titleCode="layout.tm_rma_order_search.field.release_order"/>
         <field use="lw-list-label" width="130" name="rma_no" title="RMA指令编号" titleCode="layout.tm_rma_order_search.field.rma_no"/>
         <field use="lw-list-label" width="100" name="status_label" title="状态" titleCode="layout.tm_rma_order_search.field.status"/>
-        <field use="lw-list-label" width="100" name="is_cancel" title="是否取消" titleCode="layout.tm_rma_order_search.field.is_cancel"/>
-        <field use="lw-list-label" width="100" name="is_push" title="是否推送" titleCode="layout.tm_rma_order_search.field.is_push"/>
+        <field use="lw-list-label" width="100" name="is_cancel_label" title="是否取消" titleCode="layout.tm_rma_order_search.field.is_cancel"/>
+        <field use="lw-list-label" width="100" name="is_push_label" title="是否推送" titleCode="layout.tm_rma_order_search.field.is_push"/>
         <field use="lw-list-label" width="137" name="date" title="指令日期" titleCode="layout.tm_rma_order_search.field.date" type="datetime"/>
         <field use="lw-list-label" width="130" name="company" title="收货人全称" titleCode="layout.tm_rma_order_search.field.company" />
         <field use="lw-list-label" width="120" name="notes" title="备注" titleCode="layout.tm_rma_order_search.field.notes" />
