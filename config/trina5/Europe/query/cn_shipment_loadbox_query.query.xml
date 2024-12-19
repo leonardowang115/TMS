@@ -1,0 +1,3 @@
+<query name="cn_shipment_loadbox_query" model="tm_shipment_loadbox" verboseName="国内运单">
+    <join name="sh" model="tm_shipment" localKey="shipment_no" referKey="shipment_no" fetch="bl_no,pi_no,booking_no,seal_no,container_no,source_location_id,source_location_name,m_eta,m_eta,m_etd,m_atd"/>
+</query>
