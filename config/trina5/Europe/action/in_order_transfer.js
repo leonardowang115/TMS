@@ -68,6 +68,7 @@ common.gen_transfer_order = function ($, data, response) {
             orderMap.id = null;
             orderMap.data_source_no = data.order_no + "";
             orderMap.order_no = data.order_no + "A";
+            orderMap.ori_lane_type = orderMap.lane_type + "";
             orderMap.lane_type = "transfer";
             orderMap.data_source = "manual";
             orderMap.order_type = "Module";

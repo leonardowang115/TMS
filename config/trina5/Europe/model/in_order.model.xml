@@ -86,6 +86,7 @@
         <string name="rma_dest_contact2" verboseName="联系电话2" length="100" titleCode="model.in_order.rma_dest_contact2" />
         <string name="rma_dest_contact3" verboseName="联系电话3" length="100" titleCode="model.in_order.rma_dest_contact3" />
         <string name="rma_cs_code" verboseName="仓库项目分类" length="100" titleCode="model.in_order.rma_cs_code" />
+        <choice name="ori_lane_type" verboseName="来源运输段类型" length="100" titleCode="model.in_shipment.lane_type" nullable="true" choicesCategory="lane_type_eumu" />
     </fields>
     <indices>
         <index>

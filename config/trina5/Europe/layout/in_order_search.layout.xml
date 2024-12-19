@@ -253,12 +253,10 @@
         <![CDATA[
             <%
               var url;
-              if($.lane_type=="Inbound" || $.lane_type=="Outbound" || $.lane_type=="direct")
+              var lane_type =$.ori_lane_type||$.lane_type;
+              if(lane_type=="Inbound" || lane_type=="Outbound" || lane_type=="direct")
               {
-                url="/l/in_order_page_"+$.lane_type+"/edit?id="+$.id;
-              }
-              else if($.lane_type=="transfer"){
-                url="/l/in_order_page_Outbound/edit?id="+$.id; 
+                url="/l/in_order_page_"+lane_type+"/edit?id="+$.id;
               }else{url="/l/in_order_page/edit?id="+$.id;}
               return url;
             %>
@@ -270,11 +268,10 @@
         <![CDATA[
             <%
               var url;
-              if($.lane_type=="Inbound" || $.lane_type=="Outbound" || $.lane_type=="direct")
+              var lane_type =$.ori_lane_type||$.lane_type;
+              if(lane_type=="Inbound" || lane_type=="Outbound" || lane_type=="direct")
               {
-                url="/l/in_order_page_"+$.lane_type+"/view?id="+$.id;
-              }else if($.lane_type=="transfer" ){
-                url="/l/in_order_page_Outbound/view?id="+$.id; 
+                url="/l/in_order_page_"+lane_type+"/view?id="+$.id;
               }else{url="/l/in_order_page/view?id="+$.id;}
               return url;
             %>

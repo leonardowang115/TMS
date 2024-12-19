@@ -140,6 +140,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowNew.wms_stock = row.order__wms_stock;
             rowNew.release_count = row.order__release_count;
             rowNew.lane_type = row.order__lane_type;
+            rowNew.ori_lane_type = rowNew.lane_type;
             rowNew.agent_id = row.order__agent_id;
             rowNew.agent_name = row.order__agent_name;
             rowNew.customer_id = row.order__customer_id;

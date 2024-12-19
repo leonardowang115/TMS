@@ -154,7 +154,13 @@
         ]]>
       </attribute>
     </field>
-    <lw-empty title="lw-empty" use="lw-empty" colspan="16"/>
+    <field use="lw-date" name="actual_arrival_date" title="实际到港时间" titleCode="layout.in_shipment_page.actual_arrival_date_i" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="clearance_date" title="清关完成时间" titleCode="layout.in_shipment_page.clearance_date_i" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="actual_discharge_date" title="实际卸港时间" titleCode="layout.in_shipment_page.actual_discharge_date_i" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="expected_loading_date" title="预计提重箱时间" titleCode="layout.in_shipment_page.expected_loading_date_i" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="actual_loading_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_loading_date_i" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_i" colspan="8" enabledJs="false" editable="true" type="date"/>
+    <field use="lw-date" name="expected_delivery_date" title="预期入仓时间" titleCode="layout.in_shipment_page.expected_delivery_date_i" colspan="8" editable="true" type="datetime" enabled="false"/>
     <field use="lw-auto" name="expected_inbound_wh_name" title="预期入仓仓库" titleCode="layout.in_shipment_page.expected_inbound_wh_name_i" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,code,name" copyTo="expected_inbound_wh_id,expected_inbound_wh_code,expected_inbound_wh_name" matchFields="name" valueField="expected_inbound_wh_id" optionLabelField="expected_inbound_wh_name" selectionOnly="true" labelWidth="120" enabled="false">
       <attribute name="masterFilter">
         <![CDATA[
@@ -169,6 +175,7 @@
         ]]>
       </attribute>
     </field>
+    <field use="lw-date" name="actual_delivery_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_delivery_date_i" colspan="8" editable="true" type="datetime" enabled="false"/>
     <field use="lw-auto" name="actual_inbound_wh_name" title="实际入仓仓库" titleCode="layout.in_shipment_page.actual_inbound_wh_name_i" colspan="8" editable="true" api="md_location/auto" template="${code!}-${name!}" copyFrom="id,code,name" copyTo="actual_inbound_wh_id,actual_inbound_wh_code,actual_inbound_wh_name" matchFields="name" valueField="actual_inbound_wh_id" optionLabelField="actual_inbound_wh_name" selectionOnly="true" enabled="false">
       <attribute name="masterFilter">
         <![CDATA[
@@ -183,10 +190,7 @@
         ]]>
       </attribute>
     </field>
-    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
-    <field use="lw-date" name="expected_delivery_date" title="预期入仓时间" titleCode="layout.in_shipment_page.expected_delivery_date_i" colspan="8" editable="true" type="datetime" enabled="false"/>
-    <field use="lw-date" name="actual_delivery_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_delivery_date_i" colspan="8" editable="true" type="datetime" enabled="false"/>
-    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_i" colspan="8" enabledJs="false" editable="true" type="date"/>
+    <!-- <field use="lw-auto" name="truck_mode" title="卡车类型" titleCode="layout.in_shipment_page.truck_mode_i" colspan="8" editable="true" api="md_equipment_eu_truck/auto" template="${code!}-${name!}" copyFrom="name" copyTo="truck_mode" matchFields="name" valueField="truck_mode" optionLabelField="truck_mode" selectionOnly="true" enabledJs="false"/> -->
   </lw-form>
   <lw-form use="lw-form-card" title="出库" titleCode="layout.in_shipment_page.outbound" visibleJs="$.order_lane_type=='Outbound'||$.order_lane_type=='transfer'">
     <!-- 出库 -->
@@ -257,12 +261,21 @@
       </attribute>
     </field>
     <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_d" colspan="8" editable="true" enabledJs="this.pageMode!='view' &amp;&amp;(!$.actual_delivery_date)"/>
-    <field use="lw-date" name="actual_loading_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_loading_date_d" colspan="8" enabledJs="false" editable="true" type="date"/>
-    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_d" colspan="8" enabledJs="false" editable="true" type="date"/>
     <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+    <field use="lw-date" name="actual_arrival_date" title="实际到港时间" titleCode="layout.in_shipment_page.actual_arrival_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="clearance_date" title="清关完成时间" titleCode="layout.in_shipment_page.clearance_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="actual_discharge_date" title="实际卸港时间" titleCode="layout.in_shipment_page.actual_discharge_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="expected_loading_date" title="预计提重箱时间" titleCode="layout.in_shipment_page.expected_loading_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="actual_loading_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_loading_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_d" colspan="8" enabledJs="false" editable="true" type="date"/>
+    <field use="lw-date" name="expected_delivery_date" title="预期入仓时间" titleCode="layout.in_shipment_page.expected_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="false"/>
+    <field use="lw-auto" name="expected_inbound_wh_name" title="预期入仓仓库" titleCode="layout.in_shipment_page.expected_inbound_wh_name_d" colspan="8" enabled="false"/>
+    <field use="lw-date" name="actual_delivery_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="false"/>
+    <field use="lw-text" name="actual_inbound_wh_name" title="实际入仓仓库" titleCode="layout.in_shipment_page.actual_inbound_wh_name_d" colspan="8" enabled="false"/>
+    <field use="lw-date" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_page.expected_loading_date_d2" colspan="8" editable="true" type="datetime" enabledJs="false"/>
+    <field use="lw-date" name="actual_loading_date" title="实际装车时间" titleCode="layout.in_shipment_page.actual_loading_date_d2" colspan="8" editable="true" type="datetime" enabledJs="false"/>
     <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date_d" colspan="8" editable="true" type="datetime" enabledJs="false"/>
     <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date_d" colspan="8" editable="true" type="datetime" enabledJs="false"/>
-    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
   </lw-form>
   <!-- 
     <field use="lw-text" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_page.execute_bu" colspan="8" editable="true"/>
@@ -291,8 +304,6 @@
     <field use="lw-date" name="actual_discharge_date" title="实际卸港时间" titleCode="layout.in_shipment_page.actual_discharge_date" colspan="8" editable="true" type="datetime" enabled="true"/>
     <field use="lw-date" name="actual_arrival_date" title="实际到港时间" titleCode="layout.in_shipment_page.actual_arrival_date" colspan="8" enabledJs="false" editable="false" type="date"/>
     <field use="lw-date" name="clearance_date" title="清关完成时间" titleCode="layout.in_shipment_page.clearance_date" colspan="8" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-date" name="expected_pickup_date" title="预计提重箱时间" titleCode="layout.in_shipment_page.expected_pickup_date" colspan="8" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-date" name="actual_pickup_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_pickup_date" colspan="8" enabledJs="false" editable="false" type="date"/>
     <field use="lw-text" name="agent_remark" title="代理备注" titleCode="layout.in_shipment_page.agent_remark" colspan="24" editable="true"/> -->
   <div use="lw-tabs">
     <dataset name="in_shipment_page__lines" query="in_shipment_line">

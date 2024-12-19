@@ -67,7 +67,7 @@ common.cn_cn_shipment_is_stock_common = function ($) {
                         shRow.eu_order_process = "NEW";
                         break;
                     }
-                }   
+                }
             }
         }
         $.queryService.createUpdate("tm_shipment").set("eu_order_stock", shRow.eu_order_stock).set("eu_order_process", shRow.eu_order_process).eq("id", shRow.id).update();// 更新数据
@@ -87,8 +87,10 @@ common.cn_shipment_gen_bl_attachemnt = function ($) {
     // common.getLogger("***日志示例***").info("sql:" + sql);
     // common.getLogger("***日志示例***").info("blRows:" + common.toJson(blRows));
     blRows.forEach(function (blRow) {
-        var laNew = common.hashMap();
-        laNew.bl_no = blRow.bl_no;
-        $.queryService.insert("in_bl_attachment", laNew); // 插入数据
+        if (blRow.bl_no) {
+            var laNew = common.hashMap();
+            laNew.bl_no = blRow.bl_no;
+            $.queryService.insert("in_bl_attachment", laNew); // 插入数据
+        }
     });
 }
