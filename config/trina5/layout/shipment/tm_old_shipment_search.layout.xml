@@ -24,7 +24,7 @@
             </attribute>
         </lw-date>
         <lw-date name="local_etd" title="预计提货时间" ignoreNameCheck="true" labelWidth="80px" colspan="12" type="date"/>
-        <lw-text name="pi_no" title="OPINO" ignoreNameCheck="true" labelWidth="80px" colspan="6"/>
+        <lw-text name="pi_no" title="OPINO" ignoreNameCheck="true" labelWidth="80px" colspan="6" quickFilterOperator="like"/>
         <lw-select name="shipment_type" title="运单类型" ignoreNameCheck="true"  labelWidth="90px" colspan="6" category="lane_type"  enabledValues="2,3">
             <attribute name="initValueJs">
                 <![CDATA[
