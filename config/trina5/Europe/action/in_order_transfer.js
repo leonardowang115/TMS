@@ -100,10 +100,11 @@ common.cancel_transfer_order = function ($, data, response) {
 
 
     var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询调拨订单数据
-    if (dbrow && dbrow.status == "Released") {
-        common.order_push_cancel_common($, dbrow, response);
+    if (dbrow) {
+        if (dbrow.status == "Released") {
+            common.order_push_cancel_common($, dbrow, response);
+            $.queryService.delete("in_order").eq("id", dbrow.id).execute();// 删除调拨订单
+            $.queryService.delete("in_order_line").eq("id", dbrow.id).execute();// 删除调拨订单明细
+        }
     }
-    $.queryService.delete("in_order").eq("id", dbrow.id).execute();// 删除调拨订单
-    $.queryService.delete("in_order_line").eq("id", dbrow.id).execute();// 删除调拨订单明细
-
 }
