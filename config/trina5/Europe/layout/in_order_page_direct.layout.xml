@@ -30,7 +30,10 @@
     <field use="lw-text" name="bu" title="BU" titleCode="layout.in_order_page.bu" colspan="8" enabled="false" editable="false"/>
     <field use="lw-select" name="channel" title="渠道" titleCode="layout.in_order_page.channel" colspan="8" editable="true" category="channel_eumu" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" />
 
+    <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_order_page.order_type" colspan="8" editable="true" category="order_type_eumu"/>
+    <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_order_page.business_type" colspan="8" editable="true" category="business_type_eumu"/>
     <field use="lw-auto" name="customer_name" title="客户名称" titleCode="layout.in_order_page.customer_name" colspan="8" editable="true" api="md_customer_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="customer_id,customer_name" matchFields="name" valueField="customer_id" optionLabelField="customer_name" selectionOnly="false" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
+
     <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="8" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode=='new'" editable="false">
       <attribute name="masterFilter">
         <![CDATA[
@@ -45,11 +48,10 @@
           ]]>
       </attribute>
     </field>
-    <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" enabled="false" editable="false"/>
-
+    <!-- <field use="lw-text" name="agent_import" title="导入货代字段" titleCode="layout.in_order_page.agent_import" colspan="8" enabled="false" editable="false"/> -->
     <field use="lw-auto" name="source_port_name" title="中国起运港" titleCode="layout.in_order_page.source_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${port_code!}-${name!}" copyFrom="id,port_code" copyTo="source_port_id,source_port_name" matchFields="name" valueField="source_port_id" optionLabelField="source_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
     <field use="lw-auto" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" colspan="8" editable="true" api="md_port_query/auto" template="${port_code!}-${name!}" copyFrom="id,port_code" copyTo="discharge_port_id,discharge_port_name" matchFields="name" valueField="discharge_port_id" optionLabelField="discharge_port_name" selectionOnly="true" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" />
-    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
+    
 
     <!-- <field use="lw-text" name="booking_no" title="订舱号" titleCode="layout.in_order_page.booking_no" colspan="8" editable="true" enabledJs="($.status||'New')=='New'"/>
     <field use="lw-date" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_page.source_port_etd" colspan="8" enabledJs="($.status||'New')=='New'" editable="true" type="date"/>
