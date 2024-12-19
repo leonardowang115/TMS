@@ -312,27 +312,28 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                     rowLineNew.bl_no = row.bl_no;
                     rowLineNew.inter_company_po = line.sh__pi_no;// PO号 
                     rowLineNew.booking_no = line.sh__booking_no //订舱号
-
                     var m_vsl_voy = line.sh__m_vsl_voy.trim();
-                    var lo = m_vsl_voy.lastIndexOf("/");
-                    if (lo == -1) {
-                        lo = m_vsl_voy.lastIndexOf(" ");
+                    if (m_vsl_voy) {
+                        var lo = m_vsl_voy.lastIndexOf("/");
                         if (lo == -1) {
-                            rowLineNew.ship_name = m_vsl_voy.trim();
+                            lo = m_vsl_voy.lastIndexOf(" ");
+                            if (lo == -1) {
+                                rowLineNew.ship_name = m_vsl_voy.trim();
+                            } else {
+                                rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
+                                rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                            }
                         } else {
                             rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
                             rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                         }
-                    } else {
-                        rowLineNew.ship_name = m_vsl_voy.substring(0, lo).trim();
-                        rowLineNew.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                     }
-                    rowLineNew.ship_line = line.sh__shipowner.replace("TRINA.", "");
+                    rowLineNew.ship_line = line.sh__m_vsl_voy ? line.sh__shipowner.replace("TRINA.", "") : "";
                     rowLineNew.container_type = line.container_no;
                     rowLineNew.container_no = line.container_no;
                     rowLineNew.seal_no = line.sh__seal_no;
                     rowLineNew.cn_source_port_id = line.sh__source_location_id;
-                    rowLineNew.cn_source_port_name = line.sh__source_location_name.replace("TRINA.", "");// 国内发货港
+                    rowLineNew.cn_source_port_name = line.sh__source_location_name ? line.sh__source_location_name.replace("TRINA.", "") : "";// 国内发货港
                     rowLineNew.original_eta = line.sh__m_eta;// 原始预计到达日期
                     rowLineNew.latest_eta = line.sh__m_eta;// 最新预期到达日期
                     rowLineNew.source_port_etd = line.sh__m_etd;
