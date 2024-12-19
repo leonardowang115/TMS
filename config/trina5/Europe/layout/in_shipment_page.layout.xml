@@ -261,19 +261,18 @@
       </attribute>
     </field>
     <field use="lw-text" name="dest_location_postal" title="目的地邮编" titleCode="layout.in_shipment_page.dest_location_postal_d" colspan="8" editable="true" enabledJs="this.pageMode!='view' &amp;&amp;(!$.actual_delivery_date)"/>
-    <lw-empty title="lw-empty" use="lw-empty" colspan="8"/>
     <field use="lw-date" name="actual_arrival_date" title="实际到港时间" titleCode="layout.in_shipment_page.actual_arrival_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
     <field use="lw-date" name="clearance_date" title="清关完成时间" titleCode="layout.in_shipment_page.clearance_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
     <field use="lw-date" name="actual_discharge_date" title="实际卸港时间" titleCode="layout.in_shipment_page.actual_discharge_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
     <field use="lw-date" name="expected_loading_date" title="预计提重箱时间" titleCode="layout.in_shipment_page.expected_loading_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
     <field use="lw-date" name="actual_loading_date" title="实际提重箱时间" titleCode="layout.in_shipment_page.actual_loading_date_d" colspan="8" enabledJs="false" editable="false" type="date"/>
     <field use="lw-date" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_page.actual_empty_return_date_d" colspan="8" enabledJs="false" editable="true" type="date"/>
-    <field use="lw-date" name="expected_delivery_date" title="预期入仓时间" titleCode="layout.in_shipment_page.expected_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="false"/>
-    <field use="lw-auto" name="expected_inbound_wh_name" title="预期入仓仓库" titleCode="layout.in_shipment_page.expected_inbound_wh_name_d" colspan="8" enabled="false"/>
-    <field use="lw-date" name="actual_delivery_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="false"/>
-    <field use="lw-text" name="actual_inbound_wh_name" title="实际入仓仓库" titleCode="layout.in_shipment_page.actual_inbound_wh_name_d" colspan="8" enabled="false"/>
-    <field use="lw-date" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_page.expected_loading_date_d2" colspan="8" editable="true" type="datetime" enabledJs="false"/>
-    <field use="lw-date" name="actual_loading_date" title="实际装车时间" titleCode="layout.in_shipment_page.actual_loading_date_d2" colspan="8" editable="true" type="datetime" enabledJs="false"/>
+    <!-- <field use="lw-date" name="expected_delivery_date" title="预期入仓时间" titleCode="layout.in_shipment_page.expected_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="false"/> -->
+    <!-- <field use="lw-auto" name="expected_inbound_wh_name" title="预期入仓仓库" titleCode="layout.in_shipment_page.expected_inbound_wh_name_d" colspan="8" enabled="false"/> -->
+    <!-- <field use="lw-date" name="actual_delivery_date" title="实际入仓时间" titleCode="layout.in_shipment_page.actual_delivery_date_d" colspan="8" editable="true" type="datetime" enabled="false"/> -->
+    <!-- <field use="lw-text" name="actual_inbound_wh_name" title="实际入仓仓库" titleCode="layout.in_shipment_page.actual_inbound_wh_name_d" colspan="8" enabled="false"/> -->
+    <!-- <field use="lw-date" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_page.expected_loading_date_d2" colspan="8" editable="true" type="datetime" enabledJs="false"/> -->
+    <!-- <field use="lw-date" name="actual_loading_date" title="实际装车时间" titleCode="layout.in_shipment_page.actual_loading_date_d2" colspan="8" editable="true" type="datetime" enabledJs="false"/> -->
     <field use="lw-date" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_page.expected_delivery_date_d" colspan="8" editable="true" type="datetime" enabledJs="false"/>
     <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date_d" colspan="8" editable="true" type="datetime" enabledJs="false"/>
   </lw-form>
