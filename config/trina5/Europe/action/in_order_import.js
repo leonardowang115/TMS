@@ -388,10 +388,9 @@ common.order_import_check = function ($, import_data) {
     } else {
         import_data.order__customer_pi_real = common.get_customer_pi_real(import_data.order__customer_pi_no);
     }
-    if ((!import_data.power) && import_data.power != 0) {// power为空（空但不为0）
-        // if (!import_data.power) {
-        lineErrorMsg += common.messageTransport($, "message.order_import.power_check", "Power不能为空；");
-    }
+    // if ((!import_data.power) && import_data.power != 0) {// power为空（空但不为0）
+    //     lineErrorMsg += common.messageTransport($, "message.order_import.power_check", "Power不能为空；");
+    // }
     if (!import_data.qty) {
         lineErrorMsg += common.messageTransport($, "message.order_import.qty_check", "QTY不能为空；");
     }
