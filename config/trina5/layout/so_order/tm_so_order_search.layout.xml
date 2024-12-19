@@ -11,7 +11,7 @@ keyFields="order_number,header_id" loadData="true" >
       <button title="获取SO头" use="lw-button"  event="action" action="obtain_so_order_head" noSelection="true" checkRequired="true"  dialogSize="tiny" afterActionEvents="tm_so_order_search.refresh"
             titleCode="layout.tm_so_order_search.button.obtain_so_order_head" >
           <lw-form>
-              <field colspan="18" name='orderNumber'  title="销售订单" use="lw-text" ignoreNameCheck="true"   titleCode="layout.tm_so_order_search.field.orderNumber"/>
+              <field colspan="18" name='orderNumber'  title="销售订单" use="lw-text" ignoreNameCheck="true" required="true"  titleCode="layout.tm_so_order_search.field.orderNumber"/>
           </lw-form>
      </button>
       <button title="获取SO明细" use="lw-button"  event="action" action="obtain_so_order_line"   dialogSize="tiny" confirmMessage="是否确认获取？" afterActionEvents="tm_so_order_search.refresh"
