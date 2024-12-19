@@ -257,11 +257,14 @@ common.cn_shipment_gen_eu_order_in = function ($, blArray) {
                 // rowOrderNew.agent_id = row.carrier_id;
                 // rowOrderNew.agent_name = row.carrier;// 货代
                 rowOrderNew.work_group = row.log_work_group;
-                rowOrderNew.order_type = row.order_type;
+    
                 if (lane_type == "Inbound") {
+                    // 分销和项目的备货订单，订单类型=组件，业务类型=备货，渠道=4期运单上的销售类型字段
+                    rowOrderNew.order_type ="Module";
                     rowOrderNew.business_type = "Stock";// 备货
                 }
                 else {
+                    rowOrderNew.order_type =row.order_type;
                     rowOrderNew.business_type = row.business_type;
                 }
                 rowOrderNew.channel = row.channel;
