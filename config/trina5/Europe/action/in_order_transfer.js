@@ -93,11 +93,14 @@ common.gen_transfer_order = function ($, data, response) {
 common.cancel_transfer_order = function ($, data, response) {
     // 2、新增调拨订单逻辑：
     // 	2.1、调拨订单可单独操作取消发放；
-    // 	2.2、出库订单在取消发放时，调拨订单应自动取消发放；
+    // 	2.2、出库订单在取消发放时，调拨订单应自动取消发放，并删除调拨单；
 
 
-    var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询数据
+    var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询调拨订单数据
     if (dbrow && dbrow.status == "Released") {
         common.order_push_cancel_common($, dbrow, response);
     }
+    $.queryService.delete("in_order").eq("id", dbrow.id).execute();// 删除调拨订单
+    $.queryService.delete("in_order_line").eq("id", dbrow.id).execute();// 删除调拨订单明细
+
 }

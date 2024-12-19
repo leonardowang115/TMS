@@ -84,8 +84,8 @@ actions.in_order_page_release = function ($, namespace, request, response) {
         } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
             common.order_push_es($, row, response);
         }
-        else {//TMS内发放
-            $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        else {// 发放时不推送接口，直接修改订单状态
+            $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_date", $.now()).set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").eq("id", row.id).update();//更新订单信息
         }
         common.send_release_email_to_carrier($, row);
     });
@@ -108,7 +108,7 @@ common.order_push_hih = function ($, row, response) {
         httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
     }
     catch (e) {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败：" + e.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_date", $.now()).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败：" + e.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.push_interface_fail", "接口推送失败");
         return;
@@ -116,11 +116,11 @@ common.order_push_hih = function ($, row, response) {
     // var repData = httpRequestResult.bodyText();
     var jsonObj = JSON.parse(httpRequestResult);
     if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_date", $.now()).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
     } else {
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_date", $.now()).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
         return;
@@ -154,7 +154,7 @@ common.order_push_cancel_common = function ($, row, response) {
         } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
             common.order_push_es_cancel($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
-        }        else {
+        } else {
             // throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
         }
     }

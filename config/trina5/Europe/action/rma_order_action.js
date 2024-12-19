@@ -1,26 +1,11 @@
-var ResponseData = Java.type("logwire.web.service.ResponseData");
+// RMA订单处理相关方法集
 
-// WMS推送RMA数据到TMS
-// TMS收到数据后根据销售区域处理
-// 1）美国
-// 将数据传输给HIH
-// 2）欧洲
-// 生成出库订单，自动发放给HIH
+var ResponseData = Java.type("logwire.web.service.ResponseData");// 引用java的ResponseData类，创建响应【ResponseData】实例使用
 
 
-// 删除
-// 1）美国
-// 标记RMA订单
-// 2）欧洲
-// 撤销发放出库订单
 
-// HIH返回订单状态
-// 1）美国
-// 更新RMA订单状态
-// 2）欧洲
-// 更新RMA订单状态
-
-// action方法
+// 引用欧洲RMA订单生成欧洲订单-按钮触发方法
+// RMA订单查询页面
 actions.rma_order_gen_euorder_action = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -33,25 +18,34 @@ actions.rma_order_gen_euorder_action = function ($, namespace, request, response
     }
 }
 
-// 生成出库订单
+// 引用欧洲RMA订单生成欧洲订单-公共方法
+/*
+参数：$:queryService
+row:RMA订单数据（1条，common.hashMap()类型
+response:响应
+*/
 common.rma_order_gen_euorder = function ($, row, response) {
-    if (row.cs_code == "TSW" && (row.is_push || "0") == "0") {//cs_code有两种值HIH_EU-欧洲，HIH_US-美国
-        var lineRows = $.queryService.select("eu_rma_order_line").eq("rma_order_id", row.id).findAll(); // 查询数据
-        if (lineRows.size() == 0) {
+    if (row.cs_code == "TSW" && (row.is_push || "0") == "0") {//cs_code有两种值TSW-欧洲，TUS-美国
+        var lineRows = $.queryService.select("eu_rma_order_line").eq("rma_order_id", row.id).findAll(); // 查询RMA订单明细数据
+        if (lineRows.size() == 0) {// 无明细报错，不生成欧洲订单
             throw common.messageTransport($, "message.rma_order_gen_euorder.rma_order_line_check", "RMA订单无明细");
         }
         else {
             var rowNew = common.hashMap();
             var orderRows = $.queryService.select("in_order").eq("rma_sn_id", row.release_order).findAll(); // 
             if (orderRows.size() == 0) {
+                // 订单类型=组件，业务类型=销售，渠道=RMA
                 rowNew.data_source = "WMS";
                 rowNew.data_source_no = row.release_order;
                 rowNew.last_update_date = $.now();
                 rowNew.status = "New";
                 rowNew.agent_sys_status = "New";
-                rowNew.bu = "EUMU";//执行BU默认EUMU
                 rowNew.lane_type = "Outbound";
-                var agent_rows = $.queryService.select("md_party").llike("name", "HIH").like("business_area", "欧洲").findAll(); // 查询数据
+                rowNew.bu = "EUMU";//执行BU默认EUMU
+                rowNew.channel = "RMA";//渠道=RMA
+                rowNew.business_type = "Sales";//业务类型=销售
+                rowNew.order_type = "Module";//订单类型=组件
+                var agent_rows = $.queryService.select("md_party").llike("name", "HIH").like("business_area", "欧洲").findAll(); // 查询欧洲的、名称HIH开头的承运商数据
                 if (agent_rows.size() == 1) {
                     rowNew.agent_id = agent_rows[0].id;
                     rowNew.agent_name = agent_rows[0].name;
@@ -95,7 +89,7 @@ common.rma_order_gen_euorder = function ($, row, response) {
                 // rowNew.wms_stock = row.order__wms_stock;
                 // rowNew.release_count = row.order__release_count;
                 $.queryService.insert("in_order", rowNew);
-                $.queryService.createUpdate("eu_rma_order").set("is_push", "1").eq("id", row.id).update();// 更新是否推送标志未1（是）数据
+                $.queryService.createUpdate("eu_rma_order").set("in_order_no", rowNew.order_no).set("is_push", "1").eq("id", row.id).update();// 更新是否推送标志未1（是）数据
 
             }
             else if (orderRows.size() > 0) {
@@ -149,8 +143,10 @@ common.rma_order_gen_euorder = function ($, row, response) {
                 $.queryService.insert("in_order_line", lineNew);
             });
             common.update_order_total($, rowNew);
-            common.order_push_hih($, rowNew, response);
-            common.send_release_email_to_carrier($, rowNew);
+            common.in_order_release_common($, rowNew, response);
+            if (rowNew.lane_type == "Outbound") {
+                common.gen_transfer_order($, rowNew, response);
+            }
         }
     }
     else {
@@ -158,7 +154,12 @@ common.rma_order_gen_euorder = function ($, row, response) {
     }
 }
 
-// RMA订单删除
+// 删除RMA订单前删除关联的欧洲运单和订单-公共方法
+/*
+参数：$:queryService
+row:RMA订单数据（1条，common.hashMap()类型
+response:响应
+*/
 common.rma_order_delete_euorder = function ($, row, response) {
     // 查找订单
     var eu_order = $.queryService.select("in_order").eq("rma_sn_id", row.release_order).find(); // 查询数据
@@ -189,12 +190,12 @@ tasks.rma_order_push_task = function ($, taskContext) {
     var response = new ResponseData();
     var rma_us = common.arrayList();
     rmas.forEach(function (rma) {
-        if (rma.cs_code == "TSW") {
-            common.rma_order_gen_euorder($, rma, response);// 欧洲处理
+        if (rma.cs_code == "TSW") {// 判断RMA订单销售区域为欧洲
+            common.rma_order_gen_euorder($, rma, response);// 调用【引用欧洲RMA订单生成欧洲订单】方法
         }
-        else if (rma.cs_code == "TUS") {
+        else if (rma.cs_code == "TUS") {// 判断RMA订单销售区域为美国
             rma_us.add(rma);
         }
     });
-    common.rma_order_forward_hih($, rma_us);// 美国处理
+    common.rma_order_forward_hih($, rma_us);// 调用【推送美国RMA订单到海航接口】方法
 };
