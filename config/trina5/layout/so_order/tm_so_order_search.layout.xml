@@ -10,6 +10,7 @@ keyFields="order_number,header_id" loadData="true" >
     <toolbar use="lw-search-form">
       <button title="获取明细" use="lw-button"  event="action" action="obtain_so_order_line"   dialogSize="tiny" confirmMessage="是否确认获取？" afterActionEvents="tm_so_order_search.refresh"
             titleCode="layout.tm_so_order_search.button.obtain_so_order_line" />
+      <button title="导出Excel" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})"/>
     </toolbar>
      <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">

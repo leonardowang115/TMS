@@ -6,7 +6,7 @@ var CronExpression = Java.type("org.quartz.CronExpression");
 * @param $ 
 * @auth hss 20241127
 */
-common.so_order_header_to_erp = function ($, orgId) {
+common.so_order_header_to_erp = function ($, orgId,  numbers , length) {
   logger.info("=========so_order_header_to_erp=============");
    //获取系统参数最新时间
    var headTime = $.queryService.select("preference").eq("key", "headMaxTime").find();
@@ -82,7 +82,10 @@ common.so_order_header_to_erp = function ($, orgId) {
         }
         result.code=200;
        //更新首选最新时间
-       $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "headMaxTime").update();  
+       if(numbers == (length-1)){
+         $.queryService.createUpdate("preference").set("value",newTimeString).eq("key", "headMaxTime").update();  
+       } 
+       
      } 
    //调用过公共日志接口方法   
   common.insertInterfaceLogCommon ($,"tm_interface_log","so_order_header_to_erp","SO订单头接口",common.toJson(rowMap),result,"ERP")   
@@ -239,7 +242,7 @@ tasks.so_order_header_task = function ($, taskContext, args) {
     for (var i = 0; i < paramsList.length; i++) {
        var orgId = paramsList[i]; // 输出每个参数
        //循环调用
-       common.so_order_header_to_erp($, orgId); 
+       common.so_order_header_to_erp($, orgId, i, paramsList.length); 
     }
    
 }  
