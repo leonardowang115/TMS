@@ -8,6 +8,8 @@
 
     <toolbar use="lw-search-form">
         <button title="生成欧洲订单" titleCode="layout.tm_rma_order_search.generate_eu_order" event="action" action="rma_order_gen_euorder_action" use="lw-button" enabledJs="$.selection.length==1" permission="rma_order_gen_euorder_action/rma_order_gen_euorder"/>
+        <button title="发送海航RMA" titleCode="layout.tm_rma_order_search.send_rma_hih" event="action" action="send_rma_hih" use="lw-button" enabledJs="$.selection.length==1" permission="send_rma_hih/send_rma_hih_euorder"/>
+
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">

@@ -268,7 +268,7 @@ common.rma_order_forward_hih = function ($, orderList) {
 
          }
       //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",shipmentMap,result,"HIH")       
+     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",common.toJson(shipmentMap),result,"HIH")       
      };  
 
 }
@@ -310,3 +310,18 @@ tasks.hih_rma_token_task = function ($, taskContext, args) {
    logger.info("=========定时获取海航数据=============");
     common.hih_rma_token($);
  }
+
+
+ 
+/**
+* 发送RMA--》重新发送RMA海航
+* @param $
+* @auth hss 20241024
+*/
+actions.send_rma_hih = function($, namespace, request, response) {
+   logger.info("===================开始执行》RMA海航========================")
+   var queryService = $.getQueryService()
+   var actionData = request.body;
+   var rows = actionData.selectedRows;
+   common.rma_order_forward_hih ($, rows);
+}
