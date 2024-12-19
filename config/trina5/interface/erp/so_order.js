@@ -416,12 +416,14 @@ actions.obtain_so_order_line = function($, namespace, request, response) {
   var queryService = $.getQueryService()
   var actionData = request.body;
   var rows = actionData.selectedRows;
-
-  //===循环处理提交记录====
-  rows.forEach(function(row){
+   var headerIdList = common.arrayList();
+    //===循环处理提交记录====
+    rows.forEach(function(row){
+      headerIdList.add(row.header_id)
+    });
     var rowMap = common.hashMap();
         rowMap.put("pageSize",1000);
-        rowMap.put("headerId",row.header_id);
+        rowMap.put("headerIdList",headerIdList);
         rowMap.put("pageNum",1);
         logger.info("=========rowMap============="+rowMap);
         //调用接口
@@ -485,7 +487,6 @@ actions.obtain_so_order_line = function($, namespace, request, response) {
      }
     //调用过公共日志接口方法   
    common.insertInterfaceLogCommon ($,"tm_interface_log","so_order_line_to_erp","SO订单明细接口",common.toJson(rowMap),result,"ERP")
-  });
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
