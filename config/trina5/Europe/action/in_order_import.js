@@ -385,7 +385,7 @@ common.order_import_check = function ($, import_data) {
     if (!import_data.order__customer_pi_no) {
         lineErrorMsg += common.messageTransport($, "message.order_import.customer_pi_no_check", "Customer PI不能为空；");
     } else {
-        import_data.order__customer_pi_real =common.get_customer_pi_real(import_data.order__customer_pi_no);
+        import_data.order__customer_pi_real = common.get_customer_pi_real(import_data.order__customer_pi_no);
     }
     if ((!import_data.power) && import_data.power != 0) {// power为空（空但不为0）
         // if (!import_data.power) {
@@ -397,18 +397,30 @@ common.order_import_check = function ($, import_data) {
     // if (!import_data.releases_batch && !import_data.lot_no) {
     //     lineErrorMsg += common.messageTransport($, "message.order_import.lot_no_check", "Releases Batch 和 Batch不能同时为空。");
     // }
-    // 导入后，SO是否存在及放货数量校验：
-    // 1.3.1、按SO+货物代码分组，并查询历史中相同SO+货物的订单行数量，进行数量汇总；
-    // 1.3.2、查询SO接口数据，校验SO号是否存在，不存在则不允许导入；
-    // 1.3.3、查询SO接口数据，SO+货物的汇总数量是否已超过SO接口数据的数量，是则不允许导入；
+
     if (import_data.order__lane_type == "Outbound") {
+        // 24-12-19:非RMA的出库订单，订单类型=组件，业务类型=销售，渠道=Excel导入数据
+        import_data.order__order_type = "Module";
+        import_data.order__business_type = "Sales";
+        import_data.order__channel = "Excel";
+
         if (!common.so_check_by_so($, import_data.so_no)) {
             lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_check", [import_data.so_no], "SO号[{0}]在SO接口数据中不存在；");
         }
         else {
         }
     }
-    else {
+    else if (import_data.order__lane_type == "direct") {
+        // 24-12-19:港口直发订单，订单类型=组件，业务类型=销售，渠道=Excel导入数据
+        import_data.order__order_type = "Module";
+        import_data.order__business_type = "Sales";
+        import_data.order__channel = "Excel";
+
+        // 导入后，SO是否存在及放货数量校验：
+        // 1.3.1、按SO+货物代码分组，并查询历史中相同SO+货物的订单行数量，进行数量汇总；
+        // 1.3.2、查询SO接口数据，校验SO号是否存在，不存在则不允许导入；
+        // 1.3.3、查询SO接口数据，SO+货物的汇总数量是否已超过SO接口数据的数量，是则不允许导入；
+
         // 3.2、订单导入时校验release_batch和batch字段不能同时为空；
         // 3.3、按照订单导入的情况，去查询WMS接口【该接口待WMS确认，本周三前完成确认】：
         // 	3.3.1、有batch信息的，按照batch信息去查询WMS接口，按返回结果补充订单行信息，一个batch对应一个订单号；

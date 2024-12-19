@@ -10,7 +10,7 @@ actions.gen_db = function ($, namespace, request, response) {
     response.message = '操作完成';
 }
 
-// 生成调拨单
+// 引用欧洲出库订单生成调拨单
 common.gen_transfer_order = function ($, data, response) {
     // 2、新增调拨订单逻辑(用于出库订单)：
     // 	2.1、检查该出库订单是否已存在调拨订单，不存在，则执行下列逻辑，已存在则跳过下列逻辑；
@@ -67,9 +67,11 @@ common.gen_transfer_order = function ($, data, response) {
             var orderMap = data;
             orderMap.id = null;
             orderMap.data_source_no = data.order_no + "";
-            orderMap.order_no = null;
+            orderMap.order_no = data.order_no + "A";
             orderMap.lane_type = "transfer";
             orderMap.data_source = "manual";
+            orderMap.order_type = "Module";
+            orderMap.business_type = "Transfer";// 24-12-19:由出库订单产生的调拨订单，订单类型=组件，业务类型=调拨，渠道=取出库订单上的渠道
             orderMap.dest_location_id = data.source_location_id;
             orderMap.dest_location_name = data.dest_location_name;
             orderMap.source_location_id = warehouse1.id;
