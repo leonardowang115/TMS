@@ -3,7 +3,7 @@
     <join fetch="id,code,name" localKey="supplier_id" model="md_party" name="sp" referKey="id" title="供应商">
        <moreRelationKey referKey="type" value=" 'supplier' "/>
     </join>
-    <join fetch="id,name,code" localKey="id" model="md_warehouse_area_auto" name="kq" referKey="warehouse_id" title="库位"/>
+    <join fetch="id,name,code" localKey="warehouse_id" model="md_warehouse_area_auto" name="kq" referKey="id" title="库位"/>
      <item name="contant" model="md_contact" localKey="id" referKey="location_id" title="参与者" >
     </item>
 </query>
