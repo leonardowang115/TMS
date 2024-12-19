@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_rma_order_search" title="RMA订单" titleCode="layout.tm_rma_order_search" use="lw-search-layout" query="tm_rma_order_query" pageLayout="" keyFields="order_no,pallet_number,in_order_no" loadData="true">
+<layout name="tm_rma_order_search" title="RMA订单" titleCode="layout.tm_rma_order_search" use="lw-search-layout" query="tm_rma_order_query" pageLayout=""
+   keyFields="release_order,rma_no" loadData="true">
 
     <!-- 其余页面条件 -->
     <dataset name="tm_rma_order_line_search" query="eu_rma_order_line" master="true" dynamic="true">
@@ -8,7 +9,8 @@
 
     <toolbar use="lw-search-form">
         <button title="生成欧洲订单" titleCode="layout.tm_rma_order_search.generate_eu_order" event="action" action="rma_order_gen_euorder_action" use="lw-button" enabledJs="$.selection.length==1" permission="rma_order_gen_euorder_action/rma_order_gen_euorder"/>
-        <button title="发送海航RMA" titleCode="layout.tm_rma_order_search.send_rma_hih" event="action" action="send_rma_hih" use="lw-button" dialogSize="tiny" confirmMessage="是否发送RMA订单？" enabledJs="$.selection.length==1" permission="send_rma_hih/send_rma_hih_euorder"/>
+        <button title="发送海航RMA" titleCode="layout.tm_rma_order_search.send_rma_hih" event="action" action="send_rma_hih" use="lw-button" dialogSize="tiny" confirmMessage="是否发送RMA订单？" afterActionEvents="tm_rma_order_search.refresh"
+            permission="send_rma_hih/send_rma_hih_euorder"/>
 
     </toolbar>
     <lw-quick-filter-form expand="true">
