@@ -179,10 +179,8 @@ httpHandlers.wms_to_tms_rma_order= {
                    detailMap.put("rma_order_id",headMap.id); //主从表关联
                    
                   //====查询订单数据是否存在===
-                  var data = $.queryService.select("eu_rma_order_line").eq("work_order_id",aux.WorkOrderID).eq("rma_order_id",headMap.id).count();
-                  if(data==0){
-                     $.queryService.insert("eu_rma_order_line",detailMap);
-                  }
+                 //var data = $.queryService.select("eu_rma_order_line").eq("batch",aux.Batch).eq("rma_order_id",headMap.id).count();
+                  $.queryService.insert("eu_rma_order_line",detailMap);
             });
          //定义返回数据参数
          respData.put("code",'200');
