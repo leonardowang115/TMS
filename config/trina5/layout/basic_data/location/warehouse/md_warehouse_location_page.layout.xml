@@ -21,7 +21,7 @@
       <lw-select name="is_active" title="是否激活" titleCode="layout.md_warehouse_location_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
       <lw-select name="type" title="位置类型" titleCode="layout.md_warehouse_location_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="warehouse_location" required="true" enabledJs="false"/>
       <lw-empty colspan="24"/> 
-      <lw-auto name="supplier_name" title="所属供应商" titleCode="layout.md_warehouse_location_page.field.supplier_name" api="md_supplier_location_query/auto"  labelWidth="90px" colspan="6" required="false"  selectionOnly="true" enabledByStatus="new">
+      <lw-auto name="supplier_name" title="供应商/承运商" titleCode="layout.md_warehouse_location_page.field.supplier_name" api="md_supplier_location_query/auto"  labelWidth="90px" colspan="6" required="false"  selectionOnly="true" enabledByStatus="new">
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="id,name,code"></attribute>

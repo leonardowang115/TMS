@@ -63,9 +63,16 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
         dataMap.agentShipmentNo = row.agentShipmentNo;
         var dataLines = common.arrayList();//存放本条货代运单行信息
         if (row.isDelete == "1") {
-            $.queryService.delete("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", data_source).execute();// 删除运单数据
             $.queryService.delete("in_shipment_line").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", data_source).execute();// 删除运单明细数据
             $.queryService.delete("in_shipment_status").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", data_source).execute();// 删除运单明细数据
+            $.queryService.delete("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", data_source).execute();// 删除运单数据
+            row.lines.forEach(function (line_item) {
+                var line_sum_sql = "select sum(qty) loaded_qty from tri_in_shipment_line where order_line_no ='" + line_item.orderLineNo + "' and agent_shipment_no <> '" + row.agentShipmentNo + "'";
+                var line_sum_arr = $.jdbcTemplate.queryForList(line_sum_sql); // 查询当前数据库中剩余的配载数量总计数据
+                $.queryService.createUpdate("in_order_line").set("loaded_qty", line_sum_arr[0].loaded_qty || 0).eq("order_line_no", line_item.orderLineNo).update();// 更新数据
+            });
+            // 删除后更新已配载重量
+
             dataMap.message = "删除" + data_source + "单据【" + row.agentShipmentNo + "】成功；";
             message += "删除" + data_source + "单据【" + row.agentShipmentNo + "】成功；";
         }
@@ -74,7 +81,6 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
             if (shmList.size() > 0) {
                 var rowNew = shmList[0];
                 // 更新运单数据
-
                 rowNew.transport_mode = row.transportMode;//
                 rowNew.truck_mode = row.truckMode;
                 rowNew.total_qty = row.totalQty;
@@ -197,6 +203,7 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                 // 订单信息查询和赋值
                 var orderRow = $.queryService.select("in_order").eq("order_no", row.lines[0].orderNo).find(); // 查询数据
                 if (orderRow) {
+                    rowNew.order_lane_type = orderRow.ori_order_type;
                     rowNew.execute_bu = orderRow.bu;
                     rowNew.agent_id = orderRow.agent_id;
                     rowNew.agent_name = orderRow.agent_name;
@@ -334,6 +341,7 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
     }
     // 删除手工运单的明细时更新订单的已发运数量和已配载数量
     var shipment_row = $.queryService.select("in_shipment").eq("id", line_row.shipment_id).find(); // 查询数据
+    common.getLogger("***日志***").info("shipment_row:" + common.toJson(shipment_row));
     // 判断运单运输段类型是否为入库、出库或者收货地类型是否为客户
     if (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.lane_type == "YardToCustomer" || shipment_row.lane_type == "TransferToCustomer" || shipment_row.lane_type == "direct" || shipment_row.lane_type == "transfer") {
         var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_shipment_line where order_line_id = " + line_row.order_line_id + " "); // 查询数据订单行已配载的件数
@@ -341,6 +349,7 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
         // 删除接口运单的明细时更新订单的已配载数量
         $.queryService.createUpdate("in_order_line").set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
         var order_row = $.queryService.select("in_order_query").eq("id", line_row.order_id).find(); // 查询订单数据
+        common.getLogger("***日志***").info("loaded_qty:" + order_row.loaded_qty);
         if (order_row && (order_row.loaded_qty || 0) == 0) {
             $.queryService.createUpdate("in_order").set("status", "Released").eq("id", line_row.order_id).update();// 更新数据
         }
