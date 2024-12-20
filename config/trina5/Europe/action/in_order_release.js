@@ -38,6 +38,9 @@ common.getHIHToken = function ($) {
 }
 
 common.in_order_release_common = function ($, row, response) {
+    if (response) {
+        response = new ResponseData();
+    }
     if ((row.agent_name || "") == "") {
         throw row.order_no + "未填写承运商，不能发放。"
     }

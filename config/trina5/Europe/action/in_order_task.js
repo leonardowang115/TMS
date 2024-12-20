@@ -43,7 +43,11 @@ tasks.cn_shipment_gen_eu_order.transaction = true;//加入事务控制
 
 // 根据欧洲运单生成入库订单
 tasks.cn_shipment_gen_eu_order2 = function ($, taskContext, args) {
-    // 根据提单查询
+    // 总体方案：
+    // （1）标记运单的备货状态和备货类型
+    // （2）按提单号和备货类型分组运单
+    // （3）不同提单号、不同备货类型生成不同的欧洲订单
+    // （4）处理欧洲订单字段和发放
 
     // 先更新需备货标记，独立事务。
     $.doInNewTransactionWithoutResult(function (status) {
@@ -236,6 +240,9 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 common.update_order_total($, rowOrderNew);
                 //   更新国内运单数据的欧洲订单号字段
                 $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).update();
+                if (rowOrderNew.agent_name) {
+                    common.in_order_release_common($, rowOrderNew, null);
+                }
             }
         } else {
             throw common.messageTransport($, "message.cn_shipment_gen_eu_order_in.bl_check", bl.bl_no, "根据BL[{0}]未找到运单。");
