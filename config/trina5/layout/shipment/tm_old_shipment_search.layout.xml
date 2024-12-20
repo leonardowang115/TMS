@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_old_shipment_search" title="运单查询" titleCode="layout.tm_old_shipment_search" use="lw-search-layout" query="tm_old_shipment_query" pageLayout="" keyFields="shipment_no,order_base_no,bl_no,booking_no,in_order_no,pi_no" loadData="false" afterPagingRawEvent="line.refresh,line2.refresh" aggregationFields="qty||sum,power||sum">
+<layout name="tm_old_shipment_search" title="运单查询" titleCode="layout.tm_old_shipment_search" use="lw-search-layout" query="tm_old_shipment_query" pageLayout="" keyFields="shipment_no,order_base_no,bl_no,booking_no,in_order_no,pi_no" loadData="false" afterPagingRawEvent="line.refresh,line2.refresh" aggregationFields="qty||sum,total_outbound_power||sum">
     <toolbar use="lw-search-form">
         <button use="lw-button" title="生成EU入库订单" titleCode="button.tm_old_shipment_search.eu_inbound_order" event="action" action="cn_shipment_gen_eu_inbound_order" permission="tm_old_shipment_search/action/eu_inbound_order" enabledJs="var a = 0; $.selection.forEach(function (data) { if (data.shipment_type != 3) { a++;return;} }); if($.selection.length==0){a++;} a==0" />
         <button use="lw-button" title="生成EU直发订单" titleCode="button.tm_old_shipment_search.eu_direct_order" event="action" action="cn_shipment_gen_eu_direct_order" permission="tm_old_shipment_search/action/eu_direct_order" enabledJs="var a = 0; $.selection.forEach(function (data) { if (data.shipment_type != 3) { a++;return;} }); if($.selection.length==0){a++;} a==0" />
@@ -78,7 +78,7 @@
         <field use="lw-list-label" width="80" name="volume" title="总体积"/>
         <field use="lw-list-label" width="80" name="qty" title="总数量"/>
         <field use="lw-list-label" width="80" name="pallets" title="总托数"/>
-        <field use="lw-list-label" width="80" name="power" title="总功率"/>
+        <field use="lw-list-label" width="80" name="total_outbound_power" title="总功率"/>
         <field use="lw-list-label" width="120" name="clearing_company" title="结算公司"/>
         <field use="lw-list-label" width="120" name="cost_center" title="成本中心"/>
         <field use="lw-list-label" width="125" name="actual_arrival_factory_time" title="实际到厂" type="datetime"/>
@@ -113,7 +113,7 @@
         <field use="lw-list-label" width="150" name="update_date" title="更新时间" type="datetime"/>
 
     </list>
-    <lw-list-footer pagingOptions="50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计功率=${power}" summaryFields="qty,power" aggregationFields="qty||sum,power||sum"/>
+    <lw-list-footer pagingOptions="50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计功率=${total_outbound_power}" summaryFields="qty,total_outbound_power" aggregationFields="qty||sum,total_outbound_power||sum"/>
 
 
     <div use="lw-tabs" colspan="24">
