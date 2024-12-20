@@ -20,7 +20,7 @@
         <field use="lw-list-label" name="unlaodingdate" title="UnlaodingDate" titleCode="layout.eu_all_goods_view_search.unlaodingdate" width="100" type="date"/>
         <field use="lw-list-label" name="warehouseeta" title="预期送达/入仓时间" titleCode="layout.eu_all_goods_view_search.warehouseeta" width="100" type="date"/>
         <field use="lw-list-label" name="actualinbounddate" title="实际送达/入仓时间" titleCode="layout.eu_all_goods_view_search.actualinbounddate" width="100" type="date"/>
-        <field use="lw-list-label" name="expectedlocation" title="预期入仓仓库代码" titleCode="layout.eu_all_goods_view_search.expectedlocation" width="100"/>
+        <field use="lw-list-label" name="expectedlocation" title="预计入仓仓库代码" titleCode="layout.eu_all_goods_view_search.expectedlocation" width="100"/>
         <field use="lw-list-label" name="actuallocation" title="实际入仓仓库代码" titleCode="layout.eu_all_goods_view_search.actuallocation" width="100"/>
         <field use="lw-list-label" name="agent" title="货代名称" titleCode="layout.eu_all_goods_view_search.agent" width="100"/>
         <field use="lw-list-label" name="incoterm" title="贸易条款" titleCode="layout.eu_all_goods_view_search.incoterm" width="100"/>

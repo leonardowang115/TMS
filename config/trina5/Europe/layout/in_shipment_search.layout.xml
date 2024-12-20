@@ -180,7 +180,7 @@
     <!-- <field use="lw-list-label" name="expected_loading_date" title="预期装车时间" titleCode="layout.in_shipment_search.expected_loading_date" width="100" enabledJs="false" editable="false" type="date"/> -->
     <!-- <field use="lw-list-label" name="actual_empty_return_date" title="实际还空箱时间" titleCode="layout.in_shipment_search.actual_empty_return_date" width="100" enabledJs="false" editable="false" type="date"/> -->
     <!-- <field use="lw-list-label" name="expected_delivery_date" title="预期送达时间" titleCode="layout.in_shipment_search.expected_delivery_date" width="100" enabledJs="false" editable="false" type="date"/> -->
-    <!-- <field use="lw-list-label" name="expected_inbound_wh_name" title="预期入仓仓库" titleCode="layout.in_shipment_search.expected_inbound_wh_name" width="140"/> -->
+    <!-- <field use="lw-list-label" name="expected_inbound_wh_name" title="预计入仓仓库" titleCode="layout.in_shipment_search.expected_inbound_wh_name" width="140"/> -->
     <!-- <field use="lw-list-select" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_search.execute_bu" width="100" category="bu" enabled="false"/> -->
     <!-- <field use="lw-list-label" name="work_group" title="物流工作组" titleCode="layout.in_shipment_search.work_group" width="100" enabled="false"/> -->
     <!-- <field use="lw-list-label" name="total_volumn" title="总体积" titleCode="layout.in_shipment_search.total_volumn" width="100"/> -->

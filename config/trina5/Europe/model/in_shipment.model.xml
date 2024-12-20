@@ -46,9 +46,9 @@
         <dateTime name="expected_loading_date" verboseName="预期装车时间" titleCode="model.in_shipment.expected_loading_date" />
         <dateTime name="actual_loading_date" verboseName="实际装车时间" titleCode="model.in_shipment.actual_loading_date" />
         <dateTime name="actual_empty_return_date" verboseName="实际还空箱时间" titleCode="model.in_shipment.actual_empty_return_date" />
-        <string name="expected_inbound_wh_id" verboseName="预期入仓仓库ID" length="100" titleCode="model.in_shipment.expected_inbound_wh_id" />
-        <string name="expected_inbound_wh_code" verboseName="预期入仓仓库代码" length="100" titleCode="model.in_shipment.expected_inbound_wh_code" />
-        <string name="expected_inbound_wh_name" verboseName="预期入仓仓库名称" length="100" titleCode="model.in_shipment.expected_inbound_wh_name" />
+        <string name="expected_inbound_wh_id" verboseName="预计入仓仓库ID" length="100" titleCode="model.in_shipment.expected_inbound_wh_id" />
+        <string name="expected_inbound_wh_code" verboseName="预计入仓仓库代码" length="100" titleCode="model.in_shipment.expected_inbound_wh_code" />
+        <string name="expected_inbound_wh_name" verboseName="预计入仓仓库名称" length="100" titleCode="model.in_shipment.expected_inbound_wh_name" />
         <string name="actual_inbound_wh_id" verboseName="实际入仓仓库ID" length="100" titleCode="model.in_shipment.actual_inbound_wh_id" />
         <string name="actual_inbound_wh_code" verboseName="实际入仓仓库代码" length="100" titleCode="model.in_shipment.actual_inbound_wh_code" />
         <string name="actual_inbound_wh_name" verboseName="实际入仓仓库" length="100" titleCode="model.in_shipment.actual_inbound_wh_name" />

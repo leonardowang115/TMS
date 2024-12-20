@@ -118,11 +118,11 @@ common.update_shipment_status_warehouse = function ($, column_name, shipment_row
         // 根据地址名称写入地相关信息
         var expected_rows = $.queryService.select("md_location").eq("name", shipment_row.expected_inbound_wh_name).eq("type", "warehouse").findAll(); // 查询数据
         if (expected_rows.size() == 1) {
-            shipment_row.expected_inbound_wh_id = expected_rows[0].id;//预期入仓仓库ID
-            shipment_row.expected_inbound_wh_code = expected_rows[0].code;//预期入仓仓库代码
+            shipment_row.expected_inbound_wh_id = expected_rows[0].id;//预计入仓仓库ID
+            shipment_row.expected_inbound_wh_code = expected_rows[0].code;//预计入仓仓库代码
         }
         else {
-            lineErrorMsg += "查找预期入仓仓库【" + shipment_row.expected_inbound_wh_name + "】出错，未维护仓库或维护了相同的仓库。";
+            lineErrorMsg += "查找预计入仓仓库【" + shipment_row.expected_inbound_wh_name + "】出错，未维护仓库或维护了相同的仓库。";
         }
     }
     else if (column_name == "actual_inbound_wh_name") {

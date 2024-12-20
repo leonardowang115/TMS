@@ -19,7 +19,7 @@
         <string name="unlaodingdate" verboseName="UnlaodingDate"  primaryKey = "false" length="100"/>
         <dateTime name="warehouseeta" nullable="true" primaryKey="false" verboseName="预期送达/入仓时间"/>
         <dateTime name="actualinbounddate" nullable="true" primaryKey="false" verboseName="实际送达/入仓时间"/>
-        <string name="expectedlocation" verboseName="预期入仓仓库代码"  primaryKey = "false" length="400"/>
+        <string name="expectedlocation" verboseName="预计入仓仓库代码"  primaryKey = "false" length="400"/>
         <string name="actuallocation" verboseName="实际入仓仓库代码"  primaryKey = "false" length="400"/>
         <string name="agent" verboseName="货代名称"  primaryKey = "false" length="100"/>
         <string name="incoterm" verboseName="贸易条款"  primaryKey = "false" length="200"/>
