@@ -160,7 +160,7 @@ common.get_customer_pi_real = function (customer_pi) {
 common.get_agent_by_name = function ($, agent_name) {
     var agent = common.hashMap();
     if (agent_name) {
-        var agent_rows = $.queryService.select("md_party").llike("name", agent_name).like("business_area", "欧洲").and("upper(name) like '%"+agent_name+"'").findAll(); // 查询欧洲的、名称HIH开头的承运商数据
+        var agent_rows = $.queryService.select("md_party").like("business_area", "欧洲").and("upper(name) like '" + agent_name + "%'").findAll(); // 查询欧洲的、名称HIH开头的承运商数据
         if (agent_rows.size() == 1) {
             agent.sucess = true;
             agent.agent_id = agent_rows[0].id;
@@ -170,4 +170,5 @@ common.get_agent_by_name = function ($, agent_name) {
     }
     agent.sucess = false;
     agent.message = common.messageTransportArgs($, "message.get_agent_by_name.agent_check", [agent_name], "货代【HIH】维护出错。");
+    return agent;
 }

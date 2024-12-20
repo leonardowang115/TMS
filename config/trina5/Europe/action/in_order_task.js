@@ -138,13 +138,10 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 } else if (bl.eu_stock_type == "BNULL") {
                     rowOrderNew.agent_name = null;
                 }
-
-
-
                 var agent = common.get_agent_by_name($, rowOrderNew.agent_name);
                 if (agent.sucess) {
-                    rowOrderNew.agent_id = agent[0].id;
-                    rowOrderNew.agent_name = agent[0].name;
+                    rowOrderNew.agent_id = agent.agent_id;
+                    rowOrderNew.agent_name = agent.agent_name;
                 }
                 rowOrderNew.order_type = "Module";
                 rowOrderNew.business_type = "Stock";// 备货
@@ -238,10 +235,10 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 });
                 common.update_order_total($, rowOrderNew);
                 //   更新国内运单数据的欧洲订单号字段
-                $.queryService.createUpdate("tri_tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", blRow.bl_no).eq("eu_stock_type", blRow.eu_stock_type).update();
+                $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).update();
             }
         } else {
-            throw common.messageTransport($, "message.cn_shipment_gen_eu_order_in.bl_check", bl, "根据BL[{0}]未找到运单。");
+            throw common.messageTransport($, "message.cn_shipment_gen_eu_order_in.bl_check", bl.bl_no, "根据BL[{0}]未找到运单。");
         }
     });
 }

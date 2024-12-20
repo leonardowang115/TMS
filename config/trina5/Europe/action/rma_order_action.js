@@ -51,8 +51,8 @@ common.rma_order_gen_euorder = function ($, row, response) {
 
                     var agent = common.get_agent_by_name($, "HIH");
                     if (agent.sucess) {
-                        rowNew.agent_id = agent[0].id;
-                        rowNew.agent_name = agent[0].name;
+                        rowNew.agent_id = agent.agent_id;
+                        rowNew.agent_name = agent.agent_name;
                     }
                     else {
                         throw agent.message;
