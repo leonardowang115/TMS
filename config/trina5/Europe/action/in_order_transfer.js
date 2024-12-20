@@ -68,13 +68,13 @@ common.gen_transfer_order = function ($, data, response) {
             orderMap.id = null;
             orderMap.data_source_no = data.order_no + "";
             orderMap.order_no = data.order_no + "A";
-            orderMap.ori_lane_type = orderMap.lane_type + "";
+            orderMap.ori_lane_type = data.lane_type + "";
             orderMap.lane_type = "transfer";
             orderMap.data_source = "manual";
             orderMap.order_type = "Module";
             orderMap.business_type = "Transfer";// 24-12-19:由出库订单产生的调拨订单，订单类型=组件，业务类型=调拨，渠道=取出库订单上的渠道
             orderMap.dest_location_id = data.source_location_id;
-            orderMap.dest_location_name = data.dest_location_name;
+            orderMap.dest_location_name = data.source_location_name;
             orderMap.source_location_id = warehouse1.id;
             orderMap.source_location_name = warehouse1.name;
             $.queryService.insert("in_order", orderMap); // 插入数据

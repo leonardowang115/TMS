@@ -1,4 +1,5 @@
 var HTTPREQUEST = Java.type("jodd.http.HttpRequest");
+var ResponseData = Java.type("logwire.web.service.ResponseData");// 引用java的ResponseData类，创建响应【ResponseData】实例使用
 
 // 判断是否已与承运商对接
 common.judge_carrier_connected = function ($, agent_name) {
