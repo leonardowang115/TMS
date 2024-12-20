@@ -14,9 +14,17 @@ tasks.get_cost_center = function($) {
         var update_cost_center_list = common.arrayList();
 
         var erp_data_map = common.hashMap();
+        // 设置查询。成本中心的时间范围，从昨天到今天
+        var last_update_date_from = common.formatDateTime(common.now(), 'yyyy-MM-dd HH:mm:ss').toString();
+        var last_update_date_to = common.formatDateTime(common.now().plusDays(1), 'yyyy-MM-dd HH:mm:ss').toString();
+
         // 初始化页码为第1页
         var page = 1;
         // 开始查询第1页的汇率信息
+        erp_data_map.put("pageNum", page);
+        erp_data_map.put("pageSize", "1000");
+        erp_data_map.put("last_update_date_from", last_update_date_from);
+        erp_data_map.put("last_update_date_to", last_update_date_to);
         logmsg("-----组装的参数为----" + erp_data_map);
         var returnToken = $.getSpringBean("AdapterProtocolService").output(null, "cost_center_interface", erp_data_map);
         // 记录第1页成本中心查询结果
@@ -88,6 +96,11 @@ tasks.get_cost_center = function($) {
             for (; page <= totalPages; page++) {
                 // 更新当前页码
                 erp_data_map.put("pageNum", parseInt(page));
+                erp_data_map.put("last_update_date_from",last_update_date_from);
+                erp_data_map.put("last_update_date_to", last_update_date_to);
+                erp_data_map.put("pageSize", "1000");
+                logmsg("erp_data_map结果---" + erp_data_map);
+
                 // 查询当前页的汇率信息
                 returnToken = $.getSpringBean("AdapterProtocolService").output(null, "cost_center_interface", erp_data_map);
                 // 记录当前页汇率信息的查询结果
@@ -101,8 +114,6 @@ tasks.get_cost_center = function($) {
                         //如果成本中心存在，则更新成本中心
                         if(cost_center_code.length>0){
                             var update_cost_center_map = common.hashMap();
-
-                            logmsg("成本中心已存在，准备更新成本中心信息")
                             update_cost_center_map.put('organization_name',data.flexValueRuleName);//组织名
                             update_cost_center_map.put('cost_center_code',data.flexValue);//成本中心代码
                             update_cost_center_map.put('id',cost_center_code[0].id);
@@ -120,7 +131,6 @@ tasks.get_cost_center = function($) {
                             update_cost_center_map.put('currency_code',data.currencyCode);//本位币
                             update_cost_center_list.add(update_cost_center_map)
                         }else{
-                            logmsg("成本中心不存在，准备插入成本中心信息")
                             var insert_cost_center_map = common.hashMap();
                             insert_cost_center_map.put('organization_name',data.flexValueRuleName);//组织名
                             insert_cost_center_map.put('cost_center_code',data.flexValue);//成本中心代码
@@ -138,22 +148,21 @@ tasks.get_cost_center = function($) {
                             insert_cost_center_list.add(insert_cost_center_map)
                         }
                     })
-                    //调用成功
-                    //如果存在插入的成本中心列表，则批量插入
-                    if(insert_cost_center_list.length>0){
-                        $.queryService.batchInsert("md_cost_center",insert_cost_center_list)
-                    }
-                    //如果存在更新的产品列表，则批量更新
-                    if(update_cost_center_list.length>0){
-                        $.queryService.batchUpdate("md_cost_center",update_cost_center_list);
-                    }
+
                 }
+            }//调用成功
+            //如果存在插入的成本中心列表，则批量插入
+            if(insert_cost_center_list.length>0){
+                $.queryService.batchInsert("md_cost_center",insert_cost_center_list)
+                logmsg("插入的数量为" + insert_cost_center_list.length);
+            }
+            //如果存在更新的产品列表，则批量更新
+            if(update_cost_center_list.length>0){
+                $.queryService.batchUpdate("md_cost_center",update_cost_center_list);
+                logmsg("更新的数量为" + update_cost_center_list.length);
             }
 
-            // 所有页的汇率信息查询成功后，记录总页数
-            logmsg("查询的总页数为" + totalPages);
         }
-        // common.insertInterfaceLogCommon ($,"tm_erp_interface_log","exchange_rate","获取税点",returnToken,interface_log_map,"ERP")
         common.insertInterfaceLogCommon ($,"tm_erp_interface_log","cost_center_interface","ERP成本中心接口",erp_data_map,interface_log_map,"ERP")
 
     } catch (error) {
@@ -167,14 +176,10 @@ common.get_cost_center_request = function($, datas) {
         var json_data = common.arrayList();
         datas.forEach(function(data) {
             var erp_map = common.hashMap();
-            // 设置查询。成本中心的时间范围，从昨天到今天
-            // var last_update_date_from = common.formatDateTime(common.now(), 'yyyy-MM-dd HH:mm:ss').toString();
-            // var last_update_date_to = common.formatDateTime(common.now().plusDays(1), 'yyyy-MM-dd HH:mm:ss').toString();
-            // erp_map.put("last_update_date_from", last_update_date_from);
-            // erp_map.put("last_update_date_to", last_update_date_to);
-            erp_map.put("last_update_date_from","2022-06-24 19:44:06");
-            erp_map.put("last_update_date_to", "2022-11-24 19:44:06");
-            erp_map.put("pageSize", "1000");
+            erp_map.put("last_update_date_from",data.last_update_date_from);
+            erp_map.put("last_update_date_to", data.last_update_date_to);
+            erp_map.put("pageSize",data.pageSize );
+            erp_map.put("pageNum", data.pageNum);
             json_data.add(erp_map);
         });
         var json = common.toJson(json_data[0]);
