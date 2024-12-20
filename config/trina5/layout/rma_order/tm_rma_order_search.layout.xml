@@ -11,6 +11,7 @@
         <button title="生成欧洲订单" titleCode="layout.tm_rma_order_search.generate_eu_order" event="action" action="rma_order_gen_euorder_action" use="lw-button" enabledJs="$.selection.length==1" permission="rma_order_gen_euorder_action/rma_order_gen_euorder"/>
         <button title="发送海航RMA" titleCode="layout.tm_rma_order_search.send_rma_hih" event="action" action="send_rma_hih" use="lw-button" dialogSize="tiny" confirmMessage="是否发送RMA订单？" afterActionEvents="tm_rma_order_search.refresh"
             permission="send_rma_hih/send_rma_hih_euorder"/>
+      <button title="导出Excel" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})"/>
 
     </toolbar>
     <lw-quick-filter-form expand="true">
