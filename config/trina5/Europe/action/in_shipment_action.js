@@ -369,16 +369,26 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
     }
 }
 
+// 更新订单行已配载数量
+/*
+lineRow:运单行数据
+orderLineRow:订单行数据
+*/
 common.update_order_line_loaded_qty = function ($, lineRow, orderLineRow) {
     if (!orderLineRow) {
         orderLineRow = $.queryService.select("in_order_line_qty").eq("id", lineRow.order_line_id).find(); // 查询明细数据
     }
     var shipment_row = $.queryService.select("in_shipment").eq("id", lineRow.shipment_id).find(); // 查询数据
     if (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.dest_location_type == "Customer") {
+        // 判断是否超额配载
+        var loaded_qty = Number(orderLineRow.loaded_qty || 0) + Number(lineRow.qty);
+        if (loaded_qty > orderLineRow.qty) {
+            throw common.messageTransport($, "message.update_order_line_loaded_qty.loaded_qty_check", [orderLineRow.order_line_no], "订单行【{0}】超额配载。")
+        }
         $.queryService.createUpdate("in_order_line").set("loaded_qty", Number(orderLineRow.loaded_qty || 0) + Number(lineRow.qty)).eq("id", orderLineRow.id).update();
-        var order_judge = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(loaded_qty)loaded_qty from tri_in_order_line where order_id=" + lineRow.order_id); // 查询数据
-        var shipment_judge = $.jdbcTemplate.queryForList("select count(1) shipment_count from tri_in_shipment_line where order_id=" + lineRow.order_id); // 查询数据
-        if (order_judge[0].qty == order_judge[0].loaded_qty) {
+        var order_judge = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(loaded_qty)loaded_qty from tri_in_order_line where order_id=" + lineRow.order_id); // 查询订单明细对应订单的总数量和已配载数据
+        var shipment_judge = $.jdbcTemplate.queryForList("select count(1) shipment_count from tri_in_shipment_line where order_id=" + lineRow.order_id); // 查询是否有订单行数据数据
+        if (order_judge[0].qty == order_judge[0].loaded_qty) {// 订单的已配载数量=订单数量则全部配载
             $.queryService.createUpdate("in_order").set("status", "Loaded").eq("id", lineRow.order_id).update();//订单数量=已配载数量，更新订单的状态为已配载
         } else if (shipment_judge[0].shipment_count > 0) {
             $.queryService.createUpdate("in_order").set("status", "Loading").eq("id", lineRow.order_id).update();//存在运单，更新订单的状态为部分配载
