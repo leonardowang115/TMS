@@ -68,7 +68,7 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
             $.queryService.delete("in_shipment_query").eq("agent_shipment_no", row.agentShipmentNo).eq("data_source", data_source).execute();// 删除运单数据
             row.lines.forEach(function (line_item) {
                 var line_sum_sql = "select sum(qty) loaded_qty from tri_in_shipment_line where order_line_no ='" + line_item.orderLineNo + "' and agent_shipment_no <> '" + row.agentShipmentNo + "'";
-                var line_sum_arr = $.jdbcTemplate.queryForList(line_sum_sql); // 查询当前数据库中剩余的配载数量总计
+                var line_sum_arr = $.jdbcTemplate.queryForList(line_sum_sql); // 查询当前数据库中剩余的配载数量总计数据
                 $.queryService.createUpdate("in_order_line").set("loaded_qty", line_sum_arr[0].loaded_qty || 0).eq("order_line_no", line_item.orderLineNo).update();// 更新数据
             });
             // 删除后更新已配载重量
