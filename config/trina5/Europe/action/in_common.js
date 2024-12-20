@@ -132,7 +132,7 @@ common.get_customer_pi_real = function (customer_pi) {
                 if (_index3 > -1) {
                     _index4 = customer_pi.indexOf('-', _index3 + 1);
                     if (_index4 > -1) {
-                        customer_pi_real = customer_pi.substring(_index0 + 1,_index4);
+                        customer_pi_real = customer_pi.substring(_index0 + 1, _index4);
                     }
                     else {
                         customer_pi_real = customer_pi.substring(_index0 + 1);
@@ -154,4 +154,20 @@ common.get_customer_pi_real = function (customer_pi) {
         customer_pi_real = customer_pi;
     }
     return customer_pi_real;
+}
+
+// 公共方法
+common.get_agent_by_name = function ($, agent_name) {
+    var agent = common.hashMap();
+    if (agent_name) {
+        var agent_rows = $.queryService.select("md_party").llike("name", agent_name).like("business_area", "欧洲").and("upper(name) like '%"+agent_name+"'").findAll(); // 查询欧洲的、名称HIH开头的承运商数据
+        if (agent_rows.size() == 1) {
+            agent.sucess = true;
+            agent.agent_id = agent_rows[0].id;
+            agent.agent_name = agent_rows[0].name;
+            return agent;
+        }
+    }
+    agent.sucess = false;
+    agent.message = common.messageTransportArgs($, "message.get_agent_by_name.agent_check", [agent_name], "货代【HIH】维护出错。");
 }

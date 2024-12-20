@@ -52,25 +52,29 @@ common.external_interface_check = function ($, interface_code, user, password) {
 // 推送外部系统检查
 common.external_interface_send_check = function ($, interface_code, agent_name) {
     var sys_cfg = $.queryService.select("md_system_query").eq("name", agent_name).find(); // 查询数据
+    var message;
     if (!sys_cfg) {
-        // throw "未配置外部系统";
+        message = "未配置外部系统。";
         return null;
     }
     else if (sys_cfg.is_active == "0") {
-        // throw "外部系统未开放";
+        message = "外部系统未激活。";
         return null;
     }
     else {
+        message = "外部系统数据：" + common.toJson(sys_cfg);
         var sys_line_cfg = $.queryService.select("md_interface_management").eq("system_id", sys_cfg.id).eq("code", interface_code).find();
         if (!sys_line_cfg) {
-            // throw "接口未配置";
+            message += "未配置接口明细。";
             return null;
         }
         else if (sys_line_cfg.is_active == "0") {
-            // throw "接口未开放";
+            message += "接口明细未激活。";
             return null;
         }
-        else{
+        else {
+            message += "接口明细数据："+common.toJson(sys_cfg);
+            common.getLogger("***EU日志***").info(message);
             return sys_line_cfg;
         }
     }

@@ -291,7 +291,8 @@
         <!--新系统迁移使用-->
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_old_system" titleCode="model.tm_shipment.is_old_system" nullable="true" primaryKey="false" verboseName="是否来源老系统" defaultValue="0"/>
         <string name="in_order_no" verboseName="欧洲订单号" length="100" titleCode="model.tm_shipment.in_order_no" />
-        <string name="eu_order_stock" verboseName="是否备货" length="10" titleCode="model.tm_shipment.eu_order_stock" defaultValue="A"/>
+        <string name="eu_order_stock" verboseName="是否备货a-初始,N-否，Y-是" length="10" titleCode="model.tm_shipment.eu_order_stock" defaultValue="A"/>
         <string name="eu_order_process" verboseName="处理欧洲订单状态" length="10" titleCode="model.tm_shipment.eu_order_process" defaultValue="NEW"/>
+        <string name="eu_stock_type" verboseName="备货类型" length="10" titleCode="model.tm_shipment.eu_stock_type" defaultValue="A"/>
     </fields>
 </model>

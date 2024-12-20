@@ -784,6 +784,14 @@
   <!--海运运单是否备货-->
   <choice category="eu_order_stock" seq="100" value="Y" label="是" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="eu_order_stock" seq="100" value="N" label="否" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eu_order_stock" seq="100" value="A" label="初始" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--海运运单备货类型-->
+  <choice category="eu_stock_type" seq="100" value="A" label="初始" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eu_stock_type" seq="100" value="RMA" label="RMA" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eu_stock_type" seq="100" value="BES" label="备货ES" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eu_stock_type" seq="100" value="BHIH" label="备货HIH" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eu_stock_type" seq="100" value="BVMR" label="备货VWR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eu_stock_type" seq="100" value="BNULL" label="备货空" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

@@ -48,13 +48,14 @@ common.rma_order_gen_euorder = function ($, row, response) {
                     rowNew.channel = "RMA";//渠道=RMA
                     rowNew.business_type = "Sales";//业务类型=销售
                     rowNew.order_type = "Module";//订单类型=组件
-                    var agent_rows = $.queryService.select("md_party").llike("name", "HIH").like("business_area", "欧洲").findAll(); // 查询欧洲的、名称HIH开头的承运商数据
-                    if (agent_rows.size() == 1) {
-                        rowNew.agent_id = agent_rows[0].id;
-                        rowNew.agent_name = agent_rows[0].name;
+
+                    var agent = common.get_agent_by_name($, "HIH");
+                    if (agent.sucess) {
+                        rowNew.agent_id = agent[0].id;
+                        rowNew.agent_name = agent[0].name;
                     }
                     else {
-                        throw common.messageTransport($, "message.rma_order_gen_euorder.agent_check", "货代【HIH】维护出错。");
+                        throw agent.message;
                     }
                     // rowNew.customer_id = row.order__customer_id;
                     rowNew.customer_name = row.company;
