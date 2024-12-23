@@ -16,6 +16,12 @@ tasks.get_exchange_rate = function($) {
         // 初始化页码为第1页
         var page = 1;
         // 开始查询第1页的汇率信息
+        var conversion_date_from = common.formatDateTime(common.now(), 'yyyy-MM-dd HH:mm:ss').toString();
+        var conversion_date_to = common.formatDateTime(common.now().plusDays(1), 'yyyy-MM-dd HH:mm:ss').toString();
+        erp_data_map.put("conversion_date_from", conversion_date_from);
+        erp_data_map.put("conversion_date_to", conversion_date_to);
+        erp_data_map.put("pageSize", "1000");
+        erp_data_map.put("pageNum", page);
         logmsg("-----组装的参数为----" + erp_data_map);
         var returnToken = $.getSpringBean("AdapterProtocolService").output(null, "exchange_rate", erp_data_map);
         // 记录第1页汇率信息的查询结果
@@ -54,6 +60,10 @@ tasks.get_exchange_rate = function($) {
             // 循环查询所有页的汇率信息，直到当前页加1大于总页数为止
             for (; page <= totalPages; page++) {
                 // 更新当前页码
+                erp_data_map.put("pageNum", page);
+                erp_data_map.put("conversion_date_from", conversion_date_from);
+                erp_data_map.put("conversion_date_to", conversion_date_to);
+                erp_data_map.put("pageSize", "1000");
                 erp_data_map.put("pageNum", page);
                 // 查询当前页的汇率信息
                 returnToken = $.getSpringBean("AdapterProtocolService").output(null, "exchange_rate", erp_data_map);
@@ -101,11 +111,10 @@ common.get_exchange_rate_request = function($, datas) {
         datas.forEach(function(data) {
             var erp_map = common.hashMap();
             // 设置查询汇率信息的时间范围，从昨天到今天
-            var conversion_date_from = common.formatDateTime(common.now(), 'yyyy-MM-dd HH:mm:ss').toString();
-            var conversion_date_to = common.formatDateTime(common.now().plusDays(1), 'yyyy-MM-dd HH:mm:ss').toString();
-            erp_map.put("conversion_date_from", conversion_date_from);
-            erp_map.put("conversion_date_to", conversion_date_to);
-            erp_map.put("pageSize", "1000");
+            erp_map.put("conversion_date_from", data.conversion_date_from);
+            erp_map.put("conversion_date_to", data.conversion_date_to);
+            erp_map.put("pageSize", data.pageSize);
+            erp_map.put("pageNum", data.pageNum);
             json_data.add(erp_map);
         });
         var json = common.toJson(json_data[0]);
