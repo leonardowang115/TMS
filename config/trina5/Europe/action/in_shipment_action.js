@@ -179,10 +179,10 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                 rowNew.last_update_date = $.now();
                 rowNew.transport_mode = row.transportMode;
                 rowNew.truck_mode = row.truckMode;
-                rowNew.total_qty = row.totalQty;
-                rowNew.total_volumn = row.totalVolumn;
-                rowNew.total_weight = row.totalWeight;
-                rowNew.total_mw = row.totalMw;
+                rowNew.total_qty = row.totalQty || 0;
+                rowNew.total_volumn = row.totalVolumn || 0;
+                rowNew.total_weight = row.totalWeight || 0;
+                rowNew.total_mw = row.totalMw || 0;
                 rowNew.agent_shipment_no = row.agentShipmentNo;
                 rowNew.agent_remark = row.agentRemark;
 
