@@ -43,7 +43,7 @@
         <dateTime name="actual_arrival_date" verboseName="实际到港时间" titleCode="model.in_shipment.actual_arrival_date" />
         <dateTime name="clearance_date" verboseName="清关完成时间" titleCode="model.in_shipment.clearance_date" />
         <dateTime name="actual_discharge_date" verboseName="实际卸港时间" titleCode="model.in_shipment.actual_discharge_date" />
-        <dateTime name="expected_loading_date" verboseName="预期装车时间" titleCode="model.in_shipment.expected_loading_date" />
+        <dateTime name="expected_loading_date" verboseName="预计装车时间" titleCode="model.in_shipment.expected_loading_date" />
         <dateTime name="actual_loading_date" verboseName="实际装车时间" titleCode="model.in_shipment.actual_loading_date" />
         <dateTime name="actual_empty_return_date" verboseName="实际还空箱时间" titleCode="model.in_shipment.actual_empty_return_date" />
         <string name="expected_inbound_wh_id" verboseName="预计入仓仓库ID" length="100" titleCode="model.in_shipment.expected_inbound_wh_id" />
@@ -52,12 +52,12 @@
         <string name="actual_inbound_wh_id" verboseName="实际入仓仓库ID" length="100" titleCode="model.in_shipment.actual_inbound_wh_id" />
         <string name="actual_inbound_wh_code" verboseName="实际入仓仓库代码" length="100" titleCode="model.in_shipment.actual_inbound_wh_code" />
         <string name="actual_inbound_wh_name" verboseName="实际入仓仓库" length="100" titleCode="model.in_shipment.actual_inbound_wh_name" />
-        <dateTime name="expected_delivery_date" verboseName="预期送达/入仓时间" titleCode="model.in_shipment.expected_delivery_date" />
+        <dateTime name="expected_delivery_date" verboseName="预计送达/入仓时间" titleCode="model.in_shipment.expected_delivery_date" />
         <dateTime name="actual_delivery_date" verboseName="实际送达/入仓时间" titleCode="model.in_shipment.actual_delivery_date" />
         <string name="agent_remark" verboseName="代理备注" length="500" titleCode="model.in_shipment.agent_remark" />
         <string name="country" verboseName="国家" length="100" titleCode="model.in_shipment.country" />
         
-                <!-- <dateTime name="expected_inbound_date" verboseName="预期入仓时间" titleCode="model.in_shipment.expected_inbound_date" /> -->
+                <!-- <dateTime name="expected_inbound_date" verboseName="预计入仓时间" titleCode="model.in_shipment.expected_inbound_date" /> -->
         <!-- <dateTime name="actual_inbound_date" verboseName="实际入仓时间" titleCode="model.in_shipment.actual_inbound_date" /> -->
         <!-- <dateTime name="expected_pickup_date" verboseName="预计提重箱时间" titleCode="model.in_shipment.expected_pickup_date" /> -->
         <!-- <dateTime name="actual_pickup_date" verboseName="实际提重箱时间" titleCode="model.in_shipment.actual_pickup_date" /> -->
