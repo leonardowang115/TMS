@@ -27,7 +27,7 @@ httpHandlers.get_eu_shipment = {
                 map.put("update_date",common.isNullOrEmpty(row.UPDATE_DATE) ? null :common.parseDateTime(row.UPDATE_DATE, "yyyy-MM-dd HH:mm:ss"))
                 map.put("insert_user",row.INSERT_USER)
                 map.put("update_user",row.UPDATE_USER)
-                map.put("execute_bu",row.BU)
+                map.put("execute_bu",'CMBU')
                 map.put("order_base_no",row.ORDER_BASE_GID)
                 map.put("order_type",row.PARCEL_ZONE.replace("海外","国际"))
                 map.put("business_type",row.BUSINESS_TYPE)
