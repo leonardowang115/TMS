@@ -4,11 +4,9 @@
         <string name="order_no" verboseName="运输订单号" length="100" titleCode="model.in_order.order_no" nullable="false" />
         <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.in_order.data_source" nullable="false" choicesCategory="data_source" />
         <string name="data_source_no" verboseName="数据来源单号" length="100" titleCode="model.in_order.data_source_no" nullable="true" />
-        <!-- <string name="execute_bu" verboseName="执行BU" length="100" titleCode="model.in_order.execute_bu" nullable="true" /> -->
         <dateTime name="last_update_date" verboseName="业务最后更新时间" titleCode="model.in_order.last_update_date" nullable="true" />
         <string name="inco_term" verboseName="贸易条款" length="100" titleCode="model.in_order.inco_term" nullable="true" />
-        <!-- <string name="opi_no" verboseName="PO" length="100" titleCode="model.in_order.opi_no" nullable="true" /> -->
-        <string name="customer_pi_no" verboseName="客户PI" length="100" titleCode="model.in_order.customer_pi_no" nullable="true" />
+        <string name="customer_pi_no" verboseName="客户PI" length="200" titleCode="model.in_order.customer_pi_no" nullable="true" />
         <string name="customer_pi_real" verboseName="客户真实PI" length="100" titleCode="model.in_order.customer_pi_no"/>
         <string name="customer_id" verboseName="客户ID" length="100" titleCode="model.in_order.customer_id" />
         <string name="customer_name" verboseName="客户名称" length="100" titleCode="model.in_order.customer_name" nullable="true" />
@@ -26,25 +24,18 @@
         <decimal name="total_volumn" verboseName="总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_volumn" />
         <decimal name="total_weight" verboseName="总毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_weight" />
         <decimal name="total_mw" verboseName="总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_mw" />
-        <!-- <string name="ship_line" verboseName="航线(船公司)" length="100" titleCode="model.in_order.ship_line" nullable="true" /> -->
-        <!-- <string name="ship_name" verboseName="船名" length="100" titleCode="model.in_order.ship_name" nullable="true" /> -->
-        <!-- <string name="voyage_number" verboseName="航次" length="100" titleCode="model.in_order.voyage_number" nullable="true" /> -->
-        <string name="bl_no" verboseName="提单号" length="100" titleCode="model.in_order.bl_no" nullable="true" />
-        <!-- <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.in_order.container_no" nullable="true" /> -->
-        <!-- <string name="seal_no" verboseName="铅封号" length="100" titleCode="model.in_order.seal_no" nullable="true" /> -->
-        <!-- <dateTime name="original_eta" verboseName="原始预计到达日期" titleCode="model.in_order.original_eta" nullable="true" /> -->
-        <!-- <dateTime name="latest_eta" verboseName="最新预计到达日期" titleCode="model.in_order.latest_eta" nullable="true" /> -->
+        <string name="bl_no" verboseName="提单号" length="200" titleCode="model.in_order.bl_no" nullable="true" />
         <string name="source_port_id" verboseName="起运港ID" length="100" titleCode="model.in_order.source_port_id" nullable="true" />
-        <string name="source_port_name" verboseName="起运港" length="100" titleCode="model.in_order.source_port_name" nullable="true" />
+        <string name="source_port_name" verboseName="起运港" length="200" titleCode="model.in_order.source_port_name" nullable="true" />
         <string name="source_location_id" verboseName="起运地ID" length="100" titleCode="model.in_order.source_location_id" nullable="true" />
-        <string name="source_location_name" verboseName="起运地" length="100" titleCode="model.in_order.source_location_name" nullable="true" />
+        <string name="source_location_name" verboseName="起运地" length="200" titleCode="model.in_order.source_location_name" nullable="true" />
         <choice name="sour_location_type" verboseName="起运地类型" length="100" titleCode="model.in_order.sour_location_type" choicesCategory="location_type_eumu"/>
         <string name="sour_stock_code" verboseName="起运仓代码" length="100" titleCode="model.in_order.sour_stock_code" />
         <string name="sour_location_country" verboseName="起运地国家" length="100" titleCode="model.in_order.sour_location_country" />
         <string name="sour_location_postal" verboseName="起运地邮编" length="100" titleCode="model.in_order.sour_location_postal" />
-        <string name="sour_location_description" verboseName="起运地地址" length="100" titleCode="model.in_order.sour_location_description" />
+        <string name="sour_location_description" verboseName="起运地地址" length="200" titleCode="model.in_order.sour_location_description" />
         <string name="dest_location_id" verboseName="目的地ID" length="100" titleCode="model.in_order.dest_location_id" />
-        <string name="dest_location_name" verboseName="目的地" length="100" titleCode="model.in_order.dest_location_name" nullable="true" />
+        <string name="dest_location_name" verboseName="目的地" length="200" titleCode="model.in_order.dest_location_name" nullable="true" />
         <choice name="dest_location_type" verboseName="目的地类型" length="100" titleCode="model.in_order.dest_location_type" choicesCategory="location_type_eumu"/>
         <string name="dest_stock_code" verboseName="目的仓代码" length="100" titleCode="model.in_order.dest_stock_code" nullable="true" />
         <string name="dest_location_country" verboseName="目的地国家" length="100" titleCode="model.in_order.dest_location_country" nullable="true" />
@@ -61,25 +52,17 @@
         <dateTime name="atd" verboseName="实际发运日期" titleCode="model.in_order.atd" />
         <dateTime name="eta" verboseName="计划到达日期" titleCode="model.in_order.eta" />
         <dateTime name="ata" verboseName="实际到达日期" titleCode="model.in_order.ata" />
-        <!-- <string name="container_type" verboseName="集装箱类型" length="100" titleCode="model.in_order.container_type" /> -->
         <decimal name="total_pallets" verboseName="总托数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_pallets" />
         <dateTime name="discharge_date" verboseName="目的港实际卸船时间" titleCode="model.in_order.discharge_date" />
         <string name="bu" verboseName="BU" length="100" titleCode="model.in_order.bu" />
         <string name="wms_stock" verboseName="WMS仓库" length="100" titleCode="model.in_order.wms_stock" />
         <string name="discharge_port_id" verboseName="卸货港ID" length="100" titleCode="model.in_order.discharge_port_id" />
-        <string name="discharge_port_name" verboseName="卸货港" length="100" titleCode="model.in_order.discharge_port_name" />
+        <string name="discharge_port_name" verboseName="卸货港" length="200" titleCode="model.in_order.discharge_port_name" />
         <decimal name="release_count" verboseName="放货次数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.release_count" />
         <choice name="status" verboseName="订单状态" length="100" titleCode="model.in_order.status" choicesCategory="order_status_eumu"/>
         <string name="agent_sys_msg" verboseName="同步货代信息" length="1000" titleCode="model.in_order.agent_sys_msg" />
         <bigInteger name="cn_shipment_id" verboseName="国内运单ID" titleCode="model.in_order.cn_shipment_id" />
         <string name="cn_shipment_no" verboseName="国内运单号" length="100" titleCode="model.in_order.cn_shipment_no" nullable="true" />
-        <!-- <string name="booking_no" verboseName="订舱号" length="100" titleCode="model.in_order.booking_no" />
-        <dateTime name="source_port_etd" verboseName="中国港口预计离港时间" titleCode="model.in_order.source_port_etd" />
-        <dateTime name="source_port_atd" verboseName="中国港口实际离港时间" titleCode="model.in_order.source_port_atd" /> -->
-        <string name="locations" verboseName="行Location" length="1000" titleCode="model.in_order.locations" />
-        <string name="inter_company_pos" verboseName="行PO" length="1000" titleCode="model.in_order.inter_company_pos" />
-        <string name="products" verboseName="行产品类型" length="1000" titleCode="model.in_order.products" />
-        <string name="lot_nos" verboseName="行批次Lot" length="1000" titleCode="model.in_order.lot_nos" />
         <text name="email_content" verboseName="邮件内容" titleCode="model.in_order.email_content" />
         <string name="rma_sn_id" verboseName="SNID" length="100" titleCode="model.in_order.rma_sn_id" />
         <string name="rma_no" verboseName="RMA指令编号" length="100" titleCode="model.in_order.rma_no" />

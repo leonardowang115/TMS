@@ -1,5 +1,0 @@
-<query name="eu_invoice_query" model="eu_invoice" verboseName="发票">
-    <item name="items" model="eu_invoice_item" localKey="id" referKey="invoice_id" orderBy="invoice_id" title="明细">
-
-    </item>
-</query>
