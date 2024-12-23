@@ -7,21 +7,7 @@
     <dataset name="line2" query="tm_order_base_line_query2" master="true" dynamic="true">
         <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
     </dataset>
-   <dataset name="addEvent" title="" create="true">
-        <fields>
-            <string name="one_level_abnormal" defaultValue="" />
-            <string name="two_level_abnormal" defaultValue="" />
-            <string name="person_liable" defaultValue="" />
-            <string name="occur_location" defaultValue="" />
-            <date name="occur_time" defaultValue="" />
-            <string name="abnormal_reason" defaultValue="" />
-            <string name="abnormal_file" defaultValue="" />
-            <number name="pass" defaultValue="0" />
-            <string name="event_id" defaultValue="" />
-        </fields>
-    </dataset>
-    <dataset name="costList" create="true" multiRows="true">
-	</dataset>
+
     <layout name="tm_order_base_search_main" query="tm_order_base_query" use="lw-inner-page">
         <lw-tabs filter="IncludeFilter" _include="tm_order_base_search_head"/>
         <lw-tabs filter="IncludeFilter" _include="tm_order_base_search_line"/>
@@ -943,6 +929,51 @@
             </button>
             <button name="shipment_no_data_cancel" title="取消" use="lw-button" rawEvent="shipment_no_data.hidePanel" fixed="right"/>
         </toolbar>
+    </lw-panel>
+    <lw-panel name="tmObInlandReleaseToOrByModelOpenPanel1" use="lw-panel" dialogTitle="按车次发放" isPanel="true" isDialog="true" query="order_base_query" dialogSize="tiny" datasetName="tmObInlandReleaseToOrByModelPanel">
+      <dataset name="tmObInlandReleaseToOrByModelPanel" create="true">
+        <string name="packaged_item_xid"/>
+        <string name="equipment_group_xid"/>
+        <number name="pallets" defaultValue="0"/>
+        <number name="qty_per_pallets" defaultValue="0"/>
+      </dataset>
+      <lw-card title="" colspan="24">
+        <lw-form datasetName="tmObInlandReleaseToOrByModelPanel" height="400" rowSpanNames="id">
+          <field name="packaged_item_xid" title="产品" use="lw-auto" valueField="packaged_item_xid" required="true" ignoreNameCheck="true" api="model_load_configQuery/auto" selectionOnly="true" enabledJs="false">
+            <attribute name="matchFields" value="packaged_item_xid"/>
+            <attribute name="copyFrom" value="packaged_item_xid"/>
+            <attribute name="copyTo" value="packaged_item_xid"/>
+          </field>
+          <field name="equipment_group_xid" title="车型" use="lw-auto" valueField="equipment_group_xid" required="true" ignoreNameCheck="true" api="model_load_configQuery/auto" dynamic="true" selectionOnly="true">
+            <attribute name="matchFields" value="equipment_group_xid"/>
+            <attribute name="copyFrom" value="equipment_group_xid,equipment_group_gid,pallets,qty_per_pallets"/>
+            <attribute name="copyTo" value="equipment_group_xid,equipment_group_gid,pallets,qty_per_pallets"/>
+            <attribute name="restriction">
+              <![CDATA[
+                  model_load_configQuery.packaged_item_xid = '<%=$.packaged_item_xid%>'
+                ]]>
+            </attribute>
+          </field>
+          <field use="lw-number" name="pallets" title="托盘数" ignoreNameCheck="true" />
+          <!-- <field use="lw-number" name="qty_per_pallets" title="每托片数" ignoreNameCheck="true" /> -->
+        </lw-form>
+        <toolbar use="lw-toolbar">
+          <button name="tmObReleaseToOrByModelSubmit" title="确认" use="lw-button" event="action" action="tmObReleaseToOrByModelSubmit" afterActionEvents="tmObInlandReleaseToOrByModelOpenPanel1.hidePanel,order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
+            <attribute name="auxJs">
+              <![CDATA[
+                    var aux = {
+                      tmObInlandReleaseToOrByModelPanel:$$.tmObInlandReleaseToOrByModelPanel,
+                      rows:$$.order_base_search_head.selection,
+                      linesData:$$.line1.selection,
+                      selectAll:$$.line1.selectAll
+                    }
+                    aux;
+                  ]]>
+            </attribute>
+          </button>
+          <button name="tmObInlandReleaseToOrByModelOpenPanelCancel" title="取消" use="lw-button" rawEvent="tmObInlandReleaseToOrByModelOpenPanel1.hidePanel" fixed="right"/>
+        </toolbar>
+      </lw-card>
     </lw-panel>
 
 </layout>
