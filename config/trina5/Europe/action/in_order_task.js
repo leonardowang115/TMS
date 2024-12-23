@@ -171,6 +171,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                     rowLineNew.latest_eta = line.sh__m_eta;// 最新预计到达日期
                     rowLineNew.source_port_etd = line.sh__m_etd;
                     rowLineNew.source_port_atd = line.sh__m_atd;
+                    rowLineNew.customer_pi_no = line.pi_number;
                     rowOrderNew.customer_pi_no = line.pi_number;
                     rowOrderNew.customer_pi_real = common.get_customer_pi_real(line.pi_number);
                     $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据

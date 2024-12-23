@@ -109,7 +109,7 @@ common.cn_shipment_insert_direct = function ($, rows) {
     rowOrderNew.work_group = row.sh__log_work_group;
     rowOrderNew.channel = row.sh__channel.trim().toUpperCase();
     rowOrderNew.order_type = "Module";
-    rowOrderNew.business_type = "Stock";// 备货
+    rowOrderNew.business_type = row.sh__sales_area;// 备货
     rowOrderNew.source_port_id = row.sh__port_of_source_location_id;
     rowOrderNew.source_port_name = row.sh__port_of_source_location_name ? row.sh__port_of_source_location_name.toUpperCase().replace("TRINA.", "") : "";// 国内发货港
     rowOrderNew.discharge_port_id = row.sh__dest_location_id;
@@ -178,6 +178,7 @@ common.cn_shipment_insert_direct = function ($, rows) {
         rowLineNew.latest_eta = line.sh__m_eta;// 最新预计到达日期
         rowLineNew.source_port_etd = line.sh__m_etd;
         rowLineNew.source_port_atd = line.sh__m_atd;
+        rowLineNew.customer_pi_no = line.pi_number;
         $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据 
         $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).eq("shipment_no", line.shipment_no).update();// 更新国内运单数据的欧洲订单号字段
     });

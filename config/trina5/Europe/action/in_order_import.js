@@ -237,7 +237,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.release_count = row.release_count;
             rowLineNew.bl_no = row.bl_no;
             // rowLineNew.request_release_date = row.request_release_date;
-            // rowLineNew.customer_pi_no = row.customer_pi_no;
             // rowLineNew.inter_company_po = row.inter_company_po;
             rowLineNew.location = row.location;
             rowLineNew.bl_no = row.bl_no;
@@ -253,6 +252,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.source_port_atd = row.source_port_atd;
             rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
+            rowLineNew.customer_pi_no = row.order__customer_pi_no;
             $.queryService.update("in_order_line", rowLineNew);// 更新整行数据
         } else {
             rowLineNew.order_id = rowNew.id;
@@ -293,7 +293,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             rowLineNew.source_port_atd = row.source_port_atd;
             rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
-            // rowLineNew.customer_pi_no = row.customer_pi_no;
+            rowLineNew.customer_pi_no = row.order__customer_pi_no;
             $.queryService.insert("in_order_line", rowLineNew);
         }
         common.update_order_total($, rowNew);
