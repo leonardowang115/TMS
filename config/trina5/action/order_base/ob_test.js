@@ -122,12 +122,12 @@ actions.tmObReleaseToOrByModelSubmit = function($,namespace, request, response) 
     if (linesData.size() <= 0) {
       throw '根据勾选的基础订单，未查询到有效的基础订单明细'
     }else {
-      else if (tmOrderBaseDataBase.order_type.indexOf("国内") >= 0) {
-        // 国内操作
-        var returnMap = common.tmObInlandCheckToReleaseCmbu($,tmOrderBaseDataBase,linesData,check_map,type_check_map);
-        var cost_center = returnMap.get("cost_center");
-        var booking_no_str = returnMap.get("booking_no_str");
-      }
+      // if (tmOrderBaseDataBase.order_type.indexOf("国内") >= 0) {
+      //   // 国内操作
+      //   var returnMap = common.tmObInlandCheckToReleaseCmbu($,tmOrderBaseDataBase,linesData,check_map,type_check_map);
+      //   var cost_center = returnMap.get("cost_center");
+      //   var booking_no_str = returnMap.get("booking_no_str");
+      // }
       for (var i = 0; i < linesData.length; i++) {
 
         if (linesData[0].inco_term != linesData[i].inco_term) {
