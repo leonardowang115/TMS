@@ -40,7 +40,7 @@
         <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.in_order_line.container_no" />
         <string name="seal_no" verboseName="铅封号" length="100" titleCode="model.in_order_line.seal_no" />
         <dateTime name="original_eta" verboseName="原始预计到达日期" titleCode="model.in_order_line.original_eta" />
-        <dateTime name="latest_eta" verboseName="最新预期到达日期" titleCode="model.in_order_line.latest_eta" />
+        <dateTime name="latest_eta" verboseName="最新预计到达日期" titleCode="model.in_order_line.latest_eta" />
         <string name="cn_source_port_id" verboseName="中国起运港ID" length="100" titleCode="model.in_order_line.cn_source_port_id" />
         <string name="cn_source_port_name" verboseName="中国起运港" length="100" titleCode="model.in_order_line.cn_source_port_name" />
         <dateTime name="source_port_etd" verboseName="中国港口预计离港时间" titleCode="model.in_order_line.source_port_etd" />

@@ -17,7 +17,7 @@
         <string name="originaleta" verboseName="OriginalETA"  primaryKey = "false" length="100"/>
         <dateTime name="lastesteta" nullable="true" primaryKey="false" verboseName="预计到港日期"/>
         <string name="unlaodingdate" verboseName="UnlaodingDate"  primaryKey = "false" length="100"/>
-        <dateTime name="warehouseeta" nullable="true" primaryKey="false" verboseName="预期送达/入仓时间"/>
+        <dateTime name="warehouseeta" nullable="true" primaryKey="false" verboseName="预计送达/入仓时间"/>
         <dateTime name="actualinbounddate" nullable="true" primaryKey="false" verboseName="实际送达/入仓时间"/>
         <string name="expectedlocation" verboseName="预计入仓仓库代码"  primaryKey = "false" length="400"/>
         <string name="actuallocation" verboseName="实际入仓仓库代码"  primaryKey = "false" length="400"/>
@@ -31,8 +31,8 @@
         <string name="countryofdestination" verboseName="目的地国家"  primaryKey = "false" length="100"/>
         <dateTime name="releasedate" nullable="true" primaryKey="false" verboseName="发放日期"/>
         <string name="goodsstatus" verboseName="订单状态"  primaryKey = "false" length="100"/>
-        <dateTime name="expectedloadingdate" nullable="true" primaryKey="false" verboseName="预期装车时间"/>
-        <dateTime name="expecteddeliverydate" nullable="true" primaryKey="false" verboseName="预期送达/入仓时间"/>
+        <dateTime name="expectedloadingdate" nullable="true" primaryKey="false" verboseName="预计装车时间"/>
+        <dateTime name="expecteddeliverydate" nullable="true" primaryKey="false" verboseName="预计送达/入仓时间"/>
         <dateTime name="actualloadingdate" nullable="true" primaryKey="false" verboseName="实际装车时间间"/>
         <dateTime name="actualdeliverydate" nullable="true" primaryKey="false" verboseName="实际送达/入仓时间"/>
         <string name="remarksofagent" verboseName="代理备注"  primaryKey = "false" length="100"/>

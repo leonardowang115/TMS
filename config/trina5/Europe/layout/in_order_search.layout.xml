@@ -218,7 +218,7 @@
     <field use="lw-list-label" name="container_no" title="集装箱号" titleCode="layout.in_order_search.container_no" width="100"/>
     <field use="lw-list-label" name="seal_no" title="铅封号" titleCode="layout.in_order_search.seal_no" width="100"/>
     <field use="lw-list-label" name="original_eta" title="原始预计到达日期" titleCode="layout.in_order_search.original_eta" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="latest_eta" title="最新预期到达日期" titleCode="layout.in_order_search.latest_eta" width="100" enabledJs="false" editable="false" type="date"/>
+    <field use="lw-list-label" name="latest_eta" title="最新预计到达日期" titleCode="layout.in_order_search.latest_eta" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="source_port_name" title="中国起运港" titleCode="layout.in_order_search.source_port_name" width="100"/>
     <field use="lw-list-label" name="source_location_name" title="起运地" titleCode="layout.in_order_search.source_location_name" width="100"/>
     <field use="lw-list-label" name="sour_location_type_label" title="起运地类型" titleCode="layout.in_order_search.sour_location_type" width="100"/>

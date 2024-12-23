@@ -121,7 +121,7 @@
         <field use="lw-list-label" name="container_no" title="集装箱号" titleCode="layout.in_order_line_search.container_no" width="100"/>
         <field use="lw-list-label" name="seal_no" title="铅封号" titleCode="layout.in_order_line_search.seal_no" width="100"/>
         <field use="lw-list-label" name="original_eta" title="原始预计到达日期" titleCode="layout.in_order_line_search.original_eta" width="100" enabledJs="false" editable="false" type="date"/>
-        <field use="lw-list-label" name="latest_eta" title="最新预期到达日期" titleCode="layout.in_order_line_search.latest_eta" width="100" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-list-label" name="latest_eta" title="最新预计到达日期" titleCode="layout.in_order_line_search.latest_eta" width="100" enabledJs="false" editable="false" type="date"/>
         <!-- <field use="lw-list-label" name="cn_source_port_id" title="中国起运港ID" titleCode="layout.in_order_line_search.cn_source_port_id" width="100"/> -->
         <field use="lw-list-label" name="cn_source_port_name" title="中国起运港" titleCode="layout.in_order_line_search.cn_source_port_name" width="100"/>
         <field use="lw-list-label" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_line_search.source_port_etd" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>

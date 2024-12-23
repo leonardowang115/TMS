@@ -33,7 +33,7 @@
         <!-- <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.in_order.container_no" nullable="true" /> -->
         <!-- <string name="seal_no" verboseName="铅封号" length="100" titleCode="model.in_order.seal_no" nullable="true" /> -->
         <!-- <dateTime name="original_eta" verboseName="原始预计到达日期" titleCode="model.in_order.original_eta" nullable="true" /> -->
-        <!-- <dateTime name="latest_eta" verboseName="最新预期到达日期" titleCode="model.in_order.latest_eta" nullable="true" /> -->
+        <!-- <dateTime name="latest_eta" verboseName="最新预计到达日期" titleCode="model.in_order.latest_eta" nullable="true" /> -->
         <string name="source_port_id" verboseName="起运港ID" length="100" titleCode="model.in_order.source_port_id" nullable="true" />
         <string name="source_port_name" verboseName="起运港" length="100" titleCode="model.in_order.source_port_name" nullable="true" />
         <string name="source_location_id" verboseName="起运地ID" length="100" titleCode="model.in_order.source_location_id" nullable="true" />
