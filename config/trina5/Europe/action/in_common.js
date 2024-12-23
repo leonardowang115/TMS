@@ -169,6 +169,6 @@ common.get_agent_by_name = function ($, agent_name) {
         }
     }
     agent.sucess = false;
-    agent.message = common.messageTransportArgs($, "message.get_agent_by_name.agent_check", [agent_name], "货代【HIH】维护出错。");
+    agent.message = common.messageTransportArgs($, "message.get_agent_by_name.agent_check", [agent_name], "货代【{0}】维护出错。");
     return agent;
 }

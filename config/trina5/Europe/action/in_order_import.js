@@ -12,14 +12,13 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     if (rows.size() < 0) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
-    var groupArray = new Array();
-    var outArray = common.arrayList()
+    var batchArray = common.arrayList();
+    var outArray = common.arrayList();
     // 先全部进行数据校验
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
-
         var lineErrorMsg = common.order_import_check($, row);
-        // if (row.order__lane_type == "Outbound") {// 出库和直发导入时都需要判断SO数量，取消出库的判断
+
         var outMap = common.outArray_find(outArray, row.so_no, row.product);
         if (outMap) {
             outMap.qty += row.qty;
@@ -35,7 +34,19 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             outMapNew.rownumstr = excel_num;
             outArray.add(outMapNew);
         }
-        // }
+
+        var batchMap = common.hashMap();
+        batchMap.customer_pi_real = row.order__customer_pi_real;
+        batchMap.lot_no = row.lot_no;
+        if (batchArray.indexOf(batchMap) == -1) {
+            batchArray.add(batchMap);
+            var dbbatch=$.queryService.select("in_order_line_query").eq("order__customer_pi_real", row.order__customer_pi_real).eq("lot_no", row.lot_no).findAll(); // 查询数据
+            if(dbbatch.size()>0){
+                lineErrorMsg += common.messageTransport($, "message.order_import.db_batch_repeat_check", "batch已存在");
+            }
+        } else {
+            lineErrorMsg += common.messageTransport($, "message.order_import.batch_repeat_check", "导入的batch重复");
+        }
         if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
             failCount++;
             errorMsg += "第" + row._row_num + 1 + "行 " + lineErrorMsg;
@@ -335,20 +346,22 @@ common.order_import_check = function ($, import_data) {
         if (import_data.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             import_data.order__lane_type = "direct";
             // 直发时，为始发港，校验location是否为港口基础数据。
-            var location_rows = $.queryService.select("md_location").eq("port_code", import_data.location).in("type", "port").findAll(); // 查询港口数据
+            var location_rows = $.queryService.select("md_location").and("upper(port_code)='" + import_data.location.toUpperCase() + "'").eq("type", "port").findAll(); // 查询港口数据
             if (location_rows.size() == 0) {
                 lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", [import_data.location], "Location【{0}】校验错误，未维护此地址;");
             }
         }
         else {// 货代导入非Direct to site delivery需要校验货代，根据货代名称写入货代id
             import_data.order__lane_type = "Outbound";
-            import_data.order__agent_name = import_data.order__agent_import;
+            import_data.order__agent_name = import_data.order__agent_import.toUpperCase();
             // 1.Direct to site delivery，lane_type(运输段类型)为direct(港口直发)
             // 2.非Direct to site delivery，lane_type(运输段类型)为outbound(出仓)，货代+“ ”+仓库，空格拆分，前面货代做校验，后面仓库不校验
             // }
-            var agent_rows = $.queryService.select("md_carrier_query").eq("name", import_data.order__agent_name).findAll(); // 查询数据
-            if (agent_rows.size() == 1) {
-                import_data.order__agent_id = agent_rows[0].id;
+
+            var agent = common.get_agent_by_name($, import_data.order__agent_name);
+            if (agent.sucess) {
+                import_data.order__agent_id = agent.agent_id;
+                import_data.order__agent_name = agent.agent_name;
             }
             else {
                 lineErrorMsg += common.messageTransportArgs($, "message.order_import.agent_check", [import_data.order__agent_name], "查找货代【{0}】出错，未维护此货代；");
