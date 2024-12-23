@@ -334,7 +334,7 @@ common.order_push_es = function ($, row, response) {
     var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
     row.blArr = blArr;
     var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_es").find(); // 查询数据
-    var body_json = common.order_data_toJson_es2($, row)
+    var body_json = order_data_toJson_es_http($, row)
     var appKey = common.get_preference($, "ESappKey", "aaaa");
     var appSecret = common.get_preference($, "ESappSecret", "aaaa");
 
@@ -375,7 +375,7 @@ common.order_push_es_cancel = function ($, row, response) {
     row.attachments = attachments;
 
     var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_es").find(); // 查询数据
-    var body_json = common.order_data_toJson_es2($, row)
+    var body_json = order_data_toJson_es_http($, row)
     var appKey = common.get_preference($, "ESappKey", "aaaa");
     var appSecret = common.get_preference($, "ESappSecret", "aaaa");
 
@@ -405,7 +405,7 @@ common.order_push_es_cancel = function ($, row, response) {
 }
 
 // 推送订单给ES时将订单的map转换为json,使用HTTPREQUEST推送
-common.order_data_toJson_es2 = function ($, data) {
+order_data_toJson_es_http = function ($, data) {
     var down_api = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // var bodyArray = common.arrayList();
     // datas.forEach(function (data) {
@@ -478,8 +478,8 @@ common.order_data_toJson_es2 = function ($, data) {
         line_row.productCategory2 = line.product_category2;
         line_row.productCategory3 = line.product_category3;
         line_row.power = line.power;
-        line_row.pallets = line.pallets || 0;
-        line_row.qtyPerPallet = line.qty_per_pallet || 0;
+        line_row.pallets = line.pallets || 1;
+        line_row.qtyPerPallet = line.qty_per_pallet || (line_row.qty/line_row.pallets);
         line_row.qty = line.qty;
         line_row.lineMw = line.line_mw;
         line_row.weight = line.weight || 0;
