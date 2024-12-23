@@ -99,9 +99,10 @@ common.rma_order_status_forward_wms = function ($, orderList) {
          result= JSON.parse(result);
          if(result.status==0){
             result.code=200
+            $.queryService.createUpdate("eu_rma_order").set("is_status","1").eq("id", row.id).update(); 
          }
       //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","order_status_forward_hih","欧洲-RMA订单反馈转发WMS接口",common.toJson(statusMap),result,"WMS") 
+     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_status_forward_wms","欧洲-RMA订单反馈转发WMS接口",common.toJson(statusMap),result,"WMS") 
      });  
 }
 
@@ -153,6 +154,7 @@ httpHandlers.wms_to_tms_rma_order= {
                headMap.put("status","NEW");//状态
                headMap.put("is_cancel","0");//是否删除：默认否
                headMap.put("is_push","0");//是否推送：默认否
+               headMap.put("is_status","0");//是否推送wms状态:默认否
             //====查询订单数据是否存在===
             var data = $.queryService.select("eu_rma_order").eq("release_order",row.ReleaseOrder).ne("is_cancel","1").count();
             if(data==0){
@@ -281,7 +283,7 @@ common.rma_order_forward_hih = function ($, orderList) {
 */
 common.hih_rma_token = function ($) {
    // 查询是否已经有token
-   var tokenRow = $.queryService.select("adapter_token").eq("title", "RMA海航Token").and("update_date >sysdate-1").find(); // 查询token数据
+   var tokenRow = $.queryService.select("adapter_token").eq("title", "RMA海航Token").and("update_date >=trunc(sysdate)").find(); // 查询token数据
    if (tokenRow) {
        return tokenRow.token;
    }else {
@@ -308,7 +310,19 @@ tasks.hih_rma_token_task = function ($, taskContext, args) {
    logger.info("=========定时获取海航数据=============");
     common.hih_rma_token($);
  }
+ tasks.hih_rma_token_task.transaction = true;//加入事务控制
 
+/**
+* 定时返回状态WMS
+* @param $
+* @auth hss 20241024
+*/
+tasks.hih_rma_status_task = function ($, taskContext, args) {
+   logger.info("=========定时返回状态WMS=============");
+   var oreDate = $.queryService.select("eu_rma_order").eq("is_status", "0").eq("status", "Completed").findAll(); // 查询数状态未推送、未删除
+   common.rma_order_status_forward_wms ($, oreDate);
+ }
+ tasks.hih_rma_status_task.transaction = true;//加入事务控制
 
  
 /**

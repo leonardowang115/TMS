@@ -3025,7 +3025,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   $.queryService.update("tm_order_release",order_release_map,"qty","power","total_mw","pallets","free_qty");
 }
 
-//基础订单-国际业务-按明细发放
+//基础订单-按明细发放-国际业务
 actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
   //一、接收页面传来的数据
   // $.jdbcTemplate.update("call vpd.set_user('"+ $.userName  +"')")
@@ -3049,7 +3049,7 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseIsNull", args, "默认内容");
       }
       var tmOrderBaseDataBase = $.queryService.select("tm_order_base").eq("id",rows[i].id).find();
-      if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[0].version) {
+      if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[i].version) {
         //基础订单[{0}]已被他人更新，请刷新后重试
         var args=[tmOrderBaseDataBase.order_base_no]
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBVersion", args, "默认内容");
@@ -3108,7 +3108,7 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
       var tmOrderBaseLinesDataBase = $.queryService.select("tm_order_base_line").eq("id",linesData[i].id).findAll();
       if (!head_map[linesData[i].order_base_id]) {
         var tmOrderBaseDataBase = $.queryService.select("tm_order_base").eq("id",rows[i].id).find();
-        if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[0].version) {
+        if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[i].version) {
           //基础订单[{0}]已被他人更新，请刷新后重试
           var args=[tmOrderBaseDataBase.order_base_no]
           throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBVersion", args, "默认内容");
@@ -3604,7 +3604,7 @@ actions.tmObInlandReleaseToOrByLines = function($,namespace, request, response) 
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseIsNull", args, "默认内容");
       }
       var tmOrderBaseDataBase = $.queryService.select("tm_order_base").eq("id",rows[i].id).find();
-      if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[0].version) {
+      if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[i].version) {
         //基础订单[{0}]已被他人更新，请刷新后重试
         var args=[tmOrderBaseDataBase.order_base_no]
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBVersion", args, "默认内容");
@@ -3663,7 +3663,7 @@ actions.tmObInlandReleaseToOrByLines = function($,namespace, request, response) 
       var tmOrderBaseLinesDataBase = $.queryService.select("tm_order_base_line").eq("id",linesData[i].id).findAll();
       if (!head_map[linesData[i].order_base_id]) {
         var tmOrderBaseDataBase = $.queryService.select("tm_order_base").eq("id",rows[i].id).find();
-        if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[0].version) {
+        if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[i].version) {
           //基础订单[{0}]已被他人更新，请刷新后重试
           var args=[tmOrderBaseDataBase.order_base_no]
           throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBVersion", args, "默认内容");
