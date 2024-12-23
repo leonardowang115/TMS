@@ -26,6 +26,7 @@
     <string length="200" name="email" titleCode="model.eu_rma_order.email" nullable="true" primaryKey="false" verboseName="电子邮箱"/>
     <choice choicesCategory="是否" titleCode="model.eu_rma_order.is_push" length="200" name="is_push" nullable="true" primaryKey="false" verboseName="是否推送"/>
     <choice choicesCategory="是否" titleCode="model.eu_rma_order.is_cancel" length="200" name="is_cancel" nullable="true" primaryKey="false" verboseName="是否取消"/>
+    <choice choicesCategory="是否" titleCode="model.eu_rma_order.is_status" length="200" name="is_status" nullable="true" primaryKey="false" verboseName="状态是否推送WMS"/>
     <!-- 订单状态 -->
     <string length="200" name="msg" titleCode="model.eu_rma_order.msg" nullable="true" primaryKey="false" verboseName="反馈信息描述"/>
     <choice choicesCategory="rma_status" length="200" name="status" titleCode="model.eu_rma_order.status" nullable="true" primaryKey="false" verboseName="状态"/>
