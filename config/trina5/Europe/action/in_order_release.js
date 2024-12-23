@@ -39,7 +39,7 @@ common.getHIHToken = function ($) {
 }
 
 common.in_order_release_common = function ($, row, response) {
-    if (response) {
+    if (!response) {
         response = new ResponseData();
     }
     if ((row.agent_name || "") == "") {

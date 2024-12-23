@@ -54,26 +54,22 @@ actions.cn_shipment_gen_eu_direct_order = function ($, namespace, request, respo
     var rows = actionData.selectedRows;
     var sh_no_array = common.arrayList();
     if (rows.size() > 0) {
-        var sh_no_array = common.arrayList();
+        var sh_no_array = common.arrayList();// 存放shipment_noshipment_no
+        var piArray = common.arrayList();// 存放不同的PI
         rows.forEach(function (row) {
             sh_no_array.add(row.shipment_no);
-        });
-        // 查找所有出库结果
-        var boxRows = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", sh_no_array).findAll(); // 查找所有出库结果
-        var piArray = common.arrayList();// 存放不同的PI
-        boxRows.forEach(function (boxRow) {
-            common.getLogger("***日志***").info("boxRow:"+common.toJson(boxRow));
-            var pi_real = common.get_customer_pi_real(boxRow.pi_number);
-            common.getLogger("***日志***").info("pi_real:"+common.toJson(pi_real));
+            common.getLogger("***日志***").info("boxRow:" + common.toJson(row));
+            var pi_real = common.get_customer_pi_real(row.pi_no);
+            common.getLogger("***日志***").info("pi_real:" + pi_real);
             if (piArray.indexOf(pi_real) == -1) {
                 piArray.add(pi_real);
             }
         });
-        common.getLogger("***日志***").info("piArray:"+common.toJson(piArray));
+        common.getLogger("***日志***").info("piArray:" + common.toJson(piArray));
         // 逐条PI处理
         piArray.forEach(function (pi_real) {
-            var piboxRows = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", sh_no_array).like("pi_number", pi_real).findAll(); // 查找所有出库结果
-            common.getLogger("***日志***").info("piboxRows:"+common.toJson(piboxRows));
+            var piboxRows = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", sh_no_array).like("sh__pi_no", pi_real).findAll(); // 查找所有出库结果
+            common.getLogger("***日志***").info("piboxRows:" + common.toJson(piboxRows));
             common.cn_shipment_insert_direct($, piboxRows);
         });
     }
@@ -122,10 +118,10 @@ common.cn_shipment_insert_direct = function ($, rows) {
     // rowOrderNew.total_qty = row.qty;
     // rowOrderNew.total_weight = row.weight;
     $.queryService.insert("in_order", rowOrderNew);
-    
-    common.getLogger("***日志***").info("rowOrderNew:"+common.toJson(rowOrderNew));
+
+    common.getLogger("***日志***").info("rowOrderNew:" + common.toJson(rowOrderNew));
     rows.forEach(function (line) {
-        common.getLogger("***日志***").info("line:"+common.toJson(line));
+        common.getLogger("***日志***").info("line:" + common.toJson(line));
         // 订单货物明细
         var rowLineNew = common.hashMap();
         rowLineNew.order_id = rowOrderNew.id;
