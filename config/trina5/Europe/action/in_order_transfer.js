@@ -34,9 +34,9 @@ common.gen_transfer_order = function ($, data, response) {
         return;
     }
     else {
-        var lineRows = $.queryService.select("in_order_line").eq("order_id", data.id).findAll(); // 查询数据
-        var lineArray = common.arrayList();
-        var warehouse1;
+        var lineRows = $.queryService.select("in_order_line").eq("order_id", data.id).findAll(); // 查询所有订单行数据数据
+        var lineArray = common.arrayList(); // 存放需要调拨的订单行数据
+        var warehouse1; // 存放WMS接口对应仓库的基础数据，作为调拨单的发货地
         lineRows.forEach(function (lineRow) {
             var lotArray = common.arrayList();
             lotArray.add(lineRow.lot_no);
@@ -46,16 +46,35 @@ common.gen_transfer_order = function ($, data, response) {
                 // 仓库			DB_ALIAS
                 // 库区			PUTAWAY_ZONE
                 // 库位			LOC
+
+                var loc;
+                batchRows.forEach(function (row) {
+                    if (batchRows[0].loc) {
+                        loc = batchRows[0].loc
+                    }
+                });
+
+                if (!loc) {
+                    throw common.messageTransport($, "message.gen_transfer_order.wms_interface_loc_check", "WMS接口数据中库位为空");
+                }
                 var ware = $.queryService.select("md_warehouse_location_query").eq("code", batchRows[0].loc).find(); // 查询数据
                 common.getLogger("***日志***").info("WMS返回batch数据：" + common.toJson(batchRows));
                 common.getLogger("***日志***").info("WMS返回batch库位数据：" + common.toJson(ware));
                 common.getLogger("***日志***").info("货代：" + data.agent_name);
-                if (ware && ware.supplier_name != data.agent_name) {
-                    if (!warehouse1) {
-                        warehouse1 = ware;
+                if (ware) {
+                    if (ware.supplier_name != data.agent_name) {
+                        if (!warehouse1) {
+                            warehouse1 = ware;
+                        }
+                        lineArray.add(lineRow);
                     }
-                    lineArray.add(lineRow);
                 }
+                else {
+                    throw common.messageTransport($, "message.gen_transfer_order.md_warehouse_check", "WMS接口数据中库位没有维护基础数据");
+                }
+            }
+            else {
+                throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check",[lineRow.lot_no], "当前库存查不到该lot（{0}）。");
             }
         });
         if (lineArray.size() > 0) {

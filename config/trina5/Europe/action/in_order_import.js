@@ -40,8 +40,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         batchMap.lot_no = row.lot_no;
         if (batchArray.indexOf(batchMap) == -1) {
             batchArray.add(batchMap);
-            var dbbatch=$.queryService.select("in_order_line_query").eq("order__customer_pi_real", row.order__customer_pi_real).eq("lot_no", row.lot_no).findAll(); // 查询数据
-            if(dbbatch.size()>0){
+            var dbbatch = $.queryService.select("in_order_line_query").eq("order__customer_pi_real", row.order__customer_pi_real).eq("lot_no", row.lot_no).findAll(); // 查询数据
+            if (dbbatch.size() > 0) {
                 lineErrorMsg += common.messageTransport($, "message.order_import.db_batch_repeat_check", "batch已存在");
             }
         } else {
@@ -347,8 +347,11 @@ common.order_import_check = function ($, import_data) {
             import_data.order__lane_type = "direct";
             // 直发时，为始发港，校验location是否为港口基础数据。
             var location_rows = $.queryService.select("md_location").and("upper(port_code)='" + import_data.location.toUpperCase() + "'").eq("type", "port").findAll(); // 查询港口数据
-            if (location_rows.size() == 0) {
+            if (location_rows.size() != 1) {
                 lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", [import_data.location], "Location【{0}】校验错误，未维护此地址;");
+            }
+            else {
+                import_data.location = location_rows[0].name;
             }
         }
         else {// 货代导入非Direct to site delivery需要校验货代，根据货代名称写入货代id

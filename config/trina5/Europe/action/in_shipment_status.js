@@ -184,7 +184,7 @@ httpHandlers.update_shipment_status = function ($, httpRequest, httpResponse) {
 
     httpResponse.writer.println(common.toJson(response));
 };
-httpHandlers.update_shipment_status.user = 'DEFAULT.YHG';
+httpHandlers.update_shipment_status.user = 'DEFAULT.EDI';
 httpHandlers.update_shipment_status.path = '/update_shipment_status';
 
 // 添加“运单事件”方法
