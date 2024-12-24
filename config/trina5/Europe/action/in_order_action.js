@@ -173,7 +173,7 @@ actions.save_order = function ($, namespace, request, response) {
 
 }
 
-// 新增订单附加方法-在新增时默认值
+// 新增时赋默认值
 actions.new_order_defualt = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -192,7 +192,7 @@ actions.new_order_defualt = function ($, namespace, request, response) {
     });
 }
 
-// 新增订单附加方法-入仓
+// 新增时赋默认值-入仓
 actions.new_order_defualt_inbound = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -213,7 +213,7 @@ actions.new_order_defualt_inbound = function ($, namespace, request, response) {
     });
 }
 
-// 新增订单附加方法-出仓
+// 新增时赋默认值-出仓
 actions.new_order_defualt_outbound = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -234,7 +234,7 @@ actions.new_order_defualt_outbound = function ($, namespace, request, response) 
     });
 }
 
-// 新增订单附加方法-直发
+// 新增时赋默认值-直发
 actions.new_order_defualt_direct = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -300,7 +300,7 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-// 修改SO
+// 修改SO和tax
 actions.batch_modify_line = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -325,26 +325,8 @@ actions.batch_modify_line = function ($, namespace, request, response) {
             }
             current_qty += row.qty;
         });
-        common.getLogger("***日志示例***").info("lineArray：" + common.toJson(lineArray));
-        common.getLogger("***日志示例***").info("order_ids：" + common.toJson(order_ids));
-        common.getLogger("***日志示例***").info("line_str：" + line_str);
-        common.getLogger("***日志示例***").info("current_qty：" + current_qty);
         if (aux.so_no) {
-
-            // 判断SO数量
-            /*
-            var order_sql = "select sum(qty) qty from tri_in_order_line where so_no='" + aux.so_no + "' and id not in(" + line_str + ")";
-            var arr1 = $.jdbcTemplate.queryForList(order_sql); // 查询除本单外订单行中SO的数量合计
-            var order_qty = arr1[0].qty || 0;
-
-            var so_qty = common.so_total_qty($, aux.so_no);// 查询SO表中数量合计
-
-            if (order_qty + current_qty > so_qty) {
-                throw common.messageTransportArgs($, "message.batch_modify_so.so_qty_check", [aux.so_no, order_qty, current_qty, so_qty], "SO[{0}]已生成订单数量[{1}]与本单数量[{2}]大于SO订单汇总数量[{3}]。");
-            }
-            */
             $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).in("id", lineArray).update();// 更新so数据
-
         }
         if (aux.so_tax) {
             $.queryService.createUpdate("in_order_line").set("so_tax", aux.so_tax).set("last_update_date", $.now()).in("id", lineArray).update();// 更新tax数据

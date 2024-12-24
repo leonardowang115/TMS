@@ -224,7 +224,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
     });
 }
 
-
+// 根据名称查找交通港
 common.get_port_by_name = function ($, port_name) {
     common.getLogger("***日志示例***").info("port_name:" + port_name);
     var port = common.hashMap()
@@ -251,6 +251,7 @@ common.get_port_by_name = function ($, port_name) {
     common.getLogger("***日志示例***").info("port:" + common.toJson(port));
     return port;
 }
+
 // 根据国内运单生产EU入库订单-按钮方法
 actions.cn_shipment_gen_eu_inbound_order = function ($, namespace, request, response) {
     var actionData = request.body;

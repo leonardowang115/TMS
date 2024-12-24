@@ -168,6 +168,7 @@ actions.in_order_cancel = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
+// 订单撤销发放公共方法
 common.order_push_cancel_common = function ($, row, response) {
     if (row.agent_sys_status == "NoNeedSync" || row.agent_sys_status == "SyncFailed") {// 无需同步、同步失败 时不需要调用接口
         $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
@@ -357,7 +358,7 @@ common.order_push_es = function ($, row, response) {
     var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
     row.blArr = blArr;
     var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_es").find(); // 查询数据
-    var body_json = order_data_toJson_es_http($, row)
+    var body_json = common.order_data_toJson_es_http($, row)
     var appKey = common.get_preference($, "ESappKey", "aaaa");
     var appSecret = common.get_preference($, "ESappSecret", "aaaa");
 
@@ -398,7 +399,7 @@ common.order_push_es_cancel = function ($, row, response) {
     row.attachments = attachments;
 
     var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_es").find(); // 查询数据
-    var body_json = order_data_toJson_es_http($, row)
+    var body_json = common.order_data_toJson_es_http($, row)
     var appKey = common.get_preference($, "ESappKey", "aaaa");
     var appSecret = common.get_preference($, "ESappSecret", "aaaa");
 
@@ -428,7 +429,7 @@ common.order_push_es_cancel = function ($, row, response) {
 }
 
 // 推送订单给ES时将订单的map转换为json,使用HTTPREQUEST推送
-order_data_toJson_es_http = function ($, data) {
+common.order_data_toJson_es_http = function ($, data) {
     var down_api = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080") + "/handler/download_file?key=";
     // var bodyArray = common.arrayList();
     // datas.forEach(function (data) {

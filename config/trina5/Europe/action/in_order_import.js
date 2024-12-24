@@ -13,28 +13,10 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
     var batchArray = common.arrayList();
-    var outArray = common.arrayList();
     // 先全部进行数据校验
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
         var lineErrorMsg = common.order_import_check($, row);
-
-        var outMap = common.outArray_find(outArray, row.so_no, row.product);
-        if (outMap) {
-            outMap.qty += row.qty;
-            var excel_num = row._row_num + 1;
-            outMap.rownumstr += "," + excel_num;
-        } else {
-            var outMapNew = common.hashMap();
-            outMapNew.so_no = row.so_no;
-            outMapNew.product = row.product;
-            outMapNew.qty = row.qty;
-            outMapNew.excel_num = row._row_num + 1;
-            var excel_num = row._row_num + 1;
-            outMapNew.rownumstr = excel_num;
-            outArray.add(outMapNew);
-        }
-
         var batchMap = common.hashMap();
         batchMap.customer_pi_real = row.order__customer_pi_real;
         batchMap.lot_no = row.lot_no;
@@ -59,23 +41,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     $.doInNewTransactionWithoutResult(function (status) {
         $.queryService.batchInsert("in_import_line", importlines);// 批量插入导入记录明细表数据
     }, 3000);
-    /*暂时取消SO数量校验
-    outArray.forEach(function (outrow) {
-        var lineErrorMsg = common.order_import_so_qty_check($, outrow);
-        if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
-
-            errorMsg += "第" + outrow.rownumstr + "行 " + lineErrorMsg;
-            var import_line = $.queryService.select("in_import_line").eq("import_id", importNew.id).eq("excel_row", outrow.excel_num).find(); // 查询数据
-            if (import_line) {
-                if (import_line.import_status == "SUCCESS") { failCount++; }
-                $.queryService.createUpdate("in_import_line").set("import_status", "FAIL").set("message", (import_line.message || "") + lineErrorMsg).eq("id", import_line.id).update();// 更新数据
-            } else {
-                failCount++;
-                var importLineNew = common.import_line($, importNew.id, outrow.excel_num, "So No【" + row.so_no + "】product【" + row.product + "】", lineErrorMsg);//导入记录明细map
-                $.queryService.insert("in_import_line", importLineNew); // 插入数据
-            }
-        }
-    });*/
 
     if (failCount > 0) {
         response.code = 'refresh';
@@ -301,21 +266,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     response.message = common.messageTransportArgs($, "message.order_import.success_message", [rows.length], "导入成功，共{0}条数据。");
 }
 
-common.outArray_find = function (dataArray, so_no, product) {
-    for (var index = 0; index < dataArray.length; index++) {
-        if (dataArray[index].so_no == so_no && dataArray[index].product == product) {
-            return dataArray[index];
-        }
-    }
-}
-
 // 订单导入校验
 common.order_import_check = function ($, import_data) {
     var lineErrorMsg = "";
-
-    // 出库订单-----使用excel导入订单数据：
-    // 	1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI]
-    // 	1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
 
     // 非空判断
     if (!import_data.order__channel) {
@@ -407,24 +360,12 @@ common.order_import_check = function ($, import_data) {
         import_data.order__order_type = "Module";
         import_data.order__business_type = "Sales";
         import_data.order__channel = "Excel";
-        /*
-                if (!common.so_check_by_so($, import_data.so_no)) {
-                    lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_check", [import_data.so_no], "SO号[{0}]在SO接口数据中不存在；");
-                }
-                else {
-                }
-                */
     }
     else if (import_data.order__lane_type == "direct") {
         // 24-12-19:港口直发订单，订单类型=组件，业务类型=销售，渠道=Excel导入数据
         import_data.order__order_type = "Module";
         import_data.order__business_type = "Sales";
         import_data.order__channel = "Excel";
-
-        // 导入后，SO是否存在及放货数量校验：
-        // 1.3.1、按SO+货物代码分组，并查询历史中相同SO+货物的订单行数量，进行数量汇总；
-        // 1.3.2、查询SO接口数据，校验SO号是否存在，不存在则不允许导入；
-        // 1.3.3、查询SO接口数据，SO+货物的汇总数量是否已超过SO接口数据的数量，是则不允许导入；
 
         // 3.2、订单导入时校验release_batch和batch字段不能同时为空；
         // 3.3、按照订单导入的情况，去查询WMS接口【该接口待WMS确认，本周三前完成确认】：
@@ -513,31 +454,4 @@ common.order_import_check = function ($, import_data) {
         }
     }
     return lineErrorMsg;
-}
-
-// 判断数量是否超SO合计数量
-common.order_import_so_qty_check = function ($, outrow) {
-    var lineErrorMsg = "";
-    var arr1 = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_order_line where product='" + outrow.product + "' and so_no='" + outrow.so_no + "'"); // 查询数据
-    var so_interface_qty = common.so_total_qty($, outrow.so_no);
-    // common.getLogger("***日志示例***").info("msg:"+common.messageTransportArgs($, "message.order_import.so_no_qty_check", [arr1[0].qty || 0, outrow.rownumstr, outrow.qty || 0, so_interface_qty || 0], "已导入数量合计[{0}]与本次导入行[{1}]数量合计[{2}]之和大于在SO接口表汇总数量[{3}]；"));
-    if ((outrow.qty || 0) + (arr1[0].qty || 0) > (so_interface_qty || 0)) {
-        lineErrorMsg += common.messageTransportArgs($, "message.order_import.so_no_qty_check", [arr1[0].qty || 0, outrow.rownumstr, outrow.qty || 0, so_interface_qty || 0], "已导入数量合计[{0}]与本次导入行[{1}]数量合计[{2}]之和大于在SO接口表汇总数量[{3}]；");
-    }
-    return lineErrorMsg;
-}
-
-// 判断是否存在SO
-common.so_check_by_so = function ($, so_no) {
-    return true;
-    var soList = $.queryService.select("tm_so_order").eq("order_number", so_no).findAll(); // 查询数据
-    return soList.size() > 0;
-}
-
-// 获取SO合计数量
-common.so_total_qty = function ($, so_no) {
-    return 9999999999;
-    var sql = "select sum(ordered_quantity)qty from tri_tm_so_order_line where header_id in (select header_id from tri_tm_so_order where order_number='" + so_no + "')";
-    var arr1 = $.jdbcTemplate.queryForList(sql); // 查询数据
-    return arr1[0].qty || 0;
 }
