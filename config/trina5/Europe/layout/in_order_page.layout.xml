@@ -1,4 +1,4 @@
-<layout name="in_order_page" title="订单详情" titleCode="layout.in_order_page" use="lw-page-layout" query="in_order_query" searchLayout="in_order_search" newDataAction="new_order_save_append">
+<layout name="in_order_page" title="订单详情" titleCode="layout.in_order_page" use="lw-page-layout" query="in_order_query" searchLayout="in_order_search" newDataAction="new_order_defualt">
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" enabledByStatus="edit" permission="in_order_page/action/new"/>
     <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_order_page.refresh"/>
