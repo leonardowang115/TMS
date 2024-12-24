@@ -27,10 +27,32 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
         logmsg("=========头数据=========" + bpm_shipping_advice_map);
         var bpm_shipping_advice_line_list=create_bpm_shipping_advice_lines($,lines,shipping_advice_no)
         logmsg("=========明细数据=========" + common.toJson(bpm_shipping_advice_line_list));
-            // 根据操作类型进行新增或修改操作
+        var ctr=0
+        var total_power=0
+        var total_weight=0
+        var total_pallets=0
+        var total_number=0
+        var total_volume=0
+        for(var i=0;i<bpm_shipping_advice_line_list.length;i++){
+            total_power+=parseInt(bpm_shipping_advice_line_list[i].power)
+            ctr+=parseInt(bpm_shipping_advice_line_list[i].ctr)
+            total_number+=parseInt(bpm_shipping_advice_line_list[i].qty)
+            total_weight+=parseInt(bpm_shipping_advice_line_list[i].gross_weight)
+            total_pallets+=parseInt(bpm_shipping_advice_line_list[i].pallets)
+            total_volume+=parseInt(bpm_shipping_advice_line_list[i].volume)
+        }
+        bpm_shipping_advice_map.ctr=ctr
+        bpm_shipping_advice_map.total_power=total_power
+        bpm_shipping_advice_map.total_number=total_number
+        bpm_shipping_advice_map.total_weight=total_weight
+        bpm_shipping_advice_map.total_pallets=total_pallets
+        bpm_shipping_advice_map.total_volume=total_volume
+
+        // 根据操作类型进行新增或修改操作
         logmsg("===syncIdentifier===" +item.syncIdentifier)
         if (item.syncIdentifier=='I') {
             logmsg("===新增数据===")
+
                 $.queryService.insert("tm_bpm_shipping_advice", bpm_shipping_advice_map);
                 $.queryService.batchInsert("tm_bpm_shipping_advice_line", bpm_shipping_advice_line_list);
                 code = "200";
@@ -85,18 +107,18 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("product_code",line.product)//料号
         map.put("product_name",line.productName)//货物名称
         map.put("description",line.description)//货物描述
-        map.put("power",line.power)//功率
+        map.put("power",common.isNullOrEmpty(line.power)?0:line.power)//功率
         map.put("lot_no",line.lotNo)//柜号
-        map.put("qty",line.qty)//数量
-        map.put("pallets",line.pallets)//托盘数
-        map.put("qty_per_pallet",line.qtyPerPallet)//单托片数（玻璃等）
-        map.put("ctr",line.ctr)//ctr
+        map.put("qty",common.isNullOrEmpty(line.qty)?0:line.qty)//数量
+        map.put("pallets",common.isNullOrEmpty(line.pallets)?0:line.pallets)//托盘数
+        map.put("qty_per_pallet",common.isNullOrEmpty(line.qtyPerPallet)?0:line.qtyPerPallet)//单托片数（玻璃等）
+        map.put("ctr",common.isNullOrEmpty(line.ctr)?0:line.ctr)//ctr
         map.put("vehicle_transfer_volume",line.vehicleTransferVolume)//整车调拨量（玻璃参考）
         map.put("length",line.length)//长度
         map.put("width",line.width)//宽度
         map.put("height",line.height)//高度
-        map.put("volume",line.volume)//体积
-        map.put("gross_weight",line.sw)//毛重
+        map.put("volume",common.isNullOrEmpty(line.volume)?0:line.volume)//体积
+        map.put("gross_weight",common.isNullOrEmpty(line.deliveryTime)?0:line.sw)//毛重
         map.put("delivery_time",common.isNullOrEmpty(line.deliveryTime)?null:common.parseDateTime(line.deliveryTime,"yyyy-MM-dd HH:mm:ss"))//货好时间
         map.put("cost_center",line.costCenter)//成本中心
         map.put("ac_set",line.acSet)//账套
