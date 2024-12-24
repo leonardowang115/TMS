@@ -291,7 +291,10 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     // 判断SO是否超量
     rows.forEach(function (row) {
         if (row.status != "New") {
-            common.order_so_qty_check($, row.order_no);
+            var resultMap = common.order_so_qty_check($, row.order_no);
+            if (!resultMap.sucess) {
+                throw resultMap.message;
+            }
         }
     });
 
@@ -334,7 +337,10 @@ actions.batch_modify_line = function ($, namespace, request, response) {
         var orders = $.queryService.select("in_order").in("id", order_ids).findAll(); // 查询数据
         orders.forEach(function (order) {
             if (order.status == "New" || order.status == "Released") {
-                common.in_order_release_common($, order, response);
+                var resultMap = common.in_order_release_common($, order, response);
+                if (!resultMap.sucess) {
+                    throw resultMap.message;
+                }
             }
         });
         response.code = "refresh";

@@ -31,16 +31,23 @@ common.getHIHToken = function ($) {
 
 // 订单判断SO是否超量方法
 common.order_so_qty_check = function ($, order_no) {
+    var resultMap = common.hashMap();
+    resultMap.sucess = true;
+    resultMap.message = "";
     var so_sql = "select so_no, so_qty, order_qty from ( select ol.so_no, sum(ol.qty) order_qty from tri_in_order_line ol left join tri_in_order b1 on b1.id = ol.order_id where (b1.status in ( 'Loading', 'Loaded', 'Released' ) or b1.order_no = '" + order_no + "') and ol.so_no in( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by ol.so_no ) t1 left join ( select b2.order_number, sum(ordered_quantity) so_qty from tri_tm_so_order_line sol left join tri_tm_so_order b2 on b2.header_id = sol.header_id where b2.order_number in ( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by b2.order_number ) b3 on t1.so_no = b3.order_number";
     var soRows = $.jdbcTemplate.queryForList(so_sql); // 查询数据
     common.getLogger("***日志示例***").info("soRows:" + common.toJson(soRows));
     soRows.forEach(function (soRow) {
         if (!soRow.so_qty) {
-            throw common.messageTransport($, "message.so_qty_check.so_exists", [soRow.so_no], "未找到SO[{0}]。");
+            resultMap.sucess = false;
+            resultMap.message += common.messageTransport($, "message.so_qty_check.so_exists", [soRow.so_no], "未找到SO[{0}]。");
         } else if (soRow.so_qty < soRow.order_qty) {
-            throw common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");
+            resultMap.sucess = false;
+            resultMap.message += common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");
         }
+
     });
+    return resultMap;
 }
 
 // 订单行判断SO是否超量方法
@@ -65,18 +72,24 @@ common.in_order_release_common = function ($, row, response) {
     if ((row.agent_name || "") == "") {
         throw common.messageTransport($, "message.in_order_release.agent_check", "未填写承运商，不能发放。")
     }
-    common.order_so_qty_check($, row.order_no);
+    var so_check_map = common.order_so_qty_check($, row.order_no);
+    if (so_check_map.sucess) {
 
-    // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
-    var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
-    if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
-        common.order_push_hih($, row, response);
-    } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
-        common.order_push_es($, row, response);
-    } else {//TMS内发放
-        $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+
+        // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
+        var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
+        if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
+            common.order_push_hih($, row, response);
+        } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
+            common.order_push_es($, row, response);
+        } else {//TMS内发放
+            $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        }
+        common.send_release_email_to_carrier($, row);
     }
-    common.send_release_email_to_carrier($, row);
+    else {
+        return so_check_map;
+    }
 }
 
 // 订单查询订单发放按钮点击方法。1.调用欧洲订单发放公共方法；2.出库订单会判断生成调拨订单并发放。
@@ -84,9 +97,14 @@ actions.in_order_release = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
-        common.in_order_release_common($, row, response);
-        if (row.lane_type == "Outbound") {
-            common.gen_transfer_order($, row, response);
+        var resultMap = common.in_order_release_common($, row, response);
+        if (resultMap.sucess) {
+            if (row.lane_type == "Outbound") {
+                common.gen_transfer_order($, row, response);
+            }
+        }
+        else {
+            throw resultMap.message;
         }
     });
     response.code = "refresh";
@@ -103,7 +121,10 @@ actions.in_order_page_release = function ($, namespace, request, response) {
         if ((row.agent_name || "") == "") {
             throw common.messageTransport($, "message.in_order_release.agent_check", "未填写承运商，不能发放。")
         }
-        common.order_so_qty_check($, row.order_no);
+        var resultMap = common.order_so_qty_check($, row.order_no);
+        if (!resultMap.sucess) {
+            throw resultMap.message;
+        }
         // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
         var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
         if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
