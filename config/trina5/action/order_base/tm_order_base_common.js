@@ -2625,7 +2625,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
         var product_type = '';
         if (!type_check_map.get(tmOrderBaseLines[k].product_id)) {
           var zjlj_list= $.queryService.select("md_product").eq("id",tmOrderBaseLines[k].product_id).findAll("type")
-          if (zjlj_list.length && zjlj_list[0].category1=='组件'){
+          if (zjlj_list.length && zjlj_list[0].category1.indexOf("组件") >= 0){
             type_check_map.put(tmOrderBaseLines[k].product_id,"组件");
             product_type = "组件"; //产品-产品类型
           }else{
@@ -3456,7 +3456,7 @@ common.tmObInlandCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBase
         var product_type = '';
         if (!type_check_map.get(tmOrderBaseLines[k].product_id)) {
           var zjlj_list= $.queryService.select("md_product").eq("id",tmOrderBaseLines[k].product_id).findAll("type")
-          if (zjlj_list.length && zjlj_list[0].category1=='组件'){
+          if (zjlj_list.length && zjlj_list[0].category1.indexOf("组件") >= 0){
             type_check_map.put(tmOrderBaseLines[k].product_id,"组件");
             product_type = "组件"; //产品-产品类型
           }else{
