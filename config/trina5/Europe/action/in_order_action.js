@@ -161,8 +161,8 @@ actions.save_order = function ($, namespace, request, response) {
     });
 
     var path;
-    if (rows[0].header.lane_type == "Inbound" || rows[0].header.lane_type == "Outbound" || rows[0].header.lane_type == "direct") {
-        path = "/l/in_order_page_" + rows[0].header.lane_type + "/edit?id=" + order_id;
+    if (rows[0].header.ori_lane_type == "Inbound" || rows[0].header.ori_lane_type == "Outbound" || rows[0].header.ori_lane_type == "direct") {
+        path = "/l/in_order_page_" + rows[0].header.ori_lane_type + "/edit?id=" + order_id;
     } else {
         path = "/l/in_order_page/edit?id=" + order_id;
     }

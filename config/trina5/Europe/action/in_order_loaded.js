@@ -469,7 +469,7 @@ actions.shipment_add_order_line = function ($, namespace, request, response) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
 
-    var is_load = (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.dest_location_type == "Customer");
+    var is_load = (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.lane_type == "YardToCustomer" || shipment_row.lane_type == "TransferToCustomer" || shipment_row.lane_type == "direct" || shipment_row.lane_type == "transfer");
     // 判断选择的数据每一行的【行数量-已超额数量-本次配载数量】是否大于0，如果大于0，超额超额，给出错误提示
     var release_qty = 0;
     rows.forEach(function (row) {
