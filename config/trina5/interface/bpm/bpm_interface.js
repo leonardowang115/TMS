@@ -54,7 +54,6 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
 //创建bpm发货通知头map
 function create_bpm_shipping_advice_head($,item) {
         // 创建物料映射对象
-
     var bpm_shipping_advice_map  = common.hashMap();
         // 填充物料数据
         bpm_shipping_advice_map.put('syncIdentifier',item.syncIdentifier);//同步标识
