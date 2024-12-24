@@ -74,8 +74,6 @@ common.in_order_release_common = function ($, row, response) {
     }
     var so_check_map = common.order_so_qty_check($, row.order_no);
     if (so_check_map.sucess) {
-
-
         // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
         var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
         if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
@@ -88,8 +86,9 @@ common.in_order_release_common = function ($, row, response) {
         common.send_release_email_to_carrier($, row);
     }
     else {
-        return so_check_map;
+        throw so_check_map.message;
     }
+    return so_check_map;
 }
 
 // 订单查询订单发放按钮点击方法。1.调用欧洲订单发放公共方法；2.出库订单会判断生成调拨订单并发放。
