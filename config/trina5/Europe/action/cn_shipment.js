@@ -280,7 +280,7 @@ actions.cn_shipment_gen_eu_direct_order = function ($, namespace, request, respo
         var sh_no_array = common.arrayList();// 存放shipment_no
         rows.forEach(function (row) {
             if (row.customer_name.toUpperCase().indexOf("RMA") > -1 || row.customer_name.indexOf("备货") > -1) {
-                throw common.messageTransport($, "common.cn_shipment_gen_eu_direct_order.rma_check", "运单【{0}】包含“RMA”或“备货”，不能生成直发订单", [arg1, arg2])
+                throw common.messageTransportArgs($, "common.cn_shipment_gen_eu_direct_order.rma_check", "运单【{0}】包含“RMA”或“备货”，不能生成直发订单", [row.shipment_no])
             }
             sh_no_array.add(row.shipment_no);
         });
