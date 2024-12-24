@@ -107,18 +107,18 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("product_code",line.product)//料号
         map.put("product_name",line.productName)//货物名称
         map.put("description",line.description)//货物描述
-        map.put("power",line.power)//功率
+        map.put("power",common.isNullOrEmpty(line.power)?0:line.power)//功率
         map.put("lot_no",line.lotNo)//柜号
-        map.put("qty",line.qty)//数量
-        map.put("pallets",line.pallets)//托盘数
-        map.put("qty_per_pallet",line.qtyPerPallet)//单托片数（玻璃等）
-        map.put("ctr",line.ctr)//ctr
+        map.put("qty",common.isNullOrEmpty(line.qty)?0:line.qty)//数量
+        map.put("pallets",common.isNullOrEmpty(line.pallets)?0:line.pallets)//托盘数
+        map.put("qty_per_pallet",common.isNullOrEmpty(line.qtyPerPallet)?0:line.qtyPerPallet)//单托片数（玻璃等）
+        map.put("ctr",common.isNullOrEmpty(line.ctr)?0:line.ctr)//ctr
         map.put("vehicle_transfer_volume",line.vehicleTransferVolume)//整车调拨量（玻璃参考）
         map.put("length",line.length)//长度
         map.put("width",line.width)//宽度
         map.put("height",line.height)//高度
-        map.put("volume",line.volume)//体积
-        map.put("gross_weight",line.sw)//毛重
+        map.put("volume",common.isNullOrEmpty(line.volume)?0:line.volume)//体积
+        map.put("gross_weight",common.isNullOrEmpty(line.deliveryTime)?0:line.sw)//毛重
         map.put("delivery_time",common.isNullOrEmpty(line.deliveryTime)?null:common.parseDateTime(line.deliveryTime,"yyyy-MM-dd HH:mm:ss"))//货好时间
         map.put("cost_center",line.costCenter)//成本中心
         map.put("ac_set",line.acSet)//账套
