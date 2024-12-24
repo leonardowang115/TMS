@@ -789,7 +789,7 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("power",linesData[i].power)  //功率
         order_release_line_map.put("qty",linesData[i].unreleased_qty)  //Qty
 
-        total_free_qty_count = total_free_qty_count + parseInt(linesData[i].free_qty);
+        total_free_qty_count = total_free_qty_count + parseInt(common.isNullOrEmpty(linesData[i].free_qty)?0:linesData[i].free_qty);
         order_release_line_map.put("free_qty",linesData[i].free_qty)  //free_qty
         order_release_line_map.put("is_free_qty",'1')  //is_free_qty
 
