@@ -1,32 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_srm_shipment_search" title="车次信息" titleCode="layout.tm_srm_shipment_search" use="lw-search-layout" query="tm_srm_shipment_query"
+<layout name="tm_srm_shipment_out_search" title="车次信息" titleCode="layout.tm_srm_shipment_out_search" use="lw-search-layout" query="tm_srm_shipment_query"
 keyFields="shipment_no,batch_no" loadData="true">
       <dataset name="palletDetail" create="true" multiRows="true">
 	  </dataset>
     <toolbar use="lw-search-form">
-     <button title="发放" use="lw-button"  event="action" action="srm_grant_create_order" dialogSize="tiny" confirmMessage="确定发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
-            titleCode="layout.tm_srm_shipment_search.button.srm_grant_create_order" /> 
-    <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
-            titleCode="layout.tm_srm_shipment_search.button.srm_cancel_create_order" />         
+         <button title="发放(基础订单)" use="lw-button"  event="action" action="srm_grant_create_order_base" dialogSize="tiny" confirmMessage="确定发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
+            titleCode="layout.tm_srm_shipment_out_search.button.srm_grant_create_order_base" /> 
+         <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order_base" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
+            titleCode="layout.tm_srm_shipment_out_search.button.srm_cancel_create_order_base" />   
     </toolbar>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
       <button  title="明细" use="lw-list-button" event="action" action="shipment_pallet_detailed"  afterActionEvents="palletShipment.showDialog" 
-            width="40" titleCode="layout.tm_srm_shipment_search.button.shipment_pallet_detailed">
+            width="40" titleCode="layout.tm_srm_shipment_out_search.button.shipment_pallet_detailed">
             <attribute name="onClickJs">
                 <![CDATA[
-                    $$.tm_srm_shipment_search.id=$.id;
+                    $$.tm_srm_shipment_out_search.id=$.id;
                       ]]>
             </attribute>
              <attribute name="auxJs">
                 <![CDATA[
                     console.log("===auxJs====")
-                    var id=$$.tm_srm_shipment_search.id;
+                    var id=$$.tm_srm_shipment_out_search.id;
                     var aux={ids:id}
                     aux;
                 ]]>
         </attribute>
        </button>
-        <field use="lw-list-label" width="150" name="shipment_no" title="虚拟车号" titleCode="layout.tm_srm_shipment_search.field.shipment_no">
+        <field use="lw-list-label" width="150" name="shipment_no" title="虚拟车号" titleCode="layout.tm_srm_shipment_out_search.field.shipment_no">
           <attribute name="titleJs">
                 <![CDATA[
                 	var title =  "虚拟车号";
@@ -39,20 +39,20 @@ keyFields="shipment_no,batch_no" loadData="true">
                 ]]>
           </attribute>
         </field>
-        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_shipment_search.field.business_type"/>
-        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_shipment_search.field.order_type"/>
-        <field use="lw-list-label" width="110" name="grant_status" title="是否发放" titleCode="layout.tm_srm_shipment_search.field.grant_status"/>
-        <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_srm_shipment_search.field.project_code" />
-        <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipment_search.field.batch_no"/>
-        <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_srm_shipment_search.field.supplier"/>
-        <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_srm_shipment_search.field.source_location_name"/>
-        <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_srm_shipment_search.field.total_weight"/>
-        <field use="lw-list-label" width="120" name="volume_per_allet" title="体积(m³)" titleCode="layout.tm_srm_shipment_search.field.volume_per_allet"/>
-        <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_srm_shipment_search.field.plastic_packaging_material"/>
-        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_srm_shipment_search.field.insert_date" type="datetime"/>
-        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_srm_shipment_search.field.update_date" type="datetime"/>
-        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_srm_shipment_search.field.insert_user"/>
-        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_srm_shipment_search.field.update_user"/>
+        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_shipment_out_search.field.business_type"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_shipment_out_search.field.order_type"/>
+        <field use="lw-list-label" width="110" name="grant_status" title="是否发放" titleCode="layout.tm_srm_shipment_out_search.field.grant_status"/>
+        <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_srm_shipment_out_search.field.project_code" />
+        <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipment_out_search.field.batch_no"/>
+        <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_srm_shipment_out_search.field.supplier"/>
+        <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_srm_shipment_out_search.field.source_location_name"/>
+        <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_srm_shipment_out_search.field.total_weight"/>
+        <field use="lw-list-label" width="120" name="volume_per_allet" title="体积(m³)" titleCode="layout.tm_srm_shipment_out_search.field.volume_per_allet"/>
+        <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_srm_shipment_out_search.field.plastic_packaging_material"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_srm_shipment_out_search.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_srm_shipment_out_search.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_srm_shipment_out_search.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_srm_shipment_out_search.field.update_user"/>
     </list>
     <paging use="lw-paging" />
     <!-- 托盘明细-->

@@ -72,6 +72,6 @@
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_order_release_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="单托体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight_per_pallet" titleCode="model.tm_order_release_line.weight_per_pallet" nullable="true" primaryKey="false" verboseName="单托重量"/>
         <string length="200" name="pallet_number" titleCode="model.tm_order_release_line.pallet_number" nullable="true" primaryKey="false" verboseName="托盘号"/>
-
+        <choice choicesCategory="business_type" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_order_release_line.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
     </fields>
 </model>

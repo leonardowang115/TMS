@@ -100,7 +100,7 @@ common.rma_order_status_forward_wms = function ($, orderList) {
          result= JSON.parse(result);      
          if(result.data.msg=="success"){
             result.code=200
-            $.queryService.createUpdate("eu_rma_order").set("is_status","1").eq("id", row.id).update(); 
+            $.queryService.createUpdate("eu_rma_order").set("is_status","1").eq("id", aux.id).update(); 
          }
       //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_status_forward_wms","欧洲-RMA订单反馈转发WMS接口",common.toJson(statusMap),result,"WMS") 
