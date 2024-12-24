@@ -60,9 +60,14 @@ common.messageTransport = function ($, messageCode, defaultMessage) {
 }
 
 // 信息国际化翻译方法（带参数）
-common.messageTransportArgs = function ($, messageCode, args, defaultMessage) {
-    return $.getProject().getMessageSourceAccessor().getMessage(messageCode, args, defaultMessage);
-    // 示例：common.messageTransportArgs($, "message.a1", [arg1,arg2,arg3,arg4],"导入完成，总共{0} 条,成功{1} 条,失败 {2} 条,失败原因:{3}");
+common.messageTransportArgs = function ($, messageCode, defaultMessage, args) {
+    if (args) {
+        return $.getProject().getMessageSourceAccessor().getMessage(messageCode, args, defaultMessage);
+    }
+    else {
+        return $.getProject().getMessageSourceAccessor().getMessage(messageCode, defaultMessage);
+    }
+    // 示例：common.messageTransportArgs($, "message.a1","导入完成，总共{0} 条,成功{1} 条,失败 {2} 条,失败原因:{3}", [arg1,arg2,arg3,arg4]);
 }
 
 // 记录adapter日志
@@ -148,7 +153,7 @@ common.get_agent_by_name = function ($, agent_name) {
         }
     }
     agent.sucess = false;
-    agent.message = common.messageTransportArgs($, "message.get_agent_by_name.agent_check", [agent_name], "货代【{0}】维护出错。");
+    agent.message = common.messageTransportArgs($, "message.get_agent_by_name.agent_check", "货代【{0}】维护出错。", [agent_name]);
     return agent;
 }
 
@@ -160,7 +165,7 @@ common.get_port_by_name = function ($, port_name) {
         var loc = port_name.toUpperCase().replace("TRINA.", "");
         common.getLogger("***日志示例***").info("loc:" + common.toJson(loc));
         var portRows = $.queryService.select("md_port_query").and("upper(name) like '%" + loc + "%'").findAll(); // 查询数据
-        
+
         common.getLogger("***日志示例***").info("portRows:" + common.toJson(portRows));
         if (portRows.size() > 0) {
             port.sucess = true;
@@ -301,7 +306,7 @@ common.external_interface_send_check = function ($, interface_code, agent_name) 
             return null;
         }
         else {
-            message += "接口明细数据："+common.toJson(sys_cfg);
+            message += "接口明细数据：" + common.toJson(sys_cfg);
             common.getLogger("***EU日志***").info(message);
             return sys_line_cfg;
         }

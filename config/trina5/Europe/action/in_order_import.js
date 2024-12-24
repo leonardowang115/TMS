@@ -44,7 +44,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
     if (failCount > 0) {
         response.code = 'refresh';
-        response.message = common.messageTransportArgs($, "message.order_import.check_message", [rows.length, failCount], "导入失败，共{0}条数据，其中{1}条校验失败。详细校验信息请进入“导入记录查询”页面中查看。");
+        response.message = common.messageTransportArgs($, "message.order_import.check_message", "导入失败，共{0}条数据，其中{1}条校验失败。详细校验信息请进入“导入记录查询”页面中查看。", [rows.length, failCount]);
         return;
     }
 
@@ -118,7 +118,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         else {
             rowNew = orderRows[0];
             if ((rowNew.status || "New") != "New") {
-                throw common.messageTransportArgs($, "message.order_import.check_order_new", [rowNew.order_no], "系统已经导入订单【{0}】且订单非新增状态，无法更新。");
+                throw common.messageTransportArgs($, "message.order_import.check_order_new", "系统已经导入订单【{0}】且订单非新增状态，无法更新。", [rowNew.order_no]);
             }
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
@@ -263,7 +263,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         }
         common.update_order_total($, rowNew);
     });
-    response.message = common.messageTransportArgs($, "message.order_import.success_message", [rows.length], "导入成功，共{0}条数据。");
+    response.message = common.messageTransportArgs($, "message.order_import.success_message", "导入成功，共{0}条数据。", [rows.length]);
 }
 
 // 订单导入校验
@@ -301,7 +301,7 @@ common.order_import_check = function ($, import_data) {
             // 直发时，为始发港，校验location是否为港口基础数据。
             var location_rows = $.queryService.select("md_location").and("upper(port_code)='" + import_data.location.toUpperCase() + "'").eq("type", "port").findAll(); // 查询港口数据
             if (location_rows.size() != 1) {
-                lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", [import_data.location], "Location【{0}】校验错误，未维护此地址;");
+                lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", "Location【{0}】校验错误，未维护此地址;", [import_data.location]);
             }
             else {
                 import_data.location = location_rows[0].name;
@@ -320,7 +320,7 @@ common.order_import_check = function ($, import_data) {
                 import_data.order__agent_name = agent.agent_name;
             }
             else {
-                lineErrorMsg += common.messageTransportArgs($, "message.order_import.agent_check", [import_data.order__agent_name], "查找货代【{0}】出错，未维护此货代；");
+                lineErrorMsg += common.messageTransportArgs($, "message.order_import.agent_check", "查找货代【{0}】出错，未维护此货代；", [import_data.order__agent_name]);
             }
         }
     }

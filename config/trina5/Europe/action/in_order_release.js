@@ -149,7 +149,7 @@ common.order_push_hih = function ($, row, response) {
     } else {
         $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_date", $.now()).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
-        response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送失败，供应商系统给出的提示：{0}", [jsonObj.message]);
         return;
     }
 }
@@ -183,7 +183,7 @@ common.order_push_cancel_common = function ($, row, response) {
             common.order_push_es_cancel($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
         } else {
-            // throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", [row.agent_name], "未对接承运商{0}，不能撤销推送。");
+            // throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", "未对接承运商{0}，不能撤销推送。", [row.agent_name]);
         }
     }
     else {
@@ -211,7 +211,7 @@ common.order_push_hih_revocation = function ($, row, response) {
     } else {//不管撤销同步接口失败与否，都标记为未发放
         $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
-        response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送撤销发运失败，承运商系统返回信息：{0}");
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [jsonObj.message]);
         return;
     }
 }
@@ -381,7 +381,7 @@ common.order_push_es = function ($, row, response) {
     } else {
         $.queryService.createUpdate("in_order").set("status", "Released").set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
-        response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送失败，供应商系统给出的提示：{0}");
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送失败，供应商系统给出的提示：{0}", [jsonObj.message]);
         log_status = "ERROR";
         log_error_type = "BILL_ERROR_TYPE";
         error_data = httpRequestResult;
@@ -419,7 +419,7 @@ common.order_push_es_cancel = function ($, row, response) {
     } else {
         $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
-        response.message = common.messageTransportArgs($, "message.order_push.push_failed", [jsonObj.message], "推送撤销发运失败，承运商系统返回信息：{0}");
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [jsonObj.message]);
         log_status = "ERROR";
         log_error_type = "BILL_ERROR_TYPE";
         error_data = httpRequestResult;

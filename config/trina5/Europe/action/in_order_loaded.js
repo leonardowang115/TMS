@@ -52,11 +52,11 @@ actions.order_line_create_shipment = function ($, namespace, request, response) 
     var release_qty = 0;
     rows.forEach(function (row) {
         if (row.order__status != "Released" && row.order__status != "Loading") {
-            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能配载。")
+            throw common.messageTransportArgs($, "message.manual_release.check_push", "订单【{0}】非已发放或部分配载状态，不能配载。", [row.order_no])
         }
         release_qty += (row.current_qty || 0);
         if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
-            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额配载。")
+            throw common.messageTransportArgs($, "message.manual_release.check_over", "订单行【{0}】超额配载。", [row.order_line_no])
         }
         if (row.current_qty < 0) {
             throw common.messageTransport($, "message.manual_release.negative_check", "本次配载数量需填写正数。");
@@ -96,7 +96,7 @@ actions.order_line_create_shipment = function ($, namespace, request, response) 
     // 订单信息查询和赋值
     var orderRow = $.queryService.select("in_order_query").eq("id", rows[0].order_id).find(); // 查询数据
     if (!orderRow) {
-        throw common.messageTransportArgs($, "message.manual_release.order_not_exist", [row[0].order__order_no], "订单{0}不存在。");
+        throw common.messageTransportArgs($, "message.manual_release.order_not_exist", "订单{0}不存在。", [row[0].order__order_no]);
 
     }
     common.create_shipment($, location_type_map, aux, orderRow, rows, "orderLine");
@@ -302,7 +302,7 @@ actions.order_add_to_shipment = function ($, namespace, request, response) {
     // 判断选择的数据每一行的【行数量-已发放数量-本次配载数量】是否大于0，如果大于0，发放超额，给出错误提示
     orderRows.forEach(function (row) {
         if (row.status != "Released" && row.status != "Loading") {
-            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
+            throw common.messageTransportArgs($, "message.manual_release.check_push", "订单【{0}】非已发放或部分配载状态，不能发放。", [row.order_no])
         }
     });
 
@@ -339,11 +339,11 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
     var release_qty = 0;
     lineRows.forEach(function (row) {
         if (row.order__status != "Released" && row.order__status != "Loading") {
-            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能配载。")
+            throw common.messageTransportArgs($, "message.manual_release.check_push", "订单【{0}】非已发放或部分配载状态，不能配载。", [row.order_no])
         }
         release_qty += (row.current_qty || 0);
         if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
-            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额配载。")
+            throw common.messageTransportArgs($, "message.manual_release.check_over", "订单行【{0}】超额配载。", [row.order_line_no])
         }
     });
     // 判断选择的数据的总本次配载数量是否大于0，如果等于零，本次没有发放数量，给出错误提示
@@ -380,11 +380,11 @@ actions.order_line_add_to_shipment = function ($, namespace, request, response) 
     var release_qty = 0;
     lineRows.forEach(function (row) {
         if (row.order__status != "Released" && row.order__status != "Loading") {
-            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
+            throw common.messageTransportArgs($, "message.manual_release.check_push", "订单【{0}】非已发放或部分配载状态，不能发放。", [row.order_no])
         }
         release_qty += (row.current_qty || 0);
         if (location_type_map.is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
-            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额发放。")
+            throw common.messageTransportArgs($, "message.manual_release.check_over", "订单行【{0}】超额发放。", [row.order_line_no])
         }
     });
     // 判断选择的数据的总本次配载数量是否大于0，如果等于零，本次没有发放数量，给出错误提示
@@ -476,11 +476,11 @@ actions.shipment_add_order_line = function ($, namespace, request, response) {
     var release_qty = 0;
     rows.forEach(function (row) {
         if (row.order__status != "Released" && row.order__status != "Loading") {
-            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
+            throw common.messageTransportArgs($, "message.manual_release.check_push", "订单【{0}】非已发放或部分配载状态，不能发放。", [row.order_no])
         }
         release_qty += (row.current_qty || 0);
         if (is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
-            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额配载。")
+            throw common.messageTransportArgs($, "message.manual_release.check_over", "订单行【{0}】超额配载。", [row.order_line_no])
         }
     });
     // 判断选择的数据的总本次配载数量是否大于0，如果等于零，本次没有超额数量，给出错误提示
@@ -518,11 +518,11 @@ actions.shipment_add_order_line = function ($, namespace, request, response) {
     var release_qty = 0;
     rows.forEach(function (row) {
         if (row.order__status != "Released" && row.order__status != "Loading") {
-            throw common.messageTransportArgs($, "message.manual_release.check_push", [row.order_no], "订单【{0}】非已发放或部分配载状态，不能发放。")
+            throw common.messageTransportArgs($, "message.manual_release.check_push", "订单【{0}】非已发放或部分配载状态，不能发放。", [row.order_no])
         }
         release_qty += (row.current_qty || 0);
         if (is_load && (row.qty - (row.loaded_qty || 0) - (row.current_qty || 0) < 0)) {
-            throw common.messageTransportArgs($, "message.manual_release.check_over", [row.order_line_no], "订单行【{0}】超额发放。")
+            throw common.messageTransportArgs($, "message.manual_release.check_over", "订单行【{0}】超额发放。", [row.order_line_no])
         }
     });
     // 判断选择的数据的总本次配载数量是否大于0，如果等于零，本次没有发放数量，给出错误提示

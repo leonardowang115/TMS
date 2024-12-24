@@ -65,7 +65,7 @@ common.gen_transfer_order = function ($, data, response) {
                 }
             }
             else {
-                throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check",[lineRow.lot_no], "当前库存查不到该lot（{0}）。");
+                throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。",[lineRow.lot_no]);
             }
         });
         if (lineArray.size() > 0) {
