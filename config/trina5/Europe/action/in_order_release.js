@@ -29,10 +29,11 @@ common.getHIHToken = function ($) {
     }
 }
 
-// 判断SO是否超量方法
-common.so_qty_check = function ($, order_no) {
-    var so_sql = "select so_no, so_qty, order_qty from ( select ol.so_no, sum(ol.qty) order_qty from tri_in_order_line ol left join tri_in_order b1 on b1.id = ol.order_id where b1.status in ( 'Loading', 'Loaded', 'Released' ) or b1.order_no = '" + order_no + "' group by ol.so_no ) t1 left join ( select b2.order_number, sum(ordered_quantity) so_qty from tri_tm_so_order_line sol left join tri_tm_so_order b2 on b2.header_id = sol.header_id where b2.order_number in ( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by b2.order_number ) b3 on t1.so_no = b3.order_number";
+// 订单判断SO是否超量方法
+common.order_so_qty_check = function ($, order_no) {
+    var so_sql = "select so_no, so_qty, order_qty from ( select ol.so_no, sum(ol.qty) order_qty from tri_in_order_line ol left join tri_in_order b1 on b1.id = ol.order_id where (b1.status in ( 'Loading', 'Loaded', 'Released' ) or b1.order_no = '" + order_no + "') and ol.so_no in( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by ol.so_no ) t1 left join ( select b2.order_number, sum(ordered_quantity) so_qty from tri_tm_so_order_line sol left join tri_tm_so_order b2 on b2.header_id = sol.header_id where b2.order_number in ( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by b2.order_number ) b3 on t1.so_no = b3.order_number";
     var soRows = $.jdbcTemplate.queryForList(so_sql); // 查询数据
+    common.getLogger("***日志示例***").info("soRows:" + common.toJson(soRows));
     soRows.forEach(function (soRow) {
         if (!soRow.so_qty) {
             throw common.messageTransport($, "message.so_qty_check.so_exists", [soRow.so_no], "未找到SO[{0}]。");
@@ -41,6 +42,21 @@ common.so_qty_check = function ($, order_no) {
         }
     });
 }
+
+// 订单行判断SO是否超量方法
+common.order_line_so_qty_check = function ($, order_line_no) {
+    var so_sql = "select so_no, so_qty, order_qty from ( select ol.so_no, sum(ol.qty) order_qty from tri_in_order_line ol left join tri_in_order b1 on b1.id = ol.order_id where (b1.status in ( 'Loading', 'Loaded', 'Released' ) or ol.order_line_no = '" + order_line_no + "') and ol.so_no in( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_line_no = '" + order_line_no + "' ) group by ol.so_no ) t1 left join ( select b2.order_number, sum(ordered_quantity) so_qty from tri_tm_so_order_line sol left join tri_tm_so_order b2 on b2.header_id = sol.header_id where b2.order_number in ( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_line_no = '" + order_line_no + "' ) group by b2.order_number ) b3 on t1.so_no = b3.order_number";
+    var soRows = $.jdbcTemplate.queryForList(so_sql); // 查询数据
+    common.getLogger("***日志示例***").info("soRows:" + common.toJson(soRows));
+    soRows.forEach(function (soRow) {
+        if (!soRow.so_qty) {
+            throw common.messageTransport($, "message.so_qty_check.so_exists", [soRow.so_no], "未找到SO[{0}]。");
+        } else if (soRow.so_qty < soRow.order_qty) {
+            throw common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");
+        }
+    });
+}
+
 // 欧洲订单发放公共方法。1.已经配置了接口的将通过接口推送；2.所有发放的订单都会发送邮件
 common.in_order_release_common = function ($, row, response) {
     if (!response) {
@@ -49,7 +65,7 @@ common.in_order_release_common = function ($, row, response) {
     if ((row.agent_name || "") == "") {
         throw common.messageTransport($, "message.in_order_release.agent_check", "未填写承运商，不能发放。")
     }
-    common.so_qty_check($, row.order_no);
+    common.order_so_qty_check($, row.order_no);
 
     // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
     var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
@@ -87,7 +103,7 @@ actions.in_order_page_release = function ($, namespace, request, response) {
         if ((row.agent_name || "") == "") {
             throw common.messageTransport($, "message.in_order_release.agent_check", "未填写承运商，不能发放。")
         }
-        common.so_qty_check($, row.order_no);
+        common.order_so_qty_check($, row.order_no);
         // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
         var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
         if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
