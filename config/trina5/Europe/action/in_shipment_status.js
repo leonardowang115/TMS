@@ -13,9 +13,12 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
         // 判断运单号是否已经在EU-TMS中存在
 
         var shipment_row = $.queryService.select("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).find(); // 根据供应商运单号查询数据
-        var shipment_line_row;
+        var shipment_line_row, shipment_line_rows;
         if (row.agentShipmentNo && row.agentShipmentNo != "") {
-            shipment_line_row = $.queryService.select("in_shipment_line").eq("agent_shipment_no", row.agentShipmentNo).eq("agent_shipment_line_no", row.agentShipmentLineNo).find();
+            shipment_line_rows = $.queryService.select("in_shipment_line").eq("agent_shipment_no", row.agentShipmentNo).eq("agent_shipment_line_no", row.agentShipmentLineNo).findAll();
+            if (shipment_line_rows.size() > 0) {
+                shipment_line_row = shipment_line_rows[0];
+            }
         }
         if (shipment_row) {
             var rowLineNew = common.hashMap();
@@ -23,8 +26,8 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
             rowLineNew.data_source = data_source;//数据来源接口中提供
             rowLineNew.shipment_id = shipment_row.id;
             rowLineNew.shipment_no = shipment_row.shipment_no;
-            rowLineNew.shipment_line_id = shipment_line_row.id;
-            rowLineNew.shipment_line_no = shipment_line_row.shipment_no;
+            rowLineNew.shipment_line_id = shipment_line_row ? shipment_line_row.id : null;
+            rowLineNew.shipment_line_no = shipment_line_row ? shipment_line_row.shipment_line_no : null;
             rowLineNew.agent_shipment_no = row.agentShipmentNo;
             rowLineNew.agent_shipment_line_no = row.agentShipmentLineNo;
             rowLineNew.event_name = row.eventName;
@@ -94,7 +97,8 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
         response.setData(data);
     }
 }
-// 更新pdo信息到运单及明细
+
+// 更新pod信息到运单及明细
 common.update_pod = function ($, column_name, column_value, shipment_row, shipment_line_row) {
     var column_name_array = column_name.split(".");
     if (column_name_array.length == 2 && shipment_line_row) {// 判断是否配置了明细字段，判断接口是否传输了货代明细单号
@@ -137,55 +141,6 @@ common.update_shipment_status_warehouse = function ($, column_name, shipment_row
         }
     }
 }
-
-// 接口接收运单事件更新-httphandler
-httpHandlers.update_shipment_status = function ($, httpRequest, httpResponse) {
-    var paramsMap = common.hashMap();
-    paramsMap.put("$", $);
-    paramsMap.put("httpRequest", httpRequest);
-    paramsMap.put("httpResponse", httpResponse);
-    // var returnMap = _analysisJs(paramsMap, "skuMaterialJoinInput");
-    // if (returnMap.flag) {
-    //     returnMap.result;
-    // }
-    var bodyJson = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);// 获取body json
-    bodyJson = java.net.URLDecoder.decode(bodyJson, "UTF-8");
-    // var jsonTree = common.fromJson(bodyJson);// json转对象
-    var jsonTree = JSON.parse(bodyJson);// json转对象
-    var response = common.hashMap();//响应数据
-    response.put("success", true);
-    response.put("message", "");
-    response.put("dateTime", $.now());
-    //集合
-    var statusList = common.arrayList();
-    // common.getLogger("***日志示例***").info("bodyJson:" + bodyJson);
-    jsonTree.forEach(function (row) {
-        // common.getLogger("***日志示例***").info("row:" + row);
-        var statusMap = common.hashMap();
-        var shipmentRow = $.queryService.select("in_shipment").eq("shipment_no", row.shipmentNo).find();
-        if (shipmentRow) {
-            statusMap.shipment_no = row.shipmentNo;
-            statusMap.shipment_id = shipmentRow.id;
-            statusMap.carrier_shipment_no = row.carrierShipmentMo;
-            statusMap.carrier_shipment_line_no = row.carrierShipmenLineNo;
-            statusMap.agent_remark = row.agentRemark;
-
-            statusMap.data_source = "httpHandlers test";
-            statusMap.event_name = row.eventName;
-            statusList.add(statusMap);
-        }
-        else {
-            response.message = "未找到运单【" + row.shipmentNo + "】";
-        }
-    });
-    $.queryService.batchInsert("in_shipment_status", statusList);
-
-    httpResponse.addHeader('Content-Type', 'application/json;charset=UTF-8');
-
-    httpResponse.writer.println(common.toJson(response));
-};
-httpHandlers.update_shipment_status.user = 'DEFAULT.EDI';
-httpHandlers.update_shipment_status.path = '/update_shipment_status';
 
 // 添加“运单事件”方法
 actions.in_shipment_add_event = function ($, namespace, request, response) {
@@ -238,21 +193,4 @@ common.event_update_shipment = function ($, shipment, line, row) {
             $.queryService.update("in_shipment_line", line);// 更新整行数据
         }
     }
-}
-
-// 查询最新事件数据
-actions.query_last = function ($, namespace, request, response) {
-    var actionData = request.body;
-    // var rows = actionData.selectedRows;
-    var aux = actionData.aux;
-    var data = $.queryService.select("in_shipment_status_query").eq("is_last", "1").eq("shipment_id", aux.shipment_id).findAll(); // 查询数据
-    common.getLogger("***日志示例***").info("data:" + common.toJson(data));
-    response.code = "dataset_set";
-    response.appendData({
-        name: "in_shipment_status_innersearch",
-        value: {
-            'rows': data
-        }
-    });
-    response.message = '查询成功';
 }

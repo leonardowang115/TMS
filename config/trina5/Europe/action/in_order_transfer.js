@@ -1,16 +1,7 @@
 
-// action方法
-actions.gen_db = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    rows.forEach(function (row) {
-        common.gen_transfer_order($, row, response);
-    });
-    response.code = 'refresh';
-    response.message = '操作完成';
-}
+// 调拨单相关方法集合
 
-// 引用欧洲出库订单生成调拨单
+// 引用欧洲出库订单生成调拨订单
 common.gen_transfer_order = function ($, data, response) {
     // 2、新增调拨订单逻辑(用于出库订单)：
     // 	2.1、检查该出库订单是否已存在调拨订单，不存在，则执行下列逻辑，已存在则跳过下列逻辑；
@@ -111,13 +102,11 @@ common.gen_transfer_order = function ($, data, response) {
 }
 
 
-// 撤销调拨单
+// 撤销和删除调拨订单
 common.cancel_transfer_order = function ($, data, response) {
     // 2、新增调拨订单逻辑：
     // 	2.1、调拨订单可单独操作取消发放；
     // 	2.2、出库订单在取消发放时，调拨订单应自动取消发放，并删除调拨单；
-
-
     var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询调拨订单数据
     if (dbrow) {
         if (dbrow.status == "Released") {

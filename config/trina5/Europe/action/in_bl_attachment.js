@@ -1,12 +1,12 @@
 // 提单附件相关方法集合
 
-// 根据欧洲订单生成提单附件表任务
+// 根据国内运单生成提单附件表任务
 tasks.cn_shipment_gen_bl = function ($, taskContext, args) {
     common.cn_shipment_gen_bl_attachemnt($);
 }
 tasks.cn_shipment_gen_bl.transaction = true;//加入事务控制
 
-// 根据欧洲订单生成提单附件表
+// 根据国内运单生成提单附件表方法
 common.cn_shipment_gen_bl_attachemnt = function ($) {
     var sql = "select distinct bl_no from tri_tm_shipment t1 where t1.sales_area='EU' and t1.shipment_type='3' and exists (select 1 from tri_tm_shipment_loadbox b1 where  b1.shipment_no=t1.shipment_no) and not exists (select 1 from tri_in_bl_attachment b2 where b2.bl_no=t1.bl_no)";
     var blRows = $.jdbcTemplate.queryForList(sql); // 查询数据

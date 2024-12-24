@@ -1,45 +1,4 @@
 
-// 保存运单方法-暂时没有使用
-actions.save_shipment = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-
-    var shipment_id = "";
-    rows.forEach(function (row) {
-        if (row.header.id) {//如果已经ID，则表示此单需要更新，如果没有，则需要新增
-            shipment_id = row.header.id;
-            row.header.last_update_date = $.now();
-            $.queryService.update("in_shipment_query", row);// 更新整行数据
-        }
-        else {
-            var rowHeaderNew = row.header;
-            $.queryService.insert("in_shipment", rowHeaderNew);
-            shipment_id = rowHeaderNew.id;
-            var lineList = common.arrayList();
-            row.lines.rows.forEach(function (line) {
-                var rowLineNew = line;
-                rowLineNew.shipment_id = rowHeaderNew.id;
-                rowLineNew.shipment_no = rowHeaderNew.shipment_no;
-                rowLineNew.last_update_date = $.now();
-                lineList.add(rowLineNew);
-            });
-            $.queryService.batchInsert("in_shipment_line", lineList);// 批量插入数据
-            var statusList = common.arrayList();
-            row.status.rows.forEach(function (statu) {
-                var rowStatusNew = statu;
-                rowStatusNew.shipment_id = rowHeaderNew.id;
-                rowStatusNew.shipment_no = rowHeaderNew.shipment_no;
-                statusList.add(rowStatusNew);
-            });
-            $.queryService.batchInsert("in_shipment_status", statusList);// 批量插入数据
-        }
-    });
-
-    var redirect = { path: '/l/in_shipment_page/edit?id=' + shipment_id }
-    response.code = 'redirect';
-    response.data = redirect;
-    response.message = '保存成功';
-}
 
 // 接口接收运单数据
 actions.in_shipment_insert = function ($, namespace, request, response) {
@@ -83,10 +42,10 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                 // 更新运单数据
                 rowNew.transport_mode = row.transportMode;//
                 rowNew.truck_mode = row.truckMode;
-                rowNew.total_qty = row.totalQty;
-                rowNew.total_volumn = row.totalVolumn;
-                rowNew.total_weight = row.totalWeight;
-                rowNew.total_mw = row.totalMw;
+                rowNew.total_qty = row.totalQty || 0;
+                rowNew.total_volumn = row.totalVolumn || 0;
+                rowNew.total_weight = row.totalWeight || 0;
+                rowNew.total_mw = row.totalMw || 0;
 
                 rowNew.source_location_name = row.sourLocationName;
                 rowNew.sour_location_type = row.sourLocationType;
@@ -317,7 +276,7 @@ actions.set_sh_dest_warehouse_code = function ($, namespace, request, reponse) {
     }
 }
 
-// 合计运单总数量、总体积、总重量、总功率
+// 合计明细到运单-合计运单总数量、总体积、总重量、总功率
 common.update_shipment_total = function ($, row) {
     // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
     var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_shipment_line where shipment_id = " + row.id + " "); // 查询数据
@@ -328,7 +287,7 @@ common.update_shipment_total = function ($, row) {
     $.queryService.update("in_shipment", row);// 更新整行数据
 }
 
-// 运单明细删除事件处理方法
+// 运单明细删除事件处理方法-删除明细时，释放订单行已发放数量
 eventHandlers.in_shipment_line_delete = function ($, event) {
     var data = event.data.data;
     var line_row;
@@ -378,16 +337,16 @@ common.update_order_line_loaded_qty = function ($, lineRow, orderLineRow) {
         orderLineRow = $.queryService.select("in_order_line_qty").eq("id", lineRow.order_line_id).find(); // 查询明细数据
     }
     var shipment_row = $.queryService.select("in_shipment").eq("id", lineRow.shipment_id).find(); // 查询数据
-    if (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.dest_location_type == "Customer") {
+    if (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.lane_type == "YardToCustomer" || shipment_row.lane_type == "TransferToCustomer" || shipment_row.lane_type == "direct" || shipment_row.lane_type == "transfer") {
         // 判断是否超额配载
         var loaded_qty = Number(orderLineRow.loaded_qty || 0) + Number(lineRow.qty);
         if (loaded_qty > orderLineRow.qty) {
             throw common.messageTransport($, "message.update_order_line_loaded_qty.loaded_qty_check", [orderLineRow.order_line_no], "订单行【{0}】超额配载。")
         }
-        $.queryService.createUpdate("in_order_line").set("loaded_qty", Number(orderLineRow.loaded_qty || 0) + Number(lineRow.qty)).eq("id", orderLineRow.id).update();
+        $.queryService.createUpdate("in_order_line").set("loaded_qty", loaded_qty).eq("id", orderLineRow.id).update();// 更新订单行已配载数量
         var order_judge = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(loaded_qty)loaded_qty from tri_in_order_line where order_id=" + lineRow.order_id); // 查询订单明细对应订单的总数量和已配载数据
-        var shipment_judge = $.jdbcTemplate.queryForList("select count(1) shipment_count from tri_in_shipment_line where order_id=" + lineRow.order_id); // 查询是否有订单行数据数据
-        if (order_judge[0].qty == order_judge[0].loaded_qty) {// 订单的已配载数量=订单数量则全部配载
+        var shipment_judge = $.jdbcTemplate.queryForList("select count(1) shipment_count from tri_in_shipment_line where order_id=" + lineRow.order_id); // 查询是否有运单行数据
+        if (order_judge[0].qty - order_judge[0].loaded_qty < 0.00000001) {// 订单的已配载数量=订单数量则全部配载。使用小于0.00000001判断，避免出现长尾小数不等的情况
             $.queryService.createUpdate("in_order").set("status", "Loaded").eq("id", lineRow.order_id).update();//订单数量=已配载数量，更新订单的状态为已配载
         } else if (shipment_judge[0].shipment_count > 0) {
             $.queryService.createUpdate("in_order").set("status", "Loading").eq("id", lineRow.order_id).update();//存在运单，更新订单的状态为部分配载

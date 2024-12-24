@@ -44,7 +44,8 @@
         </attribute>
         <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号"/>
         <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
-        <field use="lw-list-label" width="100" name="in_order_no" title="欧洲订单号"/>
+        <field use="lw-list-label" width="100" name="in_order_no" title="MU订单号"/>
+        <field use="lw-list-label" width="100" name="eu_order_process_label" title="MU处理状态"/>
         <field use="lw-list-label" width="120" name="current_node_label" title="当前节点"/>
         <field use="lw-list-label" width="120" name="pi_no" title="OPINO"/>
 <!--

@@ -1,4 +1,6 @@
-// 订单发放
+// 订单配载相关方法集合
+
+// 订单创建运单按钮点击方法
 actions.order_create_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -33,7 +35,7 @@ actions.order_create_shipment = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-// 订单行创建运单方法
+// 订单行创建运单按钮点击方法
 actions.order_line_create_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -159,7 +161,7 @@ common.get_loaction_type_by_lane_type = function (lane_type) {
     return return_map;
 }
 
-// 创建运单
+// 创建运单-公共方法
 common.create_shipment = function ($, location_type_map, aux, orderRow, lineRows, type) {
     if (!lineRows || lineRows.size() == 0) {
         throw common.messageTransport($, "message.order_create_shipment.lines_check", "已全部配载，无法生成运单。");
@@ -469,7 +471,7 @@ actions.shipment_add_order_line = function ($, namespace, request, response) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
 
-    var is_load = (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.dest_location_type == "Customer");
+    var is_load = (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.lane_type == "YardToCustomer" || shipment_row.lane_type == "TransferToCustomer" || shipment_row.lane_type == "direct" || shipment_row.lane_type == "transfer");
     // 判断选择的数据每一行的【行数量-已超额数量-本次配载数量】是否大于0，如果大于0，超额超额，给出错误提示
     var release_qty = 0;
     rows.forEach(function (row) {
