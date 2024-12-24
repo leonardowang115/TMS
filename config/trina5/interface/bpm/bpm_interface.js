@@ -61,7 +61,7 @@ function create_bpm_shipping_advice_head($,item) {
         bpm_shipping_advice_map.put('data_source',"BPM");//数据来源
         bpm_shipping_advice_map.put('bpm_shipping_advice_id',item.bpmId);//BPM ID
         bpm_shipping_advice_map.put('shipping_advice_no',item.bpmId);
-        // bpm_shipping_advice_map.put('bu',item.Bu);//BU
+        bpm_shipping_advice_map.put('execute_bu',item.executeBu);//BU
         bpm_shipping_advice_map.put('order_type',item.orderType);//订单类型
         bpm_shipping_advice_map.put('business_type',item.businessType);//业务类型
         bpm_shipping_advice_map.put('channel',item.channel);//销售类型
