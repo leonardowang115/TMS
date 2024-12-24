@@ -94,8 +94,8 @@ common.rma_order_status_forward_wms = function ($, orderList) {
             statusMap.put("whseid",aux.whseid); //仓库ID
             logger.info("==="+common.toJson(statusMap))
          //返回json
-         //var result = $.getSpringBean("AdapterProtocolService").output("", "order_status_forward_hih",statusMap);
-         var result='{"code":0,"msg":null,"data":{"code":0,"msg":"success"}}';
+         var result = $.getSpringBean("AdapterProtocolService").output("", "order_status_forward_hih",statusMap);
+         //var result='{"code":0,"msg":null,"data":{"code":0,"msg":"success"}}';
          logger.info("result==="+result);
          result= JSON.parse(result);      
          if(result.data.msg=="success"){
