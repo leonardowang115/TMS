@@ -27,10 +27,32 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
         logmsg("=========头数据=========" + bpm_shipping_advice_map);
         var bpm_shipping_advice_line_list=create_bpm_shipping_advice_lines($,lines,shipping_advice_no)
         logmsg("=========明细数据=========" + common.toJson(bpm_shipping_advice_line_list));
-            // 根据操作类型进行新增或修改操作
+        var ctr=0
+        var total_power=0
+        var total_weight=0
+        var total_pallets=0
+        var total_number=0
+        var total_volume=0
+        for(var i=0;i<bpm_shipping_advice_line_list.length;i++){
+            total_power+=parseInt(bpm_shipping_advice_line_list[i].power)
+            ctr+=parseInt(bpm_shipping_advice_line_list[i].ctr)
+            total_number+=parseInt(bpm_shipping_advice_line_list[i].qty)
+            total_weight+=parseInt(bpm_shipping_advice_line_list[i].gross_weight)
+            total_pallets+=parseInt(bpm_shipping_advice_line_list[i].pallets)
+            total_volume+=parseInt(bpm_shipping_advice_line_list[i].volume)
+        }
+        bpm_shipping_advice_map.ctr=ctr
+        bpm_shipping_advice_map.total_power=total_power
+        bpm_shipping_advice_map.total_number=total_number
+        bpm_shipping_advice_map.total_weight=total_weight
+        bpm_shipping_advice_map.total_pallets=total_pallets
+        bpm_shipping_advice_map.total_volume=total_volume
+
+        // 根据操作类型进行新增或修改操作
         logmsg("===syncIdentifier===" +item.syncIdentifier)
         if (item.syncIdentifier=='I') {
             logmsg("===新增数据===")
+
                 $.queryService.insert("tm_bpm_shipping_advice", bpm_shipping_advice_map);
                 $.queryService.batchInsert("tm_bpm_shipping_advice_line", bpm_shipping_advice_line_list);
                 code = "200";
