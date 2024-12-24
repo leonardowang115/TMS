@@ -185,7 +185,7 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                 rowNew.total_mw = row.totalMw || 0;
                 rowNew.agent_shipment_no = row.agentShipmentNo;
                 rowNew.agent_remark = row.agentRemark;
-
+                rowNew.lane_type = row.laneType;
                 rowNew.source_location_name = row.sourLocationName;
                 rowNew.sour_location_type = row.sourLocationType;
                 rowNew.sour_stock_code = row.sourStockCode;
@@ -203,13 +203,12 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                 // 订单信息查询和赋值
                 var orderRow = $.queryService.select("in_order").eq("order_no", row.lines[0].orderNo).find(); // 查询数据
                 if (orderRow) {
-                    rowNew.order_lane_type = orderRow.ori_order_type;
+                    rowNew.order_lane_type = orderRow.ori_lane_type;
                     rowNew.execute_bu = orderRow.bu;
                     rowNew.agent_id = orderRow.agent_id;
                     rowNew.agent_name = orderRow.agent_name;
                     rowNew.order_type = orderRow.order_type;
                     rowNew.business_type = orderRow.business_type;
-                    rowNew.lane_type = orderRow.lane_type;
                     rowNew.work_group = orderRow.work_group;
                     rowNew.truck_no = orderRow.truck_no;
                     rowNew.driver_name = orderRow.driver_name;

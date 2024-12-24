@@ -399,9 +399,3 @@ actions.modify_carrier = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-// 生成提单附件
-actions.gen_bl_attachemnt = function ($, namespace, request, response) {
-    common.cn_shipment_gen_bl_attachemnt($);
-    response.code = 'refresh';
-    response.message = '操作完成';
-}
