@@ -1,19 +1,10 @@
+// 欧洲订单发放方法集合
+
 var HTTPREQUEST = Java.type("jodd.http.HttpRequest");
 var ResponseData = Java.type("logwire.web.service.ResponseData");// 引用java的ResponseData类，创建响应【ResponseData】实例使用
 
-// 判断是否已与承运商对接
-common.judge_carrier_connected = function ($, agent_name) {
-    // 根据承运商查找承运商是否已配置外部系统
-    // 判断外部系统中是否配置了推送订单的接口
-    var s = $.queryService.select("md_external_system").eq("code", agent_name).find(); // 查询数据
-    if (s || s.is_active == "是") {
-        return true;
-    } else {
-        return true;
-    }
-}
 
-//获取海航（HIH）的token，在推送订单给海航时需要的token
+//获取海航（HIH）的token：在推送订单给海航时需要的token
 common.getHIHToken = function ($) {
     // 查询是否已经有token
     var token_row = $.queryService.select("adapter_token").eq("title", "订单推送海航Token").and("update_date >sysdate-1").find(); // 查询token数据
@@ -38,13 +29,28 @@ common.getHIHToken = function ($) {
     }
 }
 
+// 判断SO是否超量方法
+common.so_qty_check = function ($, order_no) {
+    var so_sql = "select so_no, so_qty, order_qty from ( select ol.so_no, sum(ol.qty) order_qty from tri_in_order_line ol left join tri_in_order b1 on b1.id = ol.order_id where b1.status in ( 'Loading', 'Loaded', 'Released' ) or b1.order_no = '" + order_no + "' group by ol.so_no ) t1 left join ( select b2.order_number, sum(ordered_quantity) so_qty from tri_tm_so_order_line sol left join tri_tm_so_order b2 on b2.header_id = sol.header_id where b2.order_number in ( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by b2.order_number ) b3 on t1.so_no = b3.order_number";
+    var soRows = $.jdbcTemplate.queryForList(so_sql); // 查询数据
+    soRows.forEach(function (soRow) {
+        if (!soRow.so_qty) {
+            throw common.messageTransport($, "message.so_qty_check.so_exists", [soRow.so_no], "未找到SO[{0}]。");
+        } else if (soRow.so_qty < soRow.order_qty) {
+            throw common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");
+        }
+    });
+}
+// 欧洲订单发放公共方法。1.已经配置了接口的将通过接口推送；2.所有发放的订单都会发送邮件
 common.in_order_release_common = function ($, row, response) {
     if (!response) {
         response = new ResponseData();
     }
     if ((row.agent_name || "") == "") {
-        throw row.order_no + "未填写承运商，不能发放。"
+        throw common.messageTransport($, "message.in_order_release.agent_check", "未填写承运商，不能发放。")
     }
+    common.so_qty_check($, row.order_no);
+
     // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
     var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
     if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
@@ -57,7 +63,7 @@ common.in_order_release_common = function ($, row, response) {
     common.send_release_email_to_carrier($, row);
 }
 
-// 运单查询订单发放
+// 订单查询订单发放按钮点击方法。1.调用欧洲订单发放公共方法；2.出库订单会判断生成调拨订单并发放。
 actions.in_order_release = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -71,7 +77,7 @@ actions.in_order_release = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-// 运单详情订单发放
+// 订单详情页面订单发放按钮点击方法
 actions.in_order_page_release = function ($, namespace, request, response) {
     actions.save_order($, namespace, request, response);
     var actionData = request.body;
@@ -79,8 +85,9 @@ actions.in_order_page_release = function ($, namespace, request, response) {
     rows.forEach(function (row1) {
         var row = row1.header;
         if ((row.agent_name || "") == "") {
-            throw row.order_no + "未填写承运商，不能发放。"
+            throw common.messageTransport($, "message.in_order_release.agent_check", "未填写承运商，不能发放。")
         }
+        common.so_qty_check($, row.order_no);
         // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
         var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
         if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
@@ -479,7 +486,7 @@ order_data_toJson_es_http = function ($, data) {
         line_row.productCategory3 = line.product_category3;
         line_row.power = line.power;
         line_row.pallets = line.pallets || 1;
-        line_row.qtyPerPallet =Math.round( line.qty_per_pallet || (line_row.qty/line_row.pallets));
+        line_row.qtyPerPallet = Math.round(line.qty_per_pallet || (line_row.qty / line_row.pallets));
         line_row.qty = line.qty;
         line_row.lineMw = line.line_mw;
         line_row.weight = line.weight || 0;

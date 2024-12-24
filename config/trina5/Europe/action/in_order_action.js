@@ -1,75 +1,10 @@
+// 欧洲订单方法集合
 
 // 导入方法引用包
 var ReportData = Java.type("logwire.core.meta.report.ReportData");
 var Maps = Java.type("com.google.common.collect.Maps");
 var Lists = Java.type("com.google.common.collect.Lists");
 var ListMapDataSource = Java.type("logwire.web.service.report.ListMapDataSource");
-
-
-// 完善订单信息、同时检验数据-根据各名称更新客户ID、货代ID、港口ID、发货地信息、收货地信息
-common.complete_order_information = function ($, order_row) {
-    var lineErrorMsg = "";
-    if (order_row.channel != "Distribution" && order_row.channel != "Utility") {
-        lineErrorMsg += "Chanel必须为Distribution或Utility；";
-    }
-    // 根据客户名称写入客户id，暂时不校验客户
-    var customer_rows = $.queryService.select("md_party").eq("name", order_row.customer_name).findAll(); // 查询数据
-    if (customer_rows.size() == 1) {
-        order_row.customer_id = customer_rows[0].id;
-    }
-    else {
-        // 暂时不校验客户
-        // lineErrorMsg += "查找客户【" + order_row.customer_name + "】出错，未维护客户或维护了相同的客户。";
-    }
-    // 货代导入非Direct to site delivery需要校验货代，根据货代名称写入货代id
-    if (order_row.agent_import != "Direct to site delivery") {
-        var agent_rows = $.queryService.select("md_party").eq("name", order_row.agent_name).findAll(); // 查询数据
-        if (agent_rows.size() == 1) {
-            order_row.agent_id = agent_rows[0].id;
-        }
-        else {
-            lineErrorMsg += "查找货代【" + order_row.agent_name + "】出错，未维护此货代；";
-        }
-    }
-    // 根据港口名称写入港口id
-    // var source_port_rows = $.queryService.select("md_port_query").eq("name", order_row.source_port_name).findAll(); // 查询数据
-    // if (source_port_rows.size() == 1) {
-    //     order_row.source_port_id = source_port_rows[0].id;
-    // }
-    // else {
-    //     lineErrorMsg += "查找港口【" + order_row.source_port_name + "】出错，未维护港口或维护了相同的港口。";
-
-    // }
-    // 根据发货地址名称写入发货地相关信息
-    // var sour_rows = $.queryService.select("md_location").eq("name", order_row.source_location_name).in("type", "location,transportation,warehouse").findAll(); // 查询数据
-    // if (sour_rows.size() == 1) {
-    //     order_row.source_location_id = sour_rows[0].id;
-    //     order_row.sour_location_country = sour_rows[0].iso1;
-    //     order_row.sour_location_postal = sour_rows[0].postal_code;
-    //     order_row.sour_location_description = sour_rows[0].description;
-    //     if (sour_rows[0].type == "warehouse") {
-    //         order_row.sour_stock_code = sour_rows[0].code;
-    //     }
-    // }
-    // else {
-    //     lineErrorMsg += "查找发货地址【" + order_row.source_location_name + "】出错，未维护地址或维护了相同的地址。";
-    // }
-    // 根据收货地址名称写入收货地相关信息
-    // var dest_rows = $.queryService.select("md_location").eq("name", order_row.dest_location_name).in("type", "location,transportation,warehouse").findAll(); // 查询数据
-    // if (dest_rows.size() == 1) {
-    //     order_row.dest_location_id = dest_rows[0].id;
-    //     order_row.dest_location_country = dest_rows[0].iso1;
-    //     order_row.dest_location_postal = dest_rows[0].postal_code;
-    //     order_row.dest_location_description = dest_rows[0].description;
-    //     if (dest_rows[0].type == "warehouse") {
-    //         order_row.dest_stock_code = dest_rows[0].code;
-    //     }
-    // }
-    // else {
-    //     lineErrorMsg += "查找收货地址【" + order_row.dest_location_name + "】出错，未维护地址或维护了相同的地址。";
-    // }
-    return lineErrorMsg;
-}
 
 // 合计订单总数量、总体积、总重量、总功率
 common.update_order_total = function ($, orderRow) {
@@ -85,7 +20,7 @@ common.update_order_total = function ($, orderRow) {
     }
 }
 
-// 接收订单数据-通过adapter接收订单数据
+// 接收订单数据-通过adapter接收订单数据(暂未使用)
 actions.in_order_interface_import = function ($, namespace, request, response) {
     var actionData = request.body;
     // var rows = actionData.selectedRows;
@@ -140,7 +75,6 @@ actions.in_order_interface_import = function ($, namespace, request, response) {
         rowOrderNew.dest_location_contact_tel = row.destLocationContactTel;
         rowOrderNew.dest_location_contact_email = row.destLocationContactEmail;
         rowOrderNew.owner_remark = row.ownerRemark;
-        common.complete_order_information($, rowOrderNew);
         $.queryService.insert("in_order", rowOrderNew);
         var lines = common.arrayList();
         row.orderLineList.forEach(function (line) {
@@ -172,22 +106,7 @@ actions.in_order_interface_import = function ($, namespace, request, response) {
     response.message = '推送成功';
 }
 
-//将字符串转换成二进制形式，中间用空格隔开
-common.strToBinary = function (str) {
-    var result = [];
-    var list = str.split("");
-    for (var i = 0; i < list.length; i++) {
-        if (i != 0) {
-            result.push(" ");
-        }
-        var item = list[i];
-        var binaryStr = item.charCodeAt().toString(2);
-        result.push(binaryStr);
-    }
-    return result.join("");
-}
-
-// 保存订单方法-新增和修改订单是保存
+// 保存订单方法-新增和修改订单时保存
 actions.save_order = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -207,8 +126,6 @@ actions.save_order = function ($, namespace, request, response) {
     */
     var order_id = "";
     rows.forEach(function (row) {
-        // row.header.email_content = common.strToBinary(row.header.email_content);
-        // row.header.email_content=new java.lang.String(row.header.email_content.getBytes("ISO-8859-1"), "UTF-8");
         if (row.header.id) {//如果已经有ID，则表示此单需要更新，如果没有，则需要新增
             order_id = row.header.id;
             row.header.last_update_date = $.now();
@@ -256,8 +173,8 @@ actions.save_order = function ($, namespace, request, response) {
 
 }
 
-// 新增订单附加方法-在新增时给业务最后更新时间默认为当前时间
-actions.new_order_save_append = function ($, namespace, request, response) {
+// 新增订单附加方法-在新增时默认值
+actions.new_order_defualt = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     response.setCode('dataset_set');
@@ -296,7 +213,7 @@ actions.new_order_defualt_inbound = function ($, namespace, request, response) {
     });
 }
 
-// 新增订单附加方法-入仓
+// 新增订单附加方法-出仓
 actions.new_order_defualt_outbound = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -317,7 +234,7 @@ actions.new_order_defualt_outbound = function ($, namespace, request, response) 
     });
 }
 
-// 新增订单附加方法-入仓
+// 新增订单附加方法-直发
 actions.new_order_defualt_direct = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -456,7 +373,6 @@ actions.batch_modify_line = function ($, namespace, request, response) {
     }
 }
 
-
 // 修改承运商
 actions.modify_carrier = function ($, namespace, request, response) {
     var actionData = request.body;
@@ -483,10 +399,3 @@ actions.modify_carrier = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-
-// 生成提单附件
-actions.gen_bl_attachemnt = function ($, namespace, request, response) {
-    common.cn_shipment_gen_bl_attachemnt($);
-    response.code = 'refresh';
-    response.message = '操作完成';
-}

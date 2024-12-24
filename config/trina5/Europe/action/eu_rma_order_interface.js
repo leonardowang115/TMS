@@ -73,7 +73,7 @@ httpHandlers.hih_to_tms_order_status= {
      common.insertInterfaceLogCommon ($,"tm_interface_log","hih_to_tms_order_status","欧洲-海航反馈RMA订单状态接口",jsonText,respData,"HIH")
     }
 }
-httpHandlers.hih_to_tms_order_status.user = "DEFAULT.ADMIN"
+httpHandlers.hih_to_tms_order_status.user = "DEFAULT.EDI"
 httpHandlers.hih_to_tms_order_status.transaction = true
 
 
@@ -94,8 +94,8 @@ common.rma_order_status_forward_wms = function ($, orderList) {
             statusMap.put("whseid",aux.whseid); //仓库ID
             logger.info("==="+common.toJson(statusMap))
          //返回json
-         //var result = $.getSpringBean("AdapterProtocolService").output("", "order_status_forward_hih",statusMap);
-         var result='{"code":0,"msg":null,"data":{"code":0,"msg":"success"}}';
+         var result = $.getSpringBean("AdapterProtocolService").output("", "order_status_forward_hih",statusMap);
+         //var result='{"code":0,"msg":null,"data":{"code":0,"msg":"success"}}';
          logger.info("result==="+result);
          result= JSON.parse(result);      
          if(result.data.msg=="success"){
@@ -205,7 +205,7 @@ httpHandlers.wms_to_tms_rma_order= {
     common.insertInterfaceLogCommon ($,"tm_interface_log","wms_to_tms_rma_order","欧洲-WMS下发RMA订单接口",jsonText,respData,"WMS")
    }
 }
-httpHandlers.wms_to_tms_rma_order.user = "DEFAULT.ADMIN"
+httpHandlers.wms_to_tms_rma_order.user = "DEFAULT.EDI"
 httpHandlers.wms_to_tms_rma_order.transaction = true
 
 
