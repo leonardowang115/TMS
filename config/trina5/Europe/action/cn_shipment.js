@@ -107,10 +107,27 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 }
                 rowOrderNew.order_type = "Module";
                 rowOrderNew.business_type = "Stock";// 备货
-                rowOrderNew.source_port_id = row.port_of_source_location_id;
-                rowOrderNew.source_port_name = row.port_of_source_location_name ? row.port_of_source_location_name.toUpperCase().replace("TRINA.", "") : "";// 国内发货港
-                rowOrderNew.discharge_port_id = row.dest_location_id
-                rowOrderNew.discharge_port_name = row.dest_location_name ? row.dest_location_name.toUpperCase().replace("TRINA.", ""):"";
+
+                // 国内发货港
+                var source_port = common.get_port_by_name($, row.source_location_name);
+                if (source_port.sucess) {
+                    rowOrderNew.source_port_id = source_port.id;
+                    rowOrderNew.source_port_name = source_port.name;
+                }
+                else {
+                    rowOrderNew.source_port_id = row.source_location_id;
+                    rowOrderNew.source_port_name = source_port.name;
+                }
+                // 卸货港
+                var discharge_port = common.get_port_by_name($, row.dest_location_name);
+                if (discharge_port.sucess) {
+                    rowOrderNew.discharge_port_id = discharge_port.id;
+                    rowOrderNew.discharge_port_name = discharge_port.name;
+                }
+                else {
+                    rowOrderNew.discharge_port_id = row.dest_location_id;
+                    rowOrderNew.discharge_port_name = discharge_port.name;
+                }
                 rowOrderNew.bl_no = row.bl_no;
                 rowOrderNew.total_mw = row.total_mw;
                 rowOrderNew.total_volume = row.volume;
@@ -165,8 +182,8 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                     rowLineNew.container_type = line.container_no;
                     rowLineNew.container_no = line.container_no;
                     rowLineNew.seal_no = line.sh__seal_no;
-                    rowLineNew.cn_source_port_id = line.sh__source_location_id;
-                    rowLineNew.cn_source_port_name = line.sh__source_location_name ? line.sh__source_location_name.toUpperCase().replace("TRINA.", "") : "";// 国内发货港
+                    rowLineNew.cn_source_port_id = rowOrderNew.source_port_id
+                    rowLineNew.cn_source_port_name = rowOrderNew.source_port_name// 国内发货港
                     rowLineNew.original_eta = line.sh__m_eta;// 原始预计到达日期
                     rowLineNew.latest_eta = line.sh__m_eta;// 最新预计到达日期
                     rowLineNew.source_port_etd = line.sh__m_etd;
@@ -207,6 +224,33 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
     });
 }
 
+
+common.get_port_by_name = function ($, port_name) {
+    common.getLogger("***日志示例***").info("port_name:" + port_name);
+    var port = common.hashMap()
+    if (port_name) {
+        var loc = port_name.toUpperCase().replace("TRINA.", "");
+        common.getLogger("***日志示例***").info("loc:" + common.toJson(loc));
+        var portRows = $.queryService.select("md_port_query").and("upper(name) like '%" + loc + "%'").findAll(); // 查询数据
+        
+        common.getLogger("***日志示例***").info("portRows:" + common.toJson(portRows));
+        if (portRows.size() > 0) {
+            port.sucess = true;
+            port.id = portRows[0].id;
+            port.name = portRows[0].name;
+        }
+        else {
+            port.sucess = false;
+            port.name = loc;
+        }
+    }
+    else {
+        port.sucess = false;
+        port.name = port_name;
+    }
+    common.getLogger("***日志示例***").info("port:" + common.toJson(port));
+    return port;
+}
 // 根据国内运单生产EU入库订单-按钮方法
 actions.cn_shipment_gen_eu_inbound_order = function ($, namespace, request, response) {
     var actionData = request.body;
@@ -268,9 +312,9 @@ actions.cn_shipment_gen_eu_direct_order = function ($, namespace, request, respo
         var boxRows = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", sh_no_array).findAll(); // 查找所有出库结果
         var piArray = common.arrayList();// 存放不同的PI
         boxRows.forEach(function (boxRow) {
-            common.getLogger("***日志***").info("boxRow:"+common.toJson(boxRow));
+            common.getLogger("***日志***").info("boxRow:" + common.toJson(boxRow));
             var pi_real = common.get_customer_pi_real(boxRow.pi_number);
-            common.getLogger("***日志***").info("pi_real:"+common.toJson(pi_real));
+            common.getLogger("***日志***").info("pi_real:" + common.toJson(pi_real));
             if (piArray.indexOf(pi_real) == -1) {
                 piArray.add(pi_real);
             }
@@ -318,10 +362,26 @@ common.cn_shipment_insert_direct = function ($, rows) {
     rowOrderNew.channel = row.sh__channel.trim().toUpperCase();
     rowOrderNew.order_type = "Module";
     rowOrderNew.business_type = row.sh__sales_area;// 备货
-    rowOrderNew.source_port_id = row.sh__port_of_source_location_id;
-    rowOrderNew.source_port_name = row.sh__port_of_source_location_name ? row.sh__port_of_source_location_name.toUpperCase().replace("TRINA.", "") : "";// 国内发货港
-    rowOrderNew.discharge_port_id = row.sh__dest_location_id;
-    rowOrderNew.discharge_port_name = row.sh__dest_location_name ? row.sh__dest_location_name.toUpperCase().replace("TRINA.", "") : "";
+    // 国内发货港
+    var source_port = common.get_port_by_name($, row.sh__source_location_name);
+    if (source_port.sucess) {
+        rowOrderNew.source_port_id = source_port.id;
+        rowOrderNew.source_port_name = source_port.name;
+    }
+    else {
+        rowOrderNew.source_port_id = row.source_location_id;
+        rowOrderNew.source_port_name = source_port.name;
+    }
+    // 卸货港
+    var discharge_port = common.get_port_by_name($, row.sh__dest_location_name);
+    if (discharge_port.sucess) {
+        rowOrderNew.discharge_port_id = discharge_port.id;
+        rowOrderNew.discharge_port_name = discharge_port.name;
+    }
+    else {
+        rowOrderNew.discharge_port_id = row.dest_location_id;
+        rowOrderNew.discharge_port_name = discharge_port.name;
+    }
     rowOrderNew.bl_no = row.sh__bl_no;
     rowOrderNew.customer_pi_no = row.pi_number;
     rowOrderNew.customer_pi_real = common.get_customer_pi_real(row.pi_number);
@@ -380,8 +440,8 @@ common.cn_shipment_insert_direct = function ($, rows) {
         rowLineNew.container_type = line.container_no;
         rowLineNew.container_no = line.container_no;
         rowLineNew.seal_no = line.sh__seal_no;
-        rowLineNew.cn_source_port_id = line.sh__source_location_id;
-        rowLineNew.cn_source_port_name = line.sh__source_location_name ? line.sh__source_location_name.toUpperCase().replace("TRINA.", "") : "";// 国内发货港
+        rowLineNew.cn_source_port_id = rowOrderNew.source_port_id
+        rowLineNew.cn_source_port_name = rowOrderNew.source_port_name// 国内发货港
         rowLineNew.original_eta = line.sh__m_eta;// 原始预计到达日期
         rowLineNew.latest_eta = line.sh__m_eta;// 最新预计到达日期
         rowLineNew.source_port_etd = line.sh__m_etd;
