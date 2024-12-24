@@ -734,6 +734,7 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
             oreMap.put("delivery_time",adviceDate.start_shipping_time);//货好日期（发运开始日期）
             oreMap.put("shipping_advice_no",adviceDate.shipping_advice_no);
             oreMap.put("shipping_advice_id",row.sale_notices_id);
+            oreMap.put("srm_shipment_no",row.shipment_no);//虚拟车次
             oreMap.put("execute_bu","TBU");//默认bo
          //===写入基础订单表===
           $.queryService.insert("tm_order_release", oreMap);   
@@ -805,7 +806,7 @@ actions.srm_cancel_create_order = function($, namespace, request, response) {
      //===循环处理车次信息====
      rows.forEach(function(row){
         
-        var oreDate =$.queryService.select("tm_order_release").eq("shipping_advice_id", row.sale_notices_id).find();
+        var oreDate =$.queryService.select("tm_order_release").eq("srm_shipment_no", row.shipment_no).find();
         if(oreDate!=null && oreDate.confirm_status!="NEW"){
             var args= [oreDate.order_no];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.order_no", args, "默认内容");   

@@ -183,6 +183,8 @@
         <dateTime name="f_eta" titleCode="model.tm_order_release.f_eta" nullable="true" primaryKey="false" verboseName="驳船预计到港时间"/>
         <string length="150" name="support_line" titleCode="model.tm_order_release.support_line" nullable="true" primaryKey="false" verboseName="线路"/>
         <decimal decimalPlaces="6" maxDigits="18" name="project_size" titleCode="model.tm_order_release.project_size" nullable="true" primaryKey="false" verboseName="项目容量"/>
+        <string length="200" name="srm_shipment_no" titleCode="model.tm_order_release.srm_shipment_no" nullable="true" primaryKey="false" verboseName="srm虚拟车次号"/>
+
 
     </fields>
 </model>
