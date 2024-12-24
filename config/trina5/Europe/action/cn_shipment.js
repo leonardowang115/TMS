@@ -388,7 +388,7 @@ common.cn_shipment_insert_direct = function ($, rows) {
         rowLineNew.source_port_atd = line.sh__m_atd;
         rowLineNew.customer_pi_no = line.pi_number;
         $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据 
-        $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).eq("shipment_no", line.shipment_no).update();// 更新国内运单数据的欧洲订单号字段
+        $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("shipment_no", line.shipment_no).update();// 更新国内运单数据的欧洲订单号字段
     });
     common.update_order_total($, rowOrderNew);
 }
