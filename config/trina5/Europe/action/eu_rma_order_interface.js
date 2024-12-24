@@ -73,7 +73,7 @@ httpHandlers.hih_to_tms_order_status= {
      common.insertInterfaceLogCommon ($,"tm_interface_log","hih_to_tms_order_status","欧洲-海航反馈RMA订单状态接口",jsonText,respData,"HIH")
     }
 }
-httpHandlers.hih_to_tms_order_status.user = "DEFAULT.ADMIN"
+httpHandlers.hih_to_tms_order_status.user = "DEFAULT.EDI"
 httpHandlers.hih_to_tms_order_status.transaction = true
 
 
@@ -205,7 +205,7 @@ httpHandlers.wms_to_tms_rma_order= {
     common.insertInterfaceLogCommon ($,"tm_interface_log","wms_to_tms_rma_order","欧洲-WMS下发RMA订单接口",jsonText,respData,"WMS")
    }
 }
-httpHandlers.wms_to_tms_rma_order.user = "DEFAULT.ADMIN"
+httpHandlers.wms_to_tms_rma_order.user = "DEFAULT.EDI"
 httpHandlers.wms_to_tms_rma_order.transaction = true
 
 
