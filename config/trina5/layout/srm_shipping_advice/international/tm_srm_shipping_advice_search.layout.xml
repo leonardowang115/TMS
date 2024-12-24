@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_srm_shipping_advice_search" title="国际支架发货通知" titleCode="layout.tm_srm_shipping_advice_search" use="lw-search-layout" query="tm_srm_shipping_advice_query" pageLayout="tm_pack_information_page" 
-keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_shipping_advice_line_search.refresh,tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh">
+keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_shipping_advice_line_search.refresh,tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh">
     <!-- 国际支架条件 -->
      <dataset name="tm_srm_shipping_advice_search" query="tm_srm_shipping_advice_query">
       <restriction order_type.eq.1="\国际支架" />
@@ -18,7 +18,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
     <dataset name="tm_srm_packing_search" query="tm_srm_packing" master="true" dynamic="true">
         <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
     </dataset>
-     <dataset name="tm_srm_shipment_search" query="tm_srm_shipment" master="true" dynamic="true">
+     <dataset name="tm_srm_shipment_out_search" query="tm_srm_shipment" master="true" dynamic="true">
         <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
     </dataset>
      <dataset name="tm_srm_shipment_add_search" query="tm_srm_shipment_add_query" master="true" dynamic="true">
@@ -86,7 +86,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                 <![CDATA[
                   EventBus.$emit('tm_srm_shipping_advice_line_search.refresh');
                   EventBus.$emit('tm_srm_packing_search.refresh');
-                  EventBus.$emit('tm_srm_shipment_search.refresh');
+                  EventBus.$emit('tm_srm_shipment_out_search.refresh');
                   EventBus.$emit('tm_srm_shipment_add_search.refresh');
                 ]]>
         </attribute>
@@ -126,7 +126,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
       <lw-list-footer pagingOptions="250,20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${ totle_weight.toFixed(3)}; 总体积=${ total_volume.toFixed(3)}; 塑料包材总含量=${ totle_plastic_packaging.toFixed(3)} " summaryFields="totle_weight,total_volume,totle_plastic_packaging" 
          aggregationFields="totle_weight||sum,total_volume||sum,totle_plastic_packaging||sum" />
 
-    <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_search,tm_srm_shipping_advice_line_search" />
+    <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_out_search,tm_srm_shipping_advice_line_search" />
 
     <lw-panel name="addPanel" dialogSize="large" dialogTitle="国际装箱资料" isDialog="true" isPanel="true" >
          <lw-tabs filter="IncludeFilter" _include="tm_pack_information_international" />

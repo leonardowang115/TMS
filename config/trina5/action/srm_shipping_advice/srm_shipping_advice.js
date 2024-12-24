@@ -478,8 +478,8 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
     for (var i = 0; i < rows.length; i++) {
         var row=rows[i].header //头数据 
          //查询托盘对应的装箱资料数据
-         var dataM =$.queryService.select("tm_srm_packing_query").eq("pallet_number", row.pallet_number).find();
-        //根据运单号分组
+         var dataM =$.queryService.select("tm_srm_packing_query").eq("pallet_number", row.pallet_number).eq("business_type",row.business_type_label).find();
+         //根据运单号分组
        if(dataM!=null) {
             if(dataM.st__shipment_no){
                 var args= [row.pallet_number];
@@ -608,66 +608,58 @@ actions.shipment_pallet_detailed = function($, namespace, request, response) {
 * @auth hss 20241202
 */
 actions.create_transfer_order_out = function($, namespace, request, response) {
-    logger.info("===================生成调拨单(国际)========================")
+    logger.info("===================生成调拨单========================")
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    var headMap = common.hashMap();
-    logger.info("国际========="+rows.size())
+    logger.info("国际、国际========="+rows.size())
     //===循环处理提交记录====
     rows.forEach(function(row){
+        var saleNoticesId = row.id;
+        var adMap = common.hashMap();//头
+         //查询调拨是否已经生成
+         var adviceList =$.queryService.select("tm_srm_shipping_advice").eq("shipping_advice_no", row.shipping_advice_no).
+                            eq("business_type","调拨业务").eq("order_type","国内支架").count();
+           if(adviceList>0){
+              throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.repeat"); 
+           }                  
          //生成发货通知表、托盘明细表、物料明细表
-         row.put("order_type","国内支架");//国际变成国内
+        if(row.order_type =="国际支架") {
+            row.put("order_type","国内支架");//国际变成国内
+        }
          row.put("business_type","调拨业务");//业务变成调拨
+         row.put("id",null);
+         adMap.putAll(row);
          //1、插入头数据
-         $.queryService.insert("tm_srm_shipping_advice", row); 
-         //2、查询物料明细,并插入
-         var linesList =$.queryService.select("tm_srm_shipping_advice_line").eq("shipping_advice_id", row.id).findAll();
-         $.queryService.batchInsert("tm_srm_shipping_advice_line", linesList);
-        //3、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
-        var palletLits =$.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).findAll();
-        $.queryService.insert("tm_srm_packing", packDate); 
-        //4、插入对应托盘料号
+         $.queryService.insert("tm_srm_shipping_advice", adMap); 
+        //2、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
+        var palletLits =$.queryService.select("tm_srm_packing").eq("sale_notices_id", saleNoticesId).findAll();
+        //3、插入对应托盘料号
         palletLits.forEach(function(aux){
+            var packId = aux.id;
+            var linList = common.arrayList();//明细
+             var srmMap = common.hashMap();//头
+                if(row.order_type =="国际支架") {
+                    aux.put("order_type","国内支架");//国际变成国内
+                }
+                aux.put("business_type","调拨业务");//业务变成调拨
+                aux.put("sale_notices_id",adMap.id);
+                aux.put("srm_shipment_id",null);//车次信息为空
+                aux.put("id",null);
+              srmMap.putAll(aux);
+            $.queryService.insert("tm_srm_packing", srmMap); 
             //查询装箱资料料号明细，并插入
-            var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
-            $.queryService.batchInsert("tm_srm_packing_line", data);
+            var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
+            linesList.forEach(function(line){
+                line.put("pack_information_id",adMap.id);
+                line.put("id",null);
+                linList.add(line);
+             });
+            $.queryService.batchInsert("tm_srm_packing_line", linList);
         });
      });
 }
 
-/**
-* 生成调拨单(国内)
-* 描述: 国内支架调拨只在对应的头下面复制生成明细，业务类型改为调拨业务。原明细保留
-* @param $
-* @auth hss 20241202
-*/
-actions.create_transfer_order_in = function($, namespace, request, response) {
-    logger.info("===================生成调拨单(国内)========================")
-    var queryService = $.getQueryService()
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-    logger.info("国内========="+rows.size())
-    //===循环处理提交记录====
-    rows.forEach(function(row){
-        //生成发货通知表、托盘明细表
-        //1、查询物料明细,并插入
-        var linesList =$.queryService.select("tm_srm_shipping_advice_line").eq("shipping_advice_id", row.id).findAll();
-        $.queryService.batchInsert("tm_srm_shipping_advice_line", linesList);
-        //3、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
-        var palletLits =$.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).findAll();
-        $.queryService.insert("tm_srm_packing", packDate); 
-        //4、插入对应托盘料号
-        palletLits.forEach(function(aux){
-            //查询装箱资料料号明细，并插入
-            var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
-            $.queryService.batchInsert("tm_srm_packing_line", data);
-        });
-        //业务类型改为调拨业务
-        $.queryService.createUpdate("tm_srm_packing").set("business_type", "调拨业务").eq("id", row.id).update();
-    });
-
-}
  
 /**
 * srm装箱更新
@@ -691,6 +683,9 @@ actions.srm_update_packing = function($, namespace, request, response) {
 /**
 * srm装箱更新-公共方法
 * 描述: TMS->SRM; TMS请求SRM接口,更新srm装箱表相关信息;
+       1、如果生成虚拟箱号/车次，先把对应的托盘从业务装箱表直接删除，同时更新中间表更新标识。
+       2、如果生成订单,则提示报错取消发放。
+       3、srm装箱资料接口需同时更新中间表和业务表, 更新标识置为空。
 * @param $ 
 * @auth hss 20241209
 */
@@ -710,13 +705,13 @@ common.srm_update_pack_information = function ($, srmP, status) {
 
   
 /**
-* srm发放--》发放(根据srm车次信息发放)
-* 描述: 选择车次信息,根据srm车次信息进行发放,生成运输订单(仅限国内, 国外生成order_base)
+* srm发放运输订单
+* 描述: 选择车次信息,根据srm车次信息进行发放,生成运输订单(仅限国内);一个车次生成一个运输订单
 * @param $
 * @auth hss 20241202
 */
 actions.srm_grant_create_order = function($, namespace, request, response) {
-    logger.info("===================开始执行》srm根据车次发放========================");
+    logger.info("===================开始执行》srm根据车次发放生成运输订单========================");
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -738,7 +733,7 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
             oreMap.put("arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
             oreMap.put("delivery_time",adviceDate.start_shipping_time);//货好日期（发运开始日期）
             oreMap.put("shipping_advice_no",adviceDate.shipping_advice_no);
-            oreMap.put("shipping_advice_id",adviceDate.id);
+            oreMap.put("shipping_advice_id",row.sale_notices_id);
             oreMap.put("execute_bu","TBU");//默认bo
          //===写入基础订单表===
           $.queryService.insert("tm_order_release", oreMap);   
@@ -753,8 +748,8 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
                 lineMap.put("order_release_id",oreMap.id);//运输订单关系
                 lineMap.put("order_no",oreMap.order_no);//运输订单
                 lineMap.put("pallet_number",aux.pallet_number);//托盘号
-                lineMap.put("shipping_advice_refer_id",row.order_type);//发货通知id
-                lineMap.put("shipping_advice_id",adviceDate.id);//
+                lineMap.put("business_type",aux.business_type);//业务类型
+                lineMap.put("shipping_advice_id",adviceDate.id);//发货通知id
                 lineMap.put("shipping_advice_no",adviceDate.shipping_advice_no);//发货通知单号
                 //提货地
                 var org = $.queryService.select("md_location").eq("description",aux.source_location_name).find(); 
@@ -797,13 +792,13 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
 
  
 /**
-* srm发放--》取消发放(根据srm车次信息取消发放)
-* 描述: 选择车次信息,根据srm车次信息进行取消发放,删除运输订单(仅限国内, 国外生成order_base)
+* srm取消发放运输订单
+* 描述: 选择车次信息,根据srm车次信息进行取消发放,删除运输订单(仅限国内)
 * @param $
 * @auth hss 20241202
 */
 actions.srm_cancel_create_order = function($, namespace, request, response) {
-    logger.info("===================开始执行》srm根据车次取消发放========================");
+    logger.info("===================开始执行》srm根据车次取消发放运输订单========================");
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -818,13 +813,150 @@ actions.srm_cancel_create_order = function($, namespace, request, response) {
          //根据车次查询托盘信息
          var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
          dataList.forEach(function(aux){
-             //删除运输订单明细
-             $.queryService.delete('tm_order_release_line').eq("pallet_number", aux.pallet_number).execute();
              //更新发放状态
              $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id).update();
          });
-         //===删除运输订单===
-         $.queryService.delete('tm_order_release').eq("id", oreDate.id).execute();
+          //删除运输订单明细
+          $.queryService.delete('tm_order_release_line').eq("order_release_id", oreDate.id).execute();
+          //===删除运输订单===
+          $.queryService.delete('tm_order_release').eq("id", oreDate.id).execute();
+          //更新车次表发放状态
+          $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", row.id).update();
+     });  
+      //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");     
+}  
+
+
+
+  
+/**
+* srm发放基础订单
+* 描述: 选择车次信息,根据srm车次信息进行发放,生成基础订单(仅限国际生成order_base);多个车次生成一个基础订单
+* @param $
+* @auth hss 20241223
+*/
+actions.srm_grant_create_order_base = function($, namespace, request, response) {
+    logger.info("===================开始执行》srm根据车次发放生成基础订单========================");
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var orl = rows.get(0);
+    var orbMap = common.hashMap();
+    var totleVolume=0,totleWeight=0;
+        orbMap.put("status","new");//状态默认新增
+        orbMap.put("order_type",orl.order_type);//订单类型
+        orbMap.put("business_type", orl.business_type);//业务类型
+        orbMap.put("project_code",orl.project_code);//项目编码
+        orbMap.put("project_name",orl.project_name);//项目名称
+        //查询发货通知单信息
+        var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", orl.sale_notices_id).find();
+        orbMap.put("customer",orl.customer_name);//客户名称
+        orbMap.put("inco_term",adviceDate.incoterm);//贸易条款
+        orbMap.put("project_size",adviceDate.project_size);//项目容量
+        orbMap.put("transport_mode",adviceDate.shipping_method);//运输方式
+        orbMap.put("arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
+       //orbMap.put("delivery_time",adviceDate.start_shipping_time);//货好日期（发运开始日期）
+        orbMap.put("shipping_advice_id",adviceDate.id);//发货通知
+        orbMap.put("execute_bu","TBU");//默认bo
+     //===写入基础订单表===
+      $.queryService.insert("tm_order_base", orbMap);  
+
+     //===循环处理车次信息====
+     var dataList;
+     rows.forEach(function(row){
+         //写入明细表,根据车次查询托盘信息
+         dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
+         dataList.forEach(function(aux){
+            var lineMap =common.hashMap();//明细
+            if(aux.grant_status=="已发放"){
+               var args= [aux.pallet_number];
+               throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.repeat", args, "默认内容"); 
+            }
+                lineMap.put("order_base_id",orbMap.id);//基础订单关系
+                lineMap.put("shipping_advice_id",aux.sale_notices_id);//发货通知id关系
+                lineMap.put("srm_shipment_no",row.shipment_no);//虚拟车次号
+                lineMap.put("shipping_advice_no",adviceDate.shipping_advice_no);//发货通知单号
+                lineMap.put("pallet_number",aux.pallet_number);//托盘号             
+                //提货地
+                var org = $.queryService.select("md_location").eq("description",aux.source_location_name).find(); 
+                if(org==null){
+                    var args= [aux.source_location_name];
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.location_name", args, "默认内容");   
+                }    
+                lineMap.put("source_location_id",org.id);//提货地id
+                lineMap.put("source_location_name",org.name);//提货地名称
+                lineMap.put("pallets",1);//总托数1
+                lineMap.put("volume_per_pallet",aux.volume_per_allet);//单个体积
+                lineMap.put("weight_per_pallet",aux.total_weight);//单个重量
+                lineMap.put("unit_length",aux.length);//长
+                lineMap.put("unit_width",aux.width);//宽
+                lineMap.put("unit_height",aux.height);//高
+                lineMap.put("total_weight",aux.total_weight);//总毛重
+                lineMap.put("execute_bu","TBU");//默认bo
+              $.queryService.insert("tm_order_base_line", lineMap);   
+            totleWeight =+ aux.total_weight;
+            totleVolume =+ aux.volume_per_allet;
+            //更新发放状态
+            $.queryService.createUpdate("tm_srm_packing").set("grant_status", "已发放").eq("id", aux.id).update();
+         });
+         //更新车次表发放状态
+         $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "已发放").eq("id", row.id).update();
+     });  
+     var upMap = common.hashMap();
+     upMap.put("weight_per_pallet",dataList.size()>0?dataList.get(0).total_weight:null);//单托重量
+     upMap.put("volume_per_pallet",dataList.size()>0?dataList.get(0).volume_per_allet:null);//单托体积
+     upMap.put("pallets",dataList.size());//托数
+     upMap.put("total_count",dataList.size());//数量
+     upMap.put("total_weight",totleWeight);//总重量  
+     upMap.put("total_volume",totleVolume);//总体积
+     //更新订单
+     $.queryService.createUpdate("tm_order_base").set(upMap).eq("id", orbMap.id).update()
+    //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");     
+}
+
+
+/**
+* srm取消发放基础订单
+* 描述: 选择车次信息,根据srm车次信息进行取消发放,删除基础订单(仅限国际)
+* @param $
+* @auth hss 20241202
+*/
+actions.srm_cancel_create_order_base = function($, namespace, request, response) {
+    logger.info("===================开始执行》srm根据车次取消发放基础订单========================");
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+     //===循环处理车次信息====
+     rows.forEach(function(row){
+         //查询明细数据
+         var orderBaseList =$.queryService.select("tm_order_base_line").eq("srm_shipment_no", row.shipment_no).findAll();
+         logger.info("orderBaseList=="+orderBaseList.size())
+          orderBaseList.forEach(function(ob){
+            var oreDate =$.queryService.select("tm_order_base").eq("id", ob.order_base_id).find();
+            if(oreDate!=null && oreDate.status!="new"){
+                var args= [oreDate.order_base_no];
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.order_no", args, "默认内容");   
+            }
+            //删除运输订单明细
+            $.queryService.delete('tm_order_base_line').eq("id", ob.id).execute();
+         });
+         //删除之后再查询
+         var orederBaseId = orderBaseList.size()==0?"":orderBaseList.get(0).order_base_id;
+         var orlines =$.queryService.select("tm_order_base_line").eq("order_base_id", orederBaseId).findAll();
+         if(orlines.size()==0 && orederBaseId!=""){
+            //===删除基础订单===
+            $.queryService.delete('tm_order_base').eq("id", orederBaseId).execute();
+         }
+          //根据车次查询托盘信息
+          var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
+          dataList.forEach(function(aux){
+             //更新发放状态
+             $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id).update();
+         });
           //更新车次表发放状态
           $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", row.id).update();
      });  

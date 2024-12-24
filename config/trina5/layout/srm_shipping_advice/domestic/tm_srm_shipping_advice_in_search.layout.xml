@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_srm_shipping_advice_in_search" title="国内支架发货通知" titleCode="layout.tm_srm_shipping_advice_in_search" use="lw-search-layout" query="tm_srm_shipping_advice_query" pageLayout="tm_pack_information_page" 
-keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_shipping_advice_line_search.refresh,tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh">
+keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_shipping_advice_line_search.refresh,tm_srm_packing_search.refresh,tm_srm_shipment_in_search.refresh">
     <!-- 国内支架条件 -->
      <dataset name="tm_srm_shipping_advice_in_search" query="tm_srm_shipping_advice_query">
       <restriction order_type.eq.1="\国内支架" />
@@ -18,7 +18,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
     <dataset name="tm_srm_packing_search" query="tm_srm_packing" master="true" dynamic="true">
         <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_in_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
     </dataset>
-     <dataset name="tm_srm_shipment_search" query="tm_srm_shipment" master="true" dynamic="true">
+     <dataset name="tm_srm_shipment_in_search" query="tm_srm_shipment" master="true" dynamic="true">
         <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_in_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
     </dataset>
       <dataset name="tm_srm_shipment_add_search" query="tm_srm_shipment_add_query" master="true" dynamic="true">
@@ -46,8 +46,25 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
             ]]>
         </attribute>
       </button>  
-       <button title="生成调拨单(国内)" use="lw-button"  event="action" action="create_transfer_order_in"  dialogSize="tiny" confirmMessage="确定生成调拨单吗！" afterActionEvents="tm_srm_shipping_advice_in_search.refresh"
-            titleCode="layout.tm_srm_shipping_advice_in_search.button.create_transfer_order_in" />   
+       <button title="生成调拨单(国内)" use="lw-button"  event="action" action="create_transfer_order_out"  dialogSize="tiny" confirmMessage="确定生成调拨单吗！" afterActionEvents="tm_srm_shipping_advice_in_search.refresh"
+            titleCode="layout.tm_srm_shipping_advice_in_search.button.create_transfer_order_out" >
+        <attribute name="enabledJs">
+            <![CDATA[
+              var ret = false, totle=0;
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (row.business_type=='销售业务') {
+                      totle = 0;
+                    }else{
+                      totle +=1;
+                    }
+                  })
+                }
+              if(totle==0){ret=true}
+              ret
+            ]]>
+        </attribute>
+        </button>       
       <lw-button-group title="导入导出" >
             <item title="导出托数据" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_pallet" />
             <item title="导出物料" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_goods" />
@@ -86,7 +103,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                 <![CDATA[
                   EventBus.$emit('tm_srm_shipping_advice_line_search.refresh');
                   EventBus.$emit('tm_srm_packing_search.refresh');
-                  EventBus.$emit('tm_srm_shipment_search.refresh');
+                  EventBus.$emit('tm_srm_shipment_in_search.refresh');
                   EventBus.$emit('tm_srm_shipment_add_search.refresh');
                 ]]>
         </attribute>
@@ -124,7 +141,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
       <lw-list-footer pagingOptions="250,20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${ totle_weight.toFixed(3)}; 总体积=${ total_volume.toFixed(3)}; 塑料包材总含量=${ totle_plastic_packaging.toFixed(3)} " summaryFields="totle_weight,total_volume,totle_plastic_packaging" 
          aggregationFields="totle_weight||sum,total_volume||sum,totle_plastic_packaging||sum" />
 
-      <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_search" />
+      <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_in_search" />
  
     <lw-panel name="addPanel" dialogSize="large" dialogTitle="国内装箱资料" isDialog="true" isPanel="true" >
          <lw-tabs filter="IncludeFilter" _include="tm_pack_information_domestic" />
