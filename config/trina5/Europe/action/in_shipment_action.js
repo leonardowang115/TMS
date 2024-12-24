@@ -1,45 +1,4 @@
 
-// 保存运单方法-暂时没有使用
-actions.save_shipment = function ($, namespace, request, response) {
-    var actionData = request.body;
-    var rows = actionData.selectedRows;
-
-    var shipment_id = "";
-    rows.forEach(function (row) {
-        if (row.header.id) {//如果已经ID，则表示此单需要更新，如果没有，则需要新增
-            shipment_id = row.header.id;
-            row.header.last_update_date = $.now();
-            $.queryService.update("in_shipment_query", row);// 更新整行数据
-        }
-        else {
-            var rowHeaderNew = row.header;
-            $.queryService.insert("in_shipment", rowHeaderNew);
-            shipment_id = rowHeaderNew.id;
-            var lineList = common.arrayList();
-            row.lines.rows.forEach(function (line) {
-                var rowLineNew = line;
-                rowLineNew.shipment_id = rowHeaderNew.id;
-                rowLineNew.shipment_no = rowHeaderNew.shipment_no;
-                rowLineNew.last_update_date = $.now();
-                lineList.add(rowLineNew);
-            });
-            $.queryService.batchInsert("in_shipment_line", lineList);// 批量插入数据
-            var statusList = common.arrayList();
-            row.status.rows.forEach(function (statu) {
-                var rowStatusNew = statu;
-                rowStatusNew.shipment_id = rowHeaderNew.id;
-                rowStatusNew.shipment_no = rowHeaderNew.shipment_no;
-                statusList.add(rowStatusNew);
-            });
-            $.queryService.batchInsert("in_shipment_status", statusList);// 批量插入数据
-        }
-    });
-
-    var redirect = { path: '/l/in_shipment_page/edit?id=' + shipment_id }
-    response.code = 'redirect';
-    response.data = redirect;
-    response.message = '保存成功';
-}
 
 // 接口接收运单数据
 actions.in_shipment_insert = function ($, namespace, request, response) {
@@ -317,7 +276,7 @@ actions.set_sh_dest_warehouse_code = function ($, namespace, request, reponse) {
     }
 }
 
-// 合计运单总数量、总体积、总重量、总功率
+// 合计明细到运单-合计运单总数量、总体积、总重量、总功率
 common.update_shipment_total = function ($, row) {
     // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
     var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_shipment_line where shipment_id = " + row.id + " "); // 查询数据
@@ -328,7 +287,7 @@ common.update_shipment_total = function ($, row) {
     $.queryService.update("in_shipment", row);// 更新整行数据
 }
 
-// 运单明细删除事件处理方法
+// 运单明细删除事件处理方法-删除明细时，释放订单行已发放数量
 eventHandlers.in_shipment_line_delete = function ($, event) {
     var data = event.data.data;
     var line_row;

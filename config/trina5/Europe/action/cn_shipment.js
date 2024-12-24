@@ -224,34 +224,6 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
     });
 }
 
-// 根据名称查找交通港
-common.get_port_by_name = function ($, port_name) {
-    common.getLogger("***日志示例***").info("port_name:" + port_name);
-    var port = common.hashMap()
-    if (port_name) {
-        var loc = port_name.toUpperCase().replace("TRINA.", "");
-        common.getLogger("***日志示例***").info("loc:" + common.toJson(loc));
-        var portRows = $.queryService.select("md_port_query").and("upper(name) like '%" + loc + "%'").findAll(); // 查询数据
-        
-        common.getLogger("***日志示例***").info("portRows:" + common.toJson(portRows));
-        if (portRows.size() > 0) {
-            port.sucess = true;
-            port.id = portRows[0].id;
-            port.name = portRows[0].name;
-        }
-        else {
-            port.sucess = false;
-            port.name = loc;
-        }
-    }
-    else {
-        port.sucess = false;
-        port.name = port_name;
-    }
-    common.getLogger("***日志示例***").info("port:" + common.toJson(port));
-    return port;
-}
-
 // 根据国内运单生产EU入库订单-按钮方法
 actions.cn_shipment_gen_eu_inbound_order = function ($, namespace, request, response) {
     var actionData = request.body;

@@ -2,8 +2,6 @@
 
 var ResponseData = Java.type("logwire.web.service.ResponseData");// 引用java的ResponseData类，创建响应【ResponseData】实例使用
 
-
-
 // 引用欧洲RMA订单生成欧洲订单-按钮触发方法
 // RMA订单查询页面
 actions.rma_order_gen_euorder_action = function ($, namespace, request, response) {
@@ -68,30 +66,6 @@ common.rma_order_gen_euorder = function ($, row, response) {
                     rowNew.dest_location_contact_tel = row.tele_phone1;
                     rowNew.dest_location_contact_email = row.email;
                     rowNew.dest_location_description = row.address;
-                    // rowNew.customer_pi_no = row.order__customer_pi_no;
-                    // rowNew.inco_term = row.order__inco_term;
-                    // rowNew.order_type = row.order__order_type;
-                    // rowNew.business_type = row.order__business_type;
-                    // rowNew.work_group = row.order__work_group;
-                    // rowNew.owner = row.order__owner;
-                    // rowNew.channel = row.order__channel;
-                    // rowNew.ship_line = row.order__ship_line;
-                    // rowNew.ship_name = row.order__ship_name;
-                    // rowNew.voyage_number = row.order__voyage_number;
-                    // rowNew.container_no = row.order__container_no;
-                    // rowNew.seal_no = row.order__seal_no;
-                    // rowNew.latest_eta = row.order__latest_eta;
-                    // rowNew.original_eta = row.order__original_eta;
-                    // rowNew.source_port_name = row.order__source_port_name;
-                    // rowNew.sour_location_type = row.order__sour_location_type;
-                    // rowNew.source_location_name = row.order__source_location_name;
-                    // rowNew.dest_location_type = row.order__dest_location_type;
-                    // rowNew.dest_location_name = row.order__dest_location_name;
-                    // rowNew.owner_remark = row.order__owner_remark;
-                    // rowNew.request_release_date = row.order__request_release_date;
-                    // rowNew.agent_import = row.order__agent_import;
-                    // rowNew.wms_stock = row.order__wms_stock;
-                    // rowNew.release_count = row.order__release_count;
                     $.queryService.insert("in_order", rowNew);
                     $.queryService.createUpdate("eu_rma_order").set("in_order_no", rowNew.order_no).set("is_push", "1").eq("id", row.id).update();// 更新是否推送标志未1（是）数据
 
@@ -116,34 +90,6 @@ common.rma_order_gen_euorder = function ($, row, response) {
                     lineNew.rma_whseid = lineRow.whse_id;
                     lineNew.rma_currency = lineRow.currency;
                     lineNew.rma_amount = lineRow.amount;
-                    // lineNew.releases_batch = row.releases_batch;
-                    // lineNew.request_release_date = row.request_release_date;
-                    // lineNew.so_no = row.so_no;
-                    // lineNew.so_line_no = row.so_line_no;
-                    // lineNew.product_id = row.product_id;
-                    // lineNew.product_category1 = row.product_category1;
-                    // lineNew.product_category2 = row.product_category2;
-                    // lineNew.product_category3 = row.product_category3;
-                    // lineNew.pallets = row.pallets;
-                    // lineNew.qty_per_pallet = row.qty_per_pallet;
-                    // lineNew.weight = row.weight;
-                    // lineNew.volumn = row.volumn;
-                    // lineNew.so_tax = row.so_tax;
-                    // lineNew.release_count = row.release_count;
-                    // lineNew.inter_company_po = row.inter_company_po;
-                    // lineNew.location = row.location;
-                    // lineNew.bl_no = row.bl_no;
-                    // lineNew.booking_no = row.booking_no;
-                    // lineNew.ship_line = row.ship_line;
-                    // lineNew.ship_name = row.ship_name;
-                    // lineNew.voyage_number = row.voyage_number;
-                    // lineNew.container_no = row.container_no;
-                    // lineNew.seal_no = row.seal_no;
-                    // lineNew.original_eta = row.original_eta;
-                    // lineNew.latest_eta = row.latest_eta;
-                    // lineNew.cn_source_port_id = row.cn_source_port_id;
-                    // lineNew.cn_source_port_name = row.cn_source_port_name;
-                    // lineNew.customer_pi_no = row.customer_pi_no;
                     $.queryService.insert("in_order_line", lineNew);
                 });
                 common.update_order_total($, rowNew);

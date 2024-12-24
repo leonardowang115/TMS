@@ -1,16 +1,12 @@
-/**
- * 下载附件接口
- * @param $
- * @param httpRequest
- * @param httpResponse
- */
+// 下载附件接口相关方法
+
+// 下载附件引用相关jar包
 var BASE64Decoder = Java.type("sun.misc.BASE64Decoder");
 var BASE64Encoder = Java.type("sun.misc.BASE64Encoder");
 var FileOutputStream = Java.type("java.io.FileOutputStream");
 var FileInputStream = Java.type("java.io.FileInputStream");
 var BufferedOutputStream = Java.type("java.io.BufferedOutputStream")
 var Document = Java.type("logwire.web.service.document.Document");
-
 
 /**
  * 下载单个文件
@@ -114,4 +110,3 @@ httpHandlers.download_file_list = function ($, httpRequest, httpResponse) {
 
 //使用示例： http://127.0.0.1:8080/handler/download_file_list?key=7567dd40ff904853cb3c89dd832654cb52229edc.xlsx&key=5ed72b6a8b3f8de4e0ce108cad4060bddb9e5435.xlsx
 httpHandlers.download_file_list.path = "/download_file_list";
-
