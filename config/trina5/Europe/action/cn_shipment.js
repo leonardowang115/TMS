@@ -280,7 +280,7 @@ actions.cn_shipment_gen_eu_direct_order = function ($, namespace, request, respo
         common.getLogger("***日志***").info("piArray:" + common.toJson(piArray));
         // 逐条PI处理
         piArray.forEach(function (pi_real) {
-            var piboxRows = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", sh_no_array).like("sh__pi_no", pi_real).findAll(); // 查找所有出库结果
+            var piboxRows = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", sh_no_array).like("pi_number", pi_real).findAll(); // 查找所有出库结果
             common.getLogger("***日志***").info("piboxRows:" + common.toJson(piboxRows));
             common.cn_shipment_insert_direct($, piboxRows);
         });
