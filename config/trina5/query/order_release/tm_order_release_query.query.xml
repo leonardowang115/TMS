@@ -4,4 +4,5 @@
     </item>
     <join fetch="code,name,province,city,district,description" localKey="source_location_id" model="md_location" name="sour" referKey="id"  title="起始地"/>
     <join fetch="code,name,province,city,district,description" localKey="dest_location_id" model="md_location" name="dest" referKey="id"  title="目的地"/>
+    <join fetch="shipping_advice_refer_id" localKey="shipping_advice_id" model="tm_scp_shipping_advice" name="sp" referKey="id" title="发货通知"/>
 </query>
