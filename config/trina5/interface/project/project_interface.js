@@ -55,11 +55,12 @@ actions.project_interface = function($, namespace, request, response){
             update_project_list.add(insert_project_map)
         }else{
             insert_project_map.put('project_code',data.projectCode)
+            insert_project_map.put('project_name',data.projectCode)
             insert_project_map.put('description',data.description)
             insert_project_map.put('is_active',data.isActive)
-            insert_project_map.put('data_source',"ERP")
             insert_project_map.put('effective_date',data.effectiveDate)
             insert_project_map.put('expiration_date',data.expirationDate)
+            insert_project_map.put('data_source',"ERP")
             insert_project_map.put('parent_value_set_name',data.parentValueSetName)
             insert_project_map.put('flex_value_rule_name',data.flexValueRuleName)
             insert_project_map.put('rule_description',data.ruleDescription)
@@ -79,7 +80,7 @@ actions.project_interface = function($, namespace, request, response){
             insert_project_list.add(insert_project_map)
         }
         if(update_project_list.length>0){
-            $.queryService.batchUpdate("md_project",update_project_list,"description","is_active","effective_date","expiration_date");
+            $.queryService.batchUpdate("md_project",update_project_list,"project_name","description","is_active","effective_date","expiration_date","currency_code","data_source","parent_value_set_name","flex_value_rule_name","rule_description","range","flex_value_low","flex_value_high","develop_regional_code","develop_regional_description","ledger_name","ledger_code","ledger_state","enabled_flag","last_update_date","set_of_books_id","organization_id");
             message = "修改成功";
             code = "200";
         }
