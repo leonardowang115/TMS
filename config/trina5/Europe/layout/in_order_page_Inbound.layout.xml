@@ -127,6 +127,8 @@
         <field use="lw-list-text" name="booking_no" title="订舱号" titleCode="layout.in_order_line_search.booking_no" width="100" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-date" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_line_search.source_port_etd" width="140" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'" editable="true" type="datetime"/>
         <field use="lw-list-date" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_line_search.source_port_atd" width="140" enabledJs="($$.in_order_page_Inbound.status||'New')=='New' &amp;&amp; this.pageMode!='view'" editable="true" type="datetime"/>
+        <field use="lw-list-date" name="original_eta" title="原始预计到达日期" titleCode="layout.in_order_line_search.original_eta" width="140" enabledJs="false" editable="true" type="date"/>
+        <field use="lw-list-date" name="latest_eta" title="最新预计到达日期" titleCode="layout.in_order_line_search.latest_eta" width="140" enabledJs="false" editable="true" type="date"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="lines"/>
     </div>
