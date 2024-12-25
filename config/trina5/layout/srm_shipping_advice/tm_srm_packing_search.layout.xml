@@ -6,17 +6,51 @@ keyFields="order_no,pallet_number" loadData="true" >
     <toolbar use="lw-search-form"> 
        <lw-button-group title="生成取消车次" >
          <item title="生成车次" event="action" action="create_srm_shipment" dialogSize="tiny" confirmMessage="确定生成SRM车次吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
-            titleCode="layout.tm_srm_packing_search.button.create_srm_shipment"/>
+            titleCode="layout.tm_srm_packing_search.button.create_srm_shipment">
+            <attribute name="enabledJs">
+              <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if (row.business_type !="调拨业务") {
+                          totle += 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
+                    }
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+            </attribute>
+          </item>
          <item title="取消车次"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
-            titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment"/>
+            titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment">
+              <attribute name="enabledJs">
+              <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if (row.business_type !="调拨业务") {
+                          totle += 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
+                    }
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+            </attribute>
+          </item>
           <item title="添加到车次" dialogSize="large" rawEvent="addSrmShipment.showDialog" >
             <attribute name="enabledJs">
               <![CDATA[
                   var ret = false, totle=0;
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
-                        if (row.st__shipment_no ==null || row.st__shipment_no =="") {
-                          totle = 0;
+                        if ((row.st__shipment_no ==null || row.st__shipment_no =="") && row.business_type !="调拨业务") {
+                          totle += 0;
                         }else{
                           totle +=1;
                         }
