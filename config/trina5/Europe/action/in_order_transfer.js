@@ -25,8 +25,6 @@ common.gen_transfer_order = function ($, data, response) {
         lineRows.forEach(function (lineRow) {
             // 对出库订单行判断，出库订单行上面的产品类型查询【标准流程->基础数据->物料->物料】根据名称查询，判断第一条数据的一级分类category1中是否包含“组件”字符串，包含则需要生成调拨单。特别的，如果找不到基础数据，也不生成调拨订单行。
             var products = $.queryService.select("md_product_query").eq("name", lineRow.product).findAll();
-            common.getLogger("***日志***").info("products:"+common.toJson(products));
-            common.getLogger("***日志***").info("indexOf:"+products[0].category1.indexOf("组件"));
             if (products.size() > 0 && products[0].category1.indexOf("组件") > -1) {
                 var lotArray = common.arrayList();
                 lotArray.add(lineRow.lot_no);

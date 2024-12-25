@@ -81,9 +81,12 @@ common.in_order_release_common = function ($, row, response) {
     if (!batch_check_map.sucess) {
         return batch_check_map;
     }
-    var so_check_map = common.order_so_qty_check($, row.order_no);
-    if (!so_check_map.sucess) {
-        return so_check_map;
+
+    if (!(row.lane_type == "Outbound" && row.channel == "RMA")) {// RMA出库不进行SO校验
+        var so_check_map = common.order_so_qty_check($, row.order_no);
+        if (!so_check_map.sucess) {
+            return so_check_map;
+        }
     }
     // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
     var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);

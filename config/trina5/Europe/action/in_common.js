@@ -159,14 +159,14 @@ common.get_agent_by_name = function ($, agent_name) {
 
 // 根据名称获取交通港基础数据
 common.get_port_by_name = function ($, port_name) {
-    common.getLogger("***日志示例***").info("port_name:" + port_name);
+    // 取值逻辑
+    // 1.本方法在引用国内的海运段运单生产欧洲订单时被调用
+    // 2.对交通港名称做预处理：将名称全部转换为大写，取消其中的“TRINA.”字符串
+    // 3.根据预处理后的交通港名称，查找【标准流程->基础数据->位置->交通港】基础数据，找到则Id和name取交通港基础数据第一条的ID、NAME，找不到则ID为空，名称使用预处理后的交通港名称。
     var port = common.hashMap()
     if (port_name) {
         var loc = port_name.toUpperCase().replace("TRINA.", "");
-        common.getLogger("***日志示例***").info("loc:" + common.toJson(loc));
         var portRows = $.queryService.select("md_port_query").and("upper(name) like '%" + loc + "%'").findAll(); // 查询数据
-
-        common.getLogger("***日志示例***").info("portRows:" + common.toJson(portRows));
         if (portRows.size() > 0) {
             port.sucess = true;
             port.id = portRows[0].id;
@@ -181,7 +181,6 @@ common.get_port_by_name = function ($, port_name) {
         port.sucess = false;
         port.name = port_name;
     }
-    common.getLogger("***日志示例***").info("port:" + common.toJson(port));
     return port;
 }
 
