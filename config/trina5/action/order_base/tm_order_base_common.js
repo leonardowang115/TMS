@@ -954,7 +954,7 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
         var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
         try {
             //调用提单信息回传接口
-            //adapterProtocolService.outputs(null, "blInformationReturn", list);
+            adapterProtocolService.outputs(null, "blInformationReturn", list);
         } catch (e) {
         }
     }

@@ -74,7 +74,10 @@
             <item title="异常管理" link="/l/tm_abnormal_event_search"/>
         </menu>
         <item title="四期运单" link="/l/tm_old_shipment_search"/>
-        <item title="接口日志" link="/l/tm_interface_log_search"/>
+        <menu title="接口日志管理" icon="list" order="10">
+            <item title="接口日志" link="/l/tm_interface_log_search"/>
+            <item title="CMS接口日志" link="/l/tm_cms_interface_log_search"/>
+        </menu>
     </menu>
     <menu title="改造后支架业务" icon="list" order="10">
         <menu title="基础数据" icon="address-book" order="10">
