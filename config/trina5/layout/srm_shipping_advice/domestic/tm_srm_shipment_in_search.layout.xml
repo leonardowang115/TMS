@@ -15,13 +15,17 @@ keyFields="shipment_no,batch_no" loadData="true">
             <attribute name="onClickJs">
                 <![CDATA[
                     $$.tm_srm_shipment_in_search.id=$.id;
+                    $$.tm_srm_shipment_in_search.business_type=$.business_type;
                       ]]>
             </attribute>
              <attribute name="auxJs">
                 <![CDATA[
-                    console.log("===auxJs====")
                     var id=$$.tm_srm_shipment_in_search.id;
-                    var aux={ids:id}
+                    var business_type = $$.tm_srm_shipment_in_search.business_type;
+                    var aux={
+                             ids:id,
+                             business_type:business_type
+                             }
                     aux;
                 ]]>
         </attribute>
