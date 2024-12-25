@@ -2,7 +2,25 @@
 <layout name="tm_pack_information_search" title="SRM装箱资料" titleCode="layout.tm_pack_information_search" use="lw-search-layout" query="tm_pack_information_query" pageLayout="tm_pack_information_page" 
 keyFields="order_no,pallet_number" loadData="true">
     <toolbar use="lw-search-form">
-      <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_pack_information_query/new"/>
+      <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_pack_information_query/new"/> -->
+       <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/tm_pack_information_query/delete" afterActionEvents="tm_pack_information_search.refresh,lines.refresh">
+        <attribute name="enabledJs">
+              <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if (row.data_source =="manual" && row.is_already !="Y") {
+                          totle += 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
+                    }
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+            </attribute>
+       </button>
       <lw-button-group title="导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\pack_information_import" noSelection="true"/>

@@ -10,7 +10,7 @@
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
                     if (row.processing_stage=='TRINA.SER_AUDIT' || row.processing_stage=='TRINA.LOG_AUDIT' || row.status=='ProcessingReject') {
-                      totle = 0;
+                      totle += 0;
                     }else{
                       totle +=1;
                     }
@@ -37,7 +37,7 @@
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
                     if ((row.status=='New' && row.processing_stage=='TRINA.SER_AUDIT') || row.status=='CustomsReject' || row.status=='PurchaseReject' || row.status=='LogisticsReject') {
-                      totle = 0;
+                      totle += 0;
                     }else{
                       totle +=1;
                     }
@@ -57,7 +57,7 @@
                     if ($.selection.length >=1){
                         $.selection.forEach(function(row) {
                           if (row.status=='Submitted' && row.processing_stage=='TRINA.LOG_AUDIT') {
-                            totle = 0;
+                            totle += 0;
                           }else{
                             totle +=1;
                           }
@@ -109,7 +109,7 @@
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
                     if ((row.status=='New' && row.processing_stage=='TRINA.LOG_AUDIT') || row.status=='LogisticsReject') {
-                      totle = 0;
+                      totle += 0;
                     }else{
                       totle +=1;
                     }
@@ -143,7 +143,7 @@
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
                         if (row.status=='Processing' && row.processing_stage=='TRINA.CUSTOMOS_AUDIT') {
-                          totle = 0;
+                          totle += 0;
                         }else{
                           totle +=1;
                         }
@@ -173,7 +173,7 @@
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
                         if (row.status=='Processing' && row.processing_stage=='TRINA.PUR_AUDIT') {
-                          totle = 0;
+                          totle += 0;
                         }else{
                           totle +=1;
                         }

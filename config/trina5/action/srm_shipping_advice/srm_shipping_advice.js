@@ -559,7 +559,7 @@ actions.pallet_line_view_detailed = function($, namespace, request, response) {
     var ids = aux.ids;
     var list = common.arrayList(); //list存放dataset数据集
     //查询托盘明细
-    var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", ids).findAll();
+    var data =$.queryService.select("tm_srm_packing_line").eq("pack_information_id", ids).findAll();
     logger.info(data.size())
     list.addAll(data)
     //查询参数返回给费用明细页面
@@ -585,10 +585,11 @@ actions.shipment_pallet_detailed = function($, namespace, request, response) {
     var actionData = request.body;
     var aux = actionData.aux;//获取弹出框数据
     var ids = aux.ids;
+    var business_type= aux.business_type;//业务类型
     var list = common.arrayList(); //list存放dataset数据集
     logger.info("ids==="+ids)
     //查询托盘明细
-    var data =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", ids).findAll();
+    var data =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", ids).eq("business_type",business_type).findAll();
     list.addAll(data)
     //查询参数返回给托盘明细页面
 	response.code = "dataset";
@@ -603,7 +604,8 @@ actions.shipment_pallet_detailed = function($, namespace, request, response) {
 
 /**
 * 生成调拨单(国际)
-* 描述: 国际支架调拨把发货通知的头和明细都复制到国内发货通知页面，业务类型改成调拨业务，订单类型改为国内支架
+* 描述: 国际支架调拨把发货通知的头和明细都复制到国内发货通知页面，业务类型改成调拨业务，订单类型改为国内支架;
+        多个发货通知单生成一个调拨单，发货通知单单头随机取一个，数量、体积等；
 * @param $
 * @auth hss 20241202
 */
@@ -611,29 +613,40 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
     logger.info("===================生成调拨单========================")
     var queryService = $.getQueryService()
     var actionData = request.body;
-    var rows = actionData.selectedRows;
-    logger.info("国际、国际========="+rows.size())
+    var aux = actionData.aux;//获取弹出框数据
+    var packList = aux.packList;//托盘信息
+    var rows = aux.srmList;//发货通知单
     //===循环处理提交记录====
+    var head = rows.get(0);
+    var adMap = common.hashMap();//头   
+    //查询调拨是否已经生成
+    var shippList =$.queryService.select("tm_srm_shipping_advice").eq("shipping_advice_no", head.shipping_advice_no).
+                                     eq("business_type","调拨业务").eq("order_type","国内支架").count();
+    logger.info("adviceList================"+shippList)
+     if(shippList>0){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.repeat"); 
+     }            
+    //生成发货通知表、托盘明细表、物料明细表
+   if(head.order_type =="国际支架") {
+      head.put("order_type","国内支架");//国际变成国内
+   }
+     head.put("business_type","调拨业务");//业务变成调拨
+    // head.put("id",null);
+    adMap.putAll(head);
+    adMap.put("id",null);
+    //1、插入头数据
+   $.queryService.insert("tm_srm_shipping_advice", adMap); 
+   
     rows.forEach(function(row){
         var saleNoticesId = row.id;
-        var adMap = common.hashMap();//头
-         //查询调拨是否已经生成
-         var adviceList =$.queryService.select("tm_srm_shipping_advice").eq("shipping_advice_no", row.shipping_advice_no).
-                            eq("business_type","调拨业务").eq("order_type","国内支架").count();
-           if(adviceList>0){
-              throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.repeat"); 
-           }                  
-         //生成发货通知表、托盘明细表、物料明细表
-        if(row.order_type =="国际支架") {
-            row.put("order_type","国内支架");//国际变成国内
-        }
-         row.put("business_type","调拨业务");//业务变成调拨
-         row.put("id",null);
-         adMap.putAll(row);
-         //1、插入头数据
-         $.queryService.insert("tm_srm_shipping_advice", adMap); 
         //2、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
-        var palletLits =$.queryService.select("tm_srm_packing").eq("sale_notices_id", saleNoticesId).findAll();
+        var palletLits;
+        logger.info("00=============="+packList.size())
+        if(packList.size() ==0){
+            palletLits = $.queryService.select("tm_srm_packing").eq("sale_notices_id", saleNoticesId).findAll();  
+        }else{
+            palletLits = packList;
+        }
         //3、插入对应托盘料号
         palletLits.forEach(function(aux){
             var packId = aux.id;
@@ -644,23 +657,61 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
                 }
                 aux.put("business_type","调拨业务");//业务变成调拨
                 aux.put("sale_notices_id",adMap.id);
-                aux.put("srm_shipment_id",null);//车次信息为空
                 aux.put("id",null);
               srmMap.putAll(aux);
             $.queryService.insert("tm_srm_packing", srmMap); 
+            logger.info("srmMap.id=============="+srmMap.id)
             //查询装箱资料料号明细，并插入
             var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
             linesList.forEach(function(line){
-                line.put("pack_information_id",adMap.id);
+                line.put("pack_information_id",srmMap.id);
                 line.put("id",null);
                 linList.add(line);
              });
             $.queryService.batchInsert("tm_srm_packing_line", linList);
         });
-     });
+    });
+    //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
 }
 
- 
+
+/**
+* 删除
+* 描述: 删除调拨通知单，根据勾选的调拨通知单或者托盘进行删除
+* @param $
+* @auth hss 20241202
+*/
+actions.srm_advice_delete = function($, namespace, request, response) {
+    logger.info("===================删除发货通知单========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    rows.forEach(function(row){
+         //查询托盘，如托盘已经发放或者生成车次，则需要先取消发放或取消生成车次
+        var palletLits = $.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).findAll();   
+        palletLits.forEach(function(aux){
+            var args =[aux.pallet_number];
+            if(aux.grant_status=="已发放"){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.grant", args, "默认内容"); 
+          
+            }else if(aux.st__shipment_no!=null && aux.business_type!="调拨业务"){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.shipment", args, "默认内容"); 
+            }
+          //1、删除托盘明细  
+          $.queryService.delete('tm_srm_packing_line').eq("pack_information_id", aux.id).execute();
+        });
+         //2、删除托盘信息
+        $.queryService.delete('tm_srm_packing').eq("sale_notices_id", row.id).execute();
+        //3、删除发货通知明细
+        $.queryService.delete('tm_srm_shipping_advice_line').eq("shipping_advice_id", row.id).execute();
+        //4、删除发货通知
+        $.queryService.delete('tm_srm_shipping_advice').eq("id", row.id).execute();
+
+    });
+}
+
 /**
 * srm装箱更新
 * 描述: TMS->SRM; TMS请求SRM接口,更新srm装箱表相关信息;
