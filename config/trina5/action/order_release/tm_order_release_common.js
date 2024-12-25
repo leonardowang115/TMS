@@ -258,6 +258,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("cost_center",panel.cost_center)
     update_map.put("project_id",panel.project_id)
     update_map.put("project_name",panel.project_name)
+    update_map.put("project_code",panel.project_code)
     update_map.put("supplier_id",panel.supplier_id)
     update_map.put("supplier_name",panel.supplier_name)
     update_map.put("source_location_id",panel.source_location_id)
