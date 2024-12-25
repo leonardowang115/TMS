@@ -696,7 +696,7 @@ actions.srm_advice_delete = function($, namespace, request, response) {
             if(aux.grant_status=="已发放"){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.grant", args, "默认内容"); 
           
-            }else if(aux.st__shipment_no!=null && aux.business_type!="调拨业务"){
+            }else if(aux.srm_shipment_id!=null && aux.business_type!="调拨业务"){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.shipment", args, "默认内容"); 
             }
           //1、删除托盘明细  
@@ -715,6 +715,9 @@ actions.srm_advice_delete = function($, namespace, request, response) {
 /**
 * srm装箱更新
 * 描述: TMS->SRM; TMS请求SRM接口,更新srm装箱表相关信息;
+       1、如果生成虚拟箱号/车次，先把对应的托盘从业务装箱表直接删除，同时更新中间表更新标识。
+       2、如果生成订单,则提示报错取消发放。
+       3、srm装箱资料接口需同时更新中间表和业务表, 更新标识置为空。
 * @param $ 
 * @auth hss 20241209
 */
@@ -726,6 +729,10 @@ actions.srm_update_packing = function($, namespace, request, response) {
     logger.info("国内========="+rows.size())
     //===循环处理提交记录====
     rows.forEach(function(row){
+        if(aux.grant_status=="已发放"){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_update_packing.grant", args, "默认内容"); 
+        }
+        
        //===调用公共方法====
        common.srm_update_pack_information ($, row, "dismiss");
     });
@@ -734,9 +741,6 @@ actions.srm_update_packing = function($, namespace, request, response) {
 /**
 * srm装箱更新-公共方法
 * 描述: TMS->SRM; TMS请求SRM接口,更新srm装箱表相关信息;
-       1、如果生成虚拟箱号/车次，先把对应的托盘从业务装箱表直接删除，同时更新中间表更新标识。
-       2、如果生成订单,则提示报错取消发放。
-       3、srm装箱资料接口需同时更新中间表和业务表, 更新标识置为空。
 * @param $ 
 * @auth hss 20241209
 */
