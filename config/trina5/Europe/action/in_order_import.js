@@ -2,34 +2,23 @@
 // 导入订单和明细
 actions.in_order_line_import = function ($, namespace, request, response) {
     var rows = request.body.selectedRows;//获取从excel导入的数据
-    // request.body.aux:{code=eu_order_line_import, action=eu_order_line_import, file=eu_order_line_import.xlsx=e4266f15e7828e7e945cc12d326f86ad91f7fd64.xlsx, _TX_CODE=, selectRows=[], _file_name=eu_order_line_import.xlsx, sheet=Sheet0, fileNames=[{fileName=eu_order_line_import.xlsx, code=e4266f15e7828e7e945cc12d326f86ad91f7fd64.xlsx}]}
-    var pageRows = request.body.aux.selectRows;//获取从页面的数据
+    var pageRows = request.body.aux.selectRows;//获取页面的数据
     var failCount = 0; //失败数量
     var errorMsg = ""; //错误信息，将所有错误提示归集到一条信息显示给用户
     var importNew = common.import_head($, "inOrder", request.body.aux.fileNames[0].code, request.body.aux.fileNames[0].fileName);
     var importlines = common.arrayList();// 导入记录明细list
 
+    // 如果没有数据，抛出异常
     if (rows.size() < 0) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
-    // var batchArray = common.arrayList();
+
     // 先全部进行数据校验
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
         var lineErrorMsg = common.order_import_check($, row);
-        // var batchMap = common.hashMap();
-        // batchMap.customer_pi_real = row.order__customer_pi_real;
-        // batchMap.lot_no = row.lot_no;
-        // if (batchArray.indexOf(batchMap) == -1) {
-        //     batchArray.add(batchMap);
-        //     var dbbatch = $.queryService.select("in_order_line_query").eq("order__customer_pi_real", row.order__customer_pi_real).eq("lot_no", row.lot_no).findAll(); // 查询数据
-        //     if (dbbatch.size() > 0) {
-        //         lineErrorMsg += common.messageTransport($, "message.order_import.db_batch_repeat_check", "batch已存在");
-        //     }
-        // } else {
-        //     lineErrorMsg += common.messageTransport($, "message.order_import.batch_repeat_check", "导入的batch重复");
-        // }
-        if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
+        // 如果有错误提示则错误行数+1，并将错误提示显示
+        if (lineErrorMsg && lineErrorMsg != "") {
             failCount++;
             errorMsg += "第" + row._row_num + 1 + "行 " + lineErrorMsg;
         }
@@ -37,24 +26,26 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         importlines.add(importLineNew);
     });
 
-
+    // 批量插入导入记录明细表数据
     $.doInNewTransactionWithoutResult(function (status) {
-        $.queryService.batchInsert("in_import_line", importlines);// 批量插入导入记录明细表数据
+        $.queryService.batchInsert("in_import_line", importlines);
     }, 3000);
 
+    // 如果有失败的数据，返回错误信息
     if (failCount > 0) {
         response.code = 'refresh';
         response.message = common.messageTransportArgs($, "message.order_import.check_message", "导入失败，共{0}条数据，其中{1}条校验失败。详细校验信息请进入“导入记录查询”页面中查看。", [rows.length, failCount]);
         return;
     }
 
+    // 遍历每一行数据
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
         var rowNew = common.hashMap();
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
         var orderRows;
         if (row.order__lane_type == "Outbound") {
-            // 出库订单-----使用excel导入订单数据：
+            // 出库订单
             // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI]
             // 1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
             orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); // 
@@ -64,7 +55,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             // 如果没有订单则新增，如果未发放的订单则更新其中一个，如果只有已发放的订单则更新，所以只需要找状态新增的订单
             orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); // 
         }
-
+        // 如果没有订单，新增订单
         if (orderRows.size() == 0) {
             rowNew.data_source = "input";
             rowNew.data_source_no = importNew.import_no;
@@ -112,9 +103,11 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             $.queryService.insert("in_order", rowNew);
 
         }
+        // 如果有多个订单，抛出异常
         else if (orderRows.size() > 1) {
             throw common.messageTransport($, "message.order_import.check_order_repeat", "系统已经存在多个订单。");
         }
+        // 如果有一个订单，更新订单
         else {
             rowNew = orderRows[0];
             if ((rowNew.status || "New") != "New") {
