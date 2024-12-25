@@ -12,23 +12,23 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     if (rows.size() < 0) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
-    var batchArray = common.arrayList();
+    // var batchArray = common.arrayList();
     // 先全部进行数据校验
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
         var lineErrorMsg = common.order_import_check($, row);
-        var batchMap = common.hashMap();
-        batchMap.customer_pi_real = row.order__customer_pi_real;
-        batchMap.lot_no = row.lot_no;
-        if (batchArray.indexOf(batchMap) == -1) {
-            batchArray.add(batchMap);
-            var dbbatch = $.queryService.select("in_order_line_query").eq("order__customer_pi_real", row.order__customer_pi_real).eq("lot_no", row.lot_no).findAll(); // 查询数据
-            if (dbbatch.size() > 0) {
-                lineErrorMsg += common.messageTransport($, "message.order_import.db_batch_repeat_check", "batch已存在");
-            }
-        } else {
-            lineErrorMsg += common.messageTransport($, "message.order_import.batch_repeat_check", "导入的batch重复");
-        }
+        // var batchMap = common.hashMap();
+        // batchMap.customer_pi_real = row.order__customer_pi_real;
+        // batchMap.lot_no = row.lot_no;
+        // if (batchArray.indexOf(batchMap) == -1) {
+        //     batchArray.add(batchMap);
+        //     var dbbatch = $.queryService.select("in_order_line_query").eq("order__customer_pi_real", row.order__customer_pi_real).eq("lot_no", row.lot_no).findAll(); // 查询数据
+        //     if (dbbatch.size() > 0) {
+        //         lineErrorMsg += common.messageTransport($, "message.order_import.db_batch_repeat_check", "batch已存在");
+        //     }
+        // } else {
+        //     lineErrorMsg += common.messageTransport($, "message.order_import.batch_repeat_check", "导入的batch重复");
+        // }
         if (lineErrorMsg && lineErrorMsg != "") {// 如果有错误提示则错误行数+1《并将错误提示显示》
             failCount++;
             errorMsg += "第" + row._row_num + 1 + "行 " + lineErrorMsg;
@@ -376,7 +376,6 @@ common.order_import_check = function ($, import_data) {
         if (import_data.lot_no) {
             var lotArray = common.arrayList();
             lotArray.add(import_data.lot_no)
-            common.getLogger("***日志示例***").info("lotArray:" + common.toJson(lotArray));
             batchArray = common.eu_wms_search_interface($, null, lotArray);
         } else if (import_data.releases_batch) {
             var releaseBatchPI = common.hashMap();
@@ -384,10 +383,8 @@ common.order_import_check = function ($, import_data) {
             releaseBatchPI.pi = import_data.order__customer_pi_real;
             var releaseBatchPIArray = common.arrayList();
             releaseBatchPIArray.add(releaseBatchPI)
-            common.getLogger("***日志示例***").info("releaseBatchPIArray:" + common.toJson(releaseBatchPIArray));
             batchArray = common.eu_wms_search_interface($, releaseBatchPIArray, null);
         }
-        common.getLogger("***日志示例***").info("batchArray:" + common.toJson(batchArray));
         if (batchArray && batchArray.size() > 0) {
             import_data.releases_batch = batchArray[0].releaseBatch;
             import_data.customer_pi_no = batchArray[0].pi;
@@ -408,12 +405,10 @@ common.order_import_check = function ($, import_data) {
         // 	3.4.2、根据查到的总部运单出库结果或总部运单明细，获取对应运单的海运信息：提单号、订舱号、箱封号、船公司、船名、航次、中国港口、中国港口etd、中国港口ata等信息；【多个随机取】
         var shipmentBoxArray = $.queryService.select("tm_shipment_loadbox").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
         var shipment_no;
-        common.getLogger("***日志示例***").info("shipmentBoxArray:" + common.toJson(shipmentBoxArray));
         if (shipmentBoxArray && shipmentBoxArray.size() > 0) {
             shipment_no = shipmentBoxArray[0].shipment_no;
         } else {
             var shipmentLineArray = $.queryService.select("tm_shipment_line").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
-            common.getLogger("***日志示例***").info("shipmentLineArray:" + common.toJson(shipmentLineArray));
             if (shipmentLineArray && shipmentLineArray.size() > 0) {
                 shipment_no = shipmentLineArray[0].shipment_no;
             }
