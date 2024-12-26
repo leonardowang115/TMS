@@ -138,7 +138,7 @@
     </button>
     <!-- 添加到运单：不同段类型不允许，非已发放且非部分配载不允许，入库不允许，直发未出港（运单数量=0）不允许 -->
     <button title="添加到运单" titleCode="layout.in_order_search.add_to_shipment" use="lw-button" permission="in_order_search/action/add_to_shipment" rawEvent="order_shipment_panel.showDialog" noSelection="false" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;} else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++;} else if (data.lane_type == 'Inbound' ){a++;} else if(data.lane_type == 'direct' &amp;&amp; data.shipment_line_count==0){a++}}); if($.selection.length==0){a++;} a==0" />
-    <button title="批量修改SO" titleCode="layout.in_order_search.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1" permission="in_order_search/action/batch_modify_so" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh">
+    <button title="批量修改SO" titleCode="layout.in_order_search.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" enabledJs="var a = 0; $.selection.forEach(function (data) {if(data.lane_type == 'transfer' || data.channel == 'RMA' || (data.data_source == 'TMS' &amp;&amp; data.lane_type == 'Inbound')){a++;}});if($.selection.length==0){a++;} a==0" permission="in_order_search/action/batch_modify_so" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh">
       <lw-form >
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
       </lw-form>

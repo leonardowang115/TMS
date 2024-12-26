@@ -450,7 +450,7 @@
   <choice category="business_type_eumu" seq="100" value="Sales" label="销售" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_eumu" seq="100" value="Transfer" label="调拨" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_eumu" seq="100" value="Return" label="退货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="business_type_eumu" seq="100" value="AfterSales" label="RMA" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_eumu" seq="100" value="AfterSales" label="售后" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_eumu" seq="100" value="Stock" label="备货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 附件类型 -->
   <!-- <choice category="attachment_type" seq="100" value="BL" label="提单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

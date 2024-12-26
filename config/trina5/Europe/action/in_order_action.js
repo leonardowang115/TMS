@@ -290,15 +290,25 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     var aux = actionData.aux;
     // 判断SO是否超量
     rows.forEach(function (row) {
-        if (row.status != "New") {
-            var resultMap = common.order_so_qty_check($, row.order_no);
+        if (row.status == "Released" || row.status == "Loading") {
+            if (row.lane_type == 'transfer' || row.channel == 'RMA' || (row.data_source == 'TMS' && row.lane_type == 'Inbound')) {
+                throw common.messageTransport($, "message.batch_modify_so.enable_checkenable_check", "调拨订单、RMA订单、备货订单不允许修改SO号。")
+            }
+            // else {
+            //     var resultMap = common.order_so_qty_check($, row.order_no);
+            //     if (!resultMap.sucess) {
+            //         throw resultMap.message;
+            //     }
+            // }
+        }
+        $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", row.id).update();// 更新数据
+        if (row.status == "Released" || row.status == "Loading") {
+            var resultMap = common.in_order_release_common($, row, response);
             if (!resultMap.sucess) {
                 throw resultMap.message;
             }
         }
     });
-
-    $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", rows[0].id).update();// 更新数据
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
@@ -317,6 +327,13 @@ actions.batch_modify_line = function ($, namespace, request, response) {
         var lineArray = common.arrayList();
         var current_qty = 0;
         rows.forEach(function (row) {
+            if (row.order__status == "Released" || row.order__status == "Loading") {
+                if (row.order__lane_type == 'transfer' || row.order__channel == 'RMA' || (row.order__data_source == 'TMS' && row.order__lane_type == 'Inbound')) {
+                    throw common.messageTransport($, "message.batch_modify_so.enable_checkenable_check", "调拨订单、RMA订单、备货订单不允许修改SO号。")
+                }
+            }
+
+
             lineArray.add(row.id);
             if (order_ids.indexOf(row.order_id) == -1) {
                 order_ids.add(row.order_id);
@@ -336,7 +353,7 @@ actions.batch_modify_line = function ($, namespace, request, response) {
         }
         var orders = $.queryService.select("in_order").in("id", order_ids).findAll(); // 查询数据
         orders.forEach(function (order) {
-            if (order.status == "New" || order.status == "Released") {
+            if (order.status == "Released" || order.status == "Loading") {
                 var resultMap = common.in_order_release_common($, order, response);
                 if (!resultMap.sucess) {
                     throw resultMap.message;
