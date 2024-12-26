@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="user" name="userQuery" verboseName="用户" verboseNameCode="model.user" excludeFields="password">
+  <item localKey="user_gid" model="md_user_organization" name="org" referKey="user_gid" title="用户组织机构明细">
+  </item>
+</query>
