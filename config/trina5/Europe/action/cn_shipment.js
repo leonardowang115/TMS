@@ -21,7 +21,7 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
         rmaArr.forEach(function (rma) {
             if (pattern.test(rma.customer_name.toUpperCase())) {// 满足单词边界校验正则表达式
                 $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "RMA").eq("id", rma.id).update();// 更新需备货数据RMA
-            }else{
+            } else {
                 $.queryService.createUpdate("tm_shipment").set("eu_order_stock", "N").eq("id", rma.id).update();// 无需备货
             }
         });
@@ -277,7 +277,7 @@ actions.cn_shipment_gen_eu_inbound_order = function ($, namespace, request, resp
         rmaArr.forEach(function (rma) {
             if (pattern.test(rma.customer_name.toUpperCase())) {// 满足单词边界校验正则表达式
                 $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "RMA").eq("id", rma.id).update();// 更新需备货数据RMA
-            }{
+            } {
                 $.queryService.createUpdate("tm_shipment").set("eu_order_stock", "N").eq("id", rma.id).update();// 无需备货
             }
         });
@@ -307,9 +307,10 @@ actions.cn_shipment_gen_eu_direct_order = function ($, namespace, request, respo
     var sh_no_array = common.arrayList();
     if (rows.size() > 0) {
         var sh_no_array = common.arrayList();// 存放shipment_no
+        var pattern = /\bRMA\b/;//单词边界校验正则表达式
         rows.forEach(function (row) {
-            // 客户名称包含“RMA”，或者包含“备货”的同时不包含“虚拟”
-            if (row.customer_name.toUpperCase().indexOf("RMA") > -1 || (row.customer_name.indexOf("备货") > -1 && row.customer_name.indexOf("虚拟") == -1)) {
+            // 客户名称包含“RMA”(进行单词边界判断），或者包含“备货”的同时不包含“虚拟”
+            if (pattern.test(row.customer_name.toUpperCase()) || (row.customer_name.indexOf("备货") > -1 && row.customer_name.indexOf("虚拟") == -1)) {
                 throw common.messageTransportArgs($, "common.cn_shipment_gen_eu_direct_order.rma_check", "运单【{0}】包含“RMA”或“备货”，不能生成直发订单", [row.shipment_no])
             }
             sh_no_array.add(row.shipment_no);
