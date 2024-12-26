@@ -512,7 +512,7 @@ common.so_order_header_order_number = function ($, orderNumber) {
                 oreMap.put("ship_from_org_code",row.shipFromOrgCode===undefined?"":row.shipFromOrgCode);//销售发货方
                 oreMap.put("ship_from_org_name",row.shipFromOrgName===undefined?"":row.shipFromOrgName);//销售发货方账套名
                 oreMap.put("data_source","ERP");//数据来源
-                oreMap.put("execute_bu",orgId);//执行BU
+                oreMap.put("execute_bu",row.orgId);//执行BU
             //查询数据是否存在，存在则更新数据。
             var oreDate = $.queryService.select("tm_so_order").eq("header_id", row.headerId).find();
             if(oreDate ==null){
@@ -593,7 +593,7 @@ common.so_order_line_header_list = function ($,  headerIdList) {
                 lineMap.put("first_oe_line_id",row.firstOeLineId);//订单行id
                 lineMap.put("last_oe_line_id",row.lastOeLineId);//订单行id
                 lineMap.put("data_source","ERP");//数据来源
-                lineMap.put("execute_bu",orgId);//执行BU
+                lineMap.put("execute_bu",row.orgId===undefined?"":row.orgId);//执行BU
             //查询数据是否存在，存在则更新数据。
             var lineDate = $.queryService.select("tm_so_order_line").eq("line_id", row.lineId).find();
             if(lineDate ==null){
