@@ -29,7 +29,7 @@ keyFields="order_no,pallet_number" loadData="true">
         <field use="lw-list-label" width="150" name="equipment" title="车型/箱型" titleCode="layout.tm_pack_information_domestic.field.equipment"/>
         <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_pack_information_domestic.field.package_type"/>
         <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_pack_information_domestic.field.total_weight"/>
-        <field use="lw-list-label" width="120" name="volume_per_allet" title="体积(m³)" titleCode="layout.tm_pack_information_domestic.field.volume_per_allet"/>
+        <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_pack_information_domestic.field.volume_per_pallet"/>
         <field use="lw-list-label" width="120" name="length" title="长" titleCode="layout.tm_pack_information_domestic.field.length"/>
         <field use="lw-list-label" width="120" name="width" title="宽" titleCode="layout.tm_pack_information_domestic.field.width"/>
         <field use="lw-list-label" width="120" name="height" title="高" titleCode="layout.tm_pack_information_domestic.field.height"/>

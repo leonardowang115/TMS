@@ -28,7 +28,7 @@
         <string length="200" name="equipment" titleCode="model.tm_srm_packing.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
         <string length="200" name="package_type" titleCode="model.tm_srm_packing.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.tm_srm_packing_line.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_allet" titleCode="model.tm_srm_packing_line.volume_per_allet" nullable="true" primaryKey="false" verboseName="体积"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_srm_packing_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.tm_srm_packing_line.length" nullable="true" primaryKey="false" verboseName="长"/>
         <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.tm_srm_packing_line.width" nullable="true" primaryKey="false" verboseName="宽"/>
         <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_srm_packing_line.height" nullable="true" primaryKey="false" verboseName="高"/>

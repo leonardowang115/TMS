@@ -83,7 +83,7 @@ httpHandlers.pack_information= {
               gkMap.put("equipment",equipment);//车型/箱型
               gkMap.put("package_type",packageType); //包装类型
               gkMap.put("total_weight",totalWeight); //毛重/按件
-              gkMap.put("volume_per_allet",volumePerPallet); //体积
+              gkMap.put("volume_per_pallet",volumePerPallet); //体积
               gkMap.put("length",length); //长
               gkMap.put("width",width);//长
               gkMap.put("height",height);//高

@@ -27,7 +27,7 @@
         <string length="200" name="equipment" titleCode="model.md_pack_information.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
         <string length="200" name="package_type" titleCode="model.md_pack_information.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.md_pack_information_line.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_allet" titleCode="model.md_pack_information_line.volume_per_allet" nullable="true" primaryKey="false" verboseName="体积"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.md_pack_information_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.md_pack_information_line.length" nullable="true" primaryKey="false" verboseName="长"/>
         <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.md_pack_information_line.width" nullable="true" primaryKey="false" verboseName="宽"/>
         <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.md_pack_information_line.height" nullable="true" primaryKey="false" verboseName="高"/>
