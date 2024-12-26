@@ -1,125 +1,209 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <menu>
-    <menu title="标准流程" icon="list" order="10">
-        <menu title="基础数据" icon="address-book" order="10">
-            <menu title="位置" icon="address-book" order="10">
-                <item title="位置" link="/l/md_location_search"/>
-                <item title="行政区" link="/l/md_division_search"/>
-                <item title="交通港" link="/l/md_port_search"/>
-                <item title="仓库库区" link="/l/md_warehouse_all_search"/>
-                <item title="运输地点" link="/l/md_transportation_search"/>
-            </menu>
-            <menu title="参与者" icon="address-book" order="10">
-                <item title="参与者" link="/l/md_party_search"/>
-                <item title="承运商" link="/l/md_carrier_search"/>
-                <item title="船公司" link="/l/md_shipowner_search"/>
-                <item title="产品供应商" link="/l/md_supplier_search"/>
-                <item title="客户" link="/l/md_customer_search"/>
-                <item title="司机" link="/l/md_driver_search"/>
-            </menu>
-            <menu title="联系人" icon="address-book" order="10">
-                <item title="联系人" link="/l/md_contact_search"/>
-                <item title="位置联系人" link="/l/md_location_contact_search"/>
-                <item title="参与者联系人" link="/l/md_party_contact_search"/>
-            </menu>
-            <menu title="组织机构" icon="address-book" order="10">
-                <item title="组织机构" link="/l/md_organization_search"/>
-                <item title="公司" link="/l/md_org_company_search"/>
-                <item title="事业部" link="/l/md_org_businessunit_search"/>
-                <item title="部门" link="/l/md_org_department_search"/>
-                <item title="工作组" link="/l/md_org_workinggroup_search"/>
-            </menu>
-            <menu title="运输工具" icon="address-book" order="10">
-                <item title="运输工具" link="/l/md_equipment_search"/>
-                <item title="车型" link="/l/md_equip_truck_search"/>
-                <item title="箱型" link="/l/md_equip_box_search"/>
-                <item title="车辆" link="/l/md_vehicle_search"/>
-            </menu>
-            <menu title="物料" icon="address-book" order="10">
-                <item title="物料" link="/l/md_product_search"/>
-                <item title="ERP物料" link="/l/md_product_erp_search"/>
-                <item title="PBI产品" link="/l/md_product_pbi_search"/>
-                <item title="MDM物料" link="/l/md_product_mdm_search"/>
-            </menu>
-            <item title="贸易条款" link="/l/md_inco_term_search"/>
-            <item title="结算公司" link="/l/md_clearing_company_search"/>
-            <item title="外部系统" link="/l/md_system_search"/>
-            <item title="车型装载配置" link="/l/md_model_load_configQuerySearch"/>
-            <item title="系统参数管理" link="/l/md_base_data_search"/>
-            <item title="项目信息管理" link="/l/md_project_search"/>
+    <menu title="组件" icon="list" order="10">
+        <menu title="运力管理" icon="list" order="10">
+            <item title="运力需求" link="/l/tm_transaction_demand_search"/>
         </menu>
         <menu title="发货通知" icon="list" order="10">
             <item title="BPM发货通知" link="/l/tm_bpm_shipping_advice_search_main"/>
-            <item title="SCP发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
-            <item title="SRM装箱资料表" link="/l/tm_pack_information_search"/>
+            <item title="组件发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
+            <!--<item title="SRM装箱资料表" link="/l/tm_pack_information_search"/>
             <item title="国际支架发货通知" link="/l/tm_srm_shipping_advice_search"/>
-            <item title="国内支架发货通知" link="/l/tm_srm_shipping_advice_in_search"/>
+            <item title="国内支架发货通知" link="/l/tm_srm_shipping_advice_in_search"/>-->
         </menu>
-        <item title="基础订单" link="/l/tm_order_base_search_main"/>
+        <menu title="基础订单" icon="list" order="10">
+            <item title="基础订单" link="/l/tm_order_base_search_main"/>
+            <item title="国际基础订单" link="/l/tm_order_base_search_main"/>
+        </menu>
+        <menu title="订舱委托" icon="list" order="10">
+            <item title="订舱委托" link="/l/tm_order_base_search_main"/>
+        </menu>
         <menu title="运输订单" icon="list" order="10">
-            <item title="运输订单" link="/l/tm_order_release_search"/>
-            <item title="CMBU运输订单" link="/l/tm_cmbu_order_release_search"/>
+            <item title="运输订单查询" link="/l/tm_order_release_search"/>
+            <item title="国际运输订单" link="/l/tm_order_release_search"/>
+            <item title="国内运输订单" link="/l/tm_order_release_search"/>
+           <!-- <item title="CMBU运输订单" link="/l/tm_cmbu_order_release_search"/>
             <item title="TBU运输订单" link="/l/tm_tbu_order_release_search"/>
             <item title="MMBU运输订单" link="/l/tm_mmbu_order_release_search"/>
             <item title="ESBU运输订单" link="/l/tm_esbu_order_release_search"/>
             <item title="SO订单" link="/l/tm_so_order_search"/>
-            <item title="RMA订单" link="/l/tm_rma_order_search"/>
+            <item title="RMA订单" link="/l/tm_rma_order_search"/-->>
         </menu>
-        <item title="运单" link="/l/tm_shipment_search"/>
-        <item title="结算单" link="/l/tm_settlement_search"/>
-        <item title="对账单" link="/l/tm_checkbook_search"/>
-        <item title="回单" link="/l/tm_order_pod_search"/>
-        <item title="运力需求" link="/l/tm_transaction_demand_search"/>
-        <menu title="异常管理" icon="list" order="10">
-            <item title="异常管理" link="/l/tm_abnormal_event_search"/>
+        <menu title="运单管理" icon="list" order="10">
+            <item title="运单查询" link="/l/tm_shipment_search"/>
+            <item title="国际运单" link="/l/tm_shipment_search"/>
+            <item title="国内运单" link="/l/tm_shipment_search"/>
         </menu>
-        <item title="四期运单" link="/l/tm_old_shipment_search"/>
-        <menu title="接口日志管理" icon="list" order="10">
+        <menu title="回单管理" icon="list" order="10">
+            <item title="国内回单" link="/l/tm_order_pod_search"/>
+        </menu>
+        <menu title="应付计费" icon="list" order="10">
+            <item title="运费结算单" link="/l/tm_settlement_search"/>
+            <item title="国际结算单" link="/l/tm_settlement_search"/>
+            <item title="国内结算单" link="/l/tm_settlement_search"/>
+            <item title="运费对账单" link="/l/tm_checkbook_search"/>
+            <item title="国际对账单" link="/l/tm_checkbook_search"/>
+            <item title="国内对账单" link="/l/tm_checkbook_search"/>
+        </menu>
+        <menu title="承运商协同" icon="list" order="10">
+            <item title="订舱委托" link="/l/tm_order_base_search_main"/>
+            <item title="国际运单" link="/l/tm_shipment_search"/>
+            <item title="国内运单" link="/l/tm_shipment_search"/>
+            <item title="国内回单" link="/l/tm_order_pod_search"/>
+            <item title="国际结算单" link="/l/tm_settlement_search"/>
+            <item title="国内结算单" link="/l/tm_settlement_search"/>
+        </menu>
+
+        <menu title="报表管理" icon="list" order="10">
+        </menu>
+        <menu title="日志管理" icon="list" order="10">
             <item title="接口日志" link="/l/tm_interface_log_search"/>
             <item title="CMS接口日志" link="/l/tm_cms_interface_log_search"/>
         </menu>
+
     </menu>
-    <menu title="改造后支架业务" icon="list" order="10">
-        <menu title="基础数据" icon="address-book" order="10">
-            <item title="供应商管理" link="/l/md_supplier_search"/>
-            <item title="承运商管理" link="/l/md_servprov_search"/>
-            <item title="交通港管理" link="/l/md_port_search"/>
-            <item title="运输地点管理" link="/l/md_transportation_search"/>
-            <item title="项目信息管理" link="/l/md_project_search"/>
-            <item title="系统参数管理" link="/l/md_base_data_search"/>
+    <menu title="支架" icon="list" order="10">
+        <menu title="运力管理" icon="list" order="10">
+            <item title="运力需求" link="/l/tm_transaction_demand_search"/>
         </menu>
-        <menu title="订单管理" icon="receipt" order="10">
-            <item title="支架订单" link="/l/tm_zj_order_release_search"/>
-            <item title="国内支架订单" link="/l/tm_zj_inland_order_release_search"/>
-            <item title="国际支架订单" link="/l/tm_zj_oversea_order_release_search"/>
+        <menu title="发货明细" icon="list" order="10">
+        </menu>
+        <menu title="发货通知" icon="list" order="10">
+            <item title="国际发货通知" link="/l/tm_srm_shipping_advice_search"/>
+            <item title="国内发货通知" link="/l/tm_srm_shipping_advice_in_search"/>
+        </menu>
+        <menu title="基础订单" icon="list" order="10">
+            <item title="国际基础订单" link="/l/tm_order_base_search_main"/>
+        </menu>
+        <menu title="订舱委托" icon="list" order="10">
+            <item title="订舱委托" link="/l/tm_order_base_search_main"/>
+        </menu>
+        <menu title="运输订单" icon="receipt" order="10">
+            <item title="运输订单查询" link="/l/tm_zj_order_release_search"/>
+            <item title="国际运输订单" link="/l/tm_zj_oversea_order_release_search"/>
+            <item title="国内运输订单" link="/l/tm_zj_inland_order_release_search"/>
         </menu>
         <menu title="运单管理" icon="shipping-fast" order="10">
-            <item title="支架运单" link="/l/tm_zj_shipment_search"/>
-            <item title="国内支架运单" link="/l/tm_zj_inland_shipment_search"/>
-            <item title="国际支架运单" link="/l/tm_zj_oversea_shipment_search"/>
+            <item title="运单查询" link="/l/tm_zj_shipment_search"/>
+            <item title="国际运单" link="/l/tm_zj_oversea_shipment_search"/>
+            <item title="国内运单" link="/l/tm_zj_inland_shipment_search"/>
         </menu>
-        <menu title="结算管理" icon="clipboard" order="10">
-            <!-- folder-open -->
-            <item title="支架结算单" link="/l/tm_zj_settlement_search"/>
-            <item title="国内支架结算单" link="/l/tm_zj_inland_settlement_search"/>
-            <item title="国际支架结算单" link="/l/tm_zj_oversea_settlement_search"/>
+        <menu title="回单管理" icon="list" order="10">
+            <item title="国内回单管理" link="/l/tm_order_pod_search"/>
+            <item title="国际回单管理" link="/l/tm_order_pod_search"/>
+        </menu>
+        <menu title="应付计费" icon="clipboard" order="10">
+            <item title="运费结算单" link="/l/tm_zj_settlement_search"/>
+            <item title="国内结算单" link="/l/tm_zj_inland_settlement_search"/>
+            <item title="国际结算单" link="/l/tm_zj_oversea_settlement_search"/>
+<!--
             <item title="支架补差费用审核" link="/l/tm_zj_settlementQuerySearch"/>
-            <item title="支架对账单" link="/l/tm_zj_checkbookQuerySearch"/>
+-->
+            <item title="运费对账单" link="/l/tm_zj_checkbookQuerySearch"/>
+            <item title="国际对账单" link="/l/tm_zj_checkbookQuerySearch"/>
+            <item title="国内对账单" link="/l/tm_zj_checkbookQuerySearch"/>
         </menu>
-        <item title="支架接口日志" link="/l/tm_zj_interface_log_search"/>
+        <menu title="承运商协同" icon="list" order="10">
+            <item title="订舱委托" link="/l/tm_order_base_search_main"/>
+            <item title="国际运单" link="/l/tm_zj_oversea_shipment_search"/>
+            <item title="国内运单" link="/l/tm_zj_inland_shipment_search"/>
+            <item title="国内回单" link="/l/tm_order_pod_search"/>
+            <item title="国际回单" link="/l/tm_order_pod_search"/>
+            <item title="国际结算单" link="/l/tm_zj_oversea_settlement_search"/>
+            <item title="国内结算单" link="/l/tm_zj_inland_settlement_search"/>
+        </menu>
+        <menu title="报表管理" icon="list" order="10">
+        </menu>
+        <menu title="日志管理" icon="list" order="10">
+            <item title="接口日志" link="/l/tm_zj_interface_log_search"/>
+        </menu>
     </menu>
     <menu title="Europe" icon="list" order="10">
-        <item title="订单查询" titleCode="menu.in_order_search" link="/l/in_order_search"/>
-        <item title="订单手明细" titleCode="menu.in_order_line_search" link="/l/in_order_line_search"/>
-        <item title="订单附件明细" titleCode="menu.in_order_attachment_search" link="/l/in_order_attachment_search"/>
-        <item title="提单附件查询" titleCode="menu.in_bl_attachment_search" link="/l/in_bl_attachment_search"/>
-        <item title="运单查询" titleCode="menu.in_shipment_search" link="/l/in_shipment_search"/>
-        <item title="运单明细查询" titleCode="menu.in_shipment_line_search" link="/l/in_shipment_line_search"/>
-        <item title="运单事件查询" titleCode="menu.in_shipment_status_search" link="/l/in_shipment_status_search"/>
-        <item title="导入记录" titleCode="menu.in_import_search" link="/l/in_import_search"/>
-        <item title="运单事件配置" titleCode="menu.in_shipment_status_config_search" link="/l/in_shipment_status_config_search"/>
-        <item title="欧洲全节点查询" titleCode="menu.eu_all_goods_view_search" link="/l/eu_all_goods_view_search"/>
+        <menu title="物流管理" titleCode="menu.distribution_managed" icon="list" order="10">
+            <item title="订单查询" titleCode="menu.in_order_search" link="/l/in_order_search"/>
+            <item title="订单手明细" titleCode="menu.in_order_line_search" link="/l/in_order_line_search"/>
+            <item title="提单附件查询" titleCode="menu.in_bl_attachment_search" link="/l/in_bl_attachment_search"/>
+            <item title="运单查询" titleCode="menu.in_shipment_search" link="/l/in_shipment_search"/>
+            <item title="欧洲全节点查询" titleCode="menu.eu_all_goods_view_search" link="/l/eu_all_goods_view_search"/>
+        </menu>
+        <menu title="外部数据" icon="list" order="10">
+
+        </menu>
+        <menu title="结算管理" icon="list" order="10">
+
+        </menu>
+        <menu title="日志管理" icon="list" order="10">
+
+        </menu>
+        <menu title="其他" titleCode="menu.other" icon="list" order="10">
+            <item title="订单附件明细" titleCode="menu.in_order_attachment_search" link="/l/in_order_attachment_search"/>
+            <item title="运单明细查询" titleCode="menu.in_shipment_line_search" link="/l/in_shipment_line_search"/>
+            <item title="运单事件查询" titleCode="menu.in_shipment_status_search" link="/l/in_shipment_status_search"/>
+            <item title="导入记录" titleCode="menu.in_import_search" link="/l/in_import_search"/>
+            <item title="运单事件配置" titleCode="menu.in_shipment_status_config_search" link="/l/in_shipment_status_config_search"/>
+        </menu>
+
 
     </menu>
-
+    <menu title="基础数据" icon="address-book" order="10">
+        <item title="参数配置" link="/l/md_base_data_search"/>
+        <menu title="组织机构" icon="address-book" order="10">
+            <item title="公司" link="/l/md_org_company_search"/>
+            <item title="事业部" link="/l/md_org_businessunit_search"/>
+            <item title="部门" link="/l/md_org_department_search"/>
+            <item title="工作组" link="/l/md_org_workinggroup_search"/>
+            <item title="汇总" link="/l/md_organization_search"/>
+        </menu>
+        <menu title="位置管理" icon="address-book" order="10">
+            <!--
+                            <item title="位置" link="/l/md_location_search"/>
+            -->
+            <item title="行政区" link="/l/md_division_search"/>
+            <item title="交通港" link="/l/md_port_search"/>
+            <item title="仓库库区" link="/l/md_warehouse_all_search"/>
+            <item title="运输地点" link="/l/md_transportation_search"/>
+        </menu>
+        <menu title="物料管理" icon="address-book" order="10">
+            <item title="ERP物料" link="/l/md_product_erp_search"/>
+            <item title="MDM物料" link="/l/md_product_mdm_search"/>
+            <item title="PBI产品" link="/l/md_product_pbi_search"/>
+            <item title="汇总" link="/l/md_product_search"/>
+        </menu>
+        <menu title="运输工具" icon="address-book" order="10">
+            <!-- <item title="运输工具" link="/l/md_equipment_search"/>-->
+            <item title="车型" link="/l/md_equip_truck_search"/>
+            <item title="箱型" link="/l/md_equip_box_search"/>
+            <item title="车辆" link="/l/md_vehicle_search"/>
+        </menu>
+        <menu title="参与者" icon="address-book" order="10">
+            <!--
+                            <item title="参与者" link="/l/md_party_search"/>
+            -->
+            <item title="物流供应商" link="/l/md_carrier_search"/>
+            <item title="产品供应商" link="/l/md_supplier_search"/>
+            <item title="客户信息" link="/l/md_customer_search"/>
+            <item title="船公司信息" link="/l/md_shipowner_search"/>
+            <item title="司机信息" link="/l/md_driver_search"/>
+        </menu>
+        <menu title="联系人" icon="address-book" order="10">
+            <item title="位置联系人" link="/l/md_location_contact_search"/>
+            <item title="参与者联系人" link="/l/md_party_contact_search"/>
+            <item title="汇总" link="/l/md_contact_search"/>
+        </menu>
+        <item title="贸易条款" link="/l/md_inco_term_search"/>
+        <item title="结算公司" link="/l/md_clearing_company_search"/>
+        <item title="外部系统" link="/l/md_system_search"/>
+        <item title="车型装载配置" link="/l/md_model_load_configQuerySearch"/>
+        <item title="项目信息管理" link="/l/md_project_search"/>
+    </menu>
+    <!--<menu title="系统管理" icon="list" order="10">
+        <item title="用户管理" link="/l/userSearch"/>
+        <item title="角色管理" link="/l/roleSearch"/>
+        <item title="权限管理" link="/l/permissionSearch"/>
+        <item title="参数配置" link="/l/md_base_data_search"/>
+    </menu>-->
+    <menu title="异常管理" icon="list" order="10">
+        <item title="异常管理" link="/l/tm_abnormal_event_search"/>
+    </menu>
+    <item title="四期运单" link="/l/tm_old_shipment_search"/>
 </menu>
