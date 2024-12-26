@@ -47,7 +47,7 @@
         <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_oversea_shipment_search.field.total_actual_cost"/>
         <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_zj_oversea_shipment_search.field.currency"/>
         <field use="lw-list-label" width="135" name="shipowner" title="船公司" titleCode="layout.tm_zj_oversea_shipment_search.field.shipowner"/>
-        <field use="lw-list-label" width="135" name="supplier" title="产品供应商" titleCode="layout.tm_zj_oversea_shipment_search.field.supplier"/>
+        <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="120" name="equipment" title="箱型" titleCode="layout.tm_zj_oversea_shipment_search.field.equipment"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_oversea_shipment_search.field.carrier"/>
         <field use="lw-list-label" width="135" name="local_etd" title="预计提货日期" type="date" titleCode="layout.tm_zj_oversea_shipment_search.field.local_etd"/>
