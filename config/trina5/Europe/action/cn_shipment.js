@@ -15,9 +15,19 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
         // 更新需备货数据：客户名称字段包含【RMA】或【备货】字符串，且销售类型为【Distribution】或【Utility】，且销售区域为欧洲eu，且为海运段的数据
         $.queryService.createUpdate("tm_shipment").set("eu_order_stock", "Y").set("eu_stock_type", "A").eq("is_old_system", "1").eq("eu_order_stock", "A").eq("shipment_type", "3").and("((upper(customer_name) LIKE '%RMA%' or customer_name LIKE '%备货%' or (sales_area='RMA' and upper(dest_location_name) like '%ROTTERDAM%')) and upper(channel) in ( 'DISTRIBUTION','UTILITY' ))").update();// 更新需备货数据
         // RMA：客户名称字段包含【RMA】字符串，且销售类型为【Distribution】或【Utility】，且销售区域为欧洲eu，且为海运段的数据
-        $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "RMA").eq("is_old_system", "1").eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) LIKE '%RMA%'  and upper(channel) in ( 'DISTRIBUTION','UTILITY' ) )").update();// 更新需备货数据
+        // $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "RMA").eq("is_old_system", "1").eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) LIKE '%RMA%'  and upper(channel) in ( 'DISTRIBUTION','UTILITY' ) )").update();// 更新需备货数据
+        var rmaArr = $.queryService.select("tm_shipment").eq("is_old_system", "1").eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) LIKE '%RMA%'  and upper(channel) in ( 'DISTRIBUTION','UTILITY' ) )").findAll(); // 查询数据
+        var pattern = /\bRMA\b/;//单词边界校验正则表达式
+        rmaArr.forEach(function (rma) {
+            if (pattern.test(rma.customer_name.toUpperCase())) {// 满足单词边界校验正则表达式
+                $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "RMA").eq("id", rma.id).update();// 更新需备货数据RMA
+            }else{
+                $.queryService.createUpdate("tm_shipment").set("eu_order_stock", "N").eq("id", rma.id).update();// 无需备货
+            }
+        });
         // Utility：客户名称字段不包含【RMA】、不包含【虚拟】、包含【备货】，且销售类型为【Utility】，且销售区域为欧洲eu，且为海运段的数据
         $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "BES").eq("is_old_system", "1").eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) not LIKE '%RMA%' and customer_name not LIKE '%虚拟%' and customer_name LIKE '%备货%' and upper(channel) = 'UTILITY')").update();// 更新需备货数据
+
         // Distribution-HIH：客户名称字段不包含【RMA】、不包含【虚拟】、包含【备货】，且销售类型为【DISTRIBUTION】，目的地为ROTTERDAM或KOPER，且销售区域为欧洲eu，且为海运段的数据
         $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "BHIH").eq("is_old_system", "1").eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) not LIKE '%RMA%' and customer_name not LIKE '%虚拟%' and customer_name LIKE '%备货%' and upper(channel) = 'DISTRIBUTION' and (upper(dest_location_name) like '%ROTTERDAM%' or upper(dest_location_name) like '%KOPER%'))").update();// 更新需备货数据
         // Distribution-VMR：客户名称字段不包含【RMA】、不包含【虚拟】、包含【备货】，且销售类型为【DISTRIBUTION】，目的地为ANTWERP，且销售区域为欧洲eu，且为海运段的数据
@@ -255,8 +265,23 @@ actions.cn_shipment_gen_eu_inbound_order = function ($, namespace, request, resp
 
         // 更新需备货数据：客户名称字段包含【RMA】或【备货】字符串，且销售类型为【Distribution】或【Utility】，且销售区域为欧洲eu，且为海运段的数据
         $.queryService.createUpdate("tm_shipment").set("eu_order_stock", "Y").set("eu_stock_type", "A").eq("bl_no", row.bl_no).eq("is_old_system", "1").eq("eu_order_stock", "A").eq("sales_area", "EU").eq("shipment_type", "3").and("((upper(customer_name) LIKE '%RMA%' or customer_name LIKE '%备货%' or (sales_area='RMA' and upper(dest_location_name) like '%ROTTERDAM%')) and upper(channel) in ( 'DISTRIBUTION','UTILITY' ))").update();// 更新需备货数据
+
+
+
         // RMA：客户名称字段包含【RMA】字符串，且销售类型为【Distribution】或【Utility】，且销售区域为欧洲eu，且为海运段的数据
-        $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "RMA").eq("is_old_system", "1").eq("bl_no", row.bl_no).eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) LIKE '%RMA%'  and upper(channel) in ( 'DISTRIBUTION','UTILITY' ) )").update();// 更新需备货数据
+        // $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "RMA").eq("is_old_system", "1").eq("bl_no", row.bl_no).eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) LIKE '%RMA%'  and upper(channel) in ( 'DISTRIBUTION','UTILITY' ) )").update();// 更新需备货数据
+
+        // RMA比较特殊，需要进行单词边界校验
+        var rmaArr = $.queryService.select("tm_shipment").eq("is_old_system", "1").eq("bl_no", row.bl_no).eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) LIKE '%RMA%'  and upper(channel) in ( 'DISTRIBUTION','UTILITY' ) )").findAll(); // 查询数据
+        var pattern = /\bRMA\b/;//单词边界校验正则表达式
+        rmaArr.forEach(function (rma) {
+            if (pattern.test(rma.customer_name.toUpperCase())) {// 满足单词边界校验正则表达式
+                $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "RMA").eq("id", rma.id).update();// 更新需备货数据RMA
+            }{
+                $.queryService.createUpdate("tm_shipment").set("eu_order_stock", "N").eq("id", rma.id).update();// 无需备货
+            }
+        });
+
         // Utility：客户名称字段包含【备货】字符串，且销售类型为【Utility】，且销售区域为欧洲eu，且为海运段的数据
         $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "BES").eq("is_old_system", "1").eq("bl_no", row.bl_no).eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) not LIKE '%RMA%' and customer_name not LIKE '%虚拟%' and customer_name LIKE '%备货%' and upper(channel) = 'UTILITY')").update();// 更新需备货数据
         // Distribution-HIH：客户名称字段包含【备货】字符串，且销售类型为【DISTRIBUTION】，目的地为ROTTERDAM或KOPER，且销售区域为欧洲eu，且为海运段的数据
