@@ -1,24 +1,79 @@
 <layout name="userPage" title="用户管理" titleCode="menu.user-management" use="lw-page-layout" query="userQuery" searchLayout="userSearch">
   <form patchType="addAfter" patchTarget="lw-form" use="lw-form" title="关联信息">
-    <field colspan="8" name="carrier_name" title="承运商" use="lw-auto" api="md_carrier_query/auto" selectionOnly="true" required="true">
-      <attribute name="changedJs">
-        <![CDATA[
-        var carrier = $.carrier;
-        var carrier_code = $.carrier_code;
-        var carrier_name = $.carrier_name;
-        var carrier_fullname = $.carrier_fullname;
-        if(carrier_name == '' || carrier_name == null || carrier_name == undefined){
-          $.carrier = '';
-          $.carrier_code = '';
-          $.carrier_fullname = '';
-        }
-        ]]>
-      </attribute>
-      <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
-      <attribute name="matchFields" value="code,name"/>
-      <attribute name="copyFrom" value="id,code,name,fullname"></attribute>
-      <attribute name="copyTo" value="carrier,carrier_code,carrier_name,carrier_fullname"></attribute>
-    </field>
-    <field colspan="8" name="carrier_fullname" title="承运商全称" use="lw-text" enabled="false"/>
+    <form use="lw-form" title="关联承运商" visibleJs="console.log('$$====',$$);$$.userPage.default_role_gid=='DEFAULT.SERVPROV_PORTAL'">
+      <field colspan="8" name="carrier_name" title="承运商" use="lw-auto" api="md_carrier_query/auto" selectionOnly="true" required="true">
+        <attribute name="changedJs">
+          <![CDATA[
+          var carrier = $.carrier;
+          var carrier_code = $.carrier_code;
+          var carrier_name = $.carrier_name;
+          var carrier_fullname = $.carrier_fullname;
+          if(carrier_name == '' || carrier_name == null || carrier_name == undefined){
+            $.carrier = '';
+            $.carrier_code = '';
+            $.carrier_fullname = '';
+          }
+          ]]>
+        </attribute>
+        <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
+        <attribute name="matchFields" value="code,name"/>
+        <attribute name="copyFrom" value="id,code,name,fullname"></attribute>
+        <attribute name="copyTo" value="carrier,carrier_code,carrier_name,carrier_fullname"></attribute>
+      </field>
+      <field colspan="8" name="carrier_fullname" title="承运商全称" use="lw-text" enabled="false"/>
+    </form>
+    <form use="lw-form" title="组织机构" visibleJs="$$.userPage.default_role_gid!='DEFAULT.SERVPROV_PORTAL'">
+      <lw-wrapper title="组织机构" titleCode="model.md_user_organization">
+        <lw-row style="margin-bottom: 6px">
+          <lw-wrapper colspan="12">
+            <lw-button event="addItem" targetSubDatasetName="org" title="添加行" titleCode="client.add-row"/>
+            <lw-button event="removeItem" targetSubDatasetName="org" title="删除行" titleCode="client.remove-row"/>
+          </lw-wrapper>
+        </lw-row>
+        <lw-raw-item-list name="org" subDatasetName="org" multiple="true" height="300">
+          <lw-list-auto name="business_unit_code" width="300px" title="事业部" titleCode="model.md_user_organization.business_unit_code" valueField="code" api="md_org_businessunit_query/auto" suggestionWidth="300px" autoCopy="false" required="true">
+            <attribute name="matchFields" value="code,name"/>
+            <attribute name="copyFrom" value="code,name,owner_code,owner_name"/>
+            <attribute name="copyTo" value="business_unit_code,business_unit_name,company_code,company_name"/>
+            <attribute name="changedJs">
+              <![CDATA[
+                $.working_group_code = '';
+                $.working_group_name = '';
+                $.department_code = '';
+                $.department_name = '';
+              ]]>
+            </attribute>
+          </lw-list-auto>
+
+          <lw-list-auto name="department_code" width="300px" title="部门" titleCode="model.md_user_organization.department_code" valueField="code" api="md_org_department_query/auto" suggestionWidth="300px" autoCopy="false" dynamic="true" enabledJs="var ena = true; if($.business_unit_code == null || $.business_unit_code == '' || $.business_unit_code == undefined){ena = false} ena;">
+            <attribute name="matchFields" value="code,name"/>
+            <attribute name="copyFrom" value="code,name"/>
+            <attribute name="copyTo" value="department_code,department_name"/>
+            <attribute name="restriction">
+              <![CDATA[
+                md_org_department_query.owner_code = '<%=$.business_unit_code%>'
+              ]]>
+            </attribute>
+            <attribute name="changedJs">
+              <![CDATA[
+                $.working_group_code = '';
+                $.working_group_name = '';
+              ]]>
+            </attribute>
+          </lw-list-auto>
+
+          <lw-list-auto name="working_group_code" width="300px" title="工作组" titleCode="model.md_user_organization.working_group_code" valueField="code" api="md_org_workinggroup_query/auto" suggestionWidth="300px" autoCopy="false" dynamic="true" enabledJs="var ena = true; if($.department_code == null || $.department_code == '' || $.department_code == undefined){ena = false} ena;">
+            <attribute name="matchFields" value="code,name"/>
+            <attribute name="copyFrom" value="code,name"/>
+            <attribute name="copyTo" value="working_group_code,working_group_name"/>
+            <attribute name="restriction">
+              <![CDATA[
+                md_org_workinggroup_query.owner_code = '<%=$.department_code%>'
+              ]]>
+            </attribute>
+          </lw-list-auto>
+        </lw-raw-item-list>
+      </lw-wrapper>
+    </form>
   </form>
 </layout>

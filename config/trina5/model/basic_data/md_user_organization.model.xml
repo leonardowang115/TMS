@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="用户组织机构明细">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <choice titleCode="model.user_gid" length="100" name="user_gid" nullable="true" primaryKey="false" verboseName="用户gid"/>
+        <string decimalPlaces="0" length="200" name="company_code" titleCode="model.md_user_organization.company_code" nullable="true" primaryKey="false" verboseName="公司代码"/>
+        <string decimalPlaces="0" length="200" name="company_name" titleCode="model.md_user_organization.company_name" nullable="true" primaryKey="false" verboseName="公司名称"/>
+        <string decimalPlaces="0" length="200" name="business_unit_code" titleCode="model.md_user_organization.business_unit_code" nullable="true" primaryKey="false" verboseName="事业部代码"/>
+        <string decimalPlaces="0" length="200" name="business_unit_name" titleCode="model.md_user_organization.business_unit_name" nullable="true" primaryKey="false" verboseName="事业部名称"/>
+        <string decimalPlaces="0" length="200" name="department_code" titleCode="model.md_user_organization.department_code" nullable="true" primaryKey="false" verboseName="部门代码"/>
+        <string decimalPlaces="0" length="200" name="department_name" titleCode="model.md_user_organization.department_name" nullable="true" primaryKey="false" verboseName="部门名称"/>
+        <string decimalPlaces="0" length="200" name="working_group_code" titleCode="model.md_user_organization.working_group_code" nullable="true" primaryKey="false" verboseName="工作组代码"/>
+        <string decimalPlaces="0" length="200" name="working_group_name" titleCode="model.md_user_organization.working_group_name" nullable="true" primaryKey="false" verboseName="工作组名称"/>
+
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    </fields>
+</model>
