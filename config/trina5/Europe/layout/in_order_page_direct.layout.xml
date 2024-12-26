@@ -4,8 +4,9 @@
     <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" enabledByStatus="new,edit" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_order_page_direct.refresh" onClickJs="$.email_content=UE.getEditor('container').getContent()">
       <attribute name="afterActionJs">
         <![CDATA[
-        UE.getEditor('container').setContent($$.in_order_page_direct.email_content,true);
-        }
+        // self.bus.$emit('in_order_page_direct.refresh'); 
+        // UE.getEditor('container').setContent($$.in_order_page_direct.email_content,true);
+        window.location.reload();
       ]]>
       </attribute>
     </button>
