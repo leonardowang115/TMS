@@ -302,8 +302,9 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
     common.getLogger("***日志***").info("shipment_row:" + common.toJson(shipment_row));
     // 判断运单运输段类型是否为入库、出库或者收货地类型是否为客户
     if (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.lane_type == "YardToCustomer" || shipment_row.lane_type == "TransferToCustomer" || shipment_row.lane_type == "direct" || shipment_row.lane_type == "transfer") {
-        var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty from tri_in_shipment_line where order_line_id = " + line_row.order_line_id + " "); // 查询数据订单行已配载的件数
+        var updateLists = $.jdbcTemplate.queryForList("select sum(t1.qty) qty from tri_in_shipment_line t1 left join tri_in_shipment b1 on b1.id=t1.shipment_id where t1.order_line_id = " + line_row.order_line_id + " and b1.lane_type in('Inbound','Outbound','YardToCustomer','TransferToCustomer','direct','transfer')"); // 查询数据订单行已配载的件数
         var total_qty = updateLists[0].qty - line_row.qty;//订单行已配载的件数-当前运单行的件数=剩下已配载的件数
+        common.getLogger("***日志示例***").info("updateLists:"+updateLists[0].qty+";line_row.qty"+line_row.qty);
         // 删除接口运单的明细时更新订单的已配载数量
         $.queryService.createUpdate("in_order_line").set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
         var order_row = $.queryService.select("in_order_query").eq("id", line_row.order_id).find(); // 查询订单数据
@@ -326,6 +327,7 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
             if (shipment_judge[0].cnt == 0) {
                 // 更新订单状态为已发放
                 $.queryService.createUpdate("in_order").set("status", "Released").eq("id", line_row.order_id).update();// 更新数据
+                $.queryService.createUpdate("in_order_line").set("loaded_qty", 0).eq("order_id", line_row.order_id).update();// 更新数据
             }
         }
     }
