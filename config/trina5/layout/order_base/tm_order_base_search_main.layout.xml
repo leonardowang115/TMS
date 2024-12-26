@@ -105,7 +105,7 @@
             </list>
         </lw-card>
         <toolbar use="lw-toolbar">
-            <button name="generate_booking_delSubmit" title="确认" use="lw-button" event="action" action="tm_ob_generate_booking_submit" afterActionEvents="generate_booking_del1.hidePanel,order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
+            <button name="generate_booking_delSubmit" title="确认" use="lw-button" event="action" action="tm_ob_generate_booking_submit" afterActionEvents="generate_booking_del1.hidePanel,tm_order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
                 <attribute name="auxJs">
                     <![CDATA[
                    var aux = {
