@@ -13,7 +13,7 @@
         </menu>
         <menu title="基础订单" icon="list" order="10">
             <item title="基础订单" link="/l/tm_cmbu_order_base_search_main"/>
-            <item title="国际基础订单" link="/l/tm_order_base_search_main"/>
+            <item title="国际基础订单" link="/l/tm_cmbu_oversea_order_base_search_main"/>
         </menu>
         <menu title="订舱委托" icon="list" order="10">
             <item title="订舱委托" link="/l/tm_order_base_search_main"/>
