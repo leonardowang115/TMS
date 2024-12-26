@@ -26,10 +26,19 @@ actions.order_create_shipment = function ($, namespace, request, response) {
     var location_type_map = common.get_loaction_type_by_lane_type(lane_type);
     rows.forEach(function (orderRow) {
         var lineRows = $.queryService.select("in_order_line").eq("order_id", orderRow.id).orderBy("order_line_no", "ASC").findAll(); // 查询数据
+        // 创建待发放订单行数组，存储待发放的订单行。逐行判断查询出的订单行的本次发放数量是否大于0，是则插入带发放的订单行数组，否则不插入
+        var loadedArr = common.arrayList()
         lineRows.forEach(function (line) {
-            line.current_qty = line.qty - (line.loaded_qty || 0)
+            line.current_qty = line.qty - (line.loaded_qty || 0);
+            if (line.current_qty > 0) {
+                loadedArr.add(line);
+            }
         });
-        common.create_shipment($, location_type_map, aux, orderRow, lineRows, "order");
+        if (loadedArr.size() <= 0) {
+            throw common.messageTransport($, "message.order_create_shipment.lines_check", "已全部配载，无法生成运单。");
+        } else {
+            common.create_shipment($, location_type_map, aux, orderRow, loadedArr, "order");
+        }
     });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");

@@ -307,7 +307,6 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
         // 删除接口运单的明细时更新订单的已配载数量
         $.queryService.createUpdate("in_order_line").set("loaded_qty", total_qty).eq("id", line_row.order_line_id).update();// 更新数据
         var order_row = $.queryService.select("in_order_query").eq("id", line_row.order_id).find(); // 查询订单数据
-        common.getLogger("***日志***").info("loaded_qty:" + order_row.loaded_qty);
         if (order_row && (order_row.loaded_qty || 0) == 0) {
             $.queryService.createUpdate("in_order").set("status", "Released").eq("id", line_row.order_id).update();// 更新数据
         }
@@ -322,8 +321,13 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
             if (lines.size() > 0) {
                 throw common.messageTransport($, "message.in_shipment_line_delete.shipment_line_check", "需要先删除后续执行的运单，最后才能删除港口发出的运单。");
             }
+            // 判断订单的关联的所有运单行（不包含本运单的运单行）是否都被删除
+            var shipment_judge = $.jdbcTemplate.queryForList("select count(1) cnt from tri_in_shipment_line where order_id=" + line_row.order_id + " and shipment_id <>" + shipment_row.shipment_id); // 查询订单明细对应订单
+            if (shipment_judge[0].cnt == 0) {
+                // 更新订单状态为已发放
+                $.queryService.createUpdate("in_order").set("status", "Released").eq("id", line_row.order_id).update();// 更新数据
+            }
         }
-
     }
 }
 
