@@ -43,14 +43,25 @@ common.order_so_interface_check = function ($, order_no) {
     var so_sql = "select  so_no,sum(qty) qty from tri_in_order_line where order_no='" + order_no + "' group by so_no";
     var soRows = $.jdbcTemplate.queryForList(so_sql); // 查询数据
     soRows.forEach(function (soRow) {
-        var so_sql = "select so_no from tri_tm_so_order where order_number='" + soRow.so_no + "'";
-        var so_no = $.jdbcTemplate.queryForList(so_sql); // 查询数据
-        if (so_no.size() == 0) {
+        var so_map = common.so_order_header_order_number($, soRow.so_no);
+        // 如果so_mao为空则返回找不到SO提示
+        if (!so_map) {
             resultMap.sucess = false;
             resultMap.message += common.messageTransport($, "message.so_interface_check.so_not_exists", [soRow.so_no], "SO[{0}]不存在。");
+            return resultMap;
+        }
+        var headerIdList = [so_map.headerId];
+        var so_qty_list = common.so_order_line_header_list($, headerIdList)
+
+        if (so_qty_list[so_map.headerId] < soRow.qty) {
+            resultMap.sucess = false;
+            resultMap.message += common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");
+            return resultMap;
         }
     });
+    return resultMap;
 }
+
 // 订单判断SO是否超量方法
 common.order_so_qty_check = function ($, order_no) {
     var resultMap = common.hashMap();
@@ -63,11 +74,12 @@ common.order_so_qty_check = function ($, order_no) {
         if (!soRow.so_qty) {
             resultMap.sucess = false;
             resultMap.message += common.messageTransport($, "message.so_qty_check.so_exists", [soRow.so_no], "未找到SO[{0}]。");
+            return resultMap;
         } else if (soRow.so_qty < soRow.order_qty) {
             resultMap.sucess = false;
             resultMap.message += common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");
+            return resultMap;
         }
-
     });
     return resultMap;
 }
@@ -78,7 +90,8 @@ common.order_batch_check = function ($, order_no) {
     var resultMap = common.hashMap();
     resultMap.sucess = true;
     resultMap.message = "";
-    var sql = "select line.lot_no,count(1) c1 from tri_in_order_line line left join tri_in_order head on head.id=line.order_id where (head.status in ('Released','Loading','Loaded') and head.lane_type in('Outboud','direct') and line.lot_no in (select b1.lot_no from tri_in_order_line b1 where b1.order_no='" + order_no + "')) or line.order_no='" + order_no + "' group by line.lot_no having count(1)>1";
+    var sql = "select line.lot_no,count(1) c1 from tri_in_order_line line left join tri_in_order head on head.id=line.order_id left join tri_md_product pd on line.product = pd.name where pd.category1 like '%组件%' and (head.status in ('Released','Loading','Loaded') and head.lane_type in('Outboud','direct') and line.lot_no in (select b1.lot_no from tri_in_order_line b1 where b1.order_no='" + order_no + "')) or line.order_no='" + order_no + "' group by line.lot_no having count(1)>1";
+    common.getLogger("***日志***").info("sql:" + sql);
     var rows = $.jdbcTemplate.queryForList(sql); // 查询数据
     if (rows.size() > 0) {
         resultMap.sucess = false;
@@ -98,7 +111,7 @@ common.in_order_release_common = function ($, row, response) {
     var resultMap = common.hashMap();
     resultMap.sucess = true;
     resultMap.message = "";
-    if (row.lane_type == "direct" || row.channel == "Outbound") {
+    if (row.lane_type == "direct" || row.lane_type == "Outbound") {
         var batch_check_map = common.order_batch_check($, row.order_no);
         if (!batch_check_map.sucess) {
             return batch_check_map;
