@@ -35,7 +35,7 @@
             <item title="国内运单" link="/l/tm_shipment_search"/>
         </menu>
         <menu title="回单管理" icon="list" order="10">
-            <item title="国内回单" link="/l/tm_order_pod_search"/>
+            <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
         </menu>
         <menu title="应付计费" icon="list" order="10">
             <item title="运费结算单" link="/l/tm_settlement_search"/>
@@ -46,10 +46,10 @@
             <item title="国内对账单" link="/l/tm_checkbook_search"/>
         </menu>
         <menu title="承运商协同" icon="list" order="10">
-            <item title="订舱委托" link="/l/tm_order_base_search_main"/>
+            <item title="订舱委托" link="/l/tm_cmbu_booking_order_search"/>
             <item title="国际运单" link="/l/tm_shipment_search"/>
             <item title="国内运单" link="/l/tm_shipment_search"/>
-            <item title="国内回单" link="/l/tm_order_pod_search"/>
+            <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
             <item title="国际结算单" link="/l/tm_settlement_search"/>
             <item title="国内结算单" link="/l/tm_settlement_search"/>
         </menu>
