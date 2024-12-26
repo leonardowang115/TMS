@@ -29,6 +29,28 @@ common.getHIHToken = function ($) {
     }
 }
 
+// 订单判断SO接口校验方法
+common.order_so_interface_check = function ($, order_no) {
+    // 1.先查询订单行所有的SO_NO
+    // 2.通过SO_NO调用SO查询接口
+    // 3.判断SO接口返回的数据中是否存在，不存在返回校验失败并返回错误信息，存在进行第3步
+    // 4.通过SO接口返回的headID,调用SO数量查询接口
+    // 5.获取SO数量查询接口中的数量和订单行的数量比较，前者小，则校验失败并返回错误信息，前者大于或等于后者，则校验成功
+
+    var resultMap = common.hashMap();
+    resultMap.sucess = true;
+    resultMap.message = "";
+    var so_sql = "select  so_no,sum(qty) qty from tri_in_order_line where order_no='" + order_no + "' group by so_no";
+    var soRows = $.jdbcTemplate.queryForList(so_sql); // 查询数据
+    soRows.forEach(function (soRow) {
+        var so_sql = "select so_no from tri_tm_so_order where order_number='" + soRow.so_no + "'";
+        var so_no = $.jdbcTemplate.queryForList(so_sql); // 查询数据
+        if (so_no.size() == 0) {
+            resultMap.sucess = false;
+            resultMap.message += common.messageTransport($, "message.so_interface_check.so_not_exists", [soRow.so_no], "SO[{0}]不存在。");
+        }
+    });
+}
 // 订单判断SO是否超量方法
 common.order_so_qty_check = function ($, order_no) {
     var resultMap = common.hashMap();
@@ -56,7 +78,7 @@ common.order_batch_check = function ($, order_no) {
     var resultMap = common.hashMap();
     resultMap.sucess = true;
     resultMap.message = "";
-    var sql = "select line.lot_no,count(1) c1 from tri_in_order_line line left join tri_in_order head on head.id=line.order_id where (head.status in ('Released','Loading','Loaded') and head.lane_type in('Inbound','direct') and line.lot_no in (select b1.lot_no from tri_in_order_line b1 where b1.order_no='" + order_no + "')) or line.order_no='" + order_no + "' group by line.lot_no having count(1)>1";
+    var sql = "select line.lot_no,count(1) c1 from tri_in_order_line line left join tri_in_order head on head.id=line.order_id where (head.status in ('Released','Loading','Loaded') and head.lane_type in('Outboud','direct') and line.lot_no in (select b1.lot_no from tri_in_order_line b1 where b1.order_no='" + order_no + "')) or line.order_no='" + order_no + "' group by line.lot_no having count(1)>1";
     var rows = $.jdbcTemplate.queryForList(sql); // 查询数据
     if (rows.size() > 0) {
         resultMap.sucess = false;
@@ -76,12 +98,12 @@ common.in_order_release_common = function ($, row, response) {
     var resultMap = common.hashMap();
     resultMap.sucess = true;
     resultMap.message = "";
-
-    var batch_check_map = common.order_batch_check($, row.order_no);
-    if (!batch_check_map.sucess) {
-        return batch_check_map;
+    if (row.lane_type == "direct" || row.channel == "Outbound") {
+        var batch_check_map = common.order_batch_check($, row.order_no);
+        if (!batch_check_map.sucess) {
+            return batch_check_map;
+        }
     }
-
     if (!(row.lane_type == "Outbound" && row.channel == "RMA")) {// RMA出库不进行SO校验
         var so_check_map = common.order_so_qty_check($, row.order_no);
         if (!so_check_map.sucess) {

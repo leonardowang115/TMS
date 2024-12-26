@@ -40,7 +40,7 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
     // 查询老系统，且需备货，且未生成欧洲订单提单数据
     var sql = "select sh.bl_no,eu_stock_type from tri_tm_shipment sh where rownum <= 500 and sh.eu_order_process = 'NEW' and sh.eu_order_stock = 'Y' and sh.BL_NO not in(select distinct t1.bl_no from tri_tm_shipment t1 where t1.sales_area = 'EU' and t1.shipment_type = '3' and not exists ( select 1 from tri_tm_shipment_loadbox b1 where b1.shipment_no = t1.shipment_no)) GROUP by sh.bl_no,eu_stock_type";
     var blRows = $.jdbcTemplate.queryForList(sql); // 查询运单数据
-    common.getLogger("***EU日志***").info("海运段运单生成订单blRows:" + common.toJson(blRows));
+    // common.getLogger("***EU日志***").info("海运段运单生成订单blRows:" + common.toJson(blRows));
     common.cn_shipment_gen_eu_order_stock($, blRows);
 
 }
