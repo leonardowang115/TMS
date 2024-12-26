@@ -2,7 +2,7 @@
 <menu>
     <menu title="组件" icon="list" order="10">
         <menu title="运力管理" icon="list" order="10">
-            <item title="运力需求" link="/l/tm_transaction_demand_search"/>
+            <item title="运力需求" link="/l/tm_cmbu_transaction_demand_search"/>
         </menu>
         <menu title="发货通知" icon="list" order="10">
             <item title="BPM发货通知" link="/l/tm_bpm_shipping_advice_search_main"/>
@@ -64,7 +64,7 @@
     </menu>
     <menu title="支架" icon="list" order="10">
         <menu title="运力管理" icon="list" order="10">
-            <item title="运力需求" link="/l/tm_transaction_demand_search"/>
+            <item title="运力需求" link="/l/tm_tbu_transaction_demand_search"/>
         </menu>
         <menu title="发货明细" icon="list" order="10">
         </menu>
@@ -126,8 +126,10 @@
             <item title="运单查询" titleCode="menu.in_shipment_search" link="/l/in_shipment_search"/>
             <item title="欧洲全节点查询" titleCode="menu.eu_all_goods_view_search" link="/l/eu_all_goods_view_search"/>
         </menu>
-        <menu title="外部数据" icon="list" order="10">
-
+        <menu title="外部数据"  icon="list" order="10">
+            <item title="SO订单" link="/l/tm_so_order_search"/>
+            <item title="RMA订单" link="/l/tm_rma_order_search"/>
+            <item title="四期运单" link="/l/tm_old_shipment_search"/>
         </menu>
         <menu title="结算管理" icon="list" order="10">
 
@@ -205,5 +207,4 @@
     <menu title="异常管理" icon="list" order="10">
         <item title="异常管理" link="/l/tm_abnormal_event_search"/>
     </menu>
-    <item title="四期运单" link="/l/tm_old_shipment_search"/>
 </menu>

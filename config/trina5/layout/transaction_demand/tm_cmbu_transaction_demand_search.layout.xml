@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_cmbu_transaction_demand_search" title="运力需求" use="lw-search-layout" query="tm_cmbu_transaction_demand_query" pageLayout="tm_cmbu_transaction_demand_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="lines.refresh">
+    <toolbar use="lw-search-form">
+        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\transaction_demand_batch_import" ></button>
+        <button title="新增复制明细" use="lw-button" event="action"  action="transaction_demand_open_panel"  >
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = false;
+                  var rows = $$.tm_cmbu_transaction_demand_search.selection;
+                  if(rows.length == 1){
+                    ena = true;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
+        <button title="运力需求同步SRM" use="lw-button" event="action" permission="transaction_demand_action" action="transaction_demand_action" dialogSize="tiny"  afterActionEvents="tm_cmbu_transaction_demand_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length <= 0){
+                        ret = false;
+                    }
+                    for(var i = 0; i < $.selection.length; i++){
+                        var row = $.selection[i];
+                        <!-- 状态为新增可点击 -->
+                        if(row.status != "NEW"){
+                            ret = true;
+                            break;
+                        }
+                    }
+                    ret;
+                ]]>
+            </attribute>
+        </button>
+
+        <!--        <button title="导入" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="layout.refresh" queryFields="code,action" queryFieldsFrom="\transaction_demand_batch_import,\transaction_demand_batch_import" permission="">-->
+        <!--            <form use="lw-form">-->
+        <!--                <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />-->
+        <!--            </form>-->
+        <!--        </button>-->
+        <lw-button-group title="导入"  permission ="" >
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\transaction_demand_batch_import" noSelection="true" permission =""/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\transaction_demand_batch_import,\transaction_demand_batch_import" noSelection="true"
+                  afterActionEvents="tm_cmbu_transaction_demand_search.refresh"  permission ="">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+        <attribute name="selectedJs">
+            <![CDATA[
+            EventBus.$emit('lines.refresh');
+          ]]>
+        </attribute>
+        <field use="lw-list-label" name="transaction_demand_no" title="编号" titleCode="layout.tm_cmbu_transaction_demand_search.transaction_demand_no" width="150"/>
+        <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.tm_cmbu_transaction_demand_search.data_source" width="100"/>
+        <field use="lw-list-label" name="execute_bu" title="BU" titleCode="layout.tm_cmbu_transaction_demand_search.execute_bu" width="100"/>
+        <field use="lw-list-label" name="status" title="状态" titleCode="layout.tm_cmbu_transaction_demand_search.status" width="100"/>
+        <field use="lw-list-label" name="transportation_type" title="运输类型" titleCode="layout.tm_cmbu_transaction_demand_search.transportation_type" width="100"/>
+        <field use="lw-list-label" name="expected_recruitment_volume" title="预计招标量" titleCode="layout.tm_cmbu_transaction_demand_search.expected_recruitment_volume" width="100"/>
+        <field use="lw-list-label" name="transportation_requirements" title="运输要求" titleCode="layout.tm_cmbu_transaction_demand_search.transportation_requirements" width="100"/>
+        <field use="lw-list-label" name="project_code" title="项目" titleCode="layout.tm_cmbu_transaction_demand_search.project_code" width="100"/>
+        <field use="lw-list-label" name="total_recruitment_amount" title="合计招标量" titleCode="layout.tm_cmbu_transaction_demand_search.total_recruitment_amount" width="100"/>
+        <field use="lw-list-label" name="channel" title="销售类型" titleCode="layout.tm_cmbu_transaction_demand_search.channel" width="100"/>
+        <field use="lw-list-label" name="is_attachment_bidding" title="是否附件招标" titleCode="layout.tm_cmbu_transaction_demand_search.is_attachment_bidding" width="100"/>
+        <field use="lw-list-label" name="srm_order_number" title="SRM单号" titleCode="layout.tm_cmbu_transaction_demand_search.srm_order_number" width="100" enabledJs="false" editable="false" />
+        <field use="lw-list-upload-file" name="tender_annex" title="招标附件" titleCode="layout.tm_cmbu_transaction_demand_search.tender_annex"  shadowColumn="true" width="100" enabledJs="false" editable="false" />
+        <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
+        <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
+        <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
+        <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+    </list>
+    <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+    <div use="lw-tabs" colspan="24">
+        <lw-inner-search name="lines" title="运力需求明细" query="tm_transaction_demand_line_query" keyFields="td__transaction_demand_no" loadData="true">
+            <dataset name="lines" query="tm_transaction_demand_line_query" master="true" dynamic="true">
+                <restriction transaction_demand_no.in.1="!var a= $$.tm_cmbu_transaction_demand_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.transaction_demand_no}else{b=b+','+row.transaction_demand_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="transaction_demand_no">
+                <field use="lw-list-label" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_cmbu_transaction_demand_search.transaction_demand_line_no" width="100"/>
+                <field use="lw-list-label" name="source_location_name" title="起始地名称" titleCode="layout.tm_cmbu_transaction_demand_search.source_location_name" width="100"/>
+                <field use="lw-list-label" name="source_location_description" title="起始地地址" titleCode="layout.tm_cmbu_transaction_demand_search.source_location_description" width="100"/>
+                <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_cmbu_transaction_demand_search.product_name" width="100"/>
+                <field use="lw-list-label" name="equipment_id" title="车型/箱型" titleCode="layout.tm_cmbu_transaction_demand_search.equipment_id" width="150"/>
+                <!--                <field use="lw-list-label" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_cmbu_transaction_demand_search.equipment_code" width="150"/>-->
+                <field use="lw-list-label" name="max_model" title="最大车型" titleCode="layout.tm_cmbu_transaction_demand_search.project_code" width="100"/>
+                <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_cmbu_transaction_demand_search.packaging_specifications" width="100"/>
+                <field use="lw-list-label" name="quantity" title="数量" titleCode="layout.tm_cmbu_transaction_demand_search.quantity" width="100"/>
+                <field use="lw-list-label" name="unit" title="单位" titleCode="layout.tm_cmbu_transaction_demand_search.packaging_specifications" width="100"/>
+                <field use="lw-list-label" name="hs_code" title="HS CODE" titleCode="layout.tm_cmbu_transaction_demand_search.hs_code" width="100" enabledJs="false" editable="false" />
+                <field use="lw-list-label" name="estimated_value_of_goods" title="预计货值" titleCode="layout.tm_cmbu_transaction_demand_search.estimated_value_of_goods" width="100" enabledJs="false" editable="false"/>
+                <field use="lw-list-label" name="weight" title="货重(KG)" titleCode="layout.tm_cmbu_transaction_demand_search.weight" width="100" enabledJs="false" editable="false" />
+                <field use="lw-list-label" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_cmbu_transaction_demand_search.port_of_source_location_name" width="150"/>
+                <field use="lw-list-label" name="port_of_dest_location_name" title="目的港/机场名称" titleCode="layout.tm_cmbu_transaction_demand_search.port_of_dest_location_name" width="150"/>
+                <field use="lw-list-label" name="dest_location_name" title="目的地名称" titleCode="layout.tm_cmbu_transaction_demand_search.data_source" width="100"/>
+                <field use="lw-list-label" name="dest_location_description" title="目的地地址" titleCode="layout.tm_cmbu_transaction_demand_search.dest_location_description" width="100"/>
+                <field use="lw-list-label" name="is_high_speed" title="是否高速" titleCode="layout.tm_cmbu_transaction_demand_search.is_high_speed" width="100"/>
+                <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.tm_cmbu_transaction_demand_search.inco_term" width="100"/>
+                <field use="lw-list-label" name="start_time" title="运输开始时间" titleCode="layout.tm_cmbu_transaction_demand_search.start_time" width="100" type="date"/>
+                <field use="lw-list-label" name="end_time" title="运输截至时间" titleCode="layout.tm_cmbu_transaction_demand_search.end_time" width="100" type="date"/>
+                <field use="lw-list-label" name="transportation_efficiency" title="运输时效" titleCode="layout.tm_cmbu_transaction_demand_search.transportation_efficiency" width="100"/>
+                <field use="lw-list-label" name="delivery_time" title="货好时间" titleCode="layout.tm_cmbu_transaction_demand_search.end_time" width="100" type="date"/>
+                <field use="lw-list-label" name="quantity_of_goods" title="货量(MV)" titleCode="layout.tm_cmbu_transaction_demand_search.quantity_of_goods" width="100" />
+                <field use="lw-list-label" name="require_etd" title="客户要求ETD" titleCode="layout.tm_cmbu_transaction_demand_search.require_etd" width="100" enabledJs="false" editable="false" type="date"/>
+                <field use="lw-list-label" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_cmbu_transaction_demand_search.require_eta_port" width="150" enabledJs="false" editable="false"/>
+                <field use="lw-list-label" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_cmbu_transaction_demand_search.require_eta_site" width="150" enabledJs="false" editable="false"/>
+                <field use="lw-list-label" name="label" title="标号" titleCode="layout.tm_cmbu_transaction_demand_search.label" width="100" enabledJs="false" editable="false" />
+                <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_cmbu_transaction_demand_search.remark" width="100"/>
+                <!--                <field use="lw-list-upload-file" name="technical_appendix" title="技术标附件" titleCode="layout.tm_cmbu_transaction_demand_search.technical_appendix" width="100"/>-->
+                <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_cmbu_transaction_demand_search.special_requirements_attachment" shadowColumn="true" width="100"/>
+
+            </list>
+            <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+        </lw-inner-search>
+    </div>
+    <lw-panel name="transaction_demand_data" use="lw-panel" isDialog="true" query="tm_transaction_demand_line" dialogSize="large" datasetName="transaction_demand_data">
+        <dataset name="transaction_demand_data" create="true"  title="复制新增明细" multiRows="true"/>
+        <lw-form title="复制新增明细" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                var resultSize1 = $$.transaction_demand_data.rows.length;
+                var newId1 = resultSize1 + 1;
+                  this.$store.dispatch('datasetListAddItem', {
+                  name:'transaction_demand_data',
+                  value: {
+                    seq_id: newId1,
+                    _TX_CODE:'I',
+                    transaction_demand_line_no:'',
+                    source_location_name:'',
+                    product_name:'',
+                    tender_quantity:'',
+                    max_model:'',
+                    packaging_specifications:'',
+                    quantity:'',
+                    unit:'',
+                    hs_code:'',
+                    estimated_value_of_goods:'',
+                    weight:'',
+                    equipment_id:'',
+                    equipment_code:'',
+                    port_of_source_location_name:'',
+                    dest_location_name:'',
+                    is_high_speed:'',
+                    dest_location_description:'',
+                    inco_term:'',
+                    start_time:'',
+                    end_time:'',
+                    transportation_efficiency:'',
+                    delivery_time:'',
+                    quantity_of_goods:'',
+                    max_model:'',
+                    require_etd:'',
+                    require_eta_port:'',
+                    require_etd:'',
+                    require_eta_port:'',
+                    require_eta_site:'',
+                    label:'',
+                    remark:''
+                         }
+                      })
+                  ]]>
+                    </attribute>
+                </button>
+                <button title="新增复制行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                var resultSize1 = $$.transaction_demand_data.rows.length;
+                var item = $$.transaction_demand_data.rows[resultSize1-1]
+                var newId1 = resultSize1 + 1;
+                  this.$store.dispatch('datasetListAddItem', {
+                  name:'transaction_demand_data',
+                  value: {
+                    seq_id: newId1,
+                    _TX_CODE:'I',
+                 transaction_demand_line_no:item.transaction_demand_line_no,
+                    source_location_name:item.source_location_name,
+                    product_name:item.product_name,
+                    tender_quantity:item.tender_quantity,
+                    max_model:item.max_model,
+                    packaging_specifications:item.packaging_specifications,
+                    quantity:item.quantity,
+                    unit:item.unit,
+                    hs_code:item.hs_code,
+                    estimated_value_of_goods:item.estimated_value_of_goods,
+                    weight:item.weight,
+                    equipment_id:item.equipment_id,
+                    equipment_code:item.equipment_code,
+                    port_of_source_location_name:item.port_of_source_location_name,
+                    dest_location_name:item.dest_location_name,
+                    is_high_speed:item.is_high_speed,
+                    dest_location_description:item.dest_location_description,
+                    inco_term:item.inco_term,
+                    start_time:item.start_time,
+                    end_time:item.end_time,
+                    transportation_efficiency:item.transportation_efficiency,
+                    delivery_time:item.delivery_time,
+                    quantity_of_goods:item.quantity_of_goods,
+                    max_model:item.max_model,
+                    require_etd:item.require_etd,
+                    require_eta_port:item.require_eta_port,
+                    require_etd:item.require_eta_port,
+                    require_eta_port:item.require_eta_port,
+                    require_eta_site:item.require_eta_site,
+                    label:item.label,
+                    remark:item.remark
+                         }
+                      })
+                  ]]>
+                    </attribute>
+                </button>
+                <button use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                var selectRows = $$.transaction_demand_data.selection;
+                var selectstart = 0;
+                var currNewSeq = 0;
+                var rows = $$.transaction_demand_data.rows;
+                var i = 0;
+
+                selectRows.forEach(function(row){
+                  var row_seq_id = row.seq_id;
+                  if (i==0){
+                    selectstart = row.seq_id;
+                    currNewSeq = row.seq_id;
+                  }
+                  i++;
+                  var delPos = row_seq_id - i;
+                  rows.splice(delPos,1);
+                })
+
+                rows.forEach(function(row){
+                  if (row.seq_id >= selectstart){
+                   row.seq_id = currNewSeq;
+                   currNewSeq++;
+                  }
+                })
+              ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+            <list use="lw-list" index="true" multiple="true" name="transaction_demand" datasetName="transaction_demand_data" height="150">
+                <field use="lw-list-text" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_transaction_demand_page.transaction_demand_line_no" width="100" editable="false" ignoreNameCheck="true"/>
+                <field name="source_location_name" title="起始地名称" use="lw-list-auto" valueField="location_xid" colspan="6"  titleCode="layout.tm_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="location/auto" selectionOnly="true" enabled="true" required="true" >
+                    <attribute name="matchFields" value="location_xid"/>
+                    <attribute name="copyFrom" value="location_xid,description"/>
+                    <attribute name="copyTo" value="source_location_name,source_location_description"/>
+                </field>
+                <field use="lw-list-text" name="source_location_description" title="起始地地址" titleCode="layout.tm_transaction_demand_page.source_location_description" width="100" editable="false" enabledJs="false" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="product_name" title="货物名称" titleCode="layout.tm_transaction_demand_page.product_name" width="100" ignoreNameCheck="true"/>
+                <field name="equipment_id" title="车型/箱型ID" use="lw-list-auto" valueField="location_xid" colspan="6"  titleCode="layout.tm_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="location/auto" selectionOnly="true" enabled="true" required="true">
+                    <attribute name="matchFields" value="location_xid"/>
+                    <attribute name="copyFrom" value="location_xid"/>
+                    <attribute name="copyTo" value="equipment_id"/>
+                </field>
+                <field use="lw-list-text" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_page.equipment_code" width="150" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="max_model" title="最大车型" titleCode="layout.tm_transaction_demand_page.max_model" width="100"  ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="packaging_specifications" title="包装规格" titleCode="layout.tm_transaction_demand_page.packaging_specifications" width="100" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="quantity" title="数量" titleCode="layout.tm_transaction_demand_page.quantity" width="100" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="unit" title="单位" titleCode="layout.tm_transaction_demand_page.unit" width="100" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="hs_code" title="HS CODE" titleCode="layout.tm_transaction_demand_page.hs_code" width="100" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="estimated_value_of_goods" title="预计货值(USD)" titleCode="layout.tm_transaction_demand_page.estimated_value_of_goods" width="100" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="weight" title="货重(KG)" titleCode="layout.tm_transaction_demand_page.weight" width="100" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_page.equipment_code" width="150"  ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_transaction_demand_page.port_of_source_location_name" width="150"  ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="dest_location_name" title="目的地名称" titleCode="layout.tm_transaction_demand_page.dest_location_name" width="100"  ignoreNameCheck="true"/>
+                <lw-list-select name="is_high_speed" title="是否高速" colspan="6"  titleCode="layout.tm_transaction_demand_page.is_high_speed"  enabled="true" category = "is_high_speed" required="true" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="dest_location_description" title="目的地地址" titleCode="layout.tm_transaction_demand_page.dest_location_description" width="100"  ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="inco_term" title="贸易条款" titleCode="layout.tm_transaction_demand_page.inco_term" width="100"  ignoreNameCheck="true"/>
+                <field use="lw-list-date" name="start_time" title="运输开始时间" titleCode="layout.tm_transaction_demand_page.start_time" width="100" type="date"  ignoreNameCheck="true"/>
+                <field use="lw-list-date" name="end_time" title="运输截至时间" titleCode="layout.tm_transaction_demand_page.end_time" width="100" type="date" ignoreNameCheck="true"/>
+                <field use="lw-list-text" name="transportation_efficiency" title="运输时效" titleCode="layout.tm_transaction_demand_page.transportation_efficiency" width="100"  ignoreNameCheck="true" />
+                <field use="lw-list-date" name="delivery_time" title="货好时间" titleCode="layout.tm_transaction_demand_page.delivery_time" width="100" type="date"  ignoreNameCheck="true" />
+                <field use="lw-list-text" name="quantity_of_goods" title="货量(MV)" titleCode="layout.tm_transaction_demand_page.quantity_of_goods" width="100"  ignoreNameCheck="true" />
+                <field use="lw-list-text" name="max_model" title="最大车型" titleCode="layout.tm_transaction_demand_page.max_model" width="100"  ignoreNameCheck="true" />
+                <field use="lw-list-date" name="require_etd" title="客户要求ETD" titleCode="layout.tm_transaction_demand_page.require_etd" width="100" type="date"  ignoreNameCheck="true" />
+                <field use="lw-list-text" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_page.require_eta_port" width="150"  ignoreNameCheck="true" />
+                <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_page.require_eta_site" width="150"  ignoreNameCheck="true" />
+                <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_transaction_demand_page.label" width="100"  ignoreNameCheck="true" />
+                <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_transaction_demand_page.remark" width="100"  ignoreNameCheck="true" />
+            </list>
+        </lw-form>
+        <lw-form title="确认/取消" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button name="transaction_demand_dataSubmit" title="确认" use="lw-button" event="action" action="transaction_demand" afterActionEvents="transaction_demand_data.hidePanel,tm_cmbu_transaction_demand_search.refresh" fixed="right" noSelection="true" checkRequired = "true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                var aux = {
+                  transaction_demand_data:$$.transaction_demand_data,
+                  rows:$$.tm_cmbu_transaction_demand_search.selection
+                }
+                aux;
+              ]]>
+                    </attribute>
+                </button>
+                <button name="transactionDemandDataCancel" title="取消" use="lw-button" rawEvent="transaction_demand_data.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-form>
+    </lw-panel>
+
+</layout>
