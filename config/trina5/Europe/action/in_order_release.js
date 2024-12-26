@@ -104,7 +104,7 @@ common.in_order_release_common = function ($, row, response) {
             return batch_check_map;
         }
     }
-    if (!(row.lane_type == "Outbound" && row.channel == "RMA")) {// RMA出库不进行SO校验
+    if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
         var so_check_map = common.order_so_qty_check($, row.order_no);
         if (!so_check_map.sucess) {
             return so_check_map;
