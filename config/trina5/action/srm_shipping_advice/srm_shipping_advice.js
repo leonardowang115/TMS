@@ -44,7 +44,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                        .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
                //求和      
                 totleWeight += aux.total_weight;
-                totleVolume += aux.volume_per_allet;  
+                totleVolume += aux.volume_per_pallet;  
                 totlePlastic += aux.plastic_packaging_material;      
               }); 
               //===更新重量体积====
@@ -99,7 +99,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                        .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
                 //求和      
                 totleWeight += aux.total_weight;
-                totleVolume += aux.volume_per_allet;  
+                totleVolume += aux.volume_per_pallet;  
                 totlePlastic += aux.plastic_packaging_material;      
               }); 
                //===更新重量体积====
@@ -141,7 +141,7 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
                        .eq("id", row.id).update();
                 //求和      
                 totleWeight += row.total_weight;
-                totleVolume += row.volume_per_allet;  
+                totleVolume += row.volume_per_pallet;  
                 totlePlastic += row.plastic_packaging_material;           
               }else{
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.add_packing_to_advice.difference")
@@ -192,7 +192,7 @@ actions.back_advice_to_packing = function ($, namespace, request, response) {
                                       wt: 0, vo: 0, pp: 0};
             }
             // 累加体积和重量、塑料包材含量  
-            result[saleNoticesId].totalVolume += row.volume_per_allet;
+            result[saleNoticesId].totalVolume += row.volume_per_pallet;
             result[saleNoticesId].totalWeight += row.total_weight;
             result[saleNoticesId].totlePlastic += row.plastic_packaging_material; 
             result[saleNoticesId].wt = row.sa__totle_weight;
@@ -242,7 +242,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
           throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.create", args, "默认内容"); 
         }
         var totalWeight=row.total_weight==null?0:row.total_weight;
-        var totalVolume=row.volume_per_allet==null?0:row.volume_per_allet;
+        var totalVolume=row.volume_per_pallet==null?0:row.volume_per_pallet;
         var totalMaterial=row.plastic_packaging_material==null?0:row.plastic_packaging_material;
         weight += totalWeight;
         volume += totalVolume;
@@ -258,7 +258,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
      stMap.put("supplier",rows.get(0).supplier);
      stMap.put("source_location_name",rows.get(0).source_location_name);
      stMap.put("total_weight",weight);
-     stMap.put("volume_per_allet",volume);
+     stMap.put("volume_per_pallet",volume);
      stMap.put("plastic_packaging_material",totleMaterial);
      stMap.put("data_source","manual");
    $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
@@ -300,7 +300,7 @@ actions.srm_shipment_add = function ($, namespace, request, response) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_shipment_add.difference")
         }
         var totalWeight=row.total_weight==null?0:row.total_weight;
-        var totalVolume=row.volume_per_allet==null?0:row.volume_per_allet;
+        var totalVolume=row.volume_per_pallet==null?0:row.volume_per_pallet;
         var totalMaterial=row.plastic_packaging_material==null?0:row.plastic_packaging_material;
         weight += totalWeight;
         volume += totalVolume;
@@ -310,7 +310,7 @@ actions.srm_shipment_add = function ($, namespace, request, response) {
     });
     var stMap = common.hashMap()
         stMap.put("total_weight",shipment.total_weight+weight);
-        stMap.put("volume_per_allet",shipment.volume_per_allet+volume);
+        stMap.put("volume_per_pallet",shipment.volume_per_pallet+volume);
         stMap.put("plastic_packaging_material",shipment.plastic_packaging_material+totleMaterial);
     //更新车次信息
     $.queryService.createUpdate("tm_srm_shipment").set(stMap).eq("id", shipment.id).update();
@@ -347,7 +347,7 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
          $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", null).eq("id", row.id).update(); 
         //3、查询装箱资料是否全部取消完成
         var dataCount =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.srm_shipment_id)
-                     .findAll("total_weight","volume_per_allet","plastic_packaging_material");
+                     .findAll("total_weight","volume_per_pallet","plastic_packaging_material");
         logger.info("dataCount==="+dataCount)
         if(dataCount.size()==0){
             //删除已经生成的车次
@@ -357,14 +357,14 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
             var volume=0,weight=0,totleMaterial=0;
             dataCount.forEach(function(aux){
                 var totalWeight=aux.total_weight==null?0:aux.total_weight;
-                var totalVolume=aux.volume_per_allet==null?0:aux.volume_per_allet;
+                var totalVolume=aux.volume_per_pallet==null?0:aux.volume_per_pallet;
                 var totalMaterial=aux.plastic_packaging_material==null?0:aux.plastic_packaging_material;
                 weight += totalWeight;
                 volume += totalVolume;
                 totleMaterial += totalMaterial;
             });
             map.put("total_weight",weight);
-            map.put("volume_per_allet",volume);
+            map.put("volume_per_pallet",volume);
             map.put("plastic_packaging_material",totleMaterial);
           $.queryService.createUpdate("tm_srm_shipment").set(map).eq("id", row.srm_shipment_id).update(); 
         }
@@ -514,7 +514,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             }
             //计算总和
             var totalWeight=aux.total_weight==null?0:aux.total_weight;
-            var totalVolume=aux.volume_per_allet==null?0:aux.volume_per_allet;
+            var totalVolume=aux.volume_per_pallet==null?0:aux.volume_per_pallet;
             var totalMaterial=aux.plastic_packaging_material==null?0:aux.plastic_packaging_material;
             weight += totalWeight;
             volume += totalVolume;
@@ -529,7 +529,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
         stMap.put("supplier",first.supplier);
         stMap.put("source_location_name",first.source_location_name);
         stMap.put("total_weight",weight);
-        stMap.put("volume_per_allet",volume);
+        stMap.put("volume_per_pallet",volume);
         stMap.put("plastic_packaging_material",totleMaterial);
         stMap.put("data_source","manual");
      $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
@@ -816,20 +816,20 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
                 lineMap.put("source_location_id",org.id);//提货地id
                 lineMap.put("source_location_name",org.name);//提货地名称
                 lineMap.put("pallets",1);//总托数1
-                lineMap.put("volume",row.volume_per_allet);//单个体积
+                lineMap.put("volume",row.volume_per_pallet);//单个体积
                 lineMap.put("weight",row.total_weight);//单个重量
-                lineMap.put("volume_per_pallet",row.volume_per_allet);//单托体积
+                lineMap.put("volume_per_pallet",row.volume_per_pallet);//单托体积
                 lineMap.put("weight_per_pallet",row.total_weight);//单托重量
                 lineMap.put("execute_bu","TBU");//默认bo
               $.queryService.insert("tm_order_release_line", lineMap);   
             totleWeight =+ aux.total_weight;
-            totleVolume =+ aux.volume_per_allet;
+            totleVolume =+ aux.volume_per_pallet;
             //更新发放状态
             $.queryService.createUpdate("tm_srm_packing").set("grant_status", "已发放").eq("id", aux.id).update();
          });
          var upMap = common.hashMap();
          upMap.put("weight_per_pallets",dataList.size()>0?dataList.get(0).total_weight:null);//单托重量
-         upMap.put("volume_per_pallets",dataList.size()>0?dataList.get(0).volume_per_allet:null);//单托体积
+         upMap.put("volume_per_pallets",dataList.size()>0?dataList.get(0).volume_per_pallet:null);//单托体积
          upMap.put("lwh_per_pallets",dataList.size()>0?dataList.get(0).length+'*'+dataList.get(0).length+'*'+dataList.get(0).length:null);//单托长宽高
          upMap.put("pallets",dataList.size());//托数
          upMap.put("weight",totleWeight);//总重量  
@@ -944,7 +944,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("source_location_id",org.id);//提货地id
                 lineMap.put("source_location_name",org.name);//提货地名称
                 lineMap.put("pallets",1);//总托数1
-                lineMap.put("volume_per_pallet",aux.volume_per_allet);//单个体积
+                lineMap.put("volume_per_pallet",aux.volume_per_pallet);//单个体积
                 lineMap.put("weight_per_pallet",aux.total_weight);//单个重量
                 lineMap.put("unit_length",aux.length);//长
                 lineMap.put("unit_width",aux.width);//宽
@@ -953,7 +953,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("execute_bu","TBU");//默认bo
               $.queryService.insert("tm_order_base_line", lineMap);   
             totleWeight =+ aux.total_weight;
-            totleVolume =+ aux.volume_per_allet;
+            totleVolume =+ aux.volume_per_pallet;
             //更新发放状态
             $.queryService.createUpdate("tm_srm_packing").set("grant_status", "已发放").eq("id", aux.id).update();
          });
@@ -962,7 +962,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
      });  
      var upMap = common.hashMap();
      upMap.put("weight_per_pallet",dataList.size()>0?dataList.get(0).total_weight:null);//单托重量
-     upMap.put("volume_per_pallet",dataList.size()>0?dataList.get(0).volume_per_allet:null);//单托体积
+     upMap.put("volume_per_pallet",dataList.size()>0?dataList.get(0).volume_per_pallet:null);//单托体积
      upMap.put("pallets",dataList.size());//托数
      upMap.put("total_count",dataList.size());//数量
      upMap.put("total_weight",totleWeight);//总重量  

@@ -54,7 +54,7 @@
 	<field name="total_weight" class="java.math.BigDecimal">
 		<fieldDescription><![CDATA[毛重(kg)]]></fieldDescription>
 	</field>
-	<field name="volume_per_allet" class="java.math.BigDecimal">
+	<field name="volume_per_pallet" class="java.math.BigDecimal">
 		<fieldDescription><![CDATA[体积(m³)]]></fieldDescription>
 	</field>
 	<field name="length" class="java.math.BigDecimal">
@@ -531,7 +531,7 @@
 					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{volume_per_allet}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{volume_per_pallet}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="1180" y="0" width="70" height="20" uuid="c71015a7-01c8-4874-bb93-2c0e4ce17233">

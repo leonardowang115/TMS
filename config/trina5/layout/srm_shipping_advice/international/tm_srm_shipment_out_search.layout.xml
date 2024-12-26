@@ -77,7 +77,7 @@ keyFields="shipment_no,batch_no" loadData="true">
                 <field use="lw-list-label" width="150" name="equipment" title="车型/箱型" titleCode="layout.tm_srm_shipment_pallet_search.field.equipment" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_srm_shipment_pallet_search.field.package_type" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_srm_shipment_pallet_search.field.total_weight" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="volume_per_allet" title="体积(m³)" titleCode="layout.tm_srm_shipment_pallet_search.field.volume_per_allet" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_srm_shipment_pallet_search.field.volume_per_pallet" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="length" title="长" titleCode="layout.tm_srm_shipment_pallet_search.field.length" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="width" title="宽" titleCode="layout.tm_srm_shipment_pallet_search.field.width" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="height" title="高" titleCode="layout.tm_srm_shipment_pallet_search.field.height" ignoreNameCheck="true"/>
