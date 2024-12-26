@@ -74,11 +74,9 @@ common.order_so_qty_check = function ($, order_no) {
         if (!soRow.so_qty) {
             resultMap.sucess = false;
             resultMap.message += common.messageTransport($, "message.so_qty_check.so_exists", [soRow.so_no], "未找到SO[{0}]。");
-            return resultMap;
         } else if (soRow.so_qty < soRow.order_qty) {
             resultMap.sucess = false;
-            resultMap.message += common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");
-            return resultMap;
+            resultMap.message += common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");  
         }
     });
     return resultMap;

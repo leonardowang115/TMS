@@ -290,7 +290,7 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     var aux = actionData.aux;
     // 判断SO是否超量
     rows.forEach(function (row) {
-        if (row.status == "Released" || row.status == "Loading") {
+        if (row.status == "Released" || row.status == "Loading"|| row.status == "Loaded") {
             if (row.lane_type == 'transfer' || row.channel == 'RMA' || (row.data_source == 'TMS' && row.lane_type == 'Inbound')) {
                 throw common.messageTransport($, "message.batch_modify_so.enable_checkenable_check", "调拨订单、RMA订单、备货订单不允许修改SO号。")
             }
@@ -302,7 +302,7 @@ actions.batch_modify_so = function ($, namespace, request, response) {
             // }
         }
         $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", row.id).update();// 更新数据
-        if (row.status == "Released" || row.status == "Loading") {
+        if (row.status == "Released" || row.status == "Loading"|| row.status == "Loaded") {
             var resultMap = common.in_order_release_common($, row, response);
             if (!resultMap.sucess) {
                 throw resultMap.message;
@@ -327,7 +327,7 @@ actions.batch_modify_line = function ($, namespace, request, response) {
         var lineArray = common.arrayList();
         var current_qty = 0;
         rows.forEach(function (row) {
-            if (row.order__status == "Released" || row.order__status == "Loading") {
+            if (row.order__status == "Released" || row.order__status == "Loading"|| row.status == "Loaded") {
                 if (row.order__lane_type == 'transfer' || row.order__channel == 'RMA' || (row.order__data_source == 'TMS' && row.order__lane_type == 'Inbound')) {
                     throw common.messageTransport($, "message.batch_modify_so.enable_checkenable_check", "调拨订单、RMA订单、备货订单不允许修改SO号。")
                 }
