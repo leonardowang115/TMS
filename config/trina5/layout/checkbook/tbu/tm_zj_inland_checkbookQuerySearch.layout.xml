@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_zj_inland_checkbookQuerySearch" title="对账单" titleCode="layout.tm_zj_inland_checkbookQuerySearch" use="lw-search-layout" query="tm_zj_inland_checkbookQuery" pageLayout="tm_zj_inland_checkbookQueryPage" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
+    <toolbar use="lw-search-form">
+        <button title="一级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin1_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_zj_inland_checkbookQuerySearch.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                else {
+                    $.selection.forEach(function(row) {
+                      if (row.settlement_stage != null) {
+                          if (row.settlement_stage != "TRINA.FIN1_AUDIT") {
+                            ret = false
+                          }
+                      }
+                    })
+                  }
+                ret
+            ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+            </form>
+        </button>
+        <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_zj_inland_checkbookQuerySearch.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                else {
+                    $.selection.forEach(function(row) {
+                      if (row.settlement_stage != null) {
+                          if (row.settlement_stage != "TRINA.FIN_AUDIT") {
+                            ret = false
+                          }
+                      }
+                    })
+                  }
+                ret
+            ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+            </form>
+        </button>
+        <button title="对账完成" use="lw-button" event="action" permission="" action="tm_erp_po" dialogSize="tiny" afterActionEvents="tm_zj_inland_checkbookQuerySearch.refresh" confirmMessage="确认提交？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows = $.selection;
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                          if (row.audit_status_label != "发送失败" &&row.audit_status_label != "二级财务通过" && !(row.audit_status_label == "初始状态")) {
+                            ret = false
+                          }
+                          if(row.execute_bu!=rows[0].execute_bu){
+                            ret = false;
+                          }
+                        }
+                      })
+                    }
+                  ret
+                  ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="true" viewColumn="false">
+        <field name="checkbook_no" title="对账单号" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.checkbook_no" use="lw-list-label" width="100"/>
+        <field name="carrier" title="承运商" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.carrier" use="lw-list-label" width="130"/>
+        <field name="clearing_company" title="结算公司" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.clearing_company" use="lw-list-label" width="80"/>
+        <field name="audit_status_label" title="审批状态" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.audit_status" use="lw-list-label" width="80"/>
+        <field name="settlement_stage_label" title="审批阶段" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.settlement_stage_label" use="lw-list-label" width="80"/>
+        <field name="business_type" title="订单类型" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.business_type" use="lw-list-label" width="80"/>
+        <field name="cost" title="不含税总金额" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.cost" use="lw-list-label" width="100"/>
+        <field name="tax_rate" title="税率" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.tax_rate" use="lw-list-label" width="50"/>
+        <field name="currency" title="币种" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.currency" use="lw-list-label" width="60"/>
+        <field name="pur_audit_user_label" title="采购业务员" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.pur_audit_user_label" use="lw-list-label" width="110"/>
+        <field name="checkbook_fin1_audit_user" title="一级财务审核人员" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.checkbook_fin1_audit_user" use="lw-list-label" width="110"/>
+        <field name="checkbook_fin1_audit_date" title="一级财务审核时间" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.checkbook_fin1_audit_date" use="lw-list-label" width="110" type="datetime"/>
+        <field name="checkbook_fin_audit_user" title="二级财务审核人员" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.checkbook_fin_audit_user" use="lw-list-label" width="110"/>
+        <field name="checkbook_fin_audit_date" title="二级财务审核时间" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.checkbook_fin_audit_date" use="lw-list-label" width="110" type="datetime"/>
+        <field name="checkbook_end_user" title="对账完成人员" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.checkbook_end_user" use="lw-list-label" width="110"/>
+        <field name="checkbook_end_date" title="对账发送时间" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.checkbook_end_date" use="lw-list-label" width="110" type="datetime"/>
+        <field name="remark" title="审批意见" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.remark" use="lw-list-label" width="130"/>
+        <field name="erp_return" title="发送反馈" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.erp_return" use="lw-list-text" width="300" enabledJs="false">
+            <attribute name="tmplJs">
+                <![CDATA[
+                    var erp_return = _.escape($.erp_return);
+                    var dom = "<div>" + erp_return + "</div>";
+                    dom;
+                  ]]>
+            </attribute>
+        </field>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_zj_inland_checkbookQuerySearch.field.update_user_label"/>
+    </list>
+    <paging use="lw-paging"/>
+</layout>

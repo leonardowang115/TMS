@@ -1,7 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_zj_checkbookQuerySearch" title="对账单" titleCode="layout.tm_zj_checkbookQuerySearch" use="lw-search-layout" query="tm_zj_checkbookQuery" pageLayout="tm_zj_checkbookQueryPage" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
     <toolbar use="lw-search-form">
-
+        <button title="一级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin1_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_zj_checkbookQuerySearch.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                else {
+                    $.selection.forEach(function(row) {
+                      if (row.settlement_stage != null) {
+                          if (row.settlement_stage != "TRINA.FIN1_AUDIT") {
+                            ret = false
+                          }
+                      }
+                    })
+                  }
+                ret
+            ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+            </form>
+        </button>
+        <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_zj_checkbookQuerySearch.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                else {
+                    $.selection.forEach(function(row) {
+                      if (row.settlement_stage != null) {
+                          if (row.settlement_stage != "TRINA.FIN_AUDIT") {
+                            ret = false
+                          }
+                      }
+                    })
+                  }
+                ret
+            ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+            </form>
+        </button>
+        <button title="对账完成" use="lw-button" event="action" permission="" action="tm_erp_po" dialogSize="tiny" afterActionEvents="tm_zj_checkbookQuerySearch.refresh" confirmMessage="确认提交？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows = $.selection;
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                          if (row.audit_status_label != "发送失败" &&row.audit_status_label != "二级财务通过" && !(row.audit_status_label == "初始状态")) {
+                            ret = false
+                          }
+                          if(row.execute_bu!=rows[0].execute_bu){
+                            ret = false;
+                          }
+                        }
+                      })
+                    }
+                  ret
+                  ]]>
+            </attribute>
+        </button>
     </toolbar>
     <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="true" viewColumn="false">
         <field name="checkbook_no" title="对账单号" titleCode="layout.tm_zj_checkbookQuerySearch.field.checkbook_no" use="lw-list-label" width="100"/>

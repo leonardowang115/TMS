@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_zj_inland_checkbookQuery" model="tm_checkbook" sql="tm_zj_inland_checkbookQuery.execute_bu='TBU' and tm_zj_inland_checkbookQuery.order_type='国内支架' ">
+    <item name="line" model="tm_checkbook_line" localKey="checkbook_no" referKey="checkbook_no"/>
+</query>
