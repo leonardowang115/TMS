@@ -39,7 +39,7 @@
             <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
         </menu>
         <menu title="应付计费" icon="list" order="10">
-            <item title="运费结算单" link="/l/tm_settlement_search"/>
+            <item title="运费结算单" link="/l/tm_cmbu_settlement_search"/>
             <item title="国际结算单" link="/l/tm_settlement_search"/>
             <item title="国内结算单" link="/l/tm_settlement_search"/>
             <item title="运费对账单" link="/l/tm_checkbook_search"/>

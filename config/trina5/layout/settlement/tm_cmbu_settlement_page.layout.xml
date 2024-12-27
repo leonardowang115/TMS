@@ -1,0 +1,69 @@
+<layout name="tm_cmbu_settlement_page" title="结算单" titleCode="layout.tm_cmbu_settlement_page" use="lw-page-layout" query="tm_cmbu_settlement_query" searchLayout="tm_cmbu_settlement_search" >
+    <lw-toolbar>
+        <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit,view"  />
+    </lw-toolbar>
+    <lw-form>
+        <lw-text name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_settlement_page.field.shipment_no" colspan="6" enabled="false"/>
+        <lw-text name="confirm_status_label" title="确认状态" titleCode="layout.tm_cmbu_settlement_page.field.confirm_status_label" colspan="6" enabled="false"/>
+        <lw-text name="order_no" title="订单号" titleCode="layout.tm_cmbu_settlement_page.field.order_no" colspan="6" enabled="false"/>
+        <lw-text name="current_node_label" title="当前节点" titleCode="layout.tm_cmbu_settlement_page.field.current_node_label" colspan="6" enabled="false"/>
+        <lw-text name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_settlement_page.field.cost_center" colspan="6" enabled="false"/>
+        <lw-text name="budget_number" title="预算号" titleCode="layout.tm_cmbu_settlement_page.field.budget_number" colspan="6" enabled="false"/>
+        <lw-text name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_settlement_page.field.clearing_company" colspan="6" enabled="false"/>
+        <lw-text name="channel" title="销售类型" titleCode="layout.tm_cmbu_settlement_page.field.channel" colspan="6" enabled="false"/>
+        <lw-text name="sales_area" title="销售区域" titleCode="layout.tm_cmbu_settlement_page.field.sales_area" colspan="6" enabled="false"/>
+        <lw-text name="project_code" title="项目编号" titleCode="layout.tm_cmbu_settlement_page.field.project_code" colspan="6" enabled="false"/>
+        <lw-text name="project_name" title="项目名称" titleCode="layout.tm_cmbu_settlement_page.field.project_name" colspan="6" enabled="false"/>
+        <lw-text name="total_mw" title="项目容量" titleCode="layout.tm_cmbu_settlement_page.field.total_mw" colspan="6" enabled="false"/>
+        <lw-text name="module_type" title="产品型号" titleCode="layout.tm_cmbu_settlement_page.field.module_type" colspan="6" enabled="false"/>
+        <lw-text name="source_location_name" title="起始地" titleCode="layout.tm_cmbu_settlement_page.field.source_location_name" colspan="6" enabled="false"/>
+        <lw-text name="dest_location_name" title="目的地" titleCode="layout.tm_cmbu_settlement_page.field.dest_location_name" colspan="6" enabled="false"/>
+        <lw-text name="pi_no" title="PI" titleCode="layout.tm_cmbu_settlement_page.field.pi_no"  colspan="6" enabled="false"/>
+        <lw-text name="sub_pi" title="sub_pi" titleCode="layout.tm_cmbu_settlement_page.field.sub_pi" colspan="6" enabled="false"/>
+        <lw-text name="transport_mode" title="运输方式" titleCode="layout.tm_cmbu_settlement_page.field.transport_mode" colspan="6" enabled="false"/>
+        <lw-text name="equipment" title="车型" titleCode="layout.tm_cmbu_settlement_page.field.equipment" colspan="6" enabled="false"/>
+        <lw-text name="multimodal_transport" title="多式联运" titleCode="layout.tm_cmbu_settlement_page.field.multimodal_transport" colspan="6" enabled="false"/>
+        <lw-text name="inco_term" title="贸易条款" titleCode="layout.tm_cmbu_settlement_page.field.inco_term" colspan="6" enabled="false"/>
+        <lw-text name="port_of_source_location_name" title="母船起始港" titleCode="layout.tm_cmbu_settlement_page.field.port_of_source_location_name" colspan="6" enabled="false"/>
+        <lw-text name="port_of_dest_location_name" title="母船目的港" titleCode="layout.tm_cmbu_settlement_page.field.port_of_dest_location_name" colspan="6" enabled="false"/>
+        <lw-text name="shipment_type_label" title="运单类型" titleCode="layout.tm_cmbu_settlement_page.field.shipment_type_label" colspan="6" enabled="false"/>
+        <lw-text name="business_type" title="业务类型" titleCode="layout.tm_cmbu_settlement_page.field.business_type" colspan="6" enabled="false"/>
+        <lw-text name="total_actual_cost" title="运费总金额" titleCode="layout.tm_cmbu_settlement_page.field.total_actual_cost" colspan="6" enabled="false"/>
+        <lw-text name="total_base_cost" title="基础费用总和" titleCode="layout.tm_cmbu_settlement_page.field.total_base_cost" colspan="6" enabled="false"/>
+        <lw-text name="currency" title="运费币值" titleCode="layout.tm_cmbu_settlement_page.field.currency" colspan="6" enabled="false"/>
+        <lw-text name="shipowner" title="船公司" titleCode="layout.tm_cmbu_settlement_page.field.shipowner" colspan="6" enabled="false"/>
+        <lw-text name="supplier_name" title="产品供应商" titleCode="layout.tm_cmbu_settlement_page.field.supplier_name" colspan="6" enabled="false"/>
+        <lw-text name="carrier" title="承运商" titleCode="layout.tm_cmbu_settlement_page.field.carrier" colspan="6" enabled="false"/>
+        <lw-text name="empty_container_address" title="提空箱地点" titleCode="layout.tm_cmbu_settlement_page.field.empty_container_address" colspan="6" enabled="false"/>
+        <lw-text name="land_rate_name" colspan="6" title="国内陆运费率" titleCode="layout.tm_cmbu_settlement_page.field.land_rate_name" enabled="false"/>
+        <lw-text name="trailer_rate_name" colspan="6" title="国际拖车费率" titleCode="layout.tm_cmbu_settlement_page.field.trailer_rate_name" enabled="false"/>
+        <lw-text name="ocean_rate_name" colspan="6" title="海运费率" titleCode="layout.tm_cmbu_settlement_page.field.ocean_rate_name" enabled="false"/>
+        <lw-text name="local_charge_rate_name" colspan="6" title="local charge费率" titleCode="layout.tm_cmbu_settlement_page.field.local_charge_rate_name" enabled="false"/>
+    </lw-form>
+    <div use="lw-row">
+        <lw-inner-search name="shipment_costSearch" colspan="16" title="费用明细" query="tm_settlement_cost" keyFields="" relationField="shipment_no" searchEditEvent="shipment_costPage.edit" loadData="true">
+            <list use="lw-list" multiple="false" index="true" height="260" viewColumn="false" editColumn="true">
+                <field use="lw-list-label" width="80" name="rate_item" title="费用类型" titleCode="layout.tm_cmbu_settlement_page.field.rate_item" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_cmbu_settlement_page.field.tax_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_cmbu_settlement_page.field.cost" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_cmbu_settlement_page.field.currency" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="cost_remark" title="费用备注" titleCode="layout.tm_cmbu_settlement_page.field.cost_remark" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" titleCode="layout.tm_cmbu_settlement_page.field.accounting_subject" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_settlement_page.field.cost_center" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" titleCode="layout.tm_cmbu_settlement_page.field.erp_cost_type" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_cmbu_settlement_page.field.cost_classification_label" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="exchange_rate" title="汇率" titleCode="layout.tm_cmbu_settlement_page.field.exchange_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="person_responsible" title="责任人" titleCode="layout.tm_cmbu_settlement_page.field.person_responsible" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="checkbook_id" title="对账单号" titleCode="layout.tm_cmbu_settlement_page.field.checkbook_id" ignoreNameCheck="true"/>
+            </list>
+            <paging use="lw-paging" />
+        </lw-inner-search>
+        <lw-inner-page name="shipment_costPage" colspan="8" title="费用明细" query="tm_settlement_cost" keyFields="" relationField="shipment_no" afterSaveEvents="shipment_costSearch.page,shipment_costPage.new,tms_settlement_page.refresh">
+            <toolbar use="lw-toolbar">
+
+            </toolbar>
+            <form use="lw-form">
+            </form>
+        </lw-inner-page>
+    </div>
+</layout>
