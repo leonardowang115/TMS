@@ -31,7 +31,7 @@
             <item title="RMA订单" link="/l/tm_rma_order_search"/-->>
         </menu>
         <menu title="运单管理" icon="list" order="10">
-            <item title="运单查询" link="/l/tm_shipment_search"/>
+            <item title="运单查询" link="/l/tm_cmbu_shipment_search"/>
             <item title="国际运单" link="/l/tm_shipment_search"/>
             <item title="国内运单" link="/l/tm_shipment_search"/>
         </menu>
