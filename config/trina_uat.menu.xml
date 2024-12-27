@@ -32,8 +32,8 @@
         </menu>
         <menu title="运单管理" icon="list" order="10">
             <item title="运单查询" link="/l/tm_cmbu_shipment_search"/>
-            <item title="国际运单" link="/l/tm_shipment_search"/>
-            <item title="国内运单" link="/l/tm_shipment_search"/>
+            <item title="国际运单" link="/l/tm_cmbu_oversea_shipment_search"/>
+            <item title="国内运单" link="/l/tm_cmbu_inland_shipment_search"/>
         </menu>
         <menu title="回单管理" icon="list" order="10">
             <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
