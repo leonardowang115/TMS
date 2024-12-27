@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tm_order_release" name="tm_cmbu_order_release_query" verboseName="tm_cmbu_order_release_query" sql="execute_bu='TBU'">
-    <item name="line" model="tm_order_release_line" localKey="id" referKey="order_release_id"  title="明细">
-    </item>
-</query>
