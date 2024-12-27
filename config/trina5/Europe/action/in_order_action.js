@@ -8,15 +8,15 @@ var ListMapDataSource = Java.type("logwire.web.service.report.ListMapDataSource"
 
 // 合计订单总数量、总体积、总重量、总功率
 common.update_order_total = function ($, orderRow) {
-    // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
-    var updateLists = $.jdbcTemplate.queryForList("select sum(pallets) pallets,sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_order_line where order_id = " + orderRow.id + " group by order_id"); // 查询数据
+    // 新增完订单和明细之后，再处理主表的总数量、总重量、总体积、总功率
+    var updateLists = $.jdbcTemplate.queryForList("select sum(pallets) pallets,sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_order_line where order_id = " + orderRow.id + " group by order_id"); // 查询订单行总计数据
     if (updateLists.size() > 0) {
         orderRow.total_pallets = updateLists[0].pallets;
         orderRow.total_qty = updateLists[0].qty;
         orderRow.total_weight = updateLists[0].weight;
         orderRow.total_mw = updateLists[0].line_mw;
         orderRow.total_volumn = updateLists[0].volumn;
-        $.queryService.update("in_order", orderRow);// 更新整行数据
+        $.queryService.update("in_order", orderRow);// 更新订单总计数据
     }
 }
 
@@ -133,7 +133,7 @@ actions.save_order = function ($, namespace, request, response) {
                 line.order_no = row.header.order_no;
                 line.last_update_date = $.now();
             });
-            $.queryService.update("in_order_query", row);// 更新整行数据
+            $.queryService.update("in_order_query", row);// 更新订单数据
         }
         else {
             var rowOrderNew = row.header;
@@ -147,7 +147,7 @@ actions.save_order = function ($, namespace, request, response) {
                 rowLineNew.last_update_date = $.now();
                 lineList.add(rowLineNew);
             });
-            $.queryService.batchInsert("in_order_line", lineList);// 批量插入数据
+            $.queryService.batchInsert("in_order_line", lineList);// 批量插入订单行数据
             var attachmentList = common.arrayList();
             row.attachments.rows.forEach(function (attachment) {
                 var rowAttachmentNew = attachment;
@@ -155,18 +155,20 @@ actions.save_order = function ($, namespace, request, response) {
                 rowAttachmentNew.order_no = rowOrderNew.order_no;
                 attachmentList.add(rowAttachmentNew);
             });
-            $.queryService.batchInsert("in_order_attachment", attachmentList);// 批量插入数据
+            $.queryService.batchInsert("in_order_attachment", attachmentList);// 批量插入附件行数据
         }
         common.update_order_total($, row.header);
     });
-
-    var path;
+    // 该方法入库、出库、直发三种订单公用，再保存成功之后，更具不同的运输段类型，调整到不同的页面
+    // ori_lane_type：原始运输段类型，分三种情况：入库、出库、直发。调拨单根据原订单的类型来确定
+    // 扩展解释：在运单in_shipment中，有order_lane_type字段，会取订单的ori_lane_type的值，后续在运单相关的判断中，会使用到
+    var pageurl;
     if (rows[0].header.ori_lane_type == "Inbound" || rows[0].header.ori_lane_type == "Outbound" || rows[0].header.ori_lane_type == "direct") {
-        path = "/l/in_order_page_" + rows[0].header.ori_lane_type + "/edit?id=" + order_id;
+        pageurl = "/l/in_order_page_" + rows[0].header.ori_lane_type + "/edit?id=" + order_id;
     } else {
-        path = "/l/in_order_page/edit?id=" + order_id;
+        pageurl = "/l/in_order_page/edit?id=" + order_id;
     }
-    var redirect = { path: path };
+    var redirect = { path: pageurl };
     response.code = "redirect";
     response.data = redirect;
     response.message = common.messageTransport($, "common.message.success", "操作完成");
@@ -290,19 +292,13 @@ actions.batch_modify_so = function ($, namespace, request, response) {
     var aux = actionData.aux;
     // 判断SO是否超量
     rows.forEach(function (row) {
-        if (row.status == "Released" || row.status == "Loading"|| row.status == "Loaded") {
+        if (row.status == "Released" || row.status == "Loading" || row.status == "Loaded") {
             if (row.lane_type == 'transfer' || row.channel == 'RMA' || (row.data_source == 'TMS' && row.lane_type == 'Inbound')) {
                 throw common.messageTransport($, "message.batch_modify_so.enable_checkenable_check", "调拨订单、RMA订单、备货订单不允许修改SO号。")
             }
-            // else {
-            //     var resultMap = common.order_so_qty_check($, row.order_no);
-            //     if (!resultMap.sucess) {
-            //         throw resultMap.message;
-            //     }
-            // }
         }
         $.queryService.createUpdate("in_order_line").set("so_no", aux.so_no).set("last_update_date", $.now()).eq("order_id", row.id).update();// 更新数据
-        if (row.status == "Released" || row.status == "Loading"|| row.status == "Loaded") {
+        if (row.status == "Released" || row.status == "Loading" || row.status == "Loaded") {
             var resultMap = common.in_order_release_common($, row, response);
             if (!resultMap.sucess) {
                 throw resultMap.message;
@@ -327,13 +323,11 @@ actions.batch_modify_line = function ($, namespace, request, response) {
         var lineArray = common.arrayList();
         var current_qty = 0;
         rows.forEach(function (row) {
-            if (row.order__status == "Released" || row.order__status == "Loading"|| row.status == "Loaded") {
+            if (row.order__status == "Released" || row.order__status == "Loading" || row.status == "Loaded") {
                 if (row.order__lane_type == 'transfer' || row.order__channel == 'RMA' || (row.order__data_source == 'TMS' && row.order__lane_type == 'Inbound')) {
                     throw common.messageTransport($, "message.batch_modify_so.enable_checkenable_check", "调拨订单、RMA订单、备货订单不允许修改SO号。")
                 }
             }
-
-
             lineArray.add(row.id);
             if (order_ids.indexOf(row.order_id) == -1) {
                 order_ids.add(row.order_id);
@@ -375,14 +369,14 @@ actions.modify_carrier = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
     var aux = actionData.aux;
     if (rows[0].agent_name != aux.agent_name) {
-        $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新数据
+        $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新订单承运商数据
 
         // 插入订单日志记录变更
         var logMap = common.hashMap();
         logMap.order_id = rows[0].id;
         logMap.order_no = rows[0].order_no;
         logMap.operator = $.getUserName();
-        var user = $.queryService.select("user").eq("user_gid", $.getUserName()).find(); // 查询数据
+        var user = $.queryService.select("user").eq("user_gid", $.getUserName()).find(); // 查询当前登录用户数据
         logMap.operator_name = user.common_name;
         logMap.operation_time = $.now();
         logMap.pre_operation_carrier = rows[0].agent_name;
@@ -394,4 +388,3 @@ actions.modify_carrier = function ($, namespace, request, response) {
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
-
