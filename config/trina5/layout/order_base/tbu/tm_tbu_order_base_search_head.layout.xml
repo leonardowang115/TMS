@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_tbu_order_base_search_head" title="基础订单头" titleCode="layout.tm_tbu_order_base_search_head" use="lw-search-layout" query="tm_tbu_order_base_query" pageLayout="tm_tbu_order_base_page_main" keyFields="" loadData="true" afterPagingRawEvent="line1.refresh">
+
+    <toolbar use="lw-search-form">
+        <!-- 新建异常 -->
+        <button title="新建异常" use="lw-button"  dialogSize="medium"  titleCode="button.tm_tbu_order_base_search_head.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
+            <attribute name="onClickJs">
+                <![CDATA[
+                    $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
+                    $$.addEvent.person_liable=""; $$.addEvent.occur_location="";
+                    $$.addEvent.occur_time="";$$.addEvent.abnormal_reason="";
+                    $$.addEvent.abnormal_file="";$$.addEvent.pass=0; 
+                    $$.addEvent.event_id="";
+                ]]>
+            </attribute>
+            <attribute name="enabledJs">
+                <![CDATA[
+                 var ret = false;
+                 if($$.tm_tbu_order_base_search_head.selection.length >=1){
+                   ret=true
+                 }
+                 ret
+               ]]>
+            </attribute>
+        </button>
+        <button title="回退发货通知" titleCode="button.tm_tbu_order_base_search_head.tmObReturnToSa" use="lw-button" event="action" action="tmObReturnToSa" dialogSize="tiny" confirmMessage="确定退回发货通知？" afterActionEvents="tm_tbu_order_base_search_head.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_tbu_order_base_search_head.selection;
+                      if(rows.length > 0){
+                        rows.forEach(function(row) {
+                          if (row.status == 'new' || row.status == 'release_cancel') {
+                            ena = true;
+                          }
+                        })
+                      }
+                      ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                    var aux = {
+                      linesData : $$.line1.selection
+                    }
+                    aux;
+                ]]>
+            </attribute>
+        </button>
+        <button title="国际订单发放" use="lw-button-group">
+            <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_tbu_order_base_search_head.refresh,line1.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                var ena = true;
+                var rows = $$.tm_tbu_order_base_search_head.selection;
+                rows.forEach(function(row){
+                  if(row.order_type.indexOf('国际') < 0){
+                    ena = false;
+                  }
+                  if(row.order_type != rows[0].order_type){
+                    ena = false;
+                  }
+                  if(row.status == 'released'){
+                    ena = false;
+                  }
+                })
+                ena;
+              ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+              console.log('$$=====',$$);
+              var aux = {
+                linesData : $$.line1.selection,
+                selectAll : $$.line1.selectAll
+              }
+              aux;
+              ]]>
+                </attribute>
+            </button>
+            <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_tbu_order_base_search_head.refresh,line1.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                var ena = true;
+                var rows = $$.tm_tbu_order_base_search_head.selection;
+                if(rows != undefined || rows != null){
+                  if(rows.length > 1){
+                    ena = false;
+                  }else if(rows.length == 1){
+                    if(rows[0].status == 'released'){
+                      ena = false;
+                    }
+                    if(rows[0].order_type.indexOf('国际') < 0){
+                      ena = false;
+                    }
+                  }
+                }
+                ena;
+              ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+              console.log('$$=====',$$);
+              var aux = {
+                linesData : $$.line1.selection,
+                selectAll : $$.line1.selectAll
+              }
+              aux;
+              ]]>
+                </attribute>
+            </button>
+        </button>
+        <button title="国内订单发放" use="lw-button-group">
+            <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_tbu_order_base_search_head.refresh,line1.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                var ena = true;
+                var rows = $$.tm_tbu_order_base_search_head.selection;
+                rows.forEach(function(row){
+                  if(row.order_type.indexOf('国内') < 0){
+                    ena = false;
+                  }
+                  if(row.order_type != rows[0].order_type){
+                    ena = false;
+                  }
+                  if(row.status == 'released'){
+                    ena = false;
+                  }
+                })
+                ena;
+              ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+              console.log('$$=====',$$);
+              var aux = {
+                linesData : $$.line1.selection,
+                selectAll : $$.line1.selectAll
+              }
+              aux;
+              ]]>
+                </attribute>
+            </button>
+            <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_tbu_order_base_search_head.refresh,line1.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                var ena = true;
+                var rows = $$.tm_tbu_order_base_search_head.selection;
+                  if(rows.length > 1){
+                    ena = false;
+                  }else if(rows.length == 1){
+                    if(rows[0].status == 'released'){
+                      ena = false;
+                    }
+                    if(rows[0].order_type.indexOf('国内') < 0){
+                      ena = false;
+                    }
+                  }
+                ena;
+              ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+              console.log('$$=====',$$);
+              var aux = {
+                linesData : $$.line1.selection,
+                selectAll : $$.line1.selectAll
+              }
+              aux;
+              ]]>
+                </attribute>
+            </button>
+            <button title="按车次发放" use="lw-button-group-item" event="action" permission="tmObInlandReleaseToOrByModelOpenPanel" action="tmObInlandReleaseToOrByModelOpenPanel" dialogSize="tiny" afterActionEvents="">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                var ena = true;
+                var rows = $$.tm_tbu_order_base_search_head.selection;
+                if(rows.length > 1){
+                  ena = false;
+                }else if(rows.length == 1){
+                  if(rows[0].order_type.indexOf('国内') < 0){
+                    ena = false;
+                  }
+                  if(rows[0].status == 'released'){
+                    //有订单已全部发放
+                    ena = false;
+                  }else{
+                    var lines = $$.line1.selection;
+                    if(lines.length > 1){
+                      //勾选的明细产品不同
+                      lines.forEach(function(line){
+                        if(lines[0].type != line.type){
+                          ena = false;
+                        }
+                      })
+                    }
+                  }
+                }
+                ena;
+              ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+              console.log('$$=====',$$);
+              var aux = {
+                linesData : $$.line1.selection,
+                selectAll : $$.line1.selectAll
+              }
+              aux;
+              ]]>
+                </attribute>
+            </button>
+        </button>
+        <button title="批量更新" use="lw-button" event="action" action="tmObBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $.selection;
+              if(rows.length > 1){
+                rows.forEach(function(row){
+                  if(row.order_type != rows[0].order_type){
+                    ena = false;
+                  }
+                  if(row.status != 'new' && row.status != 'release_cancel'){
+                    ena = false;
+                  }
+                  if(row.transport_mode != rows[0].transport_mode){
+                    ena = false;
+                  }
+                  if(row.transport_mode == '2'){
+                    if(row.current_node == 'loaded_on_vessel' || row.current_node == 'vessel_departure' || row.current_node == 'vessel_arrival'
+                     || row.current_node == 'customs_clearance' || row.current_node == 'out_gate' || row.current_node == 'arrive_destination'
+                     || row.current_node == 'customer_signature' || row.current_node == 'empty_committed'){
+                      ena = false;
+                    }
+                  }
+                })
+              }
+              ena;
+        ]]>
+            </attribute>
+        </button>
+        <button title="生成订舱委托单" use="lw-button" event="action" permission="" action="tm_ob_open_booking_order" checkRequired="true" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_tbu_order_base_search_head.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.inco_term == 'FOB' || row.inco_term == 'FCA'){
+                        ena = false;
+                      }else if(row.transport_mode != '2'  && row.transport_mode != '3'){
+                        ena = false;
+                      }else if(row.booking_status != 'unbooking'){
+                        ena = false;
+                      }else if(row.status != 'new' && row.status != 'release_cancel'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="取消订舱委托" titleCode="button.tm_tbu_order_base_search_head.cancel_booking" use="lw-button" event="action" permission="" dialogSize="tiny" action="cancel_booking" checkRequired="true" afterActionEvents="tm_tbu_order_base_search_head.refresh">
+            <lw-form>
+                <field use="lw-text" labelWidth="90px" name="cancel_reason" title="取消原因" required="true" ignoreNameCheck="true" enabledJs="true"/>
+            </lw-form>
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_tbu_order_base_search_head.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.current_node != "booking_commission" && row.current_node != "booking_confirmed"){
+                        ena = false;
+                      }else if(row.status != 'new' && row.status != 'release_cancel'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="修改船期" titleCode="button.tm_tbu_order_base_search_head.tmChangeShippingDateOpenPanel" use="lw-button" event="action" permission="" action="tmChangeShippingDateOpenPanel" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  $.selection.forEach(function(row) {
+                     if(row.current_node == 'loaded_on_vessel' || row.current_node =='vessel_departure' || row.current_node =='vessel_arrival' ||
+                      row.current_node == 'customs_clearance' || row.current_node == 'out_gate' || row.current_node == 'customer_signature' || row.current_node == 'empty_committed' || row.current_node == 'booking_commission'){
+                      ena = false;
+                     }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="船期修改记录" titleCode="button.tm_tbu_order_base_search_head.tmShippingDateLogOpenPanel" use="lw-button" event="action" permission="" action="tmShippingDateLogOpenPanel" dialogSize="small" afterActionEvents="" showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_tbu_order_base_search_head.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="提单文件上传" titleCode="button.tm_tbu_order_base_search_head.tm_upload_loading_bill" use="lw-button" event="action" action="tm_upload_loading_bill" dialogSize="small"    afterDialogCloseEvents="tm_tbu_order_base_search_head.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_tbu_order_base_search_head.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+            <lw-form>
+                <field name="on_board_time" title="On board 日期" titleCode="layout.tm_tbu_order_base_search_head.field.on_board_time" use="lw-date" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
+                <field name="image_group" title="文件" titleCode="layout.tm_tbu_order_base_search_head.field.image_group" use="lw-upload-file" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+            </lw-form>
+        </button>
+        <button title="运单查询" titleCode="button.tm_tbu_order_base_search_head.tmObShipmentOpenPanel" use="lw-button" event="action" action="tmObShipmentOpenPanel" dialogSize="small" afterActionEvents=""  noSelection="true" showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_tbu_order_base_search_head.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="进度更新" titleCode="button.tm_tbu_order_base_search_head.tm_bl_event_update" use="lw-button" event="action" permission="" action="tm_bl_event_update" dialogSize="tiny"  afterActionEvents="tm_tbu_order_base_search_head.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true
+                  if ($.selection.length == 0) {
+                    ena = false
+                  }
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="bl_event_code" title="事件类型" use="lw-select" category="bl_event_code" labelWidth="90px" required="true" ignoreNameCheck="true" enabledValues="booking_confirmed,customs_clearance"/>
+                <field use="lw-date" type="date" name="event_date" title="订舱确认时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field name="shipowner" title="船公司" use="lw-auto" labelWidth="90px"  valueField="code"  ignoreNameCheck="true" api="md_shipowner_query/auto" selectionOnly="true"  required="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="shipowner_id,shipowner"/>
+                </field>
+                <field use="lw-text" name="m_vsl_voy" title="船名船次" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="bl_no" title="提单号" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="booking_no" title="订舱号" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-date" type="date" name="etd" title="预计开船时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="destination_port_free_date" title="目的港免箱期" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="destination_port_free_date2" title="目的港免堆期" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-date" type="date" name="estimated_pack_time" title="预计装箱时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-date" type="date" name="eta" title="预计到港时间" labelWidth="90px" required="true"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed' || $.bl_event_code.toString()=='sail'"/>
+                <field use="lw-date" type="date" name="epo" title="预计开港日期" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-date" type="date" name="epc" title="预计截港日期" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-date" type="date" name="f_etd" title="驳船ETD" labelWidth="90px"   ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-date" type="date" name="f_eta" title="驳船ETA" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="remark" title="备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-date" type="date" name="actual_clearance_time" title="清关完成时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='customs_clearance'"/>
+            </form>
+        </button>
+        <button title="修改订舱货代" titleCode="button.tm_tbu_order_base_search_head.tm_update_fob" event="action" action="tm_update_fob" dialogSize="tiny" use="lw-button" afterDialogCloseEvents="" checkRequired="true" afterActionEvents="tm_tbu_order_base_search_head.refresh">
+            <lw-form>
+                <field name="carrier" title="货代" use="lw-auto" valueField="name" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="carrier_id,carrier"/>
+                </field>
+                <field use="lw-date" labelWidth="90px" name="require_etd" title="要求ETD" type="date" ignoreNameCheck="true" enabledJs="true"/>
+                <field use="lw-date" labelWidth="90px" name="require_eta" title="要求ETA" type="date" ignoreNameCheck="true" enabledJs="true"/>
+                <field use="lw-date" labelWidth="90px" name="f_etd" title="驳船ETD" type="date" ignoreNameCheck="true" enabledJs="true"/>
+                <field use="lw-date" labelWidth="90px" name="f_eta" title="驳船ETA" type="date" ignoreNameCheck="true" enabledJs="true"/>
+                <field use="lw-text" labelWidth="90px" name="destination_port_free_date" title="目的港免箱期"  ignoreNameCheck="true" enabledJs="true"/>
+                <field use="lw-text" labelWidth="90px" name="booking_remark" title="订舱委托备注" ignoreNameCheck="true" enabledJs="true"/>
+                <field use="lw-text" labelWidth="90px" name="cancel_reason" title="变更原因" required="true" ignoreNameCheck="true" enabledJs="true"/>
+            </lw-form>
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_tbu_order_base_search_head.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.current_node != "booking_commission" && row.current_node != "booking_confirmed"){
+                        ena = false;
+                      }else if(row.status != 'new' && row.status != 'release_cancel'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="订舱委托记录" titleCode="button.tm_tbu_order_base_search_head.tmBookingOperateLogOpenPanel" use="lw-button" event="action" permission="" action="tmBookingOperateLogOpenPanel" dialogSize="small" afterActionEvents="" showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_tbu_order_base_search_head.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="获取所属仓库" titleCode="button.tm_tbu_order_base_search_head.tm_get_warehouse_info"  use="lw-button" event="action" action="tm_get_warehouse_info" permission=""  dialogSize="tiny"/>
+        <button title="报关信息同步CMS" use="lw-button" event="action" action="customs_declaration_info_sync"  showJs="true" afterActionEvents="bg_mcs.click" dialogSize="tiny">
+            <attribute name="enabledJs">
+                <![CDATA[
+          var ena = true;
+          var rows = $$.tm_tbu_order_base_search_head.selection;
+          if(rows.length <= 0){
+            ena = false;
+          }
+          rows.forEach(function(row){
+              if(row.inco_term!='FAS' && row.inco_term!='FOB' && row.inco_term!='FCA' && row.booking_status!='booking_completed'){
+                 ena = false;
+              }
+          })
+          ena;
+        ]]>
+            </attribute>
+            <lw-form>
+                <field name="remark" title="备注" titleCode="" use="lw-text" colspan="24" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
+            </lw-form>
+        </button>
+        <button name='bg_mcs' title="报关信息同步CMS隐藏" use="lw-button" event="action" action="bg_mcs_click"  showJs="true" visibleJs="false" afterActionEvents="order_base_oversea_search_head.refresh"/>
+
+    </toolbar>
+    <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
+        <attribute name="selectedJs">
+            <![CDATA[
+          EventBus.$emit('line1.refresh');
+          EventBus.$emit('line2.refresh');
+        ]]>
+        </attribute>
+        <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号" titleCode="layout.tm_tbu_order_base_search_head.field.order_base_no"/>
+        <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_tbu_order_base_search_head.field.sa__shipping_advice_refer_id"/>
+        <field use="lw-list-label" width="120" name="status_label" title="状态" titleCode="layout.tm_tbu_order_base_search_head.field.status_label"/>
+        <field use="lw-list-label" width="100" name="current_node_label" title="当前节点" titleCode="layout.tm_tbu_order_base_search_head.field.current_node_label"/>
+        <field use="lw-list-label" width="100" name="whether_subscribed_label" title="是否订阅" titleCode="layout.tm_tbu_order_base_search_head.field.whether_subscribed_label"/>
+        <field use="lw-list-label" width="100" name="push_cms_label" title="是否推送cms" titleCode="layout.tm_tbu_order_base_search_head.field.push_cms_label"/>
+        <field use="lw-list-label" width="120" name="order_type_label" title="订单类型" titleCode="layout.tm_tbu_order_base_search_head.field.order_type_label"/>
+        <field use="lw-list-label" width="120" name="business_type_label" title="业务类型" titleCode="layout.tm_tbu_order_base_search_head.field.business_type_label"/>
+        <field use="lw-list-label" width="120" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_tbu_order_base_search_head.field.rr_quarter"/>
+        <field use="lw-list-label" width="120" name="channel" title="销售类型" titleCode="layout.tm_tbu_order_base_search_head.field.channel"/>
+        <field use="lw-list-label" width="80" name="sales_area" title="销售区域" titleCode="layout.tm_tbu_order_base_search_head.field.sales_area"/>
+        <field use="lw-list-label" width="120" name="region" title="实际发货区域" titleCode="layout.tm_tbu_order_base_search_head.field.region"/>
+        <field use="lw-list-label" width="120" name="salesman_responsible_area" title="销售员负责区域" titleCode="layout.tm_tbu_order_base_search_head.field.salesman_responsible_area"/>
+        <field use="lw-list-label" width="120" name="customer" title="客户名称" titleCode="layout.tm_tbu_order_base_search_head.field.customer"/>
+        <field use="lw-list-label" width="120" name="terminal_customer" title="终端客户" titleCode="layout.tm_tbu_order_base_search_head.field.terminal_customer"/>
+        <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_tbu_order_base_search_head.field.inco_term"/>
+        <field use="lw-list-label" width="120" name="customer_inco_term" title="客户贸易条款" titleCode="layout.tm_tbu_order_base_search_head.field.customer_inco_term"/>
+        <field use="lw-list-label" width="120" name="plan_arrange_date" type="date" title="计划放货日期" titleCode="layout.tm_tbu_order_base_search_head.field.plan_arrange_date"/>
+        <field use="lw-list-label" width="100" name="saler" title="销售员" titleCode="layout.tm_tbu_order_base_search_head.field.saler"/>
+        <field use="lw-list-label" width="80" name="power" title="总功率" titleCode="layout.tm_tbu_order_base_search_head.field.power"/>
+        <field use="lw-list-label" width="80" name="total_mw" title="兆瓦数" titleCode="layout.tm_tbu_order_base_search_head.field.total_mw"/>
+        <field use="lw-list-label" width="100" name="qty" title="总片数" titleCode="layout.tm_tbu_order_base_search_head.field.qty"/>
+        <field use="lw-list-label" width="100" name="ctr" title="CTR" titleCode="layout.tm_tbu_order_base_search_head.field.ctr"/>
+        <field use="lw-list-label" width="120" name="free_qty" title="免费片数" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_base_search_head.field.free_qty"/>
+        <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_tbu_order_base_search_head.field.carrier"/>
+        <field use="lw-list-label" width="120" name="equipment__code" title="车型" titleCode="layout.tm_tbu_order_base_search_head.field.equipment__code"/>
+        <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_tbu_order_base_search_head.field.shipowner"/>
+        <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="layout.tm_tbu_order_base_search_head.field.bl_no"/>
+        <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_tbu_order_base_search_head.field.booking_no"/>
+        <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次" titleCode="layout.tm_tbu_order_base_search_head.field.m_vsl_voy"/>
+        <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次" titleCode="layout.tm_tbu_order_base_search_head.field.f_vsl_voy"/>
+
+        <field use="lw-list-label" width="120" name="early_pickup_date" type="date" title="预计提货日期" titleCode="layout.tm_tbu_order_base_search_head.field.early_pickup_date"/>
+        <field use="lw-list-label" width="120" name="actual_pack_time" type="date" title="实际装箱时间" titleCode="layout.tm_tbu_order_base_search_head.field.actual_pack_time"/>
+        <field use="lw-list-label" width="120" name="actual_arrival_time" type="date" title="实际进港时间" titleCode="layout.tm_tbu_order_base_search_head.field.actual_arrival_time"/>
+        <field use="lw-list-label" width="120" name="actual_shipment_time" type="date" title="实际装船日期" titleCode="layout.tm_tbu_order_base_search_head.field.actual_shipment_time"/>
+        <field use="lw-list-label" width="120" name="actual_sail_time" type="date" title="实际开船时间" titleCode="layout.tm_tbu_order_base_search_head.field.actual_sail_time"/>
+        <field use="lw-list-label" width="120" name="f_atd" type="date" title="驳船实际开船时间" titleCode="layout.tm_tbu_order_base_search_head.field.f_atd"/>
+        <field use="lw-list-label" width="120" name="actual_arrive_port_time" type="date" title="实际到港时间" titleCode="layout.tm_tbu_order_base_search_head.field.actual_arrive_port_time"/>
+        <field use="lw-list-label" width="120" name="actual_clearance_time" type="date" title="实际清关日期" titleCode="layout.tm_tbu_order_base_search_head.field.actual_clearance_time"/>
+        <field use="lw-list-label" width="120" name="actual_pickup_time" title="实际提重箱日期" type="date" titleCode="layout.tm_tbu_order_base_search_head.field.actual_pickup_time"/>
+        <field use="lw-list-label" width="120" name="actual_empty_pickup_time" title="实际提空箱日期" type="date" titleCode="layout.tm_tbu_order_base_search_head.field.actual_empty_pickup_time"/>
+        <field use="lw-list-label" width="120" name="actual_return_box_time" title="实际还箱日期" type="date" titleCode="layout.tm_tbu_order_base_search_head.field.actual_return_box_time"/>
+        <field use="lw-list-label" width="120" name="customs_clearance_time" title="报关放行时间" type="date" titleCode="layout.tm_tbu_order_base_search_head.field.customs_clearance_time"/>
+        <field use="lw-list-label" width="120" name="etd" type="date" title="预计开船时间" titleCode="layout.tm_tbu_order_base_search_head.field.etd"/>
+        <field use="lw-list-label" width="120" name="f_etd" type="date" title="驳船预计开船时间" titleCode="layout.tm_tbu_order_base_search_head.field.f_etd"/>
+        <field use="lw-list-label" width="120" name="eta" type="date" title="预计到港时间" titleCode="layout.tm_tbu_order_base_search_head.field.eta"/>
+        <field use="lw-list-label" width="120" name="f_eta" type="date" title="驳船预计到港时间" titleCode="layout.tm_tbu_order_base_search_head.field.f_eta"/>
+        <field use="lw-list-label" width="120" name="epo" type="date" title="预计开港日期" titleCode="layout.tm_tbu_order_base_search_head.field.epo"/>
+        <field use="lw-list-label" width="120" name="epc" type="date" title="预计截港时间" titleCode="layout.tm_tbu_order_base_search_head.field.epc"/>
+        <field use="lw-list-label" width="120" name="customs_transit_length_t" title="报关在途时长" titleCode="layout.tm_tbu_order_base_search_head.field.customs_transit_length_t"/>
+        <field use="lw-list-label" width="120" name="feedback_status" title="报关状态" titleCode="layout.tm_tbu_order_base_search_head.field.feedback_status"/>
+        <field use="lw-list-label" width="120" name="check_address" title="查验地址" titleCode="layout.tm_tbu_order_base_search_head.field.check_address"/>
+        <field use="lw-list-label" width="100" name="image_group" title="提单文件" titleCode="layout.tm_tbu_order_base_search_head.field.image_group"/>
+        <field use="lw-list-label" width="150" name="file_upload_time" type="datetime" title="文件上传时间" titleCode="layout.tm_tbu_order_base_search_head.field.file_upload_time"/>
+        <field use="lw-list-label" width="100" name="on_board_time" title="On board 日期" type="date" titleCode="layout.tm_tbu_order_base_search_head.field.on_board_time"/>
+        <field use="lw-list-label" width="100" name="loading_upload_status_label" title="提单上传状态" titleCode="layout.tm_tbu_order_base_search_head.field.loading_upload_status_label"/>
+
+        <field use="lw-list-label" width="100" name="portofl__name" title="起运港" titleCode="layout.tm_tbu_order_base_search_head.field.portofl__code"/>
+        <field use="lw-list-label" width="100" name="portofd__name" title="目的港" titleCode="layout.tm_tbu_order_base_search_head.field.portofd__code"/>
+        <field use="lw-list-label" width="100" name="portofd__route" title="航线" titleCode="layout.tm_tbu_order_base_search_head.field.portofd__route"/>
+        <field use="lw-list-label" width="100" name="sour__name" title="始发地" titleCode="layout.tm_tbu_order_base_search_head.field.sour__code"/>
+        <field use="lw-list-label" width="100" name="dest__name" title="目的地" titleCode="layout.tm_tbu_order_base_search_head.field.dest__code"/>
+        <field use="lw-list-label" width="120" name="require_etd" type="date" title="要求ETD" titleCode="layout.tm_tbu_order_base_search_head.field.require_etd"/>
+        <field use="lw-list-label" width="120" name="require_eta" type="date" title="要求ETA" titleCode="layout.tm_tbu_order_base_search_head.field.require_eta"/>
+        <field use="lw-list-label" width="120" name="destination_port_free_date" title="目的港免箱期" titleCode="layout.tm_tbu_order_base_search_head.field.destination_port_free_date"/>
+        <field use="lw-list-label" width="120" name="destination_port_free_date2" title="目的港免堆期" titleCode="layout.tm_tbu_order_base_search_head.field.destination_port_free_date2"/>
+        <field use="lw-list-label" width="120" name="booking_remark" title="订舱委托备注" titleCode="layout.tm_tbu_order_base_search_head.field.booking_remark"/>
+        <field use="lw-list-label" width="120" name="booking_confirmation_remark" title="订舱确认备注" titleCode="layout.tm_tbu_order_base_search_head.field.booking_confirmation_remark"/>
+        <field use="lw-list-label" width="120" name="booking_status_label" title="订舱状态" titleCode="layout.tm_tbu_order_base_search_head.field.booking_status_label"/>
+        <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_tbu_order_base_search_head.field.cost_center"/>
+        <field use="lw-list-label" width="100" name="quotation_form_label" title="报价形式" titleCode="layout.tm_tbu_order_base_search_head.field.quotation_form_label"/>
+        <field use="lw-list-label" width="100" name="transport_mode_label" title="运输方式" titleCode="layout.tm_tbu_order_base_search_head.field.transport_mode_label"/>
+        <field use="lw-list-label" width="125" name="multimodal_transport_label" title="MODE(多式联运)" titleCode="layout.tm_tbu_order_base_search_head.field.multimodal_transport_label"/>
+        <field use="lw-list-label" width="125" name="opi_number" title="OPI NO." titleCode="layout.tm_tbu_order_base_search_head.field.opi_number"/>
+        <field use="lw-list-label" width="125" name="log_work_group" title="物流工作组" titleCode="layout.tm_tbu_order_base_search_head.field.log_work_group"/>
+        <field use="lw-list-label" width="125" name="is_miscellaneous_transport_label" title="是否杂项" titleCode="layout.tm_tbu_order_base_search_head.field.is_miscellaneous_transport_label" />
+        <field use="lw-list-label" width="100" name="total_count" title="总数量" titleCode="layout.tm_tbu_order_base_search_head.field.total_count"/>
+        <field use="lw-list-label" width="100" name="total_weight" title="总重量" titleCode="layout.tm_tbu_order_base_search_head.field.total_weight"/>
+        <field use="lw-list-label" width="100" name="total_volume" title="总体积" titleCode="layout.tm_tbu_order_base_search_head.field.total_volume"/>
+        <field use="lw-list-label" width="100" name="scp_onload_remark" title="换单备注" titleCode="layout.tm_tbu_order_base_search_head.field.scp_onload_remark"/>
+        <field use="lw-list-label" width="100" name="transit_port_name" title="中转港" titleCode="layout.tm_tbu_order_base_search_head.field.transit_port_name"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_tbu_order_base_search_head.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_tbu_order_base_search_head.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_tbu_order_base_search_head.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户工号" titleCode="layout.tm_tbu_order_base_search_head.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_tbu_order_base_search_head.field.update_user_label"/>
+
+    </list>
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
+    <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_tbu_order_base_search_head__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >
+        <form use="lw-form" datasetName="addEvent">
+            <layout name="tm_abnormal_event_page" use="lw-inner-page" title="运输订单"  query="tm_abnormal_event_query">
+                <toolbar use="lw-toolbar">
+                    <button title="保存" use="lw-button"  event="action" action="abnormal_new_save" checkRequired="true" titleCode="layout.tm_tbu_order_base_search_head.button.abnormal_new_save" >
+                        <attribute name="auxJs">
+                            <![CDATA[
+                                    var addEventList=null,costL=null;
+                                    console.log($$.addEvent.one_level_abnormal)
+                                    if($$.addEvent.one_level_abnormal ==null || $$.addEvent.one_level_abnormal==""){
+                                        addEventList= $$.tm_abnormal_event_page
+                                    }else{
+                                        addEventList= $$.addEvent
+                                    }
+                                var aux={
+                                    addEvent: addEventList,
+                                    costList:$$.tm_abnormal_event_page__cost.rows,
+                                    selectedRows:$$.tm_tbu_order_base_search_head.selection,
+                                    }
+                                    aux
+                                ]]>
+                        </attribute>
+                    </button>
+                </toolbar>
+                <form use="lw-form" >
+                    <field name="one_level_abnormal" title="一级异常" use="lw-auto" api="tm_level_abnorma_query/auto"  colspan="8" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.one_level_abnormal" dynamic="true" selectionOnly="true">
+                        <attribute name="template"><![CDATA[${des!}(${sou1!})]]></attribute>
+                        <attribute name="matchFields" value="des,sou1"/>
+                        <attribute name="copyFrom" value="des,sou1"></attribute>
+                        <attribute name="copyTo" value="one_level_abnormal,approveruser"></attribute>
+                        <attribute name="restriction">
+                            <![CDATA[
+                                    tm_level_abnorma_query.execute_bu = '<%=$$.tm_tbu_order_base_search_head.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_tbu_order_base_search_head.selection[0].order_type.substr(0,2) %>' 
+                                ]]>
+                        </attribute>
+                        <attribute name="enabledJs">
+                            <![CDATA[
+                                   var ret=true;
+                                   var  pass=$$.addEvent.pass;
+                                   if(pass>0){
+                                      ret=false;
+                                   }
+                                 ret;
+                                ]]>
+                        </attribute>
+                    </field>
+                    <field name="two_level_abnormal" title="二级异常" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.two_level_abnormal">
+                        <attribute name="enabledJs">
+                            <![CDATA[
+                                   var ret=true;
+                                   var  pass=$$.addEvent.pass;
+                                   if(pass>0){
+                                      ret=false;
+                                   }
+                                 ret;
+                                ]]>
+                        </attribute>
+                    </field>
+                    <field name="person_liable" title="责任人" use="lw-text"  colspan="8"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.person_liable"/>
+                    <field name="occur_location" title="发生地点" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.occur_location"/>
+                    <field name="occur_time" title="发生时间" use="lw-date" colspan="8" ignoreNameCheck="true" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/>
+                    <field name="abnormal_reason" title="异常原因" use="lw-textarea" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.abnormal_reason"/>
+                    <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/>
+                </form>
+                <lw-wrapper>
+                    <toolbar use="lw-toolbar">
+                        <button event="addItem" targetSubDatasetName="cost" title="添加行" use="lw-button"/>
+                        <button event="removeItem" targetSubDatasetName="cost" title="删除行" use="lw-button"/>
+                    </toolbar>
+                    <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
+                        <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item" selectionOnly="true">
+                            <attribute name="template"><![CDATA[${sou1!}]]></attribute>
+                            <attribute name="matchFields" value="sou1"/>
+                            <attribute name="copyFrom" value="sou1"></attribute>
+                            <attribute name="copyTo" value="rate_item"></attribute>
+                        </field>
+                        <field name="money" title="金额" use="lw-list-number"  width="120" titleCode="layout.tm_abnormal_event_page.field.money"/>
+                        <field name="currency" title="币种" use="lw-list-auto"  api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency" selectionOnly="true">
+                            <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
+                            <attribute name="matchFields" value="code,name"/>
+                            <attribute name="copyFrom" value="code,name"></attribute>
+                            <attribute name="copyTo" value="currency,currencyName"></attribute>
+                        </field>
+                        <field name="remark" title="备注" use="lw-list-text"  width="150" titleCode="layout.tm_abnormal_event_page.field.remark"/>
+                        <field name="files" title="文件" use="lw-list-upload-file"  width="150" titleCode="layout.tm_abnormal_event_page.field.files" shadowColumn="true"/>
+                    </list>
+                </lw-wrapper>
+            </layout>
+        </form>
+    </lw-panel>
+</layout>

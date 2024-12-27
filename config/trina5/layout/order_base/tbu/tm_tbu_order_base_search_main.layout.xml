@@ -1,0 +1,979 @@
+<layout title="基础订单" titleCode="layout.tm_tbu_order_base_search_main" use="lw-layouts">
+    <dataset name="tm_tbu_order_base_search_head" query="tm_order_base_query" master="true" dynamic="true">
+    </dataset>
+    <dataset name="line1" query="tm_order_base_line_query" master="true" dynamic="true">
+        <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_tbu_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
+    </dataset>
+    <dataset name="line2" query="tm_order_base_line_query2" master="true" dynamic="true">
+        <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_tbu_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
+    </dataset>
+
+    <layout name="tm_tbu_order_base_search_main" query="tm_tbu_order_base_query" use="lw-inner-page">
+        <lw-tabs filter="IncludeFilter" _include="tm_tbu_order_base_search_head"/>
+        <lw-tabs filter="IncludeFilter" _include="tm_tbu_order_base_search_line"/>
+    </layout>
+    <lw-panel name="generate_booking_del1" use="lw-panel" dialogTitle="生成订舱委托单" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="small" datasetName="generate_booking_del">
+        <dataset name="generate_booking_del" create="true"/>
+        <dataset name="testData" create="true" multiRows="true"/>
+        <lw-form datasetName="generate_booking_del" height="400" rowSpanNames="id">
+            <field use="lw-text" labelWidth="90px" name="ori_serv" title="当前货代" ignoreNameCheck="true" enabledJs="false" dynamic="true">
+                <attribute name="defaultJs">
+                    <![CDATA[
+                      var ori_serv = '';
+                      var rows = $$.tm_tbu_order_base_search_head.selection;
+                      ori_serv = rows[0].carrier
+                      ori_serv;
+                    ]]>
+                </attribute>
+                <attribute name="visibleJs">
+                    <![CDATA[
+                      var vis = false;
+                      var rows = $$.tm_tbu_order_base_search_head.selection;
+                      if(rows[0].carrier){
+                        vis = true;
+                      }
+                      vis;
+                    ]]>
+                </attribute>
+            </field>
+            <field name="carrier" title="货代" use="lw-auto" valueField="name" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true">
+                <attribute name="matchFields" value="name"/>
+                <attribute name="copyFrom" value="id,name"/>
+                <attribute name="copyTo" value="carrier_id,carrier"/>
+            </field>
+            <field use="lw-date" labelWidth="90px" name="require_etd" title="要求ETD" type="date" ignoreNameCheck="true" enabledJs="true"/>
+            <field use="lw-date" labelWidth="90px" name="require_eta" title="要求ETA" type="date" ignoreNameCheck="true" enabledJs="true"/>
+            <field use="lw-date" labelWidth="90px" name="f_etd" title="驳船ETD" type="date" ignoreNameCheck="true" enabledJs="true"/>
+            <field use="lw-date" labelWidth="90px" name="f_eta" title="驳船ETA" type="date" ignoreNameCheck="true" enabledJs="true"/>
+            <field use="lw-text" labelWidth="90px" name="destination_port_free_date" title="目的港免箱期"  ignoreNameCheck="true" enabledJs="true"/>
+            <field use="lw-text" labelWidth="90px" name="booking_remark" title="备注" ignoreNameCheck="true" enabledJs="true"/>
+        </lw-form>
+        <lw-card title="箱型箱量" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                            var resultSize1 = $$.testData.rows.length;
+                            var newId1 = resultSize1 + 1;
+                              this.$store.dispatch('datasetListAddItem',{
+                              name:'testData',
+                              value:{
+                                seq_id: newId1,
+                                _TX_CODE:'I',
+                                container_mode:'',
+                                container_quantity:'',
+                                order_base_id:''
+                              }
+                            })
+                        ]]>
+                    </attribute>
+                </button>
+                <button use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                var selectRows = $$.testData.selection;
+                var selectstart = 0;
+                var currNewSeq = 0;
+                var rows = $$.testData.rows;
+                var i = 0;
+
+                selectRows.forEach(function(row){
+                  var row_seq_id = row.seq_id;
+                  if (i==0){
+                    selectstart = row.seq_id;
+                    currNewSeq = row.seq_id;
+                  }
+                  i++;
+                  var delPos = row_seq_id - i;
+                  rows.splice(delPos,1);
+                })
+
+                rows.forEach(function(row){
+                  if (row.seq_id >= selectstart){
+                   row.seq_id = currNewSeq;
+                   currNewSeq++;
+                  }
+                })
+              ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+            <list use="lw-list" index="true" multiple="true" name="box_quantity" datasetName="testData" height="150">
+                <field width="150" name="container_mode" title="箱型" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_equipment_box_query/auto" valueField="code" matchFields="code"  copyFrom="name" copyTo="container_mode" template="${name}"/>
+                <field use="lw-list-text" width="120" name="container_quantity" title="箱量" required="true" ignoreNameCheck="true" enabledJs="true"/>
+                <field use="lw-list-text" width="130" name="order_base_id" title="基础订单号" required="true" ignoreNameCheck="true" enabledJs="false"/>
+            </list>
+        </lw-card>
+        <toolbar use="lw-toolbar">
+            <button name="generate_booking_delSubmit" title="确认" use="lw-button" event="action" action="tm_ob_generate_booking_submit" afterActionEvents="generate_booking_del1.hidePanel,tm_tbu_order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                   var aux = {
+                     generate_booking_del:$$.generate_booking_del,
+                     testData:$$.testData,
+                     rows:$$.tm_tbu_order_base_search_head.selection
+                   }
+                   aux;
+                 ]]>
+                </attribute>
+            </button>
+            <button name="generate_booking_delCancel" title="取消" use="lw-button" rawEvent="generate_booking_del1.hidePanel" fixed="right"/>
+        </toolbar>
+
+    </lw-panel>
+    <lw-panel name="changeShippingDatePanel" use="lw-panel" dialogTitle="修改船期" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="large" datasetName="changeShippingDatePanel">
+        <dataset name="changeShippingDatePanel" create="true"/>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="changeShippingDatePanel" height="400" rowSpanNames="id">
+                <field use="lw-text" name="m_vsl_voy" title="船名船次" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="bl_no" title="提单号" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="booking_no" title="托书号/订舱号" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="destination_port_free_date2" title="目的港免堆期" colspan="6" labelWidth="90px"  ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = false;
+                            rows.forEach(function(row){
+                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
+                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
+                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
+                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
+                                ena = true;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-date" type="date" name="early_pickup_date" title="预计提货时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="epo" title="预计开港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="epc" title="预计截港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="etd" title="预计开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="eta" title="预计到港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="actual_sail_time" title="实际开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="f_etd" title="驳船预计开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="f_eta" title="驳船预计到港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="f_atd" title="驳船实际开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="changeShippingDatePanelSubmit" title="确认" use="lw-button" event="action" action="tmChangeShippingDatePanelSubmit" afterActionEvents="changeShippingDatePanel.hidePanel,tm_tbu_order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                           var aux = {
+                             changeShippingDatePanel:$$.changeShippingDatePanel,
+                             rows:$$.tm_tbu_order_base_search_head.selection
+                           }
+                           aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button name="changeShippingDatePanelCancel" title="取消" use="lw-button" rawEvent="changeShippingDatePanel.hidePanel" fixed="right"/>
+                <!--
+                                <button name='bg_mcs' title="报关信息同步CMS隐藏" use="lw-button" event="action" action="bg_mcs_click"  showJs="true" visibleJs="false" afterActionEvents="order_base_search_head.refresh">
+                                    <attribute name="auxJs">
+                                        <![CDATA[
+                                   var aux = {
+                                     rows:$$.order_base_search_head.selection
+                                   }
+                                   aux;
+                                 ]]>
+                                    </attribute>
+                                </button>
+                -->
+            </toolbar>
+        </lw-card>
+    </lw-panel>
+    <lw-panel name="tmShippingDateLogOpenPanel" use="lw-panel" dialogTitle="船期修改记录" isPanel="true" isDialog="true" query="tm_shipping_date_log" dialogSize="large" datasetName="tmShippingDateLogOpenPanel">
+        <lw-card  colspan="24">
+            <list datasetName="tmShippingDateLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+                <field use="lw-list-label" name="m_vsl_voy" title="船名船次" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_m_vsl_voy_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" name="f_vsl_voy" title="驳船船名船次" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_f_vsl_voy_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" name="bl_no" title="提单号" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_bl_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" name="booking_no" title="托书号/订舱号" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_booking_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="early_pickup_date" title="预计提货时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_early_pickup_date_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="etd" title="预计开船时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_etd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="atd" title="实际开船时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_atd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="eta" title="预计到港时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_eta_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="epo" title="预计开港时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_epo_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="epc" title="预计截港时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_epc_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="f_etd" title="驳船预计开船时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_f_etd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="f_eta" title="驳船预计到港时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_f_eta_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="date" name="f_atd" title="驳船实际开船时间" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_f_atd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label"  name="insert_user_label" title="修改人" width="120" ignoreNameCheck="true"/>
+                <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
+                <field use="lw-list-label"  name="data_source_label" title="数据来源" width="120" ignoreNameCheck="true"/>
+            </list>
+        </lw-card>
+    </lw-panel>
+    <lw-panel name="obBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新基础订单" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="large" datasetName="obBatchUpdatePanel">
+        <dataset name="obBatchUpdatePanel" create="true"/>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="obBatchUpdatePanel" height="400" rowSpanNames="id">
+                <field name="order_type_label" title="系统订单类型" use="lw-select" category="order_release_type" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-text" width="120" name="opi_number" title="OPI NO." colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            if(rows.length > 1){
+                              ena = false;
+                            }
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="cost_center" title="成本中心" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="inco_term" title="贸易条款" use="lw-auto" valueField="des" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_inco_term_query/auto" dynamic="true" selectionOnly="true" enabledJs="true">
+                    <attribute name="matchFields" value="des"/>
+                    <attribute name="copyFrom" value="des"/>
+                    <attribute name="copyTo" value="inco_term"/>
+                </field>
+                <field name="early_pickup_date" title="预计提货时间" use="lw-date" type="date" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode_head_quarter" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="sales_area" title="销售区域" use="lw-auto" valueField="des" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_sale_zone_query/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="des"/>
+                    <attribute name="copyFrom" value="des"/>
+                    <attribute name="copyTo" value="sales_area"/>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="eflow" title="eflow" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="code" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="port_of_source_location_id,port_of_source_location_name"/>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="code" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="equipment_group" title="车厢车型" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_equipment/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="code"/>
+                    <attribute name="copyTo" value="equipment_group"/>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="booking_no" title="托书号/订舱号" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            if(rows.length > 1){
+                              ena = false;
+                            }
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="bl_no" title="提单号" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            if(rows.length > 1){
+                              ena = false;
+                            }
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="quotation_form" title="报价形式" use="lw-select" category="quotation_form" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="multimodal_transport" title="MODE(多式联运)" use="lw-select" category="multimodal_transport" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="business_type" title="业务类型" use="lw-select" category="business_type" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="f_vsl_voy" title="F VSL/VOY" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="m_vsl_voy" title="M VSL/VOY" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="m_pol" title="M POL" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="shipowner" title="船公司" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_shipowner_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="shipowner_id,shipowner"/>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.whether_subscribed=='1'){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="is_miscellaneous_transport" title="是否杂项" use="lw-select" category="是否" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="source_location_name" title="始发地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="source_location_id,source_location_name"/>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = false;
+                            if(rows.length > 0){
+                              if(rows[0].order_type == '国内组件'){
+                                ena = true;
+                              }
+                            }
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="dest_location_name" title="目的地" use="lw-auto" valueField="code" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="dest_location_id,dest_location_name"/>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_order_base_search_head.selection;
+                            var ena = false;
+                            if(rows.length > 0){
+                              if(rows[0].order_type == '国内组件'){
+                                ena = true;
+                              }
+                            }
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field name="transit_port_name" title="中转港" use="lw-auto" valueField="code" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="false">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="transit_port_id,transit_port_name"/>
+                </field>
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="obBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmObBatchUpdatePanelSubmit" afterActionEvents="obBatchUpdatePanel.hidePanel,tm_tbu_order_base_search_head.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                         var aux = {
+                           obBatchUpdatePanel:$$.obBatchUpdatePanel,
+                           rows:$$.tm_tbu_order_base_search_head.selection
+                         }
+                         aux;
+                       ]]>
+                    </attribute>
+                </button>
+                <button name="obBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="obBatchUpdatePanel.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-card>
+    </lw-panel>
+    <lw-panel name="orderBaseOpenPanel" use="lw-panel" dialogTitle="运单列表" isPanel="true" isDialog="true" query="tm_shipment_query" dialogSize="large" datasetName="orderBaseOpenPanel">
+        <list  datasetName="orderBaseOpenPanel" use="lw-list" index="true" editColumn="false" multiple="false" viewColumn="false" >
+            <field use="lw-list-label" width="120" name="shipment_no" title="运单编号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="current_node_label" title="当前节点" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="carrier" title="承运商" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="source_location_name" title="始发地" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="dest_location_name" title="目的地" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="equipment" title="运输工具" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="80" name="shipowner" title="船公司" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="bl_no" title="提单号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="truck_no" title="车牌号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="driver_name" title="司机" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="driver_tel" title="司机电话" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="container_no" title="集装箱号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="seal_no" title="铅封号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="125" name="local_atd" title="实际提货时间" type="datetime" ignoreNameCheck="true"/><!-- 实际出厂 -->
+            <field use="lw-list-label" width="125" name="local_eta" title="预计到达时间" type="datetime" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="125" name="local_ata" title="实际到达时间" type="datetime" ignoreNameCheck="true"/><!-- 实际进港 -->
+            <field use="lw-list-label" width="125" name="m_etd" title="预计开船时间" type="datetime" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="125" name="m_atd" title="实际开船时间" type="datetime" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="125" name="m_eta" title="预计到港时间" type="datetime" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="125" name="m_ata" title="实际到港时间" type="datetime" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="80" name="weight" title="总毛重" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="80" name="volume" title="总体积" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="80" name="qty" title="总数量" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="80" name="pallets" title="总托数" ignoreNameCheck="true"/>
+        </list>
+    </lw-panel>
+    <lw-panel name="BookingOperateLogOpenPanel" use="lw-panel" dialogTitle="订舱委托记录" isPanel="true" isDialog="true" query="" dialogSize="large" datasetName="BookingOperateLogOpenPanel">
+        <list datasetName="BookingOperateLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+            <field use="lw-list-label" name="type" title="类型" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="carrier" title="货代" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="require_etd" title="要求ETD" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="require_eta" title="要求ETA" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="f_etd" title="驳船ETD" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="date" name="f_eta" title="驳船ETA" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="destination_port_free_date" title="目的港免箱期" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="booking_remark" title="订舱备注" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" name="cancel_reason" title="取消/订舱原因" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="insert_user_label" title="修改人" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
+        </list>
+    </lw-panel>
+    <lw-panel name="oblBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新基础订单明细" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="tiny" datasetName="oblBatchUpdatePanel">
+        <dataset name="oblBatchUpdatePanel" create="true"/>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="oblBatchUpdatePanel" height="400" rowSpanNames="id">
+                <field name="sour__name" title="始发地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="source_location_id,sour__name"/>
+                </field>
+                <field name="dest__name" title="目的地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="dest_location_id,dest__name"/>
+                </field>
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="oblBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmOblBatchUpdatePanelSubmit" afterActionEvents="oblBatchUpdatePanel.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux = {
+                          oblBatchUpdatePanel:$$.oblBatchUpdatePanel,
+                          rows:$$.line1.selection,
+                          selectAll : $$.line1.selectAll,
+                          headrows:$$.tm_tbu_order_base_search_head.selection
+                        }
+                        aux;
+                      ]]>
+                    </attribute>
+                </button>
+                <button name="oblBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="oblBatchUpdatePanel.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-card>
+    </lw-panel>
+    <lw-panel name="reservoir_area_data" use="lw-panel" isDialog="true" query="tm_order_base_line_query" dialogSize="tiny" datasetName="reservoir_area_data">
+        <dataset name="reservoir_area_data" create="true"/>
+        <lw-form title="结算公司" colspan="24" >
+            <field width="100" name="ac_set" title="结算公司" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="ac_set" template="${code}"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="tm_batch_update_ac_set" afterActionEvents="reservoir_area_data.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                    var aux = {
+                      ac_set:$$.reservoir_area_data,
+                      rows:$$.line1.selection,
+                      headrows:$$.tm_tbu_order_base_search_head.selection,
+                      selectAll:$$.line1.selectAll
+                    }
+                    aux;
+                  ]]>
+                </attribute>
+            </button>
+            <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="reservoir_area_data.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+    <lw-panel name="BatchUpdateNewAcSetPanel" use="lw-panel" dialogTitle="批量更新账套" isPanel="true" isDialog="true" query="tm_order_base_line_query" dialogSize="tiny" datasetName="BatchUpdateNewAcSetPanel">
+        <dataset name="BatchUpdateNewAcSetPanel" create="true"/>
+        <lw-form datasetName="BatchUpdateNewAcSetPanel" height="400" rowSpanNames="id">
+            <field width="100" name="new_ac_set" title="账套" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="new_ac_set" template="${code}"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="BatchUpdateNewAcSetPanelSubmit" title="确认" use="lw-button" event="action" action="tmBatchUpdateNewAcSetPanelSubmit" afterActionEvents="BatchUpdateNewAcSetPanel.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                        var aux = {
+                          BatchUpdateNewAcSetPanel:$$.BatchUpdateNewAcSetPanel,
+                          rows:$$.line1.selection,
+                          headrows:$$.tm_tbu_order_base_search_head.selection,
+                          selectAll:$$.line1.selectAll
+                        }
+                        aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="BatchUpdateNewAcSetPanelCancel" title="取消" use="lw-button" rawEvent="BatchUpdateNewAcSetPanel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+    <lw-panel name="shipment_no_data" use="lw-panel" isDialog="true" dialogTitle="添加至运单" query="tm_shipment_query" dialogSize="tiny" datasetName="shipment_no_data">
+        <dataset name="shipment_no_data" create="true"/>
+        <lw-form title="运单号" colspan="24" >
+            <field width="100" name="shipment_no" title="运单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_shipment_query/auto" valueField="shipment_no" matchFields="shipment_no"  copyFrom="shipment_no" copyTo="shipment_no" template="${shipment_no}" dynamic="true">
+                <attribute name="restriction">
+                    <![CDATA[
+                        tm_shipment_query.order_base_id = '<%=$$.tm_tbu_order_base_search_head.selection[0].id%>'
+                    ]]>
+                </attribute>
+            </field>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="shipment_no_data_submit" title="确认" use="lw-button" event="action" action="tm_add_to_shipment_line" afterActionEvents="shipment_no_data.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                       var aux = {
+                          shipment_no_data:$$.shipment_no_data,
+                          rows:$$.line1.selection,
+                          headrows:$$.tm_tbu_order_base_search_head.selection,
+                          selectAll:$$.line1.selectAll
+                       }
+                       aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="shipment_no_data_cancel" title="取消" use="lw-button" rawEvent="shipment_no_data.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+    <lw-panel name="tmObInlandReleaseToOrByModelOpenPanel1" use="lw-panel" dialogTitle="按车次发放" isPanel="true" isDialog="true" query="order_base_query" dialogSize="tiny" datasetName="tmObInlandReleaseToOrByModelPanel">
+        <dataset name="tmObInlandReleaseToOrByModelPanel" create="true">
+            <string name="packaged_item_xid"/>
+            <string name="equipment_group_xid"/>
+            <number name="pallets" defaultValue="0"/>
+            <number name="qty_per_pallets" defaultValue="0"/>
+        </dataset>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="tmObInlandReleaseToOrByModelPanel" height="400" rowSpanNames="id">
+                <field name="packaged_item_xid" title="产品" use="lw-auto" valueField="packaged_item_xid" required="true" ignoreNameCheck="true" api="model_load_configQuery/auto" selectionOnly="true" enabledJs="false">
+                    <attribute name="matchFields" value="packaged_item_xid"/>
+                    <attribute name="copyFrom" value="packaged_item_xid"/>
+                    <attribute name="copyTo" value="packaged_item_xid"/>
+                </field>
+                <field name="equipment_group_xid" title="车型" use="lw-auto" valueField="equipment_group_xid" required="true" ignoreNameCheck="true" api="model_load_configQuery/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="equipment_group_xid"/>
+                    <attribute name="copyFrom" value="equipment_group_xid,equipment_group_gid,pallets,qty_per_pallets"/>
+                    <attribute name="copyTo" value="equipment_group_xid,equipment_group_gid,pallets,qty_per_pallets"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                  model_load_configQuery.packaged_item_xid = '<%=$.packaged_item_xid%>'
+                ]]>
+                    </attribute>
+                </field>
+                <field use="lw-number" name="pallets" title="托盘数" ignoreNameCheck="true" />
+                <!-- <field use="lw-number" name="qty_per_pallets" title="每托片数" ignoreNameCheck="true" /> -->
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="tmObReleaseToOrByModelSubmit" title="确认" use="lw-button" event="action" action="tmObReleaseToOrByModelSubmit" afterActionEvents="tmObInlandReleaseToOrByModelOpenPanel1.hidePanel,order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                    var aux = {
+                      tmObInlandReleaseToOrByModelPanel:$$.tmObInlandReleaseToOrByModelPanel,
+                      rows:$$.order_base_search_head.selection,
+                      linesData:$$.line1.selection,
+                      selectAll:$$.line1.selectAll
+                    }
+                    aux;
+                  ]]>
+                    </attribute>
+                </button>
+                <button name="tmObInlandReleaseToOrByModelOpenPanelCancel" title="取消" use="lw-button" rawEvent="tmObInlandReleaseToOrByModelOpenPanel1.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-card>
+    </lw-panel>
+
+</layout>
