@@ -124,24 +124,6 @@
                 </field>
             </form>
         </button>
-        <button title="删除" titleCode="layout.delete" event="action" permission="" action="delete" use="lw-button" afterActionEvents="tm_cmbu_inland_order_release_search.refresh" confirmMessage="确定要删除吗？" dialogSize="small">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows=$.selection
-                  if(rows.length<1){
-                    ena=false
-                  }
-                  rows.forEach(function(row) {
-                    if (row.confirm_status == 'OR_CONFIRMED' || row.dispatch_status=='OR_PLANNED') {
-                      ena = false;
-                    }
-                  })
-                  ena;
-                ]]>
-            </attribute>
-        </button>
-
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="true">
         <attribute name="selectedJs">
