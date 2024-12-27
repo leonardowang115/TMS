@@ -127,10 +127,10 @@
             <item title="运单查询" titleCode="menu.in_shipment_search" link="/l/in_shipment_search"/>
             <item title="欧洲全节点查询" titleCode="menu.eu_all_goods_view_search" link="/l/eu_all_goods_view_search"/>
         </menu>
-        <menu title="外部数据"  icon="list" order="10">
-            <item title="SO订单" link="/l/tm_so_order_search"/>
-            <item title="RMA订单" link="/l/tm_rma_order_search"/>
-            <item title="四期运单" link="/l/tm_old_shipment_search"/>
+        <menu title="外部数据" titleCode="menu.external_data"  icon="list" order="10">
+            <item title="SO订单" titleCode="menu.so_order"  link="/l/tm_so_order_search"/>
+            <item title="RMA订单" titleCode="menu.rma_order" link="/l/tm_rma_order_search"/>
+            <item title="四期运单" titleCode="menu.old_shipment" link="/l/tm_old_shipment_search"/>
         </menu>
         <menu title="结算管理" icon="list" order="10">
 
