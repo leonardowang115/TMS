@@ -19,6 +19,7 @@
             <choice choicesCategory="audit_status" length="100" name="audit_status" titleCode="model.tm_checkbook.audit_status" verboseName="审批状态" />
             <choice choicesCategory="settlement_stage" length="100" name="settlement_stage" titleCode="model.tm_checkbook.settlement_stage" verboseName="审批阶段" defaultValue="FIN1_AUDIT"/>
             <string name="business_type" titleCode="model.tm_checkbook.business_type" verboseName="业务类型" length="100" />
+            <choice choicesCategory="order_type" length="200" name="order_type"  titleCode="model.tm_checkbook.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
             <decimal name="cost" titleCode="model.tm_checkbook.cost" verboseName="不含税总金额"  decimalPlaces="2" maxDigits="18" />
             <decimal name="alter_cost" titleCode="model.tm_checkbook.alter_cost" verboseName="调整金额"  decimalPlaces="2" maxDigits="18" />
             <string name="currency" titleCode="model.tm_checkbook.currency" verboseName="币种" length="100"/>

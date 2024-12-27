@@ -42,9 +42,9 @@
             <item title="运费结算单" link="/l/tm_cmbu_settlement_search"/>
             <item title="国际结算单" link="/l/tm_cmbu_oversea_settlement_search"/>
             <item title="国内结算单" link="/l/tm_cmbu_inland_settlement_search"/>
-            <item title="运费对账单" link="/l/tm_checkbook_search"/>
-            <item title="国际对账单" link="/l/tm_checkbook_search"/>
-            <item title="国内对账单" link="/l/tm_checkbook_search"/>
+            <item title="运费对账单" link="/l/tm_cmbu_checkbook_search"/>
+            <item title="国际对账单" link="/l/tm_cmbu_oversea_checkbook_search"/>
+            <item title="国内对账单" link="/l/tm_cmbu_inland_checkbook_search"/>
         </menu>
         <menu title="承运商协同" icon="list" order="10">
             <item title="订舱委托" link="/l/tm_cmbu_booking_order_search"/>
