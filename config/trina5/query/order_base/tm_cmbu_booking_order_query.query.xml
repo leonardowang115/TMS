@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tm_order_base" name="tm_cmbu_booking_order_query" verboseName="tm_cmbu_booking_order_query" sql="tm_cmbu_booking_order_query.carrier is not null and tm_cmbu_booking_order_query.booking_status!='unbooking'">
+<query xmlns="http://logwire.com/schema/query" model="tm_order_base" name="tm_cmbu_booking_order_query" verboseName="tm_cmbu_booking_order_query" sql="tm_cmbu_booking_order_query.execute_bu='CMBU' and tm_cmbu_booking_order_query.carrier is not null and tm_cmbu_booking_order_query.booking_status!='unbooking'">
 
     <join fetch="code,name" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地ID"/>
     <join fetch="code,name" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地ID"/>

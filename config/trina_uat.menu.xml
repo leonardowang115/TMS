@@ -80,7 +80,7 @@
             <item title="国内基础订单" link="/l/tm_tbu_inland_order_base_search_main"/>
         </menu>
         <menu title="订舱委托" icon="list" order="10">
-            <item title="订舱委托" link="/l/tm_order_base_search_main"/>
+            <item title="订舱委托" link="/l/tm_tbu_booking_order_search"/>
         </menu>
         <menu title="运输订单" icon="receipt" order="10">
             <item title="运输订单查询" link="/l/tm_zj_order_release_search"/>
