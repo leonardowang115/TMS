@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_order_release" name="tm_cmbu_inland_order_release_query" verboseName="tm_cmbu_inland_order_release_query" sql="tm_cmbu_inland_order_release_query.execute_bu='CMBU' and (tm_cmbu_inland_order_release_query.order_type='国内组件' or tm_cmbu_inland_order_release_query.order_type='国内料件')">
+    <join fetch="shipping_advice_refer_id" localKey="shipping_advice_id" model="tm_scp_shipping_advice" name="sp" referKey="id" title="发货通知"/>
+    <item name="line" model="tm_order_release_line" localKey="id" referKey="order_release_id"  title="明细">
+    </item>
+</query>
