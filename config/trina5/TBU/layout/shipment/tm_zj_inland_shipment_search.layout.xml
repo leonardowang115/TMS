@@ -40,7 +40,7 @@
         <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_inland_shipment_search.field.total_actual_cost"/>
         <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_inland_shipment_search.field.total_base_cost"/>
         <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_zj_inland_shipment_search.field.currency"/>
-        <field use="lw-list-label" width="135" name="supplier" title="产品供应商" titleCode="layout.tm_zj_inland_shipment_search.field.supplier"/>
+        <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_inland_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_inland_shipment_search.field.carrier"/>
         <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_zj_inland_shipment_search.field.bl_no"/>
         <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_zj_inland_shipment_search.field.transport_mode"/>
