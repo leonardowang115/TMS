@@ -3866,3 +3866,126 @@ actions.tmObInlandReleaseToOrByQty = function($,namespace, request, response) {
   response.code = "none";
   response.message = "发放成功";
 }
+
+//基础订单-报关信息同步按钮触发
+actions.tm_customs_declaration_info_sync = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var error_message=''
+    var remark=request.body.aux.remark
+    rows.forEach(function (row) {
+        var list=common.arrayList()
+        //校验必填项
+        var necessary=tm_check_customs_declaration_info($,row)
+        var flag=true
+        if (!common.isNullOrEmpty(necessary)){
+            error_message+=necessary
+            flag=false
+        }
+        //校验是否有运单并且生成费用
+        var shipment_list=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).findAll();
+        if(shipment_list.length<=0){
+            //error_message+='基础订单ID为'+row.order_base_xid+'的订单未生成运单,不能同步报关信息;'
+            error_message+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.no_shipment", [row.order_base_no], "默认内容");
+            flag=false
+        }
+        list.add(row)
+        try {
+            if (flag){
+                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                //调用报关信息同步接口
+                var result=adapterProtocolService.outputs(null, "blInformationSync", list);
+                if(JSON.parse(result).Success==false){
+                    var message=JSON.parse(result).ErrorMessage.replaceAll("\\s*","")
+                    if (message.indexOf("订舱号已存在")>0){
+
+                    }else{
+                        error_message+=JSON.parse(result).ErrorMessage.replaceAll("\\s*","")
+                    }
+                    logmsg("========row的信息为"+common.toJson(row))
+                }else{
+                    //报关同步成功可以发送邮件
+                    var updateMjtPanel=common.hashMap()
+                    updateMjtPanel.put("total_count",row.total_count)
+                    updateMjtPanel.put("total_weight",row.total_weight)
+                    updateMjtPanel.put("jmt_file",row.jmt_file)
+                    updateMjtPanel.put("total_volume",row.total_volume)
+                    var image_code=common.isNullOrEmpty(updateMjtPanel.jmt_file)?null:updateMjtPanel.jmt_file.substring(updateMjtPanel.jmt_file.indexOf("=")+1)
+                    //common.sendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,remark)
+                }
+            }
+        } catch (e) {
+            //error_message=e.toString().substring(e.toString().indexOf(":")+1)
+            error_message+=e.toString()
+        }
+    })
+    logmsg("===========message为"+error_message)
+    if (common.isNullOrEmpty(error_message)){
+        response.code = "none";
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.success")
+    }else{
+        response.message = error_message
+        response.messageType = 'error'
+    }
+
+}
+//校验报关信息同步接口必填字段
+function tm_check_customs_declaration_info($,row) {
+    var error_message=''
+    var check_map=common.hashMap(
+        "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.bl_no"),
+        "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.carrier"),
+        "early_pickup_date",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.early_pickup_date"),
+        "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.transport_mode"),
+        "sales_area",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sales_area")
+    )
+    check_map.forEach(function (key,value) {
+        if (common.isNullOrEmpty(row[key])){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_customs_declaration_info.check_param", [row.order_base_no,value], "默认内容");
+
+        }
+    })
+   /* if(common.isNullOrEmpty(row.bl_no)){
+        error_message='基础订单ID为'+row.order_base_xid+'的订单提单号为空;'
+    }else if(common.isNullOrEmpty(row.servprov_gid)){
+        error_message='基础订单ID为'+row.order_base_xid+'的订单承运商为空;'
+    }else if(common.isNullOrEmpty(row.early_pickup_date)){
+        error_message='基础订单ID为'+row.order_base_xid+'的订单预计提货日期为空;'
+    }else if(common.isNullOrEmpty(row.transport_mode)){
+        error_message='基础订单ID为'+row.order_base_xid+'的订单运输方式为空;'
+    }else if(common.isNullOrEmpty(row.sales_area)){
+        error_message='基础订单ID为'+row.order_base_xid+'的订单销售区域为空;'
+    }*/
+    return error_message;
+}
+//提单重复的邮件发送问题修复
+actions.tm_bg_mcs_click = function($,namespace, request, response) {
+    var rows = request.body.selectedRows==null?request.body.aux.rows:request.body.selectedRows;
+    logmsg("========测试第二次点击")
+    logmsg("====rows"+common.toJson(rows))
+    var update_list=common.arrayList()
+    rows.forEach(function (row) {
+        var item=$.queryService.select("tm_order_base_query").eq("order_base_no",row.order_base_no).find()
+        row.send_email=item.send_email
+        row.jmt_file=item.jmt_file
+        if (row.send_email=="1"){
+            var list=common.arrayList()
+            list.add(row)
+            var updateMjtPanel=common.hashMap()
+            updateMjtPanel.put("total_count",row.total_count)
+            updateMjtPanel.put("total_weight",row.total_weight)
+            updateMjtPanel.put("jmt_file",row.jmt_file)
+            updateMjtPanel.put("total_volume",row.total_volume)
+            var image_code=common.isNullOrEmpty(updateMjtPanel.jmt_file)?null:updateMjtPanel.jmt_file.substring(updateMjtPanel.jmt_file.indexOf("=")+1)
+            logmsg("====重新发邮件的image_code"+image_code)
+            //common.sendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true)
+            row.send_email="0"
+            update_list.add(row)
+        }
+    })
+    //发送邮件之后更新发送邮件标识去除
+    logmsg("=====要更新的基础订单信息为"+common.toJson(update_list))
+    if (update_list.length){
+        $.queryService.batchUpdate("tm_order_base",update_list,"send_email");
+    }
+
+}
