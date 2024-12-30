@@ -367,3 +367,219 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
 }
 httpHandlers.CustomsDeclarationResultFeedback.user = 'TRINA.EDI'
 
+/*定时任务获取cms的提单文件*/
+//TMS-CMS-BLfiles-TASK
+tasks.tmGetPodFromCmsTask = function($, taskContext, args) {
+    var list = common.arrayList();
+    var interface_log_map = common.hashMap();
+    try {
+        var datas = common.tmSelectDataGetPodFromCms($, list);
+
+        if (!_isNullOrEmpty(datas)) {
+            var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+            var result_json=adapterProtocolService.outputs(null,"getPodFromCms",datas);
+            var json = common.buildJsonGetPodFromCms($,datas)
+            logmsg("============result_json===" +result_json);
+            logmsg("=============json=======" + json);
+
+            var result = JSON.parse(result_json)
+            var success = result.Success;
+            var errorMessage = result.ErrorMessage;
+            var result_data1 = result.Data1;
+            logmsg("============result===" + result);
+            logmsg("=============success=======" + success);
+            logmsg("============errorMessage===" + errorMessage);
+            logmsg("============result_data1===" + result_data1);
+            if(success == true || success == 'true'){
+                //调用成功--全部成功
+                interface_log_map.put("interface_status","10");	//接口状态-正常
+            }else{
+                //调用失败--部分失败
+                interface_log_map.put("error_message",errorMessage);	//异常信息
+                interface_log_map.put("interface_status","20");	//接口状态-异常
+            }
+            try {
+                // 处理成功数据，更新状态
+                var result_map = JSON.parse(result_data1)
+                result_map.forEach(function (result_data11) {
+                    logmsg("============result_data11===" +result_data11);
+                    var code = result_data11.CODE;
+                    var bl_no = result_data11.BL_NO;
+                    var on_board_time = result_data11.ON_BOARD_TIME;
+                    var remake = result_data11.REMAKE;
+                    var address = result_data11.ADDRESS;
+                    logmsg("============address===" +address);
+                    var image_group = '';
+                    var error_msg = result_data11.ERROR_MSG;
+                    if (!_isNullOrEmpty(address)) {
+                        logmsg("============address==222=" + address);
+                        // var address_date = JSON.parse(address)
+                        address.forEach(function (image_url){
+                            //文件处理
+                            // 1、接收到图片url
+                            var urlpath = image_url.URL
+                            logmsg("============urlpath===" + urlpath);
+                            var UUID = Java.type("java.util.UUID");
+                            //图片流数组
+                            var bytes = common.arrayList();
+                            var names = common.arrayList();
+                            // 2、构造文件信息
+                            var fileid = UUID.randomUUID().toString().trim().replaceAll("-", "");
+                            var filenamelist = common.arrayList();
+                            filenamelist = urlpath.split("/");
+                            logmsg("=========filenamelist=========" + filenamelist)
+                            var filename = filenamelist[filenamelist.length - 1];
+                            logmsg("=========filename=========" + filename)
+                            var ft = filename.split(".")[filename.split(".").length-1];
+                            var url_code = fileid+"."+ft;
+                            var external_code = fileid+"."+ft;
+                            var filename_code = filename + "=" + url_code;
+                            logmsg("=========code=========" + url_code)
+                            logmsg("=========filename_code=========" + filename_code)
+                            // 3、根据文件url获取文件流
+                            var urlpath2 = '';
+                            for (var i = 0; i < filenamelist.length; i++) {
+                                if (i == filenamelist.length-1) {
+                                    urlpath2 = urlpath2 + encodeURIComponent(filenamelist[i]);
+                                }else {
+                                    urlpath2 = urlpath2 + filenamelist[i] + '/';
+                                }
+                            }
+                            logmsg("=========urlpath2=========" + urlpath2)
+                            var conn = common.getStreamByUrlPath(urlpath2);
+                            // logmsg("=========conn=====22====" + conn)
+                            var inStream = conn.getInputStream();
+                            // logmsg("=========inStream=========" + inStream)
+                            var count = conn.getContentLength();
+                            // logmsg("=========count=========" + count)
+                            var contentType = conn.getContentType();
+                            logmsg("=========contentType=========" + contentType)
+
+                            var ByteArrayType = Java.type("byte[]");
+                            var byte = new ByteArrayType(1024);
+                            var ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream");
+                            var out = new ByteArrayOutputStream(1024);
+                            var size = 0;
+                            //读文本到最后一行为-1时，退出
+                            while ((size = inStream.read(byte)) != -1) {
+                                out.write(byte, 0, size);
+                            }
+                            var map =common.hashMap();
+                            map.put("code",url_code);
+                            map.put("data",out.toByteArray());
+                            $.queryService.insert("document_storage",map);
+                            logmsg("=========map========" + map)
+                            var document1 =common.hashMap();
+                            document1.put("code",url_code);
+                            document1.put("external_code",external_code);
+                            document1.put("filename",filename);
+                            document1.put("mime",contentType);
+                            document1.put("size",out.toByteArray().length);
+                            $.queryService.insert("document",document1);
+                            logmsg("=========document1========" + document1);
+                            image_group = (image_group == '') ? filename_code : (image_group + '|' + filename_code)
+                            logmsg("=========image_group=====22===" + image_group)
+                        });
+                    }
+
+                    for (var i = 0; i < datas.length; i++) {
+                        logmsg("=========datas[i].cms_bl_no========" + datas[i].cms_bl_no)
+                        logmsg("=========bl_no========" + bl_no)
+                        logmsg("=========datas[i].cms_bl_no == bl_no=======" + (datas[i].cms_bl_no == bl_no))
+                        logmsg("=========bl_no.toString()=======" + bl_no.toString())
+
+                        if (datas[i].cms_bl_no == bl_no) {
+                            logmsg("=========code=======" + code)
+                            logmsg("=========code == 200 || code == '200'=======" + (code == 200 || code == '200'))
+                            logmsg("=========code.toString()=======" + code.toString())
+
+                            if (code == 200 || code == '200') {
+                                // 正常
+                                var order_base_no = datas[i].order_base_no;
+                                var update_sql = "update tri_tm_order_base set image_group = '"+ image_group +"',on_board_time = to_date('"+ on_board_time +"', 'yyyy-MM-dd HH24:mi:ss'),file_upload_time = sysdate-1/3,loading_upload_status='1' where order_base_no = '"+ order_base_no +"'";
+                                logmsg("=========update_sql========" + update_sql)
+                                $.queryService.jdbcTemplate.update(update_sql);
+                            }else {
+                                // 异常-不处理
+                            }
+                            datas.remove(i);
+                            break;
+                        }
+                    }
+                })
+            } catch (e) {
+                interface_log_map.put("error_message",e);	//异常信息
+                interface_log_map.put("interface_status","20");	//接口状态-异常
+            }
+            interface_log_map.put("interface_code","getPodFromCMS");	//接口代码
+            interface_log_map.put("interface_name","获取CMS提单数据");	//接口描述
+            interface_log_map.put("interface_type","HTTP");	//接口类型
+            interface_log_map.put("external_system","CMS");	//外部系统
+            interface_log_map.put("interface_way","发起");	//接口方式
+            interface_log_map.put("request_data",json);	//请求报文
+            interface_log_map.put("response_data",result_json);	//响应报文
+            $.queryService.insert("tm_cms_interface_log",interface_log_map);
+        }else {
+            interface_log_map.put("error_message","无请求数据");	//异常信息
+            interface_log_map.put("interface_status","10");	//接口状态-异常
+            interface_log_map.put("interface_code","getPodFromCMS");	//接口代码
+            interface_log_map.put("interface_name","获取CMS提单数据");	//接口描述
+            interface_log_map.put("interface_type","HTTP");	//接口类型
+            interface_log_map.put("external_system","CMS");	//外部系统
+            interface_log_map.put("interface_way","发起");	//接口方式
+            interface_log_map.put("request_data","");	//请求报文
+            interface_log_map.put("response_data","");	//响应报文
+            $.queryService.insert("tm_cms_interface_log",interface_log_map);
+        }
+    } catch (e) {
+        interface_log_map.put("error_message",e);	//异常信息
+        interface_log_map.put("interface_status","20");	//接口状态-异常
+        interface_log_map.put("interface_code","getPodFromCMS");	//接口代码
+        interface_log_map.put("interface_name","获取CMS提单数据");	//接口描述
+        interface_log_map.put("interface_type","HTTP");	//接口类型
+        interface_log_map.put("external_system","CMS");	//外部系统
+        interface_log_map.put("interface_way","发起");	//接口方式
+        interface_log_map.put("request_data","调用失败");	//请求报文
+        interface_log_map.put("response_data","");	//响应报文
+        $.queryService.insert("tm_cms_interface_log",interface_log_map);
+    }
+}
+
+//获取cms提单文件查询sql
+common.tmSelectDataGetPodFromCms = function($, list) {
+    logmsg("======查询sql====开始==");
+    var datas = common.arrayList();
+
+    var order_base_sql = "SELECT order_base_no, cms_bl_no, bl_no, booking_no"
+        +" FROM (select ob.order_base_no,(case when ob.booking_no is null then ob.bl_no else ob.booking_no end) cms_bl_no,ob.bl_no,ob.booking_no"
+        +" from tri_tm_order_base ob"
+        +" where ob.loading_upload_status in ('0', '3')" //0-未上传、1-已上传、2-已提交、3-被驳回
+        +" and (ob.bl_no is not null or ob.booking_no is not null)"
+        +" and ob.inco_term= 'FOB')";
+    var order_base = $.queryService.jdbcTemplate.queryForList(order_base_sql);
+    logmsg("=============查询sql未================" + order_base_sql);
+    logmsg("=============查到结果为============" + order_base);
+    logmsg("=============order_base.length============" + order_base.length);
+
+    datas.addAll(order_base);
+    logmsg("======selectDataGetPodFromCms======" + datas.length);
+    if(datas!=null && datas.size()>0){
+        return datas
+    }else{
+        return null
+    }
+}
+
+common.buildJsonGetPodFromCms = function($,datas){
+    logmsg("=======buildJsonGetPodFromCms====datas.length===" + datas.length);
+    var json_data = common.arrayList();
+    datas.forEach(function (data) {
+        var c_map = common.hashMap(
+            "bl_no",data.cms_bl_no
+        )
+        json_data.add(c_map)
+    })
+    var json = common.toJson(json_data)
+    logmsg("====json=======" + json)
+    return json;
+}
