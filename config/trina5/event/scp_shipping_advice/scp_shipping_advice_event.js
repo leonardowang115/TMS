@@ -268,7 +268,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
     }
     //1.根据导入方式判断是否为国内外,国内添加签收人/联系方式/收货省份/收货城市/收货联系地址的校验
     //2.给目的地赋值
-    var dest_location_return_map;
+    var dest_location_return_map=common.hashMap();
     if(header.data_source=='input' || header.data_source=='manual'){
         if (header.order_type.indexOf('国内') >= 0){
             //说明为国内，校验联系人、电话、收货详细地址、省份、城市必填
