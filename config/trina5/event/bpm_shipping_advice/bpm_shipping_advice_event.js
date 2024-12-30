@@ -6,10 +6,38 @@ eventHandlers.tm_bpm_shipping_advice_query_insert_before = function ($, event) {
     var data = event.data.data;
     var logger=common.getLogger("********bpm_shipping_advice_event********")
     var lines=data.line.rows
+    var header=data.header
+    //汇总总片数、总功率
+    var ctr=0
+    var total_power=0
+    var total_weight=0
+    var total_pallets=0
+    var total_number=0
+    var total_volume=0
+    for (var i = 0; i < lines.length; i++) {
+        var line=lines[i]
+        // 明细必填校验
+        bpmShippingAdviceLineCheck($,lines);
+        line.unreleased_qty=line.qty
+        line.released_qty=0
+
+        //累加片数和功率
+        total_power = total_power +  (scpStrIsNullOrEmpty(line.qty)? 0 : line.qty);
+        total_weight = total_weight + (scpStrIsNullOrEmpty(line.gross_weight)? 0 : line.gross_weight);
+        total_pallets = total_pallets + (scpStrIsNullOrEmpty(line.pallets)? 0 : line.pallets);
+        total_number = total_number + (scpStrIsNullOrEmpty(line.qty)? 0 : line.qty);
+        total_volume = total_volume + (scpStrIsNullOrEmpty(line.volume)? 0 : line.volume);
+        ctr = ctr + (scpStrIsNullOrEmpty(line.ctr)? 0 : line.ctr);
+    }
+
     // 头必填校验字段
     bpmShippingAdviceCheck($,header);
-    // 明细必填校验
-    bpmShippingAdviceLineCheck($,lines);
+    header.total_power = total_power;
+    header.total_weight = total_weight;
+    header.total_pallets = total_pallets;
+    header.total_volume = total_volume;
+    header.total_number = total_number;
+    header.ctr = ctr;
 
 }
 function bpmShippingAdviceCheck($,header) {
