@@ -5,7 +5,7 @@
             <item title="运力需求" link="/l/tm_cmbu_transaction_demand_search"/>
         </menu>
         <menu title="发货通知" icon="list" order="10">
-            <item title="BPM发货通知" link="/l/tm_bpm_shipping_advice_search_main"/>
+            <item title="BPM发货通知" link="/l/tm_cmbu_bpm_shipping_advice_search_main"/>
             <item title="组件发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
             <!--<item title="SRM装箱资料表" link="/l/tm_pack_information_search"/>
             <item title="国际支架发货通知" link="/l/tm_srm_shipping_advice_search"/>
