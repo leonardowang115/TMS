@@ -77,7 +77,7 @@
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\bpm_shipping_advice_import" noSelection="true" permission =""/>
             <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
-                  queryFieldsFrom="\bpm_shipping_advice_import,\bpm_shipping_advice_import" noSelection="true"
+                  queryFieldsFrom="\bpm_shipping_advice_import,\bpm_shipping_advice_batch_import" noSelection="true"
                   afterActionEvents="tm_bpm_shipping_advice_search.refresh"  permission ="">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>

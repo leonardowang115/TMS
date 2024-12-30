@@ -6,6 +6,7 @@ eventHandlers.tm_bpm_shipping_advice_query_insert_before = function ($, event) {
     var data = event.data.data;
     var logger=common.getLogger("********bpm_shipping_advice_event********")
     var lines=data.line.rows
+    logmsg("lines:"+lines)
     var header=data.header
     //汇总总片数、总功率
     var ctr=0
@@ -22,12 +23,12 @@ eventHandlers.tm_bpm_shipping_advice_query_insert_before = function ($, event) {
         line.released_qty=0
 
         //累加片数和功率
-        total_power = total_power +  (scpStrIsNullOrEmpty(line.qty)? 0 : line.qty);
-        total_weight = total_weight + (scpStrIsNullOrEmpty(line.gross_weight)? 0 : line.gross_weight);
-        total_pallets = total_pallets + (scpStrIsNullOrEmpty(line.pallets)? 0 : line.pallets);
-        total_number = total_number + (scpStrIsNullOrEmpty(line.qty)? 0 : line.qty);
-        total_volume = total_volume + (scpStrIsNullOrEmpty(line.volume)? 0 : line.volume);
-        ctr = ctr + (scpStrIsNullOrEmpty(line.ctr)? 0 : line.ctr);
+        total_power = total_power +  (bpmStrIsNullOrEmpty(line.qty)? 0 : line.qty);
+        total_weight = total_weight + (bpmStrIsNullOrEmpty(line.gross_weight)? 0 : line.gross_weight);
+        total_pallets = total_pallets + (bpmStrIsNullOrEmpty(line.pallets)? 0 : line.pallets);
+        total_number = total_number + (bpmStrIsNullOrEmpty(line.qty)? 0 : line.qty);
+        total_volume = total_volume + (bpmStrIsNullOrEmpty(line.volume)? 0 : line.volume);
+        ctr = ctr + (bpmStrIsNullOrEmpty(line.ctr)? 0 : line.ctr);
     }
 
     // 头必填校验字段
@@ -40,59 +41,69 @@ eventHandlers.tm_bpm_shipping_advice_query_insert_before = function ($, event) {
     header.ctr = ctr;
 
 }
+
 function bpmShippingAdviceCheck($,header) {
-    if (common.bpmStrIsNullOrEmpty(header.execute_bu)){
+    if (bpmStrIsNullOrEmpty(header.execute_bu)){
         throw 'BU不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(header.order_type)){
+    if (bpmStrIsNullOrEmpty(header.order_type)){
         throw '订单类型不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(header.order_type)){
+    if (bpmStrIsNullOrEmpty(header.order_type)){
         throw '业务类型不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(header.applicant)){
-        throw '申请人不能为空;'
-    }
-    if (common.bpmStrIsNullOrEmpty(header.log_work_group)){
+    // if (bpmStrIsNullOrEmpty(header.applicant)){
+    //     throw '申请人不能为空;'
+    // }
+    if (bpmStrIsNullOrEmpty(header.log_work_group)){
         throw '物流工作组不能为空;'
     }
 }
 function bpmShippingAdviceLineCheck($,lines) {
-    if (common.bpmStrIsNullOrEmpty(lines.execute_bu)){
+    logmsg("lines.product_name"+lines[0].product_name)
+
+    if (bpmStrIsNullOrEmpty(lines[0].product_name)){
         throw '货物名称不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.order_type)){
+    if (bpmStrIsNullOrEmpty(lines[0].description)){
         throw '货物描述不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.order_type)){
+    if (bpmStrIsNullOrEmpty(lines[0].length)){
         throw '长度不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.applicant)){
+    if (bpmStrIsNullOrEmpty(lines[0].width)){
         throw '宽度不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.log_work_group)){
+    if (bpmStrIsNullOrEmpty(lines[0].height)){
         throw '高度不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.execute_bu)){
+    if (bpmStrIsNullOrEmpty(lines[0].delivery_time)){
         throw '货好时间不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.order_type)){
+    if (bpmStrIsNullOrEmpty(lines[0].ac_set)){
         throw '账套不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.order_type)){
+    if (bpmStrIsNullOrEmpty(lines[0].transport_mode)){
         throw '运输方式不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.applicant)){
+    if (bpmStrIsNullOrEmpty(lines[0].source_location_detail)){
         throw '提货地详细地址不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.log_work_group)){
+    if (bpmStrIsNullOrEmpty(lines[0].source_location_contact)){
         throw '提货联系人姓名不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.order_type)){
+    if (bpmStrIsNullOrEmpty(lines[0].source_location_contact_phone)){
         throw '提货联系人电话不能为空;'
     }
-    if (common.bpmStrIsNullOrEmpty(lines.applicant)){
+    if (bpmStrIsNullOrEmpty(lines[0].required_delivery_date)){
         throw '要求交货日期不能为空;'
+    }
+}
+function bpmStrIsNullOrEmpty(str) {
+    if (str == null || str == 'null' || str == 0 || str == '' || str == '0' || str == undefined) {
+        return true;
+    }else {
+        return false;
     }
 }
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
@@ -110,12 +121,5 @@ var _isNullOrEmpty = function(obj) {
         else {
             return false
         }
-    }
-}
-function bpmStrIsNullOrEmpty(str) {
-    if (str == null || str == 'null' || str == 0 || str == '' || str == '0' || str == undefined) {
-        return true;
-    }else {
-        return false;
     }
 }
