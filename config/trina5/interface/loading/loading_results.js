@@ -12,7 +12,7 @@ httpHandlers.loading_results= {
         var respData = common.hashMap()
         try {
             var map = common.hashMap();
-            //获取上游IPAAS传输过来的仓库库位信息
+            //获取上游IPAAS传输过来的装车结果信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
            //logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
@@ -98,11 +98,17 @@ httpHandlers.loading_results= {
                  lineMap.put("gross_weight",row.grossWeight);//毛重
                  
              //====查询参与者联系人数据是否存在，根据手机号+客户参与者查询===
-             var dataM = $.queryService.select("tm_loading_result_line").eq("line_id",row.lineId).count();
+             var dataM = $.queryService.select("tm_loading_result_line").eq("line_id",row.lineId).eq("loading_result_id",loadingId).count();
+            if(row.syncIdentifier=="I" && dataM > 0){
+               throw "新增状态下，["+row.srmNum+"]托盘对应的物料行号已存在["+row.lineId+"]";
+            }
+            if(row.syncIdentifier=="U" && dataM == 0){
+               throw "更新状态下，["+row.srmNum+"]托盘对应的物料行号不存在["+row.lineId+"]";
+            }
              if(dataM==0){
                 $.queryService.insert("tm_loading_result_line",lineMap);
              }else{
-                $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("line_id", row.lineId).update(); 
+                $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("line_id", row.lineId).eq("loading_result_id",loadingId).update(); 
              }     
          })
           //定义返回数据参数

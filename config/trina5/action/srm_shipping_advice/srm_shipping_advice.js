@@ -265,7 +265,8 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
    
     //更新关联关系
     rows.forEach(function(row){
-       $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", stMap.id).eq("id", row.id).update();
+       $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", stMap.id)
+                                                    .set("srm_shipment_no",stMap.shipment_no).eq("id", row.id).update();
     });
     //返回信息
     response.code = "none";
@@ -306,7 +307,8 @@ actions.srm_shipment_add = function ($, namespace, request, response) {
         volume += totalVolume;
         totleMaterial += totalMaterial;
        //更新关联关系
-        $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", shipment.id).eq("id", row.id).update();
+        $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", shipment.id)
+                                                     .set("srm_shipment_no",shipment.shipment_no).eq("id", row.id).update();
     });
     var stMap = common.hashMap()
         stMap.put("total_weight",shipment.total_weight+weight);
@@ -344,7 +346,7 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.repeat", args, "默认内容"); 
          } 
          //2、解除车次和装箱表的关系
-         $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", null).eq("id", row.id).update(); 
+         $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", null).set("srm_shipment_no",null).eq("id", row.id).update(); 
         //3、查询装箱资料是否全部取消完成
         var dataCount =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.srm_shipment_id)
                      .findAll("total_weight","volume_per_pallet","plastic_packaging_material");
@@ -373,6 +375,35 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success"); 
 }
+
+
+/**
+* 预配载车次信息发送WMS
+* 描述: 1、生成车次信息之后,手动发送车次预配载信息给WMS
+* @param $
+* @auth hss 20241230
+*/
+actions.pre_loaded_to_wms = function ($, namespace, request, response) {
+    logger.info("===================预配载车次信息发送WMS========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    //循环获取数据
+    rows.forEach(function(row){
+       //查询托盘信息,发送WMS
+       var data =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
+       //调用wms接口信息
+       var result =  common.preplan_shipment_to_wms ($,  data, "I");
+       if(result.code!=200){
+          throw result.msg;
+       }
+    });
+     //返回信息
+     response.code = "none";
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success"); 
+}
+
+
 
 /**
 * 导出托数据
@@ -535,7 +566,8 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
      $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
        //更新关联关系
        self.forEach(function(row){
-            $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", stMap.id).eq("id", row.id).update();
+            $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", stMap.id)
+                                                         .set("srm_shipment_no",stMap.shipment_no).eq("id", row.id).update();
         });
     
    }

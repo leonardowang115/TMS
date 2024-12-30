@@ -8,6 +8,8 @@ keyFields="shipment_no,batch_no" loadData="true">
             titleCode="layout.tm_srm_shipment_out_search.button.srm_grant_create_order_base" /> 
          <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order_base" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
             titleCode="layout.tm_srm_shipment_out_search.button.srm_cancel_create_order_base" />   
+         <button title="发送WMS预配信息" use="lw-button"  event="action" action="pre_loaded_to_wms" dialogSize="tiny" confirmMessage="确定发送WMS！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
+            titleCode="layout.tm_srm_shipment_out_search.button.pre_loaded_to_wms" /> 
     </toolbar>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
       <button  title="明细" use="lw-list-button" event="action" action="shipment_pallet_detailed"  afterActionEvents="palletShipment.showDialog" 

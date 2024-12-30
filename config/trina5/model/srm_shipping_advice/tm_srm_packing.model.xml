@@ -14,6 +14,7 @@
         <string decimalPlaces="0" length="200" titleCode="model.tm_srm_packing.sale_notices_id" name="sale_notices_id" nullable="true" primaryKey="false" verboseName="销售发货通知id"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_srm_packing.transfer_notices_id" name="transfer_notices_id" nullable="true" primaryKey="false" verboseName="调拨发货通知id"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_srm_packing.srm_shipment_id" name="srm_shipment_id" nullable="true" primaryKey="false" verboseName="车次信息id"/>
+         <string decimalPlaces="0" length="200" titleCode="model.tm_srm_packing.srm_shipment_no" name="srm_shipment_no" nullable="true" primaryKey="false" verboseName="车次信息"/>
       <!-- 业务信息 -->
         <string length="200" name="pallet_number" titleCode="model.tm_srm_packing.pallet_number" nullable="false" primaryKey="false" verboseName="托盘号"/>
         <string length="200" name="srm_id" titleCode="model.tm_srm_packing.srm_id" nullable="true" primaryKey="false" verboseName="SRM唯一标识"/>

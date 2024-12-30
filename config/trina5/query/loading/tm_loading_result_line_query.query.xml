@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_loading_result_line_query" model="tm_loading_result_line" verboseName="装车结果反馈明细" >
+    <join name="st" model="tm_loading_result" localKey="loading_result_id" referKey="id" title="装车结果头" fetch="id,srm_num,out_no,pallet_no" />
+</query>
