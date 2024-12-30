@@ -3957,7 +3957,7 @@ function tm_check_customs_declaration_info($,row) {
     }*/
     return error_message;
 }
-//提单重复的邮件发送问题修复
+//提单重复的邮件发送
 actions.tm_bg_mcs_click = function($,namespace, request, response) {
     var rows = request.body.selectedRows==null?request.body.aux.rows:request.body.selectedRows;
     logmsg("========测试第二次点击")
@@ -3986,6 +3986,38 @@ actions.tm_bg_mcs_click = function($,namespace, request, response) {
     logmsg("=====要更新的基础订单信息为"+common.toJson(update_list))
     if (update_list.length){
         $.queryService.batchUpdate("tm_order_base",update_list,"send_email");
+    }
+
+}
+//点击提单信息回传
+actions.tm_loading_bill_return = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var list=common.arrayList()
+    rows.forEach(function (row) {
+        if (common.isNullOrEmpty(row.bl_no)){
+            //throw '基础订单id为['+row.order_base_xid+']的提单号为空,不能执行此操作'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_loading_bill_return.bl_no_is_empty", [row.order_base_no], "默认内容");
+
+        }else if(common.isNullOrEmpty(row.booking_no)){
+            //throw '基础订单id为['+row.order_base_xid+']的订舱号为空,不能执行此操作'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_loading_bill_return.booking_no_is_empty", [row.order_base_no], "默认内容");
+        }
+        list.add(row)
+    })
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    var errmsg=''
+    try {
+        //调用提单信息回传接口
+        adapterProtocolService.outputs(null, "blInformationReturn", list);
+    } catch (e) {
+        errmsg=e.toString().substring(e.toString().indexOf(":")+1)
+    }
+    if (common.isNullOrEmpty(errmsg)){
+        response.code = "none";
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.success")
+    }else{
+        response.message = errmsg
+        response.messageType = 'error'
     }
 
 }

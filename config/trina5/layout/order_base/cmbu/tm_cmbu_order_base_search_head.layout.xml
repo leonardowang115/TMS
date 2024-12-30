@@ -444,6 +444,18 @@
             </lw-form>
         </button>
         <button name='bg_mcs' title="报关信息同步CMS隐藏" use="lw-button" event="action" action="tm_bg_mcs_click"  showJs="true" visibleJs="false" afterActionEvents="tm_cmbu_order_base_search_head.refresh"/>
+        <button title="提单信息回传CMS" use="lw-button" event="action" action="tm_loading_bill_return"  showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_order_base_search_head.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">

@@ -252,3 +252,118 @@ common.tmBlInformationSyncResult = function($,resultData,result){
     $.queryService.insert("tm_cms_interface_log",interface_log_map);
 }
 
+
+//报关结果反馈接口-cms推送到t
+httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpResponse) {
+    logmsg("==========报关结果反馈接口====开始====")
+
+    //1、接收body
+    var bodyJson = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8)
+    logmsg("=========bodyJson1==========" + bodyJson)
+    bodyJson = java.net.URLDecoder.decode(bodyJson, "UTF-8")
+    logmsg("=========bodyJson2==========" + bodyJson)
+    var json_list = common.fromJson(bodyJson)
+    logmsg("=========json_list==========" + json_list)
+
+    //构造返回结果
+    var data = common.hashMap();
+    var interface_log_map = common.hashMap();
+    try {
+        var count=0
+        //2、从body中获取字段,进行遍历
+        var result_json_list=common.arrayList()
+        json_list.forEach(function(json_map){
+            var message=""
+            var result_map=common.hashMap()
+            json_map = JSON.parse(json_map)
+            if (common.isNullOrEmpty(json_map.BL_NO)) {
+                //message+=  '第' + (count + 1) + '条提单号不能为空;'
+                message=  '提单号不能为空'
+            }
+            if (common.isNullOrEmpty(json_map.FEEDBACK_STATUS)) {
+                //message+= '第' + (count + 1) + '条状态不能为空;'
+                message= '状态不能为空'
+            }
+            var bl_no = json_map.BL_NO;	//提单号
+            var feedback_status = json_map.FEEDBACK_STATUS;	//反馈状态
+            var check_address = json_map.CHECK_ADDRESS;	//查验地址
+            if (feedback_status=='查验'&& common.isNullOrEmpty(check_address)){
+                //message+= '第' + (count + 1) + '条状态为查验时,查验地址不能为空;'
+                message= '状态为查验时,查验地址不能为空'
+            }else if(!(feedback_status=='放行'||feedback_status=='查验'||feedback_status=='已使用台账' ||feedback_status=='已取消台账' )){
+                //message+=  '第' + (count + 1) + '条状态填写错误;'
+                message=  '状态填写错误'
+            }
+            var list=$.queryService.select("tm_order_base").eq("booking_no",bl_no).findAll();
+            if (list.length<=0){
+                //message+=  '第' + (count + 1) + '条提单号:'+bl_no+'在系统中查不到;'
+                message=  '提单号在系统中查不到'
+            }else{
+                json_map.feedback_time=common.isNullOrEmpty(json_map.FEEDBACK_TIME)?null:common.parseDateTime(json_map.FEEDBACK_TIME, 'yyyy-MM-dd HH:mm:ss')
+                json_map.order_base_no=list[0].order_base_no
+                json_map.feedback_status=feedback_status
+                json_map.remark=json_map.REMARK
+                json_map.check_address=check_address
+                //进行更新操作
+                //$.queryService.update("order_base",json_map,"feedback_status","check_address","feedback_time","remark")
+                $.queryService.createUpdate("tm_order_base").eq("order_base_no", list[0].order_base_no)
+                    .set("feedback_status", feedback_status)
+                    .set("check_address", check_address)
+                    .set("feedback_time", json_map.feedback_time)
+                    .set("remark", json_map.remark)
+                    .update()
+            }
+            if (!common.isNullOrEmpty(message)){
+                count++
+                result_map.put("messsage",message)
+                result_map.put("code",500)
+                result_map.put("id",json_map.ID)
+                result_map.put("bl_no",json_map.BL_NO)
+            }else{
+                result_map.put("messsage",null)
+                result_map.put("code",200)
+                result_map.put("id",json_map.ID)
+                result_map.put("bl_no",json_map.BL_NO)
+            }
+            result_json_list.add(result_map)
+        })
+        if (count>0){
+            throw result_json_list
+        }else{
+            //构造返回数据
+            data.put("messageType",'S');
+            data.put("message", 'success');
+            data.put("code", 200);
+            var response_data = common.toJson(data)
+            logmsg("=========json=========" + response_data);
+            interface_log_map.put("interface_status","10");	//接口状态-正常
+        }
+    } catch (e) {
+        //构造返回数据
+        data.put("messageType","F");
+        data.put("message", e);
+        data.put("code", 500);
+        var response_data = common.toJson(data)
+        logmsg("======catch===json=========" + response_data);
+        interface_log_map.put("error_message",common.toJson(e));	//异常信息
+        interface_log_map.put("interface_status","20");	//接口状态-异常
+    }
+    //插入日志表
+    interface_log_map.put("interface_code","CustomsDeclarationResultFeedback");	//接口代码
+    interface_log_map.put("interface_name","报关结果反馈接口");	//接口描述
+    interface_log_map.put("interface_type","HTTP");	//接口类型
+    interface_log_map.put("external_system","CMS");	//外部系统
+    interface_log_map.put("interface_way","接收");	//接口方式
+    interface_log_map.put("request_data",bodyJson);	//请求报文
+    interface_log_map.put("response_data",response_data);	//响应报文
+    try {
+        $.queryService.insert("tm_cms_interface_log", interface_log_map);
+    } catch (e) {
+        logmsg("====存储日志表报错"+e)
+    }
+    httpResponse.addHeader('Content-Type', 'application/json')
+    httpResponse.writer.print(response_data);
+    logmsg("==========报关结果反馈接口====结束====")
+}
+httpHandlers.CustomsDeclarationResultFeedback.user = 'TRINA.EDI'
+
