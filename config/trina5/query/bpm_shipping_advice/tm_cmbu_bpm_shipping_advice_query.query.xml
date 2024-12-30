@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_bpm_shipping_advice" name="tm_cmbu_bpm_shipping_advice_query" verboseName="tm_cmbu_bpm_shipping_advice_query" sql="tm_cmbu_bpm_shipping_advice_query.execute_bu='CMBU'">
+    <item name="line" model="tm_bpm_shipping_advice_line" localKey="shipping_advice_no" referKey="shipping_advice_no"  title="明细">
+
+    </item>
+</query>
