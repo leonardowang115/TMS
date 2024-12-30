@@ -70,6 +70,7 @@
         <menu title="发货明细" icon="list" order="10">
         </menu>
         <menu title="发货通知" icon="list" order="10">
+            <item title="BPM发货通知" link="/l/tm_tbu_bpm_shipping_advice_search_main"/>
             <item title="装箱资料" link="/l/tm_pack_information_search"/>
             <item title="国际发货通知" link="/l/tm_srm_shipping_advice_search"/>
             <item title="国内发货通知" link="/l/tm_srm_shipping_advice_in_search"/>
