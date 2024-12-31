@@ -1,6 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_bpm_shipping_advice_search_head" title="BPM发货通知" use="lw-search-layout" query="tm_bpm_shipping_advice_query" pageLayout="tm_bpm_shipping_advice_page_main" keyFields="" loadData="true" afterPagingRawEvent="">
     <toolbar use="lw-search-form">
+<!--        <button title="国内发放" use="lw-button-group">-->
+<!--            <button title="按通知发放" use="lw-button-group-item" event="action" action="bpmSaReleaseToSByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_bpm_shipping_advice_search_head.refresh">-->
+<!--                <attribute name="enabledJs">-->
+<!--                    <![CDATA[-->
+<!--                        var ena = false;-->
+<!--                        var rows = $$.tm_bpm_shipping_advice_search_head.selection;-->
+<!--                        if(rows.length > 0){-->
+<!--                          rows.forEach(function(row) {-->
+<!--                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {-->
+<!--                              ena = true;-->
+<!--                            }-->
+<!--                          })-->
+<!--                        }-->
+<!--                        ena;-->
+<!--                    ]]>-->
+<!--                </attribute>-->
+<!--            </button>-->
+<!--            <button title="按数量发放" use="lw-button-group-item" event="action" action="bpmSaReleaseToSByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_bpm_shipping_advice_search_head.refresh">-->
+<!--                <attribute name="enabledJs">-->
+<!--                    <![CDATA[-->
+<!--                        var ena = false;-->
+<!--                        var rows = $$.tm_bpm_shipping_advice_search_head.selection;-->
+<!--                        if(rows.length > 0){-->
+<!--                          rows.forEach(function(row) {-->
+<!--                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {-->
+<!--                              ena = true;-->
+<!--                            }-->
+<!--                          })-->
+<!--                        }-->
+<!--                        ena;-->
+<!--                    ]]>-->
+<!--                </attribute>-->
+<!--                <attribute name="auxJs">-->
+<!--                    <![CDATA[-->
+<!--                      var aux = {-->
+<!--                        linesData : $$.line1.selection,-->
+<!--                        selectAll : $$.line1.selectAll-->
+<!--                      }-->
+<!--                      aux;-->
+<!--                    ]]>-->
+<!--                </attribute>-->
+<!--            </button>-->
+
+<!--        </button>-->
         <button title="发放" use="lw-button-group">
             <button title="按通知发放" use="lw-button-group-item" event="action" action="bpmSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_bpm_shipping_advice_search_head.refresh">
                 <attribute name="enabledJs">
@@ -92,7 +136,7 @@
           ]]>
         </attribute> -->
         <field use="lw-list-label" name="shipping_advice_no" title="编号" titleCode="layout.tm_bpm_shipping_advice_search.shipping_advice_no" width="150"/>
-        <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.tm_bpm_shipping_advice_search.data_source" width="100"/>
+        <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.tm_bpm_shipping_advice_search.data_source" width="100"/>
         <field use="lw-list-label" name="execute_bu" title="BU" titleCode="layout.tm_bpm_shipping_advice_search.execute_bu" width="100"/>
         <field use="lw-list-label" name="status_label" title="状态" titleCode="layout.tm_bpm_shipping_advice_search.status" width="100"/>
         <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.tm_bpm_shipping_advice_search.order_type" width="100"/>
