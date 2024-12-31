@@ -22,8 +22,8 @@
         <string length="200" name="source_location_name" titleCode="model.tm_loading_result.source_location_name" nullable="true" primaryKey="false" verboseName="提货地名称"/>
         <string length="200" name="source_location_detail" titleCode="model.tm_loading_result.source_location_detail" nullable="true" primaryKey="false" verboseName="提货地详细地址"/>
         <string length="200" name="recipient_no" titleCode="model.tm_loading_result.recipient_no" nullable="true" primaryKey="false" verboseName="收货方"/>
-        <string length="200" name="destLocation_name" titleCode="model.tm_loading_result.destLocation_name" nullable="true" primaryKey="false" verboseName="送货地名称"/>
-        <string length="200" name="destLocation_detail" titleCode="model.tm_loading_result.destLocation_detail" nullable="true" primaryKey="false" verboseName="送货地详细地址"/>
+        <string length="200" name="dest_location_name" titleCode="model.tm_loading_result.dest_location_name" nullable="true" primaryKey="false" verboseName="送货地名称"/>
+        <string length="200" name="dest_location_detail" titleCode="model.tm_loading_result.dest_location_detail" nullable="true" primaryKey="false" verboseName="送货地详细地址"/>
         <string length="200" name="package_type" titleCode="model.tm_loading_result.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.tm_loading_result.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_loading_result.volume_per_pallet" nullable="true" primaryKey="false" verboseName="体积"/>

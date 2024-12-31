@@ -36,7 +36,7 @@
         <string decimalPlaces="0" length="200" name="sales_route" titleCode="model.tm_srm_shipping_advice.sales_route" nullable="true" primaryKey="false" verboseName="销售路径"/>
         <string decimalPlaces="0" length="200" name="remark" nullable="true" titleCode="model.tm_srm_shipping_advice.remark" primaryKey="false" verboseName="备注"/>
         <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_srm_shipping_advice.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
-        <choice choicesCategory="business_type" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_srm_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
+        <choice choicesCategory="business_type_tbu" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_srm_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
         <choice choicesCategory="delivery_mode"  decimalPlaces="0" length="200" name="delivery_mode" titleCode="model.tm_srm_shipping_advice.delivery_mode" nullable="true" primaryKey="false" verboseName="配送方式"/>
        <!--装卸-->
         <string decimalPlaces="0" length="200" name="max_vehicle" titleCode="model.tm_srm_shipping_advice.max_vehicle" nullable="true" primaryKey="false" verboseName="最大通行车型"/>

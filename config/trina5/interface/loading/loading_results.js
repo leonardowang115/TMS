@@ -57,8 +57,8 @@ httpHandlers.loading_results= {
             gkMap.put("source_location_name",row.sourceLocationName);//提货地名称
             gkMap.put("source_location_detail",row.sourceLocationDetail);//提货地详细地址
             gkMap.put("recipient_no",row.recipientNo);//收货方
-            gkMap.put("destLocation_name",row.destLocationName);//送货地名称
-            gkMap.put("destLocation_detail",row.destLocationDetail);//送货地详细地址
+            gkMap.put("dest_location_name",row.destLocationName);//送货地名称
+            gkMap.put("dest_location_detail",row.destLocationDetail);//送货地详细地址
             gkMap.put("package_type",row.packageType);//包装类型
             gkMap.put("total_weight",row.totalWeight);//毛重
             gkMap.put("volume_per_pallet",row.volumePerPallet);//体积

@@ -13,7 +13,7 @@
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_srm_shipment.sale_notices_id" name="sale_notices_id" nullable="true" primaryKey="false" verboseName="销售发货通知id"/>
         <!--业务信息-->
-        <choice choicesCategory="business_type" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_srm_shipment.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
+        <choice choicesCategory="business_type_tbu" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_srm_shipment.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
         <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_srm_shipment.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <string decimalPlaces="0" length="200" name="project_code" titleCode="model.tm_srm_shipment.project_code" nullable="true" primaryKey="false" verboseName="项目编码"/>
         <string decimalPlaces="0" length="200" name="project_name" titleCode="model.tm_srm_shipment.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>

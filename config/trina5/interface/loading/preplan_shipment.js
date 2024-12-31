@@ -39,7 +39,7 @@ common.preplan_shipment_to_wms = function ($,  palletLits, syncIdentifier) {
     var result = $.getSpringBean("AdapterProtocolService").output("", "preplan_shipment_interface", wmsList); 
     result= JSON.parse(result);
      //调用过公共日志接口方法
-    common.insertInterfaceLogCommon ($,"tm_interface_log","preplan_shipment"," TMS预配信息下发WMS接口", common.toJson(wmsList), result, "WMS")
+    common.insertInterfaceLogCommon ($,"tm_interface_log","preplan_shipment","TMS预配信息下发WMS接口", common.toJson(wmsList), result, "WMS")
   
     return result; 
 }
