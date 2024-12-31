@@ -209,4 +209,5 @@
     <menu title="异常管理" icon="list" order="10">
         <item title="异常管理" link="/l/tm_abnormal_event_search"/>
     </menu>
+    <item title="接口日志" link="/l/tm_interface_log_search"/>
 </menu>
