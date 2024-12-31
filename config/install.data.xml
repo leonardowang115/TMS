@@ -76,6 +76,7 @@
   <choice category="business_type" seq="100" value="委外加工" label="委外加工" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type" seq="100" value="增补业务" label="增补业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type" seq="100" value="检测认证" label="检测认证" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type" seq="100" value="备货业务" label="备货业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--销售类型-->
   <choice category="channel" seq="100" value="DISTRIBUTION" label="DISTRIBUTION" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="channel" seq="100" value="UTILITY" label="UTILITY" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -361,6 +362,7 @@
   <choice category="business_type_tbu" seq="100" value="售后业务" label="售后业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_tbu" seq="100" value="委外加工" label="委外加工" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_tbu" seq="100" value="增补业务" label="增补业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_tbu" seq="100" value="备货业务" label="备货业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--TBU枚举-销售类型-->
   <choice category="channel_tbu" seq="100" value="BPM" label="BPM" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="channel_tbu" seq="100" value="EXTRA_ORDER" label="EXTRA_ORDER" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
