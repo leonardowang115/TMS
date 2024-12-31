@@ -32,10 +32,10 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
             for (var j = 0; j < linesData.length; j++) {
                 // 4、分别回退至发货通知明细
                 var sal_item=$.queryService.select("tm_scp_shipping_advice_line").eq("id",linesData[j].shipping_advice_line_id).findAll()[0]
-                sal_item.put("released_qty",sal_item.released_qty-sal_item.qty)
-                sal_item.put("unreleased_qty",sal_item.unreleased_qty+sal_item.qty)
-                sal_item.put("released_pallets",sal_item.released_pallets-sal_item.pallets)
-                sal_item.put("unreleased_pallets",sal_item.unreleased_pallets+common.isNullOrEmpty(sal_item.pallets)?0:sal_item.pallets)
+                sal_item.put("released_qty",sal_item.released_qty-linesData[j].qty)
+                sal_item.put("unreleased_qty",sal_item.unreleased_qty+linesData[j].qty)
+                sal_item.put("released_pallets",sal_item.released_pallets-linesData[j].pallets)
+                sal_item.put("unreleased_pallets",sal_item.unreleased_pallets+common.isNullOrEmpty(linesData[j].pallets)?0:linesData[j].pallets)
                 logmsg("====要更新的item为"+common.toJson(sal_item))
                 $.queryService.update("tm_scp_shipping_advice_line",sal_item,"released_qty","unreleased_qty","released_pallets","unreleased_pallets");
 
