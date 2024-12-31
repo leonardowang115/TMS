@@ -284,7 +284,7 @@ common.rma_order_forward_hih = function ($, orderList) {
 */
 common.hih_rma_token = function ($) {
    // 查询是否已经有token
-   var tokenRow = $.queryService.select("adapter_token").eq("title", "RMA海航Token").and("update_date >=trunc(sysdate)").find(); // 查询token数据
+   var tokenRow = $.queryService.select("adapter_token").eq("title", "RMA海航Token").and("update_date+1/3 >=trunc(sysdate)").find(); // 查询token数据
    if (tokenRow) {
        return tokenRow.token;
    }else {
