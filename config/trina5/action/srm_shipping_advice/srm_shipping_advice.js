@@ -310,7 +310,12 @@ actions.srm_shipment_add = function ($, namespace, request, response) {
         $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", shipment.id)
                                                      .set("srm_shipment_no",shipment.shipment_no).eq("id", row.id).update();
     });
-    var stMap = common.hashMap()
+     //====调用wms接口信息;新增明细====
+     /*var result =  common.preplan_shipment_to_wms ($,  data, "II");
+     if(result.code!=200){
+         throw result.msg;
+      }*/
+     var stMap = common.hashMap()
         stMap.put("total_weight",shipment.total_weight+weight);
         stMap.put("volume_per_pallet",shipment.volume_per_pallet+volume);
         stMap.put("plastic_packaging_material",shipment.plastic_packaging_material+totleMaterial);
@@ -333,44 +338,70 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    logger.info("222==="+rows.size())
-    //1、取消车次分部分取消和全部取消;
-    for(var i=0; i<rows.size(); i++){
-        var row = rows.get(i);
-        if(row.srm_shipment_id ==null || row.srm_shipment_id==""){
-            var args= [row.st__shipment_no];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.empty", args, "默认内容"); 
-         }
-         if(row.grant_status=="已发放"){
-            var args= [row.pallet_number];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.repeat", args, "默认内容"); 
-         } 
-         //2、解除车次和装箱表的关系
-         $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", null).set("srm_shipment_no",null).eq("id", row.id).update(); 
-        //3、查询装箱资料是否全部取消完成
-        var dataCount =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.srm_shipment_id)
-                     .findAll("total_weight","volume_per_pallet","plastic_packaging_material");
-        logger.info("dataCount==="+dataCount)
-        if(dataCount.size()==0){
-            //删除已经生成的车次
-            $.queryService.delete('tm_srm_shipment').eq("id", row.srm_shipment_id).execute();    
-        }else{
-            var map = common.hashMap();
-            var volume=0,weight=0,totleMaterial=0;
-            dataCount.forEach(function(aux){
-                var totalWeight=aux.total_weight==null?0:aux.total_weight;
-                var totalVolume=aux.volume_per_pallet==null?0:aux.volume_per_pallet;
-                var totalMaterial=aux.plastic_packaging_material==null?0:aux.plastic_packaging_material;
-                weight += totalWeight;
-                volume += totalVolume;
-                totleMaterial += totalMaterial;
-            });
-            map.put("total_weight",weight);
-            map.put("volume_per_pallet",volume);
-            map.put("plastic_packaging_material",totleMaterial);
-          $.queryService.createUpdate("tm_srm_shipment").set(map).eq("id", row.srm_shipment_id).update(); 
+    logger.info("rows.size==="+rows.size())
+   //根据车次号，把托盘信息进行分组；
+    var grouped = {};
+    rows.forEach(function(item) {
+        var shipmentNo = item.srm_shipment_no;
+        if (!grouped[shipmentNo]) {
+            grouped[shipmentNo] = { 
+                shipment_no: item.srm_shipment_no, 
+                weight: 0, volume: 0, totleMaterial: 0, 
+                data: [] 
+            };
         }
-    };  
+        grouped[shipmentNo].weight += item.total_weight;
+        grouped[shipmentNo].volume += item.volume_per_pallet;
+        grouped[shipmentNo].totleMaterial += item.plastic_packaging_material;
+        grouped[shipmentNo].data.push(item);
+    });
+    logger.info("grouped==="+common.toJson(grouped))
+
+   //=====打印每个分组的row====
+    for (var key in grouped) {
+        var syncIdentifier;
+        var stNo = grouped[key];//车次信息
+        var dataList = stNo.data;  
+        logger.info("==dataList==="+dataList.length);   
+        logger.info("==key==="+key);
+        //1、查询装箱资料是否全部取消完成
+        var dataCount =$.queryService.select("tm_srm_packing").eq("srm_shipment_no", key)
+                                          .findAll("total_weight","volume_per_pallet","plastic_packaging_material"); 
+        if(dataCount.size()==dataList.length){
+            //当勾选的数据等于查询数据相等，删除已经生成的车次
+            $.queryService.delete('tm_srm_shipment').eq("shipment_no", key).execute();    
+            syncIdentifier="D";
+        }else{
+           syncIdentifier="DD";
+         var shipDate =$.queryService.select("tm_srm_shipment").eq("shipment_no", key).find(); 
+          if(shipDate!=null){
+            var map = common.hashMap();
+                map.put("total_weight",shipDate.total_weight - stNo.weight);
+                map.put("volume_per_pallet",shipDate.volume_per_pallet - stNo.volume);
+                map.put("plastic_packaging_material",shipDate.plastic_packaging_material - stNo.totleMaterial);
+            $.queryService.createUpdate("tm_srm_shipment").set(map).eq("id", shipDate.id).update(); 
+          }
+       }   
+       //===托盘数组===                         
+        dataList.forEach(function(row){
+            //判断是否存在车次号
+            if(row.srm_shipment_id ==null || row.srm_shipment_id==""){
+                var args= [row.st__shipment_no];
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.empty", args, "默认内容"); 
+             }
+             if(row.grant_status=="已发放"){
+                var args= [row.pallet_number];
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.repeat", args, "默认内容"); 
+             } 
+         //2、解除车次和装箱表的关系
+          $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", null).set("srm_shipment_no",null).eq("id", row.id).update(); 
+        });
+      //必须最后调用wms接口信息;删除明细====
+      /*var result =  common.preplan_shipment_to_wms ($,  dataList, syncIdentifier);
+        if(result.code!=200){
+            throw result.msg;
+        }*/
+    }  
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success"); 
@@ -392,7 +423,7 @@ actions.pre_loaded_to_wms = function ($, namespace, request, response) {
     rows.forEach(function(row){
        //查询托盘信息,发送WMS
        var data =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
-       //调用wms接口信息
+       //====调用wms接口信息;新增====
        var result =  common.preplan_shipment_to_wms ($,  data, "I");
        if(result.code!=200){
           throw result.msg;

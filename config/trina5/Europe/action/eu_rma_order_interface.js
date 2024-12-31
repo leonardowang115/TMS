@@ -294,14 +294,14 @@ common.hih_rma_token = function ($) {
        result = JSON.parse(result);
        var token = result.SignToken;
        var tokenUpdate = $.queryService.select("adapter_token").eq("title", "RMA海航Token").find(); // 查询token数据
-       if (tokenUpdate) {
-           $.queryService.createUpdate("adapter_token").set("token", token).eq("id", tokenUpdate.id).update();// 更新token数据
-       }else {
-           var tokenMap = common.hashMap();
+       if (tokenUpdate !=null) {
+           $.queryService.delete('adapter_token').eq("id", tokenUpdate.id).execute();// 更新token数据
+       }
+       var tokenMap = common.hashMap();
            tokenMap.title = "RMA海航Token";
            tokenMap.token = token;
-           $.queryService.insert("adapter_token", tokenMap); // 插入数据
-       }
+         $.queryService.insert("adapter_token", tokenMap); // 插入数据
+   
        return token;
    }
 }
