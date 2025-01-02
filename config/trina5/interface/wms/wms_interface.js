@@ -1057,3 +1057,70 @@ tasks.tm_wmstotmsinterface_task = function ($, taskContext, args) {
     $.queryService.insert("tm_interface_log",interface_log_map);
 
 }
+
+
+
+//装车计划构造参数方法
+common.tm_build_Loading_plan_information = function($,datas){
+    logmsg("=======构造装车计划接口参数开始=======" + datas)
+    var json_data = common.arrayList();
+    datas.forEach(function(data){
+        var lines=$.queryService.select("tm_shipment_line_query").eq("shipment_id",data.id).findAll()
+        if (lines.length>0){
+            lines=tm_create_shipment_lines($,lines)
+        }
+        var c_map = common.hashMap(
+            "syncIdentifier",data.push_wms_flag=='1'?"U":(data.push_wms_flag=='2'?'D':'I'),  //同步标识
+            "shipmentXid",data.shipment_no, //运单号
+            "truckNo",data.truck_no, //车牌号
+            "model",data.equipment, //车型
+            "driver",data.driver_name, //司机
+            "tel",data.driver_tel, //司机电话
+            "blNo",data.bl_no, //提单号
+            "orderNo",data.booking_no,
+            "containerNo",data.container_no, //集装箱号
+            "sealNo",data.seal_no, //铅封号
+            "eta",data.m_eta==null?null:common.formatDateTime(data.m_eta, 'yyyy-MM-dd HH:mm:ss'), //eta
+            "etd",data.f_etd==null?null:common.formatDateTime(data.f_etd, 'yyyy-MM-dd HH:mm:ss'), //ETD
+            "isChanged",data.is_changed, //能否能够更改
+            "earlyPickupDate",data.local_etd==null?null:common.formatDateTime(data.local_etd, 'yyyy-MM-dd HH:mm:ss'), //预计装箱时间
+            "remark",data.order_remark, //备注
+            "salesArea",data.sales_area, //销售区域
+            "lines",lines //明细信息
+        )
+        json_data.add(c_map)
+    })
+    logmsg("=====装车计划接口参数为========" + json_data)
+    var json = common.toJson(json_data)
+    return json
+}
+//组装运单明细数据
+function tm_create_shipment_lines($,lines) {
+    var list=common.arrayList()
+    lines.forEach(function (line) {
+        var map=common.hashMap()
+        map.put("lineXid",line.id)
+        map.put("so",line.so)
+        map.put("soLine",line.so_line_no)
+        map.put("customer",line.customer)
+        map.put("gpiNo",line.gpi)
+        map.put("customerPiNumber",line.customer_pi)
+        map.put("whseid",line.warehouse_refer_code)
+        map.put("putawayzone",line.reservoir_area_code)
+        map.put("warehouse",line.warehouse_name)
+        map.put("shipToDetailedAddress",line.sour__description)
+        map.put("planArrivalTime",common.isNullOrEmpty(line.early_pickup_date)?null:common.formatDateTime(line.early_pickup_date, 'yyyy-MM-dd HH:mm:ss'))
+        map.put("actualArrivalTime",common.isNullOrEmpty(line.actual_arrival_time)?null:common.formatDateTime(line.actual_arrival_time, 'yyyy-MM-dd HH:mm:ss'))
+        map.put("lotNo",line.lot_no)
+        map.put("qty",line.qty)
+        map.put("pkgs",line.pallets)
+        map.put("receiptAddress",line.dest__location_name)
+        map.put("receiptDetailAddress",line.dest__description)
+        map.put("type",line.product_name)
+        map.put("power",line.power)
+        /*map.put("contact",line.dest__attribute2)
+        map.put("contactPhone",line.dest__attribute3)*/
+        list.add(map)
+    })
+    return list
+}

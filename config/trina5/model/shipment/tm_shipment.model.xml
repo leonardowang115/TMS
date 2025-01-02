@@ -82,6 +82,7 @@
         <choice choicesCategory ="settlement_stage" decimalPlaces="0" length="200" name="settlement_stage" titleCode="model.tm_shipment.settlement_stage" nullable="true" primaryKey="false" verboseName="结算单处理阶段" />
         <string decimalPlaces="0" length="1" name="log_email" titleCode="model.tm_shipment.log_email" nullable="true" primaryKey="false" verboseName="物流邮件" defaultValue="N"/>
         <string length="200" name="release_batch" titleCode="model.tm_shipment.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
+        <choice choicesCategory="是否" titleCode="model.tm_shipment.is_changed"  length="100" name="is_changed" nullable="true" primaryKey="false" verboseName="是否能够更改" defaultValue="0"/>
         <!-- 地址信息 -->
         <string length="200" name="source_location_id" titleCode="model.tm_shipment.source_location_id" nullable="true" primaryKey="false" verboseName="提货地点(始发地)ID"/>
         <string length="200" name="source_location_name" titleCode="model.tm_shipment.source_location_name" nullable="true" primaryKey="false" verboseName="提货地点(始发地)"/>

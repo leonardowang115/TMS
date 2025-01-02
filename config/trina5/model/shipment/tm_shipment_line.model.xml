@@ -82,7 +82,10 @@
         <decimal decimalPlaces="6" maxDigits="18" name="volumn" titleCode="model.tm_shipment_line.volumn" nullable="true" primaryKey="false" verboseName="行总体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight" titleCode="model.tm_shipment_line.weight" nullable="true" primaryKey="false" verboseName="行总重量"/>
         <string length="200" name="current_grading" titleCode="model.tm_shipment_line.current_grading" nullable="true" primaryKey="false" verboseName="电流分档"/>
-        
+        <string length="200" name="customer" titleCode="model.tm_shipment_line.customer" nullable="true" primaryKey="false" verboseName="客户名称"/>
+        <dateTime name="early_pickup_date" titleCode="model.tm_shipment_line.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
+        <dateTime name="actual_arrival_time" titleCode="model.tm_shipment_line.actual_arrival_time" nullable="true" primaryKey="false" verboseName="实际到达时间"/>
+
 
     </fields>
 </model>

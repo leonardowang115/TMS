@@ -1221,3 +1221,51 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
             .set("complete_status", "COMPLETED").update()
     }
 }
+
+//装车计划同步wms-装车计划按钮
+actions.tm_loading_plan = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    //调用装车计划接口公共方法
+    common.tm_resolve_loading_plan_result($,rows)
+    response.message = "推送成功";
+}
+/*装车计划公共方法*/
+common.tm_resolve_loading_plan_result=function ($,rows,type) {
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    var result=adapterProtocolService.outputs(null,"build_Loading_plan",rows);
+    var resultData=common.tm_build_Loading_plan_information($,rows)
+    var interface_log_map=common.hashMap()
+    var fail_flag=false
+    var fail_message=""
+    var datas=JSON.parse(result).data
+    datas.forEach(function (data) {
+        if (data.code==200 && type!='delete'){
+            //更新推送wms标识
+            $.queryService.createUpdate("tm_shipment").eq("shipment_no", data.shipmentXid)
+                .set("push_wms_flag", "1").update()
+        }
+        if (data.code==200 && type=='delete'){
+            //更新推送wms标识
+            $.queryService.createUpdate("tm_shipment").eq("shipment_no", data.shipmentXid)
+                .set("push_wms_flag", "0").update()
+        }
+        if (data.code!=200){
+            fail_flag=true
+            fail_message+=data.shipmentXid+data.msg
+        }
+    })
+    if (fail_flag){
+        interface_log_map.put("error_message",fail_message);	//异常信息
+        interface_log_map.put("interface_status","20");	//接口状态-异常
+    }else{
+        interface_log_map.put("interface_status","10");	//接口状态-正常
+    }
+    interface_log_map.put("interface_code","build_Loading_plan");	//接口代码
+    interface_log_map.put("interface_name","装车计划同步接口");	//接口描述
+    interface_log_map.put("interface_type","HTTP");	//接口类型
+    interface_log_map.put("external_system","WMS");	//外部系统
+    interface_log_map.put("interface_way","发起");	//接口方式
+    interface_log_map.put("request_data",resultData);	//请求报文
+    interface_log_map.put("response_data",result);	//响应报文
+    $.queryService.insert("tm_interface_log",interface_log_map);
+}
