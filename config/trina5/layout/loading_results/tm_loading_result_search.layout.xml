@@ -9,7 +9,7 @@ keyFields="out_no,shipment_no" loadData="true" >
         <field use="lw-list-label" width="150" name="out_no" title="出库单号" titleCode="layout.tm_loading_result_search.field.out_no"/>
         <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_loading_result_search.field.shipment_no"/>
         <field use="lw-list-label" width="150" name="srm_num" title="上游单据号" titleCode="layout.tm_loading_result_search.field.srm_num"/>
-        <!-- <field use="lw-list-label" width="110" name="pallet_no" title="上游单据号" titleCode="layout.tm_loading_result_search.field.上游单据号"/> -->
+        <field use="lw-list-label" width="110" name="project" title="项目号" titleCode="layout.tm_loading_result_search.field.project"/>
         <field use="lw-list-label" width="120" name="so" title="SO号" titleCode="layout.tm_loading_result_search.field.so"/>
         <field use="lw-list-label" width="120" name="so_line" title="SO行号" titleCode="layout.tm_loading_result_search.field.so_line"/>
         <field use="lw-list-label" width="150" name="shipper_no" title="发货方" titleCode="layout.tm_loading_result_search.field.shipper_no" />

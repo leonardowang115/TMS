@@ -76,12 +76,13 @@
         <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_shipment_line.pallets" nullable="true" primaryKey="false" verboseName="托数"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_shipment_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="单托体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight_per_pallet" titleCode="model.tm_shipment_line.weight_per_pallet" nullable="true" primaryKey="false" verboseName="单托重量"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.tm_order_release_line.length" nullable="true" primaryKey="false" verboseName="包装尺寸-长(mm)"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.tm_order_release_line.width" nullable="true" primaryKey="false" verboseName="包装尺寸-宽(mm)"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_order_release_line.height" nullable="true" primaryKey="false" verboseName="包装尺寸-高(mm)"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.tm_shipment_line.length" nullable="true" primaryKey="false" verboseName="包装尺寸-长(mm)"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.tm_shipment_line.width" nullable="true" primaryKey="false" verboseName="包装尺寸-宽(mm)"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_shipment_line.height" nullable="true" primaryKey="false" verboseName="包装尺寸-高(mm)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volumn" titleCode="model.tm_shipment_line.volumn" nullable="true" primaryKey="false" verboseName="行总体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight" titleCode="model.tm_shipment_line.weight" nullable="true" primaryKey="false" verboseName="行总重量"/>
         <string length="200" name="current_grading" titleCode="model.tm_shipment_line.current_grading" nullable="true" primaryKey="false" verboseName="电流分档"/>
+        
 
     </fields>
 </model>

@@ -31,7 +31,7 @@ httpHandlers.loading_results= {
             //无TMS运单号时,必填: 供应商包运;
             if(common.isNullOrEmptyNew(row.shipmentNo)){
                if(common.isNullOrEmptyNew(row.distributionMode)){ throw "运单号为空时，配送方式不能为空"; }
-               if(common.isNullOrEmptyNew(row.executeBu)){ throw "运单号为空时，BU不能为空"; }
+               if(common.isNullOrEmptyNew(row.executeBu)){ throw "运单号为空时，BU不能为空";}
                if(common.isNullOrEmptyNew(row.project)){ throw "运单号为空时，项目号不能为空";}
                if(common.isNullOrEmptyNew(row.batchNo)){ throw "运单号为空时，批次号不能为空"; }
                if(common.isNullOrEmptyNew(row.equipment)){  throw "运单号为空时，车型/箱型不能为空"; }
@@ -68,6 +68,8 @@ httpHandlers.loading_results= {
             gkMap.put("data_source","WMS");//数据来源
             gkMap.put("execute_bu",row.executeBu); //BU
             gkMap.put("shipment_no",row.shipmentNo); //运单号
+            gkMap.put("project",row.project); //项目号
+      
             //查询运单号：
             var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",row.shipmentNo).findAll("id");
             gkMap.put("shipment_id",shipmentData.size()==0?"":shipmentData.get(0).id); //运单id
