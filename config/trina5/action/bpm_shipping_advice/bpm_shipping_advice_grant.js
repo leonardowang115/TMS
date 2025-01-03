@@ -264,7 +264,6 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
     map.put("total_power_count",total_power_count);
     map.put("total_qty_count",total_qty_count);
     map.put("total_free_qty_count",total_free_qty_count);
-    // map.put("exw_code",exw_code);
     map.put("total_weight",weight_volume_map.total_weight);
     map.put("total_volume",weight_volume_map.total_volume);
     return map;
