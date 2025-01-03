@@ -101,7 +101,9 @@
             <list use="lw-list" index="true" multiple="true" name="box_quantity" datasetName="testData" height="150">
                 <field width="150" name="container_mode" title="箱型" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_equipment_box_query/auto" valueField="code" matchFields="code"  copyFrom="name" copyTo="container_mode" template="${name}"/>
                 <field use="lw-list-text" width="120" name="container_quantity" title="箱量" required="true" ignoreNameCheck="true" enabledJs="true"/>
+<!--
                 <field use="lw-list-text" width="130" name="order_base_id" title="基础订单号" required="true" ignoreNameCheck="true" enabledJs="false"/>
+-->
             </list>
         </lw-card>
         <toolbar use="lw-toolbar">
