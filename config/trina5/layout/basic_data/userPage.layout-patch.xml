@@ -17,7 +17,7 @@
   </button>
 
   <form patchType="addAfter" patchTarget="lw-form" use="lw-form" title="关联信息">
-    <form use="lw-form" title="关联承运商" visibleJs="console.log('$$====',$$);$$.userPage.default_role_gid=='DEFAULT.SERVPROV_PORTAL'">
+    <form use="lw-form" title="关联承运商" visibleJs="console.log('$$====',$$);$$.userPage.default_role_gid=='DEFAULT.EU-Carrier'">
       <field colspan="8" name="carrier_name" title="承运商" use="lw-auto" api="md_carrier_query/auto" selectionOnly="true" required="true">
         <attribute name="changedJs">
           <![CDATA[
@@ -41,7 +41,7 @@
     </form>
 
     <!-- <form use="lw-form" title="组织机构" > -->
-      <item use="lw-item-list" name="org" title="组织机构" height="550" multiple="true" addJs="true" removeJs="true" visibleJs="$$.userPage.default_role_gid!='DEFAULT.SERVPROV_PORTAL'">
+      <item use="lw-item-list" name="org" title="组织机构" height="550" multiple="true" addJs="true" removeJs="true" visibleJs="$$.userPage.default_role_gid!='DEFAULT.EU-Carrier'">
         <lw-list-auto name="business_unit_code" width="300px" title="事业部" titleCode="model.md_user_organization.business_unit_code" valueField="code" api="md_org_businessunit_query/auto" suggestionWidth="300px" autoCopy="false" required="true" selectionOnly="true">
           <attribute name="matchFields" value="code,name"/>
           <attribute name="copyFrom" value="code,name,owner_code,owner_name,'','','',''"/>
