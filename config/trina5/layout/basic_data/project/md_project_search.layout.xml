@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="md_project_search" title="项目信息管理" titleCode="layout.md_project_search" use="lw-search-layout" query="md_project_query" pageLayout="tms_project_page" keyFields="project_code,description" loadData="true">
     <toolbar use="lw-search-form">
-        <button title="导出excel" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+        <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     </toolbar>
     <list use="lw-list" name="DeliveryPlanData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.md_project_search.filed.project_code"/>
@@ -10,6 +10,22 @@
         <field use="lw-list-label" width="80" name="is_active_label" title="是否启用" titleCode="layout.md_project_search.filed.is_active_label"/>
         <field use="lw-list-label" width="130" name="effective_date" title="生效日期" type="datetime" titleCode="layout.md_project_search.filed.effective_date"/>
         <field use="lw-list-label" width="130" name="expiration_date" title="失效日期" type="datetime" titleCode="layout.md_project_search.filed.expiration_date"/>
+        <field use="lw-list-label" width="150" name="parent_value_set_name" title="值集名称" titleCode="layout.md_project_search.filed.parent_value_set_name"/>
+        <field use="lw-list-label" width="80" name="flex_value_rule_name" title="规则名称" titleCode="layout.md_project_search.filed.flex_value_rule_name"/>
+        <field use="lw-list-label" width="100" name="rule_description" title="规则描述" titleCode="layout.md_project_search.filed.rule_description"/>
+        <field use="lw-list-label" width="200" name="range" title="项目号是否涵盖在内" titleCode="layout.md_project_search.filed.range"/>
+        <field use="lw-list-label" width="150" name="flex_value_low" title="项目号范围下限" titleCode="layout.md_project_search.filed.flex_value_low"/>
+        <field use="lw-list-label" width="150" name="flex_value_high" title="项目号范围上限" titleCode="layout.md_project_search.filed.flex_value_high"/>
+        <field use="lw-list-label" width="130" name="develop_regional_code" title="开发区域代码" type="datetime" titleCode="layout.md_project_search.filed.develop_regional_code"/>
+        <field use="lw-list-label" width="130" name="develop_regional_description" title="开发区域描述" type="datetime" titleCode="layout.md_project_search.filed.develop_regional_description"/>
+        <field use="lw-list-label" width="150" name="ledger_name" title="帐套名称" titleCode="layout.md_project_search.filed.ledger_name"/>
+        <field use="lw-list-label" width="80" name="ledger_code" title="帐套编码" titleCode="layout.md_project_search.filed.ledger_code"/>
+        <field use="lw-list-label" width="100" name="ledger_state" title="账套状态" titleCode="layout.md_project_search.filed.ledger_state"/>
+        <field use="lw-list-label" width="80" name="enabled_flag" title="是否有效" titleCode="layout.md_project_search.filed.enabled_flag"/>
+        <field use="lw-list-label" width="150" name="last_update_date" title="最后更新人日期" titleCode="layout.md_project_search.filed.last_update_date"/>
+        <field use="lw-list-label" width="80" name="set_of_books_id" title="帐套ID" titleCode="layout.md_project_search.filed.set_of_books_id"/>
+        <field use="lw-list-label" width="150" name="organization_id" title="业务实体ID" titleCode="layout.md_project_search.filed.organization_id"/>
+        <field use="lw-list-label" width="80" name="currency_code" title="本位币" titleCode="layout.md_project_search.filed.currency_code"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_project_search.filed.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.md_project_search.filed.update_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.md_project_search.filed.insert_user_label"/>

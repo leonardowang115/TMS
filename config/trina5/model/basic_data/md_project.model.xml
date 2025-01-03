@@ -18,6 +18,7 @@
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+
         <string decimalPlaces="0" length="200" name="parent_value_set_name" titleCode="model.md_project.parent_value_set_name" nullable="true" primaryKey="false" verboseName="值集名称"/>
         <string decimalPlaces="0" length="200" name="flex_value_rule_name" titleCode="model.md_project.flex_value_rule_name" nullable="true" primaryKey="false" verboseName="规则名称"/>
         <string decimalPlaces="0" length="200" name="rule_description" titleCode="model.md_project.rule_description" nullable="true" primaryKey="false" verboseName="规则描述"/>
