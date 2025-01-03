@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <query xmlns="http://logwire.com/schema/query" model="tm_lw_pod" name="tm_cmbu_order_pod_query" verboseName="回单" orderBy="insert_date" asc="false"  sql="tm_cmbu_order_pod_query.execute_bu='CMBU'">
-    <join fetch="shipment_no,container_no,m_vsl_voy,shipowner,truck_no,booking_no,bl_no,local_etd,local_atd,local_eta,local_ata" localKey="shipment_id" model="tm_shipment" name="sp" referKey="id" title="运单"/>
+    <join fetch="id,shipment_no,container_no,m_vsl_voy,shipowner,truck_no,booking_no,bl_no,local_etd,local_atd,local_eta,local_ata" localKey="shipment_id" model="tm_shipment" name="sp" referKey="id" title="运单"/>
+    <item localKey="shipment_id" model="tm_shipment" name="shipment" referKey="id" title="运单"/>
 
 </query>
