@@ -9,6 +9,8 @@ common.synchronized_sign_to_salesforce = function ($, soNumberList) {
      //===签收信息
     var map = common.hashMap();//传输数据MAP
         map.put("erpSONumber", soNumberList);//同步标识
+
+    logger.info("map============="+common.toJson(map))    
     var result = $.getSpringBean("AdapterProtocolService").output("", "synchronized_sign_interface", map); 
     logger.info("result============="+common.toJson(result))
     result= JSON.parse(result);
@@ -25,7 +27,9 @@ common.synchronized_sign_to_salesforce = function ($, soNumberList) {
 //====测试所用=====
 tasks.tms_to_salesforce_task = function ($, taskContext, args) {
   logger.info("=========同步单签状态数据=============");
-  var list =["27787971","27787972"]
+  var list = common.arrayList();
+      list.add("27787971");
+      list.add("27787972");
    common.synchronized_sign_to_salesforce($, list);
 }
 tasks.tms_to_salesforce_task.transaction = true;

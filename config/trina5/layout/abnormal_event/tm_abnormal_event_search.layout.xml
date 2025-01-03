@@ -135,8 +135,8 @@
           </lw-form>
         </button>
      <!--  单证/关务审批 -->
-           <button title="单证/关务审批" use="lw-button"  event="action" action="abnormal_event_customs__approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
-            titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs__approver" >
+           <button title="单证/关务审批" use="lw-button"  event="action" action="abnormal_event_customs_approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+            titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs_approver" >
              <attribute name="enabledJs">
                 <![CDATA[
                   var ret = false, totle=0;

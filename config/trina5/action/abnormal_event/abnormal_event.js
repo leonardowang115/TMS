@@ -284,7 +284,7 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
 * @param $
 * @auth hss 20241025
 */
-actions.abnormal_event_customs__approver = function($, namespace, request, response) {
+actions.abnormal_event_customs_approver = function($, namespace, request, response) {
     logger.info("===================开始执行单证/关务审批按钮========================")
     var queryService = $.getQueryService()
     var actionData = request.body;
