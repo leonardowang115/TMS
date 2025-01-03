@@ -1,5 +1,5 @@
 function logmsg(msg) {
-    common.getLogger("**********scp_shipping_advice_grant.js**********").info(msg);
+    common.getLogger("**********bpm_shipping_advice_grant.js**********").info(msg);
 }
 actions.bpmSaReleaseToObByLot = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
@@ -10,6 +10,7 @@ actions.bpmSaReleaseToObByLot = function($,namespace, request, response) {
         var args=[row.bpm_shipping_advice_no]
         // 2、查询对应发货通知明细
         var linesData = $.queryService.select("tm_bpm_shipping_advice_line").eq("shipping_advice_no",row.shipping_advice_no).gt("unreleased_qty",0).findAll();
+        logmsg("===linesData=====" +linesData.size())
         if (linesData.size() > 0) {
             var check_term_count = 0;
             var check_term_map = common.hashMap();
@@ -20,7 +21,7 @@ actions.bpmSaReleaseToObByLot = function($,namespace, request, response) {
                 }
             }
             if (_isNullOrEmpty(row.order_type)) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByLot.order_type_not_empty", args, "默认内容");
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByLot.order_type_not_empty", args, "默认内容");
             }
             var check_term_map_length = 0;
             for (var key in check_term_map) {
@@ -28,7 +29,7 @@ actions.bpmSaReleaseToObByLot = function($,namespace, request, response) {
             }
             if (row.order_type.indexOf('国际') >= 0) {
                 // 3、生成基础订单头
-                var order_base_no = bpmCreateOrderBase($,row,linesData[0]);
+                var order_base_no = common.bpmCreateOrderBase($,row,linesData[0]);
                 // 4、生成基础订单明细
                 var total_map = common.bpmCreateOrderBaseLine($,linesData,order_base_no,row.order_type,row.customer);
                 // 5、更新基础订单头的总功率和总片数
@@ -37,7 +38,7 @@ actions.bpmSaReleaseToObByLot = function($,namespace, request, response) {
             }else {
                 //国内发货通知-直接生成运输订单
                 if (check_term_map_length > 1) {
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByLot.multi_inco_term", args, "默认内容");
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByLot.multi_inco_term", args, "默认内容");
                 }
                 // 3、生成运输订单头
                 var order_no = bpmCreateOrderRelease($,row,linesData[0]);
@@ -71,11 +72,11 @@ actions.bpmSaReleaseToObByLot = function($,namespace, request, response) {
 
     // 6、返回信息
     response.code = "none";
-    response.message = $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByLot.released_success", args, "默认内容");
+    response.message = $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByLot.released_success", args, "默认内容");
 }
 //发货通知发放生成基础订单
-function bpmCreateOrderBase($,head,line) {
-    logmsg("=====发货通知-按通知发放生成基础订单开始line====="+line.inco_term);
+common.bpmCreateOrderBase=function ($,head,line) {
+    logmsg("=====发货通知-按通知发放生成基础订单开始line====="+line.transport_mode);
     var order_base_no = $.businessNumberService.generateByCode("order_base_no");
     var order_base_map = common.hashMap();
     order_base_map.put("order_base_no",order_base_no); //基础订单号
@@ -143,7 +144,7 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         //校验贸易条款、结算公司
         if (i > 0) {
             if (linesData[i].inco_term != linesData[0].inco_term) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.scpCreateOrderBaseLine.different_inco_term");
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmCreateOrderBaseLine.different_inco_term");
             }
         }
         if(common.isNullOrEmpty(shipping_advice_line_length)){
@@ -247,11 +248,8 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("unreleased_pallets",linesData[i].unreleased_pallets)  //未发放托盘数-发放托盘数
         order_base_line_map.put("released_pallets",0)  //已发放托盘数-0
         order_base_line_map.put("single_left_piece",linesData[i].single_left_piece)  //单托剩余片数-单托剩余片数
-
-        // 23-02-09 gaoyang 明细增加始发地、目的地、始发港(发放后手动填写)、目的港
         order_base_line_map.put("port_of_dest_location_id",linesData[i].port_of_dest_location_id)  //目的港id--港口
         order_base_line_map.put("source_location_id",linesData[i].reservoir_area_id)  //始发地id--库区
-        // 库区id是否存在，存在则记录地点信息，并发放至基础订单
         order_base_line_map.put("total_w",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
         logmsg("===========插入之前的line_map为"+order_base_line_map)
         $.queryService.insert("tm_order_base_line",order_base_line_map);
@@ -320,23 +318,8 @@ actions.bpmSaReleaseToObByQty = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var linesData = request.body.aux.linesData;
     var selectAll = request.body.aux.selectAll;
-
-
     var sd_gid_list = common.arrayList();
     var sdl_gid_list = common.arrayList();
-    // linesData.forEach(function (linedata) {
-    //     // 230517 lwl 增加校验-明细产品为组件时没有柜号不能按数量发放
-    //     var check_list=$.queryService.select("md_product").eq("name",linedata.product_name).findAll("cmbu")
-    //     if (check_list.length<=0) {
-    //         throw linedata.product_name+$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.no_goods")
-    //     }
-    //     if (check_list[0].cmbu=='1' && _isNullOrEmpty(linedata.lot_no)){
-    //         throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.no_lot_no", [linedata.shipping_advice_line_no.substring(0,16)], "默认内容");
-    //     }
-    //     sdl_gid_list.add(linedata.id);
-    // })
-
-    // var exw_code = common.arrayList();
     var is_oversea = false;
     if (rows[0].order_type.indexOf('国际') >= 0) {
         is_oversea = true;
@@ -346,11 +329,11 @@ actions.bpmSaReleaseToObByQty = function($,namespace, request, response) {
         sd_gid_list.add(rows[i].id);
         if (_isNullOrEmpty(rows[i].order_type)) {
             var args=[rows[i].shipping_advice_refer_id]
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.order_type_not_null", args, "默认内容");
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByQty.order_type_not_null", args, "默认内容");
         }
         if (i > 0) {
             if (rows[0].order_type != rows[i].order_type) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.different_order_type")
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByQty.different_order_type")
             }
         }
     }
@@ -364,25 +347,22 @@ actions.bpmSaReleaseToObByQty = function($,namespace, request, response) {
     }
     // 1、校验是否勾选发货通知明细
     if (bpmListIsNullOrEmpty(linesData)) {
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.no_sp_line")
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByQty.no_sp_line")
     }
     // 2、循环校验勾选的数据是否填写发放数量等
     for (var i = 0; i < linesData.length; i++) {
-        // if (is_oversea && (linesData[i].inco_term == 'EXW' || linesData[i].inco_term == 'exw')) {
-        //     exw_code.add(linesData[i].shipping_advice_line_no);
-        //     continue;
-        // }
+
         var args=[linesData[i].shipping_advice_line_no]
         // 2.1、校验是否填写发放数量
         if (bpmStrIsNullOrEmpty(linesData[i].unreleased_qty)) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.no_released_qty",args,'默认内容')
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByQty.no_released_qty",args,'默认内容')
         }else if (linesData[i].unreleased_qty < 0) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.greater_zero",args,'默认内容')
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByQty.greater_zero",args,'默认内容')
         }
         // 2.2、校验发货数量是否小于等于未发放数量
         var total_released_qty = parseInt(linesData[i].unreleased_qty.toString()) + (bpmStrIsNullOrEmpty(linesData[i].released_qty) ? 0 : linesData[i].released_qty);
         if (total_released_qty > linesData[i].qty) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.not_greater_unreleased_qty",args,'默认内容')
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByQty.not_greater_unreleased_qty",args,'默认内容')
         }else {
             // 更新已发放数量
             var last_unreleased_qty = linesData[i].qty - total_released_qty;
@@ -402,13 +382,11 @@ actions.bpmSaReleaseToObByQty = function($,namespace, request, response) {
             update.update();
         }
     }
-    // if (exw_code.size() == linesData.size()) {
-    //     throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.exw_not_grant")
-    // }
+
     if (is_oversea){
         //国际发货通知生成基础订单
         // 3、构造基础订单头
-        var order_base_no = bpmCreateOrderBase($,rows[0],linesData[0]);
+        var order_base_no = common.bpmCreateOrderBase($,rows[0],linesData[0]);
         // 4、构造基础订单明细
         var total_map = common.bpmCreateOrderBaseLine($,linesData,order_base_no,rows[0].order_type,rows[0].customer);
         // 5、更新基础订单头的总功率和总片数
@@ -450,7 +428,7 @@ actions.bpmSaReleaseToObByQty = function($,namespace, request, response) {
     }
     // 7、返回信息
     response.code = "none";
-    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByLot.released_success")
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseToObByLot.released_success")
 }
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
 var _isNullOrEmpty = function(obj) {
@@ -540,7 +518,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         //校验贸易条款、结算公司
         if (i > 0) {
             if (linesData[i].inco_term != linesData[0].inco_term) {
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.scpCreateOrderBaseLine.different_inco_term");
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmCreateOrderBaseLine.different_inco_term");
             }
         }
         if(common.isNullOrEmpty(shipping_advice_line_length)){
@@ -636,12 +614,12 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
     if(is_oversea){
         var ob_no_list=$.queryService.select("tm_order_base_line_with_ob").in("shipping_advice_id",sd_id_list).notIn("ob__status",status_list).findAll("ob__order_base_no")
         if (ob_no_list.size() > 0) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseCancel.not_new_or_cancel", [ob_no_list[0].ob__order_base_no], "默认内容");
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.not_new_or_cancel", [ob_no_list[0].ob__order_base_no], "默认内容");
         }
     }else{
         var or_no_list=$.queryService.select("tm_order_release").in("shipping_advice_id",sd_id_list).ne("confirm_status","NEW").findAll("order_no")
         if (or_no_list.size() > 0) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseCancel.not_new_order", [or_no_list[0].order_no], "默认内容");
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.not_new_order", [or_no_list[0].order_no], "默认内容");
         }
     }
 
@@ -657,7 +635,7 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
                 if (bl_event_list.length>0){
                     for (var k = 0; k < bl_event_list.length; k++) {
                         if(bl_event_list[k].bl_event_code=='booking_commission'){
-                            throw  row.shipping_advice_no+$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseCancel.booking_commission");
+                            throw  row.shipping_advice_no+$.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.booking_commission");
                         }else if(bl_event_list[k].bl_event_code=='booking_cancel'){
                             break;
                         }
@@ -694,6 +672,6 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
 
     // 6、返回信息
     response.code = "none";
-    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseCancel.back_success");
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.back_success");
 
 }
