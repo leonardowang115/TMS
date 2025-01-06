@@ -135,15 +135,12 @@
         <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态" titleCode="layout.tm_cmbu_inland_order_release_search.field.confirm_status_label"/>
         <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_cmbu_inland_order_release_search.field.dispatch_status_label"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_type"/>
-        <field use="lw-list-label" width="120" name="sp__shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_cmbu_inland_order_release_search.field.sp__shipping_advice_refer_id"/>
-        <field use="lw-list-label" width="120" name="shipping_advice_no" title="发货通知单号" titleCode="layout.tm_cmbu_inland_order_release_search.field.shipping_advice_no"/>
+        <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_base_no"/>
         <field use="lw-list-label" width="150" name="channel_label" title="销售类型" titleCode="layout.tm_cmbu_inland_order_release_search.field.channel_label"/>
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_inland_order_release_search.field.clearing_company"/>
         <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式" titleCode="layout.tm_cmbu_inland_order_release_search.field.quotation_form_label"/>
         <field use="lw-list-label" width="80" name="delivery_time" title="货好时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.delivery_time" type="date"/>
-        <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_cmbu_inland_order_release_search.field.project_code"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_cmbu_inland_order_release_search.field.project_name"/>
-        <field use="lw-list-label" width="150" name="total_mw" title="项目容量" titleCode="layout.tm_cmbu_inland_order_release_search.field.total_mw"/>
         <field use="lw-list-label" width="150" name="pi_no" title="PI号" titleCode="layout.tm_cmbu_inland_order_release_search.field.pi_no"/>
         <field use="lw-list-label" width="120" name="sub_pi" title="Sub-PI" titleCode="layout.tm_cmbu_inland_order_release_search.field.sub_pi"/>
         <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" titleCode="layout.tm_cmbu_inland_order_release_search.field.transport_mode"/>
@@ -212,6 +209,9 @@
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
                 <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_line_no" width="100"/>
+                <field use="lw-list-label" name="order_base_line_no" title="基础订单行号" titleCode="layout.tm_cmbu_order_release_search.field.order_base_line_no" width="100"/>
+                <field use="lw-list-label" name="shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_cmbu_order_release_search.field.shipping_advice_refer_id" width="100"/>
+                <field use="lw-list-label" name="shipping_advice_line_no" title="发货通知明细行号" titleCode="layout.tm_cmbu_order_release_search.field.order_base_line_no" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_cmbu_inland_order_release_search.field.product_name" width="100"/>
                 <field use="lw-list-label" name="source_location_name" title="提货地" titleCode="layout.tm_cmbu_inland_order_release_search.field.source_location_name" width="100"/>
                 <field use="lw-list-label" name="reservoir_area_code" title="库区编码" titleCode="layout.tm_cmbu_inland_order_release_search.field.reservoir_area_code" width="100"/>
