@@ -1799,20 +1799,174 @@ actions.tm_back_shipment_advice_lines = function($,namespace, request, response)
     response.code = "none";
     response.message =  $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.back_success");
 }
-//基础订单明细-打开更新结算公司
+// //基础订单明细-打开更新结算公司
+// actions.tm_batch_update_sp_lines_open = function($,namespace, request, response) {
+//     var rows = request.body.selectedRows;
+//     var aux = request.body.aux;
+//     var ob_list = aux.ob_list;
+//     var selectAll = aux.selectAll;
+//     if (rows.length>1){
+//         rows[0].ac_set=""
+//         rows[0]._TX_CODE="I"
+//     }
+//     rows.forEach(function (row) {
+//         if (row.scp_deleted=='Y'){
+//             //throw  '基础订单行号为'+row.order_base_line_xid+"的明细已有删除标识,不能更新结算公司"
+//             throw  $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.have_deleted_sync", [row.order_base_line_no], "默认内容");
+//         }
+//     })
+//
+//     var ob_id_hashSet=new java.util.HashSet()
+//     rows.forEach(function (row) {
+//         ob_id_hashSet.add(row.order_base_id)
+//     })
+//
+//     //检查是否有已发放和未发放的混合勾选操作
+//     var check_ob_map = common.hashMap();
+//     var count_new = 0;
+//     var count_released = 0;
+//     rows.forEach(function (row) {
+//         if (!check_ob_map[row.order_base_id]) {
+//             for (var i = 0; i < ob_list.length; i++) {
+//                 if (ob_list[i].id == row.order_base_id) {
+//                     check_ob_map.put(row.order_base_id,ob_list[i]);
+//                     break;
+//                 }
+//             }
+//         }
+//         logmsg("===========check_ob_map==========" + check_ob_map);
+//         if (!check_ob_map[row.order_base_id]) {
+//             //throw '出错，请刷新后重试'
+//             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.refresh");
+//         }else {
+//             if (check_ob_map[row.order_base_id].status == 'new' || check_ob_map[row.order_base_id].status == 'release_cancel') {
+//                 count_new++;
+//             }else {
+//                 count_released++;
+//             }
+//         }
+//     })
+//     logmsg("===========count_new==========" + count_new);
+//     logmsg("===========count_released==========" + count_released);
+//     if (count_new > 0 && count_released > 0) {
+//         //throw '已发放的基础订单的明细，不能批量操作修改结算公司，请单独操作'
+//         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.alone_operate");
+//     }else if (count_new == 0 && count_released == 0) {
+//         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.refresh");
+//
+//     }
+//     if (count_released > 0 && count_new == 0) {
+//         // 全部是已发放的基础订单，直接同步并提示
+//         var msg = '';
+//         ob_id_hashSet.forEach(function (ob_id) {
+//             var ac_set = check_ob_map[ob_id].clearing_company;
+//             if (_isNullOrEmpty(ac_set)) {
+//                 //查询已发放明细的结算公司信息
+//                 var select_acset_line_sql = "select ac_set from tri_tm_order_base_line where order_base_id = '"+ ob_id +"' and released_qty > 0 and ac_set is not null order by insert_date desc";
+//                 var select_acset_line = $.queryService.jdbcTemplate.queryForList(select_acset_line_sql);
+//                 if (select_acset_line.length > 0) {
+//                     ac_set = select_acset_line[0].ac_set;
+//                     $.queryService.createUpdate("tm_order_base").eq("id",ob_id).set("clearing_company",ac_set).update()
+//                 }
+//             }
+//             var update_sql = "UPDATE tri_tm_order_base_line SET ac_set='"+ ac_set +"' " +"WHERE (order_base_id = '"+ ob_id +"' ) AND (ac_set <> '"+ ac_set +"' or ac_set is null) and scp_deleted <> 'Y' and (released_qty <= 0 or released_qty is null)"
+//             logmsg("===========update_sql==========" + update_sql);
+//             $.queryService.jdbcTemplate.update(update_sql)
+//             //msg = msg + "基础订单["+ (_isNullOrEmpty(ob_id) ? '' : ob_id.toString().replace("TRINA.","")) +"]下明细结算公司已同步为["+ ac_set +"]，BU已同步为["+ bu +"];\n\t";
+//             msg+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.clearing_company_sync", [check_ob_map[ob_id].order_base_no,ac_set], "默认内容");
+//         })
+//         response.setCode('refresh');
+//         response.setMessageDurative(true);
+//         response.setMessage(msg);
+//     }else {
+//         logmsg("====打开panel"+common.toJson(rows[0]))
+//         response.setCode('dataset')
+//         response.appendCode('raw_event')
+//         response.appendData({
+//             'name': 'reservoir_area_data',
+//             'value': rows[0]
+//         })
+//         response.appendData(common.arrayList({
+//             'rawEventName': 'reservoir_area_data.showDialog',
+//             'rawEventData': 'data'
+//         }))
+//     }
+// }
+// //基础订单明细-批量更新结算公司-确认
+// actions.tm_batch_update_ac_set = function($,namespace, request, response) {
+//     var aux = request.body.aux;
+//     var ac_set=aux.ac_set.ac_set
+//     logmsg("=====选择的数据为"+common.toJson(aux))
+//     if (common.isNullOrEmpty(ac_set)){
+//         //throw '结算公司必填！'
+//         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_ac_set.ac_set_not_empty");
+//     }
+//     //明细数据
+//     var rows=aux.rows
+//     logmsg("========rows的长度为"+rows.length)
+//     logmsg("========rows为"+common.toJson(rows))
+//     var selectAll=aux.selectAll
+//     //基础订单数据
+//     var headrows=aux.headrows
+//     if (selectAll){
+//         //全选,则把未勾选的明细也添加上
+//         var ob_id_list=common.arrayList()
+//         headrows.forEach(function (head) {
+//             ob_id_list.add(head.id)
+//         })
+//         var obl_id_list=common.arrayList()
+//         rows.forEach(function (row) {
+//             obl_id_list.add(row.id)
+//         })
+//         var other_obl_list=$.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).notIn("id",obl_id_list).findAll()
+//         rows.addAll(other_obl_list)
+//     }
+//     logmsg("========newrows的长度为"+rows.length)
+//     logmsg("========newrows为"+common.toJson(rows))
+//
+//     //按基础订单号分组,把基础订单号下的明细的结算公司和bu一起更新
+//     var map = rows.stream().collect(Collectors.groupingBy(function (row) {
+//         return row.order_base_id
+//     }));
+//     map.forEach(function (key,list) {
+//         var list=$.queryService.select("tm_order_base").eq("id",key).findAll("order_base_no","status","push_cms")
+//         if (list.length){
+//             if(list[0].status =='partial_released' || list[0].status =='released'){
+//                 //throw "基础订单号为"+list[0].order_base_xid+"已发放,不能更新结算公司"
+//                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_ac_set.released_not_update_ac_set",[list[0].order_base_no],'默认内容');
+//             }
+//         }
+//         $.queryService.createUpdate("tm_order_base_line").eq("order_base_id", key).ne("scp_deleted","Y")
+//             .set("ac_set", ac_set)
+//             .update()
+//         //更新基础订单头的clearing_company和bu
+//         $.queryService.createUpdate("tm_order_base").eq("id", key)
+//             .set("clearing_company", ac_set)
+//             .update()
+//         //更新订单上的结算公司和bu
+//         $.queryService.createUpdate("tm_order_release").eq("order_base_id", key)
+//             .set("clearing_company", ac_set)
+//             .update()
+//     })
+//     response.code = "none";
+//     response.message = "更新成功";
+// }
+
+/*基础订单明细-批量更新结算公司*/
 actions.tm_batch_update_sp_lines_open = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var aux = request.body.aux;
     var ob_list = aux.ob_list;
     var selectAll = aux.selectAll;
+    logmsg("===========ob_list==========" + ob_list);
+    logmsg("===========selectAll==========" + selectAll);
     if (rows.length>1){
         rows[0].ac_set=""
-        rows[0]._TX_CODE="I"
     }
     rows.forEach(function (row) {
         if (row.scp_deleted=='Y'){
             //throw  '基础订单行号为'+row.order_base_line_xid+"的明细已有删除标识,不能更新结算公司"
-            throw  $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.have_deleted_sync", [row.order_base_line_no], "默认内容");
+           throw  $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.have_deleted_sync", [row.order_base_line_no], "默认内容");
         }
     })
 
@@ -1820,136 +1974,36 @@ actions.tm_batch_update_sp_lines_open = function($,namespace, request, response)
     rows.forEach(function (row) {
         ob_id_hashSet.add(row.order_base_id)
     })
-
-    //检查是否有已发放和未发放的混合勾选操作
-    var check_ob_map = common.hashMap();
-    var count_new = 0;
-    var count_released = 0;
-    rows.forEach(function (row) {
-        if (!check_ob_map[row.order_base_id]) {
-            for (var i = 0; i < ob_list.length; i++) {
-                if (ob_list[i].id == row.order_base_id) {
-                    check_ob_map.put(row.order_base_id,ob_list[i]);
-                    break;
-                }
-            }
-        }
-        logmsg("===========check_ob_map==========" + check_ob_map);
-        if (!check_ob_map[row.order_base_id]) {
-            //throw '出错，请刷新后重试'
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.refresh");
-        }else {
-            if (check_ob_map[row.order_base_id].status == 'new' || check_ob_map[row.order_base_id].status == 'release_cancel') {
-                count_new++;
-            }else {
-                count_released++;
-            }
-        }
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'reservoir_area_data',
+        'value': rows[0]
     })
-    logmsg("===========count_new==========" + count_new);
-    logmsg("===========count_released==========" + count_released);
-    if (count_new > 0 && count_released > 0) {
-        //throw '已发放的基础订单的明细，不能批量操作修改结算公司，请单独操作'
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.alone_operate");
-    }else if (count_new == 0 && count_released == 0) {
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.refresh");
-
-    }
-    if (count_released > 0 && count_new == 0) {
-        // 全部是已发放的基础订单，直接同步并提示
-        var msg = '';
-        ob_id_hashSet.forEach(function (ob_id) {
-            var ac_set = check_ob_map[ob_id].clearing_company;
-            if (_isNullOrEmpty(ac_set)) {
-                //查询已发放明细的结算公司信息
-                var select_acset_line_sql = "select ac_set from tri_tm_order_base_line where order_base_id = '"+ ob_id +"' and released_qty > 0 and ac_set is not null order by insert_date desc";
-                var select_acset_line = $.queryService.jdbcTemplate.queryForList(select_acset_line_sql);
-                if (select_acset_line.length > 0) {
-                    ac_set = select_acset_line[0].ac_set;
-                    $.queryService.createUpdate("tm_order_base").eq("id",ob_id).set("clearing_company",ac_set).update()
-                }
-            }
-            var update_sql = "UPDATE tri_tm_order_base_line SET ac_set='"+ ac_set +"' " +"WHERE (order_base_id = '"+ ob_id +"' ) AND (ac_set <> '"+ ac_set +"' or ac_set is null) and scp_deleted <> 'Y' and (released_qty <= 0 or released_qty is null)"
-            logmsg("===========update_sql==========" + update_sql);
-            $.queryService.jdbcTemplate.update(update_sql)
-            //msg = msg + "基础订单["+ (_isNullOrEmpty(ob_id) ? '' : ob_id.toString().replace("TRINA.","")) +"]下明细结算公司已同步为["+ ac_set +"]，BU已同步为["+ bu +"];\n\t";
-            msg+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_sp_lines_open.clearing_company_sync", [check_ob_map[ob_id].order_base_no,ac_set], "默认内容");
-        })
-        response.setCode('refresh');
-        response.setMessageDurative(true);
-        response.setMessage(msg);
-    }else {
-        logmsg("====打开panel"+common.toJson(rows[0]))
-        response.setCode('dataset')
-        response.appendCode('raw_event')
-        response.appendData({
-            'name': 'reservoir_area_data',
-            'value': rows[0]
-        })
-        response.appendData(common.arrayList({
-            'rawEventName': 'reservoir_area_data.showDialog',
-            'rawEventData': 'data'
-        }))
-    }
+    response.appendData(common.arrayList({
+        'rawEventName': 'reservoir_area_data.showDialog',
+        'rawEventData': 'data'
+    }))
 }
-//基础订单明细-批量更新结算公司-确认
+//基础订单明细-批量更新结算公司
 actions.tm_batch_update_ac_set = function($,namespace, request, response) {
     var aux = request.body.aux;
-    var ac_set=aux.ac_set.ac_set
-    logmsg("=====选择的数据为"+common.toJson(aux))
+    var rows=aux.rows
+    var ac_set=aux.ac_set
     if (common.isNullOrEmpty(ac_set)){
         //throw '结算公司必填！'
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_ac_set.ac_set_not_empty");
+       throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_ac_set.ac_set_not_empty");
     }
-    //明细数据
-    var rows=aux.rows
-    logmsg("========rows的长度为"+rows.length)
-    logmsg("========rows为"+common.toJson(rows))
-    var selectAll=aux.selectAll
-    //基础订单数据
-    var headrows=aux.headrows
-    if (selectAll){
-        //全选,则把未勾选的明细也添加上
-        var ob_id_list=common.arrayList()
-        headrows.forEach(function (head) {
-            ob_id_list.add(head.id)
-        })
-        var obl_id_list=common.arrayList()
-        rows.forEach(function (row) {
-            obl_id_list.add(row.id)
-        })
-        var other_obl_list=$.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).notIn("id",obl_id_list).findAll()
-        rows.addAll(other_obl_list)
-    }
-    logmsg("========newrows的长度为"+rows.length)
-    logmsg("========newrows为"+common.toJson(rows))
-
-    //按基础订单号分组,把基础订单号下的明细的结算公司和bu一起更新
-    var map = rows.stream().collect(Collectors.groupingBy(function (row) {
-        return row.order_base_id
-    }));
-    map.forEach(function (key,list) {
-        var list=$.queryService.select("tm_order_base").eq("id",key).findAll("order_base_no","status","push_cms")
-        if (list.length){
-            if(list[0].status =='partial_released' || list[0].status =='released'){
-                //throw "基础订单号为"+list[0].order_base_xid+"已发放,不能更新结算公司"
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_ac_set.released_not_update_ac_set",[list[0].order_base_no],'默认内容');
-            }
-        }
-        $.queryService.createUpdate("tm_order_base_line").eq("order_base_id", key).ne("scp_deleted","Y")
-            .set("ac_set", ac_set)
-            .update()
-        //更新基础订单头的clearing_company和bu
-        $.queryService.createUpdate("tm_order_base").eq("id", key)
-            .set("clearing_company", ac_set)
-            .update()
-        //更新订单上的结算公司和bu
-        $.queryService.createUpdate("tm_order_release").eq("order_base_id", key)
-            .set("clearing_company", ac_set)
-            .update()
+    logmsg("=======new_ac_set========" +ac_set);
+    var obl_id_list=common.arrayList()
+    rows.forEach(function (row){
+        obl_id_list.add(row.id)
     })
-    response.code = "none";
-    response.message = "更新成功";
+    logmsg("=======order_base_list========" + obl_id_list);
+
+    $.queryService.createUpdate("tm_order_base_line").in("id", obl_id_list)
+        .set("ac_set", ac_set).update()
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tmBatchUpdateNewAcSetPanelSubmit.success");
 }
 /*基础订单明细-批量更新账套*/
 actions.tm_batch_update_new_ac_set_open = function($,namespace, request, response) {

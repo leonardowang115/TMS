@@ -23,7 +23,7 @@
                     <attribute name="auxJs">
                         <![CDATA[
                           var aux = {
-                            ob_list:$$.tm_order_base_search_head.selection,
+                            ob_list:$$.tm_cmbu_order_base_search_head.selection,
                             selectAll:$$.line1.selectAll
                           }
                           aux;
@@ -34,7 +34,7 @@
                     <attribute name="auxJs">
                         <![CDATA[
                           var aux = {
-                            ob_list:$$.tm_order_base_search_head.selection,
+                            ob_list:$$.tm_cmbu_order_base_search_head.selection,
                             selectAll:$$.line1.selectAll
                           }
                           aux;
