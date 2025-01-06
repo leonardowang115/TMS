@@ -4022,3 +4022,29 @@ actions.tm_loading_bill_return = function($,namespace, request, response) {
     }
 
 }
+
+//点击提单柜号信息同步按钮
+actions.tm_bl_lot_info_sync = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var ob_id_list=common.arrayList()
+    rows.forEach(function (item){
+        ob_id_list.add(item.id)
+    })
+    var ob_line_list = $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll();
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    var errmsg=''
+    try {
+        //调用提单柜号信息同步接口
+        adapterProtocolService.outputs(null, "bl_lot_info_to_cms", ob_line_list);
+    } catch (e) {
+        errmsg=e
+    }
+    if (common.isNullOrEmpty(errmsg)){
+        response.code = "none";
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.success")
+    }else{
+        response.message = errmsg
+        response.messageType = 'error'
+    }
+
+}

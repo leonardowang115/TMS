@@ -456,6 +456,18 @@
                 ]]>
             </attribute>
         </button>
+        <button title="提单柜号信息同步CMS" use="lw-button" event="action" action="tm_bl_lot_info_sync"  showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_order_base_search_head.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">

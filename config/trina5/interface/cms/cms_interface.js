@@ -583,3 +583,25 @@ common.buildJsonGetPodFromCms = function($,datas){
     logmsg("====json=======" + json)
     return json;
 }
+
+
+//提单柜号信息回传接口-data转化jsonObject方法
+common.tmbuildBlLotInformationReturnJsonObject = function($,datas){
+    logmsg("=======提单柜号信息回传接口入参为=======" + datas)
+    var json_data = common.arrayList();
+    datas.forEach(function(data){
+        var c_map = common.hashMap(
+            "syncIdentifier",data.push_cms=='0'?"I":(data.push_cms=='1'?"U":data.push_cms),  //同步标识
+            "lineId",data.order_base_line_no, //提单号
+            "bookingNo",data.ob__booking_no, //订舱号
+            "product",data.product_name, //产品
+            "power",data.power, //功率
+            "lotNo",data.lot_no, //柜号
+            "qty",data.qty,
+            "gpiNo",data.gpi_no
+        )
+        json_data.add(c_map)
+    })
+    var json = common.toJson(json_data)
+    return json;
+}
