@@ -1989,7 +1989,7 @@ actions.tm_batch_update_sp_lines_open = function($,namespace, request, response)
 actions.tm_batch_update_ac_set = function($,namespace, request, response) {
     var aux = request.body.aux;
     var rows=aux.rows
-    var ac_set=aux.ac_set
+    var ac_set=aux.ac_set.ac_set
     if (common.isNullOrEmpty(ac_set)){
         //throw '结算公司必填！'
        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_ac_set.ac_set_not_empty");
