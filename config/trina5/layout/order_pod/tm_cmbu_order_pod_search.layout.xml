@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_cmbu_order_pod_search" title="回单管理" titleCode="layout.tm_cmbu_order_pod_search" use="lw-search-layout" pageLayout="tm_order_pod_page" query="tm_cmbu_order_pod_query" keyFields="pod_no,shipment_no">
     <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+        <button title="POD上传" use="lw-button" event="action" action="tm_upload_pod_file" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true" permission="upload_pod_file" afterActionEvents="tm_cmbu_order_pod_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+          				var ena = true;
+          				var rows = $$.tm_cmbu_order_pod_search.selection;
+          				if(rows.length <= 0){
+          					ena = false;
+          				}else{
+          					rows.forEach(function(row){
+          						if(row.pod_status != 'uploaded' && row.pod_status != 'unuploaded' && row.pod_status != 'returned'){
+          							ena = false;
+          						}
+          					})
+          				}
+          				ena;
+        		]]>
+            </attribute>
+            <lw-form>
+                <field name="pod_file" title="文件" titleCode="" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+            </lw-form>
+        </button>
         <button title="OCR图片接口" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_order_pod_search.ocr_interface_test" action="ocr_interface_test" dialogSize="tiny" afterActionEvents="tm_cmbu_order_pod_search.refresh"/>
         <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_order_pod_search.ocr_interface_test" action="tm_lw_pod_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_order_pod_search.refresh">
             <attribute name="enabledJs">
@@ -21,6 +42,7 @@
             </attribute>
         </button>
     </toolbar>
+
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="回单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
             <attribute name="initValueJs">

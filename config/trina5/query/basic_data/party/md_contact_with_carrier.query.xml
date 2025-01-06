@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_contact_with_carrier" model="md_contact" verboseName="承运商联系人" sql="">
+    <join fetch="name,code,type" localKey="party_id" model="md_party" name="party" referKey="id" title="参与者"/>
+</query>

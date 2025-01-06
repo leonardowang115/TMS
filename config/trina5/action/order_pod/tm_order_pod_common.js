@@ -1,6 +1,10 @@
 function logmsg(msg) {
     common.getLogger("**********tm_order_pod_common.js**********").info(msg);
 }
+common.emailMessage = Java.type("jodd.mail.EmailMessage")
+var Collectors = Java.type("java.util.stream.Collectors");
+common.email = Java.type("jodd.mail.Email")
+var System = Java.type("java.lang.System");
 //国内回单-回单确认按钮
 actions.tm_lw_pod_confirm = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
@@ -20,6 +24,21 @@ actions.tm_lw_pod_confirm = function($,namespace, request, response) {
     }
 }
 
+//国内回单-上传pod
+actions.tm_upload_pod_file = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    var file=aux.pod_file
+    var pod_id_list=common.arrayList()
+    rows.forEach(function (row) {
+        pod_id_list.add(row.id)
+    })
+    $.queryService.createUpdate("tm_lw_pod").in("id", pod_id_list)
+        .set("image_group", file)
+        .set("pod_status", "uploaded")
+        .update()
+    response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.success");
+}
 //海外pod-审核pod
 actions.tm_lw_pod_lotline_approve_pod = function($,namespace, request, response) {
     logmsg("===========tm_lw_pod_lotline_approve_pod========");
@@ -49,3 +68,42 @@ actions.tm_lw_pod_lotline_reject_pod = function($,namespace, request, response) 
     response.message = 'success';
 }
 
+
+tasks.local_rta_over_three_days_send_email = function ($, taskContext, args) {
+    // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
+    var sql="SELECT p.source_location_name,p.dest_location_name,s.shipment_no,s.local_eta,s.carrier FROM tri_tm_lw_pod p JOIN tri_tm_shipment s ON p.shipment_no = s.shipment_no WHERE p.pod_status='unuploaded' and s.local_eta < SYSDATE - 3 and s.order_type='国内组件' ";
+    var datas = $.queryService.jdbcTemplate.queryForList(sql);
+    logmsg("查询到的数据为"+common.toJson(datas))
+    common.send_pod_not_upload_email($,datas)
+}
+tasks.local_rta_over_three_days_send_email.transaction = true;//加入事务控制
+//运单预计到达时间超过三天未上传pod邮件提醒
+common.send_pod_not_upload_email=function ($,datas){
+    var emailList=common.arrayList()
+    var carrier_map = datas.stream().collect(Collectors.groupingBy(function (item) {
+        return item.CARRIER==null?"":item.CARRIER
+    }));
+    var title="运单未及时上传pod预警邮件";
+    carrier_map.forEach(function (key,list){
+        var carrier_list=$.queryService.select("md_contact_with_carrier").eq("party__name",key).eq("party__type","carrier").findAll()
+        logmsg("查询到的carrier_list为"+common.toJson(carrier_list))
+        var email_list=common.arrayList()
+        logmsg("carrier_list"+carrier_list.size())
+        if (carrier_list.size()>0){
+            carrier_list.forEach(function (son){
+                email_list.add(son.email)
+            })
+        }
+        logmsg("接收邮件地址为"+email_list)
+        var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>您好，你有以下运单未上传pod,请及时上传</h4>"
+
+        content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000'>运单号</th><th style='border:0.5px solid #000000'>始发地</th><th style='border:0.5px solid #000000'>目的地</th><th style='border:0.5px solid #000000'>预计到达时间</th></tr>"
+        for (var k = 0; k < list.length; k++) {
+            list[k].LOCAL_ETA = common.isNullOrEmpty(list[k].LOCAL_ETA) ? '' : common.formatDateTime(common.parseDateTime(list[k].LOCAL_ETA.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td  style='border:0.5px solid #000000'>"+ list[k].SHIPMENT_NO +"</td><td  style='border:0.5px solid #000000'>"+ list[k].SOURCE_LOCATION_NAME +"</td><td  style='border:0.5px solid #000000'>"+ list[k].DEST_LOCATION_NAME +"</td><td  style='border:0.5px solid #000000'>"+ list[k].LOCAL_ETA +"</td></tr>";
+        }
+        content = content + "</table>"
+        content = content + "<h5>谢谢！</h5></body></html>"
+        messageEmailService.send(title, content, email_list, null, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
+    })
+}
