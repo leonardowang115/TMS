@@ -796,6 +796,15 @@
   <choice category="eu_stock_type" seq="100" value="BHIH" label="备货HIH" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="eu_stock_type" seq="100" value="BVMR" label="备货VWR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="eu_stock_type" seq="100" value="BNULL" label="备货空" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--pod状态-->
+  <choice category="pod_status" seq="100" value="approved" label="已审核" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pod_status" seq="100" value="closed" label="已关闭" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pod_status" seq="100" value="returned" label="已退回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pod_status" seq="100" value="submitted" label="已提交" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pod_status" seq="100" value="synchronized" label="已同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pod_status" seq="100" value="unuploaded" label="待上传" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pod_status" seq="100" value="uploaded" label="已上传" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

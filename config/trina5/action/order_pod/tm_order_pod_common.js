@@ -20,3 +20,32 @@ actions.tm_lw_pod_confirm = function($,namespace, request, response) {
     }
 }
 
+//海外pod-审核pod
+actions.tm_lw_pod_lotline_approve_pod = function($,namespace, request, response) {
+    logmsg("===========tm_lw_pod_lotline_approve_pod========");
+    var rows = request.body.selectedRows;
+    var user_name = $.userName;
+
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].pod_status = "approved";
+        rows[i].approved_user = user_name;
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"pod_status","approved_user");
+
+    response.code = 'none';
+    response.message = 'success';
+}
+
+//海外pod-退回pod
+actions.tm_lw_pod_lotline_reject_pod = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].pod_status = "returned"
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"pod_status");
+
+    response.code = 'none';
+    response.message = 'success';
+}
+

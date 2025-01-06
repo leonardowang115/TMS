@@ -37,6 +37,7 @@
         </menu>
         <menu title="回单管理" icon="list" order="10">
             <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
+            <item title="海外回单" link="/l/tm_lw_pod_lot_line_search"/>
         </menu>
         <menu title="应付计费" icon="list" order="10">
             <item title="运费结算单" link="/l/tm_cmbu_settlement_search"/>
