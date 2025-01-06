@@ -5,7 +5,7 @@ keyFields="order_no,pallet_number" loadData="true" >
 	  </dataset>
     <toolbar use="lw-search-form"> 
        <lw-button-group title="生成取消车次" >
-         <item title="生成车次" event="action" action="create_srm_shipment" dialogSize="tiny" confirmMessage="确定生成SRM车次吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
+         <item title="生成车次" event="action" action="create_srm_shipment" dialogSize="tiny"   afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.create_srm_shipment">
             <attribute name="enabledJs">
               <![CDATA[
@@ -23,6 +23,9 @@ keyFields="order_no,pallet_number" loadData="true" >
                   ret
                 ]]>
             </attribute>
+             <lw-form>
+               <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_packing_search.field.box_no"/>
+             </lw-form>
           </item>
          <item title="取消车次"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment">
@@ -92,7 +95,8 @@ keyFields="order_no,pallet_number" loadData="true" >
        </button>
         <field use="lw-list-label" width="150" name="order_no" title="TMS单号" titleCode="layout.tm_srm_packing_search.field.order_no"/>
         <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_srm_packing_search.field.pallet_number"/>
-        <field use="lw-list-label" width="150" name="st__shipment_no" title="虚拟车号" titleCode="layout.tm_srm_packing_search.field.st__shipment_no">
+         <field use="lw-list-label" width="150" name="st__shipment_no" title="预配单号" titleCode="layout.tm_srm_packing_search.field.st__shipment_no"/>
+        <field use="lw-list-label" width="150" name="st__box_code" title="虚拟车号" titleCode="layout.tm_srm_packing_search.field.st__box_code">
           <attribute name="titleJs">
                 <![CDATA[
                 	var title =  "虚拟车号";

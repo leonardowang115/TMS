@@ -8,8 +8,12 @@ keyFields="shipment_no,batch_no" loadData="true">
             titleCode="layout.tm_srm_shipment_in_search.button.srm_grant_create_order" /> 
         <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_in_search.refresh"
             titleCode="layout.tm_srm_shipment_in_search.button.srm_cancel_create_order" /> 
-        <button title="发送WMS预配信息" use="lw-button"  event="action" action="pre_loaded_to_wms" dialogSize="tiny" confirmMessage="确定发送WMS！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_in_search.refresh"
-            titleCode="layout.tm_srm_shipment_in_search.button.pre_loaded_to_wms" /> 
+        <button title="调整虚拟箱号" use="lw-button"  event="action" action="srm_creat_boxcode" dialogSize="tiny" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_in_search.refresh"
+            titleCode="layout.tm_srm_shipment_in_search.button.srm_creat_boxcode"  checkRequired="true"> 
+             <lw-form>
+             <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_in_search.field.box_no" required="true"/>
+           </lw-form>
+         </button>  
     </toolbar>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
       <button  title="明细" use="lw-list-button" event="action" action="shipment_pallet_detailed"  afterActionEvents="palletShipment.showDialog" 

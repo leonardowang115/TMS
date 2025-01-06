@@ -232,9 +232,12 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
     logger.info("===================生成车次信息========================")
     var queryService = $.getQueryService()
     var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var boxNo = aux.box_no;
     var rows = actionData.selectedRows;
     var stMap = common.hashMap();
     var volume=0,weight=0,totleMaterial=0;
+
      //===循环处理提交记录====
      rows.forEach(function(row){
         if(row.srm_shipment_id!=null && row.srm_shipment_id!=""){
@@ -261,12 +264,12 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
      stMap.put("volume_per_pallet",volume);
      stMap.put("plastic_packaging_material",totleMaterial);
      stMap.put("data_source","manual");
+     stMap.put("box_code",boxNo);//虚拟箱号
    $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
    
     //更新关联关系
     rows.forEach(function(row){
-       $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", stMap.id)
-                                                    .set("srm_shipment_no",stMap.shipment_no).eq("id", row.id).update();
+       $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", stMap.id).set("srm_shipment_no",stMap.shipment_no).eq("id", row.id).update();
     });
     //返回信息
     response.code = "none";
