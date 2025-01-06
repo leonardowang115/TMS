@@ -19,8 +19,7 @@
             <helpText>国内货单/海外提单</helpText>
         </choice>
         <integer decimalPlaces="0" length="200" name="pod_count" nullable="true" defaultValue="0" primaryKey="false" verboseName="回单数量"/>
-        <choice choicesCategory="POD收集状态" decimalPlaces="0" defaultValue="0" length="200" name="pod_status" nullable="true" primaryKey="false" verboseName="POD Status">
-            <helpText>已收集/未收集</helpText>
+        <choice choicesCategory="pod_status" decimalPlaces="0" defaultValue="unuploaded" length="200" name="pod_status" nullable="true" primaryKey="false" verboseName="POD上传状态">
         </choice>
         <string  length="200" name="erp_status" defaultValue="未提交" verboseName="状态"/>
         <string  length="300" name="reason"  verboseName="驳回理由"/>
