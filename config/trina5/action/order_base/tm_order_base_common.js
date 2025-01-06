@@ -2948,7 +2948,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     var line = lines[k]
     var order_release_line_map = common.hashMap();
     var order_line_no = order_release_map.order_no + '-' + common.PrefixInteger((k+1),3);
-    order_release_line_map.put("order_line_no",'111111');//运输订单行号
+    order_release_line_map.put("order_line_no",order_line_no);//运输订单行号
     order_release_line_map.put("order_release_id",order_release_map.id);//运输订单ID
     order_release_line_map.put("order_no",order_release_map.order_no);//运输订单号
     order_release_line_map.put("data_source",line.data_source);//数据来源
@@ -3026,7 +3026,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   $.queryService.update("tm_order_release",order_release_map,"qty","power","total_mw","pallets","free_qty");
 }
 
-//基础订单-按明细发放-国际业务
+//基础订单-国际业务-按明细发放
 actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
   //一、接收页面传来的数据
   // $.jdbcTemplate.update("call vpd.set_user('"+ $.userName  +"')")
@@ -3581,7 +3581,7 @@ common.tmObInlandCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBase
   return returnMap;
 }
 
-//基础订单-按明细发放-国内
+//基础订单-国内业务-按明细发放
 actions.tmObInlandReleaseToOrByLines = function($,namespace, request, response) {
   //一、接收页面传来的数据
   // $.jdbcTemplate.update("call vpd.set_user('"+ $.userName  +"')")
@@ -3735,7 +3735,7 @@ actions.tmObInlandReleaseToOrByLines = function($,namespace, request, response) 
   }
 }
 
-//基础订单-国际业务-按数量发放
+//基础订单-国内业务-按数量发放
 actions.tmObInlandReleaseToOrByQty = function($,namespace, request, response) {
   //一、接收页面传来的数据
   // 1.1、获取数据
