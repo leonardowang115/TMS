@@ -170,7 +170,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
             rows.forEach(function (row) {
                 if(common.isNullOrEmpty(box_volume.order_base_id)){
                     var map=common.hashMap()
-                    map.put("order_base_id",row.order_base_id)
+                    map.put("order_base_id",row.id)
                     map.put("container_mode",box_volume.container_mode)
                     map.put("container_quantity",box_volume.container_quantity)
                     insert_box_volume_list.add(map)
