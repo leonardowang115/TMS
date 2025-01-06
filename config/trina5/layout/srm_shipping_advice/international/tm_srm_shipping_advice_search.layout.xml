@@ -149,8 +149,8 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
         <field use="lw-list-label" width="130" name="pi_number" title="合同号" titleCode="layout.tm_srm_shipping_advice_search.field.pi_number"/>
         <field use="lw-list-label" width="120" name="shipping_method" title="运输方式" titleCode="layout.tm_srm_shipping_advice_search.field.shipping_method"/>
         <field use="lw-list-label" width="120" name="incoterm" title="贸易条款" titleCode="layout.tm_srm_shipping_advice_search.field.incoterm"/>
-        <field use="lw-list-label" width="150" name="port_of_loading" title="起运港" titleCode="layout.tm_srm_shipping_advice_search.field.port_of_loading"/>
-        <field use="lw-list-label" width="150" name="port_of_discharge" title="目的港" titleCode="layout.tm_srm_shipping_advice_search.field.port_of_discharge"/>
+        <field use="lw-list-label" width="150" name="port_of_loading_name" title="起运港" titleCode="layout.tm_srm_shipping_advice_search.field.port_of_loading_name"/>
+        <field use="lw-list-label" width="150" name="port_of_discharge_name" title="目的港" titleCode="layout.tm_srm_shipping_advice_search.field.port_of_discharge_name"/>
         <field use="lw-list-label" width="150" name="dest_name" title="目的地名称" titleCode="layout.tm_srm_shipping_advice_search.field.dest_name"/>
         <field use="lw-list-label" width="150" name="dest_detail" title="目的地详细地址" titleCode="layout.tm_srm_shipping_advice_search.field.dest_detail"/>
         <field use="lw-list-label" width="150" name="dest_contact" title="目的点联系人" titleCode="layout.tm_srm_shipping_advice_search.field.dest_contact"/>

@@ -22,8 +22,11 @@
         <string decimalPlaces="0" length="200" name="pi_number" titleCode="model.tm_srm_shipping_advice.pi_number" nullable="true" primaryKey="false" verboseName="合同号"/>
         <choice choicesCategory="transport_mode" decimalPlaces="0"  length="200" name="shipping_method" nullable="true" titleCode="model.tm_srm_shipping_advice.shipping_method" primaryKey="false" verboseName="运输方式"/>
         <string decimalPlaces="0" length="200" name="incoterm" nullable="true" titleCode="model.tm_srm_shipping_advice.incoterm" primaryKey="false" verboseName="贸易条款"/>
-        <string decimalPlaces="0" length="200" name="port_of_discharge" titleCode="model.tm_srm_shipping_advice.port_of_discharge" nullable="true" primaryKey="false" verboseName="目的港"/>
-        <string decimalPlaces="0" length="200" name="port_of_loading" titleCode="model.tm_srm_shipping_advice.port_of_loading" nullable="true" primaryKey="false" verboseName="出发港"/>
+        <string decimalPlaces="0" length="200" name="port_of_discharge_id" titleCode="model.tm_srm_shipping_advice.port_of_discharge_id" nullable="true" primaryKey="false" verboseName="目的港ID"/>
+        <string decimalPlaces="0" length="200" name="port_of_discharge_name" titleCode="model.tm_srm_shipping_advice.port_of_discharge_name" nullable="true" primaryKey="false" verboseName="目的港NAME"/>
+        <string decimalPlaces="0" length="200" name="port_of_loading_id" titleCode="model.tm_srm_shipping_advice.port_of_loading_id" nullable="true" primaryKey="false" verboseName="出发港ID"/>
+        <string decimalPlaces="0" length="200" name="port_of_loading_name" titleCode="model.tm_srm_shipping_advice.port_of_loading_name" nullable="true" primaryKey="false" verboseName="出发港NAME"/>
+        <string decimalPlaces="0" length="200" name="dest_id" titleCode="model.tm_srm_shipping_advice.dest_id" nullable="true" primaryKey="false" verboseName="目的地ID"/>
         <string decimalPlaces="0" length="200" name="dest_name" titleCode="model.tm_srm_shipping_advice.dest_name" nullable="true" primaryKey="false" verboseName="目的地名称"/>
         <string decimalPlaces="0" length="500" name="dest_detail" titleCode="model.tm_srm_shipping_advice.dest_detail" nullable="true" primaryKey="false" verboseName="详细地址描述"/>
         <string decimalPlaces="0" length="200" name="dest_contact" titleCode="model.tm_srm_shipping_advice.dest_contact" nullable="true" primaryKey="false" verboseName="目的点联系人"/>
@@ -38,6 +41,7 @@
         <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_srm_shipping_advice.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <choice choicesCategory="business_type_tbu" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_srm_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
         <choice choicesCategory="delivery_mode"  decimalPlaces="0" length="200" name="delivery_mode" titleCode="model.tm_srm_shipping_advice.delivery_mode" nullable="true" primaryKey="false" verboseName="配送方式"/>
+        <string length="200" name="route" titleCode="model.tm_srm_shipping_advice.route" nullable="true" primaryKey="false" verboseName="航线"/>
 
        <!--装卸-->
         <string decimalPlaces="0" length="200" name="max_vehicle" titleCode="model.tm_srm_shipping_advice.max_vehicle" nullable="true" primaryKey="false" verboseName="最大通行车型"/>

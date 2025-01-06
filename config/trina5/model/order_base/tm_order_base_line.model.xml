@@ -129,7 +129,16 @@
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free_qty" titleCode="model.tm_order_base_line.is_free_qty" nullable="true" primaryKey="false" verboseName="免费片数标记"/>
         <string length="200" name="sizes" titleCode="model.tm_order_base_line.sizes" nullable="true" primaryKey="false" verboseName="尺寸"/>
         <string length="200" name="weight" titleCode="model.tm_order_base_line.weight" nullable="true" primaryKey="false" verboseName="重量"/>
+         <!-- 托盘信息 -->
         <string length="200" name="pallet_number" titleCode="model.tm_order_base_line.pallet_number" nullable="true" primaryKey="false" verboseName="托盘号"/>
-        <string length="200" name="srm_shipment_no" titleCode="model.tm_order_base_line.srm_shipment_no" nullable="true" primaryKey="false" verboseName="srm虚拟车次号"/>
+        <string length="200" name="srm_shipment_no" titleCode="model.tm_order_base_line.srm_shipment_no" nullable="true" primaryKey="false" verboseName="srm车次单号"/>
+        <string length="200" name="srm_box_no" titleCode="model.tm_order_base_line.srm_box_no" nullable="true" primaryKey="false" verboseName="srm虚拟箱号"/>
+        <string length="200" name="batch_no" titleCode="model.tm_order_base_line.batch_no" nullable="true" primaryKey="false" verboseName="批次"/>
+        <string length="200" name="site_no" titleCode="model.tm_order_base_line.site_no" nullable="true" primaryKey="false" verboseName="地块"/>
+        <string decimalPlaces="0" length="200" name="initial_address_id" nullable="true" titleCode="model.tm_order_base_line.initial_address_id" primaryKey="false" verboseName="原始提货地址id"/>
+        <string decimalPlaces="0" length="200" name="initial_address_name" nullable="true" titleCode="model.tm_order_base_line.initial_address_name" primaryKey="false" verboseName="原始提货地址名称"/>
+        <string decimalPlaces="0" length="200" name="initial_supplier" nullable="true" titleCode="model.tm_order_base_line.initial_supplier" primaryKey="false" verboseName="原始供应商"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.tm_order_base_line.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量"/>
+        <string length="200" name="package_type" titleCode="model.tm_order_base_line.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
     </fields>
 </model>
