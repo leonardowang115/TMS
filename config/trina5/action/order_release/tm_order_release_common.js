@@ -327,24 +327,25 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
 }
 //国内订单批量调度字段校验
 common.tm_check_inland_batch_schedule=function ($,row) {
-    var attribute_map=common.hashMap(
-        "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
-        "channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
-        "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.source_location_name"),
-        "dest_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.dest_location_name"),
-        "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"),
-        "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.transport_mode"),
-        "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.cost_center"),
-        "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.order_type"),
-        "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.business_type")
-    )
-    attribute_map.forEach(function (key,value) {
-        if (common.isNullOrEmpty(row[key])){
-            //throw '订单号:'+row.order_release_xid+value+"不能为空"
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
-        }
-    })
-
+    if(row.execute_bu=='TBU'){
+        var attribute_map=common.hashMap(
+            "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
+            "channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
+            "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.source_location_name"),
+            "dest_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.dest_location_name"),
+            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"),
+            "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.transport_mode"),
+            "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.cost_center"),
+            "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.order_type"),
+            "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.business_type")
+        )
+        attribute_map.forEach(function (key,value) {
+            if (common.isNullOrEmpty(row[key])){
+                //throw '订单号:'+row.order_release_xid+value+"不能为空"
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
+            }
+        })
+    }
     //判断是否已调度生成运单
     var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
     if (shipment_list.length){
@@ -423,38 +424,40 @@ common.tm_generate_shipment_body=function($,row){
 
 //国际订单批量调度字段校验
 common.tm_check_oversea_batch_schedule=function ($,row) {
-    var attribute_map=common.hashMap(
-        "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
-        "channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
-        "sales_area",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sales_area"),
-        "module_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.module_type"),
-        "multimodal_transport",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.multimodal_transport"),
-        "inco_term",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.inco_term"),
-        "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.source_location_name"),
-        "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.carrier"),
-        "early_pickup_date",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.early_pickup_date"),
-        "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.bl_no"),
-        "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.transport_mode"),
-        "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.cost_center"),
-        "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.order_type"),
-        "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.business_type")
-    )
-    attribute_map.forEach(function (key,value) {
-        if (common.isNullOrEmpty(row[key])){
-            //throw '订单号:'+row.order_release_xid+value+"不能为空"
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
-        }
-    })
-    //有项目号校验pi和sub_pi必填
-    if (!common.isNullOrEmpty(row.project_id)){
-        if (common.isNullOrEmpty(row.pi_no)){
-            //throw '订单号:'+row.order_release_xid+"PI不能为空"
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.pi_not_empty", [row.order_no], "默认内容");
+    if (row.execute_bu=='TBU'){
+        var attribute_map=common.hashMap(
+            "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
+            "channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
+            "sales_area",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sales_area"),
+            "module_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.module_type"),
+            "multimodal_transport",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.multimodal_transport"),
+            "inco_term",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.inco_term"),
+            "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.source_location_name"),
+            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.carrier"),
+            "early_pickup_date",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.early_pickup_date"),
+            "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.bl_no"),
+            "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.transport_mode"),
+            "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.cost_center"),
+            "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.order_type"),
+            "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.business_type")
+        )
+        attribute_map.forEach(function (key,value) {
+            if (common.isNullOrEmpty(row[key])){
+                //throw '订单号:'+row.order_release_xid+value+"不能为空"
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
+            }
+        })
+        //有项目号校验pi和sub_pi必填
+        if (!common.isNullOrEmpty(row.project_id)){
+            if (common.isNullOrEmpty(row.pi_no)){
+                //throw '订单号:'+row.order_release_xid+"PI不能为空"
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.pi_not_empty", [row.order_no], "默认内容");
 
-        }else if(common.isNullOrEmpty(row.sub_pi)){
-            //throw '订单号:'+row.order_release_xid+"SUB_PI不能为空"
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sub_pi_not_empty", [row.order_no], "默认内容");
+            }else if(common.isNullOrEmpty(row.sub_pi)){
+                //throw '订单号:'+row.order_release_xid+"SUB_PI不能为空"
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sub_pi_not_empty", [row.order_no], "默认内容");
 
+            }
         }
     }
     //判断是否已调度生成运单
