@@ -32,8 +32,9 @@ keyFields="shipment_no,batch_no" loadData="true">
                 ]]>
         </attribute>
        </button>
-        <field use="lw-list-label" width="150" name="shipment_no" title="虚拟车号" titleCode="layout.tm_srm_shipment_in_search.field.shipment_no">
-          <attribute name="titleJs">
+        <field use="lw-list-label" width="150" name="shipment_no" title="系统单号" titleCode="layout.tm_srm_shipment_in_search.field.shipment_no" />
+        <field use="lw-list-label" width="130" name="box_code" title="虚拟箱号" titleCode="layout.tm_srm_shipment_in_search.field.box_code">
+           <attribute name="titleJs">
                 <![CDATA[
                 	var title =  "虚拟车号";
                   var orderType = $$.title.name;

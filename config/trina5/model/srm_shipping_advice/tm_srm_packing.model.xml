@@ -24,7 +24,7 @@
         <string length="200" name="batch_no" titleCode="model.tm_srm_packing.batch_no" nullable="true" primaryKey="false" verboseName="批次"/>
         <string length="200" name="site_no" titleCode="model.tm_srm_packing.site_no" nullable="true" primaryKey="false" verboseName="地块"/>
         <string length="200" name="supplier" titleCode="model.tm_srm_packing.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
-        <string length="200" name="source_location_name" titleCode="model.tm_srm_packing.source_location_name" nullable="true" primaryKey="false" verboseName="提货地址"/>
+        <string length="200" name="source_location_name" titleCode="model.tm_srm_packing.source_location_name" nullable="true" primaryKey="false" verboseName="提货地址(详细地址)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="number" titleCode="model.tm_srm_packing.number" nullable="true" primaryKey="false" verboseName="集装箱/车数"/>
         <string length="200" name="equipment" titleCode="model.tm_srm_packing.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
         <string length="200" name="package_type" titleCode="model.tm_srm_packing.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
@@ -38,6 +38,13 @@
         <string length="200" name="attribute2" titleCode="model.tm_srm_packing.attribute2" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string length="200" name="attribute3" titleCode="model.tm_srm_packing.attribute3" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <choice choicesCategory="grant_status" decimalPlaces="0" length="100" name="grant_status" titleCode="model.tm_srm_packing.grant_status" nullable="true" primaryKey="false" verboseName="发放状态" defaultValue="未发放"/>
+       <!--新增调拨-->
+        <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.tm_srm_packing.source_location_id" primaryKey="false" verboseName="提货地址id"/>
+        <string decimalPlaces="0" length="200" name="source_location_code" nullable="true" titleCode="model.tm_srm_packing.source_location_code" primaryKey="false" verboseName="提货地址代码"/>
 
+        <string decimalPlaces="0" length="200" name="initial_address_id" nullable="true" titleCode="model.tm_srm_packing.initial_address_id" primaryKey="false" verboseName="原始提货地址id"/>
+        <string decimalPlaces="0" length="200" name="initial_address_code" nullable="true" titleCode="model.tm_srm_packing.initial_address_code" primaryKey="false" verboseName="原始提货地址代码"/>
+        <string decimalPlaces="0" length="200" name="initial_address_name" nullable="true" titleCode="model.tm_srm_packing.initial_address_name" primaryKey="false" verboseName="原始提货地址名称"/>
+        <string decimalPlaces="0" length="200" name="initial_supplier" nullable="true" titleCode="model.tm_srm_packing.initial_supplier" primaryKey="false" verboseName="原始供应商"/>
     </fields>
 </model>

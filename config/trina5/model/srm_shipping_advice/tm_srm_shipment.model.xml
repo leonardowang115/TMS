@@ -3,7 +3,7 @@
     <fields>
         <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
-        <string decimalPlaces="0" length="200" titleCode="model.tm_srm_shipment.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="虚拟车号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_srm_shipment.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="系统车次号"/>
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
@@ -13,6 +13,7 @@
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_srm_shipment.sale_notices_id" name="sale_notices_id" nullable="true" primaryKey="false" verboseName="销售发货通知id"/>
         <!--业务信息-->
+        <string decimalPlaces="0" length="200" name="box_code" titleCode="model.tm_srm_shipment.box_code" nullable="true" primaryKey="false" verboseName="虚拟箱号"/>
         <choice choicesCategory="business_type_tbu" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_srm_shipment.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
         <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_srm_shipment.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <string decimalPlaces="0" length="200" name="project_code" titleCode="model.tm_srm_shipment.project_code" nullable="true" primaryKey="false" verboseName="项目编码"/>

@@ -36,5 +36,9 @@
         <string length="200" name="attribute2" titleCode="model.md_pack_information.attribute2" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string length="200" name="attribute3" titleCode="model.md_pack_information.attribute3" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string decimalPlaces="0" length="200" name="is_already" titleCode="model.md_pack_information.is_already" nullable="true" primaryKey="false" verboseName="是否生成通知单"/>
+       <!--新增地址id-->
+        <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.tm_srm_packing.source_location_id" primaryKey="false" verboseName="提货地址id"/>
+        <string decimalPlaces="0" length="200" name="source_location_code" nullable="true" titleCode="model.tm_srm_packing.source_location_code" primaryKey="false" verboseName="提货地址代码"/>
+
     </fields>
 </model>

@@ -11,6 +11,17 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
             <string name="name" defaultValue="国内支架" />
         </fields>
     </dataset>
+     <dataset create="true" name="dbData">
+        <fields>
+            <string defaultValue="" name="initial_address_name" nullable="false"/>
+            <string defaultValue="" name="initial_address_id" nullable="false"/>
+            <string defaultValue="" name="initial_address_code" nullable="false"/>
+            <string defaultValue="" name="description" nullable="false"/>
+            <string defaultValue="" name="initial_supplier" nullable="false"/>
+            <string defaultValue="" name="packList" nullable="false"/>
+            <string defaultValue="" name="srmList" nullable="false"/>
+        </fields>
+    </dataset>
      <!-- 其余页面条件 -->
     <dataset name="tm_srm_shipping_advice_line_search" query="tm_srm_shipping_advice_line" master="true" dynamic="true">
         <restriction shipping_advice_id.in.1="!var rows=$$.tm_srm_shipping_advice_in_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
@@ -46,8 +57,8 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
             ]]>
         </attribute>
       </button>  
-       <button title="生成调拨单(国内)" use="lw-button"  event="action" action="create_transfer_order_out"  dialogSize="tiny" confirmMessage="确定生成调拨单吗！" afterActionEvents="tm_srm_shipping_advice_in_search.refresh"
-            titleCode="layout.tm_srm_shipping_advice_in_search.button.create_transfer_order_out" >
+       <button title="生成调拨单(国内)" use="lw-button"  event="action" action="create_transfer_order_out"  dialogSize="tiny"  afterActionEvents="tm_srm_shipping_advice_in_search.refresh"
+            titleCode="layout.tm_srm_shipping_advice_in_search.button.create_transfer_order_out" checkRequired="true">
         <attribute name="enabledJs">
             <![CDATA[
               var ret = false, totle=0;
@@ -64,17 +75,37 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
               ret
             ]]>
         </attribute>
-         <attribute name="auxJs">
+        <attribute name="onClickJs">
+                <![CDATA[
+                    $$.dbData.initial_address_name=""; $$.dbData.initial_address_id="";
+                    $$.dbData.initial_address_code="";$$.dbData.description="";
+                    $$.dbData.initial_supplier="";
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
             <![CDATA[
                 var packList=$$.tm_srm_packing_search.selection;
                 var srmList=$$.tm_srm_shipping_advice_in_search.selection;
-                var aux={
-                      packList:packList,
-                      srmList:srmList
-                      }
+                $$.dbData.packList =packList;
+                $$.dbData.srmList =srmList;
+                var aux = $$.dbData
                 aux;
             ]]>
         </attribute>
+          <lw-form datasetName="dbData">
+             <field colspan="20" name="initial_address_name" title="调拨地址" labelWidth="90px"  use="lw-auto" api="md_transportation_query/auto" ignoreNameCheck="true" required="true"  titleCode="layout.tm_srm_shipping_advice_search.field.initial_address_name">
+                   <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
+                   <attribute name="matchFields" value="code,name"/>
+                   <attribute name="copyFrom" value="name,id,code,description"></attribute>
+                   <attribute name="copyTo" value="initial_address_name,initial_address_id,initial_address_code,description"></attribute>
+             </field>
+             <field colspan="20" name="initial_supplier" title="调拨供应商" labelWidth="90px"  use="lw-auto" api="md_supplier_query/auto" ignoreNameCheck="true" required="true" titleCode="layout.tm_srm_shipping_advice_search.field.initial_supplier">
+                   <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
+                   <attribute name="matchFields" value="code,name"/>
+                   <attribute name="copyFrom" value="name"></attribute>
+                   <attribute name="copyTo" value="initial_supplier"></attribute>
+             </field>
+          </lw-form>
       </button>       
       <lw-button-group title="导入导出" >
             <item title="导出托数据" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_pallet" />

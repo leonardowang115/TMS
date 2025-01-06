@@ -679,6 +679,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
     var aux = actionData.aux;//获取弹出框数据
     var packList = aux.packList;//托盘信息
     var rows = aux.srmList;//发货通知单
+
     //===循环处理提交记录====
     var head = rows.get(0);
     var adMap = common.hashMap();//头   
@@ -700,39 +701,49 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
     //1、插入头数据
    $.queryService.insert("tm_srm_shipping_advice", adMap); 
    
-    rows.forEach(function(row){
-        var saleNoticesId = row.id;
-        //2、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
-        var palletLits;
-        logger.info("00=============="+packList.size())
-        if(packList.size() ==0){
-            palletLits = $.queryService.select("tm_srm_packing").eq("sale_notices_id", saleNoticesId).findAll();  
+   var listAll = common.arrayList();
+   //判断是否勾选托盘
+   logger.info("00=============="+packList.size())
+    if(packList.size() ==0){
+            rows.forEach(function(row){
+                var saleNoticesId = row.id;
+                //2、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
+            var palletLits = $.queryService.select("tm_srm_packing").eq("sale_notices_id", saleNoticesId).findAll();  
+                listAll.addAll(palletLits)  
+            });
         }else{
-            palletLits = packList;
+            listAll.addAll(packList)
         }
-        //3、插入对应托盘料号
-        palletLits.forEach(function(aux){
-            var packId = aux.id;
-            var linList = common.arrayList();//明细
-             var srmMap = common.hashMap();//头
-                if(row.order_type =="国际支架") {
-                    aux.put("order_type","国内支架");//国际变成国内
-                }
-                aux.put("business_type","调拨业务");//业务变成调拨
-                aux.put("sale_notices_id",adMap.id);
-                aux.put("id",null);
-              srmMap.putAll(aux);
-            $.queryService.insert("tm_srm_packing", srmMap); 
-            logger.info("srmMap.id=============="+srmMap.id)
-            //查询装箱资料料号明细，并插入
-            var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
-            linesList.forEach(function(line){
-                line.put("pack_information_id",srmMap.id);
-                line.put("id",null);
-                linList.add(line);
-             });
-            $.queryService.batchInsert("tm_srm_packing_line", linList);
-        });
+
+     //写入调拨明细
+     listAll.forEach(function(pat){
+        var packId = pat.id;
+         //3、同时更新原托盘地址
+         var addMap =common.hashMap();
+         addMap.put("initial_address_name",pat.source_location_name);//原始提货地址
+         addMap.put("source_location_name",aux.description);//调拨地址
+         addMap.put("supplier",aux.initial_supplier);//调拨
+         addMap.put("initial_supplier",pat.supplier);//原始供应商
+      $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("id", packId).update();
+      //4、插入对应托盘料号====
+         var linList = common.arrayList();//明细
+         var srmMap = common.hashMap();//头
+            pat.put("order_type","国内支架");//国际变成国内
+            pat.put("business_type","调拨业务");//业务变成调拨
+            pat.put("sale_notices_id",adMap.id);
+            pat.put("id",null);
+          srmMap.putAll(pat);
+        $.queryService.insert("tm_srm_packing", srmMap); 
+        logger.info("srmMap.id=============="+srmMap.id)
+        //查询装箱资料料号明细，并插入
+        var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
+        linesList.forEach(function(line){
+            line.put("pack_information_id",srmMap.id);
+            line.put("id",null);
+            linList.add(line);
+         });
+        $.queryService.batchInsert("tm_srm_packing_line", linList);
+    
     });
     //返回信息
     response.code = "none";
@@ -801,6 +812,32 @@ actions.srm_update_packing = function($, namespace, request, response) {
     });
 }
 
+
+/**
+*  批量生成虚拟箱号
+* @param $ 
+* @auth hss 20241209
+*/
+actions.srm_creat_boxcode = function($, namespace, request, response) {
+    logger.info("=========srm_creat_boxno=============");
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var boxNo = aux.box_no;
+    var rows = actionData.selectedRows;
+      //===循环处理提交记录====
+      rows.forEach(function(row){
+        //如果已发放，则无法更新
+        if(row.grant_status=="已发放"){
+            var args =[row.shipment_no];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_creat_boxcode.grant", args, "默认内容"); 
+        }
+       //更新虚拟箱号
+        $.queryService.createUpdate("tm_srm_shipment").set("box_code", boxNo).eq("id", row.id).update();
+    });
+}
+
+
 /**
 * srm装箱更新-公共方法
 * 描述: TMS->SRM; TMS请求SRM接口,更新srm装箱表相关信息;
@@ -821,7 +858,7 @@ common.srm_update_pack_information = function ($, srmP, status) {
     common.insertInterfaceLogCommon ($,"tm_interface_log","srm_pack_information_update","SRM装箱资料表更新",common.toJson(srmMap),result,"SRM")   
 }
 
-  
+
 /**
 * srm发放运输订单
 * 描述: 选择车次信息,根据srm车次信息进行发放,生成运输订单(仅限国内);一个车次生成一个运输订单

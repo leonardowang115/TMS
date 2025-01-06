@@ -38,6 +38,7 @@
         <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_srm_shipping_advice.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <choice choicesCategory="business_type_tbu" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_srm_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
         <choice choicesCategory="delivery_mode"  decimalPlaces="0" length="200" name="delivery_mode" titleCode="model.tm_srm_shipping_advice.delivery_mode" nullable="true" primaryKey="false" verboseName="配送方式"/>
+
        <!--装卸-->
         <string decimalPlaces="0" length="200" name="max_vehicle" titleCode="model.tm_srm_shipping_advice.max_vehicle" nullable="true" primaryKey="false" verboseName="最大通行车型"/>
         <decimal decimalPlaces="6" maxDigits="18" name="max_capacity" titleCode="model.tm_srm_shipping_advice.max_capacity" nullable="true" primaryKey="false" verboseName="最大装卸能力"/>
@@ -48,7 +49,6 @@
         <dateTime  name="start_shipping_time" titleCode="model.tm_srm_shipping_advice.start_shipping_time" nullable="true" primaryKey="false" verboseName="发运开始日期"/>
         <dateTime  name="end_shipping_time" titleCode="model.tm_srm_shipping_advice.end_shipping_time" nullable="true" primaryKey="false" verboseName="发运结束日期"/>
         <string decimalPlaces="0" length="200" name="shipping_materials" titleCode="model.tm_srm_shipping_advice.shipping_materials" nullable="true" primaryKey="false" verboseName="优先发运物料"/>
-
         <decimal decimalPlaces="6" maxDigits="18" name="totle_weight" titleCode="model.tm_srm_shipping_advice.totle_weight" nullable="true" primaryKey="false" verboseName="总毛重"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_volume" titleCode="model.tm_srm_shipping_advice.total_volume" nullable="true" primaryKey="false" verboseName="总体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="totle_plastic_packaging" titleCode="model.tm_srm_shipping_advice.totle_plastic_packaging" nullable="true" primaryKey="false" verboseName="总塑料包材含量"/>
