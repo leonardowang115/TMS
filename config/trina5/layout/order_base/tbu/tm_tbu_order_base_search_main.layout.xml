@@ -7,7 +7,22 @@
     <dataset name="line2" query="tm_order_base_line_query2" master="true" dynamic="true">
         <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_tbu_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
     </dataset>
-
+    <!--异常管理-->
+    <dataset name="addEvent" title="" create="true">
+        <fields>
+            <string name="one_level_abnormal" defaultValue="" />
+            <string name="two_level_abnormal" defaultValue="" />
+            <string name="person_liable" defaultValue="" />
+            <string name="occur_location" defaultValue="" />
+            <date name="occur_time" defaultValue="" />
+            <string name="abnormal_reason" defaultValue="" />
+            <string name="abnormal_file" defaultValue="" />
+            <number name="pass" defaultValue="0" />
+            <string name="event_id" defaultValue="" />
+        </fields>
+    </dataset>
+    <dataset name="costList" create="true" multiRows="true">
+    </dataset>
     <layout name="tm_tbu_order_base_search_main" query="tm_tbu_order_base_query" use="lw-inner-page">
         <lw-tabs filter="IncludeFilter" _include="tm_tbu_order_base_search_head"/>
         <lw-tabs filter="IncludeFilter" _include="tm_tbu_order_base_search_line"/>

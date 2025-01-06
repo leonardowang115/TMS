@@ -10,7 +10,7 @@
 
     <item name="line" model="tm_order_base_line" localKey="id" referKey="order_base_id"/>
     <item name="box_volume_line" model="tm_box_volume_line" localKey="id" referKey="order_base_id"/>
-    <join fetch="shipping_advice_refer_id" localKey="shipping_advice_id" model="tm_scp_shipping_advice" name="sa" referKey="id" title="发货通知单号"/>
+    <join fetch="shipping_advice_no" localKey="shipping_advice_id" model="tm_srm_shipping_advice" name="sa" referKey="id" title="发货通知单号"/>
     <!-- 报关在途时长 = 出厂到到港时长-->
     <string name="customs_transit_length_t" dbColumn="select nvl2(to_number(to_date(to_char(ob.actual_arrive_port_time,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ob.actual_delivery_time,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),round(to_number(to_date(to_char(ob.actual_arrive_port_time,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ob.actual_delivery_time,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),2),null) from tri_tm_order_base ob where ob.id = tm_tbu_order_base_query.id"/>
 </query>
