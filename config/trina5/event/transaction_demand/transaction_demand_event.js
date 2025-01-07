@@ -368,12 +368,8 @@ eventHandlers.update_transaction_demand_before = function ($, event) {
     var data = event.data.data;
     var header=data.header
     //头字段校验
-    delivery_plan_toUpperCase(header)
     if (common.isNullOrEmpty(header.transaction_demand_no)){
         header.transaction_demand_no=$.businessNumberService.generateByCode("transaction_demand_no");
-    }
-    if (common.isNullOrEmpty(header.tender_annex)){
-        throw '附件标不能为空;'
     }
     if ((header.is_attachment_bidding=='1' || header.is_attachment_bidding=='是') && common.isNullOrEmpty(header.tender_annex)){
         throw '是否附件招标为是时，招标附件不能为空;'
