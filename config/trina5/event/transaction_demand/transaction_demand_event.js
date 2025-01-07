@@ -9,22 +9,9 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
         var data = event.data.data;
         var logger=common.getLogger("********insert_transaction_demand_before********")
         var header=data.header
-        var lines=data.line.rows
-        //头字段校验
-        delivery_plan_toUpperCase(header)
-        if (common.isNullOrEmpty(header.transaction_demand_no)){
-            header.transaction_demand_no=$.businessNumberService.generateByCode("transaction_demand_no");
-        }
-        if (common.isNullOrEmpty(header.execute_bu)){
-            throw 'BU不能为空;'
-        }
-        if ((header.is_attachment_bidding=='1' || header.is_attachment_bidding=='是') && common.isNullOrEmpty(header.tender_annex)){
-            throw '是否附件招标为是时，招标附件不能为空;'
-        }
-        if (header.is_attachment_bidding=='否'){
-            if (common.isNullOrEmpty(header.transportation_type)){
-                throw '运输类型不能为空;'
-            }
+        logmsg("====更新之前的data为"+common.toJson(data.line))
+        if (!common.isNullOrEmpty(data.line)){
+            var lines=data.line.rows
             if(header.execute_bu =='TBU' && header.data_source=='国际' ){
                 if(lines.inco_term.toString().indexOf('C')==0){
                     if(lines.equipment_code=='整箱' ){
@@ -360,6 +347,23 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                 }
             }
         }
+        }
+
+        //头字段校验
+        if (common.isNullOrEmpty(header.transaction_demand_no)){
+            header.transaction_demand_no=$.businessNumberService.generateByCode("transaction_demand_no");
+        }
+        if (common.isNullOrEmpty(header.execute_bu)){
+            throw 'BU不能为空;'
+        }
+        if ((header.is_attachment_bidding=='1' || header.is_attachment_bidding=='是') && common.isNullOrEmpty(header.tender_annex)){
+            throw '是否附件招标为是时，招标附件不能为空;'
+        }
+        if (header.is_attachment_bidding=='否'){
+            if (common.isNullOrEmpty(header.transportation_type)){
+                throw '运输类型不能为空;'
+            }
+
 
 }
 //运力需求更新
