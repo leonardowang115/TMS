@@ -7,7 +7,7 @@
       <lw-text name="code"  title="系统代码" titleCode="layout.md_org_workinggroup_page.field.code" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
       <lw-text name="name" title="名称" titleCode="layout.md_org_workinggroup_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
       <lw-auto name="owner_name" title="所属部门" titleCode="layout.md_org_department_page.field.owner_name" api="md_org_department_query/auto" labelWidth="90px" colspan="6" required="true" enabledJs="true">
-        <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
+        <attribute name="template"><![CDATA[${owner_name!}(${owner_code!})-${name!}(${code!})]]></attribute>
         <attribute name="matchFields" value="name"/>
         <attribute name="copyFrom" value="id,name,code"></attribute>
         <attribute name="copyTo" value="owner_id,owner_name,owner_code"></attribute>
