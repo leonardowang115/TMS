@@ -364,7 +364,8 @@ common.get_dest_location_id=function($,contacts,tel,detail_address,customer,prov
     }else{
         list.eq("description",detail_address)
     }
-    list=list.findAll("id","name","is_active")
+    // list=list.findAll("id","name","is_active")
+    list=list.find(0, 50);
     var update_list=common.arrayList()
     var return_map = common.hashMap();
     return_map.put("id",null);

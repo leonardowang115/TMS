@@ -1000,14 +1000,19 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
           provinceCityDataMap = common.checkProvince($,line.dest_location_province);
         }
         if (item.sales_area=='CHN' || item.sales_area=='CHINA'){
-            if (common.isNullOrEmpty(line.dest_contact_name) || common.isNullOrEmpty(line.dest_contact_tel) || common.isNullOrEmpty(line.dest_location_province)
-                || common.isNullOrEmpty(line.dest_location_city) || common.isNullOrEmpty(line.dest_location_detail)){
+            if (common.isNullOrEmpty(line.dest_contact_name) || common.isNullOrEmpty(line.dest_contact_tel) || common.isNullOrEmpty(line.dest_location_province) || common.isNullOrEmpty(line.dest_location_city) || common.isNullOrEmpty(line.dest_location_detail)){
                 throw  "国内订单:签收人/联系方式/收货省份/收货城市/收货联系地址都不能为空！"
             }
             dest_location_return_map= common.get_dest_location_id_inland($,checkCityMap,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,item.customer,line.dest_location_province,line.dest_location_city,item.channel)
         }else{
             if (line.inco_term=="DDP" || line.inco_term=="DAP"){
-                dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,item.customer,line.dest_location_province,line.dest_location_city)
+              if (!common.isNullOrEmpty(line.dest_contact_name) || !common.isNullOrEmpty(line.dest_contact_tel) || !common.isNullOrEmpty(line.dest_location_detail)){
+                  dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,item.customer,line.dest_location_province,line.dest_location_city)
+              }else {
+                //无数据放空
+                dest_location_return_map.put("id",null)
+                dest_location_return_map.put("name",null)
+              }
             }else{
                 //贸易条款不在上面三种的，直接取目的港的值
                 dest_location_return_map.put("id",line.port_of_dest_location_id)
