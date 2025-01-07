@@ -641,6 +641,14 @@ function check_shipping_advice_params_to_uppercase(item) {
         item.max_model=item.max_model.toUpperCase()
     }
 }
+//判断数字是否未填
+function scpStrIsNullOrEmpty(str) {
+    if (str == null || str == 'null' || str == 0 || str == '' || str == '0' || str == undefined) {
+        return true;
+    }else {
+        return false;
+    }
+}
 
 //校验发货通知接口参数
 common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_map){

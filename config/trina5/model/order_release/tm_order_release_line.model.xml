@@ -71,7 +71,17 @@
         <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_order_release_line.height" nullable="true" primaryKey="false" verboseName="包装尺寸-高(mm)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_order_release_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="单托体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight_per_pallet" titleCode="model.tm_order_release_line.weight_per_pallet" nullable="true" primaryKey="false" verboseName="单托重量"/>
+       <!--托盘相关-->
         <string length="200" name="pallet_number" titleCode="model.tm_order_release_line.pallet_number" nullable="true" primaryKey="false" verboseName="托盘号"/>
         <choice choicesCategory="business_type" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_order_release_line.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
+        <string length="200" name="batch_no" titleCode="model.tm_order_release_line.batch_no" nullable="true" primaryKey="false" verboseName="批次"/>
+        <string length="200" name="site_no" titleCode="model.tm_order_basetm_order_release_line_line.site_no" nullable="true" primaryKey="false" verboseName="地块"/>
+        <string decimalPlaces="0" length="200" name="initial_address_id" nullable="true" titleCode="model.tm_order_release_line.initial_address_id" primaryKey="false" verboseName="原始提货地址id"/>
+        <string decimalPlaces="0" length="200" name="initial_address_name" nullable="true" titleCode="model.tm_order_release_line.initial_address_name" primaryKey="false" verboseName="原始提货地址名称"/>
+        <string decimalPlaces="0" length="200" name="initial_supplier" nullable="true" titleCode="model.tm_order_release_line.initial_supplier" primaryKey="false" verboseName="原始供应商"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.tm_order_release_line.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量"/>
+        <string length="200" name="package_type" titleCode="model.tm_order_release_line.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
+         <string length="200" name="supplier" titleCode="model.tm_order_release_line.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
+
     </fields>
 </model>

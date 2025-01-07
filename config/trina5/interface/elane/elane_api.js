@@ -1,0 +1,49 @@
+function logmsg(msg){
+    common.getLogger("elane_api").info("========" + msg + "========");
+}
+/**
+ * 亿海蓝输出型接口日志保存
+ * @param {*} $
+ * @param {*} bodyText 报文信息
+ * @param {*} result 返回信息
+ * @param {*} successState 成功状态
+ * @param {*} interfaceCode 接口代码
+ * @param {*} interfaceName 接口名称
+ * @param {*} productType 亿海蓝产品类型 亿海蓝跟踪系统和电子围栏系统属于不同产品（两套技术体系，两套接口逻辑），导致返回的信息不一致
+ * @author joey.shen 20230222
+ */
+common.tmElaneOutputInterfaceLog = function($, bodyText, result, successState, interfaceCode, interfaceName, productType){
+    var interfaceLogMap = common.hashMap();
+    var statusField;
+    var statusField2;
+    var messageField;
+    var messageField2;
+    var jsonResult = JSON.parse(result);
+    if(productType == "fence"){
+        statusField = "status";
+        statusField2 = "Status";
+        messageField = "msg";
+    }else{
+        statusField = "state";
+        statusField2 = "State";
+        messageField = "message";
+        messageField2 = "Message";
+    }
+    if(jsonResult[statusField] == successState || jsonResult[statusField2] == successState){//调用成功
+        interfaceLogMap.put("interface_status", "10");
+    }else{
+        //调用失败
+        interfaceLogMap.put("error_message", common.isNullOrEmpty(jsonResult[messageField])?jsonResult[messageField2]:jsonResult[messageField]);
+        interfaceLogMap.put("interface_status", "20");
+    }
+
+    interfaceLogMap.put("interface_code", interfaceCode);
+    interfaceLogMap.put("interface_name", interfaceName);
+    interfaceLogMap.put("request_data", bodyText);
+    interfaceLogMap.put("response_data", result);
+    interfaceLogMap.put("interface_type", "HTTP");	//接口类型
+    interfaceLogMap.put("external_system", "ELANE");	//外部系统
+    interfaceLogMap.put("interface_way", "发起");	//接口方式
+
+    $.queryService.insert("tm_interface_log", interfaceLogMap);
+}
