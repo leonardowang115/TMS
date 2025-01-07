@@ -74,7 +74,7 @@
 
         <!--亿海蓝信息-->
         <string decimalPlaces="0" length="100" name="elane_code" titleCode="model.md_location.elane_code" nullable="true" primaryKey="false" verboseName="亿海蓝地点编码"/>
-        <string decimalPlaces="0" length="100" name="fence_status" titleCode="model.md_location.fence_status" nullable="true" primaryKey="false" verboseName="围栏设置状态"/>
+        <choice choicesCategory="elaneFenceStatus" length="100" name="fence_status" titleCode="model.md_location.fence_status" nullable="true" primaryKey="false" verboseName="围栏设置状态"/>
         <decimal decimalPlaces="6" maxDigits="16" name="radius" titleCode="model.md_location.radius" verboseName="半径" />
         <integer name="shape" titleCode="model.md_location.shape" verboseName="类型" />
         <decimal decimalPlaces="6" maxDigits="16" name="elane_lat" titleCode="model.md_location.elane_lat" verboseName="亿海蓝纬度"/>
