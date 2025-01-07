@@ -46,6 +46,13 @@ tasks.get_exchange_rate = function($) {
                     exchange_rate_map.put('rate', data.conversion_rate);
                     // 将税点添加到插入列表中
                     insert_exchange_rate_list.add(exchange_rate_map)
+                    var currencyList= $.queryService.select("rate_currency").eq("code",data.from_currency).findAll()
+                    if (currencyList.length === 0) {
+                        var currencyMap = common.hashMap();
+                        currencyMap.put('code', data.from_currency);
+                        currencyMap.put('name', data.from_currency);
+                        $.queryService.insert("rate_currency", currencyMap);
+                    }
                 })
                 if(insert_exchange_rate_list.length>0){
                     $.queryService.batchInsert("rate_currency_exchange", insert_exchange_rate_list);
@@ -81,6 +88,13 @@ tasks.get_exchange_rate = function($) {
                         exchange_rate_map.put('rate', data.conversion_rate);
                         // 将税点添加到插入列表中
                         insert_exchange_rate_list.add(exchange_rate_map)
+                        var currencyList= $.queryService.select("rate_currency").eq("code",data.from_currency).findAll()
+                        if (currencyList.length === 0) {
+                            var currencyMap = common.hashMap();
+                            currencyMap.put('code', data.from_currency);
+                            currencyMap.put('name', data.from_currency);
+                            $.queryService.insert("rate_currency", currencyMap);
+                        }
                     })
                     if(insert_exchange_rate_list.length>0){
                         $.queryService.batchInsert("rate_currency_exchange", insert_exchange_rate_list);
