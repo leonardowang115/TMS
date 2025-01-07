@@ -230,7 +230,7 @@ common.checkCity=function($,province,city){
     }else {
       if (!common.isNullOrEmpty(province)) {
         var checkProvinceList = $.queryService.select("md_division_query").eq("division_type","province").eq("name",province).findAll();
-        if (checkCityList == null || checkCityList.size() <= 0) {
+        if (checkProvinceList == null || checkProvinceList.size() <= 0) {
           throw '省份['+ province +']不在行政区-省州郡基础数据中，请检查是否填写有误'
         }else {
           if (province != checkCityList[0].province) {
@@ -240,6 +240,19 @@ common.checkCity=function($,province,city){
       }
     }
     return checkCityList[0];
+  }
+}
+
+//发货通知判断省份正确性
+common.checkProvince=function($,province){
+  if (common.isNullOrEmpty(province)) {
+    throw '省份不能为空'
+  }else {
+    var checkProvinceList = $.queryService.select("md_division_query").eq("division_type","province").eq("name",province).findAll();
+    if (checkProvinceList == null || checkProvinceList.size() <= 0) {
+      throw '省份['+ province +']不在行政区-省州郡基础数据中，请检查是否填写有误'
+    }
+    return checkProvinceList[0];
   }
 }
 

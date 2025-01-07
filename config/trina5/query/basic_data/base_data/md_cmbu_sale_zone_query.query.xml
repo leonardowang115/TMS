@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query name="md_cmbu_sale_zone_query" model="md_base_data" verboseName="CMBU销售区域基础数据" sql="md_mcbu_sale_zone_query.query_type = 'SALE_ZONE' and md_mcbu_sale_zone_query.execute_bu = 'CMBU'">
+<query name="md_cmbu_sale_zone_query" model="md_base_data" verboseName="CMBU销售区域基础数据" sql="md_cmbu_sale_zone_query.query_type = 'SALE_ZONE' and md_cmbu_sale_zone_query.execute_bu = 'CMBU'">
 </query>

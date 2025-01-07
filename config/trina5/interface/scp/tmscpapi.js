@@ -19,7 +19,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
 
     var interface_log_map = common.hashMap();
     //定义校验变量
-    var check_map=common.hashMap();
+    var check_map = common.hashMap();
     var type_check_map = common.hashMap();
     var error=""
     try {
@@ -40,7 +40,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
           logmsg("=======取消不校验======")
         }else {
           //发货通知数据校验
-          common.check_scpz_shipping_advice_params($, item, check_map, type_check_map)
+          common.check_scpz_shipping_advice_params($,item,check_map,type_check_map)
         }
         var shipping_advice_refer_id = item.shipping_advice_line_id
         var shipping_advice_lines = item.lines;
@@ -117,7 +117,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   insert_spl_list.add(shipping_advice_line_list[i]);
                   insert_spl_map.put(shipping_advice_map.shipping_advice_refer_id,insert_spl_list);
                 }else {
-                  insert_spl_map.shipping_advice_refer_id.add(shipping_advice_line_list[i]);
+                  insert_spl_map.get(shipping_advice_map.shipping_advice_refer_id).add(shipping_advice_line_list[i]);
                 }
             }
             insert_sp_list.add(shipping_advice_map)
@@ -566,13 +566,18 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
 
     if (common.isNullOrEmpty(error)){
         logmsg("======新增的发货通知为"+common.toJson(insert_sp_list))
-        logmsg("======新增的发货通知明细为"+common.toJson(insert_spl_list))
+        logmsg("======新增的发货通知明细为"+common.toJson(insert_spl_map))
         var last_flag=false
-        if (insert_spl_list.length){
+        if (insert_spl_map){
             var set = new java.util.HashSet()
-            insert_spl_list.forEach(function (spl) {
-                set.add(spl.shipping_advice_line_no)
-            })
+            for (var key in insert_spl_map) {
+              var insert_spl_list = insert_spl_map.get(key);
+              if (insert_spl_list.length) {
+                insert_spl_list.forEach(function (spl) {
+                    set.add(spl.shipping_advice_line_no)
+                })
+              }
+            }
             if (insert_spl_list.size()!=set.size()){
                 //表示有重复lot_line_id需要报错
                 last_flag=true
@@ -652,6 +657,10 @@ function scpStrIsNullOrEmpty(str) {
 
 //校验发货通知接口参数
 common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_map){
+  logmsg("============type_check_map======" + type_check_map);
+  logmsg("============check_map======" + check_map);
+  type_check_map = (type_check_map == undefined) ? common.hashMap() : type_check_map;
+  logmsg("============type_check_map===2===" + type_check_map);
     if (scpStrIsNullOrEmpty(item.sync_identifier)){
         throw '同步标识为空;'
     }
@@ -721,7 +730,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
       }
     }
     //SCP接口默认bu为CMBU
-    line.execute_bu = 'CMBU';
+    item.execute_bu = 'CMBU';
     logmsg("============得到的为"+common.toJson(item))
     var shipping_advice_lines = item.lines;
     for (var i = 0; i < shipping_advice_lines.length; i++) {
@@ -732,16 +741,16 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
         }
         //获取货物信息
         var type_map = common.hashMap();
-        if (!type_check_map.get(line.product_code)) {
-          var zjlj_list= $.queryService.select("md_product").eq("code",line.product_code).findAll();
+        if (!type_check_map.get(line.type)) {
+          var zjlj_list= $.queryService.select("md_product").eq("code",line.type).findAll();
           if (zjlj_list.size() > 0){
-            type_check_map.put(line.product_code,zjlj_list[0]);
+            type_check_map.put(line.type,zjlj_list[0]);
             type_map = zjlj_list[0];
           }else {
-            throw 'TMS无料号['+ line.product_code +']';
+            throw 'TMS无料号['+ line.type +']';
           }
         }else {
-          type_map = type_check_map.get(line.product_code);
+          type_map = type_check_map.get(line.type);
         }
         line.product_id = type_map.id;
         line.product_code = type_map.code;
@@ -764,8 +773,9 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
                 check_map.reservoir_area = reservoir_area_check_map;
               }
 
+              logmsg("============2======" + check_map.reservoir_area);
               if (!check_map.reservoir_area.get(line.reservoir_area)) {
-                var reservoir_area_check_sql = "select * from tri_md_location loc where loc.type is in ('warehouse','warehouse_area','warehouse_location') and upper(loc.name) = '"+ line.reservoir_area.toUpperCase() +"'";
+                var reservoir_area_check_sql = "select * from tri_md_location loc where loc.type in ('warehouse','warehouse_area','warehouse_location') and upper(loc.name) = '"+ line.reservoir_area.toUpperCase() +"'";
                 var reservoir_area_check_list = $.queryService.jdbcTemplate.queryForList(reservoir_area_check_sql);
                 if (reservoir_area_check_list.size() <= 0) {
                   throw '根据发货通知单号为['+item.shipping_advice_id+']的库区['+line.reservoir_area+']查不到数据，请联系业务人员处理'
@@ -901,6 +911,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
             var port_check_map = common.hashMap();
             check_map.port = port_check_map;
           }
+          logmsg("==========3========" + check_map.port);
           if (!check_map.port.get(line.port_of_dest_location_name)) {
             var port_check_sql = "select * from tri_md_location loc where loc.type = 'port' and upper(loc.name) = '"+ line.port_of_dest_location_name.toUpperCase() +"'";
             var port_check_list = $.queryService.jdbcTemplate.queryForList(port_check_sql);
@@ -982,7 +993,12 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
         line.dest_location_province = line.receiving_province
         line.dest_location_city = line.receiving_city
         line.dest_location_detail = line.destination
-        var checkCityMap = common.checkCity($,line.dest_location_province,line.dest_location_city);
+        var provinceCityDataMap = common.hashMap();
+        if (!common.isNullOrEmpty(line.dest_location_city)) {
+          provinceCityDataMap = common.checkCity($,line.dest_location_province,line.dest_location_city);
+        }else if (!common.isNullOrEmpty(line.dest_location_province)) {
+          provinceCityDataMap = common.checkProvince($,line.dest_location_province);
+        }
         if (item.sales_area=='CHN' || item.sales_area=='CHINA'){
             if (common.isNullOrEmpty(line.dest_contact_name) || common.isNullOrEmpty(line.dest_contact_tel) || common.isNullOrEmpty(line.dest_location_province)
                 || common.isNullOrEmpty(line.dest_location_city) || common.isNullOrEmpty(line.dest_location_detail)){
@@ -1322,7 +1338,7 @@ function createShippingAdviceLinesMap($,lines_date,shipping_advice_refer_id,regi
       throw '柜信息行ID不能为空'
     }
     // map.put("id", 1);
-    map.put("shipping_advice_line_no", line.shipping_advice_line_no);
+    map.put("shipping_advice_line_no", line.lot_line_id);
     map.put("shipping_advice_refer_id",shipping_advice_refer_id);
     map.put("is_orig", line.is_orig);
     map.put("ori_receiving_warehouse", common.isNullOrEmpty(line.ori_receiving_warehouse)?null:line.ori_receiving_warehouse); //原始收货仓库
@@ -1351,10 +1367,10 @@ function createShippingAdviceLinesMap($,lines_date,shipping_advice_refer_id,regi
     map.put("ctr", common.isNullOrEmpty(line.ctr)?null:line.ctr);
     map.put("total_qty", common.isNullOrEmpty(line.total_qty)?null:line.total_qty);
     total_qty_check = line.total_qty;
-    map.put("product_id", common.isNullOrEmpty(line.product_id)?null:line.product_id.trim()); //产品族-产品
-    map.put("product_name", common.isNullOrEmpty(line.product_name)?null:line.product_name.trim()); //产品族-产品
-    map.put("product_code", common.isNullOrEmpty(line.product_code)?null:line.product_code.trim()); //产品族-产品
-    map.put("product_type", common.isNullOrEmpty(line.product_type)?null:line.product_type.trim()); //产品族-产品
+    map.put("product_id", common.isNullOrEmpty(line.product_id)?null:line.product_id); //产品族-产品
+    map.put("product_name", common.isNullOrEmpty(line.product_name)?null:line.product_name); //产品族-产品
+    map.put("product_code", common.isNullOrEmpty(line.product_code)?null:line.product_code); //产品族-产品
+    map.put("product_type", common.isNullOrEmpty(line.product_type)?null:line.product_type); //产品族-产品
     map.put("power", common.isNullOrEmpty(line.power)?0:line.power);
     map.put("qty", common.isNullOrEmpty(line.qty)?0:line.qty);
     map.put("actual_source_location", common.isNullOrEmpty(line.actual_source_location)?null:line.actual_source_location); //实际发货区域
@@ -1425,13 +1441,13 @@ function check_exist_repeat_lot_line($,line_list,sync) {
       // 校验是否存在已有数据
       if ("I".equals(sync)) {
         //新增时
-        var check = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_line_no",shipping_advice_line_no).findAll("shipping_advice_line_no");
+        var check = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_line_no",gid_list).findAll("shipping_advice_line_no");
         if (check.size() > 0) {
           repeat=true
         }
       }else if ("U".equals(sync)) {
         //更新时
-        var check = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_line_no",shipping_advice_line_no).ne("shipping_advice_refer_id",line_list[0].shipping_advice_refer_id).findAll("shipping_advice_line_no");
+        var check = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_line_no",gid_list).ne("shipping_advice_refer_id",line_list[0].shipping_advice_refer_id).findAll("shipping_advice_line_no");
         if (check.size() > 0) {
           repeat=true
         }
