@@ -822,6 +822,8 @@
   <event_handler namespace="tm_order_release_query" event_name="QUERY_DELETE_BEFORE" handler="tmOrderReleaseQueryDeleteBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 运力需求-->
   <event_handler namespace="tm_transaction_demand_query" event_name="QUERY_INSERT_BEFORE" handler="insert_transaction_demand_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="tm_transaction_demand_query" event_name="QUERY_UPDATE_BEFORE" handler="update_transaction_demand_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!-- BPM发货通知-->
   <event_handler namespace="tm_bpm_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_bpm_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 </datas>
