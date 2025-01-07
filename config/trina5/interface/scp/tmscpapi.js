@@ -987,7 +987,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
             }
         }
 
-        var dest_location_return_map;
+        var dest_location_return_map = common.hashMap();
         line.dest_contact_name = line.consignee
         line.dest_contact_tel = line.contact
         line.dest_location_province = line.receiving_province
