@@ -49,7 +49,7 @@
             </field>
             <field use="lw-list-text" name="quantity" title="数量" titleCode="layout.tm_tbu_transaction_demand_page.quantity" width="100"/>
             <field use="lw-list-text" name="unit" title="单位" titleCode="layout.tm_tbu_transaction_demand_page.unit" width="100"/>
-            <field use="lw-list-text" name="max_model" title="最大车型" titleCode="layout.tm_tbu_transaction_demand_page.max_model" width="100"/>
+<!--            <field use="lw-list-text" name="max_model" title="最大车型" titleCode="layout.tm_tbu_transaction_demand_page.max_model" width="100"/>-->
             <field use="lw-list-text" name="hs_code" title="HS CODE" titleCode="layout.tm_tbu_transaction_demand_page.hs_code" width="100"/>
             <field use="lw-list-text" name="estimated_value_of_goods" title="预计货值(USD)" titleCode="layout.tm_tbu_transaction_demand_page.estimated_value_of_goods" width="100"/>
             <field use="lw-list-text" name="weight" title="货重(KG)" titleCode="layout.tm_tbu_transaction_demand_page.weight" width="100"/>
@@ -73,7 +73,12 @@
             </field>
             <field use="lw-list-text" name="dest_location_description" title="目的地地址" titleCode="layout.tm_tbu_transaction_demand_page.dest_location_description" width="100"/>
             <lw-list-select name="is_high_speed" title="是否高速" colspan="6"  titleCode="layout.tm_tbu_transaction_demand_page.is_high_speed"  enabled="true" category = "是否" required="true"/>
-            <field use="lw-list-text" name="inco_term" title="贸易条款" titleCode="layout.tm_tbu_transaction_demand_page.inco_term" width="100"/>
+            <field name="inco_term" title="贸易条款" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_transaction_demand_page.inco_term" ignoreNameCheck="true" api="md_inco_term_query/auto" selectionOnly="true" enabled="true" required="true">
+                <attribute name="matchFields" value="name"/>
+                <attribute name="copyFrom" value="name"/>
+                <attribute name="copyTo" value="inco_term"/>
+            </field>
+            <!--            <field use="lw-list-text" name="inco_term" title="贸易条款" titleCode="layout.tm_tbu_transaction_demand_page.inco_term" width="100"/>-->
             <field use="lw-list-date" name="start_time" title="运输开始时间" titleCode="layout.tm_tbu_transaction_demand_page.start_time" width="100" type="date"/>
             <field use="lw-list-date" name="end_time" title="运输截至时间" titleCode="layout.tm_tbu_transaction_demand_page.end_time" width="100" type="date"/>
             <field use="lw-list-text" name="transportation_efficiency" title="运输时效" titleCode="layout.tm_tbu_transaction_demand_page.transportation_efficiency" width="100" />
