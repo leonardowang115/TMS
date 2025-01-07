@@ -112,7 +112,7 @@ common.mdLocationSyncToElane=function($,data,fenceType){
  */
 common.tmCreateFenceSign = function(param, salt){
     var paramStr = "";
-    var paramStrBuffer = common.getStringBuffer();
+    var paramStrBuffer = new StringBuffer();
     var paramList = common.arrayList();
 
     // 通过数组实现参数的排序和拼接
