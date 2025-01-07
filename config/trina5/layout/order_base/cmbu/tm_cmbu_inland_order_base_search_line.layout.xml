@@ -3,7 +3,7 @@
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line1" title="明细行" query="tm_order_base_line_query" keyFields="" loadData="true">
             <dataset name="line1" query="tm_order_base_line_query" master="true" dynamic="true">
-                <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
+                <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_cmbu_inland_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
                 <button title="批量更新明细" titleCode="button.tm_cmbu_inland_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
@@ -18,12 +18,12 @@
                         ]]>
                     </attribute>
                 </button>
-                <button title="回退发货通知明细" titleCode="button.tm_cmbu_inland_order_base_search_line.tm_back_shipment_advice_lines" use="lw-button" event="action" action="tm_back_shipment_advice_lines" afterActionEvents="line1.refresh,tm_order_base_search_head.refresh"/>
+                <button title="回退发货通知明细" titleCode="button.tm_cmbu_inland_order_base_search_line.tm_back_shipment_advice_lines" use="lw-button" event="action" action="tm_back_shipment_advice_lines" afterActionEvents="line1.refresh,tm_cmbu_inland_order_base_search_head.refresh"/>
                 <button title="批量更新结算公司" titleCode="button.tm_cmbu_inland_order_base_search_line.tm_batch_update_sp_lines_open" use="lw-button" event="action" action="tm_batch_update_sp_lines_open" afterActionEvents="">
                     <attribute name="auxJs">
                         <![CDATA[
                           var aux = {
-                            ob_list:$$.tm_order_base_search_head.selection,
+                            ob_list:$$.tm_cmbu_inland_order_base_search_head.selection,
                             selectAll:$$.line1.selectAll
                           }
                           aux;
@@ -34,7 +34,7 @@
                     <attribute name="auxJs">
                         <![CDATA[
                           var aux = {
-                            ob_list:$$.tm_order_base_search_head.selection,
+                            ob_list:$$.tm_cmbu_inland_order_base_search_head.selection,
                             selectAll:$$.line1.selectAll
                           }
                           aux;
@@ -123,7 +123,7 @@
         </lw-inner-search>
         <lw-inner-search name="line2" title="删除行" query="tm_order_base_line_query2" keyFields="" loadData="true">
             <dataset name="line2" query="tm_order_base_line_query2" master="true" dynamic="true">
-                <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
+                <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_cmbu_inland_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
             </dataset>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
                 <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
