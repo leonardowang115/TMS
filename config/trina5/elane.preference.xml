@@ -1,10 +1,13 @@
 <preferences>
     <!-- 系统首选项设置 -->
     <category name="ELANE" order="1">
-        <!-- 密钥相关 -->
+        <!-- 运输地点相关 -->
         <preference name="elane.fence.app-id" maxScope="system" type="string" order="1" helpText="亿海蓝appid"/>
         <preference name="elane.fence.app-secret" maxScope="system" type="string" order="1" helpText="亿海蓝appSecret"/>
-
+        <!--token相关-->
+        <preference name="elane.client_id" maxScope="system" type="string" order="1" helpText="亿海蓝client_id"/>
+        <preference name="elane.client_secret" maxScope="system" type="string" order="1" helpText="亿海蓝client_secret"/>
+        <preference name="elane.grant_type"  defaultValue="client_credentials" maxScope="system" type="string" order="1" helpText="亿海蓝grant_type"/>
 
     </category>
 </preferences>

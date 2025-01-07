@@ -10,7 +10,6 @@ function logmsg(msg){
  * @param {*} interfaceCode 接口代码
  * @param {*} interfaceName 接口名称
  * @param {*} productType 亿海蓝产品类型 亿海蓝跟踪系统和电子围栏系统属于不同产品（两套技术体系，两套接口逻辑），导致返回的信息不一致
- * @author joey.shen 20230222
  */
 common.tmElaneOutputInterfaceLog = function($, bodyText, result, successState, interfaceCode, interfaceName, productType){
     var interfaceLogMap = common.hashMap();
@@ -46,4 +45,40 @@ common.tmElaneOutputInterfaceLog = function($, bodyText, result, successState, i
     interfaceLogMap.put("interface_way", "发起");	//接口方式
 
     $.queryService.insert("tm_interface_log", interfaceLogMap);
+}
+
+
+/**
+ * 定时获取亿蓝海Token
+ * 执行频率：0 0 8 * * ?
+ */
+tasks.tmCreateDailyElaneToken = function($, taskContext, args){
+    common.tmgetElaneToken($);
+    //common.tmgetElaneToken($, "ship");
+    //common.tmgetElaneToken($, "road");
+}
+tasks.tmCreateDailyElaneToken.transaction = true;//加入事务控制
+/**
+ * 获取亿海蓝token接口
+ * 优先从数据库获取当天的token，没有时接口调用获取token并保存
+ * @param {*} type token类型
+ */
+common.tmgetElaneToken = function($){
+    var elaneToken = $.queryService.select("adapter_token").eq("title", "亿海蓝token").find();//查询token数据
+    if(common.isNullOrEmpty(elaneToken.token)){
+        //为空调用接口重新获取
+        var data = common.hashMap();
+        data.put("client_id",  $.getStringPreference('elane.client_id', ''));
+        data.put("client_secret",  $.getStringPreference('elane.client_secret', ''));
+        data.put("grant_type", $.getStringPreference('elane.grant_type', ''));
+        var returnToken = $.getSpringBean("AdapterProtocolService").output(null, "elane_token", data);
+
+        returnToken = JSON.parse(returnToken);
+        if(returnToken.state == "1"){//调用成功
+            elaneToken.put("token", returnToken.access_token);
+            $.queryService.update("adapter_token", elaneToken,'token');
+        }
+    }
+    logmsg("the elaneToken is " + elaneToken);
+    return elaneToken;
 }
