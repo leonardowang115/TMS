@@ -1,0 +1,24 @@
+<layout name="tmElaneLocationPage" use="lw-page-layout" query="md_location" title="电子围栏" searchLayout="md_transportation_search">
+    <lw-toolbar>
+        <lw-button title="返回" event="back" />
+    </lw-toolbar>
+    <lw-form>
+        <lw-free-div use="lw-free-div">
+            <attribute name="tmplJs">
+                <![CDATA[
+					<!-- TODO 正式环境path和accreditId与测试不一致，发布正式时请注意 -->
+					var path = "https://www-test.cargogo.com/main/child/ordermanagement/#/ordermanagement/basic/door/embed?";
+					var accreditId = "82f88a13-e0b4-44f9-93bf-4b5947f537c2";
+					var currentUrlSplit = window.location.href.split("?")[1];
+					var doorNo = currentUrlSplit.split("&")[1].split("=")[1];
+					var strs =
+						"<iframe id='elane_fence' src='" + path
+							+ "accreditId=" + accreditId
+							+ "&doorNo=" + doorNo
+							+"' frameborder='0' scrolling='true' marginheight='0' marginwidth='0' height='800px' width='100%'/>";
+					strs;
+				]]>
+            </attribute>
+        </lw-free-div>
+    </lw-form>
+</layout>

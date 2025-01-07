@@ -128,3 +128,60 @@ common.tmCreateFenceSign = function(param, salt){
     paramStr = paramStrBuffer.toString();
     return Hashing.md5().hashString(paramStr, Charsets.UTF_8).toString();
 }
+
+/**
+ * 亿海蓝电子围栏界面
+ * 1.更新围栏状态为地点待同步
+ * 2.跳转地图页面
+ * @author joey.shen 20230221
+ */
+actions.tmSetElaneFence = function($, namespace, request, response){
+    var data = request.body.selectedRows[0];
+    var fenceNo = data.elane_code;
+    url = "/l/tmElaneLocationPage/edit" + "?id=" + data.id + "&doorNo=" + fenceNo;
+    data.put("fence_status", "3");
+    $.queryService.update("md_location", data, "fence_status");
+    response.code = "redirect";
+    response.data = url;
+}
+
+/**
+ * 定时更新运输地点围栏信息
+ * 执行频率：0 10 0/6 * * ?
+ * @author joey.shen 20230303
+ */
+tasks.tmDailyUpdateFenceInfo = function($, taskContext, args){
+    var locations = $.queryService.select("md_transportation_query").eq("fence_status", "3").findAll();// 需要更新的地点
+    logmsg("======需要更新的地点为"+common.toJson(locations))
+    locations.forEach(function(location){
+        common.tmGetElaneLocationInfo($, location);
+    })
+}
+/**
+ * 获取亿海蓝门店详情
+ * @author joey.shen 20230303
+ */
+common.tmGetElaneLocationInfo = function($, data){
+    var fenceMap = common.hashMap();
+
+    var appId = $.getStringPreference('elane.fence.app-id', '');
+    var appSecret = $.getStringPreference('elane.fence.app-secret', '');
+
+    fenceMap.put("appId", appId)
+    fenceMap.put("fenceNo", data.elane_code);
+    var sign = common.tmCreateFenceSign(fenceMap, appSecret)// 生成电子围栏签名
+
+    fenceMap.put("sign", sign);
+    var result = $.getSpringBean("AdapterProtocolService").output(null, "elane_location_info", fenceMap);
+    result = JSON.parse(result);
+    if(result.status == "0" ){
+        data.put("fence_status", "2");
+        data.put("radius", result.data.radius);
+        data.put("shape", result.data.shape);
+        data.put("path", result.data.path);
+        data.put("elane_lat", result.data.lat);
+        data.put("elane_lng", result.data.lng);
+        data.put("description", result.data.pointPlaceDetail);
+        $.queryService.update("md_location", data);
+    }
+}
