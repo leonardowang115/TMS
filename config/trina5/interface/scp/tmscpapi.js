@@ -1313,7 +1313,7 @@ function createShippingAdviceMap($,item) {
   map.put("pi_number",item.pi_no);
   map.put("plan_arrange_date",item.plan_release_date); //计划放货日期
   map.put("saler",common.isNullOrEmpty(item.salesperson)?null:item.salesperson);
-  map.put("data_source","interface");
+  map.put("data_source","SCP");
   map.put("order_type",item.order_type);//订单类型
   map.put("business_type",item.business_type);//业务类型
   map.put("log_work_group",item.log_work_group);//物流工作组
