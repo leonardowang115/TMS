@@ -686,7 +686,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
     }else{
         var check_list = common.arrayList();
         if (!check_map.sales_area) {
-            check_map.sales_area = $.queryService.select("md_mcbu_sale_zone_query").isNull("is_active").findAll("des");
+            check_map.sales_area = $.queryService.select("md_cmbu_sale_zone_query").isNull("is_active").findAll("des");
         }
         check_list = check_map.sales_area;
         var check= true;
