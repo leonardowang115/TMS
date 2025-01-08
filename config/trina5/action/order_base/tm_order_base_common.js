@@ -4282,3 +4282,27 @@ actions.tmGetElaneOceanMap = function($, namespace, request, response){
         url: url
     }
 }
+/**
+ * 亿海蓝海运看板
+ */
+actions.tmGetElaneDashBoardMap = function($, namespace, request, response){
+    var url=$.getStringPreference('elane.ocean_dashboard', '')
+    if(common.isNullOrEmpty(url)){
+        //重新获取一次
+        var map=common.hashMap()
+        map.put("pageType",0)
+        var subscribeResult = $.getSpringBean("AdapterProtocolService").output(null, "elane_ocean_dashboard", map);
+        subscribeResult = JSON.parse(subscribeResult);
+        if(subscribeResult.status=='0'){
+            //获取成功
+            url=subscribeResult.data
+            $.queryService.createUpdate("preference").set("value",subscribeResult.data).eq("key", "elane.ocean_dashboard").update();
+        }else{
+            throw subscribeResult.msg
+        }
+    }
+    response.code = "open";
+    response.data = {
+        url: url
+    }
+}

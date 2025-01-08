@@ -519,6 +519,8 @@
                 ]]>
             </attribute>
         </button>
+        <button title="大屏地图" use="lw-button" event="action" permission="" action="tmGetElaneOceanMap">
+        </button>
 
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">

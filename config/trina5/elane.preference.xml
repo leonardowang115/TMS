@@ -8,6 +8,8 @@
         <preference name="elane.client_id" maxScope="system" type="string" order="1" helpText="亿海蓝client_id"/>
         <preference name="elane.client_secret" maxScope="system" type="string" order="1" helpText="亿海蓝client_secret"/>
         <preference name="elane.grant_type"  defaultValue="client_credentials" maxScope="system" type="string" order="1" helpText="亿海蓝grant_type"/>
+        <!--海运大屏-->
+        <preference name="elane.ocean_dashboard"  defaultValue="" maxScope="system" type="string" order="1" helpText="海运大屏地图url"/>
 
     </category>
 </preferences>
