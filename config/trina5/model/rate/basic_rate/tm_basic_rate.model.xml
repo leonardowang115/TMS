@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="基础费率头表">
+  <fields>
+    <!-- 系统字段 -->
+    <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+    <string decimalPlaces="0" length="200" titleCode="model.tm_basic_rate.srm_id" name="srm_id" nullable="true" primaryKey="false" verboseName="SRM唯一标识"/>
+    <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+    <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+    <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+    <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+    <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU(事业部)"/>
+    <!-- 国内陆运费率 费率字段 -->
+    <string length="400" name="rate_geo_desc" titleCode="model.tm_basic_rate.rate_geo_desc" nullable="true" primaryKey="false" verboseName="标号"/>
+    <string length="200" name="carrier_code" titleCode="model.tm_basic_rate.carrier_code" nullable="true" primaryKey="false" verboseName="承运商code"/>
+    <string length="200" name="carrier" titleCode="model.tm_basic_rate.carrier" nullable="true" primaryKey="false" verboseName="承运商名称"/>
+    <dateTime  name="effective_date" titleCode="model.tm_basic_rate.effective_date" nullable="true" primaryKey="false" verboseName="生效时间"/>
+    <dateTime  name="expiration_date" titleCode="model.tm_basic_rate.expiration_date" nullable="true" primaryKey="false" verboseName="失效时间"/>
+    <string length="200" name="shipowner" titleCode="model.tm_basic_rate.shipowner" nullable="true" primaryKey="false" verboseName="船公司"/>
+    <string length="200" name="equipment_id" titleCode="model.tm_basic_rate.equipment_id" nullable="true" primaryKey="false" verboseName="车型/箱型ID"/>
+    <string length="200" name="equipment" titleCode="model.tm_basic_rate.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
+    <string length="200" name="rate_type" titleCode="model.tm_basic_rate.rate_type" nullable="true" primaryKey="false" verboseName="费率类型"/>
+    <string length="200" name="channel" titleCode="model.tm_basic_rate.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
+    <string length="200" name="quotation_form" titleCode="model.tm_basic_rate.quotation_form" nullable="true" primaryKey="false" verboseName="报价方式"/>
+    <choice choicesCategory="multimodal_transport" titleCode="model.tm_basic_rate.multimodal_transport"  length="150" name="multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
+    <string length="200" name="source_location_id" titleCode="model.tm_basic_rate.source_location_id" nullable="true" primaryKey="false" verboseName="始发地ID"/>
+    <string length="200" name="source_location_name" titleCode="model.tm_basic_rate.source_location_name" nullable="true" primaryKey="false" verboseName="始发地"/>
+    <string length="200" name="source_location_district" titleCode="model.tm_basic_rate.source_location_district" nullable="true" primaryKey="false" verboseName="始发地区县"/>
+    <string length="200" name="source_location_city" titleCode="model.tm_basic_rate.source_location_city" nullable="true" primaryKey="false" verboseName="始发地城市"/>
+    <string length="200" name="dest_location_id" titleCode="model.tm_basic_rate.dest_location_id" nullable="true" primaryKey="false" verboseName="目的地ID"/>
+    <string length="200" name="dest_location_name" titleCode="model.tm_basic_rate.dest_location_name" nullable="true" primaryKey="false" verboseName="目的地"/>
+    <string length="200" name="dest_location_district" titleCode="model.tm_basic_rate.dest_location_district" nullable="true" primaryKey="false" verboseName="目的地区县"/>
+    <string length="200" name="dest_location_city" titleCode="model.tm_basic_rate.dest_location_city" nullable="true" primaryKey="false" verboseName="目的地城市"/>
+    <string length="200" name="transifer_location_id" titleCode="model.tm_basic_rate.transifer_location_id" nullable="true" primaryKey="false" verboseName="中转地ID"/>
+    <string length="200" name="transifer_location" titleCode="model.tm_basic_rate.transifer_location" nullable="true" primaryKey="false" verboseName="中转地"/>
+    <string length="200" name="port_of_source_location_id" titleCode="model.tm_basic_rate.port_of_source_location_id" nullable="true" primaryKey="false" verboseName="起运港ID"/>
+    <string length="200" name="port_of_source_location_name" titleCode="model.tm_basic_rate.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港"/>
+    <string length="200" name="port_of_dest_location_id" titleCode="model.tm_basic_rate.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="目的港ID"/>
+    <string length="200" name="port_of_dest_location_name" titleCode="model.tm_basic_rate.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
+    <choice choicesCategory="是否" decimalPlaces="0" length="1" name="is_high_speed" titleCode="model.tm_basic_rate.is_rate_bs" nullable="true" primaryKey="false" verboseName="是否高速"/>
+    <choice choicesCategory="是否" decimalPlaces="0" length="1" name="is_transit" titleCode="model.tm_basic_rate.is_transit" nullable="true" primaryKey="false" verboseName="是否中转"/>
+    <string length="200" name="goods_description" titleCode="model.tm_basic_rate.goods_description" nullable="true" primaryKey="false" verboseName="货物说明"/>
+    <string length="200" name="goods_unit" titleCode="model.tm_basic_rate.goods_unit" nullable="true" primaryKey="false" verboseName="单位"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="number" titleCode="model.tm_basic_rate.number" nullable="true" primaryKey="false" verboseName="需求数量"/>
+    <string length="200" name="quotation_escription" titleCode="model.tm_basic_rate.quotation_escription" nullable="true" primaryKey="false" verboseName="报价说明"/>
+    <string length="200" name="remark" titleCode="model.tm_basic_rate.remark" nullable="true" primaryKey="false" verboseName="备注"/>
+    <string length="200" name="rate_status" titleCode="model.tm_basic_rate.rate_status" nullable="true" primaryKey="false" verboseName="费率状态"/>
+    <string length="200" name="attribute1" titleCode="model.tm_basic_rate.attribute1" nullable="true" primaryKey="false" verboseName="备用字段1"/>
+    <string length="200" name="attribute2" titleCode="model.tm_basic_rate.attribute2" nullable="true" primaryKey="false" verboseName="备用字段2"/>
+    <string length="200" name="attribute3" titleCode="model.tm_basic_rate.attribute3" nullable="true" primaryKey="false" verboseName="备用字段3"/>
+   <!-- 国内陆运车型-价格 -->
+    <decimal decimalPlaces="6" maxDigits="18" name="stowage" titleCode="model.tm_basic_rate.stowage" nullable="true" primaryKey="false" verboseName="配载"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="gl_pallet" titleCode="model.tm_basic_rate.gl_pallet" nullable="true" primaryKey="false" verboseName="公路按托"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="gt_pallet" titleCode="model.tm_basic_rate.gt_pallet" nullable="true" primaryKey="false" verboseName="公铁按托"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="gs_pallet" titleCode="model.tm_basic_rate.gs_pallet" nullable="true" primaryKey="false" verboseName="公水按托"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="4m2_flat" titleCode="model.tm_basic_rate.4m2_flat" nullable="true" primaryKey="false" verboseName="4M2平板"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="6m8_flat" titleCode="model.tm_basic_rate.6m8_flat" nullable="true" primaryKey="false" verboseName="6M8平板"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="9m6_flat" titleCode="model.tm_basic_rate.9m6_flat" nullable="true" primaryKey="false" verboseName="9M6平板"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="13m_flat" titleCode="model.tm_basic_rate.13m_flat" nullable="true" primaryKey="false" verboseName="13M平板"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="13m75_flat" titleCode="model.tm_basic_rate.13m75_flat" nullable="true" primaryKey="false" verboseName="13M75平板"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="17m5_flat" titleCode="model.tm_basic_rate.17m5_flat" nullable="true" primaryKey="false" verboseName="17M5平板"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="4m2_box" titleCode="model.tm_basic_rate.4m2_box" nullable="true" primaryKey="false" verboseName="4M2厢车"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="6m8_box" titleCode="model.tm_basic_rate.6m8_box" nullable="true" primaryKey="false" verboseName="6M8厢车"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="9m6_box" titleCode="model.tm_basic_rate.9m6_box" nullable="true" primaryKey="false" verboseName="9M6厢车"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="13m_box" titleCode="model.tm_basic_rate.13m_box" nullable="true" primaryKey="false" verboseName="13M厢车"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="16m5_box" titleCode="model.tm_basic_rate.16m5_box" nullable="true" primaryKey="false" verboseName="16M5厢车"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="17m5_box" titleCode="model.tm_basic_rate.17m5_box" nullable="true" primaryKey="false" verboseName="17M5厢车"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="6m8_wing" titleCode="model.tm_basic_rate.6m8_wing" nullable="true" primaryKey="false" verboseName="6M8飞翼"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="9m6_wing" titleCode="model.tm_basic_rate.9m6_wing" nullable="true" primaryKey="false" verboseName="9M6飞翼"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="13m_wing" titleCode="model.tm_basic_rate.13m_wing" nullable="true" primaryKey="false" verboseName="13M飞翼"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="16m5_wing" titleCode="model.tm_basic_rate.16m5_wing" nullable="true" primaryKey="false" verboseName="16M5飞翼"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="17m5_wing" titleCode="model.tm_basic_rate.17m5_wing" nullable="true" primaryKey="false" verboseName="17M5飞翼"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="4m2_danger" titleCode="model.tm_basic_rate.4m2_danger" nullable="true" primaryKey="false" verboseName="4M2危化品车"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="6m8_danger" titleCode="model.tm_basic_rate.6m8_danger" nullable="true" primaryKey="false" verboseName="6M8危化品车"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="6m8_ct" titleCode="model.tm_basic_rate.6m8_ct" nullable="true" primaryKey="false" verboseName="6M8恒温车"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="9m6_ct" titleCode="model.tm_basic_rate.9m6_ct" nullable="true" primaryKey="false" verboseName="9M6恒温车"/>
+  <!-- 国际拖车箱型-价格 -->
+    <decimal decimalPlaces="6" maxDigits="18" name="20gp" titleCode="model.tm_basic_rate.20gp" nullable="true" primaryKey="false" verboseName="20GP-20通用箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="20dc" titleCode="model.tm_basic_rate.20dc" nullable="true" primaryKey="false" verboseName="20DC-20dc箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="20rf" titleCode="model.tm_basic_rate.20rf" nullable="true" primaryKey="false" verboseName="20RF-20冷藏箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="20ot" titleCode="model.tm_basic_rate.20ot" nullable="true" primaryKey="false" verboseName="20OT-20OT箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="20fr" titleCode="model.tm_basic_rate.20fr" nullable="true" primaryKey="false" verboseName="20FR-20FR箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="40gp" titleCode="model.tm_basic_rate.40gp" nullable="true" primaryKey="false" verboseName="40GP-40通用箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="40dc" titleCode="model.tm_basic_rate.40dc" nullable="true" primaryKey="false" verboseName="40DC-40dc箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="40hc" titleCode="model.tm_basic_rate.40hc" nullable="true" primaryKey="false" verboseName="40HC-40大型箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="40rf" titleCode="model.tm_basic_rate.40rf" nullable="true" primaryKey="false" verboseName="40RF-40重冷藏箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="40rh" titleCode="model.tm_basic_rate.40rh" nullable="true" primaryKey="false" verboseName="40RH-40RH箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="40ot" titleCode="model.tm_basic_rate.40ot" nullable="true" primaryKey="false" verboseName="40OT-40OT箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="40fr" titleCode="model.tm_basic_rate.40fr" nullable="true" primaryKey="false" verboseName="40FR-40FR箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="45gp" titleCode="model.tm_basic_rate.45gp" nullable="true" primaryKey="false" verboseName="45GP-45通用箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="45hc" titleCode="model.tm_basic_rate.45hc" nullable="true" primaryKey="false" verboseName="45HC-45大型箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="45rf" titleCode="model.tm_basic_rate.45rf" nullable="true" primaryKey="false" verboseName="45RF-45重冷藏箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="45rh" titleCode="model.tm_basic_rate.45rh" nullable="true" primaryKey="false" verboseName="45RH-45RH箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="lcl" titleCode="model.tm_basic_rate.lcl" nullable="true" primaryKey="false" verboseName="LCL-拼柜"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="air" titleCode="model.tm_basic_rate.air" nullable="true" primaryKey="false" verboseName="AIR-空运"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="large" titleCode="model.tm_basic_rate.large" nullable="true" primaryKey="false" verboseName="框架箱-大型箱"/>
+   <!-- 国际起运港杂费-价格 -->
+    <decimal decimalPlaces="6" maxDigits="18" name="customs_charges" titleCode="model.tm_basic_rate.customs_charges" nullable="true" primaryKey="false" verboseName="报关费-按票"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="thc" titleCode="model.tm_basic_rate.thc" nullable="true" primaryKey="false" verboseName="THC-按柜"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="booking_fees" titleCode="model.tm_basic_rate.booking_fees" nullable="true" primaryKey="false" verboseName="订舱费-按柜"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="doc_fees" titleCode="model.tm_basic_rate.doc_fees" nullable="true" primaryKey="false" verboseName="文件费-按票"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="seal_fees" titleCode="model.tm_basic_rate.seal_fees" nullable="true" primaryKey="false" verboseName="封志-按柜"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="vgm" titleCode="model.tm_basic_rate.vgm" nullable="true" primaryKey="false" verboseName="VGM-按柜"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="manifest_fees" titleCode="model.tm_basic_rate.manifest_fees" nullable="true" primaryKey="false" verboseName="舱单费-按票"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="security_fees" titleCode="model.tm_basic_rate.security_fees" nullable="true" primaryKey="false" verboseName="安保费-按柜"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="port_charges" titleCode="model.tm_basic_rate.port_charges" nullable="true" primaryKey="false" verboseName="港杂费"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="slotting_fees" titleCode="model.tm_basic_rate.slotting_fees" nullable="true" primaryKey="false" verboseName="进场费"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="per_container_fees" titleCode="model.tm_basic_rate.per_container_fees" nullable="true" primaryKey="false" verboseName="单柜费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="per_vote_fees" titleCode="model.tm_basic_rate.per_vote_fees" nullable="true" primaryKey="false" verboseName="单票费用"/>
+   <!-- 国际运费(海、陆、空)-价格 -->
+    <decimal decimalPlaces="6" maxDigits="18" name="sea_container_fees" titleCode="model.tm_basic_rate.sea_container_fees" nullable="true" primaryKey="false" verboseName="海运单柜费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="sea_vote_fees" titleCode="model.tm_basic_rate.sea_vote_fees" nullable="true" primaryKey="false" verboseName="海运单票费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="air_unit_price" titleCode="model.tm_basic_rate.air_unit_price" nullable="true" primaryKey="false" verboseName="空运单价"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="air_single_vote" titleCode="model.tm_basic_rate.air_single_vote" nullable="true" primaryKey="false" verboseName="空运单票"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="land_unit_price" titleCode="model.tm_basic_rate.land_unit_price" nullable="true" primaryKey="false" verboseName="陆运单价"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="land_single_vote" titleCode="model.tm_basic_rate.land_single_vote" nullable="true" primaryKey="false" verboseName="陆运单票"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="rail_unit_price" titleCode="model.tm_basic_rate.rail_unit_price" nullable="true" primaryKey="false" verboseName="铁路单价"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="rail_single_vote" titleCode="model.tm_basic_rate.rail_single_vote" nullable="true" primaryKey="false" verboseName="铁路单票"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="operation_fees" titleCode="model.tm_basic_rate.operation_fees" nullable="true" primaryKey="false" verboseName="操作费"/>
+  <!-- 国际目的港费用-价格 -->
+    <decimal decimalPlaces="6" maxDigits="18" name="dest_per_container" titleCode="model.tm_basic_rate.dest_per_container" nullable="true" primaryKey="false" verboseName="目的港单柜费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="dest_per_bl" titleCode="model.tm_basic_rate.dest_per_bl" nullable="true" primaryKey="false" verboseName="目的港单票费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="dest_trailer_fees" titleCode="model.tm_basic_rate.dest_trailer_fees" nullable="true" primaryKey="false" verboseName="目的港拖车费用"/>
+
+  </fields>
+</model>
