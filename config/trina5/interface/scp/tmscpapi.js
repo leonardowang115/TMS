@@ -715,10 +715,10 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
     }
     if (item.sales_area=='CHN' || item.sales_area=='CHINA'){
       item.order_type='国内组件'
-      item.order_type='销售业务'
+      item.business_type='销售业务'
     }else{
       item.order_type='国际组件'
-      item.order_type='销售业务'
+      item.business_type='销售业务'
       if (item.sales_area.indexOf("RMA")>=0){
           item.business_type='RMA业务'
           if (common.isNullOrEmpty(item.area_sub_no)){
@@ -1319,6 +1319,7 @@ function createShippingAdviceMap($,item) {
   map.put("plan_arrange_date",item.plan_release_date); //计划放货日期
   map.put("saler",common.isNullOrEmpty(item.salesperson)?null:item.salesperson);
   map.put("data_source","SCP");
+  map.put("execute_bu","CMBU");
   map.put("order_type",item.order_type);//订单类型
   map.put("business_type",item.business_type);//业务类型
   map.put("log_work_group",item.log_work_group);//物流工作组
