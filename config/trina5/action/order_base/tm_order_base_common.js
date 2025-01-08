@@ -4214,3 +4214,43 @@ common.tmOrderBaseInsertShipSchedule = function($, oceanSubscribes){
     })
     return oceanSubscribes;
 }
+
+/**
+ * 亿海蓝海运取消订阅
+ * 没有收到节点信息之前都可以取消订阅
+ */
+actions.tmElaneOceanSubscribeCancel = function($, namespace, request, response){
+    var rows = request.body.selectedRows;
+    var id_list=common.arrayList()
+    rows.forEach(function (item){
+        id_list.add(item.id)
+    })
+    //查询是否存在节点
+    var node_list=$.queryService.select("tm_bl_event").in("order_base_id",id_list).eq("data_source","elane").findAll("id")
+    if(node_list.size()>0){
+        //存在亿海蓝节点不能取消订阅
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmElaneOceanSubscribeCancel.exsit_elane_node");
+    }
+    var map=common.hashMap()
+    var message="";
+    rows.forEach(function (item){
+        map.put("queryId",item.query_id)
+        //调用取消订阅接口
+        var subscribeResult = $.getSpringBean("AdapterProtocolService").output(null, "elane_ocean_subscribe_cancel", map);
+        subscribeResult = JSON.parse(subscribeResult);
+        if (subscribeResult.state=100){
+            //取消订阅成功,更新基础订单上的订阅信息
+            $.queryService.createUpdate("tm_order_base").eq("id",item.id).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).update();
+        }else{
+            message+=item.order_base_no+subscribeResult.message+";"
+        }
+    })
+    if(common.isNullOrEmpty(message)){
+        response.code = "none";
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tmElaneOceanSubscribeCancel.subscribe_cancel_success");
+    }else{
+        response.message = message;
+        response.code = "error";
+    }
+
+}
