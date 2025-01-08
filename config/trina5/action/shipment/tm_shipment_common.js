@@ -1457,3 +1457,41 @@ tasks.tm_update_elane_location_task = function ($, taskContext, args) {
         $.queryService.update("md_location", location);
     }
 }
+
+/**
+ * 亿海蓝公路取消订阅
+ */
+actions.tmElaneRoadSubscribeCancel = function($, namespace, request, response){
+    var rows = request.body.selectedRows;
+    var id_list=common.arrayList()
+    rows.forEach(function (item){
+        id_list.add(item.id)
+    })
+    //查询是否存在节点
+    var node_list=$.queryService.select("tm_shipment_event").in("shipment_id",id_list).eq("data_source","elane").findAll("id")
+    if(node_list.size()>0){
+        //存在亿海蓝节点不能取消订阅
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmElaneOceanSubscribeCancel.exsit_elane_node");
+    }
+    var map=common.hashMap()
+    var message="";
+    rows.forEach(function (item){
+        map.put("queryId",item.query_id)
+        //调用取消订阅接口
+        var subscribeResult = $.getSpringBean("AdapterProtocolService").output(null, "elane_road_subscribe_cancel", map);
+        subscribeResult = JSON.parse(subscribeResult);
+        if (subscribeResult.state=100){
+            //取消订阅成功,更新运单上的订阅信息
+            $.queryService.createUpdate("tm_shipment").eq("id",item.id).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).set("query_url",null).update();
+        }else{
+            message+=item.order_base_no+subscribeResult.message+";"
+        }
+    })
+    if(common.isNullOrEmpty(message)){
+        response.code = "none";
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tmElaneOceanSubscribeCancel.subscribe_cancel_success");
+    }else{
+        response.message = message;
+        response.code = "error";
+    }
+}
