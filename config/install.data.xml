@@ -810,6 +810,13 @@
   <choice category="elaneFenceStatus" seq="100" value="1" label="新增成功" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="elaneFenceStatus" seq="100" value="2" label="更新成功" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="elaneFenceStatus" seq="100" value="3" label="地点待同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--SRM国内国际所有费率-->
+  <choice category="srmAllRate" seq="100" value="0" label="国内陆运费率" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="srmAllRate" seq="100" value="1" label="国际拖车费率" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="srmAllRate" seq="100" value="2" label="国际起运港杂费" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="srmAllRate" seq="100" value="3" label="国际运费(海、陆、空)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="srmAllRate" seq="100" value="4" label="国际目的港费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -831,4 +838,9 @@
 
   <!-- BPM发货通知-->
   <event_handler namespace="tm_bpm_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_bpm_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  
+  <!-- SRM装箱资料-->
+  <event_handler namespace="tm_pack_information_line" event_name="MODEL_INSERT_BEFORE" handler="tm_pack_information_line_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="tm_pack_information" event_name="MODEL_INSERT_BEFORE" handler="tm_pack_information_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
 </datas>
