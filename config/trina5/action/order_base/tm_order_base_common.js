@@ -4102,3 +4102,115 @@ actions.tm_bl_lot_info_sync = function($,namespace, request, response) {
     }
 
 }
+/**
+ * 亿海蓝海运发布订阅
+ * 订阅成功后更新是否订阅，订阅时间，query_id，同时将信息同步至船期中
+ */
+actions.tmElaneOceanSubscribe = function($, namespace, request, response){
+    var rows = request.body.selectedRows;
+    //调用发布订阅公共方法
+    var updateList=common.tmElaneOceanSubscribeCommon($,rows)
+    response.message = StringUtils.format("发布订阅：%d 条，成功：%d 条", rows.length, updateList.length);
+}
+/**
+ * 亿海蓝海运发布订阅接口公共方法
+ * 订阅成功后更新是否订阅，订阅时间，query_id
+ */
+common.tmElaneOceanSubscribeCommon=function ($,rows) {
+    var updateList = common.arrayList();
+
+    // 数据校验
+    for(var i = 0; i < rows.length; i++){
+        var row = rows[i];
+        if(common.isNullOrEmpty(row.shipowner)){
+            //throw "选中数据中存在船公司为空,不能进行订阅"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmElaneOceanSubscribeCommon.shipowner_is_empty");
+        }
+        if(common.isNullOrEmpty(row.bl_no || row.booking_no)){
+            //throw "选中数据中存在提单号和订舱号为空,不能进行订阅"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmElaneOceanSubscribeCommon.bl_no_or_booking_no_empty");
+
+        }
+    }
+
+    rows.forEach(function(row){
+        var subscribeParams = common.hashMap();
+
+        var vessel = $.queryService.select("md_vessel_query").eq("des", row.shipowner).findAll();// 船公司
+
+        // 优先使用提单
+        if(row.bl_no){
+            subscribeParams.put("TraceNo", row.bl_no);
+            subscribeParams.put("RouteType", "BL");
+        }else{
+            subscribeParams.put("TraceNo", row.booking_no);
+            subscribeParams.put("RouteType", "BKG");
+        }
+
+        subscribeParams.put("SCAC", vessel[0].sou1);
+        subscribeParams.put("POLCode",row.portofl__port_code)
+        subscribeParams.put("PODCode", row.portofd__port_code)
+        subscribeParams.put("RequestId", row.order_base_no);
+        subscribeParams.put("bargePolCode", row.sour__code);
+        subscribeParams.put("fndCode", row.dest__code);
+        subscribeParams.put("userId", $.userName);
+
+        //海运订阅接口协议调用
+        logmsg("====海运订阅接口接口入参为====="+common.toJson(subscribeParams))
+        var subscribeResult = $.getSpringBean("AdapterProtocolService").output(null, "elane_ocean_subscribe", subscribeParams);
+        subscribeResult = JSON.parse(subscribeResult);
+        if(subscribeResult.state == "100" || subscribeResult.state == "209"){
+            row.whether_subscribed = 1;
+            row.subscription_date = common.now();
+            row.query_id = subscribeResult.queryId;
+
+            // 添加船公司id，起运港xid，目的港xid
+            row.put("shipowner", row.shipowner);
+            row.put("port_of_departure_name", row.portofl__name);
+            row.put("port_of_destination_name", row.portofd__name);
+            updateList.add(row);
+        }else{
+            throw subscribeResult.message
+        }
+
+    })
+    logmsg("===========船期信息为"+common.toJson(updateList))
+    if(updateList.length){
+         //增加返回值-船期id，用于存入基础订单上
+         updateList = common.tmOrderBaseInsertShipSchedule($, updateList);// 同步保存至船期
+        $.queryService.batchUpdate("tm_order_base", updateList, "whether_subscribed", "subscription_date", "query_id", "ship_schedule_id");
+    }
+    return updateList
+}
+/**
+ * 基础订单订阅后同步更新
+ * @param {*} $
+ * @param {*} oceanSubscribes
+ */
+common.tmOrderBaseInsertShipSchedule = function($, oceanSubscribes){
+    oceanSubscribes.forEach(function(row){
+        var shipSchedule = common.hashMap();
+        var map = common.hashMap();
+        // 船公司xid,起运港，目的港均有值
+        if(row.shipowner && row.port_of_departure_name && row.port_of_destination_name){
+            // 2023-03-20 gaoyang 增加返回值-船期id，用于存入基础订单上
+            var sql = "select id from tri_tm_ship_schedule where shipowner = '"+ row.shipowner +"' and port_of_departure_name = '"+ row.port_of_departure_name +"' and port_of_destination_name = '"+ row.port_of_destination_name +"'";
+            var list = $.queryService.jdbcTemplate.queryForList(sql);
+            if(list.size() <= 0){
+                shipSchedule.put("shipowner", row.shipowner);
+                shipSchedule.put("port_of_departure_name", row.port_of_departure_name);
+                shipSchedule.put("port_of_destination_name", row.port_of_destination_name);
+                shipSchedule.put("scac", row.SCAC);
+                shipSchedule.put("port_of_departure_code", row.portofl__port_code);
+                shipSchedule.put("port_of_destination_code", row.portofd__port_code);
+                shipSchedule.put("whether_subscribed", "1");
+                shipSchedule.put("subscription_date", row.subscription_date);
+                $.queryService.insert("tm_ship_schedule", shipSchedule);
+                row.put("ship_schedule_id",shipSchedule.id);
+            }else {
+                row.put("ship_schedule_id",list[0].id);
+            }
+        }
+    })
+    return oceanSubscribes;
+}
