@@ -10,6 +10,9 @@
         <preference name="elane.grant_type"  defaultValue="client_credentials" maxScope="system" type="string" order="1" helpText="亿海蓝grant_type"/>
         <!--海运大屏-->
         <preference name="elane.ocean_dashboard"  defaultValue="" maxScope="system" type="string" order="1" helpText="海运大屏地图url"/>
+        <!--公路地图相关-->
+        <preference name="elane.road_map"  defaultValue="" maxScope="system" type="string" order="1" helpText="公路地图url"/>
+        <preference name="elane.tenant_name"  defaultValue="" maxScope="system" type="string" order="1" helpText="亿海蓝tenant_name"/>
 
     </category>
 </preferences>

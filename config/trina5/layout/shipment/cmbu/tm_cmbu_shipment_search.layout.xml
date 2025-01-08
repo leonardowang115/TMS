@@ -299,6 +299,23 @@
                 <field name="actual_arrive_time" title="实际到达时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
             </lw-form>
         </button>
+        <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneOceanMap">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if($.selection.length != 1){
+                    ret = false;
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                    if($.selection[i].whether_subscribed != "1"){
+                      ret = false;
+                      break;
+                    }
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium">

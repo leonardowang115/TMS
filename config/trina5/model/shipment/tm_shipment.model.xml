@@ -248,7 +248,6 @@
         <dateTime name="hn_operations_date" titleCode="model.tm_shipment.hn_operations_date" nullable="true" primaryKey="false" verboseName="海南运营审核时间"/>
         <!--亿海蓝信息-->
         <string length="60" name="query_id" titleCode="model.tm_shipment.query_id" nullable="true" primaryKey="false" verboseName="订阅ID"/>
-        <string length="100" name="query_url" titleCode="model.tm_shipment.query_url" nullable="true" primaryKey="false" verboseName="订阅地图url"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="whether_subscribed" titleCode="model.tm_shipment.whether_subscribed" nullable="true" primaryKey="false" verboseName="是否已订阅" defaultValue="0"/>
         <dateTime length="200" name="subscription_date" titleCode="model.tm_shipment.subscription_date" nullable="true" primaryKey="false" verboseName="订阅日期"/>
         <!--支架需要字段-->

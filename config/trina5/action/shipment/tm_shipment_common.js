@@ -1482,7 +1482,7 @@ actions.tmElaneRoadSubscribeCancel = function($, namespace, request, response){
         subscribeResult = JSON.parse(subscribeResult);
         if (subscribeResult.state=100){
             //取消订阅成功,更新运单上的订阅信息
-            $.queryService.createUpdate("tm_shipment").eq("id",item.id).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).set("query_url",null).update();
+            $.queryService.createUpdate("tm_shipment").eq("id",item.id).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).update();
         }else{
             message+=item.order_base_no+subscribeResult.message+";"
         }
@@ -1493,5 +1493,21 @@ actions.tmElaneRoadSubscribeCancel = function($, namespace, request, response){
     }else{
         response.message = message;
         response.code = "error";
+    }
+}
+
+/**
+ * 亿海蓝公路地图接口
+ * queryid来源于订单订阅时返回的数据
+ */
+actions.tmGetElaneOceanMap = function($, namespace, request, response){
+    /*拼接地图url*/
+    var row = request.body.selectedRows[0]
+    var road_map = $.getStringPreference('elane.road_map', '');
+    var tenant_name = $.getStringPreference('elane.tenant_name', '');
+    var url=road_map+"?queryid="+row.query_id+"&tenantname="+tenant_name
+    response.code = "open";
+    response.data = {
+        url: url
     }
 }
