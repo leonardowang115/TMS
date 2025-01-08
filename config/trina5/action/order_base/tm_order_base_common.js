@@ -4240,7 +4240,7 @@ actions.tmElaneOceanSubscribeCancel = function($, namespace, request, response){
         subscribeResult = JSON.parse(subscribeResult);
         if (subscribeResult.state=100){
             //取消订阅成功,更新基础订单上的订阅信息
-            $.queryService.createUpdate("tm_order_base").eq("id",item.id).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).update();
+            $.queryService.createUpdate("tm_order_base").eq("id",item.id).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).set("query_url",null).update();
         }else{
             message+=item.order_base_no+subscribeResult.message+";"
         }
@@ -4253,4 +4253,32 @@ actions.tmElaneOceanSubscribeCancel = function($, namespace, request, response){
         response.code = "error";
     }
 
+}
+/**
+ * 亿海蓝单票地图
+ * queryid来源于订单订阅时返回的数据
+ */
+actions.tmGetElaneOceanMap = function($, namespace, request, response){
+    var row = request.body.selectedRows[0]
+    var url=row.query_url
+    if(common.isNullOrEmpty(row.query_url)){
+        var map=common.hashMap()
+        map.put("pageType",1)
+        map.put("queryId",row.query_id)
+        //调用获取单票地图接口
+        var subscribeResult = $.getSpringBean("AdapterProtocolService").output(null, "elane_ocean_map", map);
+        subscribeResult = JSON.parse(subscribeResult);
+        if(subscribeResult.status=='0'){
+            //获取成功
+            url=subscribeResult.data
+            row.query_url=subscribeResult.data
+            $.queryService.update("tm_order_base", row, "query_url")
+        }else{
+            throw subscribeResult.msg
+        }
+    }
+    response.code = "open";
+    response.data = {
+        url: url
+    }
 }

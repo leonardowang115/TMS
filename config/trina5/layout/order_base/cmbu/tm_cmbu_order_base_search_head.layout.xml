@@ -502,6 +502,23 @@
                 ]]>
             </attribute>
         </button>
+        <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneOceanMap">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if($.selection.length != 1){
+                    ret = false;
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                    if($.selection[i].whether_subscribed != "1"){
+                      ret = false;
+                      break;
+                    }
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
