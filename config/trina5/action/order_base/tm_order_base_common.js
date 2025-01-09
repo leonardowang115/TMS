@@ -795,16 +795,17 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.transit_port_not_empty");
     }
     // FOB校验起运港不能有值
-    if (obBatchUpdatePanel.inco_term == 'FOB' && !_isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
+    logmsg("=====起运港的name为"+obBatchUpdatePanel.port_of_source_location_name)
+    if (obBatchUpdatePanel.inco_term == 'FOB' && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fob_no_port_of_source");
     }
-    if (obBatchUpdatePanel.inco_term == 'FCA' && !_isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
+    if (obBatchUpdatePanel.inco_term == 'FCA' && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fca_no_port_of_source");
     }
-    if (obBatchUpdatePanel.inco_term== 'FCA' && !_isNullOrEmpty(obBatchUpdatePanel.port_of_dest_location_name)) {
+    if (obBatchUpdatePanel.inco_term== 'FCA' && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_dest_location_name)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fca_no_port_of_dest");
     }
-    if (obBatchUpdatePanel.inco_term== 'FAS' && !_isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
+    if (obBatchUpdatePanel.inco_term== 'FAS' && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fas_no_port_of_source");
     }
 
