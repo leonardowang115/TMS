@@ -648,4 +648,6 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
         }
       }
     }
+    response.code = "refresh";
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
