@@ -110,7 +110,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                     shipping_advice_line_list[i].unreleased_pallets=0
                     shipping_advice_line_list[i].released_pallets=0
                 }
-                //$.queryService.insert("shipping_advice_line", shipping_advice_line_list[i]);
+                //$.queryService.insert("tm_scp_shipping_advice_line", shipping_advice_line_list[i]);
 
                 if (!insert_spl_map.get(shipping_advice_map.shipping_advice_refer_id)) {
                   var insert_spl_list=common.arrayList()
@@ -304,11 +304,11 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                 logmsg("========delete_tm_scp_spl_api_sql1=========" + delete_tm_scp_spl_api_sql1);
                 $.queryService.jdbcTemplate.update(delete_tm_scp_spl_api_sql1);
                 $.queryService.batchInsert("tm_scp_spl_api", list_u_no_qty);
-                var delete_shipping_advice_line_sql1 = "delete from tri_tm_shipping_advice_line where shipping_advice_line_no in ("+ list_u_no_qty_str +")";
+                var delete_shipping_advice_line_sql1 = "delete from tri_tm_scp_shipping_advice_line where shipping_advice_line_no in ("+ list_u_no_qty_str +")";
                 logmsg("========delete_shipping_advice_line_sql1=========" + delete_shipping_advice_line_sql1);
                 $.queryService.jdbcTemplate.update(delete_shipping_advice_line_sql1);
                 //240319 END
-                $.queryService.batchInsert("shipping_advice_line",list_u_no_qty);
+                $.queryService.batchInsert("tm_scp_shipping_advice_line",list_u_no_qty);
                 // 同步后续单据--OBL/ORL/SML
                 var obl_update = getOblUpdateField();
                 // var orl_update = getOrlUpdateField();
@@ -480,7 +480,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                     updateListUQtySdlGidStr = updateListUQtySdlGidStr + ",'" + list_u_qty[i].shipping_advice_line_no + "'";
                   }
                   var shipping_advice_line_no_delete_id=$.businessNumberService.generateByCode("shipping_advice_line_no_delete")
-                  var deleteListUQtySql = "update tri_tm_shipping_advice_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
+                  var deleteListUQtySql = "update tri_tm_scp_shipping_advice_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
                   logmsg("====fahuotongzhi-tongbu===deleteListUQtySql====" + deleteListUQtySql);
                   $.queryService.jdbcTemplate.update(deleteListUQtySql)
                   var deleteListUQtyOblSql = "update tri_tm_order_base_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
@@ -490,7 +490,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                 var updateListUQtySmlSql = "update tri_tm_shipment_line set scp_deleted = 'Y' where order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +"))";
                 var updateListUQtyOrlSql = "update tri_tm_order_release_line set scp_deleted = 'Y' where OBL_GID in (select id from tri_tm_order_base_line where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +"))";
                 var updateListUQtyOblSql = "update tri_tm_order_base_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
-                var updateListUQtySql = "update tri_tm_shipping_advice_line set shipping_advice_line_no = '作废'||shipping_advice_line_no,scp_deleted = 'Y' where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")"
+                var updateListUQtySql = "update tri_tm_scp_shipping_advice_line set shipping_advice_line_no = '作废'||shipping_advice_line_no,scp_deleted = 'Y' where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")"
                 logmsg("====fahuotongzhi-tongbu===updateListUQtySmlSql====" + updateListUQtySmlSql);
                 logmsg("====fahuotongzhi-tongbu===updateListUQtyOrlSql====" + updateListUQtyOrlSql);
                 logmsg("====fahuotongzhi-tongbu===updateListUQtyOblSql====" + updateListUQtyOblSql);
@@ -501,7 +501,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                 $.queryService.jdbcTemplate.update(updateListUQtySql)
 
                 for (var i = 0; i < list_u_qty.length; i++) {
-                  $.queryService.insert("shipping_advice_line", list_u_qty[i]);
+                  $.queryService.insert("tm_scp_shipping_advice_line", list_u_qty[i]);
                 }
                 //使用发货通知明细行号查询对应的基础订单号
                 if (sal_gids.length){
@@ -905,34 +905,34 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
         logmsg("==========line.qty * line.power========" + (line.qty * line.power));
 
         //港口基础数据校验
-        line.port_of_dest_location_name = line.port
-        if (!common.isNullOrEmptyNew(line.port_of_dest_location_name)) {
+        if (!common.isNullOrEmptyNew(line.port)) {
           if (!check_map.port) {
             var port_check_map = common.hashMap();
             check_map.port = port_check_map;
           }
           logmsg("==========3========" + check_map.port);
-          if (!check_map.port.get(line.port_of_dest_location_name)) {
-            var port_check_sql = "select * from tri_md_location loc where loc.type = 'port' and upper(loc.name) = '"+ line.port_of_dest_location_name.toUpperCase() +"'";
+          if (!check_map.port.get(line.port)) {
+            var port_check_sql = "select * from tri_md_location loc where loc.type = 'port' and upper(loc.name) = '"+ line.port.toUpperCase() +"'";
             var port_check_list = $.queryService.jdbcTemplate.queryForList(port_check_sql);
             if (port_check_list.size() <= 0) {
-              throw '根据发货通知单号为['+item.shipping_advice_id+']的港口['+ line.port_of_dest_location_name +']，查不到交通港基础数据，请联系业务人员处理;'
+              throw '根据发货通知单号为['+item.shipping_advice_id+']的港口['+ line.port +']，查不到交通港基础数据，请联系业务人员处理;'
             }else {
-                check_map.port.put(line.port_of_dest_location_name,port_check_list);
+                check_map.port.put(line.port,port_check_list);
             }
           }
 
-          var check_list = check_map.port.get(line.port_of_dest_location_name);
+          var check_list = check_map.port.get(line.port);
           var check = true;
           for (var j = 0; j < check_list.length; j++) {
-            if (check_list[j].name.toUpperCase() == line.port_of_dest_location_name.toUpperCase()) {
+            if (check_list[j].name.toUpperCase() == line.port.toUpperCase()) {
               line.port_of_dest_location_id = check_list[j].id;
+              line.port_of_dest_location_name = check_list[j].name;
               check = false;
               break;
             }
           }
           if (check) {
-            throw '根据发货通知单号为['+item.shipping_advice_id+']的港口['+ line.port_of_dest_location_name +']，查不到交通港基础数据，请联系业务人员处理';
+            throw '根据发货通知单号为['+item.shipping_advice_id+']的港口['+ line.port +']，查不到交通港基础数据，请联系业务人员处理';
           }
         }
 
