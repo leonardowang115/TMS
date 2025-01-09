@@ -1022,9 +1022,9 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
         if(!common.isNullOrEmpty(line.dest_location_detail) && line.dest_location_detail.length()>130){
             throw '发货通知单号为['+item.shipping_advice_id+']的收货详细地址长度最多130个字'
         }
+      line.dest_location_id=dest_location_return_map.id
+      line.dest_location_name=dest_location_return_map.name
     }
-    line.dest_location_id=dest_location_return_map.id
-    line.dest_location_name=dest_location_return_map.name
     if(scpStrIsNullOrEmpty(item.log_work_group)){
         throw '发货通知id为'+item.shipping_advice_id+'物流工作组为空;'
     }else{

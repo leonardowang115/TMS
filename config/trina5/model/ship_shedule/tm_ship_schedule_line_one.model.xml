@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="船期明细1">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <!-- 业务信息 -->
+<!--
+        <foreignKey  length="200" name="ship_schedule_id" nullable="true" otherModel="tm_ship_schedule" primaryKey="false" verboseName="明细1"/>
+-->
+        <string decimalPlaces="0" length="200" name="ship_schedule_id" nullable="true" primaryKey="false" verboseName="船期ID"/>
+        <string decimalPlaces="0" length="200" name="service" nullable="true" primaryKey="false" verboseName="航线"/>
+        <string decimalPlaces="0" length="200" name="scac" nullable="true" primaryKey="false" verboseName="承运⼈ "/>
+        <decimal decimalPlaces="0" maxDigits="15"  name="year" nullable="true" primaryKey="false" verboseName="年份"/>
+        <decimal decimalPlaces="0" maxDigits="15"  name="week" nullable="true" primaryKey="false" verboseName="周次"/>
+        <string decimalPlaces="0" length="200" name="vessel" nullable="true" primaryKey="false" verboseName="船舶"/>
+        <string decimalPlaces="0" length="200" name="voyage" nullable="true" primaryKey="false" verboseName="航次"/>
+        <decimal decimalPlaces="0" maxDigits="15"  name="duration" nullable="true" primaryKey="false" verboseName="运输周期"/>
+        <decimal decimalPlaces="0" maxDigits="15"  name="weekday" nullable="true" primaryKey="false" verboseName="开船日"/>
+        <dateTime name="cutoffportdate" nullable="true" primaryKey="false" verboseName="截港时间"/>
+        <dateTime name="cutoffdocdate" nullable="true" primaryKey="false" verboseName="截doc时间"/>
+        <dateTime name="cutoffvgmdate" nullable="true" primaryKey="false" verboseName="截vgm时间"/>
+        <string decimalPlaces="0" length="200" name="depportname" nullable="true" primaryKey="false" verboseName="起运港名称"/>
+        <string decimalPlaces="0" length="200" name="depportcode" nullable="true" primaryKey="false" verboseName="起运港代码"/>
+        <string decimalPlaces="0" length="200" name="depdockname" nullable="true" primaryKey="false" verboseName="起运港码头名称"/>
+        <string decimalPlaces="0" length="200" name="depdockcode" nullable="true" primaryKey="false" verboseName="起运港码头代码"/>
+        <dateTime name="depportarrive_e" nullable="true" primaryKey="false" verboseName="起运港预计到港时间"/>
+        <dateTime length="200" name="depportarrive_a" nullable="true" primaryKey="false" verboseName="起运港实际到港时间"/>
+        <dateTime length="200" name="depportberth_e" nullable="true" primaryKey="false" verboseName="起运港预计到泊时间"/>
+        <dateTime name="depportberth_a" nullable="true" primaryKey="false" verboseName="起运港实际到泊时间"/>
+        <dateTime name="depportdepart_e" nullable="true" primaryKey="false" verboseName="起运港预计离港时间"/>
+        <dateTime name="depportdepart_a" nullable="true" primaryKey="false" verboseName="起运港实际离港时间"/>
+        <decimal decimalPlaces="0" maxDigits="15"  name="deptimezone" nullable="true" primaryKey="false" verboseName="时区"/>
+
+
+        <string decimalPlaces="0" length="200" name="arrvessel" nullable="true" primaryKey="false" verboseName="目的港船名"/>
+        <string decimalPlaces="0" length="200" name="arrvoyage" nullable="true" primaryKey="false" verboseName="目的港航次"/>
+        <string decimalPlaces="0" length="200" name="arrservice" nullable="true" primaryKey="false" verboseName="目的港航线"/>
+        <string decimalPlaces="0" length="200" name="arrtimezone" nullable="true" primaryKey="false" verboseName="目的港时区"/>
+        <string decimalPlaces="0" length="200" name="arrportname" nullable="true" primaryKey="false" verboseName="目的港名称"/>
+        <string decimalPlaces="0" length="200" name="arrportcode" nullable="true" primaryKey="false" verboseName="目的港代"/>
+        <string decimalPlaces="0" length="200" name="arrdockname" nullable="true" primaryKey="false" verboseName="目的港码头名称"/>
+        <string decimalPlaces="0" length="200" name="arrdockcode" nullable="true" primaryKey="false" verboseName="目的港码头代码"/>
+        <dateTime length="200" name="arrportarrive_e" nullable="true" primaryKey="false" verboseName="目的港预计到港时间"/>
+        <dateTime length="200" name="arrportarrive_s" nullable="true" primaryKey="false" verboseName="目的港计划到港时间"/>
+        <dateTime name="arrportarrive_a" nullable="true" primaryKey="false" verboseName="目的港实际到港时间"/>
+        <dateTime  name="arrportberth_e" nullable="true" primaryKey="false" verboseName="目的港预计到泊时间"/>
+        <dateTime  name="arrportberth_a" nullable="true" primaryKey="false" verboseName="目的港实际到泊时间"/>
+        <dateTime  name="updatedate" nullable="true" primaryKey="false" verboseName="数据最后更新⽇期"/>
+    </fields>
+</model>

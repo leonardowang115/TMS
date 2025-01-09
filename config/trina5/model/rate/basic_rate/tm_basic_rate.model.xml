@@ -49,6 +49,8 @@
     <string length="200" name="attribute1" titleCode="model.tm_basic_rate.attribute1" nullable="true" primaryKey="false" verboseName="备用字段1"/>
     <string length="200" name="attribute2" titleCode="model.tm_basic_rate.attribute2" nullable="true" primaryKey="false" verboseName="备用字段2"/>
     <string length="200" name="attribute3" titleCode="model.tm_basic_rate.attribute3" nullable="true" primaryKey="false" verboseName="备用字段3"/>
+    <string length="200" name="currency" titleCode="model.tm_basic_rate.currency" nullable="true" primaryKey="false" verboseName="币种"/>
+
    <!-- 国内陆运车型-价格 -->
     <decimal decimalPlaces="6" maxDigits="18" name="stowage" titleCode="model.tm_basic_rate.stowage" nullable="true" primaryKey="false" verboseName="配载"/>
     <decimal decimalPlaces="6" maxDigits="18" name="gl_pallet" titleCode="model.tm_basic_rate.gl_pallet" nullable="true" primaryKey="false" verboseName="公路按托"/>

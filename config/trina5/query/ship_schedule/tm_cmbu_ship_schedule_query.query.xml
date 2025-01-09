@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="tm_ship_schedule"   name="tm_cmbu_ship_schedule_query" verboseName="组件船期查询" sql="tm_cmbu_ship_schedule_query.execute_bu='CMBU'" >
-    <!--<item name="line1" model="ship_schedule_line_one" localKey="id" referKey="shipping_id"/>
-    <item name="line2" model="ship_schedule_line_two" localKey="id" referKey="shipping_id"/>-->
+    <item name="line1" model="tm_ship_schedule_line_one" localKey="id" referKey="ship_schedule_id"/>
+    <item name="line2" model="tm_ship_schedule_line_two" localKey="id" referKey="ship_schedule_id"/>
 </query>

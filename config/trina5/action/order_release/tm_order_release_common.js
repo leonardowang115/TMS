@@ -151,11 +151,11 @@ actions.tm_support_or_confirm_cancel = function($,namespace, request, response) 
 
     for (var i = 0; i < rows.length; i++) {
         // 1、校验订单确认状态和批量调度状态
-        if (rows[i].confirm_status != 'OR_CONFIRMED') {
+        if (rows[i].confirm_status != 'CONFIRMED') {
             error1_list.add(rows[i].order_no);
             continue;
         }
-        if (rows[i].dispatch_status == 'OR_PLANNED') {
+        if (rows[i].dispatch_status == 'PLANNED') {
             error2_list.add(rows[i].order_no);
             continue;
         }
@@ -166,7 +166,7 @@ actions.tm_support_or_confirm_cancel = function($,namespace, request, response) 
             continue;
         }
         // 3、构造更新数据
-        rows[i].confirm_status = 'OR_CANCEL';
+        rows[i].confirm_status = 'CANCEL';
         success_list.add(rows[i].order_no);
         update_list.add(rows[i]);
     }

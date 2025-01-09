@@ -80,6 +80,8 @@
         <decimal decimalPlaces="6" maxDigits="16" name="elane_lat" titleCode="model.md_location.elane_lat" verboseName="亿海蓝纬度"/>
         <decimal decimalPlaces="6" maxDigits="16" name="elane_lng" titleCode="model.md_location.elane_lng" verboseName="亿海蓝经度"/>
         <text name="path"  titleCode="model.md_location.path" verboseName="路径" />
+        <!--新增-->
         <string length="200" name="warehouse_type" titleCode="model.md_location.warehouse_type" nullable="true" primaryKey="false" verboseName="仓库类型"/>
+        <choice choicesCategory="srmStatus" decimalPlaces="0" length="100" name="srm_status" titleCode="model.md_location.srm_status" nullable="true" primaryKey="false" verboseName="是否发送srm状态" />
     </fields>
 </model>

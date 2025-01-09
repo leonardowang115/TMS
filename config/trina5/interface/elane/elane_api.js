@@ -82,3 +82,26 @@ common.tmGetElaneToken = function($){
     logmsg("the elaneToken is " + elaneToken);
     return elaneToken;
 }
+
+/**
+ * 亿海蓝输入型接口日志保存
+ */
+common.tmElaneInputInterfaceLog = function($, resposeText, response, interfaceCode, interfaceName,logname){
+    var interfaceLogMap = common.hashMap();
+
+    if(response.code == "200"){//调用成功
+        interfaceLogMap.put("interface_status", "10");
+    }else{
+        //调用失败
+        interfaceLogMap.put("error_message", response.message);
+        interfaceLogMap.put("interface_status", "20");
+    }
+    interfaceLogMap.put("interface_code", interfaceCode);
+    interfaceLogMap.put("interface_name", interfaceName);
+    interfaceLogMap.put("request_data", resposeText);
+    interfaceLogMap.put("response_data", common.toJson(response));
+    interfaceLogMap.put("interface_type", "HTTP");	//接口类型
+    interfaceLogMap.put("external_system", "ELANE");	//外部系统
+    interfaceLogMap.put("interface_way", "接收");	//接口方式
+    $.queryService.insert("tm_interface_log", interfaceLogMap);
+}

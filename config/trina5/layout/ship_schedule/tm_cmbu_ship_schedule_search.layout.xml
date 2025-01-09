@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_ship_schedule_search" title="船期查询" use="lw-search-layout"  query="tm_cmbu_ship_schedule_query" keyFields="" pageLayout="ship_schedule_page" loadData="true">
+<layout name="tm_cmbu_ship_schedule_search" title="船期查询" use="lw-search-layout"  query="tm_cmbu_ship_schedule_query" keyFields="shipowner,port_of_departure_name,port_of_departure_code" pageLayout="ship_schedule_page" loadData="true">
     <toolbar use="lw-search-form" keyPlaceholder="">
         <lw-button-group title="导入" >
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\ship_schedule_import" noSelection="true"/>
-            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\ship_schedule_import" noSelection="true" afterActionEvents="ship_schedule_layout.refresh">
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\ship_schedule_import" noSelection="true" afterActionEvents="tm_cmbu_ship_schedule_search.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
             </item>
         </lw-button-group>
+<!--
         <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission=""/>
-        <button title="删除" titleCode="layout.delete" event="action" action="ship_schedule_delete" use="lw-button" enabledByStatus="edit" afterActionEvents="tm_cmbu_ship_schedule_search.refresh"/>
+-->
         <button title="发布订阅" use="lw-button" event="action" permission="tmElaneShipSubscribe" action="tmElaneShipSubscribe" >
             <attribute name="enabledJs">
                 <![CDATA[
@@ -28,15 +29,15 @@
 					]]>
             </attribute>
         </button>
-        <button title="船期地图" use="lw-button" event="action" action="getElaneShipMap" noSelection="true"/>
+        <button title="船期地图" use="lw-button" event="action" action="tmGetElaneShipMap" noSelection="true"/>
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
-        <!--<attribute name="selectedJs">
+        <attribute name="selectedJs">
             <![CDATA[
 					EventBus.$emit('line1.refresh');
 					EventBus.$emit('line2.refresh');
 			]]>
-        </attribute>-->
+        </attribute>
         <field name = "shipowner" 	title = "船公司"		use="lw-list-label" />
         <field name = "scac"	title = "SCAC" 		use="lw-list-label" />
         <field name = "port_of_departure_name" 	title = "起运港名称"		use="lw-list-label" />
@@ -52,11 +53,11 @@
         <field use="lw-list-label" width="100" name="update_user" title="更新用户"/>
     </list>
     <paging use="lw-paging" />
-    <!--<div use="lw-tabs" colspan="24">
+    <div use="lw-tabs" colspan="24">
         <lw-card title="明细1">
-            <lw-inner-search name="line1" title="明细1" query="ship_schedule_line_one" keyFields="" loadData="true">
+            <lw-inner-search name="line1" title="明细1" query="tm_ship_schedule_line_one" keyFields="" loadData="true">
                 <dataset name="line1" query="ship_schedule_line_one" master="true" dynamic="true">
-                    <restriction shipping_id.in.1="!var a= $$.ship_schedule_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+                    <restriction ship_schedule_id.in.1="!var a= $$.tm_cmbu_ship_schedule_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
                 </dataset>
                 <toolbar use="lw-search-form">
                 </toolbar>
@@ -98,9 +99,9 @@
             </lw-inner-search>
         </lw-card>
         <lw-card title="明细2">
-            <lw-inner-search name="line2" title="明细2" query="ship_schedule_line_two" keyFields="" loadData="true">
-                <dataset name="line2" query="ship_schedule_line_two" master="true" dynamic="true">
-                    <restriction shipping_id.in.1="!var a= $$.ship_schedule_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+            <lw-inner-search name="line2" title="明细2" query="tm_ship_schedule_line_two" keyFields="" loadData="true">
+                <dataset name="line2" query="tm_ship_schedule_line_two" master="true" dynamic="true">
+                    <restriction ship_schedule_id.in.1="!var a= $$.tm_cmbu_ship_schedule_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
                 </dataset>
                 <toolbar use="lw-search-form">
                 </toolbar>
@@ -131,5 +132,5 @@
                 <paging use="lw-paging" />
             </lw-inner-search>
         </lw-card>
-    </div>-->
+    </div>
 </layout>

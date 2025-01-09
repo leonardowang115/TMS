@@ -16,8 +16,9 @@
     <string length="400" name="equipment_id" titleCode="model.tm_basic_line_rate.equipment_id" nullable="true" primaryKey="false" verboseName="箱型/车型ID"/>
     <string length="200" name="equipment" titleCode="model.tm_basic_line_rate.equipment" nullable="true" primaryKey="false" verboseName="箱型/车型"/>
     <decimal decimalPlaces="6" maxDigits="18" name="price" titleCode="model.tm_basic_line_rate.price" nullable="true" primaryKey="false" verboseName="价格"/>
-    <string length="200" name="currency" titleCode="model.tm_basic_line_rate.currency" nullable="true" primaryKey="false" verboseName="currency"/>
-    <string length="200" name="pricing_method" titleCode="model.tm_basic_line_rate.pricingMethod" nullable="true" primaryKey="false" verboseName="计价方式"/>
+    <string length="200" name="currency" titleCode="model.tm_basic_line_rate.currency" nullable="true" primaryKey="false" verboseName="币种"/>
+    <string length="200" name="pricing_method" titleCode="model.tm_basic_line_rate.pricing_method" nullable="true" primaryKey="false" verboseName="计价方式"/>
+    <string length="200" name="code" titleCode="model.tm_basic_line_rate.code" nullable="true" primaryKey="false" verboseName="类型和箱型"/>
 
   </fields>
 </model>
