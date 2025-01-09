@@ -111,3 +111,17 @@ actions.tmElaneShipPortInfo = function($, namespace, request, response){
     response.message = message;
     common.tmElaneInputInterfaceLog($, jsonData, response, "elaneShipPortInfo", "亿海蓝_接收船期信息")
 }
+
+
+/**
+ * 亿海蓝船期地图
+ */
+actions.tmGetElaneShipMap = function($, namespace, request, response){
+    var tenant_name = $.getStringPreference('elane.tenant_name', '');
+    var map_url = $.getStringPreference('elane.ship_schedule_map', '');
+    var url=map_url+"?tenantname="+tenant_name
+    response.code = "open";
+    response.data = {
+        url: url
+    }
+}

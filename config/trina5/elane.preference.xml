@@ -13,6 +13,8 @@
         <!--公路地图相关-->
         <preference name="elane.road_map"  defaultValue="" maxScope="system" type="string" order="1" helpText="公路地图url"/>
         <preference name="elane.tenant_name"  defaultValue="" maxScope="system" type="string" order="1" helpText="亿海蓝tenant_name"/>
+        <!--船期地图url-->
+        <preference name="elane.ship_schedule_map"  defaultValue="" maxScope="system" type="string" order="1" helpText="亿海蓝船期地图url"/>
 
     </category>
 </preferences>

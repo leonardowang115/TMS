@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_ship_schedule_search" title="船期查询" use="lw-search-layout"  query="tm_cmbu_ship_schedule_query" keyFields="" pageLayout="ship_schedule_page" loadData="true">
+<layout name="tm_cmbu_ship_schedule_search" title="船期查询" use="lw-search-layout"  query="tm_cmbu_ship_schedule_query" keyFields="shipowner,port_of_departure_name,port_of_departure_code" pageLayout="ship_schedule_page" loadData="true">
     <toolbar use="lw-search-form" keyPlaceholder="">
         <lw-button-group title="导入" >
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\ship_schedule_import" noSelection="true"/>
-            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\ship_schedule_import" noSelection="true" afterActionEvents="ship_schedule_layout.refresh">
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\ship_schedule_import" noSelection="true" afterActionEvents="tm_cmbu_ship_schedule_search.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
             </item>
         </lw-button-group>
+<!--
         <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission=""/>
-        <button title="删除" titleCode="layout.delete" event="action" action="ship_schedule_delete" use="lw-button" enabledByStatus="edit" afterActionEvents="tm_cmbu_ship_schedule_search.refresh"/>
+-->
         <button title="发布订阅" use="lw-button" event="action" permission="tmElaneShipSubscribe" action="tmElaneShipSubscribe" >
             <attribute name="enabledJs">
                 <![CDATA[
@@ -28,7 +29,7 @@
 					]]>
             </attribute>
         </button>
-        <button title="船期地图" use="lw-button" event="action" action="getElaneShipMap" noSelection="true"/>
+        <button title="船期地图" use="lw-button" event="action" action="tmGetElaneShipMap" noSelection="true"/>
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
         <attribute name="selectedJs">
