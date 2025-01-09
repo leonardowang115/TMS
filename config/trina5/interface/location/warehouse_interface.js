@@ -86,6 +86,7 @@ httpHandlers.warehouse_address = {
                        warehouseMap.put("type","warehouse"); //仓库类别:仓库(warehouse)
                        warehouseMap.put("code",LocationXid); //仓库编码
                        warehouseMap.put("name",LocationName); //仓库名称
+                       warehouseMap.put("srm_status","I");//SRM状态
                       $.queryService.insert("md_location",warehouseMap);
                       //获取仓库id
                       warehouseId = warehouseMap.id;
@@ -102,6 +103,7 @@ httpHandlers.warehouse_address = {
                   wmsMap.put("warehouse_name",LocationName); //所属仓库名称
                   wmsMap.put("time_zone","Asia/Shanghai"); //时区
                   wmsMap.put("warehouse_type",type); //类型
+                  wmsMap.put("srm_status","I");//SRM状态
                 $.queryService.insert("md_location",wmsMap);
 
              }
@@ -113,6 +115,7 @@ httpHandlers.warehouse_address = {
             warehouseMap.put("type","warehouse"); //仓库类别:仓库(warehouse)
             warehouseMap.put("code",LocationXid); //仓库编码
             warehouseMap.put("name",LocationName); //仓库名称
+            warehouseMap.put("srm_status","U");//SRM状态
            if(locationList.size()==0){
               $.queryService.insert("md_location",warehouseMap);
               //获取仓库id
@@ -131,6 +134,7 @@ httpHandlers.warehouse_address = {
              wmsMap.put("warehouse_name",LocationName); //所属仓库名称
              wmsMap.put("time_zone","Asia/Shanghai"); //时区
              wmsMap.put("warehouse_type",type); //类型
+             wmsMap.put("srm_status","U");//SRM状态
             //更新时，不存在则执行插入操作,插入仓库
             if (warehouseData <= 0) {
                $.queryService.insert("md_location",wmsMap);

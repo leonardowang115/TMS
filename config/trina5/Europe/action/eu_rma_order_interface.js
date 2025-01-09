@@ -266,7 +266,12 @@ common.rma_order_forward_hih = function ($, orderList) {
          if(result.status==200){
             result.code=200
             $.queryService.createUpdate("eu_rma_order").set("is_push","1").eq("id", row.id).update(); 
-
+         }
+         if(result.errcode==403){
+            //重新获取token,调用接口
+           var resultToken = $.applicationContext.getBean("AdapterProtocolService").output(null, "hih_rma_token", common.hashMap());
+           resultToken = JSON.parse(resultToken);
+           $.queryService.createUpdate("adapter_token").set("token",resultToken.SignToken).eq("title", "RMA海航Token").update();
          }
       //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",common.toJson(shipmentMap),result,"HIH")       
