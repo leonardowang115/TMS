@@ -1,18 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_esbu_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_shipping_advice_query" pageLayout="tm_esbu_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
-        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\transaction_demand_batch_import" ></button>
-        <lw-button-group title="导入"  permission ="" >
-            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
-                  queryFieldsFrom="\transaction_demand_batch_import" noSelection="true" permission =""/>
-            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
-                  queryFieldsFrom="\transaction_demand_batch_import,\transaction_demand_batch_import" noSelection="true"
+        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\esbu_shipping_advice_batch_import" ></button>
+        <lw-button-group title="国内导入"  permission ="" >
+            <item title="国内项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\esbu_shipping_advice_import" noSelection="true" permission =""/>
+            <item title="国内项目导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\esbu_shipping_advice_import,\esbu_shipping_advice_batch_import" noSelection="true"
+                  afterActionEvents="tm_esbu_shipping_advice_search.refresh"  permission ="">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+            <item title="国内非项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\esbu_shipping_advice_import" noSelection="true" permission =""/>
+            <item title="国内非项目导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\esbu_shipping_advice_import,\esbu_shipping_advice_batch_import" noSelection="true"
                   afterActionEvents="tm_esbu_shipping_advice_search.refresh"  permission ="">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
             </item>
         </lw-button-group>
+        <lw-button-group title="国际导入"  permission ="" >
+            <item title="国内项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\esbu_shipping_advice_import" noSelection="true" permission =""/>
+            <item title="国际导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\esbu_shipping_advice_import,\esbu_shipping_advice_batch_import" noSelection="true"
+                  afterActionEvents="tm_esbu_shipping_advice_search.refresh"  permission ="">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+
     </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
         <attribute name="selectedJs">
@@ -55,9 +76,9 @@
     </list>
     <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
     <div use="lw-tabs" colspan="24">
-        <lw-inner-search name="line" title="储能发货通知明细" query="tm_esbu_shipping_advice_line_query" keyFields="shipping_advice_id" loadData="true">
+        <lw-inner-search name="line" title="储能发货通知明细" query="tm_esbu_shipping_advice_line_query" keyFields="shipping_advice_no" loadData="true">
             <dataset name="line" query="tm_esbu_shipping_advice_line_query" master="true" dynamic="true">
-                <restriction shipping_advice_id.in.1="!var a= $$.tm_esbu_shipping_advice_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipping_advice_id}else{b=b+','+row.shipping_advice_id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+                <restriction shipping_advice_no.in.1="!var a= $$.tm_esbu_shipping_advice_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipping_advice_no}else{b=b+','+row.shipping_advice_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
             </toolbar>
