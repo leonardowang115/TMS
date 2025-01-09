@@ -366,6 +366,7 @@ common.get_dest_location_id=function($,contacts,tel,detail_address,customer,prov
     }
     // list=list.findAll("id","name","is_active")
     list=list.find(0, 50);
+    logmsg("===查询到的地址数据为"+common.toJson(list))
     var update_list=common.arrayList()
     var return_map = common.hashMap();
     return_map.put("id",null);
@@ -384,7 +385,7 @@ common.get_dest_location_id=function($,contacts,tel,detail_address,customer,prov
         //如果匹配出多条数据，根据查询到的数据，用地址名称匹配发货通知头上的客户字段，有则直接使用
         for (var i = 0; i < list.length; i++) {
             var item=list[i];
-            if(item.name.indexOf(customer)>=0){
+            if(item.name && item.name.indexOf(customer)>=0){
                 return_map.put("id",item.id)
                 return_map.put("name",item.name)
                 if(item.is_active!='1'){
