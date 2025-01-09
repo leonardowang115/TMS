@@ -320,9 +320,9 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         // 如果目的地不存在，则匹配
         if (_isNullOrEmpty(linesData[i].dest_location_id)) {
 
-            var line_dest_location_id = common.get_dest_location_id($,linesData[i].dest_contact_name,linesData[i].dest_contact_tel,linesData[i].dest_location_detail,customer);
-            order_base_line_map.put("dest_location_id",line_dest_location_id)  //目的地gid--目的地
-            linesData[i].dest_location_id = line_dest_location_id;
+            var dest_location_return_map = common.get_dest_location_id($,linesData[i].dest_contact_name,linesData[i].dest_contact_tel,linesData[i].dest_location_detail,customer);
+            order_base_line_map.put("dest_location_id",dest_location_return_map.id)  //目的地gid--目的地
+            linesData[i].dest_location_id = dest_location_return_map.id;
             updateSdlList.add(linesData[i]);
         }
         logmsg("========linesData[i].dest_location_id======" + linesData[i].dest_location_id);
