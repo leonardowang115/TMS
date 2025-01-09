@@ -4205,6 +4205,7 @@ common.tmOrderBaseInsertShipSchedule = function($, oceanSubscribes){
                 shipSchedule.put("port_of_destination_code", row.portofd__port_code);
                 shipSchedule.put("whether_subscribed", "1");
                 shipSchedule.put("subscription_date", row.subscription_date);
+                shipSchedule.put("execute_bu", 'CMBU');
                 $.queryService.insert("tm_ship_schedule", shipSchedule);
                 row.put("ship_schedule_id",shipSchedule.id);
             }else {
