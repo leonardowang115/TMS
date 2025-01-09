@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="发货通知明细">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" name="shipping_advice_line_no" titleCode="model.tm_esbu_shipping_advice_line.shipping_advice_line_no" nullable="true" primaryKey="false" verboseName="发货通知明细号"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!-- 上游单据信息 -->
+        <string decimalPlaces="0" length="200" name="shipping_advice_id" titleCode="model.tm_esbu_shipping_advice_line.shipping_advice_id" nullable="true" primaryKey="false" verboseName="发货通知ID"/>
+        <string decimalPlaces="0" length="200" name="shipping_advice_refer_id" titleCode="model.tm_esbu_shipping_advice_line.shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知行号"/>
+        <string decimalPlaces="0" length="200" name="shipping_advice_no" titleCode="model.tm_esbu_shipping_advice_line.shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <!--业务信息-->
+
+        <string decimalPlaces="0" length="200" name="product_code" titleCode="model.tm_esbu_shipping_advice_line.product_code" nullable="true" primaryKey="false" verboseName="料号"/>
+        <string decimalPlaces="0" length="200" name="product_name" titleCode="model.tm_esbu_shipping_advice_line.sales_path" nullable="true" primaryKey="false" verboseName="货物名称"/>
+        <string decimalPlaces="0" length="200" name="packaging_specifications" titleCode="model.tm_esbu_shipping_advice_line.packaging_specifications" nullable="true" primaryKey="false" verboseName="包装规格"/>
+        <string decimalPlaces="0" length="200" name="module_type" titleCode="model.tm_esbu_shipping_advice_line.module_type" nullable="true" primaryKey="false" verboseName="型号"/>
+        <string decimalPlaces="0" length="200" name="weight_per_pallet" titleCode="model.tm_esbu_shipping_advice_line.weight_per_pallet" nullable="true" primaryKey="false" verboseName="单件重量(KG)"/>
+        <string decimalPlaces="0" length="200" name="qty" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.qty" primaryKey="false" verboseName="件数"/>
+        <string decimalPlaces="0" length="200" name="source_location_name" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.source_location_name" primaryKey="false" verboseName="发货地名称"/>
+        <string decimalPlaces="0" length="200" name="source_location_description" titleCode="model.tm_esbu_shipping_advice_line.source_location_description" nullable="true" primaryKey="false" verboseName="发货地址"/>
+        <string decimalPlaces="0" length="200" name="source_location_contact" titleCode="model.tm_esbu_shipping_advice_line.source_location_contact" nullable="true" primaryKey="false" verboseName="发货联系人"/>
+        <string decimalPlaces="0" length="200" name="source_location_phone" titleCode="model.tm_esbu_shipping_advice_line.source_location_phone" nullable="true" primaryKey="false" verboseName="发货联系人电话"/>
+        <string decimalPlaces="0" length="200" name="dest_location_name" titleCode="model.tm_esbu_shipping_advice_line.dest_location_name" nullable="true" primaryKey="false" verboseName="收货地名称"/>
+        <string decimalPlaces="0" length="200" name="dest_location_detail" titleCode="model.tm_esbu_shipping_advice_line.dest_location_detail" nullable="true" primaryKey="false" verboseName="收货地地址"/>
+        <string decimalPlaces="0" length="200" name="dest_location_contact" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.dest_location_contact" primaryKey="false" verboseName="收货联系人"/>
+        <string decimalPlaces="0" length="200" name="dest_location_phone" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.dest_location_phone" primaryKey="false" verboseName="收货联系人电话"/>
+        <string decimalPlaces="0" length="200" name="so" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.so" primaryKey="false" verboseName="SO"/>
+    </fields>
+</model>

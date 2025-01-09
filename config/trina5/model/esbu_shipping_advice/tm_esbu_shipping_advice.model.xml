@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="发货通知">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_esbu_shipping_advice.shipping_advice_refer_id" name="shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知行号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_esbu_shipping_advice.shipping_advice_no" name="shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--业务信息-->
+        <string decimalPlaces="0" titleCode="model.tm_esbu_shipping_advice.project_code" length="200" name="project_code" nullable="true" primaryKey="false" verboseName="项目号"/>
+        <string decimalPlaces="0" titleCode="model.tm_esbu_shipping_advice.business_type" length="200" name="project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
+        <string decimalPlaces="0" length="200" name="customer" titleCode="model.tm_esbu_shipping_advice.customer" nullable="true" primaryKey="false" verboseName="客户简称"/>
+        <string decimalPlaces="0" length="200" name="so" titleCode="model.tm_esbu_shipping_advice.so" nullable="true" primaryKey="false" verboseName="SO"/>
+        <choice choicesCategory="business_type" length="200" name="business_type" titleCode="model.tm_esbu_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <choice choicesCategory="order_type" length="200" name="order_type"  titleCode="model.tm_esbu_shipping_advice.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+        <choice choicesCategory="transport_mode" length="200" name="transport_mode" titleCode="model.tm_esbu_shipping_advice.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
+        <dateTime  length="200" name="early_pickup_date" titleCode="model.tm_esbu_shipping_advice.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
+        <dateTime  length="200" name="request_delivery_time" nullable="true" titleCode="model.tm_esbu_shipping_advice.request_delivery_time" primaryKey="false" verboseName="要求送达日期"/>
+        <string decimalPlaces="0" length="200" name="cost_center" nullable="true" titleCode="model.tm_esbu_shipping_advice.pi_number" primaryKey="false" verboseName="成本中心"/>
+        <string decimalPlaces="0" length="200" name="submitter" titleCode="model.tm_esbu_shipping_advice.submitter" nullable="true" primaryKey="false" verboseName="提报人"/>
+        <string decimalPlaces="0" length="200" name="remark" titleCode="model.tm_esbu_shipping_advice.remark" nullable="true" primaryKey="false" verboseName="备注"/>
+        <string decimalPlaces="0" length="200" name="product_code" titleCode="model.tm_esbu_shipping_advice.product_code" nullable="true" primaryKey="false" verboseName="料号"/>
+        <string decimalPlaces="0" length="200" name="product_name" titleCode="model.tm_esbu_shipping_advice.product_name" nullable="true" primaryKey="false" verboseName="货物名称"/>
+        <string decimalPlaces="0" length="200" name="packaging_specifications" nullable="true" titleCode="model.tm_esbu_shipping_advice.packaging_specifications" primaryKey="false" verboseName="包装规格"/>
+        <string decimalPlaces="0" length="200" name="weight_per_pallet" nullable="true" titleCode="model.tm_esbu_shipping_advice.weight_per_pallet" primaryKey="false" verboseName="单件重量(KG)"/>
+        <string decimalPlaces="0" length="200" name="qty" titleCode="model.tm_esbu_shipping_advice.qty" nullable="true" primaryKey="false" verboseName="件数"/>
+        <string decimalPlaces="0" length="200" name="source_location_name" titleCode="model.tm_esbu_shipping_advice.source_location_name" nullable="true" primaryKey="false" verboseName="发货地名称"/>
+        <string decimalPlaces="0" length="200" name="dest_location_name" titleCode="model.tm_esbu_shipping_advice.dest_location_name"  nullable="true" primaryKey="false" verboseName="收货地名称"/>
+        <string decimalPlaces="0" length="200" name="company" titleCode="model.tm_esbu_shipping_advice.company" nullable="true" primaryKey="false" verboseName="收货人（公司名）"/>
+        <string decimalPlaces="0" length="200" name="sales_area" titleCode="model.tm_esbu_shipping_advice.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+        <string decimalPlaces="0" length="200" name="inco_term" titleCode="model.tm_esbu_shipping_advice.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
+        <string decimalPlaces="0" length="200" name="port_of_source_location_name"  titleCode="model.tm_esbu_shipping_advice.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港"/>
+        <string decimalPlaces="0" length="200" name="port_of_dest_location_name" titleCode="model.tm_esbu_shipping_advice.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
+        <string decimalPlaces="0" length="200" name="sales_path" titleCode="model.tm_esbu_shipping_advice.sales_path" nullable="true" primaryKey="false" verboseName="销售路径"/>
+    </fields>
+</model>

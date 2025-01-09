@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_esbu_shipping_advice" name="tm_esbu_shipping_advice_query" verboseName="tm_esbu_shipping_advice_query" sql="">
+    <item name="line" model="tm_esbu_shipping_advice_line" localKey="id" referKey="shipping_advice_id">
+    </item>
+</query>

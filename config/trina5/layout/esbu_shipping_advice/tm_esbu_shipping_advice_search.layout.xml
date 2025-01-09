@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_esbu_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_shipping_advice_query" pageLayout="tm_esbu_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
+    <toolbar use="lw-search-form">
+        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\transaction_demand_batch_import" ></button>
+        <lw-button-group title="导入"  permission ="" >
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\transaction_demand_batch_import" noSelection="true" permission =""/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\transaction_demand_batch_import,\transaction_demand_batch_import" noSelection="true"
+                  afterActionEvents="tm_esbu_shipping_advice_search.refresh"  permission ="">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+        <attribute name="selectedJs">
+            <![CDATA[
+            EventBus.$emit('line.refresh');
+          ]]>
+        </attribute>
+        <field use="lw-list-label" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_esbu_shipping_advice_search.shipping_advice_no" width="150"/>
+        <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.tm_esbu_shipping_advice_search.data_source" width="100"/>
+        <field use="lw-list-label" name="project_code" title="项目号" titleCode="layout.tm_esbu_shipping_advice_search.project_code" width="100"/>
+        <field use="lw-list-label" name="project_name" title="项目名称" titleCode="layout.tm_esbu_shipping_advice_search.project_name" width="100"/>
+        <field use="lw-list-label" name="customer" title="客户简称" titleCode="layout.tm_esbu_shipping_advice_search.customer" width="100"/>
+        <field use="lw-list-label" name="so" title="SO" titleCode="layout.tm_esbu_shipping_advice_search.so" width="100"/>
+        <field use="lw-list-label" name="business_type" title="业务类型" titleCode="layout.tm_esbu_shipping_advice_search.business_type" width="100"/>
+        <field use="lw-list-label" name="order_type" title="订单类型" titleCode="layout.tm_esbu_shipping_advice_search.order_type" width="100"/>
+        <field use="lw-list-label" name="transport_mode" title="运输方式" titleCode="layout.tm_esbu_shipping_advice_search.transport_mode" width="100"/>
+        <field use="lw-list-label" name="early_pickup_date" title="预计提货时间" titleCode="layout.tm_esbu_shipping_advice_search.early_pickup_date" width="100"/>
+        <field use="lw-list-label" name="request_delivery_time" title="要求送达日期" titleCode="layout.tm_esbu_shipping_advice_search.request_delivery_time" width="100"/>
+        <field use="lw-list-label" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_shipping_advice_search.cost_center" width="100" enabledJs="false" editable="false" />
+        <field use="lw-list-label" name="submitter" title="报备人" titleCode="layout.tm_esbu_shipping_advice_search.submitter" width="100"/>
+        <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_esbu_shipping_advice_search.remark" width="100"/>
+        <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_esbu_shipping_advice_search.product_code" width="100"/>
+        <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_esbu_shipping_advice_search.product_name" width="100"/>
+        <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_esbu_shipping_advice_search.packaging_specifications" width="100"/>
+        <field use="lw-list-label" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_esbu_shipping_advice_search.weight_per_pallet" width="100" enabledJs="false" editable="false" />
+
+        <field use="lw-list-label" name="qty" title="件数" titleCode="layout.tm_esbu_shipping_advice_search.qty" width="100"/>
+        <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_name" width="100"/>
+        <field use="lw-list-label" name="source_location_name" title="收货地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_name" width="100"/>
+        <field use="lw-list-label" name="company" title="收货人" titleCode="layout.tm_esbu_shipping_advice_search.company" width="100"/>
+        <field use="lw-list-label" name="sales_area" title="销售区域" titleCode="layout.tm_esbu_shipping_advice_search.sales_area" width="100"/>
+        <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.tm_esbu_shipping_advice_search.inco_term" width="100" enabledJs="false" editable="false" />
+        <field use="lw-list-label" name="port_of_source_location_name" title="起运港" titleCode="layout.tm_esbu_shipping_advice_search.port_of_source_location_name" width="100"/>
+        <field use="lw-list-label" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_esbu_shipping_advice_search.sales_area" width="100"/>
+        <field use="lw-list-label" name="sales_path" title="销售路径" titleCode="layout.tm_esbu_shipping_advice_search.sales_path" width="100" enabledJs="false" editable="false" />
+        <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
+        <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
+        <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
+        <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+    </list>
+    <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+    <div use="lw-tabs" colspan="24">
+        <lw-inner-search name="line" title="储能发货通知明细" query="tm_esbu_shipping_advice_line_query" keyFields="shipping_advice_id" loadData="true">
+            <dataset name="line" query="tm_esbu_shipping_advice_line_query" master="true" dynamic="true">
+                <restriction shipping_advice_id.in.1="!var a= $$.tm_esbu_shipping_advice_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipping_advice_id}else{b=b+','+row.shipping_advice_id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
+                <field use="lw-list-label" name="shipping_advice_no" title="发货通知行号" titleCode="layout.tm_esbu_shipping_advice_search.shipping_advice_no" width="100"/>
+                <field use="lw-list-label" name="shipping_advice_line_no" title="发货通知行号" titleCode="layout.tm_esbu_shipping_advice_search.shipping_advice_line_no" width="100"/>
+                <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_esbu_shipping_advice_search.product_code" width="100"/>
+                <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_esbu_shipping_advice_search.product_name" width="100"/>
+                <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_esbu_shipping_advice_search.packaging_specifications" width="150"/>
+                <field use="lw-list-label" name="module_type" title="型号" titleCode="layout.tm_esbu_shipping_advice_search.module_type" width="100"/>
+                <field use="lw-list-label" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_esbu_shipping_advice_search.weight_per_pallet" width="100"/>
+                <field use="lw-list-label" name="qty" title="件数" titleCode="layout.tm_esbu_shipping_advice_search.qty" width="100"/>
+                <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_name" width="100"/>
+                <field use="lw-list-label" name="source_location_description" title="目的地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_description" width="100" enabledJs="false" editable="false" />
+                <field use="lw-list-label" name="source_location_phone" title="发货联系人电话" titleCode="layout.tm_esbu_shipping_advice_search.source_location_phone" width="100" enabledJs="false" editable="false"/>
+                <field use="lw-list-label" name="dest_location_name" title="收货地名称" titleCode="layout.tm_esbu_shipping_advice_search.dest_location_name" width="100" enabledJs="false" editable="false" />
+                <field use="lw-list-label" name="dest_location_detail" title="收货地地址" titleCode="layout.tm_esbu_shipping_advice_search.dest_location_detail" width="150"/>
+                <field use="lw-list-label" name="dest_location_contact" title="收货联系人" titleCode="layout.tm_esbu_shipping_advice_search.dest_location_contact" width="150"/>
+                <field use="lw-list-label" name="dest_location_phone" title="收货联系人电话" titleCode="layout.tm_esbu_shipping_advice_search.dest_location_phone" width="100"/>
+                <field use="lw-list-label" name="so" title="SO" titleCode="layout.tm_esbu_shipping_advice_search.so" width="100"/>
+            </list>
+            <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+        </lw-inner-search>
+    </div>
+</layout>
