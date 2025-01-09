@@ -269,3 +269,71 @@ common.TimeStampToDataStr = function(time1) {
 	var result = Y + M + D + h + m + s;
 	return result;
 }
+
+//根据文件链接下载文件并返回文件code
+common.downloadFileByUrlCommon = function($,urlpath) {
+  if (common.isNullOrEmpty(urlpath)) {
+    throw '文件URL不能为空'
+  }
+  // 1、接收到图片url
+  logmsg("============urlpath===" + urlpath);
+  var UUID = Java.type("java.util.UUID");
+  //图片流数组
+  var bytes = common.arrayList();
+  var names = common.arrayList();
+  // 2、构造文件信息
+  var fileid = UUID.randomUUID().toString().trim().replaceAll("-", "");
+  var filenamelist = common.arrayList();
+  filenamelist = urlpath.split("/");
+  logmsg("=========filenamelist=========" + filenamelist)
+  var filename = filenamelist[filenamelist.length - 1];
+  logmsg("=========filename=========" + filename)
+  var ft = filename.split(".")[filename.split(".").length-1];
+  var url_code = fileid+"."+ft;
+  var external_code = fileid+"."+ft;
+  var filename_code = filename + "=" + url_code;
+  logmsg("=========code=========" + url_code)
+  logmsg("=========filename_code=========" + filename_code)
+  // 3、根据文件url获取文件流
+  var urlpath2 = '';
+  for (var i = 0; i < filenamelist.length; i++) {
+    if (i == filenamelist.length-1) {
+      urlpath2 = urlpath2 + encodeURIComponent(filenamelist[i]);
+    }else {
+      urlpath2 = urlpath2 + filenamelist[i] + '/';
+    }
+  }
+  logmsg("=========urlpath2=========" + urlpath2)
+  var conn = common.getStreamByUrlPath(urlpath2);
+  // logmsg("=========conn=====22====" + conn)
+  var inStream = conn.getInputStream();
+  // logmsg("=========inStream=========" + inStream)
+  var count = conn.getContentLength();
+  // logmsg("=========count=========" + count)
+  var contentType = conn.getContentType();
+  logmsg("=========contentType=========" + contentType)
+
+  var ByteArrayType = Java.type("byte[]");
+  var byte = new ByteArrayType(1024);
+  var ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream");
+  var out = new ByteArrayOutputStream(1024);
+  var size = 0;
+  //读文本到最后一行为-1时，退出
+  while ((size = inStream.read(byte)) != -1) {
+    out.write(byte, 0, size);
+  }
+  var map =common.hashMap();
+  map.put("code",url_code);
+  map.put("data",out.toByteArray());
+  $.queryService.insert("document_storage",map);
+  logmsg("=========map========" + map)
+  var document1 =common.hashMap();
+  document1.put("code",url_code);
+  document1.put("external_code",external_code);
+  document1.put("filename",filename);
+  document1.put("mime",contentType);
+  document1.put("size",out.toByteArray().length);
+  $.queryService.insert("document",document1);
+  logmsg("=========document1========" + document1);
+  return filename_code;
+}

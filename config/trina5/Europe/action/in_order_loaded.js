@@ -1,3 +1,7 @@
+function logmsg(msg) {
+  common.getLogger("**********in_order_loaded.js**********").info(msg);
+}
+
 // 订单配载相关方法集合
 
 // 订单创建运单按钮点击方法
@@ -10,7 +14,7 @@ actions.order_create_shipment = function ($, namespace, request, response) {
     if (rows.size() <= 0) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
-    // 生成运单：不同段类型不允许，非已发放且非部分配载不允许， 
+    // 生成运单：不同段类型不允许，非已发放且非部分配载不允许，
     rows.forEach(function (data) {
         if (rows[0].lane_type != data.lane_type) {
             throw common.messageTransport($, "message.order_create_shipment.lane_type_diff", "运输段类型不同");
@@ -543,4 +547,105 @@ actions.shipment_add_order_line = function ($, namespace, request, response) {
 
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
+// 订单创建运单按钮点击方法
+actions.get_eu_sf_files = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var aux = actionData.aux;
+
+    //1、循环订单获取明细的SO号，并进行分组
+    var headIdList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      headIdList.add(rows[i].id)
+    }
+    var inOrderLineList = $.queryService.select("in_order_line").in("order_id",headIdList).isNotNull("so_no").findAll();
+    var soNoList = new java.util.HashSet();
+    var inOrder4SoNo = common.hashMap();
+    for (var i = 0; i < inOrderLineList.length; i++) {
+      if (!common.isNullOrEmpty(inOrderLineList[i].so_no)) {
+        soNoList.add(inOrderLineList[i].so_no)
+        if (!inOrder4SoNo.get(inOrderLineList[i].so_no)) {
+          var list = new java.util.HashSet();
+          list.add(inOrderLineList[i].order_id);
+          inOrder4SoNo.put(inOrderLineList[i].so_no,list);
+        }else {
+          inOrder4SoNo.get(inOrderLineList[i].so_no).add(inOrderLineList[i].order_id);
+        }
+      }
+    }
+    //2、构造接口请求参数并调用SF接口
+    var soNumberList = common.arrayList();
+    soNoList.forEach(function (soNo) {
+      soNumberList.add(soNo)
+    })
+    var returnM = common.synchronized_sign_to_salesforce($, soNumberList);
+    //3、根据接口返回信息进行处理，并记录SF文件被更新的欧洲订单
+    var inOrderIdGetNewSfFileMap = common.hashMap();
+    for (var i = 0; i < returnM.length; i++) {
+      //3.1、SF接口返回值
+      var erpSONumber = returnM[i].erpSONumber;
+      var fileUrlList = returnM[i].fileURL;
+      var fileType = 'SF-'+erpSONumber;
+      //3.2、根据文件urlList，循环下载文件
+      var fileDatalist = common.arrayList();
+      for (var j = 0; j < fileUrlList.length; j++) {
+      logmsg("======fileUrlList[j]=====" + fileUrlList[j]);
+        var fileMap = common.hashMap();
+        var fileCode = common.downloadFileByUrlCommon($,fileUrlList[j]);
+        fileMap.put("attachment_type",fileType);
+        fileMap.put("attachment",fileCode);
+        fileDatalist.add(fileMap);
+      }
+      //3.3、根据SO找到对应的勾选的欧洲订单，并记录对应获取的文件
+      var inOrderIdSetList = inOrder4SoNo.get(erpSONumber);
+      inOrderIdSetList.forEach(function (inOrderId) {
+        if (!inOrderIdGetNewSfFileMap.get(inOrderId)) {
+          var list = common.arrayList();
+          list.addAll(fileDatalist);
+          inOrderIdGetNewSfFileMap.put(inOrderId,list);
+        }else {
+          inOrderIdGetNewSfFileMap.get(inOrderId).addAll(fileDatalist)
+        }
+      })
+    }
+    //4、根据上一步骤循环，可获取按订单ID纬度的所有SF文件，现进行处理
+    for (var key in inOrderIdGetNewSfFileMap) {
+      //4.1、删除订单下所有SF相关文件，并新增新文件数据
+      $.queryService.delete("in_order_attachment").eq("order_id",key).llike("attachment_type","SF").execute();
+      var inOrderHead = $.queryService.select("in_order").eq("id",key).find();
+      var insertFileList = inOrderIdGetNewSfFileMap.get(key);
+      for (var i = 0; i < insertFileList.length; i++) {
+        insertFileList[i].put("order_id",key)
+        insertFileList[i].put("order_no",inOrderHead.order_no)
+      }
+      $.queryService.batchInsert("in_order_attachment", insertFileList);
+      // //4.2、查询是否存在调拨单，是则同步SF文件
+      // var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询调拨单数据
+      // if (dbrow) {
+      //   var insertDbrowFileList = common.arrayList();
+      //   for (var i = 0; i < insertFileList.length; i++) {
+      //     var map = common.hashMap();
+      //     map.put("order_id",dbrow.id)
+      //     map.put("order_no",dbrow.order_no)
+      //     map.put("attachment_type",fileType);
+      //     map.put("attachment",fileCode);
+      //     insertDbrowFileList.add(map);
+      //   }
+      //   $.queryService.delete("in_order_attachment").eq("order_id",dbrow.id).llike("attachment_type","SF").execute();
+      //   $.queryService.batchInsert("in_order_attachment", insertDbrowFileList);
+      // }
+      //4.3、判断订单是否已发放，是则重新调用发放功能
+      if (inOrderHead.status != 'New') {
+        var resultMap = common.in_order_release_common($, inOrderHead, response);
+        if (resultMap.sucess) {
+            if (inOrderHead.lane_type == "Outbound") {
+                common.gen_transfer_order($, inOrderHead, response);
+            }
+        }else {
+            throw resultMap.message;
+        }
+      }
+    }
 }
