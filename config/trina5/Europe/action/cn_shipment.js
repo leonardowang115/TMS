@@ -18,7 +18,7 @@ tasks.cn_shipment_gen_eu_order = function ($, taskContext, args) {
         // RMA：销售区域为欧洲RMA，且目的地含ROTTERDAM，且为海运段的数据
         $.queryService.createUpdate("tm_shipment").set("eu_stock_type", "RMA").eq("is_old_system", "1").eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "RMA").eq("shipment_type", "3").and("upper(dest_location_name) like '%ROTTERDAM%'").update();// 更新需备货数据
         // RMA：客户名称字段包含【RMA】字符串，且销售类型为【Distribution】或【Utility】，且销售区域为欧洲eu，且为海运段的数据
-        var rmaArr = $.queryService.select("tm_shipment").eq("is_old_system", "1").eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) LIKE '%RMA%'  and upper(channel) in ( 'DISTRIBUTION','UTILITY'))").findAll(); // 查询数据   
+        var rmaArr = $.queryService.select("tm_shipment").eq("is_old_system", "1").eq("eu_stock_type", "A").eq("eu_order_stock", "Y").eq("sales_area", "EU").eq("shipment_type", "3").and("(upper(customer_name) LIKE '%RMA%'  and upper(channel) in ( 'DISTRIBUTION','UTILITY'))").findAll(); // 查询数据
         var pattern = /[\u4e00-\u9fff]RMA[\u4e00-\u9fff]/;//RMA两边需为中文校验正则表达式
         rmaArr.forEach(function (rma) {
             if (pattern.test(rma.customer_name.toUpperCase())) {// 满足RMA两边需为中文
@@ -178,7 +178,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                     // rowLineNew.releases_batch = row.releasesBatch;
                     // rowLineNew.qty_per_pallet = row.qty_per_pallet;
                     rowLineNew.bl_no = row.bl_no;
-                    rowLineNew.inter_company_po = line.sh__pi_no;// PO号 
+                    rowLineNew.inter_company_po = line.sh__pi_no;// PO号
                     rowLineNew.booking_no = line.sh__booking_no //订舱号
                     var m_vsl_voy = line.sh__m_vsl_voy.trim();
                     if (m_vsl_voy) {
@@ -220,7 +220,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                         imgs.forEach(function (img) {
                             // 订单货物明细
                             var rowAttrNew = common.hashMap();
-                            var file_code = common.downloadFileByUrl($, url + img);
+                            var file_code = common.downloadFileByUrlCommon($, url + img);
                             rowAttrNew.cn_shipment_pod_id = attr.id;
                             rowAttrNew.order_id = rowOrderNew.id;
                             rowAttrNew.order_no = rowOrderNew.order_no;
@@ -432,7 +432,7 @@ common.cn_shipment_insert_direct = function ($, rows) {
         // rowLineNew.releases_batch = row.releasesBatch;
         // rowLineNew.qty_per_pallet = row.qty_per_pallet;
         rowLineNew.bl_no = row.bl_no;
-        rowLineNew.inter_company_po = line.sh__pi_no;// PO号 
+        rowLineNew.inter_company_po = line.sh__pi_no;// PO号
         rowLineNew.booking_no = line.sh__booking_no //订舱号
         var m_vsl_voy = line.sh__m_vsl_voy.trim();
         if (m_vsl_voy) {
@@ -461,9 +461,8 @@ common.cn_shipment_insert_direct = function ($, rows) {
         rowLineNew.source_port_etd = line.sh__m_etd;
         rowLineNew.source_port_atd = line.sh__m_atd;
         rowLineNew.customer_pi_no = line.pi_number;
-        $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据 
+        $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
         $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("shipment_no", line.shipment_no).update();// 更新国内运单数据的欧洲订单号字段
     });
     common.update_order_total($, rowOrderNew);
 }
-
