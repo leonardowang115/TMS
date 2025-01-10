@@ -69,7 +69,8 @@
         <string length="200" name="time_type" titleCode="model.tm_shipment_event.time_type" nullable="true" primaryKey="false" verboseName="时间类型"/>
         <string length="200" name="container_status" titleCode="model.tm_shipment_event.container_status" nullable="true" primaryKey="false" verboseName="集装箱状态"/>
         <string length="200" name="elane_event_code" titleCode="model.tm_shipment_event.elane_event_code" nullable="true" primaryKey="false" verboseName="亿海蓝节点code"/>
-        <string length="200" name="equipment_type" titleCode="model.tm_shipment_event.equipment_type" nullable="true" primaryKey="false" verboseName="运输工具类型"/>
+        <string length="200" name="elane_event_name" titleCode="model.tm_shipment_event.elane_event_name" nullable="true" primaryKey="false" verboseName="亿海蓝节点name"/>
+        <string length="200" name="elane_event_type" titleCode="model.tm_shipment_event.elane_event_type" nullable="true" primaryKey="false" verboseName="运输工具类型"/>
         <string length="200" name="location_code" titleCode="model.tm_shipment_event.location_code" nullable="true" primaryKey="false" verboseName="亿海蓝编码"/>
         <string length="200" name="location_name" titleCode="model.tm_shipment_event.location_name" nullable="true" primaryKey="false" verboseName="运输点名称"/>
         <!--支架添加字段-->

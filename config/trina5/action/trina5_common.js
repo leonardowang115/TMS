@@ -1,7 +1,7 @@
 function logmsg(msg) {
   common.getLogger("**********trina5_common.js**********").info(msg);
 }
-
+var Collections = Java.type("java.util.Collections");
 //接口插入日志日志表公共方法
 common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,interfaceName,jsonData,response,external_system){
     var interfaceLogMap = common.hashMap();
@@ -268,6 +268,16 @@ common.TimeStampToDataStr = function(time1) {
 	var s = (date.getSeconds() < 10 ? '0' + (date.getSeconds()) : date.getSeconds());
 	var result = Y + M + D + h + m + s;
 	return result;
+}
+
+
+/**
+ * 通用方法-反转数组
+ * @param {*} arrayList 原数组
+ * @author joey.shen 20230310
+ */
+common.tmArrayListReverse = function(arrayList){
+    Collections.reverse(arrayList);
 }
 
 //根据文件链接下载文件并返回文件code
