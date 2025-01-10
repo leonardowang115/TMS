@@ -22,42 +22,107 @@ common.gen_transfer_order = function ($, data, response) {
         var lineRows = $.queryService.select("in_order_line").eq("order_id", data.id).findAll(); // 查询所有订单行数据数据
         var lineArray = common.arrayList(); // 存放需要调拨的订单行数据
         var warehouse1; // 存放WMS接口对应仓库的基础数据，作为调拨单的发货地
+
+        var productCheckMap = common.hashMap();
+        var lotArray = common.arrayList();
+        var lot2LineData = common.hashMap();
         lineRows.forEach(function (lineRow) {
-            // 对出库订单行判断，出库订单行上面的产品类型查询【标准流程->基础数据->物料->物料】根据名称查询，判断第一条数据的一级分类category1中是否包含“组件”字符串，包含则需要生成调拨单。特别的，如果找不到基础数据，也不生成调拨订单行。
+          if (!productCheckMap[lineRow.product]) {
             var products = $.queryService.select("md_product_query").eq("name", lineRow.product).findAll();
-            if (products.size() > 0 && products[0].category1.indexOf("组件") > -1) {
-                var lotArray = common.arrayList();
-                lotArray.add(lineRow.lot_no);
-                // 调用WMS接口，部分字段解释：DB_ALIAS-仓库；PUTAWAY_ZONE-库区；LOC-库位
-                var batchRows = common.eu_wms_search_interface($, null, lotArray);
-                if (batchRows.size() > 0) {
-                    var loc;// 存放WMS中的库位信息
-                    batchRows.forEach(function (row) {
-                        if (batchRows[0].loc) {
-                            loc = batchRows[0].loc
-                        }
-                    });
-                    if (!loc) {
-                        throw common.messageTransport($, "message.gen_transfer_order.wms_interface_loc_check", "WMS接口数据中库位为空");
-                    }
+            if (products.size() > 0) {
+              productCheckMap.put(lineRow.product,common.isNullOrEmpty(products[0].category1) ? "其他" : products[0].category1);
+            }else {
+              productCheckMap.put(lineRow.product,"其他");
+            }
+          }
+          if (productCheckMap[lineRow.product].indexOf("组件") > -1) {
+            lotArray.add(lineRow.lot_no);
+            lot2LineData.put(lineRow.lot_no,lineRow)
+          }
+        })
+        if (lotArray.length > 0) {
+          var batchRows = common.eu_wms_search_interface($, null, lotArray);
+          if (batchRows.length > 0) {
+            var locMap = common.hashMap();//库位数据
+            var batchRowsLotCheckMap = common.hashMap();//检查每个lot的第一个库位数据
+            for (var i = 0; i < batchRows.length; i++) {
+              if(!batchRowsLotCheckMap[batchRows[i].lotNo]){
+                if (!common.isNullOrEmpty(batchRows[i].loc)) {
+                  if (!locMap[batchRows[i].loc]) {
                     var ware = $.queryService.select("md_warehouse_location_query").eq("code", batchRows[0].loc).find(); // 查询【标准流程->基础数据->位置->仓库库区】基础数据
                     if (ware) {
-                        if (ware.supplier_name != data.agent_name) {// 判断承运商是否一致
-                            if (!warehouse1) {
-                                warehouse1 = ware;
-                            }
-                            lineArray.add(lineRow);
-                        }
+                      locMap.put(batchRows[i].loc,ware);
+                    }else {
+                      throw common.messageTransport($, "message.gen_transfer_order.md_warehouse_check", "WMS接口数据中库位没有维护基础数据");
                     }
-                    else {
-                        throw common.messageTransport($, "message.gen_transfer_order.md_warehouse_check", "WMS接口数据中库位没有维护基础数据");
+                  }
+                  var wareData = locMap.get(batchRows[i].loc);
+                  if (wareData.supplier_name != data.agent_name) {// 判断承运商是否一致
+                    if (!warehouse1) {
+                        warehouse1 = wareData;
                     }
+                    lineArray.add(lot2LineData.get(batchRows[i].lotNo));
+                  }
+                }else {
+                  throw common.messageTransport($, "message.gen_transfer_order.wms_interface_loc_check", "WMS接口数据中库位为空");
                 }
-                else {
-                    throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", [lineRow.lot_no]);
-                }
+              }else {
+                continue;
+              }
             }
-        });
+            //检查是否有lotNo未查询到wms数据，有则报错--batchRowsLotCheckMap-WMS数据;lot2LineData-全
+            for (var key in batchRowsLotCheckMap) {
+              lot2LineData.remove(key);
+            }
+            var checkNoDataLotList = common.arrayList();
+            for (var key in lot2LineData) {
+              checkNoDataLotList.add(key);
+            }
+            if (checkNoDataLotList.length > 0) {
+              throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", checkNoDataLotList.toString());
+            }
+          }else {
+            throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", lotArray.toString());
+          }
+        }
+
+        // lineRows.forEach(function (lineRow) {
+        //     // 对出库订单行判断，出库订单行上面的产品类型查询【标准流程->基础数据->物料->物料】根据名称查询，判断第一条数据的一级分类category1中是否包含“组件”字符串，包含则需要生成调拨单。特别的，如果找不到基础数据，也不生成调拨订单行。
+        //     var products = $.queryService.select("md_product_query").eq("name", lineRow.product).findAll();
+        //     if (products.size() > 0 && products[0].category1.indexOf("组件") > -1) {
+        //         var lotArray = common.arrayList();
+        //         lotArray.add(lineRow.lot_no);
+        //         // 调用WMS接口，部分字段解释：DB_ALIAS-仓库；PUTAWAY_ZONE-库区；LOC-库位
+        //         var batchRows = common.eu_wms_search_interface($, null, lotArray);
+        //         if (batchRows.size() > 0) {
+        //             var loc;// 存放WMS中的库位信息
+        //             batchRows.forEach(function (row) {
+        //                 if (batchRows[0].loc) {
+        //                     loc = batchRows[0].loc
+        //                 }
+        //             });
+        //             if (!loc) {
+        //                 throw common.messageTransport($, "message.gen_transfer_order.wms_interface_loc_check", "WMS接口数据中库位为空");
+        //             }
+        //             var ware = $.queryService.select("md_warehouse_location_query").eq("code", batchRows[0].loc).find(); // 查询【标准流程->基础数据->位置->仓库库区】基础数据
+        //             if (ware) {
+        //                 if (ware.supplier_name != data.agent_name) {// 判断承运商是否一致
+        //                     if (!warehouse1) {
+        //                         warehouse1 = ware;
+        //                     }
+        //                     lineArray.add(lineRow);
+        //                 }
+        //             }
+        //             else {
+        //                 throw common.messageTransport($, "message.gen_transfer_order.md_warehouse_check", "WMS接口数据中库位没有维护基础数据");
+        //             }
+        //         }
+        //         else {
+        //             throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", [lineRow.lot_no]);
+        //         }
+        //     }
+        // });
+
         if (lineArray.size() > 0) {
             // 调拨订单头信息赋值：运输段类型-调拨transfer，起运地-取出库订单行的batchWMS接口查询得到的数据的库位；目的地-取出库订单的起运地；其他信息和出库订单一致。
             var orderMap = data;
