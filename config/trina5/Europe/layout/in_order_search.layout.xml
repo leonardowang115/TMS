@@ -42,7 +42,35 @@
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' ){a++;return false}});a==0"/>
     <!-- 删除：已经推送、生成运单不能删除 。推送：已经手工生成运单不能推送。撤销：未推送、或者已生成运单不能撤销。手工发放：已经推送不能手工发放。-->
     <!-- 获取SF文件 -->
-    <button title="获取SF文件" titleCode="layout.in_order_search.get_eu_sf_files" event="action" action="get_eu_sf_files" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/get_eu_sf_files" afterActionEvents="in_order_search.refresh"/>
+    <button title="获取SF文件" titleCode="layout.in_order_search.get_eu_sf_files" event="action" action="get_eu_sf_files" use="lw-button" confirmMessage="Are you sure about the operation?" dialogSize="tiny" permission="in_order_search/action/get_eu_sf_files" afterActionEvents="in_order_search.refresh"/>
+    <!-- 生成入库调拨订单：仅入库订单可用，每个明细仅可以生成一次调拨订单不可重复生成 -->
+    <button title="生成入库调拨订单" titleCode="layout.in_order_search.gen_inbound_transfer_order_open" event="action" action="gen_inbound_transfer_order_open" use="lw-button" permission="in_order_search/action/gen_inbound_transfer_order_open" afterActionEvents="">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var count = 0;
+          $.selection.forEach(function (data){
+            count++;
+            if(data.lane_type != 'Inbound'){
+              ena = false
+            }
+          });
+          if(count > 1){
+            ena = false
+          }
+          ena;
+        ]]>
+      </attribute>
+      <attribute name="auxJs">
+        <![CDATA[
+          var aux = {
+            linesData:$$.in_order_line_innersearch.selection,
+            selectAll:$$.in_order_line_innersearch.selectAll
+          }
+          aux;
+        ]]>
+      </attribute>
+    </button>
     <!-- 发放：非新增状态不允许，未填货代不允许， -->
     <button title="发放" titleCode="layout.in_order_search.in_order_release" event="action" action="in_order_release" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' || !data.agent_name){a++;return false}}); if($.selection.length==0){a++;} a==0"/>
     <!-- <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/> -->
@@ -366,5 +394,46 @@
         <paging use="lw-paging"/>
       </lw-form-card>
     </layout>
+  </lw-panel>
+
+  <lw-panel name="gen_inbound_transfer_order_panel" use="lw-panel" listAutoHeight="true" dialogTitle="生成入库调拨订单" dialogTitleCode="layout.in_order_search.gen_inbound_transfer_order_panel" isPanel="true" isDialog="true" query="in_order_query" dialogSize="tiny" datasetName="gen_inbound_transfer_order_panel">
+      <dataset name="gen_inbound_transfer_order_panel" create="true"/>
+      <!-- <lw-card title="" colspan="24"> -->
+          <lw-form datasetName="gen_inbound_transfer_order_panel" height="400" rowSpanNames="id">
+            <field use="lw-text" name="source_location_name" title="提货地" titleCode="layout.in_order_search.source_location_name" colspan="24" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+            <field use="lw-text" name="dest_location_name" title="目的仓库" titleCode="layout.in_order_search.dest_location_name" colspan="24" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+            <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="24" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" labelWidth="120px" required="true" ignoreNameCheck="true">
+              <attribute name="masterFilter">
+                <![CDATA[
+                <%
+                   var masterFilter = {};
+                   masterFilter.logic = "1";
+                   masterFilter.restrictions=[
+                     {"num":1, "name":"business_area", "restriction":"like", "value":"欧洲"}
+                   ];
+                   return masterFilter;
+                %>
+              ]]>
+              </attribute>
+            </field>
+            <field use="lw-textarea" name="owner_remark" title="备注" titleCode="layout.in_order_search.owner_remark" colspan="24" labelWidth="120px" ignoreNameCheck="true"/>
+          </lw-form>
+          <toolbar use="lw-toolbar">
+              <button name="gen_inbound_transfer_order_panelSubmit" title="确认" use="lw-button" event="action" action="gen_inbound_transfer_order" afterActionEvents="gen_inbound_transfer_order_panel.hidePanel,in_order_search.refresh,in_order_line_innersearch.refresh" fixed="right" noSelection="true">
+                  <attribute name="auxJs">
+                      <![CDATA[
+                         var aux = {
+                           gen_inbound_transfer_order_panel:$$.gen_inbound_transfer_order_panel,
+                           rows:$$.in_order_search.selection,
+                           linesData:$$.in_order_line_innersearch.selection,
+                           selectAll:$$.in_order_line_innersearch.selectAll
+                         }
+                         aux;
+                      ]]>
+                  </attribute>
+              </button>
+              <button name="gen_inbound_transfer_order_panelCancel" title="取消" use="lw-button" rawEvent="gen_inbound_transfer_order_panel.hidePanel" fixed="right"/>
+          </toolbar>
+      <!-- </lw-card> -->
   </lw-panel>
 </layout>

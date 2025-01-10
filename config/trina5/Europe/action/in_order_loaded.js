@@ -549,7 +549,7 @@ actions.shipment_add_order_line = function ($, namespace, request, response) {
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
 
-// 订单创建运单按钮点击方法
+// 欧洲订单获取SF文件按钮
 actions.get_eu_sf_files = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -650,4 +650,148 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
     }
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
+}
+
+
+// 入库订单创建入库调拨订单按钮
+actions.gen_inbound_transfer_order_open = function ($, namespace, request, response) {
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+  var aux = actionData.aux;
+
+  logmsg("rows===============" + rows);
+  logmsg("aux===============" + aux);
+  var linesData = aux.linesData;
+  var selectAll = aux.selectAll;
+
+  var linesDataId = common.arrayList();
+  for (var i = 0; i < linesData.length; i++) {
+    linesDataId.add(linesData[i].id);
+  }
+  var newLinesDataSelect = $.queryService.select("in_order_line").eq("is_inbound_transfer","0");
+  if (selectAll || linesData == null || linesData.length <= 0) {
+    //选择全部
+    newLinesDataSelect = newLinesDataSelect.eq("order_id",rows[0].id);
+  }else {
+    //选择部分
+    newLinesDataSelect = newLinesDataSelect.in("id",linesDataId);
+  }
+  var newLinesData = newLinesDataSelect.findAll();
+
+  if (newLinesData.length <= 0) {
+    throw 'There is no data available to generate transfer orders in the selected Inbound Order'
+  }
+
+  var map = common.hashMap();
+  map.put("source_location_name",null);
+  map.put("dest_location_name",null);
+  map.put("agent_id",null);
+  map.put("agent_name",null);
+  map.put("owner_remark",null);
+
+  response.setCode('dataset')
+  response.appendCode('raw_event')
+  response.appendData({
+    'name': 'gen_inbound_transfer_order_panel',
+    'value': map
+  })
+  response.appendData(common.arrayList({
+    'rawEventName': 'gen_inbound_transfer_order_panel.showDialog',
+    'rawEventData': 'data'
+  }))
+}
+
+// 入库订单创建入库调拨订单按钮
+actions.gen_inbound_transfer_order = function ($, namespace, request, response) {
+  var actionData = request.body;
+  var aux = actionData.aux;
+  logmsg("aux===============" + aux);
+
+  var gen_inbound_transfer_order_panel = aux.gen_inbound_transfer_order_panel;
+  var rows = aux.rows;
+  var linesData = aux.linesData;
+  var selectAll = aux.selectAll;
+  logmsg("gen_inbound_transfer_order_panel===============" + gen_inbound_transfer_order_panel);
+  logmsg("rows===============" + rows);
+  logmsg("linesData===============" + linesData);
+  logmsg("selectAll===============" + selectAll);
+
+  var source_location_name = gen_inbound_transfer_order_panel.source_location_name;
+  var dest_location_name = gen_inbound_transfer_order_panel.dest_location_name;
+  var agent_id = gen_inbound_transfer_order_panel.agent_id;
+  var agent_name = gen_inbound_transfer_order_panel.agent_name;
+  var owner_remark = gen_inbound_transfer_order_panel.owner_remark;
+
+  if (common.isNullOrEmpty(source_location_name)) {
+    throw 'Please fill in the [From Loc Name]';
+  }
+  if (common.isNullOrEmpty(dest_location_name)) {
+    throw 'Please fill in the [Dest Loc Name]';
+  }
+  if (common.isNullOrEmpty(agent_name) || common.isNullOrEmpty(agent_id)) {
+    throw 'Please choose the [Carrier]';
+  }
+
+  var linesDataId = common.arrayList();
+  for (var i = 0; i < linesData.length; i++) {
+    linesDataId.add(linesData[i].id);
+  }
+  var newLinesDataSelect = $.queryService.select("in_order_line").eq("is_inbound_transfer","0");
+  if (selectAll || linesData == null || linesData.length <= 0) {
+    //选择全部
+    newLinesDataSelect = newLinesDataSelect.eq("order_id",rows[0].id);
+  }else {
+    //选择部分
+    newLinesDataSelect = newLinesDataSelect.in("id",linesDataId);
+  }
+  var newLinesData = newLinesDataSelect.findAll();
+
+  if (newLinesData.length > 0) {
+    var newHeadMap = common.hashMap();
+    var countT = $.queryService.select("in_order").eq("data_source_no",rows[0].order_no).findAll();
+    newHeadMap.putAll(rows[0])
+    newHeadMap.remove("id");
+    newHeadMap.put("data_source_no",rows[0].order_no);
+    newHeadMap.put("order_no",rows[0].order_no + 'A' + common.PrefixInteger((countT.length+1),3));
+    newHeadMap.put("ori_lane_type",rows[0].lane_type);
+    newHeadMap.put("lane_type","transfer");
+    newHeadMap.put("data_source","manual");
+    newHeadMap.put("business_type","Transfer");
+    newHeadMap.put("source_location_name",source_location_name);
+    newHeadMap.put("dest_location_name",dest_location_name);
+    newHeadMap.put("agent_id",agent_id);
+    newHeadMap.put("agent_name",agent_name);
+    newHeadMap.put("owner_remark",owner_remark);
+    $.queryService.insert("in_order",newHeadMap);
+
+    var insertLinesData = common.arrayList();
+    var total_qty = 0;
+    var total_volumn = 0;
+    var total_weight = 0;
+    var total_mw = 0;
+    for (var i = 0; i < newLinesData.length; i++) {
+      var map = common.hashMap();
+      map.putAll(newLinesData[i]);
+      newLinesData[i].is_inbound_transfer = "1";
+      map.remove("id");
+      map.remove("order_line_no");
+      map.put("order_id",newHeadMap.id)
+      map.put("order_no",newHeadMap.order_no)
+      map.put("data_source_line_no",newLinesData[i].order_line_no)
+      insertLinesData.add(map)
+
+      total_qty = total_qty + newLinesData[i].qty;
+      total_weight = total_weight + newLinesData[i].weight;
+      total_volumn = total_volumn + newLinesData[i].volumn;
+      total_mw = total_mw + newLinesData[i].line_mw;
+    }
+    $.queryService.batchUpdate("in_order_line",newLinesData,"is_inbound_transfer");
+    $.queryService.batchInsert("in_order_line",insertLinesData);
+    $.queryService.createUpdate("in_order").eq("id",newHeadMap.id).set("total_qty",total_qty).set("total_weight",total_weight).set("total_volumn",total_volumn).set("total_mw",total_mw).update();
+  }else {
+    throw 'There is no data available to generate transfer orders in the selected Inbound Order'
+  }
+
+  response.code = "refresh";
+  response.message = common.messageTransport($, "common.message.success", "操作完成");
 }

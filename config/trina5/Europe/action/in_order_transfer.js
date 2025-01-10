@@ -28,7 +28,7 @@ common.gen_transfer_order = function ($, data, response) {
             if (products.size() > 0 && products[0].category1.indexOf("组件") > -1) {
                 var lotArray = common.arrayList();
                 lotArray.add(lineRow.lot_no);
-                // 调用WMS接口，部分字段解释：DB_ALIAS-仓库；PUTAWAY_ZONE-库区；LOC-库位		
+                // 调用WMS接口，部分字段解释：DB_ALIAS-仓库；PUTAWAY_ZONE-库区；LOC-库位
                 var batchRows = common.eu_wms_search_interface($, null, lotArray);
                 if (batchRows.size() > 0) {
                     var loc;// 存放WMS中的库位信息
