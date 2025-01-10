@@ -79,7 +79,7 @@ httpHandlers.port_address = {
 
              }
           //定义返回数据参数
-          respData.put("Result",'200');
+          respData.put("code",'200');
           respData.put("Message",'操作成功');
          //返回报文
          httpResponse.addHeader('Content-Type', 'application/json');
@@ -93,7 +93,7 @@ httpHandlers.port_address = {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","port_address","交通岗下发接口",jsonText,respData,"MDM")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","port_address","交通港下发接口",jsonText,respData,"MDM")
     }
 }
 httpHandlers.port_address.user = "DEFAULT.ADMIN"
