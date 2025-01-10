@@ -848,9 +848,11 @@
 
   <!-- BPM发货通知-->
   <event_handler namespace="tm_bpm_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_bpm_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  
+
   <!-- SRM装箱资料-->
   <event_handler namespace="tm_pack_information_line" event_name="MODEL_INSERT_BEFORE" handler="tm_pack_information_line_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="tm_pack_information" event_name="MODEL_INSERT_BEFORE" handler="tm_pack_information_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
+  <!-- 欧洲订单-->
+  <event_handler namespace="in_order_line" event_name="MODEL_DELETE_BEFORE" handler="in_order_line_delete" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 </datas>
