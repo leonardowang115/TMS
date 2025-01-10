@@ -83,7 +83,7 @@ common.gen_transfer_order = function ($, data, response) {
               for (var j = 0; j < checkNoDataLotList.length; j++) {
                 errorLotNoMsg = common.isNullOrEmpty(errorLotNoMsg) ? checkNoDataLotList[j] : errorLotNoMsg + "," + checkNoDataLotList[j];
               }
-              throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", errorLotNoMsg);
+              throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", [errorLotNoMsg]);
             }
           }else {
             if (lotArray.length > 0) {
@@ -91,7 +91,7 @@ common.gen_transfer_order = function ($, data, response) {
               for (var j = 0; j < lotArray.length; j++) {
                 errorLotNoMsg = common.isNullOrEmpty(errorLotNoMsg) ? lotArray[j] : errorLotNoMsg + "," + lotArray[j];
               }
-              throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", errorLotNoMsg);
+              throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", [errorLotNoMsg]);
             }
           }
         }
