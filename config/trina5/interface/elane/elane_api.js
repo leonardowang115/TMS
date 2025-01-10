@@ -893,3 +893,77 @@ common.tm_update_sp_and_ob = function($,order_base_no,shipment_no,EventTime,sp_p
     }
 
 }
+
+/**
+ * 亿海蓝海运预警接口
+ */
+actions.elaneOceanWarning = function($, namespace, request, response){
+    var jsonData = request.body.selectedRows[0].body;
+    var rows = JSON.parse(jsonData);
+    rows.forEach(function (row){
+        //遍历预警信息
+        var map=common.hashMap()
+        map.put("alert_id",common.isNullOrEmpty(row.AlertId)?null:row.AlertId)
+        map.put("category",common.isNullOrEmpty(row.Category)?null:row.Category)
+        map.put("alert_type",common.isNullOrEmpty(row.AlertType)?null:row.AlertType)
+        map.put("alert_level",common.isNullOrEmpty(row.AlertLevel)?null:row.AlertLevel)
+        map.put("alert_message",common.isNullOrEmpty(row.AlertMessage)?null:row.AlertMessage)
+        //message_params的信息
+        map.put("query_ids",common.isNullOrEmpty(row.QueryIds)?null:row.QueryIds)
+        map.put("trace_nos",common.isNullOrEmpty(row.TraceNos)?null:row.TraceNos)
+        map.put("scac",common.isNullOrEmpty(row.SCAC)?null:row.SCAC)
+        map.put("vessel",common.isNullOrEmpty(row.Vessel)?null:row.Vessel)
+        map.put("voyage",common.isNullOrEmpty(row.Voyage)?null:row.Voyage)
+        map.put("port_code",common.isNullOrEmpty(row.PortCode)?null:row.PortCode)
+        map.put("port_name",common.isNullOrEmpty(row.PortName)?null:row.PortName)
+        map.put("time_zone",common.isNullOrEmpty(row.TimeZone)?null:row.TimeZone)
+        map.put("container_no",common.isNullOrEmpty(row.ContainerNo)?null:row.ContainerNo)
+        map.put("first_vessel",common.isNullOrEmpty(row.FirstVessel)?null:row.FirstVessel)
+        map.put("first_voyage",common.isNullOrEmpty(row.FirstVoyage)?null:row.FirstVoyage)
+        map.put("second_vessel",common.isNullOrEmpty(row.SecondVessel)?null:row.SecondVessel)
+        map.put("second_voyage",common.isNullOrEmpty(row.SecondVoyage)?null:row.SecondVoyage)
+        map.put("demurrage",common.isNullOrEmpty(row.Demurrage)?null:row.Demurrage)
+        map.put("speed",common.isNullOrEmpty(row.Speed)?null:row.Speed)
+        map.put("arrive_time_p",common.isNullOrEmpty(row.ArriveTime_P) ? null :common.parseDateTime(row.ArriveTime_P, "yyyy-MM-dd HH:mm"))
+        map.put("arrive_time_e",common.isNullOrEmpty(row.ArriveTime_E) ? null :common.parseDateTime(row.ArriveTime_E, "yyyy-MM-dd HH:mm"))
+        map.put("arrive_time_a",common.isNullOrEmpty(row.ArriveTime_A) ? null :common.parseDateTime(row.ArriveTime_A, "yyyy-MM-dd HH:mm"))
+        map.put("departure_time_e",common.isNullOrEmpty(row.DepartureTime_E) ? null :common.parseDateTime(row.DepartureTime_E, "yyyy-MM-dd HH:mm"))
+        map.put("departure_time_p",common.isNullOrEmpty(row.DepartureTime_P) ? null :common.parseDateTime(row.DepartureTime_P, "yyyy-MM-dd HH:mm"))
+        map.put("departure_time_a",common.isNullOrEmpty(row.DepartureTime_A) ? null :common.parseDateTime(row.DepartureTime_A, "yyyy-MM-dd HH:mm"))
+        map.put("first_vessel_arrive_time_e",common.isNullOrEmpty(row.FirstVesselArrivalTime_E) ? null :common.parseDateTime(row.FirstVesselArrivalTime_E, "yyyy-MM-dd HH:mm"))
+        map.put("first_vessel_arrive_time_a",common.isNullOrEmpty(row.FirstVesselArrivalTime_A) ? null :common.parseDateTime(row.FirstVesselArrivalTime_A, "yyyy-MM-dd HH:mm"))
+        map.put("second_vessel_arrive_time_e",common.isNullOrEmpty(row.SecondVesselArrivalTime_E) ? null :common.parseDateTime(row.SecondVesselArrivalTime_E, "yyyy-MM-dd HH:mm"))
+        map.put("second_vessel_arrive_time_a",common.isNullOrEmpty(row.SecondVesselArrivalTime_A) ? null :common.parseDateTime(row.SecondVesselArrivalTime_A, "yyyy-MM-dd HH:mm"))
+        map.put("discharge_time",common.isNullOrEmpty(row.DischargeTime) ? null :common.parseDateTime(row.DischargeTime, "yyyy-MM-dd HH:mm"))
+        map.put("out_gate_time",common.isNullOrEmpty(row.OutGateTime) ? null :common.parseDateTime(row.OutGateTime, "yyyy-MM-dd HH:mm"))
+        map.put("in_gate_time",common.isNullOrEmpty(row.InGateTime) ? null :common.parseDateTime(row.InGateTime, "yyyy-MM-dd HH:mm"))
+        if(row.AlertType=='7'){
+            map.put("event_type",common.isNullOrEmpty(row.EventType)?null:(row.EventType==0?"停止":(row.EventType==1?"低速航行":(row.EventType==2?"正常航行":"高速航行"))))
+        }else if(row.AlertType=='8'){
+            map.put("event_type",common.isNullOrEmpty(row.EventType)?null:(row.EventType==0?"海峡区":(row.EventType==1?"运河区":"海盗区")))
+        }else if(row.AlertType=='10'){
+            map.put("event_type",common.isNullOrEmpty(row.EventType)?null:(row.EventType==0?"航线预计轨迹与台风重合":(row.EventType==1?"船舶在台风区域":"未来停靠的港口有台风")))
+        }
+        map.put("event_description",common.isNullOrEmpty(row.EventDescription)?null:row.EventDescription)
+        map.put("date_time",common.isNullOrEmpty(row.DateTime) ? null :common.parseDateTime(row.DateTime, "yyyy-MM-dd HH:mm"))
+        map.put("lon",common.isNullOrEmpty(row.Lon)?null:row.Lon)
+        map.put("lat",common.isNullOrEmpty(row.Lat)?null:row.Lat)
+        map.put("location_name",common.isNullOrEmpty(row.LocationName)?null:row.LocationName)
+        map.put("location_code",common.isNullOrEmpty(row.LocationCode)?null:row.LocationCode)
+        map.put("date_type",common.isNullOrEmpty(row.DateType)?null:row.DateType)
+        map.put("area_id",common.isNullOrEmpty(row.AreaId)?null:row.AreaId)
+        map.put("area_name",common.isNullOrEmpty(row.AreaName)?null:row.AreaName)
+        map.put("congestion_index",common.isNullOrEmpty(row.CongestionIndex)?null:row.CongestionIndex)
+        map.put("estimated_waiting_time",common.isNullOrEmpty(row.EstimatedWaitingTime) ? null :common.parseDateTime(row.EstimatedWaitingTime, "yyyy-MM-dd HH:mm"))
+        map.put("stay_anchor_num",common.isNullOrEmpty(row.StayAnchorNum)?null:row.StayAnchorNum)
+        map.put("stay_berth_num",common.isNullOrEmpty(row.StayBerthNum)?null:row.StayBerthNum)
+        map.put("stay_anchor_duration",common.isNullOrEmpty(row.StayAnchorDuration)?null:row.StayAnchorDuration)
+        map.put("StayBerthDuration",common.isNullOrEmpty(row.StayBerthDuration)?null:row.StayBerthDuration)
+        map.put("lat_eta",common.isNullOrEmpty(row.LastETA) ? null :common.parseDateTime(row.LastETA, "yyyy-MM-dd HH:mm"))
+        map.put("eta",common.isNullOrEmpty(row.ETA) ? null :common.parseDateTime(row.ETA, "yyyy-MM-dd HH:mm"))
+
+    })
+    response.code = "200";
+    response.message = "";
+    common.tmElaneInputInterfaceLog($, jsonData, response, "elaneOceanWarning", "亿海蓝_海运_预警");
+}

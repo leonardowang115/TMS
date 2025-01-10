@@ -196,6 +196,7 @@
   <choice category="lane_type" seq="100" value="4" label="海外当地" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="lane_type" seq="100" value="5" label="空运段" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="lane_type" seq="100" value="6" label="铁运段" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="lane_type" seq="100" value="7" label="国际陆运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 结算单、对账单、异常管理、费用审批等-审批状态 -->
   <choice category="audit_status" seq="100" value="TRINA.SH_FIN_NEW" label="待审核" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_SERV_APPROVED" label="承运商通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -825,6 +826,33 @@
   <choice category="srmStatus" seq="100" value="U" label="修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="srmStatus" seq="100" value="I" label="新增" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="srmStatus" seq="100" value="Y" label="已推送" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--亿海蓝预警分类-->
+  <choice category="elane_warn_category" seq="100" value="0" label="物流可视" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_category" seq="100" value="1" label="船舶事件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--亿海蓝预警类型-->
+  <choice category="elane_warn_type" seq="100" value="0" label="计划船期推迟预警" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="1" label="开船日期推迟预警" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="2" label="中转港头程船延误预警" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="3" label="中转港二程船延误预警" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="4" label="运输超期预警" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="5" label="目的港滞港预警" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="6" label="未返还集装箱预警" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="7" label="船速变化" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="8" label="区域监控" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="9" label="起运港未上船监控" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="10" label="台风监控" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="11" label="塞港预警" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="12" label="订阅提单塞港预警" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="13" label="中转港未上船监控" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_type" seq="100" value="14" label="ETA变化" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--亿海蓝预警级别-->
+  <choice category="elane_alter_level" seq="100" value="0" label="绿色正常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_alter_level" seq="100" value="1" label="黄色提醒" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_alter_level" seq="100" value="2" label="红色警告" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_alter_level" seq="100" value="3" label="白色无需关注" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--亿海蓝预警时间类型-->
+  <choice category="elane_warn_time_type" seq="100" value="A" label="实际" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="elane_warn_time_type" seq="100" value="E" label="预计" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
