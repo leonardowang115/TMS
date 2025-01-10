@@ -6,5 +6,5 @@
 
     <join fetch="code,name,description,province,city" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地ID"/>
     <join fetch="code,name,description,province,city" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地ID"/>
-    <join fetch="code,route" localKey="port_of_dest_location_id" model="md_location" name="portofd" referKey="id" title="目的港ID"/>
+    <join fetch="code,route,name" localKey="port_of_dest_location_id" model="md_location" name="portofd" referKey="id" title="目的港ID"/>
 </query>
