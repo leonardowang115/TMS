@@ -1,11 +1,11 @@
 function logmsg(msg) {
     common.getLogger("**********cost_center_interface.js**********").info(msg);
 }
-/**PBI产品族接口
- * TMS定时任务获取产品族数据，并保存到TMS。
+/**成本中心
+ * TMS定时任务获取成本中心，并保存到TMS。
  **/
 tasks.get_cost_center = function($) {
-    // 记录获取汇率信息日志的开始
+    // 记录获取成本中心信息日志的开始
     logmsg("==================get_cost_center==========开始======");
 
     try {
@@ -20,7 +20,7 @@ tasks.get_cost_center = function($) {
 
         // 初始化页码为第1页
         var page = 1;
-        // 开始查询第1页的汇率信息
+        // 开始查询第1页的成本中心信息
         erp_data_map.put("pageNum", page);
         erp_data_map.put("pageSize", "1000");
         erp_data_map.put("last_update_date_from", last_update_date_from);
