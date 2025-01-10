@@ -70,7 +70,7 @@ actions.bpm_shipping_advice_interface = function($, namespace, request, response
 
 
     // 插入接口日志
-    common.insertInterfaceLogCommon ($,"tm_bpm_interface_log","material_distribution","MDM物料下发",jsonData,response,"BPM")
+    common.insertInterfaceLogCommon ($,"tm_bpm_interface_log","bpm_shipping_advice","BPM发货通知同步",jsonData,response,"BPM")
 
 }
 //创建bpm发货通知头map
