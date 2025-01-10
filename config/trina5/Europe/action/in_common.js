@@ -191,21 +191,21 @@ var FileInputStream = Java.type("java.io.FileInputStream");
 var ByteArrayOutputStream = Java.type("org.apache.tomcat.util.http.fileupload.ByteArrayOutputStream");
 var MimetypesFileTypeMap = Java.type("javax.activation.MimetypesFileTypeMap");
 var BASE64Encoder = Java.type("sun.misc.BASE64Encoder");
-// 通过url获取文件，保存文件到服务器，返回符合upload-file格式的文件代码
-common.downloadFileByUrl = function ($, url) {
-    var httpResponse = common.httpRequest.get(url).connectionTimeout(5000).timeout(5000).send();
-    var bytes = httpResponse.bodyBytes();
-    var Document = Java.type("logwire.web.service.document.Document");
-    var content_disposition = httpResponse.header("Content-Disposition");
-    var fileName = "url文件";
-    if (content_disposition) {
-        fileName = content_disposition.split(";")[1].split("=")[1];
-    }
-
-    var document = new Document(fileName, bytes, httpResponse.header("Content-Type"));
-    var code = $.documentService.save(document);
-    return fileName + "=" + code;
-}
+// // 通过url获取文件，保存文件到服务器，返回符合upload-file格式的文件代码
+// common.downloadFileByUrl = function ($, url) {
+//     var httpResponse = common.httpRequest.get(url).connectionTimeout(5000).timeout(5000).send();
+//     var bytes = httpResponse.bodyBytes();
+//     var Document = Java.type("logwire.web.service.document.Document");
+//     var content_disposition = httpResponse.header("Content-Disposition");
+//     var fileName = "url文件";
+//     if (content_disposition) {
+//         fileName = content_disposition.split(";")[1].split("=")[1];
+//     }
+//
+//     var document = new Document(fileName, bytes, httpResponse.header("Content-Type"));
+//     var code = $.documentService.save(document);
+//     return fileName + "=" + code;
+// }
 
 // 加密引用相关jar包
 var Mac = Java.type("javax.crypto.Mac");
