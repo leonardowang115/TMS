@@ -79,10 +79,10 @@ common.gen_transfer_order = function ($, data, response) {
               checkNoDataLotList.add(key);
             }
             if (checkNoDataLotList.length > 0) {
-              throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", checkNoDataLotList.toString());
+              throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", checkNoDataLotList);
             }
           }else {
-            throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", lotArray.toString());
+            throw common.messageTransportArgs($, "message.gen_transfer_order.wms_interface_check", "当前库存查不到该lot（{0}）。", lotArray);
           }
         }
 
