@@ -816,11 +816,11 @@
   <choice category="elaneFenceStatus" seq="100" value="2" label="更新成功" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="elaneFenceStatus" seq="100" value="3" label="地点待同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--SRM国内国际所有费率-->
-  <choice category="srmAllRate" seq="100" value="0" label="国内陆运费率" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="srmAllRate" seq="100" value="1" label="国际拖车费率" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="srmAllRate" seq="100" value="2" label="国际起运港杂费" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="srmAllRate" seq="100" value="3" label="国际运费(海陆空)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="srmAllRate" seq="100" value="4" label="国际目的港费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="srmAllRate" seq="100" value="国内陆运费率" label="国内陆运费率" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="srmAllRate" seq="100" value="国际拖车费率" label="国际拖车费率" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="srmAllRate" seq="100" value="国际起运港杂费" label="国际起运港杂费" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="srmAllRate" seq="100" value="国际运费(海陆空)" label="国际运费(海陆空)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="srmAllRate" seq="100" value="国际目的港费用" label="国际目的港费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
  <!--SRM接口状态-->
   <choice category="srmStatus" seq="100" value="U" label="修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="srmStatus" seq="100" value="I" label="新增" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -836,9 +836,11 @@
   <!-- EU -->
   <event_handler namespace="in_order" event_name="MODEL_DELETE_BEFORE" handler="in_order_delete" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="in_shipment_line" event_name="MODEL_DELETE_BEFORE" handler="in_shipment_line_delete" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <!--基础数据
-  <event_handler namespace="md_carrier_query" event_name="QUERY_INSERT_BEFORE" handler="md_carrier_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />-->
-  <!-- 运输订单 -->
+  <!--基础数据-->
+  <event_handler namespace="md_warehouse_location_query" event_name="QUERY_INSERT_BEFORE" handler="tm_warehouse_location_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="md_warehouse_location_query" event_name="QUERY_UPDATE_BEFORE" handler="tm_warehouse_location_update_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="md_transportation_query" event_name="QUERY_INSERT_BEFORE" handler="tm_transportation_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="md_transportation_query" event_name="QUERY_UPDATE_BEFORE" handler="tm_transportation_update_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="tm_order_release_query" event_name="QUERY_DELETE_BEFORE" handler="tmOrderReleaseQueryDeleteBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 运力需求-->
   <event_handler namespace="tm_transaction_demand_query" event_name="QUERY_INSERT_BEFORE" handler="insert_transaction_demand_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

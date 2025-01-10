@@ -18,7 +18,7 @@ common.synchronized_sign_to_salesforce = function ($, soNumberList) {
        returnM = result.data
     }
      //调用过公共日志接口方法
-    common.insertInterfaceLogCommon ($,"tm_interface_log","sign_result_to_wms","TMS签收结果下发WMS接口", common.toJson(map), result, "Salesforce")
+    common.insertInterfaceLogCommon ($,"tm_interface_log","sign_result_to_wms","TMS同步单签状态接口", common.toJson(map), result, "Salesforce")
     return returnM; 
 }
 
