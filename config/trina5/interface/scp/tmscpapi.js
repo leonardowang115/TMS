@@ -1003,7 +1003,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
             if (common.isNullOrEmpty(line.dest_contact_name) || common.isNullOrEmpty(line.dest_contact_tel) || common.isNullOrEmpty(line.dest_location_province) || common.isNullOrEmpty(line.dest_location_city) || common.isNullOrEmpty(line.dest_location_detail)){
                 throw  "国内订单:签收人/联系方式/收货省份/收货城市/收货联系地址都不能为空！"
             }
-            dest_location_return_map= common.get_dest_location_id_inland($,checkCityMap,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,item.customer,line.dest_location_province,line.dest_location_city,item.channel)
+            dest_location_return_map= common.get_dest_location_id_inland($,provinceCityDataMap,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,item.customer,line.dest_location_province,line.dest_location_city,item.channel)
         }else{
             if (line.inco_term=="DDP" || line.inco_term=="DAP"){
               if (!common.isNullOrEmpty(line.dest_contact_name) || !common.isNullOrEmpty(line.dest_contact_tel) || !common.isNullOrEmpty(line.dest_location_detail)){
@@ -1051,7 +1051,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
 }
 
 //获取dest_location_gid(入参包含收货联系人contacts、收货联系电话tel、收货详细地址detail_address,customer客户名称,省份province,城市city,channel销售类型)
-common.get_dest_location_id_inland=function($,checkCityMap,contacts,tel,detail_address,customer,province,city,channel){
+common.get_dest_location_id_inland=function($,provinceCityDataMap,contacts,tel,detail_address,customer,province,city,channel){
   var list=$.queryService.select("md_location_with_contact_query")
   var return_map = common.hashMap();
   var update_list=common.arrayList()
@@ -1162,12 +1162,12 @@ common.get_dest_location_id_inland=function($,checkCityMap,contacts,tel,detail_a
               insert_map.put("tbu",'1');
               insert_map.put("mmbu",'1');
               insert_map.put("esbu",'1');
-              insert_map.put("country_code",checkCityMap.country_code);
-              insert_map.put("country",checkCityMap.country);
-              insert_map.put("province_code",checkCityMap.province_code);
-              insert_map.put("province",checkCityMap.province);
-              insert_map.put("city",checkCityMap.city_code);
-              insert_map.put("city",checkCityMap.city);
+              insert_map.put("country_code",provinceCityDataMap.country_code);
+              insert_map.put("country",provinceCityDataMap.country);
+              insert_map.put("province_code",provinceCityDataMap.province_code);
+              insert_map.put("province",provinceCityDataMap.province);
+              insert_map.put("city",provinceCityDataMap.city_code);
+              insert_map.put("city",provinceCityDataMap.city);
               insert_map.put("description",detail_address);
               $.queryService.insert("md_location",insert_map);
               return_map.put("id",insert_map.id)
