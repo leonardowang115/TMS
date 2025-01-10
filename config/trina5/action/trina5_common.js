@@ -4,6 +4,7 @@ function logmsg(msg) {
 var Collections = Java.type("java.util.Collections");
 //接口插入日志日志表公共方法
 common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,interfaceName,jsonData,response,external_system){
+  $.doInNewThreadWithoutResult(function() {
     var interfaceLogMap = common.hashMap();
     if(response.code == "200"){//调用成功
         interfaceLogMap.put("interface_status", "10");
@@ -21,6 +22,7 @@ common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,in
     interfaceLogMap.put("interface_way", "接收");	//接口方式
 
     $.queryService.insert(interfaceTableName, interfaceLogMap);
+  })
 }
 
 //为空判断公共方法:判断一个对象是否为 null(如果是字符串的话,还判断其是否为空白字符串）
