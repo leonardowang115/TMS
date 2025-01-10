@@ -48,6 +48,7 @@
         <dateTime  name="plan_shipment_time" titleCode="model.tm_shipment_event.plan_shipment_time" nullable="true" primaryKey="false" verboseName="预计装船时间"/>
         <dateTime  name="actual_shipment_time" titleCode="model.tm_shipment_event.actual_shipment_time" nullable="true" primaryKey="false" verboseName="实际装船日期"/>
         <dateTime  name="destination_pickup_time" titleCode="model.tm_shipment_event.destination_pickup_time" nullable="true" primaryKey="false" verboseName="目的港提箱时间(提重箱)"/>
+
         <dateTime  name="back_empty_box_time" titleCode="model.tm_shipment_event.back_empty_box_time" nullable="true" primaryKey="false" verboseName="还空箱时间"/>        
         <dateTime  name="arrive_customer_time" titleCode="model.tm_shipment_event.arrive_customer_time" nullable="true" primaryKey="false" verboseName="到达客户时间"/>        
         <dateTime  name="customer_sign_time" titleCode="model.tm_shipment_event.customer_sign_time" nullable="true" primaryKey="false" verboseName="客户签收时间"/>                
@@ -79,7 +80,7 @@
         <string decimalPlaces="0" length="200" name="report_location" nullable="true" primaryKey="false" verboseName="上报地点" titleCode="model.tm_shipment_event.report_location"/>
         <string decimalPlaces="0" length="200" name="report_explain" nullable="true" primaryKey="false" verboseName="上报说明" titleCode="model.tm_shipment_event.report_explain"/>
         <dateTime name="expected_arrive_time" nullable="true" primaryKey="false" verboseName="预计到达时间" titleCode="model.tm_shipment_event.expected_arrive_time"/>
-        <dateTime name="LIFTING_BOX_TIME" nullable="true" primaryKey="false" verboseName="提重箱时间" titleCode="model.tm_shipment_event.lifting_box_time"/>
+        <dateTime name="lifting_box_time" nullable="true" primaryKey="false" verboseName="提重箱时间" titleCode="model.tm_shipment_event.lifting_box_time"/>
 
     </fields>
 </model>
