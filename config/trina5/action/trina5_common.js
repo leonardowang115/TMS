@@ -2,6 +2,15 @@ function logmsg(msg) {
   common.getLogger("**********trina5_common.js**********").info(msg);
 }
 var Collections = Java.type("java.util.Collections");
+//根据图片url获取文件流
+var ApplicationException = Java.type("logwire.core.exceptions.ApplicationException");
+var Document = Java.type("logwire.web.service.document.Document");
+var HttpURLConnection = Java.type("java.net.HttpURLConnection");
+var ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream");
+
+var InputStream = Java.type("java.io.InputStream");
+var Url = Java.type("java.net.URL");
+
 //接口插入日志日志表公共方法
 common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,interfaceName,jsonData,response,external_system){
   $.doInNewThreadWithoutResult(function() {
