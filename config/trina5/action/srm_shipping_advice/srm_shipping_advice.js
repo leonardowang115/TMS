@@ -21,6 +21,19 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                  var args= [number];
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
+                 //判断提货地是否存在(详细地址)12/03
+                var orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
+                if(orgLocation.size()==0){
+                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest")
+                }
+                  //查询联系人
+                var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
+                    row.put("dest_id",orgLocation.get(0).id);
+                    row.put("dest_name",orgLocation.get(0).name);
+                    row.put("dest_detail",row.dest_detail);
+                    row.put("dest_contact",contList.size()==0?"":contList.get(0).name);
+                    row.put("phone",contList.size()==0?"":contList.get(0).phone);
+                    row.put("email",contList.size()==0?"":contList.get(0).email);
                 var totleVolume=0,totleWeight=0;totlePlastic=0;
                 var lineMap=common.hashMap();//明细map
                 lineMap.put("rows",line);
@@ -35,6 +48,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                                      .eq("batch_no",row.batch_no).isNull("is_already").findAll();
               packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
+                  aux.put("business_type",row.business_type);
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -79,7 +93,21 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                  var args= [number];
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
-                var totleVolume=0,totleWeight=0;totlePlastic=0;
+                 //判断提货地是否存在(详细地址)12/03
+                 var orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
+                 if(orgLocation.size()==0){
+                    var args= [number];
+                   throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest")
+                 }
+                //查询联系人
+              var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
+                 row.put("dest_id",orgLocation.get(0).id);
+                 row.put("dest_name",orgLocation.get(0).name);
+                 row.put("dest_detail",row.dest_detail);
+                 row.put("dest_contact",contList.size()==0?"":contList.get(0).name);
+                 row.put("phone",contList.size()==0?"":contList.get(0).phone);
+                 row.put("email",contList.size()==0?"":contList.get(0).email);
+             var totleVolume=0,totleWeight=0;totlePlastic=0;
                 insertMap.put("header",row);//头
                 logger.info("导入之前的数据为==="+common.toJson(insertMap))
                 //查询明细和头数据
@@ -90,6 +118,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                                      .eq("batch_no",row.batch_no).isNull("is_already").findAll();
               packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
+                  aux.put("business_type",row.business_type);
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -128,9 +157,11 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
     var totleVolume=0,totleWeight=0;totlePlastic=0;
         //根据主表的批次+项目，查找装箱资料的数据，进行匹配添加
         lines.forEach(function(row){
-              if(mian.project_code==row.project_code  && mian.batch_no==row.batch_no){
+             // 因为存在为空的项目代码，暂时不效验项目代码。mian.project_code==row.project_code  && 
+              if(mian.batch_no==row.batch_no){
                 logger.info("111====="+mian.project_code+"==="+row.project_code)
-                row.put("sale_notices_id",mian.id);                
+                row.put("sale_notices_id",mian.id);
+                row.put("business_type",row.business_type);                
                 $.queryService.insert("tm_srm_packing", row); //插入头表
                 //查询装箱资料明细数
                var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
