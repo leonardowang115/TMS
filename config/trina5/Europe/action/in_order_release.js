@@ -1,3 +1,6 @@
+function logmsg(msg) {
+    common.getLogger("in_order_release.js").info(msg);
+}
 // 欧洲订单发放方法集合
 
 var HTTPREQUEST = Java.type("jodd.http.HttpRequest");
