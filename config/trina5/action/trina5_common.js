@@ -349,3 +349,24 @@ common.downloadFileByUrlCommon = function($,urlpath) {
   logmsg("=========document1========" + document1);
   return filename_code;
 }
+
+common.getStreamByUrlPath = function(urlpath){
+  var url = new Url(urlpath);
+  logmsg("=========url========")
+  //打开url链接
+  var conn = url.openConnection();
+  logmsg("=========conn========")
+  conn.setDoOutput(true);
+  conn.setDoInput(true);
+  conn.setConnectTimeout(80000);
+  conn.setReadTimeout(80000);
+  conn.setUseCaches(false);
+  conn.connect();
+  //输入流
+  // var inStream = conn.getInputStream();
+  // var count = conn.getContentLength();
+  // var contentType = conn.getContentType();
+  //返回
+  logmsg("=========return========")
+  return conn;
+}
