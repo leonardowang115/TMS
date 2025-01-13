@@ -66,8 +66,6 @@ common.gen_transfer_order = function ($, data, response) {
                 }else {
                   throw common.messageTransport($, "message.gen_transfer_order.wms_interface_loc_check", "WMS接口数据中库位为空");
                 }
-              }else {
-                continue;
               }
             })
             //检查是否有lotNo未查询到wms数据，有则报错--batchRowsLotCheckMap-WMS数据;lot2LineData-全
