@@ -10,6 +10,9 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
     var lines;
     var message='';
     var insert_map=common.hashMap() //插入的map构造
+    var lines_tdl_map=common.hashMap() ;
+    var updateList = common.arrayList();
+
     var count=0
     //对每一条数据进行操作
     for (var i = 0; i < rows.length; i++) {
@@ -29,11 +32,22 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
             }
         }
             try {
+                var dest_list=$.queryService.select("md_location").eq("name",lines[0].dest_location_name).findAll();
+                var source_list=$.queryService.select("md_location").eq("name",lines[0].source_location_name).findAll();
+                logmsg("=======dest_list====" + dest_list[0].description)
                 insert_map.put("header",row)
-                var lines_map=common.hashMap()
+                 var lines_map=common.hashMap()
                 lines_map.put("rows",lines)
                 insert_map.put("lines",lines_map)
                 $.queryService.insert("tm_transaction_demand_query", insert_map)
+                lines_tdl_map.put("source_location_description",source_list[0].description)
+                lines_tdl_map.put("dest_location_description",dest_list[0].description)
+                lines[i].dest_location_description = dest_list[0].description;
+                lines[i].source_location_description = source_list[0].description;
+                updateList.add(lines[i]);
+                if(updateList.length>0){
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
+                }
             } catch (e) {
                 // logmsg("=======e====" + e);
                 // logmsg("=======e1====" + e.msg);
@@ -79,9 +93,6 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
         if(lines[0].equipment_code!='AIR'){
             throw '运输类型为AIR时,车型/箱型只能为AIR'
         }
-    }
-    if(common.isNullOrEmpty(row.is_attachment_bidding)){
-        throw '是否附件标不能为空'
     }
     if (!common.isNullOrEmpty(message)) {
         //response.message = message

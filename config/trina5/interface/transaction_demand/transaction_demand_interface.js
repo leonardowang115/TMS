@@ -1,7 +1,7 @@
 function logmsg(msg) {
-    common.getLogger("**********transaction_demand_api.js**********").info(msg);
+    common.getLogger("**********transaction_demand_interface.js**********").info(msg);
 }
-//运力需求反馈接口方法
+//运力需求同步口方法
 common.build_transaction_demand_information = function($,datas){
     logmsg("=======build_transaction_demand=======" + datas)
     var json_data = common.arrayList();
@@ -117,4 +117,55 @@ function create_transaction_demand_lines($,lines) {
         list.add(map)
     })
     return list
+}
+
+//运力需求状态反馈接口
+/**
+ * 运力需求结果反馈接口
+ * SRM调用TMS接口，实时同步运力需求寻源状态
+ *
+ **/
+actions.transaction_demand_result_feedback = function($, namespace, request, response){
+    var jsonData = request.body.selectedRows[0].body;
+    var rows = JSON.parse(jsonData);
+    var message;
+    var code;
+    logmsg("-----------rows---------"+ common.toJson(rows))
+    logmsg("-----------rows---------"+ common.toJson(rows.operatorType))
+    try{
+        json_list.forEach(function(json_map){
+            var message=""
+            var result_map=common.hashMap()
+            json_map = JSON.parse(json_map)
+            if (common.isNullOrEmpty(json_map.transaction_demand_line_no)) {
+                message=  '运力需求明细行号不能为空'
+            }
+            if (common.isNullOrEmpty(json_map.srmStatus)) {
+                message= '状态不能为空'
+            }
+            var transaction_demand_line_no=json_map.transaction_demand_line_no;
+            var srmStatus=json_map.srmStatus;
+            var list=$.queryService.select("transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).findAll();
+        if(list.length<=0){
+            message= '运力需求明细不存在'
+        }else{
+            $.queryService.createUpdate("transaction_demand_line").eq("transaction_demand_line_no", list[0].transaction_demand_line_no)
+            .set("srmStatus", srmStatus)
+
+            .update()
+
+        }
+        })
+        response.code = code;
+        response.message = message;
+    }catch (e) {
+        // 异常处理
+        response.code ="400";
+        response.message = e;
+    }
+
+
+    // 插入接口日志
+    common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","material_distribution","MDM物料下发",jsonData,response,"MDM")
+
 }

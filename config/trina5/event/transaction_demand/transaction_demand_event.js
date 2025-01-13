@@ -340,7 +340,7 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
 
         }
         if (!common.isNullOrEmpty(lines[0].source_location_name)){
-            var list=$.queryService.select("location").eq("location_xid",lines[0].source_location_name).findAll();
+            var list=$.queryService.select("md_location").eq("name",lines[0].source_location_name).findAll();
             if (list.length<=0){
                 throw '起始地填写不正确,请检查或维护基础数据;'
             }
@@ -349,7 +349,7 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
         }
 
         if (!common.isNullOrEmpty(lines[0].dest_location_name)){
-            var list=$.queryService.select("location").eq("location_xid",lines[0].dest_location_name).findAll();
+            var list=$.queryService.select("md_location").eq("name",lines[0].dest_location_name).findAll();
             if (list.length<=0){
                 throw '目的地填写不正确,请检查或维护基础数据;'
             }
@@ -357,7 +357,7 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
             throw '目的地不能为空;'
         }
         if (!common.isNullOrEmpty(lines[0].product_name)){
-            var list=$.queryService.select("md_product").eq("code",lines[0].product_name).findAll();
+            var list=$.queryService.select("md_product").eq("name",lines[0].product_name).findAll();
             if (list.length<=0){
                 throw '货物名称不正确,请检查或维护基础数据;'
             }

@@ -70,7 +70,7 @@
                 <attribute name="copyFrom" value="name"/>
                 <attribute name="copyTo" value="inco_term"/>
             </field>
-            <field name="max_model" title="最大车型" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_tbu_transaction_demand_page.max_model" ignoreNameCheck="true" api="md_equipment_truck_query/auto" selectionOnly="true" enabled="true" required="true">
+            <field name="max_model" title="最大车型" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_tbu_transaction_demand_page.max_model" ignoreNameCheck="true" api="md_equipment_truck_query/auto" selectionOnly="true" enabled="true" required="false">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="name"/>
                 <attribute name="copyTo" value="max_model"/>
@@ -85,8 +85,8 @@
             <field use="lw-list-date" name="start_time" title="运输开始时间" titleCode="layout.tm_tbu_transaction_demand_page.start_time" width="100" type="date"/>
             <field use="lw-list-date" name="end_time" title="运输截至时间" titleCode="layout.tm_tbu_transaction_demand_page.end_time" width="100" type="date"/>
             <field use="lw-list-date" name="require_etd" title="客户要求ETD" titleCode="layout.tm_tbu_transaction_demand_page.require_etd" width="100" type="date"/>
-            <field use="lw-list-text" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_tbu_transaction_demand_page.require_eta_port" width="150" />
-            <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_tbu_transaction_demand_page.require_eta_site" width="150" />
+            <field use="lw-list-date" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_tbu_transaction_demand_page.require_eta_port" width="150" />
+            <field use="lw-list-date" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_tbu_transaction_demand_page.require_eta_site" width="150" />
             <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_tbu_transaction_demand_page.label" width="100"/>
             <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_tbu_transaction_demand_page.remark" width="100"/>
             <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_tbu_transaction_demand_page.special_requirements_attachment" shadowColumn="true"  limit="1"/>
