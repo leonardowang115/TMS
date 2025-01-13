@@ -853,6 +853,13 @@
   <!--亿海蓝预警时间类型-->
   <choice category="elane_warn_time_type" seq="100" value="A" label="实际" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="elane_warn_time_type" seq="100" value="E" label="预计" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
+  <!-- 运输订单生成来源 -->
+  <choice category="or_generate_source" seq="100" value="input" label="人工导入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="or_generate_source" seq="100" value="scp" label="SCP发货通知" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="or_generate_source" seq="100" value="bpm" label="发货通知" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="or_generate_source" seq="100" value="srm" label="srm发货通知" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="or_generate_source" seq="100" value="ob" label="基础订单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

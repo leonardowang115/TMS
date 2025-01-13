@@ -500,6 +500,7 @@ common.bpmCreateOrderRelease=function ($,head,line) {
     order_release_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_release_map.put("execute_bu",head.execute_bu);  //bu
     order_release_map.put("data_source",head.data_source);  //来源
+    order_release_map.put("or_generate_source","bpm");  //运输订单生成来源
     $.queryService.insert("tm_order_release",order_release_map);
     return order_no;
 }

@@ -950,6 +950,7 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
             oreMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
             oreMap.put("is_free",adviceDate.is_free);//是否免费
             oreMap.put("execute_bu","TBU");//默认bo
+            oreMap.put("or_generate_source","srm");//运输订单生成来源
          //===写入运输订单表===
           $.queryService.insert("tm_order_release", oreMap);   
          //写入明细表,根据车次查询托盘信息

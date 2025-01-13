@@ -2992,6 +2992,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("m_eta",tmOrderBaseDataBase.m_eta);//母船预计到港时间
   order_release_map.put("f_etd",tmOrderBaseDataBase.f_etd);//驳船预计开船时间
   order_release_map.put("f_eta",tmOrderBaseDataBase.f_eta);//驳船预计到港时间
+  order_release_map.put("or_generate_source","ob");//运输订单生成来源
   // order_release_map.put("support_line",tmOrderBaseDataBase.support_line);//线路-弃用
   $.queryService.insert("tm_order_release",order_release_map);
 
