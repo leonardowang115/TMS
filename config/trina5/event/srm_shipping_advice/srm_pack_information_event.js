@@ -11,7 +11,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
    logger.info(common.toJson(data));
     //新增业务，判断提货地是否存在(详细地址)12/03
     var orgLocation = $.queryService.select("md_location").eq("description",data.source_location_name).findAll();
-    if(orgLocation.size==0){
+    if(orgLocation.size()==0){
        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty")
     }else{
         event.data.data.source_location_id=orgLocation.get(0).id;

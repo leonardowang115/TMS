@@ -34,18 +34,71 @@ common.order_so_qty_check = function ($, order_no) {
     var resultMap = common.hashMap();
     resultMap.sucess = true;
     resultMap.message = "";
-    var so_sql = "select so_no, so_qty, order_qty from ( select ol.so_no, sum(ol.qty) order_qty from tri_in_order_line ol left join tri_in_order b1 on b1.id = ol.order_id where (b1.status in ( 'Loading', 'Loaded', 'Released' ) or b1.order_no = '" + order_no + "') and ol.so_no in( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by ol.so_no ) t1 left join ( select b2.order_number, sum(ordered_quantity) so_qty from tri_tm_so_order_line sol left join tri_tm_so_order b2 on b2.header_id = sol.header_id where b2.order_number in ( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by b2.order_number ) b3 on t1.so_no = b3.order_number";
-    var soRows = $.jdbcTemplate.queryForList(so_sql); // 查询数据
-    common.getLogger("***日志示例***").info("soRows:" + common.toJson(soRows));
-    soRows.forEach(function (soRow) {
-        if (!soRow.so_qty) {
-            resultMap.sucess = false;
-            resultMap.message += common.messageTransport($, "message.so_qty_check.so_exists", [soRow.so_no], "未找到SO[{0}]。");
-        } else if (soRow.so_qty < soRow.order_qty) {
-            resultMap.sucess = false;
-            resultMap.message += common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");
+
+    //1、获取订单下所有SO，并查询SO数据，有则获取id，无则根据SO查询接口获取id
+    var inOrderLineSoNoSql = "select so_no from tri_in_order_line where order_no = '"+ order_no +"' and so_no is not null group by so_no";
+    logmsg("==========inOrderLineSoNoSql=======" + inOrderLineSoNoSql);
+    var inOrderLineSoNoList = $.queryService.jdbcTemplate.queryForList(inOrderLineSoNoSql);
+    logmsg("==========inOrderLineSoNoList=======" + inOrderLineSoNoList);
+    var soNoList = common.arrayList();
+    if (inOrderLineSoNoList != null && inOrderLineSoNoList.length > 0) {
+      for (var i = 0; i < inOrderLineSoNoList.length; i++) {
+        soNoList.add(inOrderLineSoNoList[i].so_no);
+      }
+      logmsg("==========soNoList===1====" + soNoList);
+      var soDataList = $.queryService.select("tm_so_order").in("order_number",soNoList).findAll();
+      logmsg("==========soDataList=======" + soDataList);
+      //1.1、获取已有的SOid
+      var soDataIdList = common.arrayList();
+      var soDataIdMap = common.hashMap();
+      for (var i = 0; i < soDataList.length; i++) {
+        soDataIdList.add(soDataList[i].header_id);
+        soNoList.remove(soDataList[i].order_number);
+        soDataIdMap.put(soDataList[i].header_id, soDataList[i].order_number);
+      }
+      logmsg("==========soNoList===2====" + soNoList);
+      var errorSo = "";
+      if (soNoList.length > 0) {
+        //1.2、查询SO接口获取剩余SOid
+        for (var i = 0; i < soNoList.length; i++) {
+          var soRetuenMap = common.so_order_header_order_number($, soNoList[i]);
+          if (common.isNullOrEmpty(soRetuenMap.headerId)) {
+            errorSo += soNoList[i];
+          }else {
+            soDataIdList.add(soRetuenMap.headerId);
+          }
         }
-    });
+      }
+      if (errorSo != "") {
+        resultMap.sucess = false;
+        resultMap.message += common.messageTransport($, "message.so_qty_check.so_exists", [errorSo], "未找到SO[{0}]。");
+        return resultMap;
+      }else {
+        //2、根据SOid，查询SOLine接口获取明细数据
+        var soLineRetuenMap = common.so_order_line_header_list($, soDataIdList);
+        //3、分SO校验数量是否超发
+        // for (var key in soLineRetuenMap) {
+        //   var header_id = key;
+        //   var order_number = soDataIdMap.get(key);
+        //   logmsg("==========header_id=======" + header_id);
+        //   logmsg("==========order_number=======" + order_number);
+        // }
+        var so_sql = "select so_no, so_qty, order_qty from ( select ol.so_no, sum(ol.qty) order_qty from tri_in_order_line ol left join tri_in_order b1 on b1.id = ol.order_id where (b1.status in ( 'Loading', 'Loaded', 'Released' ) or b1.order_no = '" + order_no + "') and ol.so_no in( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by ol.so_no ) t1 left join ( select b2.order_number, sum(ordered_quantity) so_qty from tri_tm_so_order_line sol left join tri_tm_so_order b2 on b2.header_id = sol.header_id where b2.order_number in ( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by b2.order_number ) b3 on t1.so_no = b3.order_number";
+        var soRows = $.jdbcTemplate.queryForList(so_sql); // 查询数据
+        common.getLogger("***日志示例***").info("soRows:" + common.toJson(soRows));
+        soRows.forEach(function (soRow) {
+            if (!soRow.so_qty) {
+                resultMap.sucess = false;
+                resultMap.message += common.messageTransport($, "message.so_qty_check.so_exists", [soRow.so_no], "未找到SO[{0}]。");
+            } else if (soRow.so_qty < soRow.order_qty) {
+                resultMap.sucess = false;
+                resultMap.message += common.messageTransport($, "message.so_qty_check.so_over", [soRow.so_no], "SO[{0}]数量超发。");
+            }
+        });
+      }
+    }
+
+
     return resultMap;
 }
 

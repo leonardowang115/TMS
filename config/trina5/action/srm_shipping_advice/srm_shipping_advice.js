@@ -21,6 +21,19 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                  var args= [number];
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
+                 //判断提货地是否存在(详细地址)12/03
+                var orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
+                if(orgLocation.size()==0){
+                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest")
+                }
+                  //查询联系人
+                var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
+                    row.put("dest_id",orgLocation.get(0).id);
+                    row.put("dest_name",orgLocation.get(0).name);
+                    row.put("dest_detail",row.dest_detail);
+                    row.put("dest_contact",contList.size()==0?"":contList.get(0).name);
+                    row.put("phone",contList.size()==0?"":contList.get(0).phone);
+                    row.put("email",contList.size()==0?"":contList.get(0).email);
                 var totleVolume=0,totleWeight=0;totlePlastic=0;
                 var lineMap=common.hashMap();//明细map
                 lineMap.put("rows",line);
@@ -35,6 +48,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                                      .eq("batch_no",row.batch_no).isNull("is_already").findAll();
               packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
+                  aux.put("business_type",row.business_type);
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -79,7 +93,21 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                  var args= [number];
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
-                var totleVolume=0,totleWeight=0;totlePlastic=0;
+                 //判断提货地是否存在(详细地址)12/03
+                 var orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
+                 if(orgLocation.size()==0){
+                    var args= [number];
+                   throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest")
+                 }
+                //查询联系人
+              var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
+                 row.put("dest_id",orgLocation.get(0).id);
+                 row.put("dest_name",orgLocation.get(0).name);
+                 row.put("dest_detail",row.dest_detail);
+                 row.put("dest_contact",contList.size()==0?"":contList.get(0).name);
+                 row.put("phone",contList.size()==0?"":contList.get(0).phone);
+                 row.put("email",contList.size()==0?"":contList.get(0).email);
+             var totleVolume=0,totleWeight=0;totlePlastic=0;
                 insertMap.put("header",row);//头
                 logger.info("导入之前的数据为==="+common.toJson(insertMap))
                 //查询明细和头数据
@@ -90,6 +118,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                                      .eq("batch_no",row.batch_no).isNull("is_already").findAll();
               packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
+                  aux.put("business_type",row.business_type);
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -128,9 +157,11 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
     var totleVolume=0,totleWeight=0;totlePlastic=0;
         //根据主表的批次+项目，查找装箱资料的数据，进行匹配添加
         lines.forEach(function(row){
-              if(mian.project_code==row.project_code  && mian.batch_no==row.batch_no){
+             // 因为存在为空的项目代码，暂时不效验项目代码。mian.project_code==row.project_code  && 
+              if(mian.batch_no==row.batch_no){
                 logger.info("111====="+mian.project_code+"==="+row.project_code)
-                row.put("sale_notices_id",mian.id);                
+                row.put("sale_notices_id",mian.id);
+                row.put("business_type",row.business_type);                
                 $.queryService.insert("tm_srm_packing", row); //插入头表
                 //查询装箱资料明细数
                var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
@@ -916,6 +947,8 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
             oreMap.put("srm_shipment_no",row.shipment_no);//srm车次号
             //始发地取其中一个托盘的
             oreMap.put("srm_box_no",row.srm_box_no);//虚拟箱号
+            oreMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
+            oreMap.put("is_free",adviceDate.is_free);//是否免费
             oreMap.put("execute_bu","TBU");//默认bo
          //===写入运输订单表===
           $.queryService.insert("tm_order_release", oreMap);   
@@ -1060,7 +1093,11 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("route",adviceDate.route);//目的航线
         orbMap.put("dest_location_id",adviceDate.dest_id);//目的地ID
         orbMap.put("dest_location_name",adviceDate.dest_name);//目的地名称
-        orbMap.put("arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
+        orbMap.put("arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
+        orbMap.put("rr_quarter",adviceDate.rr_quarter);//销售确认季度
+        orbMap.put("sales_area",adviceDate.sales_area);//销售区域
+        orbMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
+        orbMap.put("is_free",adviceDate.is_free);//是否免费
         orbMap.put("shipping_advice_id",adviceDate.id);//发货通知
         orbMap.put("execute_bu","TBU");//默认bo
      //===写入基础订单表===

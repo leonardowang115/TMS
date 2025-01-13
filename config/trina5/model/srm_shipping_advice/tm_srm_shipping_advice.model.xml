@@ -33,7 +33,7 @@
         <string decimalPlaces="0" length="200" name="phone" titleCode="model.tm_srm_shipping_advice.phone" nullable="true" primaryKey="false" verboseName="电话"/>
         <string decimalPlaces="0" length="200" name="email" titleCode="model.tm_srm_shipping_advice.email" nullable="true" primaryKey="false" verboseName="邮箱"/>
         <string decimalPlaces="0" length="200" name="payment_status" titleCode="model.tm_srm_shipping_advice.payment_status" nullable="true" primaryKey="false" verboseName="付款状态"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="free_days" titleCode="model.tm_srm_shipping_advice.free_days" nullable="true" primaryKey="false" verboseName="目的港免用"/>
+        <string decimalPlaces="0" length="200" name="free_days" titleCode="model.tm_srm_shipping_advice.free_days" nullable="true" primaryKey="false" verboseName="目的港免用"/>
         <string decimalPlaces="0" length="200" name="grace_period" titleCode="model.tm_srm_shipping_advice.grace_period" nullable="true" primaryKey="false" verboseName="宽限期" />
         <decimal decimalPlaces="0" maxDigits="15" name="est_containers" titleCode="model.tm_scp_shipping_advice.est_containers" nullable="true" primaryKey="false" verboseName="合同预估箱量"/>
         <string decimalPlaces="0" length="200" name="sales_route" titleCode="model.tm_srm_shipping_advice.sales_route" nullable="true" primaryKey="false" verboseName="销售路径"/>
@@ -42,6 +42,12 @@
         <choice choicesCategory="business_type_tbu" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_srm_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型" defaultValue="销售业务"/>
         <choice choicesCategory="delivery_mode"  decimalPlaces="0" length="200" name="delivery_mode" titleCode="model.tm_srm_shipping_advice.delivery_mode" nullable="true" primaryKey="false" verboseName="配送方式"/>
         <string length="200" name="route" titleCode="model.tm_srm_shipping_advice.route" nullable="true" primaryKey="false" verboseName="航线"/>
+         <dateTime  name="arrange_date" titleCode="model.tm_srm_shipping_advice.arrange_date" nullable="true" primaryKey="false" verboseName="放货日期"/>
+         <string length="200" name="sales_area" titleCode="model.tm_srm_shipping_advice.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+         <string length="200" name="rr_quarter" titleCode="model.tm_srm_shipping_advice.rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
+         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free" titleCode="model.tm_srm_shipping_advice.is_free" nullable="true" primaryKey="false" verboseName="是否免费" defaultValue="0"/>
+         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_cq_pq" titleCode="model.tm_srm_shipping_advice.is_cq_pq" nullable="true" primaryKey="false" verboseName="是否CQPQ" defaultValue="0"/>
+
 
        <!--装卸-->
         <string decimalPlaces="0" length="200" name="max_vehicle" titleCode="model.tm_srm_shipping_advice.max_vehicle" nullable="true" primaryKey="false" verboseName="最大通行车型"/>

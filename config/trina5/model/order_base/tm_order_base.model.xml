@@ -113,6 +113,9 @@
         <string length="200" name="change_message" titleCode="model.tm_order_base.change_message" nullable="true" primaryKey="false" verboseName="修改记录"/>
         <string length="200" name="push_carrier" titleCode="model.tm_order_base.push_carrier" nullable="true" primaryKey="false" verboseName="是否推送承运商"/>
         <string length="200" name="release_batch" titleCode="model.tm_order_base.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free" titleCode="model.tm_order_base.is_free" nullable="true" primaryKey="false" verboseName="是否免费" defaultValue="0"/>
+         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_cq_pq" titleCode="model.tm_order_base.is_cq_pq" nullable="true" primaryKey="false" verboseName="是否CQPQ" defaultValue="0"/>
+
      <!-- 地址信息 -->
         <string length="200" name="source_location_id" titleCode="model.tm_order_base.source_location_id" nullable="true" primaryKey="false" verboseName="始发地ID"/>
         <string length="200" name="source_location_name" titleCode="model.tm_order_base.source_location_name" nullable="true" primaryKey="false" verboseName="始发地NAME"/>
