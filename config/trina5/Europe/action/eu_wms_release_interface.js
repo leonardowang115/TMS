@@ -7,14 +7,14 @@
 */
 common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
      //循环获取数据
-      var totleMap = common.hashMap(); 
+      var totleMap = common.hashMap();
       var returnPiList = common.arrayList();
        //==分页参数===
-      var pageMap = common.hashMap(); 
+      var pageMap = common.hashMap();
           pageMap.put("pageSize",1000);
           pageMap.put("pageNum",1);
       //==请求参数===
-      var map = common.hashMap(); 
+      var map = common.hashMap();
         if(batchPiList && batchPiList.size()>0){
            map.put("releaseBatchPiList",batchPiList);//customerPI+releaseBatch组合数组
         }
@@ -26,29 +26,29 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
          throw $.getProject().getMessageSourceAccessor().getMessage("response.eu_wms_search_interface.lotNo")
 
        }*/
-      totleMap.put("pageDto",pageMap);  
-      totleMap.put("wmsEuReservationInfo",map);   
-      logger.info("===totleMap==="+common.toJson(totleMap));         
+      totleMap.put("pageDto",pageMap);
+      totleMap.put("wmsEuReservationInfo",map);
+      logger.info("===totleMap==="+common.toJson(totleMap));
          //返回json
          var result = $.getSpringBean("AdapterProtocolService").output("", "wms_search_interface",totleMap);
          logger.info("===result==="+result);
          result= JSON.parse(result);
-         if(result.bizmsg =="SUCCESS"){  
+         if(result.bizmsg =="SUCCESS"){
              result.code=200;
           }
         //调用过公共日志接口方法
-        common.insertInterfaceLogCommon ($,"tm_interface_log","wms_search_interface","欧洲-WMS查询接口",common.toJson(totleMap),result,"WMS");   
-        
-        var dataList = result.data.records; 
+        common.insertInterfaceLogCommon ($,"tm_interface_log","wms_search_interface","欧洲-WMS查询接口",common.toJson(totleMap),result,"WMS");
+
+        var dataList = result.data.records;
          //如果返回空则直接返回空数组
          if(common.isNullOrEmptyNew(dataList)){
               return returnPiList;
-         } 
+         }
          //循环返回
           dataList.forEach(function(row){
              returnPiList.add(row)
           });
-            
+
       //===循环处理提交记录====
      return returnPiList;
 }
@@ -66,6 +66,6 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
        list2.add("GZAIH333")
        logger.info(list)
      //调用头公共方法
-     common.eu_wms_search_interface($, common.arrayList(), list2); 
+     common.eu_wms_search_interface($, common.arrayList(), list2);
  }
 */
