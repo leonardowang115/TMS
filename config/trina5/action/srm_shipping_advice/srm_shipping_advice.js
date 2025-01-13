@@ -947,6 +947,8 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
             oreMap.put("srm_shipment_no",row.shipment_no);//srm车次号
             //始发地取其中一个托盘的
             oreMap.put("srm_box_no",row.srm_box_no);//虚拟箱号
+            oreMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
+            oreMap.put("is_free",adviceDate.is_free);//是否免费
             oreMap.put("execute_bu","TBU");//默认bo
          //===写入运输订单表===
           $.queryService.insert("tm_order_release", oreMap);   
@@ -1091,7 +1093,11 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("route",adviceDate.route);//目的航线
         orbMap.put("dest_location_id",adviceDate.dest_id);//目的地ID
         orbMap.put("dest_location_name",adviceDate.dest_name);//目的地名称
-        orbMap.put("arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
+        orbMap.put("arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
+        orbMap.put("rr_quarter",adviceDate.rr_quarter);//销售确认季度
+        orbMap.put("sales_area",adviceDate.sales_area);//销售区域
+        orbMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
+        orbMap.put("is_free",adviceDate.is_free);//是否免费
         orbMap.put("shipping_advice_id",adviceDate.id);//发货通知
         orbMap.put("execute_bu","TBU");//默认bo
      //===写入基础订单表===
