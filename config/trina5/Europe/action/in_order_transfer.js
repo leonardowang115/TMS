@@ -45,23 +45,23 @@ common.gen_transfer_order = function ($, data, response) {
           if (batchRows.length > 0) {
             var locMap = common.hashMap();//库位数据
             var batchRowsLotCheckMap = common.hashMap();//检查每个lot的第一个库位数据
-            for (var i = 0; i < batchRows.length; i++) {
-              if(!batchRowsLotCheckMap[batchRows[i].lotNo]){
-                if (!common.isNullOrEmpty(batchRows[i].loc)) {
-                  if (!locMap[batchRows[i].loc]) {
-                    var ware = $.queryService.select("md_warehouse_location_query").eq("code", batchRows[0].loc).find(); // 查询【标准流程->基础数据->位置->仓库库区】基础数据
+            batchRows.forEach(function (batchRow){
+              if(!batchRowsLotCheckMap[batchRow.lotNo]){
+                if (!common.isNullOrEmpty(batchRow.loc)) {
+                  if (!locMap[batchRow.loc]) {
+                    var ware = $.queryService.select("md_warehouse_location_query").eq("code", batchRow.loc).find(); // 查询【标准流程->基础数据->位置->仓库库区】基础数据
                     if (ware) {
-                      locMap.put(batchRows[i].loc,ware);
+                      locMap.put(batchRow.loc,ware);
                     }else {
                       throw common.messageTransport($, "message.gen_transfer_order.md_warehouse_check", "WMS接口数据中库位没有维护基础数据");
                     }
                   }
-                  var wareData = locMap.get(batchRows[i].loc);
+                  var wareData = locMap.get(batchRow.loc);
                   if (wareData.supplier_name != data.agent_name) {// 判断承运商是否一致
                     if (!warehouse1) {
                         warehouse1 = wareData;
                     }
-                    lineArray.add(lot2LineData.get(batchRows[i].lotNo));
+                    lineArray.add(lot2LineData.get(batchRow.lotNo));
                   }
                 }else {
                   throw common.messageTransport($, "message.gen_transfer_order.wms_interface_loc_check", "WMS接口数据中库位为空");
@@ -69,7 +69,7 @@ common.gen_transfer_order = function ($, data, response) {
               }else {
                 continue;
               }
-            }
+            })
             //检查是否有lotNo未查询到wms数据，有则报错--batchRowsLotCheckMap-WMS数据;lot2LineData-全
             for (var key in batchRowsLotCheckMap) {
               lot2LineData.remove(key);
