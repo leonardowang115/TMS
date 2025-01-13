@@ -1,6 +1,11 @@
 function logmsg(msg){
     common.getLogger("elane_api").info("========" + msg + "========");
 }
+var ArrayList = Java.type("java.util.ArrayList")
+var HashMap = Java.type("java.util.HashMap")
+var GPSDataSet = Java.type("logwire.web.service.location.entity.GPSDataSet")
+var GPSDevice = Java.type("logwire.web.service.location.entity.GPSDevice")
+var GPSData = Java.type("logwire.web.service.location.entity.GPSData")
 /**
  * 亿海蓝输出型接口日志保存
  * @param {*} $
@@ -86,7 +91,7 @@ common.tmGetElaneToken = function($){
 /**
  * 亿海蓝输入型接口日志保存
  */
-common.tmElaneInputInterfaceLog = function($, resposeText, response, interfaceCode, interfaceName,logname){
+common.tmElaneInputInterfaceLog = function($, resposeText, response, interfaceCode, interfaceName){
     var interfaceLogMap = common.hashMap();
 
     if(response.code == "200"){//调用成功
@@ -966,4 +971,152 @@ actions.elaneOceanWarning = function($, namespace, request, response){
     response.code = "200";
     response.message = "";
     common.tmElaneInputInterfaceLog($, jsonData, response, "elaneOceanWarning", "亿海蓝_海运_预警");
+}
+
+
+/**
+ * 亿海蓝【公路+海运】海船行驶轨迹数据接口
+ */
+actions.elaneShipTravelData = function($, namespace, request, response){
+    var jsonData = request.body.selectedRows[0].body;
+    var json_data = JSON.parse(jsonData);
+
+
+    logmsg("亿海蓝【海运】海船行驶轨迹数据接口=====存储gps")
+    logmsg("==========json_list============" + json_data);
+    common.tmSetGpsFromElane($, json_data);
+
+    response.code = "200";
+    response.message = "调用成功";
+    common.tmElaneInputInterfaceLog($, jsonData, response, "elaneShipTravelData", "亿海蓝_海船行驶轨迹数据接口")
+}
+
+/**
+ * 亿海蓝【公路】卡车行驶轨迹数据接口
+ */
+actions.elaneRoadTruckTravelData = function($, namespace, request, response){
+    var jsonData = request.body.selectedRows[0].body;
+    var json_data = JSON.parse(jsonData);
+
+
+    logmsg("亿海蓝【公路】卡车行驶轨迹数据接口=====存储gps")
+    logmsg("==========json_data============" + json_data);
+    common.tmSetGpsFromElane($, json_data);
+
+    response.code = "200";
+    response.message = "调用成功";
+    common.tmElaneInputInterfaceLog($, jsonData, response, "elaneRoadTruckTravelData", "亿海蓝_【公路】卡车行驶轨迹数据接口")
+}
+//使用clickhouse存储轨迹数据的公共方法
+common.tmSetGpsFromElane = function($, item){
+    var list = common.arrayList();
+    logmsg("=========item==========" + item)
+    var requestId = common.isNullOrEmpty(item.RequestId) ? item.requestId : item.RequestId	//请求⼀票业务的唯⼀标识
+    var queryId = common.isNullOrEmpty(item.QueryId) ? item.queryId : item.QueryId	//订阅时亿海蓝返回的唯⼀标志
+
+    var plateNumber = item.PlateNumber	//陆运车牌号
+    var pOLCode = item.POLCode
+    var pODCode = item.PODCode
+
+    var vesselName = item.vesselName	//海运-船名
+    var traceNo = item.traceNo	//海运-跟踪单号
+    logmsg("=========requestId==========" + requestId)
+    logmsg("=========queryId==========" + queryId)
+    logmsg("=========plateNumber==========" + plateNumber)
+    logmsg("=========pOLCode==========" + pOLCode)
+    logmsg("=========pODCode==========" + pODCode)
+    logmsg("=========vesselName==========" + vesselName)
+    logmsg("=========traceNo==========" + traceNo)
+
+    var gpsDataSet = new GPSDataSet()
+
+    // gps设备信息
+    var gpsDevice = new  GPSDevice();
+    var licensePlateNo = common.isNullOrEmpty(traceNo) ? plateNumber : traceNo;
+    // 如果是 `GPS` 设备，那么就是设备ID，如果是手机用户，那么就是该登录用户的 `extId`
+    gpsDevice.deviceId = (requestId.toString().indexOf('OB')<0) ? requestId : (queryId+licensePlateNo);
+    gpsDevice.queryId = queryId;
+    gpsDevice.licensePlateNo = licensePlateNo;
+    // gpsDevice.requestId = requestId;
+    // gpsDevice.queryId = queryId;
+    // `GPS` 数据来源类型，由项目自己定义。
+    // gpsDevice.deviceType = "elane";
+    gpsDevice.deviceType = (requestId.toString().indexOf('OB')<0) ? queryId : (requestId);	//存储订阅唯一标识
+
+    var gpsDataList = new ArrayList()
+
+    gpsDataSet.gpsDevice = gpsDevice
+    gpsDataSet.gpsDataList = gpsDataList
+
+    var points = item.Points
+    logmsg("=========points==========" + points)
+    var time_map = common.hashMap();	//去重同一时间点数据，仅保留一条
+    for (var i = 0; i < points.length; i++) {
+        var gpsData = new GPSData();
+        var timestamp = common.isNullOrEmpty(points[i].Timestamp) ? (common.isNullOrEmpty(points[i].timestamp) ? '' : points[i].timestamp) : points[i].Timestamp.toString().replace(' ','+').replace('T',' ');
+        if (!time_map.get(timestamp)) {
+            time_map.put(timestamp,1);
+        }else {
+            continue;
+        }
+        var lon = common.isNullOrEmpty(points[i].Lon) ? points[i].lon : points[i].Lon;
+        var lat = common.isNullOrEmpty(points[i].Lat) ? points[i].lat : points[i].Lat;
+        var speed = common.isNullOrEmpty(points[i].Speed) ? points[i].speed : points[i].Speed;
+        var direction = common.isNullOrEmpty(points[i].Direction) ? points[i].direction : points[i].Direction;
+        var vesselDatasource = points[i].vesselDatasource	//数据来源-岸基：0，卫星：1
+        var delete_str = points[i].delete	//删除标识
+        var simulationDataFlag = points[i].simulationDataFlag	//补点标识
+        var GPS_ID = points[i].GPS_ID	//轨迹点唯⼀标识
+        logmsg("=========timestamp==========" + timestamp)
+        logmsg("=========lon==========" + lon)
+        logmsg("=========lat==========" + lat)
+        logmsg("=========speed==========" + speed)
+        logmsg("=========direction==========" + direction)
+        logmsg("=========parseFloat(direction)==========" + parseFloat(direction))
+        logmsg("=========vesselDatasource==========" + vesselDatasource)
+        logmsg("=========delete_str==========" + delete_str)
+        logmsg("=========simulationDataFlag==========" + simulationDataFlag)
+        logmsg("=========GPS_ID==========" + GPS_ID)
+        gpsData.latitude = parseFloat(lat);
+        gpsData.longitude = parseFloat(lon);
+        gpsData.speed = parseFloat(speed);
+        gpsData.timestamp = common.isNullOrEmpty(timestamp) ? 0 : parseInt(new Date(timestamp).getTime());
+
+        var additionalInfo = new HashMap();
+        additionalInfo.put("electricity",  0);
+        // 方向，是浮点数
+        additionalInfo.put("direction", parseFloat(direction));
+        // 状态，是一个整数
+        additionalInfo.put("status" , 0);
+        /* 自定义字段：
+              *	*	PODCode-----⽬的港-去除
+            *	*	POLCode-----始发港-去除
+              *	*	queryId-----订阅时亿海蓝返回的唯⼀标志-去除
+              *	*	transEquipID-----船名-去除
+              *	*	vesselDatasource-----数据来源-岸基：0，卫星：1
+              *	*	delete-----删除标识
+              *	*	simulationDataFlag-----补点标识
+              *	*	GPS_ID-----轨迹点唯⼀标识去除
+              */
+        // additionalInfo.put("PODCode" , (_isNullOrEmpty(pODCode) ? '' : pODCode));
+        // additionalInfo.put("POLCode" , (_isNullOrEmpty(pOLCode) ? '' : pOLCode));
+        // additionalInfo.put("queryId" , (_isNullOrEmpty(queryId) ? '' : queryId));
+        // additionalInfo.put("transEquipID" , (_isNullOrEmpty(transEquipID) ? '' : transEquipID));
+        additionalInfo.put("vesselDatasource" , (common.isNullOrEmpty(vesselDatasource) ? 0 : parseFloat(vesselDatasource)));
+        additionalInfo.put("delete" , ((common.isNullOrEmpty(delete_str) || delete_str!='Y') ? 0 : 1));
+        additionalInfo.put("simulationDataFlag" , ((common.isNullOrEmpty(simulationDataFlag) || simulationDataFlag!='Y') ? 0 : 1));
+        // additionalInfo.put("GPS_ID" , (_isNullOrEmpty(GPS_ID) ? 0 : GPS_ID));
+        logmsg("=========additionalInfo==========" + additionalInfo)
+        gpsData.additionalInfo = additionalInfo;
+
+        gpsDataSet.gpsDataList.add(gpsData)
+    }
+    list.add(gpsDataSet)
+    logmsg("list================" + list);
+    //循环保存数
+    for (var index = 0, size = list.size(); index < size; index++) {
+        //   print("存入clickhouse=="+common.toJson(list.get(index)))
+        $.gpsService.saveGPSDataSet(list.get(index))
+        //    print("存入clickhouse=="+common.toJson(list))
+    }
 }
