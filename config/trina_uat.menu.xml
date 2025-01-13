@@ -200,6 +200,7 @@
         <item title="车型装载配置" link="/l/md_model_load_configQuerySearch"/>
         <item title="项目信息管理" link="/l/md_project_search"/>
         <item title="舱保配额" link="/l/tm_cabin_allowance_search"/>
+         <item title="基础费率" link="/l/tm_basic_rate_search"/>
     </menu>
     <!--<menu title="系统管理" icon="list" order="10">
         <item title="用户管理" link="/l/userSearch"/>
