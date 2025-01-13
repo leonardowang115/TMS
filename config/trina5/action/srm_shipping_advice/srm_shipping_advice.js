@@ -617,23 +617,38 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             volume += totalVolume;
             totleMaterial += totalMaterial;
         });
-        stMap.put("sale_notices_id",first.sale_notices_id);
-        stMap.put("business_type",first.business_type);
-        stMap.put("order_type",first.order_type);
-        stMap.put("project_code",first.project_code);
-        stMap.put("project_name",first.project_name);
-        stMap.put("batch_no",first.batch_no);
-        stMap.put("supplier",first.supplier);
-        stMap.put("source_location_name",first.source_location_name);
-        stMap.put("total_weight",weight);
-        stMap.put("volume_per_pallet",volume);
-        stMap.put("plastic_packaging_material",totleMaterial);
-        stMap.put("data_source","manual");
-     $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
+        //判断是否存在该车次信息
+        var data =$.queryService.select("tm_srm_shipment").eq("shipment_no", key).find();
+        var Mid,shipmentNo;
+        if(data !=null){
+                stMap.put("total_weight",data.total_weight+weight);
+                stMap.put("volume_per_pallet",data.volume_per_pallet+volume);
+                stMap.put("plastic_packaging_material",data.plastic_packaging_material+totleMaterial);
+            $.queryService.createUpdate("tm_srm_shipment").set(stMap).eq("id", data.id).update();
+            Mid=data.id;//主键id
+            shipmentNo= key;
+        }else{
+            stMap.put("sale_notices_id",first.sale_notices_id);
+            stMap.put("business_type",first.business_type);
+            stMap.put("order_type",first.order_type);
+            stMap.put("project_code",first.project_code);
+            stMap.put("project_name",first.project_name);
+            stMap.put("batch_no",first.batch_no);
+            stMap.put("supplier",first.supplier);
+            stMap.put("source_location_name",first.source_location_name);
+            stMap.put("total_weight",weight);
+            stMap.put("volume_per_pallet",volume);
+            stMap.put("plastic_packaging_material",totleMaterial);
+            stMap.put("data_source","manual");
+         $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
+         Mid=stMap.id;//主键id
+         shipmentNo=stMap.shipment_no
+        }
+      
        //更新关联关系
        self.forEach(function(row){
-            $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", stMap.id)
-                                                         .set("srm_shipment_no",stMap.shipment_no).eq("id", row.id).update();
+            $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", Mid)
+                                                         .set("srm_shipment_no",shipmentNo).eq("id", row.id).update();
         });
     
    }
