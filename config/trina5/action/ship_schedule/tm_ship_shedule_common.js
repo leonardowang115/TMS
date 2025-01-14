@@ -6,7 +6,7 @@ function logmsg(msg) {
  */
 actions.tmElaneShipSubscribe = function($, namespace, request, response){
     var rows = request.body.selectedRows;
-    var tenant_id = $.getStringPreference('elane.tenant_id', '');
+    var tenant_id =  common.get_preference($,'elane.tenant_id', '');
     var updateList = common.arrayList();
     rows.forEach(function(row){
         var subscribeParams = common.hashMap();
@@ -117,7 +117,7 @@ actions.tmElaneShipPortInfo = function($, namespace, request, response){
  * 亿海蓝船期地图
  */
 actions.tmGetElaneShipMap = function($, namespace, request, response){
-    var map_url = $.getStringPreference('elane.ship_schedule_map', '');
+    var map_url =  common.get_preference($,'elane.ship_schedule_map', '');
     var url=map_url
     response.code = "open";
     response.data = {

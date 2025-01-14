@@ -53,8 +53,8 @@ actions.mdUpdateLocationToElane = function($, namespace, request, response){
 * data:单条地址信息
 * fenceType：默认的类型*/
 common.mdLocationSyncToElane=function($,data,fenceType){
-    var appId = $.getStringPreference('elane.fence.app-id', '');
-    var appSecret = $.getStringPreference('elane.fence.app-secret', '');
+    var appId =  common.get_preference($,'elane.fence.app-id', '');
+    var appSecret =  common.get_preference($,'elane.fence.app-secret', '');
     var fenceMap = common.hashMap();
     if(common.isNullOrEmpty(data.type)){
         throw data.name+"的地点类型不能为空！"
@@ -165,8 +165,8 @@ tasks.tmDailyUpdateFenceInfo = function($, taskContext, args){
 common.tmGetElaneLocationInfo = function($, data){
     var fenceMap = common.hashMap();
 
-    var appId = $.getStringPreference('elane.fence.app-id', '');
-    var appSecret = $.getStringPreference('elane.fence.app-secret', '');
+    var appId =  common.get_preference($,'elane.fence.app-id', '');
+    var appSecret =  common.get_preference($,'elane.fence.app-secret', '');
 
     fenceMap.put("appId", appId)
     fenceMap.put("fenceNo", data.elane_code);

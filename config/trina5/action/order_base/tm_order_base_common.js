@@ -4288,7 +4288,7 @@ actions.tmGetElaneOceanMap = function($, namespace, request, response){
  * 亿海蓝海运看板
  */
 actions.tmGetElaneDashBoardMap = function($, namespace, request, response){
-    var url=$.getStringPreference('elane.ocean_dashboard', '')
+    var url= common.get_preference($,'elane.ocean_dashboard', '')
     if(common.isNullOrEmpty(url)){
         //重新获取一次
         var map=common.hashMap()
