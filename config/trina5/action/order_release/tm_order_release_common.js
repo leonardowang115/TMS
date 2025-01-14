@@ -419,6 +419,7 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("volume",row.volume)
     shipment_map.put("release_batch",row.release_batch)
     shipment_map.put("execute_bu",row.execute_bu)
+    shipment_map.put("local_etd",row.early_pickup_date)
     return shipment_map
 }
 
@@ -550,6 +551,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("volume",row.volume)
     shipment_map.put("release_batch",row.release_batch)
     shipment_map.put("execute_bu",row.execute_bu)
+    shipment_map.put("local_etd",row.early_pickup_date)
     return shipment_map
 }
 //运输订单-取消调度
