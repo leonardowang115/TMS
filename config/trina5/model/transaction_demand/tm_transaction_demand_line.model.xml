@@ -46,5 +46,6 @@
         <string length="200" name="remark" titleCode="model.tm_transaction_demand_line.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <string length="4000" name="technical_appendix" titleCode="model.tm_transaction_demand_line.technical_appendix" nullable="true" primaryKey="false" verboseName="技术标附件"/>
         <string length="4000" name="special_requirements_attachment" titleCode="model.tm_transaction_demand_line.special_requirements_attachment" nullable="true" primaryKey="false" verboseName="特殊要求附件"/>
+        <string length="200" name="srm_status" titleCode="model.tm_transaction_demand_line.srm_status" nullable="true" primaryKey="false" verboseName="SRM状态"/>
     </fields>
 </model>
