@@ -6,7 +6,7 @@ function logmsg(msg) {
  */
 actions.tmElaneShipSubscribe = function($, namespace, request, response){
     var rows = request.body.selectedRows;
-    var tenant_name = $.getStringPreference('elane.tenant_name', '');
+    var tenant_id = $.getStringPreference('elane.tenant_id', '');
     var updateList = common.arrayList();
     rows.forEach(function(row){
         var subscribeParams = common.hashMap();
@@ -18,7 +18,7 @@ actions.tmElaneShipSubscribe = function($, namespace, request, response){
         subscribeParams.put("Vessel", '');
         subscribeParams.put("TransportType", "1");
         subscribeParams.put("RequestId", row.id);
-        subscribeParams.put("TenantName", tenant_name);
+        subscribeParams.put("TenantId", tenant_id);
         subscribeParams.put("ReferenceData", {});
 
         // 船期订阅接口调用
@@ -117,9 +117,8 @@ actions.tmElaneShipPortInfo = function($, namespace, request, response){
  * 亿海蓝船期地图
  */
 actions.tmGetElaneShipMap = function($, namespace, request, response){
-    var tenant_name = $.getStringPreference('elane.tenant_name', '');
     var map_url = $.getStringPreference('elane.ship_schedule_map', '');
-    var url=map_url+"?tenantname="+tenant_name
+    var url=map_url
     response.code = "open";
     response.data = {
         url: url
