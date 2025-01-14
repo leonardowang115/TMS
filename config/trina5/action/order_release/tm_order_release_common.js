@@ -278,7 +278,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("early_pickup_date",panel.early_pickup_date)
     update_map.put("arrange_date",panel.arrange_date)
     update_map.put("goods_info",panel.goods_info)
-    update_map.put("pi_no",panel.pi_number)
+    update_map.put("pi_no",panel.pi_no)
     update_map.put("sub_pi",panel.sub_pi_number)
     var order_release_id_list=common.arrayList()
     rows.forEach(function (row) {
@@ -419,6 +419,7 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("volume",row.volume)
     shipment_map.put("release_batch",row.release_batch)
     shipment_map.put("execute_bu",row.execute_bu)
+    shipment_map.put("local_etd",row.early_pickup_date)
     return shipment_map
 }
 
@@ -550,6 +551,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("volume",row.volume)
     shipment_map.put("release_batch",row.release_batch)
     shipment_map.put("execute_bu",row.execute_bu)
+    shipment_map.put("local_etd",row.early_pickup_date)
     return shipment_map
 }
 //运输订单-取消调度
