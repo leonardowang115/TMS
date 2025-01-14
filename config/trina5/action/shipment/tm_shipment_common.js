@@ -791,7 +791,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
                 var aux = common.hashMap();
                 aux.put("ship_event_code","truck_vehicle_dispatching");
                 aux.put("current_node",check_ship_list[0].current_node);
-                aux.put("car_number",truck_no);  //车牌号
+                aux.put("truck_no",truck_no);  //车牌号
                 aux.put("driver_name",driver_name); //司机
                 aux.put("driver_tel",driver_tel); //司机电话
                 aux.put("local_etd",local_etd); //预计到厂时间
