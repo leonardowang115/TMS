@@ -79,7 +79,7 @@ common.tmGetElaneToken = function($){
         var returnToken = $.getSpringBean("AdapterProtocolService").output(null, "elane_token", data);
 
         returnToken = JSON.parse(returnToken);
-        if(returnToken.state == "1"){//调用成功
+        if(!common.isNullOrEmpty(returnToken.access_token)){//调用成功
             elaneToken.put("token", returnToken.access_token);
             $.queryService.update("adapter_token", elaneToken,'token');
         }
@@ -94,7 +94,7 @@ common.tmGetElaneToken = function($){
 common.tmElaneInputInterfaceLog = function($, resposeText, response, interfaceCode, interfaceName){
     var interfaceLogMap = common.hashMap();
 
-    if(response.code == "200"){//调用成功
+    if(response.code == "200" || common.isNullOrEmpty(response.state)){//调用成功
         interfaceLogMap.put("interface_status", "10");
     }else{
         //调用失败
