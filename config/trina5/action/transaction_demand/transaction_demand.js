@@ -34,6 +34,13 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
             try {
                 var dest_list=$.queryService.select("md_location").eq("name",lines[0].dest_location_name).findAll();
                 var source_list=$.queryService.select("md_location").eq("name",lines[0].source_location_name).findAll();
+                logmsg("=======dest_list====" +dest_list.length)
+                if (dest_list.length<=0){
+                    throw '目的地：'+lines[0].dest_location_name+'在系统中查不到，请维护后导入'
+                }
+                if (source_list.length<=0){
+                    throw '起始地：'+lines[0].source_location_name+'在系统中查不到，请维护后导入'
+                }
                 logmsg("=======dest_list====" + dest_list[0].description)
                 insert_map.put("header",row)
                  var lines_map=common.hashMap()
