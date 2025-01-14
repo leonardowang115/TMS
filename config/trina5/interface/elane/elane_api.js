@@ -84,8 +84,8 @@ common.tmGetElaneToken = function($){
             $.queryService.update("adapter_token", elaneToken,'token');
         }
     }
-    logmsg("the elaneToken is " + elaneToken);
-    return elaneToken;
+    logmsg("the elaneToken is " + elaneToken.token);
+    return elaneToken.token;
 }
 
 /**

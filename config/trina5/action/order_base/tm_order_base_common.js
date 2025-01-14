@@ -4148,7 +4148,7 @@ common.tmElaneOceanSubscribeCommon=function ($,rows) {
             subscribeParams.put("RouteType", "BKG");
         }
 
-        subscribeParams.put("SCAC", vessel.size()>0?vessel.sou1:null);
+        subscribeParams.put("SCAC", vessel.size()>0?vessel[0].sou1:null);
         subscribeParams.put("POLCode",row.portofl__port_code)
         subscribeParams.put("PODCode", row.portofd__port_code)
         subscribeParams.put("RequestId", row.order_base_no);
@@ -4160,6 +4160,7 @@ common.tmElaneOceanSubscribeCommon=function ($,rows) {
         logmsg("====海运订阅接口接口入参为====="+common.toJson(subscribeParams))
         var subscribeResult = $.getSpringBean("AdapterProtocolService").output(null, "elane_ocean_subscribe", subscribeParams);
         subscribeResult = JSON.parse(subscribeResult);
+        logmsg("====海运订阅接口接口返回参数为====="+common.toJson(subscribeResult))
         if(subscribeResult.state == "100" || subscribeResult.state == "209"){
             row.whether_subscribed = 1;
             row.subscription_date = common.now();
