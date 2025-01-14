@@ -604,14 +604,15 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
     }
     //插入日志表2
     try {
-      interface_log_map.put("interface_code","tmScpzShippingAdviceSync");	//接口代码
-      interface_log_map.put("interface_name","组件发货通知同步接口");	//接口描述
-      interface_log_map.put("interface_type","HTTP");	//接口类型
-      interface_log_map.put("external_system","SCP");	//外部系统
-      interface_log_map.put("interface_way","接收");	//接口方式
-      interface_log_map.put("request_data",bodyJson);	//请求报文
-      interface_log_map.put("response_data",common.toJson(responseData));	//响应报文
-      $.queryService.insert("interface_log",interface_log_map);
+      // interface_log_map.put("interface_code","tmScpzShippingAdviceSync");	//接口代码
+      // interface_log_map.put("interface_name","组件发货通知同步接口");	//接口描述
+      // interface_log_map.put("interface_type","HTTP");	//接口类型
+      // interface_log_map.put("external_system","SCP");	//外部系统
+      // interface_log_map.put("interface_way","接收");	//接口方式
+      // interface_log_map.put("request_data",bodyJson);	//请求报文
+      // interface_log_map.put("response_data",common.toJson(responseData));	//响应报文
+      // $.queryService.insert("interface_log",interface_log_map);
+      common.insertInterfaceLogCommon ($,"tm_interface_log","tmScpzShippingAdviceSync","组件发货通知同步接口",bodyJson,responseData,"SCP")
     } catch (e) {
       logmsg("==========tmScpzShippingAdviceSync====日志表插入失败，请稍后重试====" + e)
     }
