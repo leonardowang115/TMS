@@ -97,6 +97,7 @@ common.mdLocationSyncToElane=function($,data,fenceType){
     }
     var sign = common.tmCreateFenceSign(fenceMap, appSecret)// 生成电子围栏签名
     fenceMap.put("sign", sign);
+    logmsg("===运输地点同步请求参数为"+common.toJson(fenceMap))
     var result = $.getSpringBean("AdapterProtocolService").output(null, "update_location_to_elane", fenceMap);
     return result
 }
