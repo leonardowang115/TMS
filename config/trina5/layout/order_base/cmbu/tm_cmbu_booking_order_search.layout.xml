@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_cmbu_booking_order_search" title="订舱委托" use="lw-search-layout" query="tm_cmbu_booking_order_query" pageLayout="tm_cmbu_booking_order_page" keyFields="order_base_no,bl_no,pi_number" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
-        <button title="进度更新" titleCode="button.tm_cmbu_booking_order_search.tm_bl_event_update" use="lw-button" event="action" permission="" action="tm_bl_event_update" dialogSize="tiny"  afterActionEvents="tm_cmbu_booking_order_search.refresh">
+        <button title="进度更新" titleCode="button.tm_cmbu_booking_order_search.tm_bl_event_update" use="lw-button" event="action" permission="" action="tm_bl_event_update" dialogSize="medium"  afterActionEvents="tm_cmbu_booking_order_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true
@@ -12,7 +12,7 @@
                 ]]>
             </attribute>
             <form use="lw-form">
-                <field name="bl_event_code" title="事件类型" use="lw-select" category="bl_event_code" labelWidth="90px" required="true" ignoreNameCheck="true" enabledValues="booking_confirmed,customs_clearance"/>
+                <field name="bl_event_code" title="事件类型" use="lw-select" category="ob_progress_code" labelWidth="90px" required="true" ignoreNameCheck="true" />
                 <field use="lw-date" type="date" name="event_date" title="订舱确认时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field name="shipowner" title="船公司" use="lw-auto" labelWidth="90px"  valueField="code"  ignoreNameCheck="true" api="md_shipowner_query/auto" selectionOnly="true"  required="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'">
                     <attribute name="matchFields" value="code"/>

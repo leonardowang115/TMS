@@ -1503,9 +1503,9 @@ actions.tmElaneRoadSubscribeCancel = function($, namespace, request, response){
 actions.tmGetElaneOceanMap = function($, namespace, request, response){
     /*拼接地图url*/
     var row = request.body.selectedRows[0]
-    var road_map = $.getStringPreference('elane.road_map', '');
-    var tenant_name = $.getStringPreference('elane.tenant_name', '');
-    var url=road_map+"?queryid="+row.query_id+"&tenantname="+tenant_name
+    var road_map =  common.get_preference($,'elane.road_map', '');
+    var tenant_id =  common.get_preference($,'elane.tenant_id', '');
+    var url=road_map+"?queryid="+row.query_id+"&tenantid="+tenant_id
     response.code = "open";
     response.data = {
         url: url

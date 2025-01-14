@@ -341,7 +341,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="进度更新" titleCode="button.tm_cmbu_inland_order_base_search_head.tm_bl_event_update" use="lw-button" event="action" permission="" action="tm_bl_event_update" dialogSize="tiny"  afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh">
+        <button title="进度更新" titleCode="button.tm_cmbu_inland_order_base_search_head.tm_bl_event_update" use="lw-button" event="action" permission="" action="tm_bl_event_update" dialogSize="medium"  afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true

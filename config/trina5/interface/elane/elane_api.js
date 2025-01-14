@@ -73,19 +73,19 @@ common.tmGetElaneToken = function($){
     if(common.isNullOrEmpty(elaneToken.token)){
         //为空调用接口重新获取
         var data = common.hashMap();
-        data.put("client_id",  $.getStringPreference('elane.client_id', ''));
-        data.put("client_secret",  $.getStringPreference('elane.client_secret', ''));
-        data.put("grant_type", $.getStringPreference('elane.grant_type', ''));
+        data.put("client_id",   common.get_preference($,'elane.client_id', ''));
+        data.put("client_secret",   common.get_preference($,'elane.client_secret', ''));
+        data.put("grant_type",  common.get_preference($,'elane.grant_type', ''));
         var returnToken = $.getSpringBean("AdapterProtocolService").output(null, "elane_token", data);
 
         returnToken = JSON.parse(returnToken);
-        if(returnToken.state == "1"){//调用成功
+        if(!common.isNullOrEmpty(returnToken.access_token)){//调用成功
             elaneToken.put("token", returnToken.access_token);
             $.queryService.update("adapter_token", elaneToken,'token');
         }
     }
-    logmsg("the elaneToken is " + elaneToken);
-    return elaneToken;
+    logmsg("the elaneToken is " + elaneToken.token);
+    return elaneToken.token;
 }
 
 /**
@@ -94,7 +94,7 @@ common.tmGetElaneToken = function($){
 common.tmElaneInputInterfaceLog = function($, resposeText, response, interfaceCode, interfaceName){
     var interfaceLogMap = common.hashMap();
 
-    if(response.code == "200"){//调用成功
+    if(response.code == "200" || common.isNullOrEmpty(response.state)){//调用成功
         interfaceLogMap.put("interface_status", "10");
     }else{
         //调用失败
