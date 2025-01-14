@@ -5,30 +5,30 @@
         <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
     </toolbar>
     <lw-form >
-        <field use="lw-text" name="transaction_demand_no" title="编号" titleCode="layout.tm_cmbu_transaction_demand_page.transaction_demand_no" colspan="6" editable="false" enabledJs="false"/>
-        <lw-select name="data_source" title="数据来源" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.data_source"  enabled="true" category = "td_data_source" required="true"/>
-        <field name="execute_bu" title="BU" use="lw-auto" valueField="code" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.execute_bu"  ignoreNameCheck="true" api="md_org_businessunit_query/auto" selectionOnly="true" enabled="true" required="true">
+        <field use="lw-text" name="transaction_demand_no" title="编号" titleCode="layout.tm_cmbu_transaction_demand_page.transaction_demand_no" colspan="6" labelWidth="90px" editable="false" enabledJs="false"/>
+        <lw-select name="data_source" title="数据来源" colspan="6" labelWidth="90px"  titleCode="layout.tm_cmbu_transaction_demand_page.data_source"  enabled="true" category = "td_data_source" required="true"/>
+        <field name="execute_bu" title="BU" use="lw-auto" valueField="code" colspan="6" labelWidth="90px"  titleCode="layout.tm_cmbu_transaction_demand_page.execute_bu"  ignoreNameCheck="true" api="md_org_businessunit_query/auto" selectionOnly="true" enabled="true" required="true">
             <attribute name="matchFields" value="code"/>
             <attribute name="copyFrom" value="code"/>
             <attribute name="copyTo" value="execute_bu"/>
         </field>
-        <lw-select name="status" title="状态" titleCode="layout.tm_cmbu_transaction_demand_page.status" colspan="6"  enabled="false" required="true"  category ="transaction_demand_status"  />
-        <lw-select name="transportation_type" title="运输类型" titleCode="layout.tm_cmbu_transaction_demand_page.transportation_type" colspan="6"  enabled="true" required="true"  category ="transportation_type"  />
-        <field use="lw-text" name="expected_recruitment_volume" title="预计招标量" titleCode="layout.tm_cmbu_transaction_demand_page.expected_recruitment_volume" colspan="6" editable="true"/>
-        <field use="lw-text" name="transportation_requirements" title="运输要求" titleCode="layout.tm_cmbu_transaction_demand_page.transportation_requirements" colspan="6" editable="true"/>
-        <field name="project_code" title="项目" use="lw-auto" valueField="project_code" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.project_code"  ignoreNameCheck="true" api="md_project/auto" selectionOnly="true" enabled="true" required="false">
+        <lw-select name="status" title="状态" titleCode="layout.tm_cmbu_transaction_demand_page.status" colspan="6" labelWidth="90px"  enabled="false" required="true"  category ="transaction_demand_status"  />
+        <lw-select name="transportation_type" title="运输类型" titleCode="layout.tm_cmbu_transaction_demand_page.transportation_type" colspan="6" labelWidth="90px"  enabled="true" required="true"  category ="transportation_type"  />
+        <field use="lw-text" name="expected_recruitment_volume" title="预计招标量" titleCode="layout.tm_cmbu_transaction_demand_page.expected_recruitment_volume" colspan="6" labelWidth="90px" editable="true"/>
+        <field use="lw-text" name="transportation_requirements" title="运输要求" titleCode="layout.tm_cmbu_transaction_demand_page.transportation_requirements" colspan="6" labelWidth="90px" editable="true"/>
+        <field name="project_code" title="项目" use="lw-auto" valueField="project_code" colspan="6" labelWidth="90px"  titleCode="layout.tm_cmbu_transaction_demand_page.project_code"  ignoreNameCheck="true" api="md_project/auto" selectionOnly="true" enabled="true" required="false">
             <attribute name="matchFields" value="project_code"/>
             <attribute name="copyFrom" value="project_code"/>
             <attribute name="copyTo" value="project_code"/>
         </field>
-        <lw-select name="channel" title="销售类型" titleCode="layout.tm_cmbu_transaction_demand_page.channel" colspan="6"  enabled="true" required="false"  category ="channel"  />
-        <lw-select name="is_attachment_bidding" title="是否附件招标" titleCode="layout.tm_cmbu_transaction_demand_page.is_attachment_bidding" colspan="6"  enabled="true" required="true"  category ="是否"  />
-        <field use="lw-text" name="total_recruitment_amount" title="合计招标量" titleCode="layout.tm_cmbu_transaction_demand_page.total_recruitment_amount" colspan="6" editable="true"/>
-        <field use="lw-text" name="srm_order_number" title="SRM单号" titleCode="layout.tm_cmbu_transaction_demand_page.srm_order_number" colspan="6" editable="true"/>
-        <field use="lw-text" name="insert_user" title="创建人" titleCode="layout.tm_cmbu_transaction_demand_page.insert_user" colspan="6" editable="false" enabledJs="false"/>
-        <field use="lw-date" name="insert_date" title="创建时间" titleCode="layout.tm_cmbu_transaction_demand_page.insert_date" colspan="6" enabledJs="false" editable="false" type="date"/>
-        <field use="lw-text" name="update_user" title="更新人" titleCode="layout.tm_cmbu_transaction_demand_page.update_user" colspan="6" editable="false " enabledJs="false"/>
-        <field use="lw-date" name="update_date" title="更新时间" titleCode="layout.tm_cmbu_transaction_demand_page.update_date" colspan="6" enabledJs="false" editable="false" type="date"/>
+        <lw-select name="channel" title="销售类型" titleCode="layout.tm_cmbu_transaction_demand_page.channel" colspan="6" labelWidth="90px"  enabled="true" required="false"  category ="channel"  />
+        <lw-select name="is_attachment_bidding" title="是否附件招标" titleCode="layout.tm_cmbu_transaction_demand_page.is_attachment_bidding" colspan="6" labelWidth="90px"  enabled="true" required="true"  category ="是否"  />
+        <field use="lw-text" name="total_recruitment_amount" title="合计招标量" titleCode="layout.tm_cmbu_transaction_demand_page.total_recruitment_amount" colspan="6" labelWidth="90px" editable="true"/>
+        <field use="lw-text" name="srm_order_number" title="SRM单号" titleCode="layout.tm_cmbu_transaction_demand_page.srm_order_number" colspan="6" labelWidth="90px" editable="true"/>
+        <field use="lw-text" name="insert_user" title="创建人" titleCode="layout.tm_cmbu_transaction_demand_page.insert_user" colspan="6" labelWidth="90px" editable="false" enabledJs="false"/>
+        <field use="lw-date" name="insert_date" title="创建时间" titleCode="layout.tm_cmbu_transaction_demand_page.insert_date" colspan="6" labelWidth="90px" enabledJs="false" editable="false" type="date"/>
+        <field use="lw-text" name="update_user" title="更新人" titleCode="layout.tm_cmbu_transaction_demand_page.update_user" colspan="6" labelWidth="90px" editable="false " enabledJs="false"/>
+        <field use="lw-date" name="update_date" title="更新时间" titleCode="layout.tm_cmbu_transaction_demand_page.update_date" colspan="6" labelWidth="90px" enabledJs="false" editable="false" type="date"/>
         <field use="lw-upload-file" name="tender_annex" title="招标附件" titleCode="layout.tm_cmbu_transaction_demand_page.tender_annex" limit="1"/>
     </lw-form>
     <div use="lw-tabs">
@@ -42,7 +42,7 @@
             <field use="lw-list-text" name="source_location_description" title="起始地地址" titleCode="layout.tm_cmbu_transaction_demand_page.source_location_description" width="100" editable="false" enabledJs="false"/>
             <field use="lw-list-text" name="product_name" title="货物名称" titleCode="layout.tm_cmbu_transaction_demand_page.product_name" width="100"/>
             <field use="lw-list-text" name="packaging_specifications" title="包装规格" titleCode="layout.tm_cmbu_transaction_demand_page.packaging_specifications" width="100"/>
-            <field name="equipment_id" title="车型/箱型" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.equipment_id" ignoreNameCheck="true" api="md_equipment_truck_query/auto" selectionOnly="true" enabled="true" required="true">
+            <field name="equipment_id" title="车型/箱型" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.equipment_id" ignoreNameCheck="true" api="md_equipment_truck_and_box_query/auto" selectionOnly="true" enabled="true" required="true">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="name"/>
                 <attribute name="copyTo" value="equipment_id"/>
@@ -70,7 +70,7 @@
                 <attribute name="copyFrom" value="name"/>
                 <attribute name="copyTo" value="inco_term"/>
             </field>
-            <field name="max_model" title="最大车型" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.max_model" ignoreNameCheck="true" api="md_equipment_truck_query/auto" selectionOnly="true" enabled="true" required="false">
+            <field name="max_model" title="最大车型" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.max_model" ignoreNameCheck="true" api="md_equipment_truck_and_box_query/auto" selectionOnly="true" enabled="true" required="false">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="name"/>
                 <attribute name="copyTo" value="max_model"/>
