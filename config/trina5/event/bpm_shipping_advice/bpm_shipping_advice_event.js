@@ -6,7 +6,11 @@ eventHandlers.tm_bpm_shipping_advice_query_insert_before = function ($, event) {
     var data = event.data.data;
     var logger=common.getLogger("********bpm_shipping_advice_event********")
     var lines=data.line.rows
-    logmsg("lines:"+lines)
+
+    logmsg("---------lines------:"+lines)
+    if(lines.length<=0){
+        throw '明细数据不能为空;'
+    }
     var header=data.header
     //汇总总片数、总功率
     var ctr=0
@@ -30,7 +34,7 @@ eventHandlers.tm_bpm_shipping_advice_query_insert_before = function ($, event) {
         total_volume = total_volume + (bpmStrIsNullOrEmpty(line.volume)? 0 : line.volume);
         ctr = ctr + (bpmStrIsNullOrEmpty(line.ctr)? 0 : line.ctr);
     }
-
+    logmsg("---------header------:"+header)
     // 头必填校验字段
     bpmShippingAdviceCheck($,header);
     header.total_power = total_power;

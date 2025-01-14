@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_tbu_bpm_shipping_advice_page_main" use="lw-page-layout" title="发货通知" titleCode="" searchLayout="tm_tbu_bpm_shipping_advice_search_main" query="tm_tbu_bpm_shipping_advice_query">
+<layout name="tm_tbu_bpm_shipping_advice_page_main" use="lw-page-layout" title="发货通知" titleCode="" searchLayout="tm_tbu_bpm_shipping_advice_search_main" query="tm_bpm_shipping_advice_query">
     <lw-toolbar>
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
         <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit,view"  />
