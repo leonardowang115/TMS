@@ -2,6 +2,15 @@ function logmsg(msg) {
   common.getLogger("**********trina5_common.js**********").info(msg);
 }
 var Collections = Java.type("java.util.Collections");
+//根据图片url获取文件流
+var ApplicationException = Java.type("logwire.core.exceptions.ApplicationException");
+var Document = Java.type("logwire.web.service.document.Document");
+var HttpURLConnection = Java.type("java.net.HttpURLConnection");
+var ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream");
+
+var InputStream = Java.type("java.io.InputStream");
+var Url = Java.type("java.net.URL");
+
 //接口插入日志日志表公共方法
 common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,interfaceName,jsonData,response,external_system){
   $.doInNewThreadWithoutResult(function() {
@@ -348,4 +357,25 @@ common.downloadFileByUrlCommon = function($,urlpath) {
   $.queryService.insert("document",document1);
   logmsg("=========document1========" + document1);
   return filename_code;
+}
+
+common.getStreamByUrlPath = function(urlpath){
+  var url = new Url(urlpath);
+  logmsg("=========url========")
+  //打开url链接
+  var conn = url.openConnection();
+  logmsg("=========conn========")
+  conn.setDoOutput(true);
+  conn.setDoInput(true);
+  conn.setConnectTimeout(80000);
+  conn.setReadTimeout(80000);
+  conn.setUseCaches(false);
+  conn.connect();
+  //输入流
+  // var inStream = conn.getInputStream();
+  // var count = conn.getContentLength();
+  // var contentType = conn.getContentType();
+  //返回
+  logmsg("=========return========")
+  return conn;
 }

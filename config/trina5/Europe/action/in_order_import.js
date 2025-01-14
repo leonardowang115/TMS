@@ -42,18 +42,18 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
         var rowNew = common.hashMap();
-        // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。 
+        // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。
         var orderRows;
         if (row.order__lane_type == "Outbound") {
             // 出库订单
             // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI]
             // 1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
-            orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); // 
+            orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); //
         } else {
             // 港口直发订单
             // 按customerPI分组，一个customerPI为一个欧洲港口直发订单；
             // 如果没有订单则新增，如果未发放的订单则更新其中一个，如果只有已发放的订单则更新，所以只需要找状态新增的订单
-            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); // 
+            orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); //
         }
         // 如果没有订单，新增订单
         if (orderRows.size() == 0) {
@@ -291,9 +291,9 @@ common.order_import_check = function ($, import_data) {
         if (import_data.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             import_data.order__lane_type = "direct";
             // 直发时，为始发港，校验location是否为港口基础数据。
-            var location_rows = $.queryService.select("md_location").and("upper(port_code)='" + import_data.location.toUpperCase() + "'").eq("type", "port").findAll(); // 查询港口数据
+            var location_rows = $.queryService.select("md_location").and("upper(name)='" + import_data.location.toUpperCase() + "'").eq("type", "port").findAll(); // 查询港口数据
             if (location_rows.size() != 1) {
-                lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", "Location【{0}】校验错误，未维护此地址;", [import_data.location]);
+                lineErrorMsg += common.messageTransportArgs($, "message.order_import.location_check", "Location【{0}】校验错误，未找到唯一的地址;", [import_data.location]);
             }
             else {
                 import_data.location = location_rows[0].name;

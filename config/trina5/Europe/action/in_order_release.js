@@ -66,7 +66,7 @@ common.order_so_qty_check = function ($, order_no) {
         for (var i = 0; i < soNoList.length; i++) {
           var soRetuenMap = common.so_order_header_order_number($, soNoList[i]);
           if (common.isNullOrEmpty(soRetuenMap.headerId)) {
-            errorSo += soNoList[i];
+            errorSo = errorSo == "" ? soNoList[i] : errorSo + "," + soNoList[i];
           }else {
             soDataIdList.add(soRetuenMap.headerId);
           }

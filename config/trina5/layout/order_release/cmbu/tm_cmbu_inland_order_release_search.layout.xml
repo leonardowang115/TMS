@@ -124,7 +124,7 @@
                 </field>
             </form>
         </button>
-        <button title="删除" titleCode="layout.delete" event="action" permission="" action="delete" use="lw-button" afterActionEvents="tm_cmbu_order_release_search.refresh" confirmMessage="确定要删除吗？" dialogSize="small">
+        <button title="删除" titleCode="layout.delete" event="action" permission="" action="order_release_delete" use="lw-button" afterActionEvents="tm_cmbu_inland_order_release_search.refresh" confirmMessage="确定要删除吗？" dialogSize="small">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
