@@ -1,7 +1,7 @@
 function logmsg(msg) {
     common.getLogger("**********bpm_shipping_advice_event.js**********").info(msg);
 }
-//scp发货通知导入之前
+//bpm发货通知导入之前
 eventHandlers.tm_bpm_shipping_advice_query_insert_before = function ($, event) {
     var data = event.data.data;
     var logger=common.getLogger("********bpm_shipping_advice_event********")

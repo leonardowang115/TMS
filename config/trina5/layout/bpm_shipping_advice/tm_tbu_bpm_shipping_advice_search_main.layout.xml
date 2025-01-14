@@ -9,7 +9,11 @@
     <lw-panel name="bpm_work_group_data" use="lw-panel" isDialog="true" query="" dialogSize="tiny" datasetName="bpm_work_group_data">
         <dataset name="bpm_work_group_data" create="true"/>
         <lw-form title="物流工作组" colspan="24" >
-            <field width="300" name="log_work_group" title="物流工作组" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_work_group_query/auto" valueField="des" matchFields="des"  copyFrom="des" copyTo="log_work_group" template="${des}"/>
+            <field name="log_work_group" title="物流工作组" use="lw-auto" valueField="name"  titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.log_work_group"  ignoreNameCheck="true" api="md_org_workinggroup_query/auto" dynamic="true" selectionOnly="true" required="true">
+                <attribute name="matchFields" value="name"/>
+                <attribute name="copyFrom" value="name"/>
+                <attribute name="copyTo" value="log_work_group"/>
+            </field>
         </lw-form>
         <lw-form title="确认取消" colspan="24">
             <toolbar use="lw-toolbar">
