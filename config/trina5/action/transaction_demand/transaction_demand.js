@@ -21,6 +21,7 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
         row.transaction_demand_no=$.businessNumberService.generateByCode("transaction_demand_no");
         lines=rows[i].lines.rows //明细数据
         logmsg("lines:"+lines)
+        logmsg("-----lines-----:"+lines.length)
         var _row_nums = null;
         for (var j = 0; j < lines.length; j++) {
             if (!_isNullOrEmpty(lines[j]._row_num)) {
@@ -31,29 +32,33 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
                 }
             }
         }
-            try {
-                var dest_list=$.queryService.select("md_location").eq("name",lines[0].dest_location_name).findAll();
-                var source_list=$.queryService.select("md_location").eq("name",lines[0].source_location_name).findAll();
-                logmsg("=======dest_list====" +dest_list.length)
-                if (dest_list.length<=0){
-                    throw '目的地：'+lines[0].dest_location_name+'在系统中查不到，请维护后导入'
-                }
-                if (source_list.length<=0){
-                    throw '起始地：'+lines[0].source_location_name+'在系统中查不到，请维护后导入'
-                }
-                logmsg("=======dest_list====" + dest_list[0].description)
+            try{
+
                 insert_map.put("header",row)
                  var lines_map=common.hashMap()
                 lines_map.put("rows",lines)
                 insert_map.put("lines",lines_map)
                 $.queryService.insert("tm_transaction_demand_query", insert_map)
-                lines_tdl_map.put("source_location_description",source_list[0].description)
-                lines_tdl_map.put("dest_location_description",dest_list[0].description)
-                lines[i].dest_location_description = dest_list[0].description;
-                lines[i].source_location_description = source_list[0].description;
-                updateList.add(lines[i]);
-                if(updateList.length>0){
-                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
+                for (var k = 0; k < lines.length; k++){
+                    logmsg("=======dest_list====" + lines[k].dest_location_name)
+                    var dest_list=$.queryService.select("md_location").eq("name",lines[k].dest_location_name).findAll();
+                    var source_list=$.queryService.select("md_location").eq("name",lines[k].source_location_name).findAll();
+                    logmsg("=======dest_list====" +dest_list.length)
+                    if (dest_list.length<=0){
+                        throw '目的地名称：'+lines[k].dest_location_name+'在系统中查不到，请维护后导入'
+                    }
+                    if (source_list.length<=0){
+                        throw '起始地名称：'+lines[k].source_location_name+'在系统中查不到，请维护后导入'
+                    }
+                    logmsg("=======dest_list====" + dest_list[0].description)
+                        lines_tdl_map.put("source_location_description",source_list[0].description)
+                        lines_tdl_map.put("dest_location_description",dest_list[0].description)
+                        lines_tdl_map.put("id",lines[k].id)
+                        lines_tdl_map.put("version",lines[k].version)
+                        updateList.add(lines_tdl_map);
+                        if(updateList.length>0){
+                            $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
+                        }
                 }
             } catch (e) {
                 // logmsg("=======e====" + e);
