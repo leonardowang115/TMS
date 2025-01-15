@@ -87,6 +87,7 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("number",row.number);//需求数量
             gkMap.put("quotation_escription",common.isNullOrEmptyNew(row.quotationEscription)==true?"":row.quotationEscription);//报价说明
             gkMap.put("remark",row.remark);//备注
+            gkMap.put("rate_name",row.rateName);//类型
             gkMap.put("rate_status",row.rateStatus);//费率状态
             gkMap.put("attribute1",row.attribute1);//备用字段1
             gkMap.put("attribute2",row.attribute2);//备用字段2

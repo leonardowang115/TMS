@@ -62,12 +62,13 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                 totleVolume += aux.volume_per_pallet;  
                 totlePlastic += aux.plastic_packaging_material;      
               }); 
+              logger.info("insertMap============="+insertMap.header.id)
               //===更新重量体积====
               var upMap = common.hashMap();
               upMap.put("totle_weight",totleWeight);//总重量
               upMap.put("total_volume",totleVolume);//总体积
               upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
-              $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", insertMap.id).update()
+              $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", insertMap.header.id).update()
             }
        }
 }
@@ -137,7 +138,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                upMap.put("totle_weight",totleWeight);//总重量
                upMap.put("total_volume",totleVolume);//总体积
                upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
-               $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", insertMap.id).update()                    
+               $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", insertMap.header.id).update()                    
             }
        }
 }
