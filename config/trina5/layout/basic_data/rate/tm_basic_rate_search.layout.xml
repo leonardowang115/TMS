@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_basic_rate_search" title="费率" titleCode="layout.tm_basic_rate_search" use="lw-search-layout" query="tm_basic_rate_query" pageLayout="" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
-       <button title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />  
+           <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
     </toolbar>
     <list use="lw-list" name="Data" index="true" multiple="true" editColumn="false" viewColumn="false">
+    <field use="lw-list-label" width="130" name="rate_name_label" title="费率大类" titleCode="layout.tm_basic_rate_search.field.rate_name_label"/>
         <field use="lw-list-label" width="150" name="rate_geo_desc" title="标号" titleCode="layout.tm_basic_rate_search.field.code"/>
         <field use="lw-list-label" width="130" name="carrier_code" title="承运商Code" titleCode="layout.tm_basic_rate_search.field.carrier_code"/>
         <field use="lw-list-label" width="130" name="carrier" title="承运商" titleCode="layout.tm_basic_rate_search.field.carrier"/>
-        <field use="lw-list-label" width="130" name="effective_date" title="生效时间" titleCode="layout.tm_basic_rate_search.field.effective_date"/>
-        <field use="lw-list-label" width="130" name="expiration_date" title="失效时间" titleCode="layout.tm_basic_rate_search.field.expiration_date"/>
+        <field use="lw-list-label" width="130" name="effective_date" title="生效时间" titleCode="layout.tm_basic_rate_search.field.effective_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="expiration_date" title="失效时间" titleCode="layout.tm_basic_rate_search.field.expiration_date" type="datetime"/>
         <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_basic_rate_search.field.shipowner"/>
         <field use="lw-list-label" width="120" name="equipment_id" title="车型/箱型ID" titleCode="layout.tm_basic_rate_search.field.equipment_id"/>
         <field use="lw-list-label" width="140" name="equipment" title="车型/箱型" titleCode="layout.tm_basic_rate_search.field.equipment"/>

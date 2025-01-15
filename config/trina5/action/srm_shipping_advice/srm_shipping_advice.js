@@ -18,13 +18,14 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                                    .eq("batch_no",row.batch_no).count();   
            
             if(shipDate >0){
-                 var args= [number];
+                 var args =[number,row.project_code,row.batch_no];
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
                  //判断提货地是否存在(详细地址)12/03
                 var orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
                 if(orgLocation.size()==0){
-                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest")
+                    var args= [number,row.dest_detail];
+                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest", args, "默认内容");
                 }
                   //查询联系人
                 var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
@@ -90,14 +91,14 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                                    .eq("batch_no",row.batch_no).count();   
            
             if(shipDate >0){
-                 var args= [number];
+                var args =[number,row.project_code,row.batch_no];
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
                  //判断提货地是否存在(详细地址)12/03
                  var orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
                  if(orgLocation.size()==0){
-                    var args= [number];
-                   throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest")
+                    var args= [number,row.dest_detail];
+                   throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest", args, "默认内容"); 
                  }
                 //查询联系人
               var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
