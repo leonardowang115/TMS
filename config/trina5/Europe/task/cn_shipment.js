@@ -8,8 +8,8 @@ function logmsg(msg) {
  */
 tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
     //1、分别获取未判断类型的五期运单、四期运单-id/提单号/运单号/销售区域/区域细分/客户名称/目的港名称/销售类型
-    var shipment4Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel from tri_tm_shipment where is_old_system = '1' and oversea_order_type is null and shipment_type = '3' and rownum <= 500 order by insert_date desc";//四期运单仅有海运段分类
-    var shipment5Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel from tri_tm_shipment where is_old_system = '0' and oversea_order_type is null and shipment_type in ('3','5','6','7') and rownum <= 500 order by insert_date desc";//五期运单按运输方式进行区分：海运、铁运、空运、陆运
+    var shipment4Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel from tri_tm_shipment where is_old_system = '1' and oversea_order_type is null and shipment_type = '3' and rownum <= 1000 order by insert_date desc";//四期运单仅有海运段分类
+    var shipment5Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel from tri_tm_shipment where is_old_system = '0' and oversea_order_type is null and shipment_type in ('3','5','6','7') and rownum <= 1000 order by insert_date desc";//五期运单按运输方式进行区分：海运、铁运、空运、陆运
     logmsg("================shipment4Sql===============" + shipment4Sql);
     logmsg("================shipment5Sql===============" + shipment5Sql);
     var shiment4Data = $.queryService.jdbcTemplate.queryForList(shipment4Sql);
