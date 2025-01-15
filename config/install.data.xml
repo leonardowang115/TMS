@@ -197,6 +197,14 @@
   <choice category="lane_type" seq="100" value="5" label="空运段" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="lane_type" seq="100" value="6" label="铁运段" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="lane_type" seq="100" value="7" label="国际陆运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <!-- 运单-对应海外订单类型 -->
+  <choice category="oversea_order_type" seq="100" value="euDirect" label="欧洲港口直发" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="oversea_order_type" seq="100" value="euRmaInbound" label="欧洲RMA备货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="oversea_order_type" seq="100" value="euInbound" label="欧洲非RMA备货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="oversea_order_type" seq="100" value="overseaDirect" label="其他区域港口直发" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="oversea_order_type" seq="100" value="overseaRmaInbound" label="其他区域RMA备货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="oversea_order_type" seq="100" value="overseaInbound" label="其他区域非RMA备货" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="oversea_order_type" seq="100" value="overseaOtherType" label="未知类型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 结算单、对账单、异常管理、费用审批等-审批状态 -->
   <choice category="audit_status" seq="100" value="TRINA.SH_FIN_NEW" label="待审核" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_SERV_APPROVED" label="承运商通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
