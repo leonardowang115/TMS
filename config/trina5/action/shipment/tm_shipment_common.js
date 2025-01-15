@@ -504,7 +504,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
         logmsg("========原节点顺序为"+sort_map.get(order_base_item.current_node))
         logmsg("========要更新的节点顺序为"+sort_map.get(aux.ship_event_code))
         logmsg("========更新结果为"+sort_map.get(order_base_item.current_node) < sort_map.get(aux.ship_event_code))
-        if (sort_map.get(order_base_item.current_node) < sort_map.get(aux.ship_event_code)){
+        if (sort_map.get(order_base_item.current_node) < sort_map.get(aux.ship_event_code) || sort_map.get(order_base_item.current_node)==null){
             logmsg("========要更新的基础订单id为"+order_base_id)
             //获取更新开船前的实际开船时间
             var before_actual_sail_time=order_base_list[0].actual_sail_time
@@ -586,7 +586,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
         //运单的节点都在要更新的节点之后并且当前运单的节点在要更新的节点之前,则更新基础订单节点状态
         logmsg("========原节点顺序为"+sort_map.get(order_base_item.current_node))
         logmsg("========要更新的节点顺序为"+sort_map.get(aux.ship_event_code))
-        if (count==shipment_current_node_list.length && ((sort_map.get(order_base_item.current_node) < sort_map.get(aux.shipment_event_code)))){
+        if (count==shipment_current_node_list.length && ((sort_map.get(order_base_item.current_node) < sort_map.get(aux.shipment_event_code)) || sort_map.get(order_base_item.current_node)==null)){
             logmsg("========要更新的基础订单id为"+order_base_id)
             //获取更新开船前的实际开船时间
             var before_actual_sail_time=order_base_list[0].actual_sail_time
