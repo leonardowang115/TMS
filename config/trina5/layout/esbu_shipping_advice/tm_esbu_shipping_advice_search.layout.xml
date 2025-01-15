@@ -13,9 +13,9 @@
                 </lw-form>
             </item>
             <item title="国内非项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
-                  queryFieldsFrom="\esbu_shipping_advice_import" noSelection="true" permission =""/>
+                  queryFieldsFrom="\esbu_inland_shipping_advice_batch_import" noSelection="true" permission =""/>
             <item title="国内非项目导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
-                  queryFieldsFrom="\esbu_shipping_advice_import,\esbu_shipping_advice_batch_import" noSelection="true"
+                  queryFieldsFrom="\esbu_inland_shipping_advice_batch_import,\esbu_inland_shipping_advice_batch_import" noSelection="true"
                   afterActionEvents="tm_esbu_shipping_advice_search.refresh"  permission ="">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
@@ -24,9 +24,9 @@
         </lw-button-group>
         <lw-button-group title="国际导入"  permission ="" >
             <item title="国内项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
-                  queryFieldsFrom="\esbu_shipping_advice_import" noSelection="true" permission =""/>
+                  queryFieldsFrom="\esbu_oversea_shipping_advice_batch_import" noSelection="true" permission =""/>
             <item title="国际导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
-                  queryFieldsFrom="\esbu_shipping_advice_import,\esbu_shipping_advice_batch_import" noSelection="true"
+                  queryFieldsFrom="\esbu_oversea_shipping_advice_batch_import,\esbu_oversea_shipping_advice_batch_import" noSelection="true"
                   afterActionEvents="tm_esbu_shipping_advice_search.refresh"  permission ="">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
@@ -35,7 +35,7 @@
         </lw-button-group>
 
     </toolbar>
-    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+    <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
         <attribute name="selectedJs">
             <![CDATA[
             EventBus.$emit('line.refresh');
@@ -62,7 +62,7 @@
 
         <field use="lw-list-label" name="qty" title="件数" titleCode="layout.tm_esbu_shipping_advice_search.qty" width="100"/>
         <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_name" width="100"/>
-        <field use="lw-list-label" name="source_location_name" title="收货地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_name" width="100"/>
+        <field use="lw-list-label" name="dest_location_name" title="收货地名称" titleCode="layout.tm_esbu_shipping_advice_search.dest_location_name" width="100"/>
         <field use="lw-list-label" name="company" title="收货人" titleCode="layout.tm_esbu_shipping_advice_search.company" width="100"/>
         <field use="lw-list-label" name="sales_area" title="销售区域" titleCode="layout.tm_esbu_shipping_advice_search.sales_area" width="100"/>
         <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.tm_esbu_shipping_advice_search.inco_term" width="100" enabledJs="false" editable="false" />
@@ -92,7 +92,8 @@
                 <field use="lw-list-label" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_esbu_shipping_advice_search.weight_per_pallet" width="100"/>
                 <field use="lw-list-label" name="qty" title="件数" titleCode="layout.tm_esbu_shipping_advice_search.qty" width="100"/>
                 <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_name" width="100"/>
-                <field use="lw-list-label" name="source_location_description" title="目的地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_description" width="100" enabledJs="false" editable="false" />
+                <field use="lw-list-label" name="source_location_description" title="发货地地址" titleCode="layout.tm_esbu_shipping_advice_search.source_location_description" width="100" enabledJs="false" editable="false" />
+                <field use="lw-list-label" name="source_location_contact" title="发货联系人" titleCode="layout.tm_esbu_shipping_advice_search.source_location_contact" width="150"/>
                 <field use="lw-list-label" name="source_location_phone" title="发货联系人电话" titleCode="layout.tm_esbu_shipping_advice_search.source_location_phone" width="100" enabledJs="false" editable="false"/>
                 <field use="lw-list-label" name="dest_location_name" title="收货地名称" titleCode="layout.tm_esbu_shipping_advice_search.dest_location_name" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="dest_location_detail" title="收货地地址" titleCode="layout.tm_esbu_shipping_advice_search.dest_location_detail" width="150"/>

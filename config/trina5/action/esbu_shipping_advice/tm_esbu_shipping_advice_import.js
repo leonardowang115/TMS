@@ -1,8 +1,8 @@
 function logmsg(msg) {
     common.getLogger("**********esbu_shipping_advice_import.js**********").info(msg);
 }
-//储能发货通知导入功能
-actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
+//国内储能发货通知导入功能
+actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, response) {
     var rows = request.getBody().selectedRows;//Excel里所有的行
     var row;
     var line;
@@ -47,13 +47,131 @@ actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
             }
         }
     }
+    //头校验
+    if (common.isNullOrEmpty(row.project_code)){
+        throw '项目号不能为空;'
+    }
+    if (common.isNullOrEmpty(row.project_name)){
+        throw '项目名称不能为空;'
+    }if (common.isNullOrEmpty(row.customer)){
+        throw '客户简称不能为空;'
+    }
+    if (common.isNullOrEmpty(row.business_type)){
+        throw '业务类型不能为空;'
+    }
+    if (common.isNullOrEmpty(row.order_type)){
+        throw '订单类型不能为空;'
+    }
+    if (common.isNullOrEmpty(row.early_pickup_date)){
+        throw '预计提货日期不能为空;'
+    }
+    //明细校验
+    if (common.isNullOrEmpty(line.project_name)){
+        throw '货物名称不能为空;'
+    }
+    if (common.isNullOrEmpty(line.qty)){
+        throw '件数不能为空;'
+    }
+    if (common.isNullOrEmpty(line.source_location_name)){
+        throw '发货地名称不能为空;'
+    }
+    if (common.isNullOrEmpty(line.dest_location_name)){
+        throw '收货地名称不能为空;'
+    }
+
+
     if (!common.isNullOrEmpty(message)) {
         throw message
     } else {
         response.message = '导入完成'
     }
 }
+//国内储能项目发货通知导入功能
 actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    logmsg("rows-----------:"+rows)
+
+    var row;
+    var lines;
+    var message='';
+    var insert_map=common.hashMap() //插入的map构造
+    var count=0
+    //对每一条数据进行操作
+    for (var i = 0; i < rows.length; i++) {
+        row=rows[i].header //头数据
+        logmsg("row+++++++++:"+row)
+        row.esbu_shipping_advice_no=$.businessNumberService.generateByCode("esbu_shipping_advice_no");
+        lines=rows[i].line.rows //明细数据
+        logmsg("lines:"+lines)
+        var _row_nums = null;
+        for (var j = 0; j < lines.length; j++) {
+            if (!_isNullOrEmpty(lines[j]._row_num)) {
+                if (_row_nums == null) {
+                    _row_nums = (lines[j]._row_num + 1);
+                }else {
+                    _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
+                }
+            }
+        }
+        try {
+            insert_map.put("header",row)
+            var lines_map=common.hashMap()
+            lines_map.put("rows",lines)
+            insert_map.put("line",lines_map)
+            $.queryService.insert("tm_esbu_shipping_advice_query", insert_map)
+        } catch (e) {
+            // logmsg("=======e====" + e);
+            // logmsg("=======e1====" + e.msg);
+            // logmsg("=======e2====" + e._row_num);
+            if (!_isNullOrEmpty(e._row_num)) {
+                message+='第'+(e._row_num)+'行发货通知'+e.msg;
+            }else {
+                message+='发货通知号为'+row.esbu_shipping_advice_no+'的发货通知'+e;
+            }
+        }
+    }
+    //头校验
+    if (common.isNullOrEmpty(row.project_code)){
+        throw '项目号不能为空;'
+    }
+    if (common.isNullOrEmpty(row.project_name)){
+        throw '项目名称不能为空;'
+    }if (common.isNullOrEmpty(row.customer)){
+        throw '客户简称不能为空;'
+    }
+    if (common.isNullOrEmpty(row.business_type)){
+        throw '业务类型不能为空;'
+    }
+    if (common.isNullOrEmpty(row.order_type)){
+        throw '订单类型不能为空;'
+    }
+    if (common.isNullOrEmpty(row.early_pickup_date)){
+        throw '预计提货日期不能为空;'
+    }
+    //明细校验
+    if (common.isNullOrEmpty(line.project_name)){
+        throw '货物名称不能为空;'
+    }
+    if (common.isNullOrEmpty(line.qty)){
+        throw '件数不能为空;'
+    }
+    if (common.isNullOrEmpty(line.source_location_name)){
+        throw '发货地名称不能为空;'
+    }
+    if (common.isNullOrEmpty(line.dest_location_name)){
+        throw '收货地名称不能为空;'
+    }
+    if (!common.isNullOrEmpty(message)) {
+        //response.message = message
+        //response.messageType = 'error'
+        throw message
+    } else {
+        response.message = '导入完成'
+    }
+}
+
+//国际储能发货通知导入功能
+actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, response) {
     var rows = request.getBody().selectedRows;//Excel里所有的行
     logmsg("rows-----------:"+rows)
 
@@ -104,7 +222,6 @@ actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
         response.message = '导入完成'
     }
 }
-
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
 var _isNullOrEmpty = function(obj) {
     if (typeof(obj) == "undefined") {
