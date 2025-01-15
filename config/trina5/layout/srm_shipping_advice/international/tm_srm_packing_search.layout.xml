@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_srm_packing_search" title="装箱资料" titleCode="layout.tm_srm_packing_search" use="lw-search-layout" query="tm_srm_packing_query"
+keyFields="order_no,pallet_number" loadData="true" >
+    <dataset name="packingDetail" create="true" multiRows="true">
+	  </dataset>
+    <toolbar use="lw-search-form"> 
+       <lw-button-group title="生成取消车次" >
+         <item title="生成车次" event="action" action="create_srm_shipment" dialogSize="tiny"   afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
+            titleCode="layout.tm_srm_packing_search.button.create_srm_shipment">
+            <attribute name="enabledJs">
+              <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if (row.business_type !="调拨业务") {
+                          totle += 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
+                    }
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+            </attribute>
+             <lw-form>
+               <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_packing_search.field.box_no"/>
+             </lw-form>
+          </item>
+         <item title="取消车次"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
+            titleCode="layout.tm_srm_packing_search.button.cancel_srm_shipment">
+              <attribute name="enabledJs">
+              <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if (row.business_type !="调拨业务") {
+                          totle += 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
+                    }
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+            </attribute>
+          </item>
+          <item title="添加到车次" dialogSize="large" rawEvent="addSrmShipment.showDialog" >
+            <attribute name="enabledJs">
+              <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if ((row.st__shipment_no ==null || row.st__shipment_no =="") && row.business_type !="调拨业务") {
+                          totle += 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
+                    }
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+            </attribute>
+          </item>   
+        </lw-button-group> 
+       <!-- <button title="SRM更新按钮" use="lw-button"  event="action" action="srm_update_packing"  dialogSize="tiny" confirmMessage="SRM更新按钮!" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
+            titleCode="layout.tm_srm_packing_search.button.srm_update_packing" />    -->
+       <lw-button-group title="导入导出配载" >
+            <item title="模板导出" titleCode="templateDownload" event="export" action="adaptExport" queryFields="code" queryFieldsFrom="\srm_import_stowage" />
+            <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage,\srm_import_stowage_zc" noSelection="true" 
+              afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>              
+    </toolbar>
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
+        <button  title="明细" use="lw-list-button" event="action" action="pallet_line_view_detailed"  afterActionEvents="packLine.showDialog" 
+            width="40" titleCode="layout.tm_srm_packing_search.button.pallet_line_view_detailed">
+             <attribute name="onClickJs">
+                <![CDATA[
+                    $$.tm_srm_packing_search.id=$.id;
+                      ]]>
+            </attribute>
+             <attribute name="auxJs">
+                <![CDATA[
+                    var id=$$.tm_srm_packing_search.id;
+                    var aux={ids:id}
+                    aux;
+                ]]>
+        </attribute>
+       </button>
+        <field use="lw-list-label" width="150" name="order_no" title="TMS单号" titleCode="layout.tm_srm_packing_search.field.order_no"/>
+        <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_srm_packing_search.field.pallet_number"/>
+         <field use="lw-list-label" width="150" name="st__shipment_no" title="预配单号" titleCode="layout.tm_srm_packing_search.field.st__shipment_no"/>
+        <field use="lw-list-label" width="150" name="st__box_code" title="虚拟车号" titleCode="layout.tm_srm_packing_search.field.st__box_code">
+          <attribute name="titleJs">
+                <![CDATA[
+                	var title =  "虚拟车号";
+                  var orderType = $$.title.name;
+                  if(orderType=="国际支架"){
+                     title =  "虚拟箱号"
+                  }
+                  console.log(title);
+		             title;
+                ]]>
+          </attribute>
+        </field>
+        <field use="lw-list-label" width="110" name="grant_status" title="是否发放" titleCode="layout.tm_srm_packing_search.field.grant_status"/>
+        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_packing_search.field.business_type"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_packing_search.field.order_type"/>
+        <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_srm_packing_search.field.project_code" />
+        <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_srm_packing_search.field.batch_no"/>
+        <field use="lw-list-label" width="150" name="site_no" title="地块" titleCode="layout.tm_srm_packing_search.field.site_no"/>
+        <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_srm_packing_search.field.supplier"/>
+        <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_srm_packing_search.field.source_location_name"/>
+        <field use="lw-list-label" width="150" name="initial_supplier" title="原始供应商" titleCode="layout.tm_srm_packing_search.field.initial_supplier"/>
+        <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" titleCode="layout.tm_srm_packing_search.field.initial_address_name"/>
+        <field use="lw-list-label" width="120" name="number" title="集装箱/车数" titleCode="layout.tm_srm_packing_search.field.number"/>
+        <field use="lw-list-label" width="150" name="equipment" title="车型/箱型" titleCode="layout.tm_srm_packing_search.field.equipment"/>
+        <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_srm_packing_search.field.package_type"/>
+        <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_srm_packing_search.field.total_weight"/>
+        <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_srm_packing_search.field.volume_per_pallet"/>
+        <field use="lw-list-label" width="120" name="length" title="长" titleCode="layout.tm_srm_packing_search.field.length"/>
+        <field use="lw-list-label" width="120" name="width" title="宽" titleCode="layout.tm_srm_packing_search.field.width"/>
+        <field use="lw-list-label" width="120" name="height" title="高" titleCode="layout.tm_srm_packing_search.field.height"/>
+        <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_srm_packing_search.field.plastic_packaging_material"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_srm_packing_search.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_srm_packing_search.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_srm_packing_search.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_srm_packing_search.field.update_user"/>
+    </list>
+    <!-- <paging use="lw-paging" /> -->
+    <lw-list-footer pagingOptions="250,20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${ total_weight}; 总体积=${ volume_per_pallet.toFixed(3)}; 塑料包材总含量=${ plastic_packaging_material.toFixed(3)} " summaryFields="total_weight,volume_per_pallet,plastic_packaging_material" 
+         aggregationFields="total_weight||sum,volume_per_pallet||sum,plastic_packaging_material||sum" />
+    <!-- 装箱明细-->
+     <lw-panel name="packLine" dialogSize="large" dialogTitle="装箱表明细" isDialog="true" isPanel="true" >
+       <layout name="tm_srm_packing_line_search" use="lw-inner-search" query="tm_srm_packing_line" datasetName="packingDetail" colspan="16"  loaddata="false">        
+           <list use="lw-list" datasetName="packingDetail" name="date" index="true" multiple="true" editColumn="false" viewColumn="false">
+                <field name="product_name"  title="料号" use="lw-list-label" ignoreNameCheck="true" width="150"  titleCode="layout.tm_srm_packing_line_search.field.product_name" />
+                <field name="item_goods"  title="零件号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_packing_line_search.field.item_goods"/>
+                <field name="packing_specification"  title="包装规格" use="lw-list-label" ignoreNameCheck="true" width="130" titleCode="layout.tm_srm_packing_line_search.field.packing_specification"/>
+                <field name="weight_per"  title="单支重量(kg)" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.weight_per"/>
+                <field name="qty"  title="数量" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.qty"/>
+                <field name="net_weight"  title="净重(kg)" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.net_weight"/>
+                <field name="gross_weight"  title="毛重(kg)" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.gross_weight"/>
+                <field use="lw-list-label" width="137" name="insert_date" ignoreNameCheck="true" title="创建时间" titleCode="layout.tm_srm_packing_line_search.field.insert_date" type="datetime"/>
+                <field use="lw-list-label" width="137" name="update_date" ignoreNameCheck="true" title="更新时间" titleCode="layout.tm_srm_packing_line_search.field.update_date" type="datetime"/>
+                <field use="lw-list-label" width="130" name="insert_user" ignoreNameCheck="true" title="创建用户" titleCode="layout.tm_srm_packing_line_search.field.insert_user"/>
+                <field use="lw-list-label" width="130" name="update_user" ignoreNameCheck="true" title="更新用户" titleCode="layout.tm_srm_packing_line_search.field.update_user"/>
+            </list>
+            <paging use="lw-paging"/>
+         </layout> 
+    </lw-panel>
+     <lw-panel name="addSrmShipment" dialogSize="large" dialogTitle="添加到车次" isDialog="true" isPanel="true" >
+         <lw-tabs filter="IncludeFilter" _include="tm_srm_shipment_add_search" />
+    </lw-panel>
+</layout>

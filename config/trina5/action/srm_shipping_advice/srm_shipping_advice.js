@@ -1095,11 +1095,11 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("order_type",orl.order_type);//订单类型
         orbMap.put("business_type", orl.business_type);//业务类型
         orbMap.put("project_code",orl.project_code);//项目编码
-        orbMap.put("project_name",orl.project_name);//项目名称
         //查询发货通知单信息
         var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", orl.sale_notices_id).find();
+        orbMap.put("project_name",adviceDate.project_name);//项目名称
         orbMap.put("project_size",adviceDate.project_size);//项目容量
-        orbMap.put("customer",orl.customer_name);//客户名称
+        orbMap.put("customer",adviceDate.customer_name);//客户名称
         orbMap.put("inco_term",adviceDate.incoterm);//贸易条款
         orbMap.put("transport_mode",adviceDate.shipping_method);//运输方式
         orbMap.put("port_of_source_location_id",adviceDate.port_of_loading_id);//起运港ID

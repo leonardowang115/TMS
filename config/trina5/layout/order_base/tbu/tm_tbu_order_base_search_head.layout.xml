@@ -2,8 +2,8 @@
 <layout name="tm_tbu_order_base_search_head" title="基础订单头" titleCode="layout.tm_tbu_order_base_search_head" use="lw-search-layout" query="tm_tbu_order_base_query" pageLayout="tm_tbu_order_base_page_main" keyFields="" loadData="true" afterPagingRawEvent="line1.refresh">
 
     <toolbar use="lw-search-form">
-        <!-- 新建异常 -->
-        <button title="新建异常" use="lw-button"  dialogSize="medium"  titleCode="button.tm_tbu_order_base_search_head.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
+        <!-- 异常反馈 -->
+        <button title="异常反馈" use="lw-button"  dialogSize="medium"  titleCode="button.tm_tbu_order_base_search_head.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">
                 <![CDATA[
                     $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
@@ -543,7 +543,7 @@
 
     </list>
     <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
-    <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_tbu_order_base_search_head__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium" >
+    <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_tbu_order_base_search_head__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium" >
         <form use="lw-form" datasetName="addEvent">
             <layout name="tm_abnormal_event_page" use="lw-inner-page" title="运输订单"  query="tm_abnormal_event_query">
                 <toolbar use="lw-toolbar">

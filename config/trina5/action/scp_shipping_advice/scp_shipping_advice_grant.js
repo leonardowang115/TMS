@@ -716,7 +716,37 @@ function scpCreateOrderRelease($,head,line) {
     }else {
         order_release_map.put("source_location_id",line.reservoir_area_id);  //库区-始发地
     }
+    if(!common.isNullOrEmpty(order_release_map.source_location_id)){
+        var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_release_map.source_location_id).findAll()
+        if (location_list.size()>0){
+            order_release_map.put("source_location_name",location_list[0].name);
+            order_release_map.put("source_location_postal",location_list[0].postal_code);
+            order_release_map.put("source_location_country",location_list[0].country);
+            order_release_map.put("source_location_province",location_list[0].province);
+            order_release_map.put("source_location_city",location_list[0].city);
+            order_release_map.put("source_location_district",location_list[0].district);
+            order_release_map.put("source_location_description",location_list[0].description);
+            order_release_map.put("source_location_contact_id",location_list[0].contact__id);
+            order_release_map.put("source_location_contact",location_list[0].contact__name);
+            order_release_map.put("source_location_contact_phone",location_list[0].contact__phone);
+        }
+    }
     order_release_map.put("dest_location_id",line.dest_location_id);  //目的地
+    if(!common.isNullOrEmpty(order_release_map.dest_location_id)){
+        var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_release_map.dest_location_id).findAll()
+        if (location_list.size()>0){
+            order_release_map.put("dest_location_name",location_list[0].name);
+            order_release_map.put("dest_location_postal",location_list[0].postal_code);
+            order_release_map.put("dest_location_country",location_list[0].country);
+            order_release_map.put("dest_location_province",location_list[0].province);
+            order_release_map.put("dest_location_city",location_list[0].city);
+            order_release_map.put("dest_location_district",location_list[0].district);
+            order_release_map.put("dest_location_description",location_list[0].description);
+            order_release_map.put("dest_location_contact_id",location_list[0].contact__id);
+            order_release_map.put("dest_location_contact",location_list[0].contact__name);
+            order_release_map.put("dest_location_contact_phone",location_list[0].contact__phone);
+        }
+    }
     order_release_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_release_map.put("execute_bu",head.execute_bu);  //bu
     order_release_map.put("data_source",head.data_source);  //bu
