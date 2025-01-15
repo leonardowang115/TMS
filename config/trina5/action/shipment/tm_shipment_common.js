@@ -470,7 +470,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
     var order_base_item=common.hashMap()
     logmsg("======list为"+common.toJson(shipment_current_node_list))
 
-    var order_base_list=$.getQueryService().select("tm_order_base").eq("id",order_base_id).findAll("current_node","actual_sail_time")
+    var order_base_list=$.getQueryService().select("tm_order_base").eq("id",order_base_id).findAll("current_node","actual_sail_time","id")
     logmsg("======查到的基础订单为"+common.toJson(order_base_list))
     //更新节点对应基础订单要更新的字段map
     var update_sp_ob_map=common.hashMap()
@@ -510,9 +510,8 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             var before_actual_sail_time=order_base_list[0].actual_sail_time
 
             $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("current_node",aux.ship_event_code).set(update_sp_ob_map.get(aux.ship_event_code),aux[update_sp_value_map[aux.ship_event_code]]).update()
-            //插入基础订单明细
-            /*event_update_map.put("order_base_gid",order_base_id)
-            $.queryService.insert("bl_event",event_update_map);*/
+            //插入基础订单节点明细
+            common.insertObEvent($,order_base_list[0],aux,data_source)
             // 发送发货通知反馈接口
             //common.shipping_advice_transport_feedback_send($,null,order_base_id,aux.shipment_event_code,paramname,paramvalue);
             //开船节点需要同步到cms
@@ -593,8 +592,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
 
             $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("current_node",aux.ship_event_code).set(update_sp_ob_map.get(aux.ship_event_code),aux[update_sp_value_map[aux.ship_event_code]]).update()
             //插入基础订单明细
-            /*event_update_map.put("order_base_gid",order_base_id)
-            $.queryService.insert("bl_event",event_update_map);*/
+            common.insertObEvent($,order_base_list[0],aux,data_source)
             // 发送发货通知反馈接口
             //common.shipping_advice_transport_feedback_send($,null,order_base_id,aux.shipment_event_code,paramname,paramvalue);
             //开船节点需要同步到cms
@@ -1510,4 +1508,56 @@ actions.tmGetElaneOceanMap = function($, namespace, request, response){
     response.data = {
         url: url
     }
+}
+
+/*插入基础订单节点明细公共方法*/
+common.insertObEvent=function($,ob_item,aux,data_source){
+    var map=common.hashMap()
+    map.put("order_base_id",ob_item.id)
+    map.put("data_source",data_source)
+    map.put("bl_event_code",aux.ship_event_code)
+    map.put("event_date",common.now())
+    if(aux.ship_event_code=='truck_vehicle_dispatching'){
+        //派车节点
+        map.put("truck_no",aux.truck_no)
+        map.put("driver",aux.driver_name)
+        map.put("driver_tel",aux.driver_tel)
+        map.put("early_pickup_date",aux.local_etd)
+    }else if(aux.ship_event_code=='empty_equipment_dispatched'){
+        //已提空箱节点
+        map.put("container_no",aux.container_no)
+        map.put("lead_seal_number",aux.seal_no)
+        map.put("pickup_empty_box_place",aux.empty_container_address)
+        map.put("pickup_empty_box_time",aux.empty_container_finish_time)
+    }else if(aux.ship_event_code=='truck_arrive'){
+        //已到厂节点
+        map.put("actual_arrival_time",aux.actual_arrival_factory_time)
+    }else if(aux.ship_event_code=='truck_departure'){
+        //仓库已发货节点
+        map.put("actual_delivery_time",aux.local_atd)
+    }else if(aux.ship_event_code=='truck_entry'){
+        //进港(到目的地)
+        map.put("actual_dest_port_time",aux.local_ata)
+    }else if(aux.ship_event_code=='loaded_on_vessel'){
+        //装船完成
+        map.put("actual_shipment_time",aux.actual_shipment_time)
+    }else if(aux.ship_event_code=='vessel_departure'){
+        //开船
+        map.put("m_atd",aux.m_atd)
+    }else if(aux.ship_event_code=='vessel_arrival'){
+        //到达目的港
+        map.put("actual_arrive_port_time",aux.m_ata)
+    }else if(aux.ship_event_code=='customs_clearance'){
+        //清关完成
+        map.put("actual_clearance_time",aux.actual_clearance_time)
+    }else if(aux.ship_event_code=='customer_signature'){
+        //客户签收
+        map.put("customer_sign_time",aux.customer_sign_time)
+        map.put("image",aux.pod_file)
+    }else if(aux.ship_event_code=='empty_committed'){
+        //实际还箱
+        map.put("back_empty_box_time",aux.back_empty_box_time)
+    }
+    $.queryService.insert("tm_bl_event",map);
+
 }
