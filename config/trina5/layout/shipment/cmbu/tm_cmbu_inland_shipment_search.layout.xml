@@ -16,8 +16,8 @@
     <dataset name="costList" create="true" multiRows="true">
     </dataset>
     <toolbar use="lw-search-form">
-        <!-- 新建异常 -->
-        <button title="新建异常" use="lw-button" dialogSize="medium" titleCode="button.tm_cmbu_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
+        <!-- 异常反馈 -->
+        <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_cmbu_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">
                 <![CDATA[
                     $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
@@ -231,7 +231,7 @@
             </form>
         </button>
     </toolbar>
-    <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_inland_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="新建异常" dialogSize="medium">
+    <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_inland_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
         <form use="lw-form" datasetName="addEvent">
             <layout name="tm_abnormal_event_page" use="lw-inner-page" title="运输订单" query="tm_abnormal_event_query">
                 <toolbar use="lw-toolbar">
