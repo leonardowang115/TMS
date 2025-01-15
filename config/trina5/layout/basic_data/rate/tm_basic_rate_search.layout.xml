@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_basic_rate_search" title="费率" titleCode="layout.tm_basic_rate_search" use="lw-search-layout" query="tm_basic_rate_query" pageLayout="" keyFields="code,name" loadData="true">
+<layout name="tm_basic_rate_search" title="费率" titleCode="layout.tm_basic_rate_search" use="lw-search-layout" query="tm_basic_rate_query" pageLayout="tm_basic_rate_page" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
            <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
     </toolbar>
-    <list use="lw-list" name="Data" index="true" multiple="true" editColumn="false" viewColumn="false">
+    <list use="lw-list" name="Data" index="true" multiple="true" editColumn="false" viewColumn="true">
         <field use="lw-list-label" width="130" name="rate_name_label" title="费率大类" titleCode="layout.tm_basic_rate_search.field.rate_name_label"/>
         <field use="lw-list-label" width="150" name="rate_geo_desc" title="标号" titleCode="layout.tm_basic_rate_search.field.code"/>
         <field use="lw-list-label" width="130" name="carrier_code" title="承运商Code" titleCode="layout.tm_basic_rate_search.field.carrier_code"/>

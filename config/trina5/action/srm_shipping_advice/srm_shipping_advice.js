@@ -603,7 +603,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
         var volume=0,weight=0,totleMaterial=0;
         var stMap = common.hashMap();//车次map
         var self = groupMap[key];
-        logger.info("key================"+groupMap[key][0])
+        logger.info("key================"+groupMap[key])
         var first = groupMap[key][0];//获取第一条数据
         self.forEach(function(aux){
             logger.info("====11111========"+aux.batch_no)
@@ -734,14 +734,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
 
     //===循环处理提交记录====
     var head = rows.get(0);
-    var adMap = common.hashMap();//头   
-    //查询调拨是否已经生成
-    var shippList =$.queryService.select("tm_srm_shipping_advice").eq("shipping_advice_no", head.shipping_advice_no).
-                                     eq("business_type","调拨业务").eq("order_type","国内支架").count();
-    logger.info("adviceList================"+shippList)
-     if(shippList>0){
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.repeat"); 
-     }            
+    var adMap = common.hashMap();//头              
     //生成发货通知表、托盘明细表、物料明细表
    if(head.order_type =="国际支架") {
       head.put("order_type","国内支架");//国际变成国内
@@ -770,7 +763,15 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
      //写入调拨明细
      listAll.forEach(function(pat){
         var packId = pat.id;
-         //3、同时更新原托盘地址
+          //查询调拨是否已经生成
+       var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).
+                    eq("business_type","调拨业务").eq("order_type","国内支架").count();
+        logger.info("adviceList================"+shippList)
+        if(shippList>0){
+            var args =[pat.pallet_number];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.repeat", args, "默认内容");
+        }  
+        //3、同时更新原托盘地址
          var addMap =common.hashMap();
          addMap.put("initial_address_name",pat.source_location_name);//原始提货地址
          addMap.put("source_location_name",aux.description);//调拨地址
@@ -955,7 +956,7 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
             oreMap.put("project_size",adviceDate.project_size);//项目容量
             oreMap.put("inco_term",adviceDate.incoterm);//贸易条款
             oreMap.put("transport_mode",adviceDate.shipping_method);//运输方式
-            oreMap.put("arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
+            oreMap.put("plan_arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
             oreMap.put("delivery_time",adviceDate.start_shipping_time);//货好日期（发运开始日期）
             oreMap.put("shipping_advice_no",adviceDate.shipping_advice_no);
             oreMap.put("shipping_advice_id",row.sale_notices_id);//发货通知
@@ -970,6 +971,7 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
             oreMap.put("or_generate_source","srm");//运输订单生成来源
          //===写入运输订单表===
           $.queryService.insert("tm_order_release", oreMap);   
+          
          //写入明细表,根据车次查询托盘信息
          var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
          dataList.forEach(function(aux){
@@ -1111,7 +1113,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("route",adviceDate.route);//目的航线
         orbMap.put("dest_location_id",adviceDate.dest_id);//目的地ID
         orbMap.put("dest_location_name",adviceDate.dest_name);//目的地名称
-        orbMap.put("arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
+        orbMap.put("plan_arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
         orbMap.put("rr_quarter",adviceDate.rr_quarter);//销售确认季度
         orbMap.put("sales_area",adviceDate.sales_area);//销售区域
         orbMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
