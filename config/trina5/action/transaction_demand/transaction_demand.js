@@ -31,6 +31,40 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
                     _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
                 }
             }
+            logmsg("=======transportation_type====" + row.transportation_type);
+            logmsg("=======equipment_id====" + lines[j].equipment_id);
+            //导入校验
+            var equipment_type_box_list=common.arrayList();
+            logmsg("========row.transportation_type=="+row.transportation_type)
+            if (row.transportation_type=='整箱') {
+                equipment_type_box_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[j].equipment_id).findAll()
+                if(common.isNullOrEmpty(equipment_type_box_list)){
+                    throw '运输类型为整箱时,车型/箱型只能为具体箱型'
+                }
+
+            }
+            var equipment_type_truck_list=common.arrayList();
+            if (row.transportation_type=='按车') {
+                equipment_type_truck_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[j].equipment_id).findAll()
+               logmsg("========equipment_type_truck_list=="+equipment_type_truck_list)
+                if(equipment_type_truck_list.length<=0){
+                    throw '运输类型为整车时,车型/箱型只能为具体车型'
+                }
+            }
+            if (row.transportation_type=='按托') {
+                if( lines[j].equipment_code != '公路按托' && lines[j].equipment_code != '公铁按托'){
+                    throw '运输类型为按托时,车型/箱型只能为公路按托/公铁按托'
+                }
+            }
+            if (row.transportation_type=='LCL') {
+                if(lines[j].equipment_code!='LCL'){
+                    throw '运输类型为LCL时,车型/箱型只能为LCL'
+                }
+            }else if(row.transportation_type=='AIR'){
+                if(lines[j].equipment_code!='AIR'){
+                    throw '运输类型为AIR时,车型/箱型只能为AIR'
+                }
+            }
         }
             try{
 
@@ -73,39 +107,7 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
         }
     //运力需求导入检验
 
-     logmsg("=======transportation_type====" + row.transportation_type);
-     logmsg("=======equipment_code====" + lines[0].equipment_code);
 
-
-    var equipment_type_box_list=common.arrayList();
-    if (row.transportation_type=='整箱') {
-        equipment_type_box_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[0].equipment_code).findAll()
-        if(common.isNullOrEmpty(equipment_type_box_list)){
-            throw '运输类型为整箱时,车型/箱型只能为具体箱型'
-        }
-
-    }
-    var equipment_type_truck_list=common.arrayList();
-    if (row.transportation_type=='按车') {
-        equipment_type_truck_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[0].equipment_code).findAll()
-        if(common.isNullOrEmpty(equipment_type_truck_list)){
-            throw '运输类型为整车时,车型/箱型只能为具体车型'
-        }
-    }
-    if (row.transportation_type=='按托') {
-        if( lines[0].equipment_code != '公路按托' && lines[0].equipment_code != '公铁按托'){
-            throw '运输类型为按托时,车型/箱型只能为公路按托/公铁按托'
-        }
-    }
-    if (row.transportation_type=='LCL') {
-        if(lines[0].equipment_code!='LCL'){
-            throw '运输类型为LCL时,车型/箱型只能为LCL'
-        }
-    }else if(row.transportation_type=='AIR'){
-        if(lines[0].equipment_code!='AIR'){
-            throw '运输类型为AIR时,车型/箱型只能为AIR'
-        }
-    }
     if (!common.isNullOrEmpty(message)) {
         //response.message = message
         //response.messageType = 'error'

@@ -5,7 +5,7 @@ function logmsg(msg) {
 actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, response) {
     var rows = request.getBody().selectedRows;//Excel里所有的行
     var row;
-    var line;
+    var lines;
     var message='';
     var insert_map=common.hashMap() //插入的map构造
     var count=0
@@ -13,16 +13,31 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
     for (var i = 0; i < rows.length; i++) {
         row=rows[i].header //头数据
         row.esbu_shipping_advice_no=$.businessNumberService.generateByCode("esbu_shipping_advice_no");
-        line=rows[i].line.rows //明细数据
+        lines=rows[i].line.rows //明细数据
         var _row_nums = null;
         for (var j = 0; j < line.length; j++) {
-            if (!_isNullOrEmpty(line[j]._row_num)) {
+            if (!_isNullOrEmpty(lines[j]._row_num)) {
                 if (_row_nums == null) {
-                    _row_nums = (line[j]._row_num + 1);
+                    _row_nums = (lines[j]._row_num + 1);
                 }else {
                     _row_nums = _row_nums + '/' + (line[j]._row_num + 1);
                 }
             }
+            //明细校验
+            if (common.isNullOrEmpty(lines[j].product_name)){
+                throw '货物名称不能为空;'
+            }else if (common.isNullOrEmpty(lines[j].packaging_specifications)){
+                throw '包装规格不能为空;'
+            }else if (common.isNullOrEmpty(lines[j].weight_per_pallet)){
+                throw '单件重量(KG)不能为空;'
+            }else if (common.isNullOrEmpty(lines[j].qty)){
+                throw '件数不能为空;'
+            }else if (common.isNullOrEmpty(lines[j].source_location_name)){
+                throw '发货地名称不能为空;'
+            }else if (common.isNullOrEmpty(lines[j].dest_location_name)){
+                throw '收货地名称不能为空;'
+            }
+
         }
         //判断是否已存在
         var list=$.queryService.select("tm_esbu_shipping_advice_query").eq("shipping_advice_no",row.esbu_shipping_advice_no).findAll()
@@ -48,16 +63,22 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
         }
     }
     //头校验
-    if (common.isNullOrEmpty(row.project_code)){
-        throw '项目号不能为空;'
+    if (common.isNullOrEmpty(row.transport_mode)){
+        throw '运输方式不能为空;'
     }
-    if (common.isNullOrEmpty(row.project_name)){
-        throw '项目名称不能为空;'
-    }if (common.isNullOrEmpty(row.customer)){
-        throw '客户简称不能为空;'
+    if (common.isNullOrEmpty(row.cost_center)){
+        throw '成本中心不能为空;'
     }
     if (common.isNullOrEmpty(row.business_type)){
         throw '业务类型不能为空;'
+    }
+    if(row.business_type='销售业务'){
+        if (common.isNullOrEmpty(row.customer)){
+            throw '客户简称不能为空;'
+        }
+        if (common.isNullOrEmpty(row.so)){
+            throw 'SO不能为空;'
+        }
     }
     if (common.isNullOrEmpty(row.order_type)){
         throw '订单类型不能为空;'
@@ -65,19 +86,10 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
     if (common.isNullOrEmpty(row.early_pickup_date)){
         throw '预计提货日期不能为空;'
     }
-    //明细校验
-    if (common.isNullOrEmpty(line.project_name)){
-        throw '货物名称不能为空;'
+    if (common.isNullOrEmpty(row.submitter)){
+        throw '提报人不能为空;'
     }
-    if (common.isNullOrEmpty(line.qty)){
-        throw '件数不能为空;'
-    }
-    if (common.isNullOrEmpty(line.source_location_name)){
-        throw '发货地名称不能为空;'
-    }
-    if (common.isNullOrEmpty(line.dest_location_name)){
-        throw '收货地名称不能为空;'
-    }
+
 
 
     if (!common.isNullOrEmpty(message)) {
@@ -111,6 +123,21 @@ actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
                 }else {
                     _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
                 }
+            }
+            //明细校验
+            logmsg("lines:"+lines[0].project_name)
+            logmsg("lines:"+lines[0].qty)
+            if (common.isNullOrEmpty(lines[j].product_name)){
+                throw '货物名称不能为空;'
+            }
+            if (common.isNullOrEmpty(lines[j].qty)){
+                throw '件数不能为空;'
+            }
+            if (common.isNullOrEmpty(lines[j].source_location_name)){
+                throw '发货地名称不能为空;'
+            }
+            if (common.isNullOrEmpty(lines[j].dest_location_name)){
+                throw '收货地名称不能为空;'
             }
         }
         try {
@@ -148,19 +175,7 @@ actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
     if (common.isNullOrEmpty(row.early_pickup_date)){
         throw '预计提货日期不能为空;'
     }
-    //明细校验
-    if (common.isNullOrEmpty(line.project_name)){
-        throw '货物名称不能为空;'
-    }
-    if (common.isNullOrEmpty(line.qty)){
-        throw '件数不能为空;'
-    }
-    if (common.isNullOrEmpty(line.source_location_name)){
-        throw '发货地名称不能为空;'
-    }
-    if (common.isNullOrEmpty(line.dest_location_name)){
-        throw '收货地名称不能为空;'
-    }
+
     if (!common.isNullOrEmpty(message)) {
         //response.message = message
         //response.messageType = 'error'
