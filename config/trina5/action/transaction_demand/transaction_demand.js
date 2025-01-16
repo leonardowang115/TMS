@@ -46,7 +46,7 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
             var equipment_type_truck_list=common.arrayList();
             if (row.transportation_type=='按车') {
                 equipment_type_truck_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[j].equipment_id).findAll()
-               logmsg("========equipment_type_truck_list=="+equipment_type_truck_list)
+                logmsg("========equipment_type_truck_list=="+equipment_type_truck_list)
                 if(equipment_type_truck_list.length<=0){
                     throw '运输类型为整车时,车型/箱型只能为具体车型'
                 }
@@ -66,45 +66,45 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
                 }
             }
         }
-            try{
+        try{
 
-                insert_map.put("header",row)
-                 var lines_map=common.hashMap()
-                lines_map.put("rows",lines)
-                insert_map.put("lines",lines_map)
-                $.queryService.insert("tm_transaction_demand_query", insert_map)
-                for (var k = 0; k < lines.length; k++){
-                    logmsg("=======dest_list====" + lines[k].dest_location_name)
-                    var dest_list=$.queryService.select("md_location").eq("name",lines[k].dest_location_name).findAll();
-                    var source_list=$.queryService.select("md_location").eq("name",lines[k].source_location_name).findAll();
-                    logmsg("=======dest_list====" +dest_list.length)
-                    if (dest_list.length<=0){
-                        throw '目的地名称：'+lines[k].dest_location_name+'在系统中查不到，请维护后导入'
-                    }
-                    if (source_list.length<=0){
-                        throw '起始地名称：'+lines[k].source_location_name+'在系统中查不到，请维护后导入'
-                    }
-                    logmsg("=======dest_list====" + dest_list[0].description)
-                        lines_tdl_map.put("source_location_description",source_list[0].description)
-                        lines_tdl_map.put("dest_location_description",dest_list[0].description)
-                        lines_tdl_map.put("id",lines[k].id)
-                        lines_tdl_map.put("version",lines[k].version)
-                        updateList.add(lines_tdl_map);
-                        if(updateList.length>0){
-                            $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
-                        }
+            insert_map.put("header",row)
+            var lines_map=common.hashMap()
+            lines_map.put("rows",lines)
+            insert_map.put("lines",lines_map)
+            $.queryService.insert("tm_transaction_demand_query", insert_map)
+            for (var k = 0; k < lines.length; k++){
+                logmsg("=======dest_list====" + lines[k].dest_location_name)
+                var dest_list=$.queryService.select("md_location").eq("name",lines[k].dest_location_name).findAll();
+                var source_list=$.queryService.select("md_location").eq("name",lines[k].source_location_name).findAll();
+                logmsg("=======dest_list====" +dest_list.length)
+                if (dest_list.length<=0){
+                    throw '目的地名称：'+lines[k].dest_location_name+'在系统中查不到，请维护后导入'
                 }
-            } catch (e) {
-                // logmsg("=======e====" + e);
-                // logmsg("=======e1====" + e.msg);
-                // logmsg("=======e2====" + e._row_num);
-                if (!_isNullOrEmpty(e._row_num)) {
-                    message+='第'+(e._row_num)+'行运力需求'+e.msg;
-                }else {
-                    message+='运力需求号为'+row.transaction_demand_no+'的运力需求'+e;
+                if (source_list.length<=0){
+                    throw '起始地名称：'+lines[k].source_location_name+'在系统中查不到，请维护后导入'
+                }
+                logmsg("=======dest_list====" + dest_list[0].description)
+                lines_tdl_map.put("source_location_description",source_list[0].description)
+                lines_tdl_map.put("dest_location_description",dest_list[0].description)
+                lines_tdl_map.put("id",lines[k].id)
+                lines_tdl_map.put("version",lines[k].version)
+                updateList.add(lines_tdl_map);
+                if(updateList.length>0){
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
                 }
             }
+        } catch (e) {
+            // logmsg("=======e====" + e);
+            // logmsg("=======e1====" + e.msg);
+            // logmsg("=======e2====" + e._row_num);
+            if (!_isNullOrEmpty(e._row_num)) {
+                message+='第'+(e._row_num)+'行运力需求'+e.msg;
+            }else {
+                message+='运力需求号为'+row.transaction_demand_no+'的运力需求'+e;
+            }
         }
+    }
     //运力需求导入检验
 
 
@@ -147,10 +147,8 @@ actions.transaction_demand = function($,namespace, request, response) {
     logmsg("==========exw_register_truck===========");
     var aux = request.body.aux;
     var rows = aux.rows;
-    logmsg("==========rows===========" + rows)
     var transaction_demand_no = rows[0].transaction_demand_no;
-    logmsg("==========transaction_demand_no===========" + transaction_demand_no)
-    // $.queryService.delete("tm_transaction_demand_line").eq("transaction_demand_no", transaction_demand_no).execute();
+    $.queryService.delete("tm_transaction_demand_line").eq("transaction_demand_no", transaction_demand_no).execute();
     var transaction_demand_data = aux.transaction_demand_data.rows;
     var transaction_demand_list = common.arrayList();
     logmsg("==========aux===========" + aux.transaction_demand_data.rows);
@@ -159,7 +157,7 @@ actions.transaction_demand = function($,namespace, request, response) {
         insert_map.put("transaction_demand_no", rows.transaction_demand_no)
         insert_map.put("source_location_name", rows.source_location_name)
         insert_map.put("equipment_id", rows.equipment_id)
-        insert_map.put("equipment_code",rows.equipment_code)
+        insert_map.put("equipment_code", rows.equipment_code)
         insert_map.put("tender_quantity", rows.tender_quantity)
         insert_map.put("max_model", rows.max_model)
         insert_map.put("packaging_specifications", rows.packaging_specifications)
@@ -186,7 +184,7 @@ actions.transaction_demand = function($,namespace, request, response) {
         insert_map.put("remark", rows.remark)
         transaction_demand_list.add(insert_map)
     })
-    logmsg("==========transaction_demand_list===========" + transaction_demand_list)
+   logmsg("==========transaction_demand_list===========" + transaction_demand_list)
     $.queryService.batchInsert("tm_transaction_demand_line",transaction_demand_list);
 
 }
