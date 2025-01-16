@@ -248,19 +248,19 @@
             </toolbar>
             <list use="lw-list" index="true" multiple="true" name="transaction_demand" datasetName="transaction_demand_data" height="150">
                 <field use="lw-list-text" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_transaction_demand_page.transaction_demand_line_no" width="100" editable="false" ignoreNameCheck="true"/>
-                <field name="source_location_name" title="起始地名称" use="lw-list-auto" valueField="location_xid" colspan="6"  titleCode="layout.tm_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="location/auto" selectionOnly="true" enabled="true" required="true" >
-                    <attribute name="matchFields" value="location_xid"/>
-                    <attribute name="copyFrom" value="location_xid,description"/>
+                <field name="source_location_name" title="起始地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="md_location/auto" selectionOnly="true" enabled="true" required="true" >
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="name,description"/>
                     <attribute name="copyTo" value="source_location_name,source_location_description"/>
                 </field>
                 <field use="lw-list-text" name="source_location_description" title="起始地地址" titleCode="layout.tm_transaction_demand_page.source_location_description" width="100" editable="false" enabledJs="false" ignoreNameCheck="true"/>
                 <field use="lw-list-text" name="product_name" title="货物名称" titleCode="layout.tm_transaction_demand_page.product_name" width="100" ignoreNameCheck="true"/>
-                <field name="equipment_id" title="车型/箱型ID" use="lw-list-auto" valueField="location_xid" colspan="6"  titleCode="layout.tm_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="location/auto" selectionOnly="true" enabled="true" required="true">
-                    <attribute name="matchFields" value="location_xid"/>
-                    <attribute name="copyFrom" value="location_xid"/>
+                <field name="equipment_id" title="车型/箱型" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_transaction_demand_page.equipment_id" ignoreNameCheck="true" api="md_equipment_truck_and_box_query/auto" selectionOnly="true" enabled="true" required="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="name"/>
                     <attribute name="copyTo" value="equipment_id"/>
                 </field>
-                <field use="lw-list-text" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_page.equipment_code" width="150" ignoreNameCheck="true"/>
+                <!--                <field use="lw-list-text" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_page.equipment_code" width="150" ignoreNameCheck="true"/>-->
                 <field use="lw-list-text" name="max_model" title="最大车型" titleCode="layout.tm_transaction_demand_page.max_model" width="100"  ignoreNameCheck="true"/>
                 <field use="lw-list-text" name="packaging_specifications" title="包装规格" titleCode="layout.tm_transaction_demand_page.packaging_specifications" width="100" ignoreNameCheck="true"/>
                 <field use="lw-list-text" name="quantity" title="数量" titleCode="layout.tm_transaction_demand_page.quantity" width="100" ignoreNameCheck="true"/>
@@ -268,7 +268,7 @@
                 <field use="lw-list-text" name="hs_code" title="HS CODE" titleCode="layout.tm_transaction_demand_page.hs_code" width="100" ignoreNameCheck="true"/>
                 <field use="lw-list-text" name="estimated_value_of_goods" title="预计货值(USD)" titleCode="layout.tm_transaction_demand_page.estimated_value_of_goods" width="100" ignoreNameCheck="true"/>
                 <field use="lw-list-text" name="weight" title="货重(KG)" titleCode="layout.tm_transaction_demand_page.weight" width="100" ignoreNameCheck="true"/>
-                <field use="lw-list-text" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_page.equipment_code" width="150"  ignoreNameCheck="true"/>
+                <!--                <field use="lw-list-text" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_transaction_demand_page.equipment_code" width="150"  ignoreNameCheck="true"/>-->
                 <field use="lw-list-text" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_transaction_demand_page.port_of_source_location_name" width="150"  ignoreNameCheck="true"/>
                 <field use="lw-list-text" name="dest_location_name" title="目的地名称" titleCode="layout.tm_transaction_demand_page.dest_location_name" width="100"  ignoreNameCheck="true"/>
                 <lw-list-select name="is_high_speed" title="是否高速" colspan="6"  titleCode="layout.tm_transaction_demand_page.is_high_speed"  enabled="true" category = "is_high_speed" required="true" ignoreNameCheck="true"/>
@@ -279,10 +279,9 @@
                 <field use="lw-list-text" name="transportation_efficiency" title="运输时效" titleCode="layout.tm_transaction_demand_page.transportation_efficiency" width="100"  ignoreNameCheck="true" />
                 <field use="lw-list-date" name="delivery_time" title="货好时间" titleCode="layout.tm_transaction_demand_page.delivery_time" width="100" type="date"  ignoreNameCheck="true" />
                 <field use="lw-list-text" name="quantity_of_goods" title="货量(MV)" titleCode="layout.tm_transaction_demand_page.quantity_of_goods" width="100"  ignoreNameCheck="true" />
-                <field use="lw-list-text" name="max_model" title="最大车型" titleCode="layout.tm_transaction_demand_page.max_model" width="100"  ignoreNameCheck="true" />
                 <field use="lw-list-date" name="require_etd" title="客户要求ETD" titleCode="layout.tm_transaction_demand_page.require_etd" width="100" type="date"  ignoreNameCheck="true" />
-                <field use="lw-list-text" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_page.require_eta_port" width="150"  ignoreNameCheck="true" />
-                <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_page.require_eta_site" width="150"  ignoreNameCheck="true" />
+                <field use="lw-list-text" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_page.require_eta_port" width="150"  ignoreNameCheck="true" type="date" />
+                <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_page.require_eta_site" width="150"  ignoreNameCheck="true" type="date"  />
                 <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_transaction_demand_page.label" width="100"  ignoreNameCheck="true" />
                 <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_transaction_demand_page.remark" width="100"  ignoreNameCheck="true" />
             </list>
