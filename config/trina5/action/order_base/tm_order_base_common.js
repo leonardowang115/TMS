@@ -4163,7 +4163,7 @@ common.tmElaneOceanSubscribeCommon=function ($,rows) {
     rows.forEach(function(row){
         var subscribeParams = common.hashMap();
 
-        var vessel = $.queryService.select("md_vessel_query").eq("des", row.shipowner).findAll();// 船公司
+        var vessel = $.queryService.select("md_vessel_by_shipowner_name").eq("name", row.shipowner).findAll();// 船公司
         // 优先使用提单
         if(row.bl_no){
             subscribeParams.put("TraceNo", row.bl_no);
@@ -4173,7 +4173,7 @@ common.tmElaneOceanSubscribeCommon=function ($,rows) {
             subscribeParams.put("RouteType", "BKG");
         }
 
-        subscribeParams.put("SCAC", vessel.size()>0?vessel[0].sou1:null);
+        subscribeParams.put("SCAC", vessel.size()>0?vessel[0].basic__sou1:null);
         subscribeParams.put("POLCode",row.portofl__port_code)
         subscribeParams.put("PODCode", row.portofd__port_code)
         subscribeParams.put("RequestId", row.order_base_no);

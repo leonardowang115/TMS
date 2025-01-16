@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_vessel_by_shipowner_name" model="md_party" verboseName="船公司名称对应国际编码" sql="">
+    <join fetch="sou1" localKey="code" model="md_base_data" name="basic" referKey="des" title="基础数据"/>
+
+</query>
