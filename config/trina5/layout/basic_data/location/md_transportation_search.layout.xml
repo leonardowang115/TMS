@@ -35,6 +35,9 @@
         <field use="lw-list-label" width="100" name="type_label" title="位置类型" titleCode="layout.md_transportation_search.field.type"/>
         <field use="lw-list-label" width="100" name="is_active_label" title="是否生效" titleCode="layout.md_transportation_search.field.is_active"/>
         <field use="lw-list-label" width="100" name="data_source_label" title="数据来源" titleCode="layout.md_transportation_search.field.data_source"/>
+        <field use="lw-list-label" width="120" name="elane_code" title="亿海蓝编码" titleCode="layout.md_transportation_search.field.elane_code"/>
+        <field use="lw-list-label" width="130" name="fence_status_label" title="围栏设置状态" titleCode="layout.md_transportation_search.field.fence_status_label"/>
+
         <field use="lw-list-label" width="120" name="party_name" title="所属参与者" titleCode="layout.md_transportation_search.field.party_name"/>
         <field use="lw-list-label" width="120" name="owner_location_name" title="上级地址" titleCode="layout.md_transportation_search.field.owner_location_name"/>
 
