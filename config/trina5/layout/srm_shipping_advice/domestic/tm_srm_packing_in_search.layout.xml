@@ -66,13 +66,48 @@ keyFields="order_no,pallet_number" loadData="true" >
           </item>   
         </lw-button-group> 
         <lw-button-group title="发放取消订单" >
-          <item title="发放(运输订单)" use="lw-button"  event="action" action="srm_grant_create_order" dialogSize="tiny" confirmMessage="确定发放吗！"  afterActionEvents="tm_srm_packing_in_search.refresh,tm_srm_shipment_in_search.refresh"
-            titleCode="layout.tm_srm_shipment_in_search.button.srm_grant_create_order" />
-         <item title="取消发放"  event="action" action="srm_cancel_create_order"  dialogSize="tiny" confirmMessage="确定取消发放吗！" afterActionEvents="tm_srm_packing_in_search.refresh,tm_srm_shipment_in_search.refresh"
-            titleCode="layout.tm_srm_packing_in_search.button.srm_cancel_create_order" />
+          <item title="发放(运输订单)" use="lw-button"  event="action" action="srm_grant_create_order_db" dialogSize="tiny" confirmMessage="确定发放吗！"  afterActionEvents="tm_srm_packing_in_search.refresh,tm_srm_shipment_in_search.refresh"
+            titleCode="layout.tm_srm_shipment_in_search.button.srm_grant_create_order_db" >
+               <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                        if (row.business_type=='调拨业务') {
+                          totle += 0;
+                        }else{
+                          totle +=1;
+                        }
+                      })
+                    }
+                    console.log("1111")
+                    console.log(totle)
+                  if(totle==0){ret=true}
+                  ret
+                ]]>
+            </attribute>
+         </item>
+         <item title="取消发放"  event="action" action="srm_cancel_create_order_db"  dialogSize="tiny" confirmMessage="确定取消发放吗！" afterActionEvents="tm_srm_packing_in_search.refresh,tm_srm_shipment_in_search.refresh"
+            titleCode="layout.tm_srm_packing_in_search.button.srm_cancel_create_order_db" >
+              <attribute name="enabledJs">
+                  <![CDATA[
+                    var ret = false, totle=0;
+                    if ($.selection.length >=1){
+                        $.selection.forEach(function(row) {
+                          if (row.business_type=='调拨业务') {
+                            totle += 0;
+                          }else{
+                            totle +=1;
+                          }
+                        })
+                      }
+                    if(totle==0){ret=true}
+                    ret
+                  ]]>
+              </attribute>
+            </item>
         </lw-button-group> 
-       <!-- <button title="SRM更新按钮" use="lw-button"  event="action" action="srm_update_packing"  dialogSize="tiny" confirmMessage="SRM更新按钮!" afterActionEvents="tm_srm_packing_in_search.refresh,tm_srm_shipment_in_search.refresh"
-            titleCode="layout.tm_srm_packing_in_search.button.srm_update_packing" />    -->
+     
        <lw-button-group title="导入导出配载" >
             <item title="模板导出" titleCode="templateDownload" event="export" action="adaptExport" queryFields="code" queryFieldsFrom="\srm_import_stowage" />
             <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage,\srm_import_stowage_zc" noSelection="true" 

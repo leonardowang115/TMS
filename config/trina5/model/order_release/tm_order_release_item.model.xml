@@ -3,7 +3,7 @@
     <fields>
        <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
-        <string decimalPlaces="0" length="200" titleCode="model.tm_order_release_item.order_release_line_id" name="order_base_line_id" nullable="false" primaryKey="false" verboseName="头表id"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_order_release_item.order_release_line_id" name="order_release_line_id" nullable="false" primaryKey="false" verboseName="头表id"/>
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
@@ -11,8 +11,8 @@
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
-        <string decimalPlaces="0" length="200" titleCode="model.tm_order_release_item.order_release_id" name="order_base_id" nullable="true" primaryKey="false" verboseName="基础订单id"/>
-        <string decimalPlaces="0" length="200" titleCode="model.tm_order_release_item.order_release_no" name="order_base_no" nullable="true" primaryKey="false" verboseName="基础订单号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_order_release_item.order_release_id" name="order_release_id" nullable="true" primaryKey="false" verboseName="运输订单id"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_order_release_item.order_release_no" name="order_release_no" nullable="true" primaryKey="false" verboseName="运输订单号"/>
 
        <!-- 业务信息 -->
         <string length="200" name="line_id" titleCode="model.tm_order_release_item.line_id" nullable="true" primaryKey="false" verboseName="行ID"/>
