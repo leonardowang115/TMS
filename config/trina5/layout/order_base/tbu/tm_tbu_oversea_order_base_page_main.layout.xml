@@ -8,8 +8,8 @@
     <div use="lw-tabs" colspan="24">
         <lw-form title="基本信息">
             <lw-text name="order_base_no" title="基础订单号" colspan="6" labelWidth="90px" enabled="false" required="true"  />
-            <lw-select name="status" title="状态" colspan="6" labelWidth="90px" enabled="true" required="true" category="order_base_status"/>
-            <lw-select name="order_type" title="订单类型" colspan="6" labelWidth="90px" required="true" category="order_release_type"/>
+            <lw-select name="status_label" title="状态" colspan="6" labelWidth="90px" enabled="true" required="true" category="order_base_status"/>
+            <lw-select name="order_type_label" title="订单类型" colspan="6" labelWidth="90px" required="true" category="order_release_type"/>
             <lw-text name="rr_quarter" title="销售确认季度" colspan="6" labelWidth="90px" enabled="true"  />
             <lw-select name="channel" title="销售类型" colspan="6" labelWidth="90px" required="true" category="channel"/>
             <lw-text name="region" title="Region" colspan="6" labelWidth="90px" enabled="true"/>
