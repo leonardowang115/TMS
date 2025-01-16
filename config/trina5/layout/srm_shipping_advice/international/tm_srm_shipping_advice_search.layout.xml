@@ -104,8 +104,20 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                 </lw-form>
             </item>
         </lw-button-group>
-      <button title="删除" use="lw-button" event="action" action="srm_advice_delete" dialogSize="tiny" confirmMessage="确定要删除发货通知么？(表示删除整个发货通知单)" 
-         afterActionEvent="tm_srm_shipping_advice_search.refresh,tm_srm_packing_search.refresh" /> 
+      <button title="删除" use="lw-button" event="action" action="srm_advice_delete" dialogSize="tiny" confirmMessage="确定要删除么？" 
+         afterActionEvent="tm_srm_shipping_advice_search.refresh,tm_srm_packing_search.refresh" >
+          <attribute name="auxJs">
+                <![CDATA[
+                    var packList=$$.tm_srm_packing_search.selection;
+                    var srmList=$$.tm_srm_shipping_advice_search.selection;
+                    console.log(srmList)
+                    var aux = {packList:packList,
+                                srmList:srmList
+                             }
+                    aux;
+                ]]>
+            </attribute>
+      </button> 
     </toolbar>
      <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -157,7 +169,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
         <field use="lw-list-label" width="150" name="dest_contact" title="目的点联系人" titleCode="layout.tm_srm_shipping_advice_search.field.dest_contact"/>
         <field use="lw-list-label" width="120" name="phone" title="联系电话" titleCode="layout.tm_srm_shipping_advice_search.field.phone"/>
         <field use="lw-list-label" width="120" name="email" title="邮箱" titleCode="layout.tm_srm_shipping_advice_search.field.email"/>
-        <field use="lw-list-label" width="120" name="arrange_date" title="放货日期" titleCode="layout.tm_srm_shipping_advice_search.field.arrange_date"/>
+        <field use="lw-list-label" width="120" name="arrange_date" title="放货日期" titleCode="layout.tm_srm_shipping_advice_search.field.arrange_date" type="datetime"/>
         <field use="lw-list-label" width="120" name="sales_area" title="销售区域" titleCode="layout.tm_srm_shipping_advice_search.field.sales_area"/>
         <field use="lw-list-label" width="120" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_srm_shipping_advice_search.field.rr_quarter"/>
         <field use="lw-list-label" width="110" name="payment_status" title="付款状态" titleCode="layout.tm_srm_shipping_advice_search.field.payment_status"/>

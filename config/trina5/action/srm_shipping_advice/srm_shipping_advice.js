@@ -822,35 +822,75 @@ actions.srm_advice_delete = function($, namespace, request, response) {
     logger.info("===================删除发货通知单========================")
     var queryService = $.getQueryService()
     var actionData = request.body;
-    var rows = actionData.selectedRows;
-    rows.forEach(function(row){
-         //查询托盘，如托盘已经发放或者生成车次，则需要先取消发放或取消生成车次
-        var palletLits = $.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).findAll();   
-        palletLits.forEach(function(aux){
-            var args =[aux.pallet_number];
-            if(aux.grant_status=="已发放"){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.grant", args, "默认内容"); 
+    //var rows = actionData.selectedRows;
+    var aux = actionData.aux;//获取弹出框数据
+    var packList = aux.packList;//托盘信息
+    var rows = aux.srmList;//发货通知单
+    var listAll = common.arrayList();
+    //判断是否勾选托盘，如果没有按照发货通知删除
+   if(packList.size()==0){
+      rows.forEach(function(row){
+       //查询托盘，如托盘已经发放或者生成车次，则需要先取消发放或取消生成车次
+       var palletLits = $.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).findAll();  
+       listAll.addAll(palletLits)  
+      });
+   }else{
+     //如果勾选托盘，按照托盘删除。
+      listAll.addAll(packList)  
+   }
+   logger.info("listAll==========="+listAll.size())
+   if(listAll.size()==0 && rows.size()>0){
+        rows.forEach(function(shp){
+            //3、删除发货通知明细
+            $.queryService.delete('tm_srm_shipping_advice_line').eq("shipping_advice_id", shp.id).execute();
+            //4、删除发货通知
+            $.queryService.delete('tm_srm_shipping_advice').eq("id", shp.id).execute();
+        })
+   }else{
+       //根据托盘进行删除
+    listAll.forEach(function(pat){
+        var args =[pat.pallet_number];
+        if(pat.grant_status=="已发放"){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.grant", args, "默认内容"); 
+        }
+         //判断调拨和车次信息
+         if(pat.business_type!="调拨业务"){
+            if(pat.srm_shipment_id!=null && pat.srm_shipment_id!=""){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.shipment", args, "默认内容"); 
             }
-            //判断调拨和车次信息
-            if(aux.business_type!="调拨业务"){
-                if(aux.srm_shipment_id!=null){
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.shipment", args, "默认内容"); 
-                }
-               //更新接口字段：是否生成发货通知为空
-               $.queryService.createUpdate("tm_pack_information").set("is_already", null).eq("pallet_number", aux.pallet_number).update();
-            }
-          //1、删除托盘明细  
-          $.queryService.delete('tm_srm_packing_line').eq("pack_information_id", aux.id).execute();
-        });
-        
-         //2、删除托盘信息
-        $.queryService.delete('tm_srm_packing').eq("sale_notices_id", row.id).execute();
-        //3、删除发货通知明细
-        $.queryService.delete('tm_srm_shipping_advice_line').eq("shipping_advice_id", row.id).execute();
-        //4、删除发货通知
-        $.queryService.delete('tm_srm_shipping_advice').eq("id", row.id).execute();
+           //更新接口字段：是否生成发货通知为空
+           $.queryService.createUpdate("tm_pack_information").set("is_already", null).eq("pallet_number", pat.pallet_number).update();
+        }else{
+            //如果等于调拨，则还原地址
+            var addMap =common.hashMap();
+                addMap.put("initial_address_id",null);//原始提货地址
+                addMap.put("initial_address_code",null);//原始地址代码
+                addMap.put("initial_address_name",null);//原始地址名称
+                addMap.put("initial_supplier",null);//原始供应商
+                addMap.put("initial_supplier_id",null);//原始供应商ID
+                addMap.put("source_location_id",pat.source_location_id);//提货地址
+                addMap.put("source_location_code",pat.source_location_code);
+                addMap.put("source_location_name",pat.source_location_name);
+                addMap.put("supplier_id",pat.supplier_id);//供应商
+                addMap.put("supplier",pat.supplier);
+            $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", pat.pallet_number).ne("business_type",pat.business_type).update();
+        }
+        //1、删除托盘明细  
+        $.queryService.delete('tm_srm_packing_line').eq("pack_information_id", pat.id).execute();
+        //2、删除托盘信息
+        $.queryService.delete('tm_srm_packing').eq("id", pat.id).execute();
 
-    });
+        var shipAdvice =$.queryService.select("tm_srm_packing").eq("sale_notices_id", pat.sale_notices_id).findAll();
+        if(shipAdvice.size()==0 && pat.sale_notices_id!=""){
+             //3、删除发货通知明细
+             $.queryService.delete('tm_srm_shipping_advice_line').eq("shipping_advice_id", pat.sale_notices_id).execute();
+             //4、删除发货通知
+             $.queryService.delete('tm_srm_shipping_advice').eq("id", pat.sale_notices_id).execute();
+         }
+    })
+   }
+    
+
 }
 
 /**

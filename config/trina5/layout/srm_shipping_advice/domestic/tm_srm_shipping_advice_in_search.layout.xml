@@ -119,8 +119,19 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                 </lw-form>
             </item>
         </lw-button-group>
-     <button title="删除" use="lw-button" event="action" action="srm_advice_delete" dialogSize="tiny" confirmMessage="确定要删除发货通知么？(表示删除整个发货通知单)" 
-         afterActionEvent="tm_srm_shipping_advice_in_search.refresh,tm_srm_packing_in_search.refresh" />
+     <button title="删除" use="lw-button" event="action" action="srm_advice_delete" dialogSize="tiny" confirmMessage="确定要删除么？" 
+         afterActionEvent="tm_srm_shipping_advice_in_search.refresh,tm_srm_packing_in_search.refresh" >
+         <attribute name="auxJs">
+            <![CDATA[
+                var packList=$$.tm_srm_packing_in_search.selection;
+                var srmList=$$.tm_srm_shipping_advice_in_search.selection;
+                var aux = {packList:packList,
+                            srmList:srmList
+                            }
+                aux;
+            ]]>
+        </attribute>
+      </button>
     </toolbar>
      <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
