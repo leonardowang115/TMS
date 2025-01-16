@@ -4179,7 +4179,7 @@ common.tmElaneOceanSubscribeCommon=function ($,rows) {
         subscribeParams.put("RequestId", row.order_base_no);
         subscribeParams.put("bargePolCode", row.sour__code);
         subscribeParams.put("fndCode", row.dest__code);
-        subscribeParams.put("userId", $.userName);
+        subscribeParams.put("userId", null);
 
         //海运订阅接口协议调用
         logmsg("====海运订阅接口接口入参为====="+common.toJson(subscribeParams))
