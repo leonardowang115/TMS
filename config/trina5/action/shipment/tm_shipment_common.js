@@ -1280,7 +1280,7 @@ actions.tmElaneRoadSubscribe = function($, namespace, request, response){
         response.message=updateList
         response.messageType='error'
     }else{
-        response.message = StringUtils.format("发布订阅：%d 条，成功：%d 条", rows.length, updateList.length);
+        response.message = "发布订阅:"+rows.length+" 条,成功:"+updateList.length+" 条"
     }
 }
 /**

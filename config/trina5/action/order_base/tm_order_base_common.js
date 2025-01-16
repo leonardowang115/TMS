@@ -4137,7 +4137,8 @@ actions.tmElaneOceanSubscribe = function($, namespace, request, response){
     var rows = request.body.selectedRows;
     //调用发布订阅公共方法
     var updateList=common.tmElaneOceanSubscribeCommon($,rows)
-    response.message = StringUtils.format("发布订阅：%d 条，成功：%d 条", rows.length, updateList.length);
+    //response.message = StringUtils.format("发布订阅：%d 条，成功：%d 条", rows.length, updateList.length);
+    response.message = "发布订阅:"+rows.length+" 条,成功:"+updateList.length+" 条"
 }
 /**
  * 亿海蓝海运发布订阅接口公共方法

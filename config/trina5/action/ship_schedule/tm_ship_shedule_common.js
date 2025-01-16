@@ -35,7 +35,8 @@ actions.tmElaneShipSubscribe = function($, namespace, request, response){
     if(updateList.length){
         $.queryService.batchUpdate("tm_ship_schedule", updateList, "whether_subscribed", "subscription_date", "query_id");
     }
-    response.message = StringUtils.format("发布订阅：%d 条，成功：%d 条", rows.length, updateList.length);
+    response.message = "发布订阅:"+rows.length+" 条,成功:"+updateList.length+" 条"
+
 }
 
 
