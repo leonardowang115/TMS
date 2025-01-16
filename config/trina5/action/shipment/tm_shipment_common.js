@@ -1498,7 +1498,7 @@ actions.tmElaneRoadSubscribeCancel = function($, namespace, request, response){
  * 亿海蓝公路地图接口
  * queryid来源于订单订阅时返回的数据
  */
-actions.tmGetElaneOceanMap = function($, namespace, request, response){
+actions.tmGetElaneRoadMap = function($, namespace, request, response){
     /*拼接地图url*/
     var row = request.body.selectedRows[0]
     var road_map =  common.get_preference($,'elane.road_map', '');
