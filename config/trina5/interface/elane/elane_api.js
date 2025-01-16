@@ -58,7 +58,7 @@ common.tmElaneOutputInterfaceLog = function($, bodyText, result, successState, i
  * 执行频率：0 0 8 * * ?
  */
 tasks.tmCreateDailyElaneToken = function($, taskContext, args){
-    common.tmGetElaneToken($);
+    common.tmGetElaneToken($,'daily');
     //common.tmgetElaneToken($, "ship");
     //common.tmgetElaneToken($, "road");
 }
@@ -68,9 +68,9 @@ tasks.tmCreateDailyElaneToken.transaction = true;//加入事务控制
  * 优先从数据库获取当天的token，没有时接口调用获取token并保存
  * @param {*} type token类型
  */
-common.tmGetElaneToken = function($){
+common.tmGetElaneToken = function($,type){
     var elaneToken = $.queryService.select("adapter_token").eq("title", "亿海蓝token").find();//查询token数据
-    if(common.isNullOrEmpty(elaneToken.token)){
+    if(common.isNullOrEmpty(elaneToken.token) || "daily".equals(type)){
         //为空调用接口重新获取
         var data = common.hashMap();
         data.put("client_id",   common.get_preference($,'elane.client_id', ''));
