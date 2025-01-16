@@ -6,7 +6,7 @@ function logmsg(msg) {
  */
 actions.tmElaneShipSubscribe = function($, namespace, request, response){
     var rows = request.body.selectedRows;
-    var tenant_id =  common.get_preference($,'elane.tenant_id', '');
+    var tenant_name =  common.get_preference($,'elane.tenant_name', '');
     var updateList = common.arrayList();
     rows.forEach(function(row){
         var subscribeParams = common.hashMap();
@@ -18,7 +18,7 @@ actions.tmElaneShipSubscribe = function($, namespace, request, response){
         subscribeParams.put("Vessel", '');
         subscribeParams.put("TransportType", "1");
         subscribeParams.put("RequestId", row.id);
-        subscribeParams.put("TenantId", tenant_id);
+        subscribeParams.put("TenantName", tenant_name);
         subscribeParams.put("ReferenceData", {});
 
         // 船期订阅接口调用
