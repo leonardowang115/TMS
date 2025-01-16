@@ -468,7 +468,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneOceanSubscribe">
+        <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneOceanSubscribe" afterActionEvents="tm_cmbu_order_base_search_head.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true;
@@ -485,7 +485,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="取消订阅" use="lw-button" event="action" permission="" action="tmElaneOceanSubscribeCancel">
+        <button title="取消订阅" use="lw-button" event="action" permission="" action="tmElaneOceanSubscribeCancel" afterActionEvents="tm_cmbu_order_base_search_head.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true;

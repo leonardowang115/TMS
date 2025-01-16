@@ -299,7 +299,7 @@
                 <field name="actual_arrive_time" title="实际到达时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
             </lw-form>
         </button>
-        <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneOceanMap">
+        <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneRoadMap">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true;

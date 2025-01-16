@@ -4271,7 +4271,7 @@ actions.tmElaneOceanSubscribeCancel = function($, namespace, request, response){
             //取消订阅成功,更新基础订单上的订阅信息
             $.queryService.createUpdate("tm_order_base").eq("id",item.id).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).set("query_url",null).update();
         }else{
-            message+=item.order_base_no+subscribeResult.message+";"
+            message+=item.order_base_no+subscribeResult.msg+";"
         }
     })
     if(common.isNullOrEmpty(message)){
