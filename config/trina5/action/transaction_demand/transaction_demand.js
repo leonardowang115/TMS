@@ -38,7 +38,7 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
             logmsg("========row.transportation_type=="+row.transportation_type)
             if (row.transportation_type=='整箱') {
                 equipment_type_box_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[j].equipment_id).findAll()
-                if(common.isNullOrEmpty(equipment_type_box_list)){
+                if(equipment_type_box_list.length<=0){
                     throw '运输类型为整箱时,车型/箱型只能为具体箱型'
                 }
 
@@ -52,7 +52,7 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
                 }
             }
             if (row.transportation_type=='按托') {
-                if( lines[j].equipment_code != '公路按托' && lines[j].equipment_code != '公铁按托'){
+                if( lines[j].equipment_code != '公路按托' && lines[j].equipment_code != '公铁按托' &&lines[j].equipment_code != '公水按托'){
                     throw '运输类型为按托时,车型/箱型只能为公路按托/公铁按托'
                 }
             }
