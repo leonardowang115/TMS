@@ -65,7 +65,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
                     if (row.business_type=='销售业务') {
-                      totle = 0;
+                      totle += 0;
                     }else{
                       totle +=1;
                     }

@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tm_zj_inland_order_release" model="tm_order_release" sql="tm_zj_inland_order_release.order_type='国内支架' and tm_zj_inland_order_release.execute_bu='支架' " >
+<query  xmlns="http://logwire.com/schema/query" name="tm_zj_inland_order_release" model="tm_order_release" sql="tm_zj_inland_order_release.order_type='国内支架' and tm_zj_inland_order_release.execute_bu='TBU' " >
 </query>
