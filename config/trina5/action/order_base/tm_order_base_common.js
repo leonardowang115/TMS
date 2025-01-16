@@ -4267,7 +4267,7 @@ actions.tmElaneOceanSubscribeCancel = function($, namespace, request, response){
         //调用取消订阅接口
         var subscribeResult = $.getSpringBean("AdapterProtocolService").output(null, "elane_ocean_subscribe_cancel", map);
         subscribeResult = JSON.parse(subscribeResult);
-        if (subscribeResult.state=100){
+        if (subscribeResult.state==100){
             //取消订阅成功,更新基础订单上的订阅信息
             $.queryService.createUpdate("tm_order_base").eq("id",item.id).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).set("query_url",null).update();
         }else{
