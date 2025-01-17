@@ -39,8 +39,17 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
      <button title="添加装箱资料" use="lw-button"  dialogSize="large" rawEvent="addPanel.showDialog" >
         <attribute name="enabledJs">
             <![CDATA[
-              var ret = false
-              if ($.selection.length ==1){
+              var ret = false, totle=0;
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (row.business_type!='调拨业务') {
+                      totle += 0;
+                    }else{
+                      totle +=1;
+                    }
+                  })
+                }
+              if ($.selection.length ==1 && totle==0){
                   ret=true
                 }
               ret
@@ -56,6 +65,24 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                 aux;
             ]]>
         </attribute>
+         <attribute name="enabledJs">
+            <![CDATA[
+              var ret = false, totle=0;
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (row.business_type!='调拨业务') {
+                      totle += 0;
+                    }else{
+                      totle +=1;
+                    }
+                  })
+                }
+              if (totle==0){
+                  ret=true
+                }
+              ret
+            ]]>
+         </attribute>
       </button>  
        <button title="生成调拨单(国内)" use="lw-button"  event="action" action="create_transfer_order_out"  dialogSize="tiny"  afterActionEvents="tm_srm_shipping_advice_in_search.refresh"
             titleCode="layout.tm_srm_shipping_advice_in_search.button.create_transfer_order_out" checkRequired="true">

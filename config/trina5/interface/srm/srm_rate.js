@@ -202,6 +202,35 @@ httpHandlers.srm_to_tms_rate= {
 httpHandlers.srm_to_tms_rate.user = "DEFAULT.ADMIN"
 httpHandlers.srm_to_tms_rate.transaction = true
 
+//====根据承运商新增费率标识=====
+common.srm_rate_carrier_mark =function ($, carrierCode, gkMap) {
+   var rateMarkId
+   if(carrierCode!=null){//判断是否有承运商
+      var markList=$.queryService.select("tm_basic_rate").eq("carrier_code",carrierCode).orderBy("rate_mark", "DESC").findAll("rate_mark");
+      if (markList.length > 0) {
+         var markDate = markList[0].rate_mark.toString().split('-');
+         var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+         rateMarkId = carrierCode + '-' + common.PrefixInteger(markIndex,6);
+         gkMap.put("rate_mark", rateMarkId)
+      }else {
+         rateMarkId = carrierCode + '-000001';
+         gkMap.put("rate_mark", rateMarkId)
+      }
+   }else{//如果不存在承运商
+      var markList=$.queryService.select("tm_basic_rate").llike("rate_mark", "localCharge-").orderBy("rate_mark", "DESC").findAll("rate_mark");
+      if (markList.length > 0) {
+       
+        var markDate = markList[0].rate_mark.toString().split('-');
+        var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+            rateMarkId = 'localCharge-' + common.PrefixInteger(markIndex,6);
+            gkMap.put("rate_mark", rateMarkId)
+      }else {
+         gkMap.put("rate_mark", "localCharge-000001")
+      }
+   }
+   
+}
+
 //====为空判断=====
 common.srm_rate_check_empty =function ($, map, mjMap) {
     //公共判断部分

@@ -565,7 +565,7 @@ reports.srm_export_shipment = function ($, actionData) {
 
 /**
 * srm导入配载
-* 描述: 1、srm国际、国内支架装箱资料,导入托盘,配载生成车次信息。
+* 描述: 1、srm国际、国内支架装箱资料,导入托盘,配载生成车次信息。箱号和车号一对一
 * @param $
 * @auth hss 20241122
 */
@@ -584,15 +584,15 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
                 var args= [row.pallet_number];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.create", args, "默认内容"); 
             }
-            var shipmentNo = row.order_no;
+            var boxCode = row.st__box_code;
             var detailMap = common.hashMap();
-                detailMap.put("shipment_no",shipmentNo);
-                detailMap.put("box_no",row.st__box_code);
+                //detailMap.put("shipment_no",shipmentNo);
+                detailMap.put("box_code",row.st__box_code);
                 detailMap.putAll(dataM);
-            if (!groupMap[shipmentNo]) {
-                groupMap[shipmentNo] = [];
+            if (!groupMap[boxCode]) {
+                groupMap[boxCode] = [];
             }
-            groupMap[shipmentNo].push(detailMap);       
+            groupMap[boxCode].push(detailMap);       
        }else{
           var args= [row.pallet_number];
          throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.empty", args, "默认内容"); 
@@ -604,9 +604,8 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
         var volume=0,weight=0,totleMaterial=0;
         var stMap = common.hashMap();//车次map
         var self = groupMap[key];
-        //logger.info("key================"+groupMap[key])
         var first = groupMap[key][0];//获取第一条数据
-        logger.info("box========="+first.box_no);
+        logger.info("box========="+first.box_code);
         self.forEach(function(aux){
             //logger.info("====11111========"+aux.batch_no)
             if(first.batch_no != aux.batch_no || first.project_code != aux.project_code){
@@ -614,7 +613,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
                throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.difference", args, "默认内容"); 
             }
             //同一车次，箱号必须一致
-            if(first.box_no != aux.box_no){
+            if(first.box_code != aux.box_code){
                 var args =[first.pallet_number,aux.pallet_number];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.boxno", args, "默认内容"); 
              }
@@ -626,16 +625,21 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             volume += totalVolume;
             totleMaterial += totalMaterial;
         });
-        //判断是否存在该车次信息
-        var data =$.queryService.select("tm_srm_shipment").eq("shipment_no", key).find();
+        //判断是否存在该车次信息:项目+批次+箱号唯一;20250117
+        var data =$.queryService.select("tm_srm_shipment").eq("box_code", key).eq("project_code",first.project_code)
+                                          .eq("batch_no",first.batch_no).findAll();
+        if(data.size()>1){
+            var args =[key,first.project_code,first.batch_no];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.only", args, "默认内容"); 
+        }
         var Mid,shipmentNo;
-        if(data !=null){
-                stMap.put("total_weight",data.total_weight+weight);
-                stMap.put("volume_per_pallet",data.volume_per_pallet+volume);
-                stMap.put("plastic_packaging_material",data.plastic_packaging_material+totleMaterial);
-            $.queryService.createUpdate("tm_srm_shipment").set(stMap).eq("id", data.id).update();
-            Mid=data.id;//主键id
-            shipmentNo= key;
+        if(data.size()>0){
+                stMap.put("total_weight",data.get(0).total_weight+weight);
+                stMap.put("volume_per_pallet",data.get(0).volume_per_pallet+volume);
+                stMap.put("plastic_packaging_material",data.get(0).plastic_packaging_material+totleMaterial);
+            $.queryService.createUpdate("tm_srm_shipment").set(stMap).eq("id", data.get(0).id).update();
+            Mid=data.get(0).id;//主键id
+            shipmentNo= data.get(0).shipment_no;
         }else{
             stMap.put("sale_notices_id",first.sale_notices_id);
             stMap.put("business_type",first.business_type);
@@ -648,7 +652,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             stMap.put("total_weight",weight);
             stMap.put("volume_per_pallet",volume);
             stMap.put("plastic_packaging_material",totleMaterial);
-            stMap.put("box_code",first.box_no);//箱号
+            stMap.put("box_code",first.box_code);//箱号
             stMap.put("data_source","manual");
          $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
          Mid=stMap.id;//主键id
