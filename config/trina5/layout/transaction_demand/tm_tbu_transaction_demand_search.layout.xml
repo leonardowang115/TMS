@@ -280,8 +280,8 @@
                 <field use="lw-list-date" name="delivery_time" title="货好时间" titleCode="layout.tm_transaction_demand_page.delivery_time" width="100" type="date"  ignoreNameCheck="true" />
                 <field use="lw-list-text" name="quantity_of_goods" title="货量(MV)" titleCode="layout.tm_transaction_demand_page.quantity_of_goods" width="100"  ignoreNameCheck="true" />
                 <field use="lw-list-date" name="require_etd" title="客户要求ETD" titleCode="layout.tm_transaction_demand_page.require_etd" width="100" type="date"  ignoreNameCheck="true" />
-                <field use="lw-list-text" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_page.require_eta_port" width="150"  ignoreNameCheck="true" type="date" />
-                <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_page.require_eta_site" width="150"  ignoreNameCheck="true" type="date"  />
+                <field use="lw-list-date" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_page.require_eta_port" width="150"  ignoreNameCheck="true" type="date" />
+                <field use="lw-list-date" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_page.require_eta_site" width="150"  ignoreNameCheck="true" type="date"  />
                 <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_transaction_demand_page.label" width="100"  ignoreNameCheck="true" />
                 <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_transaction_demand_page.remark" width="100"  ignoreNameCheck="true" />
             </list>
