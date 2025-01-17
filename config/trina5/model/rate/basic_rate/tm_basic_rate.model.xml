@@ -16,6 +16,7 @@
     <string length="400" name="rate_geo_desc" titleCode="model.tm_basic_rate.rate_geo_desc" nullable="true" primaryKey="false" verboseName="标号"/>
     <string length="200" name="carrier_code" titleCode="model.tm_basic_rate.carrier_code" nullable="true" primaryKey="false" verboseName="承运商code"/>
     <string length="200" name="carrier" titleCode="model.tm_basic_rate.carrier" nullable="true" primaryKey="false" verboseName="承运商名称"/>
+    <string length="200" name="carrier_id" titleCode="model.tm_basic_rate.carrier_id" nullable="true" primaryKey="false" verboseName="承运商ID"/>
     <dateTime  name="effective_date" titleCode="model.tm_basic_rate.effective_date" nullable="true" primaryKey="false" verboseName="生效时间"/>
     <dateTime  name="expiration_date" titleCode="model.tm_basic_rate.expiration_date" nullable="true" primaryKey="false" verboseName="失效时间"/>
     <string length="200" name="shipowner" titleCode="model.tm_basic_rate.shipowner" nullable="true" primaryKey="false" verboseName="船公司"/>

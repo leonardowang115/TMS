@@ -3,7 +3,7 @@
     <fields>
     <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
-        <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.shipmnt_line_no" name="shipmnt_line_no" nullable="true" primaryKey="false" verboseName="运单行号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.shipment_line_no" name="shipment_line_no" nullable="true" primaryKey="false" verboseName="运单行号"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.shipment_id" name="shipment_id" nullable="true" primaryKey="false" verboseName="运单ID"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.shipment_stop_id" name="shipment_stop_id" nullable="true" primaryKey="false" verboseName="运单站点ID"/>
@@ -48,10 +48,14 @@
         <string length="200" name="source_location_name" titleCode="model.tm_shipment_line.source_location_name" nullable="true" primaryKey="false" verboseName="提货地名称"/>
         <string length="200" name="source_location_type" titleCode="model.tm_shipment_line.source_location_type" nullable="true" primaryKey="false" verboseName="提货地属性"/>
         <string length="200" name="source_location_postal" titleCode="model.tm_shipment_line.source_location_postal" nullable="true" primaryKey="false" verboseName="提货地邮编"/>
+        <string length="200" name="source_location_country" titleCode="model.tm_shipment_line.source_location_country" nullable="true" primaryKey="false" verboseName="提货地国家"/>
         <string length="200" name="source_location_province" titleCode="model.tm_shipment_line.source_location_province" nullable="true" primaryKey="false" verboseName="提货地省份"/>
         <string length="200" name="source_location_city" titleCode="model.tm_shipment_line.source_location_city" nullable="true" primaryKey="false" verboseName="提货地城市"/>
         <string length="200" name="source_location_district" titleCode="model.tm_shipment_line.source_location_district" nullable="true" primaryKey="false" verboseName="提货地区县"/>
         <string length="200" name="source_location_description" titleCode="model.tm_shipment_line.source_location_description" nullable="true" primaryKey="false" verboseName="提货地详细地址"/>
+        <string length="200" name="source_contact_id" titleCode="model.tm_shipment_line.source_contact_id" nullable="true" primaryKey="false" verboseName="发货联系人ID"/>
+        <string length="200" name="source_contact_name" titleCode="model.tm_shipment_line.source_contact_name" nullable="true" primaryKey="false" verboseName="发货联系人"/>
+        <string length="200" name="source_contact_tel" titleCode="model.tm_shipment_line.source_contact_tel" nullable="true" primaryKey="false" verboseName="发货联系方式"/>
         <string length="200" name="reservoir_area" titleCode="model.tm_shipment_line.reservoir_area" nullable="true" primaryKey="false" verboseName="库区"/>
         <string length="200" name="reservoir_area_id" titleCode="model.tm_shipment_line.reservoir_area_id" nullable="true" primaryKey="false" verboseName="库区ID"/>
         <string length="200" name="reservoir_area_code" titleCode="model.tm_shipment_line.reservoir_area_code" nullable="true" primaryKey="false" verboseName="库区编码"/>
@@ -79,7 +83,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.tm_shipment_line.length" nullable="true" primaryKey="false" verboseName="包装尺寸-长(mm)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.tm_shipment_line.width" nullable="true" primaryKey="false" verboseName="包装尺寸-宽(mm)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_shipment_line.height" nullable="true" primaryKey="false" verboseName="包装尺寸-高(mm)"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="volumn" titleCode="model.tm_shipment_line.volumn" nullable="true" primaryKey="false" verboseName="行总体积"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.tm_shipment_line.volume" nullable="true" primaryKey="false" verboseName="行总体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight" titleCode="model.tm_shipment_line.weight" nullable="true" primaryKey="false" verboseName="行总重量"/>
         <string length="200" name="current_grading" titleCode="model.tm_shipment_line.current_grading" nullable="true" primaryKey="false" verboseName="电流分档"/>
         <string length="200" name="customer" titleCode="model.tm_shipment_line.customer" nullable="true" primaryKey="false" verboseName="客户名称"/>
