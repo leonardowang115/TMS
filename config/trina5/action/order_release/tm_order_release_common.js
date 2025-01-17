@@ -306,7 +306,7 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
         if (row.order_type.indexOf("国内")>=0){
             //校验字段信息
             common.tm_check_inland_batch_schedule($,row)
-            //分别生成运单
+            //分别生成运单以及明细
             common.tm_inland_generate_shipment($,row)
             //更新调度状态
             $.queryService.createUpdate("tm_order_release").eq("id", row.id)
@@ -314,7 +314,7 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
         }else{
             //字段校验
             common.tm_check_oversea_batch_schedule($,row)
-            //生成运单
+            //生成运单和及明细
             common.tm_oversea_generate_shipment($,row)
             //更新调度状态
             $.queryService.createUpdate("tm_order_release").eq("id", row.id)
@@ -374,6 +374,9 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_list.add(shipment_map)
     logmsg("======生成的国内运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
+    //生成运单明细
+    common.tm_generate_shipment_line($,row.id,shipment_no,shipment_map.id,row.dest_location_id)
+
 }
 //构造运单的公共方法
 common.tm_generate_shipment_body=function($,row){
@@ -509,6 +512,10 @@ common.tm_oversea_generate_shipment=function ($,row) {
     shipment_list.add(shipment_map3)
     logmsg("======生成的国际运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
+    shipment_list.forEach(function (shipment){
+        //生成运单明细
+        common.tm_generate_shipment_line($,row.id,shipment.shipment_no,shipment.id,shipment.dest_location_id)
+    })
 }
 //国际运单体公共方法
 common.tm_generate_oversea_shipment_body=function ($,row) {
@@ -796,5 +803,70 @@ function scpStrIsNullOrEmpty(str) {
         return true;
     }else {
         return false;
+    }
+}
+
+//构造运单的公共方法
+common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipment_id,dest_location_id){
+    //生成运单明细,运单明细和订单明细一一对应
+    var or_line_list=$.queryService.select("tm_order_release_line").eq("order_release_id",order_release_id).findAll();
+    logmsg("======查到的运输订单明细为"+common.toJson(or_line_list))
+    if(or_line_list.size()>0){
+        var shipment_line_list=common.arrayList()
+        or_line_list.forEach(function (or_line){
+            var sl_map=common.hashMap()
+            sl_map.put("order_release_line_no",or_line.order_line_no)
+            sl_map.put("order_release_line_id",or_line.id)
+            sl_map.put("order_base_id",or_line.order_base_id)
+            sl_map.put("order_base_no",or_line.order_base_no)
+            sl_map.put("order_base_line_id",or_line.order_base_line_id)
+            sl_map.put("order_base_line_no",or_line.order_base_line_no)
+            sl_map.put("shipment_no",shipment_no)
+            sl_map.put("shipment_id",shipment_id)
+            sl_map.put("product_id",or_line.product_id)
+            sl_map.put("product_name",or_line.product_name)
+            sl_map.put("product_code",or_line.product_code)
+            sl_map.put("product_type",or_line.product_type)
+            sl_map.put("category1",or_line.category1)
+            sl_map.put("category2",or_line.category2)
+            sl_map.put("category3",or_line.category3)
+            sl_map.put("category4",or_line.category4)
+            sl_map.put("source_location_id",or_line.source_location_id)
+            sl_map.put("source_location_name",or_line.source_location_name)
+            sl_map.put("source_location_postal",or_line.source_location_postal)
+            sl_map.put("source_location_country",or_line.source_location_country)
+            sl_map.put("source_location_province",or_line.source_location_province)
+            sl_map.put("source_location_city",or_line.source_location_city)
+            sl_map.put("source_location_district",or_line.source_location_district)
+            sl_map.put("source_location_description",or_line.source_destination)
+            sl_map.put("source_contact_id",or_line.source_contact_id)
+            sl_map.put("source_contact_name",or_line.source_contact_name)
+            sl_map.put("source_contact_tel",or_line.source_contact_tel)
+            sl_map.put("dest_location_id",dest_location_id)
+            sl_map.put("reservoir_area",or_line.reservoir_area)
+            sl_map.put("reservoir_area_id",or_line.reservoir_area_id)
+            sl_map.put("reservoir_area_code",or_line.reservoir_area_code)
+            sl_map.put("warehouse_id",or_line.warehouse_id)
+            sl_map.put("warehouse_name",or_line.warehouse_name)
+            sl_map.put("warehouse_refer_code",or_line.warehouse_refer_code)
+            sl_map.put("lot_no",or_line.lot_no)
+            sl_map.put("free_qty",or_line.free_qty)
+            sl_map.put("qty",or_line.qty)
+            sl_map.put("power",or_line.power)
+            sl_map.put("volume",or_line.volume)
+            sl_map.put("weight",or_line.weight)
+            sl_map.put("pallets",or_line.pallets)
+            sl_map.put("length",or_line.length)
+            sl_map.put("width",or_line.width)
+            sl_map.put("height",or_line.height)
+            sl_map.put("volume_per_pallet",or_line.volume_per_pallet)
+            sl_map.put("weight_per_pallet",or_line.weight_per_pallet)
+            shipment_line_list.add(sl_map)
+        })
+        logmsg("======要插入的运单明细数据为"+common.toJson(shipment_line_list))
+        if(shipment_line_list.size()>0){
+            $.queryService.batchInsert("tm_shipment_line", shipment_line_list);
+        }
+
     }
 }
