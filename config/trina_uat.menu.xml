@@ -122,6 +122,8 @@
     </menu>
     <menu title="储能" icon="list" order="10">
         <item title="储能发货通知" link="/l/tm_esbu_shipping_advice_search"/>
+        <item title="国内储能发货通知" link="/l/tm_esbu_inland_shipping_advice_search"/>
+        <item title="国际储能发货通知" link="/l/tm_esbu_oversea_shipping_advice_search"/>
     </menu>
     <menu title="Europe" icon="list" order="10">
         <menu title="物流管理" titleCode="menu.distribution_managed" icon="list" order="10">
