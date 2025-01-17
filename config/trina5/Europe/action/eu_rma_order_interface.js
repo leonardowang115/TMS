@@ -98,7 +98,7 @@ common.rma_order_status_forward_wms = function ($, orderList) {
          //var result='{"code":0,"msg":null,"data":{"code":0,"msg":"success"}}';
          logger.info("result==="+result);
          result= JSON.parse(result);      
-         if(result.data.msg=="success"){
+         if(result.code==0){
             result.code=200
             $.queryService.createUpdate("eu_rma_order").set("is_status","1").eq("id", aux.id).update(); 
          }
