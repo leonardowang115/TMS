@@ -3,17 +3,34 @@
 keyFields="shipment_no,batch_no" loadData="true">
       <dataset name="palletDetail" create="true" multiRows="true">
 	  </dataset>
+     <dataset name="boxList" create="true" multiRows="true">
+	  </dataset>
     <toolbar use="lw-search-form">
          <button title="发放(基础订单)" use="lw-button"  event="action" action="srm_grant_create_order_base" dialogSize="tiny" confirmMessage="确定发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
             titleCode="layout.tm_srm_shipment_out_search.button.srm_grant_create_order_base" /> 
          <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order_base" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
             titleCode="layout.tm_srm_shipment_out_search.button.srm_cancel_create_order_base" />   
-         <button title="调整虚拟箱号" use="lw-button"  event="action" action="srm_creat_boxcode" dialogSize="tiny" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
+         <button title="调整虚拟箱号" use="lw-button"  event="action" action="srm_creat_boxcode" dialogSize="tiny" afterActionEvents="isMerge.click,tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
             titleCode="layout.tm_srm_shipment_out_search.button.srm_creat_boxcode"  checkRequired="true"> 
              <lw-form>
              <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.box_no" required="true"/>
            </lw-form>
          </button>   
+
+         <button name="isMerge" title="是否合并" use="lw-button"  titleCode="layout.tm_srm_shipment_out_search.button.srm_creat_boxcode" > 
+             <attribute name="onClickJs">
+                <![CDATA[
+                    var size = $$.boxList.rows.length;
+                    if(size>0){
+                       this.bus.$emit('mergeBox.click');
+                    }else{
+                      this.bus.$emit('updateBox.click');
+                    }
+                ]]>
+            </attribute>
+         </button>
+         <button name="updateBox" title="修改虚拟箱号" use="lw-button" event="action" action="srm_update_boxcode" titleCode="layout.tm_srm_shipment_out_search.button.srm_creat_boxcode" /> 
+         <button name="mergeBox" title="合并虚拟箱号" use="lw-button"  titleCode="layout.tm_srm_shipment_out_search.button.srm_creat_boxcode" /> 
     </toolbar>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
       <button  title="明细" use="lw-list-button" event="action" action="shipment_pallet_detailed"  afterActionEvents="palletShipment.showDialog" 

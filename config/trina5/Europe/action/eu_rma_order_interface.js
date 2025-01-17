@@ -325,7 +325,7 @@ tasks.hih_rma_token_task = function ($, taskContext, args) {
 */
 tasks.hih_rma_status_task = function ($, taskContext, args) {
    logger.info("=========定时返回状态WMS=============");
-   var oreDate = $.queryService.select("eu_rma_order").eq("is_status", "0").eq("status", "Completed").findAll(); // 查询数状态未推送、未删除
+   var oreDate = $.queryService.select("eu_rma_order").eq("is_status", "0").ne("status", "NEW").findAll(); // 查询数状态未推送、未删除
    common.rma_order_status_forward_wms ($, oreDate);
  }
  tasks.hih_rma_status_task.transaction = true;//加入事务控制

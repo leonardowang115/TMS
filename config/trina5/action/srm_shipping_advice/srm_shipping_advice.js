@@ -318,7 +318,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
         stMap.put("box_code",boxNo);//虚拟箱号
     $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
       Mid=stMap.id;//主键id
-      shipmentNo=stMap.shipment_no
+     shipmentNo=stMap.shipment_no
    }
     //更新关联关系
     rows.forEach(function(row){
@@ -948,17 +948,48 @@ actions.srm_creat_boxcode = function($, namespace, request, response) {
     var boxNo = aux.box_no;
     var rows = actionData.selectedRows;
       //===循环处理提交记录====
+      var list = common.arrayList();
       rows.forEach(function(row){
+        var map = common.hashMap();
         //如果已发放，则无法更新
         if(row.grant_status=="已发放"){
             var args =[row.shipment_no];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_creat_boxcode.grant", args, "默认内容"); 
         }
-       //更新虚拟箱号
-        $.queryService.createUpdate("tm_srm_shipment").set("box_code", boxNo).eq("id", row.id).update();
+         //判断是否存在该车次信息:箱号唯一;20250117
+         var data =$.queryService.select("tm_srm_shipment").eq("box_code", boxNo).eq("order_type",row.order_type).findAll();
+        
+         map.put("id",row.id);
+         map.put("boxNo",boxNo);
+         list.add(map) 
     });
+   //查询参数返回给托盘明细页面
+   response.code = "dataset";
+   response.data = {
+       name: "boxList",
+       value: {
+           "rows": list
+       }
+   };
+    
 }
 
+/**
+*  修改虚拟箱号
+* @param $ 
+* @auth hss 20241209
+*/
+actions.srm_update_boxcode = function($, namespace, request, response) {
+    var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var boxNo = aux.box_no;
+    var rows = actionData.selectedRows;
+      //===循环处理提交记录====
+      rows.forEach(function(row){
+         //更新虚拟箱号
+         $.queryService.createUpdate("tm_srm_shipment").set("box_code", boxNo).eq("id", row.id).update();
+    });
+}
 
 /**
 * srm装箱更新-公共方法
