@@ -152,23 +152,24 @@ actions.transaction_demand = function($,namespace, request, response) {
     var transaction_demand_data = aux.transaction_demand_data.rows;
     var transaction_demand_list = common.arrayList();
     logmsg("==========aux===========" + aux.transaction_demand_data.rows);
+    logmsg("=========transaction_demand_data===========" + transaction_demand_data.length)
+    var i=1;
     transaction_demand_data.forEach(function (item) {
         var insert_map = common.hashMap()
+
         insert_map.put("transaction_demand_no", transaction_demand_no)
+        var transaction_demand_line_no = transaction_demand_no + '-' + common.PrefixInteger((i++),4);
+        insert_map.put("transaction_demand_line_no", transaction_demand_line_no)
         insert_map.put("source_location_name", item.source_location_name)
         insert_map.put("equipment_id", item.equipment_id)
         insert_map.put("equipment_code", item.equipment_code)
         insert_map.put("tender_quantity", item.tender_quantity)
-        insert_map.put("max_model", item.max_model)
         insert_map.put("packaging_specifications", item.packaging_specifications)
         insert_map.put("quantity", item.quantity)
         insert_map.put("unit", item.unit)
         insert_map.put("hs_code", item.hs_code)
         insert_map.put("estimated_value_of_goods", item.estimated_value_of_goods)
         insert_map.put("weight", item.weight)
-        insert_map.put("equipment_id", item.equipment_id)
-        insert_map.put("equipment_code", item.equipment_code)
-        insert_map.put("equipment_code", item.equipment_code)
         insert_map.put("is_high_speed", item.is_high_speed)
         insert_map.put("dest_location_description", item.dest_location_description)
         insert_map.put("inco_term", item.inco_term)
@@ -182,8 +183,10 @@ actions.transaction_demand = function($,namespace, request, response) {
         insert_map.put("require_eta_site", item.require_eta_site)
         insert_map.put("label", item.label)
         insert_map.put("remark", item.remark)
+
         transaction_demand_list.add(insert_map)
     })
+
    logmsg("==========transaction_demand_list===========" + common.toJson(transaction_demand_list))
     $.queryService.batchInsert("tm_transaction_demand_line",transaction_demand_list);
     response.message='新增成功'
