@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="发货通知">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--业务信息-->
+        <string decimalPlaces="0" length="200" titleCode="model.tm_scpl_shipping_advice.plan_version" name="plan_version" nullable="true" primaryKey="false" verboseName="版本号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_scpl_shipping_advice.base_place" name="base_place" nullable="true" primaryKey="false" verboseName="基地"/>
+        <string decimalPlaces="0" length="200" name="accessory_type" titleCode="model.tm_scpl_shipping_advice.accessory_type" nullable="true" primaryKey="false" verboseName="辅材类型"/>
+        <string decimalPlaces="0" length="200" name="accessory_no" titleCode="model.tm_scpl_shipping_advice.accessory_no" nullable="true" primaryKey="false" verboseName="辅材料号"/>
+        <string decimalPlaces="0" length="200" name="unit" titleCode="model.tm_scpl_shipping_advice.unit" nullable="true" primaryKey="false" verboseName="单位"/>
+        <string decimalPlaces="0" length="200" name="vendor_id"  titleCode="model.tm_scpl_shipping_advice.vendor_id" nullable="true" primaryKey="false" verboseName="供应商ID"/>
+        <string decimalPlaces="0" length="200" name="pick_up_way" titleCode="model.tm_scpl_shipping_advice.pick_up_way" nullable="true" primaryKey="false" verboseName="到料方式"/>
+        <string decimalPlaces="0" length="200" name="shipping_type" titleCode="model.tm_scpl_shipping_advice.shipping_type" nullable="true" primaryKey="false" verboseName="运输方式"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="purchase_quantity" nullable="true" titleCode="model.tm_scpl_shipping_advice.purchase_quantity" primaryKey="false" verboseName="整柜数"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="pr_quantity" nullable="true" titleCode="model.tm_scpl_shipping_advice.pr_quantity"  primaryKey="false" verboseName="需求数量"/>
+        <string decimalPlaces="0" length="200" name="batch_no" nullable="true" titleCode="model.tm_scpl_shipping_advice.batch_no" primaryKey="false" verboseName="批次"/>
+        <dateTime name="plan_pick_up_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.plan_pick_up_date" primaryKey="false" verboseName="提货时间"/>
+        <dateTime name="sail_schedule" nullable="true" titleCode="model.tm_scpl_shipping_advice.sail_schedule" primaryKey="false" verboseName="船期"/>
+        <dateTime name="shipping_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.shipping_date" primaryKey="false" verboseName="开船时间"/>
+        <dateTime name="arrival_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.shipping_date" primaryKey="false" verboseName="到港时间"/>
+        <dateTime name="demand_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.demand_date" primaryKey="false" verboseName="到厂日期"/>
+        <string decimalPlaces="0" length="200" name="pickup_address" titleCode="model.tm_scpl_shipping_advice.pickup_address" nullable="true" primaryKey="false" verboseName="提货地址"/>
+        <string decimalPlaces="0" length="200" name="sales_path" titleCode="model.tm_scpl_shipping_advice.sales_path" nullable="true" primaryKey="false" verboseName="销售路径"/>
+        <string decimalPlaces="0" length="200" name="pr1" titleCode="model.tm_scpl_shipping_advice.pr1" nullable="true" primaryKey="false" verboseName="PR1"/>
+        <string decimalPlaces="0" length="200" name="po1" titleCode="model.tm_scpl_shipping_advice.po1" nullable="true" primaryKey="false" verboseName="PO1"/>
+        <string decimalPlaces="0" length="200" name="contract_po1" nullable="true" titleCode="model.tm_scpl_shipping_advice.contract_po1" primaryKey="false" verboseName="合同号1"/>
+        <string decimalPlaces="0" length="200" name="so1" nullable="true" titleCode="model.tm_scpl_shipping_advice.so1" primaryKey="false" verboseName="so1"/>
+        <string decimalPlaces="0" length="200" name="pr2" titleCode="model.tm_scpl_shipping_advice.pr2" nullable="true" primaryKey="false" verboseName="PR2"/>
+        <string decimalPlaces="0" length="200" name="po2" titleCode="model.tm_scpl_shipping_advice.po2" nullable="true" primaryKey="false" verboseName="PO2"/>
+        <string decimalPlaces="0" length="200" name="contract_po2" titleCode="model.tm_scpl_shipping_advice.contract_po2" nullable="true" primaryKey="false" verboseName="合同号2"/>
+        <string decimalPlaces="0" length="200" name="so2" titleCode="model.tm_scpl_shipping_advice.so2" nullable="true" primaryKey="false" verboseName="SO2"/>
+        <string decimalPlaces="0" length="10" name="remark" titleCode="model.tm_scpl_shipping_advice.remark"  nullable="true" primaryKey="false" verboseName="备注"/>
+        <string decimalPlaces="0" length="150" name="tenant_id" titleCode="model.tm_scpl_shipping_advice.tenant_id" nullable="true" primaryKey="false" verboseName="租户号"/>
+        <string decimalPlaces="0" length="150" name="opt_counter" titleCode="model.tm_scpl_shipping_advice.opt_counter" nullable="true" primaryKey="false" verboseName="乐观锁"/>
+        <string decimalPlaces="0" length="150" name="is_deleted" titleCode="model.tm_scpl_shipping_advice.is_deleted" nullable="true" primaryKey="false" verboseName="是否删除"/>
+        <string decimalPlaces="0" length="150" name="bpm1"  titleCode="model.tm_scpl_shipping_advice.bpm1" nullable="true" primaryKey="false" verboseName="bpm1"/>
+        <string decimalPlaces="0" length="150" name="bpm2" titleCode="model.tm_scpl_shipping_advice.bpm2" nullable="true" primaryKey="false" verboseName="bpm2"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="srm_reply_quantity" titleCode="model.tm_scpl_shipping_advice.srm_reply_quantity" nullable="true" primaryKey="false" verboseName="SRM回复数量"/>
+        <dateTime name="srm_reply_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.srm_reply_date" primaryKey="false" verboseName="SRM回复日期"/>
+        <dateTime name="tms_pick_up_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.tms_pick_up_date" primaryKey="false" verboseName="TMS回复提货日期"/>
+        <dateTime name="ms_sail_schedule" nullable="true" titleCode="model.tm_scpl_shipping_advice.ms_sail_schedule" primaryKey="false" verboseName="TMS回复船期"/>
+        <dateTime name="tms_arrival_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.tms_arrival_date" primaryKey="false" verboseName="TMS回复到达日期"/>
+        <string decimalPlaces="0" length="150" name="tms_reply_quantity" titleCode="model.tm_scpl_shipping_advice.tms_reply_quantity" nullable="true" primaryKey="false" verboseName="TMS回复数量"/>
+        <string decimalPlaces="0" length="150" name="org_code" titleCode="model.tm_scpl_shipping_advice.org_code" nullable="true" primaryKey="false" verboseName="生产车间对应账套"/>
+        <string decimalPlaces="0" length="150" name="expire_flag" titleCode="model.tm_scpl_shipping_advice.expire_flag" nullable="true" primaryKey="false" verboseName="逾期标志"/>
+        <string decimalPlaces="0" length="150" name="expire_days"  titleCode="model.tm_scpl_shipping_advice.expire_days" nullable="true" primaryKey="false" verboseName="逾期天数"/>
+
+    </fields>
+</model>
