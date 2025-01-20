@@ -159,12 +159,15 @@
         <string decimalPlaces="0" length="200" name="trailer_rate_id" titleCode="model.tm_order_release.trailer_rate_id" nullable="true" primaryKey="false" verboseName="国际拖车费率id"/>
         <string decimalPlaces="0" length="500" name="trailer_rate_name" titleCode="model.tm_order_release.trailer_rate_name" nullable="true" primaryKey="false" verboseName="国际拖车费率名称"/>
         <string decimalPlaces="0" length="500" name="trailer_rate_label" titleCode="model.tm_order_release.trailer_rate_label" nullable="true" primaryKey="false" verboseName="国际拖车费率标号"/>
-        <string decimalPlaces="0" length="200" name="local_charge_rate_id" titleCode="model.tm_order_release.local_charge_rate_id" nullable="true" primaryKey="false" verboseName="local charge费率id"/>
-        <string decimalPlaces="0" length="500" name="local_charge_rate_name" titleCode="model.tm_order_release.local_charge_rate_name" nullable="true" primaryKey="false" verboseName="local charge费率名称"/>
-        <string decimalPlaces="0" length="500" name="local_charge_rate_label" titleCode="model.tm_order_release.local_charge_rate_label" nullable="true" primaryKey="false" verboseName="local charge费率标号"/>
-        <string decimalPlaces="0" length="200" name="ocean_rate_id" titleCode="model.tm_order_release.ocean_rate_id" nullable="true" primaryKey="false" verboseName="海运费率id"/>
-        <string decimalPlaces="0" length="500" name="ocean_rate_name" titleCode="model.tm_order_release.ocean_rate_name" nullable="true" primaryKey="false" verboseName="海运费率名称"/>
-        <string decimalPlaces="0" length="500" name="ocean_rate_label" titleCode="model.tm_order_release.ocean_rate_label" nullable="true" primaryKey="false" verboseName="海运费率标号"/>
+        <string decimalPlaces="0" length="200" name="local_charge_rate_id" titleCode="model.tm_order_release.local_charge_rate_id" nullable="true" primaryKey="false" verboseName="local charge费率id(起运港杂)"/>
+        <string decimalPlaces="0" length="500" name="local_charge_rate_name" titleCode="model.tm_order_release.local_charge_rate_name" nullable="true" primaryKey="false" verboseName="local charge费率名称(起运港杂)"/>
+        <string decimalPlaces="0" length="500" name="local_charge_rate_label" titleCode="model.tm_order_release.local_charge_rate_label" nullable="true" primaryKey="false" verboseName="local charge费率标号(起运港杂)"/>
+        <string decimalPlaces="0" length="200" name="ocean_rate_id" titleCode="model.tm_order_release.ocean_rate_id" nullable="true" primaryKey="false" verboseName="海运费率id(国际运输)"/>
+        <string decimalPlaces="0" length="500" name="ocean_rate_name" titleCode="model.tm_order_release.ocean_rate_name" nullable="true" primaryKey="false" verboseName="海运费率名称(国际运输)"/>
+        <string decimalPlaces="0" length="500" name="ocean_rate_label" titleCode="model.tm_order_release.ocean_rate_label" nullable="true" primaryKey="false" verboseName="海运费率标号(国际运输)"/>
+      <string decimalPlaces="0" length="200" name="ocean_dest_rate_id" titleCode="model.tm_order_release.ocean_rate_id" nullable="true" primaryKey="false" verboseName="国际目的段费率id"/>
+      <string decimalPlaces="0" length="500" name="ocean_dest_rate_name" titleCode="model.tm_order_release.ocean_rate_name" nullable="true" primaryKey="false" verboseName="国际目的段费率名称"/>
+      <string decimalPlaces="0" length="500" name="ocean_dest_rate_label" titleCode="model.tm_order_release.ocean_rate_label" nullable="true" primaryKey="false" verboseName="国际目的段费率标号"/>
         <choice choicesCategory="confirm_status"  length="150" name="confirm_status" titleCode="model.tm_order_release.confirm_status" nullable="true" primaryKey="false" verboseName="确认状态" defaultValue="NEW"/>
         <choice choicesCategory="dispatch_status" length="150" name="dispatch_status" titleCode="model.tm_order_release.dispatch_status" nullable="true" primaryKey="false" verboseName="调度状态" defaultValue="OR_NOT_PLANNED"/>
         <string decimalPlaces="0" length="200" name="clearing_company" titleCode="model.tm_order_release.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>

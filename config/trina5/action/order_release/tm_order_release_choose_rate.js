@@ -33,17 +33,12 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
             'rawEventData': 'data'
         }))
     }else if(row.order_type.indexOf("国际")>=0){
-        var order_release_gid_str=''
+        var order_release_id_str=''
         rows.forEach(function (row){
-            //判断是否已调度生成运单
-            /*var shipment_list=$.queryService.select("tms_shipment").eq("order_release_gid",row.order_release_gid).findAll("shipment_gid");
-            if (shipment_list.length){
-                throw '订单号:'+row.order_release_gid.replace("TRINA.","")+"已调度完成,请刷新重试"
-            }*/
-            order_release_gid_str+=row.order_release_gid+"&"
+           order_release_id_str+=row.id+"&"
         })
-        order_release_gid_str=order_release_gid_str.substring(0,order_release_gid_str.length-1)
-        var url = "/#/l/order_release_rate_match_page/edit?id="+order_release_gid_str;
+        order_release_id_str=order_release_id_str.substring(0,order_release_id_str.length-1)
+        var url = "/#/l/tm_cmbu_order_release_rate_match_page/edit?id="+order_release_id_str;
         response.code = "open";
         response.data = {
             url: url
@@ -352,7 +347,7 @@ common.tm_sort_by_attribute=function ($,list,attribute,sort) {
 }
 
 
-//自动筛选费率按钮
+//国内自动筛选费率按钮
 actions.tm_inland_auto_select_contracts = function ($, namespace, request, response) {
     var rows = request.body.aux.rows
     logmsg("====rows[0]"+common.toJson(rows))

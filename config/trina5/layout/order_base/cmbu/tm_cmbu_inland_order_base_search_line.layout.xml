@@ -48,7 +48,7 @@
                 <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sal__shipping_advice_line_no" title="发货通知明细行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="scp_deleted_label" title="改单标识" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="reservoir_area_name" title="库区" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="reservoir_area" title="库区" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="product_name" title="产品" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="power" title="功率" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="lot_no" title="柜号" ignoreNameCheck="true"/>

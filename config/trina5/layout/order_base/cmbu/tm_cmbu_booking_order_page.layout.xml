@@ -257,7 +257,7 @@
         </lw-inner-search>
         <lw-inner-search name="tm_obl_group" title="产品汇总信息" query="tm_obl_group" keyFields="" relationField="order_base_id" loadData="true">
             <list use="lw-list" multiple="false" index="true" height="280" addJs="false" removeJs="false">
-                <field use="lw-list-label" width="120" name="reservoir_area_name" title="库区" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="reservoir_area" title="库区" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="power" title="功率" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="product_name" title="产品" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="current_grading" title="电流分档" ignoreNameCheck="true"/>
