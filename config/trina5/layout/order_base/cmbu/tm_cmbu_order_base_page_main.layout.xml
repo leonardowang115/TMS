@@ -3,7 +3,7 @@
     <lw-toolbar>
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
         <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit,view"  />
-        <button title="地图反馈" use="lw-button" event="action" action="getElaneOceanMap" enabledJs="$.query_id"/>
+        <button title="地图反馈" use="lw-button" event="action" action="getElaneOceanMap" enabledJs="console.log('$$====',$$);$.query_id"/>
     </lw-toolbar>
     <div use="lw-tabs" colspan="24">
         <lw-form title="基本信息">
@@ -127,7 +127,7 @@
         </lw-form >
     </div>
     <div use="lw-tabs" colspan="24">
-        <lw-inner-search name="containers" title="货物明细" query="tm_order_base_line_query" keyFields="order_base_id" relationField="order_base_id" loadData="true">
+        <lw-inner-search name="lines" title="货物明细" query="tm_order_base_line_query" keyFields="order_base_id" relationField="order_base_id" loadData="true">
             <list use="lw-list" multiple="false" index="true" height="280" addJs="false" removeJs="false">
                 <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sal__shipping_advice_line_no" title="发货通知明细行号" ignoreNameCheck="true"/>
