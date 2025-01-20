@@ -95,7 +95,7 @@
             <item title="国内运单" link="/l/tm_zj_inland_shipment_search"/>
         </menu>
         <menu title="回单管理" icon="list" order="10">
-            <item title="出库结果管理" link="/l/tm_loading_result_search"/>
+            <item title="回单管理" link="/l/tm_tbu_order_pod_search"/>
         </menu>
         <menu title="应付计费" icon="clipboard" order="10">
             <item title="运费结算单" link="/l/tm_zj_settlement_search"/>
