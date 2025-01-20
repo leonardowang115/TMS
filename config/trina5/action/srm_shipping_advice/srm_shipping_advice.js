@@ -958,10 +958,24 @@ actions.srm_creat_boxcode = function($, namespace, request, response) {
         }
          //判断是否存在该车次信息:箱号唯一;20250117
          var data =$.queryService.select("tm_srm_shipment").eq("box_code", boxNo).eq("order_type",row.order_type).findAll();
-        
-         map.put("id",row.id);
-         map.put("boxNo",boxNo);
-         list.add(map) 
+         if(data.size()>1){
+             var args =[boxNo];
+             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.only", args, "默认内容"); 
+         }
+         //如果存在虚拟箱号,则赋值;如果不存在则默认返回空list
+         map.put("box_no",boxNo);//虚拟箱号
+         map.put("new_id",row.id);//修改的车次id
+        if(data.size()==1){
+            map.put("is_merge",true);//表示有合并的数据
+            map.put("total_weight",row.total_weight);
+            map.put("volume_per_pallet",row.volume_per_pallet);
+            map.put("plastic_packaging_material",row.plastic_packaging_material);
+            map.put("old_id",data.size()==0?"":data.get(0).id);//已经存在的ID
+            map.put("old_shipment_no",data.size()==0?"":data.get(0).shipment_no);
+        }else{
+            map.put("is_merge",false);//表示没有合并的数据
+        }
+        list.add(map) 
     });
    //查询参数返回给托盘明细页面
    response.code = "dataset";
@@ -971,7 +985,6 @@ actions.srm_creat_boxcode = function($, namespace, request, response) {
            "rows": list
        }
    };
-    
 }
 
 /**
@@ -982,12 +995,41 @@ actions.srm_creat_boxcode = function($, namespace, request, response) {
 actions.srm_update_boxcode = function($, namespace, request, response) {
     var actionData = request.body;
     var aux = actionData.aux;//获取弹出框数据
-    var boxNo = aux.box_no;
+    var boxList = aux.boxList;
     var rows = actionData.selectedRows;
+    logger.info("111======="+common.toJson(boxList));
       //===循环处理提交记录====
-      rows.forEach(function(row){
-         //更新虚拟箱号
-         $.queryService.createUpdate("tm_srm_shipment").set("box_code", boxNo).eq("id", row.id).update();
+      boxList.forEach(function(row){
+        //不合并，执行更新箱号
+        if(row.is_merge==false){
+           //更新虚拟箱号
+           $.queryService.createUpdate("tm_srm_shipment").set("box_code", row.box_no).eq("id", row.new_id).update(); 
+        }else{
+            var volume=0,weight=0,totleMaterial=0;
+            //如果合并，更新总重量体积等
+            var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.new_id).findAll();
+            dataList.forEach(function(aux){
+                $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", row.old_id).set("srm_shipment_no",row.old_shipment_no)
+                                            .eq("id", aux.id).update();
+                var totalWeight=aux.total_weight==null?0:aux.total_weight;
+                var totalVolume=aux.volume_per_pallet==null?0:aux.volume_per_pallet;
+                var totalMaterial=aux.plastic_packaging_material==null?0:aux.plastic_packaging_material;
+                weight += totalWeight;
+                volume += totalVolume;
+                totleMaterial += totalMaterial;
+            });
+            //查询已经存在的箱号车次
+           var olds = $.queryService.select("tm_srm_shipment").eq("id", row.old_id).find(); 
+            //删除这个车次信息
+            $.queryService.delete('tm_srm_shipment').eq("id", row.new_id).execute();
+            //更新已经存在箱号的重量、体积等
+            var map = common.hashMap();
+                map.put("total_weight",row.total_weight + olds.total_weight);
+                map.put("volume_per_pallet",row.volume_per_pallet + olds.volume_per_pallet);
+                map.put("plastic_packaging_material",row.plastic_packaging_material + olds.plastic_packaging_material);
+           $.queryService.createUpdate("tm_srm_shipment").set(map).eq("id", row.old_id).update();
+        }
+         
     });
 }
 
