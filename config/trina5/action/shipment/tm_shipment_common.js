@@ -1072,7 +1072,7 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
     //删除运单
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
     //更新订单状态为取消调度
-    $.queryService.createUpdate("tm_order_release").in("order_release_id", order_release_id_list)
+    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
         .set("dispatch_status", "OR_PLANNED_CANCEL").update()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.success")
 }
