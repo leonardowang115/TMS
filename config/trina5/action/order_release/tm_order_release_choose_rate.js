@@ -9,6 +9,7 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
     if (aux.selectAll){
         throw '该功能不支持全选操作'
     }
+    logmsg("=====勾选订单bu为"+row.execute_bu)
     if (row.order_type.indexOf("国内")>=0){
         //构造数据
         var list=common.tm_inland_rate_mate($,row,common.hashMap(),true)
@@ -140,7 +141,8 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     }else{
         throw '车型为空'
     }
-    if (common.isNullOrEmpty(order_release.channel)){
+    //组件销售类型必填
+    if (common.isNullOrEmpty(order_release.channel) && order_release.execute_bu=='CMBU'){
         throw '销售类型为空'
     }
     if (ignore_carrier){
@@ -150,11 +152,21 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .gt(attribute,0)
             .eq("source_location_id",order_release.source_location_id)
             .eq("dest_location_id",order_release.dest_location_id)
-            .eq("channel",order_release.channel)
             .le("effective_date",order_release.early_pickup_date)
             .ge("expiration_date",order_release.early_pickup_date)
             .orderBy(attribute, "ASC")
-            .findAll()
+        if(order_release.execute_bu=='CMBU'){
+            rate_list=rate_list.eq("channel",order_release.channel).findAll()
+        }else if(order_release.execute_bu=='TBU'){
+            if(!common.isNullOrEmpty(order_release.land_rate_label)){
+                rate_list=rate_list.eq("rate_geo_desc",order_release.land_rate_label).findAll()
+            }else{
+                rate_list=rate_list.findAll()
+            }
+        }else{
+            //其他bu暂无其他条件
+            rate_list=rate_list.findAll()
+        }
         var rate_id_list=common.arrayList()
         rate_list.forEach(function (rate){
             rate_id_list.add(rate.id)
@@ -163,9 +175,17 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .gt(attribute,0)
             .eq("source_location_city",order_release.source_location_city)
             .eq("dest_location_city",order_release.dest_location_city)
-            .eq("channel",order_release.channel)
             .le("effective_date",order_release.early_pickup_date)
             .ge("expiration_date",order_release.early_pickup_date)
+        if(order_release.execute_bu=='CMBU'){
+            rate_list2=rate_list2.eq("channel",order_release.channel)
+        }else if(order_release.execute_bu=='TBU'){
+            if(!common.isNullOrEmpty(order_release.land_rate_label)){
+                rate_list2=rate_list2.eq("rate_geo_desc",order_release.land_rate_label)
+            }
+        }else{
+            //其他bu暂无其他条件
+        }
         if(rate_id_list.length){
             rate_list2=rate_list2.notIn("id",rate_id_list).orderBy(attribute, "ASC").findAll()
         }else {
@@ -182,11 +202,16 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .eq("equipment",order_release.equipment)
             .eq("head__source_location_id",order_release.source_location_id)
             .eq("head__dest_location_id",order_release.dest_location_id)
-            .eq("head__channel",order_release.channel)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)
-        if (!common.isNullOrEmpty(order_release.land_rate_label)){
-            rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label)
+        if(order_release.execute_bu=='CMBU'){
+            rate_list=rate_list.eq("head__channel",order_release.channel)
+        }else if(order_release.execute_bu=='TBU'){
+            if(!common.isNullOrEmpty(order_release.land_rate_label)){
+                rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label)
+            }
+        }else{
+            //其他bu暂无其他条件
         }
         if (!common.isNullOrEmpty(order_release.carrier)){
             rate_list=rate_list.eq("head__carrier",order_release.carrier).findAll()
@@ -207,11 +232,16 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 .eq("equipment",order_release.equipment)
                 .eq("head__source_location_city",order_release.source_location_city)
                 .eq("head__dest_location_city",order_release.dest_location_city)
-                .eq("head__channel",order_release.channel)
                 .le("head__effective_date",order_release.early_pickup_date)
                 .ge("head__expiration_date",order_release.early_pickup_date)
-            if (!common.isNullOrEmpty(order_release.land_rate_label)){
-                rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label)
+            if(order_release.execute_bu=='CMBU'){
+                rate_list=rate_list.eq("head__channel",order_release.channel)
+            }else if(order_release.execute_bu=='TBU'){
+                if(!common.isNullOrEmpty(order_release.land_rate_label)){
+                    rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label)
+                }
+            }else{
+                //其他bu暂无其他条件
             }
             if (!common.isNullOrEmpty(order_release.carrier)){
                 rate_list=rate_list.eq("head__carrier",order_release.carrier).findAll()
