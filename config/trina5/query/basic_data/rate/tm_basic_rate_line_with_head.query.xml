@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_basic_rate_line_with_head" model="tm_basic_line_rate" sql="" verboseName="费率明细">
-    <join fetch="id,rate_mark,effective_date,expiration_date,rate_geo_desc,carrier,source_location_id,source_location_city,dest_location_id,dest_location_city" localKey="basic_rate_id" model="tm_basic_rate" name="head" referKey="id" title="费率头"/>
+    <join fetch="id,rate_mark,channel,effective_date,expiration_date,rate_geo_desc,carrier,source_location_id,source_location_city,dest_location_id,dest_location_city" localKey="basic_rate_id" model="tm_basic_rate" name="head" referKey="id" title="费率头"/>
 </query>

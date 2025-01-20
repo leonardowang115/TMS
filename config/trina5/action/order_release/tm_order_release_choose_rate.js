@@ -140,6 +140,9 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     }else{
         throw '车型为空'
     }
+    if (common.isNullOrEmpty(order_release.channel)){
+        throw '销售类型为空'
+    }
     if (ignore_carrier){
         var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
         //忽略承运商条件
@@ -147,6 +150,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .gt(attribute,0)
             .eq("source_location_id",order_release.source_location_id)
             .eq("dest_location_id",order_release.dest_location_id)
+            .eq("channel",order_release.channel)
             .le("effective_date",order_release.early_pickup_date)
             .ge("expiration_date",order_release.early_pickup_date)
             .orderBy(attribute, "ASC")
@@ -159,6 +163,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .gt(attribute,0)
             .eq("source_location_city",order_release.source_location_city)
             .eq("dest_location_city",order_release.dest_location_city)
+            .eq("channel",order_release.channel)
             .le("effective_date",order_release.early_pickup_date)
             .ge("expiration_date",order_release.early_pickup_date)
         if(rate_id_list.length){
@@ -177,6 +182,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .eq("equipment",order_release.equipment)
             .eq("head__source_location_id",order_release.source_location_id)
             .eq("head__dest_location_id",order_release.dest_location_id)
+            .eq("head__channel",order_release.channel)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)
         if (!common.isNullOrEmpty(order_release.land_rate_label)){
@@ -201,6 +207,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 .eq("equipment",order_release.equipment)
                 .eq("head__source_location_city",order_release.source_location_city)
                 .eq("head__dest_location_city",order_release.dest_location_city)
+                .eq("head__channel",order_release.channel)
                 .le("head__effective_date",order_release.early_pickup_date)
                 .ge("head__expiration_date",order_release.early_pickup_date)
             if (!common.isNullOrEmpty(order_release.land_rate_label)){
