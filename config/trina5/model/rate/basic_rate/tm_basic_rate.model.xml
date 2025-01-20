@@ -46,7 +46,7 @@
     <string length="200" name="goods_description" titleCode="model.tm_basic_rate.goods_description" nullable="true" primaryKey="false" verboseName="货物说明"/>
     <string length="200" name="goods_unit" titleCode="model.tm_basic_rate.goods_unit" nullable="true" primaryKey="false" verboseName="单位"/>
     <decimal decimalPlaces="6" maxDigits="18" name="number" titleCode="model.tm_basic_rate.number" nullable="true" primaryKey="false" verboseName="需求数量"/>
-    <string length="200" name="quotation_escription" titleCode="model.tm_basic_rate.quotation_escription" nullable="true" primaryKey="false" verboseName="报价说明"/>
+    <string length="200" name="quotation_description" titleCode="model.tm_basic_rate.quotation_description" nullable="true" primaryKey="false" verboseName="报价说明"/>
     <string length="200" name="remark" titleCode="model.tm_basic_rate.remark" nullable="true" primaryKey="false" verboseName="备注"/>
     <string length="200" name="rate_status" titleCode="model.tm_basic_rate.rate_status" nullable="true" primaryKey="false" verboseName="费率状态"/>
     <string length="200" name="attribute1" titleCode="model.tm_basic_rate.attribute1" nullable="true" primaryKey="false" verboseName="备用字段1"/>
