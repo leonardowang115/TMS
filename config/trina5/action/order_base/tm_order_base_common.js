@@ -1756,7 +1756,7 @@ actions.tm_back_shipment_advice_lines = function($,namespace, request, response)
             shipping_advice_id_list.add("'"+row.shipping_advice_id+"'")
 
             //3.处理发货通知明细
-            shipping_advice_line= $.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_id",row.shipping_advice_id).findAll()[0]
+            shipping_advice_line= $.queryService.select("tm_scp_shipping_advice_line").eq("id",row.shipping_advice_line_id).findAll()[0]
             shipping_advice_line.released_qty-=row.qty
             shipping_advice_line.unreleased_qty+=row.qty
             shipping_advice_line.released_pallets-=row.pallets
