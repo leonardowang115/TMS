@@ -161,6 +161,7 @@ actions.transaction_demand = function($,namespace, request, response) {
         var transaction_demand_line_no = transaction_demand_no + '-' + common.PrefixInteger((i++),4);
         insert_map.put("transaction_demand_line_no", transaction_demand_line_no)
         insert_map.put("source_location_name", item.source_location_name)
+        insert_map.put("source_location_description", item.source_location_description)
         insert_map.put("equipment_id", item.equipment_id)
         insert_map.put("equipment_code", item.equipment_code)
         insert_map.put("tender_quantity", item.tender_quantity)
@@ -171,6 +172,7 @@ actions.transaction_demand = function($,namespace, request, response) {
         insert_map.put("estimated_value_of_goods", item.estimated_value_of_goods)
         insert_map.put("weight", item.weight)
         insert_map.put("is_high_speed", item.is_high_speed)
+        insert_map.put("dest_location_name", item.dest_location_name)
         insert_map.put("dest_location_description", item.dest_location_description)
         insert_map.put("inco_term", item.inco_term)
         insert_map.put("start_time", item.start_time)
