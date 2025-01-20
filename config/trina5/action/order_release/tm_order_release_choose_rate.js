@@ -152,20 +152,19 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .gt(attribute,0)
             .eq("source_location_id",order_release.source_location_id)
             .eq("dest_location_id",order_release.dest_location_id)
+            .eq("execute_bu",order_release.execute_bu)
             .le("effective_date",order_release.early_pickup_date)
             .ge("expiration_date",order_release.early_pickup_date)
             .orderBy(attribute, "ASC")
         if(order_release.execute_bu=='CMBU'){
             rate_list=rate_list.eq("channel",order_release.channel).findAll()
-        }else if(order_release.execute_bu=='TBU'){
+        }else{
+            //其他bu按照支架判断条件
             if(!common.isNullOrEmpty(order_release.land_rate_label)){
                 rate_list=rate_list.eq("rate_geo_desc",order_release.land_rate_label).findAll()
             }else{
                 rate_list=rate_list.findAll()
             }
-        }else{
-            //其他bu暂无其他条件
-            rate_list=rate_list.findAll()
         }
         var rate_id_list=common.arrayList()
         rate_list.forEach(function (rate){
@@ -175,16 +174,16 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .gt(attribute,0)
             .eq("source_location_city",order_release.source_location_city)
             .eq("dest_location_city",order_release.dest_location_city)
+            .eq("execute_bu",order_release.execute_bu)
             .le("effective_date",order_release.early_pickup_date)
             .ge("expiration_date",order_release.early_pickup_date)
         if(order_release.execute_bu=='CMBU'){
             rate_list2=rate_list2.eq("channel",order_release.channel)
-        }else if(order_release.execute_bu=='TBU'){
+        }else{
+            //其他bu按照支架条件筛选
             if(!common.isNullOrEmpty(order_release.land_rate_label)){
                 rate_list2=rate_list2.eq("rate_geo_desc",order_release.land_rate_label)
             }
-        }else{
-            //其他bu暂无其他条件
         }
         if(rate_id_list.length){
             rate_list2=rate_list2.notIn("id",rate_id_list).orderBy(attribute, "ASC").findAll()
@@ -202,16 +201,16 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .eq("equipment",order_release.equipment)
             .eq("head__source_location_id",order_release.source_location_id)
             .eq("head__dest_location_id",order_release.dest_location_id)
+            .eq("head__execute_bu",order_release.execute_bu)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)
         if(order_release.execute_bu=='CMBU'){
             rate_list=rate_list.eq("head__channel",order_release.channel)
-        }else if(order_release.execute_bu=='TBU'){
+        }else{
+            //其他bu按照支架一样
             if(!common.isNullOrEmpty(order_release.land_rate_label)){
                 rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label)
             }
-        }else{
-            //其他bu暂无其他条件
         }
         if (!common.isNullOrEmpty(order_release.carrier)){
             rate_list=rate_list.eq("head__carrier",order_release.carrier).findAll()
@@ -232,16 +231,16 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 .eq("equipment",order_release.equipment)
                 .eq("head__source_location_city",order_release.source_location_city)
                 .eq("head__dest_location_city",order_release.dest_location_city)
+                .eq("head__execute_bu",order_release.execute_bu)
                 .le("head__effective_date",order_release.early_pickup_date)
                 .ge("head__expiration_date",order_release.early_pickup_date)
             if(order_release.execute_bu=='CMBU'){
                 rate_list=rate_list.eq("head__channel",order_release.channel)
-            }else if(order_release.execute_bu=='TBU'){
+            }else{
+                //其他bu按照支架条件过滤
                 if(!common.isNullOrEmpty(order_release.land_rate_label)){
                     rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label)
                 }
-            }else{
-                //其他bu暂无其他条件
             }
             if (!common.isNullOrEmpty(order_release.carrier)){
                 rate_list=rate_list.eq("head__carrier",order_release.carrier).findAll()
