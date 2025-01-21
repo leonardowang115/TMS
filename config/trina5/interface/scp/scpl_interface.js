@@ -19,7 +19,7 @@ actions.scpl_shipping_advice_interface = function($, namespace, request, respons
 
         logmsg("----------shipping_advice_no---------"+ shipping_advice_no);
         // 校验参数
-        // common.check_scpl_shipping_advice_params($,item)
+         common.check_scpl_shipping_advice_params($,item)
         var scpl_shipping_advice_map = create_scpl_shipping_advice_head($, item);
         logmsg("=========头数据=========" + scpl_shipping_advice_map);
         // 根据操作类型进行新增或修或删除改操作
@@ -104,4 +104,41 @@ function create_scpl_shipping_advice_head($,item) {
     scpl_shipping_advice_map.put('ms_sail_schedule',item.tmsArrivalDate);//TMS回复到达日期
     scpl_shipping_advice_map.put('tms_arrival_date',item.tmsReplyQuantity);//TMS回复数量
     return scpl_shipping_advice_map
+}
+common.check_scpl_shipping_advice_params=function($,item){
+    if (common.isNullOrEmpty(item.syncIdentifier)){
+        throw '同步标识不能为空;'
+    }
+    if (common.isNullOrEmpty(item.id)){
+        throw '唯一标识不能为空;'
+    }
+    if (common.isNullOrEmpty(item.orderType)){
+        throw '订单类型不能为空;'
+    }if (common.isNullOrEmpty(item.accessoryNo)){
+        throw '辅材料号不能为空;'
+    }
+    if (common.isNullOrEmpty(item.prQuantity)){
+        throw '需求数量不能为空;'
+    }
+    if (common.isNullOrEmpty(item.shippingType)){
+        throw '运输方式不能为空;'
+    }
+    if (common.isNullOrEmpty(item.batchNo)){
+        throw '批次时间能为空;'
+    }
+    if (common.isNullOrEmpty(item.planPickUpDate)){
+        throw '要求提货时间不能为空;'
+    }
+    if (common.isNullOrEmpty(item.shippingDate)){
+        throw '要求开船时间不能为空;'
+    }
+    if (common.isNullOrEmpty(item.arrivalDate)){
+        throw '要求到港时间不能为空;'
+    }
+    if (common.isNullOrEmpty(item.demandDate)){
+        throw '要求到厂日期不能为空;'
+    }if (common.isNullOrEmpty(item.salesPath)){
+        throw '销售路径不能为空;'
+    }
+
 }
