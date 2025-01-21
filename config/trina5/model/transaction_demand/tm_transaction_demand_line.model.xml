@@ -21,7 +21,8 @@
         <string length="200" name="max_model" titleCode="model.tm_transaction_demand_line.max_model" nullable="true" primaryKey="false" verboseName="最大车型"/>
         <string length="200" name="packaging_specifications" titleCode="model.tm_transaction_demand_line.packaging_specifications" nullable="true" primaryKey="false" verboseName="包装规格"/>
         <string decimalPlaces="0" length="18" name="quantity" titleCode="model.tm_transaction_demand_line.quantity" nullable="true" primaryKey="false" verboseName="数量"/>
-        <string length="200" name="unit" titleCode="model.tm_transaction_demand_line.unit" nullable="true" primaryKey="false" verboseName="单位"/>
+        <choice length="200" choicesCategory = "unit" titleCode="model.tm_transaction_demand.unit"  name="unit" nullable="true" primaryKey="false" verboseName="单位"/>
+
         <string length="200" name="hs_code" titleCode="model.tm_transaction_demand_line.hs_code" nullable="true" primaryKey="false" verboseName="hs ode"/>
         <string decimalPlaces="6" length="18" name="estimated_value_of_goods" titleCode="model.tm_transaction_demand_line.estimated_value_of_goods" nullable="true" primaryKey="false" verboseName="预计货值(USD)"/>
         <string decimalPlaces="6" length="18" name="weight" titleCode="model.tm_transaction_demand_line.weight" nullable="true" primaryKey="false" verboseName="货重(KG)"/>
