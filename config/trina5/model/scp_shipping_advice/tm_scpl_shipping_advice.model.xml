@@ -10,9 +10,13 @@
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源"/>
         <!--业务信息-->
         <string decimalPlaces="0" length="200" titleCode="model.tm_scpl_shipping_advice.plan_version" name="plan_version" nullable="true" primaryKey="false" verboseName="版本号"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_scpl_shipping_advice.base_place" name="base_place" nullable="true" primaryKey="false" verboseName="基地"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_scpl_shipping_advice.execute_bu" name="execute_bu" nullable="true" primaryKey="false" verboseName="bu"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_scpl_shipping_advice.order_type" name="order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+        <string decimalPlaces="0" length="200" name="business_type" titleCode="model.tm_scpl_shipping_advice.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
         <string decimalPlaces="0" length="200" name="accessory_type" titleCode="model.tm_scpl_shipping_advice.accessory_type" nullable="true" primaryKey="false" verboseName="辅材类型"/>
         <string decimalPlaces="0" length="200" name="accessory_no" titleCode="model.tm_scpl_shipping_advice.accessory_no" nullable="true" primaryKey="false" verboseName="辅材料号"/>
         <string decimalPlaces="0" length="200" name="unit" titleCode="model.tm_scpl_shipping_advice.unit" nullable="true" primaryKey="false" verboseName="单位"/>
@@ -25,7 +29,7 @@
         <dateTime name="plan_pick_up_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.plan_pick_up_date" primaryKey="false" verboseName="提货时间"/>
         <dateTime name="sail_schedule" nullable="true" titleCode="model.tm_scpl_shipping_advice.sail_schedule" primaryKey="false" verboseName="船期"/>
         <dateTime name="shipping_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.shipping_date" primaryKey="false" verboseName="开船时间"/>
-        <dateTime name="arrival_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.shipping_date" primaryKey="false" verboseName="到港时间"/>
+        <dateTime name="arrival_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.arrival_date" primaryKey="false" verboseName="到港时间"/>
         <dateTime name="demand_date" nullable="true" titleCode="model.tm_scpl_shipping_advice.demand_date" primaryKey="false" verboseName="到厂日期"/>
         <string decimalPlaces="0" length="200" name="pickup_address" titleCode="model.tm_scpl_shipping_advice.pickup_address" nullable="true" primaryKey="false" verboseName="提货地址"/>
         <string decimalPlaces="0" length="200" name="sales_path" titleCode="model.tm_scpl_shipping_advice.sales_path" nullable="true" primaryKey="false" verboseName="销售路径"/>

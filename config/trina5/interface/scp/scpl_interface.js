@@ -72,8 +72,10 @@ function create_scpl_shipping_advice_head($,item) {
     // 填充物料数据
     scpl_shipping_advice_map.put('syncIdentifier',item.syncIdentifier);//同步标识
     scpl_shipping_advice_map.put('data_source',"scpl");//数据来源
+    scpl_shipping_advice_map.put('execute_bu',"cmbu");//bu
     scpl_shipping_advice_map.put('shipping_advice_no',item.id);//scpl ID
-    scpl_shipping_advice_map.put('order_type',item.orderType);//订单类型
+    scpl_shipping_advice_map.put('order_type',"国际料件");//订单类型
+    scpl_shipping_advice_map.put('business_type',"销售业务");//业务类型
     scpl_shipping_advice_map.put('base_place',item.basePlace);//其他
     scpl_shipping_advice_map.put('accessory_type',item.accessoryType);//辅材类型
     scpl_shipping_advice_map.put('accessory_no',item.accessoryNo);//辅材料号
