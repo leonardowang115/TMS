@@ -31,7 +31,7 @@
         <div use="lw-tabs">
             <layout subDatasetName="road_rate_search" name="road_rate_search" title="国际拖车费率" use="lw-inner-search" query="tm_tralier_basic_rate_query" keyFields="">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="road_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_road_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
@@ -40,15 +40,17 @@
                         </attribute>
                         <attribute name="auxJs">
                             <![CDATA[
-                           var aux={};
-                           aux.query=this.$route.query
-                           aux.source_location_gid=$$.tm_cmbu_order_release_rate_match_page.source_location_gid;
-                           aux.pol_gid=$$.tm_cmbu_order_release_rate_match_page.pol_gid;
-                           aux.equipment_group_xid=$$.tm_cmbu_order_release_rate_match_page.equipment_group_xid;
-                           aux.servprov_gid=$$.tm_cmbu_order_release_rate_match_page.servprov_gid;
-                           aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
-                           aux
-                         ]]>
+                               var aux={};
+                               aux.query=this.$route.query
+                               aux.source_location_name=$$.tm_cmbu_order_release_rate_match_page.source_location_name;
+                               aux.port_of_source_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_source_location_name;
+                               aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
+                               aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
+                               aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
+                               aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
+                               aux.trailer_rate_label=$$.tm_cmbu_order_release_rate_match_page.trailer_rate_label;
+                               aux
+                             ]]>
                         </attribute>
                     </button>
                 </toolbar>
@@ -94,7 +96,7 @@
             </layout>
             <layout subDatasetName="local_charge_rate_search" name="local_charge_rate_search" title="起运港杂费率" use="lw-inner-search" query="tm_local_charge_basic_rate_query" keyFields="">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="local_charge_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_local_charge_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
@@ -103,15 +105,17 @@
                         </attribute>
                         <attribute name="auxJs">
                             <![CDATA[
-                           var aux={};
-                           aux.query=this.$route.query
-                           aux.pol_gid=$$.tm_cmbu_order_release_rate_match_page.pol_gid;
-                           aux.pod_gid=$$.tm_cmbu_order_release_rate_match_page.pod_gid;
-                           aux.equipment_group_gid=$$.tm_cmbu_order_release_rate_match_page.equipment_group_gid;
-                           aux.servprov_gid=$$.tm_cmbu_order_release_rate_match_page.servprov_gid;
-                           aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
-                           aux
-                         ]]>
+                               var aux={};
+                               aux.query=this.$route.query
+                               aux.port_of_dest_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_dest_location_name;
+                               aux.port_of_source_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_source_location_name;
+                               aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
+                               aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
+                               aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
+                               aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
+                               aux.local_charge_rate_label=$$.tm_cmbu_order_release_rate_match_page.local_charge_rate_label;
+                               aux
+                             ]]>
                         </attribute>
                     </button>
                 </toolbar>
@@ -153,7 +157,7 @@
             </layout>
             <layout subDatasetName="ocean_rate_search" name="ocean_rate_search" title="国际运输费率" use="lw-inner-search" query="tm_ocean_rate_query" keyFields="">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="ocean_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_ocean_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
@@ -162,15 +166,17 @@
                         </attribute>
                         <attribute name="auxJs">
                             <![CDATA[
-                           var aux={};
-                           aux.query=this.$route.query
-                           aux.pol_gid=$$.tm_cmbu_order_release_rate_match_page.pol_gid;
-                           aux.pod_gid=$$.tm_cmbu_order_release_rate_match_page.pod_gid;
-                           aux.equipment_group_gid=$$.tm_cmbu_order_release_rate_match_page.equipment_group_gid;
-                           aux.servprov_gid=$$.tm_cmbu_order_release_rate_match_page.servprov_gid;
-                           aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
-                           aux
-                         ]]>
+                               var aux={};
+                               aux.query=this.$route.query
+                               aux.port_of_dest_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_dest_location_name;
+                               aux.port_of_source_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_source_location_name;
+                               aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
+                               aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
+                               aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
+                               aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
+                               aux.ocean_rate_label=$$.tm_cmbu_order_release_rate_match_page.ocean_rate_label;
+                               aux
+                             ]]>
                         </attribute>
                     </button>
                 </toolbar>
@@ -206,7 +212,7 @@
             </layout>
             <layout subDatasetName="ocean_dest_rate_search" name="ocean_dest_rate_search" title="国际目的段费率" use="lw-inner-search" query="tm_ocean_dest_rate_query" keyFields="">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="ocean_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_ocean_dest_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
@@ -217,11 +223,13 @@
                             <![CDATA[
                            var aux={};
                            aux.query=this.$route.query
-                           aux.pol_gid=$$.tm_cmbu_order_release_rate_match_page.pol_gid;
-                           aux.pod_gid=$$.tm_cmbu_order_release_rate_match_page.pod_gid;
-                           aux.equipment_group_gid=$$.tm_cmbu_order_release_rate_match_page.equipment_group_gid;
-                           aux.servprov_gid=$$.tm_cmbu_order_release_rate_match_page.servprov_gid;
+                           aux.port_of_dest_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_dest_location_name;
+                           aux.dest_location_name=$$.tm_cmbu_order_release_rate_match_page.dest_location_name;
+                           aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
+                           aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
                            aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
+                           aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
+                           aux.ocean_dest_rate_label=$$.tm_cmbu_order_release_rate_match_page.ocean_dest_rate_label;
                            aux
                          ]]>
                         </attribute>

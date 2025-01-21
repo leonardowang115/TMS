@@ -405,3 +405,296 @@ actions.tm_inland_rate_dataSubmit=function ($,ns,request, response) {
         .update()
     response.message='更新成功'
 }
+
+
+//国际拖车费率选定合同
+actions.tm_road_rate_choose_contract = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var source_location_name=request.body.aux.source_location_name
+    var port_of_source_location_name=request.body.aux.port_of_source_location_name
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var execute_bu=request.body.aux.execute_bu
+    var trailer_rate_label=request.body.aux.trailer_rate_label
+    var rows = request.body.selectedRows
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    var attribute=common.tm_get_box_type_para_name($,equipment)
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+        if (rows[0].source_location_name!=source_location_name){
+            throw '始发地不匹配,不能选择此费率'
+        }else if(rows[0].port_of_source_location_name!=port_of_source_location_name){
+            throw '目的地不匹配,不能选择此费率'
+        }else if(rows[0][attribute]<=0){
+            throw '箱型费用小于0,请检查'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }
+        if (execute_bu=='CMBU'){
+
+        }else{
+            //其他bu暂时和支架一致
+            if(!common.isNullOrEmpty(trailer_rate_label) && rows[0].rate_geo_desc!=trailer_rate_label){
+                throw '标号不匹配,不能选择此费率'
+            }
+        }
+    }
+    //更新此费率和承运商
+    if (!common.isNullOrEmpty(rows[0].carrier)){
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("trailer_rate_id", rows[0].id)//海国际拖车费率
+            .set("trailer_rate_name", rows[0].rate_mark)//海国际拖车费率
+            .set("trailer_rate_label", rows[0].rate_geo_desc)//海国际拖车费率标号
+            .set("carrier",rows[0].carrier)//承运商
+            .set("carrier_id",rows[0].carrier_id)
+            .update()
+    }else{
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("trailer_rate_id", rows[0].id)//海国际拖车费率
+            .set("trailer_rate_name", rows[0].rate_mark)//海国际拖车费率
+            .set("trailer_rate_label", rows[0].rate_geo_desc)//海国际拖车费率标号
+            .update()
+    }
+    response.message="选中成功"
+}
+
+//根据箱型返回字段名
+common.tm_get_box_type_para_name=function ($,equipment) {
+    var order_by=""
+    if (equipment=='20GP'){
+        order_by = '20gp'
+    }else if(equipment=='20DC'){
+        order_by = '20dc'
+    }else if(equipment=='20OT'){
+        order_by = '20ot'
+    }else if(equipment=='20FR'){
+        order_by = '20fr'
+    }else if(equipment=='20RF'){
+        order_by = '20rf'
+    }else if(equipment=='40GP'){
+        order_by = '40gp'
+    }else if(equipment=='40DC'){
+        order_by = '40dc'
+    }else if(equipment=='40HC'){
+        order_by = '40hc'
+    }else if(equipment=='40RF'){
+        order_by = '40rf'
+    }else if(equipment=='40RH'){
+        order_by = '40rh'
+    }else if(equipment=='40OT'){
+        order_by = '40ot'
+    }else if(equipment=='40FR'){
+        order_by = '40fr'
+    }else if(equipment=='45GP'){
+        order_by = '45gp'
+    }else if(equipment=='45HC'){
+        order_by = '45hc'
+    }else if(equipment=='45RF'){
+        order_by = '45rf'
+    }else if(equipment=='45RH'){
+        order_by = '45rh'
+    }else if(equipment=='LCL'){
+        order_by = 'lcl'
+    }else if(equipment=='AIR'){
+        order_by = 'air'
+    }else if(equipment=='框架箱'){
+        order_by = 'large'
+    }else{
+        throw '未配置的箱号'+equipment+",请联系管理员"
+    }
+    return order_by
+}
+
+//local_charge(起运港杂费率)费率选定合同
+actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var port_of_source_location_name=request.body.aux.port_of_source_location_name
+    var port_of_dest_location_name=request.body.aux.port_of_dest_location_name
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var execute_bu=request.body.aux.execute_bu
+    var local_charge_rate_label=request.body.aux.local_charge_rate_label
+    var rows = request.body.selectedRows
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("===订单号为"+order_release_id_list)
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+        if (rows[0].port_of_source_location_name!=port_of_source_location_name){
+            throw '起运港不匹配,不能选择此费率'
+        }/*else if(rows[0].port_of_dest_location_name && rows[0].port_of_dest_location_name!=port_of_dest_location_name){
+            throw '目的港不匹配,不能选择此费率'
+        }*/else if(rows[0].equipment!=equipment){
+            throw '箱型不匹配,不能选择此费率'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }
+        if(execute_bu=='CMBU'){
+
+        }else{
+            //其他bu和支架一致
+            if(!common.isNullOrEmpty(local_charge_rate_label) && rows[0].rate_geo_desc!=local_charge_rate_label){
+                throw '标号不匹配,不能选择此费率'
+            }
+        }
+    }
+    //更新此费率和承运商
+    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+        .set("local_charge_rate_id", rows[0].id)//local_charge费率
+        .set("local_charge_rate_name", rows[0].rate_mark)//local_charge费率
+        .set("local_charge_rate_label", rows[0].rate_geo_desc)//local_charge费率标号
+        .update()
+    response.message="选中成功"
+}
+
+//海运费率选定合同
+actions.tm_ocean_rate_choose_contract = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var port_of_dest_location_name=request.body.aux.port_of_dest_location_name
+    var port_of_source_location_name=request.body.aux.port_of_source_location_name
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var execute_bu=request.body.aux.execute_bu
+    var ocean_rate_label=request.body.aux.ocean_rate_label
+    var rows = request.body.selectedRows
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("===订单号为"+order_release_id_list)
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+        if (rows[0].port_of_dest_location_name!=port_of_dest_location_name){
+            throw '目的港不匹配,不能选择此费率'
+        }else if(rows[0].port_of_source_location_name!=port_of_source_location_name){
+            throw '起运港不匹配,不能选择此费率'
+        }else if(rows[0].equipment!=equipment){
+            throw '箱型不匹配,不能选择此费率'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }
+        if(execute_bu=='CMBU'){
+
+        }else{
+            //其他bu和支架一致
+            if(!common.isNullOrEmpty(ocean_rate_label) && rows[0].rate_geo_desc!=ocean_rate_label){
+                throw '标号不匹配,不能选择此费率'
+            }
+        }
+    }
+    //更新此费率和承运商
+    if(common.isNullOrEmpty(rows[0].carrier)){
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("ocean_rate_id", rows[0].id)//海运费率
+            .set("ocean_rate_name", rows[0].rate_mark)//海运费率
+            .set("ocean_rate_label", rows[0].rate_geo_desc)//海运费率标号
+            .update()
+    }else{
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("ocean_rate_id", rows[0].id)//海运费率
+            .set("ocean_rate_name", rows[0].rate_mark)//海运费率
+            .set("ocean_rate_label", rows[0].rate_geo_desc)//海运费率标号
+            .set("carrier",rows[0].carrier)//承运商
+            .set("carrier_id",rows[0].carrier_id)
+            .update()
+    }
+
+    response.message="选中成功"
+}
+//国际目的段费率选定合同
+actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var port_of_dest_location_name=request.body.aux.port_of_dest_location_name
+    var dest_location_name=request.body.aux.dest_location_name
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var execute_bu=request.body.aux.execute_bu
+    var ocean_dest_rate_label=request.body.aux.ocean_dest_rate_label
+    var rows = request.body.selectedRows
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("===订单号为"+order_release_id_list)
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+        if (rows[0].port_of_dest_location_name!=port_of_dest_location_name){
+            throw '目的港不匹配,不能选择此费率'
+        }else if(rows[0].dest_location_name!=dest_location_name){
+            throw '目的地不匹配,不能选择此费率'
+        }else if(rows[0].equipment!=equipment){
+            throw '箱型不匹配,不能选择此费率'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }
+        if(execute_bu=='CMBU'){
+
+        }else{
+            //其他bu和支架一致
+            if(!common.isNullOrEmpty(ocean_dest_rate_label) && rows[0].rate_geo_desc!=ocean_dest_rate_label){
+                throw '标号不匹配,不能选择此费率'
+            }
+        }
+    }
+    //更新此费率和承运商
+    if(common.isNullOrEmpty(rows[0].carrier)){
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("ocean_dest_rate_id", rows[0].id)//海运费率
+            .set("ocean_dest_rate_name", rows[0].rate_mark)//海运费率
+            .set("ocean_dest_rate_label", rows[0].rate_geo_desc)//海运费率标号
+            .update()
+    }else{
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("ocean_dest_rate_id", rows[0].id)//海运费率
+            .set("ocean_dest_rate_name", rows[0].rate_mark)//海运费率
+            .set("ocean_dest_rate_label", rows[0].rate_geo_desc)//海运费率标号
+            .set("carrier",rows[0].carrier)//承运商
+            .set("carrier_id",rows[0].carrier_id)
+            .update()
+    }
+
+    response.message="选中成功"
+}
+
+
