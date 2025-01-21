@@ -2886,7 +2886,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("pi_no",tmOrderBaseDataBase.opi_number);//OPINO
   order_release_map.put("sub_pi",tmOrderBaseDataBase.sub_pi);//SUBPINO
   order_release_map.put("order_remark",line0.remark);//订单备注
-  order_release_map.put("clearing_conpany",line0.ac_set);//账套/结算公司
+  order_release_map.put("clearing_company",line0.ac_set);//账套/结算公司
   order_release_map.put("cost_center",_isNullOrEmpty(tmOrderBaseDataBase.cost_center) ? cost_center : tmOrderBaseDataBase.cost_center);//成本中心
   order_release_map.put("cost_center_attribute",tmOrderBaseDataBase.cost_center_attribute);//成本中心属性
   order_release_map.put("eflow",tmOrderBaseDataBase.eflow);//eflow号
