@@ -698,3 +698,652 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
 }
 
 
+//国际订单自动筛选费率按钮
+actions.tm_automatically_choose_contracts = function ($, namespace, request, response) {
+    var rows = request.body.selectedRows
+    logmsg("====进来的数据为"+common.toJson(rows))
+    //筛选国际拖车费率
+    var road_rate_list=common.tm_road_rate_mate($,rows[0],common.hashMap(),true)
+    logmsg("=====road_rate_list为"+common.toJson(road_rate_list))
+    //筛选起运港杂费率
+    var local_charge_rate_list=common.tm_local_charge_rate_mate($,rows[0],true,common.hashMap())
+    logmsg("=====local_charge_rate_list为"+common.toJson(local_charge_rate_list))
+    //筛选国际运输费率
+    var ocean_rate_list=common.tm_ocean_rate_mate($,rows[0],true,common.hashMap(),"match")
+    logmsg("=====ocean_rate_list为"+common.toJson(ocean_rate_list))
+
+    //筛选国际目的段费率
+    var ocean_dest_rate_list=common.tm_ocean_dest_rate_mate($,rows[0],true,common.hashMap(),"match")
+    logmsg("=====ocean_dest_rate_list为"+common.toJson(ocean_dest_rate_list))
+
+    response.code = 'dataset_set'
+    response.data = common.createDataset(
+        {
+            name: 'road_rate_search',
+            value: {
+                rows: road_rate_list
+            }
+        },
+        {
+            name: 'ocean_rate_search',
+            value: {
+                rows: ocean_rate_list
+            }
+        },
+        {
+            name: 'local_charge_rate_search',
+            value: {
+                rows: local_charge_rate_list
+            }
+        },
+        {
+            name: 'ocean_dest_rate_search',
+            value: {
+                rows: ocean_dest_rate_list
+            }
+        }
+
+    )
+
+
+}
+
+//国际支架拖车费率匹配
+common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
+    logmsg("=====订单信息为"+common.toJson(order_release))
+    if (common.isNullOrEmpty(order_release.early_pickup_date)){
+        throw '预计提货时间不能为空'
+    }
+    if (!common.isNullOrEmpty(order_release.source_location_name)){
+        var check_list = common.arrayList();
+        if (!check_map[order_release.source_location_name]) {
+            //没有此类数据
+            check_map[order_release.source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.source_location_name).findAll();
+        }
+        check_list = check_map[order_release.source_location_name];
+        var check_flag = true;
+        for (var n = 0; n < check_list.length; n++) {
+            if (check_list[n].name == order_release.source_location_name) {
+                order_release.source_location_id=check_list[n].id
+                order_release.source_location_country=check_list[n].country
+                order_release.source_location_province=check_list[n].province
+                order_release.source_location_city=check_list[n].city
+                order_release.source_location_district=check_list[n].district
+                order_release.source_location_description=check_list[n].description
+                order_release.source_location_contact_id=check_list[n].contact__id
+                order_release.source_location_contact=check_list[n].contact__name
+                order_release.source_location_contact_phone=check_list[n].contact__phone
+                check_flag = false;
+                break;
+            }
+        }
+        if (check_flag) {
+            throw '系统中不存在的提货地点:'+order_release.source_location_name
+        }
+    }else{
+        throw '提货地点为空'
+    }
+    if (!common.isNullOrEmpty(order_release.port_of_source_location_name)){
+        var check_list = common.arrayList();
+        if (!check_map[order_release.port_of_source_location_name]) {
+            //没有此类数据
+            check_map[order_release.port_of_source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.port_of_source_location_name).findAll();
+        }
+        check_list = check_map[order_release.port_of_source_location_name];
+        var check_flag = true;
+        for (var n = 0; n < check_list.length; n++) {
+            if (check_list[n].name == order_release.port_of_source_location_name) {
+                order_release.port_of_source_location_id=check_list[n].id
+                check_flag = false;
+                break;
+            }
+        }
+        if (check_flag) {
+            throw '系统中不存在的起运港:'+order_release.port_of_source_location_name
+        }
+    }else{
+        throw '起运港为空'
+    }
+    if (!common.isNullOrEmpty(order_release.equipment)){
+        //基础数据校验
+        var check_list = common.arrayList();
+        if (!check_map[order_release.equipment]) {
+            //没有此类数据
+            check_map[order_release.equipment]= $.queryService.select("md_equipment_truck_and_box_query").eq("name",order_release.equipment).findAll();
+        }
+        check_list = check_map[order_release.equipment];
+        var check_flag = true;
+        for (var n = 0; n < check_list.length; n++) {
+            if (check_list[n].name == order_release.equipment) {
+                order_release.equipment_id=check_list[n].id
+                check_flag = false;
+                break;
+            }
+        }
+        if (check_flag) {
+            throw '系统中不存在的箱型:'+order_release.equipment
+        }
+    }else{
+        throw '箱型为空'
+    }
+
+    var attribute=common.tm_get_box_type_para_name($,order_release.equipment)
+    logmsg("=====attribute为"+attribute)
+    if (ignore_carrier){
+        //忽略承运商条件/没有承运商
+        var rate_list=$.queryService.select("tm_tralier_basic_rate_query")
+            .gt(attribute,0)
+            .eq("source_location_name",order_release.source_location_name)
+            .eq("port_of_source_location_name",order_release.port_of_source_location_name)
+            .eq("execute_bu",order_release.execute_bu)
+            .le("effective_date",order_release.early_pickup_date)
+            .ge("expiration_date",order_release.early_pickup_date)
+        if(order_release.execute_bu=='CMBU'){
+            rate_list=rate_list.orderBy(attribute, "ASC").findAll()
+        }else{
+            //其他bu条件和支架一致
+            if(!common.isNullOrEmpty(order_release.trailer_rate_label)){
+                rate_list=rate_list.eq("rate_geo_desc",order_release.trailer_rate_label).orderBy(attribute, "ASC").findAll()
+            }else{
+                rate_list=rate_list.orderBy(attribute, "ASC").findAll()
+            }
+        }
+        logmsg("=====费率筛选出的list为"+common.toJson(rate_list))
+        if (rate_list.length==1){
+            order_release.trailer_rate_id=rate_list[0].id
+            order_release.trailer_rate_name=rate_list[0].rate_mark
+            order_release.trailer_rate_label=rate_list[0].rate_geo_desc
+            order_release.carrier=rate_list[0].carrier
+            order_release.carrier_id=rate_list[0].carrier_id
+        }
+        return rate_list
+    }else{
+        //订单有承运商
+        var rate_list=$.queryService.select("tm_tralier_basic_rate_query")
+            .gt(attribute,0)
+            .eq("source_location_name",order_release.source_location_name)
+            .eq("port_of_source_location_name",order_release.port_of_source_location_name)
+            .eq("execute_bu",order_release.execute_bu)
+            .le("effective_date",order_release.early_pickup_date)
+            .ge("expiration_date",order_release.early_pickup_date)
+        if(order_release.execute_bu=='CMBU'){
+            rate_list=rate_list.orderBy(attribute, "ASC").findAll()
+        }else{
+            //其他bu条件和支架一致
+            if(!common.isNullOrEmpty(order_release.trailer_rate_label)){
+                rate_list=rate_list.eq("rate_geo_desc",order_release.trailer_rate_label).orderBy(attribute, "ASC").findAll()
+            }else{
+                rate_list=rate_list.orderBy(attribute, "ASC").findAll()
+            }
+        }
+        logmsg("=====查到的费率列表为"+common.toJson(rate_list))
+        logmsg("=====rate_list"+rate_list.length)
+        if (rate_list.length==1){
+            order_release.trailer_rate_id=rate_list[0].id
+            order_release.trailer_rate_name=rate_list[0].rate_mark
+            order_release.trailer_rate_label=rate_list[0].rate_geo_desc
+        }
+        return rate_list
+    }
+
+}
+
+//国际支架localCharge费率匹配
+common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,check_map){
+    logmsg("==========local_charge_rate_mate========start=======");
+    var return_list = common.arrayList();
+    var port_of_source_location_name = order_release.port_of_source_location_name;  //起运港
+    var port_of_dest_location_name = order_release.port_of_dest_location_name;  //目的港
+    var equipment = order_release.equipment;  //箱型
+    var early_pickup_date = order_release.early_pickup_date;  //预计提货日期;
+
+    //数据校验
+    if(common.isNullOrEmpty(equipment)){
+        throw '箱型不能为空'
+    }
+    if(common.isNullOrEmpty(port_of_source_location_name)){
+        throw '起运港不能为空'
+    }
+    if(common.isNullOrEmpty(early_pickup_date)){
+        throw '预计提货日期不能为空'
+    }
+    // 2、匹配费率
+    logmsg("====是否为导入匹配"+ignore_carrier)
+    if (ignore_carrier) {
+        // 2.1、自动筛选逻辑
+        var local_charge_rate_list=common.arrayList()
+        var local_charge_rate_list2=common.arrayList()
+        var local_charge_rate_list1 = $.queryService.select("tm_local_charge_basic_rate_query")
+            .eq("port_of_source_location_name",port_of_source_location_name) //始发地
+            .eq("equipment",equipment)  //箱型
+            .eq("execute_bu",order_release.execute_bu)
+            .le('effective_date',early_pickup_date)  ///预计提货时间
+            .ge('expiration_date',early_pickup_date)  //预计提货时间
+        if(order_release.execute_bu=='CMBU'){
+            local_charge_rate_list1=local_charge_rate_list1.findAll()
+        }else{
+            //其他bu和支架一致
+            if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
+                local_charge_rate_list1=local_charge_rate_list1.eq("rate_geo_desc",order_release.local_charge_rate_label)
+            }else{
+                local_charge_rate_list1=local_charge_rate_list1
+            }
+            //目的港为空
+            if(common.isNullOrEmpty(order_release.port_of_dest_location_name)){
+                local_charge_rate_list1=local_charge_rate_list1.isNull("port_of_dest_location_name").findAll()
+            }else{
+                local_charge_rate_list2=local_charge_rate_list1.isNull("port_of_dest_location_name").findAll()
+                local_charge_rate_list1=local_charge_rate_list1.eq("port_of_dest_location_name",order_release.port_of_dest_location_name).findAll()
+                if(local_charge_rate_list1.size()<=0){
+                    local_charge_rate_list.addAll(local_charge_rate_list2)
+                }
+            }
+        }
+        if (local_charge_rate_list1.length){
+            local_charge_rate_list.addAll(local_charge_rate_list1)
+        }
+        if (local_charge_rate_list.length){
+            logmsg("====自动筛选的localcharge费率为"+common.toJson(local_charge_rate_list))
+            local_charge_rate_list=common.tm_get_min_local_charge_rate_list($,local_charge_rate_list,"local")
+        }
+        return local_charge_rate_list;
+    }else {
+        // 2.2、订单导入逻辑
+        logmsg("===目的港是否为空"+common.isNullOrEmpty(port_of_dest_location_name))
+        if(common.isNullOrEmpty(port_of_dest_location_name)){
+            logmsg("目的港为空")
+            //目的港为空
+            var local_charge_rate_list = $.queryService.select("tm_local_charge_basic_rate_query")
+                .eq("port_of_source_location_name",port_of_source_location_name) //始发港
+                .isNull("port_of_dest_location_name")
+                .eq("equipment",equipment)  //箱型
+                .eq("execute_bu",order_release.execute_bu)
+                .le('effective_date',early_pickup_date)  ///预计提货时间
+                .ge('expiration_date',early_pickup_date)  //预计提货时间
+            if(order_release.execute_bu=='CMBU'){
+                local_charge_rate_list=local_charge_rate_list.findAll()
+            }else{
+                //其他bu和支架的暂用一致的
+                if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
+                    local_charge_rate_list=local_charge_rate_list.eq("rate_geo_desc",order_release.local_charge_rate_label).findAll()
+                }else{
+                    local_charge_rate_list=local_charge_rate_list.findAll()
+                }
+            }
+            if (local_charge_rate_list.length){
+                local_charge_rate_list=common.tm_get_min_local_charge_rate_list($,local_charge_rate_list,"local")
+                if (local_charge_rate_list.length==1){
+                    order_release.local_charge_rate_id=local_charge_rate_list[0].id
+                    order_release.local_charge_rate_name=local_charge_rate_list[0].rate_mark
+                    order_release.local_charge_rate_label=local_charge_rate_list[0].rate_geo_desc
+                }
+            }
+        }else{
+            //目的港不为空
+            logmsg("===目的港不为空")
+            var local_charge_rate_list = $.queryService.select("tm_local_charge_basic_rate_query")
+                .eq("port_of_source_location_name",port_of_source_location_name) //始发港
+                .eq("port_of_dest_location_name",port_of_dest_location_name) //目的港
+                .eq("equipment",equipment)  //箱型
+                .eq("execute_bu",order_release.execute_bu)
+                .le('effective_date',early_pickup_date)  ///预计提货时间
+                .ge('expiration_date',early_pickup_date)  //预计提货时间
+            if(order_release.execute_bu=='CMBU'){
+                local_charge_rate_list=local_charge_rate_list.findAll()
+            }else{
+                //其他bu和支架的暂用一致的
+                if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
+                    local_charge_rate_list=local_charge_rate_list.eq("rate_geo_desc",order_release.local_charge_rate_label).findAll()
+                }else{
+                    local_charge_rate_list=local_charge_rate_list.findAll()
+                }
+            }
+            if (local_charge_rate_list.length){
+                logmsg("====使用目的港匹配local费率了")
+                local_charge_rate_list=common.tm_get_min_local_charge_rate_list($,local_charge_rate_list,"local")
+                logmsg("====local_charge_rate_list为"+local_charge_rate_list)
+                order_release.local_charge_rate_id=local_charge_rate_list[0].id
+                order_release.local_charge_rate_name=local_charge_rate_list[0].rate_mark
+                order_release.local_charge_rate_label=local_charge_rate_list[0].rate_geo_desc
+            }else{
+                //使用目的港匹配不到则使用目的港为null的进行匹配
+                local_charge_rate_list = $.queryService.select("tm_local_charge_basic_rate_query")
+                    .eq("port_of_source_location_name",port_of_source_location_name) //始发港
+                    .isNull("port_of_dest_location_name")
+                    .eq("equipment",equipment)  //箱型
+                    .le('effective_date',early_pickup_date)  ///预计提货时间
+                    .ge('expiration_date',early_pickup_date)  //预计提货时间
+                if(order_release.execute_bu=='CMBU'){
+                    local_charge_rate_list=local_charge_rate_list.findAll()
+                }else{
+                    //其他bu和支架的暂用一致的
+                    if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
+                        local_charge_rate_list=local_charge_rate_list.eq("rate_geo_desc",order_release.local_charge_rate_label).findAll()
+                    }else{
+                        local_charge_rate_list=local_charge_rate_list.findAll()
+                    }
+                }
+                if (local_charge_rate_list.length){
+                    local_charge_rate_list=common.tm_get_min_local_charge_rate_list($,local_charge_rate_list,"local")
+                    if (local_charge_rate_list.length==1){
+                        order_release.local_charge_rate_id=local_charge_rate_list[0].id
+                        order_release.local_charge_rate_name=local_charge_rate_list[0].rate_mark
+                        order_release.local_charge_rate_label=local_charge_rate_list[0].rate_geo_desc
+                    }
+                }
+            }
+        }
+    }
+    logmsg("==========local_charge_rate_mate========end=========");
+}
+//local_charge费率和海运费率排序的公共方法
+common.tm_get_min_local_charge_rate_list=function ($,list,type){
+    if (type=='local'){
+        list.forEach(function (item){
+            var count=parseFloat(item.customs_charges)+parseFloat(item.thc)+parseFloat(item.booking_fees)+parseFloat(item.doc_fees)+parseFloat(item.seal_fees)
+                +parseFloat(item.vgm)+parseFloat(item.manifest_fees)+parseFloat(item.security_fees)+parseFloat(item.port_charges)+parseFloat(item.slotting_fees)+parseFloat(item.per_container_fees)+parseFloat(item.per_vote_fees)
+            logmsg("====查询的local费率总和为"+count)
+            item.put("calculate",count)
+        })
+    }else if(type=='ocean'){
+        list.forEach(function (item){
+            var count=parseFloat(item.sea_container_fees)+parseFloat(item.sea_vote_fees)+parseFloat(item.air_unit_price)+parseFloat(item.air_single_vote)+parseFloat(item.land_unit_price)
+                +parseFloat(item.land_single_vote)+parseFloat(item.rail_unit_price)+parseFloat(item.rail_single_vote)+parseFloat(item.operation_fees)
+            logmsg("====查询的海运费率费率总和为"+count)
+            item.put("calculate",count)
+        })
+    }else if(type=='ocean_dest'){
+        list.forEach(function (item){
+            var count=parseFloat(item.dest_per_container)+parseFloat(item.dest_per_bl)+parseFloat(item.dest_trailer_fees)
+            logmsg("====查询的国际目的段率费率总和为"+count)
+            item.put("calculate",count)
+        })
+    }
+    var length=list.size()
+    for (var i = 0; i < length - 1; i++) {
+        for (var j = 0; j < length - i - 1; j++) {
+            var obj1 = list[j];
+            var obj2 = list[j + 1];
+            if (parseFloat(obj1.calculate) > parseFloat(obj2.calculate)){
+                list[j]=obj2;
+                list[j+1]=obj1;
+            }
+        }
+    }
+    logmsg("===排序后的list为"+common.toJson(list))
+    return list;
+}
+
+//国际海运费率匹配
+common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,data_source){
+    logmsg("==========tm_ocean_rate_mate========start=======");
+    var return_list = common.arrayList(); //空数组返回
+    var port_of_source_location_name = order_release.port_of_source_location_name;  //起运港
+    var port_of_dest_location_name = order_release.port_of_dest_location_name;  //目的港
+    var equipment = order_release.equipment;  //箱型
+    var early_pickup_date = order_release.early_pickup_date;  //预计提货日期;
+    var carrier = order_release.carrier;  //承运商
+
+    // 1、数据校验
+
+
+    // 1.1、起运港非空、基础数据校验
+    if(common.isNullOrEmpty(port_of_source_location_name)){
+        throw '起运港为空'
+    }
+    // 1.2、目的港非空、基础数据校验
+    if(common.isNullOrEmpty(port_of_dest_location_name)){
+        throw '目的港为空'
+    }
+    // 1.3、箱型非空、基础数据校验
+    if(common.isNullOrEmpty(equipment)){
+        throw '箱型为空'
+    }
+    // 1.4、预计提货时间非空
+    if (common.isNullOrEmpty(early_pickup_date)) {
+        throw '预计提货时间不能为空'
+    }
+    // 2、匹配费率
+    if (ignore_carrier) {
+        // 2.1、忽略承运商匹配条件
+        var ocean_rate_list = $.queryService.select("tm_ocean_rate_query")
+            .eq("port_of_source_location_name",port_of_source_location_name) //起运港
+            .eq("port_of_dest_location_name",port_of_dest_location_name) //目的地
+            .eq("equipment",equipment)  //箱型
+            .eq("execute_bu",order_release.execute_bu)
+            .le('effective_date',early_pickup_date)  ///预计提货时间
+            .ge('expiration_date',early_pickup_date)  //预计提货时间
+        if(order_release.execute_bu=='CMBU'){
+            ocean_rate_list=ocean_rate_list.findAll()
+        }else{
+            //其他bu和支架执行一样的逻辑
+            if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
+                ocean_rate_list=ocean_rate_list.eq("rate_geo_desc",order_release.ocean_rate_label).findAll()
+            }else{
+                ocean_rate_list=ocean_rate_list.findAll()
+            }
+        }
+        if (ocean_rate_list.length){
+            ocean_rate_list=common.get_min_local_charge_rate_list($,ocean_rate_list,"ocean")
+            if (ocean_rate_list.length==1){
+                order_release.ocean_rate_id=ocean_rate_list[0].id
+                order_release.ocean_rate_name=ocean_rate_list[0].rate_mark
+                order_release.ocean_rate_label=ocean_rate_list[0].rate_geo_desc
+                order_release.carrier_id=ocean_rate_list[0].carrier_id
+                order_release.carrier=ocean_rate_list[0].carrier
+            }
+        }
+        return ocean_rate_list;
+    }else {
+        // 2.2、不忽略承运商匹配条件
+        if (!common.isNullOrEmpty(carrier)) {
+            // 2.2.1、承运商非空时基础数据校验
+            if (!check_map.get(servprov_xid)) {
+                var locList = $.queryService.select("md_carrier_query").eq("name",carrier).findAll();
+                if (locList.length <= 0) {
+                    throw '承运商['+ carrier +']不存在'
+                }else {
+                    check_map.put(carrier,locList);
+                }
+            }
+            // 2.2.2、按承运商匹配费率
+            var ocean_rate_list = $.queryService.select("tm_ocean_rate_query")
+                .eq("port_of_source_location_name",port_of_source_location_name) //起运港
+                .eq("port_of_dest_location_name",port_of_dest_location_name) //目的地
+                .eq("equipment",equipment)  //箱型
+                .eq("carrier",carrier)  //承运商
+                .eq("execute_bu",order_release.execute_bu)
+                .le('effective_date',early_pickup_date)  ///预计提货时间
+                .ge('expiration_date',early_pickup_date)  //预计提货时间
+            if(order_release.execute_bu=='CMBU'){
+                ocean_rate_list=ocean_rate_list.findAll()
+            }else{
+                //其他bu和支架执行一样的逻辑
+                if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
+                    ocean_rate_list=ocean_rate_list.eq("rate_geo_desc",order_release.ocean_rate_label).findAll()
+                }else{
+                    ocean_rate_list=ocean_rate_list.findAll()
+                }
+            }
+            if (ocean_rate_list.length){
+                ocean_rate_list=common.get_min_local_charge_rate_list($,ocean_rate_list,"ocean")
+                if (ocean_rate_list.length==1){
+                    order_release.ocean_rate_id=ocean_rate_list[0].id
+                    order_release.ocean_rate_name=ocean_rate_list[0].rate_mark
+                    order_release.ocean_rate_label=ocean_rate_list[0].rate_geo_desc
+                    order_release.carrier_id=ocean_rate_list[0].carrier_id
+                    order_release.carrier=ocean_rate_list[0].carrier
+                }
+            }
+            return ocean_rate_list;
+        }else {
+            // 2.2.3、不按承运商匹配费率
+            var ocean_rate_list = $.queryService.select("tm_ocean_rate_query")
+                .eq("port_of_source_location_name",port_of_source_location_name) //起运港
+                .eq("port_of_dest_location_name",port_of_dest_location_name) //目的地
+                .eq("equipment",equipment)  //箱型
+                .eq("execute_bu",order_release.execute_bu)
+                .le('effective_date',early_pickup_date)  ///预计提货时间
+                .ge('expiration_date',early_pickup_date)  //预计提货时间
+            if(order_release.execute_bu=='CMBU'){
+                ocean_rate_list=ocean_rate_list.findAll()
+            }else{
+                //其他bu和支架执行一样的逻辑
+                if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
+                    ocean_rate_list=ocean_rate_list.eq("rate_geo_desc",order_release.ocean_rate_label).findAll()
+                }else{
+                    ocean_rate_list=ocean_rate_list.findAll()
+                }
+            }
+            if (ocean_rate_list.length){
+                ocean_rate_list=common.tm_get_min_local_charge_rate_list($,ocean_rate_list,"ocean")
+                if (ocean_rate_list.length==1){
+                    order_release.ocean_rate_id=ocean_rate_list[0].id
+                    order_release.ocean_rate_name=ocean_rate_list[0].rate_mark
+                    order_release.ocean_rate_label=ocean_rate_list[0].rate_geo_desc
+                    order_release.carrier_id=ocean_rate_list[0].carrier_id
+                    order_release.carrier=ocean_rate_list[0].carrier
+                }
+            }
+            return ocean_rate_list;
+        }
+    }
+    logmsg("==========tm_ocean_rate_mate========end=========");
+}
+
+//国际目的段费率匹配
+common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_map,data_source){
+    logmsg("==========tm_ocean_rate_mate========start=======");
+    var return_list = common.arrayList(); //空数组返回
+    var port_of_source_location_name = order_release.port_of_source_location_name;  //起运港
+    var dest_location_name = order_release.dest_location_name;  //目的港
+    var equipment = order_release.equipment;  //箱型
+    var early_pickup_date = order_release.early_pickup_date;  //预计提货日期;
+    var carrier = order_release.carrier;  //承运商
+
+    // 1、数据校验
+
+
+    // 1.1、起运港非空、基础数据校验
+    if(common.isNullOrEmpty(port_of_source_location_name)){
+        throw '起运港为空'
+    }
+    // 1.2、目的港非空、基础数据校验
+    if(common.isNullOrEmpty(dest_location_name)){
+        throw '目的地为空'
+    }
+    // 1.3、箱型非空、基础数据校验
+    if(common.isNullOrEmpty(equipment)){
+        throw '箱型为空'
+    }
+    // 1.4、预计提货时间非空
+    if (common.isNullOrEmpty(early_pickup_date)) {
+        throw '预计提货时间不能为空'
+    }
+    // 2、匹配费率
+    if (ignore_carrier) {
+        // 2.1、忽略承运商匹配条件
+        var ocean_rate_list = $.queryService.select("tm_ocean_rate_query")
+            .eq("port_of_source_location_name",port_of_source_location_name) //起运港
+            .eq("dest_location_name",dest_location_name) //目的地
+            .eq("equipment",equipment)  //箱型
+            .eq("execute_bu",order_release.execute_bu)
+            .le('effective_date',early_pickup_date)  ///预计提货时间
+            .ge('expiration_date',early_pickup_date)  //预计提货时间
+        if(order_release.execute_bu=='CMBU'){
+            ocean_rate_list=ocean_rate_list.findAll()
+        }else{
+            //其他bu和支架执行一样的逻辑
+            if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
+                ocean_rate_list=ocean_rate_list.eq("rate_geo_desc",order_release.ocean_rate_label).findAll()
+            }else{
+                ocean_rate_list=ocean_rate_list.findAll()
+            }
+        }
+        if (ocean_rate_list.length){
+            ocean_rate_list=common.tm_get_min_local_charge_rate_list($,ocean_rate_list,"ocean_dest")
+            if (ocean_rate_list.length==1){
+                order_release.ocean_dest_rate_id=ocean_rate_list[0].id
+                order_release.ocean_dest_rate_name=ocean_rate_list[0].rate_mark
+                order_release.ocean_dest_rate_label=ocean_rate_list[0].rate_geo_desc
+                order_release.carrier_id=ocean_rate_list[0].carrier_id
+                order_release.carrier=ocean_rate_list[0].carrier
+            }
+        }
+        return ocean_rate_list;
+    }else {
+        // 2.2、不忽略承运商匹配条件
+        if (!common.isNullOrEmpty(carrier)) {
+            // 2.2.1、承运商非空时基础数据校验
+            if (!check_map.get(servprov_xid)) {
+                var locList = $.queryService.select("md_carrier_query").eq("name",carrier).findAll();
+                if (locList.length <= 0) {
+                    throw '承运商['+ carrier +']不存在'
+                }else {
+                    check_map.put(carrier,locList);
+                }
+            }
+            // 2.2.2、按承运商匹配费率
+            var ocean_rate_list = $.queryService.select("tm_ocean_rate_query")
+                .eq("port_of_source_location_name",port_of_source_location_name) //起运港
+                .eq("dest_location_name",dest_location_name) //目的地
+                .eq("equipment",equipment)  //箱型
+                .eq("carrier",carrier)  //承运商
+                .eq("execute_bu",order_release.execute_bu)
+                .le('effective_date',early_pickup_date)  ///预计提货时间
+                .ge('expiration_date',early_pickup_date)  //预计提货时间
+            if(order_release.execute_bu=='CMBU'){
+                ocean_rate_list=ocean_rate_list.findAll()
+            }else{
+                //其他bu和支架执行一样的逻辑
+                if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
+                    ocean_rate_list=ocean_rate_list.eq("rate_geo_desc",order_release.ocean_rate_label).findAll()
+                }else{
+                    ocean_rate_list=ocean_rate_list.findAll()
+                }
+            }
+            if (ocean_rate_list.length){
+                ocean_rate_list=common.tm_get_min_local_charge_rate_list($,ocean_rate_list,"ocean_dest")
+                if (ocean_rate_list.length==1){
+                    order_release.ocean_dest_rate_id=ocean_rate_list[0].id
+                    order_release.ocean_dest_rate_name=ocean_rate_list[0].rate_mark
+                    order_release.ocean_dest_rate_label=ocean_rate_list[0].rate_geo_desc
+                    order_release.carrier_id=ocean_rate_list[0].carrier_id
+                    order_release.carrier=ocean_rate_list[0].carrier
+                }
+            }
+            return ocean_rate_list;
+        }else {
+            // 2.2.3、不按承运商匹配费率
+            var ocean_rate_list = $.queryService.select("tm_ocean_rate_query")
+                .eq("port_of_source_location_name",port_of_source_location_name) //起运港
+                .eq("dest_location_name",dest_location_name) //目的地
+                .eq("equipment",equipment)  //箱型
+                .eq("execute_bu",order_release.execute_bu)
+                .le('effective_date',early_pickup_date)  ///预计提货时间
+                .ge('expiration_date',early_pickup_date)  //预计提货时间
+            if(order_release.execute_bu=='CMBU'){
+                ocean_rate_list=ocean_rate_list.findAll()
+            }else{
+                //其他bu和支架执行一样的逻辑
+                if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
+                    ocean_rate_list=ocean_rate_list.eq("rate_geo_desc",order_release.ocean_rate_label).findAll()
+                }else{
+                    ocean_rate_list=ocean_rate_list.findAll()
+                }
+            }
+            if (ocean_rate_list.length){
+                ocean_rate_list=common.tm_get_min_local_charge_rate_list($,ocean_rate_list,"ocean_dest")
+                if (ocean_rate_list.length==1){
+                    order_release.ocean_dest_rate_id=ocean_rate_list[0].id
+                    order_release.ocean_dest_rate_name=ocean_rate_list[0].rate_mark
+                    order_release.ocean_dest_rate_label=ocean_rate_list[0].rate_geo_desc
+                    order_release.carrier_id=ocean_rate_list[0].carrier_id
+                    order_release.carrier=ocean_rate_list[0].carrier
+                }
+            }
+            return ocean_rate_list;
+        }
+    }
+    logmsg("==========tm_ocean_rate_mate========end=========");
+}
