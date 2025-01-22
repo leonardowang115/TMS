@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_lw_pod" name="tm_tbu_order_pod_query" verboseName="回单" orderBy="insert_date" asc="false"  sql="tm_tbu_order_pod_query.execute_bu='TBU'">
+    <join  localKey="shipment_id" model="tm_shipment" name="sp" referKey="id" title="运单" fetch="id,shipment_no,container_no,m_vsl_voy,shipowner,truck_no,booking_no,bl_no,local_etd,local_atd,local_eta,local_ata"/>
+    <!-- <item   name="items" model="tm_tbu_order_pallet_query" localKey="id" referKey="lw_pod_id" title="托盘明细"/> -->
+
+</query>

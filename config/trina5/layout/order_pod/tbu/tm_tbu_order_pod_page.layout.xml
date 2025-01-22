@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_tbu_order_pod_page" use="lw-page-layout" query="tm_tbu_order_pod_query" searchLayout="tm_tbu_order_pod_search" title="回单管理" titleCode="layout.tm_tbu_order_pod_page" >
+    <toolbar use="lw-toolbar">
+        <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+    </toolbar>
+    <form use="lw-form-card"  title="基本信息"  titleCode="layout.tm_tbu_order_pod_page.basic_info" >
+        <field name="pod_no" title="回单号." titleCode="layout.tm_tbu_order_pod_page.field.pod_no" use="lw-text" colspan="6" enabled="false" />
+        <field name="pod_count" title="出库数量" titleCode="layout.tm_tbu_order_pod_page.field.pod_count" use="lw-text" type="IntegerField" colspan="6" enabled="false" />
+        <field name="sign_qty" title="签收数量" titleCode="layout.tm_tbu_order_pod_page.field.sign_qty" use="lw-text" type="IntegerField" colspan="6" enabled="false" />
+        <field name="pod_status_label" title="回单状态" titleCode="layout.tm_tbu_order_pod_page.field.pod_status" use="lw-select" colspan="6" category="POD收集状态" enabled="false" />
+        <field name="sign_status" title="签收状态" titleCode="layout.tm_tbu_order_pod_page.field.sign_status" use="lw-select" colspan="6" category="sign_status" enabled="false" />
+        <field name="source_location_name" title="始发地" titleCode="layout.tm_tbu_order_pod_page.field.source_location_name" use="lw-text" enabled="false" colspan="6"/>
+        <field name="dest_location_name" title="目的地" titleCode="layout.tm_tbu_order_pod_page.field.dest_location_name" use="lw-text" enabled="false" colspan="6"/>
+        <field name="servprov_name" title="承运商"  titleCode="layout.tm_tbu_order_pod_page.field.carrier" use="lw-text" colspan="6"  enabled ="false" />
+    </form>
+    <form use="lw-form-card" title="本地/拖车段" titleCode="layout.tm_tbu_order_pod_page.trailer_info" >
+        <field name="shipment_no" title="国内运单号" titleCode="layout.tm_tbu_order_pod_page.field.shipment_no" use="lw-text" enabled="false" colspan="6"/>
+        <field name="truck_no" title="车牌" titleCode="layout.tm_tbu_order_pod_page.field.sp__truck_no" use="lw-text" enabled="false" colspan="6"/>
+        <field name="booking_no" title="托书号" titleCode="layout.tm_tbu_order_pod_page.field.sp__booking_no" use="lw-text" enabled="false" colspan="6"/>
+        <field name="driver_name" title="司机姓名"  titleCode="layout.tm_tbu_order_pod_page.field.driver_name" use="lw-date" width="120"  colspan="6" enabled="false" />
+        <field name="driver_tel" title="司机电话"  titleCode="layout.tm_tbu_order_pod_page.field.driver_tel" use="lw-date" width="120"  colspan="6" enabled="false" />
+        <field name="sign_time" title="签收时间"  titleCode="layout.tm_tbu_order_pod_page.field.sign_time" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+        <field name="local_ata" title="实际到达"  titleCode="layout.tm_tbu_order_pod_page.field.local_ata" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+    </form>
+    
+    <div use="lw-tabs" >
+        <form use="lw-form" title="回单信息" titleCode="layout.pod_info"  >
+           <dataset name="middleData" create="true" multiRows="true"/>
+             <div use="lw-row">
+              <layout name="ie_shipmentstatus_search" use="lw-inner-search" query="tm_ie_shipmentstatus_query" relationField="out_bond_id" colspan="14" searchEditEvent="ie_shipmentstatus_middle.view" keyFields="" >
+                <list name="ie_shipmentstatus" use="lw-list" multiple="false" index="true" title="签收信息" viewColumn="false" editColumn="false" height="300">
+                    <field name="files" title="文件" titleCode="model.ie_shipmentstatus.files" imagesTitle="点击查看图片" use="lw-list-upload-file" width="110"/>
+                    <field name="sign_time" title="签收时间" titleCode="model.ie_shipmentstatus.sign_time" use="lw-list-label" type="datetime" width="137"/>
+                    <field name="sign_qty" title="签收数量" titleCode="model.ie_shipmentstatus.pod.sign_qty" use="lw-list-label" width="80"/>
+                    <field name="insert_user" title="上传人" titleCode="model.ie_shipmentstatus.insert_user" use="lw-list-text" width="120" />
+                    <field name="insert_date" title="上传时间" titleCode="model.ie_shipmentstatus.insert_date" use="lw-list-label" type="datetime" width="137"/>
+                    <field title="查看" event="action" action="tbu_pod_sign_middle_relation" use="lw-list-button" width="60" fixed="right"/>
+                    <field title="删除" event="action" action="tbu_pod_sign_middle_delete" use="lw-list-button" width="60" fixed="right" afterActionEvents="tm_tbu_order_pod_page.refresh,ie_shipmentstatus_search.refresh">
+                       <attribute name="auxJs">
+                            <![CDATA[
+                              var aux = {
+                                 rows:$$.ie_shipmentstatus_search.rows
+                              }
+                            aux;
+                            ]]>
+                        </attribute>
+                    </field>
+                </list>
+                <paging use="lw-paging" />
+                </layout>
+                <layout name="ie_shipmentstatus_middle" use="lw-inner-search" colspan="10" query="tm_sign_middle_relation" datasetName="middleData" afterSaveEvent="ie_shipmentstatus_search.page" >
+                <!-- <toolbar use="lw-toolbar">
+                    <button title="新建" titleCode="layout.new" labelWidth="90px" event="new" use="lw-button" permission="query/tm_ie_shipmentstatus_query/newPod" />
+                    <button title="保存" titleCode="layout.save" labelWidth="90px" event="save" use="lw-button" enabledByStatus="new" permission="query/tm_ie_shipmentstatus_query/savePod" checkValidate="true"/>
+                    <button title="删除" titleCode="layout.delete" labelWidth="90px" event="action" action="delete" use="lw-button" enabledByStatus="edit" afterActionEvent="ie_shipmentstatus_search.page,lw_pod_extQueryPage.refresh" permission="query/tm_ie_shipmentstatus_query/DeletePod" />
+                </toolbar> -->
+                   <list name="ie_shipmentstatus" use="lw-list" multiple="false" index="true" title="物料明细" viewColumn="false" editColumn="false" datasetName="middleData" height="300">
+                    <field name="product_code" title="料号" titleCode="model.ie_shipmentstatus.product_code" ignoreNameCheck="true" use="lw-list-label" width="120"/>
+                    <field name="product_name" title="货物名称" titleCode="model.ie_shipmentstatus.product_name" ignoreNameCheck="true" use="lw-list-label" width="120"/>
+                    <field name="qty" title="签收数量" titleCode="model.ie_shipmentstatus.pod.qty" ignoreNameCheck="true" use="lw-list-label" width="80"/>
+                  </list>
+                </layout>
+            </div>
+        </form>
+    </div>
+
+</layout>

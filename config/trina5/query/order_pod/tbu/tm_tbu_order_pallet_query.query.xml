@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_loading_result" name="tm_tbu_order_pallet_query" verboseName="回单托明细" orderBy="insert_date" asc="false"  >
+    <extend name="line"  model="tm_loading_result_line"  localKey="id" referKey="loading_result_id" title="物料"/>
+
+</query>
