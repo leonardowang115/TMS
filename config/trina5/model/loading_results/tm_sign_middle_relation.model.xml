@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="签收中间关系表">
+    <fields>
+       <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+            <string decimalPlaces="0" length="200" titleCode="model.tm_sign_middle_relation.shipment_status_id" name="shipment_status_id" nullable="true" primaryKey="false" verboseName="签收记录表id"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_sign_middle_relation.line_id" name="line_id" nullable="true" primaryKey="false" verboseName="物料行号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+  
+      <!-- 业务信息 -->
+        <string length="200" name="product_code" titleCode="model.tm_sign_middle_relation.product_code" nullable="true" primaryKey="false" verboseName="料号"/>
+        <string length="200" name="product_name" titleCode="model.tm_sign_middle_relation.product_name" nullable="true" primaryKey="false" verboseName="货物品名"/>
+        <string length="200" name="item_goods" titleCode="model.tm_sign_middle_relation.item_goods" nullable="true" primaryKey="false" verboseName="零件号"/>
+        <string length="200" name="packing_specification" titleCode="model.tm_sign_middle_relation.packing_specification" nullable="true" primaryKey="false" verboseName="包装规格"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="weight_per" titleCode="model.tm_sign_middle_relation_line.weight_per" nullable="true" primaryKey="false" verboseName="单支重量"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="net_weight" titleCode="model.tm_sign_middle_relation_line.net_weight" nullable="true" primaryKey="false" verboseName="净重"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="gross_weight" titleCode="model.tm_sign_middle_relation_line.gross_weight" nullable="true" primaryKey="false" verboseName="毛重"/>
+       <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_sign_middle_relation_line.qty" nullable="true" primaryKey="false" verboseName="本次签收数量"/>
+</fields>
+</model>

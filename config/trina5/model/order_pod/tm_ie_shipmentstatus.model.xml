@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="pod记录表">
   <fields>
-    <string decimalPlaces="0" length="10" name="i_transaction_no" nullable="false" primaryKey="true" verboseName="事件号"/>
+    <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+    <string decimalPlaces="0" length="10" name="i_transaction_no" nullable="true" primaryKey="false" verboseName="事件号"/>
     <choice choicesCategory="事件类型" decimalPlaces="0" length="101" name="status_code_gid" nullable="true" primaryKey="false" verboseName="事件类型"/>
     <string decimalPlaces="0" length="4000" name="content" nullable="true" primaryKey="false" verboseName="上报内容"/>
     <foreignKey decimalPlaces="0" length="150" name="event_location_id" nullable="true" otherModel="location" primaryKey="false" verboseName="事件发生站点GID"/>
     <dateTime decimalPlaces="0" length="0" name="event_date" nullable="true" primaryKey="false" verboseName="事件日期"/>
-     <string decimalPlaces="0" length="200" name="shipment_no" titleCode="model.md_location.shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
-     <string decimalPlaces="0" length="200" name="shipment_id" titleCode="model.md_location.shipment_id" nullable="true" primaryKey="false" verboseName="运单ID"/>
+    <string decimalPlaces="0" length="200" name="shipment_no" titleCode="model.md_location.shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+    <string decimalPlaces="0" length="200" name="shipment_id" titleCode="model.md_location.shipment_id" nullable="true" primaryKey="false" verboseName="运单ID"/>
     <string decimalPlaces="0" length="150" name="latitude" nullable="true" primaryKey="false" verboseName="维度"/>
     <string decimalPlaces="0" length="150" name="longitude" nullable="true" primaryKey="false" verboseName="经度"/>
     <dateTime decimalPlaces="0" length="0" name="event_received_date" nullable="true" primaryKey="false" verboseName="上传日期"/>
