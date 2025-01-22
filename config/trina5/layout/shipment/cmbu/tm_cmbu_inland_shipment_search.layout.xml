@@ -132,7 +132,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="运单确认" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_confirm" use="lw-button" event="action" permission="tm_cmbu_inland_shipment_confirm" action="tm_cmbu_inland_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="是否要确认?">
+        <button title="运单确认" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_confirm" use="lw-button" event="action" permission="tm_shipment_confirm" action="tm_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="是否要确认?">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = true;
