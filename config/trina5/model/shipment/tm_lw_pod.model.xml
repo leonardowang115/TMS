@@ -41,12 +41,13 @@
         <choice choicesCategory="confirm_status"  length="50" name="confirm_status" titleCode="model.tm_shipment.confirm_status" nullable="true" primaryKey="false" verboseName="确认状态"/>
        <!--新增配送方式hss 20250120-->
         <string length="200" name="sign_status" titleCode="model.tm_lw_pod.sign_status" nullable="true" primaryKey="false" verboseName="签收状态"/>
-        <string length="200" name="sign_remark" titleCode="model.tm_lw_pod.sign_status" nullable="true" primaryKey="false" verboseName="签收状态"/>
-        <string length="200" name="file" titleCode="model.tm_lw_pod.file" nullable="true" primaryKey="false" verboseName="签收状态"/>
+        <string length="200" name="sign_remark" titleCode="model.tm_lw_pod.sign_remark" nullable="true" primaryKey="false" verboseName="签收备注"/>
+        <string length="200" name="file" titleCode="model.tm_lw_pod.file" nullable="true" primaryKey="false" verboseName="文件"/>
         <string decimalPlaces="0" length="200" name="distribution_mode" nullable="true" primaryKey="false" verboseName="配送方式"/>
         <choice choicesCategory="business_type" length="200" name="business_type" titleCode="model.tm_lw_pod.business_type" primaryKey="false" verboseName="业务类型"/>
         <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_lw_pod.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <dateTime name="local_ata" titleCode="model.tm_lw_pod.local_ata" nullable="true" primaryKey="false" verboseName="实际到达时间"/>
+        <dateTime name="sign_time" titleCode="model.tm_lw_pod.sign_time" nullable="true" primaryKey="false" verboseName="签收时间"/>
         <string length="200" name="project" titleCode="model.tm_lw_pod.project" nullable="true" primaryKey="false" verboseName="项目号"/>
         <string length="200" name="batch_no" titleCode="model.tm_lw_pod.batch_no" nullable="true" primaryKey="false" verboseName="批次号"/>
         <string length="200" name="equipment" titleCode="model.tm_shipment.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>

@@ -11,6 +11,7 @@
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <string length="200"  name="lw_pod_id" titleCode="model.tm_loading_result.lw_pod_id" nullable="false" primaryKey="false" verboseName="回单主表id"/> 
       <!-- 业务信息 -->
         <string length="200"  name="shipment_id" titleCode="model.tm_loading_result.shipment_id" nullable="false" primaryKey="false" verboseName="运单id"/>
         <string length="200"  name="srm_num" titleCode="model.tm_loading_result.srm_num" nullable="false" primaryKey="false" verboseName="上游单据号"/>

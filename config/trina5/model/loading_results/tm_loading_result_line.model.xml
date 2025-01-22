@@ -22,5 +22,6 @@
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_loading_result_line_line.qty" nullable="true" primaryKey="false" verboseName="出库数量"/>
         <decimal decimalPlaces="6" maxDigits="18" name="net_weight" titleCode="model.tm_loading_result_line_line.net_weight" nullable="true" primaryKey="false" verboseName="净重"/>
         <decimal decimalPlaces="6" maxDigits="18" name="gross_weight" titleCode="model.tm_loading_result_line_line.gross_weight" nullable="true" primaryKey="false" verboseName="毛重"/>
-    </fields>
+       <decimal decimalPlaces="6" maxDigits="18" name="sign_qty" titleCode="model.tm_loading_result_line_line.sign_qty" nullable="true" primaryKey="false" verboseName="签收数量"/>
+</fields>
 </model>
