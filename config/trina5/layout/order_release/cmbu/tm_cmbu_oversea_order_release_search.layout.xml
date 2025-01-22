@@ -100,6 +100,45 @@
                 ]]>
             </attribute>
         </button>
+        <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_oversea_order_release_filter_rate" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  if(rows.length>0){
+                  var first=rows[0];
+                  rows.forEach(function(row){
+                      if(row.order_type!=first.order_type){
+                          ena=false;
+                      }else{
+                         if(first.order_type.indexOf('国内')>=0){
+                             if(row.source_location_id!=first.source_location_id  || row.dest_location_id!=first.dest_location_id ||
+                             row.source_location_city!=first.source_location_city || row.dest_location_city!=first.dest_location_city || row.equipment!=first.equipment || (row.early_pickup_date && first.early_pickup_date && row.early_pickup_date.toString().substring(0,10)!=first.early_pickup_date.toString().substring(0,10))){
+                                ena = false;
+                             }
+                         }else{
+                           if(row.source_location_id!=first.source_location_id || row.port_of_source_location_name!=first.port_of_source_location_name || row.multimodal_transport!=first.multimodal_transport ||
+                            row.inco_term!=first.inco_term || row.equipment!=first.equipment || row.port_of_dest_location_name!=first.port_of_dest_location_name || (row.early_pickup_date && first.early_pickup_date && row.early_pickup_date.toString().substring(0,10)!=first.early_pickup_date.toString().substring(0,10))){
+                                    ena = false;
+                            }
+                         }
+                      }
+
+                  })
+                  }
+
+                  ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                var aux={
+                    selectAll:$$.tm_cmbu_oversea_order_release_search.selectAll
+                }
+                aux;
+                ]]>
+            </attribute>
+        </button>
         <button title="F条款修改承运商" titleCode="button.tm_cmbu_oversea_order_release_search.tm_fob_change_carrier" use="lw-button" event="action" permission="" action="tm_fob_change_carrier" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_order_release_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -289,7 +328,7 @@
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="dest_location_id,dest_location_name"/>
                 </field>
-                <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode_for_cmbu" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
                 </field>
                 <field use="lw-text" width="120" name="remark" title="备注" colspan="6" labelWidth="90px" ignoreNameCheck="true"/>
                 <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" required="true">
