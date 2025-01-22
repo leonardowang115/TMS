@@ -1039,6 +1039,12 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         rows.forEach(function (row) {
             shipment_id_list.add(row.id)
         })
+        $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
+            .set("confirm_status", "CONFIRMED")
+            .set("log_confirm_status", "CONFIRMED")
+            .set("log_confirm_user", $.userName)
+            .set("log_confirm_time", common.now())
+            .update()
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
