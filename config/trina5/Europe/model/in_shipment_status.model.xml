@@ -26,6 +26,15 @@
         <decimal name="event_number4" verboseName="事件说明数字4" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number4" />
         <decimal name="event_number5" verboseName="事件说明数字5" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number5" />
         <choice name="is_last" verboseName="是否最新" length="500" titleCode="model.in_shipment_status.is_last" choicesCategory="是否"/>
+        <!--签收记录新增hss-->
+        <string name="pod_id" verboseName="出库id" length="200" titleCode="model.in_shipment_status.pod_id" />
+        <string name="pod_no" verboseName="出库单号" length="200" titleCode="model.in_shipment_status.pod_no" />
+        <dateTime name="sign_time" verboseName="签收时间" titleCode="model.in_shipment_status.sign_time" />
+        <string name="sign_status" verboseName="签收状态" length="200" titleCode="model.in_shipment_status.sign_status" />
+        <decimal name="sign_qty" verboseName="签收数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number1" />
+        <string name="sign_type" verboseName="签收类型" length="200" titleCode="model.in_shipment_status.sign_type" />
+        <string name="files" verboseName="文件" length="500" titleCode="model.in_shipment_status.files" />
+        <string name="remark" verboseName="备注" length="500" titleCode="model.in_shipment_status.remark" />
     </fields>
     <indices>
         <index>

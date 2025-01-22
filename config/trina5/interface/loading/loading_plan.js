@@ -6,6 +6,7 @@
 */
 common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
     var wmsList = common.arrayList();
+    var sendMap = common.hashMap();
   //===运单信息
   shipmentList.forEach(function(row){ 
      //===根据运单查询托盘信息
@@ -16,8 +17,8 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             var map = common.hashMap();//传输数据MAP
             //运单相关维度
             map.put("syncIdentifier", syncIdentifier);//同步标识
-            map.put("SOURCE_SYSTEM","TMS");//上游系统名称
-            map.put("EXTERNORDERKEY","");//预配编号(预配运单号)
+            map.put("sourceSystem","TMS");//上游系统名称
+            map.put("externorderkey","");//预配编号(预配运单号)
             map.put("STOTREKEY","");//货主
             map.put("BOLNUMBER",row.shipment_no);//运单号
             map.put("executeBu",row.execute_bu);//BU
@@ -61,6 +62,9 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
          });
        });
     }); 
+    sendMap.put("application","TMS");
+    sendMap.put("code","TMS_LOADING_PLAN");
+    sendMap.put("data",wmsList);
     var result = $.getSpringBean("AdapterProtocolService").output("", "loading_plan_interface", wmsList); 
     result= JSON.parse(result);
      //调用过公共日志接口方法
