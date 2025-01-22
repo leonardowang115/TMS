@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <model xmlns="http://logwire.com/schema/model" dbTable="tm_ie_shipmentstatus" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="false" verboseName="运单事件">
   <fields>
-    <string decimalPlaces="0" length="10" name="i_transaction_no" nullable="false" primaryKey="true" verboseName="事件号"/>
-    <choice choicesCategory="事件类型" decimalPlaces="0" length="101" name="status_code_gid" nullable="true" primaryKey="false" verboseName="事件类型"/>
-    <string decimalPlaces="0" length="4000" name="content" nullable="true" primaryKey="false" verboseName="上报内容"/>
-    <foreignKey decimalPlaces="0" length="150" name="attribute11" nullable="true" otherModel="location" primaryKey="false" verboseName="事件发生站点GID"/>
-    <dateTime decimalPlaces="0" length="0" name="eventdate" nullable="true" primaryKey="false" verboseName="事件日期"/>
-     <string decimalPlaces="0" length="200" name="shipment_no" titleCode="model.md_location.shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
-     <string decimalPlaces="0" length="200" name="shipment_id" titleCode="model.md_location.shipment_id" nullable="true" primaryKey="false" verboseName="运单ID"/>
-    <string decimalPlaces="0" length="150" name="latitude" nullable="true" primaryKey="false" verboseName="维度"/>
-    <string decimalPlaces="0" length="150" name="longitude" nullable="true" primaryKey="false" verboseName="经度"/>
-    <dateTime decimalPlaces="0" length="0" name="event_received_date" nullable="true" primaryKey="false" verboseName="上传日期"/>
-    <string decimalPlaces="0" length="150" name="province" nullable="true" primaryKey="false" verboseName="省"/>
-    <string decimalPlaces="0" length="150" name="city" nullable="true" primaryKey="false" verboseName="市"/>
-    <string decimalPlaces="0" length="150" name="attribute19" nullable="true" primaryKey="false" verboseName="ERP驳回状态"/>
-    <string decimalPlaces="0" length="150" name="district" nullable="true" primaryKey="false" verboseName="区/县"/>
-    <string decimalPlaces="0" length="150" name="description" nullable="true" primaryKey="false" verboseName="详细地址1"/>
-    <choice choicesCategory="APP异常上报类型" decimalPlaces="0" length="150" name="report_type" nullable="true" primaryKey="false" verboseName="APP事件上报类型">
-      <helpText>APP上报异常类型待定义，默认空</helpText>
-    </choice>
-    <string decimalPlaces="0" length="4000" name="image_address" nullable="true" primaryKey="false" verboseName="图片地址"/>
-    <foreignKey decimalPlaces="0" length="150" name="attribute13" nullable="true" otherModel="lw_pod" primaryKey="false" verboseName="货单编号"/>
-    <string decimalPlaces="0" length="150" name="transport" nullable="true" primaryKey="false" verboseName="运输方式"/>
-    <string decimalPlaces="0" length="150" name="attribute15" nullable="true" primaryKey="false" verboseName="船名"/>
-    <string decimalPlaces="0" length="150" name="attribute16" nullable="true" primaryKey="false" verboseName="航次"/>
-    <string decimalPlaces="0" length="150" name="attribute17" nullable="true" primaryKey="false" verboseName="铅封"/>
-    <choice choicesCategory="预计实际" decimalPlaces="0" length="150" name="attribute18" nullable="true" primaryKey="false" verboseName="实际/预计"/>
-    <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+  <!--基本信息-->
+      <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
     <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
     <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
     <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
     <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
-    <decimal decimalPlaces="3" maxDigits="10" name="attribute_number1" nullable="true" primaryKey="false" verboseName="attribute_number1"/>
+    <!--业务信息-->
+    <string decimalPlaces="0" length="10" name="i_transaction_no" titleCode="model.tm_ie_shipmentstatus.i_transaction_no" nullable="false" primaryKey="true" verboseName="事件号"/>
+    <choice choicesCategory="事件类型" decimalPlaces="0" length="101" name="status_code_gid" titleCode="model.tm_ie_shipmentstatus.status_code_gid" nullable="true" primaryKey="false" verboseName="事件类型"/>
+    <string decimalPlaces="0" length="4000" name="content" titleCode="model.tm_ie_shipmentstatus.content" nullable="true" primaryKey="false" verboseName="上报内容"/>
+    <foreignKey decimalPlaces="0" length="150" name="attribute11" titleCode="model.tm_ie_shipmentstatus.attribute11" nullable="true" otherModel="location" primaryKey="false" verboseName="事件发生站点GID"/>
+    <dateTime decimalPlaces="0" length="0" name="eventdate" titleCode="model.tm_ie_shipmentstatus.eventdate" nullable="true" primaryKey="false" verboseName="事件日期"/>
+     <string decimalPlaces="0" length="200" name="shipment_no" titleCode="model.tm_ie_shipmentstatus.shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+     <string decimalPlaces="0" length="200" name="shipment_id" titleCode="model.tm_ie_shipmentstatus.shipment_id" nullable="true" primaryKey="false" verboseName="运单ID"/>
+    <string decimalPlaces="0" length="150" name="latitude" titleCode="model.tm_ie_shipmentstatus.latitude" nullable="true" primaryKey="false" verboseName="维度"/>
+    <string decimalPlaces="0" length="150" name="longitude" titleCode="model.tm_ie_shipmentstatus.longitude" nullable="true" primaryKey="false" verboseName="经度"/>
+    <dateTime decimalPlaces="0" length="0" name="event_received_date" titleCode="model.tm_ie_shipmentstatus.event_received_date" nullable="true" primaryKey="false" verboseName="上传日期"/>
+    <string decimalPlaces="0" length="150" name="province" titleCode="model.tm_ie_shipmentstatus.province" nullable="true" primaryKey="false" verboseName="省"/>
+    <string decimalPlaces="0" length="150" name="city" titleCode="model.tm_ie_shipmentstatus.city" nullable="true" primaryKey="false" verboseName="市"/>
+    <string decimalPlaces="0" length="150" name="attribute19" titleCode="model.tm_ie_shipmentstatus.attribute19" nullable="true" primaryKey="false" verboseName="ERP驳回状态"/>
+    <string decimalPlaces="0" length="150" name="district" titleCode="model.tm_ie_shipmentstatus.district" nullable="true" primaryKey="false" verboseName="区/县"/>
+    <string decimalPlaces="0" length="150" name="description" titleCode="model.tm_ie_shipmentstatus.description" nullable="true" primaryKey="false" verboseName="详细地址1"/>
+    <choice choicesCategory="APP异常上报类型" decimalPlaces="0" length="150" name="report_type" titleCode="model.tm_ie_shipmentstatus.report_type" nullable="true" primaryKey="false" verboseName="APP事件上报类型">
+      <helpText>APP上报异常类型待定义，默认空</helpText>
+    </choice>
+    <string decimalPlaces="0" length="4000" name="image_address" titleCode="model.tm_ie_shipmentstatus.image_address" nullable="true" primaryKey="false" verboseName="图片地址"/>
+    <string decimalPlaces="0" length="150" name="transport" titleCode="model.tm_ie_shipmentstatus.transport" nullable="true" primaryKey="false" verboseName="运输方式"/>
+    <string decimalPlaces="0" length="150" name="shipno" titleCode="model.tm_ie_shipmentstatus.shipno" nullable="true" primaryKey="false" verboseName="船名"/>
+    <string decimalPlaces="0" length="150" name="batch_no" titleCode="model.tm_ie_shipmentstatus.batch_no" nullable="true" primaryKey="false" verboseName="航次"/>
+    <string decimalPlaces="0" length="150" name="seal_no" titleCode="model.tm_ie_shipmentstatus.seal_no" nullable="true" primaryKey="false" verboseName="铅封"/>
+    <choice choicesCategory="预计实际" decimalPlaces="0" length="150" name="attribute18" titleCode="model.tm_ie_shipmentstatus.attribute18" nullable="true" primaryKey="false" verboseName="实际/预计"/>
     <!--签收记录新增hss-->
-      <string name="pod_id" verboseName="出库id" length="200" titleCode="model.in_shipment_status.pod_id" />
-      <string name="pod_no" verboseName="出库单号" length="200" titleCode="model.in_shipment_status.pod_no" />
-      <dateTime name="sign_time" verboseName="签收时间" titleCode="model.in_shipment_status.sign_time" />
-      <string name="sign_status" verboseName="签收状态" length="200" titleCode="model.in_shipment_status.sign_status" />
-      <decimal name="sign_qty" verboseName="签收数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number1" />
-      <string name="sign_type" verboseName="签收类型" length="200" titleCode="model.in_shipment_status.sign_type" />
-      <string name="files" verboseName="文件" length="500" titleCode="model.in_shipment_status.files" />
-      <string name="remark" verboseName="备注" length="500" titleCode="model.in_shipment_status.remark" />
+      <string name="pod_id" verboseName="出库id" length="200" titleCode="model.tm_ie_shipmentstatus.pod_id" />
+      <string name="pod_no" verboseName="出库单号(货单编号)" length="200" titleCode="model.tm_ie_shipmentstatus.pod_no" />
+      <dateTime name="sign_time" verboseName="签收时间" titleCode="model.tm_ie_shipmentstatus.sign_time" />
+      <string name="sign_status" verboseName="签收状态" length="200" titleCode="model.tm_ie_shipmentstatus.sign_status" />
+      <decimal name="sign_qty" verboseName="签收数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.tm_ie_shipmentstatus.event_number1" />
+      <string name="sign_type" verboseName="签收类型" length="200" titleCode="model.tm_ie_shipmentstatus.sign_type" />
+      <string name="files" verboseName="文件" length="2000" titleCode="model.tm_ie_shipmentstatus.files" />
+      <string name="remark" verboseName="备注" length="500" titleCode="model.tm_ie_shipmentstatus.remark" />
   </fields>
 </model>
