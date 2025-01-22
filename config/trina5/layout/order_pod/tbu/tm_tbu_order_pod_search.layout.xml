@@ -72,7 +72,7 @@
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="true" enableSelectAll="true">
+    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false" enableSelectAll="true">
         <field name="pod_no" title="出库单号" titleCode="layout.tm_tbu_order_pod_search.field.pod_no" use="lw-list-label" width="150"/>
         <field name="shipment_no" title="运单号" titleCode="layout.tm_tbu_order_pod_search.field.shipment_no" use="lw-list-label" width="150"/>
         <field name="servprov_name" title="承运商" titleCode="layout.tm_tbu_order_pod_search.field.servprov_name" use="lw-list-label"   required="true" width="100" />
