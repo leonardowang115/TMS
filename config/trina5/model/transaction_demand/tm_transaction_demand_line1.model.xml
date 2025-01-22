@@ -15,5 +15,6 @@
         <string length="200" name="sourcing_status" titleCode="model.tm_transaction_demand_line1.sourcing_status" nullable="true" primaryKey="false" verboseName="寻源状态"/>
         <string length="200" name="sourcing_way" titleCode="model.tm_transaction_demand_line1.sourcing_way" nullable="true" primaryKey="false" verboseName="寻源方式"/>
         <string length="200" name="sourcing_qty" titleCode="model.tm_transaction_demand_line1.sourcing_qty" nullable="true" primaryKey="false" verboseName="寻源数量"/>
+        <string length="200" name="srm_no" titleCode="model.tm_transaction_demand_line1.srm_no" nullable="true" primaryKey="false" verboseName="寻源单号"/>
     </fields>
 </model>

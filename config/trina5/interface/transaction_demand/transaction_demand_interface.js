@@ -138,6 +138,7 @@ actions.transaction_demand_result_feedback = function($, namespace, request, res
     logmsg("-----------lines---------"+ common.toJson(lines))
     logmsg("-----------line---------"+ common.toJson(line))
     var insert_list=common.arrayList();
+    var update_list=common.arrayList();
     try{
             if (common.isNullOrEmpty(lines[0].lineNo)) {
                 code="400"
@@ -145,28 +146,55 @@ actions.transaction_demand_result_feedback = function($, namespace, request, res
             }
             var transaction_demand_line_no=lines[0].lineNo;
             var transaction_demand_no=head.tmsId;
+            for(var i=0;i<line.length;i++){
+                var transaction_demand_line1_no=line[i].line_no
+            }
+
             logmsg("----------transaction_demand_line_no----------"+transaction_demand_line_no)
-            var list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).findAll();
-        if(list.length<=0){
+            var tm_transaction_demand_line_list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).findAll();
+        if(tm_transaction_demand_line_list.length<=0){
             code="400"
             message= '运力需求明细不存在'
         }else{
-            logmsg("----------list----------"+common.toJson(list))
-            line.forEach(function (data) {
-            var insert_map = common.hashMap();
-            insert_map .put('transaction_demand_line_no',lines[0].lineNo);
-            insert_map .put('transaction_demand_no',head.tmsId);
-            insert_map .put('transaction_demand_line1_no',data.line_no)
-            insert_map .put('sourcing_status',data.srmStatus);
-            insert_map .put('sourcing_way',"");
-            insert_map .put('sourcing_qty',"");
-            insert_list.add(insert_map)
-            })
+            logmsg("----------list----------"+common.toJson(tm_transaction_demand_line_list))
+            var tm_transaction_demand_line1_list=$.queryService.select("tm_transaction_demand_line1").eq("transaction_demand_line_no",transaction_demand_line_no).eq("transaction_demand_line1_no",transaction_demand_line1_no).findAll();
+            if(tm_transaction_demand_line1_list.length<=0){
+                line.forEach(function (data) {
+                    var insert_map = common.hashMap();
+                    insert_map .put('transaction_demand_line_no',lines[0].lineNo);
+                    insert_map .put('transaction_demand_no',head.tmsId);
+                    insert_map .put('transaction_demand_line1_no',data.line_no)
+                    insert_map .put('sourcing_status',data.srmStatus);
+                    insert_map .put('sourcing_way',data.srmType);
+                    insert_map .put('srm_no',data.srmNo);
+                    insert_map .put('sourcing_qty',data.srmNum);
+                    insert_list.add(insert_map)
+                })
+            }else{
+                var i=0;
+                line.forEach(function (data) {
+                    i=i++
+                    var update_map = common.hashMap();
+                    update_map .put('transaction_demand_line_no',lines[0].lineNo);
+                    update_map .put('transaction_demand_no',head.tmsId);
+                    update_map .put('id',tm_transaction_demand_line1_list[i].id);
+                    update_map .put('version',tm_transaction_demand_line1_list[i].version);
+                    update_map .put('transaction_demand_line1_no',data.line_no)
+                    update_map .put('sourcing_status',data.srmStatus);
+                    update_map .put('sourcing_way',data.srmType);
+                    update_map .put('srm_no',data.srmNo);
+                    update_map .put('sourcing_qty',data.srmNum);
+                    update_list.add(update_map)
+                })
+            }
         }
         if(insert_list.length>0){
             $.queryService.batchInsert("tm_transaction_demand_line1",insert_list)
-            $.queryService.createUpdate("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no)
-                .set("srm_status", line[0].srmStatus).update()
+            code="200";
+            message="运力需求结果反馈成功";
+        }else if (update_list.length>0){
+            logmsg("----------update_list----------"+common.toJson(update_list))
+            $.queryService.batchUpdate("tm_transaction_demand_line1", update_list,"sourcing_status","sourcing_way","srm_no","sourcing_qty")
             code="200";
             message="运力需求结果反馈成功";
         }
@@ -182,24 +210,24 @@ actions.transaction_demand_result_feedback = function($, namespace, request, res
         logmsg("----------line2_list----------"+line4_list.length)
         if(line1_list.length==line2_list.length){
              $.queryService.createUpdate("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no)
-                .set("srmStatus", "招标中").update()
+                .set("srm_status", "招标中").update()
         }
         if(line1_list.length==line3_list.length){
             $.queryService.createUpdate("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no)
-                .set("srmStatus", "招标完成").update()
+                .set("srm_status", "招标完成").update()
         }
         if(line1_list.length==line4_list.length){
             $.queryService.createUpdate("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no)
-                .set("srmStatus", "作废").update()
+                .set("srm_status", "作废").update()
         }
         //更新运力需求状态
-        var head1_list=$.queryService.select("tm_transaction_demand_line1").eq("transaction_demand_line_no",transaction_demand_line_no).findAll();
+        var head1_list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).findAll();
         logmsg("----------head1_list----------"+head1_list.length)
-        var head2_list=$.queryService.select("tm_transaction_demand_line1").eq("transaction_demand_line_no",transaction_demand_line_no).eq("sourcing_status","招标中").findAll();
+        var head2_list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).eq("srm_status","招标中").findAll();
         logmsg("----------head2_list----------"+head2_list.length)
-        var head3_list=$.queryService.select("tm_transaction_demand_line1").eq("transaction_demand_line_no",transaction_demand_line_no).eq("sourcing_status","招标完成").findAll();
+        var head3_list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).eq("srm_status","招标完成").findAll();
         logmsg("----------head3_list----------"+head3_list.length)
-        var head4_list=$.queryService.select("tm_transaction_demand_line1").eq("transaction_demand_line_no",transaction_demand_line_no).eq("sourcing_status","作废").findAll();
+        var head4_list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).eq("srm_status","作废").findAll();
         logmsg("----------head4_list----------"+head4_list.length)
         if(head1_list.length==head2_list.length){
             $.queryService.createUpdate("tm_transaction_demand").eq("transaction_demand_no",transaction_demand_no)
@@ -224,6 +252,6 @@ actions.transaction_demand_result_feedback = function($, namespace, request, res
 
 
     // 插入接口日志
-    // common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","material_distribution","MDM物料下发",jsonData,response,"MDM")
+    common.insertInterfaceLogCommon ($,"tm_srm_interface_log","transaction_demand_result_feedback","SRM反馈接口",jsonData,response,"srm")
 
 }
