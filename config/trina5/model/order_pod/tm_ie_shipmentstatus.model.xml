@@ -5,7 +5,11 @@
     <string decimalPlaces="0" length="10" name="i_transaction_no" nullable="true" primaryKey="false" verboseName="事件号"/>
     <choice choicesCategory="事件类型" decimalPlaces="0" length="101" name="status_code_gid" nullable="true" primaryKey="false" verboseName="事件类型"/>
     <string decimalPlaces="0" length="4000" name="content" nullable="true" primaryKey="false" verboseName="上报内容"/>
-    <foreignKey decimalPlaces="0" length="150" name="event_location_id" nullable="true" otherModel="location" primaryKey="false" verboseName="事件发生站点GID"/>
+<!--
+    <foreignKey decimalPlaces="0" length="150" name="event_location_id" nullable="true" otherModel="md_location" primaryKey="false" verboseName="事件发生站点GID"/>
+-->
+    <string decimalPlaces="0" length="150" name="event_location_id" nullable="true" primaryKey="false" verboseName="事件发生站点ID"/>
+
     <dateTime decimalPlaces="0" length="0" name="event_date" nullable="true" primaryKey="false" verboseName="事件日期"/>
     <string decimalPlaces="0" length="200" name="shipment_no" titleCode="model.md_location.shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
     <string decimalPlaces="0" length="200" name="shipment_id" titleCode="model.md_location.shipment_id" nullable="true" primaryKey="false" verboseName="运单ID"/>
@@ -21,7 +25,7 @@
       <helpText>APP上报异常类型待定义，默认空</helpText>
     </choice>
     <string decimalPlaces="0" length="4000" name="image_address" nullable="true" primaryKey="false" verboseName="图片地址"/>
-    <foreignKey decimalPlaces="0" length="150" name="pod_no" nullable="true" otherModel="lw_pod" primaryKey="false" verboseName="货单编号"/>
+    <foreignKey decimalPlaces="0" length="150" name="pod_no" nullable="true" otherModel="tm_lw_pod" primaryKey="false" verboseName="货单编号"/>
     <string decimalPlaces="0" length="150" name="transport" nullable="true" primaryKey="false" verboseName="运输方式"/>
     <string decimalPlaces="0" length="150" name="ship_name" nullable="true" primaryKey="false" verboseName="船名"/>
     <string decimalPlaces="0" length="150" name="voyage_number" nullable="true" primaryKey="false" verboseName="航次"/>
