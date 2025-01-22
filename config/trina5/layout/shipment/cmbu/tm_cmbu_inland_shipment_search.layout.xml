@@ -442,7 +442,7 @@
             <field use="lw-text" labelWidth="90px" name="empty_container_address" title="实际提空箱地点" ignoreNameCheck="true"/>
         </lw-form>
         <toolbar use="lw-toolbar">
-            <button name="update_dispatcher_firm" title="确认" use="lw-button" event="action" action="tm_update_dispatcher" afterActionEvents="update_dispatcher_info.hidePanel,shipment_search.refresh" fixed="right" noSelection="true">
+            <button name="update_dispatcher_firm" title="确认" use="lw-button" event="action" action="tm_update_dispatcher" afterActionEvents="update_dispatcher_info.hidePanel,tm_cmbu_inland_shipment_search.refresh" fixed="right" noSelection="true">
                 <attribute name="auxJs">
                     <![CDATA[
                     var aux = {
