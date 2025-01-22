@@ -47,6 +47,12 @@
   <choice category="transport_mode" seq="100" value="5" label="其他" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="transport_mode" seq="100" value="FTL" label="整车运输" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="transport_mode" seq="100" value="LTL" label="零担运输" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--运输方式-->
+  <choice category="transport_mode_for_cmbu" seq="100" value="1" label="陆运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="transport_mode_for_cmbu" seq="100" value="2" label="海运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="transport_mode_for_cmbu" seq="100" value="3" label="空运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="transport_mode_for_cmbu" seq="100" value="4" label="铁运" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="transport_mode_for_cmbu" seq="100" value="5" label="其他" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 订单类型 -->
   <choice category="order_type" seq="100" value="国内组件" label="国内组件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_type" seq="100" value="国内料件" label="国内料件" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
