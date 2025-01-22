@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_cmbu_oversea_order_release_rate_match_page" title="国际订单筛选费率" use="lw-page-layout" query="tm_cmbu_order_release_query" searchLayout="tm_cmbu_oversea_order_release_search">
+    <toolbar use="lw-toolbar">
+        <button title="自动筛选有效合同" event="action" action="tm_automatically_choose_contracts" use="lw-button" permission="" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  ret
+                ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <form use="lw-form">
+        <field use="lw-text" colspan="8" enabled="false" name="carrier" title="承运商"/>
+        <field use="lw-text" colspan="8" enabled="false" name="equipment" title="箱型"/>
+        <field use="lw-text" colspan="8" name="inco_term" title="贸易条款" enabled="false"/>
+
+        <field use="lw-text" colspan="8" name="trailer_rate_name" title="拖车费率" enabled="false"/>
+        <field use="lw-text" colspan="8" name="local_charge_rate_name" title="起运港杂费率" enabled="false"/>
+        <field use="lw-text" colspan="8" name="ocean_rate_name" title="国际运输费率" enabled="false"/>、
+        <field use="lw-text" colspan="8" name="ocean_dest_rate_name" title="国际目的段费率名称" enabled="false"/>、
+
+        <field use="lw-text" colspan="8" name="source_location_name" title="起始地" enabled="false"/>
+        <field use="lw-text" colspan="8" name="multimodal_transport" title="多式联运" enabled="false"/>
+        <field use="lw-date" colspan="8" enabled="false" name="early_pickup_date" title="预计提货时间"/>
+        <field use="lw-text" colspan="8" name="port_of_source_location_name" title="起始港" enabled="false"/>
+        <field use="lw-text" colspan="8" name="port_of_dest_location_name" title="目的港" enabled="false"/>
+    </form>
+
+    <form use="lw-form" title="">
+        <div use="lw-tabs">
+            <layout subDatasetName="road_rate_search" name="road_rate_search" title="国际拖车费率" use="lw-inner-search" query="tm_tralier_basic_rate_query" keyFields="">
+                <toolbar use="lw-search-form" keyPlaceholder="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_road_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                        <attribute name="enabledJs">
+                            <![CDATA[
+                                var ret = true
+                                ret
+                            ]]>
+                        </attribute>
+                        <attribute name="auxJs">
+                            <![CDATA[
+                               var aux={};
+                               aux.query=this.$route.query
+                               aux.source_location_name=$$.tm_cmbu_oversea_order_release_rate_match_page.source_location_name;
+                               aux.port_of_source_location_name=$$.tm_cmbu_oversea_order_release_rate_match_page.port_of_source_location_name;
+                               aux.equipment=$$.tm_cmbu_oversea_order_release_rate_match_page.equipment;
+                               aux.carrier=$$.tm_cmbu_oversea_order_release_rate_match_page.carrier;
+                               aux.early_pickup_date=$$.tm_cmbu_oversea_order_release_rate_match_page.early_pickup_date;
+                               aux.execute_bu=$$.tm_cmbu_oversea_order_release_rate_match_page.execute_bu;
+                               aux.trailer_rate_label=$$.tm_cmbu_oversea_order_release_rate_match_page.trailer_rate_label;
+                               aux
+                             ]]>
+                        </attribute>
+                    </button>
+                </toolbar>
+                <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
+                    <field use="lw-list-label" width="135" name="rate_mark" title="费率标识"/>
+                    <field use="lw-list-label" width="80" name="carrier" title="承运商标识"/>
+                    <field use="lw-list-label" width="80" name="rate_geo_desc" title="标号"/>
+                    <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
+                    <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
+
+                    <field use="lw-list-label" width="100" name="source_location_name" title="始发地"/>
+                    <field use="lw-list-label" width="100" name="dest_location_name" title="目的地"/>
+
+                    <field use="lw-list-label" width="60" name="20gp" title="20GP"/>
+                    <field use="lw-list-label" width="60" name="20dc" title="20DC"/>
+                    <field use="lw-list-label" width="60" name="20rf" title="20RF"/>
+                    <field use="lw-list-label" width="60" name="20ot" title="20OT"/>
+                    <field use="lw-list-label" width="60" name="20fr" title="20FR"/>
+                    <field use="lw-list-label" width="60" name="40gp" title="40GP"/>
+                    <field use="lw-list-label" width="60" name="40dc" title="40DC"/>
+                    <field use="lw-list-label" width="60" name="40rf" title="40RF"/>
+                    <field use="lw-list-label" width="60" name="40rh" title="40HR"/>
+                    <field use="lw-list-label" width="60" name="40ot" title="40OT"/>
+                    <field use="lw-list-label" width="60" name="40fr" title="40FR"/>
+                    <field use="lw-list-label" width="60" name="40rf" title="40RF"/>
+                    <field use="lw-list-label" width="60" name="45gp" title="45GP"/>
+                    <field use="lw-list-label" width="60" name="45hc" title="45HC"/>
+                    <field use="lw-list-label" width="60" name="45rf" title="45RF"/>
+                    <field use="lw-list-label" width="60" name="45rh" title="45RH"/>
+                    <field use="lw-list-label" width="60" name="lcl" title="LCL"/>
+                    <field use="lw-list-label" width="60" name="air" title="AIR"/>
+                    <field use="lw-list-label" width="60" name="large" title="框架箱"/>
+
+                    <field use="lw-list-label" width="80" name="is_high_speed_label" title="是否高速"/>
+                    <field use="lw-list-label" width="80" name="is_transit_label" title="是否中转"/>
+                    <field use="lw-list-label" width="100" name="goods_description" title="货物说明"/>
+                    <field use="lw-list-label" width="100" name="number" title="需求数量"/>
+                    <field use="lw-list-label" width="100" name="quotation_description" title="报价说明"/>
+                    <field use="lw-list-label" width="135" name="remark" title="备注"/>
+
+                </list>
+                <paging use="lw-paging" />
+            </layout>
+            <layout subDatasetName="local_charge_rate_search" name="local_charge_rate_search" title="起运港杂费率" use="lw-inner-search" query="tm_local_charge_basic_rate_query" keyFields="">
+                <toolbar use="lw-search-form" keyPlaceholder="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_local_charge_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                        <attribute name="enabledJs">
+                            <![CDATA[
+                                var ret = true
+                                ret
+                            ]]>
+                        </attribute>
+                        <attribute name="auxJs">
+                            <![CDATA[
+                               var aux={};
+                               aux.query=this.$route.query
+                               aux.port_of_dest_location_name=$$.tm_cmbu_oversea_order_release_rate_match_page.port_of_dest_location_name;
+                               aux.port_of_source_location_name=$$.tm_cmbu_oversea_order_release_rate_match_page.port_of_source_location_name;
+                               aux.equipment=$$.tm_cmbu_oversea_order_release_rate_match_page.equipment;
+                               aux.carrier=$$.tm_cmbu_oversea_order_release_rate_match_page.carrier;
+                               aux.early_pickup_date=$$.tm_cmbu_oversea_order_release_rate_match_page.early_pickup_date;
+                               aux.execute_bu=$$.tm_cmbu_oversea_order_release_rate_match_page.execute_bu;
+                               aux.local_charge_rate_label=$$.tm_cmbu_oversea_order_release_rate_match_page.local_charge_rate_label;
+                               aux
+                             ]]>
+                        </attribute>
+                    </button>
+                </toolbar>
+                <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
+                    <field use="lw-list-label" width="135" name="rate_mark" title="费率标识"/>
+                    <field use="lw-list-label" width="80" name="carrier" title="承运商标识"/>
+                    <field use="lw-list-label" width="80" name="rate_geo_desc" title="标号"/>
+                    <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
+                    <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
+
+                    <field use="lw-list-label" width="100" name="source_location_name" title="起始地"/>
+                    <field use="lw-list-label" width="100" name="dest_location_name" title="目的地"/>
+
+                    <field use="lw-list-label" width="60" name="equipment" title="箱型"/>
+                    <field use="lw-list-label" width="60" name="customs_charges" title="报关费"/>
+                    <field use="lw-list-label" width="60" name="thc" title="THC"/>
+                    <field use="lw-list-label" width="60" name="booking_fees" title="订舱费"/>
+                    <field use="lw-list-label" width="60" name="doc_fees" title="文件费"/>
+                    <field use="lw-list-label" width="60" name="seal_fees" title="封志"/>
+                    <field use="lw-list-label" width="60" name="vgm" title="VGM"/>
+                    <field use="lw-list-label" width="60" name="manifest_fees" title="舱单费"/>
+                    <field use="lw-list-label" width="60" name="security_fees" title="安保费"/>
+                    <field use="lw-list-label" width="60" name="manifest_fees" title="舱单费"/>
+                    <field use="lw-list-label" width="60" name="security_fees" title="安保费"/>
+                    <field use="lw-list-label" width="60" name="port_charges" title="港杂费"/>
+                    <field use="lw-list-label" width="60" name="slotting_fees" title="进场费"/>
+                    <field use="lw-list-label" width="100" name="per_container_fees" title="单柜费用"/>
+                    <field use="lw-list-label" width="100" name="per_vote_fees" title="单票费用"/>
+
+                    <field use="lw-list-label" width="80" name="is_high_speed_label" title="是否高速"/>
+                    <field use="lw-list-label" width="80" name="is_transit_label" title="是否中转"/>
+                    <field use="lw-list-label" width="100" name="goods_description" title="货物说明"/>
+                    <field use="lw-list-label" width="100" name="number" title="需求数量"/>
+                    <field use="lw-list-label" width="100" name="quotation_description" title="报价说明"/>
+                    <field use="lw-list-label" width="135" name="remark" title="备注"/>
+
+                </list>
+                <paging use="lw-paging" />
+            </layout>
+            <layout subDatasetName="ocean_rate_search" name="ocean_rate_search" title="国际运输费率" use="lw-inner-search" query="tm_ocean_rate_query" keyFields="">
+                <toolbar use="lw-search-form" keyPlaceholder="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_ocean_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                        <attribute name="enabledJs">
+                            <![CDATA[
+                                var ret = true
+                                ret
+                            ]]>
+                        </attribute>
+                        <attribute name="auxJs">
+                            <![CDATA[
+                               var aux={};
+                               aux.query=this.$route.query
+                               aux.port_of_dest_location_name=$$.tm_cmbu_oversea_order_release_rate_match_page.port_of_dest_location_name;
+                               aux.port_of_source_location_name=$$.tm_cmbu_oversea_order_release_rate_match_page.port_of_source_location_name;
+                               aux.equipment=$$.tm_cmbu_oversea_order_release_rate_match_page.equipment;
+                               aux.carrier=$$.tm_cmbu_oversea_order_release_rate_match_page.carrier;
+                               aux.early_pickup_date=$$.tm_cmbu_oversea_order_release_rate_match_page.early_pickup_date;
+                               aux.execute_bu=$$.tm_cmbu_oversea_order_release_rate_match_page.execute_bu;
+                               aux.ocean_rate_label=$$.tm_cmbu_oversea_order_release_rate_match_page.ocean_rate_label;
+                               aux
+                             ]]>
+                        </attribute>
+                    </button>
+                </toolbar>
+                <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
+                    <field use="lw-list-label" width="135" name="rate_mark" title="费率标识"/>
+                    <field use="lw-list-label" width="80" name="carrier" title="承运商标识"/>
+                    <field use="lw-list-label" width="80" name="rate_geo_desc" title="标号"/>
+                    <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
+                    <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
+
+                    <field use="lw-list-label" width="100" name="source_location_name" title="始发地"/>
+                    <field use="lw-list-label" width="100" name="dest_location_name" title="目的地"/>
+
+                    <field use="lw-list-label" width="60" name="equipment" title="箱型"/>
+                    <field use="lw-list-label" width="150" name="sea_container_fees" title="海运单柜费用"/>
+                    <field use="lw-list-label" width="100" name="sea_vote_fees" title="海运单票费用"/>
+                    <field use="lw-list-label" width="100" name="air_unit_price" title="空运单价"/>
+                    <field use="lw-list-label" width="100" name="air_single_vote" title="空运单票"/>
+                    <field use="lw-list-label" width="135" name="land_unit_price" title="陆运单价"/>
+                    <field use="lw-list-label" width="100" name="land_single_vote" title="陆运单票"/>
+                    <field use="lw-list-label" width="100" name="rail_unit_price" title="铁路单价"/>
+                    <field use="lw-list-label" width="100" name="rail_single_vote" title="铁路单票"/>
+                    <field use="lw-list-label" width="100" name="operation_fees" title="操作费"/>
+
+                    <field use="lw-list-label" width="80" name="is_high_speed_label" title="是否高速"/>
+                    <field use="lw-list-label" width="80" name="is_transit_label" title="是否中转"/>
+                    <field use="lw-list-label" width="100" name="goods_description" title="货物说明"/>
+                    <field use="lw-list-label" width="100" name="number" title="需求数量"/>
+                    <field use="lw-list-label" width="100" name="quotation_description" title="报价说明"/>
+                    <field use="lw-list-label" width="135" name="remark" title="备注"/>
+                </list>
+                <paging use="lw-paging" />
+            </layout>
+            <layout subDatasetName="ocean_dest_rate_search" name="ocean_dest_rate_search" title="国际目的段费率" use="lw-inner-search" query="tm_ocean_dest_rate_query" keyFields="">
+                <toolbar use="lw-search-form" keyPlaceholder="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_ocean_dest_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                        <attribute name="enabledJs">
+                            <![CDATA[
+                                var ret = true
+                                ret
+                            ]]>
+                        </attribute>
+                        <attribute name="auxJs">
+                            <![CDATA[
+                           var aux={};
+                           aux.query=this.$route.query
+                           aux.port_of_dest_location_name=$$.tm_cmbu_oversea_order_release_rate_match_page.port_of_dest_location_name;
+                           aux.dest_location_name=$$.tm_cmbu_oversea_order_release_rate_match_page.dest_location_name;
+                           aux.equipment=$$.tm_cmbu_oversea_order_release_rate_match_page.equipment;
+                           aux.carrier=$$.tm_cmbu_oversea_order_release_rate_match_page.carrier;
+                           aux.early_pickup_date=$$.tm_cmbu_oversea_order_release_rate_match_page.early_pickup_date;
+                           aux.execute_bu=$$.tm_cmbu_oversea_order_release_rate_match_page.execute_bu;
+                           aux.ocean_dest_rate_label=$$.tm_cmbu_oversea_order_release_rate_match_page.ocean_dest_rate_label;
+                           aux
+                         ]]>
+                        </attribute>
+                    </button>
+                </toolbar>
+                <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
+                    <field use="lw-list-label" width="135" name="rate_mark" title="费率标识"/>
+                    <field use="lw-list-label" width="80" name="carrier" title="承运商标识"/>
+                    <field use="lw-list-label" width="80" name="rate_geo_desc" title="标号"/>
+                    <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
+                    <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
+
+                    <field use="lw-list-label" width="100" name="source_location_name" title="始发地"/>
+                    <field use="lw-list-label" width="100" name="dest_location_name" title="目的地"/>
+
+                    <field use="lw-list-label" width="60" name="equipment" title="箱型"/>
+                    <field use="lw-list-label" width="160" name="dest_per_container" title="目的港单柜费用"/>
+                    <field use="lw-list-label" width="160" name="dest_per_bl" title="目的港单票费用"/>
+                    <field use="lw-list-label" width="160" name="dest_trailer_fees" title="目的港拖车费用"/>
+                </list>
+                <paging use="lw-paging" />
+            </layout>
+
+        </div>
+    </form>
+
+
+</layout>

@@ -48,8 +48,84 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
     }
 
 }
+//国际运输订单筛选费率
+actions.tm_oversea_order_release_filter_rate = function($,namespace, request, response) {
+    var rows=request.body.selectedRows;
+    var row = request.body.selectedRows[0];
+    var aux=request.body.aux
+    if (aux.selectAll){
+        throw '该功能不支持全选操作'
+    }
+    logmsg("=====勾选订单bu为"+row.execute_bu)
+    if (row.order_type.indexOf("国内")>=0){
+        //构造数据
+        var list=common.tm_inland_rate_mate($,row,common.hashMap(),true)
+        logmsg("=====费率列表为"+common.toJson(list))
+        var count=1;
+        list.forEach(function (item) {
+            item.put("_TX_CODE","I")
+            item.put("seq_id",count)
+            count++
+        })
+        response.setCode('dataset')
+        response.appendCode('raw_event')
+        response.appendData({
+            'name': 'inland_rate_data',
+            'value': {
+                rows: list
+            }
+        })
+        response.appendData(common.arrayList({
+            'rawEventName': 'inland_rate_data.showDialog',
+            'rawEventData': 'data'
+        }))
+    }else if(row.order_type.indexOf("国际")>=0){
+        var order_release_id_str=''
+        rows.forEach(function (row){
+            order_release_id_str+=row.id+"&"
+        })
+        order_release_id_str=order_release_id_str.substring(0,order_release_id_str.length-1)
+        var url = "/#/l/tm_cmbu_oversea_order_release_rate_match_page/edit?id="+order_release_id_str;
+        response.code = "open";
+        response.data = {
+            url: url
+        }
+    }else{
+        throw '不合理的订单类型,请联系管理员'
+    }
 
+}
+//国内运输订单筛选费率
+actions.tm_inland_order_release_filter_rate = function($,namespace, request, response) {
+    var rows=request.body.selectedRows;
+    var row = request.body.selectedRows[0];
+    var aux=request.body.aux
+    if (aux.selectAll){
+        throw '该功能不支持全选操作'
+    }
+    logmsg("=====勾选订单bu为"+row.execute_bu)
+    var list=common.tm_inland_rate_mate($,row,common.hashMap(),true)
+    logmsg("=====费率列表为"+common.toJson(list))
+    var count=1;
+    list.forEach(function (item) {
+        item.put("_TX_CODE","I")
+        item.put("seq_id",count)
+        count++
+    })
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'inland_rate_data',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'inland_rate_data.showDialog',
+        'rawEventData': 'data'
+    }))
 
+}
 //国内费率匹配
 common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     logmsg("=====订单信息为"+common.toJson(order_release))
