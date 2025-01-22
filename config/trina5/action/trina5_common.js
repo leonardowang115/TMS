@@ -379,3 +379,14 @@ common.getStreamByUrlPath = function(urlpath){
   logmsg("=========return========")
   return conn;
 }
+//from sam
+common.createDataset = function() {
+    //构建java对象
+    var ObjectArray = Java.type('java.lang.Object[]');
+    //声明将一个结果集放入容器,arguments.length未容器长度
+    var data = new ObjectArray(arguments.length)
+    for (var i = 0; i < arguments.length; i++) {
+        data[i] = arguments[i]
+    }
+    return data
+}
