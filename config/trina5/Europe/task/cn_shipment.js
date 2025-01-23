@@ -308,13 +308,13 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
 
                 if (bl.eu_stock_type == "RMA") {
                     rowOrderNew.channel = "RMA";
-                    rowOrderNew.agent_name = "HIH";
+                    rowOrderNew.agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
                 } else if (bl.eu_stock_type == "BES") {
                     rowOrderNew.agent_name = "EASYSENT";
                 } else if (bl.eu_stock_type == "BHIH") {
-                    rowOrderNew.agent_name = "HIH";
+                    rowOrderNew.agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
                 } else if (bl.eu_stock_type == "BVMR") {
-                    rowOrderNew.agent_name = "VMR";
+                    rowOrderNew.agent_name = "Van Moer";
                 } else if (bl.eu_stock_type == "BNULL") {
                     rowOrderNew.agent_name = null;
                 }
@@ -325,6 +325,9 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
                 if (agent.sucess) {
                     rowOrderNew.agent_id = agent.agent_id;
                     rowOrderNew.agent_name = agent.agent_name;
+                }else {
+                  rowOrderNew.agent_id = null;
+                  rowOrderNew.agent_name = null;
                 }
 
                 // 国内发货港
@@ -550,13 +553,13 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
 
                 if (bl.eu_stock_type == "RMA") {
                     rowOrderNew.channel = "RMA";
-                    rowOrderNew.agent_name = "HIH";
+                    rowOrderNew.agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
                 } else if (bl.eu_stock_type == "BES") {
                     rowOrderNew.agent_name = "EASYSENT";
                 } else if (bl.eu_stock_type == "BHIH") {
-                    rowOrderNew.agent_name = "HIH";
+                    rowOrderNew.agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
                 } else if (bl.eu_stock_type == "BVMR") {
-                    rowOrderNew.agent_name = "VMR";
+                    rowOrderNew.agent_name = "Van Moer";
                 } else if (bl.eu_stock_type == "BNULL") {
                     rowOrderNew.agent_name = null;
                 }
@@ -567,6 +570,9 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 if (agent.sucess) {
                     rowOrderNew.agent_id = agent.agent_id;
                     rowOrderNew.agent_name = agent.agent_name;
+                }else {
+                  rowOrderNew.agent_id = null;
+                  rowOrderNew.agent_name = null;
                 }
                 rowOrderNew.order_type = "Module";
                 rowOrderNew.business_type = "Stock";// 备货
