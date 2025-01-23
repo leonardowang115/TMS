@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_inland_order_release_page" use="lw-page-layout" title="订单详情" titleCode="layout.tm_cmbu_inland_order_release_page" searchLayout="tm_cmbu_oversea_order_release_search" query="tm_order_release_query">
+<layout name="tm_cmbu_inland_order_release_page" use="lw-page-layout" title="订单详情" titleCode="layout.tm_cmbu_inland_order_release_page" searchLayout="tm_cmbu_inland_order_release_search" query="tm_order_release_query">
     <lw-toolbar>
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkValidate="true" checkRequired="true" permission="query/tm_order_release_query/save"/>
         <button title="返回" titleCode="layout.back" event="back" use="lw-button"/>
