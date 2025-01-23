@@ -303,6 +303,7 @@ actions.batch_modify_so = function ($, namespace, request, response) {
             if (!resultMap.sucess) {
                 throw resultMap.message;
             }
+            common.send_release_email_to_carrier($, row);
         }
     });
     response.code = "refresh";
@@ -352,6 +353,7 @@ actions.batch_modify_line = function ($, namespace, request, response) {
                 if (!resultMap.sucess) {
                     throw resultMap.message;
                 }
+                common.send_release_email_to_carrier($, order);
             }
         });
         response.code = "refresh";

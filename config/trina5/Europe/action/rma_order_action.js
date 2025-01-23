@@ -33,7 +33,7 @@ common.rma_order_gen_euorder = function ($, row, response) {
             }
             else {
                 var rowNew = common.hashMap();
-                var orderRows = $.queryService.select("in_order").eq("rma_sn_id", row.release_order).findAll(); // 
+                var orderRows = $.queryService.select("in_order").eq("rma_sn_id", row.release_order).findAll(); //
                 if (orderRows.size() == 0) {
                     // 订单类型=组件，业务类型=销售，渠道=RMA
                     rowNew.data_source = "WMS";
@@ -94,6 +94,7 @@ common.rma_order_gen_euorder = function ($, row, response) {
                 });
                 common.update_order_total($, rowNew);
                 common.in_order_release_common($, rowNew, response);
+                common.send_release_email_to_carrier($, rowNew);
                 if (rowNew.lane_type == "Outbound") {
                     common.gen_transfer_order($, rowNew, response);
                 }
