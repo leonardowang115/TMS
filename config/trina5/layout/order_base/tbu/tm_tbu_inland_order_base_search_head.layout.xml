@@ -47,170 +47,23 @@
                 ]]>
             </attribute>
         </button>
-        <button title="国际订单发放" use="lw-button-group">
-            <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_tbu_inland_order_base_search_head.refresh,line1.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_tbu_inland_order_base_search_head.selection;
-                rows.forEach(function(row){
-                  if(row.order_type.indexOf('国际') < 0){
-                    ena = false;
-                  }
-                  if(row.order_type != rows[0].order_type){
-                    ena = false;
-                  }
-                  if(row.status == 'released'){
-                    ena = false;
-                  }
-                })
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-            <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_tbu_inland_order_base_search_head.refresh,line1.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_tbu_inland_order_base_search_head.selection;
-                if(rows != undefined || rows != null){
-                  if(rows.length > 1){
-                    ena = false;
-                  }else if(rows.length == 1){
-                    if(rows[0].status == 'released'){
-                      ena = false;
-                    }
-                    if(rows[0].order_type.indexOf('国际') < 0){
-                      ena = false;
-                    }
-                  }
-                }
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-        </button>
-        <button title="国内订单发放" use="lw-button-group">
-            <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_tbu_inland_order_base_search_head.refresh,line1.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_tbu_inland_order_base_search_head.selection;
-                rows.forEach(function(row){
-                  if(row.order_type.indexOf('国内') < 0){
-                    ena = false;
-                  }
-                  if(row.order_type != rows[0].order_type){
-                    ena = false;
-                  }
-                  if(row.status == 'released'){
-                    ena = false;
-                  }
-                })
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-            <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_tbu_inland_order_base_search_head.refresh,line1.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_tbu_inland_order_base_search_head.selection;
-                  if(rows.length > 1){
-                    ena = false;
-                  }else if(rows.length == 1){
-                    if(rows[0].status == 'released'){
-                      ena = false;
-                    }
-                    if(rows[0].order_type.indexOf('国内') < 0){
-                      ena = false;
-                    }
-                  }
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-            <button title="按车次发放" use="lw-button-group-item" event="action" permission="tmObInlandReleaseToOrByModelOpenPanel" action="tmObInlandReleaseToOrByModelOpenPanel" dialogSize="tiny" afterActionEvents="">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_tbu_inland_order_base_search_head.selection;
-                if(rows.length > 1){
-                  ena = false;
-                }else if(rows.length == 1){
-                  if(rows[0].order_type.indexOf('国内') < 0){
-                    ena = false;
-                  }
-                  if(rows[0].status == 'released'){
-                    //有订单已全部发放
-                    ena = false;
-                  }else{
-                    var lines = $$.line1.selection;
-                    if(lines.length > 1){
-                      //勾选的明细产品不同
-                      lines.forEach(function(line){
-                        if(lines[0].type != line.type){
-                          ena = false;
+        <button title="订单发放" use="lw-button" event="action" action="tbu_order_base_grant" dialogSize="tiny" confirmMessage="确定订单发放？" afterActionEvents="tm_tbu_inland_order_base_search_head.refresh,line1.refresh">
+             <attribute name="enabledJs">
+                  <![CDATA[
+                    var ena = false,totle=0;
+                    var rows = $$.tm_tbu_inland_order_base_search_head.selection;
+                      rows.forEach(function(row){
+                       if(row.status == 'new' || row.status == 'release_cancel'){
+                          totle +=0;
+                        }else{
+                          totle +=1;
                         }
-                      })
-                    }
-                  }
-                }
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-        </button>
+                    })
+                    if(totle==0){ena=true}
+                    ena;
+                  ]]>
+              </attribute>
+          </button>
         <button title="批量更新" use="lw-button" event="action" action="tmObBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[

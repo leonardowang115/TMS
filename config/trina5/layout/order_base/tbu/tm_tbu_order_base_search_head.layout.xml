@@ -50,7 +50,16 @@
           <button title="订单发放" use="lw-button" event="action" action="tbu_order_base_grant" dialogSize="tiny" confirmMessage="确定订单发放？" afterActionEvents="tm_tbu_order_base_search_head.refresh,line1.refresh">
               <attribute name="enabledJs">
                   <![CDATA[
-                    var ena = true;
+                    var ena = false,totle=0;
+                    var rows = $$.tm_tbu_order_base_search_head.selection;
+                      rows.forEach(function(row){
+                       if(row.status == 'new' || row.status == 'release_cancel'){
+                          totle +=0;
+                        }else{
+                          totle +=1;
+                        }
+                    })
+                    if(totle==0){ena=true}
                     ena;
                   ]]>
               </attribute>
