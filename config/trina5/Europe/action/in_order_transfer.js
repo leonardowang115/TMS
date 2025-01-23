@@ -18,6 +18,7 @@ common.gen_transfer_order = function ($, data, response) {
         // common.messageTransportArgs($, "message.gen_transfer_order.repeat_check", "已生成调拨订单【{0}】。", [dbrow.order_no]);
         if (dbrow.status == "New") {
             common.in_order_release_common($, dbrow, response);
+            common.send_release_email_to_carrier($, dbrow);
         }
         return;
     }
@@ -165,6 +166,7 @@ common.gen_transfer_order = function ($, data, response) {
             $.queryService.batchInsert("in_order_line", lineArray); // 插入数据
             // 调拨单自动发放
             common.in_order_release_common($, orderMap, response);
+            common.send_release_email_to_carrier($, orderMap);
         }
         else {
             return "无需生成调拨订单"
