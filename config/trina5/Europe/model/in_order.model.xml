@@ -4,6 +4,7 @@
         <string name="order_no" verboseName="运输订单号" length="100" titleCode="model.in_order.order_no" nullable="false" />
         <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.in_order.data_source" nullable="false" choicesCategory="data_source" />
         <string name="data_source_no" verboseName="数据来源单号" length="100" titleCode="model.in_order.data_source_no" nullable="true" />
+        <string name="releases_batch" verboseName="放货批次号" length="100" titleCode="model.in_order.releases_batch" nullable="true" />
         <dateTime name="last_update_date" verboseName="业务最后更新时间" titleCode="model.in_order.last_update_date" nullable="true" />
         <string name="inco_term" verboseName="贸易条款" length="100" titleCode="model.in_order.inco_term" nullable="true" />
         <string name="customer_pi_no" verboseName="客户PI" length="200" titleCode="model.in_order.customer_pi_no" nullable="true" />
@@ -60,6 +61,8 @@
         <string name="discharge_port_name" verboseName="卸货港" length="200" titleCode="model.in_order.discharge_port_name" />
         <decimal name="release_count" verboseName="放货次数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.release_count" />
         <choice name="status" verboseName="订单状态" length="100" titleCode="model.in_order.status" choicesCategory="order_status_eumu"/>
+        <choice name="notice_status" verboseName="是否通知代理" length="100" titleCode="model.in_order.notice_status" choicesCategory="是否" defaultValue="0"/>
+        <choice name="is_can_direct" verboseName="是否可生成送达客户运单" length="100" titleCode="model.in_order.is_can_direct" choicesCategory="是否" defaultValue="0"/>
         <string name="agent_sys_msg" verboseName="同步货代信息" length="1000" titleCode="model.in_order.agent_sys_msg" />
         <bigInteger name="cn_shipment_id" verboseName="国内运单ID" titleCode="model.in_order.cn_shipment_id" />
         <string name="cn_shipment_no" verboseName="国内运单号" length="100" titleCode="model.in_order.cn_shipment_no" nullable="true" />

@@ -467,6 +467,7 @@
 
   <!-- 订单状态 -->
   <choice category="order_status_eumu" seq="100" value="New" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="order_status_eumu" seq="100" value="Noticed" label="已通知" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_status_eumu" seq="100" value="Released" label="已发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_status_eumu" seq="100" value="Loading" label="部分配载" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="order_status_eumu" seq="100" value="Loaded" label="已配载" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
