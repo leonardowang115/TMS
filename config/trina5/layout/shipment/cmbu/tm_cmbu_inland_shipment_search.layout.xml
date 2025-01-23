@@ -73,9 +73,17 @@
                     </attribute>
                 </field>
                 <field use="lw-text" name="ship_event_code" title="layout.tm_cmbu_inland_shipment_search.filed.ship_event_code" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="false"/>
-                <field use="lw-text" name="truck_no" title="车牌号" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
-                <field use="lw-text" name="driver_name" title="司机" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
-                <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto" selectionOnly="true" enabled="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="code"/>
+                    <attribute name="copyTo" value="truck_no"/>
+                </field>
+                <field name="driver_name" title="司机" use="lw-auto" valueField="name"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_driver_query/auto" selectionOnly="true" enabled="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="name,tel"/>
+                    <attribute name="copyTo" value="driver_name,driver_tel"/>
+                </field>
+                <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'" enabled="false"/>
                 <field use="lw-date" type="datetime" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
                 <field use="lw-text" name="container_no" title="箱号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                 <field use="lw-text" name="seal_no" title="封号" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
