@@ -192,7 +192,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="project_size" titleCode="model.tm_order_release.project_size" nullable="true" primaryKey="false" verboseName="项目容量"/>
         <!--srm发货通知 -->
         <string length="200" name="srm_shipment_no" titleCode="model.tm_order_release.srm_shipment_no" nullable="true" primaryKey="false" verboseName="srm虚拟车次号"/>
-        <string length="200" name="srm_box_no" titleCode="model.tm_order_base_line.srm_box_no" nullable="true" primaryKey="false" verboseName="srm虚拟箱号"/>
+        <string length="200" name="srm_box_no" titleCode="model.tm_order_release.srm_box_no" nullable="true" primaryKey="false" verboseName="srm虚拟箱号"/>
 
 
     </fields>

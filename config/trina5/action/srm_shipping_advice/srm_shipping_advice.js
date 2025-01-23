@@ -1296,7 +1296,7 @@ actions.srm_cancel_create_order_db = function($, namespace, request, response) {
   
 /**
 * srm发放基础订单
-* 描述: 选择车次信息,根据srm车次信息进行发放,生成基础订单(仅限国际生成order_base);多个车次生成一个基础订单
+* 描述: 选择车次信息,根据srm车次信息进行发放,生成基础订单(仅限国际生成order_base);一个车次生成一个基础订单
 * @param $
 * @auth hss 20241223
 */
@@ -1305,40 +1305,41 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    var orl = rows.get(0);
-    var orbMap = common.hashMap();
-    var totleVolume=0,totleWeight=0;
-        orbMap.put("status","new");//状态默认新增
-        orbMap.put("order_type",orl.order_type);//订单类型
-        orbMap.put("business_type", orl.business_type);//业务类型
-        orbMap.put("project_code",orl.project_code);//项目编码
-        //查询发货通知单信息
-        var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", orl.sale_notices_id).find();
-        orbMap.put("project_name",adviceDate.project_name);//项目名称
-        orbMap.put("project_size",adviceDate.project_size);//项目容量
-        orbMap.put("customer",adviceDate.customer_name);//客户名称
-        orbMap.put("inco_term",adviceDate.incoterm);//贸易条款
-        orbMap.put("transport_mode",adviceDate.shipping_method);//运输方式
-        orbMap.put("port_of_source_location_id",adviceDate.port_of_loading_id);//起运港ID
-        orbMap.put("port_of_source_location_name",adviceDate.port_of_loading_name);//起运港NAME
-        orbMap.put("port_of_dest_location_id",adviceDate.port_of_discharge_id);//目地港ID
-        orbMap.put("port_of_dest_location_name",adviceDate.port_of_discharge_name);//目地港NAME
-        orbMap.put("route",adviceDate.route);//目的航线
-        orbMap.put("dest_location_id",adviceDate.dest_id);//目的地ID
-        orbMap.put("dest_location_name",adviceDate.dest_name);//目的地名称
-        orbMap.put("plan_arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
-        orbMap.put("rr_quarter",adviceDate.rr_quarter);//销售确认季度
-        orbMap.put("sales_area",adviceDate.sales_area);//销售区域
-        orbMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
-        orbMap.put("is_free",adviceDate.is_free);//是否免费
-        orbMap.put("shipping_advice_id",adviceDate.id);//发货通知
-        orbMap.put("execute_bu","TBU");//默认bo
-     //===写入基础订单表===
-      $.queryService.insert("tm_order_base", orbMap);  
-
      //===循环处理车次信息====
      var dataList,length=0;
      rows.forEach(function(row){
+        var orbMap = common.hashMap();
+        var totleVolume=0,totleWeight=0;
+            orbMap.put("status","new");//状态默认新增
+            orbMap.put("order_type",row.order_type);//订单类型
+            orbMap.put("business_type", row.business_type);//业务类型
+            orbMap.put("project_code",row.project_code);//项目编码
+            //查询发货通知单信息
+            var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", row.sale_notices_id).find();
+            orbMap.put("project_name",adviceDate.project_name);//项目名称
+            orbMap.put("project_size",adviceDate.project_size);//项目容量
+            orbMap.put("customer",adviceDate.customer_name);//客户名称
+            orbMap.put("inco_term",adviceDate.incoterm);//贸易条款
+            orbMap.put("transport_mode",adviceDate.shipping_method);//运输方式
+            orbMap.put("port_of_source_location_id",adviceDate.port_of_loading_id);//起运港ID
+            orbMap.put("port_of_source_location_name",adviceDate.port_of_loading_name);//起运港NAME
+            orbMap.put("port_of_dest_location_id",adviceDate.port_of_discharge_id);//目地港ID
+            orbMap.put("port_of_dest_location_name",adviceDate.port_of_discharge_name);//目地港NAME
+            orbMap.put("route",adviceDate.route);//目的航线
+            orbMap.put("dest_location_id",adviceDate.dest_id);//目的地ID
+            orbMap.put("dest_location_name",adviceDate.dest_name);//目的地名称
+            orbMap.put("plan_arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
+            orbMap.put("rr_quarter",adviceDate.rr_quarter);//销售确认季度
+            orbMap.put("sales_area",adviceDate.sales_area);//销售区域
+            orbMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
+            orbMap.put("is_free",adviceDate.is_free);//是否免费
+            orbMap.put("shipping_advice_id",adviceDate.id);//发货通知
+            orbMap.put("execute_bu","TBU");//默认bo
+            orbMap.put("srm_shipment_no",row.shipment_no);//srm车次号
+            orbMap.put("srm_box_no",row.srm_box_no);//虚拟箱号
+         //===写入基础订单表===
+          $.queryService.insert("tm_order_base", orbMap);  
+          var upMap = common.hashMap();
          //写入明细表,根据车次查询托盘信息
          dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
          dataList.forEach(function(aux){
@@ -1389,20 +1390,22 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 itm.put("order_base_no",orbMap.order_base_no);//基础订单号
                 $.queryService.insert("tm_order_base_item", itm);   
             });
-
+            upMap.put("source_location_id",aux.source_location_id);//始发地，随机一个托盘
+            upMap.put("source_location_name",aux.source_location_name);//始发地名称
          });
          //更新车次表发放状态
          $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "已发放").eq("id", row.id).update();
+
+         
+         upMap.put("weight_per_pallet",dataList.size()>0?dataList.get(0).total_weight:null);//单托重量
+         upMap.put("volume_per_pallet",dataList.size()>0?dataList.get(0).volume_per_pallet:null);//单托体积
+         upMap.put("pallets",dataList.size());//托数
+         upMap.put("total_count",dataList.size());//数量
+         upMap.put("total_weight",totleWeight);//总重量  
+         upMap.put("total_volume",totleVolume);//总体积
+      //更新订单
+      $.queryService.createUpdate("tm_order_base").set(upMap).eq("id", orbMap.id).update()
      });  
-     var upMap = common.hashMap();
-        upMap.put("weight_per_pallet",dataList.size()>0?dataList.get(0).total_weight:null);//单托重量
-        upMap.put("volume_per_pallet",dataList.size()>0?dataList.get(0).volume_per_pallet:null);//单托体积
-        upMap.put("pallets",dataList.size());//托数
-        upMap.put("total_count",dataList.size());//数量
-        upMap.put("total_weight",totleWeight);//总重量  
-        upMap.put("total_volume",totleVolume);//总体积
-     //更新订单
-     $.queryService.createUpdate("tm_order_base").set(upMap).eq("id", orbMap.id).update()
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");     

@@ -774,17 +774,24 @@ actions.order_release_delete = function($,namespace, request, response) {
             if (select_obl_list.size() <= 0) {
                 throw '出错，请联系管理员处理'
             }else {
-                if (select_obl_list[0].released_sum.toString() == select_obl_list[0].qty_sum.toString()) {
-                    // 全部发放
-                    $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].qty_sum).set("unreleased_qty",0).set("status","released").update();
-                }else if (select_obl_list[0].unreleased_sum.toString() == select_obl_list[0].qty_sum.toString()) {
-                    // 未发放
-                    $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].released_sum).set("unreleased_qty",select_obl_list[0].unreleased_sum).set("status","release_cancel").update();
-                }else {
-                    // 部分发放
-                    $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].released_sum).set("unreleased_qty",select_obl_list[0].unreleased_sum).set("status","partial_released").update();
-                }
+                if(select_obl_list[0].qty_sum==null){//支架删除，回滚
+                        // 未发放
+                        $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("status","release_cancel").update();
+                }else{
+                    if (select_obl_list[0].released_sum.toString() == select_obl_list[0].qty_sum.toString()) {
+                        // 全部发放
+                        $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].qty_sum).set("unreleased_qty",0).set("status","released").update();
+                    }else if (select_obl_list[0].unreleased_sum.toString() == select_obl_list[0].qty_sum.toString()) {
+                        // 未发放
+                        $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].released_sum).set("unreleased_qty",select_obl_list[0].unreleased_sum).set("status","release_cancel").update();
+                    }else {
+                        // 部分发放
+                        $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].released_sum).set("unreleased_qty",select_obl_list[0].unreleased_sum).set("status","partial_released").update();
+                    }
+                } 
             }
+            //删除料号明细
+           $.queryService.delete('tm_order_release_item').eq("order_release_id", row.id).execute();  
         }else if(row.or_generate_source=='input'){
             //人工录入直接删除
         }else{
@@ -795,7 +802,7 @@ actions.order_release_delete = function($,namespace, request, response) {
     //删除运输订单
     $.queryService.delete('tm_order_release').in("id", or_id_list).execute();
     //删除运输订单明细
-    $.queryService.delete('tm_order_release_line').eq("order_release_id", or_id_list).execute();
+    $.queryService.delete('tm_order_release_line').in("order_release_id", or_id_list).execute();
     response.code = "none";
     //response.message =$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseCancel.back_success");
 }
