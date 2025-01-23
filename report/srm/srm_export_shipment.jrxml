@@ -33,13 +33,13 @@
 	<field name="supplier" class="java.lang.String">
 		<fieldDescription><![CDATA[供应商]]></fieldDescription>
 	</field>
-	<field name="source_location_name" class="java.lang.String">
+	<field name="source_destination" class="java.lang.String">
 		<fieldDescription><![CDATA[提货地址]]></fieldDescription>
 	</field>
 	<field name="total_weight" class="java.math.BigDecimal">
 		<fieldDescription><![CDATA[毛重(kg)]]></fieldDescription>
 	</field>
-	<field name="volume_per_pallet" class="java.math.BigDecimal">
+	<field name="volume_per_allet" class="java.math.BigDecimal">
 		<fieldDescription><![CDATA[体积(m³)]]></fieldDescription>
 	</field>
 	<field name="plastic_packaging_material" class="java.math.BigDecimal">
@@ -309,7 +309,7 @@
 					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{source_location_name}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{source_destination}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="720" y="0" width="70" height="20" uuid="66fcd7b8-7792-467f-b43a-3ff0908c175c">
@@ -337,7 +337,7 @@
 					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{volume_per_pallet}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{volume_per_allet}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="860" y="0" width="90" height="20" uuid="39395421-375a-423d-877e-95219690a743">

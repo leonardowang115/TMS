@@ -64,6 +64,9 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("volume_per_pallet",aux.volume_per_pallet);//单托体积
             lineMap.put("weight",aux.total_weight);//单个重量
             lineMap.put("weight_per_pallet",aux.total_weight);//单托重量
+            lineMap.put("length",aux.length);//长
+            lineMap.put("width",aux.width);//宽
+            lineMap.put("height",aux.height);//高
             lineMap.put("execute_bu","TBU");//默认bo
             lineMap.put("batch_no",aux.batch_no);//批次号
             lineMap.put("site_no",aux.site_no);//地块

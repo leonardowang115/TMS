@@ -78,7 +78,7 @@ httpHandlers.pack_information= {
               gkMap.put("batch_no",batchNo); //批次
               gkMap.put("site_no",siteNo); //地块
               gkMap.put("supplier",supplier); //供应商
-              gkMap.put("source_location_name",sourceLocationName); //提货地址
+              gkMap.put("source_destination",sourceLocationName); //提货地址(详细地址)
               gkMap.put("number",number); //集装箱/车数
               gkMap.put("equipment",equipment);//车型/箱型
               gkMap.put("package_type",packageType); //包装类型

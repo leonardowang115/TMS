@@ -23,6 +23,7 @@
         <string decimalPlaces="0" length="200" name="supplier" titleCode="model.tm_srm_shipment.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
         <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.tm_srm_shipment.source_location_id" primaryKey="false" verboseName="提货地址id"/>
         <string length="200" name="source_location_name" titleCode="model.tm_srm_shipment.source_location_name" nullable="true" primaryKey="false" verboseName="提货地址"/>
+        <string decimalPlaces="0" length="200" name="source_destination" nullable="true" titleCode="model.tm_srm_shipment.source_destination" primaryKey="false" verboseName="提货地址详情"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.tm_srm_shipment.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_srm_shipment.volume_per_pallet" nullable="true" primaryKey="false" verboseName="体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.tm_srm_shipment.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量"/>

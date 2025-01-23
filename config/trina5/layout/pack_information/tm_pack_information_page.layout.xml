@@ -10,7 +10,7 @@
           <lw-text name="batch_no"  title="批次号" titleCode="layout.tm_pack_information_page.field.batch_no" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
           <lw-text name="site_no"  title="地块" titleCode="layout.tm_pack_information_page.field.site_no" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
           <lw-text name="supplier"  title="供应商" titleCode="layout.tm_pack_information_page.field.supplier" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-          <lw-text name="source_location_name"  title="提货地址" titleCode="layout.tm_pack_information_page.field.source_location_name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+          <lw-text name="source_destination"  title="提货地址" titleCode="layout.tm_pack_information_page.field.source_destination" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
           <lw-text name="number"  title="车数" titleCode="layout.tm_pack_information_page.field.number" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
           <lw-text name="equipment"  title="车型" titleCode="layout.tm_pack_information_page.field.equipment" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
           <lw-text name="package_type"  title="包装类型" titleCode="layout.tm_pack_information_page.field.package_type" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>

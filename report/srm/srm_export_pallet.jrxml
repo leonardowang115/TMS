@@ -39,7 +39,7 @@
 	<field name="supplier" class="java.lang.String">
 		<fieldDescription><![CDATA[供应商]]></fieldDescription>
 	</field>
-	<field name="source_location_name" class="java.lang.String">
+	<field name="source_destination" class="java.lang.String">
 		<fieldDescription><![CDATA[提货地址]]></fieldDescription>
 	</field>
 	<field name="number" class="java.math.BigDecimal">
@@ -461,7 +461,7 @@
 					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{source_location_name}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{source_destination}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="810" y="0" width="70" height="20" uuid="90f5cea4-2ba9-4811-bc57-b9e32a99e636">

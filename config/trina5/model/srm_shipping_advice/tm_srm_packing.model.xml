@@ -41,10 +41,10 @@
         <choice choicesCategory="grant_status" decimalPlaces="0" length="100" name="grant_status" titleCode="model.tm_srm_packing.grant_status" nullable="true" primaryKey="false" verboseName="发放状态" defaultValue="未发放"/>
        <!--新增调拨-->
         <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.tm_srm_packing.source_location_id" primaryKey="false" verboseName="提货地址id"/>
-        <string decimalPlaces="0" length="200" name="source_location_code" nullable="true" titleCode="model.tm_srm_packing.source_location_code" primaryKey="false" verboseName="提货地址代码"/>
+        <string decimalPlaces="0" length="200" name="source_destination" nullable="true" titleCode="model.tm_srm_packing.source_destination" primaryKey="false" verboseName="提货地址代码"/>
 
         <string decimalPlaces="0" length="200" name="initial_address_id" nullable="true" titleCode="model.tm_srm_packing.initial_address_id" primaryKey="false" verboseName="原始提货地址id"/>
-        <string decimalPlaces="0" length="200" name="initial_address_code" nullable="true" titleCode="model.tm_srm_packing.initial_address_code" primaryKey="false" verboseName="原始提货地址代码"/>
+        <string decimalPlaces="0" length="200" name="initial_address_destination" nullable="true" titleCode="model.tm_srm_packing.initial_address_destination" primaryKey="false" verboseName="原始提货地址详情"/>
         <string decimalPlaces="0" length="200" name="initial_address_name" nullable="true" titleCode="model.tm_srm_packing.initial_address_name" primaryKey="false" verboseName="原始提货地址名称"/>
         <string decimalPlaces="0" length="200" name="initial_supplier" nullable="true" titleCode="model.tm_srm_packing.initial_supplier" primaryKey="false" verboseName="原始供应商NAME"/>
         <string decimalPlaces="0" length="200" name="initial_supplier_id" nullable="true" titleCode="model.tm_srm_packing.initial_supplier_id" primaryKey="false" verboseName="原始供应商ID"/>

@@ -311,6 +311,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
         stMap.put("supplier",rows.get(0).supplier);
         stMap.put("source_location_id",rows.get(0).source_location_id);
         stMap.put("source_location_name",rows.get(0).source_location_name);
+        stMap.put("source_destination",rows.get(0).source_destination);
         stMap.put("total_weight",weight);
         stMap.put("volume_per_pallet",volume);
         stMap.put("plastic_packaging_material",totleMaterial);
@@ -659,7 +660,9 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             stMap.put("project_name",first.project_name);
             stMap.put("batch_no",first.batch_no);
             stMap.put("supplier",first.supplier);
+            stMap.put("source_location_id",first.source_location_id);
             stMap.put("source_location_name",first.source_location_name);
+            stMap.put("source_destination",first.source_destination);
             stMap.put("total_weight",weight);
             stMap.put("volume_per_pallet",volume);
             stMap.put("plastic_packaging_material",totleMaterial);
@@ -796,8 +799,12 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
         }  
         //3、同时更新原托盘地址
          var addMap =common.hashMap();
-         addMap.put("initial_address_name",pat.source_location_name);//原始提货地址
-         addMap.put("source_location_name",aux.description);//调拨地址
+         addMap.put("initial_address_id",pat.source_location_id);//原始提货地址
+         addMap.put("initial_address_name",pat.source_location_name);
+         addMap.put("initial_address_destination",pat.source_destination);
+         addMap.put("source_location_id",aux.initial_address_id);//调拨地址
+         addMap.put("source_location_name",aux.initial_address_name);
+         addMap.put("source_destination",aux.description);
          addMap.put("supplier",aux.initial_supplier);//调拨
          addMap.put("initial_supplier",pat.supplier);//原始供应商
       $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("id", packId).update();
@@ -879,12 +886,12 @@ actions.srm_advice_delete = function($, namespace, request, response) {
             //如果等于调拨，则还原地址
             var addMap =common.hashMap();
                 addMap.put("initial_address_id",null);//原始提货地址
-                addMap.put("initial_address_code",null);//原始地址代码
+                addMap.put("initial_address_destination",null);//原始地址代码
                 addMap.put("initial_address_name",null);//原始地址名称
                 addMap.put("initial_supplier",null);//原始供应商
                 addMap.put("initial_supplier_id",null);//原始供应商ID
                 addMap.put("source_location_id",pat.source_location_id);//提货地址
-                addMap.put("source_location_code",pat.source_location_code);
+                addMap.put("source_destination",pat.source_destination);
                 addMap.put("source_location_name",pat.source_location_name);
                 addMap.put("supplier_id",pat.supplier_id);//供应商
                 addMap.put("supplier",pat.supplier);
@@ -1119,13 +1126,14 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("business_type",aux.business_type);//业务类型
             lineMap.put("shipping_advice_id",adviceDate.id);//发货通知id
             lineMap.put("shipping_advice_no",adviceDate.shipping_advice_no);//发货通知单号
-            lineMap.put("source_location_id",org.id);//提货地id
-            lineMap.put("source_location_name",org.name);//提货地名称
             lineMap.put("pallets",1);//总托数1
             lineMap.put("volume",aux.volume_per_pallet);//单个体积
             lineMap.put("weight",aux.total_weight);//单个重量
             lineMap.put("volume_per_pallet",aux.volume_per_pallet);//单托体积
             lineMap.put("weight_per_pallet",aux.total_weight);//单托重量
+            lineMap.put("length",aux.length);//长
+            lineMap.put("width",aux.width);//宽
+            lineMap.put("height",aux.height);//高
             lineMap.put("execute_bu","TBU");//默认bo
             lineMap.put("batch_no",aux.batch_no);//批次号
             lineMap.put("site_no",aux.site_no);//地块

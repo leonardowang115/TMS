@@ -39,7 +39,7 @@
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" name="zjOrderReleasePlanData" index="true" multiple="true" editColumn="true" viewColumn="false" enableSelectAll="true">
+    <list use="lw-list" name="zjOrderReleasePlanData" index="true" multiple="true" editColumn="true" viewColumn="false" height="300" enableSelectAll="true">
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_order_release_search.field.order_no" />
         <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态" titleCode="layout.tm_zj_order_release_search.field.confirm_status_label"/>
         <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_zj_order_release_search.field.dispatch_status_label"/>
@@ -117,4 +117,43 @@
         <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_zj_order_release_search.field.update_user_label"/>
     </list>
     <paging use="lw-paging" />
+
+    <div use="lw-tabs" colspan="24">
+        <lw-inner-search name="line" title="运输订单明细" query="tm_order_release_line_query" keyFields="order_line_no" loadData="true">
+            <dataset name="line" query="tm_order_release_line_query" master="true" dynamic="true">
+                <restriction order_release_id.in.1="!var a= $$.tm_zj_order_release_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
+             <field use="lw-list-label" width="120" name="order_line_no" title="行号" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
+                <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_order_release_search.field.pallet_number"/>
+                <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" titleCode="layout.tm_zj_order_release_search.field.srm_shipment_no"/>
+                <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" titleCode="layout.tm_zj_order_release_search.field.srm_box_no"/>
+                <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_order_release_search.field.batch_no"/>
+                <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_order_release_search.field.site_no"/>
+                <field use="lw-list-label" width="120" name="supplier" title="供应商" titleCode="layout.tm_zj_order_release_search.field.supplier"/>
+                <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_zj_order_release_search.field.source_location_name"/>
+                <field use="lw-list-label" width="150" name="initial_supplier" title="原始供应商" titleCode="layout.tm_zj_order_release_search.field.initial_supplier"/>
+                <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" titleCode="layout.tm_zj_order_release_search.field.initial_address_name"/>
+                <!-- <field use="lw-list-label" width="120" name="ac_set" title="结算公司" titleCode="layout.tm_zj_order_release_search.field.ac_set"/>
+                <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_zj_order_release_search.field.new_ac_set"/> -->
+                <field use="lw-list-label" width="120" name="execute_bu" title="BU" titleCode="layout.tm_zj_order_release_search.field.execute_bu"/>
+                <!-- <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_zj_order_release_search.field.inco_term"/> -->
+                <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_zj_order_release_search.field.package_type"/>
+                <field use="lw-list-label" width="120" name="weight_per_pallet" title="毛重(kg)" titleCode="layout.tm_zj_order_release_search.field.total_weight"/>
+                <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_zj_order_release_search.field.volume_per_pallet"/>
+                <field use="lw-list-label" width="120" name="length" title="长" titleCode="layout.tm_zj_order_release_search.field.unit_length"/>
+                <field use="lw-list-label" width="120" name="width" title="宽" titleCode="layout.tm_zj_order_release_search.field.unit_width"/>
+                <field use="lw-list-label" width="120" name="height" title="高" titleCode="layout.tm_zj_order_release_search.field.unit_height"/>
+                <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_zj_order_release_search.field.plastic_packaging_material"/>
+                <field use="lw-list-label" width="120" name="pallets" title="托盘数" titleCode="layout.tm_zj_order_release_search.field.pallets"/>
+                <field use="lw-list-label" width="120" name="sour__name" title="始发地" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
+                <field use="lw-list-label" width="120" name="sour__province" title="发货省份" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
+                <field use="lw-list-label" width="120" name="sour__city" title="发货城市" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
+                <field use="lw-list-label" width="120" name="sour__description" title="发货详细地址" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
+            </list>
+            <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+        </lw-inner-search>
+    </div>
 </layout>

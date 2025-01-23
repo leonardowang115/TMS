@@ -92,7 +92,7 @@ keyFields="shipment_no,batch_no" loadData="true">
         <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_srm_shipment_in_search.field.project_code" />
         <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipment_in_search.field.batch_no"/>
         <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_srm_shipment_in_search.field.supplier"/>
-        <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_srm_shipment_in_search.field.source_location_name"/>
+        <field use="lw-list-label" width="150" name="source_destination" title="提货地址" titleCode="layout.tm_srm_shipment_in_search.field.source_destination"/>
         <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_srm_shipment_in_search.field.total_weight"/>
         <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_srm_shipment_in_search.field.volume_per_pallet"/>
         <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_srm_shipment_in_search.field.plastic_packaging_material"/>
@@ -115,7 +115,7 @@ keyFields="shipment_no,batch_no" loadData="true">
                 <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipment_pallet_search.field.batch_no" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="site_no" title="地块" titleCode="layout.tm_srm_shipment_pallet_search.field.site_no" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_srm_shipment_pallet_search.field.supplier" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_srm_shipment_pallet_search.field.source_location_name" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="source_destination" title="提货地址" titleCode="layout.tm_srm_shipment_pallet_search.field.source_destination" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="number" title="集装箱/车数" titleCode="layout.tm_srm_shipment_pallet_search.field.number" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="equipment" title="车型/箱型" titleCode="layout.tm_srm_shipment_pallet_search.field.equipment" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_srm_shipment_pallet_search.field.package_type" ignoreNameCheck="true"/>
