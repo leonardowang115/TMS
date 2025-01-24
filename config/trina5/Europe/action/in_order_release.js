@@ -153,7 +153,6 @@ common.in_order_release_common = function ($, row, response) {
         var status = row.status == "New" ? "Released" : row.status;
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
     }
-    common.send_release_email_to_carrier($, row);
     return resultMap;
 }
 
@@ -171,6 +170,7 @@ actions.in_order_release = function ($, namespace, request, response) {
         else {
             throw resultMap.message;
         }
+        common.send_release_email_to_carrier($, row);
     });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
