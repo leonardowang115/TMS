@@ -424,6 +424,11 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("execute_bu",row.execute_bu)
     shipment_map.put("local_etd",row.early_pickup_date)
     shipment_map.put("inco_term",row.nco_term)
+    shipment_map.put("entry_ship_no",row.entry_ship_no) //进仓编号
+    shipment_map.put("booking_no",row.booking_no) //订舱号
+    shipment_map.put("hbl",row.hbl) //hbl
+    shipment_map.put("mbl",row.mbl) //mbl
+    shipment_map.put("ams_no",row.ams_no) //AMS单号
     return shipment_map
 }
 
@@ -561,6 +566,11 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("execute_bu",row.execute_bu)
     shipment_map.put("local_etd",row.early_pickup_date)
     shipment_map.put("inco_term",row.inco_term)
+    shipment_map.put("entry_ship_no",row.entry_ship_no) //进仓编号
+    shipment_map.put("booking_no",row.booking_no) //订舱号
+    shipment_map.put("hbl",row.hbl) //hbl
+    shipment_map.put("mbl",row.mbl) //mbl
+    shipment_map.put("ams_no",row.ams_no) //AMS单号
     return shipment_map
 }
 //运输订单-取消调度

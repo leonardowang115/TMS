@@ -2957,6 +2957,8 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("entry_ship_no",tmOrderBaseDataBase.entry_ship_no);//进仓编号
   order_release_map.put("carrier_no",tmOrderBaseDataBase.carrier_no);//代理单号
   order_release_map.put("ams_no",tmOrderBaseDataBase.ams_no);//AMS单号
+  order_release_map.put("hbl",tmOrderBaseDataBase.hbl);//hbl
+  order_release_map.put("mbl",tmOrderBaseDataBase.mbl);//mbl
   order_release_map.put("early_pickup_date",tmOrderBaseDataBase.early_pickup_date);//预计提货日期
   order_release_map.put("estimated_delivery_date",tmOrderBaseDataBase.estimated_delivery_time);//预计到达日期
   // order_release_map.put("driver_id",tmOrderBaseDataBase.driver_id);//司机ID
