@@ -79,12 +79,13 @@ httpHandlers.loading_results= {
             var podDate = $.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).findAll("id");
             //先插入签收回单表
             if(podDate.size()==0){
+               $.queryService.insert("tm_lw_pod",podMap);
                podId = podMap.id;//获取id
-               $.queryService.insert("tm_lw_pod",podDate);
             }else{
                podId= podDate.get(0).id;
-               $.queryService.createUpdate("tm_lw_pod").set(podDate).eq("pod_no", row.outNo).update(); 
+               $.queryService.createUpdate("tm_lw_pod").set(podMap).eq("pod_no", row.outNo).update(); 
             }
+            logger.info("podId=============="+podId)
             //2、出来签收托盘信息表
             var gkMap = common.hashMap();//反馈结果map
                gkMap.put("srm_num",row.srmNum);//上游单据号
@@ -114,8 +115,8 @@ httpHandlers.loading_results= {
             var loadingId;
             var data = $.queryService.select("tm_loading_result").eq("srm_num",row.srmNum).eq("lw_pod_id",podId).findAll("id");
              if(data.size()==0){
-               loadingId= gkMap.id;//获取id
                 $.queryService.insert("tm_loading_result",gkMap);
+                loadingId= gkMap.id;//获取id
 
              }else{
                loadingId= data.get(0).id;
@@ -135,6 +136,8 @@ httpHandlers.loading_results= {
                  lineMap.put("qty",row.qty);//出库数量
                  lineMap.put("net_weight",row.netWeight);//净重
                  lineMap.put("gross_weight",row.grossWeight);//毛重
+                 lineMap.put("execute_bu",head.executeBu); //BU
+                 lineMap.put("data_source","WMS");//数据来源
                  
              //====查询参与者联系人数据是否存在，根据手机号+客户参与者查询===
              var dataM = $.queryService.select("tm_loading_result_line").eq("line_id",row.lineId).eq("loading_result_id",loadingId).count();

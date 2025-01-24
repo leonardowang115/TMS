@@ -143,7 +143,7 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
             lineMap.put("sign_qty",signQty);//签收数量
             lineMap.put("product_code",line.product_code);//料号
             lineMap.put("product_name",line.product_name);//货物名称
-            lineMap.put("line_id",line.id);//物料id
+            lineMap.put("result_line_id",line.id);//物料id
          $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("id",line.id).update();
           
             lineMap.put("this_qty",line.this_qty);//本次签收数量
@@ -226,13 +226,16 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
   //===循环查询记录====
   rows.forEach(function(row){
        //查询出库下托盘物料明细，同时更新头上签收数据
-       var middleList=$.queryService.select("tm_sign_middle_relation").eq("shipment_status_id",row.id).findAll()
-       middleList.forEach(function(aux){
-         var liens=$.queryService.select("tm_loading_result_line").eq("id",aux.line_id).find()
-         var  qtys = liens.sign_qty-aux.qty;
-          if(qtys<0){qtys=0}
-           $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",qtys).eq("id",aux.line_id).update();
-       }) 
+       var middleList=$.queryService.select("tm_sign_middle_relation").eq("shipment_status_id",row.id).findAll();
+       if(middleList.size()>0){
+
+          middleList.forEach(function(aux){
+            var liens=$.queryService.select("tm_loading_result_line").eq("id",aux.result_line_id).find()
+            var  qtys = liens.sign_qty-aux.qty;
+            if(qtys<0){qtys=0}
+              $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",qtys).eq("id",aux.result_line_id).update();
+          }) 
+       }
        var map =common.hashMap();
        var podLits=$.queryService.select("tm_lw_pod").eq("id",row.out_bond_id).findAll()
        var totleQty = podLits.get(0).sign_qty-row.sign_qty;
@@ -271,7 +274,7 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
     //签收明细
       detalList.forEach(function(aux){
           aux.put("shipment_status_id",logMap.id);
-          aux.put("line_id",aux.line_id);//物料id
+          aux.put("result_line_id",aux.result_line_id);//物料id
           aux.put("qty",aux.this_qty);//记录本次签收数量
         $.queryService.insert("tm_sign_middle_relation", aux);  
       })
