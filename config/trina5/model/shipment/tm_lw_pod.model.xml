@@ -56,6 +56,9 @@
         <string decimalPlaces="0" length="150" name="driver_tel" titleCode="model.tm_lw_pod.driver_tel" nullable="true" primaryKey="false" verboseName="司机电话"/>
         <string length="200" name="booking_no" titleCode="model.tm_lw_pod.booking_no" nullable="true" primaryKey="false" verboseName="订舱号"/>
         <string length="200" name="pi_no" titleCode="model.tm_lw_pod.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
+        <string length="200" name="attribute1" titleCode="model.tm_lw_pod.attribute1" nullable="true" primaryKey="false" verboseName="备用字段1"/>
+        <string length="200" name="attribute2" titleCode="model.tm_lw_pod.attribute2" nullable="true" primaryKey="false" verboseName="备用字段2"/>
+        <string length="200" name="attribute3" titleCode="model.tm_lw_pod.attribute3" nullable="true" primaryKey="false" verboseName="备用字段3"/>
 
     </fields>
 </model>

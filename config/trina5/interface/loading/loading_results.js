@@ -11,7 +11,6 @@ httpHandlers.loading_results= {
         //返回报文map
         var respData = common.hashMap()
         try {
-            var map = common.hashMap();
             //获取上游IPAAS传输过来的装车结果信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
            //logger.info("==============jsonText================" + jsonText)
@@ -20,24 +19,49 @@ httpHandlers.loading_results= {
                throw "报文信息为空";
             }
             var rows = JSON.parse(jsonText);         
-            rows.forEach(function(row){
+            rows.forEach(function(head){
+            var hRepeatMap = {};
+
             //=========获取json中的参数============
-            if (common.isNullOrEmptyNew(row.syncIdentifier)) { throw "同步标识不能为空";} 
+            if (common.isNullOrEmptyNew(head.syncIdentifier)) { throw "同步标识不能为空";} 
+            if(common.isNullOrEmptyNew(head.shipmentNo)){
+               if(common.isNullOrEmptyNew(head.distributionMode)){ throw "运单号为空时，配送方式不能为空"; }
+               if(common.isNullOrEmptyNew(head.executeBu)){ throw "运单号为空时，BU不能为空";}
+               if(common.isNullOrEmptyNew(head.project)){ throw "运单号为空时，项目号不能为空";}
+               if(common.isNullOrEmptyNew(head.batchNo)){ throw "运单号为空时，批次号不能为空"; }
+               if(common.isNullOrEmptyNew(head.equipment)){  throw "运单号为空时，车型/箱型不能为空"; }
+               if(common.isNullOrEmptyNew(head.truckNo)){ throw "运单号为空时，车牌不能为空"; }
+               if(common.isNullOrEmptyNew(head.driverName)){ throw "运单号为空时，司机姓名不能为空"; }
+               if(common.isNullOrEmptyNew(head.driveTel)){ throw "运单号为空时，司机电话不能为空"; }
+            }
+         //查询运单号：
+         var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",head.shipmentNo).findAll("id");
+         var podMap = common.hashMap();//回单map
+            podMap.put("shipment_no",head.shipmentNo); //运单号
+            podMap.put("shipment_id",shipmentData.size()==0?"":shipmentData.get(0).id); //id
+            podMap.put("execute_bu",head.executeBu); 
+            podMap.put("distribution_mode",head.distributionMode); //配送方式
+            podMap.put("business_type",head.businessType); //业务类型
+            podMap.put("project",head.project); //项目号
+            podMap.put("batch_no",head.batchNo); //批次号
+            podMap.put("servprov_name",head.agent); //承运商
+            podMap.put("equipment",head.equipment);//车型/箱型
+            podMap.put("truck_no",head.truckNo);//车牌
+            podMap.put("driver_name",head.driverName); //司机姓名
+            podMap.put("driver_tel",head.driveTel); //司机电话
+            podMap.put("attribute1",head.attribute1); //备用字段
+            podMap.put("attribute2",head.attribute2); //备用字段
+            podMap.put("attribute3",head.attribute3);//备用字段
+
+          var DataList = head.data;//明细数据
+          DataList.forEach(function(row){
+            //无TMS运单号时,必填: 供应商包运;
             if(common.isNullOrEmptyNew(row.outNo)){ throw "出库单号不能为空";}
             if(common.isNullOrEmptyNew(row.palletNO)){  throw "上游单据号不能为空"; }
             if(common.isNullOrEmptyNew(row.lineId)){  throw "物料行号不能为空"; }
             if(common.isNullOrEmptyNew(row.productCode)){ throw "料号不能为空";}
             if(common.isNullOrEmptyNew(row.productName)){ throw "货物品名不能为空"; }
-            //无TMS运单号时,必填: 供应商包运;
-            if(common.isNullOrEmptyNew(row.shipmentNo)){
-               if(common.isNullOrEmptyNew(row.distributionMode)){ throw "运单号为空时，配送方式不能为空"; }
-               if(common.isNullOrEmptyNew(row.executeBu)){ throw "运单号为空时，BU不能为空";}
-               if(common.isNullOrEmptyNew(row.project)){ throw "运单号为空时，项目号不能为空";}
-               if(common.isNullOrEmptyNew(row.batchNo)){ throw "运单号为空时，批次号不能为空"; }
-               if(common.isNullOrEmptyNew(row.equipment)){  throw "运单号为空时，车型/箱型不能为空"; }
-               if(common.isNullOrEmptyNew(row.truckNo)){ throw "运单号为空时，车牌不能为空"; }
-               if(common.isNullOrEmptyNew(row.driverName)){ throw "运单号为空时，司机姓名不能为空"; }
-               if(common.isNullOrEmptyNew(row.driveTel)){ throw "运单号为空时，司机电话不能为空"; }
+            if(common.isNullOrEmptyNew(head.shipmentNo)){
                if(common.isNullOrEmptyNew(row.destLocationDetail)){ throw "运单号为空时，送货地详细地址不能为空";}
                if(common.isNullOrEmptyNew(row.packageType)){ throw "运单号为空时，包装类型不能为空"; }
                if(common.isNullOrEmptyNew(row.totalWeight)){ throw "运单号为空时，毛重不能为空"; }
@@ -45,48 +69,61 @@ httpHandlers.loading_results= {
                if(common.isNullOrEmptyNew(row.length)){ throw "运单号为空时，长不能为空"; }
                if(common.isNullOrEmptyNew(row.width)){ throw "运单号为空时，宽不能为空"; }
                if(common.isNullOrEmptyNew(row.height)){ throw "运单号为空时，高不能为空";}
+            }           
+           //===========更新标识信息，业务判断============
+            //1、出来回单信息表
+            podMap.put("pod_no",row.outNo); //回单信息
+            podMap.put("source_location_name",row.sourceLocationName); //始发地
+            podMap.put("dest_location_name",row.sourceLocationDetail); //目的地
+            var podId;
+            var podDate = $.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).findAll("id");
+            //先插入签收回单表
+            if(podDate.size()==0){
+               podId = podMap.id;//获取id
+               $.queryService.insert("tm_lw_pod",podDate);
+            }else{
+               podId= podDate.get(0).id;
+               $.queryService.createUpdate("tm_lw_pod").set(podDate).eq("pod_no", row.outNo).update(); 
             }
-         //===========更新标识信息，业务判断============
-        var gkMap = common.hashMap();//反馈结果map
-            gkMap.put("srm_num",row.srmNum);//上游单据号
-            gkMap.put("out_no",row.outNo);//出库单号
-            gkMap.put("pallet_no",row.palletNO);//上游单据号
-            gkMap.put("so",row.so);;//SO
-            gkMap.put("so_line",row.so_line);//SO行号
-            gkMap.put("shipper_no",row.shipperNo);//发货方
-            gkMap.put("source_location_name",row.sourceLocationName);//提货地名称
-            gkMap.put("source_location_detail",row.sourceLocationDetail);//提货地详细地址
-            gkMap.put("recipient_no",row.recipientNo);//收货方
-            gkMap.put("dest_location_name",row.destLocationName);//送货地名称
-            gkMap.put("dest_location_detail",row.destLocationDetail);//送货地详细地址
-            gkMap.put("package_type",row.packageType);//包装类型
-            gkMap.put("total_weight",row.totalWeight);//毛重
-            gkMap.put("volume_per_pallet",row.volumePerPallet);//体积
-            gkMap.put("length",row.length);//长
-            gkMap.put("width",row.width);//宽
-            gkMap.put("height",row.height);//高
-            gkMap.put("data_source","WMS");//数据来源
-            gkMap.put("execute_bu",row.executeBu); //BU
-            gkMap.put("shipment_no",row.shipmentNo); //运单号
-            gkMap.put("project",row.project); //项目号
-      
-            //查询运单号：
-            var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",row.shipmentNo).findAll("id");
-            gkMap.put("shipment_id",shipmentData.size()==0?"":shipmentData.get(0).id); //运单id
-            //====查询数据是否存在===
+            //2、出来签收托盘信息表
+            var gkMap = common.hashMap();//反馈结果map
+               gkMap.put("srm_num",row.srmNum);//上游单据号
+               gkMap.put("out_no",row.outNo);//出库单号
+               gkMap.put("pallet_no",row.palletNO);//上游单据号
+               gkMap.put("so",row.so);;//SO
+               gkMap.put("so_line",row.so_line);//SO行号
+               gkMap.put("shipper_no",row.shipperNo);//发货方
+               gkMap.put("source_location_name",row.sourceLocationName);//提货地名称
+               gkMap.put("source_location_detail",row.sourceLocationDetail);//提货地详细地址
+               gkMap.put("recipient_no",row.recipientNo);//收货方
+               gkMap.put("dest_location_name",row.destLocationName);//送货地名称
+               gkMap.put("dest_location_detail",row.destLocationDetail);//送货地详细地址
+               gkMap.put("package_type",row.packageType);//包装类型
+               gkMap.put("total_weight",row.totalWeight);//毛重
+               gkMap.put("volume_per_pallet",row.volumePerPallet);//体积
+               gkMap.put("length",row.length);//长
+               gkMap.put("width",row.width);//宽
+               gkMap.put("height",row.height);//高
+               gkMap.put("data_source","WMS");//数据来源
+               gkMap.put("execute_bu",head.executeBu); //BU
+               gkMap.put("shipment_no",head.shipmentNo); //运单号
+               gkMap.put("project",row.project); //项目号
+               gkMap.put("shipment_id",shipmentData.size()==0?"":shipmentData.get(0).id); //运单id
+               gkMap.put("project",head.project); //项目号
+               gkMap.put("lw_pod_id",podId); //回单主表ID
             var loadingId;
-            var data = $.queryService.select("tm_loading_result").eq("srm_num",row.srmNum).findAll("id");
+            var data = $.queryService.select("tm_loading_result").eq("srm_num",row.srmNum).eq("lw_pod_id",podId).findAll("id");
              if(data.size()==0){
                loadingId= gkMap.id;//获取id
                 $.queryService.insert("tm_loading_result",gkMap);
 
              }else{
                loadingId= data.get(0).id;
-               $.queryService.createUpdate("tm_loading_result").set(gkMap).eq("srm_num", row.srmNum).update(); 
+               $.queryService.createUpdate("tm_loading_result").set(gkMap).eq("srm_num", row.srmNum).eq("lw_pod_id",podId).update(); 
 
              }
              logger.info("loadingId=============="+loadingId)
-             //=========新建明细数据===========
+             //3、=========新建明细数据物料表===========
              var lineMap = common.hashMap();
                  lineMap.put("loading_result_id",loadingId);//头表id
                  lineMap.put("line_id",row.lineId);//物料行号
@@ -113,6 +150,7 @@ httpHandlers.loading_results= {
                 $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("line_id", row.lineId).eq("loading_result_id",loadingId).update(); 
              }     
          })
+      })  
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'success');

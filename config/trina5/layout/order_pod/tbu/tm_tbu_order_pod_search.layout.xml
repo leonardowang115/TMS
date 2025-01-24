@@ -6,6 +6,7 @@
         </fields>
     </dataset>
       <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+          <button title="测试签收下发WMS" use="lw-button" event="action" action="sign_result_to_wms_test" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true"  afterActionEvents="tm_tbu_order_pod_search.refresh" />
           <button title="下载POD" use="lw-button" event="action" action="tm_upload_pod_file" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true" permission="upload_pod_file" afterActionEvents="tm_tbu_order_pod_search.refresh" />
           <button title="整单签收" use="lw-button" event="action"  action="tbu_pod_all_sign" titleCode="button.tm_tbu_order_pod_search.tbu_pod_all_sign" dialogSize="small" checkRequired="true" afterActionEvents="tm_tbu_order_pod_search.refresh" >
             <lw-form datasetName="signDate">

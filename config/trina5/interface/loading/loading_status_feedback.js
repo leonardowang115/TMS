@@ -19,22 +19,22 @@ httpHandlers.loading_status_feedback= {
             if (common.isNullOrEmptyNew(jsonText)) {
                throw "报文信息为空";
             }
-            var row = JSON.parse(jsonText);     
-         
-            //=========获取json中的参数============
-            if (common.isNullOrEmptyNew(row.shipmentNo)) { throw "运单号不能为空";} 
-            if(common.isNullOrEmptyNew(row.status_num)){ throw "状态编号不能为空";}
+            var rows = JSON.parse(jsonText);         
+            rows.forEach(function(row){
+                 //=========获取json中的参数============
+                if (common.isNullOrEmptyNew(row.shipmentNo)) { throw "运单号不能为空";} 
+                if(common.isNullOrEmptyNew(row.statusNum)){ throw "状态编号不能为空";}
 
-            //====查询运单号：
-            var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",row.shipmentNo).find("id");
-             if(shipmentData==null){
-                 throw "该运单信息暂无数据";
-             }
-             var map = common.hashMap();
-                 map.put("wms_status",row.status_num);//状态编号(0表示可修改;1表示不可修改;)
-                 map.put("wms_reason",row.reason);//原因说明
-            $.queryService.createUpdate("tm_shipment").set(map).eq("shipment_no", row.shipmentNo).update(); 
-         
+                 //====查询运单号：
+                var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",row.shipmentNo).find("id");
+                if(shipmentData==null){
+                    throw "该运单信息暂无数据";
+                }
+                var map = common.hashMap();
+                    map.put("wms_status",row.statusNum);//状态编号(0表示可修改;1表示不可修改;)
+                    map.put("wms_reason",row.reason);//原因说明
+             $.queryService.createUpdate("tm_shipment").set(map).eq("shipment_no", row.shipmentNo).update(); 
+            });
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'success');

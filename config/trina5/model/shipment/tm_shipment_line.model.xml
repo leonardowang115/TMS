@@ -90,6 +90,9 @@
         <dateTime name="early_pickup_date" titleCode="model.tm_shipment_line.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
         <dateTime name="actual_arrival_time" titleCode="model.tm_shipment_line.actual_arrival_time" nullable="true" primaryKey="false" verboseName="实际到达时间"/>
         <string  length="10" name="pol_td" nullable="true" primaryKey="false" verboseName="始发地TD标识（1表示离开始发地）" defaultValue="0"/>
+        <string length="200" name="project_code" titleCode="model.tm_shipment_line.project_code" nullable="true" primaryKey="false" verboseName="项目编号"/>
+        <string length="200" name="project_name" titleCode="model.tm_shipment_line.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
+        <string length="200" name="pallet_number" titleCode="model.tm_shipment_line.pallet_number" nullable="true" primaryKey="false" verboseName="托盘号"/>
 
 
     </fields>
