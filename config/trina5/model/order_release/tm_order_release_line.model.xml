@@ -81,7 +81,6 @@
         <string decimalPlaces="0" length="200" name="initial_supplier" nullable="true" titleCode="model.tm_order_release_line.initial_supplier" primaryKey="false" verboseName="原始供应商"/>
         <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.tm_order_release_line.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量"/>
         <string length="200" name="package_type" titleCode="model.tm_order_release_line.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
-         <string length="200" name="supplier" titleCode="model.tm_order_release_line.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
-
+        <string length="200" name="supplier" titleCode="model.tm_order_release_line.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
     </fields>
 </model>

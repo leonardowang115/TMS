@@ -1,3 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="tm_order_release_line" name="tm_order_release_line_query" verboseName="tm_order_release_line_query" sql="">
+    <join fetch="code,name,description,province,city" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地ID"/>
+
 </query>
