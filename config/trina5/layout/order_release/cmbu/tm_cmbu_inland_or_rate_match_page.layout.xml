@@ -37,13 +37,13 @@
     <form use="lw-form" title=""  visibleJs="$.order_type =='国内组件'  ||  $.order_type =='国内料件'  " >
         <div use="lw-tabs">
 
-            <layout subDatasetName="rgLocalStandard1_search" name="rgLocalStandard1_search" title="国内大表格城市-城市" use="lw-inner-search" query="tm_basic_rate_query" keyFields="attribute11"   >
+            <layout subDatasetName="inland_city_to_city" name="inland_city_to_city" title="国内大表格城市-城市" use="lw-inner-search" query="tm_basic_rate_query" keyFields="rate_mark">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="chosenBuyRate" auxJs  ="var aux={};   aux.or_no=$$.tm_cmbu_inland_order_release_rate_match_page.order_no;aux"  actionTarget="selected" actionSingleSelection="true" permission="" >
+                    <button title="选定合同" use="lw-button" event="action" action="chosenBuyRate" auxJs  ="var aux={};   aux.or_no=$$.tm_cmbu_inland_or_rate_match_page.order_no;aux"  actionTarget="selected" actionSingleSelection="true" permission="" >
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
-                                if ($$.tm_cmbu_inland_order_release_rate_match_page.transport_mode == '1' && $$.tm_cmbu_inland_order_release_rate_match_page.inco_term == 'FOB' ) {
+                                if ($$.tm_cmbu_inland_or_rate_match_page.transport_mode == '1' && $$.tm_cmbu_inland_or_rate_match_page.inco_term == 'FOB' ) {
                                   ret = false
                                 }
                                 ret
