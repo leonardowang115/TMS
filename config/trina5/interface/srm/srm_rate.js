@@ -9,7 +9,7 @@ httpHandlers.srm_to_tms_rate= {
         var logger = common.getLogger("===========srm_to_tms_rate");
         var jsonText;//接收参数
        var respData = common.hashMap();//返回报文map
-       // try {
+        try {
             //获取上游SRM传输过来的费率信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             if (common.isNullOrEmptyNew(jsonText)) {
@@ -190,14 +190,14 @@ httpHandlers.srm_to_tms_rate= {
          httpResponse.addHeader('Content-Type', 'application/json');
          httpResponse.writer.println(common.toJson(respData));
             
-      /*} catch (e) {
+      } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             //构造返回数据
              respData.put("code","400");
              respData.put("data",'');
              respData.put("msg",'调用失败:'+e);
             httpResponse.writer.println(common.toJson(respData));
-        }*/
+        }
      //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","srm_to_tms_rate","SRM国内国际费率",jsonText,respData,"SRM")
    }
