@@ -878,6 +878,11 @@
   <choice category="or_generate_source" seq="100" value="bpm" label="发货通知" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="or_generate_source" seq="100" value="srm" label="srm发货通知" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="or_generate_source" seq="100" value="ob" label="基础订单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <!-- 基础订单生成来源 -->
+  <choice category="ob_generate_source" seq="100" value="input" label="人工导入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="ob_generate_source" seq="100" value="scp" label="SCP发货通知" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="ob_generate_source" seq="100" value="bpm" label="发货通知" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="ob_generate_source" seq="100" value="srm" label="srm发货通知" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 基础订单-进度更新可选择节点 -->
   <choice category="ob_progress_code" seq="1" value="booking_confirmed" label="订舱确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="ob_progress_code" seq="2" value="customs_clearance" label="清关完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
