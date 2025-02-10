@@ -1345,6 +1345,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
             orbMap.put("execute_bu","TBU");//默认bo
             orbMap.put("srm_shipment_no",row.shipment_no);//srm车次号
             orbMap.put("srm_box_no",row.srm_box_no);//虚拟箱号
+            orbMap.put("ob_generate_source","srm");//运输订单生成来源
          //===写入基础订单表===
           $.queryService.insert("tm_order_base", orbMap);  
           var upMap = common.hashMap();
@@ -1438,7 +1439,8 @@ actions.srm_cancel_create_order_base = function($, namespace, request, response)
          logger.info("orderBaseList=="+orderBaseList.size())
           orderBaseList.forEach(function(ob){
             var oreDate =$.queryService.select("tm_order_base").eq("id", ob.order_base_id).find();
-            if(oreDate!=null && oreDate.status!="new"){
+            logger.info("oreDate.status==="+oreDate.status)
+            if(oreDate!=null && (oreDate.status!="new" && oreDate.status!="release_cancel")){
                 var args= [oreDate.order_base_no];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.order_no", args, "默认内容");   
             }

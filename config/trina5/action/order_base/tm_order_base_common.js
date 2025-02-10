@@ -28,22 +28,37 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
         // 2、查询对应基础订单明细
         var linesData = $.queryService.select("tm_order_base_line").eq("order_base_id",row.id).findAll();
         if (linesData.size() > 0) {
-            // 3、循环基础订单明细
-            for (var j = 0; j < linesData.length; j++) {
-                // 4、分别回退至发货通知明细
-                var sal_item=$.queryService.select("tm_scp_shipping_advice_line").eq("id",linesData[j].shipping_advice_line_id).findAll()[0]
-                sal_item.put("released_qty",sal_item.released_qty-linesData[j].qty)
-                sal_item.put("unreleased_qty",sal_item.unreleased_qty+linesData[j].qty)
-                sal_item.put("released_pallets",sal_item.released_pallets-linesData[j].pallets)
-                sal_item.put("unreleased_pallets",sal_item.unreleased_pallets+common.isNullOrEmpty(linesData[j].pallets)?0:linesData[j].pallets)
-                logmsg("====要更新的item为"+common.toJson(sal_item))
-                $.queryService.update("tm_scp_shipping_advice_line",sal_item,"released_qty","unreleased_qty","released_pallets","unreleased_pallets");
+            //srm刪除
+            if(row.ob_generate_source=="srm"){
+                linesData.forEach(function(ob){
+                     //更新发放状态
+                    $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放")
+                          .eq("pallet_number", ob.pallet_number).eq("order_type",row.order_type).update();
+                 });
+              //删除料号明细
+              $.queryService.delete('tm_order_base_item').eq("order_base_id", row.id).execute();    
+              //更新车次表发放状态
+              $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放")
+                            .eq("shipment_no", row.srm_shipment_no).eq("order_type", row.order_type).update();
+            }else{
+               // 3、循环基础订单明细(非srm删除)
+                for (var j = 0; j < linesData.length; j++) {
+                    // 4、分别回退至发货通知明细
+                    var sal_item=$.queryService.select("tm_scp_shipping_advice_line").eq("id",linesData[j].shipping_advice_line_id).findAll()[0]
+                    sal_item.put("released_qty",sal_item.released_qty-linesData[j].qty)
+                    sal_item.put("unreleased_qty",sal_item.unreleased_qty+linesData[j].qty)
+                    sal_item.put("released_pallets",sal_item.released_pallets-linesData[j].pallets)
+                    sal_item.put("unreleased_pallets",sal_item.unreleased_pallets+common.isNullOrEmpty(linesData[j].pallets)?0:linesData[j].pallets)
+                    logmsg("====要更新的item为"+common.toJson(sal_item))
+                    $.queryService.update("tm_scp_shipping_advice_line",sal_item,"released_qty","unreleased_qty","released_pallets","unreleased_pallets");
 
-                // 5、记录发货通知gid
-                if (!shipping_advice_id_map[linesData[j].shipping_advice_id]) {
-                    shipping_advice_id_map[linesData[j].shipping_advice_id] = linesData[j].shipping_advice_id;
+                    // 5、记录发货通知gid
+                    if (!shipping_advice_id_map[linesData[j].shipping_advice_id]) {
+                        shipping_advice_id_map[linesData[j].shipping_advice_id] = linesData[j].shipping_advice_id;
+                    }
                 }
             }
+            
         }else {
             throw row.order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tmObReturnToSa.no_line_data");
         }
