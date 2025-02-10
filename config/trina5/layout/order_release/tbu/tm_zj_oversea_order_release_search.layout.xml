@@ -27,6 +27,11 @@
         </lw-date>
     </lw-quick-filter-form>
     <list use="lw-list" name="zjOverseaOrderReleaseData" index="true" multiple="true" editColumn="true" viewColumn="false" height="300" enableSelectAll="true">
+         <attribute name="selectedJs">
+            <![CDATA[
+            EventBus.$emit('line.refresh');
+            ]]>
+        </attribute>
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_oversea_order_release_search.field.order_no"/>
         <field use="lw-list-label" width="135" name="confirm_status_label" title="确认状态" titleCode="layout.tm_zj_oversea_order_release_search.field.confirm_status_label"/>
         <field use="lw-list-label" width="135" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_zj_oversea_order_release_search.field.dispatch_status_label"/>
