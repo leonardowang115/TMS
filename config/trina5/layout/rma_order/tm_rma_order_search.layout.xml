@@ -42,9 +42,9 @@
         </attribute>
         <field use="lw-list-label" width="130" name="release_order" title="SNID" titleCode="layout.tm_rma_order_search.field.release_order"/>
         <field use="lw-list-label" width="130" name="rma_no" title="RMA指令编号" titleCode="layout.tm_rma_order_search.field.rma_no"/>
-        <field use="lw-list-label" width="100" name="status_label" title="状态" titleCode="layout.tm_rma_order_search.field.status"/>
-        <field use="lw-list-label" width="100" name="is_cancel_label" title="是否取消" titleCode="layout.tm_rma_order_search.field.is_cancel"/>
-        <field use="lw-list-label" width="100" name="is_push_label" title="是否推送" titleCode="layout.tm_rma_order_search.field.is_push"/>
+        <field use="lw-list-label" width="100" name="status_label" title="状态" titleCode="layout.tm_rma_order_search.field.status_label"/>
+        <field use="lw-list-label" width="100" name="is_cancel_label" title="是否取消" titleCode="layout.tm_rma_order_search.field.is_cancel_label"/>
+        <field use="lw-list-label" width="100" name="is_push_label" title="是否推送" titleCode="layout.tm_rma_order_search.field.is_push_label"/>
         <field use="lw-list-label" width="100" name="is_status_label" title="状态返回WMS" titleCode="layout.tm_rma_order_search.field.is_status_label"/>
         <field use="lw-list-label" width="137" name="date" title="指令日期" titleCode="layout.tm_rma_order_search.field.date" type="datetime"/>
         <field use="lw-list-label" width="130" name="company" title="收货人全称" titleCode="layout.tm_rma_order_search.field.company" />
