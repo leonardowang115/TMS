@@ -133,16 +133,24 @@ common.in_order_release_common = function ($, row, response) {
     resultMap.message = "";
     if (row.lane_type == "direct" || row.lane_type == "Outbound") {
         var batch_check_map = common.order_batch_check($, row.order_no);
+        logmsg("==========batch_check_map======1==========" + batch_check_map)
         if (!batch_check_map.sucess) {
+          logmsg("==========batch_check_map======2==========" + batch_check_map)
             return batch_check_map;
         }
     }
     if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
         var so_check_map = common.order_so_qty_check($, row.order_no);
+        logmsg("==========so_check_map======1==========" + so_check_map)
         if (!so_check_map.sucess) {
+          logmsg("==========so_check_map======2==========" + so_check_map)
             return so_check_map;
         }
     }
+    // var testMap = common.hashMap();
+    // testMap.sucess = false;
+    // testMap.message = "111";
+    // return testMap;
     // 根据承运商判断，该承运商是否进行了接口对接，目前仅海航进行了对接
     var sys_line_cfg = common.external_interface_send_check($, "order_release", row.agent_name);
     if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release") {//接口发放
@@ -153,6 +161,7 @@ common.in_order_release_common = function ($, row, response) {
         var status = row.status == "New" ? "Released" : row.status;
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
     }
+    logmsg("==========send_release_email_to_carrier==========1=========")
     return resultMap;
 }
 
@@ -161,6 +170,7 @@ actions.in_order_release = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
+      row.is_can_direct = '1';
         var resultMap = common.in_order_release_common($, row, response);
         if (resultMap.sucess) {
             if (row.lane_type == "Outbound") {
@@ -171,6 +181,7 @@ actions.in_order_release = function ($, namespace, request, response) {
             throw resultMap.message;
         }
         common.send_release_email_to_carrier($, row);
+      $.queryService.createUpdate("in_order").set("is_can_direct", "1").eq("id", row.id).update();//更新是否可生成直发客户的运单
     });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
@@ -247,10 +258,12 @@ actions.in_order_cancel = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     rows.forEach(function (row) {
+      row.is_can_direct = '1';
         common.order_push_cancel_common($, row, response);
         if (row.lane_type == "Outbound") {
             common.cancel_transfer_order($, row, response);
         }
+      $.queryService.createUpdate("in_order").set("is_can_direct", "0").eq("id", row.id).update();//更新是否可生成直发客户的运单
     });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
@@ -314,6 +327,7 @@ common.order_data_toJson = function ($, request, data) {
     // var bodyArray = common.arrayList();
     // datas.forEach(function (data) {
     var row = common.hashMap();
+    row.isCanDirect = data.isCanDirect;
     row.isDelete = data.isDelete;
     row.orderNo = data.order_no;
     row.incoTerm = data.inco_term;
@@ -523,6 +537,7 @@ common.order_data_toJson_es_http = function ($, data) {
     // var bodyArray = common.arrayList();
     // datas.forEach(function (data) {
     var row = common.hashMap();
+    row.isCanDirect = data.isCanDirect;
     row.isDelete = data.isDelete;
     row.orderNo = data.order_no;
     row.incoTerm = data.inco_term;
@@ -660,8 +675,10 @@ common.order_data_toJson_es_http = function ($, data) {
 
 // 推送订单发放邮件给承运商
 common.send_release_email_to_carrier = function ($, row) {
+  logmsg("=======send_release_email_to_carrier=====")
     if (row) {
         var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
+        logmsg("=======agent_users.length=====" + agent_users.length)
         var tos = common.arrayList();//收件人邮箱列表
         agent_users.forEach(function (agent_user) {
             if (agent_user.email) {

@@ -18,7 +18,7 @@ httpHandlers.hih_to_tms_order_status= {
             if (common.isNullOrEmptyNew(jsonText)) {
                 throw "报文信息为空";
             }
-            var row = JSON.parse(jsonText);         
+            var row = JSON.parse(jsonText);
             //为空判断
             if(common.isNullOrEmptyNew(row.deliveryId)){
                throw "SNID不能为空";
@@ -42,17 +42,17 @@ httpHandlers.hih_to_tms_order_status= {
             var dataList = $.queryService.select("eu_rma_order").eq("release_order",deliveryId).ne("is_cancel","1").find();
              if(dataList ==null){
                 var args= [deliveryId];
-                throw "SNID["+deliveryId+"]不存在,请先下发订单"; 
+                throw "SNID["+deliveryId+"]不存在,请先下发订单";
              }else{
                 if(status=="Invalid"){
                   hihMap.put("is_cancel","1"); //取消状态，删除
                 }
                 if(dataList.status!="Completed"){
-                  $.queryService.createUpdate("eu_rma_order").set(hihMap).eq("release_order", deliveryId).ne("is_cancel","1").update(); 
+                  $.queryService.createUpdate("eu_rma_order").set(hihMap).eq("release_order", deliveryId).ne("is_cancel","1").update();
                 }else{
-                  throw "该订单已经完成,无法修改状态"; 
+                  throw "该订单已经完成,无法修改状态";
                 }
-             }   
+             }
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'success');
@@ -60,7 +60,7 @@ httpHandlers.hih_to_tms_order_status= {
          //返回报文
          httpResponse.addHeader('Content-Type', 'application/json');
          httpResponse.writer.println(common.toJson(respData));
-            
+
       } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             //构造返回数据
@@ -87,7 +87,7 @@ common.rma_order_status_forward_wms = function ($, orderList) {
    logger.info("===rma_order_status_forward_wms===");
      //循环获取数据
      orderList.forEach(function(aux){
-        var statusMap = common.hashMap();  
+        var statusMap = common.hashMap();
             statusMap.put("deliveryId",aux.release_order); //SNID
             statusMap.put("msg",aux.msg); //反馈信息描述
             statusMap.put("status",aux.status); //状态
@@ -97,14 +97,14 @@ common.rma_order_status_forward_wms = function ($, orderList) {
          var result = $.getSpringBean("AdapterProtocolService").output("", "order_status_forward_hih",statusMap);
          //var result='{"code":0,"msg":null,"data":{"code":0,"msg":"success"}}';
          logger.info("result==="+result);
-         result= JSON.parse(result);      
+         result= JSON.parse(result);
          if(result.code==0){
             result.code=200
-            $.queryService.createUpdate("eu_rma_order").set("is_status","1").eq("id", aux.id).update(); 
+            $.queryService.createUpdate("eu_rma_order").set("is_status","1").eq("id", aux.id).update();
          }
       //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_status_forward_wms","欧洲-RMA订单反馈转发WMS接口",common.toJson(statusMap),result,"WMS") 
-     });  
+     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_status_forward_wms","欧洲-RMA订单反馈转发WMS接口",common.toJson(statusMap),result,"WMS")
+     });
 }
 
 
@@ -128,7 +128,7 @@ httpHandlers.wms_to_tms_rma_order= {
            if (common.isNullOrEmptyNew(jsonText)) {
                throw "报文信息为空";
            }
-           var row = JSON.parse(jsonText);         
+           var row = JSON.parse(jsonText);
            //为空判断
            if(common.isNullOrEmptyNew(row.ReleaseOrder)){
                throw "SNID不能为空";
@@ -161,8 +161,8 @@ httpHandlers.wms_to_tms_rma_order= {
             if(data==0){
                $.queryService.insert("eu_rma_order",headMap);
             }else{
-               throw "SNID["+row.ReleaseOrder+"]已经存在，请勿重复传输";         
-             }       
+               throw "SNID["+row.ReleaseOrder+"]已经存在，请勿重复传输";
+             }
             //===明细===
             var ItemList = row.ItemList;//明细数据
             ItemList.forEach(function(aux){
@@ -171,7 +171,7 @@ httpHandlers.wms_to_tms_rma_order= {
                    detailMap.put("reservation_no",aux.ReservationNo); //RMA号
                    detailMap.put("product_type",aux.ProductType); //产品型号
                    detailMap.put("power",aux.Power); //单片瓦数
-                   detailMap.put("qty",aux.Qty); //片数  
+                   detailMap.put("qty",aux.Qty); //片数
                    detailMap.put("batch",aux.Batch); //batch号
                    detailMap.put("stock_type",aux.StockType); //仓库类型
                    detailMap.put("lock",aux.Lock); //货主
@@ -180,7 +180,7 @@ httpHandlers.wms_to_tms_rma_order= {
                    detailMap.put("amount",aux.Amount); //总金额
                    detailMap.put("currency",aux.Currency); //币种
                    detailMap.put("rma_order_id",headMap.id); //主从表关联
-                   
+
                   //====查询订单数据是否存在===
                  //var data = $.queryService.select("eu_rma_order_line").eq("batch",aux.Batch).eq("rma_order_id",headMap.id).count();
                   $.queryService.insert("eu_rma_order_line",detailMap);
@@ -192,7 +192,7 @@ httpHandlers.wms_to_tms_rma_order= {
         //返回报文
         httpResponse.addHeader('Content-Type', 'application/json');
         httpResponse.writer.println(common.toJson(respData));
-           
+
      } catch (e) {
            logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
            //构造返回数据
@@ -221,7 +221,7 @@ common.rma_order_forward_hih = function ($, orderList) {
      //循环获取数据
       for(var i=0; i<orderList.size();i++){
          var row = orderList.get(i);
-        var shipmentMap = common.hashMap(); 
+        var shipmentMap = common.hashMap();
         var goodList = common.arrayList();
             shipmentMap.put("ReleaseOrder",row.release_order); //SNID
             shipmentMap.put("RMANo",row.rma_no); //RMA指令编号
@@ -238,16 +238,16 @@ common.rma_order_forward_hih = function ($, orderList) {
             shipmentMap.put("Country",row.country); //国家
             shipmentMap.put("Email",row.email); //电子邮箱
 
-            //====明细========    
+            //====明细========
             //根据运单信息查询运单明细
             var lineDate = $.queryService.select("eu_rma_order_line").eq("rma_order_id", row.id).findAll();
             lineDate.forEach(function(aux){
-              var lineMap = common.hashMap();  
+              var lineMap = common.hashMap();
                   lineMap.put("WorkOrderID",aux.work_order_id); //工单号
                   lineMap.put("ReservationNo",aux.reservation_no); //RMA号
                   lineMap.put("ProductType",aux.product_type); //产品型号
                   lineMap.put("Power",aux.power); //单片瓦数
-                  lineMap.put("Qty",aux.qty); //片数  
+                  lineMap.put("Qty",aux.qty); //片数
                   lineMap.put("Batch",aux.batch); //batch号
                   lineMap.put("StockType",aux.stock_type); //仓库类型
                   lineMap.put("Lock",aux.lock); //货主
@@ -265,7 +265,7 @@ common.rma_order_forward_hih = function ($, orderList) {
          result= JSON.parse(result);
          if(result.status==200){
             result.code=200
-            $.queryService.createUpdate("eu_rma_order").set("is_push","1").eq("id", row.id).update(); 
+            $.queryService.createUpdate("eu_rma_order").set("is_push","1").eq("id", row.id).update();
          }
          if(result.errcode==403){
             //重新获取token,调用接口
@@ -274,8 +274,8 @@ common.rma_order_forward_hih = function ($, orderList) {
            $.queryService.createUpdate("adapter_token").set("token",resultToken.SignToken).eq("title", "RMA海航Token").update();
          }
       //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",common.toJson(shipmentMap),result,"HIH")       
-     };  
+     common.insertInterfaceLogCommon ($,"tm_interface_log","rma_order_wms_interface","欧洲-RMA订单转发海航接口",common.toJson(shipmentMap),result,"HIH")
+     };
 
 }
 
@@ -306,7 +306,7 @@ common.hih_rma_token = function ($) {
            tokenMap.title = "RMA海航Token";
            tokenMap.token = token;
          $.queryService.insert("adapter_token", tokenMap); // 插入数据
-   
+
        return token;
    }
 }
@@ -330,7 +330,7 @@ tasks.hih_rma_status_task = function ($, taskContext, args) {
  }
  tasks.hih_rma_status_task.transaction = true;//加入事务控制
 
- 
+
 /**
 * 发送RMA--》重新发送RMA海航
 * @param $

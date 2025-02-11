@@ -437,8 +437,9 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
                 common.update_order_total($, rowOrderNew);
                 //   更新国内运单数据的欧洲订单号字段
                 $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).update();
-                if (rowOrderNew.agent_name) {
+                if (rowOrderNew.id) {
                     common.in_order_release_common($, rowOrderNew, null);
+                    common.send_release_email_to_carrier($, rowOrderNew);
                 }
             }
         } else {
@@ -683,8 +684,9 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 common.update_order_total($, rowOrderNew);
                 //   更新国内运单数据的欧洲订单号字段
                 $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).update();
-                if (rowOrderNew.agent_name) {
+                if (rowOrderNew.id) {
                     common.in_order_release_common($, rowOrderNew, null);
+                    common.send_release_email_to_carrier($, rowOrderNew);
                 }
             }
         } else {
