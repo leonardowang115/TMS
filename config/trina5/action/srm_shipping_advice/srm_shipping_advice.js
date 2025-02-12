@@ -400,6 +400,17 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
    //根据车次号，把托盘信息进行分组；
     var grouped = {};
     rows.forEach(function(item) {
+        //查询调拨是否已经生成
+       var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", item.pallet_number)
+                          .eq("business_type","调拨业务").count();
+        //判断该托盘是否已经生成调拨
+        if(shippList>0){
+            var args =[item.pallet_number];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.db", args, "默认内容"); 
+        }
+        if(shippList>0){
+            
+        }               
         var shipmentNo = item.srm_shipment_no;
         if (!grouped[shipmentNo]) {
             grouped[shipmentNo] = { 

@@ -382,7 +382,6 @@
         <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_tbu_inland_order_base_search_head.field.cost_center"/>
         <field use="lw-list-label" width="100" name="quotation_form_label" title="报价形式" titleCode="layout.tm_tbu_inland_order_base_search_head.field.quotation_form_label"/>
         <field use="lw-list-label" width="100" name="transport_mode_label" title="运输方式" titleCode="layout.tm_tbu_inland_order_base_search_head.field.transport_mode_label"/>
-        <field use="lw-list-label" width="125" name="multimodal_transport_label" title="MODE(多式联运)" titleCode="layout.tm_tbu_inland_order_base_search_head.field.multimodal_transport_label"/>
         <field use="lw-list-label" width="125" name="opi_number" title="OPI NO." titleCode="layout.tm_tbu_inland_order_base_search_head.field.opi_number"/>
         <field use="lw-list-label" width="125" name="log_work_group" title="物流工作组" titleCode="layout.tm_tbu_inland_order_base_search_head.field.log_work_group"/>
         <field use="lw-list-label" width="125" name="is_miscellaneous_transport_label" title="是否杂项" titleCode="layout.tm_tbu_inland_order_base_search_head.field.is_miscellaneous_transport_label" />
