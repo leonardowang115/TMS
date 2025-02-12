@@ -118,26 +118,41 @@ actions.tm_inland_order_release_filter_rate = function($,namespace, request, res
         throw '该功能不支持全选操作'
     }
     logmsg("=====勾选订单bu为"+row.execute_bu)
-    var list=common.tm_inland_rate_mate($,row,common.hashMap(),true)
-    logmsg("=====费率列表为"+common.toJson(list))
-    var count=1;
-    list.forEach(function (item) {
-        item.put("_TX_CODE","I")
-        item.put("seq_id",count)
-        count++
-    })
-    response.setCode('dataset')
-    response.appendCode('raw_event')
-    response.appendData({
-        'name': 'inland_rate_data',
-        'value': {
-            rows: list
+    if('CMBU'.equals(row.execute_bu)){
+        //组件的使用单独的筛选费率页面
+        var order_release_id_str=''
+        rows.forEach(function (row){
+            order_release_id_str+=row.id+"&"
+        })
+        order_release_id_str=order_release_id_str.substring(0,order_release_id_str.length-1)
+        var url = "/#/l/tm_cmbu_inland_or_rate_match_page/edit?id="+order_release_id_str;
+        response.code = "open";
+        response.data = {
+            url: url
         }
-    })
-    response.appendData(common.arrayList({
-        'rawEventName': 'inland_rate_data.showDialog',
-        'rawEventData': 'data'
-    }))
+    }else{
+        //构造数据
+        var list=common.tm_inland_rate_mate($,row,common.hashMap(),true)
+        logmsg("=====费率列表为"+common.toJson(list))
+        var count=1;
+        list.forEach(function (item) {
+            item.put("_TX_CODE","I")
+            item.put("seq_id",count)
+            count++
+        })
+        response.setCode('dataset')
+        response.appendCode('raw_event')
+        response.appendData({
+            'name': 'inland_rate_data',
+            'value': {
+                rows: list
+            }
+        })
+        response.appendData(common.arrayList({
+            'rawEventName': 'inland_rate_data.showDialog',
+            'rawEventData': 'data'
+        }))
+    }
 
 }
 //国内费率匹配
