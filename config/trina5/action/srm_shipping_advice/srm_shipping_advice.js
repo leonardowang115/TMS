@@ -771,7 +771,17 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
       head.put("order_type","国内支架");//国际变成国内
    }
      head.put("business_type","调拨业务");//业务变成调拨
-    // head.put("id",null);
+    //一个正常业务单子可以生成多个调拨单，即调拨单号不能重复。加上-1、-2区分
+    var shippingNo= head.shipping_advice_no;
+    var markList=$.queryService.select("tm_srm_shipping_advice").llike("shipping_advice_no", shippingNo+"-").orderBy("shipping_advice_no", "DESC").findAll("shipping_advice_no");
+    if (markList.length > 0) {
+        var markDate = markList[0].shipping_advice_no.toString().split('-');
+        var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+            rateMarkId = shippingNo+'-' + common.PrefixInteger(markIndex,2);
+         head.put("shipping_advice_no", rateMarkId);
+      }else {
+        head.put("shipping_advice_no", shippingNo+"-01");
+      }
     adMap.putAll(head);
     adMap.put("id",null);
     //1、插入头数据
@@ -793,6 +803,11 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
 
      //写入调拨明细
      listAll.forEach(function(pat){
+         //判断是否已经发放
+        if(pat.grant_status=="已发放"){
+            var args =[pat.pallet_number];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.grant", args, "默认内容"); 
+        }
         var packId = pat.id;
           //查询调拨是否已经生成
        var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).
