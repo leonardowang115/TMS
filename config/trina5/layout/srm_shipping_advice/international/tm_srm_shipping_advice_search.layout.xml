@@ -177,7 +177,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
         <field use="lw-list-label" width="120" name="est_containers" title="合同预估箱量" titleCode="layout.tm_srm_shipping_advice_search.field.est_containers"/>
         <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_srm_shipping_advice_search.field.sales_route"/>
         <field use="lw-list-label" width="120" name="totle_weight" title="总毛重(kg)" titleCode="layout.tm_srm_shipping_advice_search.field.totle_weight"/>
-        <field use="lw-list-label" width="120" name="total_volume" title="总体积(cm³)" titleCode="layout.tm_srm_shipping_advice_search.field.total_volume"/>
+        <field use="lw-list-label" width="120" name="total_volume" title="总体积(m³)" titleCode="layout.tm_srm_shipping_advice_search.field.total_volume"/>
         <field use="lw-list-label" width="120" name="totle_plastic_packaging" title="总塑料包材含量" titleCode="layout.tm_srm_shipping_advice_search.field.totle_plastic_packaging"/>
         <field use="lw-list-label" width="150" name="remark" title="备注" titleCode="layout.tm_srm_shipping_advice_search.field.remark"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_srm_shipping_advice_search.field.insert_date" type="datetime"/>
