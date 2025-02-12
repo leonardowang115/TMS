@@ -290,13 +290,13 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
       //判断是否存在该车次信息:箱号唯一;20250117
       var data =$.queryService.select("tm_srm_shipment").eq("box_code", boxNo).eq("order_type",rows.get(0).order_type).findAll();
       if(data.size()>1){
-          var args =[key];
+          var args =[boxNo];
           throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.only", args, "默认内容"); 
       }
        //判断该虚拟箱号是否已经发放
        if(data.size()>0 && data.get(0).grant_status=="已发放"){
-        var args =[key];
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.grant", args, "默认内容"); 
+        var args =[boxNo];
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.grant", args, "默认内容"); 
       }
       var Mid,shipmentNo;
       if(data.size()>0){
