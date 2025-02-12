@@ -14,11 +14,11 @@
           <lw-text name="number"  title="车数" titleCode="layout.tm_pack_information_page.field.number" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
           <lw-text name="equipment"  title="车型" titleCode="layout.tm_pack_information_page.field.equipment" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
           <lw-text name="package_type"  title="包装类型" titleCode="layout.tm_pack_information_page.field.package_type" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-          <lw-text name="total_weight"  title="毛重" titleCode="layout.tm_pack_information_page.field.total_weight" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-          <lw-text name="volume_per_pallet"  title="体积" titleCode="layout.tm_pack_information_page.field.volume_per_pallet" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-          <lw-text name="length"  title="长" titleCode="layout.tm_pack_information_page.field.length" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-          <lw-text name="width"  title="宽" titleCode="layout.tm_pack_information_page.field.width" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
-          <lw-text name="height" title="高" titleCode="layout.tm_pack_information_page.field.height" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="total_weight"  title="毛重(kg)" titleCode="layout.tm_pack_information_page.field.total_weight" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="volume_per_pallet"  title="体积(m³)" titleCode="layout.tm_pack_information_page.field.volume_per_pallet" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="length"  title="长(mm)" titleCode="layout.tm_pack_information_page.field.length" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="width"  title="宽(mm)" titleCode="layout.tm_pack_information_page.field.width" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
+          <lw-text name="height" title="高(mm)" titleCode="layout.tm_pack_information_page.field.height" labelWidth="90px" colspan="6" required="false" enabledJs="true"/>
           <lw-text name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_pack_information_page.field.plastic_packaging_material" labelWidth="90px" colspan="6"  enabledJs="true"/>
       </lw-form>
     </lw-tabs>
