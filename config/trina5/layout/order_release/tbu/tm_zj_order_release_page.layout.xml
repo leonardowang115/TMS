@@ -8,7 +8,7 @@
         <hr colspan="24"/>
         <lw-empty colspan="24"/>
         <lw-text name="order_no" title="订单号"  titleCode="layout.tm_zj_order_release_page.field.order_no" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
-        <lw-select name="channel" title="销售类型" titleCode="layout.tm_zj_order_release_page.field.channel" colspan="6" labelWidth="90px" enabled="false" required="true" category="support_sales_type" defaultValue="new"/>
+        <lw-select name="channel" title="销售类型" titleCode="layout.tm_zj_order_release_page.field.channel" colspan="6" labelWidth="90px" enabled="false"  category="support_sales_type" defaultValue="new"/>
         <lw-text name="clearing_company" title="结算公司" titleCode="layout.tm_zj_order_release_page.field.clearing_company" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
         <lw-text name="quotation_form_label" title="报价形式" titleCode="layout.tm_zj_order_release_page.field.quotation_form_label" colspan="6" labelWidth="90px"  enabledByStatus="new"/>
         <lw-text name="quarter" title="Quarter" titleCode="layout.tm_zj_order_release_page.field.quarter" colspan="6" labelWidth="90px"  enabledByStatus="new"/>

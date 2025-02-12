@@ -301,6 +301,9 @@
                 <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_order_release_search.field.site_no"/>
                 <field use="lw-list-label" width="120" name="supplier" title="供应商" titleCode="layout.tm_zj_order_release_search.field.supplier"/>
                 <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" titleCode="layout.tm_zj_order_release_search.field.source_location_name"/>
+                 <field use="lw-list-label" width="120" name="sour__province" title="提货省份" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
+                <field use="lw-list-label" width="120" name="sour__city" title="提货城市" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
+                <field use="lw-list-label" width="120" name="sour__description" title="提货详细地址" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
                 <field use="lw-list-label" width="150" name="initial_supplier" title="原始供应商" titleCode="layout.tm_zj_order_release_search.field.initial_supplier"/>
                 <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" titleCode="layout.tm_zj_order_release_search.field.initial_address_name"/>
                 <!-- <field use="lw-list-label" width="120" name="ac_set" title="结算公司" titleCode="layout.tm_zj_order_release_search.field.ac_set"/>
@@ -316,9 +319,6 @@
                 <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_zj_order_release_search.field.plastic_packaging_material"/>
                 <field use="lw-list-label" width="120" name="pallets" title="托盘数" titleCode="layout.tm_zj_order_release_search.field.pallets"/>
                 <!-- <field use="lw-list-label" width="120" name="sour__name" title="始发地" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/> -->
-                <field use="lw-list-label" width="120" name="sour__province" title="发货省份" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
-                <field use="lw-list-label" width="120" name="sour__city" title="发货城市" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
-                <field use="lw-list-label" width="120" name="sour__description" title="发货详细地址" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
         </lw-inner-search>

@@ -135,8 +135,10 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    //===循环处理车次信息====
+     var groupMap =common.hashMap();
+    //===循环处理基础信息====
     rows.forEach(function(row){
+        
          //根据基础订单查询明细托盘数据
          var dataList =$.queryService.select("tm_order_base_line").eq("order_base_id", row.id).findAll();
         //调用生成运输订单公共方法

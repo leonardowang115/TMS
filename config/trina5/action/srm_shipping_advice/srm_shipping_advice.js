@@ -1341,7 +1341,7 @@ actions.srm_cancel_create_order_db = function($, namespace, request, response) {
   
 /**
 * srm发放基础订单
-* 描述: 选择车次信息,根据srm车次信息进行发放,生成基础订单(仅限国际生成order_base);多个车次生成一个运输订单(2025/2/12调整)
+* 描述: 选择车次信息,根据srm车次信息进行发放,生成基础订单(仅限国际生成order_base);多个车次生成一个基础订单(2025/2/12调整)
 * @param $
 * @auth hss 20241223
 */
