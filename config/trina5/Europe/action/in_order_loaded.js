@@ -624,7 +624,8 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
       var insertFileList = inOrderIdGetNewSfFileMap.get(key);
       var repeatabilityCheckMap = common.hashMap();
       for (var i = 0; i < insertFileList.length; i++) {
-        if (!repeatabilityCheckMap.get(insertFileList[i].file_url)) {
+        if (!repeatabilityCheckMap.get(insertFileList[i].file_url) && repeatabilityCheckMap.get(insertFileList[i].file_url) != 0) {
+        // if (!repeatabilityCheckMap.get(insertFileList[i].file_url)) {
           repeatabilityCheckMap.put(insertFileList[i].file_url,i);
           insertFileList[i].put("order_id",key)
           insertFileList[i].put("order_no",inOrderHead.order_no)
