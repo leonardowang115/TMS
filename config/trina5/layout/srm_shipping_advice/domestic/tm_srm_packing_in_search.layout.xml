@@ -24,7 +24,7 @@ keyFields="order_no,pallet_number" loadData="true" >
                 ]]>
             </attribute>
              <lw-form>
-               <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_packing_in_search.field.box_no"/>
+               <field colspan="18" name='box_no'  title="虚拟车号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_packing_in_search.field.box_no"/>
              </lw-form>
           </item>
          <item title="取消车次"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_in_search.refresh,tm_srm_shipment_in_search.refresh"

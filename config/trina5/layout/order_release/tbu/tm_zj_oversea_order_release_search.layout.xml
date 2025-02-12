@@ -310,7 +310,7 @@
                 <field use="lw-list-label" width="120" name="height" title="高" titleCode="layout.tm_zj_oversea_order_release_search.field.unit_height"/>
                 <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_zj_oversea_order_release_search.field.plastic_packaging_material"/>
                 <field use="lw-list-label" width="120" name="pallets" title="托盘数" titleCode="layout.tm_zj_oversea_order_release_search.field.pallets"/>
-                <field use="lw-list-label" width="120" name="sour__name" title="始发地" titleCode="layout.tm_zj_oversea_order_release_search.field.order_line_no"/>
+                <!-- <field use="lw-list-label" width="120" name="sour__name" title="始发地" titleCode="layout.tm_zj_oversea_order_release_search.field.order_line_no"/> -->
                 <field use="lw-list-label" width="120" name="sour__province" title="发货省份" titleCode="layout.tm_zj_oversea_order_release_search.field.order_line_no"/>
                 <field use="lw-list-label" width="120" name="sour__city" title="发货城市" titleCode="layout.tm_zj_oversea_order_release_search.field.order_line_no"/>
                 <field use="lw-list-label" width="120" name="sour__description" title="发货详细地址" titleCode="layout.tm_zj_oversea_order_release_search.field.order_line_no"/>

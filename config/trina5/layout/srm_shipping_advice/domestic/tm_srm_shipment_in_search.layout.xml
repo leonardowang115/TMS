@@ -10,7 +10,7 @@ keyFields="shipment_no,batch_no" loadData="true">
             titleCode="layout.tm_srm_shipment_in_search.button.srm_grant_create_order" /> 
         <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_in_search.refresh"
             titleCode="layout.tm_srm_shipment_in_search.button.srm_cancel_create_order" /> 
-        <button title="调整虚拟箱号" use="lw-button"  event="action" action="srm_creat_boxcode" dialogSize="tiny" afterActionEvents="isMerge.click"
+        <button title="调整虚拟车号" use="lw-button"  event="action" action="srm_creat_boxcode" dialogSize="tiny" afterActionEvents="isMerge.click"
             titleCode="layout.tm_srm_shipment_in_search.button.srm_creat_boxcode"  checkRequired="true"> 
             <attribute name="enabledJs">
                 <![CDATA[
@@ -29,7 +29,7 @@ keyFields="shipment_no,batch_no" loadData="true">
                 ]]>
             </attribute> 
              <lw-form>
-             <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_in_search.field.box_no" required="true"/>
+             <field colspan="18" name='box_no'  title="虚拟车号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_in_search.field.box_no" required="true"/>
            </lw-form>
          </button>  
         <button name="isMerge" title="是否合并" use="lw-button"  titleCode="layout.tm_srm_shipment_out_search.button.isMerge" showJs="false" > 
@@ -47,7 +47,7 @@ keyFields="shipment_no,batch_no" loadData="true">
                 ]]>
             </attribute>
          </button>
-         <button name="mergeBox" title="合并虚拟箱号" use="lw-button"  event="action" action="srm_update_boxcode" dialogSize="tiny" confirmMessage="已存在该箱号，确定合并虚拟箱号吗！" showJs="false" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
+         <button name="mergeBox" title="合并虚拟车号" use="lw-button"  event="action" action="srm_update_boxcode" dialogSize="tiny" confirmMessage="已存在该箱号，确定合并虚拟箱号吗！" showJs="false" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
           titleCode="layout.tm_srm_shipment_out_search.button.srm_update_boxcode" > 
              <attribute name="auxJs">
                   <![CDATA[
@@ -57,7 +57,7 @@ keyFields="shipment_no,batch_no" loadData="true">
                   ]]>
                </attribute>
          </button>
-          <button name="updateBox" title="修改虚拟箱号" use="lw-button" event="action" action="srm_update_boxcode"  showJs="false" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh" 
+          <button name="updateBox" title="修改虚拟车号" use="lw-button" event="action" action="srm_update_boxcode"  showJs="false" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh" 
           titleCode="layout.tm_srm_shipment_out_search.button.srm_update_boxcode">
               <attribute name="auxJs">
                 <![CDATA[
@@ -90,7 +90,7 @@ keyFields="shipment_no,batch_no" loadData="true">
         </attribute>
        </button>
         <field use="lw-list-label" width="150" name="shipment_no" title="系统单号" titleCode="layout.tm_srm_shipment_in_search.field.shipment_no" />
-        <field use="lw-list-label" width="130" name="box_code" title="虚拟箱号" titleCode="layout.tm_srm_shipment_in_search.field.box_code">
+        <field use="lw-list-label" width="130" name="box_code" title="虚拟车号" titleCode="layout.tm_srm_shipment_in_search.field.box_code">
            <attribute name="titleJs">
                 <![CDATA[
                 	var title =  "虚拟车号";
