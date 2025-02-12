@@ -2655,9 +2655,6 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
   // }
 
   //1.12、多式联运----去除数据有效性校验？
-  if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.multimodal_transport)) {
-    throw 'MODE(多式联运)不能为空'
-  }
   // else {
   //   var multimodal_transport_check_list = common.arrayList();
   //   if (!check_map.multimodal_transport) {

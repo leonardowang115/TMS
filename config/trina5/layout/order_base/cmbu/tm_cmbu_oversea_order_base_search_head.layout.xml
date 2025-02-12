@@ -110,107 +110,6 @@
                 </attribute>
             </button>
         </button>
-        <button title="国内订单发放" use="lw-button-group">
-            <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_cmbu_oversea_order_base_search_head.refresh,line1.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
-                rows.forEach(function(row){
-                  if(row.order_type.indexOf('国内') < 0){
-                    ena = false;
-                  }
-                  if(row.order_type != rows[0].order_type){
-                    ena = false;
-                  }
-                  if(row.status == 'released'){
-                    ena = false;
-                  }
-                })
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-            <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_cmbu_oversea_order_base_search_head.refresh,line1.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
-                  if(rows.length > 1){
-                    ena = false;
-                  }else if(rows.length == 1){
-                    if(rows[0].status == 'released'){
-                      ena = false;
-                    }
-                    if(rows[0].order_type.indexOf('国内') < 0){
-                      ena = false;
-                    }
-                  }
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-            <button title="按车次发放" use="lw-button-group-item" event="action" permission="tmObInlandReleaseToOrByModelOpenPanel" action="tmObInlandReleaseToOrByModelOpenPanel" dialogSize="tiny" afterActionEvents="">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
-                if(rows.length > 1){
-                  ena = false;
-                }else if(rows.length == 1){
-                  if(rows[0].order_type.indexOf('国内') < 0){
-                    ena = false;
-                  }
-                  if(rows[0].status == 'released'){
-                    //有订单已全部发放
-                    ena = false;
-                  }else{
-                    var lines = $$.line1.selection;
-                    if(lines.length > 1){
-                      //勾选的明细产品不同
-                      lines.forEach(function(line){
-                        if(lines[0].type != line.type){
-                          ena = false;
-                        }
-                      })
-                    }
-                  }
-                }
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-        </button>
         <button title="批量更新" use="lw-button" event="action" action="tmObBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -538,7 +437,6 @@
         <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.cost_center"/>
         <field use="lw-list-label" width="100" name="quotation_form_label" title="报价形式" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.quotation_form_label"/>
         <field use="lw-list-label" width="100" name="transport_mode_label" title="运输方式" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.transport_mode_label"/>
-        <field use="lw-list-label" width="125" name="multimodal_transport_label" title="MODE(多式联运)" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.multimodal_transport_label"/>
         <field use="lw-list-label" width="125" name="opi_number" title="OPI NO." titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.opi_number"/>
         <field use="lw-list-label" width="125" name="log_work_group" title="物流工作组" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.log_work_group"/>
         <field use="lw-list-label" width="125" name="is_miscellaneous_transport_label" title="是否杂项" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.is_miscellaneous_transport_label" />
