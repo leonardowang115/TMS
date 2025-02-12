@@ -293,6 +293,11 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
           var args =[key];
           throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.only", args, "默认内容"); 
       }
+       //判断该虚拟箱号是否已经发放
+       if(data.size()>0 && data.get(0).grant_status=="已发放"){
+        var args =[key];
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.grant", args, "默认内容"); 
+      }
       var Mid,shipmentNo;
       if(data.size()>0){
             stMap.put("total_weight",data.get(0).total_weight+weight);
@@ -345,7 +350,6 @@ actions.srm_shipment_add = function ($, namespace, request, response) {
     var palletList = request.body.aux.pallet;//托盘
     logger.info(common.toJson(shipment));
     logger.info(common.toJson(palletList));
-
     var volume=0,weight=0,totleMaterial=0;
     //===明细循环处理提交记录====
     palletList.forEach(function(row){
