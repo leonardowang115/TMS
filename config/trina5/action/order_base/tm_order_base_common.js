@@ -34,12 +34,13 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
                      //更新发放状态
                     $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放")
                           .eq("pallet_number", ob.pallet_number).eq("order_type",row.order_type).update();
+                   //更新车次表发放状态
+                   $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放")
+                         .eq("shipment_no", ob.srm_shipment_no).eq("order_type", row.order_type).update();
                  });
               //删除料号明细
               $.queryService.delete('tm_order_base_item').eq("order_base_id", row.id).execute();    
-              //更新车次表发放状态
-              $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放")
-                            .eq("shipment_no", row.srm_shipment_no).eq("order_type", row.order_type).update();
+              
             }else{
                // 3、循环基础订单明细(非srm删除)
                 for (var j = 0; j < linesData.length; j++) {
