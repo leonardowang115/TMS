@@ -644,6 +644,11 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             var args =[key];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.only", args, "默认内容"); 
         }
+        //判断该虚拟箱号是否已经发放
+        if(data.size()>0 && data.get(0).grant_status=="已发放"){
+            var args =[key];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.grant", args, "默认内容"); 
+        }
         var Mid,shipmentNo;
         if(data.size()>0){
                 stMap.put("total_weight",data.get(0).total_weight+weight);

@@ -211,8 +211,8 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
         <field use="lw-list-label" width="137" name="start_shipping_time" title="发运开始日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.start_shipping_time" type="datetime" format="yyyy-MM-dd hh:mm:ss" />
         <field use="lw-list-label" width="137" name="end_shipping_time" title="发运结束日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.end_shipping_time" type="datetime" format="yyyy-MM-dd hh:mm:ss" />
         <field use="lw-list-label" width="120" name="shipping_materials" title="优先发运物料" titleCode="layout.tm_srm_shipping_advice_in_search.field.shipping_materials"/>
-        <field use="lw-list-label" width="120" name="totle_weight" title="总毛重" titleCode="layout.tm_srm_shipping_advice_search.field.totle_weight"/>
-        <field use="lw-list-label" width="120" name="total_volume" title="总体积" titleCode="layout.tm_srm_shipping_advice_search.field.total_volume"/>
+        <field use="lw-list-label" width="120" name="totle_weight" title="总毛重(kg)" titleCode="layout.tm_srm_shipping_advice_search.field.totle_weight"/>
+        <field use="lw-list-label" width="120" name="total_volume" title="总体积(cm³)" titleCode="layout.tm_srm_shipping_advice_search.field.total_volume"/>
         <field use="lw-list-label" width="120" name="totle_plastic_packaging" title="总塑料包材含量" titleCode="layout.tm_srm_shipping_advice_search.field.totle_plastic_packaging"/>
         <field use="lw-list-label" width="150" name="remark" title="备注" titleCode="layout.tm_srm_shipping_advice_in_search.field.remark"/>
         <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.tm_srm_shipping_advice_in_search.field.insert_date" type="datetime"/>
