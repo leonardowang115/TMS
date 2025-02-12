@@ -330,7 +330,7 @@ common.tm_check_inland_batch_schedule=function ($,row) {
     if(row.execute_bu=='TBU'){
         var attribute_map=common.hashMap(
             "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
-            "channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
+            //"channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
             "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.source_location_name"),
             "dest_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.dest_location_name"),
             "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"), 
@@ -437,7 +437,7 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
     if (row.execute_bu=='TBU'){
         var attribute_map=common.hashMap(
             "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
-            "channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
+            //"channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
             "sales_area",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sales_area"),
             "module_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.module_type"),
             "multimodal_transport",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.multimodal_transport"),

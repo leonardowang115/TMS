@@ -9,13 +9,30 @@ keyFields="shipment_no,batch_no" loadData="true">
        <button title="发放(运输订单)" use="lw-button"  event="action" action="srm_grant_create_order" dialogSize="tiny" confirmMessage="确定发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_in_search.refresh"
             titleCode="layout.tm_srm_shipment_in_search.button.srm_grant_create_order" /> 
         <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_in_search.refresh"
-            titleCode="layout.tm_srm_shipment_in_search.button.srm_cancel_create_order" /> 
-        <button title="调整虚拟车号" use="lw-button"  event="action" action="srm_creat_boxcode" dialogSize="tiny" afterActionEvents="isMerge.click"
-            titleCode="layout.tm_srm_shipment_in_search.button.srm_creat_boxcode"  checkRequired="true" enabledJs="$.selection.length==1"> 
+            titleCode="layout.tm_srm_shipment_in_search.button.srm_cancel_create_order" > 
             <attribute name="enabledJs">
                 <![CDATA[
                  var ret = false, totle=0;
                  if ($.selection.length >=1){
+                    $.selection.forEach(function(row) {
+                        if (row.grant_status=='已发放') {
+                         totle += 0;
+                        }else{
+                         totle +=1;
+                        }
+                    })
+                    }
+                if(totle==0){ret=true}
+                ret
+                ]]>
+            </attribute> 
+         </button>
+        <button title="调整虚拟车号" use="lw-button"  event="action" action="srm_creat_boxcode" dialogSize="tiny" afterActionEvents="isMerge.click"
+            titleCode="layout.tm_srm_shipment_in_search.button.srm_creat_boxcode"  checkRequired="true"> 
+            <attribute name="enabledJs">
+                <![CDATA[
+                 var ret = false, totle=0;
+                 if ($.selection.length >0){
                     $.selection.forEach(function(row) {
                         if (row.grant_status=='未发放') {
                          totle += 0;
@@ -24,6 +41,7 @@ keyFields="shipment_no,batch_no" loadData="true">
                         }
                     })
                     }
+                if($.selection.length>1) {totle +=1;}
                 if(totle==0){ret=true}
                 ret
                 ]]>
