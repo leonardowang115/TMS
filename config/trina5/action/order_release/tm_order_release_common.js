@@ -333,7 +333,7 @@ common.tm_check_inland_batch_schedule=function ($,row) {
             "channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
             "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.source_location_name"),
             "dest_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.dest_location_name"),
-            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"),
+            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"), 
             "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.transport_mode"),
             "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.cost_center"),
             "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.order_type"),

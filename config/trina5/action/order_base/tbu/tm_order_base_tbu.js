@@ -41,7 +41,13 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("or_generate_source","ob");//运输订单生成来源
         oreMap.put("order_base_id", row.id);
         oreMap.put("order_base_no",row.order_base_no);
-        
+        oreMap.put("port_of_source_location_id",row.port_of_source_location_id);//起运港ID
+        oreMap.put("port_of_source_location_name",row.port_of_source_location_name);//起运港NAME
+        oreMap.put("port_of_dest_location_id",row.port_of_dest_location_id);//目地港ID
+        oreMap.put("port_of_dest_location_name",row.port_of_dest_location_name);//目地港NAME
+        oreMap.put("equipment_id",row.equipment_id);//车型、箱型
+        oreMap.put("equipment",row.equipment_group);
+
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       

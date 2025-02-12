@@ -12,6 +12,22 @@ keyFields="shipment_no,batch_no" loadData="true">
             titleCode="layout.tm_srm_shipment_in_search.button.srm_cancel_create_order" /> 
         <button title="调整虚拟箱号" use="lw-button"  event="action" action="srm_creat_boxcode" dialogSize="tiny" afterActionEvents="isMerge.click"
             titleCode="layout.tm_srm_shipment_in_search.button.srm_creat_boxcode"  checkRequired="true"> 
+            <attribute name="enabledJs">
+                <![CDATA[
+                 var ret = false, totle=0;
+                 if ($.selection.length >=1){
+                    $.selection.forEach(function(row) {
+                        if (row.grant_status=='未发放') {
+                         totle += 0;
+                        }else{
+                         totle +=1;
+                        }
+                    })
+                    }
+                if(totle==0){ret=true}
+                ret
+                ]]>
+            </attribute> 
              <lw-form>
              <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_in_search.field.box_no" required="true"/>
            </lw-form>
