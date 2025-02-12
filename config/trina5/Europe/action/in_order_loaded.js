@@ -661,7 +661,7 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
         }else {
             throw resultMap.message;
         }
-        common.send_release_email_to_carrier($, row);
+        common.send_release_email_to_carrier($, inOrderHead);
       }
     }
     response.code = "refresh";
