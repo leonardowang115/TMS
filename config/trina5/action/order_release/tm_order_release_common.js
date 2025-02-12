@@ -880,12 +880,48 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("height",or_line.height)
             sl_map.put("volume_per_pallet",or_line.volume_per_pallet)
             sl_map.put("weight_per_pallet",or_line.weight_per_pallet)
-            shipment_line_list.add(sl_map)
+            //明细新增支架托盘等参数hss 2025/2/12
+            sl_map.put("pallet_number",or_line.pallet_number);//托盘
+            sl_map.put("business_type",or_line.business_type);//业务类型
+            sl_map.put("batch_no",or_line.batch_no);//批次
+            sl_map.put("site_no",or_line.site_no);//地块
+            sl_map.put("initial_address_id",or_line.initial_address_id);//原始地址
+            sl_map.put("initial_address_name",or_line.initial_address_name);
+            sl_map.put("initial_supplier",or_line.initial_supplier);//原始供应商
+            sl_map.put("plastic_packaging_material",or_line.plastic_packaging_material);//塑料包材含量
+            sl_map.put("package_type",or_line.package_type);
+            sl_map.put("supplier",or_line.supplier);//供应商;
+          $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
+         //支架需要查询料号明细
+         var shipmentItemList=common.arrayList();
+         var oreItemList=$.queryService.select("tm_order_release_item").eq("order_release_line_id",or_line.id).findAll();
+            if(oreItemList.size()>0){
+                oreItemList.forEach(function (item){
+                    var siMap=common.hashMap()
+                    siMap.put("shipment_line_id",sl_map.id);
+                    siMap.put("shipment_id",shipment_id);
+                    siMap.put("shipment_no",shipment_no);
+                    siMap.put("line_id",item.line_id);//行ID
+                    siMap.put("product_name",item.product_name);//料号
+                    siMap.put("item_goods",item.item_goods);//零件号
+                    siMap.put("packing_specification",item.packing_specification);//包装规格
+                    siMap.put("weight_per",item.weight_per);
+                    siMap.put("qty",item.qty);//数量
+                    siMap.put("net_weight",item.net_weight);//净重
+                    siMap.put("gross_weight",item.gross_weight);//毛重
+                    shipmentItemList.add(siMap)
+                });
+            }  
+            //插入item
+            if(shipmentItemList.size()>0){
+                $.queryService.batchInsert("tm_shipment_item", shipmentItemList);
+            }
         })
-        logmsg("======要插入的运单明细数据为"+common.toJson(shipment_line_list))
+       /* logmsg("======要插入的运单明细数据为"+common.toJson(shipment_line_list))
         if(shipment_line_list.size()>0){
-            $.queryService.batchInsert("tm_shipment_line", shipment_line_list);
-        }
+            $.queryService.batchInsert("tm_shipment_line_item", shipment_line_list);
+        }*/
 
-    }
+    } 
+     
 }

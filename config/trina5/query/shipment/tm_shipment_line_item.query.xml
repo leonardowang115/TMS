@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_shipment_line" name="tm_shipment_line_item" verboseName="tm_shipment_line_item" sql="">
+    <join name="items"  model="tm_shipment_item"  localKey="id" referKey="shipment_line_id" title="物料明细" fetch="shipment_line_id"/>
+</query>

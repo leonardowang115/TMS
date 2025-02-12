@@ -5,6 +5,146 @@
        <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form">
+        <button title="订单确认" titleCode="button.tm_zj_inland_order_release_search.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" confirmMessage="确认操作？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_zj_inland_order_release_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                        ena = false;
+                      }
+                      if(row.dispatch_status == 'OR_PLANNED'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="取消确认" titleCode="button.tm_zj_inland_order_release_search.tm_support_or_confirm_cancel" use="lw-button" event="action" permission="" action="tm_support_or_confirm_cancel" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" confirmMessage="确认取消？">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tm_zj_inland_order_release_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.confirm_status != 'CONFIRMED'){
+                    ena = false;
+                  }
+                  if(row.dispatch_status == 'OR_PLANNED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
+        <button title="信息更新" titleCode="button.tm_zj_inland_order_release_search.tm_or_BatchUpdateOpenPanel" use="lw-button" event="action" permission="" action="tm_or_BatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  if(rows.length < 1){
+                    ena=false
+                  }
+                  rows.forEach(function(row){
+                      if(row.confirm_status=='OR_CONFIRMED'){
+                        ena = false;
+                      }
+                      if(row.order_type!=rows[0].order_type){
+                        ena=false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                var aux={
+                    selectAll:$$.tm_zj_inland_order_release_search.selectAll
+                }
+                aux;
+                ]]>
+            </attribute>
+        </button>
+        <button title="批量调度" titleCode="button.tm_zj_inland_order_release_search.tm_order_release_batch_scheduling" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" confirmMessage="是否确认调度?">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_zj_inland_order_release_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.confirm_status != 'CONFIRMED'){
+                        ena = false;
+                      }
+                      if(row.dispatch_status == 'OR_PLANNED'){
+                        ena = false;
+                      }
+                    })
+                  }
+                ena;
+            ]]>
+            </attribute>
+        </button>
+        <button title="取消调度" titleCode="button.tm_zj_inland_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  rows.forEach(function(row){
+                      if(row.dispatch_status!='OR_PLANNED'){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="F条款修改承运商" titleCode="button.tm_zj_inland_order_release_search.tm_fob_change_carrier" use="lw-button" event="action" permission="" action="tm_fob_change_carrier" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ena = true;
+                var rows = $$.tm_zj_inland_order_release_search.selection;
+                rows.forEach(function(row){
+                     if (row.inco_term && row.inco_term.indexOf('F')!=0){
+                           ena = false;
+                     }
+                     if(row.dispatch_status=='OR_PLANNED'){
+                            ena = false;
+                     }
+                })
+                ena;
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="carrier" title="承运商" use="lw-auto" valueField="name" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" enabled="true" dynamic="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="carrier_id,carrier"/>
+                </field>
+            </form>
+        </button>
+       <button title="删除" titleCode="layout.delete" event="action"  action="order_release_delete" use="lw-button" afterActionEvents="tm_zj_inland_order_release_search.refresh" confirmMessage="确定要删除吗？" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows=$.selection
+                  if(rows.length<1){
+                    ena=false
+                  }
+                  rows.forEach(function(row) {
+                    if (row.confirm_status == 'CONFIRMED' || row.dispatch_status=='BS_COMPLETED') {
+                      ena = false;
+                    }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -122,4 +262,149 @@
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
         </lw-inner-search>
     </div>
+
+    <lw-panel name="oRBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新订单" isPanel="true" isDialog="true" query="tm_order_release_query" dialogSize="large" datasetName="oRBatchUpdatePanel">
+        <dataset name="oRBatchUpdatePanel" create="true"/>
+        <lw-card title="" colspan="24">
+            <lw-form datasetName="oRBatchUpdatePanel" rowSpanNames="id">
+                <field name="clearing_company" title="结算公司" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_clearing_company_query/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="code"/>
+                    <attribute name="copyTo" value="clearing_company"/>
+                </field>
+                <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" required="true" ignoreNameCheck="true" colspan="6" labelWidth="90px" api="md_cost_center_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="sou1"/>
+                    <attribute name="copyFrom" value="sou1"/>
+                    <attribute name="copyTo" value="cost_center"/>
+                </field>
+                <field name="project_code" title="项目名称" use="lw-auto" valueField="project_code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_project/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="project_code"/>
+                    <attribute name="template" value="${project_code!}-${description!}"/>
+                    <attribute name="copyFrom" value="id,project_name,project_code"/>
+                    <attribute name="copyTo" value="project_id,project_name,project_code"/>
+                </field>
+                <field name="supplier_name" title="供应商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_supplier_query/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="supplier_id,supplier_name"/>
+                </field>
+                <field name="supplier_id" title="供应商id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="source_location_name" title="提货地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="source_location_id,source_location_name"/>
+                </field>
+                <field name="dest_location_name" title="收货地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="dest_location_id,dest_location_name"/>
+                </field>
+                <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode_for_cmbu" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                </field>
+                <field use="lw-text" width="120" name="remark" title="备注" colspan="6" labelWidth="90px" ignoreNameCheck="true"/>
+                <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="port_of_source_location_id,port_of_source_location_name"/>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret=false;
+                           var rows=$$.tm_zj_inland_order_release_search.selection
+                           if(rows[0].order_type=='国际支架'){
+                                ret=true
+                           }
+                           ret
+                        ]]>
+                    </attribute>
+                </field>
+                <field name="port_of_source_location_id" title="起运港id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret=false;
+                           var rows=$$.tm_zj_inland_order_release_search.selection
+                           if(rows[0].order_type=='国际支架'){
+                                ret=true
+                           }
+                           ret
+                        ]]>
+                    </attribute>
+                </field>
+                <field name="port_of_dest_location_id" title="目的港id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="equipment" title="箱型" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_box_query/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="equipment_id,equipment"/>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret=false;
+                           var rows=$$.tm_zj_inland_order_release_search.selection
+                           if(rows[0].order_type.indexOf('国际')>=0){
+                                ret=true
+                           }
+                           ret
+                        ]]>
+                    </attribute>
+                </field>
+                <field name="equipment" title="车型" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_truck_query/auto" dynamic="true" selectionOnly="true" required="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="equipment_id,equipment"/>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret=false;
+                           var rows=$$.tm_zj_inland_order_release_search.selection
+                           if(rows[0].order_type.indexOf('国内')>=0){
+                                ret=true
+                           }
+                           ret
+                        ]]>
+                    </attribute>
+                </field>
+                <field name="early_pickup_date" title="预计提货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field name="arrange_date" title="放货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field name="goods_info" title="货物信息" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field name="pi_no" title="PI" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field name="tc_carrier" title="拖车段承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="tc_carrier_id,tc_carrier"/>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret=false;
+                           var rows=$$.tm_zj_inland_order_release_search.selection
+                           if(rows[0].order_type=='国际支架'){
+                                ret=true
+                           }
+                           ret
+                        ]]>
+                    </attribute>
+                </field>
+                <field name="tc_carrier_id" title="拖车段承运商ID" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="project_id" title="项目ID" use="lw-text"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="source_location_id" title="提货地id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="dest_location_id" title="收货地id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="equipment_id" title="箱型id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="equipment_id" title="车型id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="oRBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmOrBatchUpdatePanelSubmit" afterActionEvents="oRBatchUpdatePanel.hidePanel,tm_zj_inland_order_release_search.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                         var aux = {
+                           oRBatchUpdatePanel:$$.oRBatchUpdatePanel,
+                           rows:$$.tm_zj_inland_order_release_search.selection
+                         }
+                         aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button name="oRBatchUpdatePanelSubmitCancel" title="取消" use="lw-button" rawEvent="oRBatchUpdatePanel.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-card>
+    </lw-panel>
 </layout>
