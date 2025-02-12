@@ -48,6 +48,21 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("equipment_id",row.equipment_id);//车型、箱型
         oreMap.put("equipment",row.equipment_group);
 
+        oreMap.put("bl_no",row.bl_no);//提单号
+        oreMap.put("booking_no",row.booking_no);//订舱号
+        oreMap.put("shipowner_id",row.shipowner_id);//船公司
+        oreMap.put("shipowner",row.shipowner);
+        oreMap.put("m_vsl_voy",row.m_vsl_voy);//船名船次
+        oreMap.put("f_vsl_voy",row.f_vsl_voy);//驳船船名船次
+        oreMap.put("destination_port_free_date",row.destination_port_free_date);//目的港免箱期
+        oreMap.put("destination_port_free_date2",row.destination_port_free_date2);//目的港免堆期
+        oreMap.put("early_pickup_date",row.early_pickup_date);//预计提货日期
+        oreMap.put("route",row.route);//航线
+        oreMap.put("require_etd",row.require_etd);//要求ETD
+        oreMap.put("require_eta",row.require_eta);//要求ETA
+        oreMap.put("f_etd",row.f_etd);//驳船ETD
+        oreMap.put("f_eta",row.f_eta);//驳船ETA
+        
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
