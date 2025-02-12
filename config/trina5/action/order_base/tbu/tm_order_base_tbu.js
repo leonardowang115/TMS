@@ -62,7 +62,7 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("require_eta",row.require_eta);//要求ETA
         oreMap.put("f_etd",row.f_etd);//驳船ETD
         oreMap.put("f_eta",row.f_eta);//驳船ETA
-        
+        oreMap.put("sales_area",row.sales_area);//销售区域
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
