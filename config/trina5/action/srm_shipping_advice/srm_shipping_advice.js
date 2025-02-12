@@ -411,10 +411,7 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
         if(shippList>0){
             var args =[item.pallet_number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.db", args, "默认内容"); 
-        }
-        if(shippList>0){
-            
-        }               
+        }             
         var shipmentNo = item.srm_shipment_no;
         if (!grouped[shipmentNo]) {
             grouped[shipmentNo] = { 
@@ -822,6 +819,11 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
         if(pat.grant_status=="已发放"){
             var args =[pat.pallet_number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.grant", args, "默认内容"); 
+        }
+         //未生成车次不允许调拨
+         if(pat.st__box_code==null || pat.st__box_code==""){
+            var args =[pat.pallet_number];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.nodb", args, "默认内容"); 
         }
         var packId = pat.id;
           //查询调拨是否已经生成
