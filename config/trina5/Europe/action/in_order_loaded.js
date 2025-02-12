@@ -582,7 +582,8 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
     })
     var returnM = common.synchronized_sign_to_salesforce($, soNumberList);
     //3、根据接口返回信息进行处理，并记录SF文件被更新的欧洲订单
-    var inOrderIdGetNewSfFileMap = common.hashMap();
+    var inOrderIdGetNewSfFileMap = common.hashMap();//订单的文件列表
+    var fileUrlMap = common.hashMap();//用于避免统一文件url重复下载
     for (var i = 0; i < returnM.length; i++) {
       //3.1、SF接口返回值
       var erpSONumber = returnM[i].erpSONumber;
@@ -591,11 +592,16 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
       //3.2、根据文件urlList，循环下载文件
       var fileDatalist = common.arrayList();
       for (var j = 0; j < fileUrlList.length; j++) {
-      logmsg("======fileUrlList[j]=====" + fileUrlList[j]);
+        // logmsg("======fileUrlList[j]=====" + fileUrlList[j]);
         var fileMap = common.hashMap();
-        var fileCode = common.downloadFileByUrlCommon($,fileUrlList[j]);
+        if (!fileUrlMap.get(fileUrlList[j])) {
+          var fileDownloadCode = common.downloadFileByUrlCommon($,fileUrlList[j]);
+          fileUrlMap.put(fileUrlList[j],fileDownloadCode);
+        }
+        var fileCode = fileUrlMap.get(fileUrlList[j]);
         fileMap.put("attachment_type",fileType);
         fileMap.put("attachment",fileCode);
+        fileMap.put("file_url",fileUrlList[j]);
         fileDatalist.add(fileMap);
       }
       //3.3、根据SO找到对应的勾选的欧洲订单，并记录对应获取的文件
@@ -616,9 +622,17 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
       $.queryService.delete("in_order_attachment").eq("order_id",key).llike("attachment_type","SF").execute();
       var inOrderHead = $.queryService.select("in_order").eq("id",key).find();
       var insertFileList = inOrderIdGetNewSfFileMap.get(key);
+      var repeatabilityCheckMap = common.hashMap();
       for (var i = 0; i < insertFileList.length; i++) {
-        insertFileList[i].put("order_id",key)
-        insertFileList[i].put("order_no",inOrderHead.order_no)
+        if (!repeatabilityCheckMap.get(insertFileList[i].file_url)) {
+          repeatabilityCheckMap.put(insertFileList[i].file_url,i);
+          insertFileList[i].put("order_id",key)
+          insertFileList[i].put("order_no",inOrderHead.order_no)
+        }else {
+          insertFileList.get(repeatabilityCheckMap.get(insertFileList[i].file_url)).attachment_type = 'SF'
+          insertFileList.remove(i);
+          i--;
+        }
       }
       $.queryService.batchInsert("in_order_attachment", insertFileList);
       // //4.2、查询是否存在调拨单，是则同步SF文件
