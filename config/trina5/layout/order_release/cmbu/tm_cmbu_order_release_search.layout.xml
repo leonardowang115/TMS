@@ -48,7 +48,7 @@
                     ena=false
                   }
                   rows.forEach(function(row){
-                      if(row.confirm_status=='OR_CONFIRMED'){
+                      if(row.confirm_status=='CONFIRMED'){
                         ena = false;
                       }
                       if(row.order_type!=rows[0].order_type){
