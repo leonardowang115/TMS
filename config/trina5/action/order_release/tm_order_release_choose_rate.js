@@ -1437,3 +1437,216 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
     }
     logmsg("==========tm_ocean_rate_mate========end=========");
 }
+
+
+//国内组件订单自动筛选费率按钮
+actions.tm_inland_automatically_choose_contracts = function ($, namespace, request, response) {
+    var rows = request.body.selectedRows
+    logmsg("====国内组件进来的数据为"+common.toJson(rows))
+    //筛选国内大表格城市-城市费率
+    var city_to_city_list=common.tm_city_to_city_rate_mate($,rows[0])
+    logmsg("=====city_to_city_list为"+common.toJson(city_to_city_list))
+    //筛选国内大表格城市-城市(直销)费率
+    var city_to_city_zx_list=common.tm_city_to_city_zx_rate_mate($,rows[0])
+    logmsg("=====city_to_city_zx_list"+common.toJson(city_to_city_zx_list))
+
+    //筛选国内大表格城市-城市(分销)费率
+    var city_to_city_fx_list=common.tm_city_to_city_fx_rate_mate($,rows[0])
+    logmsg("=====city_to_city_fx_list"+common.toJson(city_to_city_fx_list))
+
+    //筛选国内大表格站点-站点费率
+    var city_to_city_zd_list=common.tm_city_to_city_zd_rate_mate($,rows[0])
+    logmsg("=====city_to_city_zd_list"+common.toJson(city_to_city_zd_list))
+
+    //筛选国内招标费率
+    var inland_zb_list=common.tm_inland_zb_rate_mate($,rows[0])
+    logmsg("=====inland_zb_list"+common.toJson(inland_zb_list))
+
+    //筛选国内招标费率
+    var inland_xj_list=common.tm_inland_xj_rate_mate($,rows[0])
+    logmsg("=====inland_xj_list"+common.toJson(inland_xj_list))
+
+    //筛选国内单拖报价费率
+    var inland_dt_list=common.tm_inland_dt_rate_mate($,rows[0])
+    logmsg("=====inland_dt_list"+common.toJson(inland_dt_list))
+
+    response.code = 'dataset_set'
+    response.data = common.createDataset(
+        {
+            name: 'inland_city_to_city',
+            value: {
+                rows: city_to_city_list
+            }
+        },{
+            name: 'city_to_city_zx_list',
+            value: {
+                rows: city_to_city_zx_list
+            }
+        },{
+            name: 'city_to_city_fx_list',
+            value: {
+                rows: city_to_city_fx_list
+            }
+        },{
+            name: 'city_to_city_zd_list',
+            value: {
+                rows: city_to_city_zd_list
+            }
+        },{
+            name: 'inland_zb_list',
+            value: {
+                rows: inland_zb_list
+            }
+        },{
+            name: 'inland_xj_list',
+            value: {
+                rows: inland_xj_list
+            }
+        },{
+            name: 'inland_dt_list',
+            value: {
+                rows: inland_dt_list
+            }
+        }
+    )
+
+
+}
+//国内大表格-城市到城市费率选择
+common.tm_city_to_city_rate_mate = function ($,order_release){
+    logmsg("==========tm_ocean_rate_mate========start=======");
+    var source_location_city = order_release.source_location_city;  //起始地城市
+    var dest_location_city = order_release.dest_location_city;  //目的地城市
+
+    // 1、数据校验
+    // 2、匹配费率
+    var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
+    var rate_list=$.queryService.select("tm_inland_city_to_city_query")
+        .gt(attribute,0)
+        .eq("source_location_city",source_location_city)
+        .eq("dest_location_city",dest_location_city)
+        .le("effective_date",order_release.early_pickup_date)
+        .ge("expiration_date",order_release.early_pickup_date)
+        .orderBy(attribute, "ASC")
+        .findAll()
+    logmsg("====查到的国内大表格费率为"+common.toJson(rate_list))
+    return rate_list
+
+}
+//国内大表格-城市到城市(直销)费率选择
+common.tm_city_to_city_zx_rate_mate = function ($,order_release){
+    logmsg("==========tm_ocean_rate_mate========start=======");
+    var source_location_city = order_release.source_location_city;  //起始地城市
+    var dest_location_city = order_release.dest_location_city;  //目的地城市
+    // 1、数据校验
+    // 2、匹配费率
+    var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
+    var rate_list=$.queryService.select("tm_inland_city_to_city_query")
+        .gt(attribute,0)
+        .eq("source_location_city",source_location_city)
+        .eq("dest_location_city",dest_location_city)
+        .eq("channel",'直销')
+        .le("effective_date",order_release.early_pickup_date)
+        .ge("expiration_date",order_release.early_pickup_date)
+        .orderBy(attribute, "ASC")
+        .findAll()
+    logmsg("====查到的国内大表格直销费率为"+common.toJson(rate_list))
+    return rate_list
+
+}
+//国内大表格-城市到城市(分销)费率选择
+common.tm_city_to_city_fx_rate_mate = function ($,order_release){
+    logmsg("==========tm_ocean_rate_mate========start=======");
+    var source_location_city = order_release.source_location_city;  //起始地城市
+    var dest_location_city = order_release.dest_location_city;  //目的地城市
+    // 1、数据校验
+    // 2、匹配费率
+    var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
+    var rate_list=$.queryService.select("tm_inland_city_to_city_query")
+        .gt(attribute,0)
+        .eq("source_location_city",source_location_city)
+        .eq("dest_location_city",dest_location_city)
+        .eq("channel",'分销')
+        .le("effective_date",order_release.early_pickup_date)
+        .ge("expiration_date",order_release.early_pickup_date)
+        .orderBy(attribute, "ASC")
+        .findAll()
+    logmsg("====查到的国内大表格分销费率为"+common.toJson(rate_list))
+    return rate_list
+
+}
+//国内大表格-站点到站点费率选择
+common.tm_city_to_city_zd_rate_mate = function ($,order_release){
+    logmsg("==========tm_ocean_rate_mate========start=======");
+    //匹配费率
+    var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
+    var rate_list=$.queryService.select("tm_inland_city_to_city_query")
+        .gt(attribute,0)
+        .eq("source_location_name",order_release.source_location_name)
+        .eq("dest_location_name",order_release.dest_location_name)
+        .le("effective_date",order_release.early_pickup_date)
+        .ge("expiration_date",order_release.early_pickup_date)
+        .orderBy(attribute, "ASC")
+        .findAll()
+    logmsg("====查到的国内大表格-站点到站点费率为"+common.toJson(rate_list))
+    return rate_list
+
+}
+//国内招标费率选择
+common.tm_inland_zb_rate_mate = function ($,order_release){
+    logmsg("==========tm_inland_zb_rate_mate========start=======");
+    //匹配费率
+    var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
+    var rate_list=$.queryService.select("tm_inland_zb_query")
+        .gt(attribute,0)
+        .eq("source_location_name",order_release.source_location_name)
+        .eq("dest_location_name",order_release.dest_location_name)
+        .le("effective_date",order_release.early_pickup_date)
+        .ge("expiration_date",order_release.early_pickup_date)
+        .orderBy(attribute, "ASC")
+        .findAll()
+    logmsg("====查到的国内招标费率为"+common.toJson(rate_list))
+    return rate_list
+
+}
+//国内询价费率选择
+common.tm_inland_xj_rate_mate = function ($,order_release){
+    logmsg("==========tm_inland_xj_rate_mate========start=======");
+    //匹配费率
+    var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
+    var rate_list=$.queryService.select("tm_inland_xj_query")
+        .gt(attribute,0)
+        .eq("source_location_name",order_release.source_location_name)
+        .eq("dest_location_name",order_release.dest_location_name)
+        .le("effective_date",order_release.early_pickup_date)
+        .ge("expiration_date",order_release.early_pickup_date)
+        .orderBy(attribute, "ASC")
+        .findAll()
+    logmsg("====查到的国内询价费率为"+common.toJson(rate_list))
+    return rate_list
+
+}
+//国内单拖报价费率选择
+common.tm_inland_dt_rate_mate = function ($,order_release){
+    logmsg("==========tm_inland_dt_rate_mate========start=======");
+    //匹配费率
+    var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
+    var rate_list=$.queryService.select("tm_inland_dt_query")
+        .gt(attribute,0)
+        .le("effective_date",order_release.early_pickup_date)
+        .ge("expiration_date",order_release.early_pickup_date)
+        .orderBy(attribute, "ASC")
+        .findAll()
+    logmsg("====查到的国内单拖报价费率为"+common.toJson(rate_list))
+    var result_list=common.arrayList()
+    if(rate_list.size()>0){
+        rate_list.forEach(function (rate){
+            if((rate.source_location_name==order_release.source_location_name || rate.source_location_city==order_release.source_location_city) && (rate.dest_location_name==order_release.dest_location_name || rate.dest_location_city==order_release.dest_location_city)){
+                result_list.add(rate)
+            }
+        })
+    }
+    logmsg("====最终的国内单拖报价费率为"+common.toJson(result_list))
+    return result_list
+
+}
