@@ -103,7 +103,7 @@
                 <field use="lw-list-label" width="120" name="released_pallets" title="已发放托盘数" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="package" title="大小包装" ignoreNameCheck="true"/>
 
-                <field use="lw-list-label" width="120" name="sour__name" title="始发地" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sour__name" title="费率始发地" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sour__province" title="发货省份" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sour__city" title="发货城市" ignoreNameCheck="true"/>
 
