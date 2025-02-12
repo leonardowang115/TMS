@@ -439,8 +439,8 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
             "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
             //"channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
             "sales_area",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sales_area"),
-            "module_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.module_type"),
-            "multimodal_transport",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.multimodal_transport"),
+            //"module_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.module_type"),
+            //"multimodal_transport",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.multimodal_transport"),
             "inco_term",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.inco_term"),
             "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.source_location_name"),
             "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.carrier"),
@@ -458,7 +458,7 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
             }
         })
         //有项目号校验pi和sub_pi必填
-        if (!common.isNullOrEmpty(row.project_id)){
+        /*if (!common.isNullOrEmpty(row.project_id)){
             if (common.isNullOrEmpty(row.pi_no)){
                 //throw '订单号:'+row.order_release_xid+"PI不能为空"
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.pi_not_empty", [row.order_no], "默认内容");
@@ -468,7 +468,7 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sub_pi_not_empty", [row.order_no], "默认内容");
 
             }
-        }
+        }*/
     }
     //判断是否已调度生成运单
     var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
