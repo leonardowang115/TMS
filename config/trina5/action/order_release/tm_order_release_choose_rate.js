@@ -1462,7 +1462,7 @@ actions.tm_inland_automatically_choose_contracts = function ($, namespace, reque
     var inland_zb_list=common.tm_inland_zb_rate_mate($,rows[0])
     logmsg("=====inland_zb_list"+common.toJson(inland_zb_list))
 
-    //筛选国内招标费率
+    //筛选国内询价标费率
     var inland_xj_list=common.tm_inland_xj_rate_mate($,rows[0])
     logmsg("=====inland_xj_list"+common.toJson(inland_xj_list))
 
@@ -1649,4 +1649,184 @@ common.tm_inland_dt_rate_mate = function ($,order_release){
     logmsg("====最终的国内单拖报价费率为"+common.toJson(result_list))
     return result_list
 
+}
+//国内组件大表格-城市到城市选定合同
+actions.tm_inland_city_to_city_choose_contract = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var source_location_city=request.body.aux.source_location_city
+    var dest_location_city=request.body.aux.dest_location_city
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var channel=request.body.aux.channel
+    var rows = request.body.selectedRows
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    var attribute=common.tm_get_equipment_para_name($,equipment)
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+        if (rows[0].source_location_city!=source_location_city){
+            throw '始发地城市不匹配,不能选择此费率'
+        }else if(rows[0].dest_location_city!=dest_location_city){
+            throw '目的地城市不匹配,不能选择此费率'
+        }else if(rows[0][attribute]<=0){
+            throw '车型费用小于0,请检查'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }
+        if(!common.isNullOrEmpty(channel) && rows[0].channel!=channel){
+            throw '销售类型不匹配,不能选择此费率'
+        }
+
+    }
+    //更新此费率
+    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+        .set("land_rate_id", rows[0].id)//国内陆运费率
+        .set("land_rate_name", rows[0].rate_mark)
+        .set("land_rate_label", rows[0].rate_geo_desc)
+        .update()
+    response.message="选中成功"
+}
+
+//国内组件大表格-站点到站点选定合同
+actions.tm_inland_stop_to_stop_choose_contract = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var source_location_name=request.body.aux.source_location_name
+    var dest_location_name=request.body.aux.dest_location_name
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var rows = request.body.selectedRows
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    var attribute=common.tm_get_equipment_para_name($,equipment)
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+        if (rows[0].source_location_name!=source_location_name){
+            throw '始发地不匹配,不能选择此费率'
+        }else if(rows[0].dest_location_name!=dest_location_name){
+            throw '目的地不匹配,不能选择此费率'
+        }else if(rows[0][attribute]<=0){
+            throw '车型费用小于0,请检查'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }
+
+    }
+    //更新此费率
+    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+        .set("land_rate_id", rows[0].id)//国内陆运费率
+        .set("land_rate_name", rows[0].rate_mark)
+        .set("land_rate_label", rows[0].rate_geo_desc)
+        .update()
+    response.message="选中成功"
+}
+
+//国内招标费率选定合同
+actions.tm_inland_zb_xj_choose_contract = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var source_location_name=request.body.aux.source_location_name
+    var dest_location_name=request.body.aux.dest_location_name
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var rows = request.body.selectedRows
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    var attribute=common.tm_get_equipment_para_name($,equipment)
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+        if (rows[0].source_location_name!=source_location_name){
+            throw '始发地不匹配,不能选择此费率'
+        }else if(rows[0].dest_location_name!=dest_location_name){
+            throw '目的地不匹配,不能选择此费率'
+        }else if(rows[0][attribute]<=0){
+            throw '车型费用小于0,请检查'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }
+
+    }
+    //更新此费率
+    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+        .set("land_rate_id", rows[0].id)//国内陆运费率
+        .set("land_rate_name", rows[0].rate_mark)
+        .set("land_rate_label", rows[0].rate_geo_desc)
+        .update()
+    response.message="选中成功"
+}
+
+
+//国内单拖报价费率选定合同
+actions.tm_inland_dt_choose_contract = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var source_location_name=request.body.aux.source_location_name
+    var source_location_city=request.body.aux.source_location_city
+    var dest_location_name=request.body.aux.dest_location_name
+    var dest_location_city=request.body.aux.dest_location_city
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var rows = request.body.selectedRows
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    var attribute=common.tm_get_equipment_para_name($,equipment)
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+        if(rows[0][attribute]<=0){
+            throw '车型费用小于0,请检查'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }else if(!(rows[0].source_location_name==source_location_name || rows[0].source_location_city==source_location_city) && (rows[0].dest_location_name==dest_location_name || rows[0].dest_location_city==dest_location_city)){
+            throw '始发地及城市或目的地及城市不匹配,不能选择此费率'
+        }
+
+    }
+    //更新此费率
+    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+        .set("land_rate_id", rows[0].id)//国内陆运费率
+        .set("land_rate_name", rows[0].rate_mark)
+        .set("land_rate_label", rows[0].rate_geo_desc)
+        .update()
+    response.message="选中成功"
 }
