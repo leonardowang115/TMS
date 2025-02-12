@@ -19,6 +19,7 @@ eventHandlers.in_bl_attachment_query_update_after = function ($, event) {
         if (order) {
           // logmsg("============order.order_no===========" + order.order_no);
           var resultMap = common.in_order_release_common($, order, null);
+          common.send_release_email_to_carrier($, order);
         }
       }
     }

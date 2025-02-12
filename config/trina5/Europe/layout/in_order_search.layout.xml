@@ -71,8 +71,58 @@
         ]]>
       </attribute>
     </button>
+    <!-- 港口直发通知货代 -->
+    <button title="通知代理" titleCode="layout.in_order_search.in_order_notice" event="action" action="in_order_notice" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_notice" afterActionEvents="in_order_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if($.selection.length==0){
+            ena = false;
+          }
+          $.selection.forEach(function (data){
+            if(data.status != 'New' || !data.agent_name || data.lane_type != 'direct'){
+              ena = false;
+            }
+          })
+          ena
+        ]]>
+      </attribute>
+    </button>
+    <!-- 港口直发取消通知货代 -->
+    <button title="撤销通知代理" titleCode="layout.in_order_search.in_order_notice_cancel" event="action" action="in_order_notice_cancel" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_notice_cancel" afterActionEvents="in_order_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if($.selection.length==0){
+            ena = false;
+          }
+          $.selection.forEach(function (data){
+            if(data.status !='Noticed' || data.shipment_line_count>0 || data.lane_type != 'direct'){
+              ena = false;
+            }
+          })
+          ena;
+        ]]>
+      </attribute>
+    </button>
+
     <!-- 发放：非新增状态不允许，未填货代不允许， -->
-    <button title="发放" titleCode="layout.in_order_search.in_order_release" event="action" action="in_order_release" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' || !data.agent_name){a++;return false}}); if($.selection.length==0){a++;} a==0"/>
+    <button title="发放" titleCode="layout.in_order_search.in_order_release" event="action" action="in_order_release" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if($.selection.length==0){
+            ena = false;
+          }
+          $.selection.forEach(function (data){
+            if(((data.status||'New')!='New' && (data.status||'New')!='Noticed') || !data.agent_name){
+              ena = false;
+            }
+          })
+          ena
+        ]]>
+      </attribute>
+    </button>
     <!-- <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/> -->
     <!-- 发放：非已发放不允许，已生成运单不允许 -->
     <button title="撤销发放" titleCode="layout.in_order_search.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_cancel" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if( (data.status||'New')!='Released'||data.shipment_line_count>0){a++;return false}}); if($.selection.length==0){a++;} a==0"/>

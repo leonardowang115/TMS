@@ -52,16 +52,16 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
                 }
             }
             if (row.transportation_type=='按托') {
-                if( lines[j].equipment_code != '公路按托' && lines[j].equipment_code != '公铁按托' &&lines[j].equipment_code != '公水按托'){
+                if( lines[j].equipment_id != '公路按托' && lines[j].equipment_id != '公铁按托' &&lines[j].equipment_id != '公水按托'){
                     throw '运输类型为按托时,车型/箱型只能为公路按托/公铁按托'
                 }
             }
             if (row.transportation_type=='LCL') {
-                if(lines[j].equipment_code!='LCL'){
+                if(lines[j].equipment_id!='LCL'){
                     throw '运输类型为LCL时,车型/箱型只能为LCL'
                 }
             }else if(row.transportation_type=='AIR'){
-                if(lines[j].equipment_code!='AIR'){
+                if(lines[j].equipment_id!='AIR'){
                     throw '运输类型为AIR时,车型/箱型只能为AIR'
                 }
             }

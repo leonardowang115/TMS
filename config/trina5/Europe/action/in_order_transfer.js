@@ -66,12 +66,14 @@ common.gen_transfer_order = function ($, data, response) {
                   var wareData = locMap.get(batchRow.loc);
                   logmsg("============wareData.supplier_name========" + wareData.supplier_name);
                   logmsg("============data.agent_name========" + data.agent_name);
-                  if (wareData.supplier_name != data.agent_name) {// 判断承运商是否一致
-                    logmsg("============(!warehouse1)========" + (!warehouse1));
-                    if (!warehouse1) {
+                  if (!common.isNullOrEmpty(wareData.supplier_name)) {
+                    if (wareData.supplier_name != data.agent_name) {// 判断承运商是否一致
+                      logmsg("============(!warehouse1)========" + (!warehouse1));
+                      if (!warehouse1) {
                         warehouse1 = wareData;
+                      }
+                      lineArray.add(lot2LineData.get(batchRow.lotNo));
                     }
-                    lineArray.add(lot2LineData.get(batchRow.lotNo));
                   }
                 }else {
                   throw common.messageTransport($, "message.gen_transfer_order.wms_interface_loc_check", "WMS接口数据中库位为空");
