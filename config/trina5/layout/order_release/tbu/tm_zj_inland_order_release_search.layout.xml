@@ -224,7 +224,7 @@
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_zj_inland_order_release_search.field.project_name"/>
         <field use="lw-list-label" width="150" name="total_mw" title="项目容量" titleCode="layout.tm_zj_inland_order_release_search.field.total_mw"/>
         <field use="lw-list-label" width="150" name="pi_no" title="PI号" titleCode="layout.tm_zj_inland_order_release_search.field.pi_no"/>
-        <field use="lw-list-label" width="120" name="transport_mode" title="运输方式" titleCode="layout.tm_zj_inland_order_release_search.field.transport_mode"/>
+        <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" titleCode="layout.tm_zj_inland_order_release_search.field.transport_mode_label"/>
         <field use="lw-list-label" width="120" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_inland_order_release_search.field.supplier_name"/>
         <field use="lw-list-label" width="120" name="source_location_name" title="提货地点" titleCode="layout.tm_zj_inland_order_release_search.field.source_location_name"/>
         <field use="lw-list-label" width="120" name="source_location_description" title="提货详细地址" titleCode="layout.tm_zj_inland_order_release_search.field.source_location_description"/>
