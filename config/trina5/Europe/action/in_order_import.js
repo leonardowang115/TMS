@@ -48,7 +48,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
           // 出库订单
           // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI]
           // 1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
-          orderRows = $.queryService.select("in_order").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); //
+          // 限制仅合并新建出库订单
+          orderRows = $.queryService.select("in_order").eq("status","New").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); //
           // 如果没有订单，新增订单
           if (orderRows.size() == 0) {
               rowNew.data_source = "input";
