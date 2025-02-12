@@ -11,7 +11,7 @@ keyFields="shipment_no,batch_no" loadData="true">
          <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order_base" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
             titleCode="layout.tm_srm_shipment_out_search.button.srm_cancel_create_order_base" />   
          <button title="调整虚拟箱号" use="lw-button"  event="action" action="srm_creat_boxcode" dialogSize="tiny" afterActionEvents="isMerge.click"
-            titleCode="layout.tm_srm_shipment_out_search.button.srm_creat_boxcode"  checkRequired="true"> 
+            titleCode="layout.tm_srm_shipment_out_search.button.srm_creat_boxcode"  checkRequired="true" enabledJs="$.selection.length==1"> 
              <lw-form>
              <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.box_no" required="true" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"/>
            </lw-form>
