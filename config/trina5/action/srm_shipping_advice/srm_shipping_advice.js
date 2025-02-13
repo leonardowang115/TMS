@@ -1424,7 +1424,6 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("plastic_packaging_material",aux.plastic_packaging_material);//塑料包材含量
                 lineMap.put("execute_bu","TBU");//默认bo
               $.queryService.insert("tm_order_base_line", lineMap);  
-
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_pallet;
             length++;
