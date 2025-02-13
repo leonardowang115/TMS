@@ -73,5 +73,6 @@
         <string name="reason" verboseName="驳回原因" length="1000"/>
         <!--240103商务预留号字段和备用字段-->
         <string name="reservation_number" verboseName="商务预留号"  length="200"/>
+        <string name="wms_unique_id" verboseName="wms出库唯一编号"  length="200"/>
     </fields>
 </model>

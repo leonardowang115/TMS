@@ -59,6 +59,7 @@
         <string length="200" name="attribute1" titleCode="model.tm_lw_pod.attribute1" nullable="true" primaryKey="false" verboseName="备用字段1"/>
         <string length="200" name="attribute2" titleCode="model.tm_lw_pod.attribute2" nullable="true" primaryKey="false" verboseName="备用字段2"/>
         <string length="200" name="attribute3" titleCode="model.tm_lw_pod.attribute3" nullable="true" primaryKey="false" verboseName="备用字段3"/>
+        <string name="wms_unique_id" titleCode="model.tm_lw_pod.wms_unique_id" verboseName="wms出库唯一编号"  length="200"/>
 
     </fields>
 </model>

@@ -22,6 +22,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
         var shipment_no = request.body.selectedRows[i].header.shipment_no;
         var reservoir_area = request.body.selectedRows[i].header.reservoir_area;
         var warehouse_s = request.body.selectedRows[i].header.warehouse;
+        var wms_unique_id = request.body.selectedRows[i].header.wms_unique_id;
         logmsg("====bill_type==" + bill_type + "===")
         var update_flag=true
         try {
@@ -33,7 +34,12 @@ actions.wmstms_action = function($, namespace, request, respones) {
 
                 // 增加国内全量出库数据记录，先删除数据，构造批量插表数据
                 //$.queryService.delete("shipment_loadbox_otm").eq("podno",wmsno).execute();
-                var lotNo_num = $.queryService.select("tm_shipment_loadbox").eq("lot_no", lot_no).eq("pod_no", pod_no).eq("reservation_number",reservation_number).findAll()
+                var lotNo_num;
+                if(common.isNullOrEmpty(wms_unique_id)){
+                    lotNo_num = $.queryService.select("tm_shipment_loadbox").eq("lot_no", lot_no).eq("pod_no", pod_no).eq("reservation_number",reservation_number).findAll()
+                }else{
+                    lotNo_num = $.queryService.select("tm_shipment_loadbox").eq("wms_unique_id", wms_unique_id).findAll()
+                }
                 logmsg("====lotNo_num长度为===" + lotNo_num.size())
                 if (lotNo_num.size() == 0) {
                     var warehouse = warehouse_s.split("-")[1]
@@ -119,6 +125,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         shipment_loadbox_t.put("create_user", create_user);
                         shipment_loadbox_t.put("customer", customer);
                         shipment_loadbox_t.put("reservation_number", reservation_number);
+                        shipment_loadbox_t.put("wms_unique_id", wms_unique_id);
 
                         var order_type = shipment_num[0].order_type
                         shipment_loadbox_t.put("parcel_zone", order_type);
@@ -193,7 +200,12 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         var servprov_name = shipment_num[0].carrier
                         //更新完费率后备用
                         var lw_insert_user = shipment_num[0].insert_user
-                        var podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
+                        var podno_num;
+                        if(common.isNullOrEmpty(wms_unique_id)){
+                            podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
+                        }else{
+                            podno_num = $.queryService.select("tm_lw_pod").eq("wms_unique_id", wms_unique_id).findAll();
+                        }
                         logmsg("========查询的pod数量为============"+podno_num.size())
                         if (podno_num.size() == 0) {
                             var lw_pod_t = common.hashMap();
@@ -204,6 +216,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("servprov_name", servprov_name);
                             lw_pod_t.put("pod_type", "1");
                             lw_pod_t.put("insert_user", lw_insert_user);
+                            lw_pod_t.put("wms_unique_id", wms_unique_id);
                             $.queryService.insert("tm_lw_pod", lw_pod_t);
                             logmsg("========更新运单的正向汇率============")
                             var sm_sql = "update tri_tm_shipment set s_no_count=(select count(1) cou from tri_tm_lw_pod where shipment_no='"+shipment_no+"') where shipment_no='" + shipment_no + "'"
@@ -415,7 +428,12 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         var servprov_name = shipment_num[0].carrier
                         //更新完费率后备用
                         var lw_insert_user = shipment_num[0].insert_user
-                        var podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
+                        var podno_num;
+                        if(common.isNullOrEmpty(wms_unique_id)){
+                            podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
+                        }else{
+                            podno_num = $.queryService.select("tm_lw_pod").eq("wms_unique_id", wms_unique_id).findAll();
+                        }
                         logmsg("========查询的pod数量为============"+podno_num.size())
                         if (podno_num.size() == 0) {
                             var lw_pod_t = common.hashMap();
@@ -426,6 +444,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("servprov_name", servprov_name);
                             lw_pod_t.put("pod_type", "1");
                             lw_pod_t.put("insert_user", lw_insert_user);
+                            lw_pod_t.put("wms_unique_id", wms_unique_id);
                             $.queryService.insert("tm_lw_pod", lw_pod_t);
                             logmsg("========更新运单的正向汇率============")
                             var sm_sql = "update tri_tm_shipment set s_no_count=(select count(1) cou from tri_tm_lw_pod where shipment_no='"+shipment_no+"') where shipment_no='" + shipment_no + "'"
@@ -489,7 +508,12 @@ actions.wmstms_action = function($, namespace, request, respones) {
 
                 }
             } else if (bill_type == '自提') {
-                var podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", request.body.selectedRows[i].header.pod_no).findAll();
+                var podno_num;
+                if(common.isNullOrEmpty(wms_unique_id)){
+                    podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", request.body.selectedRows[i].header.pod_no).findAll();
+                }else{
+                    podno_num = $.queryService.select("tm_lw_pod").eq("wms_unique_id", wms_unique_id).findAll();
+                }
                 if (podno_num.size() == 0) {
                     var lw_pod_t = common.hashMap();
                     lw_pod_t.put("pod_no", request.body.selectedRows[i].header.pod_no);
@@ -498,6 +522,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                     lw_pod_t.put("so", request.body.selectedRows[i].header.so);
                     lw_pod_t.put("pod_type", "0");
                     lw_pod_t.put("create_user", request.body.selectedRows[i].header.insert_user);
+                    lw_pod_t.put("wms_unique_id", wms_unique_id);
                     $.queryService.insert("tm_lw_pod", lw_pod_t);
                 } else {
                     logmsg("===error:货单编号" + request.body.selectedRows[i].header.pod_no + "已存在===")
@@ -509,7 +534,12 @@ actions.wmstms_action = function($, namespace, request, respones) {
                 var wmsno = header.pod_no;
                 var so_line = header.so_line;
                 // 2023-08-24 海外POD改造，将数据按podno、lotno、soLine汇总
-                var weiyibiaoshi = wmsno + '-' + lotNo + '-' + so_line;
+                var weiyibiaoshi;
+                if(common.isNullOrEmpty(wms_unique_id)){
+                    weiyibiaoshi = wmsno + '-' + lotNo + '-' + so_line;
+                }else{
+                    weiyibiaoshi =wms_unique_id
+                }
                 logmsg("======overSeaGroupMap=======" + overSeaGroupMap);
                 if (common.isNullOrEmpty(overSeaGroupMap.get(weiyibiaoshi))) {
                     var list = common.arrayList();
@@ -546,8 +576,15 @@ actions.wmstms_action = function($, namespace, request, respones) {
                 var pod_no = key.substring(0, key.indexOf('-'));//splitKeyList[0];
                 var lot_no = key.substring(key.indexOf('-') + 1, key.lastIndexOf('-'));//splitKeyList[1];
                 var so_line =key.substring(key.lastIndexOf('-')+1,key.length);// splitKeyList[2];
-                var lotNo_num = $.queryService.select("tm_shipment_loadbox").eq("lot_no", lot_no).eq("pod_no", pod_no).eq("so_line",so_line).findAll();
-                var lotLine_num = $.queryService.select("tm_lw_pod_lotline").eq("lot_no", lot_no).eq("pod_no", pod_no).eq("so_line",so_line).findAll();
+                var lotNo_num;
+                var lotLine_num;
+                if(common.isNullOrEmpty(wms_unique_id)){
+                    lotNo_num = $.queryService.select("tm_shipment_loadbox").eq("lot_no", lot_no).eq("pod_no", pod_no).eq("so_line",so_line).findAll();
+                    lotLine_num = $.queryService.select("tm_lw_pod_lotline").eq("lot_no", lot_no).eq("pod_no", pod_no).eq("so_line",so_line).findAll();
+                }else{
+                    lotNo_num = $.queryService.select("tm_shipment_loadbox").eq("wms_unique_id", wms_unique_id).findAll();
+                    lotLine_num = $.queryService.select("tm_lw_pod_lotline").eq("wms_unique_id", wms_unique_id).findAll();
+                }
                 logmsg("======lotNo_num=======" + lotNo_num);
                 logmsg("======lotLine_num=======" + lotLine_num);
 
@@ -587,6 +624,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                 insert_map.put('zone', null);//header.zone; //zone
                 insert_map.put('customer', null);
                 insert_map.put('reservation_number', null);
+                insert_map.put('wms_unique_id', wms_unique_id);
                 for (var j = 0; j < groupList.length; j++) {
                     var header = groupList[j];
                     var agent_code = header.agent_code; //仓储供应商erpid
@@ -932,6 +970,7 @@ function tmCreateLoadBoxInsertMap(header) {
     var bill_type = header.bill_type; //bill_type
     var customer = header.customer;
     var reservation_number = header.reservation_number;
+    var wms_unique_id = header.wms_unique_id;
 
     map.put("truck_no", truckno);
     map.put("pod_no", wmsno);
@@ -965,6 +1004,7 @@ function tmCreateLoadBoxInsertMap(header) {
     map.put("parcel_zone", "");
     map.put("customer", customer);
     map.put("reservation_number", reservation_number);
+    map.put("wms_unique_id", wms_unique_id);
 
     return map;
 }
@@ -1032,6 +1072,7 @@ function tmCreateLoadBoxUpdateMap(lotNo_num,header) {
     lotNo_num.put("bill_type", bill_type);
     lotNo_num.put("create_user", create_user);
     lotNo_num.put("parcel_zone", "");
+    lotNo_num.put("wms_unique_id", header.wms_unique_id);
     return lotNo_num;
 }
 //异步执行wms出库接口的数据
