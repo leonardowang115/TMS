@@ -129,51 +129,31 @@
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="lines" title="货物明细" query="tm_order_base_line_query" keyFields="order_base_id" relationField="order_base_id" loadData="true">
             <list use="lw-list" multiple="false" index="true" height="280" addJs="false" removeJs="false">
-                <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="sal__shipping_advice_line_no" title="发货通知明细行号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="reservoir_area_name" title="库区" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="product_name" title="产品" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="power" title="功率" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="lot_no" title="柜号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="qty" title="Qty" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="unreleased_qty" title="发放数量" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="released_qty" title="已发放数量" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="batch_no" title="批次号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="site_no" title="地块" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="supplier" title="供应商" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="source_location_name" title="提货地址" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sour__province" title="提货省份" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sour__city" title="提货城市" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sour__description" title="提货详细地址" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="initial_supplier" title="原始供应商" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="ac_set" title="结算公司" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="目的港" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="new_ac_set" title="账套" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="execute_bu" title="BU" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="customer_inco_term" title="客户贸易条款" ignoreNameCheck="true"/>
-
-                <field use="lw-list-label" width="120" name="ori_receiving_warehouse" title="原始收货仓库" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="out_so" title="外部SO" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="out_so_line_no" title="外部SO行号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="so" title="SO" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="so_line_no" title="内部SO行号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="sales_path" title="交易路径" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="acid" title="ACID" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="fob" title="FOB代理" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" ignoreNameCheck="true" type="datetime"/>
-                <field use="lw-list-label" width="120" name="signatory" title="签收人" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="tel" title="联系方式" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="max_model" title="最大车型" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="arrival_quantity" title="每天到货量" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="is_mixed" title="能否混装" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="bonded_status" title="保税状态" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="gpi_no" title="GPI NO." ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="ctr" title="CTR" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="actual_source_location" title="实际发货区域" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="busbar" title="Busbar" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="color" title="Color" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="current_grading" title="电流分档" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="terminal" title="端子" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="pcs_source" title="片源" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="remark" title="备注" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="inbound_pi" title="入区PI" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="dest_location_province" title="收货省份" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="dest_location_city" title="收货城市" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="dest_location_detail" title="收货详细地址" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="qty_per_pallet" title="每托片数(单托数量)" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="package_type" title="包装类型" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="unit_length" title="长" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="unit_width" title="宽" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="unit_height" title="高" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="pallets" title="托盘数" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="package" title="大小包装" ignoreNameCheck="true"/>
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>

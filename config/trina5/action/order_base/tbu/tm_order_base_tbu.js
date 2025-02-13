@@ -8,6 +8,7 @@ common.tbu_base_create_release = function ($, row, dataList){
 
     var oreMap = common.hashMap();
     var totleVolume=0,totleWeight=0;
+    var weightPer=0,volumePer=0,lwhPer=0;
         oreMap.put("confirm_status","NEW");//确认状态默认新增
         oreMap.put("dispatch_status","OR_NOT_PLANNED");//调度状态默认未调度
         oreMap.put("order_type",row.order_type);//订单类型
@@ -102,7 +103,9 @@ common.tbu_base_create_release = function ($, row, dataList){
         totleWeight =+ aux.total_weight;
         totleVolume =+ aux.volume_per_pallet;
         length++;
-       
+        weightPer=aux.total_weight,
+        volumePer=aux.volume_per_pallet,
+        lwhPer=aux.length+'*'+aux.width+'*'+aux.height;
           //===查询托盘对应的料号====
           var itemList =$.queryService.select("tm_order_base_item").eq("order_base_line_id", aux.id).findAll();
           itemList.forEach(function(itm){
@@ -114,10 +117,10 @@ common.tbu_base_create_release = function ($, row, dataList){
      });
       //更新订单表的总体积等
      var upMap = common.hashMap();
-     upMap.put("weight_per_pallets",dataList.size()>0?dataList.get(0).total_weight:null);//单托重量
-     upMap.put("volume_per_pallets",dataList.size()>0?dataList.get(0).volume_per_pallet:null);//单托体积
-     upMap.put("lwh_per_pallets",dataList.size()>0?dataList.get(0).length+'*'+dataList.get(0).length+'*'+dataList.get(0).length:null);//单托长宽高
-     upMap.put("pallets",dataList.size());//托数
+     upMap.put("weight_per_pallets",weightPer);//单托重量
+     upMap.put("volume_per_pallets",volumePer);//单托体积
+     upMap.put("lwh_per_pallets",lwhPer);//单托长宽高
+     upMap.put("pallets",length);//托数
      upMap.put("weight",totleWeight);//总重量  
      upMap.put("volume",totleVolume);//总体积
     //更新订单
@@ -136,18 +139,36 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
      var groupMap =common.hashMap();
+     var list = common.arrayList();
     //===循环处理基础信息====
     rows.forEach(function(row){
-        
          //根据基础订单查询明细托盘数据
          var dataList =$.queryService.select("tm_order_base_line").eq("order_base_id", row.id).findAll();
-        //调用生成运输订单公共方法
-         common.tbu_base_create_release($, row,  dataList);
-
-         //更新基础订单表发放状态
-         $.queryService.createUpdate("tm_order_base").set("status", "released").eq("id", row.id).update();
+         list.addAll(dataList);
     });
-
+    //获取所有明细进行分组，根据车次信息
+    list.forEach(function(aux){
+        var boxCode = aux.srm_box_no;
+        var detailMap = common.hashMap();
+            detailMap.put("box_code",aux.srm_box_no);
+            detailMap.putAll(aux);
+        if (!groupMap[boxCode]) {
+            groupMap[boxCode] = [];
+        }
+        groupMap[boxCode].push(detailMap);       
+    });
+     //基础订单明细，根据车次信息分组之后,生成多个运输订单
+     for (var key in groupMap) {
+        var first = groupMap[key][0];//获取第一条数据
+        var lineList = groupMap[key];
+        var orbList =$.queryService.select("tm_order_base").eq("id", first.order_base_id).find();
+        logger.info("orbList==="+orbList)
+        logger.info("222==="+typeof orbList)
+        //调用生成运输订单公共方法
+        common.tbu_base_create_release($, orbList,  lineList);
+        //更新基础订单表发放状态
+         $.queryService.createUpdate("tm_order_base").set("status", "released").eq("id", first.order_base_id).update();
+     }
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");    
