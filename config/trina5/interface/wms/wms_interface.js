@@ -1,7 +1,7 @@
 function logmsg(msg) {
     common.getLogger("wms_interface.js").info(msg);
 }
-/*wms装车计划接口*/
+/*wms组件出库结果接口*/
 actions.wmstms_action = function($, namespace, request, respones) {
     logmsg("====wms装车计划接口==开始===")
     var rows = request.body.selectedRows
@@ -10,6 +10,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
         throw '无请求数据，请检查'
     }
     logmsg("====rows[0]===" + rows[0])
+    logmsg("====rows[0]的值为===" + rows[0].body)
     //1、插入到shipment_loadbox
     var message=''
     var update_list=common.arrayList()
@@ -32,7 +33,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
 
                 // 增加国内全量出库数据记录，先删除数据，构造批量插表数据
                 //$.queryService.delete("shipment_loadbox_otm").eq("podno",wmsno).execute();
-                var lotNo_num = $.queryService.select("tm_shipment_loadbox").eq("lotno", lot_no).eq("pod_no", pod_no).eq("reservation_number",reservation_number).findAll()
+                var lotNo_num = $.queryService.select("tm_shipment_loadbox").eq("lot_no", lot_no).eq("pod_no", pod_no).eq("reservation_number",reservation_number).findAll()
                 logmsg("====lotNo_num长度为===" + lotNo_num.size())
                 if (lotNo_num.size() == 0) {
                     var warehouse = warehouse_s.split("-")[1]
@@ -260,8 +261,8 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         //190904 增加发出事件插入
                         //_EdiEventUpdate($, shipment_num[0], 'attribute_date3', 'TRINA.DEPART_MANUAL', leave_time)
                     } else {
-                        logmsg("====error:仓库对应不正确，或者shipmentID错误。=====")
-                        throw "====error:仓库对应不正确，或者shipmentID错误。==="+warehouse
+                        logmsg("====error:仓库对应不正确，或者shipmentID错误=====")
+                        throw "====error:仓库对应不正确，或者shipmentID错误==="+warehouse
                     }
                 } else {
 
@@ -504,7 +505,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
             } else if (bill_type == '海外') {
                 var header = request.body.selectedRows[i].header;
                 logmsg("===========header==========" + header);
-                var lotNo = header.lotno;
+                var lotNo = header.lot_no;
                 var wmsno = header.pod_no;
                 var so_line = header.so_line;
                 // 2023-08-24 海外POD改造，将数据按podno、lotno、soLine汇总
@@ -527,13 +528,13 @@ actions.wmstms_action = function($, namespace, request, respones) {
             update_list.add(shipment_no)
             var other_shipment_no=common.get_other_lane_shipment_no($,shipment_no)
             if(!common.isNullOrEmpty(other_shipment_no)){
-                update_sql.add(other_shipment_no)
+                update_list.add(other_shipment_no)
             }
             logmsg("==========要更新的运单号为"+common.toJson(update_list))
         }
     }
     logmsg("======overSeaGroupMap=======" + overSeaGroupMap);
-    logmsg("======inlandInsertAllDataLis.lengtht=======" + inlandInsertAllDataList.length);
+    logmsg("======inlandInsertAllDataLis.length=======" + inlandInsertAllDataList.length);
     try {
         for (var key in overSeaGroupMap) {
             var groupList = overSeaGroupMap.get(key);
@@ -773,12 +774,14 @@ actions.wmstms_action = function($, namespace, request, respones) {
         message+='第'+parseInt(i+1)+"条报错为:"+e
         update_flag=false
     }
+    logmsg("执行异步之前代码")
     var task = $.newTaskContext('tm_wmstotmsinterface_task')
     var args=[]
     args[0]=rows
     args[1]=message
     args[2]=update_list
     $.task(task, args)
+    logmsg("执行异步之后代码")
     if(!common.isNullOrEmpty(message)){
         throw message
     }
@@ -1036,6 +1039,8 @@ tasks.tm_wmstotmsinterface_task = function ($, taskContext, args) {
     var rows=args[0]
     var message=args[1]
     var update_list=args[2]
+    logmsg("---wms出库异步任务开始-")
+    logmsg("---wms出库异步任务update_list-"+update_list)
     if (update_list.length){
         $.queryService.createUpdate("tm_shipment").in("shipment_no", update_list)
             .set("is_outgoing", "1").update()
