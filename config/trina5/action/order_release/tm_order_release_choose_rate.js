@@ -23,6 +23,18 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
             response.data = {
                 url: url
             }
+        }else if('TBU'.equals(row.execute_bu)){
+                //直接的使用单独的筛选费率页面
+                var order_release_id_str=''
+                rows.forEach(function (row){
+                    order_release_id_str+=row.id+"&"
+                })
+                order_release_id_str=order_release_id_str.substring(0,order_release_id_str.length-1)
+                var url = "/#/l/tm_zj_inland_or_rate_match_page/edit?id="+order_release_id_str;
+                response.code = "open";
+                response.data = {
+                    url: url
+                }
         }else{
             //构造数据
             var list=common.tm_inland_rate_mate($,row,common.hashMap(),true)
@@ -47,15 +59,29 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
             }))
         }
     }else if(row.order_type.indexOf("国际")>=0){
-        var order_release_id_str=''
-        rows.forEach(function (row){
-           order_release_id_str+=row.id+"&"
-        })
-        order_release_id_str=order_release_id_str.substring(0,order_release_id_str.length-1)
-        var url = "/#/l/tm_cmbu_order_release_rate_match_page/edit?id="+order_release_id_str;
-        response.code = "open";
-        response.data = {
-            url: url
+        if('CMBU'.equals(row.execute_bu)){
+            var order_release_id_str=''
+            rows.forEach(function (row){
+            order_release_id_str+=row.id+"&"
+            })
+            order_release_id_str=order_release_id_str.substring(0,order_release_id_str.length-1)
+            var url = "/#/l/tm_cmbu_order_release_rate_match_page/edit?id="+order_release_id_str;
+            response.code = "open";
+            response.data = {
+                url: url
+            }
+        }
+        if('TBU'.equals(row.execute_bu)){
+            var order_release_id_str=''
+            rows.forEach(function (row){
+            order_release_id_str+=row.id+"&"
+            })
+            order_release_id_str=order_release_id_str.substring(0,order_release_id_str.length-1)
+            var url = "/#/l/tm_zj_order_release_rate_match_page/edit?id="+order_release_id_str;
+            response.code = "open";
+            response.data = {
+                url: url
+            }
         }
     }else{
         throw '不合理的订单类型,请联系管理员'
