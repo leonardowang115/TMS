@@ -422,8 +422,26 @@
                 </form>
                 <lw-wrapper>
                     <toolbar use="lw-toolbar">
-                        <button event="addItem" targetSubDatasetName="cost" title="添加行" use="lw-button"/>
+                        <button event="addItem" targetSubDatasetName="cost" title="添加行" use="lw-button">
+                            <attribute name="onClickJs">
+                              <![CDATA[
+                                  this.bus.$emit('defaultCurrency.click');
+                              ]]>
+                            </attribute>
+                        </button>
                         <button event="removeItem" targetSubDatasetName="cost" title="删除行" use="lw-button"/>
+                         <button name='defaultCurrency' title="测试" use="lw-button" event="action" action="default_currency"  showJs="true" visibleJs="false" >
+                          <attribute name="auxJs">
+                                <![CDATA[
+                                var curr = $$.tm_zj_shipment_search.selection[0].currency; 
+                                  var aux={
+                                    currency: curr,
+                                    costList:$$.tm_abnormal_event_page__cost.rows,
+                                  }
+                                  aux;
+                                ]]>
+                              </attribute>
+                        </button>
                     </toolbar>
                     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
                         <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item" selectionOnly="true">
@@ -433,7 +451,7 @@
                             <attribute name="copyTo" value="rate_item"></attribute>
                         </field>
                         <field name="money" title="金额" use="lw-list-number" width="120" titleCode="layout.tm_abnormal_event_page.field.money"/>
-                        <field name="currency" title="币种" use="lw-list-auto" api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency" selectionOnly="true">
+                        <field name="currency" title="币种" use="lw-list-auto" api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency" selectionOnly="true" dynamic="true">
                             <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
                             <attribute name="matchFields" value="code,name"/>
                             <attribute name="copyFrom" value="code,name"></attribute>

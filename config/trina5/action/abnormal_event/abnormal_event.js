@@ -455,7 +455,10 @@ actions.abnormal_new_save = function($, namespace, request, response) {
            }else{
                //查询费用明细是否存在重复
                var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("abnormal_event_id",header.event_id).findAll();                     
-                var lineMap = common.hashMap();//明细表信息
+               if(deleteCode=="I" && billCount.size()>0){
+                   throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.rate_item")
+               }  
+               var lineMap = common.hashMap();//明细表信息
                     lineMap.put("rate_item",aux.rate_item);//费用项
                     lineMap.put("money",aux.money);//金额
                     lineMap.put("currency",aux.currency);//币种
@@ -636,3 +639,26 @@ actions.abnormal_event_adjust_approver = function($, namespace, request, respons
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update(); 
     })
 }  
+
+actions.default_currency = function($, namespace, request, response) {
+    logger.info("===================开始执行》新增异常按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var list =common.arrayList();
+    var costList= aux.costList;
+    costList.forEach(function(row){
+        if(row._TX_CODE=="I"){
+            row.currency=aux.currency;
+        }
+        list.add(row);
+    })
+    //查询参数返回给费用明细页面
+	response.code = "dataset";
+	response.data = {
+		name: "tm_abnormal_event_page__cost",
+		value: {
+			"rows": list
+		}
+	};
+ }
