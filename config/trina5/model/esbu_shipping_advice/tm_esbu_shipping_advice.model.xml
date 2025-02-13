@@ -5,6 +5,7 @@
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_esbu_shipping_advice.shipping_advice_refer_id" name="shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知行号"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_esbu_shipping_advice.shipping_advice_no" name="shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <choice choicesCategory="release_status" decimalPlaces="0" length="100" name="status" titleCode="model.tm_esbu_shipping_advice.status" nullable="true" primaryKey="false" verboseName="状态" defaultValue="new"/>
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
@@ -24,18 +25,13 @@
         <string decimalPlaces="0" length="200" name="cost_center" nullable="true" titleCode="model.tm_esbu_shipping_advice.pi_number" primaryKey="false" verboseName="成本中心"/>
         <string decimalPlaces="0" length="200" name="submitter" titleCode="model.tm_esbu_shipping_advice.submitter" nullable="true" primaryKey="false" verboseName="提报人"/>
         <string decimalPlaces="0" length="200" name="remark" titleCode="model.tm_esbu_shipping_advice.remark" nullable="true" primaryKey="false" verboseName="备注"/>
-        <string decimalPlaces="0" length="200" name="product_code" titleCode="model.tm_esbu_shipping_advice.product_code" nullable="true" primaryKey="false" verboseName="料号"/>
-        <string decimalPlaces="0" length="200" name="product_name" titleCode="model.tm_esbu_shipping_advice.product_name" nullable="true" primaryKey="false" verboseName="货物名称"/>
-        <string decimalPlaces="0" length="200" name="packaging_specifications" nullable="true" titleCode="model.tm_esbu_shipping_advice.packaging_specifications" primaryKey="false" verboseName="包装规格"/>
-        <string decimalPlaces="0" length="200" name="weight_per_pallet" nullable="true" titleCode="model.tm_esbu_shipping_advice.weight_per_pallet" primaryKey="false" verboseName="单件重量(KG)"/>
-        <string decimalPlaces="0" length="200" name="qty" titleCode="model.tm_esbu_shipping_advice.qty" nullable="true" primaryKey="false" verboseName="件数"/>
-        <string decimalPlaces="0" length="200" name="source_location_name" titleCode="model.tm_esbu_shipping_advice.source_location_name" nullable="true" primaryKey="false" verboseName="发货地名称"/>
-        <string decimalPlaces="0" length="200" name="dest_location_name" titleCode="model.tm_esbu_shipping_advice.dest_location_name"  nullable="true" primaryKey="false" verboseName="收货地名称"/>
-        <string decimalPlaces="0" length="200" name="company" titleCode="model.tm_esbu_shipping_advice.company" nullable="true" primaryKey="false" verboseName="收货人（公司名）"/>
         <string decimalPlaces="0" length="200" name="sales_area" titleCode="model.tm_esbu_shipping_advice.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
         <string decimalPlaces="0" length="200" name="inco_term" titleCode="model.tm_esbu_shipping_advice.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
         <string decimalPlaces="0" length="200" name="port_of_source_location_name"  titleCode="model.tm_esbu_shipping_advice.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港"/>
         <string decimalPlaces="0" length="200" name="port_of_dest_location_name" titleCode="model.tm_esbu_shipping_advice.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
         <string decimalPlaces="0" length="200" name="sales_path" titleCode="model.tm_esbu_shipping_advice.sales_path" nullable="true" primaryKey="false" verboseName="销售路径"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="released_qty" titleCode="model.tm_esbu_shipping_advice.released_qty" nullable="true" primaryKey="false" verboseName="已发放数量"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="unreleased_qty" titleCode="model.tm_esbu_shipping_advice.unreleased_qty"  nullable="true" primaryKey="false" verboseName="未发放数量"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="total_qty" titleCode="model.tm_esbu_shipping_advice.total_qty" nullable="true" primaryKey="false" verboseName="总数量"/>
     </fields>
 </model>

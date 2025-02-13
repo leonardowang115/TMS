@@ -30,5 +30,8 @@
         <string decimalPlaces="0" length="200" name="dest_location_contact" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.dest_location_contact" primaryKey="false" verboseName="收货联系人"/>
         <string decimalPlaces="0" length="200" name="dest_location_phone" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.dest_location_phone" primaryKey="false" verboseName="收货联系人电话"/>
         <string decimalPlaces="0" length="200" name="so" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.so" primaryKey="false" verboseName="SO"/>
+
+        <decimal decimalPlaces="0" maxDigits="15" name="released_qty" titleCode="model.tm_esbu_shipping_advice_line.released_qty" nullable="true" primaryKey="false" verboseName="已发放数量"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="unreleased_qty" titleCode="model.tm_esbu_shipping_advice_line.unreleased_qty" nullable="true" primaryKey="false" verboseName="未发放数量"/>
     </fields>
 </model>

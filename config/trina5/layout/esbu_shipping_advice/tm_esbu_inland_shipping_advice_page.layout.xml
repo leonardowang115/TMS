@@ -19,20 +19,11 @@
         <field use="lw-text" name="cost_center" title="成本中心" titleCode="layout.tm_inland_shipping_advice_page.cost_center" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="submitter" title="报备人" titleCode="layout.tm_inland_shipping_advice_page.submitter" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="remark" title="备注" titleCode="layout.tm_inland_shipping_advice_page.remark" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="product_code" title="料号" titleCode="layout.tm_inland_shipping_advice_page.product_code" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="product_name" title="货物名称" titleCode="layout.tm_inland_shipping_advice_page.product_name" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="packaging_specifications" title="包装规格" titleCode="layout.tm_inland_shipping_advice_page.packaging_specifications" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_inland_shipping_advice_page.weight_per_pallet" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="qty" title="件数" titleCode="layout.tm_inland_shipping_advice_page.qty" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="source_location_name" title="发货地名称" titleCode="layout.tm_inland_shipping_advice_page.source_location_name" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="dest_location_name" title="收货地名称" titleCode="layout.tm_inland_shipping_advice_page.dest_location_name" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="company" title="收货人" titleCode="layout.tm_inland_shipping_advice_page.company" colspan="6" labelWidth="90px" editable="true"/>
+<!--        <field use="lw-text" name="company" title="收货人" titleCode="layout.tm_inland_shipping_advice_page.company" colspan="6" labelWidth="90px" editable="true"/>-->
         <field use="lw-text" name="sales_area" title="销售区域" titleCode="layout.tm_inland_shipping_advice_page.sales_area" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="port_of_source_location_name" title="起运港" titleCode="layout.tm_inland_shipping_advice_page.port_of_source_location_name" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_inland_shipping_advice_page.port_of_dest_location_name" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="sales_path" title="销售路径" titleCode="layout.tm_inland_shipping_advice_page.sales_path" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="dest_location_name" title="收货地名称" titleCode="layout.tm_inland_shipping_advice_page.dest_location_name" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="company" title="收货人" titleCode="layout.tm_inland_shipping_advice_page.company" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="sales_area" title="销售区域" titleCode="layout.tm_inland_shipping_advice_page.sales_area" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="insert_user" title="创建人" titleCode="layout.tm_inland_shipping_advice_page.insert_user" colspan="6" labelWidth="90px" editable="false" enabledJs="false"/>
         <field use="lw-date" name="insert_date" title="创建时间" titleCode="layout.tm_inland_shipping_advice_page.insert_date" colspan="6" labelWidth="90px" enabledJs="false" editable="false" type="date"/>

@@ -57,15 +57,6 @@
         <field use="lw-list-label" name="cost_center" title="成本中心" titleCode="layout.tm_oversea_ishipping_advice_search.cost_center" width="100" enabledJs="false" editable="false" />
         <field use="lw-list-label" name="submitter" title="报备人" titleCode="layout.tm_oversea_ishipping_advice_search.submitter" width="100"/>
         <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_oversea_ishipping_advice_search.remark" width="100"/>
-        <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_oversea_ishipping_advice_search.product_code" width="100"/>
-        <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_oversea_ishipping_advice_search.product_name" width="100"/>
-        <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_oversea_ishipping_advice_search.packaging_specifications" width="100"/>
-        <field use="lw-list-label" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_oversea_ishipping_advice_search.weight_per_pallet" width="100" enabledJs="false" editable="false" />
-
-        <field use="lw-list-label" name="qty" title="件数" titleCode="layout.tm_oversea_ishipping_advice_search.qty" width="100"/>
-        <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_oversea_ishipping_advice_search.source_location_name" width="100"/>
-        <field use="lw-list-label" name="dest_location_name" title="收货地名称" titleCode="layout.tm_oversea_ishipping_advice_search.dest_location_name" width="100"/>
-        <field use="lw-list-label" name="company" title="收货人" titleCode="layout.tm_oversea_ishipping_advice_search.company" width="100"/>
         <field use="lw-list-label" name="sales_area" title="销售区域" titleCode="layout.tm_oversea_ishipping_advice_search.sales_area" width="100"/>
         <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.tm_oversea_ishipping_advice_search.inco_term" width="100" enabledJs="false" editable="false" />
         <field use="lw-list-label" name="port_of_source_location_name" title="起运港" titleCode="layout.tm_oversea_ishipping_advice_search.port_of_source_location_name" width="100"/>
@@ -93,6 +84,8 @@
                 <field use="lw-list-label" name="module_type" title="型号" titleCode="layout.tm_oversea_ishipping_advice_search.module_type" width="100"/>
                 <field use="lw-list-label" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_oversea_ishipping_advice_search.weight_per_pallet" width="100"/>
                 <field use="lw-list-label" name="qty" title="件数" titleCode="layout.tm_oversea_ishipping_advice_search.qty" width="100"/>
+                <field use="lw-list-label" width="200" name="released_qty" title="已发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.released_qty" ignoreNameCheck="true"/>
+                <field use="lw-list-number" width="200" name="unreleased_qty" title="发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.unreleased_qty" ignoreNameCheck="true" enabledJs="true" required="true"/>
                 <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_oversea_ishipping_advice_search.source_location_name" width="100"/>
                 <field use="lw-list-label" name="source_location_description" title="发货地地址" titleCode="layout.tm_oversea_ishipping_advice_search.source_location_description" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="source_location_contact" title="发货联系人" titleCode="layout.tm_oversea_ishipping_advice_search.source_location_contact" width="150"/>
