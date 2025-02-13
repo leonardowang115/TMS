@@ -634,7 +634,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         }else {
                             zone_select.isNull("port_code")
                         }
-                        var zone_basemodel = zone_select.eq("is_active","Y").isNotNull("country").findAll("name","zone");
+                        var zone_basemodel = zone_select.eq("is_active","1").isNotNull("country").findAll("name","zone");
                         if (zone_basemodel.length <= 0) {
                             throw '根据出库仓库[' + warehouse + ']的仓库代码['+ reservoir_area_check +']和库区代码['+ warehouse_check +']查询不到运输点，请先推送仓库地址同步接口'
                         }else {
