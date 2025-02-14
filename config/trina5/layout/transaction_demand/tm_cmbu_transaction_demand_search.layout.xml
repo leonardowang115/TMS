@@ -35,18 +35,28 @@
             </attribute>
         </button>
 
-        <lw-button-group title="导入"  permission ="" >
-            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
-                  queryFieldsFrom="\transaction_demand_batch_import" noSelection="true" permission =""/>
-            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
-                  queryFieldsFrom="\transaction_demand_batch_import,\transaction_demand_batch_import" noSelection="true"
+        <lw-button-group title="国内导入"  permission ="" >
+            <item title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\inland_transaction_demand_batch_import" noSelection="true" permission =""/>
+            <item title="国内导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\oversea_transaction_demand_batch_import,\inland_transaction_demand_batch_import" noSelection="true"
                   afterActionEvents="tm_cmbu_transaction_demand_search.refresh"  permission ="">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
             </item>
         </lw-button-group>
-    </toolbar>
+        <lw-button-group title="国际导入"  permission ="" >
+            <item title="国际模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\oversea_transaction_demand_batch_import" noSelection="true" permission =""/>
+            <item title="国际导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\oversea_transaction_demand_batch_import,\oversea_transaction_demand_batch_import" noSelection="true"
+                  afterActionEvents="tm_cmbu_transaction_demand_search.refresh"  permission ="">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>    </toolbar>
     <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
         <attribute name="selectedJs">
             <![CDATA[

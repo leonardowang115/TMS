@@ -1,8 +1,124 @@
 function logmsg(msg) {
     common.getLogger("**********transaction_demand.js**********").info(msg);
 }
-//运力需求导入功能
-actions.transaction_demand_batch_import = function ($,ns,request, response) {
+//国内运力需求导入功能
+actions.inland_transaction_demand_batch_import = function ($,ns,request, response) {
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    logmsg("rows-----------:"+rows)
+
+    var row;
+    var lines;
+    var message='';
+    var insert_map=common.hashMap() //插入的map构造
+    var lines_tdl_map=common.hashMap() ;
+    var updateList = common.arrayList();
+
+    var count=0
+    //对每一条数据进行操作
+    for (var i = 0; i < rows.length; i++) {
+        row=rows[i].header //头数据
+        logmsg("row+++++++++:"+row)
+        row.transaction_demand_no=$.businessNumberService.generateByCode("transaction_demand_no");
+        lines=rows[i].lines.rows //明细数据
+        logmsg("lines:"+lines)
+        logmsg("-----lines-----:"+lines.length)
+        var _row_nums = null;
+        for (var j = 0; j < lines.length; j++) {
+            if (!_isNullOrEmpty(lines[j]._row_num)) {
+                if (_row_nums == null) {
+                    _row_nums = (lines[j]._row_num + 1);
+                }else {
+                    _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
+                }
+            }
+            logmsg("=======transportation_type====" + row.transportation_type);
+            logmsg("=======equipment_id====" + lines[j].equipment_id);
+            //导入校验
+            var equipment_type_box_list=common.arrayList();
+            logmsg("========row.transportation_type=="+row.transportation_type)
+            if (row.transportation_type=='整箱') {
+                equipment_type_box_list=$.queryService.select("md_equipment_box_query").eq("code",lines[j].equipment_id).findAll()
+                if(equipment_type_box_list.length<=0){
+                    throw '运输类型为整箱时,车型/箱型只能为具体箱型'
+                }
+
+            }
+            var equipment_type_truck_list=common.arrayList();
+            if (row.transportation_type=='按车') {
+                logmsg("========equipment_type_truck_list=="+lines[0].equipment_id)
+                equipment_type_truck_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[j].equipment_id).findAll()
+                logmsg("========equipment_type_truck_list=="+equipment_type_truck_list)
+                if(equipment_type_truck_list.length<=0){
+                    throw '运输类型为按车时,车型/箱型只能为具体车型'
+                }
+            }
+            if (row.transportation_type=='按托') {
+                if( lines[j].equipment_id != '公路按托' && lines[j].equipment_id != '公铁按托' &&lines[j].equipment_id != '公水按托'){
+                    throw '运输类型为按托时,车型/箱型只能为公路按托/公铁按托'
+                }
+            }
+            if (row.transportation_type=='LCL') {
+                if(lines[j].equipment_id!='LCL'){
+                    throw '运输类型为LCL时,车型/箱型只能为LCL'
+                }
+            }else if(row.transportation_type=='AIR'){
+                if(lines[j].equipment_id!='AIR'){
+                    throw '运输类型为AIR时,车型/箱型只能为AIR'
+                }
+            }
+        }
+        try{
+
+            insert_map.put("header",row)
+            var lines_map=common.hashMap()
+            lines_map.put("rows",lines)
+            insert_map.put("lines",lines_map)
+            $.queryService.insert("tm_transaction_demand_query", insert_map)
+            for (var k = 0; k < lines.length; k++){
+                logmsg("=======dest_list====" + lines[k].dest_location_name)
+                var dest_list=$.queryService.select("md_location").eq("name",lines[k].dest_location_name).findAll();
+                var source_list=$.queryService.select("md_location").eq("name",lines[k].source_location_name).findAll();
+                logmsg("=======dest_list====" +dest_list.length)
+                if (dest_list.length<=0){
+                    throw '目的地名称：'+lines[k].dest_location_name+'在系统中查不到，请维护后导入'
+                }
+                if (source_list.length<=0){
+                    throw '起始地名称：'+lines[k].source_location_name+'在系统中查不到，请维护后导入'
+                }
+                logmsg("=======dest_list====" + dest_list[0].description)
+                lines_tdl_map.put("source_location_description",source_list[0].description)
+                lines_tdl_map.put("dest_location_description",dest_list[0].description)
+                lines_tdl_map.put("id",lines[k].id)
+                lines_tdl_map.put("version",lines[k].version)
+                updateList.add(lines_tdl_map);
+                if(updateList.length>0){
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
+                }
+            }
+        } catch (e) {
+            // logmsg("=======e====" + e);
+            // logmsg("=======e1====" + e.msg);
+            // logmsg("=======e2====" + e._row_num);
+            if (!_isNullOrEmpty(e._row_num)) {
+                message+='第'+(e._row_num)+'行运力需求'+e.msg;
+            }else {
+                message+='运力需求号为'+row.transaction_demand_no+'的运力需求'+e;
+            }
+        }
+    }
+    //运力需求导入检验
+
+
+    if (!common.isNullOrEmpty(message)) {
+        //response.message = message
+        //response.messageType = 'error'
+        throw message
+    } else {
+        response.message = '导入完成'
+    }
+}
+//国际运力需求导入功能
+actions.oversea_transaction_demand_batch_import = function ($,ns,request, response) {
     var rows = request.getBody().selectedRows;//Excel里所有的行
     logmsg("rows-----------:"+rows)
 
@@ -116,6 +232,7 @@ actions.transaction_demand_batch_import = function ($,ns,request, response) {
         response.message = '导入完成'
     }
 }
+
 
 // 运力需求新增明细复制打开
 actions.transaction_demand_open_panel = function($,namespace, request, response) {
