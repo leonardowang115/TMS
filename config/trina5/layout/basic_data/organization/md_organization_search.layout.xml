@@ -6,6 +6,7 @@
         <button title="事业部" use="lw-button-group-item" url="/l/md_org_businessunit_page" noSelection="true" permission="query/md_org_businessunit_query/new"/>
         <button title="部门" use="lw-button-group-item" url="/l/md_org_department_page" noSelection="true" permission="query/md_org_department_query/new"/>
         <button title="工作组" use="lw-button-group-item" url="/l/md_org_workinggroup_page" noSelection="true" permission="query/md_org_workinggroup_query/new"/>
+        <button title="工作组细分" use="lw-button-group-item" url="/l/md_org_workinggroupsub_page" noSelection="true" permission="query/md_org_workinggroupsub_query/new"/>
       </button>
     </toolbar>
     <list use="lw-list" name="mdOrganizationData" index="true" multiple="true" editColumn="false" viewColumn="false">

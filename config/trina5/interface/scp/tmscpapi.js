@@ -1032,7 +1032,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
         var check_list = common.arrayList();
         if (!check_map.workGroup) {
             //check_map里没有工作组数据
-            check_map.workGroup = $.queryService.select("md_org_workinggroup_query").eq("bu__code","CMBU").findAll();
+            check_map.workGroup = $.queryService.select("md_org_workinggroupsub_query").eq("bu__code","CMBU").findAll();
         }
         check_list = check_map.workGroup;
         var check= true;
