@@ -32,5 +32,6 @@
 
 
     <string name="rate__rate_geo_xid" dbColumn="(CASE WHEN tm_cmbu_inland_shipment_query.rate_geo_id IS NULL THEN '' ELSE REPLACE(tm_cmbu_inland_shipment_query.rate_geo_id,'TRINA.','') END)"/>
+    <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
 
 </query>
