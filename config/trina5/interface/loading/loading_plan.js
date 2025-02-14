@@ -88,11 +88,13 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
 
 
 
-//====定时任务,定时执行传输测试下发装车====
-tasks.tms_to_wms_shipment_basic_task = function ($, taskContext, args) {
-  logger.info("=========下发装车=============");
-     //查询
-     var list =$.queryService.select("tm_shipment").eq("shipment_no","S24050900002").findAll();
-     common.loading_plan_to_wms ($,  list, "I");
+
+//测试接口按钮
+actions.loading_plan_interface_test = function($, namespace, request, response) {
+  var queryService = $.getQueryService()
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+
+  //===循环处理车次信息====
+  common.loading_plan_to_wms ($,  list, "I");
 }
-tasks.tms_to_wms_shipment_basic_task.transaction = true;
