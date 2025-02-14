@@ -1,3 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_zj_oversea_shipment" model="tm_shipment" sql="tm_zj_oversea_shipment.order_type='国际支架' and tm_zj_oversea_shipment.execute_bu='TBU'">
+   <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
+
 </query>
