@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_org_workinggroupsub_query" model="md_organization" verboseName="工作组" sql="md_org_workinggroupsub_query.type = 'WorkingGroupSub'">
+  <join fetch="id,code,name,owner_id,owner_code,owner_name" localKey="owner_id" model="md_organization" name="wg" referKey="id" />
+  <join fetch="id,code,name,owner_id,owner_code,owner_name" localKey="owner_id" model="md_organization" name="dp" referKey="id" relation="wg"/>
+  <join fetch="id,code,name,owner_id,owner_code,owner_name" localKey="owner_id" model="md_organization" name="bu" referKey="id" relation="dp"/>
+</query>

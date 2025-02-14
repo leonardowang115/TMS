@@ -44,8 +44,8 @@
       <item use="lw-item-list" name="org" title="组织机构" height="550" multiple="true" addJs="true" removeJs="true" visibleJs="$$.userPage.default_role_gid!='DEFAULT.EU-Carrier'">
         <lw-list-auto name="business_unit_code" width="300px" title="事业部" titleCode="model.md_user_organization.business_unit_code" valueField="code" api="md_org_businessunit_query/auto" suggestionWidth="300px" autoCopy="false" required="true" selectionOnly="true">
           <attribute name="matchFields" value="code,name"/>
-          <attribute name="copyFrom" value="code,name,owner_code,owner_name,'','','',''"/>
-          <attribute name="copyTo" value="business_unit_code,business_unit_name,company_code,company_name,department_code,department_name,working_group_code,working_group_name"/>
+          <attribute name="copyFrom" value="id,code,name,owner_id,owner_code,owner_name,'','','','','','','','',''"/>
+          <attribute name="copyTo" value="business_unit_id,business_unit_code,business_unit_name,company_id,company_code,company_name,department_id,department_code,department_name,working_group_id,working_group_code,working_group_name,working_group_sub_id,working_group_sub_code,working_group_sub_name"/>
           <attribute name="changedJs">
             <![CDATA[
               $.working_group_code = '';
@@ -59,8 +59,8 @@
 
         <lw-list-auto name="department_code" width="300px" title="部门" titleCode="model.md_user_organization.department_code" valueField="code" api="md_org_department_query/auto" suggestionWidth="300px" autoCopy="false" dynamic="true" enabledJs="var ena = true; if($.business_unit_code == null || $.business_unit_code == '' || $.business_unit_code == undefined){ena = false} ena;" selectionOnly="true">
           <attribute name="matchFields" value="code,name"/>
-          <attribute name="copyFrom" value="code,name,'',''"/>
-          <attribute name="copyTo" value="department_code,department_name,working_group_code,working_group_name"/>
+          <attribute name="copyFrom" value="id,code,name,'','','','','',''"/>
+          <attribute name="copyTo" value="department_id,department_code,department_name,working_group_id,working_group_code,working_group_name,working_group_sub_id,working_group_sub_code,working_group_sub_name"/>
           <attribute name="restriction">
             <![CDATA[
               md_org_department_query.owner_code = '<%=$.business_unit_code%>'
@@ -76,11 +76,22 @@
 
         <lw-list-auto name="working_group_code" width="300px" title="工作组" titleCode="model.md_user_organization.working_group_code" valueField="code" api="md_org_workinggroup_query/auto" suggestionWidth="300px" autoCopy="false" dynamic="true" enabledJs="var ena = true; if($.department_code == null || $.department_code == '' || $.department_code == undefined || $.business_unit_code == null || $.business_unit_code == '' || $.business_unit_code == undefined){ena = false} ena;" selectionOnly="true">
           <attribute name="matchFields" value="code,name"/>
-          <attribute name="copyFrom" value="code,name"/>
-          <attribute name="copyTo" value="working_group_code,working_group_name"/>
+          <attribute name="copyFrom" value="id,code,name,'','',''"/>
+          <attribute name="copyTo" value="working_group_id,working_group_code,working_group_name,working_group_sub_id,working_group_sub_code,working_group_sub_name"/>
           <attribute name="restriction">
             <![CDATA[
               md_org_workinggroup_query.owner_code = '<%=$.department_code%>'
+            ]]>
+          </attribute>
+        </lw-list-auto>
+
+        <lw-list-auto name="working_group_sub_code" width="300px" title="工作组细分" titleCode="model.md_user_organization.working_group_sub_code" valueField="code" api="md_org_workinggroupsub_query/auto" suggestionWidth="300px" autoCopy="false" dynamic="true" enabledJs="var ena = true; if($.department_code == null || $.department_code == '' || $.department_code == undefined || $.business_unit_code == null || $.business_unit_code == '' || $.business_unit_code == undefined){ena = false} ena;" selectionOnly="true">
+          <attribute name="matchFields" value="code,name"/>
+          <attribute name="copyFrom" value="id,code,name"/>
+          <attribute name="copyTo" value="working_group_sub_id,working_group_sub_code,working_group_sub_name"/>
+          <attribute name="restriction">
+            <![CDATA[
+              md_org_workinggroupsub_query.owner_code = '<%=$.working_group_code%>'
             ]]>
           </attribute>
         </lw-list-auto>
