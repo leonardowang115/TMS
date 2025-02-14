@@ -247,12 +247,7 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
             if (common.isNullOrEmpty(lines[0].quantity)){
                 throw '国际组件-整箱,数量不能为空;'
             }
-            if (common.isNullOrEmpty(lines[0].hs_code)){
-                throw '国际组件-整箱,HS CODE不能为空;'
-            }
-            if (common.isNullOrEmpty(lines[0].estimated_value_of_goods)){
-                throw '国际组件-整箱,预计货值不能为空;'
-            }
+
             if (common.isNullOrEmpty(lines[0].weight)){
                 throw '国际组件-整箱,货重不能为空;'
             }
@@ -284,12 +279,6 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
             if((header.quipment_code=='LCL' || header.transportation_type=='AIR')){
                 if (common.isNullOrEmpty(lines[0].packaging_specifications)){
                     throw '国际组件-LCL/AIR,包装规格不能为空;'
-                }
-                if (common.isNullOrEmpty(lines[0].hs_code)){
-                    throw '国际组件-LCL/AIR,HS CODE不能为空;'
-                }
-                if (common.isNullOrEmpty(lines[0].estimated_value_of_goods)){
-                    throw '国际组件-LCL/AIR,预计货值不能为空;'
                 }
                 if (common.isNullOrEmpty(lines[0].weight)){
                     throw '国际组件-LCL/AIR,货重不能为空;'
@@ -356,12 +345,8 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
         }else{
             throw '目的地不能为空;'
         }
-        if (!common.isNullOrEmpty(lines[0].product_name)){
-        //     var list=$.queryService.select("md_product").eq("name",lines[0].product_name).findAll();
-        //     if (list.length<=0){
-        //         throw '货物名称不正确,请检查或维护基础数据;'
-        //     }
-        // }else{
+        logmsg("产品名称"+lines[0].product_name)
+        if (common.isNullOrEmpty(lines[0].product_name)){
             throw '货物名称不能为空;'
         }
     }

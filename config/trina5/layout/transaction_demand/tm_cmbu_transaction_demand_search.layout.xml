@@ -39,7 +39,7 @@
             <item title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\inland_transaction_demand_batch_import" noSelection="true" permission =""/>
             <item title="国内导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
-                  queryFieldsFrom="\oversea_transaction_demand_batch_import,\inland_transaction_demand_batch_import" noSelection="true"
+                  queryFieldsFrom="\inland_transaction_demand_batch_import,\inland_transaction_demand_batch_import" noSelection="true"
                   afterActionEvents="tm_cmbu_transaction_demand_search.refresh"  permission ="">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
@@ -97,7 +97,7 @@
                 <field use="lw-list-label" name="source_location_description" title="起始地地址" titleCode="layout.tm_cmbu_transaction_demand_search.source_location_description" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_cmbu_transaction_demand_search.product_name" width="100"/>
                 <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_cmbu_transaction_demand_search.packaging_specifications" width="100"/>
-                <field use="lw-list-label" name="equipment_id" title="车型/箱型" titleCode="layout.tm_cmbu_transaction_demand_search.equipment_id" width="150"/>
+                <field use="lw-list-label" name="equipment_name" title="车型/箱型" titleCode="layout.tm_cmbu_transaction_demand_search.equipment_name" width="150"/>
                 <field use="lw-list-label" name="quantity" title="数量" titleCode="layout.tm_cmbu_transaction_demand_search.quantity" width="100"/>
                 <field use="lw-list-label" name="unit" title="单位" titleCode="layout.tm_cmbu_transaction_demand_search.packaging_specifications" width="100"/>
                 <field use="lw-list-label" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_cmbu_transaction_demand_search.port_of_source_location_name" width="150"/>
@@ -167,7 +167,7 @@
                     hs_code:'',
                     estimated_value_of_goods:'',
                     weight:'',
-                    equipment_id:'',
+                    equipment_name:'',
                     equipment_code:'',
                     port_of_source_location_name:'',
                     dest_location_name:'',
@@ -215,7 +215,7 @@
                     hs_code:item.hs_code,
                     estimated_value_of_goods:item.estimated_value_of_goods,
                     weight:item.weight,
-                    equipment_id:item.equipment_id,
+                    equipment_name:item.equipment_name,
                     equipment_code:item.equipment_code,
                     port_of_source_location_name:item.port_of_source_location_name,
                     dest_location_name:item.dest_location_name,
@@ -279,10 +279,10 @@
                 </field>
                 <field use="lw-list-text" name="source_location_description" title="起始地地址" titleCode="layout.tm_cmbu_transaction_demand_search.source_location_description" width="100" editable="false" enabledJs="false" ignoreNameCheck="true"/>
                 <field use="lw-list-text" name="product_name" title="货物名称" titleCode="layout.tm_cmbu_transaction_demand_search.product_name" width="100" ignoreNameCheck="true"/>
-                <field name="equipment_id" title="车型/箱型" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_search.equipment_id" ignoreNameCheck="true" api="md_equipment_truck_and_box_query/auto" selectionOnly="true" enabled="true" required="true">
+                <field name="equipment_name" title="车型/箱型" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_search.equipment_name" ignoreNameCheck="true" api="md_equipment_truck_and_box_query/auto" selectionOnly="true" enabled="true" required="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="name"/>
-                    <attribute name="copyTo" value="equipment_id"/>
+                    <attribute name="copyTo" value="equipment_name"/>
                 </field>
 <!--                <field use="lw-list-text" name="equipment_code" title="车型/箱型名称" titleCode="layout.tm_cmbu_transaction_demand_search.equipment_code" width="150" ignoreNameCheck="true"/>-->
                 <field use="lw-list-text" name="max_model" title="最大车型" titleCode="layout.tm_cmbu_transaction_demand_search.max_model" width="100"  ignoreNameCheck="true"/>

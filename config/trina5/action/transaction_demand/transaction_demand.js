@@ -32,12 +32,12 @@ actions.inland_transaction_demand_batch_import = function ($,ns,request, respons
                 }
             }
             logmsg("=======transportation_type====" + row.transportation_type);
-            logmsg("=======equipment_id====" + lines[j].equipment_id);
+            logmsg("=======equipment_name====" + lines[j].equipment_name);
             //导入校验
             var equipment_type_box_list=common.arrayList();
             logmsg("========row.transportation_type=="+row.transportation_type)
             if (row.transportation_type=='整箱') {
-                equipment_type_box_list=$.queryService.select("md_equipment_box_query").eq("code",lines[j].equipment_id).findAll()
+                equipment_type_box_list=$.queryService.select("md_equipment_box_query").eq("code",lines[j].equipment_name).findAll()
                 if(equipment_type_box_list.length<=0){
                     throw '运输类型为整箱时,车型/箱型只能为具体箱型'
                 }
@@ -45,24 +45,24 @@ actions.inland_transaction_demand_batch_import = function ($,ns,request, respons
             }
             var equipment_type_truck_list=common.arrayList();
             if (row.transportation_type=='按车') {
-                logmsg("========equipment_type_truck_list=="+lines[0].equipment_id)
-                equipment_type_truck_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[j].equipment_id).findAll()
+                logmsg("========equipment_type_truck_list=="+lines[0].equipment_name)
+                equipment_type_truck_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[j].equipment_name).findAll()
                 logmsg("========equipment_type_truck_list=="+equipment_type_truck_list)
                 if(equipment_type_truck_list.length<=0){
                     throw '运输类型为按车时,车型/箱型只能为具体车型'
                 }
             }
             if (row.transportation_type=='按托') {
-                if( lines[j].equipment_id != '公路按托' && lines[j].equipment_id != '公铁按托' &&lines[j].equipment_id != '公水按托'){
+                if( lines[j].equipment_name != '公路按托' && lines[j].equipment_name != '公铁按托' &&lines[j].equipment_name != '公水按托'){
                     throw '运输类型为按托时,车型/箱型只能为公路按托/公铁按托'
                 }
             }
             if (row.transportation_type=='LCL') {
-                if(lines[j].equipment_id!='LCL'){
+                if(lines[j].equipment_name!='LCL'){
                     throw '运输类型为LCL时,车型/箱型只能为LCL'
                 }
             }else if(row.transportation_type=='AIR'){
-                if(lines[j].equipment_id!='AIR'){
+                if(lines[j].equipment_name!='AIR'){
                     throw '运输类型为AIR时,车型/箱型只能为AIR'
                 }
             }
@@ -148,12 +148,12 @@ actions.oversea_transaction_demand_batch_import = function ($,ns,request, respon
                 }
             }
             logmsg("=======transportation_type====" + row.transportation_type);
-            logmsg("=======equipment_id====" + lines[j].equipment_id);
+            logmsg("=======equipment_name====" + lines[j].equipment_name);
             //导入校验
             var equipment_type_box_list=common.arrayList();
             logmsg("========row.transportation_type=="+row.transportation_type)
             if (row.transportation_type=='整箱') {
-                equipment_type_box_list=$.queryService.select("md_equipment_box_query").eq("code",lines[j].equipment_id).findAll()
+                equipment_type_box_list=$.queryService.select("md_equipment_box_query").eq("code",lines[j].equipment_name).findAll()
                 if(equipment_type_box_list.length<=0){
                     throw '运输类型为整箱时,车型/箱型只能为具体箱型'
                 }
@@ -161,23 +161,23 @@ actions.oversea_transaction_demand_batch_import = function ($,ns,request, respon
             }
             var equipment_type_truck_list=common.arrayList();
             if (row.transportation_type=='按车') {
-                equipment_type_truck_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[j].equipment_id).findAll()
+                equipment_type_truck_list=$.queryService.select("md_equipment_truck_query").eq("code",lines[j].equipment_name).findAll()
                 logmsg("========equipment_type_truck_list=="+equipment_type_truck_list)
                 if(equipment_type_truck_list.length<=0){
                     throw '运输类型为整车时,车型/箱型只能为具体车型'
                 }
             }
             if (row.transportation_type=='按托') {
-                if( lines[j].equipment_id != '公路按托' && lines[j].equipment_id != '公铁按托' &&lines[j].equipment_id != '公水按托'){
+                if( lines[j].equipment_name != '公路按托' && lines[j].equipment_name != '公铁按托' &&lines[j].equipment_name != '公水按托'){
                     throw '运输类型为按托时,车型/箱型只能为公路按托/公铁按托'
                 }
             }
             if (row.transportation_type=='LCL') {
-                if(lines[j].equipment_id!='LCL'){
+                if(lines[j].equipment_name!='LCL'){
                     throw '运输类型为LCL时,车型/箱型只能为LCL'
                 }
             }else if(row.transportation_type=='AIR'){
-                if(lines[j].equipment_id!='AIR'){
+                if(lines[j].equipment_name!='AIR'){
                     throw '运输类型为AIR时,车型/箱型只能为AIR'
                 }
             }
@@ -279,7 +279,7 @@ actions.transaction_demand = function($,namespace, request, response) {
         insert_map.put("transaction_demand_line_no", transaction_demand_line_no)
         insert_map.put("source_location_name", item.source_location_name)
         insert_map.put("source_location_description", item.source_location_description)
-        insert_map.put("equipment_id", item.equipment_id)
+        insert_map.put("equipment_name", item.equipment_name)
         insert_map.put("equipment_code", item.equipment_code)
         insert_map.put("tender_quantity", item.tender_quantity)
         insert_map.put("packaging_specifications", item.packaging_specifications)
