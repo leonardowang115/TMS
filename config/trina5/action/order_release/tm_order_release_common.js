@@ -834,6 +834,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
         var shipment_line_list=common.arrayList()
         or_line_list.forEach(function (or_line){
             var sl_map=common.hashMap()
+            sl_map.put("shipment_line_no",shipment_no+or_line.order_line_no.split("-")[1])
             sl_map.put("order_release_line_no",or_line.order_line_no)
             sl_map.put("order_release_line_id",or_line.id)
             sl_map.put("order_base_id",or_line.order_base_id)

@@ -4,14 +4,21 @@
         <!--系统字段-->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
         <choice titleCode="model.user_gid" length="100" name="user_gid" nullable="true" primaryKey="false" verboseName="用户gid"/>
+        <string decimalPlaces="0" length="200" name="company_id" titleCode="model.md_user_organization.company_id" nullable="true" primaryKey="false" verboseName="公司ID"/>
         <string decimalPlaces="0" length="200" name="company_code" titleCode="model.md_user_organization.company_code" nullable="true" primaryKey="false" verboseName="公司代码"/>
         <string decimalPlaces="0" length="200" name="company_name" titleCode="model.md_user_organization.company_name" nullable="true" primaryKey="false" verboseName="公司名称"/>
+        <string decimalPlaces="0" length="200" name="business_unit_id" titleCode="model.md_user_organization.business_unit_id" nullable="true" primaryKey="false" verboseName="事业部ID"/>
         <string decimalPlaces="0" length="200" name="business_unit_code" titleCode="model.md_user_organization.business_unit_code" nullable="true" primaryKey="false" verboseName="事业部代码"/>
         <string decimalPlaces="0" length="200" name="business_unit_name" titleCode="model.md_user_organization.business_unit_name" nullable="true" primaryKey="false" verboseName="事业部名称"/>
+        <string decimalPlaces="0" length="200" name="department_id" titleCode="model.md_user_organization.department_id" nullable="true" primaryKey="false" verboseName="部门ID"/>
         <string decimalPlaces="0" length="200" name="department_code" titleCode="model.md_user_organization.department_code" nullable="true" primaryKey="false" verboseName="部门代码"/>
         <string decimalPlaces="0" length="200" name="department_name" titleCode="model.md_user_organization.department_name" nullable="true" primaryKey="false" verboseName="部门名称"/>
+        <string decimalPlaces="0" length="200" name="working_group_id" titleCode="model.md_user_organization.working_group_id" nullable="true" primaryKey="false" verboseName="工作组ID"/>
         <string decimalPlaces="0" length="200" name="working_group_code" titleCode="model.md_user_organization.working_group_code" nullable="true" primaryKey="false" verboseName="工作组代码"/>
         <string decimalPlaces="0" length="200" name="working_group_name" titleCode="model.md_user_organization.working_group_name" nullable="true" primaryKey="false" verboseName="工作组名称"/>
+        <string decimalPlaces="0" length="200" name="working_group_sub_id" titleCode="model.md_user_organization.working_group_sub_id" nullable="true" primaryKey="false" verboseName="工作组细分ID"/>
+        <string decimalPlaces="0" length="200" name="working_group_sub_code" titleCode="model.md_user_organization.working_group_sub_code" nullable="true" primaryKey="false" verboseName="工作组细分代码"/>
+        <string decimalPlaces="0" length="200" name="working_group_sub_name" titleCode="model.md_user_organization.working_group_sub_name" nullable="true" primaryKey="false" verboseName="工作组细分名称"/>
 
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>

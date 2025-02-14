@@ -333,20 +333,20 @@
                     <button title="保存" use="lw-button" event="action" action="abnormal_new_save" checkRequired="true" titleCode="layout.tm_cmbu_shipment_search.button.abnormal_new_save">
                         <attribute name="auxJs">
                             <![CDATA[
-                    var addEventList=null,costL=null;
-                    console.log($$.addEvent.one_level_abnormal)
-                    if($$.addEvent.one_level_abnormal ==null || $$.addEvent.one_level_abnormal==""){
-                        addEventList= $$.tm_abnormal_event_page
-                    }else{
-                        addEventList= $$.addEvent
-                    }
-                var aux={
-                    addEvent: addEventList,
-                    costList:$$.tm_abnormal_event_page__cost.rows,
-                    selectedRows:$$.tm_cmbu_shipment_search.selection,
-                    }
-                    aux
-                ]]>
+                                var addEventList=null,costL=null;
+                                console.log($$.addEvent.one_level_abnormal)
+                                if($$.addEvent.one_level_abnormal ==null || $$.addEvent.one_level_abnormal==""){
+                                    addEventList= $$.tm_abnormal_event_page
+                                }else{
+                                    addEventList= $$.addEvent
+                                }
+                            var aux={
+                                addEvent: addEventList,
+                                costList:$$.tm_abnormal_event_page__cost.rows,
+                                selectedRows:$$.tm_cmbu_shipment_search.selection,
+                                }
+                                aux
+                            ]]>
                         </attribute>
                     </button>
                 </toolbar>
@@ -358,42 +358,71 @@
                         <attribute name="copyTo" value="one_level_abnormal,approveruser"></attribute>
                         <attribute name="restriction">
                             <![CDATA[
-                      tm_level_abnorma_query.execute_bu = '<%=$$.tm_cmbu_shipment_search.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_cmbu_shipment_search.selection[0].order_type.substr(0,2) %>'
-                  ]]>
+                                tm_level_abnorma_query.execute_bu = '<%=$$.tm_cmbu_shipment_search.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_cmbu_shipment_search.selection[0].order_type.substr(0,2) %>'
+                            ]]>
                         </attribute>
                         <attribute name="enabledJs">
                             <![CDATA[
-                      var ret=true;
-                      var  pass=$$.addEvent.pass;
-                      if(pass>0){
-                        ret=false;
-                      }
-                    ret;
-                  ]]>
+                                var ret=true;
+                                var  pass=$$.addEvent.pass;
+                                if(pass>0){
+                                    ret=false;
+                                }
+                                ret;
+                            ]]>
                         </attribute>
                     </field>
                     <field name="two_level_abnormal" title="二级异常" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.two_level_abnormal">
                         <attribute name="enabledJs">
                             <![CDATA[
-                    var ret=true;
-                    var  pass=$$.addEvent.pass;
-                    if(pass>0){
-                      ret=false;
-                    }
-                  ret;
-                ]]>
+                                var ret=true;
+                                var  pass=$$.addEvent.pass;
+                                if(pass>0){
+                                ret=false;
+                                }
+                            ret;
+                            ]]>
                         </attribute>
                     </field>
-                    <field name="person_liable" title="责任人" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.person_liable"/>
                     <field name="occur_location" title="发生地点" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.occur_location"/>
                     <field name="occur_time" title="发生时间" use="lw-date" colspan="8" ignoreNameCheck="true" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/>
                     <field name="abnormal_reason" title="异常原因" use="lw-textarea" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.abnormal_reason"/>
+                    <field name="person_liable" title="责任人" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.person_liable">
+                      <attribute name="visibleJs">
+                            <![CDATA[
+                                var ret=true;
+                                var row=$$.tm_cmbu_shipment_search.selection[0]
+                                if(row.rolename=="DEFAULT.SERVPROV_PORTAL"){
+                                    ret=false
+                                }
+                            ret;
+                            ]]>
+                        </attribute>
+                    </field>
                     <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/>
                 </form>
                 <lw-wrapper>
                     <toolbar use="lw-toolbar">
-                        <button event="addItem" targetSubDatasetName="cost" title="添加行" use="lw-button"/>
+                         <button event="addItem" targetSubDatasetName="cost" title="添加行" use="lw-button">
+                            <attribute name="onClickJs">
+                              <![CDATA[
+                                  this.bus.$emit('defaultCurrency.click');
+                              ]]>
+                            </attribute>
+                        </button>
                         <button event="removeItem" targetSubDatasetName="cost" title="删除行" use="lw-button"/>
+                         <button name='defaultCurrency' title="默认获取" use="lw-button" event="action" action="default_currency"  showJs="true" visibleJs="false" >
+                          <attribute name="auxJs">
+                                <![CDATA[
+                                var curr = $$.tm_cmbu_shipment_search.selection[0].currency; 
+                                  var aux={
+                                    currency: curr,
+                                    costList:$$.tm_abnormal_event_page__cost.rows,
+                                  }
+                                  aux;
+                                ]]>
+                              </attribute>
+                        </button>
                     </toolbar>
                     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
                         <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item" selectionOnly="true">

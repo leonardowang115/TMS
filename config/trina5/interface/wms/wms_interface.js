@@ -1128,7 +1128,7 @@ common.tm_build_Loading_plan_information = function($,datas){
             "sealNo",data.seal_no, //铅封号
             "eta",data.m_eta==null?null:common.formatDateTime(data.m_eta, 'yyyy-MM-dd HH:mm:ss'), //eta
             "etd",data.f_etd==null?null:common.formatDateTime(data.f_etd, 'yyyy-MM-dd HH:mm:ss'), //ETD
-            "isChanged",data.is_changed, //能否能够更改
+            "isChanged",data.is_changed==0?false:true, //能否能够更改
             "earlyPickupDate",data.local_etd==null?null:common.formatDateTime(data.local_etd, 'yyyy-MM-dd HH:mm:ss'), //预计装箱时间
             "remark",data.order_remark, //备注
             "salesArea",data.sales_area, //销售区域
@@ -1145,7 +1145,7 @@ function tm_create_shipment_lines($,lines) {
     var list=common.arrayList()
     lines.forEach(function (line) {
         var map=common.hashMap()
-        map.put("lineXid",line.id)
+        map.put("lineXid",line.shipment_line_no)
         map.put("so",line.so)
         map.put("soLine",line.so_line_no)
         map.put("customer",line.customer)
