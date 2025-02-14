@@ -20,14 +20,21 @@ actions.save_md_user_organization = function($,namespace, request, response) {
       logmsg("insertRows[i]._TX_CODE===========" + insertRows[i]._TX_CODE);
       if (insertRows[i]._TX_CODE != 'D') {
         insertMap.put("user_gid",userGid);
+        insertMap.put("company_id",insertRows[i].company_id);
         insertMap.put("company_code",insertRows[i].company_code);
         insertMap.put("company_name",insertRows[i].company_name);
+        insertMap.put("business_unit_id",insertRows[i].business_unit_id);
         insertMap.put("business_unit_code",insertRows[i].business_unit_code);
         insertMap.put("business_unit_name",insertRows[i].business_unit_name);
+        insertMap.put("department_id",insertRows[i].department_id);
         insertMap.put("department_code",insertRows[i].department_code);
         insertMap.put("department_name",insertRows[i].department_name);
+        insertMap.put("working_group_id",insertRows[i].working_group_id);
         insertMap.put("working_group_code",insertRows[i].working_group_code);
         insertMap.put("working_group_name",insertRows[i].working_group_name);
+        insertMap.put("working_group_sub_id",insertRows[i].working_group_sub_id);
+        insertMap.put("working_group_sub_code",insertRows[i].working_group_sub_code);
+        insertMap.put("working_group_sub_name",insertRows[i].working_group_sub_name);
         insertList.add(insertMap);
       }
     }

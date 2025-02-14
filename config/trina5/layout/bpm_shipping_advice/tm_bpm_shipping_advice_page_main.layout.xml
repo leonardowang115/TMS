@@ -55,7 +55,7 @@
         <lw-number name="total_volume" title="总体积" titleCode="layout.tm_bpm_shipping_advice_page_main.total_volume" colspan="6"  dynamic="true" enabled="true"/>
         <lw-text name="remark" title="备注" titleCode="layout.tm_bpm_shipping_advice_page_main.remark" colspan="6" enabled="true"/>
         <lw-text name="sales_quarter" title="销售季度" titleCode="layout.tm_bpm_shipping_advice_page_main.sales_quarter" colspan="6"  enabled="true"/>
-        <field name="log_work_group" title="物流工作组" use="lw-auto" valueField="name" colspan="6" titleCode="layout.tm_bpm_shipping_advice_page_main.log_work_group"  ignoreNameCheck="true" api="md_org_workinggroup_query/auto" dynamic="true" selectionOnly="true" required="true">
+        <field name="log_work_group" title="物流工作组" use="lw-auto" valueField="name" colspan="6" titleCode="layout.tm_bpm_shipping_advice_page_main.log_work_group"  ignoreNameCheck="true" api="md_org_workinggroupsub_query/auto" dynamic="true" selectionOnly="true" required="true">
             <attribute name="matchFields" value="name"/>
             <attribute name="copyFrom" value="name"/>
             <attribute name="copyTo" value="log_work_group"/>

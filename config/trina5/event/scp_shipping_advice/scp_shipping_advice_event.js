@@ -474,7 +474,7 @@ function checkShippingAdviceField($,header,lines,_row_nums) {
          var msg ='物流工作组为空;'
          throwMapLine(throw_map,msg);
     }else{
-         check_list = $.queryService.select("md_org_workinggroup_query").eq("bu__code","CMBU").eq("name",header.log_work_group).findAll("id");
+         check_list = $.queryService.select("md_org_workinggroupsub_query").eq("bu__code","CMBU").eq("name",header.log_work_group).findAll("id");
          if (check_list.length<=0){
              var msg = '物流工作组填写不正确;'
              throwMapLine(throw_map,msg);
