@@ -892,6 +892,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("plastic_packaging_material",or_line.plastic_packaging_material);//塑料包材含量
             sl_map.put("package_type",or_line.package_type);
             sl_map.put("supplier",or_line.supplier);//供应商;
+            sl_map.put("gpi",or_line.gpi);//GPI
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();

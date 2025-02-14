@@ -26,6 +26,7 @@
         <!-- <string length="200" name="delivery_type" titleCode="model.tm_order_release_line.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
         <string length="200" name="upstream_data_source" titleCode="model.tm_order_release_line.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/> -->
     <!-- 货物信息 -->
+        <string length="200" name="gpi" titleCode="model.tm_order_release_line.gpi" nullable="true" primaryKey="false" verboseName="GPINO."/>
         <string length="200" name="product_id" titleCode="model.tm_order_release_line.product_id" nullable="true" primaryKey="false" verboseName="货品ID"/>
         <string length="200" name="product_name" titleCode="model.tm_order_release_line.product_name" nullable="true" primaryKey="false" verboseName="货品名称"/>
         <string length="200" name="product_code" titleCode="model.tm_order_release_line.product_code" nullable="true" primaryKey="false" verboseName="货品代码"/>
@@ -82,5 +83,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.tm_order_release_line.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量"/>
         <string length="200" name="package_type" titleCode="model.tm_order_release_line.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
         <string length="200" name="supplier" titleCode="model.tm_order_release_line.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
+
+
     </fields>
 </model>

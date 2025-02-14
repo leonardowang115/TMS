@@ -811,6 +811,7 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("reservoir_area_code",linesData[i].reservoir_area_code) //库区code
         order_release_line_map.put("weight",linesData[i].weight) //重量
         order_release_line_map.put("execute_bu",linesData[i].execute_bu)
+        order_release_line_map.put("gpi",linesData[i].gpi_no)
 
         order_release_line_map.put("lot_no",linesData[i].lot_no) //Lot No.
         order_release_line_map.put("product_id",linesData[i].product_id)

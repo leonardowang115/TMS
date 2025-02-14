@@ -3076,6 +3076,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     order_release_line_map.put("warehouse_name",line.warehouse_name);//仓库名称
     order_release_line_map.put("warehouse_code",line.warehouse_refer_code);//仓库编码？
     order_release_line_map.put("lot_no",line.lot_no);//lotNo
+    order_release_line_map.put("gpi",line.gpi_no);//GPI
 
     //免费片数处理
     if (((line.unreleased_qty + line.released_qty) == line.qty) && !_isNullOrEmpty(line.free_qty) && line.free_qty > 0) {
