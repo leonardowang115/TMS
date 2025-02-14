@@ -34,6 +34,8 @@
     <div use="lw-tabs">
         <list index="true" multiple="true" name="lines" height="300" use="lw-item-list" title="运力需求明细" addJs="true" removeJs="true">
             <field use="lw-list-text" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_cmbu_transaction_demand_page.transaction_demand_line_no" width="150" editable="false" enabledJs="false"/>
+            <field use="lw-list-text" name="srm_status" title="招标状态" titleCode="layout.tm_cmbu_transaction_demand_page.srm_status" width="150" editable="false" enabledJs="false"/>
+
             <field name="source_location_name" title="起始地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="true">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="name,description"/>
@@ -91,6 +93,15 @@
             <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_cmbu_transaction_demand_page.remark" width="100"/>
             <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_cmbu_transaction_demand_page.special_requirements_attachment" shadowColumn="true"  limit="1"/>
 
+        </list>
+        <list index="true" multiple="true" name="line1" height="300" use="lw-item-list" title="招标状态" addJs="true" removeJs="true">
+            <field use="lw-list-text" name="transaction_demand_no" title="编号" titleCode="layout.tm_cmbu_transaction_demand_search.srm_status" width="100"/>
+            <field use="lw-list-text" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_cmbu_transaction_demand_search.transaction_demand_line_no" width="100"/>
+            <field use="lw-list-text" name="transaction_demand_line1_no" title="明细行号" titleCode="layout.tm_cmbu_transaction_demand_search.source_location_description" width="100"/>
+            <field use="lw-list-text" name="sourcing_status" title="寻源状态" titleCode="layout.tm_cmbu_transaction_demand_search.product_name" width="100"/>
+            <field use="lw-list-text" name="sourcing_way" title="寻源方式" titleCode="layout.tm_cmbu_transaction_demand_search.project_code" width="100"/>
+            <field use="lw-list-text" name="sourcing_qty" title="寻源数量" titleCode="layout.tm_cmbu_transaction_demand_search.quantity" width="100"/>
+            <field use="lw-list-text" name="srm_no" title="寻源单号" titleCode="layout.tm_cmbu_transaction_demand_search.hs_code" width="100" enabledJs="false" editable="false" />
         </list>
     </div>
 </layout>

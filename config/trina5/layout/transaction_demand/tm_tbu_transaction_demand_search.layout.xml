@@ -56,6 +56,7 @@
         <attribute name="selectedJs">
             <![CDATA[
             EventBus.$emit('lines.refresh');
+            EventBus.$emit('line1.refresh');
           ]]>
         </attribute>
         <field use="lw-list-label" name="transaction_demand_no" title="编号" titleCode="layout.tm_tbu_transaction_demand_search.transaction_demand_no" width="150"/>
@@ -86,6 +87,8 @@
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="transaction_demand_no">
                 <field use="lw-list-label" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_tbu_transaction_demand_search.transaction_demand_line_no" width="100"/>
+                <field use="lw-list-label" name="srm_status" title="招标状态" titleCode="layout.tm_tbu_transaction_demand_search.srm_status" width="100"/>
+
                 <field use="lw-list-label" name="source_location_name" title="起始地名称" titleCode="layout.tm_tbu_transaction_demand_search.source_location_name" width="100"/>
                 <field use="lw-list-label" name="source_location_description" title="起始地地址" titleCode="layout.tm_tbu_transaction_demand_search.source_location_description" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_tbu_transaction_demand_search.product_name" width="100"/>
@@ -115,6 +118,23 @@
                 <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_tbu_transaction_demand_search.remark" width="100"/>
                 <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_tbu_transaction_demand_search.special_requirements_attachment" shadowColumn="true" width="100"/>
 
+            </list>
+            <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+        </lw-inner-search>
+        <lw-inner-search name="line1" title="招标结果" query="tm_transaction_demand_line1_query" keyFields="td__transaction_demand_no" loadData="true">
+            <dataset name="line1" query="tm_transaction_demand_line_query" master="true" dynamic="true">
+                <restriction transaction_demand_no.in.1="!var a= $$.tm_tbu_transaction_demand_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.transaction_demand_no}else{b=b+','+row.transaction_demand_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="transaction_demand_no">
+                <field use="lw-list-label" name="transaction_demand_no" title="编号" titleCode="layout.tm_tbu_transaction_demand_search.srm_status" width="100"/>
+                <field use="lw-list-label" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_tbu_transaction_demand_search.transaction_demand_line_no" width="100"/>
+                <field use="lw-list-label" name="transaction_demand_line1_no" title="明细行号" titleCode="layout.tm_tbu_transaction_demand_search.source_location_description" width="100"/>
+                <field use="lw-list-label" name="sourcing_status" title="寻源状态" titleCode="layout.tm_tbu_transaction_demand_search.product_name" width="100"/>
+                <field use="lw-list-label" name="sourcing_way" title="寻源方式" titleCode="layout.tm_tbu_transaction_demand_search.project_code" width="100"/>
+                <field use="lw-list-label" name="sourcing_qty" title="寻源数量" titleCode="layout.tm_tbu_transaction_demand_search.quantity" width="100"/>
+                <field use="lw-list-label" name="srm_no" title="寻源单号" titleCode="layout.tm_tbu_transaction_demand_search.hs_code" width="100" enabledJs="false" editable="false" />
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
         </lw-inner-search>

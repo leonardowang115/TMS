@@ -84,8 +84,6 @@ common.esbuCreateOrderBase=function ($,head,line) {
     order_base_map.put("order_type",head.order_type);  //订单类型
     order_base_map.put("rr_quarter",head.sales_quarter);  //销售季度
     order_base_map.put("channel",head.channel);  //销售类型
-    // order_base_map.put("create_date",head.create_date);  //创建日期
-    // order_base_map.put("region",head.region); //Region
     order_base_map.put("sales_area",head.sales_area); //销售区域
     order_base_map.put("inco_term",line.inco_term);  //贸易条款
     order_base_map.put("released_qty",0);  //已发放数量--0
@@ -97,7 +95,6 @@ common.esbuCreateOrderBase=function ($,head,line) {
     order_base_map.put("source_location_id",line.source_location_name);  //始发地
     order_base_map.put("dest_location_id",line.dest_location_name);  //目的地
     order_base_map.put("max_model",line.max_model);  //车型-最大车型
-    order_base_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_base_map.put("execute_bu",head.execute_bu);  //bu
     order_base_map.put("data_source",head.data_source);  //数据来源
     $.queryService.insert("tm_order_base",order_base_map);
