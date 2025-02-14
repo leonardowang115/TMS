@@ -120,16 +120,16 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
         if(row.logistics_approver_user_name!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
         }
-        logger.info("=====row.shipment======"+aux.pass+"==="+aux.correction)
+        logger.info("=====row.shipment======"+aux.pass)
        if(aux.pass=="Reject"){
              customsMap.put("status","LogisticsReject");//状态-物流驳回
              customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商
         
-        }else if(aux.pass=="Pass" && aux.correction=="Correction"){
+        }else if(aux.pass=="Correction"){
              customsMap.put("status","ProcessingReject");//状态-处理中
              customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商  
 
-        }else if(aux.pass=="Pass" && aux.correction=="Pass"){//如果物流认同异常，并认同整改意见，则表示全部通过
+        }else if(aux.pass=="Pass"){//如果物流认同异常，并认同整改意见，则表示全部通过
             //查询是否有费用信息,如果不存在费用则直接关闭、处理阶段变成已完成
             var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
             if(dates.size()==0){

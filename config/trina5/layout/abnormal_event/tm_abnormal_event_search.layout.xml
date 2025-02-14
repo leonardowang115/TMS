@@ -68,21 +68,21 @@
                   ]]>
               </attribute>
             <lw-form>
+             <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+             <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
              <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px"  use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser">
-                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                   <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
                    <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
              </field>
              <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px"  use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser">
-                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                   <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name"></attribute>
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
              </field>
-             <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
-             <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
-             <field colspan="12" name='correction'  title="是否整改:" labelWidth="110px"  use="lw-select"   category="abnormal_way" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.correction">
+             <!-- <field colspan="12" name='correction'  title="是否整改:" labelWidth="110px"  use="lw-select"   category="abnormal_way" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.correction">
                 <attribute name="visibleJs">
                 <![CDATA[
                   var ret = false
@@ -97,7 +97,7 @@
                  ret
                 ]]>
               </attribute>
-             </field>
+             </field> -->
           </lw-form>
         </button>
      <!--  物流提交 -->
@@ -121,13 +121,13 @@
          </attribute>
             <lw-form>
              <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px" required="true" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser">
-                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
                    <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
              </field>
              <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" required="true" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser">
-                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                   <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name"></attribute>
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
@@ -155,12 +155,12 @@
            </attribute>
             <lw-form>
               <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" required="true" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser">
-                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                     <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name"></attribute>
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
               </field>
-              <field colspan="12" name='pass'  title="是否同意:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+              <field colspan="12" name='pass'  title="是否同意:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_way" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
               <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
           </lw-form>
         </button>
@@ -184,7 +184,7 @@
                 ]]>
            </attribute>
             <lw-form>
-              <field colspan="12" name='pass'  title="是否同意:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+              <field colspan="12" name='pass'  title="是否同意:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_way" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
               <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" required="true" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
           </lw-form>
         </button>
@@ -193,19 +193,19 @@
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_adjust_approver" >
             <lw-form>
               <field colspan="12" name="logistics" title="物流审批人" labelWidth="110px" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.logistics">
-                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
                    <attribute name="copyTo" value="logistics_gid,logistics"></attribute>
               </field>
               <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px"  use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser">
-                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
                    <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
               </field>
               <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" use="lw-auto" api="user/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser">
-                   <attribute name="template"><![CDATA[${user_gid!}(${common_name!})]]></attribute>
+                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name"></attribute>
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>

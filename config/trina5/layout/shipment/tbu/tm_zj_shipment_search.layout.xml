@@ -430,7 +430,7 @@
                             </attribute>
                         </button>
                         <button event="removeItem" targetSubDatasetName="cost" title="删除行" use="lw-button"/>
-                         <button name='defaultCurrency' title="测试" use="lw-button" event="action" action="default_currency"  showJs="true" visibleJs="false" >
+                         <button name='defaultCurrency' title="默认获取" use="lw-button" event="action" action="default_currency"  showJs="true" visibleJs="false" >
                           <attribute name="auxJs">
                                 <![CDATA[
                                 var curr = $$.tm_zj_shipment_search.selection[0].currency; 

@@ -283,9 +283,11 @@
   <choice category="abnormal_status" seq="160" value="Closed" label="已关闭" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 枚举：异常管理-处理方式 -->
   <choice category="abnormal_pass" seq="100" value="Pass" label="通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="abnormal_pass" seq="110" value="Reject" label="驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="abnormal_pass" seq="110" value="Correction" label="整改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="abnormal_pass" seq="120" value="Reject" label="驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <choice category="abnormal_way" seq="100" value="Pass" label="通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="abnormal_way" seq="110" value="Correction" label="整改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="abnormal_way" seq="110" value="Reject" label="驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!-- 基础数据枚举 -->
   <!--基础数据-位置md_location-位置类型-->
