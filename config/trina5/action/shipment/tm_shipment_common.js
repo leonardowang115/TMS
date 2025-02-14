@@ -1241,17 +1241,19 @@ common.tm_resolve_loading_plan_result=function ($,rows,type) {
     var interface_log_map=common.hashMap()
     var fail_flag=false
     var fail_message=""
+    logmsg("返回结果为"+result)
+    logmsg("返回结果1为"+JSON.parse(result))
+    logmsg("返回结果2为"+JSON.parse(result).data)
     var datas=JSON.parse(result).data
     datas.forEach(function (data) {
-        if (data.code==200 && type!='delete'){
-            //更新推送wms标识
-            $.queryService.createUpdate("tm_shipment").eq("shipment_no", data.shipmentXid)
-                .set("push_wms_flag", "1").update()
-        }
-        if (data.code==200 && type=='delete'){
-            //更新推送wms标识
-            $.queryService.createUpdate("tm_shipment").eq("shipment_no", data.shipmentXid)
-                .set("push_wms_flag", "0").update()
+        if (data.code==200 || data.code=='200'){
+            if(type=='delete'){
+                $.queryService.createUpdate("tm_shipment").eq("shipment_no", data.shipmentXid)
+                    .set("push_wms_flag", "0").update()
+            }else{
+                $.queryService.createUpdate("tm_shipment").eq("shipment_no", data.shipmentXid)
+                    .set("push_wms_flag", "1").update()
+            }
         }
         if (data.code!=200){
             fail_flag=true
