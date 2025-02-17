@@ -273,6 +273,9 @@
         <string decimalPlaces="0" length="200" name="ocean_rate_id" titleCode="model.tm_shipment.ocean_rate_id" nullable="true" primaryKey="false" verboseName="海运费率id"/>
         <string decimalPlaces="0" length="500" name="ocean_rate_name" titleCode="model.tm_shipment.ocean_rate_name" nullable="true" primaryKey="false" verboseName="海运费率名称"/>
         <string decimalPlaces="0" length="500" name="ocean_rate_label" titleCode="model.tm_shipment.ocean_rate_label" nullable="true" primaryKey="false" verboseName="海运费率标号"/>
+        <string decimalPlaces="0" length="200" name="ocean_dest_rate_id" titleCode="model.tm_order_release.ocean_dest_rate_id" nullable="true" primaryKey="false" verboseName="国际目的段费率id"/>
+        <string decimalPlaces="0" length="500" name="ocean_dest_rate_name" titleCode="model.tm_order_release.ocean_dest_rate_name" nullable="true" primaryKey="false" verboseName="国际目的段费率名称"/>
+        <string decimalPlaces="0" length="500" name="ocean_dest_rate_label" titleCode="model.tm_order_release.ocean_dest_rate_label" nullable="true" primaryKey="false" verboseName="国际目的段费率标号"/>
         <choice choicesCategory="user_id" length="100" name="project_manager" titleCode="model.tm_shipment.project_manager" nullable="true" primaryKey="false" verboseName="项目经理"/>
         <choice choicesCategory="user_id" length="100" name="send_meandate_user" titleCode="model.tm_shipment.send_meandate_user" nullable="true" primaryKey="false" verboseName="委托书发送人"/>
         <string length="200" name="packing_list_no" titleCode="model.tm_shipment.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
@@ -307,5 +310,9 @@
        <!--计费相关-->
         <string decimalPlaces="0" length="200" name="seller" nullable="true" primaryKey="false" verboseName="收方" defaultValue="物流供应商"/>
         <string decimalPlaces="0" length="200" name="buyer" nullable="true" primaryKey="false" verboseName="付方" defaultValue="天合"/>
+        <decimal decimalPlaces="0" maxDigits="15" name="econometric_factor" nullable="true" primaryKey="false" verboseName="计量因子" defaultValue="1"/>
+        <decimal decimalPlaces="6" maxDigits="12" name="billing_weight" titleCode="model.tm_shipment.billing_weight" nullable="true" primaryKey="false" verboseName="计费重量"/>
+        <decimal decimalPlaces="6" maxDigits="12" name="billing_volume" titleCode="model.tm_shipment.billing_volume" nullable="true" primaryKey="false" verboseName="计费体积"/>
+
     </fields>
 </model>

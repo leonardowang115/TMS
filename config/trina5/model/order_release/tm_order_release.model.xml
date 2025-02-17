@@ -196,6 +196,9 @@
       <!--新增编号-->
       <string length="200" name="hbl" titleCode="model.tm_order_release.hbl" nullable="true" primaryKey="false" verboseName="HBL"/>
       <string length="200" name="mbl" titleCode="model.tm_order_release.mbl" nullable="true" primaryKey="false" verboseName="MBL"/>
+      <!--计费相关-->
+      <decimal decimalPlaces="6" maxDigits="12" name="billing_weight" titleCode="model.tm_shipment.billing_weight" nullable="true" primaryKey="false" verboseName="计费重量"/>
+      <decimal decimalPlaces="6" maxDigits="12" name="billing_volume" titleCode="model.tm_shipment.billing_volume" nullable="true" primaryKey="false" verboseName="计费体积"/>
 
     </fields>
 </model>
