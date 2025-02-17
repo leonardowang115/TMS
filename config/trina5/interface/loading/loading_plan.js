@@ -35,9 +35,10 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
      //===根据运单查询托盘信息
      var lineList =$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
      lineList.forEach(function(aux){ 
-       //查询始发地和目的地
+       //查询客户和供应商
         var suppler = $.queryService.select("md_supplier_query").eq("name",aux.supplier).findAll();
-        var customers = $.queryService.select("md_customer_query").eq("name",aux.customer).findAll();
+        var customers = $.queryService.select("md_customer_contact").eq("name",aux.customer).findAll();
+        //查询物料明细
          var productList =$.queryService.select("tm_shipment_item").eq("shipment_line_id", aux.id).findAll();
          productList.forEach(function(line){ 
             var map = common.hashMap();//传输数据MAP
@@ -58,9 +59,8 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("carrieraddress1",aux.source_location_description);//发货地址(详细地址)
             map.put("cTosupplier",customers.size()>0?customers.get(0).code:"");//接收方编码（客户）
             map.put("cCompany",aux.customer);//接收方名称
-            var contacts = $.queryService.select("md_contact").eq("party_id",customers.size()>0?customers.get(0).id:"").findAll();
-            map.put("cContact1",contacts.size()>0?contacts.get(0).name:"");//接收方联系人
-            map.put("cPhone1",contacts.size()>0?contacts.get(0).phone:"");//接收方电话
+            map.put("cContact1",customers.size()>0?contacts.get(0).contant__name:"");//接收方联系人
+            map.put("cPhone1",customers.size()>0?contacts.get(0).contant__phone:"");//接收方电话
             map.put("cAddress1",dest.description);//收货地址
         //托盘下的物料相关维度
           map.put("externlineno2",line.line_id);//物料行号
