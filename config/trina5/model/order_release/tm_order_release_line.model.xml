@@ -85,7 +85,8 @@
         <string length="200" name="supplier" titleCode="model.tm_order_release_line.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
         <string length="200" name="project_name" titleCode="model.tm_order_release_line.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
         <string length="200" name="project_code" titleCode="model.tm_order_release_line.project_code" nullable="true" primaryKey="false" verboseName="项目编码"/>
-
+        <string length="200" name="customer_id" titleCode="model.tm_order_release_line.customer_id" nullable="true" primaryKey="false" verboseName="客户"/>
+        <string length="200" name="customer_name" titleCode="model.tm_order_release_line.customer_name" nullable="true" primaryKey="false" verboseName="客户名称"/>
 
     </fields>
 </model>

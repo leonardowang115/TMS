@@ -43,13 +43,16 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                 logger.info("导入之前的数据为==="+common.toJson(insertMap))
                 //查询明细和头数据
                 $.queryService.insert("tm_srm_shipping_advice_query", insertMap); 
-
+               //查询客户信息进行写入明细
+               var customerDate =$.queryService.select("md_customer_query").eq("name", row.customer_name).findAll();
               //=====导入之后，根据头表信息：项目+批次号, 匹配srm装箱资料表的信息。
               var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code)
                                      .eq("batch_no",row.batch_no).isNull("is_already").findAll();
               packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
                   aux.put("business_type",row.business_type);
+                  aux.put("customer_id",customerDate.size()>0?customerDate.get(0).id:"");
+                  aux.put("customer_name",row.customer_name);//客户名称
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -114,13 +117,16 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                 logger.info("导入之前的数据为==="+common.toJson(insertMap))
                 //查询明细和头数据
                 $.queryService.insert("tm_srm_shipping_advice_query", insertMap); 
-
+                //查询客户信息进行写入明细
+                var customerDate =$.queryService.select("md_customer_query").eq("name", row.customer_name).findAll();
               //=====导入之后，根据头表信息：项目+批次号, 匹配srm装箱资料表的信息。
               var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code)
                                      .eq("batch_no",row.batch_no).isNull("is_already").findAll();
               packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
                   aux.put("business_type",row.business_type);
+                  aux.put("customer_id",customerDate.size()>0?customerDate.get(0).id:"");//客户
+                  aux.put("customer_name",row.customer_name);//客户名称
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -157,13 +163,17 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
     var mian = request.body.aux.mian;
     var lines = request.body.aux.lines;
     var totleVolume=0,totleWeight=0;totlePlastic=0;
+      //查询客户信息进行写入明细
+       var customerDate =$.queryService.select("md_customer_query").eq("name", mian.customer_name).findAll();
         //根据主表的批次+项目，查找装箱资料的数据，进行匹配添加
         lines.forEach(function(row){
              // 因为存在为空的项目代码，暂时不效验项目代码。mian.project_code==row.project_code  && 
               if(mian.batch_no==row.batch_no){
                 logger.info("111====="+mian.project_code+"==="+row.project_code)
                 row.put("sale_notices_id",mian.id);
-                row.put("business_type",row.business_type);                
+                row.put("business_type",row.business_type);   
+                row.put("customer_id",customerDate.size()>0?customerDate.get(0).id:"");//客户
+                row.put("customer_name",mian.customer_name);//客户名称           
                 $.queryService.insert("tm_srm_packing", row); //插入头表
                 //查询装箱资料明细数
                var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
@@ -1184,6 +1194,8 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("plastic_packaging_material",aux.plastic_packaging_material);//塑料包材含量
             lineMap.put("project_code",aux.project_code);//项目编码
             lineMap.put("project_name",aux.project_name);//项目名称
+            lineMap.put("customer_id",aux.customer_id);//客户
+            lineMap.put("customer_name",aux.customer_name);//客户名称
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1427,6 +1439,8 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("execute_bu","TBU");//默认bo
                 lineMap.put("project_code",aux.project_code);//项目编码
                 lineMap.put("project_name",aux.project_name);//项目名称
+                lineMap.put("customer_id",aux.customer_id);//客户
+                lineMap.put("customer_name",aux.customer_name);//客户名称
               $.queryService.insert("tm_order_base_line", lineMap);  
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_pallet;

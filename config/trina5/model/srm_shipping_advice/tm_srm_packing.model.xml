@@ -49,6 +49,9 @@
         <string decimalPlaces="0" length="200" name="initial_supplier" nullable="true" titleCode="model.tm_srm_packing.initial_supplier" primaryKey="false" verboseName="原始供应商NAME"/>
         <string decimalPlaces="0" length="200" name="initial_supplier_id" nullable="true" titleCode="model.tm_srm_packing.initial_supplier_id" primaryKey="false" verboseName="原始供应商ID"/>
         <string length="200" name="project_name" titleCode="model.tm_srm_packing.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
+        <string length="200" name="customer_id" titleCode="model.tm_srm_packing.customer_id" nullable="true" primaryKey="false" verboseName="客户"/>
+        <string length="200" name="customer_name" titleCode="model.tm_srm_packing.customer_name" nullable="true" primaryKey="false" verboseName="客户名称"/>
+
 
     </fields>
 </model>

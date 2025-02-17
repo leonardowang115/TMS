@@ -13,7 +13,6 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
       var shipmentMap =common.hashMap();
       var wmsList = common.arrayList();
         //运单相关维度
-        shipmentMap.put("syncIdentifier", syncIdentifier);//同步标识
         shipmentMap.put("sourceSystem","TMS");//上游系统名称
         shipmentMap.put("externorderkey","");//预配编号(预配运单号)
         shipmentMap.put("stotrekey","");//货主
@@ -31,15 +30,16 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
         shipmentMap.put("trailerowner",row.driver_name);//司机姓名
         shipmentMap.put("carrierphone",row.driver_tel);//司机联系电话
         //查询始发地和目的地
-        var org = $.queryService.select("md_location").eq("id",row.source_location_id).find();
+        var suppler = $.queryService.select("md_supplier_query").eq("name",row.supplier).findAll();
         var dest = $.queryService.select("md_location").eq("id",row.dest_location_id).find();
-     logger.info
+    
      //===根据运单查询托盘信息
      var lineList =$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
      lineList.forEach(function(aux){ 
          var productList =$.queryService.select("tm_shipment_item").eq("shipment_line_id", aux.id).findAll();
          productList.forEach(function(line){ 
             var map = common.hashMap();//传输数据MAP
+            map.put("syncIdentifier", syncIdentifier);//同步标识
           //明细托盘
             map.put("externlineno",aux.pallet_number);//上游单据号（托盘号）
             map.put("cProjectcode",aux.project_code);//项目编码
@@ -52,9 +52,9 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("cVolume3",aux.width);//宽
             map.put("cVolume4",aux.height);//高
             map.put("cWeight",aux.weight_per_pallet);//单件毛重
-            map.put("cFromsupplier",org.code);//发出方编码-供应商编码
-            map.put("carrieraddress1",org.description);//发货地址(详细地址)
-            map.put("cTosupplier",dest.code);//接收方编码
+            map.put("cFromsupplier",suppler.size()>0?suppler.get(0).code:"");//发出方编码-供应商编码
+            map.put("carrieraddress1",aux.source_location_description);//发货地址(详细地址)
+            map.put("cTosupplier",dest.code);//接收方编码（客户）
             map.put("cCompany",dest.name);//接收方名称
             map.put("cContact1",row.dest_location_contact);//接收方联系人
             map.put("cPhone1",row.dest_location_contact_phone);//接收方电话

@@ -24,6 +24,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
     }else{
         event.data.data.project_name=project.get(0).description;//项目说明就是名称
     }
+  
 }
 
 /**
