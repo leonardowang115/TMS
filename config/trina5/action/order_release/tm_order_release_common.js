@@ -896,7 +896,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("project_code",or_line.project_code);//项目编码
             sl_map.put("project_name",or_line.project_name);//项目名称
             sl_map.put("customer_id",or_line.customer_id);//客户
-            sl_map.put("customer_name",or_line.customer_name);//客户名称
+            sl_map.put("customer",or_line.customer_name);//客户名称
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();

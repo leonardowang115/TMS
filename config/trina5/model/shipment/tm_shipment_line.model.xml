@@ -104,7 +104,6 @@
         <string length="200" name="package_type" titleCode="model.tm_shipment_line.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
         <string length="200" name="supplier" titleCode="model.tm_shipment_line.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
         <string length="200" name="customer_id" titleCode="model.tm_shipment_line.customer_id" nullable="true" primaryKey="false" verboseName="客户"/>
-        <string length="200" name="customer_name" titleCode="model.tm_shipment_line.customer_name" nullable="true" primaryKey="false" verboseName="客户名称"/>
 
     </fields>
 </model>
