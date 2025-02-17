@@ -415,9 +415,9 @@ common.order_import_check = function ($, import_data) {
             }
         }
     }
-    if (!import_data.inter_company_po) {
-        lineErrorMsg += common.messageTransport($, "message.order_import.inter_company_po_check", "Inter-Company PO不能为空；");
-    }
+    // if (!import_data.inter_company_po) {
+    //     lineErrorMsg += common.messageTransport($, "message.order_import.inter_company_po_check", "Inter-Company PO不能为空；");
+    // }
     if (!import_data.order__customer_name) {
         lineErrorMsg += common.messageTransport($, "message.order_import.customer_check", "Customer不能为空；");
     }
