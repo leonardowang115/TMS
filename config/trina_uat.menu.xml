@@ -4,6 +4,9 @@
         <menu title="运力管理" icon="list" order="10">
             <item title="运力需求" link="/l/tm_cmbu_transaction_demand_search"/>
         </menu>
+        <menu title="船期管理" icon="list" order="10">
+            <item title="船期数据" link="/l/tm_cmbu_ship_schedule_search"/>
+        </menu>
         <menu title="发货通知" icon="list" order="10">
             <item title="BPM发货通知" link="/l/tm_cmbu_bpm_shipping_advice_search_main"/>
             <item title="组件发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
