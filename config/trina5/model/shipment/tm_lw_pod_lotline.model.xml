@@ -28,6 +28,7 @@
         <string decimalPlaces="0" length="150" name="vessel_gid" nullable="true" primaryKey="false" verboseName="Shipping Line"/>
         <string decimalPlaces="0" length="150" name="vessel" nullable="true" primaryKey="false" verboseName="船名"/>
         <string decimalPlaces="0" length="200" name="carrier" nullable="true" primaryKey="false" verboseName="承运商"/>
+        <string decimalPlaces="0" length="200" name="carrier_id" nullable="true" primaryKey="false" verboseName="承运商id"/>
         <string decimalPlaces="0" length="200" name="wms_servprov" nullable="true" primaryKey="false" verboseName="仓储承运商"/>
         <string decimalPlaces="0" length="200" name="wms_servprov_name" nullable="true" primaryKey="false" verboseName="仓储承运商全称"/>
         <string decimalPlaces="0" length="200" name="remark" nullable="true" primaryKey="false" verboseName="备注"/>

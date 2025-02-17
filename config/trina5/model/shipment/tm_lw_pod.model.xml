@@ -28,6 +28,7 @@
         <string decimalPlaces="0" length="4000" name="source_location_name" nullable="true" primaryKey="false" verboseName="始发地"/>
         <string decimalPlaces="0" length="4000" name="dest_location_name" nullable="true" primaryKey="false" verboseName="目的地"/>
         <string decimalPlaces="0" length="4000" name="servprov_name" nullable="true" primaryKey="false" verboseName="承运商"/>
+        <string decimalPlaces="0" length="200" name="carrier_id" nullable="true" primaryKey="false" verboseName="承运商id"/>
         <string decimalPlaces="0" length="200" name="pi" nullable="true" primaryKey="false" verboseName="PI"/>
         <string decimalPlaces="0" length="200" name="so" nullable="true" primaryKey="false" verboseName="SO"/>
         <string name="create_user" verboseName="创建人"  length="100"/>
