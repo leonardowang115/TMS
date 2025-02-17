@@ -893,6 +893,8 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("package_type",or_line.package_type);
             sl_map.put("supplier",or_line.supplier);//供应商;
             sl_map.put("gpi",or_line.gpi);//GPI
+            sl_map.put("project_code",or_line.project_code);//项目编码
+            sl_map.put("project_name",or_line.project_name);//项目名称
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();

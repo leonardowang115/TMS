@@ -40,6 +40,6 @@
        <!--新增地址id-->
         <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.tm_srm_packing.source_location_id" primaryKey="false" verboseName="提货地址id"/>
         <string decimalPlaces="0" length="200" name="source_destination" nullable="true" titleCode="model.tm_srm_packing.source_destination" primaryKey="false" verboseName="提货详细地址"/>
-
+        <string length="200" name="project_name" titleCode="model.md_pack_information.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
     </fields>
 </model>

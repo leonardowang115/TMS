@@ -31,9 +31,9 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
         shipmentMap.put("trailerowner",row.driver_name);//司机姓名
         shipmentMap.put("carrierphone",row.driver_tel);//司机联系电话
         //查询始发地和目的地
-        var org = $.queryService.select("md_location").eq("id",row.source_location_id).find("code");
-        var dest = $.queryService.select("md_location").eq("id",row.dest_location_id).find("code");
-
+        var org = $.queryService.select("md_location").eq("id",row.source_location_id).find();
+        var dest = $.queryService.select("md_location").eq("id",row.dest_location_id).find();
+     logger.info
      //===根据运单查询托盘信息
      var lineList =$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
      lineList.forEach(function(aux){ 
@@ -45,8 +45,9 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("cProjectcode",aux.project_code);//项目编码
             map.put("cProjectname",aux.project_name);//项目名称
             map.put("ref12","");//合同编码
-            map.put("cBatch","");//项目批次
-            map.put("cVolume1",aux.volume_per_pallet);//单件体积1.76
+            map.put("cBatch",aux.batch_no);//项目批次
+            var volumes=aux.length*aux.width*aux.height;
+            map.put("cVolume1",aux.volume_per_pallet==null?volumes:0);//单件体积1.76
             map.put("cVolume2",aux.length);//长
             map.put("cVolume3",aux.width);//宽
             map.put("cVolume4",aux.height);//高
@@ -96,5 +97,5 @@ actions.loading_plan_interface_test = function($, namespace, request, response) 
   var rows = actionData.selectedRows;
 
   //===循环处理车次信息====
-  common.loading_plan_to_wms ($,  list, "I");
+  common.loading_plan_to_wms ($,  rows, "I");
 }

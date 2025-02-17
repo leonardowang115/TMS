@@ -272,7 +272,7 @@
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_shipment_search.field.order_no"/>
         <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_shipment_search.field.shipment_type_label"/>
         <field use="lw-list-label" width="110" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_shipment_search.field.current_node_label"/>
-        <field use="lw-list-label" width="110" name="wms_status" title="WMS作业状态" titleCode="layout.tm_zj_shipment_search.field.wms_status"/>
+        <field use="lw-list-label" width="110" name="wms_status_label" title="WMS作业状态" titleCode="layout.tm_zj_shipment_search.field.wms_status_label"/>
         <field use="lw-list-label" width="120" name="wms_reason" title="WMS不可修改原因" titleCode="layout.tm_zj_shipment_search.field.wms_reason"/>
         <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_shipment_search.field.channel"/>
         <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_zj_shipment_search.field.sales_area"/>
