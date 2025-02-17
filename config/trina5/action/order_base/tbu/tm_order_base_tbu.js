@@ -86,9 +86,9 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("volume_per_pallet",aux.volume_per_pallet);//单托体积
             lineMap.put("weight",aux.total_weight);//单个重量
             lineMap.put("weight_per_pallet",aux.total_weight);//单托重量
-            lineMap.put("length",aux.length);//长
-            lineMap.put("width",aux.width);//宽
-            lineMap.put("height",aux.height);//高
+            lineMap.put("length",aux.unit_length);//长
+            lineMap.put("width",aux.unit_width);//宽
+            lineMap.put("height",aux.unit_height);//高
             lineMap.put("execute_bu","TBU");//默认bo
             lineMap.put("batch_no",aux.batch_no);//批次号
             lineMap.put("site_no",aux.site_no);//地块
@@ -98,6 +98,8 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("initial_address_name",aux.initial_address_name);//原始提货地址NAME
             lineMap.put("package_type",aux.package_type);//包装类型
             lineMap.put("plastic_packaging_material",aux.plastic_packaging_material);//塑料包材含量
+            lineMap.put("project_code",aux.project_code);//项目编码
+            lineMap.put("project_name",aux.project_name);//项目名称
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -105,7 +107,7 @@ common.tbu_base_create_release = function ($, row, dataList){
         length++;
         weightPer=aux.total_weight,
         volumePer=aux.volume_per_pallet,
-        lwhPer=aux.length+'*'+aux.width+'*'+aux.height;
+        lwhPer=aux.unit_length+'*'+aux.unit_width+'*'+aux.unit_height;
           //===查询托盘对应的料号====
           var itemList =$.queryService.select("tm_order_base_item").eq("order_base_line_id", aux.id).findAll();
           itemList.forEach(function(itm){

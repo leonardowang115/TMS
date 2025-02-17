@@ -1182,6 +1182,8 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("source_location_name",aux.source_location_name);//提货地名称
             lineMap.put("package_type",aux.package_type);//包装类型
             lineMap.put("plastic_packaging_material",aux.plastic_packaging_material);//塑料包材含量
+            lineMap.put("project_code",aux.project_code);//项目编码
+            lineMap.put("project_name",aux.project_name);//项目名称
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1423,6 +1425,8 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("unit_height",aux.height);//高
                 lineMap.put("plastic_packaging_material",aux.plastic_packaging_material);//塑料包材含量
                 lineMap.put("execute_bu","TBU");//默认bo
+                lineMap.put("project_code",aux.project_code);//项目编码
+                lineMap.put("project_name",aux.project_name);//项目名称
               $.queryService.insert("tm_order_base_line", lineMap);  
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_pallet;
