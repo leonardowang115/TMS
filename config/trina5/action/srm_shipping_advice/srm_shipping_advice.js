@@ -502,7 +502,7 @@ actions.pre_loaded_to_wms = function ($, namespace, request, response) {
     //循环获取数据
     rows.forEach(function(row){
        //查询托盘信息,发送WMS
-       var data =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
+       var data =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("business_type",row.business_type).findAll();
        //====调用wms接口信息;新增====
        var result =  common.preplan_shipment_to_wms ($,  data, "I");
        if(result.code!=200){
@@ -1019,6 +1019,7 @@ actions.srm_creat_boxcode = function($, namespace, request, response) {
          //如果存在虚拟箱号,则赋值;如果不存在则默认返回空list
          map.put("box_no",boxNo);//虚拟箱号
          map.put("new_id",row.id);//修改的车次id
+         map.put("business_type",row.business_type);
         if(data.size()==1){
             map.put("is_merge",true);//表示有合并的数据
             map.put("total_weight",row.total_weight);
@@ -1061,7 +1062,7 @@ actions.srm_update_boxcode = function($, namespace, request, response) {
         }else{
             var volume=0,weight=0,totleMaterial=0;
             //如果合并，更新总重量体积等
-            var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.new_id).findAll();
+            var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.new_id).eq("business_type",row.business_type).findAll();
             dataList.forEach(function(aux){
                 $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", row.old_id).set("srm_shipment_no",row.old_shipment_no)
                                             .eq("id", aux.id).update();
@@ -1196,6 +1197,7 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("project_name",aux.project_name);//项目名称
             lineMap.put("customer_id",aux.customer_id);//客户
             lineMap.put("customer_name",aux.customer_name);//客户名称
+            lineMap.put("execute_bu","TBU");//默认bo
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1209,6 +1211,7 @@ common.srm_create_order_release = function ($, row, dataList){
               itm.put("order_release_line_id",lineMap.id);//order_release_line的id
               itm.put("order_release_id",oreMap.id);//基础订单id
               itm.put("order_release_no",oreMap.order_no);//基础订单号
+              logger.info("itm=============="+common.toJson(itm))
               $.queryService.insert("tm_order_release_item", itm);   
           });
      });
@@ -1255,7 +1258,7 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
      //===循环处理车次信息====
      rows.forEach(function(row){
           //写入明细表,根据车次查询托盘信息
-          var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
+          var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("business_type",row.business_type).findAll();
           //===调用生成运输订单公共方法====
            common.srm_create_order_release($, row, dataList);
          //更新车次表发放状态
@@ -1289,7 +1292,7 @@ actions.srm_cancel_create_order = function($, namespace, request, response) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.order_no", args, "默认内容");   
         }
          //根据车次查询托盘信息
-         var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
+         var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("business_type",row.business_type).findAll();
          dataList.forEach(function(aux){
              //更新发放状态
              $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id).update();
@@ -1403,7 +1406,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
      var upMap = common.hashMap();
      rows.forEach(function(row){
          //写入明细表,根据车次查询托盘信息
-         dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
+         dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("business_type",row.business_type).findAll();
          dataList.forEach(function(aux){
             var lineMap =common.hashMap();//明细
             if(aux.grant_status=="已发放"){
@@ -1511,7 +1514,7 @@ actions.srm_cancel_create_order_base = function($, namespace, request, response)
             $.queryService.delete('tm_order_base').eq("id", orederBaseId).execute();
          }
           //根据车次查询托盘信息
-          var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).findAll();
+          var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("business_type",row.business_type).findAll();
           dataList.forEach(function(aux){
              //更新发放状态
              $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id).update();

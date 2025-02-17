@@ -100,6 +100,8 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("plastic_packaging_material",aux.plastic_packaging_material);//塑料包材含量
             lineMap.put("project_code",aux.project_code);//项目编码
             lineMap.put("project_name",aux.project_name);//项目名称
+            lineMap.put("customer_id",aux.customer_id);//客户
+            lineMap.put("customer_name",aux.customer_name);//客户名称
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
