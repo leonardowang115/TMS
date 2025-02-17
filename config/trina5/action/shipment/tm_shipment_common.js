@@ -120,6 +120,11 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 event_update_map.put("customer_sign_time",aux.customer_sign_time);
             }else if(aux.ship_event_code == 'empty_committed'){ //已还箱
                 event_update_map.put("back_empty_box_time",aux.back_empty_box_time);
+            }else if(aux.ship_event_code == 'report'){ //在途上报
+                event_update_map.put("report_explain",aux.report_explain);
+                event_update_map.put("report_location",aux.report_location);
+                event_update_map.put("report_time",aux.report_time);
+                event_update_map.put("report_remark",aux.report_remark);
             }
             //补充公共节点信息
             event_update_map.put("order_base_id",shipment_list[i].order_base_id);
@@ -132,7 +137,9 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
             event_update_map.put("shipment_no",shipment_list[i].shipment_no);
             $.queryService.insert("tm_shipment_event",event_update_map);
             //记录要更新的运单号
-            shipment_id_list.add(shipment_list[i].id);
+            if(aux.ship_event_code != 'report'){
+                shipment_id_list.add(shipment_list[i].id);
+            }
             //更新节点为派车或者已提空箱,记录更新日志
             if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched'){
                 var insert_log_map=common.hashMap(
@@ -438,6 +445,11 @@ function tm_ship_event_check_for_layout($,aux,code,rows) {
 
             }
         })
+    }else if(code=='report'){ //在途上报
+        if (common.isNullOrEmpty(aux.report_location)){
+            //throw '上报地点不能为空'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.report_location_not_empty");
+        }
     }
 }
 
@@ -1568,4 +1580,29 @@ common.insertObEvent=function($,ob_item,aux,data_source){
     }
     $.queryService.insert("tm_bl_event",map);
 
+}
+//在途事件导入功能添加
+actions.report_data_batch_import = function ($,ns,request, response) {
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    var row;
+    var message='';
+    //对每一条数据进行操作
+    for (var i = 0; i < rows.length; i++) {
+        var list=common.arrayList()
+        row=rows[i].header //头数据
+        var shipments = $.queryService.select("tm_cmbu_inland_shipment_query").eq("shipment_no",row.sp__shipment_no).findAll();
+        if(shipments.size()<=0){
+            message+='根据运单号'+row.sp__shipment_no+'未在系统中查到对应运单,请检查'
+        }else{
+            row.put("ship_event_code",'report')
+            common.tm_sp_update_progress($,shipments,row,"input")
+        }
+        logmsg("====导入的数据为"+common.toJson(row))
+
+    }
+    if (!common.isNullOrEmpty(message)) {
+        throw message
+    } else {
+        response.message = '导入完成'
+    }
 }

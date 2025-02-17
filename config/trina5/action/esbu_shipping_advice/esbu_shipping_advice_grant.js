@@ -82,20 +82,19 @@ common.esbuCreateOrderBase=function ($,head,line) {
     order_base_map.put("shipping_advice_id",head.id); //发货通知ID
     order_base_map.put("shipping_advice_no",head.shipping_advice_no);
     order_base_map.put("order_type",head.order_type);  //订单类型
-    order_base_map.put("rr_quarter",head.sales_quarter);  //销售季度
+    // order_base_map.put("rr_quarter",head.sales_quarter);  //销售季度
     order_base_map.put("channel",head.channel);  //销售类型
     order_base_map.put("sales_area",head.sales_area); //销售区域
     order_base_map.put("inco_term",line.inco_term);  //贸易条款
     order_base_map.put("released_qty",0);  //已发放数量--0
     order_base_map.put("clearing_company",line.ac_set);  //账套
-    order_base_map.put("terminal_customer",head.terminal_customer);  //最终客户
     order_base_map.put("transport_mode",line.transport_mode); //运输方式
     order_base_map.put("business_type",head.business_type); //业务类型
     order_base_map.put("execute_bu",head.execute_bu); //执行bu
     order_base_map.put("source_location_id",line.source_location_name);  //始发地
     order_base_map.put("dest_location_id",line.dest_location_name);  //目的地
     order_base_map.put("max_model",line.max_model);  //车型-最大车型
-    order_base_map.put("execute_bu",head.execute_bu);  //bu
+    order_base_map.put("execute_bu","ESBU");  //bu
     order_base_map.put("data_source",head.data_source);  //数据来源
     $.queryService.insert("tm_order_base",order_base_map);
     return order_base_no;
@@ -154,13 +153,9 @@ common.esbuCreateOrderBaseLine = function($,linesData,order_base_no,order_type,c
         order_base_line_map.put("max_model",linesData[i].max_model) //最大车型
         // order_base_line_map.put("arrival_quantity",linesData[i].arrival_quantity) //每天到货量
         order_base_line_map.put("is_mixed",linesData[i].is_mixed) //能否混装
-        // order_base_line_map.put("reservoir_area",linesData[i].reservoir_area) //库区
-        // order_base_line_map.put("reservoir_area_id",linesData[i].reservoir_area_id) //库区id
-        // order_base_line_map.put("reservoir_area_code",linesData[i].reservoir_area_code) //库区code
         order_base_line_map.put("terminal_customer",linesData[i].terminal_customer);  //最终客户
         order_base_line_map.put("new_ac_set",linesData[i].ac_set) //账套
         order_base_line_map.put("supplier",linesData[i].supplier_name) //供应商
-        // order_base_line_map.put("sizes",linesData[i].sizes);  //尺寸
         order_base_line_map.put("weight",linesData[i].weight) //重量
         order_base_line_map.put("execute_bu",linesData[i].execute_bu)
         if (order_type == '国际料件' || order_type == '国际组件') {
@@ -184,7 +179,6 @@ common.esbuCreateOrderBaseLine = function($,linesData,order_base_no,order_type,c
         order_base_line_map.put("actual_source_location",linesData[i].actual_source_location) //实际发货区域
         order_base_line_map.put("busbar",linesData[i].busbar) //Busbar
         order_base_line_map.put("color",linesData[i].color)  //Color
-        // order_base_line_map.put("current_grading",linesData[i].current_grading) //电流分档
         order_base_line_map.put("terminal",linesData[i].terminal) //端子
         order_base_line_map.put("pcs_source",linesData[i].pcs_source) //片源
         order_base_line_map.put("remark",linesData[i].remark) //备注
@@ -433,26 +427,14 @@ common.esbuCreateOrderRelease=function ($,head,line) {
     order_release_map.put("cost_center",line.cost_center);//成本中心
     order_release_map.put("delivery_time",line.delivery_time);//货好时间
     order_release_map.put("budget_number",head.budget_number);
-    // order_release_map.put("region",head.region); //Region
     order_release_map.put("sales_area",head.sales_area); //销售区域
     order_release_map.put("customer_name",head.customer); //Customer 项目/客户
-    // order_release_map.put("customer_id",head.customer_id); //Customer 项目/客户
     order_release_map.put("pi_no",head.pi_number);  //GPI NO.
     order_release_map.put("inco_term",line.inco_term);  //贸易条款
     order_release_map.put("customer_inco_term",line.customer_inco_term);  //客户贸易条款
-    // order_release_map.put("plan_arrange_date",head.plan_arrange_date); //计划放货日期
-    // order_release_map.put("saler",head.saler);  //销售
-    // order_release_map.put("salesman_responsible_area",head.salesman_responsible_area);  //销售负责区域
     order_release_map.put("clearing_company",line.ac_set);  //账套
-    // order_release_map.put("arrange_date",head.arrange_date); //放货日期
     order_release_map.put("transport_mode",line.transport_mode); //运输方式
     order_release_map.put("business_type",head.business_type); //业务类型
-    // order_release_map.put("area_sub_no",head.area_sub_no); //区域细分
-    // order_release_map.put("release_batch",head.release_batch); //发货批次
-    if (line.inco_term != 'FCA') {
-        order_release_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
-        order_release_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
-    }
     // 始发地
     logmsg("======始发地"+line.source_location_name)
     order_release_map.put("source_location_name",line.source_location_name);  //始发地
@@ -464,9 +446,9 @@ common.esbuCreateOrderRelease=function ($,head,line) {
     order_release_map.put("dest_location_contact",line.dest_location_contact);  //目的地联系人
     order_release_map.put("dest_location_contact_phone",line.dest_location_contact_phone);  //目的地地联系电话
     order_release_map.put("log_work_group",head.log_work_group);  //物流工作组
-    order_release_map.put("execute_bu",head.execute_bu);  //bu
+    order_release_map.put("execute_bu","ESBU");  //bu
     order_release_map.put("data_source",head.data_source);  //来源
-    order_release_map.put("or_generate_source","bpm");  //运输订单生成来源
+    order_release_map.put("or_generate_source","储能发货通知");  //运输订单生成来源
     $.queryService.insert("tm_order_release",order_release_map);
     return order_no;
 }

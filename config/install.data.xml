@@ -184,7 +184,7 @@
   <choice category="dispatch_status" seq="100" value="OR_PLANNED_CANCEL" label="取消调度" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="dispatch_status" seq="100" value="OR_PLAN_FAILED" label="调度失败" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 运单-节点 -->
-  <choice category="ship_event_code" seq="0" value="exception_feedback" label="异常反馈" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="ship_event_code" seq="0" value="report" label="在途上报" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="ship_event_code" seq="1" value="truck_vehicle_dispatching" label="派车" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="ship_event_code" seq="2" value="empty_equipment_dispatched" label="已提空箱" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="ship_event_code" seq="3" value="truck_arrive" label="已到厂" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

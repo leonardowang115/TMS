@@ -78,7 +78,8 @@
         <dateTime name="expected_leave_factory_time"  titleCode="model.tm_shipment_event.expected_leave_factory_time" nullable="true" primaryKey="false" verboseName="预计离厂时间(已到厂节点)"/>
         <dateTime name="report_time" nullable="true" primaryKey="false" verboseName="上报时间" titleCode="model.tm_shipment_event.report_time"/>
         <string decimalPlaces="0" length="200" name="report_location" nullable="true" primaryKey="false" verboseName="上报地点" titleCode="model.tm_shipment_event.report_location"/>
-        <string decimalPlaces="0" length="200" name="report_explain" nullable="true" primaryKey="false" verboseName="上报说明" titleCode="model.tm_shipment_event.report_explain"/>
+        <string decimalPlaces="0" length="200" name="report_explain" nullable="true" primaryKey="false" verboseName="上报事件内容" titleCode="model.tm_shipment_event.report_explain"/>
+        <string decimalPlaces="0" length="400" name="report_remark" nullable="true" primaryKey="false" verboseName="上报异常备注" titleCode="model.tm_shipment_event.report_remark"/>
         <dateTime name="expected_arrive_time" nullable="true" primaryKey="false" verboseName="预计到达时间" titleCode="model.tm_shipment_event.expected_arrive_time"/>
         <dateTime name="lifting_box_time" nullable="true" primaryKey="false" verboseName="提重箱时间" titleCode="model.tm_shipment_event.lifting_box_time"/>
 

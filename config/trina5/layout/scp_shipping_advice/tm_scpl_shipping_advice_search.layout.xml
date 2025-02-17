@@ -12,6 +12,8 @@
         <field use="lw-list-label" name="base_place" title="基地" titleCode="layout.tm_scpl_shipping_advice_search.base_place" width="100"/>
         <field use="lw-list-label" name="order_type" title="订单类型" titleCode="layout.tm_scpl_shipping_advice_search.order_type" width="100"/>
         <field use="lw-list-label" name="business_type" title="业务类型" titleCode="layout.tm_scpl_shipping_advice_search.business_type" width="100"/>
+        <field use="lw-list-label" name="log_work_group" title="物流工作组" titleCode="layout.tm_scpl_shipping_advice_search.log_work_group" width="100"/>
+
         <field use="lw-list-label" name="accessory_type" title="辅材类型" titleCode="layout.tm_scpl_shipping_advice_search.accessory_type" width="100"/>
         <field use="lw-list-label" name="accessory_no" title="辅材料号" titleCode="layout.tm_scpl_shipping_advice_search.accessory_no" width="100"/>
         <field use="lw-list-label" name="unit" title="单位" titleCode="layout.tm_scpl_shipping_advice_search.unit" width="100"/>

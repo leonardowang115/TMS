@@ -23,6 +23,7 @@
         <string decimalPlaces="0" length="200" name="vendor_id"  titleCode="model.tm_scpl_shipping_advice.vendor_id" nullable="true" primaryKey="false" verboseName="供应商ID"/>
         <string decimalPlaces="0" length="200" name="pick_up_way" titleCode="model.tm_scpl_shipping_advice.pick_up_way" nullable="true" primaryKey="false" verboseName="到料方式"/>
         <string decimalPlaces="0" length="200" name="shipping_type" titleCode="model.tm_scpl_shipping_advice.shipping_type" nullable="true" primaryKey="false" verboseName="运输方式"/>
+        <string decimalPlaces="0" length="200" name="log_work_group" titleCode="model.tm_scpl_shipping_advice.log_work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
         <decimal decimalPlaces="0" maxDigits="15" name="purchase_quantity" nullable="true" titleCode="model.tm_scpl_shipping_advice.purchase_quantity" primaryKey="false" verboseName="整柜数"/>
         <decimal decimalPlaces="0" maxDigits="15" name="pr_quantity" nullable="true" titleCode="model.tm_scpl_shipping_advice.pr_quantity"  primaryKey="false" verboseName="需求数量"/>
         <string decimalPlaces="0" length="200" name="batch_no" nullable="true" titleCode="model.tm_scpl_shipping_advice.batch_no" primaryKey="false" verboseName="批次"/>
