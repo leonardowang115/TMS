@@ -15,7 +15,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty")
     }else{
         event.data.data.source_location_id=orgLocation.get(0).id;
-        event.data.data.source_location_code=orgLocation.get(0).name;
+        event.data.data.source_location_name=orgLocation.get(0).name;
     }
     //查询项目是否存在
     var project = $.queryService.select("md_project").eq("project_code",data.project_code).count();
