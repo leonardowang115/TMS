@@ -1581,3 +1581,28 @@ common.insertObEvent=function($,ob_item,aux,data_source){
     $.queryService.insert("tm_bl_event",map);
 
 }
+//在途事件导入功能添加
+actions.report_data_batch_import = function ($,ns,request, response) {
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    var row;
+    var message='';
+    //对每一条数据进行操作
+    for (var i = 0; i < rows.length; i++) {
+        var list=common.arrayList()
+        row=rows[i].header //头数据
+        var shipments = $.queryService.select("tm_cmbu_inland_shipment_query").eq("shipment_no",row.sp__shipment_no).findAll();
+        if(shipments.size()<=0){
+            message+='根据运单号'+row.sp__shipment_no+'未在系统中查到对应运单,请检查'
+        }else{
+            row.put("ship_event_code",'report')
+            common.tm_sp_update_progress($,shipments,row,"input")
+        }
+        logmsg("====导入的数据为"+common.toJson(row))
+
+    }
+    if (!common.isNullOrEmpty(message)) {
+        throw message
+    } else {
+        response.message = '导入完成'
+    }
+}

@@ -2,7 +2,17 @@
 <layout name="tm_cmbu_report_data_search" title="在途跟踪页面" titleCode="layout.tm_cmbu_report_data_search" use="lw-search-layout" query="tm_cmbu_report_data_query" pageLayout="" keyFields="" loadData="false" afterPagingRawEvent="">
 
     <toolbar use="lw-search-form">
-
+        <lw-button-group title="导入"  permission ="" >
+            <item title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\report_data_import" noSelection="true" permission =""/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\report_data_import,\report_data_batch_import" noSelection="true"
+                  afterActionEvents="tm_cmbu_report_data_search.refresh"  permission ="">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -24,7 +34,7 @@
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" name="" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
+    <list use="lw-list" name="" index="true" height="300" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="120" name="sp__shipment_no" title="运单号"/>
         <field use="lw-list-label" width="120" name="sp__shipment_type_label" title="运单类型"/>
         <field use="lw-list-label" width="120" name="sp__channel" title="销售类型"/>
