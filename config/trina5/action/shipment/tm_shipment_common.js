@@ -1431,8 +1431,9 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                 logmsg("======公路订阅报错为"+e)
             }
             if (!common.isNullOrEmpty(subscribeResult)){
+                logmsg("====公路订阅返回参数为"+subscribeResult)
                 subscribeResult = JSON.parse(subscribeResult);
-                if(subscribeResult.State == 100){
+                if(subscribeResult.state == 100 || subscribeResult.state == 209){
                     row.whether_subscribed = "1";
                     row.subscription_date = common.now();
                     row.query_id = subscribeResult.queryId;
