@@ -74,8 +74,8 @@ function create_scpl_shipping_advice_head($,item) {
     scpl_shipping_advice_map.put('data_source',"scpl");//数据来源
     scpl_shipping_advice_map.put('execute_bu',"cmbu");//bu
     scpl_shipping_advice_map.put('shipping_advice_no',item.id);//scpl ID
-    scpl_shipping_advice_map.put('order_type',"国际料件");//订单类型
-    scpl_shipping_advice_map.put('business_type',"销售业务");//业务类型
+    scpl_shipping_advice_map.put('order_type',item.orderType);//订单类型
+    scpl_shipping_advice_map.put('business_type',item.businessType);//业务类型
     scpl_shipping_advice_map.put('base_place',item.basePlace);//其他
     scpl_shipping_advice_map.put('accessory_type',item.accessoryType);//辅材类型
     scpl_shipping_advice_map.put('accessory_no',item.accessoryNo);//辅材料号
@@ -105,6 +105,19 @@ function create_scpl_shipping_advice_head($,item) {
     scpl_shipping_advice_map.put('tms_pick_up_date',item.tmsSailSchedule);//TMS回复船期
     scpl_shipping_advice_map.put('ms_sail_schedule',item.tmsArrivalDate);//TMS回复到达日期
     scpl_shipping_advice_map.put('tms_arrival_date',item.tmsReplyQuantity);//TMS回复数量
+    if(!common.isNullOrEmpty(item.logWorkGroup)){
+        var work_group_list=$.queryService.select("md_org_workinggroupsub_query").eq("bu__code","CMBU").eq("code",item.logWorkGroup).findAll();
+        if(work_group_list.length<=0){
+            throw '物流工作组不存在'
+        }else{
+            scpl_shipping_advice_map.put('log_work_group',item.logWorkGroup);//物流工作组
+
+        }
+
+    }else{
+        scpl_shipping_advice_map.put('log_work_group',"原材料");//
+    }
+
     return scpl_shipping_advice_map
 }
 common.check_scpl_shipping_advice_params=function($,item){
@@ -126,7 +139,7 @@ common.check_scpl_shipping_advice_params=function($,item){
         throw '运输方式不能为空;'
     }
     if (common.isNullOrEmpty(item.batchNo)){
-        throw '批次时间能为空;'
+        throw '批次时间不能为空;'
     }
     if (common.isNullOrEmpty(item.planPickUpDate)){
         throw '要求提货时间不能为空;'
