@@ -1197,7 +1197,6 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("project_name",aux.project_name);//项目名称
             lineMap.put("customer_id",aux.customer_id);//客户
             lineMap.put("customer_name",aux.customer_name);//客户名称
-            lineMap.put("execute_bu","TBU");//默认bo
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;

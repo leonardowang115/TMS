@@ -89,6 +89,7 @@ httpHandlers.pack_information= {
               gkMap.put("height",height);//高
               gkMap.put("plastic_packaging_material",plasticPackagingMaterial);//塑料包材含量
               gkMap.put("data_source","SRM");//数据来源
+              gkMap.put("execute_bu","TBU");//默认bo
               //gkMap.put("business_type","销售业务");//业务类型
               //判断订单类型
               var orderType;
