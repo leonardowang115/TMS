@@ -1,8 +1,5 @@
 <datas>
   <!-- 枚举 -->
-  <!-- BMS专用 -->
-  <choice category="rate_bill_type" seq="100" value="01" label="主单据" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="rate_bill_type" seq="100" value="02" label="单据明细" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 总部TMS所有单据通用枚举 -->
   <!-- 是否 -->
   <choice category="是否" seq="100" value="1" label="是" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
