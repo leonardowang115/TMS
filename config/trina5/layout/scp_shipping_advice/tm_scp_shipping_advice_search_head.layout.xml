@@ -83,14 +83,13 @@
                 ]]>
             </attribute>
         </button>
-        <lw-button-group title="导入"  permission ="" >
-            <item title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
-                  queryFieldsFrom="\tm_scp_shipping_advice_import" noSelection="true" permission =""/>
+        <lw-button-group title="导入"  permission ="query/tm_scp_shipping_advice_query/import0" >
+            <item name="tm_scp_shipping_advice_import1" title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_scp_shipping_advice_import" noSelection="true" permission ="query/tm_scp_shipping_advice_query/tm_scp_shipping_advice_import"/>
             <item title="国际模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
-                  queryFieldsFrom="\tm_scp_shipping_advice_oversea_import" noSelection="true" permission =""/>
+                  queryFieldsFrom="\tm_scp_shipping_advice_oversea_import" noSelection="true" permission ="query/tm_scp_shipping_advice_query/tm_scp_shipping_advice_oversea_import"/>
             <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
                   queryFieldsFrom="\tm_scp_shipping_advice_import,\scp_shipping_advice_batch_import" noSelection="true"
-                  afterActionEvents="tm_scp_shipping_advice_search_head.refresh"  permission ="">
+                  afterActionEvents="tm_scp_shipping_advice_search_head.refresh"  permission ="query/tm_scp_shipping_advice_query/import1">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
@@ -129,10 +128,10 @@
         </button>
         <lw-button-group title="自提车辆登记导入" titleCode="layout.tm_scp_shipping_advice_search_head.pickup_vehicle_import"  permission ="" >
             <item title="下载模板" titleCode="button.Dowmload_template" event="export" action="adaptExportTmp" queryFields="code,filename"
-                  queryFieldsFrom="\scp_exw_truckQueryImport,\自提车辆登记导入" noSelection="true" permission =""/>
+                  queryFieldsFrom="\scp_exw_truckQueryImport,\自提车辆登记导入" noSelection="true" permission ="query/tm_scp_shipping_advice_query/scp_exw_truckQueryImport"/>
             <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
                   queryFieldsFrom="\scp_exw_truckQueryImport,\scp_exw_truck_query_import" noSelection="true"
-                  afterActionEvents="tm_scp_shipping_advice_search_main.refresh"  permission ="adaptAction">
+                  afterActionEvents="tm_scp_shipping_advice_search_main.refresh"  permission ="query/tm_scp_shipping_advice_query/import2">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>

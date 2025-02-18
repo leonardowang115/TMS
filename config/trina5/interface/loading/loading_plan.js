@@ -29,9 +29,6 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
         shipmentMap.put("ref17",row.truck_no);//车牌号
         shipmentMap.put("trailerowner",row.driver_name);//司机姓名
         shipmentMap.put("carrierphone",row.driver_tel);//司机联系电话
-       //查询运单地址
-       var dest = $.queryService.select("md_location").eq("id",row.dest_location_id).find();
-    
      //===根据运单查询托盘信息
      var lineList =$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
      lineList.forEach(function(aux){ 
@@ -59,9 +56,9 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("carrieraddress1",aux.source_location_description);//发货地址(详细地址)
             map.put("cTosupplier",customers.size()>0?customers.get(0).code:"");//接收方编码（客户）
             map.put("cCompany",aux.customer);//接收方名称
-            map.put("cContact1",customers.size()>0?contacts.get(0).contant__name:"");//接收方联系人
-            map.put("cPhone1",customers.size()>0?contacts.get(0).contant__phone:"");//接收方电话
-            map.put("cAddress1",dest.description);//收货地址
+            map.put("cContact1",customers.size()>0?customers.get(0).contant__name:"");//接收方联系人
+            map.put("cPhone1",customers.size()>0?customers.get(0).contant__phone:"");//接收方电话
+            map.put("cAddress1",row.dest_location_description);//收货地址
         //托盘下的物料相关维度
           map.put("externlineno2",line.line_id);//物料行号
           map.put("sku",line.product_name);//料号
