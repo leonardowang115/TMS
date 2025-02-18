@@ -143,7 +143,7 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
             lineMap.put("sign_qty",signQty);//签收数量
             lineMap.put("product_code",line.product_code);//料号
             lineMap.put("product_name",line.product_name);//货物名称
-            lineMap.put("result_line_id",line.id);//物料id
+            //lineMap.put("loading_result_id",line.id);//物料id
          $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("id",line.id).update();
           
             lineMap.put("this_qty",line.this_qty);//本次签收数量
