@@ -24,9 +24,15 @@ mobileActions.removeOpenidByUsername = function ($, request, response) {
     var data = request.body.aux;
 		var wx_openid = $.openId;//获取openId
     //通过openid获取当前司机
-		var driver = $.queryService.select('md_driver_query').eq('wx_openid', wx_openid).find();
-    driver.put("wx_openid", "");
-    $.queryService.update("md_driver_query", driver, "wx_openid");
+		var userData = $.queryService.select('md_driver_query').eq('wx_openid', wx_openid).find();
+		if (!userData) {
+			userData = $.queryService.select('user').eq('wx_openid', wx_openid).find();
+			userData.put("wx_openid", "");
+	    $.queryService.update("user", userData, "wx_openid");
+		}else {
+			userData.put("wx_openid", "");
+	    $.queryService.update("md_driver_query", userData, "wx_openid");
+		}
 }
 
 //运单查询列表
