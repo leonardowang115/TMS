@@ -84,7 +84,6 @@
             </attribute>
         </button>
         <lw-button-group title="导入"  permission ="query/tm_scp_shipping_advice_query/import0" >
-            <!-- <lw-button-group-item title="国内模板下载" permission="query/tm_scp_shipping_advice_query/tm_scp_shipping_advice_import" noSelection="true" onClickJs="tm_scp_shipping_advice_import1.click"/> -->
             <item name="tm_scp_shipping_advice_import1" title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_scp_shipping_advice_import" noSelection="true" permission ="query/tm_scp_shipping_advice_query/tm_scp_shipping_advice_import"/>
             <item title="国际模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\tm_scp_shipping_advice_oversea_import" noSelection="true" permission ="query/tm_scp_shipping_advice_query/tm_scp_shipping_advice_oversea_import"/>
