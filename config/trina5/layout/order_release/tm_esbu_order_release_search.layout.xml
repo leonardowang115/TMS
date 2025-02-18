@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_order_release_search" title="运输订单" titleCode="layout.tm_esbu_order_release_search" use="lw-search-layout" query="tm_esbu_order_release_query" pageLayout="" keyFields="" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_esbu_order_release_search" title="储能运输订单" titleCode="layout.tm_esbu_order_release_search" use="lw-search-layout" query="tm_esbu_order_release_query" pageLayout="" keyFields="" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
         <button title="订单确认" titleCode="button.tm_esbu_order_release_search.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_esbu_order_release_search.refresh" confirmMessage="确认操作？">
             <attribute name="enabledJs">
@@ -152,66 +152,23 @@
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_esbu_order_release_search.field.order_no"/>
         <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态" titleCode="layout.tm_esbu_order_release_search.field.confirm_status_label"/>
         <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_esbu_order_release_search.field.dispatch_status_label"/>
-        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_esbu_order_release_search.field.order_type"/>
-        <field use="lw-list-label" width="150" name="channel_label" title="销售类型" titleCode="layout.tm_esbu_order_release_search.field.channel_label"/>
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_order_release_search.field.clearing_company"/>
-        <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式" titleCode="layout.tm_esbu_order_release_search.field.quotation_form_label"/>
-        <field use="lw-list-label" width="80" name="delivery_time" title="货好时间" titleCode="layout.tm_esbu_order_release_search.field.delivery_time" type="date"/>
+        <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_order_release_search.field.cost_center"/>
+        <field use="lw-list-label" width="150" name="so" title="SO" titleCode="layout.tm_esbu_order_release_search.field.SO"/>
         <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_esbu_order_release_search.field.project_code"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_esbu_order_release_search.field.project_name"/>
-        <field use="lw-list-label" width="150" name="total_mw" title="项目容量" titleCode="layout.tm_esbu_order_release_search.field.total_mw"/>
-        <field use="lw-list-label" width="150" name="pi_no" title="PI号" titleCode="layout.tm_esbu_order_release_search.field.pi_no"/>
-        <field use="lw-list-label" width="120" name="sub_pi" title="Sub-PI" titleCode="layout.tm_esbu_order_release_search.field.sub_pi"/>
+        <field use="lw-list-label" width="80" name="customer_name" title="客户名称" titleCode="layout.tm_esbu_order_release_search.field.customer_name"/>
         <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" titleCode="layout.tm_esbu_order_release_search.field.transport_mode"/>
-        <field use="lw-list-label" width="120" name="source_location_name" title="提货地点" titleCode="layout.tm_esbu_order_release_search.field.source_location_name"/>
-        <field use="lw-list-label" width="120" name="source_location_description" title="提货详细地址" titleCode="layout.tm_esbu_order_release_search.field.source_location_description"/>
-        <field use="lw-list-label" width="120" name="source_location_contact" title="提货联系人" titleCode="layout.tm_esbu_order_release_search.field.source_location_contact"/>
-        <field use="lw-list-label" width="120" name="source_location_contact_phone" title="提货联系人电话" titleCode="layout.tm_esbu_order_release_search.field.source_location_contact_phone"/>
-        <field use="lw-list-label" width="120" name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_esbu_order_release_search.field.early_pickup_date" type="date"/>
-        <field use="lw-list-label" width="120" name="estimated_delivery_date" title="预计到达时间" titleCode="layout.tm_esbu_order_release_search.field.estimated_delivery_date" type="date"/>
-        <field use="lw-list-label" width="120" name="dest_location_name" title="收货地点" titleCode="layout.tm_esbu_order_release_search.field.dest_location_name"/>
-        <field use="lw-list-label" width="80" name="dest_location_description" title="收货地址" titleCode="layout.tm_esbu_order_release_search.field.dest_location_description"/>
-        <field use="lw-list-label" width="80" name="dest_location_contact" title="收货联系人" titleCode="layout.tm_esbu_order_release_search.field.dest_location_contact"/>
-        <field use="lw-list-label" width="120" name="dest_location_contact_phone" title="收货联系人电话" titleCode="layout.tm_esbu_order_release_search.field.dest_location_contact_phone"/>
-        <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_order_release_search.field.cost_center"/>
-        <field use="lw-list-label" width="120" name="eflow" title="EFLOW号" titleCode="layout.tm_esbu_order_release_search.field.eflow"/>
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_esbu_order_release_search.field.business_type"/>
-        <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_esbu_order_release_search.field.budget_number"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_esbu_order_release_search.field.order_type"/>
+        <field use="lw-list-label" width="120" name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_esbu_order_release_search.field.early_pickup_date" type="date"/>
+        <field use="lw-list-label" width="120" name="estimated_delivery_date" title="要求送达日期" titleCode="layout.tm_esbu_order_release_search.field.estimated_delivery_date" type="date"/>
+
         <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_esbu_order_release_search.field.carrier"/>
-        <field use="lw-list-label" width="120" name="tc_carrier" title="拖车段承运商" titleCode="layout.tm_esbu_order_release_search.field.tc_carrier"/>
-        <field use="lw-list-label" width="120" name="goods_info" title="货物信息" titleCode="layout.tm_esbu_order_release_search.field.goods_info"/>
-        <field use="lw-list-label" width="120" name="pallets" title="托数" titleCode="layout.tm_esbu_order_release_search.field.pallets"/>
-        <field use="lw-list-label" width="120" name="weight_per_pallets" title="单拖重量(kg)" titleCode="layout.tm_esbu_order_release_search.field.weight_per_pallets"/>
-        <field use="lw-list-label" width="120" name="volume_per_pallets" title="单拖体积(m³)" titleCode="layout.tm_esbu_order_release_search.field.volume_per_pallets"/>
-        <field use="lw-list-label" width="120" name="lwh_per_pallets" title="单拖长宽高(mm)" titleCode="layout.tm_esbu_order_release_search.field.lwh_per_pallets"/>
-        <field use="lw-list-label" width="120" name="weight" title="货物总毛重(kg)" titleCode="layout.tm_esbu_order_release_search.field.weight"/>
-        <field use="lw-list-label" width="120" name="volume" title="货物总体积(m³)" titleCode="layout.tm_esbu_order_release_search.field.volume"/>
         <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_esbu_order_release_search.field.equipment"/>
-        <field use="lw-list-label" width="120" name="vehicle_demand" title="车辆需求数/箱量" titleCode="layout.tm_esbu_order_release_search.field.vehicle_demand"/>
-        <field use="lw-list-label" width="120" name="project_manager_label" title="项目经理" titleCode="layout.tm_esbu_order_release_search.field.project_manager_label"/>
-        <field use="lw-list-label" width="120" name="module_type" title="产品型号" titleCode="layout.tm_esbu_order_release_search.field.module_type"/>
-        <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_esbu_order_release_search.field.inco_term"/>
-        <field use="lw-list-label" width="120" name="country_code" title="国家代码" titleCode="layout.tm_esbu_order_release_search.field.country_code"/>
-        <field use="lw-list-label" width="120" name="country_name" title="国家名称" titleCode="layout.tm_esbu_order_release_search.field.country_name"/>
-        <field use="lw-list-label" width="120" name="multimodal_transport" title="多式联运" titleCode="layout.tm_esbu_order_release_search.field.multimodal_transport"/>
-        <field use="lw-list-label" width="120" name="supplier_name" title="产品供应商" titleCode="layout.tm_esbu_order_release_search.field.supplier_name"/>
-        <field use="lw-list-label" width="120" name="supplier_full_name" title="产品供应商全称" titleCode="layout.tm_esbu_order_release_search.field.supplier_full_name"/>
-        <field use="lw-list-label" width="120" name="carrier" title="操作代理" titleCode="layout.tm_esbu_order_release_search.field.carrier"/>
-        <field use="lw-list-label" width="120" name="route" title="航线" titleCode="layout.tm_esbu_order_release_search.field.route"/>
-        <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_esbu_order_release_search.field.shipowner"/>
-        <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="layout.tm_esbu_order_release_search.field.bl_no"/>
-        <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_esbu_order_release_search.field.booking_no"/>
-        <field use="lw-list-label" width="120" name="port_of_source_location_name" title="母船起始港" titleCode="layout.tm_esbu_order_release_search.field.port_of_source_location_name"/>
-        <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="母船目的港" titleCode="layout.tm_esbu_order_release_search.field.port_of_dest_location_name"/>
-        <field use="lw-list-label" width="120" name="f_pol" title="驳船起始港" titleCode="layout.tm_esbu_order_release_search.field.f_pol"/>
-        <field use="lw-list-label" width="120" name="f_pod" title="驳船目的港" titleCode="layout.tm_esbu_order_release_search.field.f_pod"/>
-        <field use="lw-list-label" width="120" name="m_etd" title="母船预计开船时间" titleCode="layout.tm_esbu_order_release_search.field.m_etd"/>
-        <field use="lw-list-label" width="120" name="m_eta" title="母船预计到港时间" titleCode="layout.tm_esbu_order_release_search.field.m_eta"/>
-        <field use="lw-list-label" width="120" name="f_etd" title="驳船预计到港时间" titleCode="layout.tm_esbu_order_release_search.field.f_etd"/>
-        <field use="lw-list-label" width="120" name="f_eta" title="驳船预计到港时间" titleCode="layout.tm_esbu_order_release_search.field.f_eta"/>
-        <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次" titleCode="layout.tm_esbu_order_release_search.field.m_vsl_voy"/>
-        <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次" titleCode="layout.tm_esbu_order_release_search.field.f_vsl_voy"/>
-        <field use="lw-list-label" width="120" name="support_line" title="线路" titleCode="layout.tm_esbu_order_release_search.field.support_line"/>
+        <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_esbu_order_release_search.field.land_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_esbu_order_release_search.field.land_rate_label"/>
+<!--        <field use="lw-list-label" width="150" name="remark" title="备注" titleCode="layout.tm_esbu_order_release_search.field.remark"/>-->
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_esbu_order_release_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_esbu_order_release_search.field.update_date" type="datetime"/>
@@ -228,25 +185,15 @@
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
                 <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_esbu_order_release_search.field.order_line_no" width="100"/>
+                <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_esbu_order_release_search.field.product_code" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_esbu_order_release_search.field.product_name" width="100"/>
-                <field use="lw-list-label" name="source_location_name" title="提货地" titleCode="layout.tm_esbu_order_release_search.field.source_location_name" width="100"/>
-                <field use="lw-list-label" name="reservoir_area_code" title="库区编码" titleCode="layout.tm_esbu_order_release_search.field.reservoir_area_code" width="100"/>
-                <field use="lw-list-label" name="warehouse_refer_code" title="仓库编码" titleCode="layout.tm_esbu_order_release_search.field.warehouse_code" width="100"/>
-                <field use="lw-list-label" name="warehouse_name" title="仓库名称" titleCode="layout.tm_esbu_order_release_search.field.warehouse_name" width="100"/>
-                <field use="lw-list-label" name="lot_no" title="柜号" titleCode="layout.tm_esbu_order_release_search.field.lot_no" width="100"/>
-                <field use="lw-list-label" name="free_qty" title="免费片数" titleCode="layout.tm_esbu_order_release_search.field.free_qty" width="100"/>
-                <field use="lw-list-label" name="qty" title="数量" titleCode="layout.tm_esbu_order_release_search.field.qty" width="100"/>
-                <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.tm_esbu_order_release_search.field.power" width="100"/>
-
-                <!-- <field use="lw-list-label" name="total_power" title="总功率" titleCode="layout.tm_esbu_order_release_search.field.total_power" width="100"/> -->
-                <field use="lw-list-label" name="volume" title="单个体积" titleCode="layout.tm_esbu_order_release_search.field.volume" width="100"/>
+<!--                <field use="lw-list-label" name="product_name" title="包装规格" titleCode="layout.tm_esbu_order_release_search.field.product_name" width="100"/>-->
                 <field use="lw-list-label" name="weight" title="单个重量" titleCode="layout.tm_esbu_order_release_search.field.weight" width="100"/>
-                <field use="lw-list-label" name="pallets" title="托数" titleCode="layout.tm_esbu_order_release_search.field.pallets" width="100"/>
-                <field use="lw-list-label" name="length" title="长" titleCode="layout.tm_esbu_order_release_search.field.length" width="100"/>
-                <field use="lw-list-label" name="width" title="宽" titleCode="layout.tm_esbu_order_release_search.field.width" width="100"/>
-                <field use="lw-list-label" name="height" title="高" titleCode="layout.tm_esbu_order_release_search.field.height" width="100"/>
-                <field use="lw-list-label" name="volume_per_pallet" title="单托体积" titleCode="layout.tm_esbu_order_release_search.field.volume_per_pallet" width="100"/>
-                <field use="lw-list-label" name="weight_per_pallet" title="单托重量" titleCode="layout.tm_esbu_order_release_search.field.weight_per_pallet" width="100"/>
+                <field use="lw-list-label" name="qty" title="数量" titleCode="layout.tm_esbu_order_release_search.field.qty" width="100"/>
+                <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_esbu_order_release_search.field.source_location_name" width="100"/>
+                <field use="lw-list-label" name="source_destination" title="发货地详细地址" titleCode="layout.tm_esbu_order_release_search.field.source_destination" width="100"/>
+                <field use="lw-list-label" name="source_contact_name" title="发货联系人" titleCode="layout.tm_esbu_order_release_search.field.source_contact_name" width="100"/>
+                <field use="lw-list-label" name="source_contact_tel" title="发货联系电话" titleCode="layout.tm_esbu_order_release_search.field.source_contact_tel" width="100"/>
 
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
