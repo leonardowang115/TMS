@@ -42,6 +42,14 @@
         <foreignKey length="100" name="party_id" nullable="true" otherModel="md_party" primaryKey="false" verboseName="所属机构ID"/>
         <string  length="100" name="party_code" titleCode="model.md_player.party_code" nullable="true" primaryKey="false" verboseName="所属机构code"/>
         <string  length="100" name="party_name" titleCode="model.md_player.party_name" nullable="true" primaryKey="false" verboseName="所属机构name"/>
-
+        <string name="qq_openid" verboseName="QQOpenid" titleCode="model.md_player.qq_openid" length="100" nullable="true" primaryKey="false"/>
+        <string name="qq_nickname" verboseName="QQ昵称" titleCode="model.md_player.qq_nickname" length="100" nullable="true" primaryKey="false"/>
+        <string name="wx_openid" verboseName="微信openid" titleCode="model.md_player.wx_openid" length="100" nullable="true" primaryKey="false"/>
+        <string name="wx_nickname" verboseName="微信昵称" titleCode="model.md_player.wx_nickname" length="100" nullable="true" primaryKey="false"/>
+        <string name="qywx_userid" verboseName="企业微信userid" titleCode="model.md_player.qywx_userid" length="100" nullable="true" primaryKey="false"/>
+        <string name="dt_openid" verboseName="钉钉openid" titleCode="model.md_player.dt_openid" length="100" nullable="true" primaryKey="false"/>
+        <string name="dt_nickname" verboseName="钉钉昵称" titleCode="model.md_player.dt_nickname" length="100" nullable="true" primaryKey="false"/>
+        <string name="oidc_sub" verboseName="oidc的sub" titleCode="model.md_player.oidc_sub" length="100" nullable="true" primaryKey="false"/>
+        <string name="oidc_name" verboseName="oidc的名字" titleCode="model.md_player.oidc_name" length="100" nullable="true" primaryKey="false"/>
     </fields>
 </model>
