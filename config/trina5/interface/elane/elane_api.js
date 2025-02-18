@@ -421,9 +421,9 @@ tasks.tmElaneOceanNodeFeedback_task = function ($, taskContext, args) {
     // 亿海蓝节点数组中为按时间倒序
     // 而节点保存方法中逻辑会按照顺序保存
     // 此处需要将节点顺序反转
-    common.tmArrayListReverse(json_object.ShipmentEvent);
+    //common.tmArrayListReverse(json_object.EquipmentEvent.TraceDetails);
     // 根据基础订单号查询到海运运单
-    var shipments= $.queryService.select("tm_shipment_query").eq("order_base_no", row.RequestId).eq("shipment_type", "3").findAll()
+    var shipments= $.queryService.select("tm_shipment_query").eq("order_base_no", json_object.RequestId).eq("shipment_type", "3").findAll()
     logmsg("=======查询到的运单为"+common.toJson(shipments))
     if(shipments.length){
         //组装运单及节点信息
@@ -455,9 +455,9 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
         //查询该运单明细的起始目的地亿海蓝编码
         var sp_line_list=$.queryService.select("tm_shipment_line_query").eq("shipment_no",findShipment.shipment_no).findAll()
         //运单的节点
-        var traceDetails=common.arrayList()
+        var traceDetails= common.arrayList()
         //不更新运单节点状态的节点明细(只做保存)
-        var insert_event_list=common.arrayList()
+        var insert_event_list= common.arrayList()
         //遍历传过来的节点信息,转换成logwire节点
         /*亿海蓝节点转成系统识别的节点以及每个节点需要处理的逻辑
         * 1.OG-F-A:重箱出场对应已提重箱节点
@@ -475,7 +475,9 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
         * 12.VA-POL/POD/POC/POT-A/E:记录到达目的港明细即可
         * 13.CT:表示清关完成节点
         * 14.其他节点只记录节点明细*/
-        jsonobject.EquipmentEvent.TraceDetails.forEach(function(elaneOceanNode){
+        var details=(jsonobject.EquipmentEvent)[0].TraceDetails
+        logmsg("----遍历的节点为"+common.toJson(details))
+        details.forEach(function(elaneOceanNode){
             var logwireNode=common.hashMap()
             logwireNode.put("elane_event_code",elaneOceanNode.EventCode);
             logwireNode.put("elane_event_name",elaneOceanNode.EventName);

@@ -26,9 +26,13 @@ httpHandlers.loading_status_feedback= {
                 if(common.isNullOrEmptyNew(row.statusNum)){ throw "状态编号不能为空";}
 
                  //====查询运单号：
-                var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",row.shipmentNo).find("id");
+                var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",row.shipmentNo).find("id","wms_status");
                 if(shipmentData==null){
                     throw "该运单信息暂无数据";
+                }else{
+                    if(shipmentData.get(0).wms_status!=null && shipmentData.get(0).wms_status!=""){
+                        throw "运单作业状态已经回传，无法再次回传";
+                    }
                 }
                 var map = common.hashMap();
                     map.put("wms_status",row.statusNum);//状态编号(0表示可修改;1表示不可修改;)
