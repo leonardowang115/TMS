@@ -35,16 +35,17 @@ httpHandlers.loading_results= {
                if(common.isNullOrEmptyNew(head.driveTel)){ throw "运单号为空时，司机电话不能为空"; }
             }
          //查询运单号：
-         var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",head.shipmentNo).findAll("id");
+         var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",head.shipmentNo).findAll("id","carrier_id","carrier");
          var podMap = common.hashMap();//回单map
             podMap.put("shipment_no",head.shipmentNo); //运单号
             podMap.put("shipment_id",shipmentData.size()==0?"":shipmentData.get(0).id); //id
-            podMap.put("execute_bu",head.executeBu); 
+            podMap.put("execute_bu",head.executeBu==null?"TBU":head.executeBu); 
             podMap.put("distribution_mode",head.distributionMode); //配送方式
             podMap.put("business_type",head.businessType); //业务类型
             podMap.put("project",head.project); //项目号
             podMap.put("batch_no",head.batchNo); //批次号
-            podMap.put("servprov_name",head.agent); //承运商
+            podMap.put("carrier_id",shipmentData.size()==0?"":shipmentData.get(0).carrier_id); //承运商ID
+            podMap.put("servprov_name",head.agent==null?shipmentData.get(0).carrier:head.agent); //承运商
             podMap.put("equipment",head.equipment);//车型/箱型
             podMap.put("truck_no",head.truckNo);//车牌
             podMap.put("driver_name",head.driverName); //司机姓名
@@ -76,12 +77,15 @@ httpHandlers.loading_results= {
             podMap.put("source_location_name",row.sourceLocationName); //始发地
             podMap.put("dest_location_name",row.sourceLocationDetail); //目的地
             var podId;
-            var podDate = $.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).findAll("id");
+            var podDate = $.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).findAll("id","sign_status");
             //先插入签收回单表
             if(podDate.size()==0){
                $.queryService.insert("tm_lw_pod",podMap);
                podId = podMap.id;//获取id
             }else{
+                if(podDate.get(0).sign_status!=null && podDate.get(0).sign_status!=""){
+                  throw "运单"+head.shipmentNo+"已经开始签收中,无法调整"
+                }
                podId= podDate.get(0).id;
                $.queryService.createUpdate("tm_lw_pod").set(podMap).eq("pod_no", row.outNo).update(); 
             }
@@ -106,7 +110,7 @@ httpHandlers.loading_results= {
                gkMap.put("width",row.width);//宽
                gkMap.put("height",row.height);//高
                gkMap.put("data_source","WMS");//数据来源
-               gkMap.put("execute_bu",head.executeBu); //BU
+               gkMap.put("execute_bu",head.executeBu==null?"TBU":head.executeBu); //BU
                gkMap.put("shipment_no",head.shipmentNo); //运单号
                gkMap.put("project",row.project); //项目号
                gkMap.put("shipment_id",shipmentData.size()==0?"":shipmentData.get(0).id); //运单id
@@ -136,7 +140,7 @@ httpHandlers.loading_results= {
                  lineMap.put("qty",row.qty);//出库数量
                  lineMap.put("net_weight",row.netWeight);//净重
                  lineMap.put("gross_weight",row.grossWeight);//毛重
-                 lineMap.put("execute_bu",head.executeBu); //BU
+                 lineMap.put("execute_bu",head.executeBu==null?"TBU":head.executeBu); //BU
                  lineMap.put("data_source","WMS");//数据来源
                  
              //====查询参与者联系人数据是否存在，根据手机号+客户参与者查询===
