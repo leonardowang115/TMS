@@ -47,7 +47,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
 
                     /*var warehouse_num_sql = "select location_xid as des from tri_md_location where attribute7 = '"+ warehouse +"'";
                     var warehouse_num = $.queryService.jdbcTemplate.queryForList(warehouse_num_sql);*/
-                    var warehouse_num= $.queryService.select("md_location").eq("port_code",warehouse).findAll("name")
+                    var warehouse_num= $.queryService.select("md_location").eq("code",warehouse).findAll("name")
                     var shipment_num = $.queryService.select("tm_shipment")
                         .eq("shipment_no", shipment_no)
                         .findAll();
