@@ -46,23 +46,23 @@
 <!--                </lw-form>-->
 <!--            </item>-->
 <!--        </lw-button-group>-->
-        <lw-button-group title="国内导入"  permission ="" >
+        <lw-button-group title="国内导入"  permission ="query/tm_tbu_inland_transaction_demand_query/import0" >
             <item title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\inland_transaction_demand_batch_import" noSelection="true" permission =""/>
             <item title="国内导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
                   queryFieldsFrom="\inland_transaction_demand_batch_import,\inland_transaction_demand_batch_import" noSelection="true"
-                  afterActionEvents="tm_tbu_transaction_demand_search.refresh"  permission ="">
+                  afterActionEvents="tm_tbu_transaction_demand_search.refresh"  permission ="query/tm_tbu_inland_transaction_demand_query/import1">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
             </item>
         </lw-button-group>
-        <lw-button-group title="国际导入"  permission ="" >
+        <lw-button-group title="国际导入"  permission ="query/tm_tbu_oversea_transaction_demand_query/import0" >
             <item title="国际模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\oversea_transaction_demand_batch_import" noSelection="true" permission =""/>
             <item title="国际导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
                   queryFieldsFrom="\oversea_transaction_demand_batch_import,\oversea_transaction_demand_batch_import" noSelection="true"
-                  afterActionEvents="tm_tbu_transaction_demand_search.refresh"  permission ="">
+                  afterActionEvents="tm_tbu_transaction_demand_search.refresh"  permission ="query/tm_tbu_oversea_transaction_demand_query/import1">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>

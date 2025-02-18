@@ -117,12 +117,12 @@
         <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\bpm_shipping_advice_import" ></button>
         <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
         <button title="工作组变更"  use="lw-button" event="action" action="open_bpm_work_group_panel" permission=""  dialogSize="tiny"/>
-        <lw-button-group title="导入"  permission ="" >
+        <lw-button-group title="导入"  permission ="query/tm_bpm_shipping_advice_query/import0" >
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\bpm_shipping_advice_import" noSelection="true" permission =""/>
             <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
                   queryFieldsFrom="\bpm_shipping_advice_import,\bpm_shipping_advice_batch_import" noSelection="true"
-                  afterActionEvents="tm_bpm_shipping_advice_search.refresh"  permission ="">
+                  afterActionEvents="tm_bpm_shipping_advice_search.refresh"  permission ="query/tm_bpm_shipping_advice_query/import1">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>

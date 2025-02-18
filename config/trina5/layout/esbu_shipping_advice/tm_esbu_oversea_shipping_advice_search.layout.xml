@@ -3,33 +3,12 @@
     <toolbar use="lw-search-form">
         <!--        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\esbu_shipping_advice_batch_import" ></button>-->
         <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
-
-<!--        <lw-button-group title="国内导入"  permission ="" >-->
-<!--            <item title="国内项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"-->
-<!--                  queryFieldsFrom="\esbu_shipping_advice_import" noSelection="true" permission =""/>-->
-<!--            <item title="国内项目导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"-->
-<!--                  queryFieldsFrom="\esbu_shipping_advice_import,\esbu_shipping_advice_batch_import" noSelection="true"-->
-<!--                  afterActionEvents="tm_oversea_ishipping_advice_search.refresh"  permission ="">-->
-<!--                <lw-form colspan="10">-->
-<!--                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>-->
-<!--                </lw-form>-->
-<!--            </item>-->
-<!--            <item title="国内非项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"-->
-<!--                  queryFieldsFrom="\esbu_inland_shipping_advice_batch_import" noSelection="true" permission =""/>-->
-<!--            <item title="国内非项目导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"-->
-<!--                  queryFieldsFrom="\esbu_inland_shipping_advice_batch_import,\esbu_inland_shipping_advice_batch_import" noSelection="true"-->
-<!--                  afterActionEvents="tm_oversea_ishipping_advice_search.refresh"  permission ="">-->
-<!--                <lw-form colspan="10">-->
-<!--                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>-->
-<!--                </lw-form>-->
-<!--            </item>-->
-<!--        </lw-button-group>-->
-        <lw-button-group title="国际导入"  permission ="" >
+        <lw-button-group title="国际导入"  permission ="query/tm_esbu_oversea_shipping_advice_query/import0" >
             <item title="国内项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\esbu_oversea_shipping_advice_batch_import" noSelection="true" permission =""/>
             <item title="国际导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
                   queryFieldsFrom="\esbu_oversea_shipping_advice_batch_import,\esbu_oversea_shipping_advice_batch_import" noSelection="true"
-                  afterActionEvents="tm_oversea_ishipping_advice_search.refresh"  permission ="">
+                  afterActionEvents="tm_oversea_ishipping_advice_search.refresh"  permission ="query/tm_esbu_oversea_shipping_advice_query/import1">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
