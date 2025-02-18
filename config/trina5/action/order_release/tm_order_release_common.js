@@ -371,6 +371,7 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_map.put("port_of_dest_location_id",row.port_of_dest_location_id)
     shipment_map.put("port_of_dest_location_name",row.port_of_dest_location_name)
     shipment_map.put("or_remark",row.or_remark)
+    shipment_map.put("dest_location_description",row.dest_location_description);//新增详细地址
     shipment_list.add(shipment_map)
     logmsg("======生成的国内运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
@@ -489,6 +490,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
     shipment_map.put("source_location_name",row.source_location_name)
     shipment_map.put("dest_location_id",row.port_of_source_location_id)
     shipment_map.put("dest_location_name",row.port_of_source_location_name)
+    shipment_map.put("dest_location_description",row.dest_location_description);//新增详细地址
     shipment_map.put("currency",'CNY')
     if (!common.isNullOrEmpty(row.tc_carrier_id)){
         //订单拖车段承运商不为空时,拖车段运单承运商使用拖车承运商
