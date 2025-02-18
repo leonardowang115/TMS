@@ -1,0 +1,10 @@
+<menu>
+    <menu title="微信小程序天合光能" descriptionCode="miniAppCarrierMenu" name="miniAppCarrierMenu" icon="d">
+        <item title="运单列表" link="../../pages/shipSearch/shipSearch" icon="../../images/shipSearch.svg"/>
+        <item title="车辆到达" link="../../pages/extFactory/extFactory" icon="../../images/extFactory.svg"/>
+        <item title="车辆发运" link="../../pages/departFactory/departFactory" icon="../../images/departFactory.svg"/>
+        <item title="在途异常" link="../../pages/accident/accident" icon="../../images/accident.svg"/>
+        <item title="车辆运抵" link="../../pages/actualArrival/actualArrival" icon="../../images/actualArrival.svg"/>
+        <item title="签收确认" link="../../pages/actualSign/actualSign" icon="../../images/actualSign.svg"/>
+    </menu>
+</menu>

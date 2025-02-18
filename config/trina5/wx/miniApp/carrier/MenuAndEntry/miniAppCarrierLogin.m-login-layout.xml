@@ -1,0 +1,63 @@
+<layout use="lm-wrapper">
+  <lm-header title="登录" showBack="false" styleJs="var style = {backgroundColor: 'green',fontSize: '17px'}; style;"></lm-header>
+  <dataset name="weixinbind" create="true">
+      <fields>
+          <string name="name" defaultValue=""/>
+          <string name="mobile" defaultValue=""/>
+      </fields>
+  </dataset>
+  <lw-free-div>
+    <attribute name="tmplJs" >
+       <![CDATA[
+         // 项目使用 请直接写全路径  http://domain/assets/img/xx
+         var tmp ="<img src='/assets/img/bosch_bit_mobile_bg_no_logo.png' style='height: 100%;width: 100%' />";
+         tmp;
+       ]]>
+     </attribute>
+  </lw-free-div>
+  <lm-panel name="login" use="lm-panel" isPanel="true" showOnCreate="true">
+    <attribute name="wrapStyle" >
+         <![CDATA[
+           {margin: '0 20px',backgroundColor: '#fff', borderRadius: '10px', position: 'fixed', top: '110px', height: '350px', left: 0, right: 0}
+         ]]>
+    </attribute>
+    <lm-empty styleJs="var style = {paddingTop: '46px'}; style;"/>
+    <lw-free-div>
+      <attribute name="tmplJs" >
+         <![CDATA[
+           // 项目使用 请直接写全路径  http://domain/assets/img/xx
+           var tmp ="<div style='text-align:center'><img src='/assets/img/truck1.jpg' style='width: 90%;margin-top: 40px;'/></div>";
+           tmp;
+         ]]>
+       </attribute>
+    </lw-free-div>
+    <lm-form datasetName="weixinbind">
+        <attribute name="styleJs">
+            <![CDATA[
+              var style = {margin:'6% 10% 6% 6%',border:'0px solid rgb(227, 221, 221)',borderRadius:'8px',fontSize:'16px',background:'rgb(255, 255, 255)' };
+              style
+            ]]>
+        </attribute>
+        <lm-input name="name" title="姓名:" placeholder="请输入司机姓名" showClear="false"/>
+        <lm-input name="mobile" title="手机号:" placeholder="请输入手机号" showClear="false"/>
+    </lm-form>
+    <lm-button name="confirm" type="default" title="登录" event="loginAction" iconClass="fa fa-check-circle" action="miniAppDriverLogin"
+               titleColor="#00BFFF" targetDatasetName="weixinbind" >
+        <attribute name="styleJs">
+            <![CDATA[
+        var style = { background: '#005691',width:'80%', height:'35px',borderRadius:'0px',fontSize:'15px', margin:'30px auto'};
+        style
+      ]]>
+        </attribute>
+        <attribute name="auxJs">
+            <![CDATA[
+        var aux = {
+           name:$$.weixinbind.name,
+           mobile:$$.weixinbind.mobile,
+        };
+        aux
+      ]]>
+        </attribute>
+    </lm-button>
+  </lm-panel>
+</layout>
