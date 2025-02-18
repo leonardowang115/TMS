@@ -150,7 +150,7 @@ actions.tmElaneRoadNodeFeedback = function($, namespace, request, response){
             logmsg("========调用更新公路节点方法之前的数据为"+common.toJson(eventList))
             if (traceDetails.length>0){
                 //有节点需要更新时才更新
-                common.tm_sp_update_progress_for_interface($, eventList, "follow_interface");
+                common.tm_sp_update_progress_for_interface($, eventList, "elane");
             }
         } catch (e) {
             response.code = "400";
@@ -323,7 +323,7 @@ common.tm_sp_update_progress_for_interface=function($,rows,data_source){
                 $.queryService.insert("md_dispatch_change_log",insert_log_map);
             }
             //批量更新运单
-            var update = $.queryService.createUpdate("tm_shipment").in("id",shipment_no_list)
+            var update = $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
             for (var k in update_map) {
                 update.set(k,update_map.get(k))
             }
@@ -438,7 +438,7 @@ tasks.tmElaneOceanNodeFeedback_task = function ($, taskContext, args) {
     try {
         // 调用批量更新节点方法
         logmsg("=========调用批量更新节点方法"+common.toJson(eventList))
-        common.tm_sp_update_progress_for_interface($, eventList, "follow_interface");
+        common.tm_sp_update_progress_for_interface($, eventList, "elane");
     } catch (e) {
         logmsg("=========调用批量更新节点方法报错为"+e)
     }
