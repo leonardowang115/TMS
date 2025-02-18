@@ -38,7 +38,12 @@ actions.scpl_shipping_advice_interface = function($, namespace, request, respons
         }
         if (item.syncIdentifier=='U') {
             logmsg("===修改数据===")
-            $.queryService.createUpdate("tm_scpl_shipping_advice").update();// 更新数据
+            $.queryService.createUpdate("tm_scpl_shipping_advice")
+                .eq("shipping_advice_no",item.id)
+                .set("pr_quantity",item.prQuantity)
+                .set("unit",item.unit)
+                .set("vendor_id",item.vendorId)
+                .update();// 更新数据
 
             code = "200";
             message = "修改成功";
@@ -139,7 +144,7 @@ common.check_scpl_shipping_advice_params=function($,item){
         throw '运输方式不能为空;'
     }
     if (common.isNullOrEmpty(item.batchNo)){
-        throw '批次时间不能为空;'
+        throw '批次不能为空;'
     }
     if (common.isNullOrEmpty(item.planPickUpDate)){
         throw '要求提货时间不能为空;'
