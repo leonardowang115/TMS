@@ -22,13 +22,11 @@ mobileActions.getOpenidByCode = function ($, request, response) {
 mobileActions.removeOpenidByUsername = function ($, request, response) {
 	logmsg("=========removeOpenidByUsername========");
     var data = request.body.aux;
-	var wx_open_id = $.openId;//获取openId
-    //由于小程序客户端会对openid进行base64加密
-    //openid = new String(Base64.getDecoder().decode(openid));
-		var driver = $.queryService.select('rg_wx_driver').eq('wx_open_id', wx_open_id).find();
-    driver.put("wx_open_id", "");
-    $.queryService.update("rg_wx_driver", driver, "wx_open_id");
-
+		var wx_openid = $.openId;//获取openId
+    //通过openid获取当前司机
+		var driver = $.queryService.select('md_driver_query').eq('wx_openid', wx_openid).find();
+    driver.put("wx_openid", "");
+    $.queryService.update("md_driver_query", driver, "wx_openid");
 }
 
 //运单查询列表
@@ -747,14 +745,18 @@ mobileActions.getAccidentRegisterSubmit = function ($, request, response) {
 }
 
 //获取司机信息
-mobileActions.getDriverInfoById = function ($, request, response) {
-	logmsg("=========getDriverInfoById========");
+mobileActions.getDriverOrServInfoById = function ($, request, response) {
+	logmsg("=========getDriverOrServInfoById========");
     var data = request.body.aux;
-	var wx_open_id = $.openId;//获取openId
+		var wx_openid = $.openId;//获取openId
     //通过openid获取当前司机
-		var driver = $.queryService.select('rg_wx_driver').eq('wx_open_id', wx_open_id).find();
-
-    response.data = driver;
+		var userData = $.queryService.select('md_driver_query').eq('wx_openid', wx_openid).find();
+		if (!userData) {
+			userData = $.queryService.select('user').eq('wx_openid', wx_openid).find();
+			userData.tel = common.isNullOrEmpty(userData.mobile) ? "" : userData.mobile;
+			userData.name = common.isNullOrEmpty(userData.common_name) ? "" : userData.common_name;
+		}
+    response.data = userData;
     response.message = 'success'
 }
 
