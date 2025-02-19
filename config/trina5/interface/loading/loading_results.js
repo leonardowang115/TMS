@@ -77,17 +77,17 @@ httpHandlers.loading_results= {
             podMap.put("pod_no",row.outNo); //回单信息
             podMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName); //始发地
             podMap.put("dest_location_name",row.sourceLocationDetail); //目的地
-            var podId;
+            var podId,pod_count=0;
             var podDate = $.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).findAll("id","sign_status");
             //先插入签收回单表
             if(podDate.size()==0){
                $.queryService.insert("tm_lw_pod",podMap);
                podId = podMap.id;//获取id
             }else{
-                if(podDate.get(0).sign_status!=null && podDate.get(0).sign_status!=""){
+               podId= podDate.get(0).id;
+               if(podDate.get(0).sign_status!=null && podDate.get(0).sign_status!=""){
                   throw "运单"+head.shipmentNo+"已经开始签收中,无法调整"
                 }
-               podId= podDate.get(0).id;
                $.queryService.createUpdate("tm_lw_pod").set(podMap).eq("pod_no", row.outNo).update(); 
             }
             logger.info("podId=============="+podId)
@@ -143,7 +143,7 @@ httpHandlers.loading_results= {
                  lineMap.put("gross_weight",row.grossWeight);//毛重
                  lineMap.put("execute_bu",head.executeBu==null?"TBU":head.executeBu); //BU
                  lineMap.put("data_source","WMS");//数据来源
-                 
+                 pod_count+=row.qty;
              //====查询参与者联系人数据是否存在，根据手机号+客户参与者查询===
              var dataM = $.queryService.select("tm_loading_result_line").eq("line_id",row.lineId).eq("loading_result_id",loadingId).count();
             if(row.syncIdentifier=="I" && dataM > 0){
@@ -156,7 +156,11 @@ httpHandlers.loading_results= {
                 $.queryService.insert("tm_loading_result_line",lineMap);
              }else{
                 $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("line_id", row.lineId).eq("loading_result_id",loadingId).update(); 
-             }     
+             }   
+            //更新出库数量
+           if(pod_count>0){
+              $.queryService.createUpdate("tm_lw_pod").set("pod_count",pod_count).eq("pod_no", row.outNo).update(); 
+            }
          })
       })  
           //定义返回数据参数
