@@ -280,6 +280,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var aux = actionData.aux;//获取弹出框数据
     var boxNo = aux.box_no;
+    var equipment = aux.equipment;//车型
     var rows = actionData.selectedRows;
     var stMap = common.hashMap();
     var volume=0,weight=0,totleMaterial=0;
@@ -338,8 +339,11 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
    }
     //更新关联关系
     rows.forEach(function(row){
-        $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", Mid)
-                                                  .set("srm_shipment_no",shipmentNo).eq("id", row.id).update();
+          var smap=common.hashMap();
+            smap.put("srm_shipment_id",Mid);
+            smap.put("srm_shipment_no",shipmentNo);
+            smap.put("equipment",equipment);
+        $.queryService.createUpdate("tm_srm_packing").set(smap).eq("id", row.id).update();
     });
     //返回信息
     response.code = "none";
@@ -619,6 +623,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
     //对数据进行循环操作
     for (var i = 0; i < rows.length; i++) {
         var row=rows[i].header //头数据 
+        logger.info("row==="+common.toJson(row))
          //查询托盘对应的装箱资料数据
          var dataM =$.queryService.select("tm_srm_packing_query").eq("pallet_number", row.pallet_number).eq("business_type",row.business_type_label).find();
          //根据运单号分组
@@ -630,6 +635,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             var boxCode = row.st__box_code;
             var detailMap = common.hashMap();
                 detailMap.put("box_code",row.st__box_code);
+                detailMap.put("equipmentNo",row.equipment);
                 detailMap.putAll(dataM);
             if (!groupMap[boxCode]) {
                 groupMap[boxCode] = [];
@@ -702,8 +708,11 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
       
        //更新关联关系
        self.forEach(function(row){
-            $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", Mid)
-                                                         .set("srm_shipment_no",shipmentNo).eq("id", row.id).update();
+        var smap=common.hashMap();
+            smap.put("srm_shipment_id",Mid);
+            smap.put("srm_shipment_no",shipmentNo);
+            smap.put("equipment",row.equipmentNo);
+            $.queryService.createUpdate("tm_srm_packing").set(smap).eq("id", row.id).update();
         });
     
    }
