@@ -1134,7 +1134,7 @@ common.srm_create_order_release = function ($, row, dataList){
         //提货地
         var org = $.queryService.select("md_location").eq("id",row.source_location_id).find(); 
         if(org==null){
-            var args= [aux.source_location_name];
+            var args= [row.source_location_id];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.location_name", args, "默认内容");   
         }   
         oreMap.put("source_location_id",org.id);//提货地址ID
@@ -1157,7 +1157,7 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("supplier_full_name",row.supplier);//产品供应商全称
         oreMap.put("srm_shipment_no",row.shipment_no);//srm车次号
         //始发地取其中一个托盘的
-        oreMap.put("srm_box_no",row.srm_box_no);//虚拟箱号
+        oreMap.put("srm_box_no",row.box_code);//虚拟箱号
         oreMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
         oreMap.put("is_free",adviceDate.is_free);//是否免费
         oreMap.put("execute_bu","TBU");//默认bo
@@ -1173,6 +1173,7 @@ common.srm_create_order_release = function ($, row, dataList){
            var args= [aux.pallet_number];
            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.repeat", args, "默认内容"); 
         }
+
         var orderRelLineNo = oreMap.order_no + '-' + common.PrefixInteger((length+1),5);
             lineMap.put("order_line_no",orderRelLineNo);//行号
             lineMap.put("order_release_id",oreMap.id);//运输订单关系
@@ -1209,6 +1210,8 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("dest_location_description",aux.dest_location_description);
             lineMap.put("dest_supplier_id",aux.dest_supplier_id);//收货供应商
             lineMap.put("dest_supplier",aux.dest_supplier);
+            lineMap.put("srm_shipment_no",aux.st__shipment_no==null?row.shipment_no:aux.st__shipment_no);//srm车次号
+            lineMap.put("srm_box_no",aux.st__box_code==null?row.box_code:aux.st__box_code);//虚拟箱号
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;

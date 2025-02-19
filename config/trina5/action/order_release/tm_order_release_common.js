@@ -911,7 +911,9 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("dest_location_description",or_line.dest_location_description);
             sl_map.put("dest_supplier_id",or_line.dest_supplier_id);//收货供应商
             sl_map.put("dest_supplier",or_line.dest_supplier);
-
+            sl_map.put("srm_shipment_no",or_line.srm_shipment_no);//TMS车次号
+            sl_map.put("srm_box_no",or_line.srm_box_no);//虚拟箱号
+            
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();

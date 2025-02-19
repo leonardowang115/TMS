@@ -106,5 +106,7 @@
         <string length="200" name="customer_id" titleCode="model.tm_shipment_line.customer_id" nullable="true" primaryKey="false" verboseName="客户"/>
         <string decimalPlaces="0" length="200" name="dest_supplier_id" nullable="true" titleCode="model.tm_shipment_line.dest_supplier_id" primaryKey="false" verboseName="收货供应商ID"/>
         <string decimalPlaces="0" length="200" name="dest_supplier" nullable="true" titleCode="model.tm_shipment_line.dest_supplier" primaryKey="false" verboseName="收货供应商NAME"/>
+        <string length="200" name="srm_shipment_no" titleCode="model.tm_shipment_line.srm_shipment_no" nullable="true" primaryKey="false" verboseName="srm车次单号"/>
+        <string length="200" name="srm_box_no" titleCode="model.tm_shipment_line.srm_box_no" nullable="true" primaryKey="false" verboseName="srm虚拟箱号"/>
     </fields>
 </model>
