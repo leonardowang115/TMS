@@ -280,6 +280,9 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("goods_info",panel.goods_info)
     update_map.put("pi_no",panel.pi_no)
     update_map.put("sub_pi",panel.sub_pi_number)
+    //新增承运商
+    update_map.put("carrier_id",panel.carrier_id)
+    update_map.put("carrier",panel.carrier)
     var order_release_id_list=common.arrayList()
     rows.forEach(function (row) {
         order_release_id_list.add(row.id)
