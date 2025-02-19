@@ -323,6 +323,41 @@
     </list>
     <paging use="lw-paging" />
 
+  <div use="lw-tabs" colspan="24">
+        <lw-inner-search name="line" title="运单明细" query="tm_shipment_line_query" keyFields="shipment_line_no" loadData="true">
+            <dataset name="line" query="tm_shipment_line_query" master="true" dynamic="true">
+                <restriction shipment_id.in.1="!var a= $$.tm_zj_inland_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_line_no">
+             <field use="lw-list-label" width="120" name="shipment_line_no" title="行号" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_line_no"/>
+                <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_inland_shipment_search.field.pallet_number"/>
+                <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_inland_shipment_search.field.batch_no"/>
+                <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_inland_shipment_search.field.site_no"/>
+                <field use="lw-list-label" width="120" name="supplier" title="提货供应商" titleCode="layout.tm_zj_inland_shipment_search.field.supplier"/>
+                <field use="lw-list-label" width="120" name="source_location_name" title="提货地址" titleCode="layout.tm_zj_inland_shipment_search.field.source_location_name"/>
+                <field use="lw-list-label" width="150" name="sour__description" title="提货详细地址" titleCode="layout.tm_zj_inland_shipment_search.field.order_line_no"/>
+                <field use="lw-list-label" width="120" name="dest_supplier" title="收货供应商" titleCode="layout.tm_zj_inland_shipment_search.field.dest_supplier"/>
+                <field use="lw-list-label" width="120" name="dest_location_name" title="收货地址" titleCode="layout.tm_zj_inland_shipment_search.field.dest_location_name"/>
+                <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" titleCode="layout.tm_zj_inland_shipment_search.field.dest_location_description"/>
+                <field use="lw-list-label" width="120" name="trade_route" title="贸易路径" titleCode="layout.tm_zj_inland_shipment_search.field.ac_set"/>
+                <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_zj_inland_shipment_search.field.new_ac_set"/> 
+                <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_zj_inland_shipment_search.field.equipment"/>
+                <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_zj_inland_shipment_search.field.package_type"/>
+                <field use="lw-list-label" width="120" name="weight_per_pallet" title="毛重(kg)" titleCode="layout.tm_zj_inland_shipment_search.field.total_weight"/>
+                <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_zj_inland_shipment_search.field.volume_per_pallet"/>
+                <field use="lw-list-label" width="120" name="length" title="长" titleCode="layout.tm_zj_inland_shipment_search.field.unit_length"/>
+                <field use="lw-list-label" width="120" name="width" title="宽" titleCode="layout.tm_zj_inland_shipment_search.field.unit_width"/>
+                <field use="lw-list-label" width="120" name="height" title="高" titleCode="layout.tm_zj_inland_shipment_search.field.unit_height"/>
+                <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_zj_inland_shipment_search.field.plastic_packaging_material"/>
+                <field use="lw-list-label" width="120" name="pallets" title="托盘数" titleCode="layout.tm_zj_inland_shipment_search.field.pallets"/>
+                <field use="lw-list-label" width="150" name="initial_supplier" title="原始供应商" titleCode="layout.tm_zj_inland_shipment_search.field.initial_supplier"/>
+                <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" titleCode="layout.tm_zj_inland_shipment_search.field.initial_address_name"/>
+            </list>
+            <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+        </lw-inner-search>
+    </div>
 
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_zj_inland_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
         <form use="lw-form" datasetName="addEvent">
