@@ -848,7 +848,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
         }  
         //3、同时更新原托盘地址
          var addMap =common.hashMap();
-         addMap.put("initial_address_id",pat.source_location_id);//原始提货地址
+         addMap.put("initial_address_id",pat.source_location_id);//原始提货地址--方便查看
          addMap.put("initial_address_name",pat.source_location_name);
          addMap.put("initial_address_destination",pat.source_destination);
          addMap.put("source_location_id",aux.initial_address_id);//调拨地址
@@ -863,6 +863,11 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
             pat.put("order_type","国内支架");//国际变成国内
             pat.put("business_type","调拨业务");//业务变成调拨
             pat.put("sale_notices_id",adMap.id);
+            pat.put("dest_location_id",aux.initial_address_id);//收货地址，填写的收货地址
+            pat.put("dest_location_name",aux.initial_address_name);
+            pat.put("dest_location_description",aux.description);
+            pat.put("dest_supplier_id",aux.initial_supplier_id);//收货供应商
+            pat.put("dest_supplier",aux.initial_supplier);//
             pat.put("id",null);
           srmMap.putAll(pat);
         $.queryService.insert("tm_srm_packing", srmMap); 
@@ -1113,7 +1118,7 @@ common.srm_update_pack_information = function ($, srmP, status) {
 
 /**
 * 生成运输订单-公共方法
-* 描述: 根据车次或者托盘生成基础订单
+* 描述: 根据车次或者托盘生成运输订单
 * @param $  row 车次或者托盘(其中换一个托盘); dataList托盘明细
 * @auth hss 20241209
 */
@@ -1199,6 +1204,11 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("project_name",aux.project_name);//项目名称
             lineMap.put("customer_id",aux.customer_id);//客户
             lineMap.put("customer_name",aux.customer_name);//客户名称
+            lineMap.put("dest_location_id",aux.dest_location_id);//收货地址
+            lineMap.put("dest_location_name",aux.dest_location_name);
+            lineMap.put("dest_location_description",aux.dest_location_description);
+            lineMap.put("dest_supplier_id",aux.dest_supplier_id);//收货供应商
+            lineMap.put("dest_supplier",aux.dest_supplier);
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;

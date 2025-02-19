@@ -902,6 +902,12 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("project_name",or_line.project_name);//项目名称
             sl_map.put("customer_id",or_line.customer_id);//客户
             sl_map.put("customer",or_line.customer_name);//客户名称
+            sl_map.put("dest_location_id",or_line.dest_location_id);//收货地址
+            sl_map.put("dest_location_name",or_line.dest_location_name);
+            sl_map.put("dest_location_description",or_line.dest_location_description);
+            sl_map.put("dest_supplier_id",or_line.dest_supplier_id);//收货供应商
+            sl_map.put("dest_supplier",or_line.dest_supplier);
+
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();

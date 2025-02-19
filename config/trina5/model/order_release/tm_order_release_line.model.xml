@@ -87,6 +87,11 @@
         <string length="200" name="project_code" titleCode="model.tm_order_release_line.project_code" nullable="true" primaryKey="false" verboseName="项目编码"/>
         <string length="200" name="customer_id" titleCode="model.tm_order_release_line.customer_id" nullable="true" primaryKey="false" verboseName="客户"/>
         <string length="200" name="customer_name" titleCode="model.tm_order_release_line.customer_name" nullable="true" primaryKey="false" verboseName="客户名称"/>
+        <string decimalPlaces="0" length="200" name="dest_location_id" nullable="true" titleCode="model.tm_order_release_line.dest_location_id" primaryKey="false" verboseName="收货地址ID"/>
+        <string decimalPlaces="0" length="200" name="dest_location_name" nullable="true" titleCode="model.tm_order_release_line.dest_location_name" primaryKey="false" verboseName="收货地址名称"/>
+        <string decimalPlaces="0" length="200" name="dest_location_description" nullable="true" titleCode="model.tm_order_release_line.dest_location_description" primaryKey="false" verboseName="收货地址详情"/>
+        <string decimalPlaces="0" length="200" name="dest_supplier_id" nullable="true" titleCode="model.tm_order_release_line.dest_supplier_id" primaryKey="false" verboseName="收货供应商ID"/>
+        <string decimalPlaces="0" length="200" name="dest_supplier" nullable="true" titleCode="model.tm_order_release_line.dest_supplier" primaryKey="false" verboseName="收货供应商NAME"/>
 
     </fields>
 </model>
