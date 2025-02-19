@@ -131,6 +131,9 @@
             <item title="国内储能发货通知" link="/l/tm_esbu_inland_shipping_advice_search"/>
             <item title="国际储能发货通知" link="/l/tm_esbu_oversea_shipping_advice_search"/>
         </menu>
+        <menu title="基础订单" icon="list" order="10">
+            <item title="储能基础订单" link="/l/tm_esbu_order_base_search_main"/>
+        </menu>
         <menu title="运输订单" icon="list" order="10">
             <item title="储能运输订单查询" link="/l/tm_esbu_order_release_search"/>
         </menu>

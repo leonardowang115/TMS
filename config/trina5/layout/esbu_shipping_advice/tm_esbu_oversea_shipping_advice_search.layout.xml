@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_oversea_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_shipping_advice_query" pageLayout="tm_esbu_oversea_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_oversea_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_oversea_shipping_advice_query" pageLayout="tm_esbu_oversea_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
         <!--        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\esbu_shipping_advice_batch_import" ></button>-->
         <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
