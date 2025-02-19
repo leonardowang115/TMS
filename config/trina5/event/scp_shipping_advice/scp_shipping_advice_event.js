@@ -206,6 +206,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
             throwMapLine(throw_map,msg)
         }else {
             line.port_of_dest_location_id = destination_port_check[0].id;
+            line.port_of_dest_location_name = destination_port_check[0].name;
         }
     }else if (header.order_type.indexOf("国内") >= 0) {
 
