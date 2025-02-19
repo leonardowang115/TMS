@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query name="md_supplier_contact" model="md_party" verboseName="产品供应商" sql="md_supplier_query.type = 'supplier'">
+<query name="md_supplier_contact" model="md_party" verboseName="产品供应商" sql="md_supplier_contact.type = 'supplier'">
      <join fetch="name,code,phone" name="contant" model="md_contact" localKey="id" referKey="party_id" title="参与者" />
 </query>

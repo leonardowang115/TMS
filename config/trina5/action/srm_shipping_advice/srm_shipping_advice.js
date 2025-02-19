@@ -1199,6 +1199,7 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("initial_address_name",aux.initial_address_name);//原始提货地址NAME
             lineMap.put("source_location_id",aux.source_location_id);//提货地id
             lineMap.put("source_location_name",aux.source_location_name);//提货地名称
+            lineMap.put("source_destination",aux.source_destination);//提货地详细地址
             lineMap.put("package_type",aux.package_type);//包装类型
             lineMap.put("plastic_packaging_material",aux.plastic_packaging_material);//塑料包材含量
             lineMap.put("project_code",aux.project_code);//项目编码
@@ -1444,6 +1445,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("initial_address_name",aux.initial_address_name);//原始提货地址NAME
                 lineMap.put("source_location_id",aux.source_location_id);//提货地id
                 lineMap.put("source_location_name",aux.source_location_name);//提货地名称
+                lineMap.put("source_destination",aux.source_destination);//提货地详细地址
                 lineMap.put("package_type",aux.package_type);//包装类型
                 lineMap.put("pallets",1);//总托数1
                 lineMap.put("volume_per_pallet",aux.volume_per_pallet);//单个体积
