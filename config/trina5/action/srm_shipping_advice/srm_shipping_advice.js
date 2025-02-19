@@ -1222,6 +1222,7 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("dest_supplier",aux.dest_supplier);
             lineMap.put("srm_shipment_no",aux.st__shipment_no==null?row.shipment_no:aux.st__shipment_no);//srm车次号
             lineMap.put("srm_box_no",aux.st__box_code==null?row.box_code:aux.st__box_code);//虚拟箱号
+            lineMap.put("equipment",aux.equipment);//箱型车型
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1469,6 +1470,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("project_name",aux.project_name);//项目名称
                 lineMap.put("customer_id",aux.customer_id);//客户
                 lineMap.put("customer_name",aux.customer_name);//客户名称
+                lineMap.put("equipment",aux.equipment);//箱型车型
               $.queryService.insert("tm_order_base_line", lineMap);  
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_pallet;
