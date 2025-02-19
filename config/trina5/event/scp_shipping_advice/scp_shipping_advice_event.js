@@ -211,7 +211,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
 
     }
     if(!scpStrIsNullOrEmpty(line.port_of_dest_location_name)){
-        check_list=$.queryService.select("md_port_query").eq("name",line.port_of_dest_location_name).findAll()
+        check_list=$.queryService.select("md_port_query").and("upper(name)='" + line.port_of_dest_location_name + "'").findAll()
         if (check_list.length<=0){
             var msg = "目的港填写错误！"
             throwMapLine(throw_map,msg);

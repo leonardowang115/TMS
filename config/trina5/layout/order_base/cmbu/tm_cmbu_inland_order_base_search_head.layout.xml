@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_inland_order_base_search_head" title="基础订单头" titleCode="layout.tm_cmbu_inland_order_base_search_head" use="lw-search-layout" query="tm_cmbu_inland_order_base_query" pageLayout="tm_cmbu_inland_order_base_page_main" keyFields="order_base_no,bl_no,booking_no" loadData="true" afterPagingRawEvent="line1.refresh">
+<layout name="tm_cmbu_inland_order_base_search_head" title="基础订单头" titleCode="layout.tm_cmbu_inland_order_base_search_head" use="lw-search-layout" query="tm_cmbu_inland_order_base_query" pageLayout="tm_cmbu_inland_order_base_page_main" keyFields="order_base_no,bl_no,booking_no,pi_number,opi_number" loadData="true" afterPagingRawEvent="line1.refresh">
 
     <toolbar use="lw-search-form">
         <!-- 异常反馈 -->
@@ -48,7 +48,7 @@
             </attribute>
         </button>
         <button title="国际订单发放" use="lw-button-group">
-            <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh,line1.refresh">
+            <button title="按明细发放" use="lw-button-group-item" event="action" permission="tmObSeaReleaseToOrByLines" action="tmObSeaReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh,line1.refresh">
                 <attribute name="enabledJs">
                     <![CDATA[
                 var ena = true;
@@ -78,7 +78,7 @@
               ]]>
                 </attribute>
             </button>
-            <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh,line1.refresh">
+            <button title="按数量发放" use="lw-button-group-item" event="action" permission="tmObSeaReleaseToOrByQty" action="tmObSeaReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh,line1.refresh">
                 <attribute name="enabledJs">
                     <![CDATA[
                 var ena = true;
@@ -111,7 +111,7 @@
             </button>
         </button>
         <button title="国内订单发放" use="lw-button-group">
-            <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh,line1.refresh">
+            <button title="按明细发放" use="lw-button-group-item" event="action" permission="tmObInlandReleaseToOrByLines" action="tmObInlandReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh,line1.refresh">
                 <attribute name="enabledJs">
                     <![CDATA[
                 var ena = true;
@@ -141,7 +141,7 @@
               ]]>
                 </attribute>
             </button>
-            <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh,line1.refresh">
+            <button title="按数量发放" use="lw-button-group-item" event="action" permission="tmObInlandReleaseToOrByQty" action="tmObInlandReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_cmbu_inland_order_base_search_head.refresh,line1.refresh">
                 <attribute name="enabledJs">
                     <![CDATA[
                 var ena = true;

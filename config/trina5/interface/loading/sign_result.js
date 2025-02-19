@@ -14,12 +14,12 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier) {
           var palletList=$.queryService.select("tm_tbu_order_pallet_query").eq("lw_pod_id",row.id).findAll()
           palletList.forEach(function(aux){
               var map=common.hashMap();
-                  map.put("srmNum",aux.pallet_no);//orderType:上游单据号（托盘号）
+                  map.put("orderType",aux.pallet_no);//orderType:上游单据号（托盘号）
                   map.put("outboundNum",row.pod_no);//出库单号(回单号)
                   map.put("cProjectcode",aux.project);//项目编码
                   map.put("cFromsupplier",aux.shipper_no);//发出方编码
                   map.put("cTosupplier",aux.recipient_no);//接收方编码
-                  map.put("externlineno","");//SRM中托维度的单据号
+                  map.put("externlineno",aux.pallet_no);//SRM中托维度的单据号
                   map.put("externlineno2",aux.line__line_id);//物料行号
                   map.put("sku",aux.line__product_code);//料号
                   map.put("shippedQty",aux.line__qty);//天合发货数量
@@ -39,7 +39,7 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier) {
     sendMap.put("code","TMS_SIGN_RESULT");
     sendMap.put("data",wmsList);
     logger.info("sendMap============"+common.toJson(sendMap));
-    var result = $.getSpringBean("AdapterProtocolService").output("", "sign_result_interface", sendMap); 
+    var result = $.getSpringBean("AdapterProtocolService").output("", "sign_result_to_wms", sendMap); 
     result= JSON.parse(result);
      //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","sign_result_to_wms","TMS签收结果下发WMS接口", common.toJson(sendMap), result, "WMS")

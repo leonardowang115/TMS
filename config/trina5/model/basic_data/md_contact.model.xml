@@ -37,7 +37,16 @@
         <string length="100" name="fax" titleCode="model.md_contact.fax" nullable="true" primaryKey="false" verboseName="传真号"/>
         <string length="100" name="contact_address" titleCode="model.md_contact.contact_address" nullable="true" primaryKey="false" verboseName="通讯地址"/>
         <!--移动端信息-->
-        <string  length="100" name="dd_open_id" titleCode="model.md_contact.dd_open_id" nullable="true" primaryKey="false" verboseName="钉钉OpenID"/>
-        <string  length="100" name="wx_open_id" titleCode="model.md_contact.wx_open_id" nullable="true" primaryKey="false" verboseName="微信OpenID"/>
+        <!-- <string  length="100" name="dd_open_id" titleCode="model.md_contact.dd_open_id" nullable="true" primaryKey="false" verboseName="钉钉OpenID"/>
+        <string  length="100" name="wx_open_id" titleCode="model.md_contact.wx_open_id" nullable="true" primaryKey="false" verboseName="微信OpenID"/> -->
+        <string name="qq_openid" verboseName="QQOpenid" titleCode="model.md_player.qq_openid" length="100" nullable="true" primaryKey="false"/>
+        <string name="qq_nickname" verboseName="QQ昵称" titleCode="model.md_player.qq_nickname" length="100" nullable="true" primaryKey="false"/>
+        <string name="wx_openid" verboseName="微信openid" titleCode="model.md_player.wx_openid" length="100" nullable="true" primaryKey="false"/>
+        <string name="wx_nickname" verboseName="微信昵称" titleCode="model.md_player.wx_nickname" length="100" nullable="true" primaryKey="false"/>
+        <string name="qywx_userid" verboseName="企业微信userid" titleCode="model.md_player.qywx_userid" length="100" nullable="true" primaryKey="false"/>
+        <string name="dt_openid" verboseName="钉钉openid" titleCode="model.md_player.dt_openid" length="100" nullable="true" primaryKey="false"/>
+        <string name="dt_nickname" verboseName="钉钉昵称" titleCode="model.md_player.dt_nickname" length="100" nullable="true" primaryKey="false"/>
+        <string name="oidc_sub" verboseName="oidc的sub" titleCode="model.md_player.oidc_sub" length="100" nullable="true" primaryKey="false"/>
+        <string name="oidc_name" verboseName="oidc的名字" titleCode="model.md_player.oidc_name" length="100" nullable="true" primaryKey="false"/>
     </fields>
 </model>

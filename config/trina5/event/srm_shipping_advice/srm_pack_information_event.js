@@ -35,12 +35,46 @@ eventHandlers.tm_pack_information_before = function ($, event) {
 */
 eventHandlers.tm_pack_information_line_before = function ($, event) {
     logger.info("===================开始执行》插入装箱明细前效验========================")
-    var data = event.data.data;
+    var data = event.data.data;     
     //查询物料是否存在，
     var product = $.queryService.select("md_product").eq("code",data.product_name).count();
     if(product==0){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.product_empty")  
     }
-
+    //生成明细行id
+    var lineNo= data.line_id;
+    var markList=$.queryService.select("tm_pack_information_line").llike("line_id", lineNo+"-").orderBy("line_id", "DESC").findAll("line_id");
+    if (markList.length > 0) {
+        var markDate = markList[0].line_id.toString().split('-');
+        var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+            rateMarkId = lineNo+'-' + common.PrefixInteger(markIndex,3);
+        event.data.data.line_id=rateMarkId;
+    }else {
+        event.data.data.line_id=lineNo+"-001";
+    }
 }
     
+
+/**
+* 新增SRM装箱资料明细表
+* 描述: 新增行id
+* @param $
+* @auth hss 20241120
+*/
+eventHandlers.tm_pack_information_line_after = function ($, event) {
+    logger.info("===================开始f执行》插入后更新行id========================")
+    var data = event.data.data;
+    //生成明细行id
+    var lineNo= data.line_id;
+    var markList=$.queryService.select("tm_pack_information_line").llike("line_id", lineNo+"-").orderBy("line_id", "DESC").findAll("line_id");
+    if (markList.length > 0) {
+        var markDate = markList[0].line_id.toString().split('-');
+        var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+            rateMarkId = lineNo+'-' + common.PrefixInteger(markIndex,3);
+        event.data.data.line_id=rateMarkId;
+    }else {
+        event.data.data.line_id=lineNo+"-001";
+    }
+}
+
+   

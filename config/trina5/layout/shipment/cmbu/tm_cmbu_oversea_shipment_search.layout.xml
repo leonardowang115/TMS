@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_oversea_shipment_search" title="运单查询" titleCode="layout.tm_cmbu_oversea_shipment_search" use="lw-search-layout" query="tm_cmbu_oversea_shipment_query" pageLayout="tm_cmbu_oversea_shipment_page" keyFields="shipment_no,order_base_no,bl_no,booking_no" loadData="false" afterPagingRawEvent="line.refresh,line2.refresh">
+<layout name="tm_cmbu_oversea_shipment_search" title="运单查询" titleCode="layout.tm_cmbu_oversea_shipment_search" use="lw-search-layout" query="tm_cmbu_oversea_shipment_query" pageLayout="tm_cmbu_oversea_shipment_page" keyFields="shipment_no,order_base_no,bl_no,booking_no,order_no,pi_no" loadData="false" afterPagingRawEvent="line.refresh,line2.refresh">
     <dataset name="addEvent" title="" create="true">
         <fields>
             <string name="one_level_abnormal" defaultValue="" />

@@ -107,13 +107,13 @@ tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
     //3、四期运单判断分类
     for (var i = 0; i < shiment4Data.length; i++) {
       var id = shiment4Data[i].id;
-      var bl_no = shiment5Data[i].bl_no;
+      var bl_no = shiment4Data[i].bl_no;
       var shipment_no = shiment4Data[i].shipment_no;
       var customer_name = shiment4Data[i].customer_name;  //客户名称
       var sales_area = shiment4Data[i].sales_area;  //销售区域
       var area_sub_no = shiment4Data[i].area_sub_no;  //区域细分
-      var port_of_dest_location_name = shiment5Data[i].port_of_dest_location_name;  //目的港名称
-      var channel = shiment5Data[i].channel;  //销售类型
+      var port_of_dest_location_name = shiment4Data[i].port_of_dest_location_name;  //目的港名称
+      var channel = shiment4Data[i].channel;  //销售类型
 
       //按提单处理，已处理的跳过
       if (common.isNullOrEmpty(bl_no)) {

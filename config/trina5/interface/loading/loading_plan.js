@@ -34,7 +34,12 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
      lineList.forEach(function(aux){ 
        //查询客户和供应商
         var suppler = $.queryService.select("md_supplier_query").eq("name",aux.supplier).findAll();
-        var customers = $.queryService.select("md_customer_contact").eq("name",aux.customer).findAll();
+        var customers;//销售业务无收货供应商，故用客户代替
+        if(row.business_type=="调拨业务"){
+          customers = $.queryService.select("md_supplier_contact").eq("name",aux.dest_supplier).findAll();
+        }else{
+          customers = $.queryService.select("md_customer_contact").eq("name",aux.customer).findAll();
+        }
         //查询物料明细
          var productList =$.queryService.select("tm_shipment_item").eq("shipment_line_id", aux.id).findAll();
          productList.forEach(function(line){ 

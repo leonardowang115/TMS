@@ -143,9 +143,9 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
             lineMap.put("sign_qty",signQty);//签收数量
             lineMap.put("product_code",line.product_code);//料号
             lineMap.put("product_name",line.product_name);//货物名称
-            lineMap.put("result_line_id",line.id);//物料id
+            //lineMap.put("loading_result_id",line.id);//物料id
          $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("id",line.id).update();
-          
+            lineMap.put("result_line_id",line.id);//物料id
             lineMap.put("this_qty",line.this_qty);//本次签收数量
             listLine.add(lineMap);
       }
@@ -241,13 +241,17 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
        var totleQty = podLits.get(0).sign_qty-row.sign_qty;
            totleQty = totleQty<0?0:totleQty
            map.put("sign_qty",totleQty);//签收数量
-       if(totleQty==0){
+       if(totleQty==0 || totleQty<0){
            //TODO 待确认
            map.put("sign_status",null);
            map.put("pod_status",null);
+           map.put("sign_time",null);
+           map.put("file",null);
+       }else{
+           map.put("pod_status","部分签收");
        }
        //还原主表的签收数据
-       $.queryService.createUpdate("tm_lw_pod").set("sign_qty",totleQty<0?0:totleQty).eq("id",row.out_bond_id).update();
+       $.queryService.createUpdate("tm_lw_pod").set(map).eq("id",row.out_bond_id).update();
        //删除关系表
        $.queryService.delete('tm_ie_shipmentstatus').eq("id", row.id).execute();
   });

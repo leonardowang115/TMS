@@ -280,6 +280,9 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("goods_info",panel.goods_info)
     update_map.put("pi_no",panel.pi_no)
     update_map.put("sub_pi",panel.sub_pi_number)
+    //新增承运商
+    update_map.put("carrier_id",panel.carrier_id)
+    update_map.put("carrier",panel.carrier)
     var order_release_id_list=common.arrayList()
     rows.forEach(function (row) {
         order_release_id_list.add(row.id)
@@ -430,6 +433,8 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("hbl",row.hbl) //hbl
     shipment_map.put("mbl",row.mbl) //mbl
     shipment_map.put("ams_no",row.ams_no) //AMS单号
+    shipment_map.put("log_work_group",row.log_work_group) //物流工作组
+    shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
     return shipment_map
 }
 
@@ -573,6 +578,8 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("hbl",row.hbl) //hbl
     shipment_map.put("mbl",row.mbl) //mbl
     shipment_map.put("ams_no",row.ams_no) //AMS单号
+    shipment_map.put("log_work_group",row.log_work_group) //物流工作组
+    shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
     return shipment_map
 }
 //运输订单-取消调度
@@ -899,6 +906,12 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("project_name",or_line.project_name);//项目名称
             sl_map.put("customer_id",or_line.customer_id);//客户
             sl_map.put("customer",or_line.customer_name);//客户名称
+            sl_map.put("dest_location_id",or_line.dest_location_id);//收货地址
+            sl_map.put("dest_location_name",or_line.dest_location_name);
+            sl_map.put("dest_location_description",or_line.dest_location_description);
+            sl_map.put("dest_supplier_id",or_line.dest_supplier_id);//收货供应商
+            sl_map.put("dest_supplier",or_line.dest_supplier);
+
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();

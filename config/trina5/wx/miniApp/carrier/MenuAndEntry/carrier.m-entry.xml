@@ -1,0 +1,3 @@
+<entry description="小程序承运商" descriptionCode="i.am.carrier" auth="miniAppCarrierAuth" loginLayout="miniAppCarrierLogin" wx="true" app="true" pwdChangeable="true">
+    <menu name="miniAppCarrierMenu"/>
+</entry>
