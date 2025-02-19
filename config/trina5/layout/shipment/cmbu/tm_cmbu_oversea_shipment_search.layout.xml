@@ -44,6 +44,14 @@
                   if ($.selection.length == 0) {
                     ena = false
                   }
+                  for(var i = 0; i < $.selection.length; i++){
+                        var row = $.selection[i];
+                        if(row.shipment_type ==4){
+                            ena = false;
+                            break;
+                        }
+                    }
+                  ena;
                   ena;
                 ]]>
             </attribute>
@@ -59,13 +67,13 @@
                           var row = rows[0];
                           var ss = '';
                           if(row.shipment_type == 1 && (row.order_type.indexOf('国内')>=0)){
-                            ss ="ship_event_code_query.value in ('truck_vehicle_dispatching','truck_arrive','truck_departure','truck_entry')"
+                            ss ="ship_event_code_query.value in ('report','truck_vehicle_dispatching','truck_arrive','truck_departure','truck_entry')"
                           }else if(row.shipment_type == 1 && (row.order_type.indexOf('国际')>=0)){
-                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','exception_feedback','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
+                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
                           }else if(row.shipment_type == 2){
-                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','exception_feedback')"
+                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry')"
                           }else if(row.shipment_type == 3){
-                            ss = "ship_event_code_query.value in ('truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed','exception_feedback')"
+                            ss = "ship_event_code_query.value in ('truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
                           }
                           return ss;
                         %>
@@ -84,7 +92,7 @@
                     <attribute name="copyTo" value="driver_name,driver_tel"/>
                 </field>
                 <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'" enabled="false"/>
-                <field use="lw-date" type="datetime" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-date" type="date" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
                 <field use="lw-text" name="container_no" title="箱号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                 <field use="lw-text" name="seal_no" title="封号" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                 <field use="lw-text" name="empty_container_address" title="提箱地点" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
