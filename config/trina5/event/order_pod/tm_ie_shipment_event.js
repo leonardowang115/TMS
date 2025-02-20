@@ -69,11 +69,26 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
         lw_pod.put("pod_status",pod_status)
         lw_pod.put("image_group",image_group)
         if (image_group) {
-            lw_pod.put("erp_status","未提交")
+            //lw_pod.put("erp_status","未提交")
+            $.queryService.createUpdate("tm_lw_pod")
+                .eq("id",header.pod_no)
+                .set("pod_count",pod_count)
+                .set("pod_status",pod_status)
+                .set("image_group",image_group)
+                .set("erp_status","未提交")
+                .update();
+        }else{
+            $.queryService.createUpdate("tm_lw_pod")
+                .eq("id",header.pod_no)
+                .set("pod_count",pod_count)
+                .set("pod_status",pod_status)
+                .set("image_group",image_group)
+                .update();
         }
-        if (!$.queryService.update("lw_pod",lw_pod,"pod_count","pod_status","image_group","erp_status")) {
+        /*if (!$.queryService.update("lw_pod",lw_pod,"pod_count","pod_status","image_group","erp_status")) {
             throw ($.getProject().getMessageSourceAccessor().getMessage("response.data_modified_error"));
-        }
+        }*/
+
         // POD上传校验运单签收时间customer_sign_time
         var shipments = $.queryService.select("tm_shipment").eq("shipment_no",lw_pod.shipment_no).findAll();
         if (shipments.size() > 0) {

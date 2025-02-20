@@ -1048,6 +1048,9 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         var base_manage_list=$.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
     }else{
+        if(rows[0].confirm_status=='CONFIRMED'){
+            throw '已确认状态,不能重复确认,请检查'
+        }
         rows.forEach(function (row) {
             shipment_id_list.add(row.id)
         })
@@ -1058,6 +1061,19 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .set("log_confirm_time", common.now())
             .update()
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
+
+    }
+    //对应回单也进行确认
+    var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
+    if(pod_list.size()>0){
+        var pod_id_list=common.arrayList()
+        pod_list.forEach(function (item){
+            pod_id_list.add(item.id)
+        })
+        $.queryService.createUpdate("tm_lw_pod")
+            .in("id",pod_id_list)
+            .set("confirm_status","CONFIRMED")
+            .update();
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
 }
