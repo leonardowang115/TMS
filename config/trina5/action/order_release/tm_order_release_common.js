@@ -914,6 +914,8 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("srm_shipment_no",or_line.srm_shipment_no);//TMS车次号
             sl_map.put("srm_box_no",or_line.srm_box_no);//虚拟箱号
             sl_map.put("equipment",or_line.equipment);//箱型车型
+            sl_map.put("sales_route",or_line.sales_route);//销售路径
+            sl_map.put("new_ac_set",or_line.new_ac_set);//账套
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();
@@ -948,3 +950,31 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
     } 
      
 }
+
+
+/**
+* 查看物料明细
+* 描述: 点击托盘查看，查看托盘对应的物料明细数据
+* @param $
+* @auth hss 20250220
+*/
+actions.order_release_item_pallet = function($, namespace, request, response) {
+    logger.info("===================开始执行》查看物料明细数据========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var ids = aux.ids;
+    var list = common.arrayList(); //list存放dataset数据集
+    //查询托盘明细
+    var data =$.queryService.select("tm_order_release_item").eq("order_release_line_id", ids).findAll();
+    logger.info(data.size())
+    list.addAll(data)
+    //查询参数返回给费用明细页面
+	response.code = "dataset";
+	response.data = {
+		name: "packingDetail",
+		value: {
+			"rows": list
+		}
+	};
+ }

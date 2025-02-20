@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="line" title="基础订单明细" use="lw-search-layout" query="tm_tbu_order_base_query" keyFields="order_base_line_no" loadData="true" aggregationFields="qty||sum,unreleased_qty||sum,pallets||sum">
+    
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line1" title="明细行" query="tm_order_base_line_query" keyFields="" loadData="true">
             <dataset name="line1" query="tm_order_base_line_query" master="true" dynamic="true">
-                <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_tbu_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
+                <restriction order_base_id.in.1="!var a= $$.tm_tbu_order_base_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
             </dataset>
             <toolbar use="lw-search-form">
                 <button title="批量更新明细" titleCode="button.tm_tbu_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
@@ -44,6 +45,21 @@
                 <button title="添加至运单" titleCode="button.tm_tbu_order_base_search_line.tm_add_to_shipment_open" use="lw-button" event="action" action="tm_add_to_shipment_open" afterActionEvents=""/>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
+              <button  title="明细" use="lw-list-button" event="action" action="order_base_item_pallet"  afterActionEvents="packLine.showDialog" 
+                    width="40" titleCode="layout.tm_tbu_order_base_search_line.button.order_base_item_pallet">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                            $$.tm_tbu_order_base_search_main__line.id=$.id;
+                              ]]>
+                    </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var id=$$.tm_tbu_order_base_search_main__line.id;
+                            var aux={ids:id}
+                            aux;
+                        ]]>
+                </attribute>
+              </button>
                 <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" ignoreNameCheck="true"/>
@@ -56,7 +72,7 @@
                 <field use="lw-list-label" width="120" name="dest_supplier" title="收货供应商" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_name" title="收货地址" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="trade_route" title="贸易路径" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sales_route" title="销售路径" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" ignoreNameCheck="true"/> 
                 <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" ignoreNameCheck="true"/>
@@ -76,7 +92,7 @@
         </lw-inner-search>
         <lw-inner-search name="line2" title="删除行" query="tm_order_base_line_query2" keyFields="" loadData="true">
             <dataset name="line2" query="tm_order_base_line_query2" master="true" dynamic="true">
-                <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_tbu_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
+                <restriction order_base_id.in.1="!;var a= $$.tm_tbu_order_base_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
             </dataset>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
                <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
@@ -91,7 +107,7 @@
                 <field use="lw-list-label" width="120" name="dest_supplier" title="收货供应商" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_name" title="收货地址" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="trade_route" title="贸易路径" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sales_route" title="销售路径" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" ignoreNameCheck="true"/> 
                 <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" ignoreNameCheck="true"/>
@@ -112,4 +128,8 @@
         </lw-inner-search>
 
     </div>
+    <!-- 装箱明细-->
+     <lw-panel name="packLine" dialogSize="large" dialogTitle="装箱表明细" isDialog="true" isPanel="true" >
+        <lw-tabs filter="IncludeFilter" _include="tm_order_base_item_search" />
+    </lw-panel>
 </layout>

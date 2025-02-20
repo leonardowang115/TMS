@@ -15,6 +15,8 @@
     </dataset>
     <dataset name="costList" create="true" multiRows="true">
     </dataset>
+    <dataset name="packingDetail" create="true" multiRows="true">
+	  </dataset>
     <toolbar use="lw-search-form">
           <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
@@ -260,6 +262,11 @@
         </lw-date>
     </lw-quick-filter-form>
     <list use="lw-list" name="tms_inland_shipment_data" index="true" multiple="true" editColumn="true" viewColumn="false" enableSelectAll="true">
+       <attribute name="selectedJs">
+            <![CDATA[
+            EventBus.$emit('line.refresh');
+          ]]>
+        </attribute>
         <field use="lw-list-label" width="110" name="shipment_no" title="运单号" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_no"/>
         <field use="lw-list-label" width="70" name="complete_status_label" title="运单状态" titleCode="layout.tm_zj_inland_shipment_search.field.complete_status_label"/>
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_inland_shipment_search.field.order_no"/>
@@ -331,7 +338,22 @@
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_line_no">
-             <field use="lw-list-label" width="120" name="shipment_line_no" title="行号" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_line_no"/>
+                <button  title="明细" use="lw-list-button" event="action" action="shipment_item_pallet"  afterActionEvents="packLine.showDialog" 
+                    width="40" titleCode="layout.tm_zj_inland_shipment_search.button.shipment_item_pallet">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                            $$.tm_zj_inland_shipment_search.id=$.id;
+                              ]]>
+                    </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var id=$$.tm_zj_inland_shipment_search.id;
+                            var aux={ids:id}
+                            aux;
+                        ]]>
+                </attribute>
+              </button>
+                <field use="lw-list-label" width="120" name="shipment_line_no" title="行号" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_line_no"/>
                 <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_inland_shipment_search.field.pallet_number"/>
                 <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_inland_shipment_search.field.batch_no"/>
                 <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_inland_shipment_search.field.site_no"/>
@@ -341,7 +363,7 @@
                 <field use="lw-list-label" width="120" name="dest_supplier" title="收货供应商" titleCode="layout.tm_zj_inland_shipment_search.field.dest_supplier"/>
                 <field use="lw-list-label" width="120" name="dest_location_name" title="收货地址" titleCode="layout.tm_zj_inland_shipment_search.field.dest_location_name"/>
                 <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" titleCode="layout.tm_zj_inland_shipment_search.field.dest_location_description"/>
-                <field use="lw-list-label" width="120" name="trade_route" title="贸易路径" titleCode="layout.tm_zj_inland_shipment_search.field.ac_set"/>
+                <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_zj_inland_shipment_search.field.ac_set"/>
                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_zj_inland_shipment_search.field.new_ac_set"/> 
                 <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_zj_inland_shipment_search.field.equipment"/>
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_zj_inland_shipment_search.field.package_type"/>
@@ -521,5 +543,9 @@
             <field use="lw-list-label" width="120" name="insert_user" title="操作人" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="140" name="insert_date" title="操作时间" ignoreNameCheck="true" type="datetime"/>
         </list>
+    </lw-panel>
+     <!-- 装箱明细-->
+     <lw-panel name="packLine" dialogSize="large" dialogTitle="装箱表明细" isDialog="true" isPanel="true" >
+        <lw-tabs filter="IncludeFilter" _include="tm_shipment_item_search" />
     </lw-panel>
 </layout>

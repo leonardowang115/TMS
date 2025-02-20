@@ -8,8 +8,8 @@ function logmsg(msg) {
  */
 tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
     //1、分别获取未判断类型的五期运单、四期运单-id/提单号/运单号/销售区域/区域细分/客户名称/目的港名称/销售类型
-    var shipment4Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel from tri_tm_shipment where is_old_system = '1' and oversea_order_type is null and shipment_type = '3' and rownum <= 1000 order by insert_date desc";//四期运单仅有海运段分类
-    var shipment5Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel from tri_tm_shipment where is_old_system = '0' and oversea_order_type is null and shipment_type in ('3','5','6','7') and rownum <= 1000 order by insert_date desc";//五期运单按运输方式进行区分：海运、铁运、空运、陆运
+    var shipment4Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel,dest_location_name from tri_tm_shipment where is_old_system = '1' and oversea_order_type is null and shipment_type = '3' and rownum <= 1000 order by insert_date desc";//四期运单仅有海运段分类
+    var shipment5Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel,dest_location_name from tri_tm_shipment where is_old_system = '0' and oversea_order_type is null and shipment_type in ('3','5','6','7') and rownum <= 1000 order by insert_date desc";//五期运单按运输方式进行区分：海运、铁运、空运、陆运
     logmsg("================shipment4Sql===============" + shipment4Sql);
     logmsg("================shipment5Sql===============" + shipment5Sql);
     var shiment4Data = $.queryService.jdbcTemplate.queryForList(shipment4Sql);
@@ -35,7 +35,8 @@ tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
       var customer_name = shiment5Data[i].customer_name;  //客户名称
       var sales_area = shiment5Data[i].sales_area;  //销售区域
       var area_sub_no = shiment5Data[i].area_sub_no;  //区域细分
-      var port_of_dest_location_name = shiment5Data[i].port_of_dest_location_name;  //目的港名称
+      var port_of_dest_location_name = common.isNullOrEmpty(shiment5Data[i].port_of_dest_location_name) ? shiment5Data[i].dest_location_name : shiment5Data[i].port_of_dest_location_name;  //目的港名称
+      port_of_dest_location_name = !common.isNullOrEmpty(port_of_dest_location_name) ? port_of_dest_location_name.toString().replace("TRINA.","") : port_of_dest_location_name
       var channel = shiment5Data[i].channel;  //销售类型
 
       //按提单处理，已处理的跳过
@@ -112,7 +113,9 @@ tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
       var customer_name = shiment4Data[i].customer_name;  //客户名称
       var sales_area = shiment4Data[i].sales_area;  //销售区域
       var area_sub_no = shiment4Data[i].area_sub_no;  //区域细分
-      var port_of_dest_location_name = shiment4Data[i].port_of_dest_location_name;  //目的港名称
+      // var port_of_dest_location_name = shiment4Data[i].port_of_dest_location_name;  //目的港名称
+      var port_of_dest_location_name = common.isNullOrEmpty(shiment4Data[i].port_of_dest_location_name) ? shiment4Data[i].dest_location_name : shiment4Data[i].port_of_dest_location_name;  //目的港名称
+      port_of_dest_location_name = !common.isNullOrEmpty(port_of_dest_location_name) ? port_of_dest_location_name.toString().replace("TRINA.","") : port_of_dest_location_name
       var channel = shiment4Data[i].channel;  //销售类型
 
       //按提单处理，已处理的跳过
@@ -159,7 +162,7 @@ tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
               if (!common.isNullOrEmpty(port_of_dest_location_name) && (port_of_dest_location_name.toString().toUpperCase() == 'ROTTERDAM' || port_of_dest_location_name.toString().toUpperCase() == 'KOPER')) {
                 //非RMA备货-承运商-海航
                 bsBlNoByEuInbound_HIH.add(bl_no);//欧洲非RMA备货-HIH
-              }else if (!common.isNullOrEmpty(port_of_dest_location_name) && port_of_dest_location_name.toString().toUpperCase() == 'ANTWERP') {
+              }else if (!common.isNullOrEmpty(port_of_dest_location_name) && port_of_dest_location_name.toString().toUpperCase() == 'ANTWERPEN') {
                 //非RMA备货-承运商-VMR
                 bsBlNoByEuInbound_VMR.add(bl_no);//欧洲非RMA备货-VMR
               }else {
@@ -260,7 +263,7 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
     blArray.forEach(function (bl) {
         common.getLogger("***EU日志***").info("海运段运单生成订单bl:" + common.toJson(bl));
         // 根据提单号查找运单号集合
-        var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).findAll(); // 查询数据
+        var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).eq("shipment_type","3").findAll(); // 查询数据
         if (shipment_rows.size() > 0) {// 理论上一定会有数据
             var shipment_no_array = common.arrayList();
             var is_out_line = true;
@@ -437,7 +440,7 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
                 common.update_order_total($, rowOrderNew);
                 //   更新国内运单数据的欧洲订单号字段
                 $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).update();
-                if (rowOrderNew.id) {
+                if (rowOrderNew.id && rowOrderNew.agent_name && rowOrderNew.agent_id) {
                     common.in_order_release_common($, rowOrderNew, null);
                     common.send_release_email_to_carrier($, rowOrderNew);
                 }
@@ -508,7 +511,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
     blArray.forEach(function (bl) {
         common.getLogger("***EU日志***").info("海运段运单生成订单bl:" + common.toJson(bl));
         // 根据提单号查找运单号集合
-        var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).findAll(); // 查询数据
+        var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).eq("shipment_type","3").findAll(); // 查询数据
         if (shipment_rows.size() > 0) {// 理论上一定会有数据
             var shipment_no_array = common.arrayList();
             var is_out_line = true;
@@ -684,7 +687,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 common.update_order_total($, rowOrderNew);
                 //   更新国内运单数据的欧洲订单号字段
                 $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).update();
-                if (rowOrderNew.id) {
+                if (rowOrderNew.id && rowOrderNew.agent_name && rowOrderNew.agent_id) {
                     common.in_order_release_common($, rowOrderNew, null);
                     common.send_release_email_to_carrier($, rowOrderNew);
                 }

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_zj_shipment_lines_search" use="lw-inner-search" query="tm_shipment_line" datasetName="linesDetail" colspan="16"  loaddata="false">        
+           <list use="lw-list" datasetName="linesDetail" name="date" index="true" multiple="true" editColumn="false" viewColumn="false">
+                <field use="lw-list-label"  name="shipment_line_no" title="行号" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.shipment_line_no"/>
+                <field use="lw-list-label" width="120"  name="pallet_number" title="托盘号" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.pallet_number"/>
+                <field use="lw-list-label" width="110"  name="batch_no" title="批次号" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.batch_no"/>
+                <field use="lw-list-label" width="110"  name="site_no" title="地块" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.site_no"/>
+                <field use="lw-list-text" width="110" name="new_ac_set" title="账套" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_lines_search.new_ac_set"  dynamic="true" autoSave="true" >
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                            var style='text-decoration:none; color:#FF0000; font-size: 12px'
+                            style;
+                        ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" width="110"  name="supplier" title="提货供应商" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.supplier"/>
+                <field use="lw-list-label" width="110"  name="source_location_name" title="提货地址" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.source_location_name"/>
+                <field use="lw-list-label" width="130"  name="sour__description" title="提货详细地址" ignoreNameCheck="true" titleCode="layout.tm_zj_shipment_lines_search.field.order_line_no"/>
+                <field use="lw-list-label" width="110"  name="dest_supplier" title="收货供应商" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.dest_supplier"/>
+                <field use="lw-list-label" width="110"  name="dest_location_name" title="收货地址" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.dest_location_name"/>
+                <field use="lw-list-label" width="130"  name="dest_location_description" title="收货详细地址" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.dest_location_description"/>
+                <field use="lw-list-label" width="110"  name="sales_route" title="销售路径" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.ac_set"/>
+                <field use="lw-list-label" width="110"  name="equipment" title="车型/箱型" ignoreNameCheck="true" titleCode="layout.tm_zj_shipment_lines_search.field.equipment"/>
+                <field use="lw-list-label" width="110"  name="package_type" title="包装类型" ignoreNameCheck="true" titleCode="layout.tm_zj_shipment_lines_search.field.package_type"/>
+                <field use="lw-list-label" width="110"  name="weight_per_pallet" title="毛重(kg)" ignoreNameCheck="true" titleCode="layout.tm_zj_shipment_lines_search.field.total_weight"/>
+                <field use="lw-list-label" width="110"  name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="layout.tm_zj_shipment_lines_search.field.volume_per_pallet"/>
+                <field use="lw-list-label" width="100"  name="length" title="长" ignoreNameCheck="true" titleCode="layout.tm_zj_shipment_lines_search.field.unit_length"/>
+                <field use="lw-list-label" width="100"  name="width" title="宽" ignoreNameCheck="true" titleCode="layout.tm_zj_shipment_lines_search.field.unit_width"/>
+                <field use="lw-list-label" width="100"  name="height" title="高" ignoreNameCheck="true" titleCode="layout.tm_zj_shipment_lines_search.field.unit_height"/>
+                <field use="lw-list-label" width="100"  name="plastic_packaging_material" title="塑料包材含量(kg)" ignoreNameCheck="true"  titleCode="layout.tm_zj_shipment_lines_search.field.plastic_packaging_material"/>
+                <field use="lw-list-label" width="100"  name="pallets" title="托盘数" ignoreNameCheck="true" titleCode="layout.tm_zj_shipment_lines_search.field.pallets"/>
+            </list>
+      <paging use="lw-paging"/>
+  </layout> 

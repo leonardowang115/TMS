@@ -116,7 +116,6 @@ keyFields="shipment_no,batch_no" loadData="true">
                      if(orderType=="国际支架"){
                         title =  "虚拟箱号"
                      }
-                     console.log(title);
                      title;
                   ]]>
             </attribute>

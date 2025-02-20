@@ -110,6 +110,6 @@
         <string length="200" name="srm_box_no" titleCode="model.tm_shipment_line.srm_box_no" nullable="true" primaryKey="false" verboseName="srm虚拟箱号"/>
         <string length="200" name="equipment" titleCode="model.tm_shipment_line.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
         <string length="200" name="new_ac_set" titleCode="model.tm_shipment_line.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
-        <string length="200" name="trade_route" titleCode="model.tm_shipment_line.trade_route" nullable="true" primaryKey="false" verboseName="贸易路径"/>
+        <string length="200" name="sales_route" titleCode="model.tm_shipment_line.sales_route" nullable="true" primaryKey="false" verboseName="小时路径"/>
     </fields>
 </model>

@@ -121,10 +121,11 @@ actions.tm_ob_open_booking_order = function($,namespace, request, response) {
         ob_id_list.add(row.id)
         row._TX_CODE="I"
     })
-    var box_volume_lines=$.queryService.select("tm_box_volume_line").in("order_base_id",ob_id_list).findAll("container_mode","container_quantity","order_base_id")
+    var box_volume_lines=$.queryService.select("tm_box_volume_line").in("order_base_id",ob_id_list).findAll()
     box_volume_lines.forEach(function (box) {
         box._TX_CODE="I"
     })
+
     response.setCode('dataset')
     response.appendCode('raw_event')
     response.appendData({
@@ -133,6 +134,15 @@ actions.tm_ob_open_booking_order = function($,namespace, request, response) {
             rows: box_volume_lines
         }
     })
+
+    /*response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        "name": "obIdData",
+        'value': {
+            rows: ob_list
+        }
+    })*/
     response.appendData(common.arrayList({
         'rawEventName': 'generate_booking_del1.showDialog',
         'rawEventData': 'data'
@@ -155,6 +165,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
 
     var ob_id_list = common.arrayList();
     var operate_log_list=common.arrayList()
+    var ob_id_no_map=common.hashMap()
     // 0、校验
     for (var i = 0; i < rows.length; i++) {
         if (scpStrIsNullOrEmpty(rows[i].transport_mode)) {
@@ -176,22 +187,22 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
             "booking_remark",aux.booking_remark
         )
         operate_log_list.add(booking_operate_log)
+        ob_id_no_map.put(rows[i].order_base_no,rows[i].id)
     }
+    logmsg("====基础订单号和id为",common.toJson(ob_id_no_map))
     if (operate_log_list.length){
         $.queryService.batchInsert("ob_booking_operate_log",operate_log_list)
     }
     if(box_volume_lines.length){
+        $.queryService.delete("tm_box_volume_line").in("order_base_id",ob_id_list).execute()
         var insert_box_volume_list=common.arrayList()
         box_volume_lines.forEach(function (box_volume) {
-            rows.forEach(function (row) {
-                if(common.isNullOrEmpty(box_volume.order_base_id)){
-                    var map=common.hashMap()
-                    map.put("order_base_id",row.id)
-                    map.put("container_mode",box_volume.container_mode)
-                    map.put("container_quantity",box_volume.container_quantity)
-                    insert_box_volume_list.add(map)
-                }
-            })
+            var map=common.hashMap()
+            map.put("order_base_id",ob_id_no_map.get(box_volume.order_base_no))
+            map.put("container_mode",box_volume.container_mode)
+            map.put("container_quantity",box_volume.container_quantity)
+            map.put("order_base_no",box_volume.order_base_no)
+            insert_box_volume_list.add(map)
         })
         $.queryService.batchInsert("tm_box_volume_line", insert_box_volume_list);
     }
@@ -917,14 +928,14 @@ common.ob_check_inland_param=function($,aux){
     })
 }
 common.ob_check_oversea_param=function($,aux){
-    var attribute_map=common.hashMap(
+    /*var attribute_map=common.hashMap(
         // "quotation_form",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.quotation_form"),
         "equipment_group",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.equipment_group"))
     attribute_map.forEach(function (key,value) {
         if (common.isNullOrEmpty(aux[key])){
             throw value+$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.not_empty")
         }
-    })
+    })*/
 }
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
 var _isNullOrEmpty = function(obj) {
@@ -2627,7 +2638,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
   }
 
   //1.10、车型厢型
-  if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_group)) {
+  /*if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_group)) {
     var equipment_check_list = common.arrayList();
     if (!check_map.equipment) {
       check_map.equipment = $.queryService.select("md_equipment_box_query").findAll();
@@ -2645,7 +2656,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     }
   }else {
     throw '箱型不能为空'
-  }
+  }*/
 
   //1.11、报价形式----去除校验
   // if (!common.scpStrIsNullOrEmpty(ob.quotation_form)) {
@@ -4008,7 +4019,7 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
                     updateMjtPanel.put("jmt_file",row.jmt_file)
                     updateMjtPanel.put("total_volume",row.total_volume)
                     var image_code=common.isNullOrEmpty(updateMjtPanel.jmt_file)?null:updateMjtPanel.jmt_file.substring(updateMjtPanel.jmt_file.indexOf("=")+1)
-                    //common.sendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,remark)
+                    common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,remark)
                 }
             }
         } catch (e) {
