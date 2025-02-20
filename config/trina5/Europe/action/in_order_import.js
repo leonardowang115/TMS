@@ -35,6 +35,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     if (failCount > 0) {
         response.code = 'refresh';
         response.message = common.messageTransportArgs($, "message.order_import.check_message", "导入失败，共{0}条数据，其中{1}条校验失败。详细校验信息请进入“导入记录查询”页面中查看。", [rows.length, failCount]);
+        response.messageType = 'error';
         return;
     }
 
