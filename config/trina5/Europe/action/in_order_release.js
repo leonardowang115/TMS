@@ -677,14 +677,21 @@ common.order_data_toJson_es_http = function ($, data) {
 common.send_release_email_to_carrier = function ($, row) {
   logmsg("=======send_release_email_to_carrier=====")
     if (row) {
+      //ES的入库取固定邮箱
+      var tos = common.arrayList();//收件人邮箱列表
+      if (row.lane_type == 'Inbound' && row.agent_name == 'EASYSENT') {
+        tos.add("inbound@sunbirdlogistics.com");
+      }else if (row.lane_type == 'Outbound' && row.agent_name == 'EASYSENT') {
+        tos.add("ops@sunbirdlogistics.com");
+      }else {
         var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
         logmsg("=======agent_users.length=====" + agent_users.length)
-        var tos = common.arrayList();//收件人邮箱列表
         agent_users.forEach(function (agent_user) {
             if (agent_user.email) {
                 tos.add(agent_user.email);// 添加收件人邮箱
             }
         });
+      }
         if (tos.size() > 0) {
             var title = "天合光能订单【" + row.order_no + "】已发放";// 邮件标题
             var email_code = "eu_email_account";// 邮件发送配置
