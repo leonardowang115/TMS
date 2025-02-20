@@ -106,6 +106,8 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("srm_shipment_no",row.srm_shipment_no);//TMS车次号
             lineMap.put("srm_box_no",row.srm_box_no);//虚拟箱号
             lineMap.put("equipment",aux.equipment);//箱型车型
+            lineMap.put("sales_route",aux.sales_route);//销售路径
+            lineMap.put("new_ac_set",aux.new_ac_set);//账套
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;

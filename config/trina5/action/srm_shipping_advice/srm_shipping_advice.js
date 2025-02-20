@@ -11,7 +11,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
     for (var i = 0; i < rows.length; i++) {
         var insertMap=common.hashMap();//插入的map构造
         var row=rows[i].header //头数据
-        var line=rows[i].lines.rows //明细数据
+        var line=rows[i].lines.rows //明细数据    
         var number=i+1;
            //查询头信息是否存
            var shipDate =$.queryService.select("tm_srm_shipping_advice_join").eq("project_code", row.project_code)
@@ -27,7 +27,13 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                     var args= [number,row.dest_detail];
                   throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest", args, "默认内容");
                 }
-                  //查询联系人
+                //根据销字段售路径截取第一个“-”前面的做为账套(发货通知增加账套字段)
+                var newAcSet;
+                if(row.sales_route!=null && row.sales_route!=""){
+                     newAcSet = row.sales_route.split('-')[0];
+                    row.put("new_ac_set",newAcSet);
+                }
+                //查询联系人
                 var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
                     row.put("dest_id",orgLocation.get(0).id);
                     row.put("dest_name",orgLocation.get(0).name);
@@ -53,6 +59,8 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                   aux.put("business_type",row.business_type);
                   aux.put("customer_id",customerDate.size()>0?customerDate.get(0).id:"");
                   aux.put("customer_name",row.customer_name);//客户名称
+                  aux.put("sales_route",row.sales_route);//销售路径
+                  aux.put("new_ac_set",newAcSet);//账套
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -173,7 +181,9 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
                 row.put("sale_notices_id",mian.id);
                 row.put("business_type",row.business_type);   
                 row.put("customer_id",customerDate.size()>0?customerDate.get(0).id:"");//客户
-                row.put("customer_name",mian.customer_name);//客户名称           
+                row.put("customer_name",mian.customer_name);//客户名称  
+                row.put("sales_route",mian.sales_route);//销售路径
+                row.put("new_ac_set",mian.new_ac_set);//账套         
                 $.queryService.insert("tm_srm_packing", row); //插入头表
                 //查询装箱资料明细数
                var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
@@ -1223,6 +1233,8 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("srm_shipment_no",aux.st__shipment_no==null?row.shipment_no:aux.st__shipment_no);//srm车次号
             lineMap.put("srm_box_no",aux.st__box_code==null?row.box_code:aux.st__box_code);//虚拟箱号
             lineMap.put("equipment",aux.equipment);//箱型车型
+            lineMap.put("sales_route",aux.sales_route);//销售路径
+            lineMap.put("new_ac_set",aux.new_ac_set);//账套
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1471,6 +1483,9 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("customer_id",aux.customer_id);//客户
                 lineMap.put("customer_name",aux.customer_name);//客户名称
                 lineMap.put("equipment",aux.equipment);//箱型车型
+                lineMap.put("sales_route",aux.sales_route);//销售路径
+                lineMap.put("new_ac_set",aux.new_ac_set);//账套
+                
               $.queryService.insert("tm_order_base_line", lineMap);  
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_pallet;

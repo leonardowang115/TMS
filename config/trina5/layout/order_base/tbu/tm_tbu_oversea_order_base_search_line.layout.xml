@@ -53,7 +53,7 @@
                 <field use="lw-list-label" width="120" name="supplier" title="提货供应商" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_name" title="提货地址" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="sour__description" title="提货详细地址" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="trade_route" title="贸易路径" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sales_route" title="销售路径" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" ignoreNameCheck="true"/> 
                 <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" ignoreNameCheck="true"/>
@@ -85,7 +85,7 @@
                 <field use="lw-list-label" width="120" name="supplier" title="提货供应商" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_name" title="提货地址" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="sour__description" title="提货详细地址" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="trade_route" title="贸易路径" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sales_route" title="销售路径" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" ignoreNameCheck="true"/> 
                 <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" ignoreNameCheck="true"/>

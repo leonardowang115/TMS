@@ -377,7 +377,7 @@
                 <field use="lw-list-label" width="120" name="dest_supplier" title="收货供应商" titleCode="layout.tm_zj_shipment_search.field.dest_supplier"/>
                 <field use="lw-list-label" width="120" name="dest_location_name" title="收货地址" titleCode="layout.tm_zj_shipment_search.field.dest_location_name"/>
                 <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" titleCode="layout.tm_zj_shipment_search.field.dest_location_description"/>
-                <field use="lw-list-label" width="120" name="trade_route" title="贸易路径" titleCode="layout.tm_zj_shipment_search.field.ac_set"/>
+                <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_zj_shipment_search.field.ac_set"/>
                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_zj_shipment_search.field.new_ac_set"/> 
                 <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_zj_shipment_search.field.equipment"/>
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_zj_shipment_search.field.package_type"/>
