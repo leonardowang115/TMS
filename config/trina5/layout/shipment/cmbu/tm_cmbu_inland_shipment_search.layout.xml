@@ -365,7 +365,7 @@
                             <![CDATA[
                                 var ret=true;
                                 var row=$$.tm_cmbu_inland_shipment_search.selection[0]
-                                if(row.rolename=="DEFAULT.SERVPROV_PORTAL"){
+                               if(row.rolename=="DEFAULT.CMBU_INLAND_SERVPROV"){
                                     ret=false
                                 }
                             ret;
