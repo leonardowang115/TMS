@@ -62,7 +62,8 @@
         <decimal decimalPlaces="6" maxDigits="18" name="totle_weight" titleCode="model.tm_srm_shipping_advice.totle_weight" nullable="true" primaryKey="false" verboseName="总毛重"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_volume" titleCode="model.tm_srm_shipping_advice.total_volume" nullable="true" primaryKey="false" verboseName="总体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="totle_plastic_packaging" titleCode="model.tm_srm_shipping_advice.totle_plastic_packaging" nullable="true" primaryKey="false" verboseName="总塑料包材含量"/>
-
+        <string length="200" name="new_ac_set" titleCode="model.tm_srm_shipping_advice.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
+        <string length="2000" name="storage_require" titleCode="model.tm_srm_shipping_advice.storage_require" nullable="true" primaryKey="false" verboseName="存放要求"/>
 
     </fields>
 </model>

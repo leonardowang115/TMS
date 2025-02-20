@@ -156,7 +156,7 @@
                        ]]>
                     </attribute>
                 </field>
-                <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" colspan="6" labelWidth="90px" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
                             var rows = $$.tm_cmbu_inland_order_base_search_head.selection;
@@ -514,7 +514,7 @@
                        ]]>
                     </attribute>
                 </field>
-                <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true">
+                <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" aseSensitive="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="port_of_source_location_id,port_of_source_location_name"/>
@@ -531,7 +531,7 @@
                        ]]>
                     </attribute>
                 </field>
-                <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true">
+                <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" aseSensitive="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>

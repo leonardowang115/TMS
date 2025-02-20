@@ -79,8 +79,9 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("business_type",row.business_type);//业务类型(获取头表类型)
             lineMap.put("shipping_advice_id",aux.shipping_advice_id);//发货通知id
             lineMap.put("shipping_advice_no",aux.shipping_advice_no);//发货通知单号
-            lineMap.put("source_location_id",org.id);//提货地id
-            lineMap.put("source_location_name",org.name);//提货地名称
+            lineMap.put("source_location_id",aux.source_location_id);//提货地id
+            lineMap.put("source_location_name",aux.source_location_name);//提货地名称
+            lineMap.put("source_destination",aux.source_destination);//提货地详细地址
             lineMap.put("pallets",1);//总托数1
             lineMap.put("volume",aux.volume_per_pallet);//单个体积
             lineMap.put("volume_per_pallet",aux.volume_per_pallet);//单托体积
@@ -102,6 +103,9 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("project_name",aux.project_name);//项目名称
             lineMap.put("customer_id",aux.customer_id);//客户
             lineMap.put("customer_name",aux.customer_name);//客户名称
+            lineMap.put("srm_shipment_no",row.srm_shipment_no);//TMS车次号
+            lineMap.put("srm_box_no",row.srm_box_no);//虚拟箱号
+            lineMap.put("equipment",aux.equipment);//箱型车型
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;

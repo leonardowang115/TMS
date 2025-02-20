@@ -37,12 +37,19 @@
                ]]>
             </attribute>
         </button>
-        <button title="进度更新" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_event_update" action="tm_shipment_event_update" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
+        <button title="进度更新" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_event_update" action="tm_shipment_event_update" dialogSize="small" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true
                   if ($.selection.length == 0) {
                     ena = false
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                        var row = $.selection[i];
+                        if(row.shipment_type ==4){
+                            ena = false;
+                            break;
+                        }
                   }
                   ena;
                 ]]>
@@ -59,19 +66,25 @@
                           var row = rows[0];
                           var ss = '';
                           if(row.shipment_type == 1 && (row.order_type.indexOf('国内')>=0)){
-                            ss ="ship_event_code_query.value in ('truck_vehicle_dispatching','truck_arrive','truck_departure','truck_entry')"
+                            ss ="ship_event_code_query.value in ('report','truck_vehicle_dispatching','truck_arrive','truck_departure','truck_entry')"
                           }else if(row.shipment_type == 1 && (row.order_type.indexOf('国际')>=0)){
-                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','exception_feedback','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
+                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
                           }else if(row.shipment_type == 2){
-                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','exception_feedback')"
+                            ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry')"
                           }else if(row.shipment_type == 3){
-                            ss = "ship_event_code_query.value in ('truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed','exception_feedback')"
+                            ss = "ship_event_code_query.value in ('truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
                           }
                           return ss;
                         %>
                       ]]>
                     </attribute>
+
                 </field>
+                <field use="lw-text" name="report_explain" title="事件内容" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'"/>
+                <field use="lw-text" name="report_location" title="上报地点" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'" required="true" />
+                <field use="lw-date" type="datetime" name="report_time" title="上报时间" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'"/>
+                <field use="lw-text" name="report_remark" title="备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'"/>
+
                 <field use="lw-text" name="ship_event_code" title="layout.tm_cmbu_inland_shipment_search.filed.ship_event_code" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="false"/>
                 <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto" selectionOnly="true" enabled="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
                     <attribute name="matchFields" value="code"/>
@@ -84,7 +97,7 @@
                     <attribute name="copyTo" value="driver_name,driver_tel"/>
                 </field>
                 <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'" enabled="false"/>
-                <field use="lw-date" type="datetime" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-date" type="date" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
                 <field use="lw-text" name="container_no" title="箱号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                 <field use="lw-text" name="seal_no" title="封号" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                 <field use="lw-text" name="empty_container_address" title="提箱地点" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
@@ -238,6 +251,51 @@
                 <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
             </form>
         </button>
+        <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneRoadSubscribe" afterActionEvents="tm_cmbu_shipment_search.refresh" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length != 1){
+                        ret = false;
+                    }
+                    for(var i = 0; i < $.selection.length; i++){
+                        var row = $.selection[i];
+                        <!-- 未订阅,运单类型为公路 -->
+                        if(row.shipment_type != "1" &&  row.shipment_type != "2"){
+                            ret = false;
+                            break;
+                        }
+                        if(row.inco_term == "FOB"){
+                            ret = false;
+                            break;
+                        }
+                    }
+                    ret;
+                ]]>
+            </attribute>
+            <lw-form>
+                <field name="actual_delivery_time" title="实际发货时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
+                <field name="actual_arrive_time" title="实际到达时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
+            </lw-form>
+        </button>
+        <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneRoadMap">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if($.selection.length != 1){
+                    ret = false;
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                    if($.selection[i].whether_subscribed != "1"){
+                      ret = false;
+                      break;
+                    }
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
+
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_inland_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
         <form use="lw-form" datasetName="addEvent">

@@ -25,7 +25,11 @@ keyFields="order_no,pallet_number" loadData="true" >
             </attribute>
              <lw-form>
                <field colspan="18" name='box_no'  title="虚拟车号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_packing_in_search.field.box_no"/>
-             </lw-form>
+               <field name="equipment" title="车型/箱型" use="lw-auto" valueField="name" colspan="18"  ignoreNameCheck="true" api="md_equipment_truck_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="equipment_id,equipment"/>
+                </field>             </lw-form>
           </item>
          <item title="取消车次"  event="action" action="cancel_srm_shipment"  dialogSize="tiny" confirmMessage="确定取消SRM车次吗！" afterActionEvents="tm_srm_packing_in_search.refresh,tm_srm_shipment_in_search.refresh"
             titleCode="layout.tm_srm_packing_in_search.button.cancel_srm_shipment">

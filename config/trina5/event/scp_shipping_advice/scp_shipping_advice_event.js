@@ -200,23 +200,27 @@ function shippingAdviceLineCheckRequired($,header,line) {
             var msg = '发货通知明细目的港不能为空'
             throwMapLine(throw_map,msg)
         }
-        var destination_port_check = $.queryService.select("md_port_query").eq("name",line.port_of_dest_location_name).findAll();
+        var destination_port_check = $.queryService.select("md_port_query").and("upper(name)='" + line.port_of_dest_location_name.toUpperCase() + "'").findAll();
         if(destination_port_check.size() <= 0){
             var msg = '发货通知明细目的港填写有误'
             throwMapLine(throw_map,msg)
         }else {
             line.port_of_dest_location_id = destination_port_check[0].id;
+            line.port_of_dest_location_name = destination_port_check[0].name;
         }
     }else if (header.order_type.indexOf("国内") >= 0) {
 
     }
     if(!scpStrIsNullOrEmpty(line.port_of_dest_location_name)){
-        check_list=$.queryService.select("md_port_query").and("upper(name)='" + line.port_of_dest_location_name + "'").findAll()
+        check_list=$.queryService.select("md_port_query").and("upper(name)='" + line.port_of_dest_location_name.toUpperCase() + "'").findAll()
         if (check_list.length<=0){
             var msg = "目的港填写错误！"
             throwMapLine(throw_map,msg);
         }else{
             line.port_of_dest_location_id=check_list[0].id
+            line.port_of_dest_location_name=check_list[0].name
+            header.destination_port_id=check_list[0].id
+            header.destination_port=check_list[0].name
         }
     }
 

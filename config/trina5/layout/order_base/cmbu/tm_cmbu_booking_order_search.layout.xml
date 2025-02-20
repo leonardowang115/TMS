@@ -217,7 +217,7 @@
                        ]]>
                     </attribute>
                 </field>
-                <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
+                <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" colspan="6" labelWidth="90px" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
                             var rows = $$.tm_cmbu_booking_order_search.selection;
