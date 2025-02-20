@@ -377,6 +377,7 @@
         <field use="lw-list-label" width="80" name="sales_area" title="销售区域" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.sales_area"/>
         <field use="lw-list-label" width="120" name="region" title="实际发货区域" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.region"/>
         <field use="lw-list-label" width="120" name="salesman_responsible_area" title="销售员负责区域" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.salesman_responsible_area"/>
+        <field use="lw-list-label" width="125" name="opi_number" title="OPI NO." titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.opi_number"/>
         <field use="lw-list-label" width="120" name="customer" title="客户名称" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.customer"/>
         <field use="lw-list-label" width="120" name="terminal_customer" title="终端客户" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.terminal_customer"/>
         <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.inco_term"/>
@@ -437,7 +438,6 @@
         <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.cost_center"/>
         <field use="lw-list-label" width="100" name="quotation_form_label" title="报价形式" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.quotation_form_label"/>
         <field use="lw-list-label" width="100" name="transport_mode_label" title="运输方式" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.transport_mode_label"/>
-        <field use="lw-list-label" width="125" name="opi_number" title="OPI NO." titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.opi_number"/>
         <field use="lw-list-label" width="125" name="log_work_group" title="物流工作组" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.log_work_group"/>
         <field use="lw-list-label" width="125" name="is_miscellaneous_transport_label" title="是否杂项" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.is_miscellaneous_transport_label" />
         <field use="lw-list-label" width="100" name="total_count" title="总数量" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.total_count"/>
