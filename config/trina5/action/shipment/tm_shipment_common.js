@@ -1634,3 +1634,27 @@ actions.shipment_item_pallet = function($, namespace, request, response) {
 		}
 	};
  }
+
+
+ /**
+* 调整账套
+* 描述: 点击托盘信息，调整账套
+* @param $
+* @auth hss 20250220
+*/
+actions.shipment_account_set_adjustment = function($, namespace, request, response) {
+    logger.info("===================开始执行》修改账套数据========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;//获取勾选数据
+    var aux = actionData.aux;//获取弹出框数据
+     //循环获取数据
+     rows.forEach(function(row){
+        //修改账套
+        $.queryService.createUpdate("tm_shipment_line").set("new_ac_set",aux.new_ac_set).eq("id", row.id).update();
+     });
+     
+   //返回信息
+   response.code = "none";
+   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+ }
