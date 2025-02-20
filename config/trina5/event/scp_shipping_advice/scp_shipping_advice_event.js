@@ -219,6 +219,8 @@ function shippingAdviceLineCheckRequired($,header,line) {
         }else{
             line.port_of_dest_location_id=check_list[0].id
             line.port_of_dest_location_name=check_list[0].name
+            header.destination_port_id=check_list[0].id
+            header.destination_port=check_list[0].name
         }
     }
 
