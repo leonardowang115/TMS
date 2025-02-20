@@ -110,7 +110,6 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                 <![CDATA[
                     var packList=$$.tm_srm_packing_search.selection;
                     var srmList=$$.tm_srm_shipping_advice_search.selection;
-                    console.log(srmList)
                     var aux = {packList:packList,
                                 srmList:srmList
                              }
@@ -190,7 +189,8 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
 
     <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_out_search,tm_srm_shipping_advice_line_search" />
 
-    <lw-panel name="addPanel" dialogSize="large" dialogTitle="国际装箱资料" isDialog="true" isPanel="true" >
+    <lw-panel name="addPanel" dialogSize="large" dialogTitle="国际装箱资料" isDialog="true" isPanel="true" afterCloseEvents="tm_srm_shipping_advice_search.refresh" >
          <lw-tabs filter="IncludeFilter" _include="tm_pack_information_international" />
     </lw-panel>
+
 </layout>
