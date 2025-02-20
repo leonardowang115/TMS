@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_pack_information_international"  titleCode="layout.tm_pack_information_international" use="lw-search-layout" query="tm_pack_information_add" pageLayout="" 
-keyFields="order_no,pallet_number" loadData="true">
+<layout name="tm_pack_information_international"  titleCode="layout.tm_pack_information_international" use="lw-search-layout" query="tm_pack_information_add" pageLayout=""
+keyFields="order_no,pallet_number" loadData="true" loadedRawEvents="fuzhi.click,tm_pack_information_international.search,tm_pack_information_international.refresh,shuaxin.click">
     <toolbar use="lw-search-form">
     <!--  <button title="隐藏添加默认值" name="test" use="lw-button"  dialogSize="large" >
          <attribute name="onClickJs">
@@ -14,7 +14,7 @@ keyFields="order_no,pallet_number" loadData="true">
             ]]>
         </attribute>
      </button> -->
-    <button title="确定添加" event="action" action="add_packing_to_advice" use="lw-button"  titleCode="layout.tm_srm_shipping_advice_search.button.add_packing_to_advice"  
+    <button title="确定添加" event="action" action="add_packing_to_advice" use="lw-button"  titleCode="layout.tm_srm_shipping_advice_search.button.add_packing_to_advice"
            afterActionEvents="addPanel.hidePanel,tm_srm_shipping_advice_search.refresh">
             <attribute name="auxJs">
                 <![CDATA[
@@ -26,19 +26,41 @@ keyFields="order_no,pallet_number" loadData="true">
                 ]]>
             </attribute>
         </button>
+      <button title="赋值" name="fuzhi" use="lw-button" showJs="false">
+        <attribute name="onClickJs">
+            <![CDATA[
+              console.log('222==========')
+              console.log($$)
+              var mians = $$.tm_srm_shipping_advice_search.selection[0];
+              $$.tm_pack_information_international__quickFilterDataSet.project_code = mians.project_code;
+              EventBus.$emit('tm_pack_information_international.search');
+              EventBus.$emit('tm_pack_information_international.refresh');
+              console.log('333==========')
+            ]]>
+        </attribute>
+      </button>
+      <button title="刷新页面" name="shuaxin" use="lw-button" showJs="false">
+        <attribute name="onClickJs">
+            <![CDATA[
+              EventBus.$emit('tm_pack_information_international.search');
+              EventBus.$emit('tm_pack_information_international.refresh');
+              console.log('444==========')
+            ]]>
+        </attribute>
+      </button>
     </toolbar>
      <lw-quick-filter-form expand="true" datasetCache="true">
             <lw-text name="project_code" title="项目编码" ignoreNameCheck="true" colspan="6" quickFilterOperator="like"  dynamic="true">
-             <attribute name="initValueJs">
+             <!-- <attribute name="initValueJs">
                 <![CDATA[
                     var ret;
-                     console.log('333==========')
+                    console.log('333==========')
                     console.log($$)
                     var mians = $$.tm_srm_shipping_advice_search.selection[0];
                     var ret = mians.project_code
                     ret;
                 ]]>
-            </attribute>
+            </attribute> -->
             </lw-text>
     </lw-quick-filter-form>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
