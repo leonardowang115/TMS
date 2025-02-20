@@ -13,6 +13,7 @@ httpHandlers.warehouse_address = {
         var dataMap = common.hashMap();
         var respData = common.hashMap()
         try {
+          $.doInNewTransaction(function (status) {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的仓库库位信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -153,6 +154,7 @@ httpHandlers.warehouse_address = {
          }else{
             throw "同步标识错误";
          }
+        });
             //定义返回数据参数
              dataMap.put("code",'200');
              dataMap.put("msg",'success');

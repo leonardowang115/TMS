@@ -11,6 +11,7 @@ httpHandlers.hih_to_tms_order_status= {
         //返回报文map
         var respData = common.hashMap()
         try {
+         $.doInNewTransaction(function (status) {
             //获取上游海航传输过来的RMA订单状态
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
            //logger.info("==============jsonText================" + jsonText)
@@ -53,6 +54,7 @@ httpHandlers.hih_to_tms_order_status= {
                   throw "该订单已经完成,无法修改状态";
                 }
              }
+           })
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'success');
@@ -122,6 +124,7 @@ httpHandlers.wms_to_tms_rma_order= {
        //返回报文map
        var respData = common.hashMap()
        try {
+         $.doInNewTransaction(function (status) {
            //获取上游WMS传输过来的RMA订单信息
             jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
            //增加报文原始信息存储
@@ -185,6 +188,7 @@ httpHandlers.wms_to_tms_rma_order= {
                  //var data = $.queryService.select("eu_rma_order_line").eq("batch",aux.Batch).eq("rma_order_id",headMap.id).count();
                   $.queryService.insert("eu_rma_order_line",detailMap);
             });
+         });
          //定义返回数据参数
          respData.put("code",'200');
          respData.put("data",'success');
