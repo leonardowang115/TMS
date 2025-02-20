@@ -396,11 +396,16 @@
                         </button>
                     </toolbar>
                     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
-                        <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item" selectionOnly="true">
-                            <attribute name="template"><![CDATA[${sou1!}]]></attribute>
-                            <attribute name="matchFields" value="sou1"/>
-                            <attribute name="copyFrom" value="sou1"></attribute>
-                            <attribute name="copyTo" value="rate_item"></attribute>
+                        <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
+                          <attribute name="template"><![CDATA[${sou1!}(${des!})]]></attribute>
+                          <attribute name="matchFields" value="sou1,des"/>
+                          <attribute name="copyFrom" value="sou1,des"></attribute>
+                          <attribute name="copyTo" value="rate_item"></attribute>
+                          <attribute name="restriction">
+                              <![CDATA[
+                              tm_abnorma_cost_base_query.execute_bu = '<%=$$.tm_cmbu_oversea_shipment_search.selection[0].execute_bu%>'
+                              ]]>
+                          </attribute>
                         </field>
                         <field name="money" title="金额" use="lw-list-number" width="120" titleCode="layout.tm_abnormal_event_page.field.money"/>
                         <field name="currency" title="币种" use="lw-list-auto" api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency" selectionOnly="true">
