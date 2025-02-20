@@ -228,7 +228,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
 
       <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_in_search,tm_srm_shipment_in_search" />
  
-    <lw-panel name="addPanel" dialogSize="large" dialogTitle="国内装箱资料" isDialog="true" isPanel="true" >
+    <lw-panel name="addPanel" dialogSize="large" dialogTitle="国内装箱资料" isDialog="true" isPanel="true" afterCloseEvents="tm_srm_shipping_advice_in_search.refresh">
          <lw-tabs filter="IncludeFilter" _include="tm_pack_information_domestic" />
     </lw-panel>
 </layout>

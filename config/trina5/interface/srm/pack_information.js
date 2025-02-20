@@ -11,6 +11,7 @@ httpHandlers.pack_information= {
         //返回报文map
         var respData = common.hashMap()
         try {
+         $.doInNewTransaction(function (status) {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的仓库库位信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -76,7 +77,7 @@ httpHandlers.pack_information= {
               gkMap.put("pallet_number",palletNumber); //系统单据号-托盘号
               gkMap.put("project_code",projectCode); //项目编码
               gkMap.put("batch_no",batchNo); //批次
-              gkMap.put("site_no",siteNo); //地块
+              gkMap.put("site_no",common.isNullOrEmptyNew(siteNo)==true?"":siteNo); //地块
               gkMap.put("supplier",supplier); //供应商
               gkMap.put("source_destination",sourceLocationName); //提货地址(详细地址)
               gkMap.put("number",number); //集装箱/车数
@@ -92,7 +93,7 @@ httpHandlers.pack_information= {
               gkMap.put("execute_bu","TBU");//默认bo
               //gkMap.put("business_type","销售业务");//业务类型
               //判断订单类型
-              var orderType;
+              var orderType="";
               if(businessType=="国内"){
                   orderType="国内支架"
               }else if(businessType=="国际"){
@@ -147,7 +148,8 @@ httpHandlers.pack_information= {
                      detailMap.put("pack_information_id",mianId);//主表关联
                  $.queryService.insert("tm_pack_information_line",detailMap);
 
-              });
+              });  
+        })          
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'');
@@ -155,7 +157,7 @@ httpHandlers.pack_information= {
          //返回报文
          httpResponse.addHeader('Content-Type', 'application/json');
          httpResponse.writer.println(common.toJson(respData));
-            
+
       } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             //构造返回数据
@@ -165,7 +167,7 @@ httpHandlers.pack_information= {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","pack_information","SRM装箱资料接口下放",jsonText,respData,"SRM")
+    common.insertInterfaceLogCommon ($,"tm_interface_log","pack_information","SRM装箱资料接口下放",jsonText,respData,"SRM")
     }
 }
 httpHandlers.pack_information.user = "DEFAULT.ADMIN"

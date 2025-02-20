@@ -10,6 +10,7 @@ httpHandlers.srm_to_tms_rate= {
         var jsonText;//接收参数
        var respData = common.hashMap();//返回报文map
         try {
+         $.doInNewTransaction(function (status) {
             //获取上游SRM传输过来的费率信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             if (common.isNullOrEmptyNew(jsonText)) {
@@ -182,6 +183,7 @@ httpHandlers.srm_to_tms_rate= {
           });   
           //插入货币表
           $.queryService.batchInsert("rate_currency",inserCyLits);
+         });
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'');

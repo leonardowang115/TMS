@@ -464,8 +464,8 @@
                         <attribute name="copyTo" value="one_level_abnormal,approveruser"></attribute>
                         <attribute name="restriction">
                             <![CDATA[
-                          tm_level_abnorma_query.execute_bu = '<%=$$.tm_zj_shipment_search.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_zj_shipment_search.selection[0].order_type.substr(0,2) %>'
-                        ]]>
+                             tm_level_abnorma_query.execute_bu = '<%=$$.tm_zj_shipment_search.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_zj_shipment_search.selection[0].order_type.substr(0,2) %>'
+                            ]]>
                         </attribute>
                         <attribute name="enabledJs">
                             <![CDATA[
@@ -507,7 +507,9 @@
                         </attribute>
                     </field>
                     <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/>
+                    
                 </form>
+                 
                 <lw-wrapper>
                     <toolbar use="lw-toolbar">
                         <button event="addItem" targetSubDatasetName="cost" title="添加行" use="lw-button">
@@ -532,11 +534,16 @@
                         </button>
                     </toolbar>
                     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
-                        <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item" selectionOnly="true">
-                            <attribute name="template"><![CDATA[${sou1!}]]></attribute>
-                            <attribute name="matchFields" value="sou1"/>
-                            <attribute name="copyFrom" value="sou1"></attribute>
-                            <attribute name="copyTo" value="rate_item"></attribute>
+                        <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
+                          <attribute name="template"><![CDATA[${sou1!}(${des!})]]></attribute>
+                          <attribute name="matchFields" value="sou1,des"/>
+                          <attribute name="copyFrom" value="sou1,des"></attribute>
+                          <attribute name="copyTo" value="rate_item"></attribute>
+                          <attribute name="restriction">
+                              <![CDATA[
+                              tm_abnorma_cost_base_query.execute_bu = '<%=$$.tm_zj_shipment_search.selection[0].execute_bu%>'
+                              ]]>
+                          </attribute>
                         </field>
                         <field name="money" title="金额" use="lw-list-number" width="120" titleCode="layout.tm_abnormal_event_page.field.money"/>
                         <field name="currency" title="币种" use="lw-list-auto" api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency" selectionOnly="true" dynamic="true">
