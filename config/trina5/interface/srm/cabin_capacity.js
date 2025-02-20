@@ -11,6 +11,7 @@ httpHandlers.srm_cabin_capacity= {
         //返回报文map
         var respData = common.hashMap()
         try {
+         $.doInNewTransaction(function (status) {
             //获取上游IPAAS传输过来的信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             //增加报文原始信息存储
@@ -72,7 +73,8 @@ httpHandlers.srm_cabin_capacity= {
                 $.queryService.createUpdate("tm_cabin_allowance").set(gkMap).eq("srm_id", row.srmId).update(); 
               }
 
-          });   
+          });  
+         }); 
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'');

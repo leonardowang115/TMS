@@ -11,6 +11,7 @@ httpHandlers.china_district_division = {
         var jsonText;//接收参数
         var respData;//返回报文
         try {
+        $.doInNewTransaction(function (status) {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的中国行政区域
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -107,6 +108,7 @@ httpHandlers.china_district_division = {
                }
 
             }
+         })
             //定义返回数据参数
             respData = common.division_return("200", "接收成功", "success");
             //返回报文
@@ -141,6 +143,7 @@ httpHandlers.province_division = {
         var respData;//返回报文
         var jsonText;//接收报文
         try {
+        $.doInNewTransaction(function (status) {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的中国行政区域
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -203,6 +206,7 @@ httpHandlers.province_division = {
                }
 
             }
+        });
             //定义返回数据参数
             respData = common.division_return("200", "接收成功", "success");
             //返回报文
@@ -235,6 +239,7 @@ httpHandlers.country_division = {
         var jsonText;//接收参数
         var respData;//返回报文
         try {
+         $.doInNewTransaction(function (status) {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的中国行政区域
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -300,6 +305,7 @@ httpHandlers.country_division = {
                }
 
             }
+        });
             //定义返回数据参数
              respData = common.division_return("200", "接收成功", "success");
             //返回报文

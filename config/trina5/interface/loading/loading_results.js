@@ -11,6 +11,7 @@ httpHandlers.loading_results= {
         //返回报文map
         var respData = common.hashMap()
         try {
+         $.doInNewTransaction(function (status) {
             //获取上游IPAAS传输过来的装车结果信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
            //logger.info("==============jsonText================" + jsonText)
@@ -163,6 +164,7 @@ httpHandlers.loading_results= {
             }
          })
       })  
+   });
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'success');
