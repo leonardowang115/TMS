@@ -4,6 +4,8 @@
        <restriction order_type.eq.1="\国内支架" />
        <restriction sql="1" />
     </dataset>
+     <dataset name="packingDetail" create="true" multiRows="true">
+	  </dataset>
     <toolbar use="lw-search-form">
         <button title="订单确认" titleCode="button.tm_zj_inland_order_release_search.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" confirmMessage="确认操作？">
             <attribute name="enabledJs">
@@ -273,10 +275,25 @@
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
-             <field use="lw-list-label" width="120" name="order_line_no" title="行号" titleCode="layout.tm_zj_inland_order_release_search.field.order_line_no"/>
+              <button  title="明细" use="lw-list-button" event="action" action="order_release_item_pallet"  afterActionEvents="packLine.showDialog" 
+                    width="40" titleCode="layout.tm_zj_inland_order_release_search.button.order_release_item_pallet">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                            $$.tm_zj_inland_order_release_search.id=$.id;
+                              ]]>
+                    </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var id=$$.tm_zj_inland_order_release_search.id;
+                            var aux={ids:id}
+                            aux;
+                        ]]>
+                </attribute>
+              </button> 
+                <field use="lw-list-label" width="120" name="order_line_no" title="行号" titleCode="layout.tm_zj_inland_order_release_search.field.order_line_no"/>
                 <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_inland_order_release_search.field.pallet_number"/>
-                <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" ignoreNameCheck="true" titleCode="layout.tm_zj_order_release_search.field.srm_shipment_no"/>
-                <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" ignoreNameCheck="true" titleCode="layout.tm_zj_order_release_search.field.srm_box_no"/>
+                <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" ignoreNameCheck="true" titleCode="layout.tm_zj_inland_order_release_search.field.srm_shipment_no"/>
+                <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" ignoreNameCheck="true" titleCode="layout.tm_zj_inland_order_release_search.field.srm_box_no"/>
                 <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_inland_order_release_search.field.batch_no"/>
                 <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_inland_order_release_search.field.site_no"/>
                 <field use="lw-list-label" width="120" name="supplier" title="提货供应商" titleCode="layout.tm_zj_inland_order_release_search.field.supplier"/>
@@ -287,7 +304,7 @@
                 <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" titleCode="layout.tm_zj_inland_order_release_search.field.dest_location_description"/>
                 <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_zj_inland_order_release_search.field.ac_set"/>
                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_zj_inland_order_release_search.field.new_ac_set"/> 
-                <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_zj_order_release_search.field.equipment"/>
+                <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_zj_inland_order_release_search.field.equipment"/>
                 <!-- <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_zj_inland_order_release_search.field.inco_term"/> -->
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_zj_inland_order_release_search.field.package_type"/>
                 <field use="lw-list-label" width="120" name="weight_per_pallet" title="毛重(kg)" titleCode="layout.tm_zj_inland_order_release_search.field.total_weight"/>
@@ -513,5 +530,9 @@
                 <button name="inland_rate_data_cancel" title="取消" use="lw-button" rawEvent="inland_rate_data.hidePanel" fixed="right"/>
             </toolbar>
         </lw-form>
+    </lw-panel>
+      <!-- 装箱明细-->
+     <lw-panel name="packLine" dialogSize="large" dialogTitle="装箱表明细" isDialog="true" isPanel="true" >
+        <lw-tabs filter="IncludeFilter" _include="tm_order_release_item_search" />
     </lw-panel>
 </layout>

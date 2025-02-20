@@ -1607,3 +1607,30 @@ actions.report_data_batch_import = function ($,ns,request, response) {
         response.message = '导入完成'
     }
 }
+
+/**
+* 查看物料明细
+* 描述: 点击托盘查看，查看托盘对应的物料明细数据
+* @param $
+* @auth hss 20250220
+*/
+actions.shipment_item_pallet = function($, namespace, request, response) {
+    logger.info("===================开始执行》查看物料明细数据========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var ids = aux.ids;
+    var list = common.arrayList(); //list存放dataset数据集
+    //查询托盘明细
+    var data =$.queryService.select("tm_shipment_item").eq("shipment_line_id", ids).findAll();
+    logger.info(data.size())
+    list.addAll(data)
+    //查询参数返回给费用明细页面
+	response.code = "dataset";
+	response.data = {
+		name: "packingDetail",
+		value: {
+			"rows": list
+		}
+	};
+ }
