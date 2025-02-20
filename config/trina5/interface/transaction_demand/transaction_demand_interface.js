@@ -28,7 +28,7 @@ common.build_transaction_demand_information = function($,datas){
             }
         }
         var c_map = common.hashMap(
-            "syncIdentifier",data.push_srm_flag=='1'?"U":(data.push_srm_flag=='2'?'D':'I'),  //同步标识
+            "syncIdentifier",data.push_srm_flag=='1'?"D":(data.push_srm_flag=='2'?'U':'I'),  //同步标识
             "tmsId",data.transaction_demand_no, //TMS运力需求单号
             "sourceDemand",data.data_source, //需求来源
             "executeBu",data.execute_bu, //执行BU

@@ -34,6 +34,25 @@
                 ]]>
             </attribute>
         </button>
+        <button title="取消运力需求" use="lw-button" event="action" permission="transaction_demand_cancel_action" action="transaction_demand_cancel_action" dialogSize="tiny"  afterActionEvents="tm_cmbu_transaction_demand_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length <= 0){
+                        ret = false;
+                    }
+                    for(var i = 0; i < $.selection.length; i++){
+                        var row = $.selection[i];
+                        <!-- 状态为新增可点击 -->
+                        if(row.status == "INITIATED"){
+                            ret = true;
+                            break;
+                        }
+                    }
+                    ret;
+                ]]>
+            </attribute>
+        </button>
 
         <lw-button-group title="国内导入"  permission ="query/tm_cmbu_inland_transaction_demand_query/import0" >
             <item title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"

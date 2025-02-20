@@ -315,7 +315,6 @@ actions.transaction_demand = function($,namespace, request, response) {
 //运力需求同步SRM按钮
 actions.transaction_demand_action= function($,namespace, request, response) {
     var rows = request.body.selectedRows;
-    //调用装车计划接口并生成日志
     common.transaction_demand_result($,rows)
     response.message = "推送成功";
 }
@@ -331,8 +330,52 @@ common.transaction_demand_result=function ($,rows,type) {
     datas.forEach(function (data) {
         if (data.code==200){
             //更新状态
-            $.queryService.createUpdate("shipment").eq("transaction_demand_no", "TRINA."+data.transaction_demand_no)
-                .set("status", "INITIATED").update()
+            $.queryService.createUpdate("tm_transaction_demand").eq("transaction_demand_no", "TRINA."+data.transaction_demand_no)
+                .set("status", "INITIATED")
+                .set("push_srm_flag","1")
+                .update()
+        }
+        if (data.code!=200){
+            fail_flag=true
+            fail_message+=data.transaction_demand_no+data.msg
+        }
+    })
+    if (fail_flag){
+        interface_log_map.put("error_message",fail_message);	//异常信息
+        interface_log_map.put("interface_status","20");	//接口状态-异常
+    }else{
+        interface_log_map.put("interface_status","10");	//接口状态-正常
+    }
+    interface_log_map.put("interface_code","build_transaction_demand");	//接口代码
+    interface_log_map.put("interface_name","运力需求同步SRM接口");	//接口描述
+    interface_log_map.put("interface_type","HTTP");	//接口类型
+    interface_log_map.put("external_system","SRM");	//外部系统
+    interface_log_map.put("interface_way","发起");	//接口方式
+    interface_log_map.put("request_data",resultData);	//请求报文
+    interface_log_map.put("response_data",result);	//响应报文
+    $.queryService.insert("tm_srm_interface_log",interface_log_map);
+}
+
+//运力需求取消SRM按钮
+actions.transaction_demand_cancel_action= function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    common.transaction_demand_cancel_result($,rows)
+    response.message = "取消成功";
+}
+common.transaction_demand_cancel_result=function ($,rows,type) {
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    var result=adapterProtocolService.outputs(null,"build_transaction_demand",rows);
+    var resultData=common.build_transaction_demand_information($,rows)
+    var interface_log_map=common.hashMap()
+    var fail_flag=false
+    var fail_message=""
+    var datas=JSON.parse(result).data
+    datas.forEach(function (data) {
+        if (data.code==200){
+            //更新状态
+            $.queryService.createUpdate("tm_transaction_demand").eq("transaction_demand_no", "TRINA."+data.transaction_demand_no)
+                .set("status", "CANCELLED")
+                .set("push_srm_flag","0").update()
         }
         if (data.code!=200){
             fail_flag=true
