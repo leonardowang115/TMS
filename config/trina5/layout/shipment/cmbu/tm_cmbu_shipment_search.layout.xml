@@ -296,31 +296,6 @@
                 <field name="actual_arrive_time" title="实际到达时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
             </lw-form>
         </button>
-<!--
-        <button title="取消订阅" use="lw-button" event="action" permission="" action="tmElaneRoadSubscribeCancel" afterActionEvents="tm_cmbu_shipment_search.refresh" dialogSize="small">
-            <attribute name="enabledJs">
-                <![CDATA[
-                    var ret = true;
-                    if($.selection.length == 0){
-                        ret = false;
-                    }
-                    for(var i = 0; i < $.selection.length; i++){
-                        var row = $.selection[i];
-                        &lt;!&ndash; 未订阅,运单类型为公路 &ndash;&gt;
-                        if(row.whether_subscribed!='1'){
-                            ret = false;
-                            break;
-                        }
-                    }
-                    ret;
-                ]]>
-            </attribute>
-            <lw-form>
-                <field name="actual_delivery_time" title="实际发货时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
-                <field name="actual_arrive_time" title="实际到达时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
-            </lw-form>
-        </button>
--->
         <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneRoadMap">
             <attribute name="enabledJs">
                 <![CDATA[
