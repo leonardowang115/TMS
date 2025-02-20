@@ -451,6 +451,13 @@
             <![CDATA[
           EventBus.$emit('line1.refresh');
           EventBus.$emit('line2.refresh');
+          var list =  []
+          var rows = $$.tm_cmbu_inland_order_base_search_head.selection;
+          rows.forEach(function(row){
+              list.push({label:row.order_base_no,value:row.order_base_no})
+          })
+          $$.obNoData.rows=list
+          console.log('结果为',$$)
         ]]>
         </attribute>
         <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号" titleCode="layout.tm_cmbu_inland_order_base_search_head.field.order_base_no"/>
