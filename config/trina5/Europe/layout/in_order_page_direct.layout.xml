@@ -11,19 +11,62 @@
       </attribute>
     </button>
     <!-- <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" visibleByStatus="new,edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_page_direct.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete"/> -->
+    <!-- 港口直发通知货代 -->
+    <button title="通知代理" titleCode="layout.in_order_search.in_order_notice" event="action" action="in_order_notice" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_notice" afterActionEvents="in_order_page_direct.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if($.status != 'New' || !$.agent_name || $.lane_type != 'direct'){
+            ena = false;
+          }
+          ena
+        ]]>
+      </attribute>
+    </button>
+    <!-- 港口直发取消通知货代 -->
+    <button title="撤销通知代理" titleCode="layout.in_order_search.in_order_notice_cancel" event="action" action="in_order_notice_cancel" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_notice_cancel" afterActionEvents="in_order_page_direct.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if($.status !='Noticed' || $.shipment_line_count>0 || $.lane_type != 'direct'){
+            ena = false;
+          }
+          ena;
+        ]]>
+      </attribute>
+    </button>
+
+    <!-- 发放：非新增状态不允许，未填货代不允许， -->
+    <button title="发放" titleCode="layout.in_order_search.in_order_release" event="action" action="in_order_release" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_page_direct.refresh" enabledJs="">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if((($.status||'New')!='New' && ($.status||'New')!='Noticed') || !$.agent_name){
+            ena = false;
+          }
+          ena
+        ]]>
+      </attribute>
+    </button>
+    <!-- <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_page_direct.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/> -->
+    <!-- 发放：非已发放不允许，已生成运单不允许 -->
+    <button title="撤销发放" titleCode="layout.in_order_search.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_cancel" afterActionEvents="in_order_page_direct.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if(($.status||'New')!='Released'||$.shipment_line_count>0){
+            ena = false
+          }
+          ena;
+        ]]>
+      </attribute>
+    </button>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
-    <!-- 发放：新增状态，且已填写承运商 -->
-    <!-- <button title="发放" titleCode="layout.in_order_page_direct.in_order_release" event="action" action="in_order_page_release" includeSubDatasets="true" use="lw-button" permission="in_order_search/action/in_order_release" visibleByStatus="new,edit" enabledJs="($.status||'New')=='New' &amp;&amp;$.agent_name" afterActionEvents="in_order_page_direct.refresh"/> -->
-    <!-- 撤销发放：已发放状态，且未生成运单 -->
-    <!-- <button title="撤销发放" titleCode="layout.in_order_page_direct.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" permission="in_order_search/action/in_order_cancel" visibleByStatus="new,edit" enabledJs="$.status=='Released' &amp;&amp; $.shipment_line_count==0" afterActionEvents="in_order_page_direct.refresh"/> -->
-    <!-- <button title="批量修改SO" titleCode="layout.in_order_page_direct.batch_modify_so" event="action" action="batch_modify_so" use="lw-button" dialogSize="tiny" visibleByStatus="new,edit" permission="in_order_search/action/batch_modify_so">
-      <lw-form>
-        <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
-      </lw-form>
-    </button> -->
   </toolbar>
   <lw-form use="lw-form-card" title="直发订单详情" titleCode="layout.in_order_page_direct">
     <field use="lw-text" name="order_no" title="运输订单号" titleCode="layout.in_order_page.order_no" colspan="8" enabled="false" editable="false"/>
+    <field use="lw-text" name="status_label" title="订单状态" titleCode="layout.in_order_page.status" colspan="8" enabled="false" editable="false"/>
+    <field use="lw-text" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_page.agent_sys_status" colspan="8" enabled="false" editable="false"/>
     <field use="lw-text" name="customer_pi_real" title="客户PI" titleCode="layout.in_order_search.customer_pi_real" colspan="8" enabledJs="($.status||'New')=='New' &amp;&amp; this.pageMode!='view'" editable="false"/>
     <field use="lw-date" name="agent_sys_date" title="日期" titleCode="layout.in_order_page.agent_sys_date" colspan="8" enabled="false" editable="false" type="date"/>
 
