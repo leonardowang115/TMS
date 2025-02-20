@@ -705,13 +705,19 @@ common.send_release_email_to_carrier = function ($, row) {
 // 推送订单撤销邮件给承运商
 common.send_cancel_release_email_to_carrier = function ($, row) {
     if (row) {
+      var tos = common.arrayList();//收件人邮箱列表
+      if (row.lane_type == 'Inbound' && row.agent_name == 'EASYSENT') {
+        tos.add("inbound@sunbirdlogistics.com");
+      }else if (row.lane_type == 'Outbound' && row.agent_name == 'EASYSENT') {
+        tos.add("ops@sunbirdlogistics.com");
+      }else {
         var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
-        var tos = common.arrayList();//收件人邮箱列表
         agent_users.forEach(function (agent_user) {
             if (agent_user.email) {
                 tos.add(agent_user.email);// 添加收件人邮箱
             }
         });
+      }
         if (tos.size() > 0) {
             var title = "天合光能订单【" + row.order_no + "】已撤销";// 邮件标题
             var email_code = "eu_email_account";// 邮件发送配置
