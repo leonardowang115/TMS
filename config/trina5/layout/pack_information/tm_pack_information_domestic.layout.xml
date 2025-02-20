@@ -15,6 +15,17 @@ keyFields="order_no,pallet_number" loadData="true">
             </attribute>
         </button>
     </toolbar>
+    <lw-quick-filter-form expand="true" >
+            <lw-text name="project_code" title="项目编码" ignoreNameCheck="true" colspan="6" restriction="like"  dynamic="true">
+             <attribute name="initValueJs">
+                <![CDATA[
+                    var mians = $$.tm_srm_shipping_advice_in_search.selection[0];
+                    var ret = mians.project_code
+                    ret;
+                ]]>
+            </attribute>
+            </lw-text>
+    </lw-quick-filter-form>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
         <field use="lw-list-label" width="150" name="order_no" title="装箱单号" titleCode="layout.tm_pack_information_domestic.field.order_no"/>
         <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_pack_information_domestic.field.pallet_number"/>

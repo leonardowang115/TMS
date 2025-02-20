@@ -105,13 +105,13 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest", args, "默认内容"); 
                  }
                 //查询联系人
-              var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
+              /*var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
+                 row.put("dest_contact",contList.size()==0?"":contList.get(0).name);
+                 row.put("phone",contList.size()==0?"":contList.get(0).phone);
+                 row.put("email",contList.size()==0?"":contList.get(0).email);*/
                  row.put("dest_id",orgLocation.get(0).id);
                  row.put("dest_name",orgLocation.get(0).name);
                  row.put("dest_detail",row.dest_detail);
-                 row.put("dest_contact",contList.size()==0?"":contList.get(0).name);
-                 row.put("phone",contList.size()==0?"":contList.get(0).phone);
-                 row.put("email",contList.size()==0?"":contList.get(0).email);
              var totleVolume=0,totleWeight=0;totlePlastic=0;
                 insertMap.put("header",row);//头
                 logger.info("导入之前的数据为==="+common.toJson(insertMap))
