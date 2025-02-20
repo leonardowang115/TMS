@@ -37,7 +37,7 @@
                ]]>
             </attribute>
         </button>
-        <button title="进度更新" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_shipment_search.tm_cmbu_shipment_event_update" action="tm_shipment_event_update" dialogSize="tiny" afterActionEvents="tm_cmbu_shipment_search.refresh">
+        <button title="进度更新" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_shipment_search.tm_cmbu_shipment_event_update" action="tm_shipment_event_update" dialogSize="small" afterActionEvents="tm_cmbu_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true
