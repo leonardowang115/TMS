@@ -8,8 +8,8 @@ function logmsg(msg) {
  */
 tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
     //1、分别获取未判断类型的五期运单、四期运单-id/提单号/运单号/销售区域/区域细分/客户名称/目的港名称/销售类型
-    var shipment4Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel from tri_tm_shipment where is_old_system = '1' and oversea_order_type is null and shipment_type = '3' and rownum <= 1000 order by insert_date desc";//四期运单仅有海运段分类
-    var shipment5Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel from tri_tm_shipment where is_old_system = '0' and oversea_order_type is null and shipment_type in ('3','5','6','7') and rownum <= 1000 order by insert_date desc";//五期运单按运输方式进行区分：海运、铁运、空运、陆运
+    var shipment4Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel,dest_location_name from tri_tm_shipment where is_old_system = '1' and oversea_order_type is null and shipment_type = '3' and rownum <= 1000 order by insert_date desc";//四期运单仅有海运段分类
+    var shipment5Sql = "select id,bl_no,shipment_no,sales_area,area_sub_no,customer_name,port_of_dest_location_name,channel,dest_location_name from tri_tm_shipment where is_old_system = '0' and oversea_order_type is null and shipment_type in ('3','5','6','7') and rownum <= 1000 order by insert_date desc";//五期运单按运输方式进行区分：海运、铁运、空运、陆运
     logmsg("================shipment4Sql===============" + shipment4Sql);
     logmsg("================shipment5Sql===============" + shipment5Sql);
     var shiment4Data = $.queryService.jdbcTemplate.queryForList(shipment4Sql);
@@ -35,7 +35,8 @@ tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
       var customer_name = shiment5Data[i].customer_name;  //客户名称
       var sales_area = shiment5Data[i].sales_area;  //销售区域
       var area_sub_no = shiment5Data[i].area_sub_no;  //区域细分
-      var port_of_dest_location_name = shiment5Data[i].port_of_dest_location_name;  //目的港名称
+      var port_of_dest_location_name = common.isNullOrEmpty(shiment5Data[i].port_of_dest_location_name) ? shiment5Data[i].dest_location_name : shiment5Data[i].port_of_dest_location_name;  //目的港名称
+      port_of_dest_location_name = !common.isNullOrEmpty(port_of_dest_location_name) ? port_of_dest_location_name.toString().replace("TRINA.","") : port_of_dest_location_name
       var channel = shiment5Data[i].channel;  //销售类型
 
       //按提单处理，已处理的跳过
@@ -112,7 +113,9 @@ tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
       var customer_name = shiment4Data[i].customer_name;  //客户名称
       var sales_area = shiment4Data[i].sales_area;  //销售区域
       var area_sub_no = shiment4Data[i].area_sub_no;  //区域细分
-      var port_of_dest_location_name = shiment4Data[i].port_of_dest_location_name;  //目的港名称
+      // var port_of_dest_location_name = shiment4Data[i].port_of_dest_location_name;  //目的港名称
+      var port_of_dest_location_name = common.isNullOrEmpty(shiment4Data[i].port_of_dest_location_name) ? shiment4Data[i].dest_location_name : shiment4Data[i].port_of_dest_location_name;  //目的港名称
+      port_of_dest_location_name = !common.isNullOrEmpty(port_of_dest_location_name) ? port_of_dest_location_name.toString().replace("TRINA.","") : port_of_dest_location_name
       var channel = shiment4Data[i].channel;  //销售类型
 
       //按提单处理，已处理的跳过
