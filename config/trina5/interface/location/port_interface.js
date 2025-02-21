@@ -11,6 +11,7 @@ httpHandlers.port_address = {
         //返回报文map
         var respData = common.hashMap()
         try {
+         $.doInNewTransaction(function (status) {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的仓库库位信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -78,6 +79,7 @@ httpHandlers.port_address = {
                $.queryService.createUpdate("md_port_query").set(gkMap).eq("refer_id", MdMid).update(); 
 
              }
+            });
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("Message",'操作成功');

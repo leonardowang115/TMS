@@ -12,6 +12,7 @@ httpHandlers.customer_supplier_basic= {
         //返回报文map
         var respData = common.hashMap()
         try {
+          $.doInNewTransaction(function (status) {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的供应商信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -94,7 +95,8 @@ httpHandlers.customer_supplier_basic= {
              }else{
                 $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone", tel).eq("party_code",erpCode).update(); 
 
-             }     
+             }   
+            });  
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("MessageType",'success');

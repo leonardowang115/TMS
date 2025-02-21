@@ -50,7 +50,7 @@
                 </layout>
                 <layout name="ie_shipmentstatus_page" use="lw-inner-page" colspan="8" query="tm_ie_shipmentstatus_query" relationField="pod_no" afterSaveEvent="ie_shipmentstatus_search.page,tm_order_pod_page.refresh"    >
                     <dataset name="ie_shipmentstatus_page" query="tm_ie_shipmentstatus_query">
-                        <default  shipment_no="!$$.ie_shipmentstatus_search.shipment_no"/>
+                        <default   status_code_gid="\TRINA.POD_MANUAL"  shipment_no="!$$.tm_order_pod_page.shipment_no" shipment_id="!$$.tm_order_pod_page.shipment_id"/>
                     </dataset>
                     <toolbar use="lw-toolbar">
                         <button title="新建" titleCode="layout.new" labelWidth="90px" event="new" use="lw-button" permission="" />
@@ -64,7 +64,7 @@
                                   var msg = ''
                                   var sign_time = new Date($$.ie_shipmentstatus_page.sign_time).getTime();
                                   var nowtime = new Date().getTime();
-                                  if($$.ie_shipmentstatus_page.sign_time && nowtime < eventtime){
+                                  if($$.ie_shipmentstatus_page.sign_time && nowtime < sign_time){
                                     msg = '签收时间不能晚于当前时间'
                                   }
                                   msg;

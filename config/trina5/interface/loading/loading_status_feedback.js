@@ -11,6 +11,7 @@ httpHandlers.loading_status_feedback= {
         //返回报文map
         var respData = common.hashMap()
         try {
+          $.doInNewTransaction(function (status) {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的作业状态信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -35,6 +36,7 @@ httpHandlers.loading_status_feedback= {
                     map.put("wms_reason",row.reason);//原因说明
              $.queryService.createUpdate("tm_shipment").set(map).eq("shipment_no", row.shipmentNo).update(); 
             });
+          })
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'success');

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_srm_shipping_advice_search" title="国际支架发货通知" titleCode="layout.tm_srm_shipping_advice_search" use="lw-search-layout" query="tm_srm_shipping_advice_query" pageLayout="tm_pack_information_page" 
+<layout name="tm_srm_shipping_advice_search" title="国际支架发货通知" titleCode="layout.tm_srm_shipping_advice_search" use="lw-search-layout" query="tm_srm_shipping_advice_query" pageLayout="tm_pack_information_page"
 keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_shipping_advice_line_search.refresh,tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh">
     <!-- 国际支架条件 -->
      <dataset name="tm_srm_shipping_advice_search" query="tm_srm_shipping_advice_query">
@@ -24,16 +24,16 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
     </dataset>
     <!-- 其余页面条件 -->
     <dataset name="tm_srm_shipping_advice_line_search" query="tm_srm_shipping_advice_line" master="true" dynamic="true">
-        <restriction shipping_advice_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
+        <restriction shipping_advice_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" />
     </dataset>
     <dataset name="tm_srm_packing_search" query="tm_srm_packing" master="true" dynamic="true">
-        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
+        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" />
     </dataset>
      <dataset name="tm_srm_shipment_out_search" query="tm_srm_shipment" master="true" dynamic="true">
-        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
+        <restriction sale_notices_id.in.1="!var rows=$$.tm_srm_shipping_advice_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" />
     </dataset>
      <dataset name="tm_srm_shipment_add_search" query="tm_srm_shipment_add_query" master="true" dynamic="true">
-        <restriction order_type.eq.1="!var order_type=$$.tm_srm_shipping_advice_search.selection[0].order_type;order_type" /> 
+        <restriction order_type.eq.1="!var order_type=$$.tm_srm_shipping_advice_search.selection[0].order_type;order_type" />
     </dataset>
     <toolbar use="lw-search-form">
      <button title="添加装箱资料" use="lw-button"  dialogSize="large" rawEvent="addPanel.showDialog" >
@@ -46,9 +46,9 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
               ret
             ]]>
          </attribute>
-     </button> 
+     </button>
      <button title="回退装箱资料" use="lw-button"  event="action" action="back_advice_to_packing" dialogSize="tiny" confirmMessage="确定要回退装箱资料吗！"  afterActionEvents="tm_srm_shipping_advice_search.refresh"
-            titleCode="layout.tm_srm_shipping_advice_search.button.back_advice_to_packing" > 
+            titleCode="layout.tm_srm_shipping_advice_search.button.back_advice_to_packing" >
          <attribute name="auxJs">
             <![CDATA[
                 var list=$$.tm_srm_packing_search.selection;
@@ -56,7 +56,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                 aux;
             ]]>
         </attribute>
-      </button>  
+      </button>
        <button title="生成调拨单(国际)" use="lw-button"  event="action" action="create_transfer_order_out"  dialogSize="tiny"  afterActionEvents="tm_srm_shipping_advice_search.refresh"
             titleCode="layout.tm_srm_shipping_advice_search.button.create_transfer_order_out"  checkRequired="true">
              <attribute name="onClickJs">
@@ -88,7 +88,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                    <attribute name="copyFrom" value="name,id,description"></attribute>
                    <attribute name="copyTo" value="initial_address_name,initial_address_id,description"></attribute>
              </field>
-             
+
           </lw-form>
        </button>
 
@@ -97,14 +97,14 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
             <item title="导出物料" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_goods" />
             <item title="导出虚拟车次" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_shipment" />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_srm_shipping_advice_import" noSelection="true"/>
-            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_srm_shipping_advice_import,\tm_srm_shipping_advice_import_ac" noSelection="true" 
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_srm_shipping_advice_import,\tm_srm_shipping_advice_import_ac" noSelection="true"
               afterActionEvents="tm_srm_shipping_advice_search.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
             </item>
         </lw-button-group>
-      <button title="删除" use="lw-button" event="action" action="srm_advice_delete" dialogSize="tiny" confirmMessage="确定要删除么？" 
+      <button title="删除" use="lw-button" event="action" action="srm_advice_delete" dialogSize="tiny" confirmMessage="确定要删除么？"
          afterActionEvent="tm_srm_shipping_advice_search.refresh,tm_srm_packing_search.refresh" >
           <attribute name="auxJs">
                 <![CDATA[
@@ -116,7 +116,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
                     aux;
                 ]]>
             </attribute>
-      </button> 
+      </button>
     </toolbar>
      <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -185,7 +185,7 @@ keyFields="order_no,pallet_number" loadData="true" afterPagingRawEvent="tm_srm_s
         <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_srm_shipping_advice_search.field.insert_user"/>
     </list>
     <!-- <paging use="lw-paging" /> -->
-      <lw-list-footer pagingOptions="250,20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${ totle_weight.toFixed(3)}; 总体积=${ total_volume.toFixed(3)}; 塑料包材总含量=${ totle_plastic_packaging.toFixed(3)} " summaryFields="totle_weight,total_volume,totle_plastic_packaging" 
+      <lw-list-footer pagingOptions="250,20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${ totle_weight.toFixed(3)}; 总体积=${ total_volume.toFixed(3)}; 塑料包材总含量=${ totle_plastic_packaging.toFixed(3)} " summaryFields="totle_weight,total_volume,totle_plastic_packaging"
          aggregationFields="totle_weight||sum,total_volume||sum,totle_plastic_packaging||sum" />
 
     <lw-tabs filter="IncludeFilter" _include="tm_srm_packing_search,tm_srm_shipment_out_search,tm_srm_shipping_advice_line_search" />

@@ -5,6 +5,7 @@
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
         <foreignKey decimalPlaces="0" length="200" name="order_base_id" nullable="true" otherModel="tm_order_base" primaryKey="false" verboseName="基础订单"/>
         <!--业务信息-->
+        <string length="200" name="order_base_no" nullable="true" primaryKey="false" verboseName="基础订单号"/>
         <string decimalPlaces="0" length="200" name="container_mode" nullable="true" primaryKey="false" verboseName="箱型"/>
         <decimal decimalPlaces="2" maxDigits="15" name="container_quantity" nullable="true" primaryKey="false" verboseName="箱量"/>
         <choice choicesCategory="改单标识" decimalPlaces="0" length="100" name="change_status" nullable="true" primaryKey="false" verboseName="改单标识" defaultValue= "I"/>
