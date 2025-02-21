@@ -69,6 +69,130 @@ actions.tm_lw_pod_lotline_reject_pod = function($,namespace, request, response) 
 }
 
 
+//海外pod-承运商变更
+actions.tm_lw_pod_lotline_changeServ = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].carrier = aux.carrier
+        rows[i].carrier_id = aux.carrier_id
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"carrier","carrier_id");
+
+    response.code = 'none';
+    response.message = 'success';
+}
+
+
+//pod签收日期--批量更新
+actions.tmPodSignDateUpdatePanelSubmit = function($,namespace, request, response) {
+    logmsg("=======tmPodSignDateUpdatePanelSubmit========");
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("=======aux========" + aux);
+    var sign_date = aux.sign_date
+    if (common.isNullOrEmpty(sign_date)) {
+        // 请选择签收时间
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_verify"))
+    }
+    //构造更新语句
+    var nowDate = common.now();
+    var userName = $.userName;
+    var upload_to_sign_time = (parseFloat((new Date().getTime()) - (new Date(sign_date).getTime()))/(1000*60*60*24)).toFixed(2);
+    if (upload_to_sign_time < 0) {
+        // throw '签收时间不能晚于当前时间'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_mate_now_verify"))
+    }
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].sign_date = sign_date;
+        rows[i].sign_date_change_date = nowDate;
+        rows[i].sign_date_change_user = userName;
+    }
+    logmsg("=======rows========" + rows);
+
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"sign_date","sign_date_change_date","sign_date_change_user");
+
+    //返回信息
+    response.code = "none";
+    response.message ="success";
+}
+
+
+// 批量导入更新签收日期
+actions.tm_pod_lotline_import_action = function ($,ns,request, response) {
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    var update_list = common.arrayList();
+    var nowDate = common.now();
+    var userName = $.userName;
+
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i].header
+        var lotno = row.lotno;
+        var qty = row.qty;
+        var so = row.so;
+        var sign_date = row.sign_date;
+
+        if (common.isNullOrEmpty(sign_date)) {
+            // 请填写签收时间
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_input_verify"))
+        }
+        var upload_to_sign_time = (parseFloat((new Date().getTime()) - (new Date(sign_date).getTime()))/(1000*60*60*24)).toFixed(2);
+        if (upload_to_sign_time < 0) {
+            // throw '签收时间不能晚于当前时间'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_mate_now_verify"))
+        }
+
+        var checkData = $.queryService.select("tm_lw_pod_lotline").eq("lot_no",lotno).eq("qty",qty).eq("so",so).findAll();
+        for (var j = 0; j < checkData.length; j++) {
+            if (checkData[j].pod_status != 'approved' && checkData[j].pod_status != 'returned' && checkData[j].pod_status != 'uploaded' && checkData[j].pod_status != 'submitted') {
+                break;
+            }
+            if (common.isNullOrEmpty(checkData[j].image_group)) {
+                break;
+            }
+            checkData[j].sign_date = sign_date;
+            checkData[j].sign_date_change_date = nowDate;
+            checkData[j].sign_date_change_user = userName;
+            update_list.add(checkData[j])
+        }
+    }
+    if (update_list.length > 0) {
+        $.queryService.batchUpdate("lw_pod_lotline",update_list,"sign_date","sign_date_change_date","sign_date_change_user");
+    }
+
+    //返回信息
+    response.code = "none";
+    response.message ="success";
+}
+
+
+//海外pod关闭/打开
+actions.tm_lw_pod_lotline_open = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+
+    if (rows.length <= 0) {
+        throw '请勾选数据操作';
+    }
+
+    var ids_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        ids_list.add(row.id);
+    }
+
+    if (rows[0].pod_status=='unuploaded') {
+        //关闭
+        $.queryService.createUpdate("tm_lw_pod_lotline").in("id",ids_list).set("pod_status","closed").update();
+    }else {
+        // 打开
+        $.queryService.createUpdate("tm_lw_pod_lotline").in("id",ids_list).set("pod_status","unuploaded").update();
+    }
+    //返回信息
+    response.code = "none";
+    response.message ="success";
+}
+// 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
 tasks.local_rta_over_three_days_send_email = function ($, taskContext, args) {
     // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
     var sql="SELECT p.source_location_name,p.dest_location_name,s.shipment_no,s.local_eta,s.carrier FROM tri_tm_lw_pod p JOIN tri_tm_shipment s ON p.shipment_no = s.shipment_no WHERE p.pod_status='unuploaded' and s.local_eta < SYSDATE - 3 and s.order_type='国内组件' ";
@@ -106,4 +230,562 @@ common.send_pod_not_upload_email=function ($,datas){
         content = content + "<h5>谢谢！</h5></body></html>"
         messageEmailService.send(title, content, email_list, null, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
     })
+}
+
+
+//海外pod上传pod-打开panel
+actions.tmPodLotLineUploadOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var weight_map = common.hashMap();
+    weight_map.put("sign_time",common.now());
+    weight_map.put("image_group",null);
+
+    if (rows.length <= 0) {
+        // throw '请勾选回单数据'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pod_lotline_verify"))
+    }
+    for (var i = 0; i < rows.length; i++) {
+        if (common.isNullOrEmpty(rows[i].sign_qty) || rows[i].sign_qty == 0) {
+            rows[i].sign_qty = rows[i].qty;
+        }
+    }
+    //构造panel的空数组数据
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'testData',
+        'value': {
+            rows: rows
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'testData.showDialog',
+        'rawEventData': 'data'
+    }))
+    var map1 = {
+        "name": "weightData",
+        "value": weight_map
+    };
+    response.appendData(map1);
+    response.appendCode('dataset');
+}
+
+//海外pod上传pod-确认按钮
+actions.tmPodLotUpload = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    logmsg("============aux============" + aux)
+    var testData = aux.testData.rows;
+    var rows = aux.rows;
+    var weightData = aux.weightData;
+    var sign_time = weightData.sign_time;
+    var image_group = weightData.image_group;
+    var upload_to_sign_time = 0;
+    var user = $.userName;
+    logmsg("============sign_time============" + sign_time)
+    logmsg("============image_group============" + image_group)
+
+    if (testData.length <= 0) {
+        // throw '出错，请刷新后重试'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_view_verify"))
+    }
+    if (common.isNullOrEmpty(sign_time)) {
+        // throw '请选择签收时间'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_verify"))
+    }else {
+        upload_to_sign_time = (parseFloat((new Date().getTime()) - (new Date(sign_time).getTime()))/(1000*60*60*24)).toFixed(2);
+        if (upload_to_sign_time < 0) {
+            // throw '签收时间不能晚于当前时间'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_mate_now_verify"))
+        }
+    }
+    if (common.isNullOrEmpty(image_group)) {
+        // throw '请上传图片'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_upload_verify"))
+    }else {
+        // 文件格式校验
+        var file_list = image_group.split('|');
+        for (var i = 0; i < file_list.length; i++) {
+            // 增加文件名不能有=号校验
+            var filename_check =  file_list[i].split('=');
+            if (filename_check.length > 2) {
+                // 文件名不能有=号
+                throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify1"))
+            }
+            var file_check = file_list[i].split('.');
+            if (file_check[file_check.length-1] != 'jpg' && file_check[file_check.length-1] != 'png' && file_check[file_check.length-1] != 'pdf' && file_check[file_check.length-1] != 'JPG' && file_check[file_check.length-1] != 'PNG' && file_check[file_check.length-1] != 'PDF') {
+                // throw '只能上传jpg/png/pdf类型的文件'
+                throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_verify"))
+            }
+        }
+    }
+
+    for (var i = 0; i < testData.length; i++) {
+        var lot_line = testData[i];
+        if (common.isNullOrEmpty(lot_line.sign_qty) || lot_line.sign_qty == 0) {
+            // throw '请填写签收数量'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.sign_qty_verify"))
+        }
+        if (common.isNullOrEmpty(lot_line.image_group)) {
+            lot_line.put("image_group",image_group);
+        }else {
+            lot_line.put("image_group",lot_line.image_group+"|"+image_group);
+        }
+        lot_line.put("pod_status","uploaded");
+        lot_line.put("sign_date",sign_time);
+        lot_line.put("pod_update",common.now());
+        lot_line.put("pod_update_user",user);
+        lot_line.put("upload_to_sign_time",upload_to_sign_time);
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline", testData, "image_group","pod_status","sign_qty","sign_date","pod_update","pod_update_user","upload_to_sign_time");
+
+    response.code = 'none';
+    response.message = 'Upload completed.'
+}
+
+//海外pod删除pod
+actions.tm_lw_pod_lotline_deletePOD = function($,namespace, request, response) {
+    logmsg("===========tm_lw_pod_lotline_deletePOD========");
+    var rows = request.body.selectedRows;
+
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].sign_qty = null
+        rows[i].image_group = null
+        rows[i].pod_update = null
+        rows[i].pod_update_user = null
+        rows[i].sign_date = null
+        rows[i].pod_status = "unuploaded"
+        rows[i].upload_to_sign_time = null
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"pod_status","image_group","sign_qty","sign_date","pod_update","pod_update_user","upload_to_sign_time");
+
+    response.code = 'none';
+    response.message = 'success';
+}
+//海外pod提交pod
+actions.tm_lw_pod_lotline_submitPOD = function($,namespace, request, response) {
+    logmsg("===========tm_lw_pod_lotline_submitPOD========");
+    var rows = request.body.selectedRows;
+
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].pod_status = "submitted"
+        if (rows[i].qty != rows[i].sign_qty) {
+            // throw '签收数量和出库数量不一致，不能提交POD'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.sign_qty_mate_verify"))
+        }
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"pod_status");
+
+    response.code = 'none';
+    response.message = 'success';
+}
+
+//海外pod-批量上传POD
+actions.tm_pod_lotline_batch_upload = function($,namespace, request, response) {
+    logmsg("===========海外pod-批量上传POD========开始");
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("=======rows=======" + rows);
+    logmsg("=======aux=======" + aux);
+    var update_list = common.arrayList();
+    var upload_to_sign_time = 0;
+
+    if (common.isNullOrEmpry(aux) || common.isNullOrEmpry(aux.file)) {
+        // throw '请上传文件'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_empty_verify"))
+    }
+    if (common.isNullOrEmpry(aux.sign_time)) {
+        // throw '请填写签收时间'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_input_verify"))
+    }else {
+        upload_to_sign_time = (parseFloat((new Date().getTime()) - (new Date(aux.eventdate).getTime()))/(1000*60*60*24)).toFixed(2);
+        if (upload_to_sign_time < 0) {
+            // throw '签收时间不能晚于当前时间'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_mate_now_verify"))
+        }
+    }
+
+    var file = aux.file;
+    var file_list = file.split('|');
+    logmsg("=======file_list为=======" + file_list);
+    for (var i = 0; i < file_list.length; i++) {
+        // 文件格式校验
+        var file_check = file_list[i].split('.');
+        if (file_check[file_check.length-1] != 'jpg' && file_check[file_check.length-1] != 'png' && file_check[file_check.length-1] != 'pdf' && file_check[file_check.length-1] != 'JPG' && file_check[file_check.length-1] != 'PNG' && file_check[file_check.length-1] != 'PDF') {
+            // throw '只能上传jpg/png/pdf类型文件'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_verify"))
+        }
+
+        var files = file_list[i].split('=');
+        if (files.length > 2) {
+            // throw '文件名不能有=号'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify1"))
+        }
+        var file_name = files[0];
+        var file_url = files[1];
+        logmsg("=======file_name=======" + file_name);
+        logmsg("=======file_url=======" + file_url);
+        // 根据文件名匹配装箱数据
+        var file_name_list = file_name.split('_');
+        var lw_pod_lotline_list = common.arrayList();
+        var lotno;  //lot号
+        var qty;  //数量
+        var leavetime; //出库日期
+        if (file_name_list.length > 3) {
+            // throw '文件名不合规，请按照[柜号_数量_日期]格式命名'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify2"))
+        }else if (file_name_list.length == 3) {
+            // 命名正确-柜号_数量_日期
+            lotno = file_name_list[0];
+            qty = file_name_list[1];
+            leavetime = file_name_list[2].split('.')[0];
+            if (leavetime) {
+                try {
+                    var date_check = new Date(leavetime)
+                } catch (e) {
+                    logmsg("=======leavetime=======" + leavetime);
+                    logmsg("=======e=======" + e);
+                    // throw '时间格式不正确'
+                    throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_date_verify"))
+                }
+            }
+            var timeZone = new Date().getTimezoneOffset();
+            logmsg("=======timeZone====1===" + timeZone);
+            // var sql = "select * from tri_lw_pod_lotline where lotno = '"+ lotno +"' and qty = "+ qty +" and to_char(leavetime+1/3,'yyyy-mm-dd') = '"+ leavetime +"'";
+            var sql = "select * from tri_tm_lw_pod_lotline where lot_no = '"+ lotno +"' and qty = "+ qty +" and to_char(leave_time-("+ timeZone +"/60/24),'yyyy-mm-dd') = '"+ leavetime +"'";
+            lw_pod_lotline_list = $.queryService.jdbcTemplate.queryForList(sql);
+            logmsg("=======sql=======" + sql);
+            logmsg("=======lw_pod_lotline_list=======" + lw_pod_lotline_list);
+            if (lw_pod_lotline_list.size() <= 0) {
+                // throw '根据文件名['+ file_name +']的柜号['+ lotno +']和数量['+ qty +']和出库时间['+ leavetime +']查询不到数据，请人工处理';
+                // throw 'Based on file name['+ file_name +'],Cannot find the shipment record based on the batch ['+ lotno +'],quantity ['+ qty +'] and date ['+ leavetime +']. Please correct or upload this file manually.';
+                // throw 'ファイル名['+ file_name +']のコンテナ番号['+ lotno +']数量['+ qty +']出庫日付['+ leavetime +']により、対応データが検索できないので、人工処理してください';
+                var args = [file_name, lotno, qty, leavetime];
+                var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_nodata_file_lot_qty_time", args, "默认内容");
+                logmsg("=======msg=======" + msg);
+                throw msg;
+
+                throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_lot_verify"))+lotno+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_qty_verify"))+qty+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_date_verify"))+leavetime+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify1")))
+            }else if (lw_pod_lotline_list.size() > 1) {
+                // throw '根据文件名['+ file_name +']的柜号['+ lotno +']和数量['+ qty +']和出库时间['+ leavetime +']查询到多条数据，请人工处理';
+                // throw 'Based on file name['+ file_name +'],Multiple pieces of data were found based on the batch ['+ lotno +'],quantity ['+ qty +'] and date['+ leavetime +']';
+                // throw 'ファイル名['+ file_name +']のコンテナ番号['+ lotno +']数量['+ qty +']出庫日付['+ leavetime +']によって、多数データが検索しました。人工で処理してください';
+                var args = [file_name, lotno, qty, leavetime];
+                var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_datas_file_lot_qty_time", args, "默认内容");
+                logmsg("=======msg=======" + msg);
+                throw msg;
+
+                throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_lot_verify1"))+lotno+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_qty_verify"))+qty+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_date_verify"))+leavetime+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify2")))
+            }else {
+                if (lw_pod_lotline_list[0].pod_status != 'unuploaded' && lw_pod_lotline_list[0].pod_status != 'returned') {
+                    // throw '根据文件名['+ file_name +']，不可重复上传POD，请先删除后再上传';
+                    // throw 'Based on file name['+ file_name +']. Do not upload duplicate PODs, please delete and upload again.';
+                    // throw 'ファイル名['+ file_name +'] PODの重複アップロードは禁止、削除した後もう一度アップロードしてください';
+                    var args = [file_name];
+                    var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_again", args, "默认内容");
+                    logmsg("=======msg=======" + msg);
+                    throw msg;
+
+                    throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify3")))
+                }
+            }
+        }else if (file_name_list.length == 2) {
+            // 柜号_数量
+            lotno = file_name_list[0];
+            qty = file_name_list[1].split('.')[0];
+            // lw_pod_lotline_list = $.queryService.select("lw_pod_lotlineQuery").eq("lotno",lotno).eq("qty",qty).findAll();
+            var sql = "select * from tri_tm_lw_pod_lotline where lotno = '"+ lotno +"' and qty = "+ qty;
+            lw_pod_lotline_list = $.queryService.jdbcTemplate.queryForList(sql);
+            logmsg("=======sql=======" + sql);
+            logmsg("=======lw_pod_lotline_list=======" + lw_pod_lotline_list);
+            if (lw_pod_lotline_list.size() <= 0) {
+                // throw '根据文件名['+ file_name +']的柜号['+ lotno +']和数量['+ qty +']查询不到数据，请人工处理';
+                // throw 'Based on file name['+ file_name +'],Cannot find the shipment record based on the batch ['+ lotno +'] and quantity ['+ qty +']. Please correct or upload this file manually.';
+                // throw 'ファイル名['+ file_name +']のコンテナ番号['+ lotno +']数量['+ qty +']により、対応データが検索できないので、人工処理してください';
+                var args = [file_name, lotno, qty];
+                var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_nodata_file_lot_qty", args, "默认内容");
+                logmsg("=======msg=======" + msg);
+                throw msg;
+
+                throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_lot_verify"))+lotno+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_qty_verify1"))+qty+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify1")))
+            }else if (lw_pod_lotline_list.size() > 1) {
+                // throw '根据文件名['+ file_name +']的柜号['+ lotno +']和数量['+ qty +']查询到多条数据，请人工处理';
+                // throw 'Based on file name['+ file_name +'],Multiple pieces of data were found based on the batch ['+ lotno +'] and quantity ['+ qty +']';
+                // throw 'ファイル名['+ file_name +']のコンテナ番号['+ lotno +']数量['+ qty +']によって、多数データが検索しました。人工で処理してください';
+                var args = [file_name, lotno, qty];
+                var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_datas_file_lot_qty", args, "默认内容");
+                logmsg("=======msg=======" + msg);
+                throw msg;
+
+                throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_lot_verify1"))+lotno+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_qty_verify1"))+qty+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify2")))
+
+            }else {
+                if (lw_pod_lotline_list[0].pod_status != 'unuploaded' && lw_pod_lotline_list[0].pod_status != 'returned') {
+                    // throw '根据文件名['+ file_name +']，不可重复上传POD，请先删除后再上传';
+                    // throw 'Based on file name['+ file_name +']. Do not upload duplicate PODs, please delete and upload again.';
+                    // throw 'ファイル名['+ file_name +'] PODの重複アップロードは禁止、削除した後もう一度アップロードしてください';
+                    var args = [file_name];
+                    var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_again", args, "默认内容");
+                    logmsg("=======msg=======" + msg);
+                    throw msg;
+
+                    throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify3")))
+                }
+            }
+        }else if (file_name_list.length == 1) {
+            // 柜号
+            lotno = file_name_list[0].split('.')[0];
+            lw_pod_lotline_list = $.queryService.select("tm_lw_pod_lotline").eq("lot_no",lotno).findAll();
+            if (lw_pod_lotline_list.size() <= 0) {
+                // throw '根据文件名['+ file_name +']的柜号['+ lotno +']查询不到数据，请人工处理';
+                // throw 'Based on file name['+ file_name +'],Cannot find the shipment record based on the batch ['+ lotno +']. Please correct or upload this file manually.';
+                // throw 'ファイル名['+ file_name +']のコンテナ番号['+ lotno +']により、対応データが検索できないので、人工処理してください';
+                var args = [file_name, lotno];
+                var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_nodata_file_lot", args, "默认内容");
+                logmsg("=======msg=======" + msg);
+                throw msg;
+
+                throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_lot_verify"))+lotno+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify1")))
+            }else if (lw_pod_lotline_list.size() > 1) {
+                // throw '根据文件名['+ file_name +']的柜号['+ lotno +']查询到多条数据，请人工处理';
+                // throw 'Based on file name['+ file_name +'],Multiple pieces of data were found based on the batch ['+ lotno +']';
+                // throw 'ファイル名['+ file_name +']のコンテナ番号['+ lotno +']によって、多数データが検索しました。人工で処理してください';
+                var args = [file_name, lotno];
+                var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_datas_file_lot", args, "默认内容");
+                logmsg("=======msg=======" + msg);
+                throw msg;
+
+                throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_lot_verify1"))+lotno+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify2")))
+            }else {
+                if (lw_pod_lotline_list[0].pod_status != 'unuploaded' && lw_pod_lotline_list[0].pod_status != 'returned') {
+                    // throw '根据文件名['+ file_name +']，不可重复上传POD，请先删除后再上传';
+                    // throw 'Based on file name['+ file_name +']. Do not upload duplicate PODs, please delete and upload again.';
+                    // throw 'ファイル名['+ file_name +'] PODの重複アップロードは禁止、削除した後もう一度アップロードしてください';
+                    var args = [file_name];
+                    var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_again", args, "默认内容");
+                    logmsg("=======msg=======" + msg);
+                    throw msg;
+
+                    throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify3")))
+                }
+            }
+        }else {
+            // throw '出错，请重试'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_view_verify"))
+        }
+
+        // 查询到数据，开始处理
+        lw_pod_lotline_list[0].sign_qty = lw_pod_lotline_list[0].qty;
+        lw_pod_lotline_list[0].put("image_group",file_list[i]);
+        lw_pod_lotline_list[0].put("pod_status","uploaded");
+        lw_pod_lotline_list[0].put("sign_date",aux.eventdate);
+        lw_pod_lotline_list[0].put("pod_update",common.now());
+        lw_pod_lotline_list[0].put("upload_to_sign_time",upload_to_sign_time);
+        $.queryService.createUpdate("tm_lw_pod_lotline").eq("id",lw_pod_lotline_list[0].id)
+            .set("image_group",file_list[i])
+            .set("pod_status","uploaded")
+            .set("sign_qty",lw_pod_lotline_list[0].qty)
+            .set("sign_date",aux.sign_time)
+            .set("pod_update",common.now())
+            .set("pod_update_user",$.userName)
+            .set("upload_to_sign_time",upload_to_sign_time)
+            .update();
+        update_list.add(lw_pod_lotline_list[0]);
+    }
+    logmsg("==========update_list==========" + update_list)
+    response.code = 'none';
+    response.message = 'Operation completed.';
+}
+
+//海外pod-批量上传POD批量上传POD(使用集装箱号匹配)
+actions.tm_pod_lotline_batch_upload_by_containerNo = function($,namespace, request, response) {
+    logmsg("===========tm_pod_lotline_batch_upload_by_containerNo========开始");
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("=======rows=======" + rows);
+    logmsg("=======aux=======" + aux);
+    var update_list = common.arrayList();
+    var upload_to_sign_time = 0;
+
+    if (common.isNullOrEmpry(aux) || common.isNullOrEmpry(aux.file)) {
+        // throw '请上传文件'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_empty_verify"))
+    }
+    if (common.isNullOrEmpry(aux.sign_date)) {
+        // throw '请填写签收时间'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_input_verify"))
+    }else {
+        upload_to_sign_time = (parseFloat((new Date().getTime()) - (new Date(aux.eventdate).getTime()))/(1000*60*60*24)).toFixed(2);
+        if (upload_to_sign_time < 0) {
+            // throw '签收时间不能晚于当前时间'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_mate_now_verify"))
+        }
+    }
+
+    var file = aux.file;
+    var file_list = file.split('|');
+    logmsg("=======file_list=======" + file_list);
+    for (var i = 0; i < file_list.length; i++) {
+        // 文件格式校验
+        var file_check = file_list[i].split('.');
+        if (file_check[file_check.length-1] != 'jpg' && file_check[file_check.length-1] != 'png' && file_check[file_check.length-1] != 'pdf' && file_check[file_check.length-1] != 'JPG' && file_check[file_check.length-1] != 'PNG' && file_check[file_check.length-1] != 'PDF') {
+            // throw '只能上传jpg/png/pdf类型文件'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_verify"))
+        }
+
+        var files = file_list[i].split('=');
+        if (files.length > 2) {
+            // throw '文件名不能有=号'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify1"))
+        }
+        var file_name = files[0];
+        var file_url = files[1];
+        logmsg("=======file_name=======" + file_name);
+        logmsg("=======file_url=======" + file_url);
+        // 根据文件名匹配装箱数据
+        var file_name_list = file_name.split('_');
+        var lw_pod_lotline_list = common.arrayList();
+        var containerno;  //集装箱号
+        var qty;  //数量
+        var leavetime; //出库日期
+        if (file_name_list.length > 3) {
+            // throw '文件名不合规，请按照[集装箱号_数量_日期]格式命名'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify3"))
+        }else if (file_name_list.length == 3) {
+            // 命名正确-集装箱号_数量_日期
+            containerno = file_name_list[0];
+            qty = file_name_list[1];
+            leavetime = file_name_list[2].split('.')[0];
+            if (leavetime) {
+                try {
+                    var date_check = new Date(leavetime)
+                } catch (e) {
+                    logmsg("=======leavetime=======" + leavetime);
+                    logmsg("=======e=======" + e);
+                    // throw '时间格式不正确'
+                    throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_date_verify"))
+                }
+            }
+            var timeZone = new Date().getTimezoneOffset();
+            logmsg("=======timeZone====1===" + timeZone);
+            // var sql = "select * from tri_lw_pod_lotline where containerno = '"+ containerno +"' and qty = "+ qty +" and to_char(leavetime+1/3,'yyyy-mm-dd') = '"+ leavetime +"'";
+            var sql = "select * from tri_tm_lw_pod_lotline where container_no = '"+ containerno +"' and qty = "+ qty +" and to_char(leave_time-("+ timeZone +"/60/24),'yyyy-mm-dd') = '"+ leavetime +"'";
+            lw_pod_lotline_list = $.queryService.jdbcTemplate.queryForList(sql);
+            logmsg("=======sql=======" + sql);
+            logmsg("=======lw_pod_lotline_list=======" + lw_pod_lotline_list);
+            if (lw_pod_lotline_list.size() <= 0) {
+                // throw '根据文件名['+ file_name +']的柜号['+ lotno +']和数量['+ qty +']和出库时间['+ leavetime +']查询不到数据，请人工处理';
+                // throw 'Based on file name['+ file_name +'],Cannot find the shipment record based on the batch ['+ lotno +'],quantity ['+ qty +'] and date ['+ leavetime +']. Please correct or upload this file manually.';
+                // throw 'ファイル名['+ file_name +']のコンテナ番号['+ lotno +']数量['+ qty +']出庫日付['+ leavetime +']により、対応データが検索できないので、人工処理してください';
+                var args = [file_name, containerno, qty, leavetime];
+                var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_nodata_file_lot_qty_time1", args, "默认内容");
+                logmsg("=======msg=======" + msg);
+                throw msg;
+
+                throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_container_verify"))+containerno+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_qty_verify"))+qty+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_date_verify"))+leavetime+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify1")))
+            }else {
+                //验证是否重复上传pod
+                for (var j = 0; j < lw_pod_lotline_list.length; j++) {
+                    if (lw_pod_lotline_list[j].pod_status != 'unuploaded' && lw_pod_lotline_list[j].pod_status != 'returned') {
+                        var args = [file_name];
+                        var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_again", args, "默认内容");
+                        logmsg("=======msg=======" + msg);
+                        throw msg;
+
+                        throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify3")))
+                    }
+                }
+
+            }
+        }else if (file_name_list.length == 2) {
+            // 集装箱号_数量
+            containerno = file_name_list[0];
+            qty = file_name_list[1].split('.')[0];
+            // lw_pod_lotline_list = $.queryService.select("lw_pod_lotlineQuery").eq("containerno",containerno).eq("qty",qty).findAll();
+            var sql = "select * from tri_lw_pod_lotline where containerno = '"+ containerno +"' and qty = "+ qty;
+            lw_pod_lotline_list = $.queryService.jdbcTemplate.queryForList(sql);
+            logmsg("=======sql=======" + sql);
+            logmsg("=======lw_pod_lotline_list=======" + lw_pod_lotline_list);
+            if (lw_pod_lotline_list.size() <= 0) {
+                // throw '根据文件名['+ file_name +']的柜号['+ lotno +']和数量['+ qty +']查询不到数据，请人工处理';
+                // throw 'Based on file name['+ file_name +'],Cannot find the shipment record based on the batch ['+ lotno +'] and quantity ['+ qty +']. Please correct or upload this file manually.';
+                // throw 'ファイル名['+ file_name +']のコンテナ番号['+ lotno +']数量['+ qty +']により、対応データが検索できないので、人工処理してください';
+                var args = [file_name, containerno, qty];
+                var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_nodata_file_container_qty", args, "默认内容");
+                logmsg("=======msg=======" + msg);
+                throw msg;
+
+                throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_container_verify"))+containerno+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_qty_verify1"))+qty+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify1")))
+            }else {
+                for (var k = 0; k < lw_pod_lotline_list.length; k++){
+                    if (lw_pod_lotline_list[k].pod_status != 'unuploaded' && lw_pod_lotline_list[k].pod_status != 'returned') {
+                        // throw '根据文件名['+ file_name +']，不可重复上传POD，请先删除后再上传';
+                        // throw 'Based on file name['+ file_name +']. Do not upload duplicate PODs, please delete and upload again.';
+                        // throw 'ファイル名['+ file_name +'] PODの重複アップロードは禁止、削除した後もう一度アップロードしてください';
+                        var args = [file_name];
+                        var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_again", args, "默认内容");
+                        logmsg("=======msg=======" + msg);
+                        throw msg;
+
+                        throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify3")))
+                    }
+                }
+
+            }
+        }else if (file_name_list.length == 1) {
+            // 柜号
+            containerno = file_name_list[0].split('.')[0];
+            lw_pod_lotline_list = $.queryService.select("tm_lw_pod_lotline").eq("container_no",containerno).findAll();
+            if (lw_pod_lotline_list.size() <= 0) {
+                // throw '根据文件名['+ file_name +']的柜号['+ lotno +']查询不到数据，请人工处理';
+                // throw 'Based on file name['+ file_name +'],Cannot find the shipment record based on the batch ['+ lotno +']. Please correct or upload this file manually.';
+                // throw 'ファイル名['+ file_name +']のコンテナ番号['+ lotno +']により、対応データが検索できないので、人工処理してください';
+                var args = [file_name, containerno];
+                var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_nodata_file_container", args, "默认内容");
+                logmsg("=======msg=======" + msg);
+                throw msg;
+
+                throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_lot_verify"))+lotno+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify1")))
+            }else {
+                for (var l = 0; l < lw_pod_lotline_list.length; l++){
+                    if (lw_pod_lotline_list[l].pod_status != 'unuploaded' && lw_pod_lotline_list[l].pod_status != 'returned') {
+                        // throw '根据文件名['+ file_name +']，不可重复上传POD，请先删除后再上传';
+                        // throw 'Based on file name['+ file_name +']. Do not upload duplicate PODs, please delete and upload again.';
+                        // throw 'ファイル名['+ file_name +'] PODの重複アップロードは禁止、削除した後もう一度アップロードしてください';
+                        var args = [file_name];
+                        var msg = $.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_again", args, "默认内容");
+                        logmsg("=======msg=======" + msg);
+                        throw msg;
+
+                        throw (($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_name_verify"))+file_name+($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_msg_verify3")))
+                    }
+                }
+            }
+        }else {
+            // throw '出错，请重试'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_view_verify"))
+        }
+
+        // 查询到数据，开始处理
+        for (var m = 0; m < lw_pod_lotline_list.length; m++) {
+            lw_pod_lotline_list[m].sign_qty = lw_pod_lotline_list[m].qty;
+            lw_pod_lotline_list[m].put("image_group",file_list[i]);
+            lw_pod_lotline_list[m].put("pod_status","uploaded");
+            lw_pod_lotline_list[m].put("sign_date",aux.sign_date);
+            lw_pod_lotline_list[m].put("pod_update",common.now());
+            lw_pod_lotline_list[m].put("upload_to_sign_time",upload_to_sign_time);
+            $.queryService.createUpdate("tm_lw_pod_lotline").eq("id",lw_pod_lotline_list[m].id)
+                .set("image_group",file_list[i])
+                .set("pod_status","uploaded")
+                .set("sign_qty",lw_pod_lotline_list[m].qty)
+                .set("sign_date",aux.sign_date)
+                .set("pod_update",common.now())
+                .set("pod_update_user",$.userName)
+                .set("upload_to_sign_time",upload_to_sign_time)
+                .update();
+            update_list.add(lw_pod_lotline_list[m]);
+        }
+    }
+    logmsg("==========update_list==========" + update_list)
+    response.code = 'none';
+    response.message = 'Operation completed.';
 }

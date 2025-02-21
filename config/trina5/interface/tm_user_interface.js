@@ -144,7 +144,7 @@ httpHandlers.tm_user_delete = function($, httpRequest, httpResponse) {
         data.put("bizmsg", '成功');
         data.put("bizcode", 10000);
         var response_data = common.toJson(data)
-        logmsg("=========json=========" + response_data);;
+        logmsg("=========json=========" + response_data);
     } catch (e) {
         //构造返回数据
         data.put("bizmsg", e);
@@ -163,7 +163,7 @@ httpHandlers.tm_user_delete = function($, httpRequest, httpResponse) {
         interface_log_map.put("external_system","单点登录");	//外部系统
         interface_log_map.put("interface_way","接收");	//接口方式
         interface_log_map.put("request_data",bodyJson);	//请求报文
-        interface_log_map.put("response_data",common.toJson(responseData));	//响应报文
+        interface_log_map.put("response_data",response_data);	//响应报文
         $.queryService.insert("tm_interface_log",interface_log_map);
     } catch (e) {
         logmsg("==========tmUserDelete====日志表插入失败，请稍后重试====" + e)
