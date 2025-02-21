@@ -132,23 +132,28 @@ httpHandlers.srm_to_tms_rate= {
               var costType = common.isNullOrEmptyNew(aux.costType)==true?"":aux.costType;
               var equipmentId = common.isNullOrEmptyNew(aux.equipmentId)==true?"":aux.equipmentId;
               var equipment = common.isNullOrEmptyNew(aux.equipment)==true?"":aux.equipment;
-         
+              var detailMap = common.hashMap();
               //判断唯一性
               var linesM,typeName;
               var selects = $.queryService.select("tm_basic_line_rate").eq("basic_rate_id",mianId);
                if((row.rateName== mjMap.get("国内陆运费率") || row.rateName== mjMap.get("国际拖车费率"))){
                   if(common.isNullOrEmptyNew(aux.equipment)){ throw "车型/箱型不能为空";}
                  linesM = selects.eq("equipment",equipment).findAll("id");
+                 //验证基础数据箱型、车型
+                 var carBox = $.queryService.select("md_equipment").eq("code",equipment).findAll("id");
+                 if(carBox.size()==0){
+                    throw "车型/箱型["+equipment+"]基础数据不存在";
+                 }
                  typeName= equipment;
+                
+                 detailMap.put("equipment_id",carBox.size()==0?"":carBox.get(0).id);//车型/箱型ID
                }else{
    
                   if(common.isNullOrEmptyNew(aux.costType)){throw "费用类型不能为空";}
                  linesM = selects.eq("cost_type",costType).findAll("id");
                  typeName= costType;
                }
-               var detailMap = common.hashMap();
                detailMap.put("cost_type",costType);//费用类型
-               detailMap.put("equipment_id",equipmentId);//车型/箱型ID
                detailMap.put("equipment",equipment);//车型/箱型
                detailMap.put("price",aux.price);//价格
                detailMap.put("currency",aux.currency);//币种
