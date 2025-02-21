@@ -4019,7 +4019,7 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
                     updateMjtPanel.put("jmt_file",row.jmt_file)
                     updateMjtPanel.put("total_volume",row.total_volume)
                     var image_code=common.isNullOrEmpty(updateMjtPanel.jmt_file)?null:updateMjtPanel.jmt_file.substring(updateMjtPanel.jmt_file.indexOf("=")+1)
-                    common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,remark)
+                    //common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,remark)
                 }
             }
         } catch (e) {

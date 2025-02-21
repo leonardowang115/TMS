@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="参数配置">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <!--业务字段-->
+        <string name="pod_no" verboseName="POD"  length="100"/>
+        <string name="backup1" verboseName="备用"  length="100"/>
+        <string name="shipment_no" verboseName="shipment_no"  length="100"/>
+        <string name="receive_user" verboseName="收件人"  length="100"/>
+        <string name="return_user" verboseName="驳回人"  length="100"/>
+        <!-- gaoyang 增加类型 -->
+        <string name="pod_type" verboseName="POD类型" length="100"/>
+        <string name="email" verboseName="email" length="400"/>
+        <string name="bl_no" verboseName="提单号" length="100"/>
+        <string name="order_base_no" verboseName="基础订单号" length="100"/>
+        <string name="lot_no" verboseName="lot号-海外POD" length="100"/>
+    </fields>
+</model>
