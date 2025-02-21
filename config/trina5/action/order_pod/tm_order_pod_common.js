@@ -84,6 +84,40 @@ actions.tm_lw_pod_lotline_changeServ = function($,namespace, request, response) 
     response.message = 'success';
 }
 
+
+//pod签收日期--批量更新
+actions.tmPodSignDateUpdatePanelSubmit = function($,namespace, request, response) {
+    logmsg("=======tmPodSignDateUpdatePanelSubmit========");
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("=======aux========" + aux);
+    var sign_date = aux.sign_date
+    if (common.isNullOrEmpty(sign_date)) {
+        // 请选择签收时间
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_verify"))
+    }
+    //构造更新语句
+    var nowDate = common.now();
+    var userName = $.userName;
+    var upload_to_sign_time = (parseFloat((new Date().getTime()) - (new Date(sign_date).getTime()))/(1000*60*60*24)).toFixed(2);
+    if (upload_to_sign_time < 0) {
+        // throw '签收时间不能晚于当前时间'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_mate_now_verify"))
+    }
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].sign_date = sign_date;
+        rows[i].sign_date_change_date = nowDate;
+        rows[i].sign_date_change_user = userName;
+    }
+    logmsg("=======rows========" + rows);
+
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"sign_date","sign_date_change_date","sign_date_change_user");
+
+    //返回信息
+    response.code = "none";
+    response.message ="success";
+}
+
 // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
 tasks.local_rta_over_three_days_send_email = function ($, taskContext, args) {
     // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知

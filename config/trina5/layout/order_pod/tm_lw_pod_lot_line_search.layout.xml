@@ -67,6 +67,23 @@
                 </field>
             </form>
         </button>
+        <button title="批量更新签收日期" use="lw-button" event="action" titleCode="" action="tmPodSignDateUpdatePanelSubmit" dialogSize="tiny" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true ;
+                  var rows = $.selection;
+                    rows.forEach(function(row){
+                      if((row.pod_status != 'approved' && row.pod_status != 'returned' && row.pod_status != 'uploaded' && row.pod_status != 'submitted') || row.image_group==null || row.image_group=='' || row.image_group==undefined){
+                        ena = false;
+                      }
+                    })
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <field use="lw-date" width="120" name="sign_date" title="签收时间" type="datetime" titleCode="model.lw_pod_lotline.sign_date" required="true" ignoreNameCheck="true"/>
+            </form>
+        </button>
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
                 <![CDATA[
