@@ -70,6 +70,7 @@
                 </lw-form>
             </item>
         </lw-button-group>
+
         <lw-button-group title="国际导入"  permission ="query/tm_oversea_transaction_demand_query/import0" >
             <item title="国际模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\oversea_transaction_demand_batch_import" noSelection="true" permission =""/>

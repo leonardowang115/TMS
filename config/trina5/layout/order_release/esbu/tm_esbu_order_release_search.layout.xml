@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_order_release_search" title="储能运输订单" titleCode="layout.tm_esbu_order_release_search" use="lw-search-layout" query="tm_esbu_order_release_query" pageLayout="" keyFields="" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_esbu_order_release_search" title="储能运输订单" titleCode="layout.tm_esbu_order_release_search" use="lw-search-layout" query="tm_esbu_order_release_query" pageLayout="tm_esbu_order_release_page" keyFields="" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
         <button title="订单确认" titleCode="button.tm_esbu_order_release_search.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_esbu_order_release_search.refresh" confirmMessage="确认操作？">
             <attribute name="enabledJs">
@@ -164,11 +164,33 @@
         <field use="lw-list-label" width="120" name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_esbu_order_release_search.field.early_pickup_date" type="date"/>
         <field use="lw-list-label" width="120" name="estimated_delivery_date" title="要求送达日期" titleCode="layout.tm_esbu_order_release_search.field.estimated_delivery_date" type="date"/>
 
-        <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_esbu_order_release_search.field.carrier"/>
-        <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_esbu_order_release_search.field.equipment"/>
-        <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_esbu_order_release_search.field.land_rate_name"/>
-        <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_esbu_order_release_search.field.land_rate_label"/>
-<!--        <field use="lw-list-label" width="150" name="remark" title="备注" titleCode="layout.tm_esbu_order_release_search.field.remark"/>-->
+        <field use="lw-list-label" width="120" name="route" title="航线" titleCode="layout.tm_zj_oversea_order_release_search.field.route"/>
+        <field use="lw-list-label" width="120" name="support_line" title="线路" titleCode="layout.tm_zj_oversea_order_release_search.field.support_line"/>
+        <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_zj_oversea_order_release_search.field.shipowner"/>
+        <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="layout.tm_zj_oversea_order_release_search.field.bl_no"/>
+        <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_zj_oversea_order_release_search.field.booking_no"/>
+        <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_zj_oversea_order_release_search.field.cost_center"/>
+        <field use="lw-list-label" width="120" name="eflow" title="EFLOW号" titleCode="layout.tm_zj_oversea_order_release_search.field.eflow"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_zj_oversea_order_release_search.field.order_type"/>
+        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_zj_oversea_order_release_search.field.business_type"/>
+        <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_zj_oversea_order_release_search.field.budget_number"/>
+        <field use="lw-list-label" width="120" name="port_of_source_location_name" title="母船起始港" titleCode="layout.tm_zj_oversea_order_release_search.field.port_of_source_location_name"/>
+        <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="母船目的港" titleCode="layout.tm_zj_oversea_order_release_search.field.port_of_dest_location_name"/>
+        <field use="lw-list-label" width="120" name="f_pol" title="驳船起始港" titleCode="layout.tm_zj_oversea_order_release_search.field.f_pol"/>
+        <field use="lw-list-label" width="120" name="f_pod" title="驳船目的港" titleCode="layout.tm_zj_oversea_order_release_search.field.f_pod"/>
+        <field use="lw-list-label" width="120" name="m_etd" title="母船预计开船时间" titleCode="layout.tm_zj_oversea_order_release_search.field.m_etd"/>
+        <field use="lw-list-label" width="120" name="m_eta" title="母船预计到港时间" titleCode="layout.tm_zj_oversea_order_release_search.field.m_eta"/>
+        <field use="lw-list-label" width="120" name="f_etd" title="驳船预计到港时间" titleCode="layout.tm_zj_oversea_order_release_search.field.f_etd"/>
+        <field use="lw-list-label" width="120" name="f_eta" title="驳船预计到港时间" titleCode="layout.tm_zj_oversea_order_release_search.field.f_eta"/>
+        <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次" titleCode="layout.tm_zj_oversea_order_release_search.field.m_vsl_voy"/>
+        <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次" titleCode="layout.tm_zj_oversea_order_release_search.field.f_vsl_voy"/>
+        <field use="lw-list-label" width="120" name="trailer_rate_name" title="国际拖车费率" titleCode="layout.tm_zj_oversea_order_release_search.field.trailer_rate_name"/>
+        <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号" titleCode="layout.tm_zj_oversea_order_release_search.field.trailer_rate_label"/>
+        <field use="lw-list-label" width="120" name="local_charge_rate_name" title="LOCAL费率" titleCode="layout.tm_zj_oversea_order_release_search.field.local_charge_rate_name"/>
+        <field use="lw-list-label" width="120" name="local_charge_rate_label" title="LOCAL费率标号" titleCode="layout.tm_zj_oversea_order_release_search.field.local_charge_rate_label"/>
+        <field use="lw-list-label" width="120" name="ocean_rate_name" title="海运费率" titleCode="layout.tm_zj_oversea_order_release_search.field.ocean_rate_name"/>
+        <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_zj_oversea_order_release_search.field.ocean_rate_label"/>
+        <field use="lw-list-label" width="150" name="order_remark" title="订单备注" titleCode="layout.tm_zj_oversea_order_release_search.field.order_remark"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_esbu_order_release_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_esbu_order_release_search.field.update_date" type="datetime"/>
