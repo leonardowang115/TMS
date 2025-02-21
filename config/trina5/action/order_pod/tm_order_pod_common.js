@@ -69,6 +69,22 @@ actions.tm_lw_pod_lotline_reject_pod = function($,namespace, request, response) 
 }
 
 
+//海外pod-承运商变更
+actions.tm_lw_pod_lotline_changeServ = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].carrier = aux.carrier
+        rows[i].carrier_id = aux.carrier_id
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"carrier","carrier_id");
+
+    response.code = 'none';
+    response.message = 'success';
+}
+
+// 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
 tasks.local_rta_over_three_days_send_email = function ($, taskContext, args) {
     // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
     var sql="SELECT p.source_location_name,p.dest_location_name,s.shipment_no,s.local_eta,s.carrier FROM tri_tm_lw_pod p JOIN tri_tm_shipment s ON p.shipment_no = s.shipment_no WHERE p.pod_status='unuploaded' and s.local_eta < SYSDATE - 3 and s.order_type='国内组件' ";

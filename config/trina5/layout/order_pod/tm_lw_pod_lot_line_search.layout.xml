@@ -37,6 +37,36 @@
         				]]>
             </attribute>
         </button>
+        <button title="承运商变更" titleCode="" use="lw-button" event="action" action="tm_lw_pod_lotline_changeServ" dialogSize="tiny" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+          				var ena = true;
+          				var rows = $$.tm_lw_pod_lot_line_search.selection;
+          				if(rows.length <= 0){
+          					ena = false;
+          				}else{
+          					rows.forEach(function(row){
+          						if(row.pod_status != 'unuploaded' && row.pod_status != 'returned'){
+          							ena = false;
+          						}
+          					})
+          				}
+          				ena;
+        				]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="carrier" title="货代"  titleCode=""  use="lw-auto" valueField="name" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" dynamic="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="carrier_id,carrier"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                        md_carrier_query.zone = (case when '<%=$$.tm_lw_pod_lot_line_search.selection[0].zone%>' = 'EU' then '<%=$$.tm_lw_pod_lot_line_search.selection[0].zone%>' else md_carrier_query.zone end)
+                      ]]>
+                    </attribute>
+                </field>
+            </form>
+        </button>
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
                 <![CDATA[
