@@ -18,7 +18,8 @@
     <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
     <toolbar use="lw-search-form">
-      <button title="重新计费" use="lw-button" event="action" action="tm_settlement_rebms2" name="tm_settlement_rebms2" dialogSize="small" afterActionEvents="tm_zj_inland_shipment_search.refresh"/>
+      <button title="重新计费" use="lw-button" event="action" permission="tm_shipment_rebms1" action="tm_shipment_rebms1" dialogSize="tiny" afterActionEvents="tm_shipment_rebms2.click" confirmMessage="确定重新计费？"/>
+      <button title="重新计费" use="lw-button" event="action" action="tm_shipment_rebms2" name="tm_shipment_rebms2" dialogSize="small" afterActionEvents="tm_zj_inland_shipment_search.refresh" showJs="false"/>
           <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">

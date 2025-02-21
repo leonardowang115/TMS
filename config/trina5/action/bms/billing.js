@@ -2,9 +2,30 @@ function logmsg(msg) {
     common.getLogger("**********billing.js**********").info(msg);
 }
 
-// 重新计费功能2--重新计费
-actions.tm_settlement_rebms2 = function($,namespace, request, response) {
-  logmsg("=======tm_settlement_rebms2======start=======")
+// 重新计费功能1--数据检查
+actions.tm_shipment_rebms1 = function($,namespace, request, response) {
+  logmsg("=======tm_shipment_rebms1======start=======")
+  var shipmentList = request.body.selectedRows;
+
+  //计费运单数据的BU一致性检查
+  if (shipmentList == null || shipmentList.length <= 0) {
+    throw '请勾选运单进行计费'
+  }
+  var execute_bu = shipmentList[0].execute_bu;
+  for (var i = 0; i < shipmentList.length; i++) {
+    if (common.isNullOrEmpty(shipmentList[i].execute_bu)) {
+      throw '勾选的数据中存在无执行BU的数据，请联系管理员处理'
+    }
+    if (shipmentList[i].execute_bu != execute_bu) {
+      throw '请勾选同一BU的数据进行计费'
+    }
+  }
+  logmsg("=======tm_shipment_rebms1=======end========")
+}
+
+// 重新计费功能2--计费
+actions.tm_shipment_rebms2 = function($,namespace, request, response) {
+  logmsg("=======tm_shipment_rebms2======start=======")
   var rows = request.body.selectedRows;
 
   // 1、计费
@@ -64,7 +85,7 @@ actions.tm_settlement_rebms2 = function($,namespace, request, response) {
   }
   response.code = 'none';
   response.message = responseMessage;
-  logmsg("=======tm_settlement_rebms2=======end========")
+  logmsg("=======tm_shipment_rebms2=======end========")
 }
 
 // 支架自动计费公共方法
@@ -76,19 +97,7 @@ common.trina5BsBms = function($,shipmentList){
   var errorShipmentNoList = common.arrayList();
   var successShipmentNoList = common.arrayList();
 
-  //计费运单数据的BU一致性检查
-  if (shipmentList == null || shipmentList.length <= 0) {
-    throw '请勾选运单进行计费'
-  }
   var execute_bu = shipmentList[0].execute_bu;
-  for (var i = 0; i < shipmentList.length; i++) {
-    if (common.isNullOrEmpty(shipmentList[i].execute_bu)) {
-      throw '勾选的数据中存在无执行BU的数据，请联系管理员处理'
-    }
-    if (shipmentList[i].execute_bu != execute_bu) {
-      throw '请勾选同一BU的数据进行计费'
-    }
-  }
 
   // 循环运单列表，进行计费处理
   for (var i = 0; i < shipmentList.length; i++) {
