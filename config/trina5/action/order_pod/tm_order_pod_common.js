@@ -341,3 +341,40 @@ actions.tmPodLotUpload = function($,namespace, request, response) {
     response.code = 'none';
     response.message = 'Upload completed.'
 }
+
+//海外pod删除pod
+actions.tm_lw_pod_lotline_deletePOD = function($,namespace, request, response) {
+    logmsg("===========tm_lw_pod_lotline_deletePOD========");
+    var rows = request.body.selectedRows;
+
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].sign_qty = null
+        rows[i].image_group = null
+        rows[i].pod_update = null
+        rows[i].pod_update_user = null
+        rows[i].sign_date = null
+        rows[i].pod_status = "unuploaded"
+        rows[i].upload_to_sign_time = null
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"pod_status","image_group","sign_qty","sign_date","pod_update","pod_update_user","upload_to_sign_time");
+
+    response.code = 'none';
+    response.message = 'success';
+}
+//海外pod提交pod
+actions.tm_lw_pod_lotline_submitPOD = function($,namespace, request, response) {
+    logmsg("===========tm_lw_pod_lotline_submitPOD========");
+    var rows = request.body.selectedRows;
+
+    for (var i = 0; i < rows.length; i++) {
+        rows[i].pod_status = "submitted"
+        if (rows[i].qty != rows[i].sign_qty) {
+            // throw '签收数量和出库数量不一致，不能提交POD'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.sign_qty_mate_verify"))
+        }
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"pod_status");
+
+    response.code = 'none';
+    response.message = 'success';
+}

@@ -138,6 +138,43 @@
         				]]>
             </attribute>
         </button>
+        <button title="删除POD" titleCode="button.lw_pod_lotline_deletePOD" use="lw-button" event="action" action="tm_lw_pod_lotline_deletePOD" dialogSize="small" afterActionEvents="tm_lw_pod_lot_line_search.refresh" confirmMessage="Confirm Delete POD?">
+            <attribute name="enabledJs">
+                <![CDATA[
+          				var ena = true;
+          				var rows = $$.tm_lw_pod_lot_line_search.selection;
+          				if(rows.length <= 0){
+          					ena = false;
+          				}else{
+          					rows.forEach(function(row){
+          						if(row.pod_status != 'uploaded' && row.pod_status != 'returned'){
+          							ena = false;
+          						}
+          					})
+          				}
+          				ena;
+        				]]>
+            </attribute>
+        </button>
+        <button title="提交POD" titleCode="button.lw_pod_lotline_submitPOD" use="lw-button" event="action" action="tm_lw_pod_lotline_submitPOD" dialogSize="small" afterActionEvents="tm_lw_pod_lot_line_search.refresh" confirmMessage="Confirm Submit POD?">
+            <attribute name="enabledJs">
+                <![CDATA[
+          				var ena = true;
+          				var rows = $$.tm_lw_pod_lot_line_search.selection;
+          				if(rows.length <= 0){
+          					ena = false;
+          				}else{
+          					rows.forEach(function(row){
+          						if(row.pod_status != 'uploaded' && row.pod_status != 'returned'){
+          							ena = false;
+          						}
+          					})
+          				}
+          				ena;
+        		]]>
+            </attribute>
+        </button>
+
 
     </toolbar>
     <lw-quick-filter-form expand="true">
