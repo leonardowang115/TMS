@@ -197,6 +197,9 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         $.queryService.delete("tm_box_volume_line").in("order_base_id",ob_id_list).execute()
         var insert_box_volume_list=common.arrayList()
         box_volume_lines.forEach(function (box_volume) {
+            if(common.isNullOrEmpty(box_volume.order_base_no)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ob_generate_booking_submit.order_base_no_not_empty");
+            }
             var map=common.hashMap()
             map.put("order_base_id",ob_id_no_map.get(box_volume.order_base_no))
             map.put("container_mode",box_volume.container_mode)
