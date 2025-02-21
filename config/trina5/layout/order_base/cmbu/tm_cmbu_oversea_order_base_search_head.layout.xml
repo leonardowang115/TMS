@@ -525,7 +525,7 @@
                             <![CDATA[
                                 var ret=true;
                                 var row=$$.tm_cmbu_oversea_order_base_search_head.selection[0]
-                                if(row.rolename='DEFAULT.CMBU_OVERSEA_SERVPROV'){
+                                if(row.rolename=="DEFAULT.CMBU_OVERSEA_SERVPROV"){
                                     ret=false
                                 }
                             ret;

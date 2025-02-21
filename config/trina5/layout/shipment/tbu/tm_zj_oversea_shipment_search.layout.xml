@@ -468,7 +468,7 @@
                             <![CDATA[
                                 var ret=true;
                                 var row=$$.tm_zj_oversea_shipment_search.selection[0]
-                               if(row.rolename='DEFAULT.TBU_OVERSEA_SERVPROV'){
+                               if(row.rolename=="DEFAULT.TBU_OVERSEA_SERVPROV"){
                                     ret=false
                                 }
                             ret;

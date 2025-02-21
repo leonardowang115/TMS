@@ -430,7 +430,12 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("shipment_id",row.id);//运单id
             headerMap.put("shipment_no",row.shipment_no);//运单号
             headerMap.put("execute_bu",execute_bu);//execute_bu来源
-
+            //2025/2/21 新增单据类型、创建人、工作组等
+            headerMap.put("order_type",row.order_type);
+            headerMap.put("business_type",row.business_type);
+            headerMap.put("log_work_group",row.log_work_group);
+            headerMap.put("cms_work_gourp",row.cms_work_gourp);
+            headerMap.put("original_insert_user",row.insert_user);
             logger.info("===header.event_id==="+header.event_id)
         //查询是否存在数据    
        var abnormalEvent = $.queryService.select("tm_abnormal_event").eq("id", header.event_id).find(); 
