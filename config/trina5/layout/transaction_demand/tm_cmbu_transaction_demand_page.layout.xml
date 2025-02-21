@@ -86,9 +86,9 @@
             <lw-list-select name="is_high_speed" title="是否高速" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.is_high_speed"  enabled="true" category = "是否" required="false"/>
             <field use="lw-list-date" name="start_time" title="运输开始时间" titleCode="layout.tm_cmbu_transaction_demand_page.start_time" width="150" type="date"/>
             <field use="lw-list-date" name="end_time" title="运输截至时间" titleCode="layout.tm_cmbu_transaction_demand_page.end_time" width="150" type="date"/>
-            <field use="lw-list-date" name="require_etd" title="客户要求ETD" titleCode="layout.tm_cmbu_transaction_demand_page.require_etd" width="150" type="date"/>
-            <field use="lw-list-date" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_cmbu_transaction_demand_page.require_eta_port" width="150" />
-            <field use="lw-list-date" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_cmbu_transaction_demand_page.require_eta_site" width="150" />
+            <field use="lw-list-text" name="require_etd" title="客户要求ETD" titleCode="layout.tm_cmbu_transaction_demand_page.require_etd" width="150"/>
+            <field use="lw-list-text" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_cmbu_transaction_demand_page.require_eta_port" width="150" />
+            <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_cmbu_transaction_demand_page.require_eta_site" width="150" />
             <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_cmbu_transaction_demand_page.label" width="100"/>
             <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_cmbu_transaction_demand_page.remark" width="100"/>
             <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_cmbu_transaction_demand_page.special_requirements_attachment" shadowColumn="true"  limit="1"/>

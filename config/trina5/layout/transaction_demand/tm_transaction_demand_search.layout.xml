@@ -140,9 +140,9 @@
                 <field use="lw-list-label" name="transportation_efficiency" title="运输时效" titleCode="layout.tm_transaction_demand_search.transportation_efficiency" width="100"/>
                 <field use="lw-list-label" name="delivery_time" title="货好时间" titleCode="layout.tm_transaction_demand_search.end_time" width="100" type="date"/>
                 <field use="lw-list-label" name="quantity_of_goods" title="货量(MV)" titleCode="layout.tm_transaction_demand_search.quantity_of_goods" width="100" />
-                <field use="lw-list-label" name="require_etd" title="客户要求ETD" titleCode="layout.tm_transaction_demand_search.require_etd" width="100" enabledJs="false" editable="false" type="date"/>
-                <field use="lw-list-label" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_search.require_eta_port" width="150" enabledJs="false" editable="false" type="date"/>
-                <field use="lw-list-label" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_search.require_eta_site" width="150" enabledJs="false" editable="false" type="date"/>
+                <field use="lw-list-label" name="require_etd" title="客户要求ETD" titleCode="layout.tm_transaction_demand_search.require_etd" width="100" enabledJs="false" editable="false" />
+                <field use="lw-list-label" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_search.require_eta_port" width="150" enabledJs="false" editable="false"/>
+                <field use="lw-list-label" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_search.require_eta_site" width="150" enabledJs="false" editable="false"/>
                 <field use="lw-list-label" name="label" title="标号" titleCode="layout.tm_transaction_demand_search.label" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_transaction_demand_search.remark" width="100"/>
 <!--                <field use="lw-list-upload-file" name="technical_appendix" title="技术标附件" titleCode="layout.tm_transaction_demand_search.technical_appendix" width="100"/>-->
@@ -210,8 +210,6 @@
                     max_model:'',
                     require_etd:'',
                     require_eta_port:'',
-                    require_etd:'',
-                    require_eta_port:'',
                     require_eta_site:'',
                     label:'',
                     remark:''
@@ -257,8 +255,6 @@
                     quantity_of_goods:item.quantity_of_goods,
                     max_model:item.max_model,
                     require_etd:item.require_etd,
-                    require_eta_port:item.require_eta_port,
-                    require_etd:item.require_eta_port,
                     require_eta_port:item.require_eta_port,
                     require_eta_site:item.require_eta_site,
                     label:item.label,
@@ -335,9 +331,9 @@
                 <field use="lw-list-text" name="transportation_efficiency" title="运输时效" titleCode="layout.tm_transaction_demand_search.transportation_efficiency" width="100"  ignoreNameCheck="true" />
                 <field use="lw-list-date" name="delivery_time" title="货好时间" titleCode="layout.tm_transaction_demand_search.delivery_time" width="100" type="date"  ignoreNameCheck="true" />
                 <field use="lw-list-text" name="quantity_of_goods" title="货量(MV)" titleCode="layout.tm_transaction_demand_search.quantity_of_goods" width="100"  ignoreNameCheck="true" />
-                <field use="lw-list-date" name="require_etd" title="客户要求ETD" titleCode="layout.tm_transaction_demand_search.require_etd" width="100" type="date"  ignoreNameCheck="true" />
-                <field use="lw-list-date" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_search.require_eta_port" width="150"  ignoreNameCheck="true" type="date" />
-                <field use="lw-list-date" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_search.require_eta_site" width="150"  ignoreNameCheck="true" type="date"  />
+                <field use="lw-list-text" name="require_etd" title="客户要求ETD" titleCode="layout.tm_transaction_demand_search.require_etd" width="100" type="date"  ignoreNameCheck="true" />
+                <field use="lw-list-text" name="require_eta_port" title="客户要求ETA PORT" titleCode="layout.tm_transaction_demand_search.require_eta_port" width="150"  ignoreNameCheck="true" />
+                <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_search.require_eta_site" width="150"  ignoreNameCheck="true" />
                 <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_transaction_demand_search.label" width="100"  ignoreNameCheck="true" />
                 <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_transaction_demand_search.remark" width="100"  ignoreNameCheck="true" />
             </list>
