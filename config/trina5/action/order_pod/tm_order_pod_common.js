@@ -118,6 +118,54 @@ actions.tmPodSignDateUpdatePanelSubmit = function($,namespace, request, response
     response.message ="success";
 }
 
+
+// 批量导入更新签收日期
+actions.tm_pod_lotline_import_action = function ($,ns,request, response) {
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    var update_list = common.arrayList();
+    var nowDate = common.now();
+    var userName = $.userName;
+
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i].header
+        var lotno = row.lotno;
+        var qty = row.qty;
+        var so = row.so;
+        var sign_date = row.sign_date;
+
+        if (common.isNullOrEmpty(sign_date)) {
+            // 请填写签收时间
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_input_verify"))
+        }
+        var upload_to_sign_time = (parseFloat((new Date().getTime()) - (new Date(sign_date).getTime()))/(1000*60*60*24)).toFixed(2);
+        if (upload_to_sign_time < 0) {
+            // throw '签收时间不能晚于当前时间'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_mate_now_verify"))
+        }
+
+        var checkData = $.queryService.select("tm_lw_pod_lotline").eq("lot_no",lotno).eq("qty",qty).eq("so",so).findAll();
+        for (var j = 0; j < checkData.length; j++) {
+            if (checkData[j].pod_status != 'approved' && checkData[j].pod_status != 'returned' && checkData[j].pod_status != 'uploaded' && checkData[j].pod_status != 'submitted') {
+                break;
+            }
+            if (common.isNullOrEmpty(checkData[j].image_group)) {
+                break;
+            }
+            checkData[j].sign_date = sign_date;
+            checkData[j].sign_date_change_date = nowDate;
+            checkData[j].sign_date_change_user = userName;
+            update_list.add(checkData[j])
+        }
+    }
+    if (update_list.length > 0) {
+        $.queryService.batchUpdate("lw_pod_lotline",update_list,"sign_date","sign_date_change_date","sign_date_change_user");
+    }
+
+    //返回信息
+    response.code = "none";
+    response.message ="success";
+}
+
 // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
 tasks.local_rta_over_three_days_send_email = function ($, taskContext, args) {
     // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知

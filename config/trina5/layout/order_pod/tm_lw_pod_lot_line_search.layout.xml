@@ -84,6 +84,13 @@
                 <field use="lw-date" width="120" name="sign_date" title="签收时间" type="datetime" titleCode="model.lw_pod_lotline.sign_date" required="true" ignoreNameCheck="true"/>
             </form>
         </button>
+        <button title="签收日期导入" event="action" action="adaptAction" titleCode="" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\tm_pod_lotline_import_sign,\tm_pod_lotline_import_action" dialogSize="small" use="lw-button" afterActionEvent="tm_lw_pod_lot_line_search.refresh">
+            <form use="lw-form">
+                <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
+            </form>
+        </button>
+        <button title="下载模板"  event="export" action="adaptExportTmp" permission="adaptExportTmp"  titleCode="button.Dowmload_template"  noSelection="true" queryFields="code" queryFieldsFrom="\tm_pod_lotline_import_sign" use="lw-button"/>
+
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
                 <![CDATA[
