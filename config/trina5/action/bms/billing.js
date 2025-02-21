@@ -1,0 +1,253 @@
+function logmsg(msg) {
+    common.getLogger("**********billing.js**********").info(msg);
+}
+
+// 重新计费功能2--重新计费
+actions.tm_settlement_rebms2 = function($,namespace, request, response) {
+  logmsg("=======tm_settlement_rebms2======start=======")
+  var rows = request.body.selectedRows;
+
+  // 1、计费
+  var errorShipmentMap = common.trina5BsBms($,rows);
+  var errorShipmentIdList = errorShipmentMap.errorShipmentIdList;
+  var errorShipmentNoList = errorShipmentMap.errorShipmentNoList;
+  // if (errorShipmentNoList.length > 0) {
+  //   throw errorShipmentNoList+'计费失败'
+  // }
+  // // 2、更新运单金额数据
+  // var shipment_gid_str = '';
+  // var shipment_gid_list = common.arrayList();
+  // for (var i = 0; i < rows.length; i++) {
+  //   shipment_gid_list.add(rows[i].shipment_gid);
+  //   if (i == 0) {
+  //     shipment_gid_str = "'" + rows[i].shipment_gid + "'";
+  //   }else {
+  //     shipment_gid_str = shipment_gid_str + ",'" + rows[i].shipment_gid + "'";
+  //   }
+  // }
+  //
+  // var map = common.calculateSettlementTotalCost($,shipment_gid_list);
+  // logmsg("=========shipment_gid_str=======" + shipment_gid_str);
+  // for (var key1 in map) {
+  //   logmsg("=========key1=======" + key1);
+  //   var exchange_rate_map = map.get(key1).exchange_rate_map
+  //   var total_amount = map.get(key1).total_amount
+  //   var total_basic_expenses = map.get(key1).total_basic_expenses
+  //   $.queryService.createUpdate("tms_settlement")
+  //             .eq("shipment_gid",key1)
+  //             .set("total_amount",total_amount)
+  //             .set("total_basic_expenses",total_basic_expenses)
+  //             .update();
+  //   $.queryService.createUpdate("tms_shipment")
+  //             .eq("shipment_gid",key1)
+  //             .set("total_amount",total_amount)
+  //             .set("total_basic_expenses",total_basic_expenses)
+  //             .update();
+  //   for (var key2 in exchange_rate_map) {
+  //     logmsg("=========key2=======" + key2);
+  //     $.queryService.createUpdate("tms_settlement_cost")
+  //               .eq("shipment_gid",key1)
+  //               .eq("cost_gid",key2)
+  //               .set("exchange_rate",exchange_rate_map.get(key2))
+  //               .update();
+  //   }
+  // }
+  response.code = 'none';
+  response.message = '重新计费成功'
+  logmsg("=======tm_settlement_rebms2=======end========")
+}
+
+// 支架自动计费公共方法
+common.trina5BsBms = function($,shipmentList){
+  logmsg("==========trina5BsBms==========start==========")
+  var shipmentCostList = common.arrayList();
+  var errorShipmentMap = common.hashMap();
+  var errorShipmentIdList = common.arrayList();
+  var errorShipmentNoList = common.arrayList();
+
+  //计费运单数据的BU一致性检查
+  if (shipmentList == null || shipmentList.length <= 0) {
+    throw '请勾选运单进行计费'
+  }
+  var execute_bu = shipmentList[0].execute_bu;
+  for (var i = 0; i < shipmentList.length; i++) {
+    if (common.isNullOrEmpty(shipmentList[i].execute_bu)) {
+      throw '勾选的数据中存在无执行BU的数据，请联系管理员处理'
+    }
+    if (shipmentList[i].execute_bu != execute_bu) {
+      throw '请勾选同一BU的数据进行计费'
+    }
+  }
+
+  // 循环运单列表，进行计费处理
+  for (var i = 0; i < shipmentList.length; i++) {
+    //计费
+    logmsg("======shipmentList[i]=========" + shipmentList[i])
+    var id = shipmentList[i].id;
+    var shipment_no = shipmentList[i].shipment_no;
+    logmsg("======shipment_no=========" + shipment_no)
+    var shipment_type = shipmentList[i].shipment_type;
+    var inco_term = shipmentList[i].inco_term;
+    var is_rate_bs = shipmentList[i].is_rate_bs;
+
+    // 查询费率币种
+    var land_rate_id = shipmentList[i].land_rate_id; //国内陆运费率
+    var trailer_rate_id = shipmentList[i].trailer_rate_id; //拖车费率
+    var local_charge_rate_id = shipmentList[i].local_charge_rate_id; //localCharge费率
+    var ocean_rate_id = shipmentList[i].ocean_rate_id; //海运费率
+    var ocean_dest_rate_id = shipmentList[i].ocean_dest_rate_id; //国际目的段费率id
+
+    // 记录费率明细的币种
+    var rate_line_currency_map = common.hashMap();
+    // 记录各费率及费用明细币种
+    var rate_head_check_map = common.hashMap();
+
+    var land_rate_line_check_map = common.hashMap();
+    var trailer_rate_line_check_map = common.hashMap();
+    var local_charge_rate_line_check_map = common.hashMap();
+    var ocean_rate_line_check_map = common.hashMap();
+    var ocean_dest_rate_line_check_map = common.hashMap();
+
+    if (!common.isNullOrEmpty(land_rate_id)) {
+      if (rate_head_check_map.get(land_rate_id) == null || land_rate_line_check_map.get(land_rate_id) == null) {
+        var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",land_rate_id).findAll();
+        if (list.length > 0) {
+          rate_head_check_map.put(land_rate_id,list[0].head__currency);
+        }
+        var map = common.hashMap();
+        for (var j = 0; j < list.length; j++) {
+          map.put(list[j].equipment_id,list[j])
+        }
+        land_rate_line_check_map.put(land_rate_id,map);
+      }
+    }
+
+    if (!common.isNullOrEmpty(trailer_rate_id)) {
+      if (rate_head_check_map.get(trailer_rate_id) == null || trailer_rate_line_check_map.get(trailer_rate_id) == null) {
+        var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",trailer_rate_id).findAll();
+        if (list.length > 0) {
+          rate_head_check_map.put(trailer_rate_id,list[0].head__currency);
+        }
+        var map = common.hashMap();
+        for (var j = 0; j < list.length; j++) {
+          map.put(list[j].equipment_id,list[j])
+        }
+        trailer_rate_line_check_map.put(trailer_rate_id,map);
+      }
+    }
+
+    if (!common.isNullOrEmpty(local_charge_rate_id)) {
+      if (rate_head_check_map.get(local_charge_rate_id) == null || local_charge_rate_line_check_map.get(local_charge_rate_id) == null) {
+        var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",local_charge_rate_id).findAll();
+        if (list.length > 0) {
+          rate_head_check_map.put(local_charge_rate_id,list[0].head__currency);
+        }
+        var map = common.hashMap();
+        for (var j = 0; j < list.length; j++) {
+          map.put(list[j].cost_type,list[j])
+        }
+        local_charge_rate_line_check_map.put(local_charge_rate_id,map);
+      }
+    }
+
+    if (!common.isNullOrEmpty(ocean_rate_id)) {
+      if (rate_head_check_map.get(ocean_rate_id) == null || ocean_rate_line_check_map.get(ocean_rate_id) == null) {
+        var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",ocean_rate_id).findAll();
+        if (list.length > 0) {
+          rate_head_check_map.put(ocean_rate_id,list[0].head__currency);
+        }
+        var map = common.hashMap();
+        for (var j = 0; j < list.length; j++) {
+          map.put(list[j].cost_type,list[j])
+        }
+        ocean_rate_line_check_map.put(ocean_rate_id,map);
+      }
+    }
+
+    if (!common.isNullOrEmpty(ocean_dest_rate_id)) {
+      if (rate_head_check_map.get(ocean_dest_rate_id) == null || ocean_dest_rate_line_check_map.get(ocean_dest_rate_id) == null) {
+        var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",ocean_dest_rate_id).findAll();
+        if (list.length > 0) {
+          rate_head_check_map.put(ocean_dest_rate_id,list[0].head__currency);
+        }
+        var map = common.hashMap();
+        for (var j = 0; j < list.length; j++) {
+          map.put(list[j].cost_type,list[j])
+        }
+        ocean_dest_rate_line_check_map.put(ocean_dest_rate_id,map);
+      }
+    }
+
+    // var bms_return = $.getSpringBean("rateActionProvider").rate($, "TBU计费事务", id, false)
+    var bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, false);
+    logmsg("======bms_return=========" + bms_return)
+    var rateCostBillList = $.queryService.select("rate_cost_bill").eq("bill_id",id).findAll();
+    logmsg("======rateCostBillList=========" + rateCostBillList)
+
+    //2、检查是否计费失败
+    if (rateCostBillList.length <= 0 && !bms_return) {
+      // 2.1、计费失败，记录单号;
+      errorShipmentIdList.add(id);
+      errorShipmentNoList.add(shipment_no);
+    }else {
+      //2.2、计费成功，处理插表数据数据-币种
+      for (var j = 0; j < rateCostBillList.length; j++) {
+        var rate_item = rateCostBillList[j].rate_item;//费用名称
+        var price = rateCostBillList[j].price;  //计费价格
+        var rate_pricing = rateCostBillList[j].rate_pricing;  //费率ID
+
+        if (common.isNullOrEmpty(rate_pricing)) {
+          throw '出错，计费结果的费率明细ID为空，请刷新后重试'
+        }
+        if (rate_line_currency_map.get(rate_pricing) == null) {
+          var rate_line_data = $.queryService.select("tm_basic_line_rate").eq("id",rate_pricing).find();
+          if (!rate_line_data) {
+            rate_line_currency_map.put(id,rate_line_data)
+          }else {
+            throw '出错，根据ID['+rate_pricing+']找不到对应费率明细，请联系管理员处理'
+          }
+        }
+
+        var shipmentCostMap = common.hashMap();
+        shipmentCostMap.put("shipment_id",shipmentList[i].id);
+        shipmentCostMap.put("shipment_no",shipmentList[i].shipment_no);
+        shipmentCostMap.put("rate_item",rate_item);
+        shipmentCostMap.put("cost",price);
+        shipmentCostMap.put("execute_bu",execute_bu);//执行BU
+        shipmentCostMap.put("currency",rate_line_currency_map.get(rate_pricing).currency);//币种
+        shipmentCostList.add(shipmentCostMap);
+      }
+      //2.3、获取运单币种
+      if (shipment_type == '1') {
+        //国内业务按国内陆运费率币种
+        if (!common.isNullOrEmpty(land_rate_id)) {
+          shipmentList[i].currency = rate_head_check_map.get(land_rate_id);
+        }
+      }else if (shipment_type == '2') {
+        //国际业务的国内拖车段按拖车费率币种
+        if (!common.isNullOrEmpty(trailer_rate_id)) {
+          shipmentList[i].currency = rate_head_check_map.get(trailer_rate_id);
+        }
+      }else if (shipment_type == '4') {
+        //国际业务的海外当地段按海外当地费率币种
+        if (!common.isNullOrEmpty(ocean_dest_rate_id)) {
+          shipmentList[i].currency = rate_head_check_map.get(ocean_dest_rate_id);
+        }
+      }else {
+        //国际业务的国际运输段按海运费率费率币种
+        if (!common.isNullOrEmpty(ocean_rate_id)) {
+          shipmentList[i].currency = rate_head_check_map.get(ocean_rate_id);
+        }
+      }
+    }
+  }
+
+  //查费用明细表
+  $.queryService.batchInsert("tm_shipment_cost",shipmentCostList);
+  //更新运单币种
+  $.queryService.batchUpdate("tm_shipment",shipmentList,"currency");
+  logmsg("==========trina5BsBms===========end===========")
+  errorShipmentMap.put("errorShipmentIdList",errorShipmentIdList);
+  errorShipmentMap.put("errorShipmentNoList",errorShipmentNoList);
+  return errorShipmentMap;
+}
