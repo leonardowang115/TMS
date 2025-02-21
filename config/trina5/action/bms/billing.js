@@ -8,12 +8,19 @@ actions.tm_settlement_rebms2 = function($,namespace, request, response) {
   var rows = request.body.selectedRows;
 
   // 1、计费
-  var errorShipmentMap = common.trina5BsBms($,rows);
-  var errorShipmentIdList = errorShipmentMap.errorShipmentIdList;
-  var errorShipmentNoList = errorShipmentMap.errorShipmentNoList;
-  // if (errorShipmentNoList.length > 0) {
-  //   throw errorShipmentNoList+'计费失败'
-  // }
+  var returnShipmentMap = common.trina5BsBms($,rows);
+  var errorShipmentIdList = returnShipmentMap.errorShipmentIdList;
+  var errorShipmentNoList = returnShipmentMap.errorShipmentNoList;
+  var successShipmentNoList = returnShipmentMap.successShipmentNoList;
+  var responseMessage = '计费成功';
+
+  logmsg("=======successShipmentNoList.length=======" + successShipmentNoList.length)
+  logmsg("=======errorShipmentNoList.length=======" + errorShipmentNoList.length)
+  if (successShipmentNoList.length <= 0) {
+    throw errorShipmentNoList+'计费失败'
+  }else if (successShipmentNoList.length > 0 && errorShipmentNoList.length > 0) {
+    responseMessage = '操作成功，其中成功['+successShipmentNoList.length+']条，失败['+ errorShipmentNoList.length +']条;失败运单号为'+errorShipmentNoList;
+  }
   // // 2、更新运单金额数据
   // var shipment_gid_str = '';
   // var shipment_gid_list = common.arrayList();
@@ -52,8 +59,11 @@ actions.tm_settlement_rebms2 = function($,namespace, request, response) {
   //               .update();
   //   }
   // }
+  if (responseMessage != '计费成功') {
+    response.messageType = 'error';
+  }
   response.code = 'none';
-  response.message = '重新计费成功'
+  response.message = responseMessage;
   logmsg("=======tm_settlement_rebms2=======end========")
 }
 
@@ -61,9 +71,10 @@ actions.tm_settlement_rebms2 = function($,namespace, request, response) {
 common.trina5BsBms = function($,shipmentList){
   logmsg("==========trina5BsBms==========start==========")
   var shipmentCostList = common.arrayList();
-  var errorShipmentMap = common.hashMap();
+  var returnShipmentMap = common.hashMap();
   var errorShipmentIdList = common.arrayList();
   var errorShipmentNoList = common.arrayList();
+  var successShipmentNoList = common.arrayList();
 
   //计费运单数据的BU一致性检查
   if (shipmentList == null || shipmentList.length <= 0) {
@@ -99,6 +110,8 @@ common.trina5BsBms = function($,shipmentList){
 
     // 记录费率明细的币种
     var rate_line_currency_map = common.hashMap();
+    // 记录BMS费用代码的费用名称
+    var bill_rate_item_map = common.hashMap();
     // 记录各费率及费用明细币种
     var rate_head_check_map = common.hashMap();
 
@@ -183,35 +196,50 @@ common.trina5BsBms = function($,shipmentList){
     logmsg("======bms_return=========" + bms_return)
     var rateCostBillList = $.queryService.select("rate_cost_bill").eq("bill_id",id).findAll();
     logmsg("======rateCostBillList=========" + rateCostBillList)
+    logmsg("======rateCostBillList.length=========" + rateCostBillList.length)
 
     //2、检查是否计费失败
-    if (rateCostBillList.length <= 0 && !bms_return) {
+    if (rateCostBillList.length <= 0 || !bms_return) {
       // 2.1、计费失败，记录单号;
       errorShipmentIdList.add(id);
       errorShipmentNoList.add(shipment_no);
     }else {
       //2.2、计费成功，处理插表数据数据-币种
       for (var j = 0; j < rateCostBillList.length; j++) {
-        var rate_item = rateCostBillList[j].rate_item;//费用名称
+        var bill_rate_item_code = rateCostBillList[j].rate_item;//费用名称
         var price = rateCostBillList[j].price;  //计费价格
         var rate_pricing = rateCostBillList[j].rate_pricing;  //费率ID
+        // logmsg("======rate_pricing=========" + rate_pricing)
 
         if (common.isNullOrEmpty(rate_pricing)) {
           throw '出错，计费结果的费率明细ID为空，请刷新后重试'
         }
         if (rate_line_currency_map.get(rate_pricing) == null) {
           var rate_line_data = $.queryService.select("tm_basic_line_rate").eq("id",rate_pricing).find();
+          // logmsg("======rate_line_data=========" + rate_line_data)
           if (!rate_line_data) {
-            rate_line_currency_map.put(id,rate_line_data)
-          }else {
             throw '出错，根据ID['+rate_pricing+']找不到对应费率明细，请联系管理员处理'
+          }else {
+            rate_line_currency_map.put(rate_pricing,rate_line_data)
+          }
+        }
+
+        if (common.isNullOrEmpty(bill_rate_item_code)) {
+          throw '出错，计费结果找不到费用名称，请刷新后重试'
+        }
+        if (!bill_rate_item_map.get(bill_rate_item_code)) {
+          var bill_rate_item_data = $.queryService.select("rate_item").eq("code",bill_rate_item_code).find();
+          if (!bill_rate_item_data) {
+            throw '出错，根据费用名称代码['+bill_rate_item_code+']找不到对应的费用名称，请联系管理员处理'
+          }else {
+            bill_rate_item_map.put(bill_rate_item_code,bill_rate_item_data)
           }
         }
 
         var shipmentCostMap = common.hashMap();
         shipmentCostMap.put("shipment_id",shipmentList[i].id);
         shipmentCostMap.put("shipment_no",shipmentList[i].shipment_no);
-        shipmentCostMap.put("rate_item",rate_item);
+        shipmentCostMap.put("rate_item",bill_rate_item_map.get(bill_rate_item_code).name);
         shipmentCostMap.put("cost",price);
         shipmentCostMap.put("execute_bu",execute_bu);//执行BU
         shipmentCostMap.put("currency",rate_line_currency_map.get(rate_pricing).currency);//币种
@@ -239,6 +267,9 @@ common.trina5BsBms = function($,shipmentList){
           shipmentList[i].currency = rate_head_check_map.get(ocean_rate_id);
         }
       }
+      //2.4、删除原费用明细
+      $.queryService.delete("tm_shipment_cost").eq("shipment_id",shipmentList[i].id).execute();
+      successShipmentNoList.add(shipmentList[i].shipment_no)
     }
   }
 
@@ -247,7 +278,8 @@ common.trina5BsBms = function($,shipmentList){
   //更新运单币种
   $.queryService.batchUpdate("tm_shipment",shipmentList,"currency");
   logmsg("==========trina5BsBms===========end===========")
-  errorShipmentMap.put("errorShipmentIdList",errorShipmentIdList);
-  errorShipmentMap.put("errorShipmentNoList",errorShipmentNoList);
-  return errorShipmentMap;
+  returnShipmentMap.put("errorShipmentIdList",errorShipmentIdList);
+  returnShipmentMap.put("errorShipmentNoList",errorShipmentNoList);
+  returnShipmentMap.put("successShipmentNoList",successShipmentNoList);
+  return returnShipmentMap;
 }
