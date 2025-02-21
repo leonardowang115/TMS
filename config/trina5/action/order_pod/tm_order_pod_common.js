@@ -166,6 +166,32 @@ actions.tm_pod_lotline_import_action = function ($,ns,request, response) {
     response.message ="success";
 }
 
+
+//pod关闭/打开
+actions.tm_lw_pod_lotline_open = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+
+    if (rows.length <= 0) {
+        throw '请勾选数据操作';
+    }
+
+    var ids_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        ids_list.add(row.id);
+    }
+
+    if (rows[0].pod_status=='unuploaded') {
+        //关闭
+        $.queryService.createUpdate("tm_lw_pod_lotline").in("id",ids_list).set("pod_status","closed").update();
+    }else {
+        // 打开
+        $.queryService.createUpdate("tm_lw_pod_lotline").in("id",ids_list).set("pod_status","unuploaded").update();
+    }
+    //返回信息
+    response.code = "none";
+    response.message ="success";
+}
 // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
 tasks.local_rta_over_three_days_send_email = function ($, taskContext, args) {
     // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知

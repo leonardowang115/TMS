@@ -90,7 +90,6 @@
             </form>
         </button>
         <button title="下载模板"  event="export" action="adaptExportTmp" permission="adaptExportTmp"  titleCode="button.Dowmload_template"  noSelection="true" queryFields="code" queryFieldsFrom="\tm_pod_lotline_import_sign" use="lw-button"/>
-
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -102,6 +101,26 @@
             ]]>
             </attribute>
         </button>
+        <button title="关闭"  use="lw-button" titleCode="button.lw_pod_lotline_closed" event="action" action="tm_lw_pod_lotline_open" permission="" afterActionEvents="tm_lw_pod_lot_line_search.refresh" dialogSize="tiny" confirmMessage="Confirm Close？">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tm_lw_pod_lot_line_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.pod_status != 'unuploaded' && row.pod_status != 'closed') {
+                    ena = false;
+                  }
+                  if(row.pod_status != rows[0].pod_status){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
+
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="Create Date" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
