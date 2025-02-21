@@ -148,7 +148,7 @@
                     ena = false;
                   }else{
                     rows.forEach(function(row){
-                      if(row.inco_term == 'FOB' || row.inco_term == 'FCA'){
+                      if(row.inco_term == 'FCA'){
                         ena = false;
                       }else if(row.transport_mode != '2'  && row.transport_mode != '3'){
                         ena = false;
