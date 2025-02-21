@@ -167,7 +167,7 @@ actions.tm_pod_lotline_import_action = function ($,ns,request, response) {
 }
 
 
-//pod关闭/打开
+//海外pod关闭/打开
 actions.tm_lw_pod_lotline_open = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
 
@@ -230,4 +230,114 @@ common.send_pod_not_upload_email=function ($,datas){
         content = content + "<h5>谢谢！</h5></body></html>"
         messageEmailService.send(title, content, email_list, null, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
     })
+}
+
+
+//海外pod上传pod-打开panel
+actions.tmPodLotLineUploadOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var weight_map = common.hashMap();
+    weight_map.put("sign_time",common.now());
+    weight_map.put("image_group",null);
+
+    if (rows.length <= 0) {
+        // throw '请勾选回单数据'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pod_lotline_verify"))
+    }
+    for (var i = 0; i < rows.length; i++) {
+        if (common.isNullOrEmpty(rows[i].sign_qty) || rows[i].sign_qty == 0) {
+            rows[i].sign_qty = rows[i].qty;
+        }
+    }
+    //构造panel的空数组数据
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'testData',
+        'value': {
+            rows: rows
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'testData.showDialog',
+        'rawEventData': 'data'
+    }))
+    var map1 = {
+        "name": "weightData",
+        "value": weight_map
+    };
+    response.appendData(map1);
+    response.appendCode('dataset');
+}
+
+//海外pod上传pod-确认按钮
+actions.tmPodLotUpload = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    logmsg("============aux============" + aux)
+    var testData = aux.testData.rows;
+    var rows = aux.rows;
+    var weightData = aux.weightData;
+    var sign_time = weightData.sign_time;
+    var image_group = weightData.image_group;
+    var upload_to_sign_time = 0;
+    var user = $.userName;
+    logmsg("============sign_time============" + sign_time)
+    logmsg("============image_group============" + image_group)
+
+    if (testData.length <= 0) {
+        // throw '出错，请刷新后重试'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_view_verify"))
+    }
+    if (common.isNullOrEmpty(sign_time)) {
+        // throw '请选择签收时间'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_verify"))
+    }else {
+        upload_to_sign_time = (parseFloat((new Date().getTime()) - (new Date(sign_time).getTime()))/(1000*60*60*24)).toFixed(2);
+        if (upload_to_sign_time < 0) {
+            // throw '签收时间不能晚于当前时间'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_mate_now_verify"))
+        }
+    }
+    if (common.isNullOrEmpty(image_group)) {
+        // throw '请上传图片'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_upload_verify"))
+    }else {
+        // 文件格式校验
+        var file_list = image_group.split('|');
+        for (var i = 0; i < file_list.length; i++) {
+            // 增加文件名不能有=号校验
+            var filename_check =  file_list[i].split('=');
+            if (filename_check.length > 2) {
+                // 文件名不能有=号
+                throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify1"))
+            }
+            var file_check = file_list[i].split('.');
+            if (file_check[file_check.length-1] != 'jpg' && file_check[file_check.length-1] != 'png' && file_check[file_check.length-1] != 'pdf' && file_check[file_check.length-1] != 'JPG' && file_check[file_check.length-1] != 'PNG' && file_check[file_check.length-1] != 'PDF') {
+                // throw '只能上传jpg/png/pdf类型的文件'
+                throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_upload_verify"))
+            }
+        }
+    }
+
+    for (var i = 0; i < testData.length; i++) {
+        var lot_line = testData[i];
+        if (common.isNullOrEmpty(lot_line.sign_qty) || lot_line.sign_qty == 0) {
+            // throw '请填写签收数量'
+            throw ($.getProject().getMessageSourceAccessor().getMessage("response.sign_qty_verify"))
+        }
+        if (common.isNullOrEmpty(lot_line.image_group)) {
+            lot_line.put("image_group",image_group);
+        }else {
+            lot_line.put("image_group",lot_line.image_group+"|"+image_group);
+        }
+        lot_line.put("pod_status","uploaded");
+        lot_line.put("sign_date",sign_time);
+        lot_line.put("pod_update",common.now());
+        lot_line.put("pod_update_user",user);
+        lot_line.put("upload_to_sign_time",upload_to_sign_time);
+    }
+    $.queryService.batchUpdate("tm_lw_pod_lotline", testData, "image_group","pod_status","sign_qty","sign_date","pod_update","pod_update_user","upload_to_sign_time");
+
+    response.code = 'none';
+    response.message = 'Upload completed.'
 }
