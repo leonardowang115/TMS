@@ -37,6 +37,59 @@
         				]]>
             </attribute>
         </button>
+        <button title="承运商变更" titleCode="" use="lw-button" event="action" action="tm_lw_pod_lotline_changeServ" dialogSize="tiny" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+          				var ena = true;
+          				var rows = $$.tm_lw_pod_lot_line_search.selection;
+          				if(rows.length <= 0){
+          					ena = false;
+          				}else{
+          					rows.forEach(function(row){
+          						if(row.pod_status != 'unuploaded' && row.pod_status != 'returned'){
+          							ena = false;
+          						}
+          					})
+          				}
+          				ena;
+        				]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="carrier" title="货代"  titleCode=""  use="lw-auto" valueField="name" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" dynamic="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="carrier_id,carrier"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                        md_carrier_query.zone = (case when '<%=$$.tm_lw_pod_lot_line_search.selection[0].zone%>' = 'EU' then '<%=$$.tm_lw_pod_lot_line_search.selection[0].zone%>' else md_carrier_query.zone end)
+                      ]]>
+                    </attribute>
+                </field>
+            </form>
+        </button>
+        <button title="批量更新签收日期" use="lw-button" event="action" titleCode="" action="tmPodSignDateUpdatePanelSubmit" dialogSize="tiny" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true ;
+                  var rows = $.selection;
+                    rows.forEach(function(row){
+                      if((row.pod_status != 'approved' && row.pod_status != 'returned' && row.pod_status != 'uploaded' && row.pod_status != 'submitted') || row.image_group==null || row.image_group=='' || row.image_group==undefined){
+                        ena = false;
+                      }
+                    })
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <field use="lw-date" width="120" name="sign_date" title="签收时间" type="datetime" titleCode="model.lw_pod_lotline.sign_date" required="true" ignoreNameCheck="true"/>
+            </form>
+        </button>
+        <button title="签收日期导入" event="action" action="adaptAction" titleCode="" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\tm_pod_lotline_import_sign,\tm_pod_lotline_import_action" dialogSize="small" use="lw-button" afterActionEvent="tm_lw_pod_lot_line_search.refresh">
+            <form use="lw-form">
+                <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
+            </form>
+        </button>
+        <button title="下载模板"  event="export" action="adaptExportTmp" permission="adaptExportTmp"  titleCode="button.Dowmload_template"  noSelection="true" queryFields="code" queryFieldsFrom="\tm_pod_lotline_import_sign" use="lw-button"/>
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -48,6 +101,113 @@
             ]]>
             </attribute>
         </button>
+        <button title="关闭"  use="lw-button" titleCode="button.lw_pod_lotline_closed" event="action" action="tm_lw_pod_lotline_open" permission="" afterActionEvents="tm_lw_pod_lot_line_search.refresh" dialogSize="tiny" confirmMessage="Confirm Close？">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tm_lw_pod_lot_line_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.pod_status != 'unuploaded' && row.pod_status != 'closed') {
+                    ena = false;
+                  }
+                  if(row.pod_status != rows[0].pod_status){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
+        <button title="上传POD" titleCode="button.obPodLotLineUploadOpenPanel" use="lw-button" event="action" action="tmPodLotLineUploadOpenPanel" dialogSize="small" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+          				var ena = true;
+          				var rows = $$.tm_lw_pod_lot_line_search.selection;
+          				if(rows.length <= 0){
+          					ena = false;
+          				}else{
+          					rows.forEach(function(row){
+          						if(row.pod_status != 'uploaded' && row.pod_status != 'unuploaded' && row.pod_status != 'returned'){
+          							ena = false;
+          						}
+          					})
+          				}
+          				ena;
+        				]]>
+            </attribute>
+        </button>
+        <button title="删除POD" titleCode="button.lw_pod_lotline_deletePOD" use="lw-button" event="action" action="tm_lw_pod_lotline_deletePOD" dialogSize="small" afterActionEvents="tm_lw_pod_lot_line_search.refresh" confirmMessage="Confirm Delete POD?">
+            <attribute name="enabledJs">
+                <![CDATA[
+          				var ena = true;
+          				var rows = $$.tm_lw_pod_lot_line_search.selection;
+          				if(rows.length <= 0){
+          					ena = false;
+          				}else{
+          					rows.forEach(function(row){
+          						if(row.pod_status != 'uploaded' && row.pod_status != 'returned'){
+          							ena = false;
+          						}
+          					})
+          				}
+          				ena;
+        				]]>
+            </attribute>
+        </button>
+        <button title="提交POD" titleCode="button.lw_pod_lotline_submitPOD" use="lw-button" event="action" action="tm_lw_pod_lotline_submitPOD" dialogSize="small" afterActionEvents="tm_lw_pod_lot_line_search.refresh" confirmMessage="Confirm Submit POD?">
+            <attribute name="enabledJs">
+                <![CDATA[
+          				var ena = true;
+          				var rows = $$.tm_lw_pod_lot_line_search.selection;
+          				if(rows.length <= 0){
+          					ena = false;
+          				}else{
+          					rows.forEach(function(row){
+          						if(row.pod_status != 'uploaded' && row.pod_status != 'returned'){
+          							ena = false;
+          						}
+          					})
+          				}
+          				ena;
+        		]]>
+            </attribute>
+        </button>
+        <button title="批量上传POD" titleCode="button.pod_lotline_batch_upload" event="action" action="tm_pod_lotline_batch_upload" noSelection="true" dialogSize="small" use="lw-button" afterActionEvent="tm_lw_pod_lot_line_search.refresh">
+            <form use="lw-form">
+                <field name="sign_time" title="签收日期" use="lw-date" type="datetime" colspan="12" required="true" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.eventdate" dynamic="true">
+                    <attribute name="defaultJs">
+                        <![CDATA[
+                        var ss = $.sign_date;
+                        if(ss == null || ss == undefined || ss == ''){
+                          ss = new Date();
+                        }
+                        ss;
+                      ]]>
+                    </attribute>
+                </field>
+                <field name="file" use="lw-upload-file" title="Excel文件" titleCode="model.lw_pod_lotline.image_group" height="80" ignoreNameCheck="true" multiple="true"/>
+            </form>
+        </button>
+        <button title="批量上传POD(集装箱号)" titleCode="button.pod_lotline_batch_upload_by_container" event="action" action="tm_pod_lotline_batch_upload_by_containerNo" noSelection="true" dialogSize="small" use="lw-button" afterActionEvent="tm_lw_pod_lot_line_search.refresh">
+            <form use="lw-form">
+                <field name="sign_date" title="签收日期" use="lw-date" type="datetime" colspan="12" required="true" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.eventdate" dynamic="true">
+                    <attribute name="defaultJs">
+                        <![CDATA[
+                            var ss = $.sign_date;
+                            if(ss == null || ss == undefined || ss == ''){
+                              ss = new Date();
+                            }
+                            ss;
+                        ]]>
+                    </attribute>
+                </field>
+                <field name="file" use="lw-upload-file" title="Excel文件" titleCode="model.lw_pod_lotline.image_group" height="80" ignoreNameCheck="true" multiple="true"/>
+            </form>
+        </button>
+
+
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="Create Date" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -155,5 +315,57 @@
         <field use="lw-list-label" width="100" name="approved_user_label" title="审核人" titleCode="model.tm_lw_pod_lot_line_search.approved_user"/>
     </list>
     <paging use="lw-paging" />
+    <lw-panel name="testData" use="lw-panel" isDialog="true" query="node_lines" dialogSize="large" datasetName="testData">
+        <dataset name="testData" create="true" multiRows="true"/>
+        <dataset name="weightData" create="true"/>
+        <div use="lw-tabs" >
+            <form use="lw-form" title="POD信息"  titleCode="layout.pod_info"  >
+                <div use="lw-row">
+                    <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" datasetName="testData" colspan="16">
+                        <list name="testData" use="lw-list" multiple="false" index="false" title="POD照片" titleCode="model.lw_pod_lotline.testData" viewColumn="false" editColumn="false" datasetName="testData" height="300">
+                            <field use="lw-list-label" width="90" name="leave_time" title="发货时间" type="date" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.leavetime"/>
+                            <field use="lw-list-label" width="80" name="warehouse" title="发货仓库" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.warehouse"/>
+                            <field use="lw-list-label" width="80" name="pod_no" title="货单编号" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.pod_no"/>
+                            <field use="lw-list-label" width="80" name="lot_no" title="柜号" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.lotno"/>
+                            <field use="lw-list-label" width="80" name="type" title="销售料号" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.type"/>
+                            <field use="lw-list-label" width="70" name="power" title="组件功率" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.power" />
+                            <field use="lw-list-label" width="70" name="total_vol" title="瓦数" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.totalvol"/>
+                            <field use="lw-list-label" width="70" name="qty" title="出库数量" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.item_number"/>
+                            <field use="lw-list-number" width="100" name="sign_qty" title="签收数量" ignoreNameCheck="true" enabledJs="true" required="true " titleCode="model.lw_pod_lotline.sign_qty" >
+                                <attribute name="columnStyleJs">
+                                    <![CDATA[
+                                      var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+                                      style;
+                                    ]]>
+                                </attribute>
+                            </field>
+                        </list>
+                        <paging use="lw-paging" />
+                    </layout>
+                    <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="8" query="tm_lw_pod_lotline" datasetName="weightData" >
+                        <form use="lw-form" datasetName="weightData">
+                            <field name="sign_time" title="签收日期" use="lw-date" type="datetime" colspan="24" required="true" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.eventdate"/>
+                            <field name="image_group" title="文件" use="lw-upload-file" colspan="12" required="true" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.image_group" multiple="true"/>
+                        </form>
+                    </layout>
+                </div>
+            </form>
+        </div>
+        <toolbar use="lw-toolbar">
+            <button name="testDataSubmit" title="确认" titleCode="button.testDataSubmit" use="lw-button" event="action" action="tmPodLotUpload" afterActionEvents="testData.hidePanel,tm_lw_pod_lot_line_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        testData:$$.testData,
+                        rows:$$.tm_lw_pod_lot_line_search.selection,
+                        weightData:$$.weightData
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="testDataCancel" title="取消" titleCode="button.testDataCancel"  use="lw-button" rawEvent="testData.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 
 </layout>
