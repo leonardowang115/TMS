@@ -144,7 +144,7 @@ httpHandlers.tm_user_delete = function($, httpRequest, httpResponse) {
         data.put("bizmsg", '成功');
         data.put("bizcode", 10000);
         var response_data = common.toJson(data)
-        logmsg("=========json=========" + response_data);;
+        logmsg("=========json=========" + response_data);
     } catch (e) {
         //构造返回数据
         data.put("bizmsg", e);
