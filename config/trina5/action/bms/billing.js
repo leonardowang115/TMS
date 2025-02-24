@@ -1,3 +1,9 @@
+// var ActionContext = Java.type('logwire.web.service.ActionContext');
+// var TaskContext = Java.type("logwire.web.service.task.TaskContext");
+// var RateContent = Java.type("logwire.web.service.bms.RateContent");
+// var RateTask = Java.type("logwire.web.service.bms.batch.RateTask");
+// var RateCache = Java.type("logwire.web.service.bms.cache.RateCache");
+
 function logmsg(msg) {
     common.getLogger("**********billing.js**********").info(msg);
 }
@@ -203,8 +209,7 @@ common.trina5BsBms = function($,shipmentList){
       }
     }
 
-    // var bms_return = $.getSpringBean("rateActionProvider").rate($, "TBU计费事务", id, false)
-    var bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id);
+    var bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, false);
     logmsg("======bms_return=========" + bms_return)
     var rateCostBillList = $.queryService.select("rate_cost_bill").eq("bill_id",id).findAll();
     logmsg("======rateCostBillList=========" + rateCostBillList)
