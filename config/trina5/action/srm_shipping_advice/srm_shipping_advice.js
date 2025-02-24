@@ -22,11 +22,14 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
                  //判断提货地是否存在(详细地址)12/03
-                var orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
-                if(orgLocation.size()==0){
-                    var args= [number,row.dest_detail];
-                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest", args, "默认内容");
-                }
+                 var orgLocation;
+                 if(row.dest_detail!=null && row.dest_detail!=""){
+                     orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
+                    if(orgLocation.size()==0){
+                        var args= [number,row.dest_detail];
+                      throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest", args, "默认内容");
+                    }
+                 }
                 //根据销字段售路径截取第一个“-”前面的做为账套(发货通知增加账套字段)
                 var newAcSet;
                 if(row.sales_route!=null && row.sales_route!=""){
@@ -34,13 +37,15 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                     row.put("new_ac_set",newAcSet);
                 }
                 //查询联系人
-                var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
+                if(orgLocation.size()>0){
+                    var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
                     row.put("dest_id",orgLocation.get(0).id);
                     row.put("dest_name",orgLocation.get(0).name);
                     row.put("dest_detail",row.dest_detail);
                     row.put("dest_contact",contList.size()==0?"":contList.get(0).name);
                     row.put("phone",contList.size()==0?"":contList.get(0).phone);
                     row.put("email",contList.size()==0?"":contList.get(0).email);
+                }
                 var totleVolume=0,totleWeight=0;totlePlastic=0;
                 var lineMap=common.hashMap();//明细map
                 lineMap.put("rows",line);
@@ -107,18 +112,21 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                  throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.repeat", args, "默认内容"); 
             } else{
                  //判断提货地是否存在(详细地址)12/03
-                 var orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
-                 if(orgLocation.size()==0){
-                    var args= [number,row.dest_detail];
-                   throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest", args, "默认内容"); 
-                 }
+                 var orgLocation;
+                 if(row.dest_detail!=null && row.dest_detail!=""){ 
+                     orgLocation = $.queryService.select("md_location").eq("description",row.dest_detail).findAll();
+                    if(orgLocation.size()==0){
+                        var args= [number,row.dest_detail];
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest", args, "默认内容"); 
+                    }
+                }
                 //查询联系人
               /*var contList =$.queryService.select("md_contact").eq("location_id",orgLocation.get(0).id).findAll();
                  row.put("dest_contact",contList.size()==0?"":contList.get(0).name);
                  row.put("phone",contList.size()==0?"":contList.get(0).phone);
                  row.put("email",contList.size()==0?"":contList.get(0).email);*/
-                 row.put("dest_id",orgLocation.get(0).id);
-                 row.put("dest_name",orgLocation.get(0).name);
+                 row.put("dest_id",orgLocation.size()>0?orgLocation.orgLocation.get(0).id:"");
+                 row.put("dest_name",orgLocation.size()>0?orgLocation.get(0).name:"");
                  row.put("dest_detail",row.dest_detail);
              var totleVolume=0,totleWeight=0;totlePlastic=0;
                 insertMap.put("header",row);//头
