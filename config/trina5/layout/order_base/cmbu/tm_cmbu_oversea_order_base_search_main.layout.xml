@@ -505,6 +505,7 @@
                        ]]>
                     </attribute>
                 </field>
+<!--
                 <field use="lw-text" width="120" name="eflow" title="eflow" colspan="6" labelWidth="90px" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
@@ -519,6 +520,7 @@
                        ]]>
                     </attribute>
                 </field>
+-->
                 <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" caseSensitive="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
@@ -606,6 +608,7 @@
                        ]]>
                     </attribute>
                 </field>
+<!--
                 <field name="quotation_form" title="报价形式" use="lw-select" category="quotation_form" colspan="6" labelWidth="90px" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
@@ -620,6 +623,7 @@
                        ]]>
                     </attribute>
                 </field>
+-->
                 <field name="business_type" title="业务类型" use="lw-select" category="business_type" colspan="6" labelWidth="90px" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
