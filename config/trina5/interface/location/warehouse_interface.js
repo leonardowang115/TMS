@@ -1,5 +1,5 @@
 /**
-* 仓库库区--》仓库库位信息同步
+* 仓库库区--》仓库库区信息同步
 * 描述: 1、WMS->TMS; wms系统把仓库地址信息同步到TMS系统
 * @param $
 * @auth hss 20241106
@@ -15,7 +15,7 @@ httpHandlers.warehouse_address = {
         try {
           $.doInNewTransaction(function (status) {
             var map = common.hashMap();
-            //获取上游IPAAS传输过来的仓库库位信息
+            //获取上游IPAAS传输过来的仓库库区信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
             //增加报文原始信息存储
@@ -95,7 +95,7 @@ httpHandlers.warehouse_address = {
                      warehouseId = locationList.get(0).id
                   }
 
-                  //新增库位信息
+                  //新增库区信息
                   wmsMap.put("type","warehouse_area"); //仓库类别:库区(warehouse_area)
                   wmsMap.put("code",PutawayZone); //库区编码
                   wmsMap.put("name",descr); //库区名称
@@ -126,7 +126,7 @@ httpHandlers.warehouse_address = {
               warehouseIdu = locationList.get(0).id
            }
 
-             //更新库位信息
+             //更新库区信息
              wmsMap.put("type","warehouse_area"); //仓库类别:库区(warehouse_area)
              wmsMap.put("code",PutawayZone); //库区编码
              wmsMap.put("name",descr); //库区名称
