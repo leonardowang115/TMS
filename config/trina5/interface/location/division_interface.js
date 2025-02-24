@@ -117,6 +117,7 @@ httpHandlers.china_district_division = {
         } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             respData = common.division_return("400", e, "fail");
+            httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
         }
         //调用过公共日志接口方法
@@ -215,6 +216,7 @@ httpHandlers.province_division = {
         } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
              respData = common.division_return("400", e, "fail");
+            httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
@@ -314,6 +316,7 @@ httpHandlers.country_division = {
         } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             respData = common.division_return("400", e, "fail");
+            httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
         }
        //调用过公共日志接口方法

@@ -119,7 +119,7 @@
         <string length="200" name="port_of_dest_location_id" titleCode="model.tm_shipment.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="目的港ID"/>
         <string length="200" name="port_of_dest_location_name" titleCode="model.tm_shipment.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
         <string length="200" name="m_pol" titleCode="model.tm_shipment.m_pol" nullable="true" primaryKey="false" verboseName="MPOL"/>
-        <string length="200" name="multimodal_transport" titleCode="model.tm_shipment.multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
+        <choice choicesCategory="multimodal_transport" length="200" name="multimodal_transport" titleCode="model.tm_shipment.multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
         <string length="200" name="transifer_location_id" titleCode="model.tm_shipment.transifer_location_id" nullable="true" primaryKey="false" verboseName="多式联运中转地ID"/>
         <string length="200" name="transifer_location" titleCode="model.tm_shipment.transifer_location" nullable="true" primaryKey="false" verboseName="多式联运中转地"/>
         <string length="200" name="container_pickup_loc_id" titleCode="model.tm_shipment.container_pickup_loc_id" nullable="true" primaryKey="false" verboseName="提货港编码"/>

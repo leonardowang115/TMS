@@ -203,6 +203,7 @@ httpHandlers.srm_to_tms_rate= {
              respData.put("code","400");
              respData.put("data",'');
              respData.put("msg",'调用失败:'+e);
+            httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
@@ -406,6 +407,7 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap) {
       if(code == "目的港单柜费用"){ gkMap.put("dest_per_container", map.price)
       }else if(code == "目的港单票费用"){ gkMap.put("dest_per_bl", map.price)
       }else if(code == "目的港拖车费用"){ gkMap.put("dest_trailer_fees", map.price)
+      }else if(code == "目的港拖车单票"){ gkMap.put("dest_trailer_per", map.price)
       }
    }
 }

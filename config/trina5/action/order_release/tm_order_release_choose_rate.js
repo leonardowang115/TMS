@@ -590,12 +590,14 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
             .set("trailer_rate_label", rows[0].rate_geo_desc)//海国际拖车费率标号
             .set("carrier",rows[0].carrier)//承运商
             .set("carrier_id",rows[0].carrier_id)
+            .set("multimodal_transport",rows[0].multimodal_transport)
             .update()
     }else{
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
             .set("trailer_rate_id", rows[0].id)//海国际拖车费率
             .set("trailer_rate_name", rows[0].rate_mark)//海国际拖车费率
             .set("trailer_rate_label", rows[0].rate_geo_desc)//海国际拖车费率标号
+            .set("multimodal_transport",rows[0].multimodal_transport)
             .update()
     }
     response.message="选中成功"
@@ -986,6 +988,7 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             order_release.trailer_rate_label=rate_list[0].rate_geo_desc
             order_release.carrier=rate_list[0].carrier
             order_release.carrier_id=rate_list[0].carrier_id
+            order_release.multimodal_transport=rate_list[0].multimodal_transport
         }
         return rate_list
     }else{
@@ -1013,6 +1016,7 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             order_release.trailer_rate_id=rate_list[0].id
             order_release.trailer_rate_name=rate_list[0].rate_mark
             order_release.trailer_rate_label=rate_list[0].rate_geo_desc
+            order_release.multimodal_transport=rate_list[0].multimodal_transport
         }
         return rate_list
     }

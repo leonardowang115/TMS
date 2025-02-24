@@ -223,7 +223,14 @@
         <item title="车型装载配置" link="/l/md_model_load_configQuerySearch"/>
         <item title="项目信息管理" link="/l/md_project_search"/>
         <item title="舱保配额" link="/l/tm_cabin_allowance_search"/>
-         <item title="基础费率" link="/l/tm_basic_rate_search"/>
+        <menu title="费率管理" icon="address-book" order="10">
+            <item title="基础费率" link="/l/tm_basic_rate_search"/>
+            <item title="国内陆运费率" link="/l/tm_domestic_land_rate_search"/>
+            <item title="国际拖车费率" link="/l/tm_international_trailer_rate_search"/>
+            <item title="国际起运港杂费" link="/l/tm_international_port_rate_search"/>
+            <item title="国际运费(海陆空)" link="/l/tm_international_transport_rate_search"/>
+            <item title="国际目的港费用" link="/l/tm_international_dest_port_rate_search"/>
+        </menu>
     </menu>
     <!--<menu title="系统管理" icon="list" order="10">
         <item title="用户管理" link="/l/userSearch"/>

@@ -97,7 +97,7 @@
         <string length="200" name="f_pod" titleCode="model.tm_order_release.f_pod" nullable="true" primaryKey="false" verboseName="驳船目的港"/>
         <string length="200" name="m_vsl_voy" titleCode="model.tm_order_release.m_vsl_voy" nullable="true" primaryKey="false" verboseName="船名船次"/>
         <string length="200" name="m_pol" titleCode="model.tm_order_release.m_pol" nullable="true" primaryKey="false" verboseName="MPOL"/>
-        <string length="200" name="multimodal_transport" titleCode="model.tm_order_release.multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
+        <choice choicesCategory="multimodal_transport" length="200" name="multimodal_transport" titleCode="model.tm_order_release.multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
         <string length="200" name="transifer_location_id" titleCode="model.tm_order_release.transifer_location_id" nullable="true" primaryKey="false" verboseName="多式联运中转地ID"/>
         <string length="200" name="transifer_location" titleCode="model.tm_order_release.transifer_location" nullable="true" primaryKey="false" verboseName="多式联运中转地"/>
      <!-- 运输信息 -->

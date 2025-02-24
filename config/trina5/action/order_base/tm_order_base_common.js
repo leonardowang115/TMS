@@ -2061,7 +2061,7 @@ actions.tm_batch_update_ac_set = function($,namespace, request, response) {
         .set("ac_set", ac_set).update()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tmBatchUpdateNewAcSetPanelSubmit.success");
 }
-/*基础订单明细-批量更新账套*/
+/*基础订单明细-批量更新账套打开panel*/
 actions.tm_batch_update_new_ac_set_open = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var aux = request.body.aux;
@@ -2071,6 +2071,11 @@ actions.tm_batch_update_new_ac_set_open = function($,namespace, request, respons
     logmsg("===========selectAll==========" + selectAll);
     if (rows.length>1){
         rows[0].new_ac_set=""
+        rows[0].ac_set=""
+        rows[0].gd_no=""
+        rows[0].volume=""
+        rows[0].weight=""
+        rows[0].sales_route=""
     }
     rows.forEach(function (row) {
         if (row.scp_deleted=='Y'){
@@ -2094,24 +2099,81 @@ actions.tm_batch_update_new_ac_set_open = function($,namespace, request, respons
         'rawEventData': 'data'
     }))
 }
-//基础订单明细-批量更新账套
+//基础订单明细-批量更新账套等
 actions.tmBatchUpdateNewAcSetPanelSubmit = function($,namespace, request, response) {
     var aux = request.body.aux;
     var rows=aux.rows
     var BatchUpdateNewAcSetPanel=aux.BatchUpdateNewAcSetPanel
-    if (common.isNullOrEmpty(BatchUpdateNewAcSetPanel.new_ac_set)){
+    if (common.isNullOrEmpty(BatchUpdateNewAcSetPanel.new_ac_set) && rows.length==1){
         //throw '账套必填！'
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmBatchUpdateNewAcSetPanelSubmit.new_ac_set_not_empty");
+    }
+    if (common.isNullOrEmpty(BatchUpdateNewAcSetPanel.ac_set)  && rows.length==1){
+        //throw '结算公司必填！'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_batch_update_ac_set.ac_set_not_empty");
     }
     logmsg("=======new_ac_set========" + BatchUpdateNewAcSetPanel.new_ac_set);
     var obl_id_list=common.arrayList()
     rows.forEach(function (row){
         obl_id_list.add(row.id)
     })
+    var update_map=common.hashMap(
+        "gd_no",BatchUpdateNewAcSetPanel.gd_no,
+        "weight",BatchUpdateNewAcSetPanel.weight,
+        "volume",BatchUpdateNewAcSetPanel.volume,
+        "ac_set",BatchUpdateNewAcSetPanel.ac_set,
+        "new_ac_set",BatchUpdateNewAcSetPanel.new_ac_set,
+        "sales_route",BatchUpdateNewAcSetPanel.sales_route
+    )
+    var update= $.queryService.createUpdate("tm_order_base_line").in("id", obl_id_list)
     logmsg("=======order_base_list========" + obl_id_list);
-
-    $.queryService.createUpdate("tm_order_base_line").in("id", obl_id_list)
-        .set("new_ac_set", BatchUpdateNewAcSetPanel.new_ac_set).update()
+    for (var key in update_map) {
+        if (obl_id_list.size() > 1) {
+            if (!common.isNullOrEmpty(update_map[key])) {
+                update.set(key,update_map[key]);
+            }
+        }else {
+            update.set(key,update_map[key]);
+        }
+    }
+    update.update()
+    //批量更新运输订单明细和运单明细
+    var orl_list=$.queryService.select("tm_order_release_line").in("order_base_line_id",obl_id_list).findAll("id")
+    if(orl_list.size()>0){
+        var orl_id_list=common.arrayList()
+        orl_list.forEach(function (orl){
+            orl_id_list.add(orl.id)
+        })
+        var update1=$.queryService.createUpdate("tm_order_release_line").in("id", orl_id_list)
+        for (var key in update_map) {
+            if (obl_id_list.size() > 1) {
+                if (!common.isNullOrEmpty(update_map[key])) {
+                    update1.set(key,update_map[key]);
+                }
+            }else {
+                update1.set(key,update_map[key]);
+            }
+        }
+        update1.update()
+    }
+    var spl_list=$.queryService.select("tm_shipment_line").in("order_base_line_id",obl_id_list).findAll("id")
+    if(spl_list.size()>0){
+        var spl_id_list=common.arrayList()
+        spl_list.forEach(function (spl){
+            spl_id_list.add(spl.id)
+        })
+        var update2=$.queryService.createUpdate("tm_shipment_line").in("id", spl_id_list)
+        for (var key in update_map) {
+            if (obl_id_list.size() > 1) {
+                if (!common.isNullOrEmpty(update_map[key])) {
+                    update2.set(key,update_map[key]);
+                }
+            }else {
+                update2.set(key,update_map[key]);
+            }
+        }
+        update2.update()
+    }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tmBatchUpdateNewAcSetPanelSubmit.success");
 }
 
@@ -2764,8 +2826,12 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
       //'结算公司不能为空'
       throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoACSet");
     }
-    if (tmOrderBaseLines[0].ac_set != tmOrderBaseLines[k].ac_set) {
+    /*if (tmOrderBaseLines[0].ac_set != tmOrderBaseLines[k].ac_set) {
       throw '勾选的明细数据中结算公司不一致，不能合并发放'
+    }*/
+    if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].weight)) {
+          //'重量不能为空'
+          throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoweight");
     }
     // else {
     //   if (tmOrderBaseLines[k].ac_set != 'TCZ[N]' && tmOrderBaseLines[k].ac_set != 'TST[N]') {

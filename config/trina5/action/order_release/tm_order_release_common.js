@@ -580,6 +580,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("ams_no",row.ams_no) //AMS单号
     shipment_map.put("log_work_group",row.log_work_group) //物流工作组
     shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
+    shipment_map.put("multimodal_transport",row.multimodal_transport) //多式联运
     return shipment_map
 }
 //运输订单-取消调度
@@ -916,6 +917,8 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("equipment",or_line.equipment);//箱型车型
             sl_map.put("sales_route",or_line.sales_route);//销售路径
             sl_map.put("new_ac_set",or_line.new_ac_set);//账套
+            sl_map.put("ac_set",or_line.ac_set);//结算公司
+            sl_map.put("gd_no",or_line.gd_no);//关单号
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();

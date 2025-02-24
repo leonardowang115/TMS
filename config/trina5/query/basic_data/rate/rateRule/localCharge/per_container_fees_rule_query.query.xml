@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="per_container_fees_rule_query" model="tm_basic_line_rate" sql="cost_type = '起运港单柜费用'">
+  <join fetch="id,srm_id,execute_bu,rate_mark,rate_name,rate_geo_desc,carrier_id,carrier_code,carrier,effective_date,expiration_date,equipment_id,equipment,currency" localKey="basic_rate_id" model="tm_basic_rate" name="head" referKey="id" title="费率头"/>
+</query>
