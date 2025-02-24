@@ -19,6 +19,7 @@
                     </attribute>
                 </button>
                 <button title="回退发货通知明细" titleCode="button.tm_cmbu_oversea_order_base_search_line.tm_back_shipment_advice_lines" use="lw-button" event="action" action="tm_back_shipment_advice_lines" afterActionEvents="line1.refresh,tm_cmbu_oversea_order_base_search_head.refresh"/>
+<!--
                 <button title="批量更新结算公司" titleCode="button.tm_cmbu_oversea_order_base_search_line.tm_batch_update_sp_lines_open" use="lw-button" event="action" action="tm_batch_update_sp_lines_open" afterActionEvents="">
                     <attribute name="auxJs">
                         <![CDATA[
@@ -30,7 +31,8 @@
                         ]]>
                     </attribute>
                 </button>
-                <button title="批量更新账套" titleCode="button.tm_cmbu_oversea_order_base_search_line.tm_batch_update_new_ac_set_open" use="lw-button" event="action" action="tm_batch_update_new_ac_set_open" dialogSize="small" afterActionEvents="" >
+-->
+                <button title="批量更新账套等" titleCode="button.tm_cmbu_oversea_order_base_search_line.tm_batch_update_new_ac_set_open" use="lw-button" event="action" action="tm_batch_update_new_ac_set_open" dialogSize="small" afterActionEvents="" >
                     <attribute name="auxJs">
                         <![CDATA[
                           var aux = {
