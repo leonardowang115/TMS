@@ -32,6 +32,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("container_no",aux.container_no);  //箱号
         update_map.put("seal_no",aux.seal_no); //封号
+        update_map.put("tare_weight",aux.tare_weight); //皮重
         update_map.put("empty_container_address",aux.empty_container_address); //提空箱地点
         update_map.put("empty_container_finish_time",aux.empty_container_finish_time); //提空箱时间
     }else if (aux.ship_event_code == 'truck_arrive') { //已到厂
@@ -86,6 +87,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 event_update_map.put("driver_tel",shipment_list[i].driver_tel);
                 event_update_map.put("container_no",aux.container_no);
                 event_update_map.put("lead_seal_number",aux.seal_no);
+                event_update_map.put("tare_weight",aux.tare_weight);
                 event_update_map.put("pickup_empty_box_time",aux.empty_container_finish_time);
                 event_update_map.put("pickup_empty_box_place",aux.empty_container_address);
             }else if(aux.ship_event_code == 'truck_vehicle_dispatching'){ //派车
@@ -150,6 +152,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                     "driver_tel",aux.driver_tel,
                     "container_no",aux.container_no,
                     "seal_no",aux.seal_no,
+                    "tare_weight",aux.tare_weight,
                     "empty_container_finish_time",aux.empty_container_finish_time,
                     "empty_container_address",aux.empty_container_address
                 )
@@ -684,6 +687,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
         var container_no = header.container_no; //集装箱号
         var pallets = header.pallets; //托数
         var seal_no = header.seal_no; //铅封号
+        var tare_weight = header.tare_weight; //皮重
         var empty_container_finish_time = header.empty_container_finish_time; //实际提箱时间
         var empty_container_address = header.empty_container_address; //实际提箱地点
         interface_list.add(header);
@@ -785,6 +789,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
                 aux1.put("ship_event_code","empty_equipment_dispatched");
                 aux1.put("container_no",container_no);  //箱号
                 aux1.put("seal_no",seal_no); //封号
+                aux1.put("tare_weight",tare_weight); //皮重
                 aux1.put("empty_container_address",empty_container_address); //提箱地点
                 aux1.put("empty_container_finish_time",empty_container_finish_time); //提箱时间
                 common.tm_sp_update_progress($,check_ship_list,aux1,"import");
@@ -811,6 +816,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
                 aux1.put("ship_event_code","empty_equipment_dispatched");
                 aux1.put("container_no",container_no);  //箱号
                 aux1.put("seal_no",seal_no); //封号
+                aux1.put("tare_weight",tare_weight); //皮重
                 aux1.put("empty_container_address",empty_container_address); //提箱地点
                 aux1.put("estimated_pickup_time",empty_container_finish_time); //提箱时间
                 for (var k = 0; k < check_ship_list.length; k++) {
