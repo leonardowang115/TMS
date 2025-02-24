@@ -157,7 +157,7 @@ httpHandlers.srm_to_tms_rate= {
                detailMap.put("equipment",equipment);//车型/箱型
                detailMap.put("price",aux.price);//价格
                detailMap.put("currency",aux.currency);//币种
-               detailMap.put("pricing_method",aux.pricingMethod);//计价方式
+               detailMap.put("custom_arg1",aux.pricingMethod);//计价方式
                detailMap.put("data_source","SRM");//数据来源
                detailMap.put("basic_rate_id",mianId);//主表关联
                detailMap.put("code",equipment==""?costType:equipment);//所有箱型和类型

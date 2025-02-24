@@ -44,29 +44,15 @@
       <lw-empty colspan="24"/>
     </lw-form>
   </lw-tabs>
- <!--联系人-->
+
   <div use="lw-row">
     <list multiple="true" name="cost" height="200" use="lw-item-list" title="费率明细" >
-        <!-- <lw-list-text name="code"  title="箱型/车型" titleCode="layout.tm_international_trailer_rate_page.field.code"  labelWidth="90px" colspan="6" required="false" enabledJs="false" >
-         <attribute name="titleJs">
-                <![CDATA[
-                	var title =  "箱型/车型";
-                  var rateName = $.rate_name;
-                  if(rateName=="国内陆运费率" || rateName=="国际拖车费率"){
-                     title =  "箱型/车型"
-                  }else{
-                    title =  "费用类型"
-                  }
-                  console.log(title);
-		             title;
-                ]]>
-          </attribute>
-        </lw-list-text> -->
+
         <lw-list-text name="cost_type" title="费用类型" titleCode="layout.tm_international_trailer_rate_page.field.cost_type" labelWidth="90px" colspan="6" required="false"/>
         <lw-list-text name="equipment" title="箱型/车型" titleCode="layout.tm_international_trailer_rate_page.field.equipment" labelWidth="90px" colspan="6" required="false"/>
         <lw-list-text name="price" title="价格" titleCode="layout.tm_international_trailer_rate_page.field.price" labelWidth="90px" colspan="6" required="false"/>
         <lw-list-label name="currency" title="币种" titleCode="layout.tm_international_trailer_rate_page.field.currency" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.tm_international_trailer_rate_page.code" visibleJs="false"/>
-        <lw-list-text name="pricing_method" title="计价方式" titleCode="layout.tm_international_trailer_rate_page.field.pricing_method" labelWidth="90px" colspan="6" required="false"/>
+        <lw-list-text name="custom_arg1" title="计价方式" titleCode="layout.tm_international_trailer_rate_page.field.custom_arg1" labelWidth="90px" colspan="6" required="false"/>
 
     </list>
   </div>
