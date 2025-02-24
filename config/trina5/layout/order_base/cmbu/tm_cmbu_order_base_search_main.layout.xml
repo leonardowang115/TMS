@@ -836,7 +836,7 @@
         <dataset name="oblBatchUpdatePanel" create="true"/>
         <lw-card title="" colspan="24">
             <lw-form datasetName="oblBatchUpdatePanel" height="400" rowSpanNames="id">
-                <field name="sour__name" title="费率始发地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                <field name="sour__name" title="费率始发地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" restriction = " md_location.type != 'port'">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="source_location_id,sour__name"/>
