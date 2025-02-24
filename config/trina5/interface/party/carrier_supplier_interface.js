@@ -111,6 +111,7 @@ httpHandlers.customer_supplier_basic= {
              respData.put("code","400");
              respData.put("MessageType",'faile');
              respData.put("Message",'调用失败:'+e);
+            httpResponse.addHeader('Content-Type', 'application/json'); 
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法

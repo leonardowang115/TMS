@@ -92,6 +92,7 @@ httpHandlers.port_address = {
             //构造返回数据
              respData.put("code","400");
              respData.put("msg","操作失败"+e);
+            httpResponse.addHeader('Content-Type', 'application/json'); 
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法

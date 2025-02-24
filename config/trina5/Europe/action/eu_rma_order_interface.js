@@ -69,6 +69,7 @@ httpHandlers.hih_to_tms_order_status= {
              respData.put("code","400");
              respData.put("data",'faile');
              respData.put("msg",'调用失败:'+e);
+            httpResponse.addHeader('Content-Type', 'application/json'); 
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
@@ -203,6 +204,7 @@ httpHandlers.wms_to_tms_rma_order= {
             respData.put("code","400");
             respData.put("data",'faile');
             respData.put("msg",'调用失败:'+e);
+           httpResponse.addHeader('Content-Type', 'application/json');  
            httpResponse.writer.println(common.toJson(respData));
        }
     //调用过公共日志接口方法

@@ -171,6 +171,7 @@ httpHandlers.warehouse_address = {
              dataMap.put("msg","fail");
              dataMap.put("data",e);
             respData.put("result", dataMap);
+            httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法

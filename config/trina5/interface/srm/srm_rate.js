@@ -203,6 +203,7 @@ httpHandlers.srm_to_tms_rate= {
              respData.put("code","400");
              respData.put("data",'');
              respData.put("msg",'调用失败:'+e);
+            httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
