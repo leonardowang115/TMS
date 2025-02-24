@@ -891,10 +891,15 @@
             <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="reservoir_area_data.hidePanel" fixed="right"/>
         </toolbar>
     </lw-panel>
-    <lw-panel name="BatchUpdateNewAcSetPanel" use="lw-panel" dialogTitle="批量更新账套" isPanel="true" isDialog="true" query="tm_order_base_line_query" dialogSize="tiny" datasetName="BatchUpdateNewAcSetPanel">
+    <lw-panel name="BatchUpdateNewAcSetPanel" use="lw-panel" dialogTitle="批量更新账套等" isPanel="true" isDialog="true" query="tm_order_base_line_query" dialogSize="small" datasetName="BatchUpdateNewAcSetPanel">
         <dataset name="BatchUpdateNewAcSetPanel" create="true"/>
         <lw-form datasetName="BatchUpdateNewAcSetPanel" height="400" rowSpanNames="id">
+            <field width="100" name="gd_no" title="关单号" use="lw-text" ignoreNameCheck="true" enabledJs="true"/>
+            <field width="100" name="weight" title="重量" use="lw-text" ignoreNameCheck="true" enabledJs="true"/>
+            <field width="100" name="volume" title="体积" use="lw-text" ignoreNameCheck="true" enabledJs="true"/>
+            <field width="100" name="ac_set" title="结算公司" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="ac_set" template="${code}"/>
             <field width="100" name="new_ac_set" title="账套" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="new_ac_set" template="${code}"/>
+            <field width="100" name="sales_route" title="交易路径" use="lw-text" ignoreNameCheck="true" enabledJs="true"/>
         </lw-form>
         <toolbar use="lw-toolbar">
             <button name="BatchUpdateNewAcSetPanelSubmit" title="确认" use="lw-button" event="action" action="tmBatchUpdateNewAcSetPanelSubmit" afterActionEvents="BatchUpdateNewAcSetPanel.hidePanel,line1.refresh" fixed="right" noSelection="true">

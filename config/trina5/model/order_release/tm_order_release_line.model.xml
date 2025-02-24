@@ -97,6 +97,8 @@
         <string length="200" name="equipment" titleCode="model.tm_order_release_line.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
         <string length="200" name="new_ac_set" titleCode="model.tm_order_release_line.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
         <string length="200" name="sales_route" titleCode="model.tm_order_release_line.sales_route" nullable="true" primaryKey="false" verboseName="销售路径"/>
+        <string length="200" name="gd_no" titleCode="model.tm_order_release_line.gd_no" nullable="true" primaryKey="false" verboseName="关单号"/>
+        <string length="200" name="ac_set" titleCode="model.tm_order_release_line.ac_set" nullable="true" primaryKey="false" verboseName="结算公司"/>
 
     </fields>
 </model>
