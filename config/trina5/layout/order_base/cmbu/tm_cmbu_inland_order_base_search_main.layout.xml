@@ -52,7 +52,7 @@
                     ]]>
                 </attribute>
             </field>
-            <field name="carrier" title="货代" use="lw-auto" valueField="name" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" template="${name!}-${full_name!}">
+            <field name="carrier" title="货代" use="lw-auto" valueField="name" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" template="${name!}-${full_name!}" caseSensitive="false">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="id,name,full_name"/>
                 <attribute name="copyTo" value="carrier_id,carrier,carrier_full_name"/>
@@ -521,7 +521,7 @@
                     </attribute>
                 </field>
 -->
-                <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" aseSensitive="false">
+                <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" template="${name!}-${full_name!}" aseSensitive="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="port_of_source_location_id,port_of_source_location_name"/>
@@ -538,7 +538,7 @@
                        ]]>
                     </attribute>
                 </field>
-                <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" aseSensitive="false">
+                <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" template="${name!}-${full_name!}" aseSensitive="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>
