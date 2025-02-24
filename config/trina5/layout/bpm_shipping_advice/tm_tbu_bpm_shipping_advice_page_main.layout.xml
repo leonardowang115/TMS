@@ -8,11 +8,14 @@
         <lw-text name="shipping_advice_no" title="BPM发货通知单号" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.shipping_advice_no" colspan="6" enabled="false" enabledByStatus="new"  />
         <lw-select name="data_source" title="数据来源" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.data_source" colspan="6" enabled="false"  required="true"  category="data_source"/>
         <lw-select name="status" title="状态" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.status" colspan="6" enabled="false" required="true"  category = "release_status"/>
-        <field name="execute_bu" title="BU" use="lw-auto" valueField="code" colspan="6"  titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.execute_bu"  ignoreNameCheck="true" api="md_org_businessunit_query/auto" selectionOnly="true" enabled="true" required="true">
-            <attribute name="matchFields" value="code"/>
-            <attribute name="copyFrom" value="code"/>
-            <attribute name="copyTo" value="execute_bu"/>
-
+        <field name="execute_bu" title="BU" use="lw-auto" colspan="6"  titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.execute_bu" enabled="false" required="true" >
+            <attribute name="defaultJs">
+                <![CDATA[
+            var def = "TBU";
+            console.log('$$=======',$$);
+            def;
+            ]]>
+            </attribute>
         </field>
         <field name="business_type" title="业务类型" use="lw-auto" colspan="6" api="md_bpm_business_type_query/auto" required="true" dynamic="true" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.business_type" >
             <attribute name="template"><![CDATA[${des!}]]></attribute>
@@ -41,8 +44,8 @@
         <!--        <lw-select name="order_type" title="订单类型" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.order_type" colspan="6" enabled="true"  category="order_type_tbu" required="true"/>-->
         <!--        <lw-select name="business_type" title="业务类型" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.business_type" colspan="6" enabled="true"  labelWidth="90px"  category="business_type" required="true"/>-->
 
-        <lw-select name="channel" title="销售类型" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.channel" colspan="6"  category="channel" required="false"/>
-        <field name="sales_area" title="销售区域" use="lw-auto" valueField="des" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_sale_zone_query/auto" dynamic="true" selectionOnly="true" required="true">
+        <lw-select name="channel" title="销售类型" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.channel" colspan="6"  category="channel_tbu" required="false"/>
+        <field name="sales_area" title="销售区域" use="lw-auto" valueField="des" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_tbu_sale_zone_query/auto" dynamic="true" selectionOnly="true" required="true">
             <attribute name="matchFields" value="des"/>
             <attribute name="copyFrom" value="des"/>
             <attribute name="copyTo" value="sales_area"/>
@@ -55,11 +58,21 @@
         <lw-number name="total_volume" title="总体积" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.total_volume" colspan="6"  dynamic="true" enabled="true"/>
         <lw-text name="remark" title="备注" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.remark" colspan="6" enabled="true"/>
         <lw-text name="sales_quarter" title="销售季度" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.sales_quarter" colspan="6"  enabled="true"/>
-        <field name="log_work_group" title="物流工作组" use="lw-auto" valueField="name" colspan="6" titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.log_work_group"  ignoreNameCheck="true" api="md_org_workinggroupsub_query/auto" dynamic="true" selectionOnly="true" required="true">
-            <attribute name="matchFields" value="name"/>
-            <attribute name="copyFrom" value="name"/>
-            <attribute name="copyTo" value="log_work_group"/>
+        <field name="log_work_group" title="物流工作组" use="lw-auto" colspan="6"  titleCode="layout.tm_tbu_bpm_shipping_advice_page_main.log_work_group" enabled="true" required="false" >
+        <attribute name="defaultJs">
+            <![CDATA[
+            var def = "支架物流";
+            console.log('$$=======',$$);
+            def;
+            ]]>
+        </attribute>
         </field>
+<!--        <field name="log_work_group" title="物流工作组" use="lw-auto" valueField="name" colspan="6" titleCode="layout.tm_bpm_shipping_advice_page_main.log_work_group"  ignoreNameCheck="true" api="md_org_workinggroupsub_query/auto" dynamic="true" selectionOnly="true" required="true">-->
+<!--            <attribute name="matchFields" value="name"/>-->
+<!--            <attribute name="copyFrom" value="name"/>-->
+<!--            <attribute name="copyTo" value="log_work_group"/>-->
+<!--           -->
+<!--        </field>-->
     </lw-form>
 
     <item use="lw-item-list" name="line" title="发货通知明细" height="550" multiple="true">
