@@ -209,6 +209,17 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         })
         $.queryService.batchInsert("tm_box_volume_line", insert_box_volume_list);
     }
+    var ob_no_ctr_map = insert_box_volume_list.stream().collect(Collectors.groupingBy(function (item) {
+        return item.order_base_no
+    }));
+    ob_no_ctr_map.forEach(function (key, list) {
+        var ctr=0;
+        list.forEach(function (items){
+            ctr+=parseInt(items.container_quantity)
+        })
+        $.queryService.createUpdate("tm_order_base").eq("order_base_no",key).set("ctr",ctr).update();
+    })
+
     // 1、更新货代和要求信息及订舱状态
     $.queryService.createUpdate("tm_order_base").in("id",ob_id_list)
         .set("carrier_id",aux.carrier_id)
