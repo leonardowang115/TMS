@@ -275,14 +275,13 @@ actions.tbu_oversea_transaction_demand_batch_import = function ($,ns,request, re
                 }
 
             }
-            var equipment_type_truck_list=common.arrayList();
             if (row.transportation_type=='LCL') {
                 if(lines[j].equipment_name!='LCL'){
-                    throw '运输类型为LCL时,车型/箱型只能为LCL'
+                    throw '运输类型为LCL时,箱型只能为LCL'
                 }
             }else if(row.transportation_type=='AIR'){
                 if(lines[j].equipment_name!='AIR'){
-                    throw '运输类型为AIR时,车型/箱型只能为AIR'
+                    throw '运输类型为AIR时,箱型只能为AIR'
                 }
             }
         }
@@ -315,9 +314,6 @@ actions.tbu_oversea_transaction_demand_batch_import = function ($,ns,request, re
                 }
             }
         } catch (e) {
-            // logmsg("=======e====" + e);
-            // logmsg("=======e1====" + e.msg);
-            // logmsg("=======e2====" + e._row_num);
             if (!_isNullOrEmpty(e._row_num)) {
                 message+='第'+(e._row_num)+'行运力需求'+e.msg;
             }else {
