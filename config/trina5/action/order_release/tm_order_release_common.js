@@ -330,10 +330,11 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
 }
 //国内订单批量调度字段校验
 common.tm_check_inland_batch_schedule=function ($,row) {
+    var attribute_map=common.hashMap()
     if(row.execute_bu=='TBU'){
-        var attribute_map=common.hashMap(
+        attribute_map=common.hashMap(
             "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
-            //"channel",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.channel"),
+            "land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id"),
             "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.source_location_name"),
             "dest_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.dest_location_name"),
             "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"), 
@@ -342,13 +343,18 @@ common.tm_check_inland_batch_schedule=function ($,row) {
             "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.order_type"),
             "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.business_type")
         )
-        attribute_map.forEach(function (key,value) {
-            if (common.isNullOrEmpty(row[key])){
-                //throw '订单号:'+row.order_release_xid+value+"不能为空"
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
-            }
-        })
+    }else{
+        attribute_map=common.hashMap(
+            "land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id")
+        )
     }
+    attribute_map.forEach(function (key,value) {
+        if (common.isNullOrEmpty(row[key])){
+            //throw '订单号:'+row.order_release_xid+value+"不能为空"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
+        }
+    })
+
     //判断是否已调度生成运单
     var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
     if (shipment_list.length){
@@ -475,6 +481,15 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
 
             }
         }*/
+    }
+    if((row.transport_mode=='1' || (row.inco_term && (row.inco_term.indexOf("F")==0 || row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0))) && common.isNullOrEmpty(row.trailer_rate_id) ){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.trailer_rate_not_empty", [row.order_no], "默认内容");
+    }else if((row.transport_mode=='1' || (row.inco_term && (row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0)) && common.isNullOrEmpty(row.local_charge_rate_id))){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.local_charge_not_empty", [row.order_no], "默认内容");
+    }else if((row.transport_mode=='1' || (row.inco_term && (row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0)) && common.isNullOrEmpty(row.ocean_rate_id))){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.ocean_rate_not_empty", [row.order_no], "默认内容");
+    }else if(row.inco_term &&  row.inco_term.indexOf("D")==0 && common.isNullOrEmpty(row.ocean_dest_rate_id)){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.ocean_dest_rate_not_empty", [row.order_no], "默认内容");
     }
     //判断是否已调度生成运单
     var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
