@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query name="tm_inland_dt_query" model="tm_basic_rate" verboseName="国内单拖报价费率" sql="tm_inland_dt_query.execute_bu='CMBU' and tm_inland_dt_query.quotation_form in ('国内招标','国内询价') and tm_inland_dt_query.equipment in ('公路按托','公水按托','公铁按托') ">
+<query name="tm_inland_dt_query" model="tm_basic_rate" verboseName="国内单拖报价费率" sql="tm_inland_dt_query.execute_bu='CMBU' and tm_inland_dt_query.quotation_form in ('国内招标','国内询价') and tm_inland_dt_query.rate_status='1'  and tm_inland_dt_query.equipment in ('公路按托','公水按托','公铁按托') ">
     <item name="cost" model="tm_basic_line_rate" localKey="id" referKey="basic_rate_id" title="费率明细" >
     </item>
 </query>
