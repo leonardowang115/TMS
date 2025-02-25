@@ -263,7 +263,7 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
     blArray.forEach(function (bl) {
         common.getLogger("***EU日志***").info("海运段运单生成订单bl:" + common.toJson(bl));
         // 根据提单号查找运单号集合
-        var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).eq("shipment_type","3").findAll(); // 查询数据
+        var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).eq("shipment_type","3").isNull("in_order_no").findAll(); // 查询数据
         if (shipment_rows.size() > 0) {// 理论上一定会有数据
             var shipment_no_array = common.arrayList();
             var is_out_line = true;
@@ -511,7 +511,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
     blArray.forEach(function (bl) {
         common.getLogger("***EU日志***").info("海运段运单生成订单bl:" + common.toJson(bl));
         // 根据提单号查找运单号集合
-        var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).eq("shipment_type","3").findAll(); // 查询数据
+        var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).eq("shipment_type","3").isNull("in_order_no").findAll(); // 查询数据
         if (shipment_rows.size() > 0) {// 理论上一定会有数据
             var shipment_no_array = common.arrayList();
             var is_out_line = true;
