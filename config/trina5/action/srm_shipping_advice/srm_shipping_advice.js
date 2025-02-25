@@ -989,8 +989,9 @@ actions.srm_advice_delete = function($, namespace, request, response) {
          }
     })
    }
-    
-
+    //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
 }
 
 /**
