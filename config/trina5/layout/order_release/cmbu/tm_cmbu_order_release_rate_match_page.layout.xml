@@ -21,10 +21,17 @@
         <field use="lw-text" colspan="8" name="ocean_dest_rate_name" title="国际目的段费率" enabled="false"/>、
 
         <field use="lw-text" colspan="8" name="source_location_name" title="起始地" enabled="false"/>
+        <field use="lw-text" colspan="8" name="dest_location_name" title="目的地" enabled="false"/>
         <field use="lw-text" colspan="8" name="multimodal_transport" title="多式联运" enabled="false"/>
         <field use="lw-date" colspan="8" enabled="false" name="early_pickup_date" title="预计提货时间"/>
+        <field use="lw-date" colspan="8" enabled="false" name="m_etd" title="预计开船时间"/>
+        <field use="lw-date" colspan="8" enabled="false" name="m_eta" title="预计到港时间"/>
         <field use="lw-text" colspan="8" name="port_of_source_location_name" title="起始港" enabled="false"/>
         <field use="lw-text" colspan="8" name="port_of_dest_location_name" title="目的港" enabled="false"/>
+        <field use="lw-text" colspan="8" name="tc_carrier" title="拖车段承运商" enabled="false"/>
+        <field use="lw-text" colspan="8" name="carrier" title="海运段承运商" enabled="false"/>
+        <field use="lw-text" colspan="8" name="abroad_carrier" title="海外承运商" enabled="false"/>
+
     </form>
 
     <form use="lw-form" title="">
