@@ -209,19 +209,52 @@ common.trina5BsBms = function($,shipmentList){
       }
     }
 
-    var bms_return;
+    //调用计费事务
+    var bms_return;//调用计费事务返回结果
+    var bms_return_flag = true;//计费事务、计费过程是否失败
     if (execute_bu == 'TBU') {
       bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, true);
     }else {
       throw execute_bu+'暂未配置计费事务或计费规则'
     }
-    logmsg("======bms_return=========" + bms_return)
-    var rateCostBillList = $.queryService.select("rate_cost_bill").eq("bill_id",id).findAll();
-    logmsg("======rateCostBillList=========" + rateCostBillList)
-    logmsg("======rateCostBillList.length=========" + rateCostBillList.length)
+    //获取计费事务批次号
+    var bmsReturnTransactionBatchNo = bms_return.batchNo;
+    logmsg("======bmsReturnTransactionBatchNo=========" + bmsReturnTransactionBatchNo)
+    //根据计费事务批次号查询[计费批次监控]执行情况
+    var rate_batch = $.queryService.select("rate_batch").eq("batch_no",bmsReturnTransactionBatchNo).find();
+    logmsg("======rate_batch.success_bills=========" + rate_batch.success_bills)
+    if (!rate_batch) {
+      bms_return_flag = false;
+    }else {
+      if (rate_batch.success_bills != 1) {
+        bms_return_flag = false;
+      }
+    }
+    if (bms_return_flag) {
+      //根据计费事务批次号查询[计费日志]执行情况
+      var rate_log = $.queryService.select("rate_log").eq("batch_no",bmsReturnTransactionBatchNo).find();
+      logmsg("======rate_log.success=========" + rate_log.success)
+      if (!rate_log) {
+        bms_return_flag = false;
+      }else {
+        if (!rate_log.success) {
+          bms_return_flag = false;
+        }
+      }
+    }
+
+    if (bms_return_flag) {
+      //查询计费结果
+      var rateCostBillList = $.queryService.select("rate_cost_bill").eq("bill_id",id).findAll();
+      logmsg("======rateCostBillList=========" + rateCostBillList)
+      logmsg("======rateCostBillList.length=========" + rateCostBillList.length)
+      if (rateCostBillList.length <= 0) {
+        bms_return_flag = false;
+      }
+    }
 
     //2、检查是否计费失败
-    if (rateCostBillList.length <= 0 || !bms_return) {
+    if (!bms_return_flag) {
       // 2.1、计费失败，记录单号;
       errorShipmentIdList.add(id);
       errorShipmentNoList.add(shipment_no);
