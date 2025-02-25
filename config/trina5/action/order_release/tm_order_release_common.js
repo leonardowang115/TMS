@@ -334,7 +334,7 @@ common.tm_check_inland_batch_schedule=function ($,row) {
     if(row.execute_bu=='TBU'){
         attribute_map=common.hashMap(
             "clearing_company",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.clearing_company"),
-            "land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id"),
+            //"land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id"),
             "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.source_location_name"),
             "dest_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.dest_location_name"),
             "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"), 
@@ -482,7 +482,7 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
             }
         }*/
     }
-    if((row.transport_mode=='1' || (row.inco_term && (row.inco_term.indexOf("F")==0 || row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0))) && common.isNullOrEmpty(row.trailer_rate_id) ){
+    /*if((row.transport_mode=='1' || (row.inco_term && (row.inco_term.indexOf("F")==0 || row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0))) && common.isNullOrEmpty(row.trailer_rate_id) ){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.trailer_rate_not_empty", [row.order_no], "默认内容");
     }else if((row.transport_mode=='1' || (row.inco_term && (row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0)) && common.isNullOrEmpty(row.local_charge_rate_id))){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.local_charge_not_empty", [row.order_no], "默认内容");
@@ -490,7 +490,7 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.ocean_rate_not_empty", [row.order_no], "默认内容");
     }else if(row.inco_term &&  row.inco_term.indexOf("D")==0 && common.isNullOrEmpty(row.ocean_dest_rate_id)){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.ocean_dest_rate_not_empty", [row.order_no], "默认内容");
-    }
+    }*/
     //判断是否已调度生成运单
     var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
     if (shipment_list.length){
