@@ -50,44 +50,30 @@ actions.tm_shipment_rebms2 = function($,namespace, request, response) {
     responseMessage = '操作成功，其中成功['+successShipmentNoList.length+']条，失败['+ errorShipmentNoList.length +']条;失败运单号为'+errorShipmentNoList;
   }
   logmsg("=======responseMessage111=======" + responseMessage)
-  // // 2、更新运单金额数据
-  // var shipment_gid_str = '';
-  // var shipment_gid_list = common.arrayList();
-  // for (var i = 0; i < rows.length; i++) {
-  //   shipment_gid_list.add(rows[i].shipment_gid);
-  //   if (i == 0) {
-  //     shipment_gid_str = "'" + rows[i].shipment_gid + "'";
-  //   }else {
-  //     shipment_gid_str = shipment_gid_str + ",'" + rows[i].shipment_gid + "'";
-  //   }
-  // }
-  //
-  // var map = common.calculateSettlementTotalCost($,shipment_gid_list);
-  // logmsg("=========shipment_gid_str=======" + shipment_gid_str);
-  // for (var key1 in map) {
-  //   logmsg("=========key1=======" + key1);
-  //   var exchange_rate_map = map.get(key1).exchange_rate_map
-  //   var total_amount = map.get(key1).total_amount
-  //   var total_basic_expenses = map.get(key1).total_basic_expenses
-  //   $.queryService.createUpdate("tms_settlement")
-  //             .eq("shipment_gid",key1)
-  //             .set("total_amount",total_amount)
-  //             .set("total_basic_expenses",total_basic_expenses)
-  //             .update();
-  //   $.queryService.createUpdate("tms_shipment")
-  //             .eq("shipment_gid",key1)
-  //             .set("total_amount",total_amount)
-  //             .set("total_basic_expenses",total_basic_expenses)
-  //             .update();
-  //   for (var key2 in exchange_rate_map) {
-  //     logmsg("=========key2=======" + key2);
-  //     $.queryService.createUpdate("tms_settlement_cost")
-  //               .eq("shipment_gid",key1)
-  //               .eq("cost_gid",key2)
-  //               .set("exchange_rate",exchange_rate_map.get(key2))
-  //               .update();
-  //   }
-  // }
+
+  // 2、更新运单金额数据
+  var map = common.calculateTotalCost($,successShipmentNoList,'shipment');
+  for (var key1 in map) {
+    logmsg("=========key1=======" + key1);
+    var exchange_rate_map = map.get(key1).exchange_rate_map
+    var total_actual_cost = map.get(key1).total_actual_cost
+    var total_base_cost = map.get(key1).total_base_cost
+    $.queryService.createUpdate("tm_shipment")
+              .eq("shipment_no",key1)
+              .set("total_actual_cost",total_actual_cost)
+              .set("total_base_cost",total_base_cost)
+              .update();
+    for (var key2 in exchange_rate_map) {
+      logmsg("=========key2=======" + key2);
+      $.queryService.createUpdate("tm_shipment_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+    }
+  }
+
+
   if (responseMessage != '计费成功') {
     logmsg("=======responseMessage222=======" + responseMessage)
     response.messageType = 'error';
@@ -342,4 +328,68 @@ common.trina5BsBms = function($,shipmentList){
   returnShipmentMap.put("errorShipmentNoList",errorShipmentNoList);
   returnShipmentMap.put("successShipmentNoList",successShipmentNoList);
   return returnShipmentMap;
+}
+
+// 计算运单、结算单总费用公共方法
+common.calculateTotalCost =function ($,bsData,objectType){
+  var returnMap = common.hashMap();
+
+  if (objectType == 'shipment') {
+    for (var i = 0; i < bsData.length; i++) {
+      var bsNo = bsData[i];
+      var exchange_rate_map = common.hashMap();
+      var total_actual_cost = 0;//总费用
+      var total_base_cost = 0;//基础费用总和
+      var total_extra_cost = 0;//额外费用总和
+
+      var shipment = $.queryService.select("tm_shipment").eq("shipment_no",bsNo).find();
+      if (common.isNullOrEmpty(shipment)) {
+        throw '根据运单号['+ bsNo +']查询不到运单信息，请刷新后重试'
+      }else {
+        var currency = shipment.currency;
+        if (common.isNullOrEmpty(currency)) {
+          throw '根据运单号['+ bsNo +']查询不到币种信息，请联系管理员处理'
+        }else {
+          var costDatasSql = "select sum(cost) as cost_sum,currency from tri_tm_shipment_cost where shipment_id = '"+ shipment.id +"' group by currency";
+          var costDatas = $.queryService.jdbcTemplate.queryForList(costDatasSql);
+          for (var i = 0; i < costDatas.length; i++) {
+            if (costDatas[i].currency == currency) {
+              exchange_rate_map.put(currency,1);
+              total_actual_cost = total_actual_cost + parseFloat(costDatas[i].cost_sum);
+              total_base_cost = total_base_cost + parseFloat(costDatas[i].cost_sum);
+            }else {
+              //币种不一致，查询正向汇率计算
+              if (!exchange_rate_map.get(costDatas[i].currency)) {
+                //查询正向汇率
+                var v_exchange_rate_p_sql = "SELECT rate FROM (SELECT T.id, T.EFFECTIVE_DATE, T.rate FROM tri_rate_currency_exchange T WHERE currencyb = '"+ currency +"' AND currencya = '"+ costDatas[i].currency +"' AND";
+                if (!common.isNullOrEmpty(shipment.early_pickup_date)) {
+                  v_exchange_rate_p_sql = v_exchange_rate_p_sql + " to_date('"+ shipment.early_pickup_date.toString().split('.')[0].replace('T','').replace('+08:00','') +"','yyyy-mm-dd hh24:mi:ss')";
+                }else {
+                  v_exchange_rate_p_sql = v_exchange_rate_p_sql + " sysdate";
+                }
+                v_exchange_rate_p_sql = v_exchange_rate_p_sql + " >= EFFECTIVE_DATE ORDER BY EFFECTIVE_DATE DESC) WHERE ROWNUM = 1"
+                logmsg("=========v_exchange_rate_p_sql==========" + v_exchange_rate_p_sql)
+                var v_exchange_rate_p_list = $.queryService.jdbcTemplate.queryForList(v_exchange_rate_p_sql);
+                logmsg("=========v_exchange_rate_p_list==========" + v_exchange_rate_p_list)
+                if (v_exchange_rate_p_list.length > 0) {
+                  exchange_rate_map.put(costDatas[i].currency,v_exchange_rate_p_list[0].rate);
+                }else {
+                  throw '根据运单['+ bsNo +']的币种['+ currency +']查询不到明细币种['+ costDatas[i].currency +']的汇率，请联系管理员处理'
+                }
+              }
+              var exchange_rate = exchange_rate_map.get(costDatas[i].currency);
+              total_actual_cost = total_actual_cost + parseFloat(costDatas[i].cost_sum*exchange_rate);
+              total_base_cost = total_base_cost + parseFloat(costDatas[i].cost_sum*exchange_rate);
+            }
+          }
+        }
+      }
+      var map = common.hashMap();
+      map.put("exchange_rate_map",exchange_rate_map);
+      map.put("total_actual_cost",total_actual_cost);
+      map.put("total_base_cost",total_base_cost);
+      returnMap.put(bsNo,map);
+    }
+  }
+  return returnMap;
 }
