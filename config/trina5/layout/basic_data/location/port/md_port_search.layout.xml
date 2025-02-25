@@ -17,6 +17,7 @@
     <list use="lw-list" name="mdPortnData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="港口代码" titleCode="layout.md_port_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="港口名称" titleCode="layout.md_port_search.field.name"/>
+        <field use="lw-list-label" width="130" name="original_name" title="港口原名称" titleCode="layout.md_port_search.field.original_name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_port_search.field.full_name"/>
         <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_port_search.field.english_name"/>
         <field use="lw-list-label" width="100" name="type_label" title="位置类型" titleCode="layout.md_port_search.field.type"/>

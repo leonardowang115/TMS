@@ -68,6 +68,7 @@ httpHandlers.port_address = {
               gkMap.put("is_active",PortState); //是否启用
               gkMap.put("type","port"); //港口类别(port)
               gkMap.put("data_source","MDM");//数据来源
+              gkMap.put("original_name",Originalnameofport);//港口原名称
             //====查询港口数据是否存在===
             var data = $.queryService.select("md_location").eq("refer_id",MdMid).count();
              if(data==0){
