@@ -78,8 +78,11 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                 if (common.isNullOrEmpty(lines[0].port_of_source_location_name)){
                     throw '国际支架-LCL/AIR,C组条款起运港/机场不能为空;'
                 }
-                if (common.isNullOrEmpty(lines[0].dest_location_name)){
-                    throw '国际支架-LCL/AIR,C组条款目的地不能为空;'
+                // if (common.isNullOrEmpty(lines[0].dest_location_name)){
+                //     throw '国际支架-LCL/AIR,C组条款目的地不能为空;'
+                // }
+                if (common.isNullOrEmpty(lines[0].dest_location_description)){
+                        throw '国际支架-LCL/AIR,C组条款目的地地址不能为空;'
                 }
                 if (common.isNullOrEmpty(lines[0].inco_term)){
                     throw '国际支架-LCL/AIR,C组条款贸易条款不能为空;'
@@ -185,9 +188,9 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                 if (common.isNullOrEmpty(lines[0].port_of_source_location_name)){
                     throw '国际支架-LCL/AIR,F组条款起运港/机场不能为空;'
                 }
-                if (common.isNullOrEmpty(lines[0].port_of_dest_location_name)){
-                    throw '国际支架-LCL/AIR,F组条款目的港/机场不能为空;'
-                }
+                // if (common.isNullOrEmpty(lines[0].port_of_dest_location_name)){
+                //     throw '国际支架-LCL/AIR,F组条款目的港/机场不能为空;'
+                // }
                 if (common.isNullOrEmpty(lines[0].inco_term)){
                     throw '国际支架-LCL/AIR,F组条款贸易条款不能为空;'
                 }
@@ -196,6 +199,9 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                 }
                 if (common.isNullOrEmpty(lines[0].remark)){
                     throw '国际支架-LCL/AIR,F组条款备注不能为空;'
+                }
+                if (common.isNullOrEmpty(lines[0].dest_location_description)){
+                    throw '国际支架-LCL/AIR,F组条款目的地地址不能为空;'
                 }
             }
         }
