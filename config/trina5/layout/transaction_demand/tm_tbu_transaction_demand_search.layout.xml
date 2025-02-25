@@ -92,6 +92,7 @@
         <field use="lw-list-label" name="expected_recruitment_volume" title="预计招标量" titleCode="layout.tm_tbu_transaction_demand_search.expected_recruitment_volume" width="100"/>
         <field use="lw-list-label" name="transportation_requirements" title="运输要求" titleCode="layout.tm_tbu_transaction_demand_search.transportation_requirements" width="100"/>
         <field use="lw-list-label" name="project_code" title="项目" titleCode="layout.tm_tbu_transaction_demand_search.project_code" width="100"/>
+        <field use="lw-list-label" name="project_name" title="项目名称" titleCode="layout.tm_tbu_transaction_demand_search.project_name" width="100"/>
         <field use="lw-list-label" name="total_recruitment_amount" title="合计招标量" titleCode="layout.tm_tbu_transaction_demand_search.total_recruitment_amount" width="100"/>
         <field use="lw-list-label" name="is_attachment_bidding_label" title="是否附件招标" titleCode="layout.tm_tbu_transaction_demand_search.is_attachment_bidding" width="100"/>
         <field use="lw-list-label" name="srm_order_number" title="SRM单号" titleCode="layout.tm_tbu_transaction_demand_search.srm_order_number" width="100" enabledJs="false" editable="false" />

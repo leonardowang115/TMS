@@ -97,7 +97,7 @@
         <field use="lw-list-label" name="status_label" title="状态" titleCode="layout.tm_tbu_bpm_shipping_advice_search.status" width="100"/>
         <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.tm_tbu_bpm_shipping_advice_search.order_type" width="100"/>
         <field use="lw-list-label" name="business_type" title="业务类型" titleCode="layout.tm_tbu_bpm_shipping_advice_search.business_type" width="100"/>
-        <field use="lw-list-label" name="channel_label" title="销售类型" titleCode="layout.tm_tbu_bpm_shipping_advice_search.channel" width="100"/>
+<!--        <field use="lw-list-label" name="channel_label" title="销售类型" titleCode="layout.tm_tbu_bpm_shipping_advice_search.channel" width="100"/>-->
         <field use="lw-list-label" name="sales_area" title="销售区域" titleCode="layout.tm_tbu_bpm_shipping_advice_search.sales_area" width="100"/>
         <field use="lw-list-label" name="ctr" title="CTR" titleCode="layout.tm_tbu_bpm_shipping_advice_search.ctr" width="100"/>
         <field use="lw-list-label" name="total_number" title="总数量" titleCode="layout.tm_tbu_bpm_shipping_advice_search.total_number" width="100"/>
