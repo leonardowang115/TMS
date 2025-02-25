@@ -61,7 +61,8 @@ keyFields="order_no,pallet_number" loadData="true">
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_pack_information_search.field.order_type"/>
         <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_pack_information_search.field.project_code" />
         <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_pack_information_search.field.batch_no"/>
-        <field use="lw-list-label" width="150" name="site_no" title="地块" titleCode="layout.tm_pack_information_search.field.site_no"/>
+        <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_pack_information_search.field.site_no"/>
+        <field use="lw-list-label" width="100" name="data_source_label" title="来源" titleCode="layout.tm_pack_information_search.field.data_source_label"/>
         <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_pack_information_search.field.supplier"/>
         <field use="lw-list-label" width="150" name="source_destination" title="提货地址" titleCode="layout.tm_pack_information_search.field.source_destination"/>
         <field use="lw-list-label" width="120" name="number" title="集装箱/车数" titleCode="layout.tm_pack_information_search.field.number"/>
