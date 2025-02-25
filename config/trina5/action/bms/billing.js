@@ -56,16 +56,30 @@ actions.tm_shipment_rebms2 = function($,namespace, request, response) {
   for (var key1 in map) {
     logmsg("=========key1=======" + key1);
     var exchange_rate_map = map.get(key1).exchange_rate_map
+    var currency = map.get(key1).currency
     var total_actual_cost = map.get(key1).total_actual_cost
     var total_base_cost = map.get(key1).total_base_cost
+    var total_extra_cost = map.get(key1).total_extra_cost
     $.queryService.createUpdate("tm_shipment")
               .eq("shipment_no",key1)
+              .set("total_actual_cost",total_base_cost)
+              .set("total_base_cost",total_base_cost)
+              .update();
+    $.queryService.createUpdate("tm_settlement")
+              .eq("shipment_no",key1)
+              .set("currency",currency)
               .set("total_actual_cost",total_actual_cost)
               .set("total_base_cost",total_base_cost)
+              .set("total_extra_cost",total_extra_cost)
               .update();
     for (var key2 in exchange_rate_map) {
       logmsg("=========key2=======" + key2);
       $.queryService.createUpdate("tm_shipment_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+      $.queryService.createUpdate("tm_settlement_cost")
                 .eq("shipment_no",key1)
                 .eq("currency",key2)
                 .set("exchange_rate",exchange_rate_map.get(key2))
@@ -345,41 +359,53 @@ common.calculateTotalCost =function ($,bsData,objectType){
       var shipment = $.queryService.select("tm_shipment").eq("shipment_no",bsNo).find();
       if (common.isNullOrEmpty(shipment)) {
         throw '根据运单号['+ bsNo +']查询不到运单信息，请刷新后重试'
+      }
+      var settlement = $.queryService.select("tm_settlement").eq("shipment_no",bsNo).find();
+
+      var currency = shipment.currency;
+      if (common.isNullOrEmpty(currency)) {
+        throw '根据运单号['+ bsNo +']查询不到币种信息，请联系管理员处理'
       }else {
-        var currency = shipment.currency;
-        if (common.isNullOrEmpty(currency)) {
-          throw '根据运单号['+ bsNo +']查询不到币种信息，请联系管理员处理'
-        }else {
-          var costDatasSql = "select sum(cost) as cost_sum,currency from tri_tm_shipment_cost where shipment_id = '"+ shipment.id +"' group by currency";
-          var costDatas = $.queryService.jdbcTemplate.queryForList(costDatasSql);
-          for (var i = 0; i < costDatas.length; i++) {
-            if (costDatas[i].currency == currency) {
-              exchange_rate_map.put(currency,1);
-              total_actual_cost = total_actual_cost + parseFloat(costDatas[i].cost_sum);
-              total_base_cost = total_base_cost + parseFloat(costDatas[i].cost_sum);
+        var costDatasSql = "select sum(cost) as cost_sum,currency from tri_tm_shipment_cost where shipment_no = '"+ bsNo +"' group by currency";
+        if (settlement) {
+          costDatasSql = "select sum(cost) as cost_sum,currency,cost_classification from tm_settlement_cost where shipment_no = '"+ bsNo +"' group by currency,cost_classification";
+        }
+        var costDatas = $.queryService.jdbcTemplate.queryForList(costDatasSql);
+        for (var i = 0; i < costDatas.length; i++) {
+          if (costDatas[i].currency == currency) {
+            exchange_rate_map.put(currency,1);
+            total_actual_cost = total_actual_cost + parseFloat(costDatas[i].cost_sum);//总费用
+            if (!costDatas[i].cost_classification || costDatas[i].cost_classification == 'basic') {
+              total_base_cost = total_base_cost + parseFloat(costDatas[i].cost_sum);//基础费用总和
             }else {
-              //币种不一致，查询正向汇率计算
-              if (!exchange_rate_map.get(costDatas[i].currency)) {
-                //查询正向汇率
-                var v_exchange_rate_p_sql = "SELECT rate FROM (SELECT T.id, T.EFFECTIVE_DATE, T.rate FROM tri_rate_currency_exchange T WHERE currencyb = '"+ currency +"' AND currencya = '"+ costDatas[i].currency +"' AND";
-                if (!common.isNullOrEmpty(shipment.early_pickup_date)) {
-                  v_exchange_rate_p_sql = v_exchange_rate_p_sql + " to_date('"+ shipment.early_pickup_date.toString().split('.')[0].replace('T','').replace('+08:00','') +"','yyyy-mm-dd hh24:mi:ss')";
-                }else {
-                  v_exchange_rate_p_sql = v_exchange_rate_p_sql + " sysdate";
-                }
-                v_exchange_rate_p_sql = v_exchange_rate_p_sql + " >= EFFECTIVE_DATE ORDER BY EFFECTIVE_DATE DESC) WHERE ROWNUM = 1"
-                logmsg("=========v_exchange_rate_p_sql==========" + v_exchange_rate_p_sql)
-                var v_exchange_rate_p_list = $.queryService.jdbcTemplate.queryForList(v_exchange_rate_p_sql);
-                logmsg("=========v_exchange_rate_p_list==========" + v_exchange_rate_p_list)
-                if (v_exchange_rate_p_list.length > 0) {
-                  exchange_rate_map.put(costDatas[i].currency,v_exchange_rate_p_list[0].rate);
-                }else {
-                  throw '根据运单['+ bsNo +']的币种['+ currency +']查询不到明细币种['+ costDatas[i].currency +']的汇率，请联系管理员处理'
-                }
+              total_extra_cost = total_extra_cost + parseFloat(costDatas[i].cost_sum);//额外费用总和
+            }
+          }else {
+            //币种不一致，查询正向汇率计算
+            if (!exchange_rate_map.get(costDatas[i].currency)) {
+              //查询正向汇率
+              var v_exchange_rate_p_sql = "SELECT rate FROM (SELECT T.id, T.EFFECTIVE_DATE, T.rate FROM tri_rate_currency_exchange T WHERE currencyb = '"+ currency +"' AND currencya = '"+ costDatas[i].currency +"' AND";
+              if (!common.isNullOrEmpty(shipment.early_pickup_date)) {
+                v_exchange_rate_p_sql = v_exchange_rate_p_sql + " to_date('"+ shipment.early_pickup_date.toString().split('.')[0].replace('T','').replace('+08:00','') +"','yyyy-mm-dd hh24:mi:ss')";
+              }else {
+                v_exchange_rate_p_sql = v_exchange_rate_p_sql + " sysdate";
               }
-              var exchange_rate = exchange_rate_map.get(costDatas[i].currency);
-              total_actual_cost = total_actual_cost + parseFloat(costDatas[i].cost_sum*exchange_rate);
-              total_base_cost = total_base_cost + parseFloat(costDatas[i].cost_sum*exchange_rate);
+              v_exchange_rate_p_sql = v_exchange_rate_p_sql + " >= EFFECTIVE_DATE ORDER BY EFFECTIVE_DATE DESC) WHERE ROWNUM = 1"
+              logmsg("=========v_exchange_rate_p_sql==========" + v_exchange_rate_p_sql)
+              var v_exchange_rate_p_list = $.queryService.jdbcTemplate.queryForList(v_exchange_rate_p_sql);
+              logmsg("=========v_exchange_rate_p_list==========" + v_exchange_rate_p_list)
+              if (v_exchange_rate_p_list.length > 0) {
+                exchange_rate_map.put(costDatas[i].currency,v_exchange_rate_p_list[0].rate);
+              }else {
+                throw '根据运单['+ bsNo +']的币种['+ currency +']查询不到明细币种['+ costDatas[i].currency +']的汇率，请联系管理员处理'
+              }
+            }
+            var exchange_rate = exchange_rate_map.get(costDatas[i].currency);
+            total_actual_cost = total_actual_cost + parseFloat(costDatas[i].cost_sum*exchange_rate);
+            if (!costDatas[i].cost_classification || costDatas[i].cost_classification == 'basic') {
+              total_base_cost = total_base_cost + parseFloat(costDatas[i].cost_sum*exchange_rate);//基础费用总和
+            }else {
+              total_extra_cost = total_extra_cost + parseFloat(costDatas[i].cost_sum*exchange_rate);//额外费用总和
             }
           }
         }
@@ -388,6 +414,8 @@ common.calculateTotalCost =function ($,bsData,objectType){
       map.put("exchange_rate_map",exchange_rate_map);
       map.put("total_actual_cost",total_actual_cost);
       map.put("total_base_cost",total_base_cost);
+      map.put("total_extra_cost",total_extra_cost);
+      map.put("currency",currency);
       returnMap.put(bsNo,map);
     }
   }
