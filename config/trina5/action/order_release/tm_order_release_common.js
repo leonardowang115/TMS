@@ -411,9 +411,9 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("project_manager",row.project_manager)
     shipment_map.put("equipment",row.equipment)
     shipment_map.put("equipment_id",row.equipment_id)
-/*    shipment_map.put("land_rate_id",row.land_rate_id)
+    shipment_map.put("land_rate_id",row.land_rate_id)
     shipment_map.put("land_rate_remark",row.land_rate_remark)
-    shipment_map.put("land_rate_label",row.land_rate_label)*/
+    shipment_map.put("land_rate_label",row.land_rate_label)
     shipment_map.put("budget_number",row.budget_number)
     shipment_map.put("currency",'CNY')
     shipment_map.put("cost_center_attribute",row.cost_center_attribute)
@@ -503,26 +503,55 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map.put("carrier",row.tc_carrier)
     }
     shipment_list.add(shipment_map)
-    var shipment_map2=common.tm_generate_oversea_shipment_body($,row)
-    shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
-    shipment_map2.put("shipment_no",shipment_no)
-    shipment_map2.put("shipment_type","3")
-    shipment_map2.put("source_location_id",row.port_of_source_location_id)
-    shipment_map2.put("source_location_name",row.port_of_source_location_name)
-    shipment_map2.put("dest_location_id",row.port_of_dest_location_id)
-    shipment_map2.put("dest_location_name",row.port_of_dest_location_name)
-    shipment_map2.put("currency","USD")
-    shipment_list.add(shipment_map2)
-    var shipment_map3=common.tm_generate_oversea_shipment_body($,row)
-    shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
-    shipment_map3.put("shipment_no",shipment_no)
-    shipment_map3.put("shipment_type","4")
-    shipment_map3.put("source_location_id",row.port_of_dest_location_id)
-    shipment_map3.put("source_location_name",row.port_of_dest_location_name)
-    shipment_map3.put("dest_location_id",row.dest_location_id)
-    shipment_map3.put("dest_location_name",row.dest_location_name)
-    shipment_map3.put("currency","USD")
-    shipment_list.add(shipment_map3)
+    if(row.transport_mode=='1'){
+        //拆成两段
+        var shipment_map7=common.tm_generate_oversea_shipment_body($,row)
+        shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
+        shipment_map7.put("shipment_no",shipment_no)
+        shipment_map7.put("shipment_type","7")
+        shipment_map7.put("source_location_id",row.port_of_source_location_id)
+        shipment_map7.put("source_location_name",row.port_of_source_location_name)
+        shipment_map7.put("dest_location_id",row.dest_location_id)
+        shipment_map7.put("dest_location_name",row.dest_location_name)
+        shipment_map7.put("currency","USD")
+        shipment_list.add(shipment_map7)
+    }else{
+        //拆成三段
+        var shipment_map2=common.tm_generate_oversea_shipment_body($,row)
+        shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
+        shipment_map2.put("shipment_no",shipment_no)
+        if(row.transport_mode=='2'){
+            //海运
+            shipment_map2.put("shipment_type","3")
+        }else if(row.transport_mode=='3'){
+            //空运
+            shipment_map2.put("shipment_type","5")
+        }else if(row.transport_mode=='4'){
+            //铁运
+            shipment_map2.put("shipment_type","6")
+        }
+        shipment_map2.put("source_location_id",row.port_of_source_location_id)
+        shipment_map2.put("source_location_name",row.port_of_source_location_name)
+        shipment_map2.put("dest_location_id",row.port_of_dest_location_id)
+        shipment_map2.put("dest_location_name",row.port_of_dest_location_name)
+        shipment_map2.put("currency","USD")
+        shipment_list.add(shipment_map2)
+        var shipment_map3=common.tm_generate_oversea_shipment_body($,row)
+        shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
+        shipment_map3.put("shipment_no",shipment_no)
+        shipment_map3.put("shipment_type","4")
+        shipment_map3.put("source_location_id",row.port_of_dest_location_id)
+        shipment_map3.put("source_location_name",row.port_of_dest_location_name)
+        shipment_map3.put("dest_location_id",row.dest_location_id)
+        shipment_map3.put("dest_location_name",row.dest_location_name)
+        shipment_map3.put("currency","USD")
+        if (!common.isNullOrEmpty(row.abroad_carrier_id)){
+            //订单海外段承运商不为空时,运单承运商使用海外段承运商
+            shipment_map3.put("carrier_id",row.abroad_carrier_id)
+            shipment_map3.put("carrier",row.abroad_carrier)
+        }
+        shipment_list.add(shipment_map3)
+    }
     logmsg("======生成的国际运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
     shipment_list.forEach(function (shipment){
@@ -581,6 +610,18 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("log_work_group",row.log_work_group) //物流工作组
     shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
     shipment_map.put("multimodal_transport",row.multimodal_transport) //多式联运
+    shipment_map.put("trailer_rate_id",row.trailer_rate_id)
+    shipment_map.put("trailer_rate_name",row.trailer_rate_name)
+    shipment_map.put("trailer_rate_label",row.trailer_rate_label)
+    shipment_map.put("local_charge_rate_id",row.local_charge_rate_id)
+    shipment_map.put("local_charge_rate_name",row.local_charge_rate_name)
+    shipment_map.put("local_charge_rate_label",row.local_charge_rate_label)
+    shipment_map.put("ocean_rate_id",row.ocean_rate_id)
+    shipment_map.put("ocean_rate_name",row.ocean_rate_name)
+    shipment_map.put("ocean_rate_label",row.ocean_rate_label)
+    shipment_map.put("ocean_dest_rate_id",row.ocean_dest_rate_id)
+    shipment_map.put("ocean_dest_rate_name",row.ocean_dest_rate_name)
+    shipment_map.put("ocean_dest_rate_label",row.ocean_dest_rate_label)
     return shipment_map
 }
 //运输订单-取消调度
