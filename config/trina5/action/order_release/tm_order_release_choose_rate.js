@@ -588,10 +588,12 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
             .set("trailer_rate_id", rows[0].id)//海国际拖车费率
             .set("trailer_rate_name", rows[0].rate_mark)//海国际拖车费率
             .set("trailer_rate_label", rows[0].rate_geo_desc)//海国际拖车费率标号
-            .set("carrier",rows[0].carrier)//承运商
-            .set("carrier_id",rows[0].carrier_id)
+            .set("tc_carrier",rows[0].carrier)//承运商
+            .set("tc_carrier_id",rows[0].carrier_id)
             .set("multimodal_transport",rows[0].multimodal_transport)
             .update()
+        //查询其他关联费率进行更新
+        common.set_other_rate($,rows[0],order_release_id_list)
     }else{
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
             .set("trailer_rate_id", rows[0].id)//海国际拖车费率
@@ -657,7 +659,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
     var port_of_source_location_name=request.body.aux.port_of_source_location_name
     var port_of_dest_location_name=request.body.aux.port_of_dest_location_name
     var equipment=request.body.aux.equipment
-    var early_pickup_date=request.body.aux.early_pickup_date
+    var m_etd=request.body.aux.m_etd
     var execute_bu=request.body.aux.execute_bu
     var local_charge_rate_label=request.body.aux.local_charge_rate_label
     var rows = request.body.selectedRows
@@ -670,7 +672,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
         }
     }
     logmsg("===订单号为"+order_release_id_list)
-    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======m_etd为"+new Date(m_etd).getTime())
     logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
     logmsg("======勾选费率为"+common.toJson(rows))
     if (rows.size()!=1){
@@ -682,8 +684,8 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
             throw '目的港不匹配,不能选择此费率'
         }*/else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
-        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
-            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
+            throw '预计开船时间不在费率有效期内,不能选择此费率'
         }
         if(execute_bu=='CMBU'){
 
@@ -710,7 +712,7 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
     var port_of_dest_location_name=request.body.aux.port_of_dest_location_name
     var port_of_source_location_name=request.body.aux.port_of_source_location_name
     var equipment=request.body.aux.equipment
-    var early_pickup_date=request.body.aux.early_pickup_date
+    var m_etd=request.body.aux.m_etd
     var execute_bu=request.body.aux.execute_bu
     var ocean_rate_label=request.body.aux.ocean_rate_label
     var rows = request.body.selectedRows
@@ -723,7 +725,7 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
         }
     }
     logmsg("===订单号为"+order_release_id_list)
-    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======m_etd为"+new Date(m_etd).getTime())
     logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
     logmsg("======勾选费率为"+common.toJson(rows))
     if (rows.size()!=1){
@@ -735,8 +737,8 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             throw '起运港不匹配,不能选择此费率'
         }else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
-        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
-            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
+            throw '预计开船时间不在费率有效期内,不能选择此费率'
         }
         if(execute_bu=='CMBU'){
 
@@ -762,6 +764,9 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             .set("carrier",rows[0].carrier)//承运商
             .set("carrier_id",rows[0].carrier_id)
             .update()
+        //查询其他关联费率进行更新
+        common.set_other_rate($,rows[0],order_release_id_list)
+
     }
 
     response.message="选中成功"
@@ -773,7 +778,7 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
     var port_of_dest_location_name=request.body.aux.port_of_dest_location_name
     var dest_location_name=request.body.aux.dest_location_name
     var equipment=request.body.aux.equipment
-    var early_pickup_date=request.body.aux.early_pickup_date
+    var m_eta=request.body.aux.m_eta
     var execute_bu=request.body.aux.execute_bu
     var ocean_dest_rate_label=request.body.aux.ocean_dest_rate_label
     var rows = request.body.selectedRows
@@ -786,7 +791,7 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
         }
     }
     logmsg("===订单号为"+order_release_id_list)
-    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======m_eta为"+new Date(m_eta).getTime())
     logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
     logmsg("======勾选费率为"+common.toJson(rows))
     if (rows.size()!=1){
@@ -798,8 +803,8 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
             throw '目的地不匹配,不能选择此费率'
         }else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
-        }else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
-            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }else if(new Date(rows[0].effective_date).getTime() > new Date(m_eta).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_eta).getTime()){
+            throw '预计到港时间不在费率有效期内,不能选择此费率'
         }
         if(execute_bu=='CMBU'){
 
@@ -825,6 +830,9 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
             .set("carrier",rows[0].carrier)//承运商
             .set("carrier_id",rows[0].carrier_id)
             .update()
+        //查询其他关联费率进行更新
+        common.set_other_rate($,rows[0],order_release_id_list)
+
     }
 
     response.message="选中成功"
@@ -2098,6 +2106,205 @@ common.get_other_rate=function ($,current_basic_rate,order_release){
            order_release.carrier_id=ocean_rate_list[0].carrier_id
        }
    }
+
+
+}
+//更新其他费率类型
+common.set_other_rate=function ($,current_basic_rate,order_release_id_list){
+    var or_list=$.queryService.select("tm_order_release").in("id",order_release_id_list).findAll("early_pickup_date","m_etd","m_eta")
+    var order_release=or_list[0]
+    if(current_basic_rate.rate_name='国际拖车费率'){
+        //国际拖车查询
+        var local_rate_list=$.queryService.select("tm_local_charge_basic_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.m_etd)
+            .ge("expiration_date",order_release.m_etd)
+            .findAll()
+        if(local_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("local_charge_rate_id", local_rate_list[0].id)//海国际拖车费率
+                .set("local_charge_rate_name", local_rate_list[0].rate_mark)//海国际拖车费率
+                .set("local_charge_rate_label", local_rate_list[0].rate_geo_desc)//海国际拖车费率标号
+                .update()
+        }
+        var ocean_rate_list=$.queryService.select("tm_ocean_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.m_etd)
+            .ge("expiration_date",order_release.m_etd)
+            .findAll()
+        if(ocean_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("ocean_rate_id", ocean_rate_list[0].id)
+                .set("ocean_rate_name", ocean_rate_list[0].rate_mark)
+                .set("ocean_rate_label", ocean_rate_list[0].rate_geo_desc)
+                .set("carrier", ocean_rate_list[0].carrier)
+                .set("carrier_id", ocean_rate_list[0].carrier_id)
+                .update()
+        }
+        var ocean_dest_rate_list=$.queryService.select("tm_ocean_dest_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.m_eta)
+            .ge("expiration_date",order_release.m_eta)
+            .findAll()
+        if(ocean_dest_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("ocean_dest_rate_id", ocean_dest_rate_list[0].id)
+                .set("ocean_dest_rate_name", ocean_dest_rate_list[0].rate_mark)
+                .set("ocean_dest_rate_label", ocean_dest_rate_list[0].rate_geo_desc)
+                .set("abroad_carrier", ocean_dest_rate_list[0].carrier)
+                .set("abroad_carrier_id", ocean_dest_rate_list[0].carrier_id)
+                .update()
+        }
+    }else if(current_basic_rate.rate_name='国际起运港杂费'){
+        var tralier_rate_list=$.queryService.select("tm_tralier_basic_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.early_pickup_date)
+            .ge("expiration_date",order_release.early_pickup_date)
+            .findAll()
+        if(tralier_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("trailer_rate_id", tralier_rate_list[0].id)
+                .set("trailer_rate_name", tralier_rate_list[0].rate_mark)
+                .set("trailer_rate_label", tralier_rate_list[0].rate_geo_desc)
+                .set("tc_carrier", tralier_rate_list[0].carrier)
+                .set("tc_carrier_id", tralier_rate_list[0].carrier_id)
+                .update()
+        }
+        var ocean_rate_list=$.queryService.select("tm_ocean_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.m_etd)
+            .ge("expiration_date",order_release.m_etd)
+            .findAll()
+        if(ocean_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("ocean_rate_id", ocean_rate_list[0].id)
+                .set("ocean_rate_name", ocean_rate_list[0].rate_mark)
+                .set("ocean_rate_label", ocean_rate_list[0].rate_geo_desc)
+                .set("carrier", ocean_rate_list[0].carrier)
+                .set("carrier_id", ocean_rate_list[0].carrier_id)
+                .update()
+        }
+        var ocean_dest_rate_list=$.queryService.select("tm_ocean_dest_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.m_eta)
+            .ge("expiration_date",order_release.m_eta)
+            .findAll()
+        if(ocean_dest_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("ocean_dest_rate_id", ocean_dest_rate_list[0].id)
+                .set("ocean_dest_rate_name", ocean_dest_rate_list[0].rate_mark)
+                .set("ocean_dest_rate_label", ocean_dest_rate_list[0].rate_geo_desc)
+                .set("abroad_carrier", ocean_dest_rate_list[0].carrier)
+                .set("abroad_carrier_id", ocean_dest_rate_list[0].carrier_id)
+                .update()
+        }
+    }else if(current_basic_rate.rate_name='国际运费(海陆空)'){
+        var tralier_rate_list=$.queryService.select("tm_tralier_basic_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.early_pickup_date)
+            .ge("expiration_date",order_release.early_pickup_date)
+            .findAll()
+        if(tralier_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("trailer_rate_id", tralier_rate_list[0].id)
+                .set("trailer_rate_name", tralier_rate_list[0].rate_mark)
+                .set("trailer_rate_label", tralier_rate_list[0].rate_geo_desc)
+                .set("tc_carrier", tralier_rate_list[0].carrier)
+                .set("tc_carrier_id", tralier_rate_list[0].carrier_id)
+                .update()
+        }
+        var local_rate_list=$.queryService.select("tm_local_charge_basic_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.m_etd)
+            .ge("expiration_date",order_release.m_etd)
+            .findAll()
+        if(local_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("local_charge_rate_id", local_rate_list[0].id)//海国际拖车费率
+                .set("local_charge_rate_name", local_rate_list[0].rate_mark)//海国际拖车费率
+                .set("local_charge_rate_label", local_rate_list[0].rate_geo_desc)//海国际拖车费率标号
+                .update()
+        }
+        var ocean_dest_rate_list=$.queryService.select("tm_ocean_dest_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.m_eta)
+            .ge("expiration_date",order_release.m_eta)
+            .findAll()
+        if(ocean_dest_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("ocean_dest_rate_id", ocean_dest_rate_list[0].id)
+                .set("ocean_dest_rate_name", ocean_dest_rate_list[0].rate_mark)
+                .set("ocean_dest_rate_label", ocean_dest_rate_list[0].rate_geo_desc)
+                .set("abroad_carrier", ocean_dest_rate_list[0].carrier)
+                .set("abroad_carrier_id", ocean_dest_rate_list[0].carrier_id)
+                .update()
+        }
+    }else if(current_basic_rate.rate_name='国际目的港费用'){
+        var tralier_rate_list=$.queryService.select("tm_tralier_basic_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.early_pickup_date)
+            .ge("expiration_date",order_release.early_pickup_date)
+            .findAll()
+        if(tralier_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("trailer_rate_id", tralier_rate_list[0].id)
+                .set("trailer_rate_name", tralier_rate_list[0].rate_mark)
+                .set("trailer_rate_label", tralier_rate_list[0].rate_geo_desc)
+                .set("tc_carrier", tralier_rate_list[0].carrier)
+                .set("tc_carrier_id", tralier_rate_list[0].carrier_id)
+                .update()
+        }
+        var local_rate_list=$.queryService.select("tm_local_charge_basic_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.m_etd)
+            .ge("expiration_date",order_release.m_etd)
+            .findAll()
+        if(local_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("local_charge_rate_id", local_rate_list[0].id)//海国际拖车费率
+                .set("local_charge_rate_name", local_rate_list[0].rate_mark)//海国际拖车费率
+                .set("local_charge_rate_label", local_rate_list[0].rate_geo_desc)//海国际拖车费率标号
+                .update()
+        }
+        var ocean_rate_list=$.queryService.select("tm_ocean_rate_query")
+            .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
+            .eq("carrier_id",current_basic_rate.carrier_id)
+            .eq("execute_bu",current_basic_rate.execute_bu)
+            .le("effective_date",order_release.m_etd)
+            .ge("expiration_date",order_release.m_etd)
+            .findAll()
+        if(ocean_rate_list.size()>0){
+            $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+                .set("ocean_rate_id", ocean_rate_list[0].id)
+                .set("ocean_rate_name", ocean_rate_list[0].rate_mark)
+                .set("ocean_rate_label", ocean_rate_list[0].rate_geo_desc)
+                .set("carrier", ocean_rate_list[0].carrier)
+                .set("carrier_id", ocean_rate_list[0].carrier_id)
+                .update()
+        }
+    }
 
 
 }

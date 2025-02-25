@@ -18,7 +18,7 @@
         <field use="lw-text" colspan="8" name="trailer_rate_name" title="拖车费率" enabled="false"/>
         <field use="lw-text" colspan="8" name="local_charge_rate_name" title="起运港杂费率" enabled="false"/>
         <field use="lw-text" colspan="8" name="ocean_rate_name" title="国际运输费率" enabled="false"/>、
-        <field use="lw-text" colspan="8" name="ocean_dest_rate_name" title="国际目的段费率名称" enabled="false"/>、
+        <field use="lw-text" colspan="8" name="ocean_dest_rate_name" title="国际目的段费率" enabled="false"/>、
 
         <field use="lw-text" colspan="8" name="source_location_name" title="起始地" enabled="false"/>
         <field use="lw-text" colspan="8" name="multimodal_transport" title="多式联运" enabled="false"/>
@@ -112,6 +112,7 @@
                                aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
                                aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
                                aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
+                               aux.m_etd=$$.tm_cmbu_order_release_rate_match_page.m_etd;
                                aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                                aux.local_charge_rate_label=$$.tm_cmbu_order_release_rate_match_page.local_charge_rate_label;
                                aux
@@ -173,6 +174,7 @@
                                aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
                                aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
                                aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
+                               aux.m_etd=$$.tm_cmbu_order_release_rate_match_page.m_etd;
                                aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                                aux.ocean_rate_label=$$.tm_cmbu_order_release_rate_match_page.ocean_rate_label;
                                aux
@@ -228,6 +230,7 @@
                            aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
                            aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
                            aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
+                           aux.m_eta=$$.tm_cmbu_order_release_rate_match_page.m_eta;
                            aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                            aux.ocean_dest_rate_label=$$.tm_cmbu_order_release_rate_match_page.ocean_dest_rate_label;
                            aux
