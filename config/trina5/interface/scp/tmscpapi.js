@@ -554,6 +554,9 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
           throw '无法识别的同步标识['+ sync_identifier +']';
         }
       })
+      responseData.setCode("200");
+      responseData.setMessageType("success");
+      responseData.setMessage("调用成功");
     } catch (e) {
       interface_log_map.put("error_message",e);	//异常信息
       interface_log_map.put("interface_status","20");	//接口状态-异常

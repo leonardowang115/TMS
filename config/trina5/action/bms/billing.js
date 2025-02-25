@@ -209,8 +209,12 @@ common.trina5BsBms = function($,shipmentList){
       }
     }
 
-    // $.queryService.delete("rate_cost_bill").eq("bill_id",id).execute();
-    var bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, true);
+    var bms_return;
+    if (execute_bu == 'TBU') {
+      bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, true);
+    }else {
+      throw execute_bu+'暂未配置计费事务或计费规则'
+    }
     logmsg("======bms_return=========" + bms_return)
     var rateCostBillList = $.queryService.select("rate_cost_bill").eq("bill_id",id).findAll();
     logmsg("======rateCostBillList=========" + rateCostBillList)
