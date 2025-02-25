@@ -18,6 +18,7 @@
         <string length="200" name="transportation_requirements" titleCode="model.tm_transaction_demand.transportation_requirements" nullable="true" primaryKey="false" verboseName="运输要求"/>
         <string length="200" name="project_id" titleCode="model.tm_transaction_demand.project_id" nullable="true" primaryKey="false" verboseName="项目"/>
         <string length="200" name="project_code" titleCode="model.tm_transaction_demand.project_code" nullable="true" primaryKey="false" verboseName="项目code"/>
+        <string length="200" name="project_name" titleCode="model.tm_transaction_demand.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
         <string length="200" name="total_recruitment_amount" titleCode="model.tm_transaction_demand.total_recruitment_amount" nullable="true" primaryKey="false" verboseName="合计招标量"/>
         <string length="200" name="srm_order_number" titleCode="model.tm_transaction_demand.srm_order_number" nullable="true" primaryKey="false" verboseName="SRM单号"/>
         <choice choicesCategory = "td_channel" length="200" name="channel" titleCode="model.tm_transaction_demand.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>

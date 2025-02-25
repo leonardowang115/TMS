@@ -33,7 +33,9 @@
         <string decimalPlaces="0" length="200" name="cost_center" titleCode="model.tm_bpm_shipping_advice_line.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string decimalPlaces="0" length="200" name="ac_set" titleCode="model.tm_bpm_shipping_advice_line.ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
         <string decimalPlaces="0" length="200" name="budget_number" titleCode="model.tm_bpm_shipping_advice_line.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
-        <string decimalPlaces="0" length="200" name="transport_mode" titleCode="model.tm_bpm_shipping_advice_line.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
+<!--        <string decimalPlaces="0" length="200" name="transport_mode" titleCode="model.tm_bpm_shipping_advice_line.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>-->
+        <choice choicesCategory="transport_mode_for_cmbu" decimalPlaces="0" length="100" name="transport_mode" titleCode="model.transport_mode" nullable="false" primaryKey="false" verboseName="运输方式" />
+
         <string decimalPlaces="0" length="200" name="terminal_customer" titleCode="model.tm_bpm_shipping_advice_line.terminal_customer" nullable="true" primaryKey="false" verboseName="终端客户"/>
         <string decimalPlaces="0" length="200" name="inco_term" titleCode="model.tm_bpm_shipping_advice_line.inco_term" nullable="true" primaryKey="false" verboseName="运输贸易条款"/>
         <string decimalPlaces="0" length="200" name="customer_pi_number" titleCode="model.tm_bpm_shipping_advice_line.customer_pi_number" nullable="true" primaryKey="false" verboseName="PI号"/>

@@ -59,9 +59,12 @@ function bpmShippingAdviceCheck($,header) {
     // if (bpmStrIsNullOrEmpty(header.applicant)){
     //     throw '申请人不能为空;'
     // }
-    if (bpmStrIsNullOrEmpty(header.log_work_group)){
-        throw '物流工作组不能为空;'
+    if(header.execute_bu=='CMBU'){
+        if (bpmStrIsNullOrEmpty(header.log_work_group)){
+            throw '物流工作组不能为空;'
+        }
     }
+
 }
 function bpmShippingAdviceLineCheck($,lines) {
     logmsg("lines.product_name"+lines[0].product_name)
