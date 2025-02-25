@@ -12,7 +12,9 @@ eventHandlers.tm_pack_information_before = function ($, event) {
     //新增业务，判断提货地是否存在(详细地址)12/03
     var orgLocation = $.queryService.select("md_location").eq("description",data.source_destination).findAll();
     if(orgLocation.size()==0){
-       throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty")
+        var args =[data.source_destination];
+       throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty", args, "默认内容");  
+
     }else{
         event.data.data.source_location_id=orgLocation.get(0).id;
         event.data.data.source_location_name=orgLocation.get(0).name;
@@ -20,7 +22,9 @@ eventHandlers.tm_pack_information_before = function ($, event) {
     //查询项目是否存在
     var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll();
     if(project.size()==0){
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty")  
+        var args =[data.project_code];
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");  
+
     }else{
         event.data.data.project_name=project.get(0).description;//项目说明就是名称
     }
@@ -39,7 +43,8 @@ eventHandlers.tm_pack_information_line_before = function ($, event) {
     //查询物料是否存在，
     var product = $.queryService.select("md_product").eq("code",data.product_name).count();
     if(product==0){
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.product_empty")  
+        var args =[data.product_name];
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.product_empty", args, "默认内容");  
     }
     //生成明细行id
     var lineNo= data.line_id;
