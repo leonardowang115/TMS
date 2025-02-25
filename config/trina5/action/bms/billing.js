@@ -1,3 +1,9 @@
+// var ActionContext = Java.type('logwire.web.service.ActionContext');
+// var TaskContext = Java.type("logwire.web.service.task.TaskContext");
+// var RateContent = Java.type("logwire.web.service.bms.RateContent");
+// var RateTask = Java.type("logwire.web.service.bms.batch.RateTask");
+// var RateCache = Java.type("logwire.web.service.bms.cache.RateCache");
+
 function logmsg(msg) {
     common.getLogger("**********billing.js**********").info(msg);
 }
@@ -34,14 +40,16 @@ actions.tm_shipment_rebms2 = function($,namespace, request, response) {
   var errorShipmentNoList = returnShipmentMap.errorShipmentNoList;
   var successShipmentNoList = returnShipmentMap.successShipmentNoList;
   var responseMessage = '计费成功';
+  logmsg("=======responseMessage000=======" + responseMessage)
 
   logmsg("=======successShipmentNoList.length=======" + successShipmentNoList.length)
   logmsg("=======errorShipmentNoList.length=======" + errorShipmentNoList.length)
   if (successShipmentNoList.length <= 0) {
-    throw errorShipmentNoList+'计费失败'
+    responseMessage = '计费失败:'+errorShipmentNoList
   }else if (successShipmentNoList.length > 0 && errorShipmentNoList.length > 0) {
     responseMessage = '操作成功，其中成功['+successShipmentNoList.length+']条，失败['+ errorShipmentNoList.length +']条;失败运单号为'+errorShipmentNoList;
   }
+  logmsg("=======responseMessage111=======" + responseMessage)
   // // 2、更新运单金额数据
   // var shipment_gid_str = '';
   // var shipment_gid_list = common.arrayList();
@@ -81,6 +89,7 @@ actions.tm_shipment_rebms2 = function($,namespace, request, response) {
   //   }
   // }
   if (responseMessage != '计费成功') {
+    logmsg("=======responseMessage222=======" + responseMessage)
     response.messageType = 'error';
   }
   response.code = 'none';
@@ -200,7 +209,6 @@ common.trina5BsBms = function($,shipmentList){
       }
     }
 
-    // var bms_return = $.getSpringBean("rateActionProvider").rate($, "TBU计费事务", id, false)
     var bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, false);
     logmsg("======bms_return=========" + bms_return)
     var rateCostBillList = $.queryService.select("rate_cost_bill").eq("bill_id",id).findAll();
@@ -215,11 +223,13 @@ common.trina5BsBms = function($,shipmentList){
     }else {
       //2.2、计费成功，处理插表数据数据-币种
       for (var j = 0; j < rateCostBillList.length; j++) {
+        //a、获取计费结果信息
         var bill_rate_item_code = rateCostBillList[j].rate_item;//费用名称
         var price = rateCostBillList[j].price;  //计费价格
         var rate_pricing = rateCostBillList[j].rate_pricing;  //费率ID
         // logmsg("======rate_pricing=========" + rate_pricing)
 
+        //b、获取费率信息
         if (common.isNullOrEmpty(rate_pricing)) {
           throw '出错，计费结果的费率明细ID为空，请刷新后重试'
         }
@@ -233,6 +243,7 @@ common.trina5BsBms = function($,shipmentList){
           }
         }
 
+        //c、根据计费结果的费率代码获取BMS费用名称
         if (common.isNullOrEmpty(bill_rate_item_code)) {
           throw '出错，计费结果找不到费用名称，请刷新后重试'
         }
@@ -244,6 +255,8 @@ common.trina5BsBms = function($,shipmentList){
             bill_rate_item_map.put(bill_rate_item_code,bill_rate_item_data)
           }
         }
+
+        //d、根据费率信息获取计费方式并计算金额
 
         var shipmentCostMap = common.hashMap();
         shipmentCostMap.put("shipment_id",shipmentList[i].id);

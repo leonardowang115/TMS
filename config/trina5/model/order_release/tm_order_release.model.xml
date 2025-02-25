@@ -151,7 +151,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_order_release.power" nullable="true" primaryKey="false" verboseName="总功率(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_mw" titleCode="model.tm_order_release.total_mw" nullable="true" primaryKey="false" verboseName="兆瓦数(MW)(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_order_release.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_order_release.pallets" nullable="true" primaryKey="false" verboseName="总托数"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_order_release.pallets" nullable="true" primaryKey="false" verboseName="总托数" defaultValue="0"/>
    <!--支架字段新增-->
         <string decimalPlaces="0" length="200" name="land_rate_id" titleCode="model.tm_order_release.land_rate_id" nullable="true" primaryKey="false" verboseName="国内陆运费率id"/>
         <string decimalPlaces="0" length="500" name="land_rate_name" titleCode="model.tm_order_release.land_rate_name" nullable="true" primaryKey="false" verboseName="国内陆运费率名称"/>
@@ -197,8 +197,8 @@
       <string length="200" name="hbl" titleCode="model.tm_order_release.hbl" nullable="true" primaryKey="false" verboseName="HBL"/>
       <string length="200" name="mbl" titleCode="model.tm_order_release.mbl" nullable="true" primaryKey="false" verboseName="MBL"/>
       <!--计费相关-->
-      <decimal decimalPlaces="6" maxDigits="12" name="billing_weight" titleCode="model.tm_shipment.billing_weight" nullable="true" primaryKey="false" verboseName="计费重量"/>
-      <decimal decimalPlaces="6" maxDigits="12" name="billing_volume" titleCode="model.tm_shipment.billing_volume" nullable="true" primaryKey="false" verboseName="计费体积"/>
+      <decimal decimalPlaces="6" maxDigits="12" name="billing_weight" titleCode="model.tm_shipment.billing_weight" nullable="true" primaryKey="false" verboseName="计费重量" defaultValue="0"/>
+      <decimal decimalPlaces="6" maxDigits="12" name="billing_volume" titleCode="model.tm_shipment.billing_volume" nullable="true" primaryKey="false" verboseName="计费体积" defaultValue="0"/>
 
     </fields>
 </model>
