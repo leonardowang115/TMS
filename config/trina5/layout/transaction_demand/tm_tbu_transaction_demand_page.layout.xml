@@ -30,7 +30,7 @@
             <attribute name="copyFrom" value="project_code"/>
             <attribute name="copyTo" value="project_code,project_name"/>
         </field>
-        <field use="lw-text" name="project_name" title="项目名称" titleCode="layout.tm_tbu_transaction_demand_page.project_name" colspan="6" labelWidth="90px" enabled="false" required="true"/>
+        <field use="lw-text" name="project_name" title="项目名称" titleCode="layout.tm_tbu_transaction_demand_page.project_name" colspan="6" labelWidth="90px" enabled="false" required="false"/>
 
         <lw-select name="is_attachment_bidding" title="是否附件招标" titleCode="layout.tm_tbu_transaction_demand_page.is_attachment_bidding" colspan="6" labelWidth="90px"  enabled="true" required="true"  category ="是否"  />
         <field use="lw-text" name="total_recruitment_amount" title="合计招标量" titleCode="layout.tm_tbu_transaction_demand_page.total_recruitment_amount" colspan="6" labelWidth="90px" editable="true"/>
