@@ -46,7 +46,7 @@
                   }
                   for(var i = 0; i < $.selection.length; i++){
                         var row = $.selection[i];
-                        if(row.shipment_type ==4){
+                        if(row.shipment_type ==4 || row.shipment_type ==5 || row.shipment_type ==6 || row.shipment_type ==7){
                             ena = false;
                             break;
                         }
