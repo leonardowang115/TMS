@@ -16,7 +16,7 @@
         <lw-select name="type" title="位置类型" titleCode="layout.md_port_page.field.type" labelWidth="90px" colspan="6" category="location_type" default="port" required="true" enabledJs="false"/>
         <lw-select name="data_source" title="数据来源" titleCode="layout.md_port_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
         <lw-empty colspan="24"/>
-        <lw-text name="original_name" title="港口原名称" titleCode="layout.md_port_page.field.original_name" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
+        <lw-text name="original_name" title="港口原名称" titleCode="layout.md_port_page.field.original_name" labelWidth="90px" colspan="6"  enabledByStatus="new"/>
         <lw-text name="route" title="航线" titleCode="layout.md_port_page.field.route" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
         <lw-text name="port_code" title="港口国际代码(MDM)" titleCode="layout.md_port_page.field.port_code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
         <lw-text name="elane_port_code" title="港口国际代码(ELANE)" titleCode="layout.md_port_page.field.elane_port_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>

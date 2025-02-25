@@ -17,11 +17,19 @@ httpHandlers.srm_to_tms_rate= {
                throw "报文信息为空";
             }
          //====1、查询枚举,因为rateName费率名称是变化的===。
-         var mjMap = common.hashMap();
-         var mjList = $.queryService.select("choice").eq("category","srmAllRate").findAll();
+         var mjMap = common.hashMap();//费率名称
+         var allPricing =common.arrayList();//验证计价方式枚举是否存在
+         var mjList = $.queryService.select("choice").in("category","srmAllRate,pricing_method").findAll();
          mjList.forEach(function(mj){
-            mjMap.put(mj.label,mj.value);
+            //查询费率的
+            if(mj.category=="srmAllRate"){
+               mjMap.put(mj.label,mj.value);
+            }
+            if(mj.category=="pricing_method"){
+               allPricing.add(mj.value);
+            }
          });
+        
          //====2、查询一次币种,放入map对比====
          var cyNewlist = common.arrayList();
          var inserCyLits = common.arrayList();//插入表的list
@@ -30,16 +38,12 @@ httpHandlers.srm_to_tms_rate= {
             cyNewlist.add(cy.code);
          });
          logger.info("cyNewlist=========="+cyNewlist);
-         var headListI = common.arrayList();
-         var headListU = common.arrayList();
-         var itemListI = common.arrayList();
-         var itemListU = common.arrayList();
           //=========获取json中的参数============    
          var rows = JSON.parse(jsonText);        
            rows.forEach(function(row){
             var DataList = row.date;//明细
             var gkMap = common.hashMap();
-            var syncIdentifier = row.syncIdentifier;//同步标识
+            var syncIdentifier = row.syncIdentifier;//同步标识，暂时不使用---
 
             if(common.isNullOrEmptyNew(row.rateName)){   throw "费用类型不能为空"; }
             //不同费率，不同必填项判断=====
@@ -98,24 +102,16 @@ httpHandlers.srm_to_tms_rate= {
               var dataM = $.queryService.select("tm_basic_rate").eq("srm_id",row.srmId).findAll("id");
               var mianId;//主表id
             //头数据新增 
-            if(syncIdentifier=="I"){//==新增==
-                  if(dataM.size()>0){
-                     throw "新增状态下, SRM唯一标识["+row.srmId+"]已存在";
-                  }
+            if(dataM.size()==0){//==新增==
                 //====根据承运商新增费率标识===========
                 common.srm_rate_carrier_mark ($, row.carrierCode, gkMap);
 
                $.queryService.insert("tm_basic_rate",gkMap);
-               mianId = gkMap.id
-                //headListI.add(gkMap);
+               mianId = gkMap.id              
+             }else{//====更新===
               
-             }else if(syncIdentifier=="U"){//====更新===
-               if(dataM.size()==0){
-                  throw "更新状态下, SRM唯一标识["+row.srmId+"]不存在，请先发送新增数据"; 
-               }
               $.queryService.createUpdate("tm_basic_rate").set(gkMap).eq("srm_id", row.srmId).update();
               mianId = dataM.get(0).id;
-                //headListU.add(gkMap);
             }
               logger.info("====mianId====="+mianId)
              //====明细数据=====
@@ -134,7 +130,7 @@ httpHandlers.srm_to_tms_rate= {
               var equipment = common.isNullOrEmptyNew(aux.equipment)==true?"":aux.equipment;
               var detailMap = common.hashMap();
               //判断唯一性
-              var linesM,typeName;
+              var linesM;
               var selects = $.queryService.select("tm_basic_line_rate").eq("basic_rate_id",mianId);
                if((row.rateName== mjMap.get("国内陆运费率") || row.rateName== mjMap.get("国际拖车费率"))){
                   if(common.isNullOrEmptyNew(aux.equipment)){ throw "车型/箱型不能为空";}
@@ -143,51 +139,59 @@ httpHandlers.srm_to_tms_rate= {
                  var carBox = $.queryService.select("md_equipment").eq("code",equipment).findAll("id");
                  if(carBox.size()==0){
                     throw "车型/箱型["+equipment+"]基础数据不存在";
-                 }
-                 typeName= equipment;
-                
+                 }                  
                  detailMap.put("equipment_id",carBox.size()==0?"":carBox.get(0).id);//车型/箱型ID
+                 if(row.rateName== mjMap.get("国内陆运费率")){
+                    costType="单车运费"
+                 }else if(row.rateName== mjMap.get("国际拖车费率")){
+                    costType="内陆运费"
+                 }
                }else{
    
-                  if(common.isNullOrEmptyNew(aux.costType)){throw "费用类型不能为空";}
+                 if(common.isNullOrEmptyNew(aux.costType)){throw "费用类型不能为空";}
                  linesM = selects.eq("cost_type",costType).findAll("id");
-                 typeName= costType;
                }
                detailMap.put("cost_type",costType);//费用类型
                detailMap.put("equipment",equipment);//车型/箱型
                detailMap.put("price",aux.price);//价格
-               detailMap.put("currency",aux.currency);//币种
+               //验证币种基础数据
+               var currencyS=aux.currency;
+               if(cyNewlist.indexOf(currencyS) === -1){
+                  throw "币种["+aux.currency+"]基础数据不存在";
+               }
+               if(aux.currency=="aux.currency"){
+                  currencyS="RMB";//CNY转为RMB使用
+               }
+               detailMap.put("currency",currencyS);//币种
+               //判断计价方式
+               if(allPricing.indexOf(aux.pricingMethod) === -1){
+                  throw "计价方式["+aux.pricingMethod+"]枚举不存在"
+               }
                detailMap.put("custom_arg1",aux.pricingMethod);//计价方式
                detailMap.put("data_source","SRM");//数据来源
                detailMap.put("basic_rate_id",mianId);//主表关联
                detailMap.put("code",equipment==""?costType:equipment);//所有箱型和类型
                detailMap.put("execute_bu",row.executeBu);//执行BU(事业部)
                
-               if(syncIdentifier=="I" ) {
-                  if(linesM.size()>0){
-                     throw "新增状态下, 明细["+typeName+"]已存在";
-                  }
+               if(linesM.size==0 ) {
                   $.queryService.insert("tm_basic_line_rate",detailMap);
-                 //itemListI.add(detailMap);
-               }else if(syncIdentifier=="U" ){
-                  if(dataM.size()==0){
-                     throw "更新状态下, 明细["+typeName+"]不存在，请先发送新增数据"; 
-                  }
+                 
+               }else{
                 $.queryService.createUpdate("tm_basic_line_rate").set(detailMap).eq("id", linesM.get(0).id).update(); 
-                  //itemListU.add(detailMap);
+
                }
-               //===新增币种,如果币种不在cyNewlist,则新增币种
-               if(cyNewlist.indexOf(aux.currency) === -1){
+               //===新增币种,如果币种不在cyNewlist,则新增币种(暂时不使用)
+              /*if(cyNewlist.indexOf(aux.currency) === -1){
                      cyNewlist.add(aux.currency);
                      var bzMap=common.hashMap();
                          bzMap.put("code",aux.currency);//code
                          bzMap.put("name",aux.currency);//name
                          inserCyLits.add(bzMap);
-                } 
+                }*/
               });
           });   
           //插入货币表
-          $.queryService.batchInsert("rate_currency",inserCyLits);
+         // $.queryService.batchInsert("rate_currency",inserCyLits);
          });
           //定义返回数据参数
           respData.put("code",'200');
@@ -245,13 +249,11 @@ common.srm_rate_carrier_mark =function ($, carrierCode, gkMap) {
 //====为空判断=====
 common.srm_rate_check_empty =function ($, map, mjMap) {
     //公共判断部分
-     if (common.isNullOrEmptyNew(map.syncIdentifier)) {
-         throw "同步标识不能为空";
-      }else if (common.isNullOrEmptyNew(map.srmId)) {
+     if (common.isNullOrEmptyNew(map.srmId)) {
          throw "SRM唯一标识不能为空";
       } else if(common.isNullOrEmptyNew(map.rateGeoDesc)){
          throw "标号不能为空";
-      }else if(map.rateName!= mjMap.get("国际起运港杂费") && common.isNullOrEmptyNew(map.carrierCode)){
+      }else if(map.rateName!= mjMap.get("国际起运港港杂费") && common.isNullOrEmptyNew(map.carrierCode)){
          throw "承运商Code不能为空";
       }else if(common.isNullOrEmptyNew(map.effectiveDate)){
          throw "生效时间不能为空";
@@ -268,7 +270,9 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
       }
       //====非公共，单独判断部分=====
       if(map.rateName== mjMap.get("国内陆运费率")){
-         if(common.isNullOrEmptyNew(map.isHighspeed)){
+         if(common.isNullOrEmptyNew(map.carrier)){
+            throw "承运商名称不能为空";
+          }else if(common.isNullOrEmptyNew(map.isHighspeed)){
             throw "是否高速不能为空";
          }else if(common.isNullOrEmptyNew(map.isTransit)){
             throw "是否中转不能为空";
@@ -277,15 +281,20 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
          }
       }else if(map.rateName== mjMap.get("国际拖车费率")){
           if(common.isNullOrEmptyNew(map.carrier)){
-            throw "承运商不能为空";
+            throw "承运商名称不能为空";
           }else if(common.isNullOrEmptyNew(map.multimodalTransport)){
             throw "多式联运不能为空";
           }else if(common.isNullOrEmptyNew(map.sourceLocationName)){
             throw "始发地不能为空";
           }else if(common.isNullOrEmptyNew(map.portOfSourceLocationName)){
             throw "起运港不能为空";
+          }else if(common.isNullOrEmptyNew(map.transiferLocationId)){
+            throw "中转地ID不能为空";
+          }else if(common.isNullOrEmptyNew(map.transiferLocation)){
+            throw "中转地不能为空";
           }
-      }else if(map.rateName==  mjMap.get("国际起运港杂费")){
+          
+      }else if(map.rateName==  mjMap.get("国际起运港港杂费")){
         if(common.isNullOrEmptyNew(map.equipment)){
             throw "箱型不能为空";
           }else if(common.isNullOrEmptyNew(map.portOfSourceLocationId)){
@@ -293,8 +302,10 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
           }else if(common.isNullOrEmptyNew(map.portOfSourceLocationName)){
             throw "起运港不能为空";
           }
-      }else if(map.rateName== mjMap.get("国际运费(海陆空)")){
-          if(common.isNullOrEmptyNew(map.equipment)){
+      }else if(map.rateName== mjMap.get("国际运费(海、陆、空)")){
+         if(common.isNullOrEmptyNew(map.carrier)){
+            throw "承运商名称不能为空";
+          }else if(common.isNullOrEmptyNew(map.equipment)){
             throw "箱型不能为空";
           }else if(common.isNullOrEmptyNew(map.portOfSourceLocationId)){
             throw "起运港ID不能为空";
@@ -303,9 +314,7 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
           }else if(common.isNullOrEmptyNew(map.portOfDestLocationId)){
             throw "目的港ID不能为空";
           }else if(common.isNullOrEmptyNew(map.portOfDestLocationName)){
-            throw "目的港  不能为空";
-          }else if(common.isNullOrEmptyNew(map.carrier)){
-            throw "承运商不能为空";
+            throw "目的港不能为空";
           }
       }else if(map.rateName== mjMap.get("国际目的港费用")){
          if(common.isNullOrEmptyNew(map.equipment)){
@@ -319,7 +328,11 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
           }else if(common.isNullOrEmptyNew(map.destLocationCountry)){
             throw "目的国不能为空";
           }else if(common.isNullOrEmptyNew(map.carrier)){
-            throw "承运商不能为空";
+            throw "承运商名称不能为空";
+          }else if(common.isNullOrEmptyNew(map.sourceLocationName)){
+            throw "始发地不能为空";
+          }else if(common.isNullOrEmptyNew(map.destLocationName)){
+            throw "目的地不能为空";
           }
       }
 }
@@ -378,7 +391,7 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap) {
       }else if(code == "AIR"){ gkMap.put("air", map.price)
       }else if(code == "框架箱"){ gkMap.put("large", map.price)
       }
-   }else if(rateName==  mjMap.get("国际起运港杂费")){
+   }else if(rateName==  mjMap.get("国际起运港港杂费")){
       if(code == "报关费"){ gkMap.put("customs_charges", map.price)
       }else if(code == "THC"){ gkMap.put("thc", map.price)
       }else if(code == "订舱费"){ gkMap.put("booking_fees", map.price)
@@ -392,7 +405,7 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap) {
       }else if(code == "单柜费用"){ gkMap.put("per_container_fees", map.price)
       }else if(code == "单票费用"){ gkMap.put("per_vote_fees", map.price)
       }
-   }else if(rateName== mjMap.get("国际运费(海陆空)")){
+   }else if(rateName== mjMap.get("国际运费(海、陆、空)")){
       if(code == "海运单柜费用"){ gkMap.put("sea_container_fees", map.price)
       }else if(code == "海运单票费用"){ gkMap.put("sea_vote_fees", map.price)
       }else if(code == "空运单价"){ gkMap.put("air_unit_price", map.price)
