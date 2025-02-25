@@ -6,7 +6,7 @@ keyFields="order_no,pallet_number" loadData="true" >
     <toolbar use="lw-search-form"> 
        <lw-button-group title="生成取消车次" >
          <item title="生成车次" event="action" action="create_srm_shipment" dialogSize="tiny"   afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
-            titleCode="layout.tm_srm_packing_search.button.create_srm_shipment">
+            titleCode="layout.tm_srm_packing_search.button.create_srm_shipment" checkRequired="true">
             <attribute name="enabledJs">
               <![CDATA[
                   var ret = false, totle=0;
@@ -24,8 +24,8 @@ keyFields="order_no,pallet_number" loadData="true" >
                 ]]>
             </attribute>
              <lw-form>
-               <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_packing_search.field.box_no"/>
-               <field name="equipment" title="车型/箱型" use="lw-auto" valueField="name" colspan="18"  ignoreNameCheck="true" api="md_equipment_truck_query/auto" dynamic="true" selectionOnly="true">
+               <field colspan="18" name='box_no'  title="虚拟箱号" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_packing_search.field.box_no" required="true"/>
+               <field name="equipment" title="箱型" use="lw-auto" valueField="name" colspan="18"  ignoreNameCheck="true" api="md_equipment_box_query/auto" dynamic="true" selectionOnly="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="equipment_id,equipment"/>

@@ -209,7 +209,8 @@ common.trina5BsBms = function($,shipmentList){
       }
     }
 
-    var bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, false);
+    // $.queryService.delete("rate_cost_bill").eq("bill_id",id).execute();
+    var bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, true);
     logmsg("======bms_return=========" + bms_return)
     var rateCostBillList = $.queryService.select("rate_cost_bill").eq("bill_id",id).findAll();
     logmsg("======rateCostBillList=========" + rateCostBillList)

@@ -103,8 +103,8 @@
      <!-- 运输信息 -->
         <string length="200" name="shipowner_id" titleCode="model.tm_order_release.shipowner_id" nullable="true" primaryKey="false" verboseName="船公司ID"/>
         <string length="200" name="shipowner" titleCode="model.tm_order_release.shipowner" nullable="true" primaryKey="false" verboseName="船公司(船东)"/>
-        <string length="200" name="carrier_id" titleCode="model.tm_order_release.carrier_id" nullable="true" primaryKey="false" verboseName="承运商(货代)ID"/>
-        <string length="200" name="carrier" titleCode="model.tm_order_release.carrier" nullable="true" primaryKey="false" verboseName="承运商(货代)"/>
+        <string length="200" name="carrier_id" titleCode="model.tm_order_release.carrier_id" nullable="true" primaryKey="false" verboseName="海运承运商(货代)ID"/>
+        <string length="200" name="carrier" titleCode="model.tm_order_release.carrier" nullable="true" primaryKey="false" verboseName="海运承运商(货代)"/>
         <!-- <string length="200" name="transport_mode" titleCode="model.tm_order_release.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/> -->
         <choice choicesCategory="transport_mode" decimalPlaces="0" length="200" name="transport_mode" titleCode="model.tm_order_release.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
         <string length="200" name="equipment_id" titleCode="model.tm_order_release.equipment_id" nullable="true" primaryKey="false" verboseName="运输工具ID"/>
@@ -199,6 +199,7 @@
       <!--计费相关-->
       <decimal decimalPlaces="6" maxDigits="12" name="billing_weight" titleCode="model.tm_shipment.billing_weight" nullable="true" primaryKey="false" verboseName="计费重量" defaultValue="0"/>
       <decimal decimalPlaces="6" maxDigits="12" name="billing_volume" titleCode="model.tm_shipment.billing_volume" nullable="true" primaryKey="false" verboseName="计费体积" defaultValue="0"/>
-
+      <string length="200" name="abroad_carrier_id" titleCode="model.tm_order_release.abroad_carrier_id" nullable="true" primaryKey="false" verboseName="海外承运商(货代)ID"/>
+      <string length="200" name="abroad_carrier" titleCode="model.tm_order_release.abroad_carrier" nullable="true" primaryKey="false" verboseName="海外承运商(货代)"/>
     </fields>
 </model>

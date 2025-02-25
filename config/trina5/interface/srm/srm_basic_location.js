@@ -10,17 +10,18 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
     lcoationList.forEach(function(loc){
         var locMap = common.hashMap();
         var type;
+        locMap.put("id",loc.id);//基础id
         locMap.put("syncIdentifier",loc.srm_status);//同步标识
         locMap.put("code",loc.code);//代码
         locMap.put("name",loc.name);//名称
         locMap.put("fullName",loc.full_name);//中文全称
         locMap.put("englishName",loc.english_name);//英文名称
         locMap.put("isActive",loc.is_active);//是否有效
-        carrMap.put("country",loc.country==null?"":loc.country);//国家
-        carrMap.put("province",loc.province==null?"":loc.province);//省份
-        carrMap.put("city",loc.city==null?"":loc.city);//城市  
-        carrMap.put("district",loc.district==null?"":loc.district);//区县
-        carrMap.put("description",loc.description==null?"":loc.description);//详细地址
+        locMap.put("country",loc.country==null?"":loc.country);//国家
+        locMap.put("province",loc.province==null?"":loc.province);//省份
+        locMap.put("city",loc.city==null?"":loc.city);//城市  
+        locMap.put("district",loc.district==null?"":loc.district);//区县
+        locMap.put("description",loc.description==null?"":loc.description);//详细地址
         
         //查询联系人
         var contList =$.queryService.select("md_contact").eq("location_id",loc.id).findAll();
@@ -49,6 +50,7 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
     //查询承运商信息
     carrierList.forEach(function(car){
         var carrMap = common.hashMap();
+            carrMap.put("id",car.id);//基础id
             carrMap.put("syncIdentifier",car.srm_status);//同步标识
             carrMap.put("type","承运商");//地址类型
             carrMap.put("code",car.code);//代码

@@ -31,6 +31,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
   
 }
 
+//修改事件判断是否可以修改
 eventHandlers.tm_pack_information_update_before = function ($, event) {
     var data = event.data.data;
  //查询物料基础数据是否已经生成发货通知
@@ -41,6 +42,7 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.pallert_adready_empty", args, "默认内容");  
     }                                                        
 }
+
 /**
 * 新增SRM装箱资料明细表
 * 描述: 1、装箱资料新增时效验物料
