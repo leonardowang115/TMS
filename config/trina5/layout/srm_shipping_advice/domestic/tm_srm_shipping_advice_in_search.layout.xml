@@ -195,7 +195,6 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_shipping_advice_in_search.field.order_type"/>
         <field use="lw-list-label" width="120" name="project_code" title="项目编码" titleCode="layout.tm_srm_shipping_advice_in_search.field.project_code" />
         <field use="lw-list-label" width="130" name="project_name" title="项目名称" titleCode="layout.tm_srm_shipping_advice_in_search.field.project_name" />
-        <field use="lw-list-label" width="120" name="project_type" title="项目类型" titleCode="layout.tm_srm_shipping_advice_in_search.field.project_type" />
         <field use="lw-list-label" width="100" name="is_free_label" title="是否免费" titleCode="layout.tm_srm_shipping_advice_in_search.field.is_free_label" />
         <field use="lw-list-label" width="100" name="is_cq_pq_label" title="CQPQ" titleCode="layout.tm_srm_shipping_advice_in_search.field.is_cq_pq_label" />
         <field use="lw-list-label" width="110" name="project_size" title="项目容量" titleCode="layout.tm_srm_shipping_advice_in_search.field.project_size" />
