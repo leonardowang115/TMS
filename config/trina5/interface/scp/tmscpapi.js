@@ -348,6 +348,8 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                           oblUpdateSrvice.set("source_contact_tel",location_map[oblValue].contact__phone);  //发货联系方式
                         }
                       }
+                    }else if (oblColumn == 'sales_route') {
+                      oblValue = newSdlLine.sales_path;
                     }else if (oblColumn == 'dest_location_id') {
                       // 如果目的地不存在，则匹配
                       if (common.isNullOrEmpty(oblValue)) {
@@ -1474,7 +1476,7 @@ function getOblUpdateField() {
   list.add('out_so_line_no'); //外部so行号
   list.add('so'); //内部so
   list.add('so_line_no'); //SO行号
-  list.add('sales_path'); //销售路径/交易路径
+  list.add('sales_route'); //销售路径/交易路径
   list.add('inco_term');  //贸易条款
   list.add('customer_inco_term'); //客户贸易条款
   list.add('acid'); //埃及海关要求
