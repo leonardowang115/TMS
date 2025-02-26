@@ -581,14 +581,12 @@ actions.tm_inland_rate_dataSubmit=function ($,ns,request, response) {
     var carrier=null
     var carrier_id=null
     inland_rate_data.rows.forEach(function (data) {
-        if (data.isSelected){
-            count++
-            land_rate_id=data.id
-            land_rate_label=data.rate_geo_desc
-            land_rate_name=data.rate_mark
-            carrier=data.carrier
-            carrier_id=data.carrier_id
-        }
+        count++
+        land_rate_id=data.head__id
+        land_rate_label=data.head__rate_geo_desc
+        land_rate_name=data.head__rate_mark
+        carrier=data.head__carrier
+        carrier_id=data.head__carrier_id
     })
     if (count!=1){
         throw '只能勾选一条费率数据'

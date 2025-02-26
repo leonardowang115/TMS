@@ -481,37 +481,23 @@
                 </button>
             </toolbar>
             <list use="lw-list" index="true" multiple="true" name="inland_rate_data" datasetName="inland_rate_data" height="150">
-                <field use="lw-list-label" width="120" name="rate_mark" title="费率标识" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="carrier" title="承运商标识" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="rate_geo_desc" title="标号" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="effective_date" title="生效时间" required="true" ignoreNameCheck="true" enabledJs="false" type="date"/>
-                <field use="lw-list-label" width="120" name="expiration_date" title="失效时间" required="true" ignoreNameCheck="true" enabledJs="false" type="date"/>
-                <field use="lw-list-label" width="120" name="source_location_name" title="始发地" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="source_location_city" title="始发地城市" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="dest_location_name" title="目的地" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="dest_location_city" title="目的地城市" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="4m2_flat" title="4M2平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="6m8_flat" title="6M8平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="9m6_flat" title="9M6平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="13m_flat" title="13M平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="17m5_flat" title="17M5平板" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="4m2_box" title="4M2厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="6m8_box" title="6M8厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="9m6_box" title="9M6厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="13m_box" title="13M厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="16m5_box" title="16M5厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="17m5_box" title="17M5厢车" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="6m8_wing" title="6M8飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="9m6_wing" title="9M6飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="13m_wing" title="13M飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="16m5_wing" title="16M5飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="17m5_wing" title="17M5飞翼" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="lcl" title="配载" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="is_high_speed_label" title="是否高速" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="is_transit_label" title="是否中转" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="goods_description" title="货物说明" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="quotation_description" title="报价说明" required="true" ignoreNameCheck="true" enabledJs="false"/>
-                <field use="lw-list-label" width="120" name="remark" title="备注" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__rate_mark" title="费率标记" titleCode="layout.tm_domestic_land_rate_search.field.head__rate_mark"/>
+                <field use="lw-list-label" width="150" ignoreNameCheck="true" name="head__rate_geo_desc" title="标号" titleCode="layout.tm_domestic_land_rate_search.field.head__rate_geo_desc"/>
+                <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__effective_date" title="生效时间" titleCode="layout.tm_domestic_land_rate_search.field.head__effective_date" type="datetime"/>
+                <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__expiration_date" title="失效时间" titleCode="layout.tm_domestic_land_rate_search.field.head__expiration_date" type="datetime"/>
+                <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__carrier" title="承运商" titleCode="layout.tm_domestic_land_rate_search.field.head__carrier"/>
+                <field use="lw-list-label" width="150" ignoreNameCheck="true" name="head__channel" title="销售类型" titleCode="layout.tm_domestic_land_rate_search.field.head__channel"/>
+                <field use="lw-list-label" width="120" ignoreNameCheck="true" name="head__source_location_name" title="始发地" titleCode="layout.tm_domestic_land_rate_search.field.head__source_location_name"/>
+                <field use="lw-list-label" width="120" ignoreNameCheck="true" name="head__source_location_city" title="始发地城市" titleCode="layout.tm_domestic_land_rate_search.field.head__source_location_city"/>
+                <field use="lw-list-label" width="120" ignoreNameCheck="true" name="head__source_location_district" title="始发地区县" titleCode="layout.tm_domestic_land_rate_search.field.head__source_location_district"/>
+                <field use="lw-list-label" width="120" ignoreNameCheck="true" name="head__dest_location_name" title="目的地" titleCode="layout.tm_domestic_land_rate_search.field.head__dest_location_name"/>
+                <field use="lw-list-label" width="120" ignoreNameCheck="true" name="head__dest_location_city" title="目的地城市" titleCode="layout.tm_domestic_land_rate_search.field.head__dest_location_city"/>
+                <field use="lw-list-label" width="120" ignoreNameCheck="true" name="head__dest_location_district" title="目的地区县" titleCode="layout.tm_domestic_land_rate_search.field.head__dest_location_district"/>
+                <field use="lw-list-label" width="120" ignoreNameCheck="true" name="head__rate_status_label" title="费率状态" titleCode="layout.tm_domestic_land_rate_search.field.head__rate_status_label"/>
+                <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__insert_date" title="创建时间" titleCode="layout.tm_domestic_land_rate_search.field.head__insert_date" type="datetime"/>
+                <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__update_date" title="更新时间" titleCode="layout.tm_domestic_land_rate_search.field.head__update_date" type="datetime"/>
+                <field use="lw-list-label" width="100" ignoreNameCheck="true" name="head__insert_user" title="创建用户" titleCode="layout.tm_domestic_land_rate_search.field.head__insert_user"/>
+                <field use="lw-list-label" width="100" ignoreNameCheck="true" name="head__update_user" title="更新用户" titleCode="layout.tm_domestic_land_rate_search.field.head__update_user"/>
             </list>
         </lw-form>
         <lw-form title="确认取消" colspan="24">

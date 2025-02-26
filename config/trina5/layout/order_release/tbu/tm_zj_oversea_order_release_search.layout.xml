@@ -480,6 +480,7 @@
         </lw-card>
     </lw-panel>
 
+<!--
       <lw-panel name="inland_rate_data" use="lw-panel" isDialog="true" query="tm_basic_rate_line_with_head" dialogSize="small" datasetName="inland_rate_data">
         <dataset name="inland_rate_data" create="true" multiRows="true"/>
         <lw-form title="筛选费率" colspan="24">
@@ -546,6 +547,7 @@
             </toolbar>
         </lw-form>
     </lw-panel>
+-->
       <!-- 装箱明细-->
      <lw-panel name="packLine" dialogSize="large" dialogTitle="装箱表明细" isDialog="true" isPanel="true" >
         <lw-tabs filter="IncludeFilter" _include="tm_order_release_item_search" />
