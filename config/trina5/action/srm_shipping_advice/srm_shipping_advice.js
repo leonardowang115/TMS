@@ -119,7 +119,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                         var args= [number,row.dest_detail];
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_srm_shipping_advice_import_ac.dest", args, "默认内容"); 
                     }else{
-                        row.put("dest_id",orgLocation.size()>0?orgLocation.orgLocation.get(0).id:"");
+                        row.put("dest_id",orgLocation.size()>0?orgLocation.get(0).id:"");
                         row.put("dest_name",orgLocation.size()>0?orgLocation.get(0).name:"");
                         row.put("dest_detail",row.dest_detail);
                     }

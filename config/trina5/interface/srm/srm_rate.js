@@ -162,9 +162,9 @@ httpHandlers.srm_to_tms_rate= {
                if(cyNewlist.indexOf(currencyS) === -1){
                   throw "币种["+aux.currency+"]基础数据不存在";
                }
-               if(aux.currency=="aux.currency"){
+               /*if(aux.currency=="aux.currency"){
                   currencyS="RMB";//CNY转为RMB使用
-               }
+               }*/
                detailMap.put("currency",currencyS);//币种
                //判断计价方式
                if(allPricing.indexOf(aux.pricingMethod) === -1){
