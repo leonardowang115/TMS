@@ -29,10 +29,12 @@
     <choice choicesCategory="multimodal_transport" titleCode="model.tm_basic_rate.multimodal_transport"  length="150" name="multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
     <string length="200" name="source_location_id" titleCode="model.tm_basic_rate.source_location_id" nullable="true" primaryKey="false" verboseName="始发地ID"/>
     <string length="200" name="source_location_name" titleCode="model.tm_basic_rate.source_location_name" nullable="true" primaryKey="false" verboseName="始发地"/>
+    <string length="200" name="source_location_country" titleCode="model.tm_basic_rate.source_location_country" nullable="true" primaryKey="false" verboseName="始发国"/>
     <string length="200" name="source_location_district" titleCode="model.tm_basic_rate.source_location_district" nullable="true" primaryKey="false" verboseName="始发地区县"/>
     <string length="200" name="source_location_city" titleCode="model.tm_basic_rate.source_location_city" nullable="true" primaryKey="false" verboseName="始发地城市"/>
     <string length="200" name="dest_location_id" titleCode="model.tm_basic_rate.dest_location_id" nullable="true" primaryKey="false" verboseName="目的地ID"/>
     <string length="200" name="dest_location_name" titleCode="model.tm_basic_rate.dest_location_name" nullable="true" primaryKey="false" verboseName="目的地"/>
+    <string length="200" name="dest_location_country" titleCode="model.tm_basic_rate.dest_location_country" nullable="true" primaryKey="false" verboseName="目的国"/>
     <string length="200" name="dest_location_district" titleCode="model.tm_basic_rate.dest_location_district" nullable="true" primaryKey="false" verboseName="目的地区县"/>
     <string length="200" name="dest_location_city" titleCode="model.tm_basic_rate.dest_location_city" nullable="true" primaryKey="false" verboseName="目的地城市"/>
     <string length="200" name="transifer_location_id" titleCode="model.tm_basic_rate.transifer_location_id" nullable="true" primaryKey="false" verboseName="中转地ID"/>
@@ -128,6 +130,8 @@
     <decimal decimalPlaces="6" maxDigits="18" name="dest_per_bl" titleCode="model.tm_basic_rate.dest_per_bl" nullable="true" primaryKey="false" verboseName="目的港单票费用"/>
     <decimal decimalPlaces="6" maxDigits="18" name="dest_trailer_fees" titleCode="model.tm_basic_rate.dest_trailer_fees" nullable="true" primaryKey="false" verboseName="目的港拖车费用"/>
     <decimal decimalPlaces="6" maxDigits="18" name="dest_trailer_per" titleCode="model.tm_basic_rate.dest_trailer_per" nullable="true" primaryKey="false" verboseName="目的港拖车单票"/>
+   <!--新增字段-->
+       <string length="200" name="bidding_number" titleCode="model.tm_basic_rate.bidding_number" nullable="true" primaryKey="false" verboseName="招标单号"/>
 
   </fields>
 </model>

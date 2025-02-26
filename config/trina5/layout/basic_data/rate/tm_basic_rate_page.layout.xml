@@ -23,7 +23,7 @@
      <lw-empty colspan="24"/> 
 
     <lw-text name="number" title="需求数量" titleCode="layout.tm_basic_rate_page.field.number" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-    <lw-text name="rate_status" title="费率状态" titleCode="layout.tm_basic_rate_page.field.rate_status" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+    <lw-text name="rate_status_label" title="费率状态" titleCode="layout.tm_basic_rate_page.field.rate_status_label" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
     <lw-text name="currency" title="币种" titleCode="layout.tm_basic_rate_page.field.currency" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
 
   </lw-form>
