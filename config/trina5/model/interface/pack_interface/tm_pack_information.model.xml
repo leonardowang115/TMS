@@ -26,6 +26,7 @@
         <string length="200" name="source_location_name" titleCode="model.md_pack_information.source_location_name" nullable="true" primaryKey="false" verboseName="提货地址"/>
         <decimal decimalPlaces="6" maxDigits="18" name="number" titleCode="model.md_pack_information.number" nullable="true" primaryKey="false" verboseName="集装箱/车数"/>
         <string length="200" name="equipment" titleCode="model.md_pack_information.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
+        <string length="200" name="equipment_id" titleCode="model.md_pack_information.equipment_id" nullable="true" primaryKey="false" verboseName="车型/箱型ID"/>
         <string length="200" name="package_type" titleCode="model.md_pack_information.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.md_pack_information_line.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.md_pack_information_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="体积"/>
@@ -41,5 +42,6 @@
         <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.tm_srm_packing.source_location_id" primaryKey="false" verboseName="提货地址id"/>
         <string decimalPlaces="0" length="200" name="source_destination" nullable="true" titleCode="model.tm_srm_packing.source_destination" primaryKey="false" verboseName="提货详细地址"/>
         <string length="200" name="project_name" titleCode="model.md_pack_information.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
+
     </fields>
 </model>

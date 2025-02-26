@@ -123,6 +123,7 @@ keyFields="shipment_no,batch_no" loadData="true">
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_shipment_in_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_shipment_in_search.field.order_type"/>
         <field use="lw-list-label" width="110" name="grant_status" title="是否发放" titleCode="layout.tm_srm_shipment_in_search.field.grant_status"/>
+        <field use="lw-list-label" width="150" name="equipment" title="车型/箱型" titleCode="layout.tm_srm_shipment_in_search.field.equipment" />
         <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_srm_shipment_in_search.field.project_code" />
         <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipment_in_search.field.batch_no"/>
         <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_srm_shipment_in_search.field.supplier"/>

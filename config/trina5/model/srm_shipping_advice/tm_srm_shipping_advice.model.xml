@@ -54,8 +54,8 @@
         <decimal decimalPlaces="6" maxDigits="18" name="max_capacity" titleCode="model.tm_srm_shipping_advice.max_capacity" nullable="true" primaryKey="false" verboseName="最大装卸能力"/>
         <string decimalPlaces="0" length="200" name="unload_method" titleCode="model.tm_srm_shipping_advice.unload_method" nullable="true" primaryKey="false" verboseName="卸货方式"/>
         <string decimalPlaces="0" length="200" name="project_road" titleCode="model.tm_srm_shipping_advice.project_road" nullable="true" primaryKey="false" verboseName="项目地路况"/>
-        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_affects_unload" titleCode="model.tm_srm_shipping_advice.is_affects_unload" nullable="true" primaryKey="false" verboseName="是否影响卸货" defaultValue="0"/>
-        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_srm_update" titleCode="model.tm_srm_shipping_advice.is_srm_update" nullable="true" primaryKey="false" verboseName="是否满足发货条件" defaultValue="0"/>
+        <string  decimalPlaces="0" length="100" name="is_affects_unload" titleCode="model.tm_srm_shipping_advice.is_affects_unload" nullable="true" primaryKey="false" verboseName="是否影响卸货"/>
+        <string  decimalPlaces="0" length="100" name="is_srm_update" titleCode="model.tm_srm_shipping_advice.is_srm_update" nullable="true" primaryKey="false" verboseName="是否满足发货条件" />
         <dateTime  name="start_shipping_time" titleCode="model.tm_srm_shipping_advice.start_shipping_time" nullable="true" primaryKey="false" verboseName="发运开始日期"/>
         <dateTime  name="end_shipping_time" titleCode="model.tm_srm_shipping_advice.end_shipping_time" nullable="true" primaryKey="false" verboseName="发运结束日期"/>
         <string decimalPlaces="0" length="200" name="shipping_materials" titleCode="model.tm_srm_shipping_advice.shipping_materials" nullable="true" primaryKey="false" verboseName="优先发运物料"/>
