@@ -120,7 +120,7 @@
                              }
                          }else{
                            if(row.source_location_id!=first.source_location_id || row.port_of_source_location_name!=first.port_of_source_location_name || row.multimodal_transport!=first.multimodal_transport ||
-                            row.inco_term!=first.inco_term || row.equipment!=first.equipment || row.port_of_dest_location_name!=first.port_of_dest_location_name || (row.early_pickup_date && first.early_pickup_date && row.early_pickup_date.toString().substring(0,10)!=first.early_pickup_date.toString().substring(0,10))){
+                            row.inco_term!=first.inco_term || row.equipment!=first.equipment || row.port_of_dest_location_name!=first.port_of_dest_location_name || (row.early_pickup_date && first.early_pickup_date && row.early_pickup_date.toString().substring(0,10)!=first.early_pickup_date.toString().substring(0,10)) || (row.m_etd && first.m_etd && row.m_etd.toString().substring(0,10)!=first.m_etd.toString().substring(0,10)) || (row.m_eta && first.m_eta && row.m_eta.toString().substring(0,10)!=first.m_eta.toString().substring(0,10))){
                                     ena = false;
                             }
                          }

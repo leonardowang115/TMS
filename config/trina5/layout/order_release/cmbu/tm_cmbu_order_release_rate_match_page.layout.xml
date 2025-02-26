@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_order_release_rate_match_page" title="国际订单筛选费率" use="lw-page-layout" query="tm_cmbu_order_release_query" searchLayout="tm_cmbu_order_release_search">
+<layout name="tm_cmbu_order_release_rate_match_page" title="国际订单筛选费率" use="lw-page-layout" query="tm_order_release_query" searchLayout="">
     <toolbar use="lw-toolbar">
         <button title="自动筛选有效合同" event="action" action="tm_automatically_choose_contracts" use="lw-button" permission="" >
             <attribute name="enabledJs">

@@ -348,6 +348,8 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                           oblUpdateSrvice.set("source_contact_tel",location_map[oblValue].contact__phone);  //发货联系方式
                         }
                       }
+                    }else if (oblColumn == 'sales_route') {
+                      oblValue = newSdlLine.sales_path;
                     }else if (oblColumn == 'dest_location_id') {
                       // 如果目的地不存在，则匹配
                       if (common.isNullOrEmpty(oblValue)) {
@@ -572,22 +574,22 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
         logmsg("======新增的发货通知明细为"+common.toJson(insert_spl_map))
         var last_flag=false
         if (insert_spl_map){
+          for (var key in insert_spl_map) {
             var set = new java.util.HashSet()
-            for (var key in insert_spl_map) {
-              var insert_spl_list = insert_spl_map.get(key);
-              if (insert_spl_list.length) {
-                insert_spl_list.forEach(function (spl) {
-                    set.add(spl.shipping_advice_line_no)
-                })
-              }
+            var insert_spl_list = insert_spl_map.get(key);
+            if (insert_spl_list.length) {
+              insert_spl_list.forEach(function (spl) {
+                  set.add(spl.shipping_advice_line_no)
+              })
             }
             if (insert_spl_list.size()!=set.size()){
-                //表示有重复lot_line_id需要报错
-                last_flag=true
-                responseData.setMessage("存在lot_line_id重复的情况,请检查");
-                responseData.setCode("400");
-                responseData.setMessageType("fail");
+              //表示有重复lot_line_id需要报错
+              last_flag=true
+              responseData.setMessage("存在lot_line_id重复的情况,请检查");
+              responseData.setCode("400");
+              responseData.setMessageType("fail");
             }
+          }
         }
         if (insert_sp_list.length && last_flag==false){
             $.queryService.batchInsert("tm_scp_shipping_advice", insert_sp_list);
@@ -1151,7 +1153,7 @@ common.get_dest_location_id_inland=function($,provinceCityDataMap,contacts,tel,d
           var location_name=(common.isNullOrEmpty(customer)?"":customer+"_")+(common.isNullOrEmpty(city)?"":city+"_")+(common.isNullOrEmpty(contacts)?"":contacts)
           if (!common.isNullOrEmpty(location_name)){
               var location_code = $.businessNumberService.generateByCode("location_code");
-              var locations=$.queryService.select("location").eq("location_name",location_name).findAll()
+              var locations=$.queryService.select("md_location").eq("name",location_name).findAll()
               if (locations.length){
                   //已存在此运输点
                   location_name+="-"+location_code
@@ -1474,7 +1476,7 @@ function getOblUpdateField() {
   list.add('out_so_line_no'); //外部so行号
   list.add('so'); //内部so
   list.add('so_line_no'); //SO行号
-  list.add('sales_path'); //销售路径/交易路径
+  list.add('sales_route'); //销售路径/交易路径
   list.add('inco_term');  //贸易条款
   list.add('customer_inco_term'); //客户贸易条款
   list.add('acid'); //埃及海关要求
