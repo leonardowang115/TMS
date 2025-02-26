@@ -272,21 +272,22 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     if (ignore_carrier){
         var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
         //忽略承运商条件
-        var rate_list=$.queryService.select("tm_basic_rate_query")
-            .gt(attribute,0)
-            .eq("rate_name","国内陆运费率")
-            .eq("source_location_name",order_release.source_location_name)
-            .eq("dest_location_name",order_release.dest_location_name)
-            .eq("execute_bu",order_release.execute_bu)
-            .le("effective_date",order_release.early_pickup_date)
-            .ge("expiration_date",order_release.early_pickup_date)
-            .orderBy(attribute, "ASC")
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("equipment",order_release.equipment)
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_status","1")
+            .eq("head__source_location_name",order_release.source_location_name)
+            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
+            .orderBy("price", "ASC")
         if(order_release.execute_bu=='CMBU'){
-            rate_list=rate_list.eq("channel",order_release.channel).findAll()
+            rate_list=rate_list.eq("head__channel",order_release.channel).findAll()
         }else{
             //其他bu按照支架判断条件
             if(!common.isNullOrEmpty(order_release.land_rate_label)){
-                rate_list=rate_list.eq("rate_geo_desc",order_release.land_rate_label).findAll()
+                rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label).findAll()
             }else{
                 rate_list=rate_list.findAll()
             }
@@ -296,26 +297,27 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             rate_id_list.add(rate.id)
         })
         //再用城市匹配
-        var rate_list2=$.queryService.select("tm_basic_rate_query")
-            .gt(attribute,0)
-            .eq("rate_name","国内陆运费率")
-            .eq("source_location_city",order_release.source_location_city)
-            .eq("dest_location_city",order_release.dest_location_city)
-            .eq("execute_bu",order_release.execute_bu)
-            .le("effective_date",order_release.early_pickup_date)
-            .ge("expiration_date",order_release.early_pickup_date)
+        var rate_list2=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("equipment",order_release.equipment)
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_status","1")
+            .eq("head__source_location_city",order_release.source_location_city)
+            .eq("head__dest_location_city",order_release.dest_location_city)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
         if(order_release.execute_bu=='CMBU'){
-            rate_list2=rate_list2.eq("channel",order_release.channel)
+            rate_list2=rate_list2.eq("head__channel",order_release.channel)
         }else{
             //其他bu按照支架条件筛选
             if(!common.isNullOrEmpty(order_release.land_rate_label)){
-                rate_list2=rate_list2.eq("rate_geo_desc",order_release.land_rate_label)
+                rate_list2=rate_list2.eq("head__rate_geo_desc",order_release.land_rate_label)
             }
         }
         if(rate_id_list.length){
-            rate_list2=rate_list2.notIn("id",rate_id_list).orderBy(attribute, "ASC").findAll()
+            rate_list2=rate_list2.notIn("id",rate_id_list).orderBy("price", "ASC").findAll()
         }else {
-            rate_list2=rate_list2.orderBy(attribute, "ASC").findAll()
+            rate_list2=rate_list2.orderBy("price", "ASC").findAll()
         }
         if(rate_list2.length>0){
             rate_list2.forEach(function (rate){
@@ -324,29 +326,30 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
         }
         rate_list.addAll(rate_list2)
         //使用区县匹配
-        var rate_list3=$.queryService.select("tm_basic_rate_query")
-            .gt(attribute,0)
-            .eq("rate_name","国内陆运费率")
-            .eq("source_location_district",order_release.source_location_district)
-            .eq("dest_location_district",order_release.dest_location_district)
-            .eq("execute_bu",order_release.execute_bu)
-            .le("effective_date",order_release.early_pickup_date)
-            .ge("expiration_date",order_release.early_pickup_date)
+        var rate_list3=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("equipment",order_release.equipment)
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_status","1")
+            .eq("head__source_location_district",order_release.source_location_district)
+            .eq("head__dest_location_district",order_release.dest_location_district)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
         if(order_release.execute_bu=='CMBU'){
-            rate_list3=rate_list3.eq("channel",order_release.channel)
+            rate_list3=rate_list3.eq("head__channel",order_release.channel)
         }else{
             //其他bu按照支架条件筛选
             if(!common.isNullOrEmpty(order_release.land_rate_label)){
-                rate_list3=rate_list3.eq("rate_geo_desc",order_release.land_rate_label)
+                rate_list3=rate_list3.eq("head__rate_geo_desc",order_release.land_rate_label)
             }
         }
         if(rate_id_list.length){
-            rate_list3=rate_list3.notIn("id",rate_id_list).orderBy(attribute, "ASC").findAll()
+            rate_list3=rate_list3.notIn("id",rate_id_list).orderBy("price", "ASC").findAll()
         }else {
-            rate_list3=rate_list3.orderBy(attribute, "ASC").findAll()
+            rate_list3=rate_list3.orderBy("price", "ASC").findAll()
         }
         rate_list.addAll(rate_list3)
-        common.tm_sort_by_attribute($,rate_list,attribute,"ASC")
+        common.tm_sort_by_attribute($,rate_list,"price","ASC")
         logmsg("=====费率筛选出的list为"+common.toJson(rate_list))
         return rate_list
     }else{
