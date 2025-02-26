@@ -224,7 +224,7 @@
         <field use="lw-list-label" width="130" name="delivery_time" title="货好日期" titleCode="layout.tm_zj_inland_order_release_search.field.delivery_time" type="date"/>
         <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_zj_inland_order_release_search.field.project_code"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_zj_inland_order_release_search.field.project_name"/>
-        <field use="lw-list-label" width="150" name="total_mw" title="项目容量" titleCode="layout.tm_zj_inland_order_release_search.field.total_mw"/>
+        <field use="lw-list-label" width="150" name="project_size" title="项目容量" titleCode="layout.tm_zj_inland_order_release_search.field.project_size"/>
         <field use="lw-list-label" width="150" name="pi_no" title="PI号" titleCode="layout.tm_zj_inland_order_release_search.field.pi_no"/>
         <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" titleCode="layout.tm_zj_inland_order_release_search.field.transport_mode_label"/>
         <field use="lw-list-label" width="120" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_inland_order_release_search.field.supplier_name"/>
@@ -240,7 +240,6 @@
         <field use="lw-list-label" width="120" name="dest_location_contact_phone" title="收货联系人电话" titleCode="layout.tm_zj_inland_order_release_search.field.dest_location_contact_phone"/>
         <field use="lw-list-label" width="120" name="bl_no" title="委托书号" titleCode="layout.tm_zj_inland_order_release_search.field.bl_no"/>
         <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_zj_inland_order_release_search.field.cost_center"/>
-        <field use="lw-list-label" width="120" name="eflow" title="EFLOW号" titleCode="layout.tm_zj_inland_order_release_search.field.eflow"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_zj_inland_order_release_search.field.order_type"/>
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_zj_inland_order_release_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_zj_inland_order_release_search.field.budget_number"/>
@@ -258,7 +257,6 @@
         <field use="lw-list-label" width="150" name="order_remark" title="订单备注" titleCode="layout.tm_zj_inland_order_release_search.field.order_remark"/>
         <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_zj_inland_order_release_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_zj_inland_order_release_search.field.land_rate_label"/>
-        <field use="lw-list-label" width="120" name="support_line" title="线路" titleCode="layout.tm_zj_inland_order_release_search.field.support_line"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_zj_inland_order_release_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_zj_inland_order_release_search.field.update_date" type="datetime"/>
