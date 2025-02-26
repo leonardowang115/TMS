@@ -29,7 +29,7 @@
         <field use="lw-date" name="insert_date" title="创建时间" titleCode="layout.tm_transaction_demand_page.insert_date" colspan="6" labelWidth="90px" enabledJs="false" editable="false" type="date"/>
         <field use="lw-text" name="update_user" title="更新人" titleCode="layout.tm_transaction_demand_page.update_user" colspan="6" labelWidth="90px" editable="false " enabledJs="false"/>
         <field use="lw-date" name="update_date" title="更新时间" titleCode="layout.tm_transaction_demand_page.update_date" colspan="6" labelWidth="90px" enabledJs="false" editable="false" type="date"/>
-        <field use="lw-upload-file" name="tender_annex" title="招标附件" titleCode="layout.tm_transaction_demand_page.tender_annex" limit="1"/>
+        <field use="lw-upload-file" name="tender_annex" title="招标附件" titleCode="layout.tm_transaction_demand_page.tender_annex" limit="5"/>
     </lw-form>
     <div use="lw-tabs">
         <list index="true" multiple="true" name="lines" height="300" use="lw-item-list" title="运力需求明细" addJs="true" removeJs="true">
@@ -90,7 +90,7 @@
             <field use="lw-list-text" name="require_eta_site" title="客户要求ETA SITE" titleCode="layout.tm_transaction_demand_page.require_eta_site" width="150" />
             <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_transaction_demand_page.label" width="100"/>
             <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_transaction_demand_page.remark" width="100"/>
-            <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_page.special_requirements_attachment" shadowColumn="true"  limit="1"/>
+            <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_transaction_demand_page.special_requirements_attachment" shadowColumn="true"  limit="5"/>
 
         </list>
         <list index="true" multiple="true" name="line1" height="300" use="lw-item-list" title="招标状态" addJs="true" removeJs="true">
