@@ -166,7 +166,10 @@ common.get_port_by_name = function ($, port_name) {
     var port = common.hashMap()
     if (port_name) {
         var loc = port_name.toUpperCase().replace("TRINA.", "");
-        var portRows = $.queryService.select("md_port_query").and("upper(name) like '%" + loc + "%'").findAll(); // 查询数据
+        var portRows = $.queryService.select("md_port_query").eq("original_name",loc).findAll(); // 查询数据
+        if (portRows.length <= 0) {
+          portRows = $.queryService.select("md_port_query").and("upper(name) like '%" + loc + "%'").findAll(); // 查询数据
+        }
         if (portRows.size() > 0) {
             port.sucess = true;
             port.id = portRows[0].id;
