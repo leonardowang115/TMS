@@ -555,7 +555,11 @@ reports.srm_export_pallet = function ($, actionData) {
      //循环获取数据
      rows.forEach(function(row){
         //根据发货通知单信息，查询托盘信息
-         var data =$.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).findAll();
+         var data =$.queryService.select("tm_srm_packing_query").eq("sale_notices_id", row.id).findAll();
+         data.forEach(function(row){
+            row.put("srm_shipment_no",row.st__shipment_no)
+            row.put("srm_box_no",row.st__box_code)
+         })
          list.addAll(data);
      });
      if (list.size() == 0) {
