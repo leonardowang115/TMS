@@ -99,6 +99,7 @@
         <string length="200" name="sales_route" titleCode="model.tm_order_release_line.sales_route" nullable="true" primaryKey="false" verboseName="销售路径"/>
         <string length="200" name="gd_no" titleCode="model.tm_order_release_line.gd_no" nullable="true" primaryKey="false" verboseName="关单号"/>
         <string length="200" name="ac_set" titleCode="model.tm_order_release_line.ac_set" nullable="true" primaryKey="false" verboseName="结算公司"/>
+        <choice choicesCategory="改单标识" decimalPlaces="0" length="100" name="scp_deleted" titleCode="model.tm_order_release_line.scp_deleted" nullable="true" primaryKey="false" verboseName="改单标识" defaultValue= "I"/>
 
     </fields>
 </model>
