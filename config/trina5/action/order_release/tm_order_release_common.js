@@ -971,6 +971,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("srm_shipment_no",or_line.srm_shipment_no);//TMS车次号
             sl_map.put("srm_box_no",or_line.srm_box_no);//虚拟箱号
             sl_map.put("equipment",or_line.equipment);//箱型车型
+            sl_map.put("equipment_id",or_line.equipment_id);
             sl_map.put("sales_route",or_line.sales_route);//销售路径
             sl_map.put("new_ac_set",or_line.new_ac_set);//账套
             sl_map.put("ac_set",or_line.ac_set);//结算公司

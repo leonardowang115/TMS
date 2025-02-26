@@ -348,6 +348,8 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
         stMap.put("plastic_packaging_material",totleMaterial);
         stMap.put("data_source","manual");
         stMap.put("box_code",boxNo);//虚拟箱号
+        stMap.put("equipment_id",aux.equipment_id);//车型箱型ID
+        stMap.put("equipment",aux.equipment);//
     $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
       Mid=stMap.id;//主键id
      shipmentNo=stMap.shipment_no
@@ -357,7 +359,11 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
           var smap=common.hashMap();
             smap.put("srm_shipment_id",Mid);
             smap.put("srm_shipment_no",shipmentNo);
-            smap.put("equipment",equipment);
+            if(aux.equipment_id!=null && aux.equipment_id!=""){
+                smap.put("equipment",aux.equipment);
+                smap.put("equipment_id",aux.equipment_id);
+            }
+           
         $.queryService.createUpdate("tm_srm_packing").set(smap).eq("id", row.id).update();
     });
     //返回信息
@@ -726,6 +732,10 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
         var smap=common.hashMap();
             smap.put("srm_shipment_id",Mid);
             smap.put("srm_shipment_no",shipmentNo);
+            if(aux.equipment_id!=null && aux.equipment_id!=""){
+                smap.put("equipment",aux.equipment);
+                smap.put("equipment_id",aux.equipment_id);
+            }
             smap.put("equipment",row.equipmentNo);
             $.queryService.createUpdate("tm_srm_packing").set(smap).eq("id", row.id).update();
         });
@@ -1187,11 +1197,13 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("is_free",adviceDate.is_free);//是否免费
         oreMap.put("execute_bu","TBU");//默认bo
         oreMap.put("or_generate_source","srm");//运输订单生成来源
+        oreMap.put("equipment_id",row.equipment_id);//车型/箱型
+        oreMap.put("equipment",row.equipment);
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
      //写入明细表,根据车次查询托盘信息
-     var length=0;
+     var length=0;var equipmentN,equipmentId;
      dataList.forEach(function(aux){
         var lineMap =common.hashMap();//明细
         if(aux.grant_status=="已发放"){
@@ -1239,12 +1251,15 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("srm_shipment_no",aux.st__shipment_no==null?row.shipment_no:aux.st__shipment_no);//srm车次号
             lineMap.put("srm_box_no",aux.st__box_code==null?row.box_code:aux.st__box_code);//虚拟箱号
             lineMap.put("equipment",aux.equipment);//箱型车型
+            lineMap.put("equipment_id",aux.equipment_id);
             lineMap.put("sales_route",aux.sales_route);//销售路径
             lineMap.put("new_ac_set",aux.new_ac_set);//账套
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
         totleVolume =+ aux.volume_per_pallet;
+        equipmentN= aux.equipment;//车型箱型
+        equipmentId= aux.equipment_id;
         length++;
         //更新发放状态
         $.queryService.createUpdate("tm_srm_packing").set("grant_status", "已发放").eq("id", aux.id).update();
@@ -1265,6 +1280,10 @@ common.srm_create_order_release = function ($, row, dataList){
      upMap.put("pallets",dataList.size());//托数
      upMap.put("weight",totleWeight);//总重量  
      upMap.put("volume",totleVolume);//总体积
+     if(row.equipment=="" && row.equipment==null){
+        upMap.put("equipment_id",equipmentId);//车型/箱型
+        upMap.put("equipment",equipmentN);
+     }
      //更新订单
      $.queryService.createUpdate("tm_order_release").set(upMap).eq("id", oreMap.id).update()
     
@@ -1441,11 +1460,13 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("execute_bu","TBU");//默认bo
         orbMap.put("srm_shipment_no",orl.shipment_no);//srm车次号
         orbMap.put("srm_box_no",orl.srm_box_no);//虚拟箱号
-        orbMap.put("ob_generate_source","srm");//运输订单生成来源
+        orbMap.put("ob_generate_source","srm");//订单生成来源
+        orbMap.put("equipment_id",orl.equipment_id);//车型/箱型
+        orbMap.put("equipment_group",orl.equipment);
      //===写入基础订单表===
       $.queryService.insert("tm_order_base", orbMap);  
      //===循环处理车次信息====
-     var dataList,length=0;
+     var dataList,length=0;var equipmentN,equipmentId;
      var upMap = common.hashMap();
      rows.forEach(function(row){
          //写入明细表,根据车次查询托盘信息
@@ -1489,12 +1510,15 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("customer_id",aux.customer_id);//客户
                 lineMap.put("customer_name",aux.customer_name);//客户名称
                 lineMap.put("equipment",aux.equipment);//箱型车型
+                lineMap.put("equipment_id",aux.equipment_id);
                 lineMap.put("sales_route",aux.sales_route);//销售路径
                 lineMap.put("new_ac_set",aux.new_ac_set);//账套
                 
               $.queryService.insert("tm_order_base_line", lineMap);  
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_pallet;
+            equipmentN= aux.equipment;//车型箱型
+            equipmentId= aux.equipment_id;
             length++;
             //更新发放状态
             $.queryService.createUpdate("tm_srm_packing").set("grant_status", "已发放").eq("id", aux.id).update();
@@ -1518,6 +1542,10 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         upMap.put("total_count",dataList.size());//数量
         upMap.put("total_weight",totleWeight);//总重量  
         upMap.put("total_volume",totleVolume);//总体积
+        if(orl.equipment=="" && orl.equipment==null){
+            upMap.put("equipment_id",equipmentId);//车型/箱型
+            upMap.put("equipment",equipmentN);
+         }
      //更新订单
      $.queryService.createUpdate("tm_order_base").set(upMap).eq("id", orbMap.id).update();
     //返回信息
@@ -1551,7 +1579,7 @@ actions.srm_cancel_create_order_base = function($, namespace, request, response)
             }
             //删除料号明细
              $.queryService.delete('tm_order_base_item').eq("order_base_line_id", ob.id).execute();
-            //删除运输订单明细
+            //删除订单明细
             $.queryService.delete('tm_order_base_line').eq("id", ob.id).execute();
          });
          //删除之后再查询
