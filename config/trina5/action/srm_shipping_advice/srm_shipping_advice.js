@@ -1212,8 +1212,8 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("or_generate_source","srm");//运输订单生成来源
         oreMap.put("equipment_id",row.equipment_id);//车型/箱型
         oreMap.put("equipment",row.equipment);
-        oreMap.put("dest_location_contact",row.dest_contact);//联系人
-        oreMap.put("dest_location_contact_phone",row.phone);
+        oreMap.put("dest_location_contact",adviceDate.dest_contact);//联系人
+        oreMap.put("dest_location_contact_phone",adviceDate.phone);
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
