@@ -653,10 +653,22 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
                 var args= [row.pallet_number];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.create", args, "默认内容"); 
             }
+            //车型箱型 md_equipment
+            var equipmentId=null;
+            if(row.equipment!=null && row.equipment!=""){
+                var boxCar = $.queryService.select("md_equipment").eq("code",row.equipment).findAll();
+                if(boxCar.size()==0){
+                    var args =[row.equipment];
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");  
+                }
+                equipmentId=boxCar.get(0).id;
+            }
+           
             var boxCode = row.st__box_code;
             var detailMap = common.hashMap();
                 detailMap.put("box_code",row.st__box_code);
                 detailMap.put("equipmentNo",row.equipment);
+                detailMap.put("equipmentId",equipmentId);
                 detailMap.putAll(dataM);
             if (!groupMap[boxCode]) {
                 groupMap[boxCode] = [];
@@ -722,6 +734,8 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             stMap.put("plastic_packaging_material",totleMaterial);
             stMap.put("box_code",first.box_code);//箱号
             stMap.put("data_source","manual");
+            stMap.put("equipment",first.equipmentNo==null?first.equipment:first.equipmentNo);//车型
+            stMap.put("equipment_id",first.equipmentId==null?first.equipment_id:first.equipmentId);
          $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
          Mid=stMap.id;//主键id
          shipmentNo=stMap.shipment_no
@@ -732,11 +746,10 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
         var smap=common.hashMap();
             smap.put("srm_shipment_id",Mid);
             smap.put("srm_shipment_no",shipmentNo);
-            if(aux.equipment_id!=null && aux.equipment_id!=""){
-                smap.put("equipment",aux.equipment);
-                smap.put("equipment_id",aux.equipment_id);
+            if(row.equipmentNo!=null && row.equipmentNo!=""){
+                smap.put("equipment",row.equipmentNo);
+                smap.put("equipment_id",row.equipmentId);
             }
-            smap.put("equipment",row.equipmentNo);
             $.queryService.createUpdate("tm_srm_packing").set(smap).eq("id", row.id).update();
         });
     
