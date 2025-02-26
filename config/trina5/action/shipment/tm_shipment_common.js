@@ -497,7 +497,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
     update_sp_ob_map.put("loaded_on_vessel","actual_shipment_time") //装船完成-实际装船时间
     update_sp_ob_map.put("vessel_departure","actual_sail_time") //开船-实际开船时间
     update_sp_ob_map.put("vessel_arrival","actual_arrive_port_time") //到达目的港-实际到港时间
-    update_sp_ob_map.put("out_gate","estimated_pickup_time") //已提重箱-实际提重箱时间
+    update_sp_ob_map.put("out_gate","actual_pickup_time") //已提重箱-实际提重箱时间
     update_sp_ob_map.put("empty_committed","actual_return_box_time") //已还箱-实际还箱日期
     update_sp_ob_map.put("customs_clearance","actual_clearance_time") //清关完成-实际清关日期
     //更新节点对应基础订单要用到aux字段的值
@@ -600,10 +600,15 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
         //运单的节点都在要更新的节点之后并且当前运单的节点在要更新的节点之前,则更新基础订单节点状态
         logmsg("========原节点顺序为"+sort_map.get(order_base_item.current_node))
         logmsg("========要更新的节点顺序为"+sort_map.get(aux.ship_event_code))
-        if (count==shipment_current_node_list.length && ((sort_map.get(order_base_item.current_node) < sort_map.get(aux.shipment_event_code)) || sort_map.get(order_base_item.current_node)==null)){
+        logmsg("========判断是否相等"+(count==shipment_current_node_list.length))
+        logmsg("========大小比较结果"+(parseInt(sort_map.get(order_base_item.current_node) < parseInt(sort_map.get(aux.ship_event_code)))))
+        if (count==shipment_current_node_list.length && ((sort_map.get(order_base_item.current_node) < sort_map.get(aux.ship_event_code)) || sort_map.get(order_base_item.current_node)==null)){
             logmsg("========要更新的基础订单id为"+order_base_id)
             //获取更新开船前的实际开船时间
             var before_actual_sail_time=order_base_list[0].actual_sail_time
+            logmsg("========要更新的基础订单的字段为"+(update_sp_ob_map.get(aux.ship_event_code)))
+            logmsg("========aux为"+common.toJson(aux))
+            logmsg("========要更新的基础订单的字段值为"+(aux[update_sp_value_map[aux.ship_event_code]]))
 
             $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("current_node",aux.ship_event_code).set(update_sp_ob_map.get(aux.ship_event_code),aux[update_sp_value_map[aux.ship_event_code]]).update()
             //插入基础订单明细
