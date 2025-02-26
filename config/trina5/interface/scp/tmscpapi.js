@@ -1151,7 +1151,7 @@ common.get_dest_location_id_inland=function($,provinceCityDataMap,contacts,tel,d
           var location_name=(common.isNullOrEmpty(customer)?"":customer+"_")+(common.isNullOrEmpty(city)?"":city+"_")+(common.isNullOrEmpty(contacts)?"":contacts)
           if (!common.isNullOrEmpty(location_name)){
               var location_code = $.businessNumberService.generateByCode("location_code");
-              var locations=$.queryService.select("location").eq("location_name",location_name).findAll()
+              var locations=$.queryService.select("md_location").eq("location_name",location_name).findAll()
               if (locations.length){
                   //已存在此运输点
                   location_name+="-"+location_code
