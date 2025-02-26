@@ -244,7 +244,7 @@ tasks.get_erp_material = function($){
         interface_log_map.put("interface_status","20");	//接口状态-异常
     }
     // 记录接口调用日志
-    common.insertInterfaceLogCommon ($,"tm_erp_interface_log","material_distribution","获取erpA-物流",erp_json,interface_log_map,"ERP")
+    common.insertInterfaceLogCommon ($,"tm_erp_interface_log","material_distribution","获取erpA-物料",erp_json,interface_log_map,"ERP")
 
 }
 

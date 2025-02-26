@@ -13,11 +13,12 @@ tasks.get_exchange_rate = function($) {
         var interface_log_map = common.hashMap();
         var insert_exchange_rate_list=common.arrayList();
         var erp_data_map = common.hashMap();
+        var respData = common.hashMap()
         // 初始化页码为第1页
         var page = 1;
         // 开始查询第1页的汇率信息
-        var conversion_date_from = common.formatDateTime(common.now(), 'yyyy-MM-dd HH:mm:ss').toString();
-        var conversion_date_to = common.formatDateTime(common.now().plusDays(1), 'yyyy-MM-dd HH:mm:ss').toString();
+        var conversion_date_from = common.formatDateTime(common.now().plusDays(1), 'yyyy-MM-dd HH:mm:ss').toString();
+        var conversion_date_to = common.formatDateTime(common.now().plusDays(2), 'yyyy-MM-dd HH:mm:ss').toString();
         erp_data_map.put("conversion_date_from", conversion_date_from);
         erp_data_map.put("conversion_date_to", conversion_date_to);
         erp_data_map.put("pageSize", "1000");
@@ -36,18 +37,21 @@ tasks.get_exchange_rate = function($) {
             var datas = JSON.parse(returnToken).data
             if (JSON.parse(returnToken).bizcode == 10000) {
                 // 遍历返回的物料数据
+
                 datas.forEach(function (data) {
-                    //查找系统中是否存在该物料
+
                     var exchange_rate_map = common.hashMap();
-                    exchange_rate_map.put('currencya', data.from_currency)
-                    exchange_rate_map.put('currencyb', data.to_currency)
-                    exchange_rate_map.put('effective_date',common.now())
-                    exchange_rate_map.put('expiration_date',common.now().plusDays(1))
-                    exchange_rate_map.put('rate', data.conversion_rate);
-                    // 将税点添加到插入列表中
-                    insert_exchange_rate_list.add(exchange_rate_map)
+                    if (data.user_conversion_type=='期初汇率'){
+                        exchange_rate_map.put('currencyb', data.from_currency)
+                        exchange_rate_map.put('currencya', data.to_currency)
+                        exchange_rate_map.put('effective_date',common.now().plusDays(1))
+                        exchange_rate_map.put('expiration_date',common.now().plusDays(2))
+                        exchange_rate_map.put('rate', data.conversion_rate);
+                        // 将税点添加到插入列表中
+                        insert_exchange_rate_list.add(exchange_rate_map)
+                    }
                     var currencyList= $.queryService.select("rate_currency").eq("code",data.from_currency).findAll()
-                    if (currencyList.length === 0) {
+                    if (currencyList.length == 0) {
                         var currencyMap = common.hashMap();
                         currencyMap.put('code', data.from_currency);
                         currencyMap.put('name', data.from_currency);
@@ -56,10 +60,15 @@ tasks.get_exchange_rate = function($) {
                 })
                 if(insert_exchange_rate_list.length>0){
                     $.queryService.batchInsert("rate_currency_exchange", insert_exchange_rate_list);
-                }else{
-                    interface_log_map.put("error_message",returnToken.msg);	//异常信息
-                    interface_log_map.put("interface_status","20");	//接口状态-异常
                 }
+
+                respData.put("code",'200');
+                respData.put("data",'');
+                respData.put("msg",'调用成功');
+            }else{
+                respData.put("code","400");
+                respData.put("data",'');
+                respData.put("msg",'调用失败:'+e);
             }
 
         }
@@ -79,38 +88,46 @@ tasks.get_exchange_rate = function($) {
                 if (JSON.parse(returnToken).bizcode == 10000) {
                     var datas = JSON.parse(returnToken).data
                     // 遍历返回的物料数据
-                    datas.forEach(function (data) {
-                        var exchange_rate_map = common.hashMap();
-                        exchange_rate_map.put('currencya', data.from_currency)
-                        exchange_rate_map.put('currencyb', data.to_currency)
-                        exchange_rate_map.put('effective_date', common.now())
-                        exchange_rate_map.put('expiration_date',common.now().plusDays(1))
-                        exchange_rate_map.put('rate', data.conversion_rate);
-                        // 将税点添加到插入列表中
-                        insert_exchange_rate_list.add(exchange_rate_map)
-                        var currencyList= $.queryService.select("rate_currency").eq("code",data.from_currency).findAll()
-                        if (currencyList.length === 0) {
-                            var currencyMap = common.hashMap();
-                            currencyMap.put('code', data.from_currency);
-                            currencyMap.put('name', data.from_currency);
-                            $.queryService.insert("rate_currency", currencyMap);
+                    if(data.user_conversion_type=='期初汇率') {
+                        datas.forEach(function (data) {
+                            var exchange_rate_map = common.hashMap();
+                            if (data.user_conversion_type == '期初汇率') {
+                                exchange_rate_map.put('currencyb', data.from_currency)
+                                exchange_rate_map.put('currencya', data.to_currency)
+                                exchange_rate_map.put('effective_date', common.now().plusDays(1))
+                                exchange_rate_map.put('expiration_date', common.now().plusDays(2))
+                                exchange_rate_map.put('rate', data.conversion_rate);
+                                // 将税点添加到插入列表中
+                                insert_exchange_rate_list.add(exchange_rate_map)
+                            }
+                            var currencyList = $.queryService.select("rate_currency").eq("code", data.from_currency).findAll()
+                            if (currencyList.length == 0) {
+                                var currencyMap = common.hashMap();
+                                currencyMap.put('code', data.from_currency);
+                                currencyMap.put('name', data.from_currency);
+                                $.queryService.insert("rate_currency", currencyMap);
+                            }
+                        })
+                        if (insert_exchange_rate_list.length > 0) {
+                            $.queryService.batchInsert("rate_currency_exchange", insert_exchange_rate_list);
+
                         }
-                    })
-                    if(insert_exchange_rate_list.length>0){
-                        $.queryService.batchInsert("rate_currency_exchange", insert_exchange_rate_list);
-                        interface_log_map.put("interface_status", "10");
                     }
-                    else{
-                        interface_log_map.put("error_message",returnToken.msg);	//异常信息
-                        interface_log_map.put("interface_status","20");	//接口状态-异常
-                    }
+                    respData.put("code",'200');
+                    respData.put("data",'');
+                    respData.put("msg",'调用成功');
+                }else{
+                    respData.put("code","400");
+                    respData.put("data",'');
+                    respData.put("msg",'调用失败:'+e);
                 }
             }
 
             // 所有页的汇率信息查询成功后，记录总页数
             logmsg("查询的总页数为" + totalPages);
         }
-        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","exchange_rate","获取税点",returnToken,interface_log_map,"ERP")
+        logmsg("接口调用结束" +interface_log_map)
+        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","exchange_rate","获取税点",returnToken,respData,"ERP")
 
     } catch (error) {
         logmsg("Error in get_exchange_rate: " + error.message);
@@ -124,7 +141,7 @@ common.get_exchange_rate_request = function($, datas) {
         var json_data = common.arrayList();
         datas.forEach(function(data) {
             var erp_map = common.hashMap();
-            // 设置查询汇率信息的时间范围，从昨天到今天
+            // 设置查询汇率信息的时间范围，今天0点到明天0点
             erp_map.put("conversion_date_from", data.conversion_date_from);
             erp_map.put("conversion_date_to", data.conversion_date_to);
             erp_map.put("pageSize", data.pageSize);

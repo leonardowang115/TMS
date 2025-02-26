@@ -363,12 +363,13 @@ common.calculateTotalCost =function ($,bsData,objectType){
       var settlement = $.queryService.select("tm_settlement").eq("shipment_no",bsNo).find();
 
       var currency = shipment.currency;
+      var shipment_type = shipment.shipment_type;
       if (common.isNullOrEmpty(currency)) {
         throw '根据运单号['+ bsNo +']查询不到币种信息，请联系管理员处理'
       }else {
-        var costDatasSql = "select sum(cost) as cost_sum,currency from tri_tm_shipment_cost where shipment_no = '"+ bsNo +"' group by currency";
+        var costDatasSql = "select sum(cost) as cost_sum,currency,cost_classification from tri_tm_shipment_cost where shipment_no = '"+ bsNo +"' group by currency,cost_classification";
         if (settlement) {
-          costDatasSql = "select sum(cost) as cost_sum,currency,cost_classification from tm_settlement_cost where shipment_no = '"+ bsNo +"' group by currency,cost_classification";
+          costDatasSql = "select sum(cost) as cost_sum,currency,cost_classification from tri_tm_settlement_cost where shipment_no = '"+ bsNo +"' group by currency,cost_classification";
         }
         var costDatas = $.queryService.jdbcTemplate.queryForList(costDatasSql);
         for (var i = 0; i < costDatas.length; i++) {
@@ -384,9 +385,17 @@ common.calculateTotalCost =function ($,bsData,objectType){
             //币种不一致，查询正向汇率计算
             if (!exchange_rate_map.get(costDatas[i].currency)) {
               //查询正向汇率
-              var v_exchange_rate_p_sql = "SELECT rate FROM (SELECT T.id, T.EFFECTIVE_DATE, T.rate FROM tri_rate_currency_exchange T WHERE currencyb = '"+ currency +"' AND currencya = '"+ costDatas[i].currency +"' AND";
-              if (!common.isNullOrEmpty(shipment.early_pickup_date)) {
-                v_exchange_rate_p_sql = v_exchange_rate_p_sql + " to_date('"+ shipment.early_pickup_date.toString().split('.')[0].replace('T','').replace('+08:00','') +"','yyyy-mm-dd hh24:mi:ss')";
+              var currencyb = (currency == 'CNY') ? 'RMB' : currency;
+              var currencya = (costDatas[i].currency == 'CNY') ? 'RMB' : costDatas[i].currency;
+              var v_exchange_rate_p_sql = "SELECT rate FROM (SELECT T.id, T.EFFECTIVE_DATE, T.rate FROM tri_rate_currency_exchange T WHERE currencyb = '"+ currencyb +"' AND currencya = '"+ currencya +"' AND";
+              var checkDate = shipment.early_pickup_date;//预计提货时间
+              if (shipment_type == '4') {
+                checkDate = shipment.m_eta;//预计到港时间
+              }else if (shipment_type == '3') {
+                checkDate = shipment.m_etd;//预计开船时间
+              }
+              if (!common.isNullOrEmpty(checkDate)) {
+                v_exchange_rate_p_sql = v_exchange_rate_p_sql + " to_date('"+ checkDate.toString().split('.')[0].replace('T','').replace('+08:00','') +"','yyyy-mm-dd hh24:mi:ss')";
               }else {
                 v_exchange_rate_p_sql = v_exchange_rate_p_sql + " sysdate";
               }

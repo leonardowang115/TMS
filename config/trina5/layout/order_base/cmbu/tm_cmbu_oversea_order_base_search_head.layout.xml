@@ -322,7 +322,7 @@
             </attribute>
         </button>
         <button title="获取所属仓库" titleCode="button.tm_cmbu_oversea_order_base_search_head.tm_get_warehouse_info"  use="lw-button" event="action" action="tm_get_warehouse_info" permission=""  dialogSize="tiny"/>
-        <button title="报关信息同步CMS" use="lw-button" event="action" action="customs_declaration_info_sync"  showJs="true" afterActionEvents="bg_mcs.click" dialogSize="tiny">
+        <button title="报关信息同步CMS" use="lw-button" event="action" action="tm_customs_declaration_info_sync"  showJs="true" afterActionEvents="bg_mcs.click" dialogSize="tiny">
             <attribute name="enabledJs">
                 <![CDATA[
           var ena = true;
@@ -342,7 +342,7 @@
                 <field name="remark" title="备注" titleCode="" use="lw-text" colspan="24" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
             </lw-form>
         </button>
-        <button name='bg_mcs' title="报关信息同步CMS隐藏" use="lw-button" event="action" action="bg_mcs_click"  showJs="true" visibleJs="false" afterActionEvents="order_base_oversea_search_head.refresh"/>
+        <button name='bg_mcs' title="报关信息同步CMS隐藏" use="lw-button" event="action" action="tm_bg_mcs_click"  showJs="true" visibleJs="false" afterActionEvents="tm_cmbu_oversea_order_base_search_head.refresh"/>
         <button title="提单柜号信息同步CMS" use="lw-button" event="action" action="tm_bl_lot_info_sync"  showJs="true">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -355,7 +355,58 @@
                 ]]>
             </attribute>
         </button>
-
+        <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneOceanSubscribe" afterActionEvents="tm_cmbu_oversea_order_base_search_head.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if($.selection.length == 0){
+                    ret = false;
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                    if($.selection[i].whether_subscribed == "1" ||  $.selection[i].transport_mode == "3"){
+                      ret = false;
+                      break;
+                    }
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
+        <button title="取消订阅" use="lw-button" event="action" permission="" action="tmElaneOceanSubscribeCancel" afterActionEvents="tm_cmbu_oversea_order_base_search_head.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if($.selection.length == 0){
+                    ret = false;
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                    if($.selection[i].whether_subscribed != "1"){
+                      ret = false;
+                      break;
+                    }
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
+        <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneOceanMap">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if($.selection.length != 1){
+                    ret = false;
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                    if($.selection[i].whether_subscribed != "1"){
+                      ret = false;
+                      break;
+                    }
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
+        <button title="大屏地图" use="lw-button" event="action" permission="" action="tmGetElaneOceanMap"/>
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
         <attribute name="selectedJs">
