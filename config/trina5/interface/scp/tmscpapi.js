@@ -170,6 +170,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
             var list_u = common.arrayList();
             // var list_empty = common.arrayList();  //无明细同步标识的数据--SCP第二层可能有更新
             for (var i = 0; i < shipping_advice_line_list.length; i++) {
+              shipping_advice_line_list[i].shipping_advice_id = check_list[0].id
               if (shipping_advice_line_list[i].lineSyncIdentifier == 'I') {
                 scp_change_status = 'UPDATED_HEAD_LINES';
                 list_i.add(shipping_advice_line_list[i]);
