@@ -9,7 +9,7 @@ httpHandlers.srm_to_tms_rate= {
         var logger = common.getLogger("===========srm_to_tms_rate");
         var jsonText;//接收参数
        var respData = common.hashMap();//返回报文map
-        try {
+       // try {
          $.doInNewTransaction(function (status) {
             //获取上游SRM传输过来的费率信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -73,10 +73,12 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("multimodal_transport",common.isNullOrEmptyNew(row.multimodalTransport)==true?"":row.multimodalTransport);//多式联运
             gkMap.put("source_location_id",common.isNullOrEmptyNew(row.sourceLocationId)==true?"":row.sourceLocationId);//始发地ID
             gkMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName);//始发地
+            gkMap.put("source_location_country",common.isNullOrEmptyNew(row.sourceLocationCountry)==true?"":row.sourceLocationCountry);//始发国
             gkMap.put("source_location_district",common.isNullOrEmptyNew(row.sourceLocationDistrict)==true?"":row.sourceLocationDistrict);//始发地区县
             gkMap.put("source_location_city",common.isNullOrEmptyNew(row.sourceLocationCity)==true?"":row.sourceLocationCity);//始发地城市
             gkMap.put("dest_location_id",common.isNullOrEmptyNew(row.destLocationId)==true?"":row.destLocationId);//目的地ID
             gkMap.put("dest_location_name",common.isNullOrEmptyNew(row.destLocationName)==true?"":row.destLocationName);//目的地
+            gkMap.put("dest_location_country",common.isNullOrEmptyNew(row.destLocationCountry)==true?"":row.destLocationCountry);//目的国
             gkMap.put("dest_location_district",common.isNullOrEmptyNew(row.destLocationDistrict)==true?"":row.destLocationDistrict);//目的地区县
             gkMap.put("dest_location_city",common.isNullOrEmptyNew(row.destLocationCity)==true?"":row.destLocationCity);//目的地城市
             gkMap.put("transifer_location_id",common.isNullOrEmptyNew(row.transiferLocationId)==true?"":row.transiferLocationId);//中转地ID
@@ -98,6 +100,8 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("attribute2",row.attribute2);//备用字段2
             gkMap.put("attribute3",row.attribute3);//备用字段3
             gkMap.put("currency",DataList.length>0?DataList[0].currency:"");//币种
+            gkMap.put("bidding_number",common.isNullOrEmptyNew(row.biddingNumber)==true?"":row.biddingNumber);//招标单号
+
               //根据同步标识，进行更新或者新增
               var dataM = $.queryService.select("tm_basic_rate").eq("srm_id",row.srmId).findAll("id");
               var mianId;//主表id
@@ -109,7 +113,6 @@ httpHandlers.srm_to_tms_rate= {
                $.queryService.insert("tm_basic_rate",gkMap);
                mianId = gkMap.id              
              }else{//====更新===
-              
               $.queryService.createUpdate("tm_basic_rate").set(gkMap).eq("srm_id", row.srmId).update();
               mianId = dataM.get(0).id;
             }
@@ -173,7 +176,7 @@ httpHandlers.srm_to_tms_rate= {
                detailMap.put("code",equipment==""?costType:equipment);//所有箱型和类型
                detailMap.put("execute_bu",row.executeBu);//执行BU(事业部)
                
-               if(linesM.size==0 ) {
+               if(linesM.size()==0 ) {
                   $.queryService.insert("tm_basic_line_rate",detailMap);
                  
                }else{
@@ -201,7 +204,7 @@ httpHandlers.srm_to_tms_rate= {
          httpResponse.addHeader('Content-Type', 'application/json');
          httpResponse.writer.println(common.toJson(respData));
             
-      } catch (e) {
+     /* } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             //构造返回数据
              respData.put("code","400");
@@ -209,7 +212,7 @@ httpHandlers.srm_to_tms_rate= {
              respData.put("msg",'调用失败:'+e);
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
-        }
+        }*/
      //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","srm_to_tms_rate","SRM国内国际费率",jsonText,respData,"SRM")
    }
@@ -253,8 +256,13 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
          throw "SRM唯一标识不能为空";
       } else if(common.isNullOrEmptyNew(map.rateGeoDesc)){
          throw "标号不能为空";
-      }else if(map.rateName!= mjMap.get("国际起运港港杂费") && common.isNullOrEmptyNew(map.carrierCode)){
-         throw "承运商Code不能为空";
+      }else if(map.rateName!= mjMap.get("国际起运港港杂费")){
+         if(common.isNullOrEmptyNew(map.carrierCode)){
+            throw "承运商Code不能为空";
+         }
+         if(common.isNullOrEmptyNew(map.carrier)){
+            throw "承运商名称不能为空";
+          }
       }else if(common.isNullOrEmptyNew(map.effectiveDate)){
          throw "生效时间不能为空";
       }else if(common.isNullOrEmptyNew(map.expirationDate)){
@@ -270,32 +278,50 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
       }
       //====非公共，单独判断部分=====
       if(map.rateName== mjMap.get("国内陆运费率")){
-         if(common.isNullOrEmptyNew(map.carrier)){
-            throw "承运商名称不能为空";
-          }else if(common.isNullOrEmptyNew(map.isHighspeed)){
+          if(common.isNullOrEmptyNew(map.isHighspeed)){
             throw "是否高速不能为空";
          }else if(common.isNullOrEmptyNew(map.isTransit)){
             throw "是否中转不能为空";
          }else if(common.isNullOrEmptyNew(map.channel)){
             throw "销售类型不能为空";
          }
+         //始发地、始发地城市、始发地区县、目的地、目的地城市、目的地区县，不能同时为空
+         if(common.isNullOrEmptyNew(map.sourceLocationName) && common.isNullOrEmptyNew(map.sourceLocationCity) &&
+         common.isNullOrEmptyNew(map.sourceLocationDistrict) && common.isNullOrEmptyNew(map.destLocationName) &&
+         common.isNullOrEmptyNew(map.destLocationCity) && common.isNullOrEmptyNew(map.destLocationDistrict)){
+            throw "始发地、始发地城市、始发地区县、目的地、目的地城市、目的地区县，不能全部同时为空";
+         }
+         //始发地不为空时，目的地也不能为空
+         if(!common.isNullOrEmptyNew(map.sourceLocationName) && common.isNullOrEmptyNew(map.destLocationName)){
+            throw "始发地不为空时，目的地也不能为空";
+         }else if(common.isNullOrEmptyNew(map.sourceLocationName) && !common.isNullOrEmptyNew(map.destLocationName)){
+            throw "目的地不为空时，始发地也不能为空";
+         }
+          //始发地城市不为空时，目的地城市也不能为空
+          if(!common.isNullOrEmptyNew(map.sourceLocationCity) && common.isNullOrEmptyNew(map.destLocationCity)){
+            throw "始发地城市不为空时，目的地城市也不能为空";
+         }else if(common.isNullOrEmptyNew(map.sourceLocationCity) && !common.isNullOrEmptyNew(map.destLocationCity)){
+            throw "目的地城市不为空时，始发地城市也不能为空";
+         }
+          //始发地区县不为空时，目的地区县也不能为空
+          if(!common.isNullOrEmptyNew(map.sourceLocationDistrict) && common.isNullOrEmptyNew(map.destLocationDistrict)){
+            throw "始发地区县不为空时，目的地区县也不能为空";
+         }else if(common.isNullOrEmptyNew(map.sourceLocationDistrict) && !common.isNullOrEmptyNew(map.destLocationDistrict)){
+            throw "目的地不区县为空时，始发地区县也不能为空";
+         }
       }else if(map.rateName== mjMap.get("国际拖车费率")){
-          if(common.isNullOrEmptyNew(map.carrier)){
-            throw "承运商名称不能为空";
-          }else if(common.isNullOrEmptyNew(map.multimodalTransport)){
+          if(common.isNullOrEmptyNew(map.multimodalTransport)){
             throw "多式联运不能为空";
           }else if(common.isNullOrEmptyNew(map.sourceLocationName)){
             throw "始发地不能为空";
           }else if(common.isNullOrEmptyNew(map.portOfSourceLocationName)){
             throw "起运港不能为空";
-          }else if(common.isNullOrEmptyNew(map.transiferLocationId)){
-            throw "中转地ID不能为空";
-          }else if(common.isNullOrEmptyNew(map.transiferLocation)){
-            throw "中转地不能为空";
           }
           
       }else if(map.rateName==  mjMap.get("国际起运港港杂费")){
-        if(common.isNullOrEmptyNew(map.equipment)){
+         if(common.isNullOrEmptyNew(map.equipmentId)){
+            throw "箱型ID不能为空";
+          }else if(common.isNullOrEmptyNew(map.equipment)){
             throw "箱型不能为空";
           }else if(common.isNullOrEmptyNew(map.portOfSourceLocationId)){
             throw "起运港ID不能为空";
@@ -303,8 +329,8 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
             throw "起运港不能为空";
           }
       }else if(map.rateName== mjMap.get("国际运费(海、陆、空)")){
-         if(common.isNullOrEmptyNew(map.carrier)){
-            throw "承运商名称不能为空";
+         if(common.isNullOrEmptyNew(map.equipmentId)){
+            throw "箱型ID不能为空";
           }else if(common.isNullOrEmptyNew(map.equipment)){
             throw "箱型不能为空";
           }else if(common.isNullOrEmptyNew(map.portOfSourceLocationId)){
@@ -317,7 +343,9 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
             throw "目的港不能为空";
           }
       }else if(map.rateName== mjMap.get("国际目的港费用")){
-         if(common.isNullOrEmptyNew(map.equipment)){
+         if(common.isNullOrEmptyNew(map.equipmentId)){
+            throw "箱型/车型ID不能为空";
+          }else if(common.isNullOrEmptyNew(map.equipment)){
             throw "箱型/车型不能为空";
           }else if(common.isNullOrEmptyNew(map.sourceLocationCity)){
             throw "发货城市不能为空";
@@ -327,13 +355,11 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
             throw "目的城市不能为空";
           }else if(common.isNullOrEmptyNew(map.destLocationCountry)){
             throw "目的国不能为空";
-          }else if(common.isNullOrEmptyNew(map.carrier)){
-            throw "承运商名称不能为空";
-          }else if(common.isNullOrEmptyNew(map.sourceLocationName)){
+          }/*else if(common.isNullOrEmptyNew(map.sourceLocationName)){
             throw "始发地不能为空";
           }else if(common.isNullOrEmptyNew(map.destLocationName)){
             throw "目的地不能为空";
-          }
+          }*/
       }
 }
 
