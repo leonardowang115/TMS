@@ -58,7 +58,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                var customerDate =$.queryService.select("md_customer_query").eq("name", row.customer_name).findAll();
               //=====导入之后，根据头表信息：项目+批次号, 匹配srm装箱资料表的信息。
               var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code)
-                                     .eq("batch_no",row.batch_no).isNull("is_already").findAll();
+                                     .eq("batch_no",row.batch_no).isNull("is_already").eq("order_type",row.order_type).findAll();
               packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
                   aux.put("business_type",row.business_type);
@@ -134,8 +134,9 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                 var customerDate =$.queryService.select("md_customer_query").eq("name", row.customer_name).findAll();
               //=====导入之后，根据头表信息：项目+批次号, 匹配srm装箱资料表的信息。
               var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code)
-                                     .eq("batch_no",row.batch_no).isNull("is_already").findAll();
-              packDate.forEach(function(aux){
+                                     .eq("batch_no",row.batch_no).isNull("is_already").eq("order_type",row.order_type).findAll();
+             logger.info("packDate=============="+packDate.size())
+             packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
                   aux.put("business_type",row.business_type);
                   aux.put("customer_id",customerDate.size()>0?customerDate.get(0).id:"");//客户
@@ -1214,6 +1215,8 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("equipment",row.equipment);
         oreMap.put("dest_location_contact",adviceDate.dest_contact);//联系人
         oreMap.put("dest_location_contact_phone",adviceDate.phone);
+        oreMap.put("cost_center",adviceDate.cost_center);//成本中心
+        oreMap.put("budget_number",adviceDate.budget_number);
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       

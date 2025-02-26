@@ -29,13 +29,16 @@ eventHandlers.tm_pack_information_before = function ($, event) {
         event.data.data.project_name=project.get(0).description;//项目说明就是名称
     }
     //车型箱型 md_equipment
-    var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll();
-    if(boxCar.size()==0){
-        var args =[data.equipment];
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");  
-    }else{
-        event.data.data.equipment_id=boxCar.get(0).id;//车型箱型
+    if(data.equipment!=null && data.equipment!=""){
+        var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll();
+        if(boxCar.size()==0){
+            var args =[data.equipment];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");  
+        }else{
+            event.data.data.equipment_id=boxCar.get(0).id;//车型箱型
+        }
     }
+    
     
 }
 
@@ -48,7 +51,17 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
     if(packCount>0){
     var args =[data.pallet_number];
         throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.pallert_adready_empty", args, "默认内容");  
-    }                                                        
+    }  
+     //车型箱型 md_equipment
+     if(data.equipment!=null && data.equipment!=""){
+        var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll();
+        if(boxCar.size()==0){
+            var args =[data.equipment];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");  
+        }else{
+            event.data.data.equipment_id=boxCar.get(0).id;//车型箱型
+        }
+    }                                                      
 }
 
 /**

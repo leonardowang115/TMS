@@ -201,6 +201,8 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="110" name="project_size" title="项目容量" titleCode="layout.tm_srm_shipping_advice_in_search.field.project_size" />
         <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipping_advice_in_search.field.batch_no"/>
         <field use="lw-list-label" width="130" name="pi_number" title="合同号" titleCode="layout.tm_srm_shipping_advice_in_search.field.pi_number"/>
+        <field use="lw-list-label" width="120" name="cost_center" title="成本中心" titleCode="layout.tm_srm_shipping_advice_in_search.field.cost_center"/>
+        <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_srm_shipping_advice_in_search.field.budget_number"/>
         <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_srm_shipping_advice_in_search.field.new_ac_set"/>
         <field use="lw-list-label" width="150" name="dest_name" title="目的地名称" titleCode="layout.tm_srm_shipping_advice_in_search.field.dest_name"/>
         <field use="lw-list-label" width="150" name="dest_detail" title="目的地详细地址" titleCode="layout.tm_srm_shipping_advice_in_search.field.dest_detail"/>
@@ -210,8 +212,8 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="120" name="max_capacity" title="最大装卸能力" titleCode="layout.tm_srm_shipping_advice_in_search.field.max_capacity"/>
         <field use="lw-list-label" width="120" name="unload_method" title="卸货方式" titleCode="layout.tm_srm_shipping_advice_in_search.field.unload_method"/>
         <field use="lw-list-label" width="120" name="project_road" title="项目地路况" titleCode="layout.tm_srm_shipping_advice_in_search.field.project_road"/>
-        <field use="lw-list-label" width="120" name="is_affects_unload" title="是否影响卸货" titleCode="layout.tm_srm_shipping_advice_in_search.field.is_affects_unload"/>
-        <field use="lw-list-label" width="120" name="is_srm_update" title="是否满足发货条件" titleCode="layout.tm_srm_shipping_advice_in_search.field.is_srm_update"/>
+        <field use="lw-list-label" width="120" name="is_affects_unload_label" title="雨雪是否影响卸货" titleCode="layout.tm_srm_shipping_advice_in_search.field.is_affects_unload"/>
+        <field use="lw-list-label" width="120" name="is_srm_update_label" title="是否满足发货条件" titleCode="layout.tm_srm_shipping_advice_in_search.field.is_srm_update"/>
         <field use="lw-list-label" width="137" name="start_shipping_time" title="发运开始日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.start_shipping_time" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="137" name="end_shipping_time" title="发运结束日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.end_shipping_time" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="120" name="shipping_materials" title="优先发运物料" titleCode="layout.tm_srm_shipping_advice_in_search.field.shipping_materials"/>
