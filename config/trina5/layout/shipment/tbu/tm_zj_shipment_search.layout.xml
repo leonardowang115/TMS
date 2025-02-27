@@ -23,6 +23,30 @@
         </fields>
     </dataset>
     <toolbar use="lw-search-form">
+      <button title="重新计费" use="lw-button" event="action" permission="tm_shipment_rebms1" action="tm_shipment_rebms1" dialogSize="tiny" afterActionEvents="tm_shipment_rebms2.click" confirmMessage="确定重新计费？"/>
+      <button title="重新计费" use="lw-button" event="action" action="tm_shipment_rebms2" name="tm_shipment_rebms2" dialogSize="small" afterActionEvents="tm_zj_shipment_search.refresh" showJs="false"/>
+      <button title="查看费用明细" use="lw-button" event="action" permission="tmShipmentCostSearchOpenPanel" action="tmShipmentCostSearchOpenPanel" dialogSize="small">
+        <attribute name="enabledJs">
+          <![CDATA[
+              var ret = true
+              if ($.selection.length <= 0) {
+                ret = false;
+              }
+              ret;
+          ]]>
+        </attribute>
+      </button>
+      <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_shipment_cost_export">
+          <attribute name="enabledJs">
+              <![CDATA[
+              var ret = true
+              if ($.selection.length == 0) {
+                ret = false
+              }
+              ret
+          ]]>
+          </attribute>
+      </button>
          <button title="装车计划下发WMS" use="lw-button" event="action" action="loading_plan_interface_test" dialogSize="tiny"  checkRequired="true"  afterActionEvents="tm_zj_shipment_search.refresh" />
           <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
@@ -386,10 +410,10 @@
           <lw-form datasetName="acSetData">
              <field colspan="20" name="new_ac_set" title="账套" labelWidth="90px"  use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_shipment_search.field.new_ac_set" />
           </lw-form>
-        </button> 
+        </button>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_line_no">
-              <button  title="明细" use="lw-list-button" event="action" action="shipment_item_pallet"  afterActionEvents="packLine.showDialog" 
+              <button  title="明细" use="lw-list-button" event="action" action="shipment_item_pallet"  afterActionEvents="packLine.showDialog"
                     width="40" titleCode="layout.tm_zj_shipment_search.button.shipment_item_pallet">
                     <attribute name="onClickJs">
                         <![CDATA[
@@ -407,7 +431,7 @@
                 <field use="lw-list-label" width="120" name="shipment_line_no" title="行号" titleCode="layout.tm_zj_shipment_search.field.shipment_line_no"/>
                 <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_shipment_search.field.pallet_number"/>
                 <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_shipment_search.field.batch_no"/>
-                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_zj_shipment_search.field.new_ac_set"/> 
+                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_zj_shipment_search.field.new_ac_set"/>
                 <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_shipment_search.field.site_no"/>
                 <field use="lw-list-label" width="120" name="supplier" title="提货供应商" titleCode="layout.tm_zj_shipment_search.field.supplier"/>
                 <field use="lw-list-label" width="120" name="source_location_name" title="提货地址" titleCode="layout.tm_zj_shipment_search.field.source_location_name"/>
@@ -490,7 +514,7 @@
                             ]]>
                         </attribute>
                     </field>
-                   
+
                     <field name="occur_location" title="发生地点" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.occur_location"/>
                     <field name="occur_time" title="发生时间" use="lw-date" colspan="8" ignoreNameCheck="true" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/>
                     <field name="abnormal_reason" title="异常原因" use="lw-textarea" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.abnormal_reason"/>
@@ -507,9 +531,9 @@
                         </attribute>
                     </field>
                     <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/>
-                    
+
                 </form>
-                 
+
                 <lw-wrapper>
                     <toolbar use="lw-toolbar">
                         <button event="addItem" targetSubDatasetName="cost" title="添加行" use="lw-button">
@@ -523,7 +547,7 @@
                          <button name='defaultCurrency' title="默认获取" use="lw-button" event="action" action="default_currency"  showJs="true" visibleJs="false" >
                           <attribute name="auxJs">
                                 <![CDATA[
-                                var curr = $$.tm_zj_shipment_search.selection[0].currency; 
+                                var curr = $$.tm_zj_shipment_search.selection[0].currency;
                                   var aux={
                                     currency: curr,
                                     costList:$$.tm_abnormal_event_page__cost.rows,
@@ -612,5 +636,18 @@
      <lw-panel name="newAcSet" dialogSize="large" dialogTitle="账套调整" isDialog="true" isPanel="true" >
         <lw-tabs filter="IncludeFilter" _include="tm_zj_shipment_lines_search" />
     </lw-panel>-->
-    
+
+    <lw-panel name="costData" use="lw-panel" isDialog="true" query="tm_shipment_cost" dialogSize="large" datasetName="costData">
+        <dataset name="costData" create="true" multiRows="true"/>
+        <lw-form>
+            <list use="lw-list" index="true" multiple="false" name="line" datasetName="costData" height="300">
+                <field name="shipment_no" title="运单号" use="lw-list-label" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+                <field name="cost_classification_label" title="分类" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="rate_item" title="费用类型" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="cost" title="金额" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+                <field name="currency" title="币种" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+                <field name="exchange_rate" title="汇率" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+            </list>
+        </lw-form>
+    </lw-panel>
 </layout>
