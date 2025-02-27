@@ -57,7 +57,11 @@
             <attribute name="copyTo" value="equipment_id,equipment"/>
         </field>
         <lw-list-text name="price" title="价格" titleCode="layout.tm_international_transport_rate_page.field.price" labelWidth="90px" colspan="6" required="false"/>
-        <lw-list-label name="currency" title="币种" titleCode="layout.tm_international_transport_rate_page.field.currency" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.tm_international_transport_rate_page.code" visibleJs="false"/>
+        <field name="currency" title="币种" use="lw-list-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="rate_currency/auto" dynamic="true" selectionOnly="true" titleCode="layout.tm_basic_rate_page.field.currency">
+          <attribute name="matchFields" value="code"/>
+          <attribute name="copyFrom" value="code"/>
+          <attribute name="copyTo" value="currency"/>
+       </field>
         <lw-list-select name="custom_arg1" title="计价方式" titleCode="layout.tm_domestic_land_rate_page.field.custom_arg1" category="pricing_method" labelWidth="90px" colspan="6" required="false"/>
 
     </list>
