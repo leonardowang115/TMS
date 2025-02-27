@@ -14,7 +14,6 @@ eventHandlers.tm_pack_information_before = function ($, event) {
     if(orgLocation.size()==0){
         var args =[data.source_destination];
        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty", args, "默认内容");  
-
     }else{
         event.data.data.source_location_id=orgLocation.get(0).id;
         event.data.data.source_location_name=orgLocation.get(0).name;
@@ -41,7 +40,11 @@ eventHandlers.tm_pack_information_before = function ($, event) {
             event.data.data.equipment_id=boxCar.get(0).id;//车型箱型
         }
     }
-    
+    //如果非srm接口数据,即导入的数据,需要替换托盘信息
+     if(data.data_source!="SRM"){
+         var palletNumberNo = $.businessNumberService.generateByCode("palletNumberNo"); //获取业务编号
+         event.data.data.pallet_number=palletNumberNo;
+     }
     
 }
 
