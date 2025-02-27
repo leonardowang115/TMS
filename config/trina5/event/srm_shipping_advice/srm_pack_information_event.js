@@ -20,14 +20,17 @@ eventHandlers.tm_pack_information_before = function ($, event) {
         event.data.data.source_location_name=orgLocation.get(0).name;
     }
     //查询项目是否存在
-    var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll();
-    if(project.size()==0){
-        var args =[data.project_code];
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");  
-
-    }else{
-        event.data.data.project_name=project.get(0).description;//项目说明就是名称
+    if(data.project_code!=null && data.project_code!=""){
+        var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll();
+        if(project.size()==0){
+            var args =[data.project_code];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");  
+    
+        }else{
+            event.data.data.project_name=project.get(0).description;//项目说明就是名称
+        }
     }
+   
     //车型箱型 md_equipment
     if(data.equipment!=null && data.equipment!=""){
         var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll();
@@ -61,7 +64,18 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
         }else{
             event.data.data.equipment_id=boxCar.get(0).id;//车型箱型
         }
-    }                                                      
+    } 
+    //查询项目是否存在
+    if(data.project_code!=null && data.project_code!=""){
+        var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll();
+        if(project.size()==0){
+            var args =[data.project_code];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");  
+    
+        }else{
+            event.data.data.project_name=project.get(0).description;//项目说明就是名称
+        }
+    }                                                     
 }
 
 /**

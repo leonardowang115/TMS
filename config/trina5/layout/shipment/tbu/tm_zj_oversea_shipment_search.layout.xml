@@ -599,7 +599,7 @@
         <lw-tabs filter="IncludeFilter" _include="tm_shipment_item_search" />
     </lw-panel>
 
-    <lw-panel name="costData" use="lw-panel" isDialog="true" query="tm_shipment_cost" dialogSize="large" datasetName="costData">
+    <lw-panel name="costData" use="lw-panel" isDialog="true" query="tm_shipment_cost" dialogSize="small" datasetName="costData">
         <dataset name="costData" create="true" multiRows="true"/>
         <lw-form>
             <list use="lw-list" index="true" multiple="false" name="line" datasetName="costData" height="300">

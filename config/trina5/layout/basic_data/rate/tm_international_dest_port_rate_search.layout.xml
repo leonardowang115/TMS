@@ -18,9 +18,7 @@
         <field use="lw-list-label" width="130" name="expiration_date" title="失效时间" titleCode="layout.tm_international_dest_port_rate_search.field.expiration_date" type="datetime"/>
         <field use="lw-list-label" width="120" name="quotation_form" title="报价方式" titleCode="layout.tm_international_dest_port_rate_search.field.quotation_form"/>
         <field use="lw-list-label" width="140" name="equipment" title="车型/箱型" titleCode="layout.tm_international_dest_port_rate_search.field.equipment"/>
-        <field use="lw-list-label" width="120" name="source_location_name" title="始发地" titleCode="layout.tm_international_dest_port_rate_search.field.source_location_name"/>
-        <field use="lw-list-label" width="120" name="source_location_city" title="始发地城市" titleCode="layout.tm_international_dest_port_rate_search.field.source_location_city"/>
-        <field use="lw-list-label" width="120" name="source_location_country" title="始发地城市" titleCode="layout.tm_international_dest_port_rate_search.field.source_location_country"/>
+        <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_international_dest_port_rate_search.field.port_of_dest_location_name"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="目的地" titleCode="layout.tm_international_dest_port_rate_search.field.dest_location_name"/>
         <field use="lw-list-label" width="120" name="dest_location_city" title="目的地城市" titleCode="layout.tm_international_dest_port_rate_search.field.dest_location_city"/>
         <field use="lw-list-label" width="120" name="dest_location_country" title="目的国" titleCode="layout.tm_international_dest_port_rate_search.field.dest_location_country"/>
