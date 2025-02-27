@@ -6,43 +6,43 @@
     </lw-toolbar>
   <lw-tabs>
     <lw-form labelWidth="100px" title="基本信息">
-      <lw-text name="rate_name_label"  title="费率大类" titleCode="layout.tm_international_transport_rate_page.field.rate_name_label" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="rate_geo_desc" title="标号" titleCode="layout.tm_international_transport_rate_page.field.rate_geo_desc" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="carrier" title="承运商" titleCode="layout.tm_international_transport_rate_page.field.carrier" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="shipowner" title="船公司" titleCode="layout.tm_international_transport_rate_page.field.shipowner" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+      <lw-text name="rate_name_label"  title="费率大类" titleCode="layout.tm_international_transport_rate_page.field.rate_name_label" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="rate_geo_desc" title="标号" titleCode="layout.tm_international_transport_rate_page.field.rate_geo_desc" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="carrier" title="承运商" titleCode="layout.tm_international_transport_rate_page.field.carrier" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="shipowner" title="船公司" titleCode="layout.tm_international_transport_rate_page.field.shipowner" labelWidth="90px" colspan="6" required="false" />
       <lw-empty colspan="24"/>
 
-      <lw-text name="equipment" title="车型/箱型" titleCode="layout.tm_international_transport_rate_page.field.equipment" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="rate_type" title="费率类型" titleCode="layout.tm_international_transport_rate_page.field.rate_type" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="channel" title="销售类型" titleCode="layout.tm_international_transport_rate_page.field.channel" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="quotation_form" title="报价方式" titleCode="layout.tm_international_transport_rate_page.field.quotation_form" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+      <lw-text name="equipment" title="车型/箱型" titleCode="layout.tm_international_transport_rate_page.field.equipment" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="rate_type" title="费率类型" titleCode="layout.tm_international_transport_rate_page.field.rate_type" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="channel" title="销售类型" titleCode="layout.tm_international_transport_rate_page.field.channel" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="quotation_form" title="报价方式" titleCode="layout.tm_international_transport_rate_page.field.quotation_form" labelWidth="90px" colspan="6" required="false" />
       <lw-empty colspan="24"/> 
 
-      <lw-text name="multimodal_transport" title="多式联运" titleCode="layout.tm_international_transport_rate_page.field.multimodal_transport" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="is_high_speed_label" title="是否高速" titleCode="layout.tm_international_transport_rate_page.field.is_high_speed_label" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="is_transit_label" title="是否中转" titleCode="layout.tm_international_transport_rate_page.field.is_transit_label" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="goods_description" title="货物说明" titleCode="layout.tm_international_transport_rate_page.field.goods_description" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+      <lw-text name="multimodal_transport" title="多式联运" titleCode="layout.tm_international_transport_rate_page.field.multimodal_transport" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="is_high_speed_label" title="是否高速" titleCode="layout.tm_international_transport_rate_page.field.is_high_speed_label" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="is_transit_label" title="是否中转" titleCode="layout.tm_international_transport_rate_page.field.is_transit_label" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="goods_description" title="货物说明" titleCode="layout.tm_international_transport_rate_page.field.goods_description" labelWidth="90px" colspan="6" required="false" />
      <lw-empty colspan="24"/> 
 
-    <lw-text name="number" title="需求数量" titleCode="layout.tm_international_transport_rate_page.field.number" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-    <lw-text name="rate_status_label" title="费率状态" titleCode="layout.tm_international_transport_rate_page.field.rate_status_label" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-    <lw-text name="currency" title="币种" titleCode="layout.tm_international_transport_rate_page.field.currency" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+    <lw-text name="number" title="需求数量" titleCode="layout.tm_international_transport_rate_page.field.number" labelWidth="90px" colspan="6" required="false" />
+    <lw-text name="rate_status_label" title="费率状态" titleCode="layout.tm_international_transport_rate_page.field.rate_status_label" labelWidth="90px" colspan="6" required="false" />
+    <lw-text name="currency" title="币种" titleCode="layout.tm_international_transport_rate_page.field.currency" labelWidth="90px" colspan="6" required="false" />
 
   </lw-form>
 </lw-tabs>
 
 <lw-tabs>
     <lw-form labelWidth="100px" title="地址信息">
-      <lw-text name="port_of_source_location_name" title="起运港" titleCode="layout.tm_international_transport_rate_page.field.port_of_source_location_name" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-text name="source_location_name" title="始发地" titleCode="layout.tm_international_transport_rate_page.field.source_location_name" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-text name="source_location_city" title="始发地城市" titleCode="layout.tm_international_transport_rate_page.field.source_location_city" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-text name="source_location_district" title="始发地区县" titleCode="layout.tm_international_transport_rate_page.field.source_location_district" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-text name="port_of_source_location_name" title="起运港" titleCode="layout.tm_international_transport_rate_page.field.port_of_source_location_name" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="source_location_name" title="始发地" titleCode="layout.tm_international_transport_rate_page.field.source_location_name" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="source_location_city" title="始发地城市" titleCode="layout.tm_international_transport_rate_page.field.source_location_city" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="source_location_district" title="始发地区县" titleCode="layout.tm_international_transport_rate_page.field.source_location_district" labelWidth="90px" colspan="6" required="false" />
       <lw-empty colspan="24"/>
 
-      <lw-text name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_international_transport_rate_page.field.port_of_dest_location_name" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-text name="dest_location_name" title="目的地" titleCode="layout.tm_international_transport_rate_page.field.dest_location_name" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-text name="dest_location_city" title="目的地城市" titleCode="layout.tm_international_transport_rate_page.field.dest_location_city" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-text name="dest_location_district" title="目的地区县" titleCode="layout.tm_international_transport_rate_page.field.dest_location_district" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
+      <lw-text name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_international_transport_rate_page.field.port_of_dest_location_name" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="dest_location_name" title="目的地" titleCode="layout.tm_international_transport_rate_page.field.dest_location_name" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="dest_location_city" title="目的地城市" titleCode="layout.tm_international_transport_rate_page.field.dest_location_city" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="dest_location_district" title="目的地区县" titleCode="layout.tm_international_transport_rate_page.field.dest_location_district" labelWidth="90px" colspan="6" required="false" />
       <lw-empty colspan="24"/>
     </lw-form>
   </lw-tabs>
