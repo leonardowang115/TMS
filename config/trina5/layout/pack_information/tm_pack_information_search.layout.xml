@@ -9,7 +9,7 @@ keyFields="order_no,pallet_number" loadData="true">
                   var ret = false, totle=0;
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
-                        if (row.data_source =="manual" && row.is_already !="Y") {
+                        if ((row.data_source =="manual" || row.data_source =="input") &&  row.is_already !="Y") {
                           totle += 0;
                         }else{
                           totle +=1;
@@ -56,24 +56,28 @@ keyFields="order_no,pallet_number" loadData="true">
         <attribute name="selectedJs">
                 <![CDATA[EventBus.$emit('lines.refresh');]]>
         </attribute>
-        <field use="lw-list-label" width="150" name="order_no" title="TMS单号" titleCode="layout.tm_pack_information_search.field.order_no"/>
-        <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_pack_information_search.field.pallet_number"/>
+        <field use="lw-list-label" width="140" name="order_no" title="TMS单号" titleCode="layout.tm_pack_information_search.field.order_no"/>
+        <field use="lw-list-label" width="140" name="pallet_number" title="托盘号" titleCode="layout.tm_pack_information_search.field.pallet_number"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_pack_information_search.field.order_type"/>
-        <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_pack_information_search.field.project_code" />
-        <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_pack_information_search.field.batch_no"/>
-        <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_pack_information_search.field.site_no"/>
+        <field use="lw-list-label" width="110" name="batch_no" title="批次号" titleCode="layout.tm_pack_information_search.field.batch_no"/>
+        <field use="lw-list-label" width="110" name="site_no" title="地块" titleCode="layout.tm_pack_information_search.field.site_no"/>
+        <field use="lw-list-label" width="130" name="packing_list_no" title="装箱单号" titleCode="layout.tm_pack_information_search.field.packing_list_no" />
+        <field use="lw-list-label" width="130" name="project_code" title="项目编码" titleCode="layout.tm_pack_information_search.field.project_code" />
+        <field use="lw-list-label" width="140" name="project_name" title="项目名称" titleCode="layout.tm_pack_information_search.field.project_name" />
         <field use="lw-list-label" width="100" name="data_source_label" title="来源" titleCode="layout.tm_pack_information_search.field.data_source_label"/>
-        <field use="lw-list-label" width="150" name="supplier" title="供应商" titleCode="layout.tm_pack_information_search.field.supplier"/>
-        <field use="lw-list-label" width="150" name="source_destination" title="提货地址" titleCode="layout.tm_pack_information_search.field.source_destination"/>
-        <field use="lw-list-label" width="120" name="number" title="集装箱/车数" titleCode="layout.tm_pack_information_search.field.number"/>
-        <field use="lw-list-label" width="150" name="equipment" title="车型/箱型" titleCode="layout.tm_pack_information_search.field.equipment"/>
-        <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_pack_information_search.field.package_type"/>
-        <field use="lw-list-label" width="120" name="total_weight" title="毛重(kg)" titleCode="layout.tm_pack_information_search.field.total_weight"/>
-        <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_pack_information_search.field.volume_per_pallet"/>
-        <field use="lw-list-label" width="120" name="length" title="长(mm)" titleCode="layout.tm_pack_information_search.field.length"/>
-        <field use="lw-list-label" width="120" name="width" title="宽(mm)" titleCode="layout.tm_pack_information_search.field.width"/>
-        <field use="lw-list-label" width="120" name="height" title="高(mm)" titleCode="layout.tm_pack_information_search.field.height"/>
-        <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_pack_information_search.field.plastic_packaging_material"/>
+        <field use="lw-list-label" width="150" name="supplier" title="生产供应商" titleCode="layout.tm_pack_information_search.field.supplier"/>
+        <field use="lw-list-label" width="150" name="source_destination" title="供应商提货地址" titleCode="layout.tm_pack_information_search.field.source_destination"/>
+        <field use="lw-list-label" width="110" name="number" title="集装箱/车数" titleCode="layout.tm_pack_information_search.field.number"/>
+        <field use="lw-list-label" width="130" name="equipment" title="箱/车型" titleCode="layout.tm_pack_information_search.field.equipment"/>
+        <field use="lw-list-label" width="130" name="package_type" title="包装类型" titleCode="layout.tm_pack_information_search.field.package_type"/>
+        <field use="lw-list-label" width="110" name="qty" title="件数" titleCode="layout.tm_pack_information_search.field.qty"/>
+        <field use="lw-list-label" width="110" name="total_weight" title="毛重/按件(kg)" titleCode="layout.tm_pack_information_search.field.total_weight"/>
+        <field use="lw-list-label" width="110" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_pack_information_search.field.volume_per_pallet"/>
+        <field use="lw-list-label" width="110" name="length" title="长(mm)" titleCode="layout.tm_pack_information_search.field.length"/>
+        <field use="lw-list-label" width="110" name="width" title="宽(mm)" titleCode="layout.tm_pack_information_search.field.width"/>
+        <field use="lw-list-label" width="110" name="height" title="高(mm)" titleCode="layout.tm_pack_information_search.field.height"/>
+        <field use="lw-list-label" width="110" name="specification" title="规格" titleCode="layout.tm_pack_information_search.field.specification"/>
+        <field use="lw-list-label" width="130" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_pack_information_search.field.plastic_packaging_material"/>
         <field use="lw-list-label" width="120" name="is_already" title="是否生成发货通知" titleCode="layout.tm_pack_information_search.field.is_already"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_pack_information_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_pack_information_search.field.update_date" type="datetime"/>
@@ -93,11 +97,11 @@ keyFields="order_no,pallet_number" loadData="true">
                 <field name="line_id"  title="行号" use="lw-list-label" ignoreNameCheck="true" width="130" titleCode="layout.tm_pack_information_search.field.line_id"/>
                 <field name="product_name"  title="料号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_pack_information_search.field.product_name"/>
                 <field name="item_goods"  title="零件号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_pack_information_search.field.item_goods"/>
-                <field name="packing_specification"  title="包装规格" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_pack_information_search.field.packing_specification"/>
+                <field name="packing_specification"  title="规格" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_pack_information_search.field.packing_specification"/>
                 <field name="weight_per"  title="单支重量(kg)" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_pack_information_search.field.weight_per"/>
                 <field name="qty"  title="数量" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_pack_information_search.field.qty"/>
                 <field name="net_weight"  title="净重(kg)" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_pack_information_search.field.net_weight"/>
-                <field name="gross_weight"  title="毛重(kg)" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_pack_information_search.field.gross_weight"/>
+                <field name="gross_weight"  title="毛重/按行(kg)" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_pack_information_search.field.gross_weight"/>
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>

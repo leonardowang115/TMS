@@ -177,6 +177,10 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="120" name="grace_period" title="宽限期" titleCode="layout.tm_srm_shipping_advice_search.field.grace_period"/>
         <field use="lw-list-label" width="120" name="est_containers" title="合同预估箱量" titleCode="layout.tm_srm_shipping_advice_search.field.est_containers"/>
         <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_srm_shipping_advice_search.field.sales_route"/>
+        <field use="lw-list-label" width="120" name="shipper" title="Shipper" titleCode="layout.tm_srm_shipping_advice_search.field.shipper"/>
+        <field use="lw-list-label" width="120" name="consignee" title="Consignee" titleCode="layout.tm_srm_shipping_advice_search.field.consignee"/>
+        <field use="lw-list-label" width="120" name="notify_party" title="Notify Party" titleCode="layout.tm_srm_shipping_advice_search.field.notify_party"/>
+        <field use="lw-list-label" width="120" name="file_require" title="文件要求" titleCode="layout.tm_srm_shipping_advice_search.field.file_require"/>
         <field use="lw-list-label" width="120" name="totle_weight" title="总毛重(kg)" titleCode="layout.tm_srm_shipping_advice_search.field.totle_weight"/>
         <field use="lw-list-label" width="120" name="total_volume" title="总体积(m³)" titleCode="layout.tm_srm_shipping_advice_search.field.total_volume"/>
         <field use="lw-list-label" width="120" name="totle_plastic_packaging" title="总塑料包材含量" titleCode="layout.tm_srm_shipping_advice_search.field.totle_plastic_packaging"/>

@@ -316,6 +316,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
                 order_base_line_map.put("source_location_province",location_map[linesData[i].reservoir_area_id].province);  //发货省份
                 order_base_line_map.put("source_location_city",location_map[linesData[i].reservoir_area_id].city);  //发货城市
                 order_base_line_map.put("source_destination",location_map[linesData[i].reservoir_area_id].description);  //发货详细地址
+                order_base_line_map.put("source_location_name",location_map[linesData[i].reservoir_area_id].name);  //name
             }
         }
         // 如果目的地不存在，则匹配
@@ -348,6 +349,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
             order_base_line_map.put("dest_location_province",location_map[linesData[i].dest_location_id].province);  //收货省份
             order_base_line_map.put("dest_location_city",location_map[linesData[i].dest_location_id].city);  //收货城市
             order_base_line_map.put("dest_location_detail",location_map[linesData[i].dest_location_id].description);  //收货详细地址
+            order_base_line_map.put("dest_location_name",location_map[linesData[i].dest_location_id].name);  //收货地
         }
 
         order_base_line_map.put("total_w",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
@@ -706,7 +708,7 @@ function scpCreateOrderRelease($,head,line) {
         order_release_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
     }
     // 始发地
-    var source_list= $.queryService.select("md_location").eq("id",line.reservoir_area_id).findAll("city");
+    /*var source_list= $.queryService.select("md_location").eq("id",line.reservoir_area_id).findAll("city");
     if (source_list.size() > 0) {
         var city_list=$.queryService.select("md_city_query").eq("name",source_list[0].city).findAll("id")
         if (city_list.size()>0){
@@ -715,8 +717,9 @@ function scpCreateOrderRelease($,head,line) {
             order_release_map.put("source_location_id",line.reservoir_area_id);  //库区-始发地
         }
     }else {
-        order_release_map.put("source_location_id",line.reservoir_area_id);  //库区-始发地
-    }
+
+    }*/
+    order_release_map.put("source_location_id",line.reservoir_area_id);  //库区-始发地
     if(!common.isNullOrEmpty(order_release_map.source_location_id)){
         var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_release_map.source_location_id).findAll()
         if (location_list.size()>0){
@@ -833,7 +836,7 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         // 库区id是否存在，存在则记录地点信息，并发放至基础订单
         if (!_isNullOrEmpty(linesData[i].reservoir_area_id)) {
             if (_isNullOrEmpty(location_map[linesData[i].reservoir_area_id])) {
-                var location_check_list = $.queryService.select("md_warehouse_area_query").eq("id",linesData[i].reservoir_area_id).eq("is_active","Y").findAll();
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].reservoir_area_id).findAll();
                 if (location_check_list.size() > 0) {
                     location_map[linesData[i].reservoir_area_id] = location_check_list[0];
                 }
@@ -844,17 +847,10 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
                 order_release_line_map.put("source_location_province",location_map[linesData[i].reservoir_area_id].province);  //发货省份
                 order_release_line_map.put("source_location_city",location_map[linesData[i].reservoir_area_id].city);  //发货城市
                 order_release_line_map.put("source_destination",location_map[linesData[i].reservoir_area_id].description);  //发货详细地址
+                order_release_line_map.put("source_location_name",location_map[linesData[i].reservoir_area_id].name);  //发货地
             }
         }
         // 如果目的地不存在，则匹配
-        /*if (_isNullOrEmpty(linesData[i].dest_location_id)) {
-
-            var line_dest_location_id = common.get_dest_location_id($,linesData[i].dest_contact_name,linesData[i].dest_contact_tel,linesData[i].destination,customer);
-            order_release_line_map.put("dest_location_id",line_dest_location_id)  //目的地gid--目的地
-            linesData[i].dest_location_id = line_dest_location_id;
-            updateSdlList.add(linesData[i]);
-        }
-        logmsg("========linesData[i].dest_location_id======" + linesData[i].dest_location_id);
         logmsg("========dest_location_id是否为空======" + _isNullOrEmpty(linesData[i].dest_location_id));
         if (!common.isNullOrEmpty(linesData[i].dest_location_id)) {
             if (_isNullOrEmpty(location_map[linesData[i].dest_location_id])) {
@@ -871,12 +867,10 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.scpCreateOrderBaseLine.location_deleted", args, "默认内容");
                 }
             }
-            order_release_line_map.put("dest_contact_name",location_map[linesData[i].dest_location_id].contact__name);  //收货联系人
-            order_release_line_map.put("dest_contact_tel",location_map[linesData[i].dest_location_id].contact__phone);  //收货联系方式
-            order_release_line_map.put("dest_location_province",location_map[linesData[i].dest_location_id].province);  //收货省份
-            order_release_line_map.put("dest_location_city",location_map[linesData[i].dest_location_id].city);  //收货城市
-            order_release_line_map.put("dest_location_detail",location_map[linesData[i].dest_location_id].description);  //收货详细地址
-        }*/
+            order_release_line_map.put("dest_location_description",location_map[linesData[i].dest_location_id].description);  //收货详细地址
+            order_release_line_map.put("dest_location_name",location_map[linesData[i].dest_location_id].name);  //收货地
+            order_release_line_map.put("dest_location_id",linesData[i].dest_location_id);  //收货地
+        }
 
         order_release_line_map.put("power",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
         logmsg("===========插入之前的line_map为"+order_release_line_map)

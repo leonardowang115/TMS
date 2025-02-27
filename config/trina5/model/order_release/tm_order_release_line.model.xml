@@ -101,6 +101,8 @@
         <string length="200" name="gd_no" titleCode="model.tm_order_release_line.gd_no" nullable="true" primaryKey="false" verboseName="关单号"/>
         <string length="200" name="ac_set" titleCode="model.tm_order_release_line.ac_set" nullable="true" primaryKey="false" verboseName="结算公司"/>
         <choice choicesCategory="改单标识" decimalPlaces="0" length="100" name="scp_deleted" titleCode="model.tm_order_release_line.scp_deleted" nullable="true" primaryKey="false" verboseName="改单标识" defaultValue= "I"/>
+        <string length="200" name="packing_list_no" titleCode="model.tm_order_release_line.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
+         <string length="200" name="specification" titleCode="model.tm_order_release_line.specification" nullable="true" primaryKey="false" verboseName="规格"/>
 
     </fields>
 </model>

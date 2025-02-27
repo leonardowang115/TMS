@@ -6,9 +6,11 @@
        <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form">
+           <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_basic_rate_query/new"/>
+           <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/tm_basic_rate_query/delete" afterActionEvents="tm_international_dest_port_rate_search.refresh"/>   
            <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
     </toolbar>
-    <list use="lw-list" name="Data" index="true" multiple="true" editColumn="false" viewColumn="true">
+    <list use="lw-list" name="Data" index="true" multiple="true" editColumn="true" viewColumn="true">
        <field use="lw-list-label" width="130" name="rate_mark" title="费率标记" titleCode="layout.tm_international_dest_port_rate_search.field.rate_mark"/>
         <field use="lw-list-label" width="150" name="rate_type" title="费率类型" titleCode="layout.tm_international_dest_port_rate_search.field.rate_type"/>
         <field use="lw-list-label" width="150" name="execute_bu" title="事业部" titleCode="layout.tm_international_dest_port_rate_search.field.execute_bu"/>
@@ -18,9 +20,7 @@
         <field use="lw-list-label" width="130" name="expiration_date" title="失效时间" titleCode="layout.tm_international_dest_port_rate_search.field.expiration_date" type="datetime"/>
         <field use="lw-list-label" width="120" name="quotation_form" title="报价方式" titleCode="layout.tm_international_dest_port_rate_search.field.quotation_form"/>
         <field use="lw-list-label" width="140" name="equipment" title="车型/箱型" titleCode="layout.tm_international_dest_port_rate_search.field.equipment"/>
-        <field use="lw-list-label" width="120" name="source_location_name" title="始发地" titleCode="layout.tm_international_dest_port_rate_search.field.source_location_name"/>
-        <field use="lw-list-label" width="120" name="source_location_city" title="始发地城市" titleCode="layout.tm_international_dest_port_rate_search.field.source_location_city"/>
-        <field use="lw-list-label" width="120" name="source_location_country" title="始发地城市" titleCode="layout.tm_international_dest_port_rate_search.field.source_location_country"/>
+        <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_international_dest_port_rate_search.field.port_of_dest_location_name"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="目的地" titleCode="layout.tm_international_dest_port_rate_search.field.dest_location_name"/>
         <field use="lw-list-label" width="120" name="dest_location_city" title="目的地城市" titleCode="layout.tm_international_dest_port_rate_search.field.dest_location_city"/>
         <field use="lw-list-label" width="120" name="dest_location_country" title="目的国" titleCode="layout.tm_international_dest_port_rate_search.field.dest_location_country"/>
@@ -28,7 +28,6 @@
         <field use="lw-list-label" width="120" name="currency" title="币种" titleCode="layout.tm_international_dest_port_rate_search.field.currency"/>
         <field use="lw-list-label" width="120" name="dest_per_container" title="目的港单柜费用" titleCode="layout.tm_international_dest_port_rate_search.field.dest_per_container"/>
         <field use="lw-list-label" width="120" name="dest_per_bl" title="目的港单票费用" titleCode="layout.tm_international_dest_port_rate_search.field.dest_per_bl"/>
-        <field use="lw-list-label" width="120" name="dest_trailer_fees" title="目的港拖车费用" titleCode="layout.tm_international_dest_port_rate_search.field.dest_trailer_fees"/>
         <field use="lw-list-label" width="120" name="dest_trailer_fees" title="目的港拖车费用" titleCode="layout.tm_international_dest_port_rate_search.field.dest_trailer_fees"/>
         <field use="lw-list-label" width="120" name="dest_trailer_per" title="目的港拖车单票" titleCode="layout.tm_international_dest_port_rate_search.field.dest_trailer_per"/>
         <field use="lw-list-label" width="100" name="is_high_speed_label" title="是否高速" titleCode="layout.tm_international_dest_port_rate_search.field.is_high_speed_label"/>

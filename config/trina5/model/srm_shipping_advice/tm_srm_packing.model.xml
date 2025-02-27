@@ -59,8 +59,10 @@
         <string length="200" name="customer_name" titleCode="model.tm_srm_packing.customer_name" nullable="true" primaryKey="false" verboseName="客户名称"/>
         <string length="200" name="new_ac_set" titleCode="model.tm_srm_packing.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
         <string length="200" name="sales_route" titleCode="model.tm_srm_packing.sales_route" nullable="true" primaryKey="false" verboseName="销售路径"/>
-        <string length="200" name="equipment_id" titleCode="model.tm_srm_shipment.equipment_id" nullable="true" primaryKey="false" verboseName="车型/箱型ID"/>
-
+        <string length="200" name="equipment_id" titleCode="model.tm_srm_packing.equipment_id" nullable="true" primaryKey="false" verboseName="车型/箱型ID"/>
+        <string length="200" name="packing_list_no" titleCode="model.tm_srm_packing.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_srm_packing.qty" nullable="true" primaryKey="false" verboseName="件数"/>
+        <string length="200" name="specification" titleCode="model.tm_srm_packing.specification" nullable="true" primaryKey="false" verboseName="规格"/>
 
     </fields>
 </model>

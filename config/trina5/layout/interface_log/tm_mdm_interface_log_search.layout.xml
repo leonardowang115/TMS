@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_mdm_interface_log_search" title="MDM系统相关接口日志"  use="lw-search-layout" query="tm_mdm_interface_log" pageLayout="tm_mdm_interface_log_page"
+        keyFields="interface_code,interface_name" loadData="true" >
+    <toolbar use="lw-search-form">
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*10);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="true" viewColumn="false" height="350">
+        <field use="lw-list-label" width="130" name="interface_code" title="接口代码" titleCode="layout.tm_mdm_interface_log_search.field.interface_code"/>
+        <field use="lw-list-label" width="130" name="interface_name" title="接口描述" titleCode="layout.tm_mdm_interface_log_search.field.interface_name"/>
+        <field use="lw-list-label" width="120" name="interface_status_label" title="接口状态" titleCode="layout.tm_mdm_interface_log_search.field.interface_status"/>
+        <field use="lw-list-label" width="120" name="external_system" title="外部系统" titleCode="layout.tm_mdm_interface_log_search.field.external_system"/>
+        <field use="lw-list-label" width="120" name="interface_type" title="接口类型" titleCode="layout.tm_mdm_interface_log_search.field.interface_type" />
+        <field use="lw-list-label" width="130" name="interface_way" title="接口方式" titleCode="layout.tm_mdm_interface_log_search.field.interface_way"/>
+        <field use="lw-list-label" width="137" name="request_data" title="请求报文" titleCode="layout.tm_mdm_interface_log_search.field.request_data" />
+        <field use="lw-list-label" width="137" name="response_data" title="响应报文" titleCode="layout.tm_mdm_interface_log_search.field.response_data"/>
+        <field use="lw-list-label" width="130" name="interface_log" title="接口日志" titleCode="layout.tm_mdm_interface_log_search.field.interface_log" />
+        <field use="lw-list-label" width="120" name="error_message" title="异常信息" titleCode="layout.tm_mdm_interface_log_search.field.error_message" />
+        <field use="lw-list-label" width="120" name="exception" title="异常" titleCode="layout.tm_mdm_interface_log_search.field.exception" />
+        <field use="lw-list-label" width="137" name="insert_date" title="创建日期" titleCode="layout.tm_mdm_interface_log_search.field.insert_date"  type="datetime"/>
+        <field use="lw-list-label" width="137" name="update_date" title="更新日期" titleCode="layout.tm_mdm_interface_log_search.field.update_date"  type="datetime"/>
+        <field use="lw-list-label" width="120" name="insert_user" title="创建用户" titleCode="layout.tm_mdm_interface_log_search.field.insert_user"/>
+        <field use="lw-list-label" width="120" name="update_user" title="更新用户" titleCode="layout.tm_mdm_interface_log_search.field.update_user"/>
+
+    </list>
+    <paging use="lw-paging" />
+
+</layout>
