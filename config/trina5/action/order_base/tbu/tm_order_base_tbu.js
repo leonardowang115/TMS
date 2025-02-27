@@ -64,6 +64,10 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("f_etd",row.f_etd);//驳船ETD
         oreMap.put("f_eta",row.f_eta);//驳船ETA
         oreMap.put("sales_area",row.sales_area);//销售区域
+        oreMap.put("shipper",row.shipper);//Shipper
+        oreMap.put("consignee",row.consignee);//Consignee
+        oreMap.put("notify_party",row.notify_party);//NotifyParty
+        oreMap.put("file_require",row.file_require);//文件要求
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
@@ -109,6 +113,8 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("equipment_id",aux.equipment_id);
             lineMap.put("sales_route",aux.sales_route);//销售路径
             lineMap.put("new_ac_set",aux.new_ac_set);//账套
+            lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
+            lineMap.put("qty",aux.qty);//数量
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;

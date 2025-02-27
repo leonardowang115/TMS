@@ -637,6 +637,11 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("ocean_dest_rate_id",row.ocean_dest_rate_id)
     shipment_map.put("ocean_dest_rate_name",row.ocean_dest_rate_name)
     shipment_map.put("ocean_dest_rate_label",row.ocean_dest_rate_label)
+    //srm新增字段
+    shipment_map.put("shipper",row.shipper);
+    shipment_map.put("consignee",row.consignee);
+    shipment_map.put("notify_party",row.notify_party);
+    shipment_map.put("file_require",row.file_require);
     return shipment_map
 }
 //运输订单-取消调度
@@ -976,6 +981,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("new_ac_set",or_line.new_ac_set);//账套
             sl_map.put("ac_set",or_line.ac_set);//结算公司
             sl_map.put("gd_no",or_line.gd_no);//关单号
+            sl_map.put("packing_list_no",or_line.packing_list_no);//装箱单号
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();
