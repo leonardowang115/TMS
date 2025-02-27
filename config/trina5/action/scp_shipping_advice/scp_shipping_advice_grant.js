@@ -836,7 +836,7 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         // 库区id是否存在，存在则记录地点信息，并发放至基础订单
         if (!_isNullOrEmpty(linesData[i].reservoir_area_id)) {
             if (_isNullOrEmpty(location_map[linesData[i].reservoir_area_id])) {
-                var location_check_list = $.queryService.select("md_warehouse_area_query").eq("id",linesData[i].reservoir_area_id).eq("is_active","Y").findAll();
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].reservoir_area_id).findAll();
                 if (location_check_list.size() > 0) {
                     location_map[linesData[i].reservoir_area_id] = location_check_list[0];
                 }
@@ -867,12 +867,9 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.scpCreateOrderBaseLine.location_deleted", args, "默认内容");
                 }
             }
-            order_release_line_map.put("dest_contact_name",location_map[linesData[i].dest_location_id].contact__name);  //收货联系人
-            order_release_line_map.put("dest_contact_tel",location_map[linesData[i].dest_location_id].contact__phone);  //收货联系方式
-            order_release_line_map.put("dest_location_province",location_map[linesData[i].dest_location_id].province);  //收货省份
-            order_release_line_map.put("dest_location_city",location_map[linesData[i].dest_location_id].city);  //收货城市
-            order_release_line_map.put("dest_location_detail",location_map[linesData[i].dest_location_id].description);  //收货详细地址
+            order_release_line_map.put("dest_location_description",location_map[linesData[i].dest_location_id].description);  //收货详细地址
             order_release_line_map.put("dest_location_name",location_map[linesData[i].dest_location_id].name);  //收货地
+            order_release_line_map.put("dest_location_id",linesData[i].dest_location_id);  //收货地
         }
 
         order_release_line_map.put("power",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
