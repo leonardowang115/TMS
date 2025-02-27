@@ -51,10 +51,14 @@
     <list multiple="true" name="cost" height="200" use="lw-item-list" title="费率明细" >
    
         <lw-list-text name="cost_type" title="费用类型" titleCode="layout.tm_international_transport_rate_page.field.cost_type" labelWidth="90px" colspan="6" required="false"/>
-        <lw-list-text name="equipment" title="箱型/车型" titleCode="layout.tm_international_transport_rate_page.field.equipment" labelWidth="90px" colspan="6" required="false"/>
+        <field name="equipment" title="箱/车型" use="lw-list-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_truck_and_box_query/auto" dynamic="true" selectionOnly="true" titleCode="layout.tm_basic_rate_page.field.equipment">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="id,name"/>
+            <attribute name="copyTo" value="equipment_id,equipment"/>
+        </field>
         <lw-list-text name="price" title="价格" titleCode="layout.tm_international_transport_rate_page.field.price" labelWidth="90px" colspan="6" required="false"/>
         <lw-list-label name="currency" title="币种" titleCode="layout.tm_international_transport_rate_page.field.currency" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.tm_international_transport_rate_page.code" visibleJs="false"/>
-        <lw-list-text name="custom_arg1" title="计价方式" titleCode="layout.tm_international_transport_rate_page.field.custom_arg1" labelWidth="90px" colspan="6" required="false"/>
+        <lw-list-select name="custom_arg1" title="计价方式" titleCode="layout.tm_domestic_land_rate_page.field.custom_arg1" category="pricing_method" labelWidth="90px" colspan="6" required="false"/>
 
     </list>
   </div>
