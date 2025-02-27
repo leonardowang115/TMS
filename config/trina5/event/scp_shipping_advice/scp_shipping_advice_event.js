@@ -290,7 +290,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
                 var msg = "国内组件电流分档不能为空"
                 throwMapLine(throw_map,msg);
             }
-            dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
+            dest_location_return_map= common.get_dest_location_id_inland($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city,header.channel)
         }else{
             if (line.inco_term=="DDP" || line.inco_term=="DAP"){
                 dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)
