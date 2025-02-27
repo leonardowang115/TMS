@@ -1,0 +1,22 @@
+<layout name="tm_erp_interface_log_page" title="接口日志" titleCode="layout.tm_erp_interface_log_page" use="lw-page-layout" query="tm_erp_interface_log" searchLayout="tm_erp_interface_log_search" >
+    <lw-toolbar>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-tabs>
+        <lw-form labelWidth="100px" title="基本信息">
+            <lw-text name="interface_code"  title="接口代码" titleCode="layout.tm_erp_interface_log_page.field.interface_code" labelWidth="90px" colspan="6" required="true"  enabledJs="false"/>
+            <lw-text name="interface_name" title="接口描述" titleCode="layout.tm_erp_interface_log_page.field.interface_name" labelWidth="90px" colspan="6" required="true"   enabledJs="false"/>
+            <lw-text name="interface_status" title="接口状态" titleCode="layout.tm_erp_interface_log_page.field.interface_status" labelWidth="90px" colspan="6" required="false"  enabledJs="false"/>
+            <lw-text name="external_system" title="外部系统" titleCode="layout.tm_erp_interface_log_page.field.external_system" labelWidth="90px" colspan="6" required="false"  enabledJs="false"/>
+            <lw-empty colspan="24"/>
+
+            <lw-text name="interface_type" title="接口类型" titleCode="layout.tm_erp_interface_log_page.field.interface_type" labelWidth="90px" colspan="6"  />
+            <lw-text name="interface_way" title="接口方式" titleCode="layout.tm_erp_interface_log_page.field.interface_way" labelWidth="90px" colspan="6"  />
+            <lw-textarea name="request_data" title="请求报文" titleCode="layout.tm_erp_interface_log_page.field.request_data"  ignoreNameCheck="true" rows="5" colspan="24" />
+            <lw-textarea name="response_data" title="响应报文" titleCode="layout.tm_erp_interface_log_page.field.response_data"  ignoreNameCheck="true" rows="5" colspan="24" />
+            <lw-textarea name="interface_log" title="接口日志" titleCode="layout.tm_erp_interface_log_page.field.interface_log"  ignoreNameCheck="true" rows="5" colspan="24" />
+            <lw-textarea name="error_message" title="异常信息" titleCode="layout.tm_erp_interface_log_page.field.error_message"  ignoreNameCheck="true" rows="5" colspan="24" />
+            <lw-textarea name="exception" title="异常" titleCode="layout.tm_erp_interface_log_page.field.exception"  ignoreNameCheck="true" rows="5" colspan="24" />
+        </lw-form>
+    </lw-tabs>
+</layout>
