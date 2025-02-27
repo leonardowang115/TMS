@@ -74,22 +74,6 @@
   </lw-form>
 </lw-tabs>
 
-<lw-tabs>
-    <lw-form labelWidth="100px" title="地址信息">
-      <lw-text name="port_of_source_location_name" title="起运港" titleCode="layout.tm_international_dest_port_rate_page.field.port_of_source_location_name" labelWidth="90px" colspan="6" required="false" />
-      <lw-text name="source_location_name" title="始发地" titleCode="layout.tm_international_dest_port_rate_page.field.source_location_name" labelWidth="90px" colspan="6" required="false" />
-      <lw-text name="source_location_city" title="始发地城市" titleCode="layout.tm_international_dest_port_rate_page.field.source_location_city" labelWidth="90px" colspan="6" required="false" />
-      <lw-text name="source_location_district" title="始发地区县" titleCode="layout.tm_international_dest_port_rate_page.field.source_location_district" labelWidth="90px" colspan="6" required="false" />
-      <lw-empty colspan="24"/>
-
-      <lw-text name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_international_dest_port_rate_page.field.port_of_dest_location_name" labelWidth="90px" colspan="6" required="false" />
-      <lw-text name="dest_location_name" title="目的地" titleCode="layout.tm_international_dest_port_rate_page.field.dest_location_name" labelWidth="90px" colspan="6" required="false" />
-      <lw-text name="dest_location_city" title="目的地城市" titleCode="layout.tm_international_dest_port_rate_page.field.dest_location_city" labelWidth="90px" colspan="6" required="false" />
-      <lw-text name="dest_location_district" title="目的地区县" titleCode="layout.tm_international_dest_port_rate_page.field.dest_location_district" labelWidth="90px" colspan="6" required="false" />
-      <lw-empty colspan="24"/>
-    </lw-form>
-  </lw-tabs>
-
   <div use="lw-row">
     <list multiple="true" name="cost" height="200" use="lw-item-list" title="费率明细" >
     
