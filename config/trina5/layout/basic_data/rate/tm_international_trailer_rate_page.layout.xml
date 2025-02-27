@@ -1,6 +1,8 @@
 <layout name="tm_international_trailer_rate_page" title="国际拖车费率" titleCode="layout.tm_international_trailer_rate_page" use="lw-page-layout" query="tm_basic_rate_query" searchLayout="tm_international_trailer_rate_search" >
     <lw-toolbar>
         <lw-button title="返回" titleCode="layout.back" event="back" />
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
+
     </lw-toolbar>
   <lw-tabs>
     <lw-form labelWidth="100px" title="基本信息">

@@ -8,7 +8,7 @@
     <toolbar use="lw-search-form">
            <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
     </toolbar>
-    <list use="lw-list" name="Data" index="true" multiple="true" editColumn="false" viewColumn="true">
+    <list use="lw-list" name="Data" index="true" multiple="true" editColumn="true" viewColumn="true">
        <field use="lw-list-label" width="130" name="rate_mark" title="费率标记" titleCode="layout.tm_international_dest_port_rate_search.field.rate_mark"/>
         <field use="lw-list-label" width="150" name="rate_type" title="费率类型" titleCode="layout.tm_international_dest_port_rate_search.field.rate_type"/>
         <field use="lw-list-label" width="150" name="execute_bu" title="事业部" titleCode="layout.tm_international_dest_port_rate_search.field.execute_bu"/>
