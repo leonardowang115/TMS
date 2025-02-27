@@ -150,6 +150,7 @@
         <string length="200" name="gd_no" titleCode="model.tm_order_base_line.gd_no" nullable="true" primaryKey="false" verboseName="关单号"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.tm_order_base_line.volume" nullable="true" primaryKey="false" verboseName="体积"/>
         <string length="200" name="packing_list_no" titleCode="model.tm_order_base_line.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
+         <string length="200" name="specification" titleCode="model.tm_order_base_line.specification" nullable="true" primaryKey="false" verboseName="规格"/>
 
     </fields>
 </model>

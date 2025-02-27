@@ -1278,6 +1278,7 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("new_ac_set",aux.new_ac_set);//账套
             lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
             lineMap.put("qty",aux.qty);//数量
+            lineMap.put("specification",aux.specification);//规格
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1544,6 +1545,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("new_ac_set",aux.new_ac_set);//账套
                 lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
                 lineMap.put("qty",aux.qty);//数量
+                lineMap.put("specification",aux.specification);//规格
               $.queryService.insert("tm_order_base_line", lineMap);  
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_pallet;

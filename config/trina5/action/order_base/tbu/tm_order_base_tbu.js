@@ -19,10 +19,12 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("source_location_name",org.name);//提货地址NAME
         oreMap.put("source_location_description",org.description);//提货点详细地址
         //目的地
-        var dest = $.queryService.select("md_location").eq("id",row.dest_location_id).find(); 
-        oreMap.put("dest_location_id",dest.id);//收货地址ID
-        oreMap.put("dest_location_name",dest.name);//收货地址NAME
-        oreMap.put("dest_location_description",dest.description);//收货点详细地址
+        if(row.dest_location_id!=null && row.dest_location_id!=""){
+            var dest = $.queryService.select("md_location").eq("id",row.dest_location_id).find(); 
+            oreMap.put("dest_location_id",dest.id);//收货地址ID
+            oreMap.put("dest_location_name",dest.name);//收货地址NAME
+            oreMap.put("dest_location_description",dest.description);//收货点详细地址
+        }
         oreMap.put("project_code",row.project_code);//项目编码
         oreMap.put("project_name",row.project_name);//项目名称
         //oreMap.put("project_size",row.project_size);//项目容量
@@ -117,6 +119,8 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("new_ac_set",aux.new_ac_set);//账套
             lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
             lineMap.put("qty",aux.qty);//数量
+            lineMap.put("specification",aux.specification);//规格
+
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;

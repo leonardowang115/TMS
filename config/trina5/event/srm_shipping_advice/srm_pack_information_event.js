@@ -24,7 +24,6 @@ eventHandlers.tm_pack_information_before = function ($, event) {
         if(project.size()==0){
             var args =[data.project_code];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");  
-    
         }else{
             event.data.data.project_name=project.get(0).description;//项目说明就是名称
         }
@@ -40,12 +39,27 @@ eventHandlers.tm_pack_information_before = function ($, event) {
             event.data.data.equipment_id=boxCar.get(0).id;//车型箱型
         }
     }
-    //如果非srm接口数据,即导入的数据,需要替换托盘信息
+    //如果非srm接口数据,即导入的数据
      if(data.data_source!="SRM"){
+        //需要替换托盘信息
          var palletNumberNo = $.businessNumberService.generateByCode("palletNumberNo"); //获取业务编号
          event.data.data.pallet_number=palletNumberNo;
+         //计算体积、毛重/按件(kg)
+        if(data.length<0){//长
+            var args =[data.length];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.length", args, "默认内容");  
+        }else if(data.width<0){//宽
+            var args =[data.width];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.width", args, "默认内容");  
+        }else if(data.height<0){//高
+            var args =[data.height];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.height", args, "默认内容");  
+        }
+        var volume = (data.length/1000) * (data.width/1000) *(data.height/1000);
+        event.data.data.volume_per_pallet=volume;//体积
      }
-    
+     event.data.data.qty=1;
+     event.data.data.specification=data.length+"*"+data.width+"*"+data.height;//规格
 }
 
 //修改事件判断是否可以修改
@@ -78,7 +92,25 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
         }else{
             event.data.data.project_name=project.get(0).description;//项目说明就是名称
         }
-    }                                                     
+    }  
+    //如果非srm接口数据,即导入的数据
+    if(data.data_source!="SRM"){
+         //计算体积、毛重/按件(kg)
+        if(data.length<0){//长
+            var args =[data.length];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.length", args, "默认内容");  
+        }else if(data.width<0){//宽
+            var args =[data.width];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.width", args, "默认内容");  
+        }else if(data.height<0){//高
+            var args =[data.height];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.height", args, "默认内容");  
+        }
+        var volume = (data.length/1000) * (data.width/1000) *(data.height/1000);
+        event.data.data.volume_per_pallet=volume;//体积
+     }
+     event.data.data.qty=1;    
+     event.data.data.specification=data.length+"*"+data.width+"*"+data.height;//规格                                         
 }
 
 /**
@@ -107,6 +139,8 @@ eventHandlers.tm_pack_information_line_before = function ($, event) {
     }else {
         event.data.data.line_id=lineNo+"-001";
     }
+    //净重=单支重量×数量
+    event.data.data.net_weight=data.weight_per*data.qty
 }
     
 

@@ -982,6 +982,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment_no,shipmen
             sl_map.put("ac_set",or_line.ac_set);//结算公司
             sl_map.put("gd_no",or_line.gd_no);//关单号
             sl_map.put("packing_list_no",or_line.packing_list_no);//装箱单号
+            sl_map.put("specification",or_line.specification);//规格
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();
