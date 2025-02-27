@@ -294,8 +294,8 @@
                 <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" ignoreNameCheck="true" titleCode="layout.tm_zj_inland_order_release_search.field.srm_box_no"/>
                 <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_inland_order_release_search.field.batch_no"/>
                 <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_inland_order_release_search.field.site_no"/>
-               <field use="lw-list-label" width="120" name="packing_list_no" title="装箱单号" titleCode="layout.tm_zj_inland_order_release_search.field.packing_list_no"/>
-               <field use="lw-list-label" width="120" name="supplier" title="生产供应商" titleCode="layout.tm_zj_inland_order_release_search.field.supplier"/>
+                <field use="lw-list-label" width="120" name="packing_list_no" title="装箱单号" titleCode="layout.tm_zj_inland_order_release_search.field.packing_list_no"/>
+                <field use="lw-list-label" width="120" name="supplier" title="生产供应商" titleCode="layout.tm_zj_inland_order_release_search.field.supplier"/>
                 <field use="lw-list-label" width="120" name="source_location_name" title="供应商提货地址" titleCode="layout.tm_zj_inland_order_release_search.field.source_location_name"/>
                 <field use="lw-list-label" width="150" name="sour__description" title="供应商提货详细地址" titleCode="layout.tm_zj_inland_order_release_search.field.order_line_no"/>
                 <field use="lw-list-label" width="150" name="dest_supplier" title="收货供应商" titleCode="layout.tm_zj_inland_order_release_search.field.dest_supplier"/>
