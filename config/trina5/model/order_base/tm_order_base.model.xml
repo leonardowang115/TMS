@@ -162,8 +162,6 @@
         <string length="200" name="m_pol" titleCode="model.tm_order_base.m_pol" nullable="true" primaryKey="false" verboseName="MPOL"/>
         <dateTime  name="f_etd" titleCode="model.tm_order_base.f_etd" nullable="true" primaryKey="false" verboseName="FETD"/>
         <dateTime  name="f_eta" titleCode="model.tm_order_base.f_eta" nullable="true" primaryKey="false" verboseName="FETA"/>
-        <dateTime  name="m_etd" titleCode="model.tm_order_base.m_etd" nullable="true" primaryKey="false" verboseName="METD"/>
-        <dateTime  name="m_eta" titleCode="model.tm_order_base.m_eta" nullable="true" primaryKey="false" verboseName="META"/>
         <dateTime  name="estimated_delivery_time" titleCode="model.tm_order_base.estimated_delivery_time" nullable="true" primaryKey="false" verboseName="预计到达时间"/>
         <dateTime  name="booking_commission_date" titleCode="model.tm_order_base.booking_commission_date" nullable="true" primaryKey="false" verboseName="发起订舱委托时间"/>
         <dateTime  name="actual_delivery_time" titleCode="model.tm_order_base.actual_delivery_time" nullable="true" primaryKey="false" verboseName="实际发货时间"/>
