@@ -706,7 +706,7 @@ function scpCreateOrderRelease($,head,line) {
         order_release_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
     }
     // 始发地
-    var source_list= $.queryService.select("md_location").eq("id",line.reservoir_area_id).findAll("city");
+    /*var source_list= $.queryService.select("md_location").eq("id",line.reservoir_area_id).findAll("city");
     if (source_list.size() > 0) {
         var city_list=$.queryService.select("md_city_query").eq("name",source_list[0].city).findAll("id")
         if (city_list.size()>0){
@@ -715,8 +715,9 @@ function scpCreateOrderRelease($,head,line) {
             order_release_map.put("source_location_id",line.reservoir_area_id);  //库区-始发地
         }
     }else {
-        order_release_map.put("source_location_id",line.reservoir_area_id);  //库区-始发地
-    }
+
+    }*/
+    order_release_map.put("source_location_id",line.reservoir_area_id);  //库区-始发地
     if(!common.isNullOrEmpty(order_release_map.source_location_id)){
         var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_release_map.source_location_id).findAll()
         if (location_list.size()>0){
