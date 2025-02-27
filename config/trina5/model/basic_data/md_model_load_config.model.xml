@@ -2,6 +2,7 @@
 <model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="车型装载配置表">
     <fields>
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string length="100" name="equipment_id" nullable="true" primaryKey="false" verboseName="车型id"/>
         <string length="100" name="equipment_group" nullable="true" primaryKey="false" verboseName="车型"/>
         <string length="100" name="product_id" nullable="true" primaryKey="false" verboseName="产品ID"/>
         <string length="100" name="product_code" nullable="true" primaryKey="false" verboseName="产品CODE"/>

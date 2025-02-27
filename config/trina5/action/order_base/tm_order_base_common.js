@@ -837,7 +837,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     }
     // FOB校验起运港不能有值
     logmsg("=====起运港的name为"+obBatchUpdatePanel.port_of_source_location_name)
-    if (obBatchUpdatePanel.inco_term == 'FOB' && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
+    /*if (obBatchUpdatePanel.inco_term == 'FOB' && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fob_no_port_of_source");
     }
     if (obBatchUpdatePanel.inco_term == 'FCA' && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
@@ -848,7 +848,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     }
     if (obBatchUpdatePanel.inco_term== 'FAS' && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_name)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.fas_no_port_of_source");
-    }
+    }*/
 
 
     //构造更新语句

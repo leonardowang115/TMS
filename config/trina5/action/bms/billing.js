@@ -303,6 +303,7 @@ common.trina5BsBms = function($,shipmentList){
         shipmentCostMap.put("cost",price);
         shipmentCostMap.put("execute_bu",execute_bu);//执行BU
         shipmentCostMap.put("currency",rate_line_currency_map.get(rate_pricing).currency);//币种
+        shipmentCostMap.put("cost_classification",'basic');//费用分类
         shipmentCostList.add(shipmentCostMap);
       }
       //2.3、获取运单币种
@@ -429,4 +430,31 @@ common.calculateTotalCost =function ($,bsData,objectType){
     }
   }
   return returnMap;
+}
+
+// 查看对账单费用明细--打开panel
+actions.tmShipmentCostSearchOpenPanel = function($,namespace, request, response) {
+  var rows = request.body.selectedRows;
+  if (rows.length <= 0) {
+    throw '请勾选运单'
+  }
+  var shipmentIdList = common.arrayList()
+  for (var i = 0; i < rows.length; i++) {
+    shipmentIdList.add(rows[i].id)
+  }
+  var datas = common.arrayList();
+  datas = $.queryService.select("tm_shipment_cost").in("shipment_id",shipmentIdList).findAll();
+
+	response.setCode('dataset')
+	response.appendCode('raw_event')
+	response.appendData({
+   'name': 'costData',
+   'value': {
+		   rows: datas
+	   }
+  })
+	response.appendData(common.arrayList({
+  'rawEventName': 'costData.showDialog',
+  'rawEventData': 'data'
+  }))
 }

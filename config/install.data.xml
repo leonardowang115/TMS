@@ -253,6 +253,9 @@
   <choice category="cost_classification" seq="100" value="difference" label="补差费用" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 
   <!-- 总部TMS其他通用枚举 -->
+  <!--组件按车次发放，优先装车方式:状态-->
+  <choice category="type_of_release_by_mode" seq="100" value="byReservoir" label="按库区" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="type_of_release_by_mode" seq="100" value="byCurrentGrading" label="按档位" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--运力需求:状态-->
   <choice category="transaction_demand_status" seq="100" value="NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="transaction_demand_status" seq="100" value="INITIATED" label="已发起" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

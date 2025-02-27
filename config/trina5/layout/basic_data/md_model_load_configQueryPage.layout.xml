@@ -9,9 +9,9 @@
     <lw-empty colspan="24"/> -->
 
     <field name="equipment_group" title="车型" use="lw-auto" valueField="code" colspan="6" enabledByStatus="new" api="md_equipment_truck_query/auto" selectionOnly="true" required="true" >
-      <attribute name="matchFields" value="code"/>
-      <attribute name="copyFrom" value="code"/>
-      <attribute name="copyTo" value="equipment_group"/>
+      <attribute name="matchFields" value="id,code"/>
+      <attribute name="copyFrom" value="id,code"/>
+      <attribute name="copyTo" value="equipment_id,equipment_group"/>
     </field>
     <field name="product_code" title="产品" use="lw-auto" valueField="code" colspan="6" enabledByStatus="new" api="md_product_query/auto" selectionOnly="true" required="true">
       <attribute name="matchFields" value="code"/>

@@ -14,6 +14,18 @@
         </button>
       </button>
      <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_location/delete" afterActionEvents="md_location_search.refresh"/>
+     <button title="同步至亿海蓝" event="action" action="mdUpdateLocationToElane" use="lw-button" afterActionEvents="md_location_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = false;
+                  if($.selection.length > 0){
+                    ret = true;
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
+
     </toolbar>
     <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="150" name="code" title="地址代码" titleCode="layout.md_location_search.field.code"/>
@@ -24,6 +36,8 @@
         <field use="lw-list-label" width="70" name="division_type_label" title="行政区类型" titleCode="layout.md_location_search.field.division_type"/>
         <field use="lw-list-label" width="70" name="is_active_label" title="是否生效" titleCode="layout.md_location_search.field.is_active"/>
         <field use="lw-list-label" width="70" name="data_source_label" title="数据来源" titleCode="layout.md_location_search.field.data_source"/>
+        <field use="lw-list-label" width="120" name="elane_code" title="亿海蓝编码" titleCode="layout.md_location_search.field.elane_code"/>
+        <field use="lw-list-label" width="130" name="fence_status_label" title="围栏设置状态" titleCode="layout.md_location_search.field.fence_status_label"/>
 
         <field use="lw-list-label" width="70" name="postal_code" title="邮政编码" titleCode="layout.md_location_search.field.postal_code"/>
         <field use="lw-list-label" width="50" name="country_code" title="国家代码" titleCode="layout.md_location_search.field.country_code"/>
