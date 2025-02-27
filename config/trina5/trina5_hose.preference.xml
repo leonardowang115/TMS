@@ -1,0 +1,5 @@
+<preferences>
+    <category name="环境地址" order="1">
+        <preference name="LogwireHost" maxScope="system" type="string" defaultValue="" order="1" />
+    </category>
+</preferences>
