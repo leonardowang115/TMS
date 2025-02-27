@@ -103,7 +103,7 @@
                     ena = false;
                   }else{
                     rows.forEach(function(row){
-                      if(row.inco_term == 'FOB' || row.inco_term == 'FCA'){
+                      if(row.inco_term == 'FCA'){
                         ena = false;
                       }else if(row.transport_mode != '2'  && row.transport_mode != '3'){
                         ena = false;
@@ -305,6 +305,12 @@
             <![CDATA[
           EventBus.$emit('line1.refresh');
           EventBus.$emit('line2.refresh');
+          var list =  []
+          var rows = $$.tm_tbu_order_base_search_head.selection;
+          rows.forEach(function(row){
+              list.push({label:row.order_base_no,value:row.order_base_no})
+          })
+          $$.obNoData.rows=list
         ]]>
         </attribute>
         <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号" titleCode="layout.tm_tbu_order_base_search_head.field.order_base_no"/>
