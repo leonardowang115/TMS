@@ -1140,7 +1140,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
         var local_charge_rate_list=common.arrayList()
         var local_charge_rate_list2=common.arrayList()
         var local_charge_rate_list1 = $.queryService.select("tm_basic_rate_line_with_head")
-            .eq("head__rate_name","国际起运港杂费")
+            .eq("head__rate_name","国际起运港港杂费")
             .eq("head__port_of_source_location_name",port_of_source_location_name) //始发地
             .eq("equipment",equipment)  //箱型
             .eq("head__execute_bu",order_release.execute_bu)
@@ -1184,7 +1184,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             logmsg("目的港为空")
             //目的港为空
             var local_charge_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
-                .eq("head__rate_name","国际起运港杂费")
+                .eq("head__rate_name","国际起运港港杂费")
                 .eq("head__port_of_source_location_name",port_of_source_location_name) //始发港
                 .isNull("head__port_of_dest_location_name")
                 .eq("head__equipment",equipment)  //箱型
@@ -1218,7 +1218,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             //目的港不为空
             logmsg("===目的港不为空")
             var local_charge_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
-                .eq("head__rate_name","国际起运港杂费")
+                .eq("head__rate_name","国际起运港港杂费")
                 .eq("head__port_of_source_location_name",port_of_source_location_name) //始发港
                 .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的港
                 .eq("equipment",equipment)  //箱型
@@ -1250,7 +1250,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             }else{
                 //使用目的港匹配不到则使用目的港为null的进行匹配
                 local_charge_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
-                    .eq("head__rate_name","国际起运港杂费")
+                    .eq("head__rate_name","国际起运港港杂费")
                     .eq("head__port_of_source_location_name",port_of_source_location_name) //始发港
                     .isNull("head__port_of_dest_location_name")
                     .eq("head__equipment",equipment)  //箱型
@@ -1354,7 +1354,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
     if (ignore_carrier) {
         // 2.1、忽略承运商匹配条件
         var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
-            .eq("head__rate_name","国际运费(海陆空)")
+            .eq("head__rate_name","国际运费(海、陆、空)")
             .eq("head__port_of_source_location_name",port_of_source_location_name) //起运港
             .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的地
             .eq("equipment",equipment)  //箱型
@@ -1403,7 +1403,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
             }
             // 2.2.2、按承运商匹配费率
             var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
-                .eq("head__rate_name","国际运费(海陆空)")
+                .eq("head__rate_name","国际运费(海、陆、空)")
                 .eq("head__port_of_source_location_name",port_of_source_location_name) //起运港
                 .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的地
                 .eq("equipment",equipment)  //箱型
@@ -1441,7 +1441,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
         }else {
             // 2.2.3、不按承运商匹配费率
             var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
-                .eq("head__rate_name","国际运费(海陆空)")
+                .eq("head__rate_name","国际运费(海、陆、空)")
                 .eq("head__port_of_source_location_name",port_of_source_location_name) //起运港
                 .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的地
                 .eq("equipment",equipment)  //箱型
