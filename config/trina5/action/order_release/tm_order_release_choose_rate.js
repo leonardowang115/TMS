@@ -123,7 +123,7 @@ actions.tm_oversea_order_release_filter_rate = function($,namespace, request, re
             order_release_id_str+=row.id+"&"
         })
         order_release_id_str=order_release_id_str.substring(0,order_release_id_str.length-1)
-        var url = "/#/l/tm_cmbu_oversea_order_release_rate_match_page/edit?id="+order_release_id_str;
+        var url = "/#/l/tm_cmbu_order_release_rate_match_page/edit?id="+order_release_id_str;
         response.code = "open";
         response.data = {
             url: url

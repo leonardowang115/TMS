@@ -345,7 +345,7 @@ common.tm_check_inland_batch_schedule=function ($,row) {
         )
     }else{
         attribute_map=common.hashMap(
-            "land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id")
+            //"land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id")
         )
     }
     attribute_map.forEach(function (key,value) {

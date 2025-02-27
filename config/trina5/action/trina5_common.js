@@ -10,6 +10,12 @@ var ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream");
 
 var InputStream = Java.type("java.io.InputStream");
 var Url = Java.type("java.net.URL");
+var HSSFWorkbook =Java.type("org.apache.poi.hssf.usermodel.HSSFWorkbook");
+var HorizontalAlignment=Java.type("org.apache.poi.ss.usermodel.HorizontalAlignment");
+var VerticalAlignment= Java.type("org.apache.poi.ss.usermodel.VerticalAlignment");
+var BorderStyle = Java.type("org.apache.poi.ss.usermodel.BorderStyle");
+var IndexedColors=Java.type("org.apache.poi.ss.usermodel.IndexedColors")
+var FillPatternType=Java.type("org.apache.poi.ss.usermodel.FillPatternType")
 
 //接口插入日志日志表公共方法
 common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,interfaceName,jsonData,response,external_system){
@@ -404,7 +410,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
         }
     }
 
-    var select_sql = "select ob.actual_sail_time,ob.opi_number,ob.booking_remark,ob.epc,ob.epo,ob.destination_port_free_date,ob.etd,ob.booking_no,ob.f_vsl_voy,ob.shipowner,ob.eta,ob.etd,ob.m_vsl_voy,ob.bl_no,ob.carrier,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,ob.pi_number as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,ob.f_eta as f_eta,ob.f_etd as f_etd,ob.f_atd as f_atd,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,ob.ctr as ctr,obl.product_name as type,obl.power as power,obl.qty as qty,lsour.name as location_name,obl.dest_contact_name as dest_contact_name,obl.dest_contact_tel as dest_contact_tel,lsour.province as province_code,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and ob.id in ("+ ob_id_str +")";
+    var select_sql = "select ob.actual_sail_time,ob.terminal_customer,ob.opi_number,ob.booking_remark,ob.epc,ob.epo,ob.destination_port_free_date,ob.etd,ob.booking_no,ob.f_vsl_voy,ob.shipowner,ob.eta,ob.etd,ob.m_vsl_voy,ob.bl_no,ob.carrier,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,ob.pi_number as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,ob.f_eta as f_eta,ob.f_etd as f_etd,ob.f_atd as f_atd,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,ob.ctr as ctr,obl.product_name as type,obl.power as power,obl.qty as qty,lsour.name as location_name,obl.dest_contact_name as dest_contact_name,obl.dest_contact_tel as dest_contact_tel,lsour.province as province_code,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and ob.id in ("+ ob_id_str +")";
     logmsg("============select_sql=============" + select_sql)
     var data = $.queryService.jdbcTemplate.queryForList(select_sql);
     logmsg("============查到的结果为=============" + common.toJson(data))
@@ -513,7 +519,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
         region_group_list.forEach(function (log_work_group) {
             region_group_list1.add(log_work_group)
         })
-        var basemodel_list = $.queryService.select("basemodel").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",region_group_list1).findAll();
+        var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",region_group_list1).findAll();
         if (basemodel_list.size() <= 0) {
             throw '未查询到区域'+ region_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
         }else {
@@ -538,7 +544,11 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     }
     logmsg("最后的emailList=========="+emailList);
     //获取附件
-    var file_return2 = common.construction_of_customs_attachments($,data,ob_id_str);
+    var file_return2 = common.tm_construction_of_customs_attachments($,data,ob_id_str);
+    var file_list=common.arrayList()
+    var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
+    var code1 = $.documentService.save(document)
+    file_list.add(code1)
     var bytes=null
     var fileName=null
     if (!common.isNullOrEmpty(image_code)){
@@ -563,8 +573,10 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     email_log_map.put("email_title",title)
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
-    $.queryService.insert("email_log",email_log_map);
-    //common.sendEmailWithoutFile2($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, "", title, content, bytes, fileName,file_return2,fileName2);
+    $.queryService.insert("tm_email_log",email_log_map);
+    var email_list=common.arrayList()
+    email_list.add('719603766@qq.com')
+    messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
 }
 // 校验是否存在特殊字符-不含有@和.号
 common.checkSpecialStr = function(str){
@@ -616,4 +628,164 @@ common.getDayToDayStr = function(getDayStr){
         dayStr = getDayStr;
     }
     return dayStr;
+}
+/*修改件毛体带附件*/
+common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
+    // 1、构造填入数据
+
+    // 2、构造excel
+    // 一、创建工作簿
+    var workbook = new HSSFWorkbook();  //创建工作簿
+    var sheet1 = workbook.createSheet('订舱确认'); //创建sheet页
+    sheet1.setColumnWidth(0, 18*256);  //列宽
+    sheet1.setColumnWidth(1, 16*256);  //列宽
+    sheet1.setColumnWidth(2, 16*256);  //列宽
+    sheet1.setColumnWidth(3, 20*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet1.setColumnWidth(4, 20*256);  //列宽
+    sheet1.setColumnWidth(5, 16*256);  //列宽
+    sheet1.setColumnWidth(6, 16*256);  //列宽
+    sheet1.setColumnWidth(7, 16*256);  //列宽
+    sheet1.setColumnWidth(8, 16*256);  //列宽
+    sheet1.setColumnWidth(9, 16*256);  //列宽
+    sheet1.setColumnWidth(10, 16*256);  //列宽
+    sheet1.setColumnWidth(11, 16*256);  //列宽
+    sheet1.setColumnWidth(12, 16*256);  //列宽
+    sheet1.setColumnWidth(13, 16*256);  //列宽
+    sheet1.setColumnWidth(14, 16*256);  //列宽
+    sheet1.setColumnWidth(15, 16*256);  //列宽
+    sheet1.setColumnWidth(16, 16*256);  //列宽
+    sheet1.setColumnWidth(17, 16*256);  //列宽
+    sheet1.setColumnWidth(18, 16*256);  //列宽
+    sheet1.setColumnWidth(19, 16*256);  //列宽
+    sheet1.setColumnWidth(20, 16*256);  //列宽
+    sheet1.setColumnWidth(21, 16*256);  //列宽
+    sheet1.setColumnWidth(22, 16*256);  //列宽
+    sheet1.setColumnWidth(23, 26*256);  //列宽
+    sheet1.setColumnWidth(24, 16*256);  //列宽
+    sheet1.setColumnWidth(25, 16*256);  //列宽
+    sheet1.setColumnWidth(26, 16*256);  //列宽
+    sheet1.setColumnWidth(27, 16*256);  //列宽
+    sheet1.setColumnWidth(28, 16*256);  //列宽
+    sheet1.setColumnWidth(29, 16*256);  //列宽
+    sheet1.setColumnWidth(30, 12*256);  //列宽
+    sheet1.setColumnWidth(31, 16*256);  //列宽
+    sheet1.setColumnWidth(32, 16*256);  //列宽
+    sheet1.setColumnWidth(33, 46*256);  //列宽
+    sheet1.setColumnWidth(34, 16*256);  //列宽
+    sheet1.setColumnWidth(35, 16*256);  //列宽
+    sheet1.setColumnWidth(36, 16*256);  //列宽
+    sheet1.setColumnWidth(37, 16*256);  //列宽
+    sheet1.setColumnWidth(38, 16*256);  //列宽
+    // 二、创建合并单元格对象
+    // 三、设置style
+    // 四、填充数据
+    // a、首行数据订单类型
+    var row0 = sheet1.createRow(0);  //第一行
+    var cell0Value_list = ["基础订单号","销售区域","销售类型","客户名称","OPI NO","物流工作组","贸易条款","起运港","目的港","订舱确认时间","船公司","船名船次","驳船船名船次","提单号","订舱号","预计开船时间","目的港免箱期","预计装箱时间","预计到港时间","预计开港日期","预计截港日期","备注","委托货代","明细行号","LotNo","CTR","Type","Power","Qty","托数","片源","发货省份","发货城市","发货详细地址","发货联系人","发货联系人电话","账套","终端客户","GPI"];
+    var value_title_list = ["order_base_no","region","channel","customer","opi_number","log_work_group","inco_term","s_port","d_port","event_date","shipowner","m_vsl_voy","f_vsl_voy","bl_no","booking_no","etd","destination_port_free_date","early_pickup_date","eta","epo","epc","booking_remark","carrier","order_base_line_no","lot_no","ctr","type","power","qty","pallets","pcs_source","province_code","city","description","dest_contact_name","dest_contact_tel","new_ac_set","terminal_customer","pi_number"];
+    var cell0Value_count = 0;
+    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style2 = createCellStyleFun(workbook,false,'tan','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list.forEach(function(cell0Value){
+        var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+        if(cell0Value_count>22){
+            row0_cell.setCellStyle(cell0Style2);
+        }else {
+            row0_cell.setCellStyle(cell0Style1);
+        }
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count++;
+    })
+    // b、数据行
+    var rowNum = 1;
+    var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+    for (var i = 0; i < data.length; i++) {
+        // 创建数据行对象
+        var rown = sheet1.createRow(rowNum);
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            rown_cellk.setCellStyle(cellStyle);
+            logmsg("=======value_title_list[k]========" + value_title_list[k])
+            logmsg("==========data[i]=========" + data[i])
+            logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
+            var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            logmsg("==========value=========" + value)
+            rown_cellk.setCellValue(value);
+        }
+        rowNum++;
+    }
+    // 返回文件信息
+    var outstream = new ByteArrayOutputStream();
+    workbook.write(outstream);
+    workbook.close();
+    var file_return = common.hashMap();
+    file_return.put("filename","123.xls");
+    file_return.put("outstream",outstream);
+    return file_return;
+}
+function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_left,frame_top,frame_right,frame_bottom,fontName,fontHeight) {
+    var style = workbook.createCellStyle();
+
+    style.setAlignment(HorizontalAlignment.CENTER); //水平居中
+    style.setVerticalAlignment(VerticalAlignment.CENTER); //垂直居中
+    style.setWrapText(true);//设置自动换行
+
+    if (frame_top) {
+        style.setBorderTop(BorderStyle.THIN);// 上边框
+        // style.setBorderTop(BorderStyle.BORDER_THIN);// 上边框
+    }
+    if (frame_right) {
+        style.setBorderRight(BorderStyle.THIN);// 右边框
+    }
+    if (frame_bottom) {
+        style.setBorderBottom(BorderStyle.THIN);// 下边框
+    }
+    if (frame_left) {
+        style.setBorderLeft(BorderStyle.THIN);// 左边框
+    }
+
+    if (backgroundColor == 'grey_25_percent') {
+        //设置背景颜色
+        style.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if(backgroundColor == 'yellow'){
+        style.setFillForegroundColor(IndexedColors.YELLOW.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if (backgroundColor == 'pale_blue') {
+        style.setFillForegroundColor(IndexedColors.PALE_BLUE.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if (backgroundColor == 'light_turquoise') {
+        style.setFillForegroundColor(IndexedColors.LIGHT_TURQUOISE.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if (backgroundColor == 'light_orange') {
+        style.setFillForegroundColor(IndexedColors.LIGHT_ORANGE.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if (backgroundColor == 'tan') {
+        style.setFillForegroundColor(IndexedColors.TAN.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }
+
+    var font = workbook.createFont();  //创建字体
+    if (is_bold) {  //是否加粗字体
+        // font.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        font.setBold(true);
+    }
+    //默认字体为宋体
+    font.setFontName(fontName);
+    //设置字体大小
+    font.setFontHeight(fontHeight);  //20=1
+    // //设置字体颜色
+    // font.setColor(IndexedColors.BLUE_GREY.getIndex());
+    // //设置字体斜体
+    // font.setItalic(true);
+    // //设置字体下划线
+    // font.setUnderline(Font.U_SINGLE);
+    // //设置字体上标下标
+    // font.setTypeOffset(Font.SS_SUPER);
+    // //设置字体删除线
+    // font.setStrikeout(true);
+    style.setFont(font);
+
+    return style;
 }
