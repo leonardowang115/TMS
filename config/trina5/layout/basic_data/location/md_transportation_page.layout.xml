@@ -5,20 +5,20 @@
     </lw-toolbar>
   <lw-tabs>
      <lw-form labelWidth="100px" title="基本信息">
-      <lw-text name="code"  title="地点代码" titleCode="layout.md_transportation_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
-      <lw-text name="name" title="地点名称" titleCode="layout.md_transportation_page.field.name" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
-      <lw-text name="full_name" title="中文全称" titleCode="layout.md_transportation_page.field.full_name" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-      <lw-text name="english_name" title="英文全称" titleCode="layout.md_transportation_page.field.english_name" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
+      <lw-text name="code"  title="地点代码" titleCode="layout.md_transportation_page.field.code" labelWidth="90px" colspan="6" required="true" />
+      <lw-text name="name" title="地点名称" titleCode="layout.md_transportation_page.field.name" labelWidth="90px" colspan="6" required="true" />
+      <lw-text name="full_name" title="中文全称" titleCode="layout.md_transportation_page.field.full_name" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="english_name" title="英文全称" titleCode="layout.md_transportation_page.field.english_name" labelWidth="90px" colspan="6" required="false" />
       <lw-empty colspan="24"/>
 
-      <lw-auto name="party_name" title="所属参与者" titleCode="layout.md_transportation_page.field.party_name" api="md_party/auto"  labelWidth="90px" colspan="6" required="false" enabledByStatus="new">
+      <lw-auto name="party_name" title="所属参与者" titleCode="layout.md_transportation_page.field.party_name" api="md_party/auto"  labelWidth="90px" colspan="6" required="false" >
         <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
         <attribute name="matchFields" value="name,code"/>
         <attribute name="copyFrom" value="id,name,code"></attribute>
         <attribute name="copyTo" value="party_id,party_name,party_code"></attribute>
       </lw-auto>
       <lw-text name="party_code" title="所属参与者代码" titleCode="layout.md_transportation_page.field.party_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-auto name="owner_location_name" title="上级地址" titleCode="layout.md_transportation_page.field.owner_location_name" api="md_location/auto"  labelWidth="90px" colspan="6" required="false" enabledByStatus="new">
+      <lw-auto name="owner_location_name" title="上级地址" titleCode="layout.md_transportation_page.field.owner_location_name" api="md_location/auto"  labelWidth="90px" colspan="6" required="false" >
         <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
         <attribute name="matchFields" value="name,code"/>
         <attribute name="copyFrom" value="id,name,code"></attribute>
@@ -35,14 +35,14 @@
 
   <lw-tabs>
     <lw-form labelWidth="100px" title="地址信息">
-       <lw-auto name="country" title="国家" titleCode="layout.md_transportation_page.field.country" api="md_country_query/auto"  labelWidth="90px" colspan="6" required="false"  selectionOnly="true" enabledByStatus="new">
+       <lw-auto name="country" title="国家" titleCode="layout.md_transportation_page.field.country" api="md_country_query/auto"  labelWidth="90px" colspan="6" required="false"  selectionOnly="true" >
          <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
         <attribute name="matchFields" value="name,code"/>
         <attribute name="copyFrom" value="name,code,'','','','','',''"></attribute>
         <attribute name="copyTo" value="country,country_code,province,province_code,city,city_code,district,district_code"></attribute>
       </lw-auto>
       <lw-text name="country_code" title="国家代码" titleCode="layout.md_transportation_page.field.country_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-auto name="province" title="省州郡" titleCode="layout.md_transportation_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="country_code" queryFieldsFrom="country_code" selectionOnly="true" enabledByStatus="new">
+      <lw-auto name="province" title="省州郡" titleCode="layout.md_transportation_page.field.province" api="md_province_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="country_code" queryFieldsFrom="country_code" selectionOnly="true" >
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code,'','','',''"></attribute>
@@ -51,20 +51,20 @@
       <lw-text name="province_code" title="省州郡代码" titleCode="layout.md_transportation_page.field.province_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
       <lw-empty colspan="24"/>
 
-      <lw-auto name="city" title="城市" titleCode="layout.md_transportation_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false"  queryFields="province_code" queryFieldsFrom="province_code" selectionOnly="true" enabledByStatus="new">
+      <lw-auto name="city" title="城市" titleCode="layout.md_transportation_page.field.city" api="md_city_query/auto" labelWidth="90px" colspan="6" required="false"  queryFields="province_code" queryFieldsFrom="province_code" selectionOnly="true" >
           <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code,'',''"></attribute>
           <attribute name="copyTo" value="city,city_code,district,district_code"></attribute>
       </lw-auto>
       <lw-text name="city_code" title="城市代码" titleCode="layout.md_transportation_page.field.city_code" labelWidth="90px" colspan="6" required="false" enabledJs="false"/>
-      <lw-auto name="district" title="区县" titleCode="layout.md_transportation_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="city_code" queryFieldsFrom="city_code" selectionOnly="true" enabledByStatus="new">
+      <lw-auto name="district" title="区县" titleCode="layout.md_transportation_page.field.district" api="md_district_query/auto"  labelWidth="90px" colspan="6" required="false"  queryFields="city_code" queryFieldsFrom="city_code" selectionOnly="true" >
          <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
           <attribute name="matchFields" value="name,code"/>
           <attribute name="copyFrom" value="name,code"></attribute>
           <attribute name="copyTo" value="district,district_code"></attribute>
       </lw-auto>
-      <lw-text name="district_code" title="区县代码" titleCode="layout.md_transportation_page.field.district_code" labelWidth="90px" colspan="6" required="false" enabledJs="false" enabledByStatus="new"/>
+      <lw-text name="district_code" title="区县代码" titleCode="layout.md_transportation_page.field.district_code" labelWidth="90px" colspan="6" required="false" enabledJs="false" />
       <lw-empty colspan="24"/>
 
       <lw-text name="postal_code" title="邮政编码" titleCode="layout.md_transportation_page.field.postal_code" labelWidth="90px" colspan="6" required="true" />
