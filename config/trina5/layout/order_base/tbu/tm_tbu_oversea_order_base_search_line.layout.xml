@@ -79,6 +79,7 @@
                 <field use="lw-list-label" width="120" name="unit_length" title="长(mm)" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="unit_width" title="宽(mm)" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="unit_height" title="高(mm)" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="110" name="specification" title="规格" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="qty" title="件数" ignoreNameCheck="true"/>
                  <field use="lw-list-label" width="150" name="initial_supplier" title="原始供应商" ignoreNameCheck="true"/>
@@ -112,6 +113,7 @@
                 <field use="lw-list-label" width="120" name="unit_length" title="长(mm)" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="unit_width" title="宽(mm)" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="unit_height" title="高(mm)" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="110" name="specification" title="规格" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="qty" title="件数" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="initial_supplier" title="原始供应商" ignoreNameCheck="true"/>
