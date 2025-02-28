@@ -522,6 +522,7 @@
             </toolbar>
             <list use="lw-list" index="true" multiple="true" name="inland_rate_data" datasetName="inland_rate_data" height="150">
                 <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__rate_mark" title="费率标记" titleCode="layout.tm_domestic_land_rate_search.field.head__rate_mark"/>
+                <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__rate_type" title="费率类型" titleCode="layout.tm_domestic_land_rate_search.field.head__rate_type"/>
                 <field use="lw-list-label" width="150" ignoreNameCheck="true" name="head__rate_geo_desc" title="标号" titleCode="layout.tm_domestic_land_rate_search.field.head__rate_geo_desc"/>
                 <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__effective_date" title="生效时间" titleCode="layout.tm_domestic_land_rate_search.field.head__effective_date" type="datetime"/>
                 <field use="lw-list-label" width="130" ignoreNameCheck="true" name="head__expiration_date" title="失效时间" titleCode="layout.tm_domestic_land_rate_search.field.head__expiration_date" type="datetime"/>
