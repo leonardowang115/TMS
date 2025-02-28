@@ -47,6 +47,85 @@
           ]]>
           </attribute>
       </button>
+      <!-- 委托书 -->
+      <button title="委托书" use="lw-button-group" permission="tmTbuInlandMeandateGroup">
+        <item title="PDF预览" use="lw-report-button-group-item" reportOutputType="pdf" reportDataUse="retrieve" reportId="tmTbuInlandMeandate" permission="tmTbuInlandMeandatePdf">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tm_zj_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.order_type != rows[0].order_type){
+                    ena = false;
+                  }
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+          </attribute>
+        </item>
+        <item title="EXCEL下载" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="tmTbuInlandMeandate" permission="tmTbuInlandMeandateExcel">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tm_zj_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.order_type != rows[0].order_type){
+                    ena = false;
+                  }
+                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+          </attribute>
+        </item>
+        <item title="发送委托书" use="lw-button-group-item" event="action" permission="sendTmTbuInlandMeandate" action="sendTmTbuInlandMeandate" dialogSize="tiny" confirmMessage="确认发送委托书？" afterActionEvent="tm_zj_inland_shipment_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+            var ena = true;
+            var rows = $$.tm_zj_inland_shipment_search.selection;
+            if(rows.length > 0){
+              rows.forEach(function(row) {
+                if (row.order_type != '国内支架') {
+                  ena = false;
+                }
+                if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                  ena = false;
+                }
+              })
+            }
+            ena;
+          ]]>
+            </attribute>
+        </item>
+        <item title="删除委托书发送记录" use="lw-button-group-item" event="action" permission="deleteTmTbuInlandMeandate" action="deleteTmTbuInlandMeandate" dialogSize="tiny" confirmMessage="确认删除委托书发送记录？" afterActionEvent="tm_zj_inland_shipment_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+            var ena = true;
+            var rows = $$.tm_zj_inland_shipment_search.selection;
+            if(rows.length > 0){
+              rows.forEach(function(row) {
+                if (row.order_type != '国内支架') {
+                  ena = false;
+                }
+                if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                  ena = false;
+                }
+              })
+            }
+            ena;
+          ]]>
+            </attribute>
+        </item>
+      </button>
           <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">

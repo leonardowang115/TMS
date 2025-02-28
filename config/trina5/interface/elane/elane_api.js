@@ -329,9 +329,9 @@ common.tm_sp_update_progress_for_interface=function($,rows,data_source){
             }
             update.update();
             logmsg("=======更新了运单"+common.toJson(shipment_no_list))
-            var sp_list=$.queryService.select("tm_shipment").eq("order_base_id",rows[i].order_base_id).findAll("shipment_no","current_node","shipment_type")
             //判断是否需要更新对应的订单和插入订单的节点明细
             if(!common.isNullOrEmpty(rows[i].order_base_id)){
+                var sp_list=$.queryService.select("tm_shipment").eq("order_base_id",rows[i].order_base_id).findAll("shipment_no","current_node","shipment_type")
                 var list=common.arrayList();
                 if (aux.ship_event_code == 'truck_entry'){//进港节点
                     sp_list.forEach(function (sp) {

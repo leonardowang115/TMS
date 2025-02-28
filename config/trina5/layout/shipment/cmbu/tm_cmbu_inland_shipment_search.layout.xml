@@ -154,7 +154,6 @@
                 ]]>
             </attribute>
         </button>
-<!--
         <button title="运单确认" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_confirm" use="lw-button" event="action" permission="tm_shipment_confirm" action="tm_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="是否要确认?">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -182,7 +181,7 @@
               ena;
             ]]>
             </attribute>
-            <attribute name="confirmMessageJs">
+            <!--<attribute name="confirmMessageJs">
                 <![CDATA[
                   var message = ""
                   var rows = $$.tm_cmbu_inland_shipment_search.selection;
@@ -201,9 +200,8 @@
                   }
                   message;
               ]]>
-            </attribute>
+            </attribute>-->
         </button>
--->
         <button title="退回到订单" titleCode="button.tm_cmbu_inland_shipment_search.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="确定要退回到订单吗？">
             <attribute name="enabledJs">
                 <![CDATA[
