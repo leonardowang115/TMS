@@ -24,7 +24,11 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                 //根据销字段售路径截取第一个“-”前面的做为账套(发货通知增加账套字段)
                 var newAcSet;
                 if(row.sales_route!=null && row.sales_route!=""){
-                     newAcSet = row.sales_route.split('-')[0];
+                  if(row.sales_route.indexOf("→") !== -1){
+                    newAcSet = row.sales_route.split('→')[0];
+                  }else{
+                    newAcSet = row.sales_route.split('-')[0];
+                  }
                     row.put("new_ac_set",newAcSet);
                 }
                  //判断提货地是否存在(详细地址)12/03
