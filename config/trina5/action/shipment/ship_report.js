@@ -56,9 +56,9 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
   zhijiaHeadData = queryService.jdbcTemplate.queryForList(zhijiaHeadDataSql);
   logmsg("====zhijiaHeadData==1==" + zhijiaHeadData);
   for (var i = 0; i < zhijiaHeadData.length; i++) {
-		zhijiaHeadData[i].PACKING_NUM = _isNullOrEmpty(zhijiaHeadData[i].PACKING_NUM) ? '' : zhijiaHeadData[i].PACKING_NUM.toString();
-    zhijiaHeadData[i].TOTAL_WEIGHT = _isNullOrEmpty(zhijiaHeadData[i].TOTAL_WEIGHT) ? new BigDecimal(0) : zhijiaHeadData[i].TOTAL_WEIGHT;
-		zhijiaHeadData[i].TOTAL_VOLUME = _isNullOrEmpty(zhijiaHeadData[i].TOTAL_VOLUME) ? new BigDecimal(0) : zhijiaHeadData[i].TOTAL_VOLUME;
+		zhijiaHeadData[i].PACKING_NUM = common.isNullOrEmpty(zhijiaHeadData[i].PACKING_NUM) ? '' : zhijiaHeadData[i].PACKING_NUM.toString();
+    zhijiaHeadData[i].TOTAL_WEIGHT = common.isNullOrEmpty(zhijiaHeadData[i].TOTAL_WEIGHT) ? new BigDecimal(0) : zhijiaHeadData[i].TOTAL_WEIGHT;
+		zhijiaHeadData[i].TOTAL_VOLUME = common.isNullOrEmpty(zhijiaHeadData[i].TOTAL_VOLUME) ? new BigDecimal(0) : zhijiaHeadData[i].TOTAL_VOLUME;
 		zhijiaHeadData[i].REMARK = '';
 
     var sourLocListSql = "select loc1.id,loc1.description from tri_tm_shipment bs left join tri_md_location loc1 on loc1.id = bs.source_location_id where bs.bl_no = '"+ zhijiaHeadData[i].bl_no +"' group by loc1.id,loc1.description";
@@ -82,7 +82,7 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
       }
 
       if (sourLocIdList.length > 0) {
-        var sourContactList = $.queryService.select("md_contact").in("location_id",sourLocIdList).findAll();
+        var sourContactList = queryService.select("md_contact").in("location_id",sourLocIdList).findAll();
         for (var j = 0; j < sourContactList.length; j++) {
           if(sourContactList[j].tbu){
             var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
@@ -133,7 +133,7 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
       }
 
       if (destLocIdList.length > 0) {
-        var destContactList = $.queryService.select("md_contact").in("location_id",destLocIdList).findAll();
+        var destContactList = queryService.select("md_contact").in("location_id",destLocIdList).findAll();
         for (var j = 0; j < destContactList.length; j++) {
           if(destContactList[j].tbu){
             var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
@@ -174,13 +174,13 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
 		var zhijiaLineData = queryService.jdbcTemplate.queryForList(itemDataSql);
 	  logmsg("====zhijiaLineData==111==" + zhijiaLineData);
 		for (var i = 0; i < zhijiaLineData.length; i++) {
-			zhijiaLineData[i].PACKING_NUM = _isNullOrEmpty(zhijiaLineData[i].PACKING_NUM) ? '' : zhijiaLineData[i].PACKING_NUM.toString();
-			zhijiaLineData[i].PACKING_WEIGHT = _isNullOrEmpty(zhijiaLineData[i].PACKING_WEIGHT) ? new BigDecimal(0) : zhijiaLineData[i].PACKING_WEIGHT;
-			zhijiaLineData[i].PACKING_VOLUME = _isNullOrEmpty(zhijiaLineData[i].PACKING_VOLUME) ? new BigDecimal(0) : zhijiaLineData[i].PACKING_VOLUME;
-      zhijiaLineData[i].PACKING_UNIT = _isNullOrEmpty(zhijiaLineData[i].PACKING_UNIT) ? '' : zhijiaLineData[i].PACKING_UNIT.toString();
-      zhijiaLineData[i].PACKING_LENGTH = _isNullOrEmpty(zhijiaLineData[i].PACKING_LENGTH) ? '' : zhijiaLineData[i].PACKING_LENGTH.toString();
-      zhijiaLineData[i].PACKING_WIDTH = _isNullOrEmpty(zhijiaLineData[i].PACKING_WIDTH) ? '' : zhijiaLineData[i].PACKING_WIDTH.toString();
-      zhijiaLineData[i].PACKING_HEIGHT = _isNullOrEmpty(zhijiaLineData[i].PACKING_HEIGHT) ? '' : zhijiaLineData[i].PACKING_HEIGHT.toString();
+			zhijiaLineData[i].PACKING_NUM = common.isNullOrEmpty(zhijiaLineData[i].PACKING_NUM) ? '' : zhijiaLineData[i].PACKING_NUM.toString();
+			zhijiaLineData[i].PACKING_WEIGHT = common.isNullOrEmpty(zhijiaLineData[i].PACKING_WEIGHT) ? new BigDecimal(0) : zhijiaLineData[i].PACKING_WEIGHT;
+			zhijiaLineData[i].PACKING_VOLUME = common.isNullOrEmpty(zhijiaLineData[i].PACKING_VOLUME) ? new BigDecimal(0) : zhijiaLineData[i].PACKING_VOLUME;
+      zhijiaLineData[i].PACKING_UNIT = common.isNullOrEmpty(zhijiaLineData[i].PACKING_UNIT) ? '' : zhijiaLineData[i].PACKING_UNIT.toString();
+      zhijiaLineData[i].PACKING_LENGTH = common.isNullOrEmpty(zhijiaLineData[i].PACKING_LENGTH) ? '' : zhijiaLineData[i].PACKING_LENGTH.toString();
+      zhijiaLineData[i].PACKING_WIDTH = common.isNullOrEmpty(zhijiaLineData[i].PACKING_WIDTH) ? '' : zhijiaLineData[i].PACKING_WIDTH.toString();
+      zhijiaLineData[i].PACKING_HEIGHT = common.isNullOrEmpty(zhijiaLineData[i].PACKING_HEIGHT) ? '' : zhijiaLineData[i].PACKING_HEIGHT.toString();
 		}
 	  logmsg("====zhijiaLineData==222==" + zhijiaLineData);
     var zhijiaLineDataSource = new ListMapDataSource(zhijiaLineData);
@@ -189,8 +189,8 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
     var zhijiaShipLineDataSql = "SELECT BS.shipment_no AS SHIPMENT_XID, BS.equipment AS VEHICLE_TYPE, BS.truck_no AS PLATE_NO, BS.driver_name AS DRIVER_NO, BS.driver_tel AS MOBILE_NO, BS.order_remark AS OTHER_REMARK, BS.pallets as PALLET_NUM FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO = '"+ key +"'";
     var zhijiaShipLineData = queryService.jdbcTemplate.queryForList(zhijiaShipLineDataSql);
     for (var i = 0; i < zhijiaShipLineData.length; i++) {
-			zhijiaShipLineData[i].PALLET_NUM = _isNullOrEmpty(zhijiaShipLineData[i].PALLET_NUM) ? new BigDecimal(0) : zhijiaShipLineData[i].PALLET_NUM;
-			zhijiaShipLineData[i].OTHER_REMARK = _isNullOrEmpty(zhijiaShipLineData[i].OTHER_REMARK) ? '' : zhijiaShipLineData[i].OTHER_REMARK;
+			zhijiaShipLineData[i].PALLET_NUM = common.isNullOrEmpty(zhijiaShipLineData[i].PALLET_NUM) ? new BigDecimal(0) : zhijiaShipLineData[i].PALLET_NUM;
+			zhijiaShipLineData[i].OTHER_REMARK = common.isNullOrEmpty(zhijiaShipLineData[i].OTHER_REMARK) ? '' : zhijiaShipLineData[i].OTHER_REMARK;
       zhijiaShipLineData[i].TRUCK_WEIGHT = '0';
       zhijiaShipLineData[i].MILEAGE = '0';
     }
@@ -260,11 +260,11 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 		logmsg("========check_bs_senddate_sql========" + check_bs_senddate_sql);
 		var check_bs_senddate = queryService.jdbcTemplate.queryForList(check_bs_senddate_sql);
 		logmsg("========check_bs_senddate========" + check_bs_senddate);
-		if (_isNullOrEmpty(check_bs_senddate[0].countt) || check_bs_senddate[0].countt <= 0) {
+		if (common.isNullOrEmpty(check_bs_senddate[0].countt) || check_bs_senddate[0].countt <= 0) {
 			throw '提单['+ key +']已于发送委托书，不能重复发送'
 		}
 		// 2.2、查询供应商邮箱并校验
-		if (_isNullOrEmpty(map.servprov_gid)) {
+		if (common.isNullOrEmpty(map.servprov_gid)) {
 			throw '运单['+ map.shipment_xid +']承运商不能为空'
 		}else {
 			// 2.2.1、检查【serv_email_map】中是否有值，有直接获取，没有则查询
@@ -274,7 +274,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 					throw '根据承运商['+ map.servprov_gid +']查询不到运输点数据'
 				}else {
 					var emails = servprov[0].attribute4;
-					if (_isNullOrEmpty(emails)) {
+					if (common.isNullOrEmpty(emails)) {
 						throw '承运商['+ map.servprov_gid +']未维护邮箱数据'
 					}else {
 						serv_emailList = emails.toString().split(',');
@@ -311,10 +311,10 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			// 4、构造邮件信息
 			// 4.1、主题
 			// 邮件主题：XX项目+提货日期+货代（最好是货代简称标识）+ 几车+车型
-			var title_project = _isNullOrEmpty(map.project_id) ? '' : (map.project_id + '+');
-			var title_date = _isNullOrEmpty(map.local_etd) ? '' : (new Date(map.local_etd).toLocaleDateString() + '+');
-			var title_serv = _isNullOrEmpty(map.servprov_gid) ? '' : (map.servprov_gid.toString().replace("TRINA.","") + '+');
-			var content_serv = _isNullOrEmpty(map.servprov_gid) ? '货代' : (map.servprov_gid.toString().replace("TRINA.",""));
+			var title_project = common.isNullOrEmpty(map.project_id) ? '' : (map.project_id + '+');
+			var title_date = common.isNullOrEmpty(map.local_etd) ? '' : (new Date(map.local_etd).toLocaleDateString() + '+');
+			var title_serv = common.isNullOrEmpty(map.servprov_gid) ? '' : (map.servprov_gid.toString().replace("TRINA.","") + '+');
+			var content_serv = common.isNullOrEmpty(map.servprov_gid) ? '货代' : (map.servprov_gid.toString().replace("TRINA.",""));
 			var getTitleSql = "select equipment_group_gid,count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' group by equipment_group_gid";
 			var getTitleData = $.queryService.jdbcTemplate.queryForList(getTitleSql);
 			var title_count = 0;
@@ -327,7 +327,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			}
 
 			var title = title_project + title_date + title_serv + title_count + '车+' + title_equipment;
-			if (otmHost.indexOf('otm.trinasolar')<0) {
+			if (otmHost.indexOf('otms.trinasolar')<0) {
 				logmsg("======组件=====" + otmHost);
 				title = '【测试】' + title;
 			}
@@ -358,7 +358,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			var ccList = common.arrayList();
 			if (ccBaseModel.length) {
 				for (var i = 0; i < ccBaseModel.length; i++) {
-					if (!_isNullOrEmpty(ccBaseModel[i].des)) {
+					if (!common.isNullOrEmpty(ccBaseModel[i].des)) {
 						ccList.add(ccBaseModel[i].des)
 					}
 				}
@@ -432,7 +432,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 	var serv_email_map = common.hashMap();
 	var user_email = common.hashMap();
 	for (var i = 0; i < rows.length; i++) {
-		if (_isNullOrEmpty(rows[i].serv_email) || _isNullOrEmpty(rows[i].send_meandate_time)) {
+		if (common.isNullOrEmpty(rows[i].serv_email) || common.isNullOrEmpty(rows[i].send_meandate_time)) {
 			throw '运单['+ rows[i].shipment_xid +']未发送委托书，无法删除发送记录'
 		}
 
@@ -487,10 +487,10 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		// 2.2、发送提醒邮件
 		// 2.2.1、主题
 		// 邮件主题：XX项目+提货日期+货代（最好是货代简称标识）+ 几车+车型
-		var title_project = _isNullOrEmpty(email_data[0].project_id) ? '' : (email_data[0].project_id + '+');
-		var title_date = _isNullOrEmpty(email_data[0].local_etd) ? '' : (new Date(email_data[0].local_etd).toLocaleDateString() + '+');
-		var title_serv = _isNullOrEmpty(email_data[0].servprov_gid) ? '' : (email_data[0].servprov_gid.toString().replace("TRINA.","") + '+');
-		var content_serv = _isNullOrEmpty(email_data[0].servprov_gid) ? '货代' : (email_data[0].servprov_gid.toString().replace("TRINA.",""));
+		var title_project = common.isNullOrEmpty(email_data[0].project_id) ? '' : (email_data[0].project_id + '+');
+		var title_date = common.isNullOrEmpty(email_data[0].local_etd) ? '' : (new Date(email_data[0].local_etd).toLocaleDateString() + '+');
+		var title_serv = common.isNullOrEmpty(email_data[0].servprov_gid) ? '' : (email_data[0].servprov_gid.toString().replace("TRINA.","") + '+');
+		var content_serv = common.isNullOrEmpty(email_data[0].servprov_gid) ? '货代' : (email_data[0].servprov_gid.toString().replace("TRINA.",""));
 		var title_count = 0;
 		var title_equipment = '';
 		if (email_data.length > 0) {
@@ -501,7 +501,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		}
 
 		var title = title_project + title_date + title_serv + title_count + '车+' + title_equipment;
-		if (otmHost.indexOf('otm.trinasolar')<0) {
+		if (otmHost.indexOf('otms.trinasolar')<0) {
 			logmsg("======组件=====" + otmHost);
 			title = '【测试】' + title;
 		}
@@ -533,7 +533,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		var ccList = common.arrayList();
 		if (ccBaseModel.length) {
 			for (var i = 0; i < ccBaseModel.length; i++) {
-				if (!_isNullOrEmpty(ccBaseModel[i].des)) {
+				if (!common.isNullOrEmpty(ccBaseModel[i].des)) {
 					ccList.add(ccBaseModel[i].des)
 				}
 			}

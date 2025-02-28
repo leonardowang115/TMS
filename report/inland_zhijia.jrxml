@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2023-11-29T14:15:45 -->
+<!-- 2025-02-28T16:44:27 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="inland_zhijia" pageWidth="842" pageHeight="700" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a43608c-5d3b-4b6c-95ac-7defc51d9bb7">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -295,8 +295,10 @@
 				<subreportExpression><![CDATA[$P{inland_zhijia_line}]]></subreportExpression>
 			</subreport>
 			<image>
-				<reportElement x="0" y="1" width="139" height="35" uuid="2a5ccb50-f2a0-4027-b76f-5ce234012491"/>
-				<imageExpression><![CDATA["/opt/logwire/trina/images/Trinasolar.png"]]></imageExpression>
+				<reportElement x="0" y="1" width="139" height="35" uuid="2a5ccb50-f2a0-4027-b76f-5ce234012491">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<imageExpression><![CDATA["/u01/grea/logwire/projects/assets/img/trina_dl.png"]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="290" y="0" width="200" height="40" uuid="2d9f09da-2422-4780-933c-413c3faec044"/>
