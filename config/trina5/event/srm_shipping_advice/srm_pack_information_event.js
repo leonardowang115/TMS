@@ -39,6 +39,17 @@ eventHandlers.tm_pack_information_before = function ($, event) {
             event.data.data.equipment_id=boxCar.get(0).id;//车型箱型
         }
     }
+    //供应商效验
+    if(data.supplier!=null && data.supplier!=""){
+        var supplerList = $.queryService.select("md_supplier_query").eq("code",data.supplier).findAll();
+        if(supplerList.size()==0){
+            var args =[data.supplier];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier_empty", args, "默认内容");  
+        }else{
+            event.data.data.supplier_id=supplerList.get(0).id;//供应商
+            event.data.data.supplier = supplerList.get(0).name;
+        }
+    }
     //如果非srm接口数据,即导入的数据
      if(data.data_source!="SRM"){
         //需要替换托盘信息
@@ -61,6 +72,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
      event.data.data.qty=1;
      event.data.data.specification=data.length+"*"+data.width+"*"+data.height;//规格
 }
+
 
 //修改事件判断是否可以修改
 eventHandlers.tm_pack_information_update_before = function ($, event) {
@@ -94,6 +106,17 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
             event.data.data.project_name=project.get(0).description;//项目说明就是名称
         }
     }  
+    //供应商效验
+    if(data.supplier!=null && data.supplier!=""){
+        var supplerList = $.queryService.select("md_supplier_query").eq("code",data.supplier).findAll();
+        if(supplerList.size()==0){
+            var args =[data.supplier];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier_empty", args, "默认内容");  
+        }else{
+            event.data.data.supplier_id=supplerList.get(0).id;//供应商
+            event.data.data.supplier = supplerList.get(0).name;
+        }
+    }
     //如果非srm接口数据,即导入的数据
     if(data.data_source!="SRM"){
          //计算体积、毛重/按件(kg)
