@@ -1,0 +1,2 @@
+<layout name="userSearch" listAutoHeight="true" title="用户管理" titleCode="menu.user-management" use="lw-search-layout" pageLayout="userPage" query="userQuery" keyFields="username,common_name">
+</layout>
