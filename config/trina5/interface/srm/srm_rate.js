@@ -1,3 +1,5 @@
+var DateTimeFormatter = Java.type("java.time.format.DateTimeFormatter");
+var LocalDate = Java.type("java.time.LocalDate")
 /**
 * 费率相关接口--SRM国内陆运费率、国际拖车费率、国际起运港杂等费率下放MTS
 * 描述: 1、SRM->IPAAS->TMS; IPAAS下放国内陆运、国际拖车、国际起运港杂等费率及明细等数据
@@ -55,6 +57,9 @@ httpHandlers.srm_to_tms_rate= {
                common.srm_update_basic_rate($, lin, mjMap, row.rateName, gkMap);
             });
             logger.info("gkMap==============="+gkMap)
+            
+          var effectiveDate = row.effectiveDate+" 00:00:00";
+          var expirationDate = row.expirationDate+" 00:00:00";
          //===========更新标识信息，业务判断============
             gkMap.put("srm_id",row.srmId);//SRM唯一标识
             gkMap.put("data_source","SRM");//数据来源
@@ -62,8 +67,8 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("rate_geo_desc",row.rateGeoDesc);//标号
             gkMap.put("carrier_code",common.isNullOrEmptyNew(row.carrierCode)==true?"":row.carrierCode);//承运商code
             gkMap.put("carrier",common.isNullOrEmptyNew(row.carrier)==true?"":row.carrier);//承运商名称
-            gkMap.put("effective_date",row.effectiveDate);//生效时间
-            gkMap.put("expiration_date",row.expirationDate);//失效时间
+            gkMap.put("effective_date",row.effectiveDate==null?"":common.parseDateTime(effectiveDate, "yyyy/MM/dd HH:mm:ss"));//生效时间
+            gkMap.put("expiration_date",row.expirationDate==null?"":common.parseDateTime(expirationDate, "yyyy/MM/dd HH:mm:ss"));//失效时间
             gkMap.put("shipowner",common.isNullOrEmptyNew(row.shipowner)==true?"":row.shipowner);//船公司
             gkMap.put("equipment_id",common.isNullOrEmptyNew(row.equipmentId)==true?"":row.equipmentId);//车型/箱型ID
             gkMap.put("equipment",common.isNullOrEmptyNew(row.equipment)==true?"":row.equipment);//车型/箱型
@@ -92,7 +97,7 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("goods_description",common.isNullOrEmptyNew(row.goodsDescription)==true?"":row.goodsDescription);//货物说明
             gkMap.put("goods_unit",common.isNullOrEmptyNew(row.goodsUnit)==true?"":row.goodsUnit);//单位
             gkMap.put("number",row.number);//需求数量
-            gkMap.put("quotation_escription",common.isNullOrEmptyNew(row.quotationEscription)==true?"":row.quotationEscription);//报价说明
+            gkMap.put("quotation_description",common.isNullOrEmptyNew(row.quotationEscription)==true?"":row.quotationEscription);//报价说明
             gkMap.put("remark",row.remark);//备注
             gkMap.put("rate_name",row.rateName);//类型
             gkMap.put("rate_status",row.rateStatus);//费率状态

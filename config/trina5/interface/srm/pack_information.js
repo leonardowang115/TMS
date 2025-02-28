@@ -71,10 +71,6 @@ httpHandlers.pack_information= {
                 throw "供应商提货地址不能为空";
              }else if(common.isNullOrEmptyNew(packingListNo)){
                throw "装箱单号不能为空";
-            }else if(common.isNullOrEmptyNew(number)){
-               throw "集装箱/车数不能为空";
-            }else if(common.isNullOrEmptyNew(equipment)){
-               throw "箱/车型不能为空";
             }else if(common.isNullOrEmptyNew(equipment)){
                throw "件数不能为空";
             }
