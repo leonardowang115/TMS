@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_scp_shipping_advice_search_head" title="发货通知头" titleCode="layout.tm_scp_shipping_advice_search_head" use="lw-search-layout" query="tm_scp_shipping_advice_query" pageLayout="shipping_advice_page_main" keyFields="shipping_advice_no,pi_number,shipping_advice_refer_id" loadData="true" afterPagingRawEvents="line.refresh">
+<layout name="tm_scp_shipping_advice_search_head" title="发货通知头" titleCode="layout.tm_scp_shipping_advice_search_head" use="lw-search-layout" query="tm_scp_shipping_advice_query" pageLayout="tm_scp_shipping_advice_page_main" keyFields="shipping_advice_no,pi_number,shipping_advice_refer_id" loadData="true" afterPagingRawEvents="line.refresh">
     <toolbar use="lw-search-form">
         <button title="发放" use="lw-button-group">
             <button title="按通知发放" use="lw-button-group-item" event="action" action="scpSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_scp_shipping_advice_search_head.refresh">

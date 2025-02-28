@@ -27,7 +27,8 @@
         </button>
 
     </toolbar>
-    <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="false" viewColumn="false">
+    <list use="lw-list" name="mdDivisionData" index="true" multiple="false" editColumn="false" viewColumn="false">
+        <button use="lw-list-button" title="围栏设置" event="action" action="tmSetElaneFence" width="80" enabledJs="$.elane_code"  fixed="right"/>
         <field use="lw-list-label" width="150" name="code" title="地址代码" titleCode="layout.md_location_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="地址名称" titleCode="layout.md_location_search.field.name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_location_search.field.full_name"/>

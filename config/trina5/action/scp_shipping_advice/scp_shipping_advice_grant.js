@@ -1176,7 +1176,8 @@ function spInlandReleaseToOrByModel($,row,linesDataMap) {
 
   if (linesDataSplitListA.length > 0) {
     for (var i = 0; i < linesDataSplitListA.length; i++) {
-      var list = add(linesDataSplitListA[i])
+      var list = common.arrayList();
+      list.add(linesDataSplitListA[i])
       // 生成运输订单头
       var order_no = scpCreateOrderRelease($,row,list[0]);
       // 生成运输订单明细
