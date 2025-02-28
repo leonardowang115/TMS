@@ -38,7 +38,7 @@
         <div use="lw-tabs">
             <layout subDatasetName="road_rate_search" name="road_rate_search" title="国际拖车费率" use="lw-inner-search" query="tm_tralier_basic_rate_query" keyFields="">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="tm_road_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_road_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_order_release_rate_match_page.refresh">
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
@@ -103,7 +103,7 @@
             </layout>
             <layout subDatasetName="local_charge_rate_search" name="local_charge_rate_search" title="起运港杂费率" use="lw-inner-search" query="tm_local_charge_basic_rate_query" keyFields="">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="tm_local_charge_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_local_charge_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_order_release_rate_match_page.refresh">
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
@@ -165,7 +165,7 @@
             </layout>
             <layout subDatasetName="ocean_rate_search" name="ocean_rate_search" title="国际运输费率" use="lw-inner-search" query="tm_ocean_rate_query" keyFields="">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="tm_ocean_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_ocean_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_order_release_rate_match_page.refresh">
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
@@ -221,7 +221,7 @@
             </layout>
             <layout subDatasetName="ocean_dest_rate_search" name="ocean_dest_rate_search" title="国际目的段费率" use="lw-inner-search" query="tm_ocean_dest_rate_query" keyFields="">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="tm_ocean_dest_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_ocean_dest_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_order_release_rate_match_page.refresh">
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
