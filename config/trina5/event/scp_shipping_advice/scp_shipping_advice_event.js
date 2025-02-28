@@ -107,6 +107,7 @@ function shippingAdviceLineUpper(line) {
 function shippingAdviceLineCheckRequired($,header,line) {
     var check_list;
     var throw_map = common.hashMap();
+    logmsg("====header数据为"+common.toJson(header))
     if(common.isNullOrEmpty(header.sales_area)){
         var msg = '销售区域不能为空;'
         throwMapLine(throw_map,msg);
@@ -290,7 +291,13 @@ function shippingAdviceLineCheckRequired($,header,line) {
                 var msg = "国内组件电流分档不能为空"
                 throwMapLine(throw_map,msg);
             }
-            dest_location_return_map= common.get_dest_location_id_inland($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city,header.channel)
+            var provinceCityDataMap = common.hashMap();
+            if (!common.isNullOrEmpty(line.dest_location_city)) {
+                provinceCityDataMap = common.checkCity($,line.dest_location_province,line.dest_location_city);
+            }else if (!common.isNullOrEmpty(line.dest_location_province)) {
+                provinceCityDataMap = common.checkProvince($,line.dest_location_province);
+            }
+            dest_location_return_map= common.get_dest_location_id_inland($,provinceCityDataMap,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city,header.channel)
         }else{
             if (line.inco_term=="DDP" || line.inco_term=="DAP"){
                 dest_location_return_map= common.get_dest_location_id($,line.dest_contact_name,line.dest_contact_tel,line.dest_location_detail,header.customer,line.dest_location_province,line.dest_location_city)

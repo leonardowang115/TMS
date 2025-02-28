@@ -1062,6 +1062,7 @@ common.get_dest_location_id_inland=function($,provinceCityDataMap,contacts,tel,d
   var list=$.queryService.select("md_location_with_contact_query")
   var return_map = common.hashMap();
   var update_list=common.arrayList()
+  logmsg("=====销售类型为"+channel)
   if (channel=='DISTRIBUTION'){
       //表示分销,使用收货人+详细地址匹配运输点
       list.eq("contact__name",contacts)
