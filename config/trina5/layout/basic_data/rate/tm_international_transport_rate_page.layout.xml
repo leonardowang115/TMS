@@ -1,8 +1,7 @@
 <layout name="tm_international_transport_rate_page" title="国际运费(海陆空)" titleCode="layout.tm_international_transport_rate_page" use="lw-page-layout" query="tm_basic_rate_query" searchLayout="tm_international_transport_rate_page" >
     <lw-toolbar>
-        <lw-button title="返回" titleCode="layout.back" event="back" />
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
-    
+        <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
   <lw-tabs>
     <lw-form labelWidth="100px" title="基本信息">
@@ -61,7 +60,14 @@
     <lw-number name="number" title="需求数量" titleCode="layout.tm_international_transport_rate_page.field.number" labelWidth="90px" colspan="6" required="false" />
     <lw-text name="quotation_description" title="报价说明" titleCode="layout.tm_international_transport_rate_page.field.quotation_description" labelWidth="90px" colspan="6" required="false" />
     <lw-text name="remark" title="备注" titleCode="layout.tm_international_transport_rate_page.field.remark" labelWidth="90px" colspan="6" required="false" />
-
+    <lw-text name="rate_name"  title="费率大类" titleCode="layout.tm_domestic_land_rate_page.field.rate_name" labelWidth="90px" colspan="6" required="false"  dynamic="true" enabledJs="false">
+            <attribute name="defaultJs">
+            <![CDATA[
+                var result = "国际运费(海、陆、空)"
+                result;
+              ]]>
+            </attribute>
+      </lw-text>
   </lw-form>
 </lw-tabs>
 

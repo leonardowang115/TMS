@@ -16,7 +16,11 @@
       <lw-text name="rate_geo_desc" title="标号" titleCode="layout.tm_international_dest_port_rate_page.field.rate_geo_desc" labelWidth="90px" colspan="6" required="true" />
       <lw-empty colspan="24"/>
 
-      <lw-text name="carrier" title="承运商" titleCode="layout.tm_international_dest_port_rate_page.field.carrier" labelWidth="90px" colspan="6" required="false" />
+      <field name="carrier" title="承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true"  required="false" titleCode="layout.tm_international_dest_port_rate_page.field.carrier">
+          <attribute name="matchFields" value="code,name"/>
+          <attribute name="copyFrom" value="id,code,name"/>
+          <attribute name="copyTo" value="carrier_id,carrier_code,carrier"/>
+      </field>         
       <lw-date name="effective_date" title="生效时间" titleCode="layout.tm_international_dest_port_rate_page.field.effective_date" colspan="6" labelWidth="90px" required="true" />
       <lw-date name="expiration_date" title="失效时间" titleCode="layout.tm_international_dest_port_rate_page.field.expiration_date" colspan="6" labelWidth="90px"  required="true" />
       <lw-text name="quotation_form" title="报价方式" titleCode="layout.tm_international_dest_port_rate_page.field.quotation_form" labelWidth="90px" colspan="6" required="true" />
@@ -27,32 +31,18 @@
         <attribute name="copyFrom" value="id,name"/>
         <attribute name="copyTo" value="equipment_id,equipment"/>
       </field>
-      <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true"  required="true" titleCode="layout.tm_international_dest_port_rate_page.field.port_of_dest_location_name">
-          <attribute name="matchFields" value="name"/>
-          <attribute name="copyFrom" value="id,name"/>
-          <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>
-      </field>
-       <field name="dest_location_name" title="目的地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_transportation_query/auto" dynamic="true"  titleCode="layout.tm_international_dest_port_rate_page.field.dest_location_name">
-          <attribute name="matchFields" value="name"/>
-          <attribute name="copyFrom" value="id,name,city,country"/>
-          <attribute name="copyTo" value="dest_location_id,dest_location_name,dest_location_city,dest_location_country"/>
-      </field>
-      <lw-text name="dest_location_city" title="目的地城市" titleCode="layout.tm_international_dest_port_rate_page.field.port_of_dest_location_name" labelWidth="90px" colspan="6" required="false" />
-      <lw-empty colspan="24"/> 
-
-      <lw-text name="dest_location_country" title="目的国" titleCode="layout.tm_international_dest_port_rate_page.field.port_of_dest_location_name" labelWidth="90px" colspan="6" required="false" />
       <lw-select name="rate_status" title="费率状态" titleCode="layout.tm_international_dest_port_rate_page.field.rate_status" labelWidth="90px" colspan="6"  category="是否" required="false" default="1"/>
       <field name="currency" title="币种" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="rate_currency/auto" dynamic="true" selectionOnly="true" titleCode="layout.tm_international_dest_port_rate_page.field.currency">
           <attribute name="matchFields" value="code"/>
           <attribute name="copyFrom" value="code"/>
           <attribute name="copyTo" value="currency"/>
        </field>
-      <lw-number name="dest_per_container" title="目的港单柜费用" titleCode="layout.tm_international_dest_port_rate_page.field.dest_per_container" labelWidth="90px" colspan="6" required="false" />
+       <lw-number name="dest_trailer_per" title="目的港拖车单票" titleCode="layout.tm_international_dest_port_rate_page.field.dest_trailer_per" labelWidth="90px" colspan="6" required="false" />
       <lw-empty colspan="24"/> 
 
-      <lw-number name="dest_per_bl" title="目的港单票费用" titleCode="layout.tm_international_dest_port_rate_page.field.dest_per_bl" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="dest_trailer_fees" title="目的港拖车费用" titleCode="layout.tm_international_dest_port_rate_page.field.dest_trailer_fees" labelWidth="90px" colspan="6" required="false" />
-      <lw-number name="dest_trailer_per" title="目的港拖车单票" titleCode="layout.tm_international_dest_port_rate_page.field.dest_trailer_per" labelWidth="90px" colspan="6" required="false" />
+      <lw-number name="dest_per_bl" title="目的港单票费用" titleCode="layout.tm_international_dest_port_rate_page.field.dest_per_bl" labelWidth="90px" colspan="6" required="false" />
+      <lw-number name="dest_per_container" title="目的港单柜费用" titleCode="layout.tm_international_dest_port_rate_page.field.dest_per_container" labelWidth="90px" colspan="6" required="false" />
       <lw-select name="is_high_speed" title="是否高速" titleCode="layout.tm_international_dest_port_rate_page.field.is_high_speed" labelWidth="90px" colspan="6" category="是否"  required="false"/>
       <lw-empty colspan="24"/> 
 
@@ -73,6 +63,24 @@
 
   </lw-form>
 </lw-tabs>
+
+<lw-tabs>
+    <lw-form labelWidth="100px" title="地址信息">
+     <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true"  required="true" titleCode="layout.tm_international_dest_port_rate_page.field.port_of_dest_location_name">
+          <attribute name="matchFields" value="name"/>
+          <attribute name="copyFrom" value="id,name"/>
+          <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>
+      </field>
+       <field name="dest_location_name" title="目的地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_transportation_query/auto" dynamic="true"  titleCode="layout.tm_international_dest_port_rate_page.field.dest_location_name">
+          <attribute name="matchFields" value="name"/>
+          <attribute name="copyFrom" value="id,name,city,country"/>
+          <attribute name="copyTo" value="dest_location_id,dest_location_name,dest_location_city,dest_location_country"/>
+      </field>
+      <lw-text name="dest_location_city" title="目的地城市" titleCode="layout.tm_international_dest_port_rate_page.field.port_of_dest_location_name" labelWidth="90px" colspan="6" required="false" />
+      <lw-text name="dest_location_country" title="目的国" titleCode="layout.tm_international_dest_port_rate_page.field.port_of_dest_location_name" labelWidth="90px" colspan="6" required="false" />
+      <lw-empty colspan="24"/>
+    </lw-form>
+  </lw-tabs>
 
   <div use="lw-row">
     <list multiple="true" name="cost" height="200" use="lw-item-list" title="费率明细" >
