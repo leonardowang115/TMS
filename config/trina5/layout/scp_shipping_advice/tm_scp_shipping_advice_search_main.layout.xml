@@ -97,7 +97,6 @@
         <number name="qty_per_pallets" defaultValue="0"/>
         <string name="type_of_release_by_mode" defaultValue="byReservoir"/>
       </dataset>
-      <lw-card title="" colspan="24">
         <lw-form datasetName="scpSaInlandReleaseToOrByModelPanel" height="400" rowSpanNames="id">
           <field name="product_code" title="产品" use="lw-auto" valueField="product_code" required="true" ignoreNameCheck="true" api="md_model_load_configQuery/auto" selectionOnly="true" enabledJs="false">
             <attribute name="matchFields" value="product_code"/>
@@ -133,6 +132,5 @@
           </button>
           <button name="scpSaInlandReleaseToOrByModelOpenPanelCancel" title="取消" use="lw-button" rawEvent="scpSaInlandReleaseToOrByModelOpenPanel1.hidePanel" fixed="right"/>
         </toolbar>
-      </lw-card>
     </lw-panel>
 </layout>
