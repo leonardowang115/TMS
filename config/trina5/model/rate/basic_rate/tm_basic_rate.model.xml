@@ -116,14 +116,14 @@
     <decimal decimalPlaces="6" maxDigits="18" name="per_container_fees" titleCode="model.tm_basic_rate.per_container_fees" nullable="true" primaryKey="false" verboseName="单柜费用"/>
     <decimal decimalPlaces="6" maxDigits="18" name="per_vote_fees" titleCode="model.tm_basic_rate.per_vote_fees" nullable="true" primaryKey="false" verboseName="单票费用"/>
    <!-- 国际运费(海、陆、空)-价格 -->
-    <decimal decimalPlaces="6" maxDigits="18" name="sea_container_fees" titleCode="model.tm_basic_rate.sea_container_fees" nullable="true" primaryKey="false" verboseName="海运单柜费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="sea_container_fees" titleCode="model.tm_basic_rate.sea_container_fees" nullable="true" primaryKey="false" verboseName="海运费单价"/>
     <decimal decimalPlaces="6" maxDigits="18" name="sea_vote_fees" titleCode="model.tm_basic_rate.sea_vote_fees" nullable="true" primaryKey="false" verboseName="海运单票费用"/>
-    <decimal decimalPlaces="6" maxDigits="18" name="air_unit_price" titleCode="model.tm_basic_rate.air_unit_price" nullable="true" primaryKey="false" verboseName="空运单价"/>
-    <decimal decimalPlaces="6" maxDigits="18" name="air_single_vote" titleCode="model.tm_basic_rate.air_single_vote" nullable="true" primaryKey="false" verboseName="空运单票"/>
-    <decimal decimalPlaces="6" maxDigits="18" name="land_unit_price" titleCode="model.tm_basic_rate.land_unit_price" nullable="true" primaryKey="false" verboseName="陆运单价"/>
-    <decimal decimalPlaces="6" maxDigits="18" name="land_single_vote" titleCode="model.tm_basic_rate.land_single_vote" nullable="true" primaryKey="false" verboseName="陆运单票"/>
-    <decimal decimalPlaces="6" maxDigits="18" name="rail_unit_price" titleCode="model.tm_basic_rate.rail_unit_price" nullable="true" primaryKey="false" verboseName="铁路单价"/>
-    <decimal decimalPlaces="6" maxDigits="18" name="rail_single_vote" titleCode="model.tm_basic_rate.rail_single_vote" nullable="true" primaryKey="false" verboseName="铁路单票"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="air_unit_price" titleCode="model.tm_basic_rate.air_unit_price" nullable="true" primaryKey="false" verboseName="空运费"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="air_single_vote" titleCode="model.tm_basic_rate.air_single_vote" nullable="true" primaryKey="false" verboseName="空运单票费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="land_unit_price" titleCode="model.tm_basic_rate.land_unit_price" nullable="true" primaryKey="false" verboseName="国际陆运单柜费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="land_single_vote" titleCode="model.tm_basic_rate.land_single_vote" nullable="true" primaryKey="false" verboseName="国际陆运单票费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="rail_unit_price" titleCode="model.tm_basic_rate.rail_unit_price" nullable="true" primaryKey="false" verboseName="国际铁路单柜费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="rail_single_vote" titleCode="model.tm_basic_rate.rail_single_vote" nullable="true" primaryKey="false" verboseName="国际铁路单票费用"/>
     <decimal decimalPlaces="6" maxDigits="18" name="operation_fees" titleCode="model.tm_basic_rate.operation_fees" nullable="true" primaryKey="false" verboseName="操作费"/>
   <!-- 国际目的港费用-价格 -->
     <decimal decimalPlaces="6" maxDigits="18" name="dest_per_container" titleCode="model.tm_basic_rate.dest_per_container" nullable="true" primaryKey="false" verboseName="目的港单柜费用"/>

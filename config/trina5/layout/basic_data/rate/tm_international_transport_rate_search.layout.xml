@@ -6,6 +6,8 @@
        <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form">
+          <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_basic_rate_query/new"/>
+          <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/tm_basic_rate_query/delete" afterActionEvents="tm_international_transport_rate_search.refresh"/>
            <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
     </toolbar>
     <list use="lw-list" name="Data" index="true" multiple="true" editColumn="true" viewColumn="true">
@@ -27,14 +29,14 @@
         <field use="lw-list-label" width="120" name="dest_location_city" title="目的地城市" titleCode="layout.tm_international_transport_rate_search.field.dest_location_city"/>
         <field use="lw-list-label" width="120" name="rate_status_label" title="费率状态" titleCode="layout.tm_international_transport_rate_search.field.rate_status_label"/>
         <field use="lw-list-label" width="120" name="currency" title="币种" titleCode="layout.tm_international_transport_rate_search.field.currency"/>
-        <field use="lw-list-label" width="120" name="sea_container_fees" title="海运单柜费用" titleCode="layout.tm_international_transport_rate_search.field.sea_container_fees"/>
+        <field use="lw-list-label" width="120" name="rail_single_vote" title="国际铁路单票费用" titleCode="layout.tm_international_transport_rate_search.field.rail_single_vote"/>
+        <field use="lw-list-label" width="120" name="rail_unit_price" title="国际铁路单柜费用" titleCode="layout.tm_international_transport_rate_search.field.rail_unit_price"/>
+        <field use="lw-list-label" width="120" name="land_single_vote" title="国际陆运单票费用" titleCode="layout.tm_international_transport_rate_search.field.land_single_vote"/>
+        <field use="lw-list-label" width="120" name="land_unit_price" title="国际陆运单柜费用" titleCode="layout.tm_international_transport_rate_search.field.land_unit_price"/>
+        <field use="lw-list-label" width="120" name="air_unit_price" title="空运费" titleCode="layout.tm_international_transport_rate_search.field.air_unit_price"/>
+        <field use="lw-list-label" width="120" name="air_single_vote" title="空运单票费用" titleCode="layout.tm_international_transport_rate_search.field.air_single_vote"/>
+        <field use="lw-list-label" width="120" name="sea_container_fees" title="海运费单价" titleCode="layout.tm_international_transport_rate_search.field.sea_container_fees"/>
         <field use="lw-list-label" width="120" name="sea_vote_fees" title="海运单票费用" titleCode="layout.tm_international_transport_rate_search.field.sea_vote_fees"/>
-        <field use="lw-list-label" width="120" name="air_unit_price" title="空运单价" titleCode="layout.tm_international_transport_rate_search.field.air_unit_price"/>
-        <field use="lw-list-label" width="120" name="air_single_vote" title="空运单票" titleCode="layout.tm_international_transport_rate_search.field.air_single_vote"/>
-        <field use="lw-list-label" width="120" name="land_unit_price" title="陆运单价" titleCode="layout.tm_international_transport_rate_search.field.land_unit_price"/>
-        <field use="lw-list-label" width="120" name="land_single_vote" title="陆运单票" titleCode="layout.tm_international_transport_rate_search.field.land_single_vote"/>
-        <field use="lw-list-label" width="120" name="rail_unit_price" title="铁路单价" titleCode="layout.tm_international_transport_rate_search.field.rail_unit_price"/>
-        <field use="lw-list-label" width="120" name="rail_single_vote" title="铁路单票" titleCode="layout.tm_international_transport_rate_search.field.rail_single_vote"/>
         <field use="lw-list-label" width="120" name="operation_fees" title="操作费" titleCode="layout.tm_international_transport_rate_search.field.operation_fees"/>
         <field use="lw-list-label" width="100" name="is_high_speed_label" title="是否高速" titleCode="layout.tm_international_transport_rate_search.field.is_high_speed_label"/>
         <field use="lw-list-label" width="100" name="is_transit_label" title="是否中转" titleCode="layout.tm_international_transport_rate_search.field.is_transit_label"/>

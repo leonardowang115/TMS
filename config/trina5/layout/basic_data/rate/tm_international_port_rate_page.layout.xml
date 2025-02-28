@@ -1,4 +1,4 @@
-<layout name="tm_international_port_rate_page" title="国际起运港杂费" titleCode="layout.tm_international_port_rate_page" use="lw-page-layout" query="tm_basic_rate_query" searchLayout="tm_international_port_rate_search" >
+<layout name="tm_international_port_rate_page" title="国际起运港杂费" titleCode="layout.tm_international_port_rate_page" use="lw-page-layout" query="tm_basic_rate_query" searchLayout="tm_international_port_rate_page" >
     <lw-toolbar>
         <lw-button title="返回" titleCode="layout.back" event="back" />
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
@@ -37,7 +37,7 @@
           <attribute name="copyFrom" value="id,name"/>
           <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>
       </field>
-      <lw-select name="rate_status" title="费率状态" titleCode="layout.tm_domestic_land_rate_page.field.rate_status" labelWidth="90px" colspan="6"  category="是否" required="false" default="1"/>
+      <lw-select name="rate_status" title="费率状态" titleCode="layout.tm_international_port_rate_page.field.rate_status" labelWidth="90px" colspan="6"  category="是否" required="false" default="1"/>
       <field name="currency" title="币种" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="rate_currency/auto" dynamic="true" selectionOnly="true" titleCode="layout.tm_international_dest_port_rate_page.field.currency">
           <attribute name="matchFields" value="code"/>
           <attribute name="copyFrom" value="code"/>
@@ -45,22 +45,22 @@
        </field>
     <lw-empty colspan="24"/> 
 
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="customs_charges" title="报关费" titleCode="layout.tm_international_port_rate_search.field.customs_charges"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="thc" title="THC" titleCode="layout.tm_international_port_rate_search.field.thc"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="booking_fees" title="订舱费" titleCode="layout.tm_international_port_rate_search.field.booking_fees"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="doc_fees" title="文件费" titleCode="layout.tm_international_port_rate_search.field.doc_fees"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="customs_charges" title="报关费" titleCode="layout.tm_international_port_rate_page.field.customs_charges"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="thc" title="THC" titleCode="layout.tm_international_port_rate_page.field.thc"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="booking_fees" title="订舱费" titleCode="layout.tm_international_port_rate_page.field.booking_fees"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="doc_fees" title="文件费" titleCode="layout.tm_international_port_rate_page.field.doc_fees"/>
      <lw-empty colspan="24"/>  
 
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="seal_fees" title="封志" titleCode="layout.tm_international_port_rate_search.field.seal_fees"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="vgm" title="VGM" titleCode="layout.tm_international_port_rate_search.field.vgm"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="manifest_fees" title="舱单费" titleCode="layout.tm_international_port_rate_search.field.manifest_fees"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="security_fees" title="安保费" titleCode="layout.tm_international_port_rate_search.field.security_fees"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="seal_fees" title="封志" titleCode="layout.tm_international_port_rate_page.field.seal_fees"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="vgm" title="VGM" titleCode="layout.tm_international_port_rate_page.field.vgm"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="manifest_fees" title="舱单费" titleCode="layout.tm_international_port_rate_page.field.manifest_fees"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="security_fees" title="安保费" titleCode="layout.tm_international_port_rate_page.field.security_fees"/>
      <lw-empty colspan="24"/> 
 
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="port_charges" title="港杂费" titleCode="layout.tm_international_port_rate_search.field.port_charges"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="slotting_fees" title="进场费" titleCode="layout.tm_international_port_rate_search.field.slotting_fees"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="per_vote_fees" title="起运港单票费用" titleCode="layout.tm_international_port_rate_search.field.per_vote_fees"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="per_container_fees" title=" 起运港单柜费用" titleCode="layout.tm_international_port_rate_search.field.per_container_fees"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="port_charges" title="港杂费" titleCode="layout.tm_international_port_rate_page.field.port_charges"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="slotting_fees" title="进场费" titleCode="layout.tm_international_port_rate_page.field.slotting_fees"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="per_vote_fees" title="起运港单票费用" titleCode="layout.tm_international_port_rate_page.field.per_vote_fees"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="per_container_fees" title=" 起运港单柜费用" titleCode="layout.tm_international_port_rate_page.field.per_container_fees"/>
      <lw-empty colspan="24"/> 
 
       <lw-select name="is_high_speed" title="是否高速" titleCode="layout.tm_international_port_rate_page.field.is_high_speed" labelWidth="90px" category="是否"  colspan="6" required="false" />

@@ -16,13 +16,14 @@
       <lw-text name="rate_geo_desc" title="标号" titleCode="layout.tm_domestic_land_rate_page.field.rate_geo_desc" labelWidth="90px" colspan="6" required="true" />
       <lw-empty colspan="24"/>
 
-         <lw-date name="effective_date" title="生效时间" titleCode="layout.tm_domestic_land_rate_page.field.effective_date" colspan="6" labelWidth="90px" required="true" />
-         <lw-date name="expiration_date" title="失效时间" titleCode="layout.tm_domestic_land_rate_page.field.expiration_date" colspan="6" labelWidth="90px"  required="true" />
-        <field name="carrier" title="承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true"  required="false" titleCode="layout.tm_domestic_land_rate_page.field.carrier">
+      <lw-date name="effective_date" title="生效时间" titleCode="layout.tm_domestic_land_rate_page.field.effective_date" colspan="6" labelWidth="90px" required="true" />
+      <lw-date name="expiration_date" title="失效时间" titleCode="layout.tm_domestic_land_rate_page.field.expiration_date" colspan="6" labelWidth="90px"  required="true" />
+      <field name="carrier" title="承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true"  required="false" titleCode="layout.tm_domestic_land_rate_page.field.carrier">
           <attribute name="matchFields" value="code,name"/>
           <attribute name="copyFrom" value="id,code,name"/>
           <attribute name="copyTo" value="carrier_id,carrier_code,carrier"/>
-      </field>         <lw-text name="channel" title="销售类型" titleCode="layout.tm_domestic_land_rate_page.field.channel" labelWidth="90px" colspan="6" required="false" />
+      </field>       
+      <lw-text name="channel" title="销售类型" titleCode="layout.tm_domestic_land_rate_page.field.channel" labelWidth="90px" colspan="6" required="false" />
       <lw-empty colspan="24"/>
 
       <lw-text name="quotation_form" title="报价方式" titleCode="layout.tm_domestic_land_rate_page.field.quotation_form" labelWidth="90px" colspan="6"  required="true"  />
