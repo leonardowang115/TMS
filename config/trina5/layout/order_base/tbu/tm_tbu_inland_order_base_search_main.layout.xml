@@ -576,7 +576,7 @@
                        ]]>
                     </attribute>
                 </field>
-                <field use="lw-text" width="120" name="bl_no" title="提单号" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                <field use="lw-text" width="120" name="bl_no" title="提单号" colspan="6" labelWidth="90px" ignoreNameCheck="true" required="true">
                     <attribute name="enabledJs">
                         <![CDATA[
                             var rows = $$.tm_tbu_inland_order_base_search_head.selection;

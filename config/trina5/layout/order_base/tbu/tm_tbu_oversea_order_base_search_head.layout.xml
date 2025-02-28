@@ -65,7 +65,7 @@
                   ]]>
               </attribute>
           </button>
-        <button title="批量更新" use="lw-button" event="action" action="tmObBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
+        <button title="批量更新" use="lw-button" event="action" action="tmObBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = true;
