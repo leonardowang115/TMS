@@ -68,6 +68,7 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
  //查询物料基础数据是否已经生成发货通知
  var packCount = $.queryService.select("tm_pack_information").eq("pallet_number",data.pallet_number)
                                                     .eq("order_type",data.order_type).eq("is_already","Y").count();
+ logger.info("222===="+packCount);                                     
     if(packCount>0){
     var args =[data.pallet_number];
         throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.pallert_adready_empty", args, "默认内容");  

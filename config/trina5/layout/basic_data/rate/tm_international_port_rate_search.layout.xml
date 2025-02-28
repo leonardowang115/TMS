@@ -6,6 +6,8 @@
        <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form">
+           <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_basic_rate_query/new"/>
+           <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/tm_basic_rate_query/delete" afterActionEvents="tm_international_port_rate_search.refresh"/>   
            <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
     </toolbar>
     <list use="lw-list" name="Data" index="true" multiple="true" editColumn="true" viewColumn="true">
@@ -22,17 +24,17 @@
         <field use="lw-list-label" width="120" name="rate_status_label" title="费率状态" titleCode="layout.tm_international_port_rate_search.field.rate_status_label"/>
         <field use="lw-list-label" width="120" name="currency" title="币种" titleCode="layout.tm_international_port_rate_search.field.currency"/>
         <field use="lw-list-label" width="120" name="customs_charges" title="报关费" titleCode="layout.tm_international_port_rate_search.field.customs_charges"/>
-        <field use="lw-list-label" width="120" name="thc" title="THC-按柜" titleCode="layout.tm_international_port_rate_search.field.thc"/>
+        <field use="lw-list-label" width="120" name="thc" title="THC" titleCode="layout.tm_international_port_rate_search.field.thc"/>
         <field use="lw-list-label" width="120" name="booking_fees" title="订舱费" titleCode="layout.tm_international_port_rate_search.field.booking_fees"/>
         <field use="lw-list-label" width="120" name="doc_fees" title="文件费" titleCode="layout.tm_international_port_rate_search.field.doc_fees"/>
         <field use="lw-list-label" width="120" name="seal_fees" title="封志" titleCode="layout.tm_international_port_rate_search.field.seal_fees"/>
-        <field use="lw-list-label" width="120" name="vgm" title="VGM-按柜" titleCode="layout.tm_international_port_rate_search.field.vgm"/>
+        <field use="lw-list-label" width="120" name="vgm" title="VGM" titleCode="layout.tm_international_port_rate_search.field.vgm"/>
         <field use="lw-list-label" width="120" name="manifest_fees" title="舱单费" titleCode="layout.tm_international_port_rate_search.field.manifest_fees"/>
         <field use="lw-list-label" width="120" name="security_fees" title="安保费" titleCode="layout.tm_international_port_rate_search.field.security_fees"/>
         <field use="lw-list-label" width="120" name="port_charges" title="港杂费" titleCode="layout.tm_international_port_rate_search.field.port_charges"/>
         <field use="lw-list-label" width="120" name="slotting_fees" title="进场费" titleCode="layout.tm_international_port_rate_search.field.slotting_fees"/>
-        <field use="lw-list-label" width="120" name="per_container_fees" title="单柜费用" titleCode="layout.tm_international_port_rate_search.field.per_container_fees"/>
-        <field use="lw-list-label" width="120" name="per_vote_fees" title="单票费用" titleCode="layout.tm_international_port_rate_search.field.per_vote_fees"/>
+        <field use="lw-list-label" width="120" name="per_vote_fees" title="起运港单票费用" titleCode="layout.tm_international_port_rate_search.field.per_vote_fees"/>
+        <field use="lw-list-label" width="120" name="per_container_fees" title=" 起运港单柜费用" titleCode="layout.tm_international_port_rate_search.field.per_container_fees"/>
         <field use="lw-list-label" width="100" name="is_high_speed_label" title="是否高速" titleCode="layout.tm_international_port_rate_search.field.is_high_speed_label"/>
         <field use="lw-list-label" width="100" name="is_transit_label" title="是否中转" titleCode="layout.tm_international_port_rate_search.field.is_transit_label"/>
         <field use="lw-list-label" width="120" name="goods_description" title="货物说明" titleCode="layout.tm_international_port_rate_search.field.goods_description"/>
