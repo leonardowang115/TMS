@@ -390,43 +390,13 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             order_release.land_rate_label=rate_list[0].head__rate_geo_desc
             order_release.land_rate_name=rate_list[0].head__rate_mark
         }else{
-            //再使用城市进行匹配
-            rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-                .eq("equipment",order_release.equipment)
-                .eq("head__rate_name","国内陆运费率")
-                .eq("head__source_location_city",order_release.source_location_city)
-                .eq("head__dest_location_city",order_release.dest_location_city)
-                .eq("head__execute_bu",order_release.execute_bu)
-                .le("head__effective_date",order_release.early_pickup_date)
-                .ge("head__expiration_date",order_release.early_pickup_date)
-            if(order_release.execute_bu=='CMBU'){
-                rate_list=rate_list.eq("head__channel",order_release.channel)
-            }else{
-                //其他bu按照支架条件过滤
-                if(!common.isNullOrEmpty(order_release.land_rate_label)){
-                    rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label)
-                }
-            }
-            if (!common.isNullOrEmpty(order_release.carrier)){
-                rate_list=rate_list.eq("head__carrier",order_release.carrier).findAll()
-            }else{
-                rate_list=rate_list.findAll()
-            }
-            if (rate_list.size()==1){
-                logmsg("====城市到匹配到费率,费率标识为"+rate_list[0].head__id)
-                //匹配到费率
-                order_release.land_rate_id=rate_list[0].head__id
-                order_release.carrier=rate_list[0].head__carrier
-                order_release.carrier_id=rate_list[0].head__carrier_id
-                order_release.land_rate_label=rate_list[0].head__rate_geo_desc
-                order_release.land_rate_name=rate_list[0].head__rate_mark
-            }else{
-                //再使用区县匹配
+            if(!common.isNullOrEmpty(order_release.source_location_city) && !common.isNullOrEmpty(order_release.dest_location_city)){
+                //再使用城市进行匹配
                 rate_list=$.queryService.select("tm_basic_rate_line_with_head")
                     .eq("equipment",order_release.equipment)
                     .eq("head__rate_name","国内陆运费率")
-                    .eq("head__source_location_district",order_release.source_location_district)
-                    .eq("head__dest_location_district",order_release.dest_location_district)
+                    .eq("head__source_location_city",order_release.source_location_city)
+                    .eq("head__dest_location_city",order_release.dest_location_city)
                     .eq("head__execute_bu",order_release.execute_bu)
                     .le("head__effective_date",order_release.early_pickup_date)
                     .ge("head__expiration_date",order_release.early_pickup_date)
@@ -443,8 +413,42 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 }else{
                     rate_list=rate_list.findAll()
                 }
+            }
+            if (rate_list.size()==1){
+                logmsg("====城市到匹配到费率,费率标识为"+rate_list[0].head__id)
+                //匹配到费率
+                order_release.land_rate_id=rate_list[0].head__id
+                order_release.carrier=rate_list[0].head__carrier
+                order_release.carrier_id=rate_list[0].head__carrier_id
+                order_release.land_rate_label=rate_list[0].head__rate_geo_desc
+                order_release.land_rate_name=rate_list[0].head__rate_mark
+            }else{
+                //再使用区县匹配
+                if(!common.isNullOrEmpty(order_release.source_location_city) && !common.isNullOrEmpty(order_release.dest_location_city)){
+                    rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+                        .eq("equipment",order_release.equipment)
+                        .eq("head__rate_name","国内陆运费率")
+                        .eq("head__source_location_district",order_release.source_location_district)
+                        .eq("head__dest_location_district",order_release.dest_location_district)
+                        .eq("head__execute_bu",order_release.execute_bu)
+                        .le("head__effective_date",order_release.early_pickup_date)
+                        .ge("head__expiration_date",order_release.early_pickup_date)
+                    if(order_release.execute_bu=='CMBU'){
+                        rate_list=rate_list.eq("head__channel",order_release.channel)
+                    }else{
+                        //其他bu按照支架条件过滤
+                        if(!common.isNullOrEmpty(order_release.land_rate_label)){
+                            rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label)
+                        }
+                    }
+                    if (!common.isNullOrEmpty(order_release.carrier)){
+                        rate_list=rate_list.eq("head__carrier",order_release.carrier).findAll()
+                    }else{
+                        rate_list=rate_list.findAll()
+                    }
+                }
                 if (rate_list.size()==1){
-                    logmsg("====城市到匹配到费率,费率标识为"+rate_list[0].head__id)
+                    logmsg("====区县到区县到费率,费率标识为"+rate_list[0].head__id)
                     //匹配到费率
                     order_release.land_rate_id=rate_list[0].head__id
                     order_release.carrier=rate_list[0].head__carrier
