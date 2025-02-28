@@ -27,6 +27,7 @@ httpHandlers.pack_information= {
             var palletNumber = row.palletNumber;//系统单据号-托盘号
             var businessType = row.businessType;//业务类型
             var projectCode = row.projectCode;//项目编码
+            var projectName = row.projectName;//项目名称
             var batchNo = row.batchNo;//批次
             var siteNo = row.siteNo;//地块
             var supplier = row.supplier;//供应商
@@ -43,6 +44,10 @@ httpHandlers.pack_information= {
             var attribute1 = row.attribute1;//备用字段
             var attribute2 = row.attribute2;//备用字段
             var attribute3 = row.attribute3;//备用字段
+            var qty = row.qty;//件数
+            var packingListNo = row.packingListNo;//装箱单号
+            var specification = row.specification;//规格
+
             var DataList = row.data;//明细数据
             logger.info("=====palletNumber===="+palletNumber)
             //判断数据是否为空
@@ -76,6 +81,7 @@ httpHandlers.pack_information= {
               gkMap.put("srm_id",srmId); //SRM唯一标识
               gkMap.put("pallet_number",palletNumber); //系统单据号-托盘号
               gkMap.put("project_code",projectCode); //项目编码
+              gkMap.put("project_name",projectName); //项目名称
               gkMap.put("batch_no",batchNo); //批次
               gkMap.put("site_no",common.isNullOrEmptyNew(siteNo)==true?"":siteNo); //地块
               gkMap.put("supplier",supplier); //供应商
@@ -92,7 +98,10 @@ httpHandlers.pack_information= {
               gkMap.put("specification",length+"*"+width+"*"+height);//规格
               gkMap.put("data_source","SRM");//数据来源
               gkMap.put("execute_bu","TBU");//默认bo
-              gkMap.put("qty",1);//件数,默认1
+              gkMap.put("qty",qty);//件数,默认1
+              gkMap.put("packing_list_no",packingListNo);//件数,默认1
+              gkMap.put("specification",specification);//规格
+              
               //判断订单类型
               var orderType="";
               if(businessType=="国内"){
