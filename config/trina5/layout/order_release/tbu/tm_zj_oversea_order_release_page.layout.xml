@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_zj_oversea_order_release_page" use="lw-page-layout" title="国际支架订单" titleCode="layout.tm_zj_oversea_order_release_page" searchLayout="tm_zj_oversea_order_release_search" query="tm_zj_order_release_query">
+<layout name="tm_zj_oversea_order_release_page" use="lw-page-layout" title="国际支架订单" titleCode="layout.tm_zj_oversea_order_release_page" searchLayout="tm_zj_oversea_order_release_search" query="tm_zj_oversea_order_release">
     <lw-toolbar>
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkValidate="true" checkRequired="true" permission=""/>
-        <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit"  />
+        <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
     <lw-form>
         <hr colspan="24"/>
