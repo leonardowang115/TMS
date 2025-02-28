@@ -153,6 +153,7 @@ actions.tmElaneRoadNodeFeedback = function($, namespace, request, response){
                 common.tm_sp_update_progress_for_interface($, eventList, "elane");
             }
         } catch (e) {
+            logmsg("====更新公路节点报错为"+e)
             response.code = "400";
             response.message = e;
         }
