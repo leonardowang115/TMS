@@ -1,4 +1,6 @@
-
+function logmsg(msg) {
+    common.getLogger("**********in_order_import.js**********").info(msg);
+}
 // 导入订单和明细
 actions.in_order_line_import = function ($, namespace, request, response) {
     var rows = request.body.selectedRows;//获取从excel导入的数据
@@ -256,11 +258,12 @@ actions.in_order_line_import = function ($, namespace, request, response) {
           var batchArraySet = new java.util.HashSet();
           var batchArrayDataList = common.arrayList();
           for (var i = 0; i < batchArray.length; i++) {
-            batchArraySet.add(batchArray[i].lot_no);
+            batchArraySet.add(batchArray[i].lotNo);
           }
           batchArraySet.forEach(function(setr){
             batchArrayDataList.add(setr)
           })
+          logmsg("==========batchArrayDataList==========" + batchArrayDataList)
 
           var checkOrderLineExist = $.queryService.select("in_order_line_query").in("lot_no",batchArrayDataList).eq("order__lane_type","direct").findAll();
           if (checkOrderLineExist.length > 0) {
@@ -289,11 +292,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               otherLotSet.forEach(function(setr){
                 otherLotList.add(setr)
               })
-              var errorList = common.arrayList();
-              errorList.add(searchReleasesBatch);//releaseBatch
-              errorList.add(searchCustomerPiReal);//customerPiReal
-              errorList.add(orderNoDataList);//已有订单
-              errorList.add(otherLotList);//wms查询到的多的lotNo
+              var errorList = [(common.isNullOrEmpty(searchReleasesBatch) ? '' : searchReleasesBatch.toString()),(common.isNullOrEmpty(searchCustomerPiReal) ? '' : searchCustomerPiReal.toString()),(common.isNullOrEmpty(orderNoDataList) ? '' : orderNoDataList.toString()),(common.isNullOrEmpty(otherLotList) ? '' : otherLotList.toString())]
               throw common.messageTransportArgs($, "message.order_import.direct_check_wms_have_other_lot", "按releaseBatch[xxx]+PI号[xxx]查询WMS得到的lotNo的数据，和已有订单[xxx]不匹配，其中[xxx]不存在于WMS的查询结果", errorList);
             }else {
               //没有其他lot，则检查已有订单是否少lot、构造明细更新so等数据
@@ -316,10 +315,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                 noLotInTms.add(setr)
               })
               if (noLotInTms.length > 0) {
-                var errorList = common.arrayList();
-                errorList.add(searchReleasesBatch);//releaseBatch
-                errorList.add(searchCustomerPiReal);//customerPiReal
-                errorList.add(noLotInTms);//不存在TMS的lotNo
+                var errorList = [(common.isNullOrEmpty(searchReleasesBatch) ? '' : searchReleasesBatch.toString()),(common.isNullOrEmpty(searchCustomerPiReal) ? '' : searchCustomerPiReal.toString()),(common.isNullOrEmpty(noLotInTms) ? '' : noLotInTms.toString())]
                 throw common.messageTransportArgs($, "message.order_import.direct_check_tms_have_no_lot", "按releaseBatch[xxx]+PI号[xxx]查询WMS得到的batch信息，对比TMS已存在的港口直发订单，其中在WMS查询到的[xxx]不存在TMS中，请先检查WMS数据是否更新，若已更新请联系TMS管理员处理", errorList);
               }
               //构造明细更新so等数据
@@ -338,15 +334,11 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             }
             //校验通过，更新releaseBatch至订单上
           }else {
-            var errorList = common.arrayList();
-            errorList.add(searchReleasesBatch);//releaseBatch
-            errorList.add(searchCustomerPiReal);//customerPiReal
+            var errorList = [(common.isNullOrEmpty(searchReleasesBatch) ? '' : searchReleasesBatch.toString()),(common.isNullOrEmpty(searchCustomerPiReal) ? '' : searchCustomerPiReal.toString())]
             throw common.messageTransportArgs($, "message.order_import.direct_check_tms_have_no_order", "按releaseBatch[xxx]+PI号[xxx]查询WMS得到的batch信息，找不到港口直发订单，请先检查WMS数据是否更新，若已更新请联系TMS管理员处理", errorList);
           }
         }else {
-          var errorList = common.arrayList();
-          errorList.add(searchReleasesBatch);//releaseBatch
-          errorList.add(searchCustomerPiReal);//customerPiReal
+          var errorList = [(common.isNullOrEmpty(searchReleasesBatch) ? '' : searchReleasesBatch.toString()),(common.isNullOrEmpty(searchCustomerPiReal) ? '' : searchCustomerPiReal.toString())]
           throw common.messageTransportArgs($, "message.order_import.direct_check_wms_have_no_data", "按releaseBatch[xxx]+PI号[xxx]，未查询到WMS数据，请先检查WMS数据是否更新", errorList);
         }
           // // 港口直发订单
