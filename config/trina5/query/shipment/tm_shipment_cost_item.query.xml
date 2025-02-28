@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_shipment" name="tm_shipment_cost_item" verboseName="运单基础费用明细导出">
+    <item name="node" model="tm_shipment_cost" localKey="id" referKey="shipment_id"/>
+</query>

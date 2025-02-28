@@ -36,7 +36,7 @@ window.logwire = {
     // },
 
     // home: {
-        // src: '/assets/home.html'
+    //     src: '/assets/home.html'
     // }
 
 	showHeaderWhenEmbedded:false,
