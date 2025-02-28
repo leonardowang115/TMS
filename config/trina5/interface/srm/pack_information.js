@@ -57,25 +57,27 @@ httpHandlers.pack_information= {
                throw "托盘号不能为空";
             }else if(common.isNullOrEmptyNew(businessType)){
                throw "业务类型不能为空";
-            }else if(common.isNullOrEmptyNew(projectCode)){
-                throw "项目编码不能为空";
+            }else if(common.isNullOrEmptyNew(projectName)){
+                throw "项目名称不能为空";
              }else if(common.isNullOrEmptyNew(packageType)){
                 throw "包装类型不能为空";
-             }else if(common.isNullOrEmptyNew(totalWeight)){
-                throw "毛重/按件不能为空";
-             }else if(common.isNullOrEmptyNew(volumePerPallet)){
-                throw "体积不能为空";
              }else if(common.isNullOrEmptyNew(length)){
                 throw "长不能为空";
              }else if(common.isNullOrEmptyNew(width)){
                 throw "宽不能为空"
              }else if(common.isNullOrEmptyNew(height)){
                 throw "高不能为空";
-             }else if(common.isNullOrEmptyNew(supplier)){
-                throw "供应商不能为空";
              }else if(common.isNullOrEmptyNew(sourceLocationName)){
-                throw "提货地址不能为空";
-             }
+                throw "供应商提货地址不能为空";
+             }else if(common.isNullOrEmptyNew(packingListNo)){
+               throw "装箱单号不能为空";
+            }else if(common.isNullOrEmptyNew(number)){
+               throw "集装箱/车数不能为空";
+            }else if(common.isNullOrEmptyNew(equipment)){
+               throw "箱/车型不能为空";
+            }else if(common.isNullOrEmptyNew(equipment)){
+               throw "件数不能为空";
+            }
          //===========更新标识信息，业务判断============
          var gkMap = common.hashMap();
               gkMap.put("srm_id",srmId); //SRM唯一标识
