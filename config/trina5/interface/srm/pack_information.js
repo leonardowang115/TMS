@@ -102,9 +102,10 @@ httpHandlers.pack_information= {
               
               //判断订单类型
               var orderType="";
-              if(businessType=="国内"){
+              if(businessType.indexOf("国内") !== -1){
                   orderType="国内支架"
-              }else if(businessType=="国际"){
+              }
+               if(businessType.indexOf("国际") !== -1){
                   orderType="国际支架"
               }
                gkMap.put("order_type",orderType); //业务类型
