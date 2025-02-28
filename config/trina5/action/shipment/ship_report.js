@@ -30,7 +30,7 @@ reports.tmTbuInlandMeandate = function (actionContext, actionData) {
 	var reportService =actionContext.getReportService();
 
   var tmTbuInlandMeandateData = common.getTmTbuInlandZhijiaMeandate(queryService,reportService,rows);
-  return new ReportData("inland_zhijia", tmTbuInlandMeandateData.get("zhijiaHeadData"), tmTbuInlandMeandateData.get("zhijiaParas"));
+  return new ReportData("inland_zhijia1", tmTbuInlandMeandateData.get("zhijiaHeadData"), tmTbuInlandMeandateData.get("zhijiaParas"));
 }
 
 common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
@@ -170,10 +170,22 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
   // 2.2、查询货品明细数据
   for (var key in blNoMap) {
     logmsg("====key====" + key);
-		var itemDataSql = "select item.product_name as GOODS_NAME,count(item.id) as PACKING_NUM,max(item.gross_weight) as PACKING_WEIGHT,max(line.volume) as PACKING_VOLUME,max(line.length) as PACKING_LENGTH,max(line.width) as PACKING_WIDTH,max(line.height) as PACKING_HEIGHT,max(line.specification) as PACKING_UNIT from tri_tm_shipment_item item left join tri_tm_shipment_line line on item.shipment_line_id = line.id left join tri_tm_shipment ship on ship.id = item.shipment_id where ship.bl_no = '"+ key +"' group by item.product_name";
+		var itemDataSql = "select t.* from (select item.product_name as GOODS_NAME,max(item.shipment_line_id) as GROUP_BY,count(item.id) as PACKING_NUM,max(item.gross_weight) as PACKING_WEIGHT,max(line.volume) as PACKING_VOLUME,max(line.length) as PACKING_LENGTH,max(line.width) as PACKING_WIDTH,max(line.height) as PACKING_HEIGHT,max(line.specification) as PACKING_UNIT from tri_tm_shipment_item item left join tri_tm_shipment_line line on item.shipment_line_id = line.id left join tri_tm_shipment ship on ship.id = item.shipment_id where ship.bl_no = '"+ key +"' group by item.product_name) t order by GROUP_BY";
 		var zhijiaLineData = queryService.jdbcTemplate.queryForList(itemDataSql);
 	  logmsg("====zhijiaLineData==111==" + zhijiaLineData);
+		var group_by_field;
 		for (var i = 0; i < zhijiaLineData.length; i++) {
+			var groupByField = common.isNullOrEmpty(zhijiaLineData[i].GROUP_BY) ? '' : zhijiaLineData[i].GROUP_BY.toString();
+			if (!group_by_field) {
+				group_by_field = groupByField
+			}else {
+				if (group_by_field == groupByField) {
+					groupByField = '合并'
+				}else {
+					group_by_field = groupByField;
+				}
+			}
+			zhijiaLineData[i].GROUP_BY = groupByField;
 			zhijiaLineData[i].PACKING_NUM = common.isNullOrEmpty(zhijiaLineData[i].PACKING_NUM) ? '' : zhijiaLineData[i].PACKING_NUM.toString();
 			zhijiaLineData[i].PACKING_WEIGHT = common.isNullOrEmpty(zhijiaLineData[i].PACKING_WEIGHT) ? new BigDecimal(0) : zhijiaLineData[i].PACKING_WEIGHT;
 			zhijiaLineData[i].PACKING_VOLUME = common.isNullOrEmpty(zhijiaLineData[i].PACKING_VOLUME) ? new BigDecimal(0) : zhijiaLineData[i].PACKING_VOLUME;
@@ -205,7 +217,7 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
   var inland_zhijia_shipline = reportService.getJasperReport("inland_zhijia_shipline");//文件名
   zhijiaParas.put("inland_zhijia_shipline",inland_zhijia_shipline);
   zhijiaParas.put("inland_zhijia_shipline_data",zhijiaShipLineMap);
-  var inland_zhijia_line = reportService.getJasperReport("inland_zhijia_line");//文件名
+  var inland_zhijia_line = reportService.getJasperReport("inland_zhijia_line1");//文件名
   zhijiaParas.put("inland_zhijia_line",inland_zhijia_line);
   zhijiaParas.put("inland_zhijia_line_data",zhijiaLineMap);
   logmsg("====zhijiaParas====" + zhijiaParas);
