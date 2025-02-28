@@ -67,7 +67,7 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("shipowner",common.isNullOrEmptyNew(row.shipowner)==true?"":row.shipowner);//船公司
             gkMap.put("equipment_id",common.isNullOrEmptyNew(row.equipmentId)==true?"":row.equipmentId);//车型/箱型ID
             gkMap.put("equipment",common.isNullOrEmptyNew(row.equipment)==true?"":row.equipment);//车型/箱型
-            gkMap.put("rate_type",row.rateType);//费率类型
+            gkMap.put("rate_type",common.isNullOrEmptyNew(row.rateType)==true?"":row.rateType);//费率类型
             gkMap.put("channel",common.isNullOrEmptyNew(row.channel)==true?"":row.channel);//销售类型
             gkMap.put("quotation_form",row.quotationForm);//报价方式
             gkMap.put("multimodal_transport",common.isNullOrEmptyNew(row.multimodalTransport)==true?"":row.multimodalTransport);//多式联运
@@ -89,16 +89,16 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("port_of_dest_location_name",common.isNullOrEmptyNew(row.portOfDestLocationName)==true?"":row.portOfDestLocationName);//目的港
             gkMap.put("is_high_speed",row.isHighspeed);//是否高速
             gkMap.put("is_transit",row.isTransit);//是否中转
-            gkMap.put("goods_description",row.goodsDescription);//货物说明
+            gkMap.put("goods_description",common.isNullOrEmptyNew(row.goodsDescription)==true?"":row.goodsDescription);//货物说明
             gkMap.put("goods_unit",common.isNullOrEmptyNew(row.goodsUnit)==true?"":row.goodsUnit);//单位
             gkMap.put("number",row.number);//需求数量
             gkMap.put("quotation_escription",common.isNullOrEmptyNew(row.quotationEscription)==true?"":row.quotationEscription);//报价说明
             gkMap.put("remark",row.remark);//备注
             gkMap.put("rate_name",row.rateName);//类型
             gkMap.put("rate_status",row.rateStatus);//费率状态
-            gkMap.put("attribute1",row.attribute1);//备用字段1
-            gkMap.put("attribute2",row.attribute2);//备用字段2
-            gkMap.put("attribute3",row.attribute3);//备用字段3
+            gkMap.put("attribute1",common.isNullOrEmptyNew(row.attribute1)==true?"":row.attribute1);//备用字段1
+            gkMap.put("attribute2",common.isNullOrEmptyNew(row.attribute2)==true?"":row.attribute2);//备用字段2
+            gkMap.put("attribute3",common.isNullOrEmptyNew(row.attribute3)==true?"":row.attribute3);//备用字段3
             gkMap.put("currency",DataList.length>0?DataList[0].currency:"");//币种
             gkMap.put("bidding_number",common.isNullOrEmptyNew(row.biddingNumber)==true?"":row.biddingNumber);//招标单号
 
@@ -432,14 +432,14 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap) {
       }else if(code == "单票费用"){ gkMap.put("per_vote_fees", map.price)
       }
    }else if(rateName== mjMap.get("国际运费(海、陆、空)")){
-      if(code == "海运单柜费用"){ gkMap.put("sea_container_fees", map.price)
+      if(code == "海运费单价"){ gkMap.put("sea_container_fees", map.price)
       }else if(code == "海运单票费用"){ gkMap.put("sea_vote_fees", map.price)
-      }else if(code == "空运单价"){ gkMap.put("air_unit_price", map.price)
-      }else if(code == "空运单票"){ gkMap.put("air_single_vote", map.price)
-      }else if(code == "陆运单价"){ gkMap.put("land_unit_price", map.price)
-      }else if(code == "陆运单票"){ gkMap.put("land_single_vote", map.price)
-      }else if(code == "铁路单价"){ gkMap.put("rail_unit_price", map.price)
-      }else if(code == "铁路单票"){ gkMap.put("rail_single_vote", map.price)
+      }else if(code == "空运费"){ gkMap.put("air_unit_price", map.price)
+      }else if(code == "空运单票费用"){ gkMap.put("air_single_vote", map.price)
+      }else if(code == "国际陆运单柜费用"){ gkMap.put("land_unit_price", map.price)
+      }else if(code == "国际陆运单票费用"){ gkMap.put("land_single_vote", map.price)
+      }else if(code == "国际铁路单柜费用"){ gkMap.put("rail_unit_price", map.price)
+      }else if(code == "国际铁路单票费用"){ gkMap.put("rail_single_vote", map.price)
       }else if(code == "操作费"){ gkMap.put("operation_fees", map.price)
       }
    }else if(rateName== mjMap.get("国际目的港费用")){
