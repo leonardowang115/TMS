@@ -354,7 +354,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             }
             rate_list.addAll(rate_list3)
         }
-        //common.tm_sort_by_attribute($,rate_list,"price","ASC")
+        common.tm_sort_by_attribute($,rate_list,"price")
         logmsg("=====费率筛选出的list为"+common.toJson(rate_list))
         return rate_list
     }else{
@@ -529,25 +529,46 @@ common.tm_get_equipment_para_name=function ($,equipment) {
 }
 
 //按照attribute排序
-common.tm_sort_by_attribute=function ($,list,attribute,sort) {
-    for (var i = 0; i < list.size() - 1; i++) {
-        for (var j = 0; j < list.size() - i - 1; j++) {
-            var obj1 = list[j];
-            var obj2 = list[j + 1];
-            logmsg("=====obj1"+obj1[attribute])
-            logmsg("=====obj2"+obj2[attribute])
-            if (sort=='ASC'){
-                if (parseInt(obj1[attribute]) > parseInt(obj2[attribute])){
-                    list[j]=obj2;
-                    list[j+1]=obj1;
-                }
-            }else{
-                if (parseInt(obj1[attribute]) < parseInt(obj2[attribute])){
-                    list[j]=obj2;
-                    list[j+1]=obj1;
-                }
-            }
+common.tm_sort_by_attribute=function ($,list,attribute) {
+    var length = list.length;
+    // 记录右侧最后一次交换位置
+    var lastRightExchangeIndex = 0;
+    // 记录左侧最后一次交换位置
+    var lastLeftExchangeIndex = 0;
+    // 无序数列的右边界，每次比较只需要比到这里为止
+    var rightSortBorder = length - 1;
+    // 无序数列的左边界，每次比较只需要比到这里为止
+    var leftSortBorder = 0;
 
+    for (var i = 0; i < length / 2; i++) {
+        var isSorted = true;
+        for (var j = i; j < rightSortBorder; j++) {
+            if (list[j][attribute] > list[j + 1][attribute]) {
+                // [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+                var middle = list[j];
+                list[j] = list[j+1];
+                list[j+1] = middle
+                isSorted = false;
+                lastRightExchangeIndex = j;
+            }
+        }
+        rightSortBorder = lastRightExchangeIndex;
+        if (isSorted) {
+            break;
+        }
+        for (var j = length - i - 1; j > leftSortBorder; j--) {
+            if (list[j - 1][attribute] > list[j][attribute]) {
+                // [arr[j], arr[j - 1]] = [arr[j - 1], arr[j]];
+                var middle = list[j];
+                list[j] = list[j-1];
+                list[j-1] = middle
+                isSorted = false;
+                lastLeftExchangeIndex = j;
+            }
+        }
+        leftSortBorder = lastLeftExchangeIndex;
+        if (isSorted) {
+            break;
         }
     }
 }
@@ -1182,7 +1203,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             local_charge_rate_list.addAll(local_charge_rate_list1)
         }
         if (local_charge_rate_list.length){
-            //common.tm_sort_by_attribute($,local_charge_rate_list,"price","ASC")
+            common.tm_sort_by_attribute($,local_charge_rate_list,"price")
             logmsg("====自动筛选的localcharge费率为"+common.toJson(local_charge_rate_list))
         }
         var  show_rate_list=common.get_tm_basic_rate($,local_charge_rate_list)
@@ -1213,8 +1234,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
                 }
             }
             if (local_charge_rate_list.length){
-                //local_charge_rate_list=common.tm_get_min_local_charge_rate_list($,local_charge_rate_list,"local")
-                //common.tm_sort_by_attribute($,local_charge_rate_list,"price","ASC")
+                common.tm_sort_by_attribute($,local_charge_rate_list,"price")
                 if (local_charge_rate_list.length==1){
                     order_release.local_charge_rate_id=local_charge_rate_list[0].head__id
                     order_release.local_charge_rate_name=local_charge_rate_list[0].head__rate_mark
@@ -1248,9 +1268,8 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             }
             if (local_charge_rate_list.length){
                 logmsg("====使用目的港匹配local费率了")
-                //local_charge_rate_list=common.tm_get_min_local_charge_rate_list($,local_charge_rate_list,"local")
                 logmsg("====local_charge_rate_list为"+local_charge_rate_list)
-                //common.tm_sort_by_attribute($,local_charge_rate_list,"price","ASC")
+                common.tm_sort_by_attribute($,local_charge_rate_list,"price")
                 order_release.local_charge_rate_id=local_charge_rate_list[0].head__id
                 order_release.local_charge_rate_name=local_charge_rate_list[0].head__rate_mark
                 order_release.local_charge_rate_label=local_charge_rate_list[0].head__rate_geo_desc
@@ -1277,7 +1296,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
                     }
                 }
                 if (local_charge_rate_list.length){
-                    //common.tm_sort_by_attribute($,local_charge_rate_list,"price","ASC")
+                    common.tm_sort_by_attribute($,local_charge_rate_list,"price")
                     if (local_charge_rate_list.length==1){
                         order_release.local_charge_rate_id=local_charge_rate_list[0].head__id
                         order_release.local_charge_rate_name=local_charge_rate_list[0].head__rate_mark
@@ -1382,7 +1401,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
             }
         }
         if (ocean_rate_list.length){
-            //common.tm_sort_by_attribute($,ocean_rate_list,"price","ASC")
+            common.tm_sort_by_attribute($,ocean_rate_list,"price")
             if (ocean_rate_list.length==1){
                 order_release.ocean_rate_id=ocean_rate_list[0].head__id
                 order_release.ocean_rate_name=ocean_rate_list[0].head__rate_mark
@@ -1432,7 +1451,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                 }
             }
             if (ocean_rate_list.length){
-                //common.tm_sort_by_attribute($,ocean_rate_list,"price","ASC")
+                common.tm_sort_by_attribute($,ocean_rate_list,"price")
                 if (ocean_rate_list.length==1){
                     order_release.ocean_rate_id=ocean_rate_list[0].head__id
                     order_release.ocean_rate_name=ocean_rate_list[0].head__rate_mark
@@ -1469,7 +1488,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                 }
             }
             if (ocean_rate_list.length){
-                //common.tm_sort_by_attribute($,ocean_rate_list,"price","ASC")
+                common.tm_sort_by_attribute($,ocean_rate_list,"price")
                 if (ocean_rate_list.length==1){
                     order_release.ocean_rate_id=ocean_rate_list[0].head__id
                     order_release.ocean_rate_name=ocean_rate_list[0].head__rate_mark
@@ -1541,7 +1560,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
             }
         }
         if (ocean_rate_list.length){
-            //common.tm_sort_by_attribute($,ocean_rate_list,"price","ASC")
+            common.tm_sort_by_attribute($,ocean_rate_list,"price")
             if (ocean_rate_list.length==1){
                 order_release.ocean_dest_rate_id=ocean_rate_list[0].head__id
                 order_release.ocean_dest_rate_name=ocean_rate_list[0].head__rate_mark
@@ -1590,7 +1609,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
                 }
             }
             if (ocean_rate_list.length){
-                //common.tm_sort_by_attribute($,ocean_rate_list,"price","ASC")
+                common.tm_sort_by_attribute($,ocean_rate_list,"price")
                 if (ocean_rate_list.length==1){
                     order_release.ocean_dest_rate_id=ocean_rate_list[0].head__id
                     order_release.ocean_dest_rate_name=ocean_rate_list[0].head__rate_mark
@@ -1626,7 +1645,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
                 }
             }
             if (ocean_rate_list.length){
-                //common.tm_sort_by_attribute($,ocean_rate_list,"price","ASC")
+                common.tm_sort_by_attribute($,ocean_rate_list,"price")
                 if (ocean_rate_list.length==1){
                     order_release.ocean_dest_rate_id=ocean_rate_list[0].head__id
                     order_release.ocean_dest_rate_name=ocean_rate_list[0].head__rate_mark
