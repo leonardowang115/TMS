@@ -18,75 +18,73 @@
 
          <lw-date name="effective_date" title="生效时间" titleCode="layout.tm_domestic_land_rate_page.field.effective_date" colspan="6" labelWidth="90px" required="true" />
          <lw-date name="expiration_date" title="失效时间" titleCode="layout.tm_domestic_land_rate_page.field.expiration_date" colspan="6" labelWidth="90px"  required="true" />
-         <lw-text name="carrier" title="承运商" titleCode="layout.tm_domestic_land_rate_page.field.carrier" labelWidth="90px" colspan="6" required="false" />
-         <lw-text name="channel" title="销售类型" titleCode="layout.tm_domestic_land_rate_page.field.channel" labelWidth="90px" colspan="6" required="false" />
+        <field name="carrier" title="承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true"  required="false" titleCode="layout.tm_domestic_land_rate_page.field.carrier">
+          <attribute name="matchFields" value="code,name"/>
+          <attribute name="copyFrom" value="id,code,name"/>
+          <attribute name="copyTo" value="carrier_id,carrier_code,carrier"/>
+      </field>         <lw-text name="channel" title="销售类型" titleCode="layout.tm_domestic_land_rate_page.field.channel" labelWidth="90px" colspan="6" required="false" />
       <lw-empty colspan="24"/>
 
       <lw-text name="quotation_form" title="报价方式" titleCode="layout.tm_domestic_land_rate_page.field.quotation_form" labelWidth="90px" colspan="6"  required="true"  />
       <lw-text name="multimodal_transport" title="多式联运" titleCode="layout.tm_domestic_land_rate_page.field.multimodal_transport" labelWidth="90px" colspan="6" required="false" />
-      <lw-text name="transifer_location" title="中转地" titleCode="layout.tm_domestic_land_rate_page.field.transifer_location" labelWidth="90px" colspan="6" required="false" />
       <lw-select name="rate_status" title="费率状态" titleCode="layout.tm_domestic_land_rate_page.field.rate_status" labelWidth="90px" colspan="6"  category="是否" required="false" default="1"/>
-
-    <lw-empty colspan="24"/> 
-       <field name="currency" title="币种" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="rate_currency/auto" dynamic="true" selectionOnly="true" titleCode="layout.tm_international_dest_port_rate_page.field.currency">
+      <field name="currency" title="币种" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="rate_currency/auto" dynamic="true" selectionOnly="true" titleCode="layout.tm_international_dest_port_rate_page.field.currency">
           <attribute name="matchFields" value="code"/>
           <attribute name="copyFrom" value="code"/>
           <attribute name="copyTo" value="currency"/>
        </field>
+    <lw-empty colspan="24"/> 
+       
       <lw-number name="stowage" title="配载" titleCode="layout.tm_domestic_land_rate_page.field.stowage" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="gl_pallet" title="公路按托" titleCode="layout.tm_domestic_land_rate_page.field.gl_pallet" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="gt_pallet" title="公铁按托" titleCode="layout.tm_domestic_land_rate_page.field.gt_pallet" labelWidth="90px" colspan="6" required="false" />
+      <lw-number name="gs_pallet" title="公水按托" titleCode="layout.tm_domestic_land_rate_page.field.gs_pallet" labelWidth="90px" colspan="6" required="false" />
     <lw-empty colspan="24"/> 
 
-      <lw-number name="gs_pallet" title="公水按托" titleCode="layout.tm_domestic_land_rate_page.field.gs_pallet" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="4m2_flat" title="4M2平板" titleCode="layout.tm_domestic_land_rate_page.field.4m2_flat" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="6m8_flat" title="6M8平板" titleCode="layout.tm_domestic_land_rate_page.field.6m8_flat" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="9m6_flat" title="9M6平板" titleCode="layout.tm_domestic_land_rate_page.field.9m6_flat" labelWidth="90px" colspan="6" required="false" />
+      <lw-number name="13m_flat" title="13M平板" titleCode="layout.tm_domestic_land_rate_page.field.13m_flat" labelWidth="90px" colspan="6" required="false" />
    <lw-empty colspan="24"/> 
 
-      <lw-number name="13m_flat" title="13M平板" titleCode="layout.tm_domestic_land_rate_page.field.13m_flat" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="13m75_flat" title="13M75平板" titleCode="layout.tm_domestic_land_rate_page.field.13m75_flat" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="17m5_flat" title="17M5平板" titleCode="layout.tm_domestic_land_rate_page.field.17m5_flat" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="4m2_box" title="4M2厢车" titleCode="layout.tm_domestic_land_rate_page.field.4m2_box" labelWidth="90px" colspan="6" required="false" />
+      <lw-number name="6m8_box" title="6M8厢车" titleCode="layout.tm_domestic_land_rate_page.field.6m8_box" labelWidth="90px" colspan="6" required="false" />
    <lw-empty colspan="24"/> 
 
-      <lw-number name="6m8_box" title="6M8厢车" titleCode="layout.tm_domestic_land_rate_page.field.6m8_box" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="9m6_box" title="9M6厢车" titleCode="layout.tm_domestic_land_rate_page.field.9m6_box" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="13m_box" title="13M厢车" titleCode="layout.tm_domestic_land_rate_page.field.13m_box" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="16m5_box" title="16M5厢车" titleCode="layout.tm_domestic_land_rate_page.field.16m5_box" labelWidth="90px" colspan="6" required="false" />
+     <lw-number name="17m5_box" title="17M5厢车" titleCode="layout.tm_domestic_land_rate_page.field.17m5_box" labelWidth="90px" colspan="6" required="false" />
   <lw-empty colspan="24"/> 
 
-      <lw-number name="17m5_box" title="17M5厢车" titleCode="layout.tm_domestic_land_rate_page.field.17m5_box" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="6m8_wing" title="6M8飞翼" titleCode="layout.tm_domestic_land_rate_page.field.6m8_wing" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="9m6_wing" title="9M6飞翼" titleCode="layout.tm_domestic_land_rate_page.field.9m6_wing" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="13m_wing" title="13M飞翼" titleCode="layout.tm_domestic_land_rate_page.field.13m_wing" labelWidth="90px" colspan="6" required="false" />
+      <lw-number name="16m5_wing" title="16M5飞翼" titleCode="layout.tm_domestic_land_rate_page.field.16m5_wing" labelWidth="90px" colspan="6" required="false" />
    <lw-empty colspan="24"/> 
 
-      <lw-number name="16m5_wing" title="16M5飞翼" titleCode="layout.tm_domestic_land_rate_page.field.16m5_wing" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="17m5_wing" title="17M5飞翼" titleCode="layout.tm_domestic_land_rate_page.field.17m5_wing" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="4m2_danger" title="4M2危化品车" titleCode="layout.tm_domestic_land_rate_page.field.4m2_danger" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="6m8_danger" title="6M8危化品车" titleCode="layout.tm_domestic_land_rate_page.field.6m8_danger" labelWidth="90px" colspan="6" required="false" />
+     <lw-number name="6m8_ct" title="6M8恒温车" titleCode="layout.tm_domestic_land_rate_page.field.6m8_ct" labelWidth="90px" colspan="6" required="false" />
   <lw-empty colspan="24"/> 
 
-      <lw-number name="6m8_ct" title="6M8恒温车" titleCode="layout.tm_domestic_land_rate_page.field.6m8_ct" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="9m6_ct" title="9M6恒温车" titleCode="layout.tm_domestic_land_rate_page.field.9m6_ct" labelWidth="90px" colspan="6" required="false" />
       <lw-select name="is_high_speed" title="是否高速" titleCode="layout.tm_domestic_land_rate_page.field.is_high_speed" labelWidth="90px" category="是否"  colspan="6" required="false" />
       <lw-select name="is_transit" title="是否中转" titleCode="layout.tm_domestic_land_rate_page.field.is_transit" labelWidth="90px" colspan="6" category="是否"  required="false" />
+      <lw-text name="goods_description" title="货物说明" titleCode="layout.tm_domestic_land_rate_page.field.goods_description" labelWidth="90px" colspan="6" required="false" />
   <lw-empty colspan="24"/> 
 
-    <lw-text name="goods_description" title="货物说明" titleCode="layout.tm_domestic_land_rate_page.field.goods_description" labelWidth="90px" colspan="6" required="false" />
     <lw-number name="number" title="需求数量" titleCode="layout.tm_domestic_land_rate_page.field.number" labelWidth="90px" colspan="6" required="false" />
+    <lw-text name="remark" title="备注" titleCode="layout.tm_domestic_land_rate_page.field.remark" labelWidth="90px" colspan="6" required="false" />
 
   </lw-form>
 </lw-tabs>
 
 <lw-tabs>
     <lw-form labelWidth="100px" title="地址信息">
-       <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true"  titleCode="layout.tm_domestic_land_rate_page.field.port_of_dest_location_name">
-          <attribute name="matchFields" value="name"/>
-          <attribute name="copyFrom" value="id,name"/>
-          <attribute name="copyTo" value="port_of_source_location_id,port_of_source_location_name"/>
-      </field>
      <field name="source_location_name" title="始发地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_transportation_query/auto" dynamic="true"  titleCode="layout.tm_domestic_land_rate_page.field.source_location_name">
           <attribute name="matchFields" value="name"/>
           <attribute name="copyFrom" value="id,name,city,district"/>
@@ -97,11 +95,6 @@
 
       <lw-empty colspan="24"/>
 
-      <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true"  titleCode="layout.tm_domestic_land_rate_page.field.port_of_dest_location_name">
-          <attribute name="matchFields" value="name"/>
-          <attribute name="copyFrom" value="id,name"/>
-          <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>
-      </field>
       <field name="dest_location_name" title="目的地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_transportation_query/auto" dynamic="true"  titleCode="layout.tm_domestic_land_rate_page.field.dest_location_name">
           <attribute name="matchFields" value="name"/>
           <attribute name="copyFrom" value="id,name,city,district"/>
@@ -109,6 +102,11 @@
       </field>
       <lw-text name="dest_location_city" title="目的地城市" titleCode="layout.tm_domestic_land_rate_page.field.port_of_dest_location_name" labelWidth="90px" colspan="6" required="false" />
       <lw-text name="dest_location_district" title="目的地区县" titleCode="layout.tm_domestic_land_rate_page.field.dest_location_district" labelWidth="90px" colspan="6" required="false" />
+       <field name="transifer_location" title="中转地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_transportation_query/auto" dynamic="true"  titleCode="layout.tm_domestic_land_rate_page.field.transifer_location">
+          <attribute name="matchFields" value="name"/>
+          <attribute name="copyFrom" value="id,name"/>
+          <attribute name="copyTo" value="transifer_location_id,transifer_location"/>
+      </field>
       <lw-empty colspan="24"/>
     </lw-form>
   </lw-tabs>
