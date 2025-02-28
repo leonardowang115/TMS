@@ -74,6 +74,11 @@ httpHandlers.pack_information= {
             }else if(common.isNullOrEmptyNew(qty)){
                throw "件数不能为空";
             }
+            //效验供应商基础数据
+            var supplerList = $.queryService.select("md_supplier_query").eq("code",supplier).findAll();
+            if(supplerList.size()==0){
+               throw "生产供应商基础数据不存在";
+            }
          //===========更新标识信息，业务判断============
          var gkMap = common.hashMap();
               gkMap.put("srm_id",srmId); //SRM唯一标识
@@ -82,7 +87,8 @@ httpHandlers.pack_information= {
               gkMap.put("project_name",projectName); //项目名称
               gkMap.put("batch_no",batchNo); //批次
               gkMap.put("site_no",common.isNullOrEmptyNew(siteNo)==true?"":siteNo); //地块
-              gkMap.put("supplier",supplier); //供应商
+              gkMap.put("supplier",supplerList.get(0).name); //供应商名称
+              gkMap.put("supplier_id",supplerList.get(0).id); //供应商
               gkMap.put("source_destination",sourceLocationName); //提货地址(详细地址)
               gkMap.put("number",number); //集装箱/车数
               gkMap.put("equipment",equipment);//车型/箱型
@@ -102,9 +108,10 @@ httpHandlers.pack_information= {
               
               //判断订单类型
               var orderType="";
-              if(businessType=="国内"){
+              if(businessType.indexOf("国内") !== -1){
                   orderType="国内支架"
-              }else if(businessType=="国际"){
+              }
+               if(businessType.indexOf("国际") !== -1){
                   orderType="国际支架"
               }
                gkMap.put("order_type",orderType); //业务类型
