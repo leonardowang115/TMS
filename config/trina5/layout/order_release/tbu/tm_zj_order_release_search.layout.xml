@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_zj_order_release_search" title="支架订单" titleCode="layout.tm_zj_order_release_search" use="lw-search-layout" query="tm_zj_order_release_query" pageLayout="tm_zj_order_release_page" keyFields="order_no,bl_no,pi_no" loadData="false">
+<layout name="tm_zj_order_release_search" title="支架订单" titleCode="layout.tm_zj_order_release_search" use="lw-search-layout" query="tm_zj_order_release_query" pageLayout="tm_zj_order_release_page" keyFields="order_no,bl_no,pi_no" loadData="true">
    <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
     <toolbar use="lw-search-form">
