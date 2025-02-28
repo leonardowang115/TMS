@@ -933,7 +933,6 @@
   <event_handler namespace="tm_pack_information_line" event_name="MODEL_INSERT_BEFORE" handler="tm_pack_information_line_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="tm_pack_information" event_name="MODEL_INSERT_BEFORE" handler="tm_pack_information_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="tm_pack_information" event_name="MODEL_UPDATE_BEFORE" handler="tm_pack_information_update_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <event_handler namespace="tm_pack_information_line" event_name="MODEL_INSERT_AFTER" handler="tm_pack_information_line_after" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- SRM发货通知-->
   <event_handler namespace="tm_srm_shipping_advice" event_name="MODEL_INSERT_BEFORE" handler="tm_srm_shipping_advice_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- pod签收数据-->
