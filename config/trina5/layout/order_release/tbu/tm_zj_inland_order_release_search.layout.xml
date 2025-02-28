@@ -543,7 +543,7 @@
         </lw-form>
         <lw-form title="确认取消" colspan="24">
             <toolbar use="lw-toolbar">
-                <button name="inland_rate_dataSubmit" title="确认" use="lw-button" event="action" action="tm_inland_rate_dataSubmit" afterActionEvents="inland_rate_data.hidePanel,tm_cmbu__order_release_search.refresh" fixed="right" noSelection="true">
+                <button name="inland_rate_dataSubmit" title="确认" use="lw-button" event="action" action="tm_inland_rate_dataSubmit" afterActionEvents="inland_rate_data.hidePanel,tm_zj_inland_order_release_search.refresh" fixed="right" noSelection="true">
                     <attribute name="auxJs">
                         <![CDATA[
                             var aux = {
