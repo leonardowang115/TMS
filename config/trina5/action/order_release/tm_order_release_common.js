@@ -677,8 +677,8 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_schedule_cancel.cancel_success");
 }
 
-//运输订单-F条款修改承运商
-actions.tm_fob_change_carrier = function($,namespace, request, response) {
+//运输订单-修改承运商
+actions.tm_or_change_carrier = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var aux = request.body.aux;
     logmsg("====rows为"+common.toJson(rows))
@@ -693,7 +693,20 @@ actions.tm_fob_change_carrier = function($,namespace, request, response) {
         //throw '勾选的订单存在已生成运单的订单,请检查'
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fob_change_carrier.have_shipment");
     }else{
-        $.queryService.createUpdate("tm_order_release").in("id",or_id_list).set("carrier",aux.carrier).set("carrier_id",aux.carrier_id).update()
+        var update=$.queryService.createUpdate("tm_order_release").in("id",or_id_list)
+        if(!common.isNullOrEmpty(aux.carrier)){
+            update.set("carrier",aux.carrier)
+            update.set("carrier_id",aux.carrier_id)
+        }
+        if(!common.isNullOrEmpty(aux.tc_carrier)){
+            update.set("tc_carrier",aux.tc_carrier)
+            update.set("tc_carrier_id",aux.tc_carrier_id)
+        }
+        if(!common.isNullOrEmpty(aux.abroad_carrier)){
+            update.set("abroad_carrier",aux.abroad_carrier)
+            update.set("abroad_carrier_id",aux.abroad_carrier_id)
+        }
+        update.update()
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_fob_change_carrier.success");
 }

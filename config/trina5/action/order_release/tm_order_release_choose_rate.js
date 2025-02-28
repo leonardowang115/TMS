@@ -819,12 +819,14 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             .set("ocean_rate_id", rows[0].id)//海运费率
             .set("ocean_rate_name", rows[0].rate_mark)//海运费率
             .set("ocean_rate_label", rows[0].rate_geo_desc)//海运费率标号
+            .set("quotation_form", rows[0].quotation_form)//报价方式
             .update()
     }else{
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
             .set("ocean_rate_id", rows[0].id)//海运费率
             .set("ocean_rate_name", rows[0].rate_mark)//海运费率
             .set("ocean_rate_label", rows[0].rate_geo_desc)//海运费率标号
+            .set("quotation_form", rows[0].quotation_form)//报价方式
             .set("carrier",rows[0].carrier)//承运商
             .set("carrier_id",rows[0].carrier_id)
             .update()
@@ -1379,6 +1381,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                 order_release.ocean_rate_id=ocean_rate_list[0].head__id
                 order_release.ocean_rate_name=ocean_rate_list[0].head__rate_mark
                 order_release.ocean_rate_label=ocean_rate_list[0].head__rate_geo_desc
+                order_release.quotation_form=ocean_rate_list[0].head__quotation_form
                 if(!common.isNullOrEmpty(ocean_rate_list[0].head__carrier_id)){
                     order_release.carrier_id=ocean_rate_list[0].head__carrier_id
                     order_release.carrier=ocean_rate_list[0].head__carrier
@@ -1429,6 +1432,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                     order_release.ocean_rate_id=ocean_rate_list[0].head__id
                     order_release.ocean_rate_name=ocean_rate_list[0].head__rate_mark
                     order_release.ocean_rate_label=ocean_rate_list[0].head__rate_geo_desc
+                    order_release.quotation_form=ocean_rate_list[0].head__quotation_form
                     if(!common.isNullOrEmpty(ocean_rate_list[0].head__carrier_id)){
                         order_release.carrier_id=ocean_rate_list[0].head__carrier_id
                         order_release.carrier=ocean_rate_list[0].head__carrier
@@ -1466,6 +1470,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                     order_release.ocean_rate_id=ocean_rate_list[0].head__id
                     order_release.ocean_rate_name=ocean_rate_list[0].head__rate_mark
                     order_release.ocean_rate_label=ocean_rate_list[0].head__rate_geo_desc
+                    order_release.quotation_form=ocean_rate_list[0].head__quotation_form
                     if(!common.isNullOrEmpty(ocean_rate_list[0].head__carrier_id)){
                         order_release.carrier_id=ocean_rate_list[0].head__carrier_id
                         order_release.carrier=ocean_rate_list[0].head__carrier
@@ -2091,6 +2096,7 @@ common.get_other_rate=function ($,current_basic_rate,order_release){
            order_release.ocean_rate_id=ocean_rate_list[0].id
            order_release.ocean_rate_name=ocean_rate_list[0].rate_mark
            order_release.ocean_rate_label=ocean_rate_list[0].rate_geo_desc
+           order_release.quotation_form=ocean_rate_list[0].quotation_form
            order_release.carrier=ocean_rate_list[0].carrier
            order_release.carrier_id=ocean_rate_list[0].carrier_id
        }
@@ -2108,7 +2114,7 @@ common.get_other_rate=function ($,current_basic_rate,order_release){
            order_release.abroad_carrier=ocean_dest_rate_list[0].carrier
            order_release.abroad_carrier_id=ocean_dest_rate_list[0].carrier_id
        }
-   }else if(current_basic_rate.head__rate_name='国际运费(海陆空)'){
+   }else if(current_basic_rate.head__rate_name='国际运费(海、陆、空)'){
        var tralier_rate_list=$.queryService.select("tm_tralier_basic_rate_query")
            .eq("rate_geo_desc",current_basic_rate.head__rate_geo_desc)
            .eq("carrier_id",current_basic_rate.head__carrier_id)
@@ -2187,6 +2193,7 @@ common.get_other_rate=function ($,current_basic_rate,order_release){
            order_release.ocean_rate_id=ocean_rate_list[0].id
            order_release.ocean_rate_name=ocean_rate_list[0].rate_mark
            order_release.ocean_rate_label=ocean_rate_list[0].rate_geo_desc
+           order_release.quotation_form=ocean_rate_list[0].quotation_form
            order_release.carrier=ocean_rate_list[0].carrier
            order_release.carrier_id=ocean_rate_list[0].carrier_id
        }
@@ -2226,6 +2233,7 @@ common.set_other_rate=function ($,current_basic_rate,order_release_id_list){
                 .set("ocean_rate_id", ocean_rate_list[0].id)
                 .set("ocean_rate_name", ocean_rate_list[0].rate_mark)
                 .set("ocean_rate_label", ocean_rate_list[0].rate_geo_desc)
+                .set("quotation_form", ocean_rate_list[0].quotation_form)
                 .set("carrier", ocean_rate_list[0].carrier)
                 .set("carrier_id", ocean_rate_list[0].carrier_id)
                 .update()
@@ -2336,6 +2344,7 @@ common.set_other_rate=function ($,current_basic_rate,order_release_id_list){
                 .set("ocean_rate_id", ocean_rate_list[0].id)
                 .set("ocean_rate_name", ocean_rate_list[0].rate_mark)
                 .set("ocean_rate_label", ocean_rate_list[0].rate_geo_desc)
+                .set("quotation_form", ocean_rate_list[0].quotation_form)
                 .set("carrier", ocean_rate_list[0].carrier)
                 .set("carrier_id", ocean_rate_list[0].carrier_id)
                 .update()

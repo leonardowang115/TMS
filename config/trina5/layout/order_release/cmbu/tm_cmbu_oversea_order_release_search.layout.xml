@@ -139,16 +139,16 @@
                 ]]>
             </attribute>
         </button>
-        <button title="F条款修改承运商" titleCode="button.tm_cmbu_oversea_order_release_search.tm_fob_change_carrier" use="lw-button" event="action" permission="" action="tm_fob_change_carrier" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_order_release_search.refresh" checkRequired="true">
+        <button title="修改承运商" titleCode="button.tm_cmbu_oversea_order_release_search.tm_fob_change_carrier" use="lw-button" event="action" permission="" action="tm_or_change_carrier" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_order_release_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ena = true;
                 var rows = $$.tm_cmbu_oversea_order_release_search.selection;
                 rows.forEach(function(row){
-                     if (row.inco_term && row.inco_term.indexOf('F')!=0){
-                           ena = false;
-                     }
                      if(row.dispatch_status=='OR_PLANNED'){
+                            ena = false;
+                     }
+                     if(row.order_type!=rows[0].order_type){
                             ena = false;
                      }
                 })
@@ -156,12 +156,52 @@
               ]]>
             </attribute>
             <form use="lw-form">
-                <field name="carrier" title="承运商" use="lw-auto" valueField="name" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" enabled="true" dynamic="true">
+                <field name="tc_carrier" title="拖车承运商" use="lw-auto" valueField="name" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" enabled="true" dynamic="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="tc_carrier_id,tc_carrier"/>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret=false;
+                           var rows=$$.tm_cmbu_oversea_order_release_search.selection;
+                           if(rows[0].order_type.indexOf('国际')>=0){
+                                ret=true
+                           }
+                           ret
+                        ]]>
+                    </attribute>
+                </field>
+                <field name="carrier" title="承运商" use="lw-auto" valueField="name"  ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" enabled="true" dynamic="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="carrier_id,carrier"/>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret=false;
+                           var rows=$$.tm_cmbu_oversea_order_release_search.selection;
+                           if(rows[0].order_type.indexOf('国内')>=0){
+                                ret=true
+                           }
+                           ret
+                        ]]>
+                    </attribute>
                 </field>
-            </form>
+                <field name="abroad_carrier" title="海外承运商" use="lw-auto" valueField="name" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" enabled="true" dynamic="true">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="abroad_carrier_id,abroad_carrier"/>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret=false;
+                           var rows=$$.tm_cmbu_oversea_order_release_search.selection;
+                           if(rows[0].order_type.indexOf('国际')>=0){
+                                ret=true
+                           }
+                           ret
+                        ]]>
+                    </attribute>
+                </field>
+            </form>v
         </button>
         <button title="删除" titleCode="layout.delete" event="action" permission="" action="order_release_delete" use="lw-button" afterActionEvents="tm_cmbu_order_release_search.refresh" confirmMessage="确定要删除吗？" dialogSize="small">
             <attribute name="enabledJs">
@@ -216,6 +256,7 @@
         <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.budget_number"/>
         <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_cmbu_oversea_order_release_search.field.carrier"/>
         <field use="lw-list-label" width="120" name="tc_carrier" title="拖车段承运商" titleCode="layout.tm_cmbu_oversea_order_release_search.field.tc_carrier"/>
+        <field use="lw-list-label" width="120" name="abroad_carrier" title="海外承运商" titleCode="layout.tm_cmbu_oversea_order_release_search.field.abroad_carrier"/>
         <field use="lw-list-label" width="120" name="goods_info" title="货物信息" titleCode="layout.tm_cmbu_oversea_order_release_search.field.goods_info"/>
         <field use="lw-list-label" width="120" name="pallets" title="托数" titleCode="layout.tm_cmbu_oversea_order_release_search.field.pallets"/>
         <field use="lw-list-label" width="120" name="weight_per_pallets" title="单拖重量(kg)" titleCode="layout.tm_cmbu_oversea_order_release_search.field.weight_per_pallets"/>
