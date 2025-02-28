@@ -420,6 +420,7 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("land_rate_id",row.land_rate_id)
     shipment_map.put("land_rate_remark",row.land_rate_remark)
     shipment_map.put("land_rate_label",row.land_rate_label)
+    shipment_map.put("land_rate_name",row.land_rate_name)
     shipment_map.put("budget_number",row.budget_number)
     shipment_map.put("currency",'CNY')
     shipment_map.put("cost_center_attribute",row.cost_center_attribute)
