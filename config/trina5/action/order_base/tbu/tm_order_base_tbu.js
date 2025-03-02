@@ -92,6 +92,9 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("source_location_id",aux.source_location_id);//提货地id
             lineMap.put("source_location_name",aux.source_location_name);//提货地名称
             lineMap.put("source_destination",aux.source_destination);//提货地详细地址
+            lineMap.put("dest_location_id",aux.dest_location_id);//收货地址
+            lineMap.put("dest_location_name",aux.dest_location_name);
+            lineMap.put("dest_location_description",aux.dest_location_detail);
             lineMap.put("pallets",1);//总托数1
             lineMap.put("volume",aux.volume_per_pallet);//单个体积
             lineMap.put("volume_per_pallet",aux.volume_per_pallet);//单托体积
