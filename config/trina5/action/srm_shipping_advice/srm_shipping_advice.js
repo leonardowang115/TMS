@@ -145,6 +145,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                   aux.put("business_type",row.business_type);
                   aux.put("customer_id",customerDate.size()>0?customerDate.get(0).id:"");//客户
                   aux.put("customer_name",row.customer_name);//客户名称
+                  aux.put("new_ac_set",row.new_ac_set);//账套
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -862,6 +863,10 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
       }else {
         head.put("shipping_advice_no", shippingNo+"-01");
       }
+     //更新目的地 
+     head.put("dest_id",aux.initial_address_id);//收货地址，填写的收货地址
+     head.put("dest_name",aux.initial_address_name);
+     head.put("dest_detail",aux.description);
     adMap.putAll(head);
     adMap.put("id",null);
     //1、插入头数据
@@ -1225,11 +1230,12 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("dest_location_contact_phone",adviceDate.phone);
         oreMap.put("cost_center",adviceDate.cost_center);//成本中心
         oreMap.put("budget_number",adviceDate.budget_number);
+        oreMap.put("pi_no",adviceDate.pi_number);//合同号
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
      //写入明细表,根据车次查询托盘信息
-     var length=0;var equipmentN,equipmentId;
+     var length=0;var equipmentN,equipmentId,newAcSet;
      dataList.forEach(function(aux){
         var lineMap =common.hashMap();//明细
         if(aux.grant_status=="已发放"){
@@ -1289,6 +1295,7 @@ common.srm_create_order_release = function ($, row, dataList){
         totleVolume =+ aux.volume_per_pallet;
         equipmentN= aux.equipment;//车型箱型
         equipmentId= aux.equipment_id;
+        newAcSet = aux.new_ac_set;
         length++;
         //更新发放状态
         $.queryService.createUpdate("tm_srm_packing").set("grant_status", "已发放").eq("id", aux.id).update();
@@ -1309,6 +1316,7 @@ common.srm_create_order_release = function ($, row, dataList){
      upMap.put("pallets",dataList.size());//托数
      upMap.put("weight",totleWeight);//总重量  
      upMap.put("volume",totleVolume);//总体积
+     upMap.put("new_ac_set",newAcSet);//账套
      if(row.equipment=="" && row.equipment==null){
         upMap.put("equipment_id",equipmentId);//车型/箱型
         upMap.put("equipment",equipmentN);
@@ -1496,11 +1504,12 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("consignee",adviceDate.consignee);//Consignee
         orbMap.put("notify_party",adviceDate.notify_party);//NotifyParty
         orbMap.put("file_require",adviceDate.file_require);//文件要求
+        orbMap.put("opi_number",adviceDate.pi_number);//合同号
         
      //===写入基础订单表===
       $.queryService.insert("tm_order_base", orbMap);  
      //===循环处理车次信息====
-     var dataList,length=0;var equipmentN,equipmentId;
+     var dataList,length=0;var equipmentN,equipmentId,newAcSet="";
      var upMap = common.hashMap();
      rows.forEach(function(row){
          //写入明细表,根据车次查询托盘信息
@@ -1555,6 +1564,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
             totleVolume =+ aux.volume_per_pallet;
             equipmentN= aux.equipment;//车型箱型
             equipmentId= aux.equipment_id;
+            newAcSet = aux.new_ac_set;
             length++;
             //更新发放状态
             $.queryService.createUpdate("tm_srm_packing").set("grant_status", "已发放").eq("id", aux.id).update();
@@ -1576,8 +1586,9 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         upMap.put("volume_per_pallet",dataList.size()>0?dataList.get(0).volume_per_pallet:null);//单托体积
         upMap.put("pallets",dataList.size());//托数
         upMap.put("total_count",dataList.size());//数量
-        upMap.put("total_weight",totleWeight);//总重量  
+        upMap.put("total_weight",totleWeight);//总重量
         upMap.put("total_volume",totleVolume);//总体积
+        upMap.put("new_ac_set",newAcSet);//账套
         if(orl.equipment=="" && orl.equipment==null){
             upMap.put("equipment_id",equipmentId);//车型/箱型
             upMap.put("equipment",equipmentN);

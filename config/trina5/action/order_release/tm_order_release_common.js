@@ -442,6 +442,8 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("ams_no",row.ams_no) //AMS单号
     shipment_map.put("log_work_group",row.log_work_group) //物流工作组
     shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
+     //srm新增字段
+     shipment_map.put("new_ac_set",row.new_ac_set);//账套
     return shipment_map
 }
 
@@ -643,6 +645,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("consignee",row.consignee);
     shipment_map.put("notify_party",row.notify_party);
     shipment_map.put("file_require",row.file_require);
+    shipment_map.put("new_ac_set",row.new_ac_set);//账套
     return shipment_map
 }
 //运输订单-取消调度

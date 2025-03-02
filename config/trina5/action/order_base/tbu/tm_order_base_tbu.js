@@ -72,6 +72,8 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("file_require",row.file_require);//文件要求
         oreMap.put("m_etd",row.etd);//预计开船时间
         oreMap.put("m_eta",row.eta);//预计到港时间
+        oreMap.put("pi_no",row.opi_number);//合同号
+        oreMap.put("new_ac_set",row.new_ac_set);//账套
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
