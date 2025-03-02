@@ -4440,3 +4440,50 @@ actions.tmGetElaneDashBoardMap = function($, namespace, request, response){
         url: url
     }
 }
+//基础订单-获取交易路径
+actions.tm_get_sales_path = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var error_message=''
+    var ob_id_list=common.arrayList()
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    rows.forEach(function (row) {
+        ob_id_list.add(row.id)
+    })
+    var obl_list= $.queryService.select("tm_order_base_line_query").id("order_base_id",ob_id_list).findAll()
+    if(obl_list.length){
+        var obl_gpi_map = obl_list.stream().collect(Collectors.groupingBy(function (item) {
+            return item.gpi_no
+        }));
+        obl_gpi_map.forEach(function (key,list){
+            if(!common.isNullOrEmpty(key)){
+                var attribute_map=common.hashMap(
+                    "pomPi",key
+                )
+                //调用报关信息同步接口
+                var result=adapterProtocolService.output(null, "get_erp_saels_path", attribute_map);
+                if(result.bizcode==10000){
+                    //表示接收成功
+                    var obl_id_list=common.hashMap()
+                    list.forEach(function (line){
+                        obl_id_list.add(line.id)
+                    })
+                    logmsg("====返回的销售路径为"+result.data.xpathName)
+                    $.queryService.createUpdate("tm_order_base_line_query").id("id",obl_id_list).set("sales_route",result.data.xpathName).update()
+                }else{
+                    error_message+=result.message;
+                }
+            }
+        })
+
+    }
+
+    logmsg("===========message为"+error_message)
+    if (common.isNullOrEmpty(error_message)){
+        response.code = "none";
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.success")
+    }else{
+        response.message = error_message
+        response.messageType = 'error'
+    }
+
+}
