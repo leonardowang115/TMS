@@ -43,7 +43,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
     if(data.supplier!=null && data.supplier!=""){
         var supplerList;
         var selects = $.queryService.select("md_supplier_query")
-         if(data.data_source!="SRM"){
+         if(data.data_source =="SRM"){
             supplerList = selects.eq("code",data.supplier).findAll();
          }else{
             supplerList = selects.eq("name",data.supplier).findAll();
@@ -116,7 +116,7 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
     if(data.supplier!=null && data.supplier!=""){
         var supplerList;
         var selects = $.queryService.select("md_supplier_query")
-         if(data.data_source!="SRM"){
+         if(data.data_source =="SRM"){
             supplerList = selects.eq("code",data.supplier).findAll();
          }else{
             supplerList = selects.eq("name",data.supplier).findAll();

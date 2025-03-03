@@ -16,6 +16,79 @@
     <dataset name="costList" create="true" multiRows="true">
     </dataset>
     <toolbar use="lw-search-form">
+    <!-- 委托书 -->
+    <button title="委托书" use="lw-button-group" permission="tmCmbuInlandMeandateGroup">
+      <item title="PDF预览" use="lw-report-button-group-item" reportOutputType="pdf" reportDataUse="retrieve" reportId="tmCmbuInlandMeandate" permission="tmCmbuInlandMeandatePdf">
+        <attribute name="enabledJs">
+          <![CDATA[
+            var ena = true;
+            var rows = $$.tm_cmbu_inland_shipment_search.selection;
+            if(rows.length > 0){
+              rows.forEach(function(row) {
+                if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                  ena = false;
+                }
+                if(row.order_type != rows[0].order_type){
+                  ena = false;
+                }
+              })
+            }
+            ena;
+          ]]>
+        </attribute>
+      </item>
+      <item title="EXCEL下载" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="tmCmbuInlandMeandate" permission="tmCmbuInlandMeandateExcel">
+        <attribute name="enabledJs">
+          <![CDATA[
+            var ena = true;
+            var rows = $$.tm_cmbu_inland_shipment_search.selection;
+            if(rows.length > 0){
+              rows.forEach(function(row) {
+                if(row.order_type != rows[0].order_type){
+                  ena = false;
+                }
+                if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                  ena = false;
+                }
+              })
+            }
+            ena;
+          ]]>
+        </attribute>
+      </item>
+      <item title="发送委托书" use="lw-button-group-item" event="action" permission="sendTmCmbuInlandMeandate" action="sendTmCmbuInlandMeandate" dialogSize="tiny" confirmMessage="确认发送委托书？" afterActionEvent="tm_cmbu_inland_shipment_search.refresh">
+          <attribute name="enabledJs">
+              <![CDATA[
+          var ena = true;
+          var rows = $$.tm_cmbu_inland_shipment_search.selection;
+          if(rows.length > 0){
+            rows.forEach(function(row) {
+              if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                ena = false;
+              }
+            })
+          }
+          ena;
+        ]]>
+          </attribute>
+      </item>
+      <item title="删除委托书发送记录" use="lw-button-group-item" event="action" permission="deleteTmCmbuInlandMeandate" action="deleteTmCmbuInlandMeandate" dialogSize="tiny" confirmMessage="确认删除委托书发送记录？" afterActionEvent="tm_cmbu_inland_shipment_search.refresh">
+          <attribute name="enabledJs">
+              <![CDATA[
+          var ena = true;
+          var rows = $$.tm_cmbu_inland_shipment_search.selection;
+          if(rows.length > 0){
+            rows.forEach(function(row) {
+              if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                ena = false;
+              }
+            })
+          }
+          ena;
+        ]]>
+          </attribute>
+      </item>
+    </button>
         <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_cmbu_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">
@@ -386,7 +459,7 @@
                          <button name='defaultCurrency' title="默认获取" use="lw-button" event="action" action="default_currency"  showJs="true" visibleJs="false" >
                           <attribute name="auxJs">
                                 <![CDATA[
-                                var curr = $$.tm_cmbu_inland_shipment_search.selection[0].currency; 
+                                var curr = $$.tm_cmbu_inland_shipment_search.selection[0].currency;
                                   var aux={
                                     currency: curr,
                                     costList:$$.tm_abnormal_event_page__cost.rows,
