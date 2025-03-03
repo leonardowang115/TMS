@@ -310,9 +310,9 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			serv_email_by_bl_no.put(key,emails);
 			// 3、获取委托书文件
 			var tmTbuInlandMeandateData = common.getTmTbuInlandZhijiaMeandate(queryService,reportService,list);
-			var reportData = new ReportData("inland_zhijia", tmTbuInlandMeandateData.get("zhijiaHeadData"), tmTbuInlandMeandateData.get("zhijiaParas"));
+			var reportData = new ReportData("inland_zhijia1", tmTbuInlandMeandateData.get("zhijiaHeadData"), tmTbuInlandMeandateData.get("zhijiaParas"));
 
-			var jrxml = "/opt/logwire/trina/report/inland_zhijia.jrxml";
+			var jrxml = "/u01/grea/logwire/projects/report/inland_zhijia1.jrxml";
 			var jasperDesign = JRXmlLoader.load(jrxml);
 			var jasperReport = JasperCompileManager.compileReport(jasperDesign);
 			var mainData = reportData.getMainData();
@@ -349,7 +349,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 				title = '【测试】' + title;
 			}
 			// 4.2、正文
-			var getContentSql = "select s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description,count(1) as countt,s.equipment from tri_tm_shipment s left join location l1 on l1.id = s.source_location_id left join loctri_md_ation l2 on l2.id = s.dest_location_id where s.bl_no = '"+ key +"' group by s.source_location_id,s.dest_location_id,l1.description,l2.description,s.equipment";
+			var getContentSql = "select s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description,count(1) as countt,s.equipment from tri_tm_shipment s left join tri_md_location l1 on l1.id = s.source_location_id left join tri_md_location l2 on l2.id = s.dest_location_id where s.bl_no = '"+ key +"' group by s.source_location_id,s.dest_location_id,l1.description,l2.description,s.equipment";
 			var getContentData = $.queryService.jdbcTemplate.queryForList(getContentSql);
 
 	    var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
@@ -381,7 +381,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 				}
 			}
 			if(!user_email.get(map.insert_user)){
-				var user_email_date = $.queryService.select("user").eq("user_gid",insert_user).findAll();
+				var user_email_date = $.queryService.select("user").eq("user_gid",map.insert_user).findAll();
 				if (user_email_date.length > 0) {
 					if (!common.isNullOrEmpty(user_email_date[0].email)) {
 						user_email.put(map.insert_user,user_email_date[0].email)
@@ -405,11 +405,38 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			// 4.4、附件名称
 			var excelFileName = title_project + key + '.xls';
 
+			//文件存储
+		  var UUID = Java.type("java.util.UUID");
+		  var fileid = UUID.randomUUID().toString().trim().replaceAll("-", "");
+		  var url_code = fileid+'.xls';
+		  var external_code = fileid+'.xls';
+		  var filename_code = excelFileName + "=" + url_code;
+		  logmsg("=========code=========" + url_code)
+		  logmsg("=========filename_code=========" + filename_code)
+			var map =common.hashMap();
+		  map.put("code",url_code);
+		  map.put("data",excelOutstream.toByteArray());
+		  $.queryService.insert("document_storage",map);
+		  logmsg("=========map========" + map)
+		  var document1 =common.hashMap();
+		  document1.put("code",url_code);
+		  document1.put("external_code",external_code);
+		  document1.put("filename",excelFileName);
+		  // document1.put("mime",contentType);
+		  document1.put("size",excelOutstream.toByteArray().length);
+		  $.queryService.insert("document",document1);
+		  logmsg("=========document1========" + document1);
+			var fileCodeList = common.arrayList();
+			fileCodeList.add(url_code);
+
 			// 5、发送邮件
 			//测试
-			common.sendMeandateEmailWithExcel($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", test_emailList, test_emailList, title, content, null, excelFileName, excelOutstream);
+
+			var email_code = "eu_email_account";// 邮件发送配置
+			messageEmailService.send(title, content, test_emailList, fileCodeList, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
 			//正式
-			// common.sendMeandateEmailWithExcel($, "172.27.0.57", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, ccList, title, content, null, excelFileName, excelOutstream);
+			// emailList.addAll(ccList)
+			// messageEmailService.send(title, content, emailList, fileCodeList, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
 		}
 	}
 	// 6、更新委托书发送数据
@@ -490,7 +517,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		for (var i = 0; i < bs_gid_list.length; i++) {
 			bs_gid_str = (bs_gid_str == '') ? ("'" + bs_gid_list[i] + "'") : (bs_gid_str + ",'" + bs_gid_list[i] + "'");
 		}
-		var select_sql = "select min(s.project_id) as project_id, min(s.local_etd)+1/3 as local_etd, min(carrier_id) as carrier_id ,min(carrier) as carrier ,s.equipment,count(1) as countt,s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description, min(s.insert_user) as insert_user from tri_tm_shipment s left join location l1 on l1.id = s.source_location_id left join location l2 on l2.id = s.dest_location_id where s.shipment_gid in ("+ bs_gid_str +") group by s.equipment,s.source_location_id,s.dest_location_id,l1.description,l2.description";
+		var select_sql = "select min(s.project_id) as project_id, min(s.local_etd)+1/3 as local_etd, min(carrier_id) as carrier_id ,min(carrier) as carrier ,s.equipment,count(1) as countt,s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description, min(s.insert_user) as insert_user from tri_tm_shipment s left join tri_md_location l1 on l1.id = s.source_location_id left join tri_md_location l2 on l2.id = s.dest_location_id where s.shipment_gid in ("+ bs_gid_str +") group by s.equipment,s.source_location_id,s.dest_location_id,l1.description,l2.description";
 		var email_data = $.queryService.jdbcTemplate.queryForList(select_sql);
 		// 2.1、将运单的委托书发送时间、物流邮件标记更新为空和N
 		queryService.createUpdate("tm_shipment").in("shipmet_no",bs_xid_list)
