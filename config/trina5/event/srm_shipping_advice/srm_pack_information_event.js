@@ -10,7 +10,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
     var data = event.data.data;
    logger.info(common.toJson(data));
     //新增业务，判断提货地是否存在(详细地址)12/03
-    var orgLocation = $.queryService.select("md_location").eq("description",data.source_destination).findAll();
+    var orgLocation = $.queryService.select("md_location").eq("description",data.source_destination).findAll("id","name");
     if(orgLocation.size()==0){
         var args =[data.source_destination];
        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty", args, "默认内容");  
@@ -20,7 +20,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
     }
     //查询项目是否存在
     if(data.project_code!=null && data.project_code!=""){
-        var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll();
+        var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll("description");
         if(project.size()==0){
             var args =[data.project_code];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");  
@@ -31,7 +31,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
    
     //车型箱型 md_equipment
     if(data.equipment!=null && data.equipment!=""){
-        var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll();
+        var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll("id");
         if(boxCar.size()==0){
             var args =[data.equipment];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");  
@@ -44,9 +44,9 @@ eventHandlers.tm_pack_information_before = function ($, event) {
         var supplerList;
         var selects = $.queryService.select("md_supplier_query")
          if(data.data_source =="SRM"){
-            supplerList = selects.eq("code",data.supplier).findAll();
+            supplerList = selects.eq("code",data.supplier).findAll("id","name");
          }else{
-            supplerList = selects.eq("name",data.supplier).findAll();
+            supplerList = selects.eq("name",data.supplier).findAll("id","name");
          }
         if(supplerList.size()==0){
             var args =[data.supplier];
@@ -93,7 +93,7 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
     }  
      //车型箱型 md_equipment
      if(data.equipment!=null && data.equipment!=""){
-        var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll();
+        var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll("id");
         if(boxCar.size()==0){
             var args =[data.equipment];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");  
@@ -103,7 +103,7 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
     } 
     //查询项目是否存在
     if(data.project_code!=null && data.project_code!=""){
-        var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll();
+        var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll("description");
         if(project.size()==0){
             var args =[data.project_code];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");  
@@ -117,9 +117,9 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
         var supplerList;
         var selects = $.queryService.select("md_supplier_query")
          if(data.data_source =="SRM"){
-            supplerList = selects.eq("code",data.supplier).findAll();
+            supplerList = selects.eq("code",data.supplier).findAll("id","name");
          }else{
-            supplerList = selects.eq("name",data.supplier).findAll();
+            supplerList = selects.eq("name",data.supplier).findAll("id","name");
          }
         if(supplerList.size()==0){
             var args =[data.supplier];
