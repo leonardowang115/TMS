@@ -11,7 +11,7 @@
          <lw-button-group title="导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_international_trailer_rate_import" auxJs="new Object({filename:'国际拖车费率模板',code:'tm_international_trailer_rate_import'})" noSelection="true"/>
-            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\tm_international_trailer_rate_import" noSelection="true" 
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_international_trailer_rate_import,\tm_international_trailer_rate_import_ac" noSelection="true" 
             afterActionEvents="tm_international_trailer_rate_search.refresh">
             <lw-form colspan="10">
                   <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>

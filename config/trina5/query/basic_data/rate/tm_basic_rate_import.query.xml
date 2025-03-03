@@ -6,4 +6,7 @@
      <join fetch="id,name,country,city,district" name="dest" model="md_location" localKey="dest_location_id" referKey="id" title="目的地" />
      <join fetch="id,name" name="org_port" model="md_location" localKey="port_of_source_location_id" referKey="id" title="起运港" />
      <join fetch="id,name" name="dest_port" model="md_location" localKey="port_of_dest_location_id" referKey="id" title="目的港" />
+    <item name="cost" model="tm_basic_line_rate" localKey="id" referKey="basic_rate_id" title="费率明细" >
+          <join fetch="id,code,name" name="equipment_item" model="md_equipment" localKey="equipment_id" referKey="id" title="箱/车型" />
+    </item>
 </query>
