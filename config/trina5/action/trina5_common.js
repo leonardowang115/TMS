@@ -815,3 +815,7 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map){
         update.update();
     }
 }
+common.getNewDayToDayStr = function(date){
+    var dayStr = '';
+    return date.getFullYear() + '-' +common.getMonthToMon(date.getMonth())+ '-' +common.getDayToDayStr((date.getDate()).toString()) + ' ' +common.getDayToDayStr((date.getHours()).toString()) + ':' +common.getDayToDayStr((date.getMinutes()).toString()) + ':' +common.getDayToDayStr((date.getSeconds()).toString());;
+}
