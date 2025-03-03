@@ -56,9 +56,9 @@
             <field name="carrier" title="货代" use="lw-auto" valueField="name" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="id,name"/>
-                <attribute name="copyTo" value="carrier_id,carrier"/>
+                <attribute name="copyTo" value="carrier_id,carrier,carrier_full_name"/>
             </field>
-            <field use="lw-text" labelWidth="90px" name="carrier_full_name" title="全称" ignoreNameCheck="true" enabledJs="true"/>
+            <field use="lw-text" labelWidth="90px" name="carrier_full_name" title="全称" ignoreNameCheck="true" enabledJs="false"/>
             <field use="lw-date" labelWidth="90px" name="require_etd" title="要求ETD" type="date" ignoreNameCheck="true" enabledJs="true"/>
             <field use="lw-date" labelWidth="90px" name="require_eta" title="要求ETA" type="date" ignoreNameCheck="true" enabledJs="true"/>
             <field use="lw-date" labelWidth="90px" name="f_etd" title="驳船ETD" type="date" ignoreNameCheck="true" enabledJs="true"/>
