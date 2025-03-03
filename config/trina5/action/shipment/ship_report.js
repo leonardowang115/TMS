@@ -432,10 +432,9 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			// 5、发送邮件
 			//测试
 			var email_code = "eu_email_account";// 邮件发送配置
-			messageEmailService.send(title, content, test_emailList, fileCodeList, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
+			messageEmailService.send(title, content, test_emailList, test_emailList, fileCodeList, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
 			//正式
-			// emailList.addAll(ccList)
-			// messageEmailService.send(title, content, emailList, fileCodeList, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
+			// messageEmailService.send(title, content, emailList, ccList, fileCodeList, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
 		}
 	}
 	// 6、更新委托书发送数据
@@ -610,10 +609,9 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 
 
 		var email_code = "eu_email_account";// 邮件发送配置
-		messageEmailService.send(title, content, test_emailList, null, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
+		messageEmailService.sendNoAtt(title, content, test_emailList, test_emailList, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
 		//正式
-		// emailList.addAll(ccList)
-		// messageEmailService.send(title, content, emailList, null, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
+		// messageEmailService.sendNoAtt(title, content, emailList, ccList, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
 		//正式-弃用
 		// common.sendEmailWithOutFile($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, ccList, title, content);
 	}
