@@ -41,7 +41,13 @@ eventHandlers.tm_pack_information_before = function ($, event) {
     }
     //供应商效验
     if(data.supplier!=null && data.supplier!=""){
-        var supplerList = $.queryService.select("md_supplier_query").eq("code",data.supplier).findAll();
+        var supplerList;
+        var selects = $.queryService.select("md_supplier_query")
+         if(data.data_source!="SRM"){
+            supplerList = selects.eq("code",data.supplier).findAll();
+         }else{
+            supplerList = selects.eq("name",data.supplier).findAll();
+         }
         if(supplerList.size()==0){
             var args =[data.supplier];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier_empty", args, "默认内容");  
@@ -108,7 +114,13 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
     }  
     //供应商效验
     if(data.supplier!=null && data.supplier!=""){
-        var supplerList = $.queryService.select("md_supplier_query").eq("code",data.supplier).findAll();
+        var supplerList;
+        var selects = $.queryService.select("md_supplier_query")
+         if(data.data_source!="SRM"){
+            supplerList = selects.eq("code",data.supplier).findAll();
+         }else{
+            supplerList = selects.eq("name",data.supplier).findAll();
+         }
         if(supplerList.size()==0){
             var args =[data.supplier];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier_empty", args, "默认内容");  
