@@ -59,7 +59,7 @@
                   if(row.order_type != rows[0].order_type){
                     ena = false;
                   }
-                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                  if(row.complete_status == 'CLOSED'){
                     ena = false;
                   }
                 })
@@ -78,7 +78,7 @@
                   if(row.order_type != rows[0].order_type){
                     ena = false;
                   }
-                  if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                  if(row.complete_status == 'CLOSED'){
                     ena = false;
                   }
                 })
@@ -97,7 +97,7 @@
                 if (row.order_type != '国内支架') {
                   ena = false;
                 }
-                if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                if(row.complete_status == 'CLOSED'){
                   ena = false;
                 }
               })
@@ -116,7 +116,7 @@
                 if (row.order_type != '国内支架') {
                   ena = false;
                 }
-                if(row.user_defined3_icon_gid == 'TRINA.BS_CLOSED'){
+                if(row.complete_status == 'CLOSED'){
                   ena = false;
                 }
               })
