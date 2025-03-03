@@ -239,12 +239,13 @@ function getBlNoStr(str1,str2) {
 // 国内支架委托书发送邮件
 actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 	logmsg("========sendTmTbuInlandMeandate====start===")
-	throw '暂未开发'
 	var rows = request.body.selectedRows;
 	logmsg("====rows====" + rows);
 	var queryService = $.getQueryService();
 	var reportService =$.getReportService();
-	var otmHost = $.preferenceService.getString("OtmHost", null, null);
+	// var otmHost = $.preferenceService.getString("OtmHost", null, null);
+	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
+	logmsg("========otmHost=======" + otmHost)
 	var serv_email_map = common.hashMap();
 	var serv_email_by_bl_no = common.hashMap();
 	var user_email = common.hashMap();
@@ -259,7 +260,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 		bl_no_list.add(rows[i].bl_no);
 	}
 	// 2、分别调用发送委托书功能
-	var ccBaseModel = $.queryService.select("tms_base_model").isNull("is_active").eq("query_type","TBU_INLAND_EMAIL").findAll();
+	var ccBaseModel = $.queryService.select("md_base_data").isNull("is_active").eq("query_type","TBU_INLAND_EMAIL").findAll();
 	for (var key in map_group_bl_no) {
 		var map = map_group_bl_no.get(key);
 		var list = common.arrayList();
@@ -268,7 +269,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 		var emailCCList = common.arrayList();	//抄送人
 
 		// 2.1、校验是否已发送委托书--是否全部运单都发送，不是全部，则发送，是全部则报错
-		var check_bs_senddate_sql = "select count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' and (send_meandate_time is null or serv_email is null)";
+		var check_bs_senddate_sql = "select count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' and (send_email_date is null or serv_email is null)";
 		logmsg("========check_bs_senddate_sql========" + check_bs_senddate_sql);
 		var check_bs_senddate = queryService.jdbcTemplate.queryForList(check_bs_senddate_sql);
 		logmsg("========check_bs_senddate========" + check_bs_senddate);
@@ -276,31 +277,35 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			throw '提单['+ key +']已于发送委托书，不能重复发送'
 		}
 		// 2.2、查询供应商邮箱并校验
-		if (common.isNullOrEmpty(map.servprov_gid)) {
-			throw '运单['+ map.shipment_xid +']承运商不能为空'
+		if (common.isNullOrEmpty(map.carrier_id) || common.isNullOrEmpty(map.carrier)) {
+			throw '运单['+ map.shipment_no +']承运商不能为空'
 		}else {
 			// 2.2.1、检查【serv_email_map】中是否有值，有直接获取，没有则查询
-			if (!serv_email_map.get(map.servprov_gid)) {
-				var servprov = queryService.select("location").eq("location_gid",map.servprov_gid).findAll();
+			if (!serv_email_map.get(map.carrier_id)) {
+				var servprov = queryService.select("md_party").eq("id",map.carrier_id).findAll();
 				if (servprov.length <= 0) {
-					throw '根据承运商['+ map.servprov_gid +']查询不到运输点数据'
+					throw '根据承运商['+ map.carrier +']查询不到运输点数据'
 				}else {
-					var emails = servprov[0].attribute4;
-					if (common.isNullOrEmpty(emails)) {
-						throw '承运商['+ map.servprov_gid +']未维护邮箱数据'
+					var servprovContact = queryService.select("md_contact").eq("party_id",map.carrier_id).findAll();
+					if (servprovContact.length <= 0) {
+						throw '承运商['+ map.carrier +']未维护联系人信息'
 					}else {
-						serv_emailList = emails.toString().split(',');
-						logmsg("========serv_emailList========" + serv_emailList)
-						logmsg("========serv_emailList.length========" + serv_emailList.length)
-						if (serv_emailList.length <= 0) {
-							throw '承运商['+ map.servprov_gid +']未维护邮箱数据'+serv_emailList
+						var emails = '';
+						for (var i = 0; i < servprovContact.length; i++) {
+							if (!common.isNullOrEmpty(servprovContact[i].email)) {
+								emails = (emails=='') ? servprovContact[i].email : emails+','+servprovContact[i].email;
+							}
+						}
+						if (emails == '') {
+							throw '承运商['+ map.carrier +']维护的联系人数据，未填写邮箱信息'
 						}else {
-							serv_email_map.put(map.servprov_gid,emails);
+							logmsg("========emails========" + emails)
+							serv_email_map.put(map.carrier_id,emails);
 						}
 					}
 				}
 			}
-			var emails = serv_email_map.get(map.servprov_gid);
+			var emails = serv_email_map.get(map.carrier_id);
 			var serv_emailList = emails.toString().split(',');
 			serv_email_by_bl_no.put(key,emails);
 			// 3、获取委托书文件
@@ -325,16 +330,16 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			// 邮件主题：XX项目+提货日期+货代（最好是货代简称标识）+ 几车+车型
 			var title_project = common.isNullOrEmpty(map.project_id) ? '' : (map.project_id + '+');
 			var title_date = common.isNullOrEmpty(map.local_etd) ? '' : (new Date(map.local_etd).toLocaleDateString() + '+');
-			var title_serv = common.isNullOrEmpty(map.servprov_gid) ? '' : (map.servprov_gid.toString().replace("TRINA.","") + '+');
-			var content_serv = common.isNullOrEmpty(map.servprov_gid) ? '货代' : (map.servprov_gid.toString().replace("TRINA.",""));
-			var getTitleSql = "select equipment_group_gid,count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' group by equipment_group_gid";
+			var title_serv = common.isNullOrEmpty(map.carrier) ? '' : (map.carrier + '+');
+			var content_serv = common.isNullOrEmpty(map.carrier) ? '货代' : map.carrier;
+			var getTitleSql = "select equipment,count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' group by equipment";
 			var getTitleData = $.queryService.jdbcTemplate.queryForList(getTitleSql);
 			var title_count = 0;
 			var title_equipment = '';
 			if (getTitleData.length > 0) {
 				for (var i = 0; i < getTitleData.length; i++) {
 					title_count = title_count + getTitleData[i].countt;
-					title_equipment = (title_equipment == '') ? getTitleData[i].equipment_group_gid.toString().replace("TRINA.","") : (title_equipment + '/' + getTitleData[i].equipment_group_gid.toString().replace("TRINA.",""))
+					title_equipment = (title_equipment == '') ? getTitleData[i].equipment.toString().replace("TRINA.","") : (title_equipment + '/' + getTitleData[i].equipment.toString().replace("TRINA.",""))
 				}
 			}
 
@@ -344,7 +349,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 				title = '【测试】' + title;
 			}
 			// 4.2、正文
-			var getContentSql = "select s.source_location_gid,s.dest_location_gid,l1.description as l1_description,l2.description as l2_description,count(1) as countt,s.equipment_group_gid from tri_tm_shipment s left join location l1 on l1.location_gid = s.source_location_gid left join location l2 on l2.location_gid = s.dest_location_gid where s.bl_no = '"+ key +"' group by s.source_location_gid,s.dest_location_gid,l1.description,l2.description,s.equipment_group_gid";
+			var getContentSql = "select s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description,count(1) as countt,s.equipment from tri_tm_shipment s left join location l1 on l1.id = s.source_location_id left join loctri_md_ation l2 on l2.id = s.dest_location_id where s.bl_no = '"+ key +"' group by s.source_location_id,s.dest_location_id,l1.description,l2.description,s.equipment";
 			var getContentData = $.queryService.jdbcTemplate.queryForList(getContentSql);
 
 	    var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
@@ -352,7 +357,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 	    content += "<h4 style='text-indent:2em'>运输托书请查收，请安排车辆：</h4>"
 			content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='0.5px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>提货地址</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>收货地址</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车型</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车辆数</th></tr>"
 			for (var i = 0; i < getContentData.length; i++) {
-				content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ getContentData[i].l1_description.toString().replace("TRINA.","") +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ getContentData[i].l2_description.toString().replace("TRINA.","") +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ getContentData[i].equipment_group_gid.toString().replace("TRINA.","") +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ getContentData[i].countt +"</td></tr>";
+				content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ getContentData[i].l1_description +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ getContentData[i].l2_description +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ getContentData[i].equipment +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ getContentData[i].countt +"</td></tr>";
 			}
 	    content = content + "</table><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body></html>"
 			// 4.3、承运商邮箱检查
@@ -360,7 +365,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 				// 检查承运商邮箱是否存在特殊字符
 				logmsg("===========item===========" + item);
 				if (common.checkSpecialStr(item.toString())) {
-					throw '承运商['+ map.servprov_gid +']维护的邮箱数据['+item+']存在特殊字符，请重新维护'
+					throw '承运商['+ map.carrier_id +']维护的邮箱数据['+item+']存在特殊字符，请重新维护'
 				}
 				emailList.add(item);
 			});
@@ -376,10 +381,14 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 				}
 			}
 			if(!user_email.get(map.insert_user)){
-				var user_email_date = $.queryService.select("basemodel").eq("query_type","user_email").eq("sou1",map.insert_user).findAll();
+				var user_email_date = $.queryService.select("user").eq("user_gid",insert_user).findAll();
 				if (user_email_date.length > 0) {
-					user_email.put(map.insert_user,user_email_date[0].des)
-					ccList.add(user_email_date[0].des)
+					if (!common.isNullOrEmpty(user_email_date[0].email)) {
+						user_email.put(map.insert_user,user_email_date[0].email)
+						ccList.add(user_email_date[0].email)
+					}else {
+						throw '用户['+ map.insert_user.toString().replace("DEFAULT.","") +']未维护邮箱信息'
+					}
 				}
 			}else {
 				ccList.add(user_email.get(map.insert_user))
@@ -397,26 +406,28 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			var excelFileName = title_project + key + '.xls';
 
 			// 5、发送邮件
-			// common.sendMeandateEmailWithExcel($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", test_emailList, ccList, title, content, null, excelFileName, excelOutstream);
-			common.sendMeandateEmailWithExcel($, "172.27.0.57", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, ccList, title, content, null, excelFileName, excelOutstream);
+			//测试
+			common.sendMeandateEmailWithExcel($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", test_emailList, test_emailList, title, content, null, excelFileName, excelOutstream);
+			//正式
+			// common.sendMeandateEmailWithExcel($, "172.27.0.57", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, ccList, title, content, null, excelFileName, excelOutstream);
 		}
 	}
 	// 6、更新委托书发送数据
-	queryService.createUpdate("tms_shipment").in("bl_no",bl_no_list)
+	queryService.createUpdate("tm_shipment").in("bl_no",bl_no_list)
 								.set("send_meandate_user",$.userName)
-								.set("send_meandate_time",common.now())
+								.set("send_email_date",common.now())
 								.set("log_email","Y")
 								.update();
-	queryService.createUpdate("tms_settlement").in("bl_no",bl_no_list)
+	queryService.createUpdate("tm_settlement").in("bl_no",bl_no_list)
 								.set("send_meandate_user",$.userName)
-								.set("send_meandate_time",common.now())
+								.set("send_email_date",common.now())
 								.set("log_email","Y")
 								.update();
 	for (var i = 0; i < bl_no_list.length; i++) {
-		queryService.createUpdate("tms_shipment").eq("bl_no",bl_no_list[i])
+		queryService.createUpdate("tm_shipment").eq("bl_no",bl_no_list[i])
 									.set("serv_email",serv_email_by_bl_no.get(bl_no_list[i]).toString())
 									.update();
-		queryService.createUpdate("tms_settlement").eq("bl_no",bl_no_list[i])
+		queryService.createUpdate("tm_settlement").eq("bl_no",bl_no_list[i])
 									.set("serv_email",serv_email_by_bl_no.get(bl_no_list[i]).toString())
 									.update();
 	}
@@ -430,12 +441,12 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 // 删除国内支架委托书发送邮件
 actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 	logmsg("========deleteTmTbuInlandMeandate====start====")
-	throw '暂未开发'
 	var rows = request.body.selectedRows;
 	logmsg("====rows====" + rows);
 	var queryService = $.getQueryService();
 	var reportService =$.getReportService();
-	var otmHost = $.preferenceService.getString("OtmHost", null, null);
+	// var otmHost = $.preferenceService.getString("OtmHost", null, null);
+	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
 
 	// 1、循环勾选的运单list，按照bl_no分组，并记录之前的承运商收件人
 	var map_group_bl_no = common.hashMap();
@@ -444,21 +455,21 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 	var serv_email_map = common.hashMap();
 	var user_email = common.hashMap();
 	for (var i = 0; i < rows.length; i++) {
-		if (common.isNullOrEmpty(rows[i].serv_email) || common.isNullOrEmpty(rows[i].send_meandate_time)) {
-			throw '运单['+ rows[i].shipment_xid +']未发送委托书，无法删除发送记录'
+		if (common.isNullOrEmpty(rows[i].serv_email) || common.isNullOrEmpty(rows[i].send_email_date)) {
+			throw '运单['+ rows[i].shipment_no +']未发送委托书，无法删除发送记录'
 		}
 
 		if (!map_group_bl_no.get(rows[i].bl_no)) {
 			var bs_gid_list = common.arrayList();
-			bs_gid_list.add(rows[i].shipment_gid)
+			bs_gid_list.add(rows[i].id)
 			var bs_xid_list = common.arrayList();
-			bs_xid_list.add(rows[i].shipment_xid)
+			bs_xid_list.add(rows[i].shipment_no)
 			map_group_bl_no.put(rows[i].bl_no,bs_gid_list);
 			map_xid_group_bl_no.put(rows[i].bl_no,bs_xid_list);
 			map_project_group_bl_no.put(rows[i].bl_no,rows[i].project_id);
 		}else {
-			map_group_bl_no.get(rows[i].bl_no).add(rows[i].shipment_gid)
-			map_xid_group_bl_no.get(rows[i].bl_no).add(rows[i].shipment_xid)
+			map_group_bl_no.get(rows[i].bl_no).add(rows[i].id)
+			map_xid_group_bl_no.get(rows[i].bl_no).add(rows[i].shipment_no)
 		}
 
 		if (!serv_email_map.get(rows[i].bl_no)) {
@@ -467,7 +478,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 	}
 
 	// 2、循环分组map，分别处理，发送邮件
-	var ccBaseModel = $.queryService.select("tms_base_model").isNull("is_active").eq("query_type","TBU_INLAND_EMAIL").findAll();
+	var ccBaseModel = $.queryService.select("md_base_data").isNull("is_active").eq("query_type","TBU_INLAND_EMAIL").findAll();
 	for (var key in map_group_bl_no) {
 		var emailList = common.arrayList();	//收件人
 		var emailCCList = common.arrayList();	//抄送人
@@ -479,36 +490,36 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		for (var i = 0; i < bs_gid_list.length; i++) {
 			bs_gid_str = (bs_gid_str == '') ? ("'" + bs_gid_list[i] + "'") : (bs_gid_str + ",'" + bs_gid_list[i] + "'");
 		}
-		var select_sql = "select min(s.project_id) as project_id, min(s.local_etd)+1/3 as local_etd, min(servprov_gid) as servprov_gid ,s.equipment_group_gid,count(1) as countt,s.source_location_gid,s.dest_location_gid,l1.description as l1_description,l2.description as l2_description, min(s.insert_user) as insert_user from tri_tm_shipment s left join location l1 on l1.location_gid = s.source_location_gid left join location l2 on l2.location_gid = s.dest_location_gid where s.shipment_gid in ("+ bs_gid_str +") group by s.equipment_group_gid,s.source_location_gid,s.dest_location_gid,l1.description,l2.description";
+		var select_sql = "select min(s.project_id) as project_id, min(s.local_etd)+1/3 as local_etd, min(carrier_id) as carrier_id ,min(carrier) as carrier ,s.equipment,count(1) as countt,s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description, min(s.insert_user) as insert_user from tri_tm_shipment s left join location l1 on l1.id = s.source_location_id left join location l2 on l2.id = s.dest_location_id where s.shipment_gid in ("+ bs_gid_str +") group by s.equipment,s.source_location_id,s.dest_location_id,l1.description,l2.description";
 		var email_data = $.queryService.jdbcTemplate.queryForList(select_sql);
 		// 2.1、将运单的委托书发送时间、物流邮件标记更新为空和N
-		queryService.createUpdate("tms_shipment").in("shipment_gid",bs_gid_list)
-									.set("send_meandate_time",null)
+		queryService.createUpdate("tm_shipment").in("shipmet_no",bs_xid_list)
+									.set("send_email_date",null)
 									.set("send_meandate_user",null)
 									.set("serv_email",null)
 									.set("log_email","N")
 									.update();
-		queryService.createUpdate("tms_settlement").in("shipment_gid",bs_gid_list)
-									.set("send_meandate_time",null)
+		queryService.createUpdate("tm_settlement").in("shipmet_no",bs_xid_list)
+									.set("send_email_date",null)
 									.set("send_meandate_user",null)
 									.set("serv_email",null)
 									.set("log_email","N")
 									.update();
-		var bs_check_list = queryService.select("tms_shipment").eq("bl_no",key).eq("log_email","Y").findAll();
+		var bs_check_list = queryService.select("tm_shipment").eq("bl_no",key).eq("log_email","Y").findAll();
 
 		// 2.2、发送提醒邮件
 		// 2.2.1、主题
 		// 邮件主题：XX项目+提货日期+货代（最好是货代简称标识）+ 几车+车型
 		var title_project = common.isNullOrEmpty(email_data[0].project_id) ? '' : (email_data[0].project_id + '+');
 		var title_date = common.isNullOrEmpty(email_data[0].local_etd) ? '' : (new Date(email_data[0].local_etd).toLocaleDateString() + '+');
-		var title_serv = common.isNullOrEmpty(email_data[0].servprov_gid) ? '' : (email_data[0].servprov_gid.toString().replace("TRINA.","") + '+');
-		var content_serv = common.isNullOrEmpty(email_data[0].servprov_gid) ? '货代' : (email_data[0].servprov_gid.toString().replace("TRINA.",""));
+		var title_serv = common.isNullOrEmpty(email_data[0].carrier) ? '' : (email_data[0].carrier + '+');
+		var content_serv = common.isNullOrEmpty(email_data[0].carrier) ? '货代' : (email_data[0].carrier);
 		var title_count = 0;
 		var title_equipment = '';
 		if (email_data.length > 0) {
 			for (var i = 0; i < email_data.length; i++) {
 				title_count = title_count + email_data[i].countt;
-				title_equipment = (title_equipment == '') ? email_data[i].equipment_group_gid.toString().replace("TRINA.","") : (title_equipment + '/' + email_data[i].equipment_group_gid.toString().replace("TRINA.",""))
+				title_equipment = (title_equipment == '') ? email_data[i].equipment : (title_equipment + '/' + email_data[i].equipment)
 			}
 		}
 
@@ -528,7 +539,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		content += "<h4 style='text-indent:2em'>本次取消的运输任务，请勿安排车辆：</h4>"
 		content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='0.5px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>提货地址</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>收货地址</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车型</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车辆数</th></tr>"
 		for (var i = 0; i < email_data.length; i++) {
-			content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ email_data[i].l1_description.toString().replace("TRINA.","") +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ email_data[i].l2_description.toString().replace("TRINA.","") +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ email_data[i].equipment_group_gid.toString().replace("TRINA.","") +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ email_data[i].countt +"</td></tr>";
+			content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ email_data[i].l1_description +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ email_data[i].l2_description +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ email_data[i].equipment +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ email_data[i].countt +"</td></tr>";
 		}
 		content = content + "</table><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body></html>"
 
@@ -536,7 +547,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 			// 检查承运商邮箱是否存在特殊字符
 			logmsg("===========item===========" + item);
 			if (common.checkSpecialStr(item.toString())) {
-				throw '承运商['+ list[0].servprov_gid +']维护的邮箱数据['+item+']存在特殊字符，请重新维护'
+				throw '承运商['+ list[0].carrier_id +']维护的邮箱数据['+item+']存在特殊字符，请重新维护'
 			}
 			emailList.add(item);
 		});
@@ -551,11 +562,15 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 			}
 		}
 		if(!user_email.get(email_data[0].insert_user)){
-			var user_email_date = $.queryService.select("basemodel").eq("query_type","user_email").eq("sou1",email_data[0].insert_user).findAll();
-			if (user_email_date.length > 0) {
-				user_email.put(email_data[0].insert_user,user_email_date[0].des)
-				ccList.add(user_email_date[0].des)
-			}
+			var user_email_date = $.queryService.select("user").eq("user_gid",insert_user).findAll();
+				if (user_email_date.length > 0) {
+					if (!common.isNullOrEmpty(user_email_date[0].email)) {
+						user_email.put(map.insert_user,user_email_date[0].email)
+						ccList.add(user_email_date[0].email)
+					}else {
+						throw '用户['+ map.insert_user.toString().replace("DEFAULT.","") +']未维护邮箱信息'
+					}
+				}
 		}else {
 			ccList.add(user_email.get(email_data[0].insert_user))
 		}
@@ -566,7 +581,10 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		test_emailList.add('ian.gao@greaconsulting.com')
 		logmsg("===========test_emailList=======2====" + test_emailList);
 
-		common.sendEmailWithOutFile($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, ccList, title, content);
+		//测试
+		common.sendEmailWithOutFile($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", test_emailList, test_emailList, title, content);
+		//正式
+		// common.sendEmailWithOutFile($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, ccList, title, content);
 	}
 
 	logmsg("========deleteTmTbuInlandMeandate=====end=====")
