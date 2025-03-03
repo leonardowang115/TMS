@@ -450,7 +450,7 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap) {
    }else if(rateName== mjMap.get("国际目的港费用")){
       if(code == "目的港单柜费用"){ gkMap.put("dest_per_container", map.price)
       }else if(code == "目的港单票费用"){ gkMap.put("dest_per_bl", map.price)
-      }else if(code == "目的港拖车费用"){ gkMap.put("dest_trailer_fees", map.price)
+      }else if(code == "目的港拖车单价"){ gkMap.put("dest_trailer_fees", map.price)
       }else if(code == "目的港拖车单票"){ gkMap.put("dest_trailer_per", map.price)
       }
    }

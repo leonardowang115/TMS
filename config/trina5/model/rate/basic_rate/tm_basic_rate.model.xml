@@ -128,7 +128,7 @@
   <!-- 国际目的港费用-价格 -->
     <decimal decimalPlaces="6" maxDigits="18" name="dest_per_container" titleCode="model.tm_basic_rate.dest_per_container" nullable="true" primaryKey="false" verboseName="目的港单柜费用"/>
     <decimal decimalPlaces="6" maxDigits="18" name="dest_per_bl" titleCode="model.tm_basic_rate.dest_per_bl" nullable="true" primaryKey="false" verboseName="目的港单票费用"/>
-    <decimal decimalPlaces="6" maxDigits="18" name="dest_trailer_fees" titleCode="model.tm_basic_rate.dest_trailer_fees" nullable="true" primaryKey="false" verboseName="目的港拖车费用"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="dest_trailer_fees" titleCode="model.tm_basic_rate.dest_trailer_fees" nullable="true" primaryKey="false" verboseName="目的港拖车单价"/>
     <decimal decimalPlaces="6" maxDigits="18" name="dest_trailer_per" titleCode="model.tm_basic_rate.dest_trailer_per" nullable="true" primaryKey="false" verboseName="目的港拖车单票"/>
    <!--新增字段-->
        <string length="200" name="bidding_number" titleCode="model.tm_basic_rate.bidding_number" nullable="true" primaryKey="false" verboseName="招标单号"/>
