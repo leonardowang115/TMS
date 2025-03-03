@@ -528,7 +528,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             //插入基础订单节点明细
             common.insertObEvent($,order_base_list[0],aux,data_source)
             // 发送发货通知反馈接口
-            //common.shipping_advice_transport_feedback_send($,null,order_base_id,aux.shipment_event_code,paramname,paramvalue);
+            common.tm_shipping_advice_transport_feedback_send($,null,order_base_id,aux.ship_event_code,null,aux[update_sp_value_map[aux.ship_event_code]]);
             //开船节点需要同步到cms
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")
@@ -614,7 +614,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             //插入基础订单明细
             common.insertObEvent($,order_base_list[0],aux,data_source)
             // 发送发货通知反馈接口
-            //common.shipping_advice_transport_feedback_send($,null,order_base_id,aux.shipment_event_code,paramname,paramvalue);
+            common.tm_shipping_advice_transport_feedback_send($,null,order_base_id,aux.ship_event_code,null,aux[update_sp_value_map[aux.ship_event_code]]);
             //开船节点需要同步到cms
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")
