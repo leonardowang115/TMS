@@ -431,7 +431,6 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 
 			// 5、发送邮件
 			//测试
-
 			var email_code = "eu_email_account";// 邮件发送配置
 			messageEmailService.send(title, content, test_emailList, fileCodeList, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
 			//正式
@@ -459,6 +458,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 									.update();
 	}
 
+	$.documentService.remove(url_code);
 	logmsg("========sendTmTbuInlandMeandate=====end====")
 	response.code = 'none';
 	response.message = '发送成功'
@@ -513,20 +513,20 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		var bs_xid_list = map_xid_group_bl_no.get(key);
 		var serv_emailList = serv_email_map.get(key);
 		// 2.0、查询邮件信息数据
-		var bs_gid_str = '';
-		for (var i = 0; i < bs_gid_list.length; i++) {
-			bs_gid_str = (bs_gid_str == '') ? ("'" + bs_gid_list[i] + "'") : (bs_gid_str + ",'" + bs_gid_list[i] + "'");
+		var bs_no_str = '';
+		for (var i = 0; i < bs_xid_list.length; i++) {
+			bs_no_str = (bs_no_str == '') ? ("'" + bs_xid_list[i] + "'") : (bs_no_str + ",'" + bs_xid_list[i] + "'");
 		}
-		var select_sql = "select min(s.project_id) as project_id, min(s.local_etd)+1/3 as local_etd, min(carrier_id) as carrier_id ,min(carrier) as carrier ,s.equipment,count(1) as countt,s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description, min(s.insert_user) as insert_user from tri_tm_shipment s left join tri_md_location l1 on l1.id = s.source_location_id left join tri_md_location l2 on l2.id = s.dest_location_id where s.shipment_gid in ("+ bs_gid_str +") group by s.equipment,s.source_location_id,s.dest_location_id,l1.description,l2.description";
+		var select_sql = "select min(s.project_id) as project_id, min(s.local_etd)+1/3 as local_etd, min(carrier_id) as carrier_id ,min(carrier) as carrier ,s.equipment,count(1) as countt,s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description, min(s.insert_user) as insert_user from tri_tm_shipment s left join tri_md_location l1 on l1.id = s.source_location_id left join tri_md_location l2 on l2.id = s.dest_location_id where s.shipment_no in ("+ bs_no_str +") group by s.equipment,s.source_location_id,s.dest_location_id,l1.description,l2.description";
 		var email_data = $.queryService.jdbcTemplate.queryForList(select_sql);
 		// 2.1、将运单的委托书发送时间、物流邮件标记更新为空和N
-		queryService.createUpdate("tm_shipment").in("shipmet_no",bs_xid_list)
+		queryService.createUpdate("tm_shipment").in("shipment_no",bs_xid_list)
 									.set("send_email_date",null)
 									.set("send_meandate_user",null)
 									.set("serv_email",null)
 									.set("log_email","N")
 									.update();
-		queryService.createUpdate("tm_settlement").in("shipmet_no",bs_xid_list)
+		queryService.createUpdate("tm_settlement").in("shipment_no",bs_xid_list)
 									.set("send_email_date",null)
 									.set("send_meandate_user",null)
 									.set("serv_email",null)
@@ -589,13 +589,13 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 			}
 		}
 		if(!user_email.get(email_data[0].insert_user)){
-			var user_email_date = $.queryService.select("user").eq("user_gid",insert_user).findAll();
+			var user_email_date = $.queryService.select("user").eq("user_gid",email_data[0].insert_user).findAll();
 				if (user_email_date.length > 0) {
 					if (!common.isNullOrEmpty(user_email_date[0].email)) {
-						user_email.put(map.insert_user,user_email_date[0].email)
+						user_email.put(email_data[0].insert_user,user_email_date[0].email)
 						ccList.add(user_email_date[0].email)
 					}else {
-						throw '用户['+ map.insert_user.toString().replace("DEFAULT.","") +']未维护邮箱信息'
+						throw '用户['+ email_data[0].insert_user.toString().replace("DEFAULT.","") +']未维护邮箱信息'
 					}
 				}
 		}else {
@@ -608,9 +608,13 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		test_emailList.add('ian.gao@greaconsulting.com')
 		logmsg("===========test_emailList=======2====" + test_emailList);
 
-		//测试
-		common.sendEmailWithOutFile($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", test_emailList, test_emailList, title, content);
+
+		var email_code = "eu_email_account";// 邮件发送配置
+		messageEmailService.send(title, content, test_emailList, null, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
 		//正式
+		// emailList.addAll(ccList)
+		// messageEmailService.send(title, content, emailList, null, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
+		//正式-弃用
 		// common.sendEmailWithOutFile($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, ccList, title, content);
 	}
 
