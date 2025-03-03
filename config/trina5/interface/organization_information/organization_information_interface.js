@@ -45,7 +45,7 @@ tasks.get_organization_information = function($) {
                 interface_log_map.put("interface_status","20");	//接口状态-异常
             }
         }
-        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","exchange_rate","获取erp组织信息",erp_data_map,returnToken,"ERP")
+        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","exchange_rate","获取erp组织信息",erp_data_map,JSON.parse(returnToken),"ERP")
     } catch (error) {
         logmsg("Error in get_exchange_rate: " + error.message);
     }
