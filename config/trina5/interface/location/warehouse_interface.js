@@ -68,7 +68,7 @@ httpHandlers.warehouse_address = {
          var warehouseMap = common.hashMap();//仓库map
          var wmsMap = common.hashMap();//库区map
             wmsMap.put("is_active",isActive); //是否启用
-            wmsMap.put("data_source","MDM");//数据来源
+            wmsMap.put("data_source","WMS");//数据来源
             wmsMap.put("country",country); //国家
             wmsMap.put("province",province); //省份
             wmsMap.put("city",city); //城市
@@ -175,7 +175,7 @@ httpHandlers.warehouse_address = {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","warehouse_address","仓库库区信息同步",jsonText,respData,"MDM")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","warehouse_address","仓库库区信息同步",jsonText,respData,"WMS")
     }
 }
 httpHandlers.warehouse_address.user = "DEFAULT.ADMIN"

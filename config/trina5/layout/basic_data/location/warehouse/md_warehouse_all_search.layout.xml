@@ -2,9 +2,9 @@
 <layout name="md_warehouse_all_search" title="仓库库区库位" titleCode="layout.md_warehouse_all_search" use="lw-search-layout" query="md_warehouse_all_query" pageLayout="" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" use="lw-button-group">
-        <button title="仓库" use="lw-button-group-item" url="/l/md_warehouse_page" permission="query/md_warehouse_query/new" noSelection="true"/>
-        <button title="库区" use="lw-button-group-item" url="/l/md_warehouse_area_page" permission="query/md_warehouse_area_query/new" noSelection="true"/>
-        <button title="库位" use="lw-button-group-item" url="/l/md_warehouse_location_page" permission="query/md_warehouse_location_query/new" noSelection="true"/>
+        <button title="新增仓库" use="lw-button-group-item" url="/l/md_warehouse_page" permission="query/md_warehouse_query/new" noSelection="true"/>
+        <button title="新增库区" use="lw-button-group-item" url="/l/md_warehouse_area_page" permission="query/md_warehouse_area_query/new" noSelection="true"/>
+        <button title="新增库位" use="lw-button-group-item" url="/l/md_warehouse_location_page" permission="query/md_warehouse_location_query/new" noSelection="true"/>
       </button>
       <lw-button-group title="仓库导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />

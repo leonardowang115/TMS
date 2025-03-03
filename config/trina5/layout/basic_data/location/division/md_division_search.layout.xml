@@ -2,10 +2,10 @@
 <layout name="md_division_search" title="行政区划" titleCode="layout.md_division_search" use="lw-search-layout" query="md_division_query" pageLayout="" keyFields="code,name" loadData="true">
     <toolbar use="lw-search-form">
         <button title="新增" use="lw-button-group">
-            <button title="国家" use="lw-button-group-item" url="/l/md_country_page" permission="query/md_country_query/new" noSelection="true"/>
-            <button title="省州郡" use="lw-button-group-item" url="/l/md_province_page" permission="query/md_province_query/new" noSelection="true"/>
-            <button title="城市" use="lw-button-group-item" url="/l/md_city_page" permission="query/md_city_query/new" noSelection="true"/>
-            <button title="区县" use="lw-button-group-item" url="/l/md_district_page" permission="query/md_district_query/new" noSelection="true"/>
+            <button title="新增国家" use="lw-button-group-item" url="/l/md_country_page" permission="query/md_country_query/new" noSelection="true"/>
+            <button title="新增省州郡" use="lw-button-group-item" url="/l/md_province_page" permission="query/md_province_query/new" noSelection="true"/>
+            <button title="新增城市" use="lw-button-group-item" url="/l/md_city_page" permission="query/md_city_query/new" noSelection="true"/>
+            <button title="新增区县" use="lw-button-group-item" url="/l/md_district_page" permission="query/md_district_query/new" noSelection="true"/>
           </button>
           <lw-button-group title="导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />

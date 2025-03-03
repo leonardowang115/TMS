@@ -1560,3 +1560,102 @@ function getSmlUpdateField() {
   list.add('put_away_zone');
   return list;
 }
+// 构造接口调用数据及调用接口
+common.tm_shipping_advice_transport_feedback_send = function($,order_base_list,order_base_id,ship_event_code,paramname,paramvalue){
+  var ob_list = common.arrayList();
+  var choice = $.queryService.select("choice").eq("category","ship_event_code").eq("value",ship_event_code).findAll("label");
+  var bl_event_code_label = (choice.size()>0) ? choice[0].label : ship_event_code;
+  if (_isNullOrEmpty(order_base_list) || order_base_list.length <= 0) {
+    var ob_sql = "select obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id where ob.id = '"+ order_base_id +"' and obl.scp_deleted <> 'Y' group by obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date";
+    logmsg("==========ob_sql==========" + ob_sql);
+    ob_list = $.queryService.jdbcTemplate.queryForList(ob_sql);
+  }else {
+    var ob_gid_str = '';
+    for (var i = 0; i < order_base_list.length; i++) {
+      if (i == 0) {
+        ob_gid_str = order_base_list[i].id;
+      }else {
+        ob_gid_str = ob_gid_str + "','" + order_base_list[i].id;
+      }
+    }
+    var ob_sql = "select obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id where ob.id in ('"+ ob_gid_str +"') and obl.scp_deleted <> 'Y' group by obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date";
+    logmsg("==========ob_sql==========" + ob_sql);
+    ob_list = $.queryService.jdbcTemplate.queryForList(ob_sql);
+  }
+  if (ob_list.length > 0) {
+    for (var i = 0; i < ob_list.length; i++) {
+      ob_list[i].put("bl_event_code",ship_event_code);
+      ob_list[i].put("node_status",bl_event_code_label);
+      ob_list[i].put("node_date",paramvalue);
+    }
+    // 调用接口
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    var result=adapterProtocolService.outputs(null,"shipping_advice_transport_feedback",ob_list);
+    var resultData=common.tm_shipping_advice_transport_feedback($,ob_list)
+    var interface_log_map=common.hashMap()
+    logmsg("==========resultData==========" + resultData);
+    logmsg("==========result==========" + result);
+    if(JSON.parse(result).code==200){
+      //调用成功
+      interface_log_map.put("interface_status","10");	//接口状态-正常
+    }else{
+      //调用失败
+      interface_log_map.put("error_message",JSON.parse(result).msg);	//异常信息
+      interface_log_map.put("interface_status","20");	//接口状态-异常
+    }
+    interface_log_map.put("interface_code","shipping_advice_transport_feedback");	//接口代码
+    interface_log_map.put("interface_name","发货通知反馈接口");	//接口描述
+    interface_log_map.put("interface_type","HTTP");	//接口类型
+    interface_log_map.put("external_system","SCP");	//外部系统
+    interface_log_map.put("interface_way","发起");	//接口方式
+    interface_log_map.put("request_data",resultData);	//请求报文
+    interface_log_map.put("response_data",result);	//响应报文
+    $.queryService.insert("tm_interface_log",interface_log_map);
+  }
+}
+//发货通知节点反馈接口
+common.tm_shipping_advice_transport_feedback = function($,datas){
+  logmsg("=======shipping_advice_transport_feedback=======" + datas)
+  var json_data = common.arrayList();
+  datas.forEach(function(data){
+    var line_sql = "select sdl.shipping_advice_refer_id AS shipping_advice_line_no,sdl.lot_no AS lot_no,sum(obl.qty) AS qty from tri_tm_scp_shipping_advice_line sdl left join tri_tm_order_base_line obl on obl.shipping_advice_line_id = sdl.id where obl.order_base_id = '"+ data.id +"' and obl.shipping_advice_refer_id = '"+ data.shipping_advice_refer_id +"' and obl.scp_deleted <> 'Y' group by sdl.shipping_advice_refer_id,sdl.lot_no";
+    var lines = $.queryService.jdbcTemplate.queryForList(line_sql);
+    logmsg("=========line_sql========" + line_sql);
+    logmsg("=========lines========" + lines);
+    var c_map = common.hashMap(
+        "syncIdentifier",'I',  //同步标识
+        "basicOrderSn",data.order_base_no,
+        "bl_no",data.bl_no,
+        "shipping_advice_id",data.shipping_advice_no,
+        "node_status",data.node_status,
+        "node_date",_isNullOrEmpty(data.node_date) ? '' : common.getDateStr(data.node_date),
+        "servprov", _isNullOrEmpty(data.carrier) ? '' : data.carrier,
+        "ship_voyage",data.m_vsl_voy,
+        "ft",data.destination_port_free_date,
+        "plan_pickup_date",_isNullOrEmpty(data.early_pickup_date) ? data.early_pickup_date : common.formatDateTime(common.parseDateTime(data.early_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "etd",_isNullOrEmpty(data.etd) ? data.etd : common.formatDateTime(common.parseDateTime(data.etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "eta",_isNullOrEmpty(data.eta) ? data.eta : common.formatDateTime(common.parseDateTime(data.eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "source_port",_isNullOrEmpty(data.port_of_source_location_name) ? '' : data.port_of_source_location_name,
+        "destination_port",_isNullOrEmpty(data.port_of_dest_location_name) ? '' : data.port_of_dest_location_name,
+        "actual_pickup_date",_isNullOrEmpty(data.actual_pickup_date) ? data.actual_pickup_date : common.formatDateTime(common.parseDateTime(data.actual_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "actual_shipment_time",_isNullOrEmpty(data.actual_shipment_time) ? data.actual_shipment_time : common.formatDateTime(common.parseDateTime(data.actual_shipment_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "actual_sail_time",_isNullOrEmpty(data.actual_sail_time) ? data.actual_sail_time : common.formatDateTime(common.parseDateTime(data.actual_sail_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "actual_arrive_port_time",_isNullOrEmpty(data.actual_arrive_port_time) ? data.actual_arrive_port_time : common.formatDateTime(common.parseDateTime(data.actual_arrive_port_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "attribute1","",
+        "attribute2","",
+        "attribute3","",
+        "attribute4","",
+        "attribute5","",
+        "attribute6","",
+        "attribute7","",
+        "attribute8","",
+        "attribute9","",
+        "attribute10","",
+        "lines",lines //明细信息
+    )
+    json_data.add(c_map)
+  })
+  logmsg("=====发货通知反馈接口参数为========" + json_data)
+  var json = common.toJson(json_data)
+  return json
+}
