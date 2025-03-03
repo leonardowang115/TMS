@@ -791,3 +791,27 @@ function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_lef
 
     return style;
 }
+common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map){
+    var other_shipment_id_list=common.arrayList()
+    var order_release_id_list = $.queryService.select("tm_shipment").eq("shipment_no",shipment_no).findAll("order_release_id")
+    if (order_release_id_list.size()>0){
+        var or_id=order_release_id_list[0].order_release_id
+        if(!common.isNullOrEmpty(or_id)){
+            var shipment_list= $.queryService.select("tm_shipment").eq("order_release_id",or_id).ne("shipment_no",shipment_no).findAll("id")
+            if(shipment_list.size()>0){
+                shipment_list.forEach((function (sp){
+                    other_shipment_id_list.add(sp.id)
+                }))
+            }
+        }
+    }
+    if(other_shipment_id_list.length){
+        var update = $.queryService.createUpdate("tm_shipment").in("id",other_shipment_id_list)
+        for (var k in update_map) {
+            if (k!="current_node"){
+                update.set(k,update_map.get(k))
+            }
+        }
+        update.update();
+    }
+}

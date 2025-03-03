@@ -141,6 +141,10 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
             //记录要更新的运单号
             if(aux.ship_event_code != 'report'){
                 shipment_id_list.add(shipment_list[i].id);
+                if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched'){
+                    //更新节点为派车或者已提空箱时候其他段运单信息也进行同步
+                    common.sync_other_all_lane_shipment_info($,shipment_list[i].shipment_no,update_map)
+                }
             }
             //更新节点为派车或者已提空箱,记录更新日志
             if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched'){
@@ -287,6 +291,34 @@ function tm_ship_event_check_for_layout($,aux,code,rows) {
     if(code=='truck_vehicle_dispatching'){ //派车
         if (common.isNullOrEmpty(aux.truck_no)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.truck_no_not_empty");
+        }else{
+           var truck_list=$.queryService.select("md_vehicle_query").eq("code",aux.truck_no).findAll("id")
+           if(truck_list.length<=0){
+               //新增车牌号
+               var insert_map=common.hashMap()
+               insert_map.put("code",aux.truck_no)
+               insert_map.put("name",aux.truck_no)
+               insert_map.put("is_active","1")
+               insert_map.put("cmbu","1")
+               insert_map.put("tbu","1")
+               insert_map.put("mmbu","1")
+               insert_map.put("esbu","1")
+               $.queryService.insert("md_vehicle_query", insert_map)
+           }
+        }
+        if (common.isNullOrEmpty(aux.driver_name)){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.driver_no_not_empty");
+        }else{
+            var driver_list=$.queryService.select("md_driver_query").eq("name",aux.driver_name).findAll("id")
+            if(driver_list.length<=0){
+                //新增司机
+                var insert_map=common.hashMap()
+                insert_map.put("name",aux.driver_name)
+                insert_map.put("tel",aux.driver_tel)
+                insert_map.put("type","driver")
+                insert_map.put("is_active","1")
+                $.queryService.insert("md_driver_query", insert_map)
+            }
         }
         if (common.isNullOrEmpty(aux.local_etd)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.early_pick_up_date_not_empty");
