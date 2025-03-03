@@ -1566,7 +1566,7 @@ common.tm_shipping_advice_transport_feedback_send = function($,order_base_list,o
   var choice = $.queryService.select("choice").eq("category","ship_event_code").eq("value",ship_event_code).findAll("label");
   var bl_event_code_label = (choice.size()>0) ? choice[0].label : ship_event_code;
   if (_isNullOrEmpty(order_base_list) || order_base_list.length <= 0) {
-    var ob_sql = "select obl.shipping_advice_no,obl.shipping_advice_id,ob.order_base_no,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id where ob.id = '"+ order_base_id +"' and obl.scp_deleted <> 'Y' group by obl.shipping_advice_id,ob.order_base_no,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date";
+    var ob_sql = "select obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id where ob.id = '"+ order_base_id +"' and obl.scp_deleted <> 'Y' group by obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date";
     logmsg("==========ob_sql==========" + ob_sql);
     ob_list = $.queryService.jdbcTemplate.queryForList(ob_sql);
   }else {
@@ -1578,7 +1578,7 @@ common.tm_shipping_advice_transport_feedback_send = function($,order_base_list,o
         ob_gid_str = ob_gid_str + "','" + order_base_list[i].id;
       }
     }
-    var ob_sql = "select obl.shipping_advice_no,obl.shipping_advice_id,ob.order_base_no,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id where ob.id in ('"+ ob_gid_str +"') and obl.scp_deleted <> 'Y' group by obl.shipping_advice_id,ob.order_base_no,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date";
+    var ob_sql = "select obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id where ob.id in ('"+ ob_gid_str +"') and obl.scp_deleted <> 'Y' group by obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date";
     logmsg("==========ob_sql==========" + ob_sql);
     ob_list = $.queryService.jdbcTemplate.queryForList(ob_sql);
   }
@@ -1618,7 +1618,7 @@ common.tm_shipping_advice_transport_feedback = function($,datas){
   logmsg("=======shipping_advice_transport_feedback=======" + datas)
   var json_data = common.arrayList();
   datas.forEach(function(data){
-    var line_sql = "select sdl.shipping_advice_line_no AS shipping_advice_line_no,sdl.lot_no AS lot_no,sum(obl.qty) AS qty from tri_tm_shipping_advice_line sdl left join tri_tm_order_base_line obl on obl.shipping_advice_line_id = sdl.id where obl.order_base_no = "+ data.order_base_no +"' and obl.shipping_advice_id = '"+ data.shipping_advice_id +"' and obl.scp_deleted <> 'Y' group by sdl.shipping_advice_line_no,sdl.lot_no";
+    var line_sql = "select sdl.shipping_advice_refer_id AS shipping_advice_line_no,sdl.lot_no AS lot_no,sum(obl.qty) AS qty from tri_tm_scp_shipping_advice_line sdl left join tri_tm_order_base_line obl on obl.shipping_advice_line_id = sdl.id where obl.order_base_id = '"+ data.id +"' and obl.shipping_advice_refer_id = '"+ data.shipping_advice_refer_id +"' and obl.scp_deleted <> 'Y' group by sdl.shipping_advice_refer_id,sdl.lot_no";
     var lines = $.queryService.jdbcTemplate.queryForList(line_sql);
     logmsg("=========line_sql========" + line_sql);
     logmsg("=========lines========" + lines);
