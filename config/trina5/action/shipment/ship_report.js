@@ -630,9 +630,14 @@ reports.tmCmbuInlandMeandate = function (actionContext, actionData) {
 	var reportService =actionContext.getReportService();
 
 	logmsg("====rows[0].order_type====" + rows[0].order_type);
+	var shipmentLineData = queryService.select("tm_shipment_line").eq("shipment_id",rows[0].id).findAll();
+	var flag = true;
+	if (shipmentLineData.length > 0 && !common.isNullOrEmpty(shipmentLineData[0].shipping_advice_line_id)) {
+		flag = false;//非订单导入
+	}
 	if (rows[0].order_type == '国内组件') {
 		var inlandZujianMeandateData = common.hashMap();
-		if (common.isNullOrEmpty(rows[0].order_base_id)) {
+		if (flag) {
 			var inlandZujianMeandateData = common.getTmInlandZujianMeandate(queryService,reportService,rows);
 		}else {
 			var inlandZujianMeandateData = common.getTmInlandZujianMeandateScp(queryService,reportService,rows);
@@ -640,7 +645,7 @@ reports.tmCmbuInlandMeandate = function (actionContext, actionData) {
 		return new ReportData("inland_zujian", inlandZujianMeandateData.get("zujianHeadData"), inlandZujianMeandateData.get("zujianParas"));
 	}else {
 		var inlandLiaojianMeandateData = common.hashMap();
-		if (common.isNullOrEmpty(rows[0].order_base_id)) {
+		if (flag) {
 			var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandate(queryService,reportService,rows);
 		}else {
 			var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,rows);

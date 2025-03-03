@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2025-03-03T18:00:11 -->
+<!-- 2025-03-03T18:24:06 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="inland_zujian" pageWidth="842" pageHeight="700" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a43608c-5d3b-4b6c-95ac-7defc51d9bb7">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -235,7 +235,7 @@
 			</componentElement>
 			<image>
 				<reportElement x="0" y="1" width="139" height="35" uuid="d533e4c2-c7e6-4075-bdc0-e4ae638ae73d"/>
-				<imageExpression><![CDATA["E:/project/TRINA-5/projects/tms/assets/img/trina_dl.png"]]></imageExpression>
+				<imageExpression><![CDATA["/u01/grea/logwire/projects/assets/img/trina_dl.png"]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="1" y="57" width="776" height="25" uuid="18ee36cc-e04c-49ee-8d41-e10486dd1a4e"/>
