@@ -40,7 +40,7 @@
        <lw-number name="dest_trailer_per" title="目的港拖车单票" titleCode="layout.tm_international_dest_port_rate_page.field.dest_trailer_per" labelWidth="90px" colspan="6" required="false" />
       <lw-empty colspan="24"/> 
 
-      <lw-number name="dest_trailer_fees" title="目的港拖车费用" titleCode="layout.tm_international_dest_port_rate_page.field.dest_trailer_fees" labelWidth="90px" colspan="6" required="false" />
+      <lw-number name="dest_trailer_fees" title="目的港拖车单价" titleCode="layout.tm_international_dest_port_rate_page.field.dest_trailer_fees" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="dest_per_bl" title="目的港单票费用" titleCode="layout.tm_international_dest_port_rate_page.field.dest_per_bl" labelWidth="90px" colspan="6" required="false" />
       <lw-number name="dest_per_container" title="目的港单柜费用" titleCode="layout.tm_international_dest_port_rate_page.field.dest_per_container" labelWidth="90px" colspan="6" required="false" />
       <lw-select name="is_high_speed" title="是否高速" titleCode="layout.tm_international_dest_port_rate_page.field.is_high_speed" labelWidth="90px" colspan="6" category="是否"  required="false"/>
