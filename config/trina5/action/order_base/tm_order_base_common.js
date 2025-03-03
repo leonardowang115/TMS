@@ -4460,7 +4460,7 @@ actions.tm_get_sales_path = function($,namespace, request, response) {
                     "pomPi",key
                 )
                 //调用报关信息同步接口
-                var result=adapterProtocolService.output(null, "get_erp_saels_path", attribute_map);
+                var result=adapterProtocolService.output(null, "get_erp_sales_path", attribute_map);
                 if(result.bizcode==10000){
                     //表示接收成功
                     var obl_id_list=common.hashMap()
