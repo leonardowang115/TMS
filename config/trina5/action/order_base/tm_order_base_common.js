@@ -4449,7 +4449,7 @@ actions.tm_get_sales_path = function($,namespace, request, response) {
     rows.forEach(function (row) {
         ob_id_list.add(row.id)
     })
-    var obl_list= $.queryService.select("tm_order_base_line_query").id("order_base_id",ob_id_list).findAll()
+    var obl_list= $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll()
     if(obl_list.length){
         var obl_gpi_map = obl_list.stream().collect(Collectors.groupingBy(function (item) {
             return item.gpi_no
@@ -4461,14 +4461,16 @@ actions.tm_get_sales_path = function($,namespace, request, response) {
                 )
                 //调用报关信息同步接口
                 var result=adapterProtocolService.output(null, "get_erp_sales_path", attribute_map);
+                logmsg("==返回结果为"+result)
+                result=JSON.parse(result)
                 if(result.bizcode==10000){
                     //表示接收成功
-                    var obl_id_list=common.hashMap()
+                    var obl_id_list=common.arrayList()
                     list.forEach(function (line){
                         obl_id_list.add(line.id)
                     })
                     logmsg("====返回的销售路径为"+result.data.xpathName)
-                    $.queryService.createUpdate("tm_order_base_line_query").id("id",obl_id_list).set("sales_route",result.data.xpathName).update()
+                    $.queryService.createUpdate("tm_order_base_line_query").in("id",obl_id_list).set("sales_route",result.data.xpathName).update()
                 }else{
                     error_message+=result.message;
                 }
