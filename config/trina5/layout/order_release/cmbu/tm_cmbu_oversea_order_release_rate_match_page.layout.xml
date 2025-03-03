@@ -248,7 +248,7 @@
                     <field use="lw-list-label" width="60" name="equipment" title="箱型"/>
                     <field use="lw-list-label" width="160" name="dest_per_container" title="目的港单柜费用"/>
                     <field use="lw-list-label" width="160" name="dest_per_bl" title="目的港单票费用"/>
-                    <field use="lw-list-label" width="160" name="dest_trailer_fees" title="目的港拖车费用"/>
+                    <field use="lw-list-label" width="160" name="dest_trailer_fees" title="目的港拖车单价"/>
                 </list>
                 <paging use="lw-paging" />
             </layout>
