@@ -1,3 +1,7 @@
+function logmsg(msg){
+    common.getLogger("********erp_sales_path.js********").info(msg)
+}
+
 //获取erp销售路径-记录结果日志
 common.tm_get_erp_saels_patt_result = function($,resultData,result){
     logmsg("=====报关信息同步接口请求参数==========" + resultData);
