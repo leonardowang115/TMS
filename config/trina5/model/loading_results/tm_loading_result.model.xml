@@ -3,7 +3,7 @@
     <fields>
        <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
-        <string decimalPlaces="0" length="200" titleCode="model.tm_loading_result.shipment_no" name="shipment_no" nullable="false" primaryKey="false" verboseName="运单号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_loading_result.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
@@ -11,11 +11,11 @@
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
-        <string length="200"  name="lw_pod_id" titleCode="model.tm_loading_result.lw_pod_id" nullable="false" primaryKey="false" verboseName="回单主表id"/> 
+        <string length="200"  name="lw_pod_id" titleCode="model.tm_loading_result.lw_pod_id" nullable="true" primaryKey="false" verboseName="回单主表id"/> 
       <!-- 业务信息 -->
-        <string length="200"  name="shipment_id" titleCode="model.tm_loading_result.shipment_id" nullable="false" primaryKey="false" verboseName="运单id"/>
-        <string length="200"  name="srm_num" titleCode="model.tm_loading_result.srm_num" nullable="false" primaryKey="false" verboseName="上游单据号"/>
-        <string length="200" name="out_no" titleCode="model.tm_loading_result.out_no" nullable="false" primaryKey="false" verboseName="出库单号"/>
+        <string length="200"  name="shipment_id" titleCode="model.tm_loading_result.shipment_id" nullable="true" primaryKey="false" verboseName="运单id"/>
+        <string length="200"  name="srm_num" titleCode="model.tm_loading_result.srm_num" nullable="true" primaryKey="false" verboseName="上游单据号"/>
+        <string length="200" name="out_no" titleCode="model.tm_loading_result.out_no" nullable="true" primaryKey="false" verboseName="出库单号"/>
         <string length="200" name="pallet_no" titleCode="model.tm_loading_result.pallet_no" nullable="true" primaryKey="false" verboseName="上游单据号"/>
         <string length="200" name="so" titleCode="model.tm_loading_result.so" nullable="true" primaryKey="false" verboseName="SO号"/>
         <string length="200" name="so_line" titleCode="model.tm_loading_result.so_line" nullable="true" primaryKey="false" verboseName="SO行号"/>
