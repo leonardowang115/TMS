@@ -159,7 +159,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="110" name="project_size" title="项目容量" titleCode="layout.tm_srm_shipping_advice_search.field.project_size" />
         <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_srm_shipping_advice_search.field.batch_no"/>
         <field use="lw-list-label" width="130" name="pi_number" title="合同号" titleCode="layout.tm_srm_shipping_advice_search.field.pi_number"/>
-        <!-- <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_srm_shipping_advice_search.field.new_ac_set"/> -->
+        <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_srm_shipping_advice_search.field.new_ac_set"/>
         <field use="lw-list-label" width="120" name="shipping_method_label" title="运输方式" titleCode="layout.tm_srm_shipping_advice_search.field.shipping_method_label"/>
         <field use="lw-list-label" width="120" name="incoterm" title="贸易条款" titleCode="layout.tm_srm_shipping_advice_search.field.incoterm"/>
         <field use="lw-list-label" width="150" name="port_of_loading_name" title="起运港" titleCode="layout.tm_srm_shipping_advice_search.field.port_of_loading_name"/>
