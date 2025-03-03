@@ -21,7 +21,7 @@ var FillPatternType=Java.type("org.apache.poi.ss.usermodel.FillPatternType")
 common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,interfaceName,jsonData,response,external_system){
   $.doInNewThreadWithoutResult(function() {
     var interfaceLogMap = common.hashMap();
-    if(response.code == "200"){//调用成功
+    if(response.code == "200" || response.bizcode == 10000){//调用成功
         interfaceLogMap.put("interface_status", "10");
     }else{
         //调用失败
