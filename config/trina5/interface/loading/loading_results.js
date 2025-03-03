@@ -10,7 +10,7 @@ httpHandlers.loading_results= {
         var jsonText;//接收参数
         //返回报文map
         var respData = common.hashMap()
-       try {
+      try {
          $.doInNewTransaction(function (status) {
             //获取上游IPAAS传输过来的装车结果信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -24,7 +24,8 @@ httpHandlers.loading_results= {
             var hRepeatMap = {};
 
             //=========获取json中的参数============
-            if (common.isNullOrEmptyNew(head.syncIdentifier)) { throw "同步标识不能为空";} 
+            if (common.isNullOrEmptyNew(head.syncIdentifier)) { throw "同步标识不能为空";}
+            logger.info("================"+common.isNullOrEmptyNew(head.shipmentNo))
             if(common.isNullOrEmptyNew(head.shipmentNo)){
                if(common.isNullOrEmptyNew(head.distributionMode)){ throw "运单号为空时，配送方式不能为空"; }
                if(common.isNullOrEmptyNew(head.executeBu)){ throw "运单号为空时，BU不能为空";}

@@ -46,7 +46,9 @@ common.isNullOrEmptyNew = function (val) {
         return true
       } else if (val == null) {
         return true
-      } else {
+      } else if (val == "") {
+        return true
+      }else {
         if (val instanceof String && val.trim().length() == 0) {
           return true
         } else {
