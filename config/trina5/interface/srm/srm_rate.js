@@ -274,8 +274,6 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
          throw "失效时间不能为空";
       }else if(common.isNullOrEmptyNew(map.executeBu)){
          throw "事业部不能为空";
-      }else if(common.isNullOrEmptyNew(map.rateType)){
-         throw "费率类型不能为空";
       }else if(common.isNullOrEmptyNew(map.quotationForm)){
          throw "报价方式不能为空"
       }else if(common.isNullOrEmptyNew(map.rateStatus)){
