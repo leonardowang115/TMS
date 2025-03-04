@@ -518,7 +518,7 @@ tasks.tmGetPodFromCmsTask = function($, taskContext, args) {
             interface_log_map.put("interface_way","发起");	//接口方式
             interface_log_map.put("request_data",json);	//请求报文
             interface_log_map.put("response_data",result_json);	//响应报文
-            $.queryService.insert("tm_cms_interface_log",interface_log_map);
+            $.queryService.insert("tm_interface_log",interface_log_map);
         }else {
             interface_log_map.put("error_message","无请求数据");	//异常信息
             interface_log_map.put("interface_status","10");	//接口状态-异常
@@ -529,7 +529,7 @@ tasks.tmGetPodFromCmsTask = function($, taskContext, args) {
             interface_log_map.put("interface_way","发起");	//接口方式
             interface_log_map.put("request_data","");	//请求报文
             interface_log_map.put("response_data","");	//响应报文
-            $.queryService.insert("tm_cms_interface_log",interface_log_map);
+            $.queryService.insert("tm_interface_log",interface_log_map);
         }
     } catch (e) {
         interface_log_map.put("error_message",e);	//异常信息
@@ -541,7 +541,7 @@ tasks.tmGetPodFromCmsTask = function($, taskContext, args) {
         interface_log_map.put("interface_way","发起");	//接口方式
         interface_log_map.put("request_data","调用失败");	//请求报文
         interface_log_map.put("response_data","");	//响应报文
-        $.queryService.insert("tm_cms_interface_log",interface_log_map);
+        $.queryService.insert("tm_interface_log",interface_log_map);
     }
 }
 
