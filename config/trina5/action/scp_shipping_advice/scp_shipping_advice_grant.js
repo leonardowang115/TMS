@@ -1051,11 +1051,11 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
             product_type = type_check_map.get(linesData[i].product_code); //产品-产品类型
           }
           if (product_type == "料件") {
-            throw '发货通知['+ linesData[i].shipping_advice_no +']的产品['+ linesData[i].product_code +']的产品类型不是组件，不能按车次发放'
+            throw '发货通知['+ linesData[i].shipping_advice_refer_id +']的产品['+ linesData[i].product_code +']的产品类型不是组件，不能按车次发放'
           }
         }else {
           if (linesData[i].product_type.indexOf("料件")>=0) {
-            throw '发货通知['+ linesData[i].shipping_advice_no +']的产品['+ linesData[i].product_code +']的产品类型不是组件，不能按车次发放'
+            throw '发货通知['+ linesData[i].shipping_advice_refer_id +']的产品['+ linesData[i].product_code +']的产品类型不是组件，不能按车次发放'
           }
         }
         // 组件无柜号不能发放
