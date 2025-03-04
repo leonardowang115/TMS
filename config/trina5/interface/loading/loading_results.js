@@ -53,12 +53,13 @@ httpHandlers.loading_results= {
             podMap.put("truck_no",common.isNullOrEmptyNew(head.truckNo)==true?"":head.truckNo);//车牌
             podMap.put("driver_name",common.isNullOrEmptyNew(head.driverName)==true?"":head.driverName); //司机姓名
             podMap.put("driver_tel",common.isNullOrEmptyNew(head.driveTel)==true?"":head.driveTel); //司机电话
-            podMap.put("attribute1",head.attribute1); //备用字段
-            podMap.put("attribute2",head.attribute2); //备用字段
-            podMap.put("attribute3",head.attribute3);//备用字段
+            podMap.put("attribute1",common.isNullOrEmptyNew(head.attribute1)==true?"":head.attribute1); //备用字段
+            podMap.put("attribute2",common.isNullOrEmptyNew(head.attribute2)==true?"":head.attribute2); //备用字段
+            podMap.put("attribute3",common.isNullOrEmptyNew(head.attribute3)==true?"":head.attribute3);//备用字段
 
           var DataList = head.data;//明细数据
           DataList.forEach(function(row){
+            var newHeadMap = common.hashMap();
             //无TMS运单号时,必填: 供应商包运;
             if(common.isNullOrEmptyNew(row.outNo)){ throw "出库单号不能为空";}
             if(common.isNullOrEmptyNew(row.palletNO)){  throw "上游单据号不能为空"; }
@@ -76,21 +77,23 @@ httpHandlers.loading_results= {
             }           
            //===========更新标识信息，业务判断============
             //1、出来回单信息表
-            podMap.put("pod_no",row.outNo); //回单信息
-            podMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName); //始发地
-            podMap.put("dest_location_name",row.sourceLocationDetail); //目的地
+            newHeadMap.put("pod_no",row.outNo); //回单信息
+            newHeadMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName); //始发地
+            newHeadMap.put("dest_location_name",row.sourceLocationDetail); //目的地
+            newHeadMap.putAll(podMap);
             var podId,pod_count=0;
             var podDate = $.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).findAll("id","sign_status");
             //先插入签收回单表
             if(podDate.size()==0){
-               $.queryService.insert("tm_lw_pod",podMap);
-               podId = podMap.id;//获取id
+               $.queryService.insert("tm_lw_pod",newHeadMap);
+               podId = newHeadMap.id;//获取id
             }else{
                podId= podDate.get(0).id;
                if(podDate.get(0).sign_status!=null && podDate.get(0).sign_status!=""){
                   throw "运单"+head.shipmentNo+"已经开始签收中,无法调整"
                 }
-               $.queryService.createUpdate("tm_lw_pod").set(podMap).eq("pod_no", row.outNo).update(); 
+                //logger.info("111============="+newHeadMap)
+               $.queryService.createUpdate("tm_lw_pod").set(newHeadMap).eq("pod_no", row.outNo).update(); 
             }
             logger.info("podId=============="+podId)
             //2、出来签收托盘信息表
@@ -186,8 +189,7 @@ httpHandlers.loading_results= {
      common.insertInterfaceLogCommon ($,"tm_interface_log","loading_results"," WMS装车结果反馈TMS接口",jsonText,respData,"WMS")
     }
 }
-httpHandlers.loading_results.user = "DEFAULT.ADMIN"
-httpHandlers.loading_results.transaction = true
+
 
  /* 暂时不用头信息===
    gkMap.put("shipment_no",row.shipmentNo); //运单号
