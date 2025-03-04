@@ -20,6 +20,8 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
           var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).find();
         if(rateList ==null){ 
             lines.forEach(function(aux){
+                aux.put("equipment",row.equipment);
+                aux.put("equipment_id",row.equipment_id);
                 if(aux.cost_type == "目的港拖车单票"){ 
                     row.put("dest_trailer_per", aux.price)
                 }else if(aux.cost_type == "目的港拖车单价"){ 
@@ -36,10 +38,16 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
             var coatist = $.queryService.select("tm_basic_line_rate").eq("basic_rate_id",rateList.id).findAll();
             var lineMap = common.hashMap();
             coatist.forEach(function(aux){
+                aux.put("equipment",row.equipment);
+                aux.put("equipment_id",row.equipment_id); 
                lineMap.put(aux.cost_type,aux);
             })
            //更新明细数据
-            lines.forEach(function(self){     
+            lines.forEach(function(self){    
+                self.put("equipment",row.equipment);
+                self.put("equipment_id",row.equipment_id); 
+                totleMap.put("equipment", row.equipment);
+                totleMap.put("equipment_id", row.equipment_id);
                 if(self.cost_type=="目的港拖车单票"){
                     if (lineMap.get("目的港拖车单票").cost_type!=self.cost_type) {
                         totleMap.put("dest_trailer_per", self.price);
@@ -99,7 +107,7 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
             $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
             }
         if (lineUpdateL.length > 0) {
-            $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1");
+            $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1","equipment","equipment_id");
         }
       }
 }
@@ -127,6 +135,8 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
           var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).find();
         if(rateList ==null){ 
             lines.forEach(function(aux){
+                aux.put("equipment",row.equipment);
+                aux.put("equipment_id",row.equipment_id);
                 if(aux.cost_type == "海运费单价"){ row.put("sea_container_fees", aux.price)
                 }else if(aux.cost_type == "海运单票费用"){ row.put("sea_vote_fees", aux.price)
                 }else if(aux.cost_type == "空运费"){ row.put("air_unit_price", aux.price)
@@ -144,10 +154,16 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
             var coatist = $.queryService.select("tm_basic_line_rate").eq("basic_rate_id",rateList.id).findAll();
             var lineMap = common.hashMap();
             coatist.forEach(function(aux){
+                aux.put("equipment",row.equipment);
+                aux.put("equipment_id",row.equipment_id); 
                lineMap.put(aux.cost_type,aux);
             })
            //更新明细数据
-            lines.forEach(function(self){                
+            lines.forEach(function(self){    
+                self.put("equipment",row.equipment);
+                self.put("equipment_id",row.equipment_id);   
+                totleMap.put("equipment", row.equipment);
+                totleMap.put("equipment_id", row.equipment_id);          
                 if(self.cost_type=="海运费单价"){
                     if (lineMap.get("海运费单价").cost_type!=self.cost_type) {
                         totleMap.put("sea_container_fees", self.price);
@@ -272,7 +288,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
             $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
             }
         if (lineUpdateL.length > 0) {
-            $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1");
+            $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1","equipment","equipment_id");
         }
       }
 }
@@ -301,6 +317,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
           var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).find();
           if(rateList ==null){
                 lines.forEach(function(aux){
+                    aux.put("equipment",row.equipment);
+                    aux.put("equipment_id",row.equipment_id);
                     if(aux.cost_type == "报关费"){ row.put("customs_charges", aux.price)
                     }else if(aux.cost_type == "THC"){ row.put("thc", aux.price)
                     }else if(aux.cost_type == "订舱费"){ row.put("booking_fees", aux.price)
@@ -321,10 +339,16 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
             var coatist = $.queryService.select("tm_basic_line_rate").eq("basic_rate_id",rateList.id).findAll();
             var lineMap = common.hashMap();
             coatist.forEach(function(aux){
+                aux.put("equipment",row.equipment);
+                aux.put("equipment_id",row.equipment_id); 
                lineMap.put(aux.cost_type,aux);
             })
            //更新明细数据
-            lines.forEach(function(self){                
+            lines.forEach(function(self){  
+                self.put("equipment",row.equipment);
+                self.put("equipment_id",row.equipment_id);  
+                totleMap.put("equipment", row.equipment);
+                totleMap.put("equipment_id", row.equipment_id);             
                 if(self.cost_type=="报关费"){
                     if (lineMap.get("报关费").cost_type!=self.cost_type) {
                         totleMap.put("customs_charges", self.price);
@@ -486,7 +510,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
             $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
             }
         if (lineUpdateL.length > 0) {
-            $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1");
+            $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1","equipment","equipment_id");
         }
       }
 }
