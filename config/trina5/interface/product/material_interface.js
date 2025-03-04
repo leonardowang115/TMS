@@ -158,15 +158,15 @@ tasks.get_product_family = function($){
             $.queryService.batchUpdate("md_product",update_product_list,"name","is_active","description","width","height","weight","category1");
         }
         //设置接口状态为正常
-        interface_log_map.put("interface_status","10");	//接口状态-正常
-    }else{
-        //调用失败
-        //设置异常信息和接口状态为异常
-        interface_log_map.put("error_message",returnToken.msg);	//异常信息
-        interface_log_map.put("interface_status","20");	//接口状态-异常
+        // interface_log_map.put("interface_status","10");	//接口状态-正常
+    // }else{
+    //     //调用失败
+    //     //设置异常信息和接口状态为异常
+    //     interface_log_map.put("error_message",returnToken.msg);	//异常信息
+    //     interface_log_map.put("interface_status","20");	//接口状态-异常
     }
     //插入接口日志
-    common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","product_family","PBI产品族",product_family_json,interface_log_map,"PBI")
+    common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","product_family","PBI产品族",product_family_json,JSON.parse(returnToken),"PBI")
 
 }
 
@@ -244,8 +244,7 @@ tasks.get_erp_material = function($){
         interface_log_map.put("interface_status","20");	//接口状态-异常
     }
     // 记录接口调用日志
-    common.insertInterfaceLogCommon ($,"tm_erp_interface_log","material_distribution","获取erpA-物料",erp_json,interface_log_map,"ERP")
-
+    common.insertInterfaceLogCommon ($,"tm_erp_interface_log","material_distribution","获取erpA-物料",erp_json,JSON.parse(returnToken),"ERP")
 }
 
 common.get_erp_material_request = function ($, datas) {

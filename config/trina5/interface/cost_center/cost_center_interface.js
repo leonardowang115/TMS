@@ -28,14 +28,15 @@ tasks.get_cost_center = function($) {
         logmsg("-----组装的参数为----" + erp_data_map);
         var returnToken = $.getSpringBean("AdapterProtocolService").output(null, "cost_center_interface", erp_data_map);
         // 记录第1页成本中心查询结果
-        logmsg("-----接口返回结果为-----" + returnToken);
-        if (!returnToken) {
-            logmsg("Error: returnToken is null or undefined");
-            return;
-        }
+        logmsg("-----接口返回结果为-----" + returnToken)
         var totalPages = JSON.parse(returnToken).total_pages;
         logmsg("---------总页数为-----" + totalPages);
-         var datas = JSON.parse(returnToken).data
+        if(totalPages==0){
+            logmsg("ERP成本中心接口返回结果为空，结束");
+            common.insertInterfaceLogCommon ($,"tm_erp_interface_log","cost_center_interface","ERP成本中心接口",common.toJson(erp_data_map),JSON.parse(returnToken),"ERP")
+            return;
+        }
+        var datas = JSON.parse(returnToken).data
         if(totalPages<=1){
             datas.forEach(function (data) {
                 logmsg("------当前数据为--------" +common.toJson(data))
@@ -163,7 +164,7 @@ tasks.get_cost_center = function($) {
             }
 
         }
-        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","cost_center_interface","ERP成本中心接口",erp_data_map,interface_log_map,"ERP")
+        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","cost_center_interface","ERP成本中心接口",common.toJson(erp_data_map),JSON.parse(returnToken),"ERP")
 
     } catch (error) {
         logmsg("Error in cost_center: " + error.message);
