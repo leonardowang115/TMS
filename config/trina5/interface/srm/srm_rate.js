@@ -254,7 +254,7 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
          throw "SRM唯一标识不能为空";
       } else if(common.isNullOrEmptyNew(map.rateGeoDesc)){
          throw "标号不能为空";
-      }else if(map.rateName!= mjMap.get("国际起运港港杂费")){
+      }else if(map.rateName!= mjMap.get("国际起运港港杂费") && map.rateName!= mjMap.get("国际拖车费率")){
          if(common.isNullOrEmptyNew(map.carrierCode)){
             throw "承运商Code不能为空";
          }
