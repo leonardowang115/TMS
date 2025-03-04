@@ -322,9 +322,7 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
           }
           
       }else if(map.rateName==  mjMap.get("国际起运港港杂费")){
-         if(common.isNullOrEmptyNew(map.equipmentId)){
-            throw "箱型ID不能为空";
-          }else if(common.isNullOrEmptyNew(map.equipment)){
+         if(common.isNullOrEmptyNew(map.equipment)){
             throw "箱型不能为空";
           }else if(common.isNullOrEmptyNew(map.portOfSourceLocationId)){
             throw "起运港ID不能为空";

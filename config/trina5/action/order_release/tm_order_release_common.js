@@ -891,10 +891,10 @@ actions.order_release_delete = function($,namespace, request, response) {
                         // 未发放
                         $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("status","release_cancel").update();
                 }else{
-                    if (select_obl_list[0].released_sum.toString() == select_obl_list[0].qty_sum.toString()) {
+                    if (select_obl_list[0].released_sum == select_obl_list[0].qty_sum) {
                         // 全部发放
                         $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].qty_sum).set("unreleased_qty",0).set("status","released").update();
-                    }else if (select_obl_list[0].unreleased_sum.toString() == select_obl_list[0].qty_sum.toString()) {
+                    }else if (select_obl_list[0].unreleased_sum == select_obl_list[0].qty_sum) {
                         // 未发放
                         $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].released_sum).set("unreleased_qty",select_obl_list[0].unreleased_sum).set("status","release_cancel").update();
                     }else {
