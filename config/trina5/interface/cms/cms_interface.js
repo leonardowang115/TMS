@@ -375,7 +375,7 @@ tasks.tmGetPodFromCmsTask = function($, taskContext, args) {
     try {
         var datas = common.tmSelectDataGetPodFromCms($, list);
 
-        if (!_isNullOrEmpty(datas)) {
+        if (!common.isNullOrEmpty(datas)) {
             var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
             var result_json=adapterProtocolService.outputs(null,"getPodFromCms",datas);
             var json = common.buildJsonGetPodFromCms($,datas)
@@ -411,7 +411,7 @@ tasks.tmGetPodFromCmsTask = function($, taskContext, args) {
                     logmsg("============address===" +address);
                     var image_group = '';
                     var error_msg = result_data11.ERROR_MSG;
-                    if (!_isNullOrEmpty(address)) {
+                    if (!common.isNullOrEmpty(address)) {
                         logmsg("============address==222=" + address);
                         // var address_date = JSON.parse(address)
                         address.forEach(function (image_url){
