@@ -302,8 +302,8 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 .eq("equipment",order_release.equipment)
                 .eq("head__rate_name","国内陆运费率")
                 .eq("head__rate_status","1")
-                .eq("head__source_location_city",order_release.source_location_city)
-                .eq("head__dest_location_city",order_release.dest_location_city)
+                .eq("head__source_location_city",common.get_real_city($,order_release.source_location_city))
+                .eq("head__dest_location_city",common.get_real_city($,order_release.dest_location_city))
                 .eq("head__execute_bu",order_release.execute_bu)
                 .le("head__effective_date",order_release.early_pickup_date)
                 .ge("head__expiration_date",order_release.early_pickup_date)
@@ -395,8 +395,8 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 rate_list=$.queryService.select("tm_basic_rate_line_with_head")
                     .eq("equipment",order_release.equipment)
                     .eq("head__rate_name","国内陆运费率")
-                    .eq("head__source_location_city",order_release.source_location_city)
-                    .eq("head__dest_location_city",order_release.dest_location_city)
+                    .eq("head__source_location_city",common.get_real_city($,order_release.source_location_city))
+                    .eq("head__dest_location_city",common.get_real_city($,order_release.dest_location_city))
                     .eq("head__execute_bu",order_release.execute_bu)
                     .le("head__effective_date",order_release.early_pickup_date)
                     .ge("head__expiration_date",order_release.early_pickup_date)
@@ -1751,7 +1751,7 @@ common.tm_city_to_city_rate_mate = function ($,order_release){
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
-        .eq("head__source_location_city",source_location_city)
+        .eq("head__source_location_city",common.get_real_city($,source_location_city))
         .eq("head__dest_location_city",dest_location_city)
         .le("head__effective_date",order_release.early_pickup_date)
         .ge("head__expiration_date",order_release.early_pickup_date)
@@ -1776,7 +1776,7 @@ common.tm_city_to_city_zx_rate_mate = function ($,order_release){
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
-        .eq("head__source_location_city",source_location_city)
+        .eq("head__source_location_city",common.get_real_city($,source_location_city))
         .eq("head__dest_location_city",dest_location_city)
         .eq("head__channel",'直销')
         .le("head__effective_date",order_release.early_pickup_date)
@@ -1802,7 +1802,7 @@ common.tm_city_to_city_fx_rate_mate = function ($,order_release){
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
-        .eq("head__source_location_city",source_location_city)
+        .eq("head__source_location_city",common.get_real_city($,source_location_city))
         .eq("head__dest_location_city",dest_location_city)
         .eq("head__channel",'分销')
         .le("head__effective_date",order_release.early_pickup_date)
@@ -2382,4 +2382,9 @@ common.get_tm_basic_rate=function ($,rate_list){
         show_rate_list=$.queryService.select("tm_basic_rate_query").in("id",rate_id_list).findAll()
     }
     return show_rate_list
+}
+/*获取所属城市*/
+common.get_real_city=function ($,city){
+   var city_list= $.queryService.select("md_division_query").eq("division_type","district").eq("name",city).findAll("city")
+   return city_list.size()>0?city_list[0].city:city
 }
