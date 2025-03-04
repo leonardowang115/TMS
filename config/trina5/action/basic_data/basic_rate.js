@@ -36,12 +36,12 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
             var coatist = $.queryService.select("tm_basic_line_rate").eq("basic_rate_id",rateList.id).findAll();
             var lineMap = common.hashMap();
             coatist.forEach(function(aux){
-               lineMap.put(aux.equipment,aux);
+               lineMap.put(aux.cost_type,aux);
             })
            //更新明细数据
-            lines.forEach(function(self){                
-                if(self.equipment=="目的港拖车单票"){
-                    if (lineMap.get("目的港拖车单票").equipment!=self.equipment) {
+            lines.forEach(function(self){     
+                if(self.cost_type=="目的港拖车单票"){
+                    if (lineMap.get("目的港拖车单票").cost_type!=self.cost_type) {
                         totleMap.put("dest_trailer_per", self.price);
                         lineInsertL.add(self);
                     }else { 
@@ -53,8 +53,8 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
                     }
                 }
                
-             if(self.equipment=="目的港拖车单价"){  
-                if (lineMap.get("目的港拖车单价").equipment!=self.equipment) {
+             if(self.cost_type=="目的港拖车单价"){  
+                if (lineMap.get("目的港拖车单价").cost_type!=self.cost_type) {
                     totleMap.put("dest_trailer_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -65,8 +65,8 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
                     lineUpdateL.add(lineMap.get("目的港拖车单价"));
                 }
               }
-              if(self.equipment=="目的港单票费用"){  
-                if (lineMap.get("目的港单票费用").equipment!=self.equipment) {
+              if(self.cost_type=="目的港单票费用"){  
+                if (lineMap.get("目的港单票费用").cost_type!=self.cost_type) {
                     totleMap.put("dest_per_bl", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -78,8 +78,8 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
                 }
              }
     
-             if(self.equipment=="目的港单柜费用"){  
-                if (lineMap.get("目的港单柜费用").equipment!=self.equipment) {
+             if(self.cost_type=="目的港单柜费用"){  
+                if (lineMap.get("目的港单柜费用").cost_type!=self.cost_type) {
                     totleMap.put("dest_per_container", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -144,12 +144,12 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
             var coatist = $.queryService.select("tm_basic_line_rate").eq("basic_rate_id",rateList.id).findAll();
             var lineMap = common.hashMap();
             coatist.forEach(function(aux){
-               lineMap.put(aux.equipment,aux);
+               lineMap.put(aux.cost_type,aux);
             })
            //更新明细数据
             lines.forEach(function(self){                
-                if(self.equipment=="海运费单价"){
-                    if (lineMap.get("海运费单价").equipment!=self.equipment) {
+                if(self.cost_type=="海运费单价"){
+                    if (lineMap.get("海运费单价").cost_type!=self.cost_type) {
                         totleMap.put("sea_container_fees", self.price);
                         lineInsertL.add(self);
                     }else { 
@@ -161,8 +161,8 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                     }
                 }
                
-             if(self.equipment=="海运单票费用"){  
-                if (lineMap.get("海运单票费用").equipment!=self.equipment) {
+             if(self.cost_type=="海运单票费用"){  
+                if (lineMap.get("海运单票费用").cost_type!=self.cost_type) {
                     totleMap.put("sea_vote_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -173,8 +173,8 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                     lineUpdateL.add(lineMap.get("海运单票费用"));
                 }
               }
-              if(self.equipment=="空运费"){  
-                if (lineMap.get("空运费").equipment!=self.equipment) {
+              if(self.cost_type=="空运费"){  
+                if (lineMap.get("空运费").cost_type!=self.cost_type) {
                     totleMap.put("air_unit_price", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -186,8 +186,8 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                 }
              }
     
-             if(self.equipment=="空运单票费用"){  
-                if (lineMap.get("空运单票费用").equipment!=self.equipment) {
+             if(self.cost_type=="空运单票费用"){  
+                if (lineMap.get("空运单票费用").cost_type!=self.cost_type) {
                     totleMap.put("air_single_vote", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -199,8 +199,8 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                 }
              }
             
-             if(self.equipment=="国际陆运单柜费用"){  
-                if (lineMap.get("国际陆运单柜费用").equipment!=self.equipment) {
+             if(self.cost_type=="国际陆运单柜费用"){  
+                if (lineMap.get("国际陆运单柜费用").cost_type!=self.cost_type) {
                     totleMap.put("land_unit_price", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -212,8 +212,8 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                 }
              }
     
-             if(self.equipment=="国际陆运单票费用"){  
-                if (lineMap.get("国际陆运单票费用").equipment!=self.equipment) {
+             if(self.cost_type=="国际陆运单票费用"){  
+                if (lineMap.get("国际陆运单票费用").cost_type!=self.cost_type) {
                     totleMap.put("land_single_vote", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -225,8 +225,8 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                 }
             }
     
-            if(self.equipment=="国际铁路单柜费用"){  
-                if (lineMap.get("国际铁路单柜费用").equipment!=self.equipment) {
+            if(self.cost_type=="国际铁路单柜费用"){  
+                if (lineMap.get("国际铁路单柜费用").cost_type!=self.cost_type) {
                     totleMap.put("rail_unit_price", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -238,8 +238,8 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                 }
             }
     
-            if(self.equipment=="国际铁路单票费用"){  
-                if (lineMap.get("国际铁路单票费用").equipment!=self.equipment) {
+            if(self.cost_type=="国际铁路单票费用"){  
+                if (lineMap.get("国际铁路单票费用").cost_type!=self.cost_type) {
                     totleMap.put("rail_single_vote", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -251,8 +251,8 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                 }
             }
     
-            if(self.equipment=="操作费"){  
-                if (lineMap.get("操作费").equipment!=self.equipment) {
+            if(self.cost_type=="操作费"){  
+                if (lineMap.get("操作费").cost_type!=self.cost_type) {
                     totleMap.put("operation_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -321,12 +321,12 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
             var coatist = $.queryService.select("tm_basic_line_rate").eq("basic_rate_id",rateList.id).findAll();
             var lineMap = common.hashMap();
             coatist.forEach(function(aux){
-               lineMap.put(aux.equipment,aux);
+               lineMap.put(aux.cost_type,aux);
             })
            //更新明细数据
             lines.forEach(function(self){                
-                if(self.equipment=="报关费"){
-                    if (lineMap.get("报关费").equipment!=self.equipment) {
+                if(self.cost_type=="报关费"){
+                    if (lineMap.get("报关费").cost_type!=self.cost_type) {
                         totleMap.put("customs_charges", self.price);
                         lineInsertL.add(self);
                     }else { 
@@ -338,8 +338,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                     }
                 }
                
-             if(self.equipment=="THC"){  
-                if (lineMap.get("THC").equipment!=self.equipment) {
+             if(self.cost_type=="THC"){  
+                if (lineMap.get("THC").cost_type!=self.cost_type) {
                     totleMap.put("thc", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -350,8 +350,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                     lineUpdateL.add(lineMap.get("THC"));
                 }
               }
-              if(self.equipment=="订舱费"){  
-                if (lineMap.get("订舱费").equipment!=self.equipment) {
+              if(self.cost_type=="订舱费"){  
+                if (lineMap.get("订舱费").cost_type!=self.cost_type) {
                     totleMap.put("booking_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -363,8 +363,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
              }
     
-             if(self.equipment=="文件费"){  
-                if (lineMap.get("文件费").equipment!=self.equipment) {
+             if(self.cost_type=="文件费"){  
+                if (lineMap.get("文件费").cost_type!=self.cost_type) {
                     totleMap.put("doc_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -376,8 +376,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
              }
             
-             if(self.equipment=="封志"){  
-                if (lineMap.get("封志").equipment!=self.equipment) {
+             if(self.cost_type=="封志"){  
+                if (lineMap.get("封志").cost_type!=self.cost_type) {
                     totleMap.put("seal_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -389,8 +389,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
              }
     
-             if(self.equipment=="VGM"){  
-                if (lineMap.get("VGM").equipment!=self.equipment) {
+             if(self.cost_type=="VGM"){  
+                if (lineMap.get("VGM").cost_type!=self.cost_type) {
                     totleMap.put("vgm", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -402,8 +402,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
             }
     
-            if(self.equipment=="舱单费"){  
-                if (lineMap.get("舱单费").equipment!=self.equipment) {
+            if(self.cost_type=="舱单费"){  
+                if (lineMap.get("舱单费").cost_type!=self.cost_type) {
                     totleMap.put("manifest_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -415,8 +415,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
             }
     
-            if(self.equipment=="安保费"){  
-                if (lineMap.get("安保费").equipment!=self.equipment) {
+            if(self.cost_type=="安保费"){  
+                if (lineMap.get("安保费").cost_type!=self.cost_type) {
                     totleMap.put("security_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -428,8 +428,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
             }
     
-            if(self.equipment=="港杂费"){  
-                if (lineMap.get("港杂费").equipment!=self.equipment) {
+            if(self.cost_type=="港杂费"){  
+                if (lineMap.get("港杂费").cost_type!=self.cost_type) {
                     totleMap.put("port_charges", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -441,8 +441,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
             }
     
-            if(self.equipment=="进场费"){  
-                if (lineMap.get("进场费").equipment!=self.equipment) {
+            if(self.cost_type=="进场费"){  
+                if (lineMap.get("进场费").cost_type!=self.cost_type) {
                     totleMap.put("slotting_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -453,8 +453,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                     lineUpdateL.add(lineMap.get("进场费"));
                 }
             }
-            if(self.equipment=="单柜费用"){  
-                if (lineMap.get("单柜费用").equipment!=self.equipment) {
+            if(self.cost_type=="单柜费用"){  
+                if (lineMap.get("单柜费用").cost_type!=self.cost_type) {
                     totleMap.put("per_container_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -465,8 +465,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                     lineUpdateL.add(lineMap.get("单柜费用"));
                 }
             }
-            if(self.equipment=="单票费用"){  
-                if (lineMap.get("单票费用").equipment!=self.equipment) {
+            if(self.cost_type=="单票费用"){  
+                if (lineMap.get("单票费用").cost_type!=self.cost_type) {
                     totleMap.put("per_vote_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
