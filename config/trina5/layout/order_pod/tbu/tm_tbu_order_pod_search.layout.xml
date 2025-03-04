@@ -73,7 +73,12 @@
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false" enableSelectAll="true">
+    <list use="lw-list" index="true" editColumn="true"  multiple="true" viewColumn="false"  height="300"  enableSelectAll="true">
+       <attribute name="selectedJs">
+            <![CDATA[
+            EventBus.$emit('line.refresh');
+          ]]>
+        </attribute>
         <field name="pod_no" title="出库单号" titleCode="layout.tm_tbu_order_pod_search.field.pod_no" use="lw-list-label" width="150"/>
         <field name="shipment_no" title="运单号" titleCode="layout.tm_tbu_order_pod_search.field.shipment_no" use="lw-list-label" width="150"/>
         <field name="servprov_name" title="承运商" titleCode="layout.tm_tbu_order_pod_search.field.servprov_name" use="lw-list-label"   required="true" width="100" />
@@ -127,8 +132,8 @@
                 <div use="lw-row">
                     <layout name="tm_tbu_pallet_pod_search" use="lw-inner-search" query="tm_tbu_order_pallet_query" datasetName="detailData" colspan="16">
                         <list name="detailData" use="lw-list" multiple="false" index="false" title="签收" titleCode="model.tm_tbu_order_pod_search.detailData" viewColumn="false" editColumn="false" datasetName="detailData" height="380">
-                             <field use="lw-list-label" width="100" name="product_code" title="料号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.product_code"/>
-                            <field use="lw-list-label" width="100" name="product_name" title="货物名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.product_name"/>
+                            <field use="lw-list-label" width="120" name="product_code" title="料号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.product_code"/>
+                            <field use="lw-list-label" width="120" name="product_name" title="货物名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.product_name"/>
                             <field use="lw-list-label" width="100" name="qty" title="出库数量" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.qty"/>
                             <field use="lw-list-number" width="100" name="this_qty" title="本次签收数量" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.this_qty"  dynamic="true" >
                               <attribute name="columnStyleJs">
@@ -155,16 +160,16 @@
                                     ]]>
                                 </attribute>
                             </field>
-                            <field use="lw-list-label" width="100" name="pallet_no" title="托盘号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.pallet_no"/>
-                            <field use="lw-list-label" width="100" name="source_location_name" title="提货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.source_location_name"/>
-                            <field use="lw-list-label" width="100" name="source_location_detail" title="提货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.source_location_detail"/>
-                            <field use="lw-list-label" width="100" name="dest_location_name" title="收货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.dest_location_name"/>
-                            <field use="lw-list-label" width="100" name="dest_location_detail" title="收货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.dest_location_detail"/>
-                            <field use="lw-list-label" width="90" name="total_weight" title="毛重" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.total_weight" />
-                            <field use="lw-list-label" width="90" name="volume_per_pallet" title="体积" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.volume_per_pallet"/>
-                            <field use="lw-list-label" width="90" name="length" title="长" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.length"/>
-                            <field use="lw-list-label" width="90" name="width" title="宽" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.width"/>
-                            <field use="lw-list-label" width="90" name="height" title="高" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.height"/> 
+                            <field use="lw-list-label" width="120" name="pallet_no" title="托盘号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.pallet_no"/>
+                            <field use="lw-list-label" width="120" name="source_location_name" title="提货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.source_location_name"/>
+                            <field use="lw-list-label" width="150" name="source_location_detail" title="提货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.source_location_detail"/>
+                            <field use="lw-list-label" width="120" name="dest_location_name" title="收货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.dest_location_name"/>
+                            <field use="lw-list-label" width="150" name="dest_location_detail" title="收货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.dest_location_detail"/>
+                            <field use="lw-list-label" width="100" name="total_weight" title="毛重(kg)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.total_weight" />
+                            <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.volume_per_pallet"/>
+                            <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.length"/>
+                            <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.width"/>
+                            <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.height"/> 
                         </list>
                         <paging use="lw-paging" />
                     </layout>
@@ -191,4 +196,31 @@
         </div> 
      </layout>
   </lw-panel>
+
+  <div use="lw-tabs" colspan="24">
+        <lw-inner-search name="line" title="签收明细" query="tm_tbu_order_pallet_query" keyFields="shipment_line_no" loadData="true">
+            <dataset name="line" query="tm_tbu_order_pallet_query" master="true" dynamic="true">
+                <restriction lw_pod_id.in.1="!var a= $$.tm_tbu_order_pod_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+                <field use="lw-list-label" width="130" name="pallet_no" title="托盘号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.pallet_no"/>
+                <field use="lw-list-label" width="120" name="line__product_code" title="料号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.product_code"/>
+                <field use="lw-list-label" width="130" name="line__product_name" title="货物名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.product_name"/>
+                <field use="lw-list-label" width="100" name="line__qty" title="出库数量" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.qty"/>
+                <field use="lw-list-label" width="100" name="line__sign_qty" title="签收数量" ignoreNameCheck="true" enabledJs="true" required="true " titleCode="model.tm_tbu_order_pod_search.sign_qty" />
+                <field use="lw-list-label" width="130" name="source_location_name" title="提货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.source_location_name"/>
+                <field use="lw-list-label" width="150" name="source_location_detail" title="提货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.source_location_detail"/>
+                <field use="lw-list-label" width="130" name="dest_location_name" title="收货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.dest_location_name"/>
+                <field use="lw-list-label" width="150" name="dest_location_detail" title="收货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.dest_location_detail"/>
+                <field use="lw-list-label" width="100" name="total_weight" title="毛重(kg)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.total_weight" />
+                <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.volume_per_pallet"/>
+                <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.length"/>
+                <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.width"/>
+                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.height"/> 
+            </list>
+            <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+        </lw-inner-search>
+    </div>
 </layout>
