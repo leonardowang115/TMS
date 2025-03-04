@@ -1061,6 +1061,7 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         update_map.put("current_node",aux.bl_event_code); //基础订单-当前节点-订舱确认
         update_map.put("shipowner",aux.shipowner); //船公司
         update_map.put("shipowner_id",aux.shipowner_id); //船公司
+        update_map.put("free_days",aux.free_days); //目的港免用
         if (!common.isNullOrEmpty(aux.destination_port_free_date)){
             update_map.put("destination_port_free_date",aux.destination_port_free_date); //目的港免箱期
         }

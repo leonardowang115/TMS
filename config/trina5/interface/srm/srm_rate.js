@@ -311,11 +311,11 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
       }else if(map.rateName== mjMap.get("国际拖车费率")){
           if(common.isNullOrEmptyNew(map.multimodalTransport)){
             throw "多式联运不能为空";
-          }else if(common.isNullOrEmptyNew(map.sourceLocationName)){
-            throw "始发地不能为空";
           }else if(common.isNullOrEmptyNew(map.portOfSourceLocationName)){
             throw "起运港不能为空";
-          }
+          }/*else if(common.isNullOrEmptyNew(map.sourceLocationName)){
+            throw "始发地不能为空";
+          }*/
           
       }else if(map.rateName==  mjMap.get("国际起运港港杂费")){
          if(common.isNullOrEmptyNew(map.portOfSourceLocationId)){

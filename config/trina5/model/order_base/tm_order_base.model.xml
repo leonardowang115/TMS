@@ -177,6 +177,8 @@
         <string length="200" name="notify_party" titleCode="model.tm_order_base.notify_party" nullable="true" primaryKey="false" verboseName="NotifyParty"/>
         <string length="2000" name="file_require" titleCode="model.tm_order_base.file_require" nullable="true" primaryKey="false" verboseName="文件要求"/>
         <string length="200" name="new_ac_set" titleCode="model.tm_order_base.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
+        <string decimalPlaces="0" length="200" name="free_days" titleCode="model.tm_order_base.free_days" nullable="true" primaryKey="false" verboseName="目的港免用"/>
+
       <!--新增编号-->
         <string length="200" name="entry_ship_no" titleCode="model.tm_order_base.entry_ship_no" nullable="true" primaryKey="false" verboseName="进仓编号"/>
         <string length="200" name="hbl" titleCode="model.tm_order_base.hbl" nullable="true" primaryKey="false" verboseName="HBL"/>
