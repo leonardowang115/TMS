@@ -100,6 +100,9 @@
                 if(row.complete_status == 'CLOSED'){
                   ena = false;
                 }
+                if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
+                  ena = false;
+                }
               })
             }
             ena;
@@ -117,6 +120,9 @@
                   ena = false;
                 }
                 if(row.complete_status == 'CLOSED'){
+                  ena = false;
+                }
+                if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
                   ena = false;
                 }
               })

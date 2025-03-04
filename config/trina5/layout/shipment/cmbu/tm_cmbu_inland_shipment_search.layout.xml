@@ -63,6 +63,9 @@
           var rows = $$.tm_cmbu_inland_shipment_search.selection;
           if(rows.length > 0){
             rows.forEach(function(row) {
+              if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
+                ena = false;
+              }
               if (row.order_type != '国内组件' && row.order_type != '国内料件') {
                 ena = false;
               }
@@ -79,6 +82,9 @@
           var rows = $$.tm_cmbu_inland_shipment_search.selection;
           if(rows.length > 0){
             rows.forEach(function(row) {
+              if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
+                ena = false;
+              }
               if (row.order_type != '国内组件' && row.order_type != '国内料件') {
                 ena = false;
               }
