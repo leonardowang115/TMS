@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tm_esbu_shipping_advice" name="tm_esbu_inland_shipping_advice_query" verboseName="tm_esbu_inland_shipping_advice_line_query" sql="tm_esbu_inland_settlement_query.order_type='国内储能' or tm_esbu_inland_settlement_query.order_type='国内料件' or tm_esbu_inland_settlement_query.order_type='国内杂项'" >
+<query xmlns="http://logwire.com/schema/query" model="tm_esbu_shipping_advice" name="tm_esbu_inland_shipping_advice_query" verboseName="tm_esbu_inland_shipping_advice_line_query" sql="tm_esbu_inland_shipping_advice_query.order_type='国内储能' or tm_esbu_inland_shipping_advice_query.order_type='国内料件' or tm_esbu_inland_shipping_advice_query.order_type='国内杂项'" >
 
 </query>
