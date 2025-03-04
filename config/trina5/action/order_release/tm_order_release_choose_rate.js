@@ -1510,7 +1510,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
 
 //国际目的段费率匹配
 common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_map,data_source){
-    logmsg("==========tm_ocean_rate_mate========start=======");
+    logmsg("==========tm_ocean_dest_rate_mate========start=======");
     var return_list = common.arrayList(); //空数组返回
     var port_of_dest_location_name = order_release.port_of_dest_location_name;  //目的港
     var dest_location_name = order_release.dest_location_name;  //目的港
@@ -1521,14 +1521,12 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
     // 1、数据校验
 
 
-    // 1.1、起运港非空、基础数据校验
     if(common.isNullOrEmpty(port_of_dest_location_name)){
         throw '目的港为空'
     }
-    // 1.2、目的港非空、基础数据校验
-    if(common.isNullOrEmpty(dest_location_name)){
+    /*if(common.isNullOrEmpty(dest_location_name)){
         throw '目的地为空'
-    }
+    }*/
     // 1.3、箱型非空、基础数据校验
     if(common.isNullOrEmpty(equipment)){
         throw '箱型为空'
@@ -1661,7 +1659,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
             return show_rate_list
         }
     }
-    logmsg("==========tm_ocean_rate_mate========end=========");
+    logmsg("==========tm_ocean_dest_rate_mate========end=========");
 }
 
 
