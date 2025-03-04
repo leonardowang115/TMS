@@ -2513,7 +2513,7 @@ actions.tm_get_warehouse_info = function($,namespace, request, response) {
     interface_log_map.put("interface_way","发起");	//接口方式
     interface_log_map.put("request_data",common.toJson(line_list));	//请求报文
     interface_log_map.put("response_data",result);	//响应报文
-    $.queryService.insert("tm_wms_interface_log",interface_log_map);
+    $.queryService.insert("tm_interface_log",interface_log_map);
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_get_warehouse_info.success");
 }
