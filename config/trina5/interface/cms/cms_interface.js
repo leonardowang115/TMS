@@ -249,7 +249,7 @@ common.tmBlInformationSyncResult = function($,resultData,result){
     interface_log_map.put("interface_way","发起");	//接口方式
     interface_log_map.put("request_data",resultData);	//请求报文
     interface_log_map.put("response_data",result);	//响应报文
-    $.queryService.insert("tm_cms_interface_log",interface_log_map);
+    $.queryService.insert("tm_interface_log",interface_log_map);
 }
 
 
