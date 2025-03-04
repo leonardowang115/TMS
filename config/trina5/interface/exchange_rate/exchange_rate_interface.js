@@ -113,13 +113,13 @@ tasks.get_exchange_rate = function($) {
 
                         }
                     }
-                    respData.put("code",'200');
-                    respData.put("data",'');
-                    respData.put("msg",'调用成功');
-                }else{
-                    respData.put("code","400");
-                    respData.put("data",'');
-                    respData.put("msg",'调用失败:'+e);
+                    // respData.put("code",'200');
+                    // respData.put("data",'');
+                    // respData.put("msg",'调用成功');
+                // }else{
+                //     respData.put("code","400");
+                //     respData.put("data",'');
+                //     respData.put("msg",'调用失败:'+e);
                 }
             }
 
@@ -127,8 +127,7 @@ tasks.get_exchange_rate = function($) {
             logmsg("查询的总页数为" + totalPages);
         }
         logmsg("接口调用结束" +interface_log_map)
-        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","exchange_rate","获取税点",returnToken,respData,"ERP")
-
+        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","exchange_rate","获取税点",common.toJson(erp_data_map),JSON.parse(returnToken),"ERP")
     } catch (error) {
         logmsg("Error in get_exchange_rate: " + error.message);
     }

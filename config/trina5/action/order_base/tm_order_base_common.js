@@ -274,7 +274,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     }*/
 
     // 发送发货通知反馈接口
-    //common.shipping_advice_transport_feedback_send($,rows,"","booking_commission","",common.now());
+    common.tm_shipping_advice_transport_feedback_send($,rows,"","booking_commission","",common.now());
 
     //返回信息
     response.code = "none";
@@ -1151,13 +1151,13 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         bl_update_map.put("bl_event_code",aux.bl_event_code);
         bl_update_map.put("event_date",common.now());
         $.queryService.insert("tm_bl_event",bl_update_map);
-        /*// 发送发货通知反馈接口
+        // 发送发货通知反馈接口
         if (aux.bl_event_code == "customs_clearance") {
             // 清关完成取清关完成时间
-            common.shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",aux.actual_clearance_time);
+            common.tm_shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",aux.actual_clearance_time);
         }else {
-            common.shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",common.now());
-        }*/
+            common.tm_shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",common.now());
+        }
 
     }
     return ""
@@ -2513,7 +2513,7 @@ actions.tm_get_warehouse_info = function($,namespace, request, response) {
     interface_log_map.put("interface_way","发起");	//接口方式
     interface_log_map.put("request_data",common.toJson(line_list));	//请求报文
     interface_log_map.put("response_data",result);	//响应报文
-    $.queryService.insert("tm_wms_interface_log",interface_log_map);
+    $.queryService.insert("tm_interface_log",interface_log_map);
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_get_warehouse_info.success");
 }
