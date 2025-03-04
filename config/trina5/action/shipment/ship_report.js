@@ -413,11 +413,11 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 		  var filename_code = excelFileName + "=" + url_code;
 		  logmsg("=========code=========" + url_code)
 		  logmsg("=========filename_code=========" + filename_code)
-			var map =common.hashMap();
-		  map.put("code",url_code);
-		  map.put("data",excelOutstream.toByteArray());
-		  $.queryService.insert("document_storage",map);
-		  logmsg("=========map========" + map)
+			var documentMap =common.hashMap();
+		  documentMap.put("code",url_code);
+		  documentMap.put("data",excelOutstream.toByteArray());
+		  $.queryService.insert("document_storage",documentMap);
+		  logmsg("=========documentMap========" + documentMap)
 		  var document1 =common.hashMap();
 		  document1.put("code",url_code);
 		  document1.put("external_code",external_code);
@@ -744,6 +744,7 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 			var emails = serv_email_map.get(map.carrier_id);
 			var serv_emailList = emails.toString().split(',');
 			serv_email_by_bl_no.put(key,emails);
+			logmsg("========serv_email_by_bl_no====111====" + serv_email_by_bl_no);
 			// 2.2.2、校验数据来源：发货通知？订单导入？
 			var shipmentLineData = queryService.select("tm_shipment_line").eq("shipment_id",rows[0].id).findAll();
 			var check_scp = false;
@@ -786,11 +787,11 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 			  var filename_code = excelFileName + "=" + url_code;
 			  logmsg("=========code=========" + url_code)
 			  logmsg("=========filename_code=========" + filename_code)
-				var map =common.hashMap();
-			  map.put("code",url_code);
-			  map.put("data",excelOutstream.toByteArray());
-			  $.queryService.insert("document_storage",map);
-			  logmsg("=========map========" + map)
+				var documentMap =common.hashMap();
+			  documentMap.put("code",url_code);
+			  documentMap.put("data",excelOutstream.toByteArray());
+			  $.queryService.insert("document_storage",documentMap);
+			  logmsg("=========documentMap========" + documentMap)
 			  var document1 =common.hashMap();
 			  document1.put("code",url_code);
 			  document1.put("external_code",external_code);
@@ -872,11 +873,11 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 			  var filename_code = excelFileName + "=" + url_code;
 			  logmsg("=========code=========" + url_code)
 			  logmsg("=========filename_code=========" + filename_code)
-				var map =common.hashMap();
-			  map.put("code",url_code);
-			  map.put("data",excelOutstream.toByteArray());
-			  $.queryService.insert("document_storage",map);
-			  logmsg("=========map========" + map)
+				var documentMap =common.hashMap();
+			  documentMap.put("code",url_code);
+			  documentMap.put("data",excelOutstream.toByteArray());
+			  $.queryService.insert("document_storage",documentMap);
+			  logmsg("=========documentMap========" + documentMap)
 			  var document1 =common.hashMap();
 			  document1.put("code",url_code);
 			  document1.put("external_code",external_code);
@@ -926,15 +927,16 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 					messageEmailService.send(title, content, emailList, ccList, fileCodeList, "eu_email_account")
 				}
 			}
+			logmsg("========serv_email_by_bl_no====222====" + serv_email_by_bl_no);
 			// 4、增加委托书发送记录
 			$.queryService.createUpdate("tm_shipment").eq("bl_no",map.bl_no)
-														.set("serv_email",serv_email_by_bl_no.get(bl_no_list[i]).toString())
+														.set("serv_email",serv_email_by_bl_no.get(map.bl_no).toString())
 														.set("send_meandate_user",$.userName)
 														.set("send_email_date",common.now())
 														.set("log_email","Y")
 														.update();
 			$.queryService.createUpdate("tm_settlement").eq("bl_no",map.bl_no)
-														.set("serv_email",serv_email_by_bl_no.get(bl_no_list[i]).toString())
+														.set("serv_email",serv_email_by_bl_no.get(map.bl_no).toString())
 														.set("send_meandate_user",$.userName)
 														.set("send_email_date",common.now())
 														.set("log_email","Y")
@@ -1040,13 +1042,13 @@ actions.deleteTmCmbuInlandMeandate = function($,namespace, request, response) {
 			// 2.5、发送提醒邮件
 			// 2.5.1、检查【serv_email_map】中是否有值，有直接获取，没有则查询
 			if (!serv_email_map.get(list[0].carrier_id)) {
-				var servprov = queryService.select("md_party").eq("id",map.carrier_id).findAll();
+				var servprov = queryService.select("md_party").eq("id",list[0].carrier_id).findAll();
 				if (servprov.length <= 0) {
-					throw '根据承运商['+ map.carrier +']查询不到运输点数据'
+					throw '根据承运商['+ list[0].carrier +']查询不到运输点数据'
 				}else {
-					var servprovContact = queryService.select("md_contact").eq("party_id",map.carrier_id).findAll();
+					var servprovContact = queryService.select("md_contact").eq("party_id",list[0].carrier_id).findAll();
 					if (servprovContact.length <= 0) {
-						throw '承运商['+ map.carrier +']未维护联系人信息'
+						throw '承运商['+ list[0].carrier +']未维护联系人信息'
 					}else {
 						var emails = '';
 						for (var i = 0; i < servprovContact.length; i++) {
@@ -1055,15 +1057,16 @@ actions.deleteTmCmbuInlandMeandate = function($,namespace, request, response) {
 							}
 						}
 						if (emails == '') {
-							throw '承运商['+ map.carrier +']维护的联系人数据，未填写邮箱信息'
+							throw '承运商['+ list[0].carrier +']维护的联系人数据，未填写邮箱信息'
 						}else {
 							logmsg("========emails========" + emails)
-							serv_email_map.put(map.carrier_id,emails);
+							serv_email_map.put(list[0].carrier_id,emails);
 						}
 					}
 				}
 			}
-			var serv_emailList = serv_email_map.get(list[0].servprov_gid);
+			var emails = serv_email_map.get(list[0].carrier_id);
+			var serv_emailList = emails.toString().split(',');
 			// 2.5.2、发送邮件
 			var title = "运单号为'"+ list[0].shipment_no +"'、委托书号为：'"+ list[0].bl_no +"'的运输任务装车计划已取消，请勿安排车辆";
 			var content = "运单号为'"+ list[0].shipment_no +"'、委托书号为：'"+ list[0].bl_no +"'的运输任务装车计划已取消，请勿安排车辆";
@@ -1071,7 +1074,7 @@ actions.deleteTmCmbuInlandMeandate = function($,namespace, request, response) {
 				// 检查承运商邮箱是否存在特殊字符
 				logmsg("===========item===========" + item);
 				if (common.checkSpecialStr(item.toString())) {
-					throw '承运商['+ list[0].servprov_gid +']维护的邮箱数据['+item+']存在特殊字符，请重新维护'
+					throw '承运商['+ list[0].carrier +']维护的邮箱数据['+item+']存在特殊字符，请重新维护'
 				}
 				emailList.add(item);
 			});
