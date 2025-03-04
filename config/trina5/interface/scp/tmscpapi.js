@@ -1565,7 +1565,7 @@ common.tm_shipping_advice_transport_feedback_send = function($,order_base_list,o
   var ob_list = common.arrayList();
   var choice = $.queryService.select("choice").eq("category","ship_event_code").eq("value",ship_event_code).findAll("label");
   var bl_event_code_label = (choice.size()>0) ? choice[0].label : ship_event_code;
-  if (_isNullOrEmpty(order_base_list) || order_base_list.length <= 0) {
+  if (common.isNullOrEmpty(order_base_list) || order_base_list.length <= 0) {
     var ob_sql = "select obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id where ob.id = '"+ order_base_id +"' and obl.scp_deleted <> 'Y' group by obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date";
     logmsg("==========ob_sql==========" + ob_sql);
     ob_list = $.queryService.jdbcTemplate.queryForList(ob_sql);
@@ -1626,21 +1626,21 @@ common.tm_shipping_advice_transport_feedback = function($,datas){
         "syncIdentifier",'I',  //同步标识
         "basicOrderSn",data.order_base_no,
         "bl_no",data.bl_no,
-        "shipping_advice_id",data.shipping_advice_no,
+        "shipping_advice_id",data.shipping_advice_refer_id,
         "node_status",data.node_status,
-        "node_date",_isNullOrEmpty(data.node_date) ? '' : common.getDateStr(data.node_date),
-        "servprov", _isNullOrEmpty(data.carrier) ? '' : data.carrier,
+        "node_date",common.isNullOrEmpty(data.node_date) ? '' : common.getDateStr(data.node_date),
+        "servprov", common.isNullOrEmpty(data.carrier) ? '' : data.carrier,
         "ship_voyage",data.m_vsl_voy,
         "ft",data.destination_port_free_date,
-        "plan_pickup_date",_isNullOrEmpty(data.early_pickup_date) ? data.early_pickup_date : common.formatDateTime(common.parseDateTime(data.early_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "etd",_isNullOrEmpty(data.etd) ? data.etd : common.formatDateTime(common.parseDateTime(data.etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "eta",_isNullOrEmpty(data.eta) ? data.eta : common.formatDateTime(common.parseDateTime(data.eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "source_port",_isNullOrEmpty(data.port_of_source_location_name) ? '' : data.port_of_source_location_name,
-        "destination_port",_isNullOrEmpty(data.port_of_dest_location_name) ? '' : data.port_of_dest_location_name,
-        "actual_pickup_date",_isNullOrEmpty(data.actual_pickup_date) ? data.actual_pickup_date : common.formatDateTime(common.parseDateTime(data.actual_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "actual_shipment_time",_isNullOrEmpty(data.actual_shipment_time) ? data.actual_shipment_time : common.formatDateTime(common.parseDateTime(data.actual_shipment_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "actual_sail_time",_isNullOrEmpty(data.actual_sail_time) ? data.actual_sail_time : common.formatDateTime(common.parseDateTime(data.actual_sail_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "actual_arrive_port_time",_isNullOrEmpty(data.actual_arrive_port_time) ? data.actual_arrive_port_time : common.formatDateTime(common.parseDateTime(data.actual_arrive_port_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "plan_pickup_date",common.isNullOrEmpty(data.early_pickup_date) ? data.early_pickup_date : common.formatDateTime(common.parseDateTime(data.early_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "etd",common.isNullOrEmpty(data.etd) ? data.etd : common.formatDateTime(common.parseDateTime(data.etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "eta",common.isNullOrEmpty(data.eta) ? data.eta : common.formatDateTime(common.parseDateTime(data.eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "source_port",common.isNullOrEmpty(data.port_of_source_location_name) ? '' : data.port_of_source_location_name,
+        "destination_port",common.isNullOrEmpty(data.port_of_dest_location_name) ? '' : data.port_of_dest_location_name,
+        "actual_pickup_date",common.isNullOrEmpty(data.actual_pickup_date) ? data.actual_pickup_date : common.formatDateTime(common.parseDateTime(data.actual_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "actual_shipment_time",common.isNullOrEmpty(data.actual_shipment_time) ? data.actual_shipment_time : common.formatDateTime(common.parseDateTime(data.actual_shipment_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "actual_sail_time",common.isNullOrEmpty(data.actual_sail_time) ? data.actual_sail_time : common.formatDateTime(common.parseDateTime(data.actual_sail_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "actual_arrive_port_time",common.isNullOrEmpty(data.actual_arrive_port_time) ? data.actual_arrive_port_time : common.formatDateTime(common.parseDateTime(data.actual_arrive_port_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
         "attribute1","",
         "attribute2","",
         "attribute3","",
