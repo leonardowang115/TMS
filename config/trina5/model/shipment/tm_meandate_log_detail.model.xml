@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="委托书发送记录邮箱明细表" >
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <foreignKey decimalPlaces="0" length="200" name="head_id" nullable="true" otherModel="tm_meandate_log" primaryKey="false" verboseName="委托书发送记录表"/>
+
+        <string length="150" name="shipment_id" nullable="true" primaryKey="false" verboseName="运单id"/>
+        <string length="150" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+        <string length="150" name="bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
+        <string length="150" name="booking_no" nullable="true" primaryKey="false" verboseName="托书订舱号"/>
+        <dateTime name="send_email_date" nullable="true" primaryKey="false" verboseName="发送时间"/>
+        <string length="150" name="email_address" nullable="true" primaryKey="false" verboseName="接收邮箱"/>
+
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    </fields>
+</model>
