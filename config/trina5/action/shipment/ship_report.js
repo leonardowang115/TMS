@@ -1233,9 +1233,9 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows){
 			zujianHeadData[i].TOTAL_VOLUME = common.isNullOrEmpty(zujianHeadData[i].TOTAL_VOLUME) ? new BigDecimal(0) : zujianHeadData[i].TOTAL_VOLUME;
 			zujianHeadData[i].REMARK = '';
 
-	    var sourLocListSql = "select loc1.id,loc1.description from tri_tm_shipment bs left join tri_md_location loc1 on loc1.id = bs.source_location_id where bs.bl_no = '"+ zujianHeadData[i].bl_no +"' group by loc1.id,loc1.description";
+	    var sourLocListSql = "select loc1.id,loc1.description from tri_tm_shipment bs left join tri_md_location loc1 on loc1.id = bs.source_location_id where bs.bl_no = '"+ zujianHeadData[i].ATTRIBUTE12 +"' group by loc1.id,loc1.description";
 	    var sourLocList = queryService.jdbcTemplate.queryForList(sourLocListSql);
-			var destLocListSql = "select loc2.id,loc2.description from tri_tm_shipment bs left join tri_md_location loc2 on loc2.id = bs.dest_location_id where bs.bl_no = '"+ zujianHeadData[i].bl_no +"' group by loc2.id,loc2.description";
+			var destLocListSql = "select loc2.id,loc2.description from tri_tm_shipment bs left join tri_md_location loc2 on loc2.id = bs.dest_location_id where bs.bl_no = '"+ zujianHeadData[i].ATTRIBUTE12 +"' group by loc2.id,loc2.description";
 	    var destLocList = queryService.jdbcTemplate.queryForList(destLocListSql);
 	    if (sourLocList.length > 0) {
 	      var pickup_addr = '';
@@ -1338,6 +1338,10 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows){
 	        zujianHeadData[i].DELIVERY_CONTACT = delivery_contact;
 	      }
 	    }
+			zujianHeadData[i].PICKUP_ADDR = common.isNullOrEmpty(zujianHeadData[i].PICKUP_ADDR) ? '' : zujianHeadData[i].PICKUP_ADDR;
+			zujianHeadData[i].PICKUP_CONTACT = common.isNullOrEmpty(zujianHeadData[i].PICKUP_CONTACT) ? '' : zujianHeadData[i].PICKUP_CONTACT;
+			zujianHeadData[i].DELIVERY_ADDR = common.isNullOrEmpty(zujianHeadData[i].DELIVERY_ADDR) ? '' : zujianHeadData[i].DELIVERY_ADDR;
+			zujianHeadData[i].DELIVERY_CONTACT = common.isNullOrEmpty(zujianHeadData[i].DELIVERY_CONTACT) ? '' : zujianHeadData[i].DELIVERY_CONTACT;
 		}
 		logmsg("====zujianHeadData==2==" + zujianHeadData);
 		// 2.3、查询两个子报表数据--组件仅有一种货物，货物总托总片数通过运输信息汇总
@@ -1345,7 +1349,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows){
 			logmsg("====key====" + key);
 			// 2.3.1、运单信息--运单号/车型/车号/司机/手机号/总片数/托数/档位/仓库备注/其他备注
 			// 230302 gaoyang 增加字段：单车片数/型号/功率
-			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, '' AS STALL, '' AS OTHER_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed"
+			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '') AS STALL, SH.term_location_text AS OTHER_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text"
 			// var zujianShipLineSql = "SELECT SH.SHIPMENT_XID AS SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7) || ' ' || RG.ATTRIBUTE17 AS VEHICLE_TYPE, SH.ATTRIBUTE11 AS PLATE_NO, SH.ATTRIBUTE9 AS DRIVER_NO, SH.ATTRIBUTE10 AS MOBILE_NO, SH.ATTRIBUTE6 AS CUSTOMER,  SH.TOTAL_ITEM_PACKAGE_COUNT AS TOTAL_PCS,   SH.TOTAL_SHIP_UNIT_COUNT AS PALLET_NUM, 	NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '') AS STALL, 	SH.TERM_LOCATION_TEXT AS OTHER_REMARK, 	NVL((LISTAGG(PI.PACKAGED_ITEM_XID, '/') WITHIN GROUP(ORDER BY PI.PACKAGED_ITEM_XID)), '') AS PACKAGED_ITEM, 	NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER 	FROM SHIPMENT SH 	LEFT JOIN RATE_GEO RG ON SH.RATE_GEO_GID = RG.RATE_GEO_GID 	LEFT JOIN TRI_SHIPMENT_LINE SHL ON SHL.SHIPMENT_GID = SH.SHIPMENT_GID 	LEFT JOIN PACKAGED_ITEM PI ON PI.PACKAGED_ITEM_GID = SHL.PACKAGED_ITEM_GID 	WHERE SH.ATTRIBUTE_NUMBER4 IN ('1', '3') 	AND SH.ATTRIBUTE12 = '"+ key +"' 	AND PI.PACKAGED_ITEM_XID <> 'DEFAULT' 	AND SHL.SCP_DELETED <> 'Y' 	GROUP BY SH.SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7), SH.ATTRIBUTE11, SH.ATTRIBUTE9, SH.ATTRIBUTE10, SH.ATTRIBUTE6, SH.TOTAL_ITEM_PACKAGE_COUNT, SH.TOTAL_SHIP_UNIT_COUNT, SH.TERM_LOCATION_TEXT, RG.ATTRIBUTE17"
 			logmsg("====zujianShipLineSql==1==" + zujianShipLineSql);
 			var zujianShipLineData = queryService.jdbcTemplate.queryForList(zujianShipLineSql);
@@ -1417,6 +1421,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows){
 				}
 				//车牌为空则转成string
 				zujianShipLineData[j].MOBILE_NO = common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? ' ' : zujianShipLineData[j].MOBILE_NO;
+				zujianShipLineData[j].OTHER_REMARK = common.isNullOrEmpty(zujianShipLineData[j].OTHER_REMARK) ? ' ' : zujianShipLineData[j].OTHER_REMARK;
 				zujianShipLineData[j].put("attribute12",key);
 			}
 			logmsg("====zujianShipLineData==2==" + zujianShipLineData);
@@ -1486,16 +1491,15 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows){
 
 common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows){
 // function getTmInlandLiaojianMeandate(queryService,reportService,rows) {
-	throw '暂未开发'
 	var inlandLiaojianMeandateData = common.hashMap();
 	// 1、区分去重提单号，并进行组件和料件分组
 	var attribute12_liaojian_map = common.hashMap();
 	var attribute12_liaojian_str = '';
 	for (var i = 0; i < rows.length; i++) {
-		if (rows[i].parcel_zone == '国内料件') {
-			if (!attribute12_liaojian_map[rows[i].attribute12]) {
-				attribute12_liaojian_map[rows[i].attribute12] = rows[i];
-				attribute12_liaojian_str = attribute12Str(attribute12_liaojian_str,rows[i].attribute12);
+		if (rows[i].order_type == '国内料件') {
+			if (!attribute12_liaojian_map[rows[i].bl_no]) {
+				attribute12_liaojian_map[rows[i].bl_no] = rows[i];
+				attribute12_liaojian_str = getBlNoStr(attribute12_liaojian_str,rows[i].bl_no);
 			}
 		}else {
 			throw '请勾选国内料件运输计划';
@@ -1509,133 +1513,135 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 	var liaojianHeadData = common.arrayList();
 	// 2.1、查询主报表数据--提单号/运单号/承运商名称/提货地址/提货时间/提货联系人/送货地址/送货联系人
 	// 2023-03-02 gaoyang 料件-备注字段取订单导入时的订单备注信息--SPT.ATTRIBUTE14 AS REMARK
-	var liaojianHeadDataSql = "SELECT SPT.ATTRIBUTE12,NVL(SPT.ATTRIBUTE14,' ') AS REMARK,SPT.SHIPMENT_GID,SER.LOCATION_NAME AS SER_NAME, DECODE(ODR.STUFF_LOCATION_GID,NULL,NVL(SL.DESCRIPTION, SL.LOCATION_XID),NVL(SLB.DESCRIPTION, SLB.LOCATION_XID)) AS PICKUP_ADDR, (SPT.ATTRIBUTE_DATE2 + TO_NUMBER(SYSDATE - VPD.GMT_SYSDATE)) AS PICKUP_DATE, NVl(ODR.IMPORT_LICENSE_NUMBER,DECODE(ODR.ORDER_RELEASE_TYPE_GID,'TRINA.国内料件',DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE12||'-'||SL.ATTRIBUTE13,SLB.ATTRIBUTE12||'-'||SLB.ATTRIBUTE13),DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE2||'-'||SL.ATTRIBUTE3,SLB.ATTRIBUTE2||'-'||SLB.ATTRIBUTE3)))  AS PICKUP_CONTACT, NVL(DL.DESCRIPTION, DL.LOCATION_XID) AS DELIVERY_ADDR, NVL(ODR.ATTRIBUTE14,DL.ATTRIBUTE2||'-'||DL.ATTRIBUTE3)  AS DELIVERY_CONTACT FROM SHIPMENT SPT LEFT JOIN LOCATION SL ON SL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.CONTAINER_PICKUP_LOC_GID, SPT.SOURCE_LOCATION_GID) LEFT JOIN LOCATION DL ON DL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.SOURCE_LOCATION_GID, SPT.DEST_LOCATION_GID) LEFT JOIN LOCATION SER ON SER.LOCATION_GID=SPT.SERVPROV_GID LEFT JOIN ORDER_MOVEMENT OM ON OM.SHIPMENT_GID = SPT.SHIPMENT_GID LEFT JOIN ORDER_RELEASE ODR ON ODR.ORDER_RELEASE_GID=OM.ORDER_RELEASE_GID LEFT JOIN LOCATION SLB ON SLB.LOCATION_GID=ODR.STUFF_LOCATION_GID LEFT JOIN LOCATION DLB ON DLB.LOCATION_GID=ODR.DESTUFF_LOCATION_GID WHERE SPT.ATTRIBUTE_NUMBER4 IN ('1', '3') AND SPT.ATTRIBUTE12 in ("+ attribute12_liaojian_str +") AND ROWNUM <= 1";
+	var liaojianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.carrier) as SER_NAME, (MIN(BS.local_etd) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_liaojian_str +") GROUP BY BS.BL_NO"
+
+	// var liaojianHeadDataSql = "SELECT SPT.ATTRIBUTE12,NVL(SPT.ATTRIBUTE14,' ') AS REMARK,SPT.SHIPMENT_GID,SER.LOCATION_NAME AS SER_NAME, DECODE(ODR.STUFF_LOCATION_GID,NULL,NVL(SL.DESCRIPTION, SL.LOCATION_XID),NVL(SLB.DESCRIPTION, SLB.LOCATION_XID)) AS PICKUP_ADDR, (SPT.ATTRIBUTE_DATE2 + TO_NUMBER(SYSDATE - VPD.GMT_SYSDATE)) AS PICKUP_DATE, NVl(ODR.IMPORT_LICENSE_NUMBER,DECODE(ODR.ORDER_RELEASE_TYPE_GID,'TRINA.国内料件',DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE12||'-'||SL.ATTRIBUTE13,SLB.ATTRIBUTE12||'-'||SLB.ATTRIBUTE13),DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE2||'-'||SL.ATTRIBUTE3,SLB.ATTRIBUTE2||'-'||SLB.ATTRIBUTE3)))  AS PICKUP_CONTACT, NVL(DL.DESCRIPTION, DL.LOCATION_XID) AS DELIVERY_ADDR, NVL(ODR.ATTRIBUTE14,DL.ATTRIBUTE2||'-'||DL.ATTRIBUTE3)  AS DELIVERY_CONTACT FROM SHIPMENT SPT LEFT JOIN LOCATION SL ON SL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.CONTAINER_PICKUP_LOC_GID, SPT.SOURCE_LOCATION_GID) LEFT JOIN LOCATION DL ON DL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.SOURCE_LOCATION_GID, SPT.DEST_LOCATION_GID) LEFT JOIN LOCATION SER ON SER.LOCATION_GID=SPT.SERVPROV_GID LEFT JOIN ORDER_MOVEMENT OM ON OM.SHIPMENT_GID = SPT.SHIPMENT_GID LEFT JOIN ORDER_RELEASE ODR ON ODR.ORDER_RELEASE_GID=OM.ORDER_RELEASE_GID LEFT JOIN LOCATION SLB ON SLB.LOCATION_GID=ODR.STUFF_LOCATION_GID LEFT JOIN LOCATION DLB ON DLB.LOCATION_GID=ODR.DESTUFF_LOCATION_GID WHERE SPT.ATTRIBUTE_NUMBER4 IN ('1', '3') AND SPT.ATTRIBUTE12 in ("+ attribute12_liaojian_str +") AND ROWNUM <= 1";
 	liaojianHeadData = queryService.jdbcTemplate.queryForList(liaojianHeadDataSql);
 	logmsg("====liaojianHeadData====" + liaojianHeadData);
 	// 2.2、查询主报表其他数据--品名/托数/单托毛重/单托体积/总毛重/总体积/单托长/单托宽/单托高/包装单位--片数、托数取运单信息汇总
-	// for (var i = 0; i < liaojianHeadData.length; i++) {
-	// 	var lioajianHeadOtherDataSql = "SELECT SUM(PALLET_NUM) AS PALLET_NUM,SUM(NVL(PALLET_WEIGHT,0)) AS PALLET_WEIGHT,SUM(NVL(PALLET_VOLUME,0)) AS PALLET_VOLUME,SUM(NVL(TOTAL_WEIGHT,0)) AS TOTAL_WEIGHT, SUM(NVL(TOTAL_VOLUME,0)) AS TOTAL_VOLUME FROM (SELECT distinct NVL(PI.DESCRIPTION, PI.PACKAGED_ITEM_XID) AS GOODS_NAME, SU.SHIP_UNIT_COUNT AS PALLET_NUM, ROUND(SU.ATTRIBUTE_NUMBER2, 2) AS PALLET_WEIGHT, ROUND(SU.ATTRIBUTE_NUMBER3, 2) AS PALLET_VOLUME, ROUND(SU.SHIP_UNIT_COUNT*SU.ATTRIBUTE_NUMBER2,2) AS TOTAL_WEIGHT, ROUND(SU.SHIP_UNIT_COUNT*SU.ATTRIBUTE_NUMBER3,2) AS TOTAL_VOLUME, SU.UNIT_LENGTH AS PALLET_LENGTH, SU.UNIT_WIDTH AS PALLET_WIDTH, SU.UNIT_HEIGHT AS PALLET_HEIGHT, PI.ATTRIBUTE3 AS PACKING_UNIT FROM ORDER_MOVEMENT OM LEFT JOIN SHIP_UNIT SU ON SU.ORDER_RELEASE_GID = OM.ORDER_RELEASE_GID LEFT JOIN SHIP_UNIT_LINE SUL ON SU.SHIP_UNIT_GID = SUL.SHIP_UNIT_GID AND SUL.SHIP_UNIT_LINE_NO = '1' LEFT JOIN ORDER_RELEASE_LINE ORL ON SUL.ORDER_RELEASE_LINE_GID = ORL.ORDER_RELEASE_LINE_GID LEFT JOIN PACKAGED_ITEM PI ON PI.PACKAGED_ITEM_GID = ORL.PACKAGED_ITEM_GID WHERE OM.SHIPMENT_GID IN(SELECT SHIPMENT_GID FROM SHIPMENT WHERE ATTRIBUTE_NUMBER4 IN ('1', '3') AND ATTRIBUTE12 = '"+ liaojianHeadData[i].attribute12 +"') AND PI.PACKAGED_ITEM_XID <> 'DEFAULT')";
-	// 	var liaojianHeadOtherData = queryService.jdbcTemplate.queryForList(lioajianHeadOtherDataSql);
-	// 	if (liaojianHeadOtherData.size() > 0) {
-	// 		for (var key in liaojianHeadOtherData[0]) {
-	// 			liaojianHeadData[i].put(key,liaojianHeadOtherData[0].get(key));
-	// 		}
-	// 	}
-	// }
 	// 2023-04-14 scp来的数据，去运单上的数据
 	for (var i = 0; i < liaojianHeadData.length; i++) {
-		var lioajianHeadOtherDataSql = "SELECT SUM(SHIP.TOTAL_SHIP_UNIT_COUNT) AS PALLET_NUM,SUM(SHIP.TOTAL_ITEM_PACKAGE_COUNT) AS TOTAL_PCS,SUM(SHIP.TOTAL_WEIGHT) AS TOTAL_WEIGHT,SUM(SHIP.TOTAL_VOLUME) AS TOTAL_VOLUME FROM SHIPMENT SHIP WHERE SHIP.ATTRIBUTE_NUMBER4 IN ('1', '3') AND SHIP.ATTRIBUTE12 = '"+ liaojianHeadData[i].attribute12 +"'"
-		var liaojianHeadOtherData = queryService.jdbcTemplate.queryForList(lioajianHeadOtherDataSql);
-		if (liaojianHeadOtherData.size() > 0) {
-			liaojianHeadOtherData[0].PALLET_NUM = common.isNullOrEmpty(liaojianHeadOtherData[0].PALLET_NUM) ? '0' : liaojianHeadOtherData[0].PALLET_NUM.toString();
-			liaojianHeadOtherData[0].TOTAL_PCS = common.isNullOrEmpty(liaojianHeadOtherData[0].TOTAL_PCS) ? '0' : liaojianHeadOtherData[0].TOTAL_PCS.toString();
-			for (var key in liaojianHeadOtherData[0]) {
-				liaojianHeadData[i].put(key,liaojianHeadOtherData[0].get(key));
-			}
-		}
-		var sour_sql = "select loc1.description,loc1.attribute2,loc1.attribute3 from tri_shipment_line shipl left join location loc1 on loc1.location_gid = shipl.source_location_gid where shipl.shipment_gid in (select shipment_gid from shipment where attribute12 = '"+ liaojianHeadData[i].attribute12 +"') and shipl.packaged_item_xid <> 'DEFAULT' group by loc1.description,loc1.attribute2,loc1.attribute3";
-		var sour_list = queryService.jdbcTemplate.queryForList(sour_sql);
-		var dest_sql = "select loc2.description,loc2.attribute2,loc2.attribute3 from tri_shipment_line shipl left join location loc2 on loc2.location_gid = shipl.dest_location_gid where shipl.shipment_gid in (select shipment_gid from shipment where attribute12 = '"+ liaojianHeadData[i].attribute12 +"') and shipl.packaged_item_xid <> 'DEFAULT' group by loc2.description,loc2.attribute2,loc2.attribute3";
-		var dest_list = queryService.jdbcTemplate.queryForList(dest_sql);
-		if (sour_list.length > 0) {
-			var pickup_addr = '';
-			var pickup_contact = '';
-			for (var j = 0; j < sour_list.length; j++) {
-				var sour_description = common.isNullOrEmpty(sour_list[j].description) ? '' : sour_list[j].description;
-				var sour_linkman = common.isNullOrEmpty(sour_list[j].attribute2) ? '' : sour_list[j].attribute2;
-				var sour_tel = common.isNullOrEmpty(sour_list[j].attribute3) ? '' : sour_list[j].attribute3;
-				var sour_contact = '';
-				if (sour_linkman != '' && sour_tel == '') {
-					sour_contact = sour_linkman;
-				}else if (sour_linkman == '' && sour_tel != '') {
-					sour_contact = sour_tel;
-				}else if (sour_linkman != '' && sour_tel != '') {
-					sour_contact = sour_linkman + '-' +sour_tel;
-				}
-				if (pickup_addr == '') {
-					pickup_addr = sour_description;
-				}else {
-					if (sour_description != '') {
-						pickup_addr = pickup_addr + '\t\n' + sour_description;
-					}
-				}
-				if (sour_contact != '') {
-					if (pickup_contact == '') {
-						pickup_contact = sour_contact
-					}else {
-						pickup_contact = pickup_contact + '\t\n' + sour_contact
-					}
-				}
-			}
-			if (delivery_addr != '') {
-				liaojianHeadData[i].PICKUP_ADDR = pickup_addr;
-			}
-			if (delivery_contact != '') {
-				liaojianHeadData[i].PICKUP_CONTACT = pickup_contact;
-			}
-		}
-		if (dest_list.length > 0) {
-			var delivery_addr = '';
-			var delivery_contact = '';
-			for (var j = 0; j < dest_list.length; j++) {
-				var dest_description = common.isNullOrEmpty(dest_list[j].description) ? '' : dest_list[j].description;
-				var dest_linkman = common.isNullOrEmpty(dest_list[j].attribute2) ? '' : dest_list[j].attribute2;
-				var dest_tel = common.isNullOrEmpty(dest_list[j].attribute3) ? '' : dest_list[j].attribute3;
-				var dest_contact = '';
-				if (dest_linkman != '' && dest_tel == '') {
-					dest_contact = dest_linkman;
-				}else if (dest_linkman == '' && dest_tel != '') {
-					dest_contact = dest_tel;
-				}else if (dest_linkman != '' && dest_tel != '') {
-					dest_contact = dest_linkman + '-' +dest_tel;
-				}
-				if (delivery_addr == '') {
-					delivery_addr = dest_description;
-				}else {
-					if (dest_description != '') {
-						delivery_addr = delivery_addr + '\t\n' + dest_description;
-					}
-				}
-				if (dest_contact != '') {
-					if (delivery_contact == '') {
-						delivery_contact = dest_contact
-					}else {
-						delivery_contact = delivery_contact + '\t\n' + dest_contact
-					}
-				}
-			}
-			if (delivery_addr != '') {
-				liaojianHeadData[i].DELIVERY_ADDR = delivery_addr;
-			}
-			if (delivery_contact != '') {
-				liaojianHeadData[i].DELIVERY_CONTACT = delivery_contact;
-			}
-		}
+		liaojianHeadData[i].PALLET_NUM = common.isNullOrEmpty(liaojianHeadData[i].PALLET_NUM) ? '' : liaojianHeadData[i].PALLET_NUM.toString();
+		liaojianHeadData[i].TOTAL_PCS = common.isNullOrEmpty(liaojianHeadData[i].TOTAL_PCS) ? '' : liaojianHeadData[i].TOTAL_PCS.toString();
+    liaojianHeadData[i].TOTAL_WEIGHT = common.isNullOrEmpty(liaojianHeadData[i].TOTAL_WEIGHT) ? new BigDecimal(0) : liaojianHeadData[i].TOTAL_WEIGHT;
+		liaojianHeadData[i].TOTAL_VOLUME = common.isNullOrEmpty(liaojianHeadData[i].TOTAL_VOLUME) ? new BigDecimal(0) : liaojianHeadData[i].TOTAL_VOLUME;
+		liaojianHeadData[i].REMARK = '';
+
+    var sourLocListSql = "select loc1.id,loc1.description from tri_tm_shipment bs left join tri_md_location loc1 on loc1.id = bs.source_location_id where bs.bl_no = '"+ liaojianHeadData[i].ATTRIBUTE12 +"' group by loc1.id,loc1.description";
+    var sourLocList = queryService.jdbcTemplate.queryForList(sourLocListSql);
+		var destLocListSql = "select loc2.id,loc2.description from tri_tm_shipment bs left join tri_md_location loc2 on loc2.id = bs.dest_location_id where bs.bl_no = '"+ liaojianHeadData[i].ATTRIBUTE12 +"' group by loc2.id,loc2.description";
+    var destLocList = queryService.jdbcTemplate.queryForList(destLocListSql);
+    if (sourLocList.length > 0) {
+      var pickup_addr = '';
+      var pickup_contact = '';
+      var sourLocIdList = common.arrayList();
+      for (var j = 0; j < sourLocList.length; j++) {
+        sourLocIdList.add(sourLocList[j].id);
+        var sour_description = common.isNullOrEmpty(sourLocList[j].description) ? '' : sourLocList[j].description;
+        if (pickup_addr == '' && sour_description != '') {
+          pickup_addr = sour_description;
+        }else {
+          if (sour_description != '') {
+            pickup_addr = pickup_addr + '\t\n' + sour_description;
+          }
+        }
+      }
+
+      if (sourLocIdList.length > 0) {
+        var sourContactList = queryService.select("md_contact").in("location_id",sourLocIdList).findAll();
+        for (var j = 0; j < sourContactList.length; j++) {
+          if(sourContactList[j].tbu){
+            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
+            var sour_tel = common.isNullOrEmpty(sourContactList[j].tel) ? '' : sourContactList[j].tel;
+
+            var sour_contact = '';
+            if (sour_linkman != '' && sour_tel == '') {
+              sour_contact = sour_linkman;
+            }else if (sour_linkman == '' && sour_tel != '') {
+              sour_contact = sour_tel;
+            }else if (sour_linkman != '' && sour_tel != '') {
+              sour_contact = sour_linkman + '-' +sour_tel;
+            }
+
+            if (sour_contact != '') {
+              if (pickup_contact == '') {
+                pickup_contact = sour_contact
+              }else {
+                pickup_contact = pickup_contact + '\t\n' + sour_contact
+              }
+            }
+          }
+        }
+      }
+
+      if (pickup_addr != '') {
+        liaojianHeadData[i].PICKUP_ADDR = pickup_addr;
+      }
+      if (pickup_contact != '') {
+        liaojianHeadData[i].PICKUP_CONTACT = pickup_contact;
+      }
+    }
+
+    if (destLocList.length > 0) {
+      var delivery_addr = '';
+      var delivery_contact = '';
+      var destLocIdList = common.arrayList();
+      for (var j = 0; j < destLocList.length; j++) {
+        destLocIdList.add(destLocList[j].id);
+        var dest_description = common.isNullOrEmpty(destLocList[j].description) ? '' : destLocList[j].description;
+        if (delivery_addr == '' && dest_description != '') {
+          delivery_addr = dest_description;
+        }else {
+          if (dest_description != '') {
+            delivery_addr = delivery_addr + '\t\n' + dest_description;
+          }
+        }
+      }
+
+      if (destLocIdList.length > 0) {
+        var destContactList = queryService.select("md_contact").in("location_id",destLocIdList).findAll();
+        for (var j = 0; j < destContactList.length; j++) {
+          if(destContactList[j].tbu){
+            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
+            var dest_tel = common.isNullOrEmpty(destContactList[j].tel) ? '' : destContactList[j].tel;
+
+            var dest_contact = '';
+            if (dest_linkman != '' && dest_tel == '') {
+              dest_contact = dest_linkman;
+            }else if (dest_linkman == '' && dest_tel != '') {
+              dest_contact = dest_tel;
+            }else if (dest_linkman != '' && dest_tel != '') {
+              dest_contact = dest_linkman + '-' +dest_tel;
+            }
+
+            if (dest_contact != '') {
+              if (delivery_contact == '') {
+                delivery_contact = dest_contact
+              }else {
+                delivery_contact = delivery_contact + '\t\n' + dest_contact
+              }
+            }
+          }
+        }
+      }
+
+      if (delivery_addr != '') {
+        liaojianHeadData[i].DELIVERY_ADDR = delivery_addr;
+      }
+      if (delivery_contact != '') {
+        liaojianHeadData[i].DELIVERY_CONTACT = delivery_contact;
+      }
+    }
+		liaojianHeadData[i].PICKUP_ADDR = common.isNullOrEmpty(liaojianHeadData[i].PICKUP_ADDR) ? '' : liaojianHeadData[i].PICKUP_ADDR;
+		liaojianHeadData[i].PICKUP_CONTACT = common.isNullOrEmpty(liaojianHeadData[i].PICKUP_CONTACT) ? '' : liaojianHeadData[i].PICKUP_CONTACT;
+		liaojianHeadData[i].DELIVERY_ADDR = common.isNullOrEmpty(liaojianHeadData[i].DELIVERY_ADDR) ? '' : liaojianHeadData[i].DELIVERY_ADDR;
+		liaojianHeadData[i].DELIVERY_CONTACT = common.isNullOrEmpty(liaojianHeadData[i].DELIVERY_CONTACT) ? '' : liaojianHeadData[i].DELIVERY_CONTACT;
 	}
 	// 2.3、查询两个子报表数据--组件仅有一种货物，货物总托总片数通过运输信息汇总
 	for (var key in attribute12_liaojian_map) {
 		logmsg("====key====" + key);
 		// 2.3.1、运单信息--运单号/车型/车号/司机/手机号/总片数/托数/档位/仓库备注/其他备注
-		// var liaojianShipLineSql = "SELECT SH.SHIPMENT_XID AS SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7)||' '||RG.ATTRIBUTE17 AS VEHICLE_TYPE, SH.ATTRIBUTE11 AS PLATE_NO, SH.ATTRIBUTE9 AS DRIVER_NO, SH.ATTRIBUTE10 AS MOBILE_NO, SH.ATTRIBUTE6 AS CUSTOMER, SH.TOTAL_ITEM_PACKAGE_COUNT AS TOTAL_PCS, SH.TOTAL_SHIP_UNIT_COUNT AS PALLET_NUM, SH.TARIFF_ORGANIZATION_NAME AS STALL, SH.ATTRIBUTE14 AS STORE_REMARK, SH.TERM_LOCATION_TEXT AS OTHER_REMARK, SOU.LOCATION_NAME AS SOURCE_LOCATION, DES.LOCATION_NAME AS DESTINATION_LOCATION FROM SHIPMENT SH LEFT JOIN RATE_GEO RG ON  SH.RATE_GEO_GID = RG.RATE_GEO_GID LEFT JOIN LOCATION SOU ON SOU.LOCATION_GID = SH.SOURCE_LOCATION_GID LEFT JOIN LOCATION DES ON DES.LOCATION_GID = SH.DEST_LOCATION_GID WHERE SH.ATTRIBUTE_NUMBER4 IN ('1', '3') AND SH.ATTRIBUTE12 = '"+ key +"'";
-		// var liaojianShipLineData = queryService.jdbcTemplate.queryForList(liaojianShipLineSql);
-		// var total_pallet_num = 0;
-		// var total_pcs = 0;
-		// for (var j = 0; j < liaojianShipLineData.length; j++) {
-		// 	liaojianShipLineData[j].put("attribute12",key);
-		// 	if (!checkNullOrUndefinde(liaojianShipLineData[j].PALLET_NUM)) {
-		// 		total_pallet_num = total_pallet_num + liaojianShipLineData[j].PALLET_NUM;
-		// 	}
-		// 	if (!checkNullOrUndefinde(liaojianShipLineData[j].TOTAL_PCS)) {
-		// 		total_pcs = total_pcs + liaojianShipLineData[j].TOTAL_PCS;
-		// 	}
-		// 	// total_pallet_num = total_pallet_num + (checkNullOrUndefinde(liaojianShipLineData[j].PALLET_NUM) ? 0 : liaojianShipLineData[j].PALLET_NUM);
-		// 	// total_pcs = total_pcs + (checkNullOrUndefinde(liaojianShipLineData[j].TOTAL_PCS) ? 0 : liaojianShipLineData[j].TOTAL_PCS);
-		// 	logmsg("====liaojianShipLineData[j].PALLET_NUM====" + liaojianShipLineData[j].PALLET_NUM);
-		// 	logmsg("====liaojianShipLineData[j].TOTAL_PCS====" + liaojianShipLineData[j].TOTAL_PCS);
-		// 	logmsg("====total_pallet_num1====" + total_pallet_num);
-		// 	logmsg("====total_pcs1====" + total_pcs);
-		// }
-		var liaojianShipLineSql = "SELECT SH.SHIPMENT_XID AS SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7) || ' ' || RG.ATTRIBUTE17 AS VEHICLE_TYPE, SH.ATTRIBUTE11 AS PLATE_NO, SH.ATTRIBUTE9 AS DRIVER_NO, SH.ATTRIBUTE10 AS MOBILE_NO, SH.ATTRIBUTE6 AS CUSTOMER, SH.TOTAL_ITEM_PACKAGE_COUNT AS TOTAL_PCS, SH.TOTAL_SHIP_UNIT_COUNT AS PALLET_NUM, SH.TERM_LOCATION_TEXT AS OTHER_REMARK, NVL((LISTAGG(PI.PACKAGED_ITEM_XID, '/') WITHIN GROUP(ORDER BY PI.PACKAGED_ITEM_XID)), '') AS PACKAGED_ITEM, NVL((LISTAGG(SOU.LOCATION_XID, '/') WITHIN GROUP(ORDER BY SOU.LOCATION_NAME)), '') AS SOURCE_LOCATION, NVL((LISTAGG(DES.LOCATION_NAME, '/') WITHIN GROUP(ORDER BY DES.LOCATION_NAME)), '') AS DESTINATION_LOCATION FROM SHIPMENT SH LEFT JOIN RATE_GEO RG ON SH.RATE_GEO_GID = RG.RATE_GEO_GID LEFT JOIN TRI_SHIPMENT_LINE SHL ON SHL.SHIPMENT_GID = SH.SHIPMENT_GID LEFT JOIN PACKAGED_ITEM PI ON PI.PACKAGED_ITEM_GID = SHL.PACKAGED_ITEM_GID LEFT JOIN LOCATION SOU ON SOU.LOCATION_GID = SH.SOURCE_LOCATION_GID LEFT JOIN LOCATION DES ON DES.LOCATION_GID = SH.DEST_LOCATION_GID WHERE SH.ATTRIBUTE_NUMBER4 IN ('1', '3') AND SH.ATTRIBUTE12 = '"+ key +"' AND PI.PACKAGED_ITEM_XID <> 'DEFAULT' GROUP BY SH.SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7), SH.ATTRIBUTE11, SH.ATTRIBUTE9, SH.ATTRIBUTE10, SH.ATTRIBUTE6, SH.TOTAL_ITEM_PACKAGE_COUNT, SH.TOTAL_SHIP_UNIT_COUNT, SH.TERM_LOCATION_TEXT, RG.ATTRIBUTE17, SOU.LOCATION_NAME, DES.LOCATION_NAME"
+		var liaojianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, SH.term_location_text AS OTHER_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM, NVL((LISTAGG(SH.source_location_name, '/') WITHIN GROUP(ORDER BY SH.source_location_name)), '') AS SOURCE_LOCATION, NVL((LISTAGG(SH.dest_location_name, '/') WITHIN GROUP(ORDER BY SH.dest_location_name)), '') AS DESTINATION_LOCATION from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed, SH.term_location_text"
 		logmsg("====liaojianShipLineSql==1==" + liaojianShipLineSql);
 		var liaojianShipLineData = queryService.jdbcTemplate.queryForList(liaojianShipLineSql);
 		logmsg("====liaojianShipLineData==1==" + liaojianShipLineData);
@@ -1678,14 +1684,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 		var liaojianShipLineDataSource = new ListMapDataSource(liaojianShipLineData);
 		liaojianShipLineMap.put(key, liaojianShipLineDataSource);
 		// 2.3.2、货物信息--品名/托数/单托毛重/单托体积/单托长/单托宽/单托高/包装单位-片数、托数取运单信息汇总
-		// var liaojianLineSql = "SELECT GOODS_NAME,SUM(PALLET_NUM) AS PALLET_NUM,SUM(PALLET_WEIGHT) AS PALLET_WEIGHT, SUM(PALLET_VOLUME) AS PALLET_VOLUME,SUM(PALLET_LENGTH) AS PALLET_LENGTH, SUM(PALLET_WIDTH) AS PALLET_WIDTH,SUM(PALLET_HEIGHT) AS PALLET_HEIGHT,MAX(PACKING_UNIT) AS PACKING_UNIT FROM (SELECT NVL(PI.DESCRIPTION, PI.PACKAGED_ITEM_XID) AS GOODS_NAME, SU.SHIP_UNIT_COUNT AS PALLET_NUM, NVL(ROUND(SU.ATTRIBUTE_NUMBER2, 2),0) AS PALLET_WEIGHT, NVL(ROUND(SU.ATTRIBUTE_NUMBER3, 2),0) AS PALLET_VOLUME, NVL(SU.UNIT_LENGTH,0) AS PALLET_LENGTH, NVL(SU.UNIT_WIDTH,0) AS PALLET_WIDTH, NVL(SU.UNIT_HEIGHT,0) AS PALLET_HEIGHT, NVL(PI.ATTRIBUTE3,'') AS PACKING_UNIT FROM ORDER_MOVEMENT OM LEFT JOIN SHIP_UNIT SU ON SU.ORDER_RELEASE_GID = OM.ORDER_RELEASE_GID LEFT JOIN SHIP_UNIT_LINE SUL ON SU.SHIP_UNIT_GID = SUL.SHIP_UNIT_GID AND SUL.SHIP_UNIT_LINE_NO = '1' LEFT JOIN ORDER_RELEASE_LINE ORL ON SUL.ORDER_RELEASE_LINE_GID = ORL.ORDER_RELEASE_LINE_GID LEFT JOIN PACKAGED_ITEM PI ON PI.PACKAGED_ITEM_GID = ORL.PACKAGED_ITEM_GID WHERE OM.SHIPMENT_GID IN(SELECT SHIPMENT_GID FROM SHIPMENT WHERE ATTRIBUTE_NUMBER4 IN ('1', '3') AND ATTRIBUTE12 = '"+ key +"') AND PI.PACKAGED_ITEM_XID <> 'DEFAULT') GROUP BY GOODS_NAME";
-		// var liaojianLineData = queryService.jdbcTemplate.queryForList(liaojianLineSql);
-		// for (var j = 0; j < liaojianLineData.length; j++) {
-		// 	liaojianLineData[j].put("attribute12",key);
-		// 	liaojianLineData[j].PALLET_NUM = common.isNullOrEmpty(total_pallet_num) ? 0 : total_pallet_num;
-		// 	liaojianLineData[j].TOTAL_PCS = common.isNullOrEmpty(total_pcs) ? 0 : total_pcs;
-		// }
-		var liaojianLineSql = "SELECT PI.PACKAGED_ITEM_XID AS GOODS_NAME, SUM(SHL.PALLETS) AS PALLET_NUM, SUM(SHL.QTY) AS TOTAL_PCS, SUM(SHL.FREE_QTY) AS FREE_PCS, SUM(SHL.WEIGHT) AS PALLET_WEIGHT, SUM(SHL.VOLUME) AS PALLET_VOLUME, '' AS PALLET_LENGTH, '' AS PALLET_WIDTH, '' AS PALLET_HEIGHT, SHL.package AS PACKING_UNIT FROM TRI_SHIPMENT_LINE SHL LEFT JOIN SHIPMENT SH ON SH.SHIPMENT_GID = SHL.SHIPMENT_GID LEFT JOIN PACKAGED_ITEM PI ON PI.PACKAGED_ITEM_GID = SHL.PACKAGED_ITEM_GID WHERE SH.ATTRIBUTE_NUMBER4 IN ('1', '3') AND SHL.PACKAGED_ITEM_XID <> 'DEFAULT' AND SH.ATTRIBUTE12 = '"+ key +"' GROUP BY PI.PACKAGED_ITEM_XID, SHL.package";
+		var liaojianLineSql = "SELECT SHL.PRODUCT_CODE AS GOODS_NAME, SUM(SHL.PALLETS) AS PALLET_NUM, SUM(SHL.QTY) AS TOTAL_PCS, SUM(SHL.FREE_QTY) AS FREE_PCS, SUM(SHL.WEIGHT) AS PALLET_WEIGHT, SUM(SHL.VOLUME) AS PALLET_VOLUME, '' AS PALLET_LENGTH, '' AS PALLET_WIDTH, '' AS PALLET_HEIGHT, SHL.package_type AS PACKING_UNIT FROM TRI_TM_SHIPMENT_LINE SHL LEFT JOIN TRI_TM_SHIPMENT SH ON SH.ID = SHL.SHIPMENT_ID LEFT JOIN TRI_MD_PRODUCT PRD ON PRD.CODE = SHL.PRODUCT_CODE WHERE SH.SHIPMENT_TYPE = '1' AND SHL.SCP_DELETED<>'Y' AND SH.BL_NO = '"+ key +"' GROUP BY SHL.PRODUCT_CODE, SHL.package_type"
 		logmsg("==========liaojianLineSql========" + liaojianLineSql);
 		var liaojianLineData = queryService.jdbcTemplate.queryForList(liaojianLineSql);
 		logmsg("==========liaojianLineData====1====" + liaojianLineData);
@@ -1697,7 +1696,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 			// liaojianLineData[j].FREE_PCS = common.isNullOrEmpty(liaojianLineData[j].FREE_PCS) ? '0' : liaojianLineData[j].FREE_PCS.toString();
 			liaojianLineData[j].put("attribute12",key);
 			//查询长宽高、大小包装
-			var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_sku_package_v PKG where sku = '"+ liaojianLineData[j].GOODS_NAME +"'";
+			var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_md_sku_package_v PKG where sku = '"+ liaojianLineData[j].GOODS_NAME +"'";
 			var hwl_list = queryService.jdbcTemplate.queryForList(hwl_sql);
 			if (hwl_list.length > 0) {
 				var max_weight = 0;
