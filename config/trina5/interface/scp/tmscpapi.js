@@ -1624,7 +1624,7 @@ common.tm_shipping_advice_transport_feedback = function($,datas){
     logmsg("=========lines========" + lines);
     var c_map = common.hashMap(
         "syncIdentifier",'I',  //同步标识
-        "basicOrderSn",data.order_base_no,
+        "basicOrderSn",$.queryService.select("tm_order_base").eq("id",data.id).findAll()[0].order_base_no,
         "bl_no",data.bl_no,
         "shipping_advice_id",data.shipping_advice_refer_id,
         "node_status",data.node_status,
