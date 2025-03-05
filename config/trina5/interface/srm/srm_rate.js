@@ -280,8 +280,6 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
       if(map.rateName== mjMap.get("国内陆运费率")){
           if(common.isNullOrEmptyNew(map.isHighspeed)){
             throw "是否高速不能为空";
-         }else if(common.isNullOrEmptyNew(map.isTransit)){
-            throw "是否中转不能为空";
          }else if(common.isNullOrEmptyNew(map.channel)){
             throw "销售类型不能为空";
          }
