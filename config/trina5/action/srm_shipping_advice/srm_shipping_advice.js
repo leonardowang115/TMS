@@ -160,6 +160,8 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                   aux.put("dest_location_id",destId);//目的地
                   aux.put("dest_location_name",destName);
                   aux.put("dest_location_description",destDetail);
+                  aux.put("cost_center",row.cost_center);//成本中心
+                  aux.put("budget_number",row.budget_number);//预算中心
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -211,7 +213,9 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
                 row.put("new_ac_set",mian.new_ac_set);//账套   
                 row.put("dest_location_id",mian.dest_id);//目的地
                 row.put("dest_location_name",mian.dest_name);
-                row.put("dest_location_description",mian.dest_detail);      
+                row.put("dest_location_description",mian.dest_detail);   
+                row.put("cost_center",mian.cost_center);//成本中心
+                row.put("budget_number",mian.budget_number);//预算中心   
                 $.queryService.insert("tm_srm_packing", row); //插入头表
                 //查询装箱资料明细数
                var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
@@ -1307,6 +1311,8 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
             lineMap.put("qty",aux.qty);//数量
             lineMap.put("specification",aux.specification);//规格
+            lineMap.put("cost_center",aux.cost_center);//成本中心
+            lineMap.put("budget_number",aux.budget_number);//预算号
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1523,7 +1529,6 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("notify_party",adviceDate.notify_party);//NotifyParty
         orbMap.put("file_require",adviceDate.file_require);//文件要求
         orbMap.put("opi_number",adviceDate.pi_number);//合同号
-        
      //===写入基础订单表===
       $.queryService.insert("tm_order_base", orbMap);  
      //===循环处理车次信息====
