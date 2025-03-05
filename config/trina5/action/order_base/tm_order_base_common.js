@@ -3131,8 +3131,8 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("module_type",tmOrderBaseDataBase.module_type);//产品型号-支架
   order_release_map.put("country_code",tmOrderBaseDataBase.country_code);//国家代码？-支架
   order_release_map.put("country_name",tmOrderBaseDataBase.country_name);//国家名称？-支架
-  order_release_map.put("m_etd",tmOrderBaseDataBase.m_etd);//母船预计开船时间
-  order_release_map.put("m_eta",tmOrderBaseDataBase.m_eta);//母船预计到港时间
+  order_release_map.put("m_etd",tmOrderBaseDataBase.etd);//母船预计开船时间
+  order_release_map.put("m_eta",tmOrderBaseDataBase.eta);//母船预计到港时间
   order_release_map.put("f_etd",tmOrderBaseDataBase.f_etd);//驳船预计开船时间
   order_release_map.put("f_eta",tmOrderBaseDataBase.f_eta);//驳船预计到港时间
   order_release_map.put("or_generate_source","ob");//运输订单生成来源

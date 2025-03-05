@@ -44,8 +44,10 @@ common.rma_order_gen_euorder = function ($, row, response) {
                     rowNew.lane_type = "Outbound";
                     rowNew.bu = "EUMU";//执行BU默认EUMU
                     rowNew.channel = "RMA";//渠道=RMA
-                    rowNew.business_type = "Sales";//业务类型=销售
+                    rowNew.business_type = "RMA";//业务类型=RMA
                     rowNew.order_type = "Module";//订单类型=组件
+                    rowNew.customer_pi_real = row.rma_no;//客户PI-RMA指令编号
+                    rowNew.inco_term = 'DDP';//贸易条款-DDP
 
                     var agent = common.get_agent_by_name($, "HIH");
                     if (agent.sucess) {

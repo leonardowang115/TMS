@@ -1174,7 +1174,7 @@ common.get_dest_location_id_inland=function($,provinceCityDataMap,contacts,tel,d
               insert_map.put("code",location_code);
               insert_map.put("name",location_name);
               insert_map.put("full_name",location_name);
-              insert_map.put("type","location");
+              insert_map.put("type","transportation");
               insert_map.put("is_active",'1');
               insert_map.put("cmbu",'1');
               insert_map.put("tbu",'1');
