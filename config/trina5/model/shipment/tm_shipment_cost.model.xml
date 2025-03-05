@@ -17,5 +17,6 @@
         <decimal decimalPlaces="6" maxDigits="15" name="cost" nullable="true" primaryKey="false" verboseName="金额"/>
         <choice choicesCategory="币种" decimalPlaces="0" length="400" name="currency" nullable="true" primaryKey="false" verboseName="币种"/>
         <decimal decimalPlaces="5" maxDigits="10" name="exchange_rate" primaryKey="false" verboseName="汇率"/>
+        <choice choicesCategory="pricing_method" decimalPlaces="0" length="100" name="pricing_method" titleCode="model.tm_shipment_cost.pricing_method" nullable="true" primaryKey="false" verboseName="计价方式" />
     </fields>
 </model>
