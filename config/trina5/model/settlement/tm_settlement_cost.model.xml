@@ -22,6 +22,7 @@
         <string length="200" name="accounting_subject" nullable="true" primaryKey="false" verboseName="会计科目"/>
         <string length="200" name="erp_cost_type" nullable="true" primaryKey="false" verboseName="erp费用类型"/>
         <choice choicesCategory="support_cost_classification" length="100" name="cost_classification" nullable="true" primaryKey="false" verboseName="费用分类"/>
+        <choice choicesCategory="pricing_method" decimalPlaces="0" length="100" name="pricing_method" titleCode="model.tm_settlement_cost.pricing_method" nullable="true" primaryKey="false" verboseName="计价方式" />
         <choice choicesCategory = "audit_status" decimalPlaces="0" length="200" name="audit_status" titleCode="model.tm_settlement_cost.audit_status" nullable="true" primaryKey="false" verboseName="审批状态" />
         <choice choicesCategory ="settlement_stage" decimalPlaces="0" length="200" name="settlement_stage" titleCode="model.tm_settlement_cost.settlement_stage" nullable="true" primaryKey="false" verboseName="结算单处理阶段" />
 
