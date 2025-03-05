@@ -1207,9 +1207,9 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
     insertMap.put("clearing_company_name",settlementData.clearing_company_name);//结算公司名称
     share_proportion = 1;
   }else {
-    insertMap.put("clearing_company_erpid",settlementData.clearing_company_erpid);//结算公司ERPID
-    insertMap.put("clearing_company",settlementData.clearing_company);//结算公司
-    insertMap.put("clearing_company_name",settlementData.clearing_company_name);//结算公司名称
+    // insertMap.put("clearing_company_erpid",settlementData.clearing_company_erpid);//结算公司ERPID
+    insertMap.put("clearing_company",settlementData.ac_set);//结算公司
+    // insertMap.put("clearing_company_name",settlementData.clearing_company_name);//结算公司名称
   }
 
   insertMap.put("share_proportion",share_proportion);//分摊比例
@@ -1222,6 +1222,7 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
   insertMap.put("rate_item",settlementCostData.rate_item);//费用类型
   insertMap.put("cost",settlementCostData.cost*share_proportion);//金额
   insertMap.put("currency",settlementCostData.currency);//币种
+  insertMap.put("original_cost",settlementCostData.cost);//原始金额
   insertMap.put("pricing_method",settlementCostData.pricing_method);//计价方式
   return insertMap;
 }
