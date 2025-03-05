@@ -1825,7 +1825,7 @@ common.tm_city_to_city_zd_rate_mate = function ($,order_release){
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
         .eq("head__rate_name","国内陆运费率")
-        .eq("head__rate_type","国内大表格城市-城市")
+        .eq("head__rate_type","国内大表格点-点")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
