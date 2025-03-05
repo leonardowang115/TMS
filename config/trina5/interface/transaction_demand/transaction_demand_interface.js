@@ -49,8 +49,8 @@ common.build_transaction_demand_information = function($,datas){
         )
         json_data.add(c_map)
     })
-    logmsg("=====运力需求接口参数为========" + json_data)
     var json = common.toJson(json_data)
+    logmsg("=====运力需求接口参数为========" + json)
     return json
 }
 //运力需求明细数据
