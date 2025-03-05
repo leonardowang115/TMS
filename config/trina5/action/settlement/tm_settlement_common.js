@@ -1155,6 +1155,10 @@ common.shareTmSettlementCost = function($,settlementList){
         }
       }
     }
+    if (tm_settlement_cost_share_insert_data_list.length > 0) {
+      $.queryService.delete("tm_settlement_cost_share").eq("settlement_id", settlementData.id).execute();
+      $.queryService.batchInsert("tm_settlement_cost_share", tm_settlement_cost_share_insert_data_list);
+    }
   }
 }
 
