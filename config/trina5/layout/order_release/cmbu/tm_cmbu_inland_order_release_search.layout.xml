@@ -230,6 +230,7 @@
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_no"/>
         <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态" titleCode="layout.tm_cmbu_inland_order_release_search.field.confirm_status_label"/>
         <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_cmbu_inland_order_release_search.field.dispatch_status_label"/>
+        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_cmbu_inland_order_release_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_type"/>
         <field use="lw-list-label" width="120" name="customer_name" title="客户" titleCode="layout.tm_cmbu_inland_order_release_search.field.customer"/>
         <field use="lw-list-label" width="150" name="channel_label" title="销售类型" titleCode="layout.tm_cmbu_inland_order_release_search.field.channel_label"/>
@@ -252,7 +253,6 @@
         <field use="lw-list-label" width="120" name="dest_location_contact_phone" title="收货联系人电话" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_contact_phone"/>
         <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_inland_order_release_search.field.cost_center"/>
         <field use="lw-list-label" width="120" name="eflow" title="EFLOW号" titleCode="layout.tm_cmbu_inland_order_release_search.field.eflow"/>
-        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_cmbu_inland_order_release_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_inland_order_release_search.field.budget_number"/>
         <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_cmbu_inland_order_release_search.field.carrier"/>
         <field use="lw-list-label" width="120" name="goods_info" title="货物信息" titleCode="layout.tm_cmbu_inland_order_release_search.field.goods_info"/>
@@ -325,6 +325,16 @@
         <dataset name="oRBatchUpdatePanel" create="true"/>
         <lw-card title="" colspan="24">
             <lw-form datasetName="oRBatchUpdatePanel" rowSpanNames="id">
+                <field name="order_type" title="订单类型" use="lw-text"  colspan="6" labelWidth="90px" ignoreNameCheck="true" enabled="false">
+                </field>
+                <field name="channel" title="销售类型" use="lw-select" category="channel_cmbu" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                </field>
+                <field name="sales_area" title="销售区域" use="lw-text"  colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                </field>
+                <field name="booking_no" title="托书号" use="lw-text"  colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                </field>
+                <field name="quotation_form" title="报价形式" use="lw-select" category="quotation_form" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                </field>
                 <field name="clearing_company" title="结算公司" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_clearing_company_query/auto" dynamic="true" selectionOnly="true" required="true">
                     <attribute name="matchFields" value="code"/>
                     <attribute name="copyFrom" value="code"/>
@@ -341,12 +351,12 @@
                     <attribute name="copyFrom" value="id,project_name,project_code"/>
                     <attribute name="copyTo" value="project_id,project_name,project_code"/>
                 </field>
+
                 <field name="supplier_name" title="供应商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_supplier_query/auto" dynamic="true" selectionOnly="true" required="true" caseSensitive="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="supplier_id,supplier_name"/>
                 </field>
-                <field name="supplier_id" title="供应商id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
                 <field name="source_location_name" title="提货地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" required="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
@@ -359,54 +369,8 @@
                 </field>
                 <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode_for_cmbu" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
                 </field>
-                <field use="lw-text" width="120" name="remark" title="备注" colspan="6" labelWidth="90px" ignoreNameCheck="true"/>
-                <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" required="true">
-                    <attribute name="matchFields" value="name"/>
-                    <attribute name="copyFrom" value="id,name"/>
-                    <attribute name="copyTo" value="port_of_source_location_id,port_of_source_location_name"/>
-                    <attribute name="visibleJs">
-                        <![CDATA[
-                           var ret=false;
-                           var rows=$$.tm_cmbu_inland_order_release_search.selection
-                           if(rows[0].order_type=='国际支架'){
-                                ret=true
-                           }
-                           ret
-                        ]]>
-                    </attribute>
-                </field>
-                <field name="port_of_source_location_id" title="起运港id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
-                <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" required="true">
-                    <attribute name="matchFields" value="name"/>
-                    <attribute name="copyFrom" value="id,name"/>
-                    <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>
-                    <attribute name="visibleJs">
-                        <![CDATA[
-                           var ret=false;
-                           var rows=$$.tm_cmbu_inland_order_release_search.selection
-                           if(rows[0].order_type=='国际支架'){
-                                ret=true
-                           }
-                           ret
-                        ]]>
-                    </attribute>
-                </field>
-                <field name="port_of_dest_location_id" title="目的港id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
-                <field name="equipment" title="箱型" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_box_query/auto" dynamic="true" selectionOnly="true" required="true">
-                    <attribute name="matchFields" value="name"/>
-                    <attribute name="copyFrom" value="id,name"/>
-                    <attribute name="copyTo" value="equipment_id,equipment"/>
-                    <attribute name="visibleJs">
-                        <![CDATA[
-                           var ret=false;
-                           var rows=$$.tm_cmbu_inland_order_release_search.selection
-                           if(rows[0].order_type.indexOf('国际')>=0){
-                                ret=true
-                           }
-                           ret
-                        ]]>
-                    </attribute>
-                </field>
+
+                <field use="lw-text"  name="remark" title="备注" colspan="6" labelWidth="90px" ignoreNameCheck="true"/>
                 <field name="equipment" title="车型" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_truck_query/auto" dynamic="true" selectionOnly="true" required="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
@@ -447,6 +411,7 @@
                 <field name="dest_location_id" title="收货地id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
                 <field name="equipment_id" title="箱型id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
                 <field name="equipment_id" title="车型id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="supplier_id" title="供应商id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
 
             </lw-form>
             <toolbar use="lw-toolbar">
