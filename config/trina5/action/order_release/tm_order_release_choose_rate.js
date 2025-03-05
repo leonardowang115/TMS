@@ -899,6 +899,8 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
             throw '目的港不匹配,不能选择此费率'
         }else if(!common.isNullOrEmpty(dest_location_name) && !common.isNullOrEmpty(rows[0].dest_location_name) && rows[0].dest_location_name!=dest_location_name){
             throw '目的地不匹配,不能选择此费率'
+        }else if((!common.isNullOrEmpty(dest_location_name) && common.isNullOrEmpty(rows[0].dest_location_name)) || (common.isNullOrEmpty(dest_location_name) && !common.isNullOrEmpty(rows[0].dest_location_name))){
+            throw '目的地不匹配存在一方为空,不能选择此费率'
         }else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
         }else if(new Date(rows[0].effective_date).getTime() > new Date(m_eta).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_eta).getTime()){

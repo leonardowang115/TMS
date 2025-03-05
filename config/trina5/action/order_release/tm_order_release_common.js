@@ -268,6 +268,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
         update_map.put("source_location_province",location_list[0].province)
         update_map.put("source_location_city",location_list[0].city)
         update_map.put("source_location_district",location_list[0].district)
+        update_map.put("source_location_description",location_list[0].description)
     }
     update_map.put("source_location_name",panel.source_location_name)
     update_map.put("dest_location_id",panel.dest_location_id)
@@ -277,6 +278,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
         update_map.put("dest_location_province",location_list[0].province)
         update_map.put("dest_location_city",location_list[0].city)
         update_map.put("dest_location_district",location_list[0].district)
+        update_map.put("dest_location_description",location_list[0].description)
     }
     update_map.put("dest_location_name",panel.dest_location_name)
     update_map.put("transport_mode",panel.transport_mode)
