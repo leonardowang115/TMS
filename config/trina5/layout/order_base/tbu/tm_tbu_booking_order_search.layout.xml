@@ -33,6 +33,14 @@
                 <field use="lw-date" type="date" name="f_eta" title="驳船ETA" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-text" name="remark" title="备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="actual_clearance_time" title="清关完成时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='customs_clearance'"/>
+                <field use="lw-text"  name="execute_bu" title="执行BU" labelWidth="90px" ignoreNameCheck="true" visibleJs="false" dynamic="true">
+                <attribute name="defaultJs">
+                    <![CDATA[
+                        var result = 'TBU';
+                        result;
+                    ]]>
+                    </attribute>
+                </field>
             </form>
         </button>
         <button title="修改船期" titleCode="button.tm_tbu_booking_order_search.tmChangeShippingDateOpenPanel" use="lw-button" event="action" permission="" action="tmChangeShippingDateOpenPanel" dialogSize="small" afterActionEvents="">

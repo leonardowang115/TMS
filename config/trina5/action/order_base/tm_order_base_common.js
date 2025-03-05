@@ -1061,7 +1061,9 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         update_map.put("current_node",aux.bl_event_code); //基础订单-当前节点-订舱确认
         update_map.put("shipowner",aux.shipowner); //船公司
         update_map.put("shipowner_id",aux.shipowner_id); //船公司
-        update_map.put("free_days",aux.free_days); //目的港免用
+        if(!common.isNullOrEmpty(aux.free_days)){
+            update_map.put("free_days",aux.free_days); //目的港免用--TBU支架
+        }
         if (!common.isNullOrEmpty(aux.destination_port_free_date)){
             update_map.put("destination_port_free_date",aux.destination_port_free_date); //目的港免箱期
         }
@@ -1183,19 +1185,28 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
         }else if(scpStrIsNullOrEmpty(aux.etd)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.etd_not_empty");
 
-        }else if(common.isNullOrEmpty(aux.destination_port_free_date)){
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date_not_empty");
-
-        }else if(isNaN(aux.destination_port_free_date)){
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date_be_number");
-
-        }else if(!common.isNullOrEmpty(aux.destination_port_free_date2) && isNaN(aux.destination_port_free_date2)){
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date2_be_number");
-
-        }else if(aux.destination_port_free_date<=0){
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date_gt_zero");
-
-        }else if(scpStrIsNullOrEmpty(aux.estimated_pack_time)){
+        }
+        //新增判断，支架不需要免免堆期
+        if(rows.size()>0 && rows.get(0).execute_bu=='TBU'){
+            if(common.isNullOrEmpty(aux.free_days)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.free_days_not_empty");
+            }
+        }else{
+            if(common.isNullOrEmpty(aux.destination_port_free_date)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date_not_empty");
+    
+            }else if(isNaN(aux.destination_port_free_date)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date_be_number");
+    
+            }else if(!common.isNullOrEmpty(aux.destination_port_free_date2) && isNaN(aux.destination_port_free_date2)){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date2_be_number");
+    
+            }else if(aux.destination_port_free_date<=0){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date_gt_zero");
+    
+            }
+        }
+         if(scpStrIsNullOrEmpty(aux.estimated_pack_time)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.estimated_pack_time_not_empty");
         }else if(scpStrIsNullOrEmpty(aux.eta)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.eta_not_empty");
