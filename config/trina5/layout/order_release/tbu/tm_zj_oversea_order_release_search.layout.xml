@@ -269,6 +269,8 @@
         <field use="lw-list-label" width="150" name="project_size" title="项目容量" titleCode="layout.tm_zj_oversea_order_release_search.field.project_size"/>
         <field use="lw-list-label" width="150" name="pi_no" title="PI号" titleCode="layout.tm_zj_oversea_order_release_search.field.pi_no"/>
         <field use="lw-list-label" width="120" name="sub_pi" title="Sub-PI" titleCode="layout.tm_zj_oversea_order_release_search.field.sub_pi_number"/>
+        <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_zj_oversea_order_release_search.field.is_free_label"/>
+        <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否CQPQ" titleCode="layout.tm_zj_oversea_order_release_search.field.is_cq_pq_label"/>
         <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_zj_oversea_order_release_search.field.inco_term"/>
         <field use="lw-list-label" width="120" name="country_code" title="国家代码" titleCode="layout.tm_zj_oversea_order_release_search.field.country_code"/>
         <field use="lw-list-label" width="120" name="country_name" title="国家名称" titleCode="layout.tm_zj_oversea_order_release_search.field.country_name"/>
