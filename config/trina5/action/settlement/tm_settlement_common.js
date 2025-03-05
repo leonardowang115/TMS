@@ -1011,3 +1011,217 @@ function check_generate_checkbook_param($,settlement){
     }
 
 }
+
+
+function getFieldStr(str1,str2) {
+	if (str1 == '') {
+		str1 = "'" + str2 + "'";
+	}else {
+		str1 = str1 + ",'" + str2 + "'";
+	}
+	return str1;
+}
+
+common.shareTmSettlementCost = function($,settlementList){
+  // 1、数据校验
+  if (common.isNullOrEmpty(settlementList)) {
+    throw '请选择结算单进行分摊'
+  }
+  if (settlementList.length <= 0) {
+      throw '请选择结算单进行分摊'
+  }
+
+  // 2、声明变量并处理数据
+  var settlementIdList = common.arrayList();//所有结算单ID
+  var shipmentNoList = common.arrayList();//所有运单号
+  var shipmentNoStr = '';
+  var shipmentLineMapByBs = common.hashMap();//按运单号为纬度的运单明细数据
+  var settlementCostMapByBs = common.hashMap();//按运单号为纬度的费用明细数据
+
+  for (var i = 0; i < settlementList.length; i++) {
+    settlementIdList.add(settlementList[i].id);
+    shipmentNoList.add(settlementList[i].shipment_no);
+    shipmentNoStr = getFieldStr(shipmentNoStr, settlementList[i].shipment_no)
+  }
+  var shipmentLineSql = "select ac_set,shipment_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where shipment_no IN ("+ shipmentNoStr +") group by ac_set,shipment_no"
+  logmsg("=========shipmentLineSql=========" + shipmentLineSql)
+  var shipmentLineList = $.queryService.jdbcTemplate.queryForList(shipmentLineSql);
+  var settlementCostList = $.queryService.select("tm_settlement_cost").in("settlement_id",settlementIdList).findAll();
+
+  for (var i = 0; i < shipmentLineList.length; i++) {
+    if (!shipmentLineMapByBs.get(shipmentLineList[i].shipment_no)) {
+      var list = common.arrayList();
+      list.add(shipmentLineList[i]);
+      shipmentLineMapByBs.put(shipmentLineList[i].shipment_no,list)
+    }else {
+      shipmentLineMapByBs.get(shipmentLineList[i].shipment_no).add(shipmentLineList[i]);
+    }
+  }
+
+  for (var i = 0; i < settlementCostList.length; i++) {
+    if (!settlementCostMapByBs.get(settlementCostList[i].shipment_no)) {
+      var list = common.arrayList();
+      list.add(settlementCostList[i]);
+      settlementCostMapByBs.put(settlementCostList[i].shipment_no,list)
+    }else {
+      settlementCostMapByBs.get(settlementCostList[i].shipment_no).add(settlementCostList[i]);
+    }
+  }
+
+  //3、循环结算单，分别处理分摊
+  var shipmentLineMapByBlNo = common.hashMap();
+  var checkMap4BlNo = common.hashMap();
+  for (var i = 0; i < settlementList.length; i++) {
+    var tm_settlement_cost_share_insert_data_list = common.arrayList();
+    var settlementData = settlementList[i];
+    var shipment_no = settlementList[i].shipment_no;
+    var bl_no = settlementList[i].bl_no;
+    var shipmentLineDataList = shipmentLineMapByBs.get(settlementData.shipment_no)
+    var settlementCostDataList = settlementCostMapByBs.get(settlementData.shipment_no)
+
+    // 3.1、判断本结算单是否具备分摊条件
+    var shareFlagMap = common.checkShareTmSettlementCost($, settlementData, shipmentLineDataList);
+    var shareFlag = shareFlagMap.shareFlag;//是否可分摊
+    var totalWeight = shareFlagMap.totalWeight;//运单明细的总净重
+    var shareProportionDataList = shareFlagMap.shareProportionDataList;//有加成比例的运单行数据
+    if (!shareFlag) {
+      checkMap4BlNo.put(settlementData.bl_no, "noShareData");
+    }
+
+    var costByBlList = common.arrayList();
+    for (var j = 0; j < settlementCostDataList.length; j++) {
+      var settlementCostData = settlementCostDataList[j];
+      //3.2、执行分摊
+      if (!shareFlag) {
+        //3.2.1、本结算单不具备分摊条件，则不区分费用类型，全部使用头上的账套信息
+        var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
+        tm_settlement_cost_share_insert_data_list.add(insertMap);
+      }else {
+        //3.2.2、本结算单具备分摊条件，则区分费用类型(是否按票费用)，进行分摊
+        if (settlementCostData.pricing_method == '按票') {
+          //按票计价费用
+          if (checkMap4BlNo.get(settlementData.bl_no) == 'noShareData') {
+            //不可分摊，则直接处理
+            var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
+            tm_settlement_cost_share_insert_data_list.add(insertMap);
+          }else {
+            if (!shipmentLineMapByBlNo.get(settlementData.bl_no)) {
+              //无分摊数据，则查询
+              var shipmentLineByBlNoSql = "select ac_set,bl_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where bl_no = '"+ settlementData.bl_no +"' group by ac_set,bl_no"
+              logmsg("=========shipmentLineByBlNoSql=========" + shipmentLineByBlNoSql)
+              var shipmentLineByBlNoList = $.queryService.jdbcTemplate.queryForList(shipmentLineByBlNoSql);
+              if (shipmentLineByBlNoList.length <= 0) {
+                //无分摊数据，则直接处理
+                checkMap4BlNo.put(settlementData.bl_no, 'noShareData');
+              }else {
+                //有分摊数据，则检查是否可分摊
+                var shareFlagMap1 = common.checkShareTmSettlementCost($, settlementData, shipmentLineByBlNoList);
+                if (!shareFlagMap1.shareFlag) {
+                  //不可分摊，则直接处理
+                  checkMap4BlNo.put(settlementData.bl_no, 'noShareData');
+                }else {
+                  //可分摊，则记录明细数据
+                  var shareProportionDataList1 = shareFlagMap1.shareProportionDataList;//有加成比例的运单行数据
+                  shipmentLineMapByBlNo.put(settlementData.bl_no, shareProportionDataList1);
+                }
+              }
+            }
+
+            if (checkMap4BlNo.get(settlementData.bl_no) == 'noShareData') {
+              //不可分摊，则直接处理
+              var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
+              tm_settlement_cost_share_insert_data_list.add(insertMap);
+            }else {
+              //处理分摊
+              var shareProportionDataList1 = shipmentLineMapByBlNo.get(settlementData.bl_no);
+              for (var k = 0; k < shareProportionDataList1.length; k++) {
+                var ac_set = shareProportionDataList1[k].ac_set;
+                var sum_weight = shareProportionDataList1[k].sum_weight;
+                var share_proportion = shareProportionDataList1[k].share_proportion;
+                var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, share_proportion, ac_set);
+                tm_settlement_cost_share_insert_data_list.add(insertMap);
+              }
+            }
+          }
+        }else {
+          //非按票费用的分摊处理
+          for (var k = 0; k < shareProportionDataList.length; k++) {
+            var ac_set = shareProportionDataList[k].ac_set;
+            var sum_weight = shareProportionDataList[k].sum_weight;
+            var share_proportion = shareProportionDataList[k].share_proportion;
+            var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, share_proportion, ac_set);
+            tm_settlement_cost_share_insert_data_list.add(insertMap);
+          }
+        }
+      }
+    }
+  }
+}
+
+//检查结算单是否具备分摊条件
+common.checkShareTmSettlementCost = function($,settlement, shipmentLineDataList){
+  var shareFlag = true;
+  var totalWeight = 0;
+  if (common.isNullOrEmpty(shipmentLineDataList) || shipmentLineDataList.length <= 0) {
+    //无明细数据，则无法分摊
+    shareFlag = false;
+  }else {
+    for (var j = 0; j < shipmentLineDataList.length; j++) {
+      var weight = shipmentLineDataList[j].sum_weight;//各账套总净重
+      var ac_set = shipmentLineDataList[j].ac_set;//账套
+      totalWeight = totalWeight + weight;
+
+      if (common.isNullOrEmpty(ac_set) || common.isNullOrEmpty(weight) || weight <= 0) {
+        shareFlag = false;
+        break;
+      }
+    }
+    if (totalWeight <= 0) {
+      shareFlag = false;
+    }
+  }
+  //计算分摊比例
+  if (shareFlag) {
+    for (var i = 0; i < shipmentLineDataList.length; i++) {
+      var share_proportion = shipmentLineDataList[i].sum_weight/totalWeight;
+      shipmentLineDataList[i].put("share_proportion", share_proportion);
+    }
+  }
+  var shareFlagMap = common.hashMap();
+  shareFlagMap.put("shareFlag",shareFlag);
+  shareFlagMap.put("totalWeight",totalWeight);
+  shareFlagMap.put("shareProportionDataList",shipmentLineDataList);
+  return shareFlagMap;
+}
+
+
+//创建分摊表数据
+common.createTmSettlementCostShareMap = function($, settlementData, settlementCostData, share_proportion, ac_set){
+  var insertMap = common.hashMap();
+  if (!share_proportion) {
+    if (common.isNullOrEmpty(settlementData.clearing_company)) {
+      throw '结算单['+ settlementData.shipment_no +']的账套为空'
+    }
+    insertMap.put("clearing_company_erpid",settlementData.clearing_company_erpid);//结算公司ERPID
+    insertMap.put("clearing_company",settlementData.clearing_company);//结算公司
+    insertMap.put("clearing_company_name",settlementData.clearing_company_name);//结算公司名称
+    share_proportion = 1;
+  }else {
+    insertMap.put("clearing_company_erpid",settlementData.clearing_company_erpid);//结算公司ERPID
+    insertMap.put("clearing_company",settlementData.clearing_company);//结算公司
+    insertMap.put("clearing_company_name",settlementData.clearing_company_name);//结算公司名称
+  }
+
+  insertMap.put("share_proportion",share_proportion);//分摊比例
+  insertMap.put("settlement_id",settlementData.settlement_id);//结算单ID
+  insertMap.put("shipment_no",settlementData.shipment_no);//运单号
+  insertMap.put("bl_no",settlementData.bl_no);//提单号
+  insertMap.put("booking_no",settlementData.booking_no);//订舱号
+
+  insertMap.put("cost_classification",settlementCostData.cost_classification);//费用分类
+  insertMap.put("rate_item",settlementCostData.rate_item);//费用类型
+  insertMap.put("cost",settlementCostData.cost*share_proportion);//金额
+  insertMap.put("currency",settlementCostData.currency);//币种
+  insertMap.put("pricing_method",settlementCostData.pricing_method);//计价方式
+  return insertMap;
+}
