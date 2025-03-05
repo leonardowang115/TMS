@@ -873,7 +873,8 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
             order_release_line_map.put("dest_location_id",linesData[i].dest_location_id);  //收货地
         }
 
-        order_release_line_map.put("power",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
+        order_release_line_map.put("power",linesData[i].power)  //功率
+        order_release_line_map.put("total_power",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
         logmsg("===========插入之前的line_map为"+order_release_line_map)
         $.queryService.insert("tm_order_release_line",order_release_line_map);
         logmsg("===========插入之后的line_map方法为"+order_release_line_map)

@@ -63,7 +63,7 @@
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free_qty" titleCode="model.tm_order_release_line.is_free_qty" nullable="true" primaryKey="false" verboseName="免费片数标记"/>
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_order_release_line.qty" nullable="true" primaryKey="false" verboseName="数量(片数)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_order_release_line.power" nullable="true" primaryKey="false" verboseName="单片功率(W)"/>
-        <!-- <decimal decimalPlaces="6" maxDigits="18" name="total_power" titleCode="model.tm_order_release_line.total_power" nullable="true" primaryKey="false" verboseName="行总兆瓦(MW)"/> -->
+         <decimal decimalPlaces="6" maxDigits="18" name="total_power" titleCode="model.tm_order_release_line.total_power" nullable="true" primaryKey="false" verboseName="行总兆瓦(MW)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.tm_order_release_line.volume" nullable="true" primaryKey="false" verboseName="单个体积"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight" titleCode="model.tm_order_release_line.weight" nullable="true" primaryKey="false" verboseName="单个重量"/>
         <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_order_release_line.pallets" nullable="true" primaryKey="false" verboseName="总托数"/>
