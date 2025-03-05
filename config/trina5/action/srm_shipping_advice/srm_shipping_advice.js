@@ -1241,7 +1241,7 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("srm_shipment_no",row.shipment_no);//srm车次号
         //始发地取其中一个托盘的
         oreMap.put("srm_box_no",row.box_code);//虚拟箱号
-        oreMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
+        oreMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否COPQ
         oreMap.put("is_free",adviceDate.is_free);//是否免费
         oreMap.put("execute_bu","TBU");//默认bo
         oreMap.put("or_generate_source","srm");//运输订单生成来源
@@ -1515,7 +1515,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("plan_arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
         orbMap.put("rr_quarter",adviceDate.rr_quarter);//销售确认季度
         orbMap.put("sales_area",adviceDate.sales_area);//销售区域
-        orbMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否CQPQ
+        orbMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否COPQ
         orbMap.put("is_free",adviceDate.is_free);//是否免费
         orbMap.put("shipping_advice_id",adviceDate.id);//发货通知
         orbMap.put("execute_bu","TBU");//默认bo

@@ -46,7 +46,7 @@
          <string length="200" name="sales_area" titleCode="model.tm_srm_shipping_advice.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
          <string length="200" name="rr_quarter" titleCode="model.tm_srm_shipping_advice.rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
          <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free" titleCode="model.tm_srm_shipping_advice.is_free" nullable="true" primaryKey="false" verboseName="是否免费" defaultValue="0"/>
-         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_cq_pq" titleCode="model.tm_srm_shipping_advice.is_cq_pq" nullable="true" primaryKey="false" verboseName="是否CQPQ" defaultValue="0"/>
+         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_cq_pq" titleCode="model.tm_srm_shipping_advice.is_cq_pq" nullable="true" primaryKey="false" verboseName="是否COPQ" defaultValue="0"/>
         <string length="200" name="cost_center" titleCode="model.tm_srm_shipping_advice.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string decimalPlaces="0" length="200" name="budget_number" titleCode="model.tm_srm_shipping_advice.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
 

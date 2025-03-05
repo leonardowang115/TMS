@@ -324,6 +324,8 @@
         <field use="lw-list-label" width="135" name="dest_location_name" title="目的地" titleCode="layout.tm_zj_oversea_shipment_search.field.dest_location_name"/>
         <field use="lw-list-label" width="135" name="pi_no" title="PI号" titleCode="layout.tm_zj_oversea_shipment_search.field.pi_no"/>
         <field use="lw-list-label" width="135" name="sub_pi" title="sub_pi" titleCode="layout.tm_zj_oversea_shipment_search.field.sub_pi"/>
+        <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_zj_oversea_shipment_search.field.is_free_label"/>
+        <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否COPQ" titleCode="layout.tm_zj_oversea_shipment_search.field.is_cq_pq_label"/>
         <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_zj_oversea_shipment_search.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="multimodal_transport" title="MODE" titleCode="layout.tm_zj_oversea_shipment_search.field.multimodal_transport"/>
         <field use="lw-list-label" width="135" name="inco_term" title="贸易条款" titleCode="layout.tm_zj_oversea_shipment_search.field.inco_term"/>
