@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_pack_information_search" title="SRM装箱资料" titleCode="layout.tm_pack_information_search" use="lw-search-layout" query="tm_pack_information_query" pageLayout="tm_pack_information_page" 
-keyFields="order_no,pallet_number" loadData="true">
+keyFields="order_no,pallet_number,project_code" loadData="true">
     <toolbar use="lw-search-form">
       <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_pack_information_query/new"/> -->
        <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/tm_pack_information_query/delete" afterActionEvents="tm_pack_information_search.refresh,lines.refresh">
