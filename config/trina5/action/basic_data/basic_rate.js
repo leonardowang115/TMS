@@ -17,7 +17,7 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
           }   
           var lineInsertL = common.arrayList();//插入数据
           var lineUpdateL = common.arrayList();//更新数据
-          var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).find();
+          var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际目的港费用").find();
         if(rateList ==null){ 
             lines.forEach(function(aux){
                 aux.put("equipment",row.equipment);
@@ -132,7 +132,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
           }   
           var lineInsertL = common.arrayList();//插入数据
           var lineUpdateL = common.arrayList();//更新数据
-          var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).find();
+          var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际运费(海、陆、空)").find();
         if(rateList ==null){ 
             lines.forEach(function(aux){
                 aux.put("equipment",row.equipment);
@@ -314,7 +314,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
           }   
           var lineInsertL = common.arrayList();//插入数据
           var lineUpdateL = common.arrayList();//更新数据
-          var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).find();
+          var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际起运港港杂费").find();
           if(rateList ==null){
                 lines.forEach(function(aux){
                     aux.put("equipment",row.equipment);
@@ -536,7 +536,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
           }   
       var lineInsertL = common.arrayList();//插入数据
       var lineUpdateL = common.arrayList();//更新数据
-      var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).find();
+      var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际拖车费率").find();
       if(rateList ==null){
         lines.forEach(function(aux){
             aux.put("cost_type","内陆运费")
@@ -634,7 +634,6 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
                 lineUpdateL.add(lineMap.get("20FR"));
             }
          }
-
          if(self.equipment=="40GP"){  
             if (lineMap.get("40GP").equipment!=self.equipment) {
                 totleMap.put("40gp", self.price);
@@ -845,7 +844,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
           } 
           var lineInsertL = common.arrayList();//插入数据
           var lineUpdateL = common.arrayList();//更新数据
-      var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).find();
+      var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国内陆运费率").find();
        if(rateList ==null){
             lines.forEach(function(aux){
                 aux.put("cost_type","单车运费")
