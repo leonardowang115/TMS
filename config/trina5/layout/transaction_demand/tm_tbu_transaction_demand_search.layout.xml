@@ -18,7 +18,7 @@
         <button title="运力需求同步SRM" use="lw-button" event="action" permission="transaction_demand_action" action="transaction_demand_action" dialogSize="tiny"  afterActionEvents="tm_tbu_transaction_demand_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
-                    var ret = true;
+                    var ret = "";
                     if($.selection.length <= 0){
                         ret = false;
                     }
@@ -26,7 +26,7 @@
                         var row = $.selection[i];
                         <!-- 状态为新增可点击 -->
                         if(row.status != "NEW"){
-                            ret = true;
+                            ret =true;
                             break;
                         }
                     }
@@ -37,7 +37,7 @@
         <button title="取消运力需求" use="lw-button" event="action" permission="transaction_demand_cancel_action" action="transaction_demand_cancel_action" dialogSize="tiny"  afterActionEvents="tm_tbu_transaction_demand_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
-                    var ret = true;
+                    var ret = "";
                     if($.selection.length <= 0){
                         ret = false;
                     }
