@@ -43,8 +43,8 @@
     <string length="200" name="port_of_source_location_name" titleCode="model.tm_basic_rate.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港"/>
     <string length="200" name="port_of_dest_location_id" titleCode="model.tm_basic_rate.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="目的港ID"/>
     <string length="200" name="port_of_dest_location_name" titleCode="model.tm_basic_rate.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
-    <choice choicesCategory="是否" decimalPlaces="0" length="1" name="is_high_speed" titleCode="model.tm_basic_rate.is_high_speed" nullable="true" primaryKey="false" verboseName="是否高速"/>
-    <choice choicesCategory="是否" decimalPlaces="0" length="1" name="is_transit" titleCode="model.tm_basic_rate.is_transit" nullable="true" primaryKey="false" verboseName="是否中转"/>
+    <choice choicesCategory="是否" decimalPlaces="0" length="1" name="is_high_speed" titleCode="model.tm_basic_rate.is_high_speed" nullable="true" primaryKey="false" verboseName="是否高速" defaultValue="0"/>
+    <choice choicesCategory="是否" decimalPlaces="0" length="1" name="is_transit" titleCode="model.tm_basic_rate.is_transit" nullable="true" primaryKey="false" verboseName="是否中转" defaultValue="0"/>
     <string length="200" name="goods_description" titleCode="model.tm_basic_rate.goods_description" nullable="true" primaryKey="false" verboseName="货物说明"/>
     <string length="200" name="goods_unit" titleCode="model.tm_basic_rate.goods_unit" nullable="true" primaryKey="false" verboseName="单位"/>
     <decimal decimalPlaces="6" maxDigits="18" name="number" titleCode="model.tm_basic_rate.number" nullable="true" primaryKey="false" verboseName="需求数量"/>
