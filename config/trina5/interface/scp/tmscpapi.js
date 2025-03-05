@@ -763,10 +763,10 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
         line.product_code = type_map.code;
         line.product_name = type_map.name;
         line.product_type = type_map.category1;
-        if (type_map.category1.indexOf('组件') < 0) {
+        if (common.isNullOrEmpty(type_map.category1) || type_map.category1.indexOf('组件') < 0) {
           line.gpi_no=item.pi_no
         }else {
-          if (type_map.category1.indexOf('组件') >= 0){
+          if (!common.isNullOrEmpty(type_map.category1) && type_map.category1.indexOf('组件') >= 0){
             if(item.order_type=="国内组件"&&scpStrIsNullOrEmpty(line.current_grading)){
                 throw '发货通知单号为['+item.shipping_advice_id+']国内组件电流分档不能为空'
             }
