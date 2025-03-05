@@ -142,8 +142,7 @@
                 <field use="lw-list-label" width="120" name="sour__description" title="提货详细地址" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="initial_supplier" title="原始供应商" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="ac_set" title="结算公司" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="new_ac_set" title="账套" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="ac_set" title="账套" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="execute_bu" title="BU" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" ignoreNameCheck="true"/>

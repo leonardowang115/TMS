@@ -72,6 +72,7 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("m_eta",row.eta);//预计到港时间
         oreMap.put("pi_no",row.opi_number);//合同号
         oreMap.put("new_ac_set",row.new_ac_set);//账套
+        oreMap.put("ac_set",aux.ac_set);//结算公司
         oreMap.put("carrier_id",row.carrier_id);//承运商
         oreMap.put("carrier",row.carrier);
      //===写入运输订单表===

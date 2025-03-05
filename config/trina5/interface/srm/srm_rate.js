@@ -340,6 +340,8 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
           }else if(common.isNullOrEmptyNew(map.portOfDestLocationName)){
             throw "目的港不能为空";
           }
+      }else{
+         throw "非陆运、拖车、港杂、海陆空、目的港运费";
       }
 }
 

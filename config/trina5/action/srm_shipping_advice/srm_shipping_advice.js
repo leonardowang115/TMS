@@ -1303,6 +1303,7 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("equipment_id",aux.equipment_id);
             lineMap.put("sales_route",aux.sales_route);//销售路径
             lineMap.put("new_ac_set",aux.new_ac_set);//账套
+            lineMap.put("ac_set",aux.new_ac_set);//结算公司
             lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
             lineMap.put("qty",aux.qty);//数量
             lineMap.put("specification",aux.specification);//规格
@@ -1576,6 +1577,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("equipment_id",aux.equipment_id);
                 lineMap.put("sales_route",aux.sales_route);//销售路径
                 lineMap.put("new_ac_set",aux.new_ac_set);//账套
+                lineMap.put("ac_set",aux.new_ac_set);//结算公司
                 lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
                 lineMap.put("qty",aux.qty);//数量
                 lineMap.put("specification",aux.specification);//规格

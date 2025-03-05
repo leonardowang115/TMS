@@ -359,7 +359,7 @@
                 <field use="lw-list-label" width="120" name="source_location_name" title="供应商提货地址" titleCode="layout.tm_zj_oversea_order_release_search.field.source_location_name"/>
                 <field use="lw-list-label" width="150" name="sour__description" title="供应商提货详细地址" titleCode="layout.tm_zj_oversea_order_release_search.field.order_line_no"/>
                 <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_zj_oversea_order_release_search.field.ac_set"/>
-                <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_zj_oversea_order_release_search.field.new_ac_set"/> 
+                <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_zj_oversea_order_release_search.field.ac_set"/> 
                 <field use="lw-list-label" width="120" name="equipment" title="箱/车型" titleCode="layout.tm_zj_oversea_order_release_search.field.equipment"/>
                 <!-- <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_zj_oversea_order_release_search.field.inco_term"/> -->
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_zj_oversea_order_release_search.field.package_type"/>
