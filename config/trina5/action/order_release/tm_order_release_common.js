@@ -346,6 +346,8 @@ common.tm_check_inland_batch_schedule=function ($,row) {
     }else{
         attribute_map=common.hashMap(
             //"land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id")
+            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"),
+            "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.bl_no")
         )
     }
     attribute_map.forEach(function (key,value) {
@@ -753,7 +755,7 @@ actions.order_release_delete = function($,namespace, request, response) {
                     sal_item.put("released_qty",sal_item.released_qty-linesData[j].qty)
                     sal_item.put("unreleased_qty",sal_item.unreleased_qty+linesData[j].qty)
                     sal_item.put("released_pallets",sal_item.released_pallets-linesData[j].pallets)
-                    sal_item.put("unreleased_pallets",sal_item.unreleased_pallets+common.isNullOrEmpty(linesData[j].pallets)?0:linesData[j].pallets)
+                    sal_item.put("unreleased_pallets",sal_item.unreleased_pallets+(common.isNullOrEmpty(linesData[j].pallets)?0:linesData[j].pallets))
                     logmsg("====要更新的item为"+common.toJson(sal_item))
                     $.queryService.update("tm_scp_shipping_advice_line",sal_item,"released_qty","unreleased_qty","released_pallets","unreleased_pallets");
 
@@ -851,46 +853,56 @@ actions.order_release_delete = function($,namespace, request, response) {
                 $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", srm_shipment_list[0].id).update();
             }
         }else if(row.or_generate_source=='ob'){
-            //回退基础订单
-            //1、查询运输订单对应订单明细信息
-            var deleteLineDataSql = "SELECT order_base_line_id,SUM(qty) AS qty,SUM(pallets) AS pallets FROM TRI_TM_ORDER_RELEASE_LINE WHERE order_release_id = '"+ row.id +"' GROUP BY order_base_line_id";
-            logmsg("deleteLineDataSql==============" + deleteLineDataSql);
-            var deleteLineDataList = $.queryService.jdbcTemplate.queryForList(deleteLineDataSql);
-            logmsg("deleteLineDataList==============" + deleteLineDataList);
+            var order_base_id=row.order_base_id;//基础订单id
 
-            for (var i = 0; i < deleteLineDataList.length; i++) {
-                var oblId = deleteLineDataList[i].order_base_line_id;
-                if (!common.isNullOrEmpty(oblId)) {
-                    //2、根据基础订单明细ID，获取所有运输订单明细的汇总情况
-                    var allLineDataSql = "SELECT nvl(SUM(orl.qty),0) as orl_qty, nvl(sum(orl.pallets),0) as orl_pallets FROM TRI_TM_ORDER_RELEASE_LINE orl WHERE order_base_line_id = '"+ oblId +"'";
-                    logmsg("allLineDataSql==============" + allLineDataSql);
-                    var allLineDataList = $.queryService.jdbcTemplate.queryForList(allLineDataSql);
-                    logmsg("allLineDataList==============" + allLineDataList);
-
-                    //3、更新基础订单明细数据
-                    var updateSql = "UPDATE TRI_TM_ORDER_BASE_LINE SET "+
-                        " unreleased_qty = qty - "+ allLineDataList[0].orl_qty +" + NVL("+ deleteLineDataList[i].qty +",0),"+
-                        " released_qty = "+ allLineDataList[0].orl_qty +" - NVL("+ deleteLineDataList[i].qty +",0),"+
-                        " unreleased_pallets = pallets - "+ allLineDataList[0].orl_pallets +" +  NVL("+ deleteLineDataList[i].pallets +",0),"+
-                        " released_pallets = "+ allLineDataList[0].orl_pallets +" -  NVL("+ deleteLineDataList[i].pallets +",0)"+
-                        " WHERE ID = '"+ oblId +"'"
-                    logmsg("updateSql==============" + updateSql);
-                    $.queryService.jdbcTemplate.update(updateSql);
-                }
-            }
-            var order_base_id=row.order_base_id
-            //4、回滚基础订单
-            var select_obl_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id = '"+ order_base_id +"'";
-            logmsg("======select_obl_sql======" + select_obl_sql);
-            var select_obl_list = $.queryService.jdbcTemplate.queryForList(select_obl_sql);
-            logmsg("======select_obl_list======" + select_obl_list);
-            if (select_obl_list.size() <= 0) {
-                throw '出错，请联系管理员处理'
-            }else {
-                if(select_obl_list[0].qty_sum==null){//支架删除，回滚
-                        // 未发放
-                        $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("status","release_cancel").update();
+            if(row.execute_bu=="TBU"){
+                var linesCount = $.queryService.select("tm_order_release_line").eq("order_release_id",row.id).count();
+                var orbCount = $.queryService.select("tm_order_base").eq("id",order_base_id).count();
+                //如果基础订单和运输订单托盘数一致，则取消发放。
+                if(linesCount==orbCount){
+                    $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("status","release_cancel").update();
                 }else{
+                    $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("status","partial_released").update();
+                }
+                //删除料号明细
+               $.queryService.delete('tm_order_release_item').eq("order_release_id", row.id).execute();
+            }else{
+                //回退基础订单
+                //1、查询运输订单对应订单明细信息
+                var deleteLineDataSql = "SELECT order_base_line_id,SUM(qty) AS qty,SUM(pallets) AS pallets FROM TRI_TM_ORDER_RELEASE_LINE WHERE order_release_id = '"+ row.id +"' GROUP BY order_base_line_id";
+                logmsg("deleteLineDataSql==============" + deleteLineDataSql);
+                var deleteLineDataList = $.queryService.jdbcTemplate.queryForList(deleteLineDataSql);
+                logmsg("deleteLineDataList==============" + deleteLineDataList);
+
+                for (var i = 0; i < deleteLineDataList.length; i++) {
+                    var oblId = deleteLineDataList[i].order_base_line_id;
+                    if (!common.isNullOrEmpty(oblId)) {
+                        //2、根据基础订单明细ID，获取所有运输订单明细的汇总情况
+                        var allLineDataSql = "SELECT nvl(SUM(orl.qty),0) as orl_qty, nvl(sum(orl.pallets),0) as orl_pallets FROM TRI_TM_ORDER_RELEASE_LINE orl WHERE order_base_line_id = '"+ oblId +"'";
+                        logmsg("allLineDataSql==============" + allLineDataSql);
+                        var allLineDataList = $.queryService.jdbcTemplate.queryForList(allLineDataSql);
+                        logmsg("allLineDataList==============" + allLineDataList);
+
+                        //3、更新基础订单明细数据
+                        var updateSql = "UPDATE TRI_TM_ORDER_BASE_LINE SET "+
+                            " unreleased_qty = qty - "+ allLineDataList[0].orl_qty +" + NVL("+ deleteLineDataList[i].qty +",0),"+
+                            " released_qty = "+ allLineDataList[0].orl_qty +" - NVL("+ deleteLineDataList[i].qty +",0),"+
+                            " unreleased_pallets = pallets - "+ allLineDataList[0].orl_pallets +" +  NVL("+ deleteLineDataList[i].pallets +",0),"+
+                            " released_pallets = "+ allLineDataList[0].orl_pallets +" -  NVL("+ deleteLineDataList[i].pallets +",0)"+
+                            " WHERE ID = '"+ oblId +"'"
+                        logmsg("updateSql==============" + updateSql);
+                        $.queryService.jdbcTemplate.update(updateSql);
+                    }
+                }
+               
+                //4、回滚基础订单
+                var select_obl_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id = '"+ order_base_id +"'";
+                logmsg("======select_obl_sql======" + select_obl_sql);
+                var select_obl_list = $.queryService.jdbcTemplate.queryForList(select_obl_sql);
+                logmsg("======select_obl_list======" + select_obl_list);
+                if (select_obl_list.size() <= 0) {
+                    throw '出错，请联系管理员处理'
+                }else {
                     if (select_obl_list[0].released_sum.toString() == select_obl_list[0].qty_sum.toString()) {
                         // 全部发放
                         $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].qty_sum).set("unreleased_qty",0).set("status","released").update();
@@ -901,10 +913,10 @@ actions.order_release_delete = function($,namespace, request, response) {
                         // 部分发放
                         $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("released_qty",select_obl_list[0].released_sum).set("unreleased_qty",select_obl_list[0].unreleased_sum).set("status","partial_released").update();
                     }
-                } 
+                }
             }
-            //删除料号明细
-           $.queryService.delete('tm_order_release_item').eq("order_release_id", row.id).execute();  
+          
+              
         }else if(row.or_generate_source=='input'){
             //人工录入直接删除
         }else{
@@ -917,7 +929,7 @@ actions.order_release_delete = function($,namespace, request, response) {
     //删除运输订单明细
     $.queryService.delete('tm_order_release_line').in("order_release_id", or_id_list).execute();
     response.code = "none";
-    //response.message =$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseCancel.back_success");
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm.success");
 }
 //判断数字是否未填
 function scpStrIsNullOrEmpty(str) {

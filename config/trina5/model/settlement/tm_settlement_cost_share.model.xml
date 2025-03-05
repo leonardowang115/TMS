@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="结算单费用分摊表">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+        <string length="100" name="settlement_id" nullable="true" primaryKey="false" verboseName="结算单ID"/>
+        <string length="100" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+        <string length="200" name="bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
+        <string length="200" name="booking_no" nullable="true" primaryKey="false" verboseName="订舱号"/>
+        <!-- 结算信息 -->
+        <string length="200" name="clearing_company_erpid" titleCode="model.tm_shipment.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
+        <string length="200" name="clearing_company" titleCode="model.tm_shipment.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
+        <string length="200" name="clearing_company_name" titleCode="model.tm_shipment.clearing_company_name" nullable="true" primaryKey="false" verboseName="结算公司名称"/>
+        <string decimalPlaces="0" length="200" name="cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
+        <string length="200" name="cost_center_attribute" titleCode="model.tm_shipment.cost_center_attribute" nullable="true" primaryKey="false" verboseName="成本中心属性"/>
+        <!-- 费用信息 -->
+        <choice choicesCategory="support_cost_classification" length="100" name="cost_classification" nullable="true" primaryKey="false" verboseName="费用分类"/>
+        <string length="200" name="rate_item" nullable="true" primaryKey="false" verboseName="费用类型"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="cost" nullable="true" primaryKey="false" verboseName="金额"/>
+        <choice choicesCategory="币种" decimalPlaces="0" length="400" name="currency" nullable="true" primaryKey="false" verboseName="币种"/>
+        <string length="300" name="cost_remark" nullable="true" primaryKey="false" verboseName="费用备注"/>
+        <string length="200" name="accounting_subject" nullable="true" primaryKey="false" verboseName="会计科目"/>
+        <string length="200" name="erp_cost_type" nullable="true" primaryKey="false" verboseName="erp费用类型"/>
+        <string length="100" name="tax_rate" nullable="true" primaryKey="false" verboseName="税率"/>
+        <choice choicesCategory="pricing_method" decimalPlaces="0" length="100" name="pricing_method" titleCode="model.tm_settlement_cost_share.pricing_method" nullable="true" primaryKey="false" verboseName="计价方式" />
+        <decimal decimalPlaces="6" maxDigits="15" name="original_cost" nullable="true" primaryKey="false" verboseName="原始金额"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="share_proportion" nullable="true" primaryKey="false" verboseName="分摊比例"/>
+        <!-- 审批信息 -->
+        <choice choicesCategory = "audit_status" decimalPlaces="0" length="200" name="audit_status" titleCode="model.tm_settlement_cost.audit_status" nullable="true" primaryKey="false" verboseName="审批状态" />
+        <choice choicesCategory ="settlement_stage" decimalPlaces="0" length="200" name="settlement_stage" titleCode="model.tm_settlement_cost.settlement_stage" nullable="true" primaryKey="false" verboseName="结算单处理阶段" />
+        <string decimalPlaces="0" length="500" name="remark" nullable="true" primaryKey="false" verboseName="审批意见"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="serv_audit_user" nullable="true" primaryKey="false" verboseName="承运商审核人"/>
+        <dateTime name="serv_audit_time" nullable="true" primaryKey="false" verboseName="承运商审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="log_audit_user" nullable="true" primaryKey="false" verboseName="物流审核人"/>
+        <dateTime name="log_audit_time" nullable="true" primaryKey="false" verboseName="物流审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="customs_audit_user" nullable="true" primaryKey="false" verboseName="单证/关务审核人"/>
+        <dateTime name="customs_audit_time" nullable="true" primaryKey="false" verboseName="单证/关务时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="fin1_audit_user" nullable="true" primaryKey="false" verboseName="一级财务审核人"/>
+        <dateTime name="fin1_audit_time" nullable="true" primaryKey="false" verboseName="一级财务审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="pur_audit_user" nullable="true" primaryKey="false" verboseName="采购审核人"/>
+        <dateTime name="pur_audit_time" nullable="true" primaryKey="false" verboseName="采购审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="fin2_audit_user" nullable="true" primaryKey="false" verboseName="二级财务审核人"/>
+        <dateTime name="fin2_audit_time" nullable="true" primaryKey="false" verboseName="二级财务审核时间"/>
+        <string length="200" name="is_can_deleted" nullable="true" primaryKey="false" verboseName="是否可人工删除" defaultValue="1"/>
+        <decimal decimalPlaces="5" maxDigits="10" name="exchange_rate" primaryKey="false" verboseName="汇率"/>
+        <string decimalPlaces="0" length="200" name="person_responsible" nullable="true" primaryKey="false" verboseName="责任人"/>
+        <choice choicesCategory="user_id" length="100" name="responsible_person" nullable="true" primaryKey="false" verboseName="责任人"/>
+        <string decimalPlaces="0" length="4000" name="cost_file" nullable="true" primaryKey="false" verboseName="上传文件"/>
+        <dateTime name="cost_upload_time" nullable="true" primaryKey="false" verboseName="上传时间"/>
+        <!-- 对账单信息 -->
+        <string length="150" name="checkbook" nullable="true" primaryKey="false"  verboseName="是否已经生成对账单"/>
+        <string length="150" name="checkbook_id" nullable="true" primaryKey="false"  verboseName="对账单号"/>
+        <string length="2000" name="shipment_bill_id" nullable="true" primaryKey="false" verboseName="账期"/>
+    </fields>
+</model>

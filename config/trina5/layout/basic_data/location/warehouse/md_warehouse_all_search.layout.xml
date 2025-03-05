@@ -37,6 +37,7 @@
             </item>
         </lw-button-group>
     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_warehouse_all_query/delete" afterActionEvents="md_warehouse_all_search.refresh"/>
+    <button title="发送SRM" use="lw-button" event="action" action="srm_basic_message_interface_ac" dialogSize="tiny" confirmMessage="确定发送SRM么？" afterActionEvent="md_warehouse_all_search.refresh" />
     </toolbar>
     <list use="lw-list" name="mdWarehouseData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="150" name="code" title="系统代码" titleCode="layout.md_warehouse_all_search.field.code"/>

@@ -303,6 +303,7 @@ common.trina5BsBms = function($,shipmentList){
         shipmentCostMap.put("cost",price);
         shipmentCostMap.put("execute_bu",execute_bu);//执行BU
         shipmentCostMap.put("currency",rate_line_currency_map.get(rate_pricing).currency);//币种
+        shipmentCostMap.put("pricing_method",rate_line_currency_map.get(rate_pricing).pricing_method);//计价方式
         shipmentCostMap.put("cost_classification",'basic');//费用分类
         shipmentCostList.add(shipmentCostMap);
       }

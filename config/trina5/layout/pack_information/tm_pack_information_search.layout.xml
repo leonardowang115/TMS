@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_pack_information_search" title="SRM装箱资料" titleCode="layout.tm_pack_information_search" use="lw-search-layout" query="tm_pack_information_query" pageLayout="tm_pack_information_page" 
-keyFields="order_no,pallet_number" loadData="true">
+keyFields="order_no,pallet_number,project_code" loadData="true">
     <toolbar use="lw-search-form">
       <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_pack_information_query/new"/> -->
        <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/tm_pack_information_query/delete" afterActionEvents="tm_pack_information_search.refresh,lines.refresh">
@@ -77,6 +77,7 @@ keyFields="order_no,pallet_number" loadData="true">
         <field use="lw-list-label" width="110" name="width" title="宽(mm)" titleCode="layout.tm_pack_information_search.field.width"/>
         <field use="lw-list-label" width="110" name="height" title="高(mm)" titleCode="layout.tm_pack_information_search.field.height"/>
         <field use="lw-list-label" width="110" name="specification" title="长×宽×高" titleCode="layout.tm_pack_information_search.field.specification"/>
+        <field use="lw-list-label" width="110" name="net_weight" title="总净重(kg)" titleCode="layout.tm_pack_information_search.field.net_weight"/>
         <field use="lw-list-label" width="130" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_pack_information_search.field.plastic_packaging_material"/>
         <field use="lw-list-label" width="120" name="is_already" title="是否生成发货通知" titleCode="layout.tm_pack_information_search.field.is_already"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_pack_information_search.field.insert_date" type="datetime"/>

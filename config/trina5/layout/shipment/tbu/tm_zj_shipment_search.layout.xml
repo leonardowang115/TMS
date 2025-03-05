@@ -19,7 +19,7 @@
 	  </dataset>
      <dataset create="true" name="acSetData">
         <fields>
-            <string defaultValue="" name="new_ac_set" nullable="false"/>
+            <string defaultValue="" name="ac_set" nullable="false"/>
         </fields>
     </dataset>
     <toolbar use="lw-search-form">
@@ -411,7 +411,7 @@
           <button title="账套调整" use="lw-button"  dialogSize="tiny" event="action" action="shipment_account_set_adjustment"  afterActionEvents="line.refresh">
             <attribute name="onClickJs">
                 <![CDATA[
-                   $$.acSetData.new_ac_set="";
+                   $$.acSetData.ac_set="";
                 ]]>
             </attribute>
             <attribute name="auxJs">
@@ -421,7 +421,7 @@
                 ]]>
             </attribute>
           <lw-form datasetName="acSetData">
-             <field colspan="20" name="new_ac_set" title="账套" labelWidth="90px"  use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_shipment_search.field.new_ac_set" />
+             <field colspan="20" name="ac_set" title="账套" labelWidth="90px"  use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_shipment_search.field.ac_set" />
           </lw-form>
         </button>
             </toolbar>
@@ -444,7 +444,7 @@
                 <field use="lw-list-label" width="120" name="shipment_line_no" title="行号" titleCode="layout.tm_zj_shipment_search.field.shipment_line_no"/>
                 <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_shipment_search.field.pallet_number"/>
                 <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_shipment_search.field.batch_no"/>
-                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_zj_shipment_search.field.new_ac_set"/>
+                 <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_zj_shipment_search.field.ac_set"/>
                 <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_shipment_search.field.site_no"/>
                 <field use="lw-list-label" width="120" name="packing_list_no" title="装箱单号" titleCode="layout.tm_zj_shipment_search.field.packing_list_no"/>
                 <field use="lw-list-label" width="120" name="supplier" title="生产供应商" titleCode="layout.tm_zj_shipment_search.field.supplier"/>

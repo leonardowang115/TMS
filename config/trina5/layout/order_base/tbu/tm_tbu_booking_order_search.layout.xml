@@ -24,8 +24,7 @@
                 <field use="lw-text" name="bl_no" title="提单号" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-text" name="booking_no" title="订舱号" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="etd" title="预计开船时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
-                <field use="lw-text" name="destination_port_free_date" title="目的港免箱期" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
-                <field use="lw-text" name="destination_port_free_date2" title="目的港免堆期" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="free_days" title="目的港免用" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="estimated_pack_time" title="预计装箱时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="eta" title="预计到港时间" labelWidth="90px" required="true"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed' || $.bl_event_code.toString()=='sail'"/>
                 <field use="lw-date" type="date" name="epo" title="预计开港日期" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
@@ -34,6 +33,14 @@
                 <field use="lw-date" type="date" name="f_eta" title="驳船ETA" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-text" name="remark" title="备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="actual_clearance_time" title="清关完成时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='customs_clearance'"/>
+                <field use="lw-text"  name="execute_bu" title="执行BU" labelWidth="90px" ignoreNameCheck="true" visibleJs="false" dynamic="true">
+                <attribute name="defaultJs">
+                    <![CDATA[
+                        var result = 'TBU';
+                        result;
+                    ]]>
+                    </attribute>
+                </field>
             </form>
         </button>
         <button title="修改船期" titleCode="button.tm_tbu_booking_order_search.tmChangeShippingDateOpenPanel" use="lw-button" event="action" permission="" action="tmChangeShippingDateOpenPanel" dialogSize="small" afterActionEvents="">
@@ -85,7 +92,7 @@
               EventBus.$emit('line.refresh');
             ]]>
         </attribute>
-        <field use="lw-list-label" width="120" name="order_base_no" title="基础订单好"/>
+        <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号"/>
         <field use="lw-list-label" width="120" name="require_etd" type="date" title="要求ETD"/>
         <field use="lw-list-label" width="120" name="require_eta" type="date" title="要求ETA"/>
         <field use="lw-list-label" width="120" name="destination_port_free_date" title="目的港免箱期"/>

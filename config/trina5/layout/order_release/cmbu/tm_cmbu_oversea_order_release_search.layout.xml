@@ -232,6 +232,7 @@
         <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_cmbu_oversea_order_release_search.field.dispatch_status_label"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_cmbu_oversea_order_release_search.field.order_type"/>
         <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.order_base_no"/>
+        <field use="lw-list-label" width="120" name="customer_name" title="客户" titleCode="layout.tm_cmbu_oversea_order_release_search.field.customer"/>
         <field use="lw-list-label" width="150" name="channel_label" title="销售类型" titleCode="layout.tm_cmbu_oversea_order_release_search.field.channel_label"/>
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_oversea_order_release_search.field.clearing_company"/>
         <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式" titleCode="layout.tm_cmbu_oversea_order_release_search.field.quotation_form_label"/>
@@ -319,7 +320,7 @@
                 <field use="lw-list-label" name="qty" title="数量" titleCode="layout.tm_cmbu_oversea_order_release_search.field.qty" width="100"/>
                 <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.power" width="100"/>
 
-                <!-- <field use="lw-list-label" name="total_power" title="总功率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.total_power" width="100"/> -->
+                <field use="lw-list-label" name="total_power" title="总功率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.total_power" width="100"/>
                 <field use="lw-list-label" name="volume" title="单个体积" titleCode="layout.tm_cmbu_oversea_order_release_search.field.volume" width="100"/>
                 <field use="lw-list-label" name="weight" title="单个重量" titleCode="layout.tm_cmbu_oversea_order_release_search.field.weight" width="100"/>
                 <field use="lw-list-label" name="pallets" title="托数" titleCode="layout.tm_cmbu_oversea_order_release_search.field.pallets" width="100"/>

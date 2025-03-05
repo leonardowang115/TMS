@@ -39,12 +39,13 @@
         <string length="200" name="attribute3" titleCode="model.md_pack_information.attribute3" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string decimalPlaces="0" length="200" name="is_already" titleCode="model.md_pack_information.is_already" nullable="true" primaryKey="false" verboseName="是否生成通知单"/>
        <!--新增地址id-->
-        <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.tm_srm_packing.source_location_id" primaryKey="false" verboseName="提货地址id"/>
-        <string decimalPlaces="0" length="200" name="source_destination" nullable="true" titleCode="model.tm_srm_packing.source_destination" primaryKey="false" verboseName="提货详细地址"/>
+        <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.md_pack_information.source_location_id" primaryKey="false" verboseName="提货地址id"/>
+        <string decimalPlaces="0" length="200" name="source_destination" nullable="true" titleCode="model.md_pack_information.source_destination" primaryKey="false" verboseName="提货详细地址"/>
         <string length="200" name="project_name" titleCode="model.md_pack_information.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
         <string length="200" name="packing_list_no" titleCode="model.md_pack_information.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.md_pack_information.qty" nullable="true" primaryKey="false" verboseName="件数"/>
         <string length="200" name="specification" titleCode="model.md_pack_information.specification" nullable="true" primaryKey="false" verboseName="规格"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="net_weight" titleCode="model.md_pack_information.net_weight" nullable="true" primaryKey="false" verboseName="总净重"/>
 
     </fields>
 </model>

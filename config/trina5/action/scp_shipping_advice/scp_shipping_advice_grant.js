@@ -42,7 +42,7 @@ actions.scpSaReleaseToObByLot = function($,namespace, request, response) {
                 // 3、生成基础订单头
                 var order_base_no = scpCreateOrderBase($,row,linesData[0]);
                 // 4、生成基础订单明细
-                var total_map = common.scpCreateOrderBaseLine($,linesData,order_base_no,row.order_type,row.customer);
+                var total_map = common.scpCreateOrderBaseLine($,linesData,order_base_no,row.order_type,row.customer,row.shipping_advice_refer_id);
                 // 5、更新基础订单头的总功率和总片数
                 var total_mw = scpStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
                 $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
@@ -153,7 +153,7 @@ function scpCreateOrderBase($,head,line) {
     return order_base_no;
 }
 //发货通知生成基础订单明细
-common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,customer,shipping_advice_line_length,is_inner) {
+common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,customer,shipping_advice_refer_id,shipping_advice_line_length,is_inner) {
     var map = common.hashMap(); //记录汇总信息
     var type_check_map = common.hashMap();  //产品类型
     var acset_check_map = common.hashMap();  //库区基础数据
@@ -206,7 +206,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("delivery_plan_id",linesData[i].delivery_plan_id); //发运计划ID
         order_base_line_map.put("shipping_advice_id",linesData[i].shipping_advice_id); //发货通知ID
         order_base_line_map.put("shipping_advice_line_id",linesData[i].id); //发货通知明细id
-        order_base_line_map.put("shipping_advice_refer_id",linesData[i].shipping_advice_refer_id); //发货通知行号
+        order_base_line_map.put("shipping_advice_refer_id",shipping_advice_refer_id); //发货通知行号
 
         order_base_line_map.put("ori_receiving_warehouse",linesData[i].ori_receiving_warehouse) //原始收货仓库
         order_base_line_map.put("out_so",linesData[i].out_so) //外部so
@@ -526,7 +526,7 @@ actions.scpSaReleaseToObByQty = function($,namespace, request, response) {
         // 3、构造基础订单头
         var order_base_no = scpCreateOrderBase($,rows[0],linesData[0]);
         // 4、构造基础订单明细
-        var total_map = common.scpCreateOrderBaseLine($,linesData,order_base_no,rows[0].order_type,rows[0].customer);
+        var total_map = common.scpCreateOrderBaseLine($,linesData,order_base_no,rows[0].order_type,rows[0].customer,rows[0].shipping_advice_refer_id);
         // 5、更新基础订单头的总功率和总片数
         var total_mw = scpStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
         $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
@@ -873,7 +873,8 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
             order_release_line_map.put("dest_location_id",linesData[i].dest_location_id);  //收货地
         }
 
-        order_release_line_map.put("power",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
+        order_release_line_map.put("power",linesData[i].power)  //功率
+        order_release_line_map.put("total_power",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
         logmsg("===========插入之前的line_map为"+order_release_line_map)
         $.queryService.insert("tm_order_release_line",order_release_line_map);
         logmsg("===========插入之后的line_map方法为"+order_release_line_map)
@@ -1051,11 +1052,11 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
             product_type = type_check_map.get(linesData[i].product_code); //产品-产品类型
           }
           if (product_type == "料件") {
-            throw '发货通知['+ linesData[i].shipping_advice_no +']的产品['+ linesData[i].product_code +']的产品类型不是组件，不能按车次发放'
+            throw '发货通知['+ linesData[i].shipping_advice_refer_id +']的产品['+ linesData[i].product_code +']的产品类型不是组件，不能按车次发放'
           }
         }else {
           if (linesData[i].product_type.indexOf("料件")>=0) {
-            throw '发货通知['+ linesData[i].shipping_advice_no +']的产品['+ linesData[i].product_code +']的产品类型不是组件，不能按车次发放'
+            throw '发货通知['+ linesData[i].shipping_advice_refer_id +']的产品['+ linesData[i].product_code +']的产品类型不是组件，不能按车次发放'
           }
         }
         // 组件无柜号不能发放

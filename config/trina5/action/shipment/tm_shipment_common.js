@@ -1710,7 +1710,7 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
      //循环获取数据
      rows.forEach(function(row){
         //修改账套
-        $.queryService.createUpdate("tm_shipment_line").set("new_ac_set",aux.new_ac_set).eq("id", row.id).update();
+        $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).eq("id", row.id).update();
      });
      
    //返回信息

@@ -168,8 +168,10 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
             var list_i = common.arrayList();
             var list_d = common.arrayList();
             var list_u = common.arrayList();
+            var interfaceLineIdList = common.arrayList(); //适配初始无柜信息行的更新
             // var list_empty = common.arrayList();  //无明细同步标识的数据--SCP第二层可能有更新
             for (var i = 0; i < shipping_advice_line_list.length; i++) {
+              interfaceLineIdList.add(shipping_advice_line_list[i].shipping_advice_line_no)
               shipping_advice_line_list[i].shipping_advice_id = check_list[0].id
               if (shipping_advice_line_list[i].lineSyncIdentifier == 'I') {
                 scp_change_status = 'UPDATED_HEAD_LINES';
@@ -207,6 +209,11 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                 // list_u.add(shipping_advice_line_list[i]);
                 //240319 END
               }
+            }
+            //适配初始无柜信息行的更新-查询是否有原始信息行的数据保留，有且有一条，并且id同发货通知头ID相同，则打上删除标识
+            var interfaceOrgLineDataList=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).notIn("shipping_advice_line_no",interfaceLineIdList).eq("scp_deleted","Y").findAll();
+            if (interfaceOrgLineDataList.length == 1 && interfaceOrgLineDataList[0].shipping_advice_line_no == check_list[0].shipping_advice_refer_id) {
+              list_d.add(interfaceOrgLineDataList[0].shipping_advice_line_no);
             }
             logmsg("==========list_i==========" + list_i)
             logmsg("==========list_d==========" + list_d)
@@ -763,10 +770,10 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
         line.product_code = type_map.code;
         line.product_name = type_map.name;
         line.product_type = type_map.category1;
-        if (type_map.category1.indexOf('组件') < 0) {
+        if (common.isNullOrEmpty(type_map.category1) || type_map.category1.indexOf('组件') < 0) {
           line.gpi_no=item.pi_no
         }else {
-          if (type_map.category1.indexOf('组件') >= 0){
+          if (!common.isNullOrEmpty(type_map.category1) && type_map.category1.indexOf('组件') >= 0){
             if(item.order_type=="国内组件"&&scpStrIsNullOrEmpty(line.current_grading)){
                 throw '发货通知单号为['+item.shipping_advice_id+']国内组件电流分档不能为空'
             }
@@ -851,6 +858,9 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
             if (line.total_qty<=0){
                 throw '发货通知单号为['+item.shipping_advice_id+']的总片数小于等于0'
             }else{
+                if (line.lot_line_id == item.shipping_advice_line_id && (scpStrIsNullOrEmpty(line.qty) || line.qty==0)) {
+                  line.qty=line.total_qty
+                }
                 if (i > 0) {
                     if (line.total_qty != shipping_advice_lines[0].total_qty) {
                         throw '发货通知单['+item.shipping_advice_id+']的明细上总片数不一致';
@@ -1164,7 +1174,7 @@ common.get_dest_location_id_inland=function($,provinceCityDataMap,contacts,tel,d
               insert_map.put("code",location_code);
               insert_map.put("name",location_name);
               insert_map.put("full_name",location_name);
-              insert_map.put("type","location");
+              insert_map.put("type","transportation");
               insert_map.put("is_active",'1');
               insert_map.put("cmbu",'1');
               insert_map.put("tbu",'1');
@@ -1565,7 +1575,7 @@ common.tm_shipping_advice_transport_feedback_send = function($,order_base_list,o
   var ob_list = common.arrayList();
   var choice = $.queryService.select("choice").eq("category","ship_event_code").eq("value",ship_event_code).findAll("label");
   var bl_event_code_label = (choice.size()>0) ? choice[0].label : ship_event_code;
-  if (_isNullOrEmpty(order_base_list) || order_base_list.length <= 0) {
+  if (common.isNullOrEmpty(order_base_list) || order_base_list.length <= 0) {
     var ob_sql = "select obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id where ob.id = '"+ order_base_id +"' and obl.scp_deleted <> 'Y' group by obl.shipping_advice_refer_id,ob.id,ob.bl_no,ob.carrier,ob.m_vsl_voy,ob.early_pickup_date,ob.etd,ob.eta,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.actual_shipment_time,ob.actual_sail_time,ob.actual_arrive_port_time,ob.destination_port_free_date";
     logmsg("==========ob_sql==========" + ob_sql);
     ob_list = $.queryService.jdbcTemplate.queryForList(ob_sql);
@@ -1624,23 +1634,23 @@ common.tm_shipping_advice_transport_feedback = function($,datas){
     logmsg("=========lines========" + lines);
     var c_map = common.hashMap(
         "syncIdentifier",'I',  //同步标识
-        "basicOrderSn",data.order_base_no,
+        "basicOrderSn",$.queryService.select("tm_order_base").eq("id",data.id).findAll()[0].order_base_no,
         "bl_no",data.bl_no,
-        "shipping_advice_id",data.shipping_advice_no,
+        "shipping_advice_id",data.shipping_advice_refer_id,
         "node_status",data.node_status,
-        "node_date",_isNullOrEmpty(data.node_date) ? '' : common.getDateStr(data.node_date),
-        "servprov", _isNullOrEmpty(data.carrier) ? '' : data.carrier,
+        "node_date",common.isNullOrEmpty(data.node_date) ? '' : common.getDateStr(data.node_date),
+        "servprov", common.isNullOrEmpty(data.carrier) ? '' : data.carrier,
         "ship_voyage",data.m_vsl_voy,
         "ft",data.destination_port_free_date,
-        "plan_pickup_date",_isNullOrEmpty(data.early_pickup_date) ? data.early_pickup_date : common.formatDateTime(common.parseDateTime(data.early_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "etd",_isNullOrEmpty(data.etd) ? data.etd : common.formatDateTime(common.parseDateTime(data.etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "eta",_isNullOrEmpty(data.eta) ? data.eta : common.formatDateTime(common.parseDateTime(data.eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "source_port",_isNullOrEmpty(data.port_of_source_location_name) ? '' : data.port_of_source_location_name,
-        "destination_port",_isNullOrEmpty(data.port_of_dest_location_name) ? '' : data.port_of_dest_location_name,
-        "actual_pickup_date",_isNullOrEmpty(data.actual_pickup_date) ? data.actual_pickup_date : common.formatDateTime(common.parseDateTime(data.actual_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "actual_shipment_time",_isNullOrEmpty(data.actual_shipment_time) ? data.actual_shipment_time : common.formatDateTime(common.parseDateTime(data.actual_shipment_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "actual_sail_time",_isNullOrEmpty(data.actual_sail_time) ? data.actual_sail_time : common.formatDateTime(common.parseDateTime(data.actual_sail_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
-        "actual_arrive_port_time",_isNullOrEmpty(data.actual_arrive_port_time) ? data.actual_arrive_port_time : common.formatDateTime(common.parseDateTime(data.actual_arrive_port_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "plan_pickup_date",common.isNullOrEmpty(data.early_pickup_date) ? data.early_pickup_date : common.formatDateTime(common.parseDateTime(data.early_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "etd",common.isNullOrEmpty(data.etd) ? data.etd : common.formatDateTime(common.parseDateTime(data.etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "eta",common.isNullOrEmpty(data.eta) ? data.eta : common.formatDateTime(common.parseDateTime(data.eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "source_port",common.isNullOrEmpty(data.port_of_source_location_name) ? '' : data.port_of_source_location_name,
+        "destination_port",common.isNullOrEmpty(data.port_of_dest_location_name) ? '' : data.port_of_dest_location_name,
+        "actual_pickup_date",common.isNullOrEmpty(data.actual_pickup_date) ? data.actual_pickup_date : common.formatDateTime(common.parseDateTime(data.actual_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "actual_shipment_time",common.isNullOrEmpty(data.actual_shipment_time) ? data.actual_shipment_time : common.formatDateTime(common.parseDateTime(data.actual_shipment_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "actual_sail_time",common.isNullOrEmpty(data.actual_sail_time) ? data.actual_sail_time : common.formatDateTime(common.parseDateTime(data.actual_sail_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
+        "actual_arrive_port_time",common.isNullOrEmpty(data.actual_arrive_port_time) ? data.actual_arrive_port_time : common.formatDateTime(common.parseDateTime(data.actual_arrive_port_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd HH:mm:ss'),
         "attribute1","",
         "attribute2","",
         "attribute3","",

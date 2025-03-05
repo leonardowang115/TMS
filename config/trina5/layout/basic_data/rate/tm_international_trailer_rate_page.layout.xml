@@ -88,6 +88,7 @@
           <attribute name="copyFrom" value="id,name,city,district"/>
           <attribute name="copyTo" value="source_location_id,source_location_name,source_location_city,source_location_district"/>
       </field>
+      <lw-text name="source_location_city" title="始发地城市" titleCode="layout.tm_international_trailer_rate_page.field.port_of_dest_location_name" labelWidth="90px" colspan="6" required="false" />
       <field name="port_of_source_location_name" title="起运港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" required="true" titleCode="layout.tm_international_trailer_rate_page.field.port_of_dest_location_name">
           <attribute name="matchFields" value="name"/>
           <attribute name="copyFrom" value="id,name"/>

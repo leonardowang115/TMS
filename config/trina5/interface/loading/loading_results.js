@@ -76,10 +76,21 @@ httpHandlers.loading_results= {
                if(common.isNullOrEmptyNew(row.height)){ throw "运单号为空时，高不能为空";}
             }           
            //===========更新标识信息，业务判断============
+           //查询始发地和目的地
+           var orgList = $.queryService.select("md_location").eq("description",row.sourceLocationDetail).findAll("id","name");
+           var destList = $.queryService.select("md_location").eq("description",row.destLocationDetail).findAll("id","name");
+           var sourceName = row.sourceLocationName;
+           var destName = row.destLocationName;
+           if(common.isNullOrEmptyNew(row.sourceLocationName)){
+              sourceName=orgList.size()==0?"":orgList.get(0).name;
+           }
+           if(common.isNullOrEmptyNew(row.destLocationName)){
+              destName=destList.size()==0?"":destList.get(0).name;
+           }
             //1、出来回单信息表
             newHeadMap.put("pod_no",row.outNo); //回单信息
-            newHeadMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName); //始发地
-            newHeadMap.put("dest_location_name",row.sourceLocationDetail); //目的地
+            newHeadMap.put("source_location_name",sourceName); //始发地名称
+            newHeadMap.put("dest_location_name",destName); //目的地
             newHeadMap.putAll(podMap);
             var podId,pod_count=0;
             var podDate = $.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).findAll("id","sign_status");
@@ -90,9 +101,8 @@ httpHandlers.loading_results= {
             }else{
                podId= podDate.get(0).id;
                if(podDate.get(0).sign_status!=null && podDate.get(0).sign_status!=""){
-                  throw "运单"+head.shipmentNo+"已经开始签收中,无法调整"
+                  throw "出库单"+head.outNo+"已经开始签收中,无法调整"
                 }
-                //logger.info("111============="+newHeadMap)
                $.queryService.createUpdate("tm_lw_pod").set(newHeadMap).eq("pod_no", row.outNo).update(); 
             }
             logger.info("podId=============="+podId)
@@ -103,11 +113,12 @@ httpHandlers.loading_results= {
                gkMap.put("pallet_no",row.palletNO);//上游单据号
                gkMap.put("so",common.isNullOrEmptyNew(row.so)==true?"":row.so);;//SO
                gkMap.put("so_line",common.isNullOrEmptyNew(row.so_line)==true?"":row.so_line);//SO行号
-               gkMap.put("shipper_no",row.shipperNo);//发货方
-               gkMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName);//提货地名称
-               gkMap.put("source_location_detail",row.sourceLocationDetail);//提货地详细地址
-               gkMap.put("recipient_no",row.recipientNo);//收货方
-               gkMap.put("dest_location_name",row.destLocationName);//送货地名称
+               gkMap.put("shipper_no",common.isNullOrEmptyNew(row.shipperNo)==true?"":row.shipperNo);//发货方
+              
+               gkMap.put("source_location_name",sourceName);//提货地名称
+               gkMap.put("source_location_detail",common.isNullOrEmptyNew(row.sourceLocationDetail)==true?"":row.sourceLocationDetail);//提货地详细地址
+               gkMap.put("recipient_no",common.isNullOrEmptyNew(row.recipientNo)==true?"":row.recipientNo);//收货方
+               gkMap.put("dest_location_name",destName);//送货地名称
                gkMap.put("dest_location_detail",common.isNullOrEmptyNew(row.destLocationDetail)==true?"":row.destLocationDetail);//送货地详细地址
                gkMap.put("package_type",common.isNullOrEmptyNew(row.packageType)==true?"":row.packageType);//包装类型
                gkMap.put("total_weight",row.totalWeight);//毛重
