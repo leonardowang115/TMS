@@ -890,12 +890,14 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
     logmsg("======m_eta为"+new Date(m_eta).getTime())
     logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
     logmsg("======勾选费率为"+common.toJson(rows))
+    logmsg("======订单上的目的地为"+dest_location_name)
+    logmsg("======费率上的的目的地为"+rows[0].dest_location_name)
     if (rows.size()!=1){
         throw '请勾选一条费率进行选择!'
     }else{
         if (rows[0].port_of_dest_location_name!=port_of_dest_location_name){
             throw '目的港不匹配,不能选择此费率'
-        }else if(rows[0].dest_location_name!=dest_location_name){
+        }else if(!common.isNullOrEmpty(dest_location_name) && !common.isNullOrEmpty(rows[0].dest_location_name) && rows[0].dest_location_name!=dest_location_name){
             throw '目的地不匹配,不能选择此费率'
         }else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
