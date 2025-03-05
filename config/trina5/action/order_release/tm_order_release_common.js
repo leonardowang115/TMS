@@ -305,8 +305,8 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     if(!common.isNullOrEmpty(panel.sales_area)){
         update_map.put("sales_area",panel.sales_area)
     }
-    if(!common.isNullOrEmpty(panel.booking_no)){
-        update_map.put("booking_no",panel.booking_no)
+    if(!common.isNullOrEmpty(panel.bl_no)){
+        update_map.put("bl_no",panel.bl_no)
     }
     if(!common.isNullOrEmpty(panel.quotation_form)){
         update_map.put("quotation_form",panel.quotation_form)
