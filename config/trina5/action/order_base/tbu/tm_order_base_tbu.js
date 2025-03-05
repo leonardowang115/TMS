@@ -34,7 +34,7 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("supplier_id",row.supplier_id);//供应商ID
         oreMap.put("supplier_name",row.supplier_name);//产品供应商
         oreMap.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
-        oreMap.put("is_cq_pq",row.is_cq_pq);//是否CQPQ
+        oreMap.put("is_cq_pq",row.is_cq_pq);//是否COPQ
         oreMap.put("is_free",row.is_free);//是否免费
         oreMap.put("execute_bu","TBU");//默认bo
         //生成SRM粘贴虚拟箱号

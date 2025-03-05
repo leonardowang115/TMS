@@ -324,7 +324,7 @@
         <field use="lw-list-label" width="120" name="project_code" title="项目编码" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.project_code"/>
         <field use="lw-list-label" width="120" name="project_name" title="项目名称" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.project_name"/>
         <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.is_free_label"/>
-        <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否CQPQ" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.is_cq_pq_label"/>
+        <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否COPQ" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.is_cq_pq_label"/>
         <field use="lw-list-label" width="120" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_tbu_order_base_search_head.field.rr_quarter"/>
         <field use="lw-list-label" width="120" name="channel" title="销售类型" titleCode="layout.tm_tbu_order_base_search_head.field.channel"/>
         <field use="lw-list-label" width="80" name="sales_area" title="销售区域" titleCode="layout.tm_tbu_order_base_search_head.field.sales_area"/>
