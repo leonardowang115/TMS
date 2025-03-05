@@ -29,6 +29,8 @@
         <string length="200" name="erp_cost_type" nullable="true" primaryKey="false" verboseName="erp费用类型"/>
         <string length="100" name="tax_rate" nullable="true" primaryKey="false" verboseName="税率"/>
         <choice choicesCategory="pricing_method" decimalPlaces="0" length="100" name="pricing_method" titleCode="model.tm_settlement_cost_share.pricing_method" nullable="true" primaryKey="false" verboseName="计价方式" />
+        <decimal decimalPlaces="6" maxDigits="15" name="original_cost" nullable="true" primaryKey="false" verboseName="原始金额"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="share_proportion" nullable="true" primaryKey="false" verboseName="分摊比例"/>
         <!-- 审批信息 -->
         <choice choicesCategory = "audit_status" decimalPlaces="0" length="200" name="audit_status" titleCode="model.tm_settlement_cost.audit_status" nullable="true" primaryKey="false" verboseName="审批状态" />
         <choice choicesCategory ="settlement_stage" decimalPlaces="0" length="200" name="settlement_stage" titleCode="model.tm_settlement_cost.settlement_stage" nullable="true" primaryKey="false" verboseName="结算单处理阶段" />
