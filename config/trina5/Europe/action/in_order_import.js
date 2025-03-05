@@ -281,7 +281,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             orderNoSet.forEach(function(setr){
               orderNoDataList.add(setr)
             })
-            var checkOrderLineNotExist = $.queryService.select("in_order_line_query").in("order_id",orderIdDataList).notIn("lot_no",batchArrayDataList).and("in_order_line_query.product <> 'MRH05104'").and("in_order_line_query.product not like '7A%'").eq("order__lane_type","direct").findAll();
+            var checkOrderLineNotExist = $.queryService.select("in_order_line_query").in("order_id",orderIdDataList).notIn("lot_no",batchArrayDataList).ne("product","MRH05104").and("in_order_line_query.product not like '7A%'").eq("order__lane_type","direct").findAll();
             if (checkOrderLineNotExist.length > 0) {
               //有其他lot，则报错提示不匹配
               var otherLotSet = new java.util.HashSet();

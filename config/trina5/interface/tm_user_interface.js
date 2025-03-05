@@ -49,23 +49,29 @@ httpHandlers.tm_user_save = function($, httpRequest, httpResponse) {
                 throw '邮箱mail不能为空'
             }
             var map=common.hashMap()
-            map.put("user_xid",userid)
+            map.put("user_xid",empno)
             map.put("user_gid",'DEFAULT.'+empno)
             map.put("username",empno)
             map.put("common_name",name)
             map.put("email",mail)
             map.put("default_role_gid",'DEFAULT.LOGISTICS')
             map.put("password",empno+"123")
+            map.put("activation_state",0)
             logmsg("---要插入的数据为"+common.toJson(map))
             $.queryService.insert("user", map)
+        }else{
+           //存在的用户更新name和邮箱
+           userCheck[0].put("common_name",name)
+           userCheck[0].put("email",mail)
+           $.queryService.update("user", userCheck[0])
         }
 
         // 处理枚举字典表
-        var choiceCheck = $.queryService.select("choice").eq("category","user_id").eq("value",userid).findAll();
+        var choiceCheck = $.queryService.select("choice").eq("category","user_id").eq("value",empno).findAll();
         if (choiceCheck.length <= 0 && !common.isNullOrEmpty(name)) {
             var insertChoiceMap = common.hashMap();
             insertChoiceMap.put("category","user_id");
-            insertChoiceMap.put("value",userid);
+            insertChoiceMap.put("value",empno);
             insertChoiceMap.put("label",name);
             $.queryService.insert("choice",insertChoiceMap);
         }
