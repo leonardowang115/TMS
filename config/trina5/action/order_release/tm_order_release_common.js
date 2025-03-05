@@ -259,8 +259,12 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("project_id",panel.project_id)
     update_map.put("project_name",panel.project_name)
     update_map.put("project_code",panel.project_code)
-    update_map.put("supplier_id",panel.supplier_id)
-    update_map.put("supplier_name",panel.supplier_name)
+    if(!common.isNullOrEmpty(panel.supplier_id)){
+        update_map.put("supplier_id",panel.supplier_id)
+        update_map.put("supplier_name",panel.supplier_name)
+    }
+    update_map.put("carrier_id",panel.carrier_id)
+    update_map.put("carrier",panel.carrier)
     update_map.put("source_location_id",panel.source_location_id)
     if(!common.isNullOrEmpty(panel.source_location_id)){
         var location_list=$.queryService.select("md_location").eq("id",panel.source_location_id).findAll();
