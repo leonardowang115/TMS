@@ -851,6 +851,9 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
             if (line.total_qty<=0){
                 throw '发货通知单号为['+item.shipping_advice_id+']的总片数小于等于0'
             }else{
+                if (shipping_advice_lines.length == 1 && (scpStrIsNullOrEmpty(line.qty) || line.qty==0)) {
+                  line.qty=line.total_qty
+                }
                 if (i > 0) {
                     if (line.total_qty != shipping_advice_lines[0].total_qty) {
                         throw '发货通知单['+item.shipping_advice_id+']的明细上总片数不一致';
