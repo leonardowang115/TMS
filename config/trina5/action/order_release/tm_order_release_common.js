@@ -262,8 +262,22 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("supplier_id",panel.supplier_id)
     update_map.put("supplier_name",panel.supplier_name)
     update_map.put("source_location_id",panel.source_location_id)
+    if(!common.isNullOrEmpty(panel.source_location_id)){
+        var location_list=$.queryService.select("md_location").eq("id",panel.source_location_id).findAll();
+        update_map.put("source_location_country",location_list[0].country)
+        update_map.put("source_location_province",location_list[0].province)
+        update_map.put("source_location_city",location_list[0].city)
+        update_map.put("source_location_district",location_list[0].district)
+    }
     update_map.put("source_location_name",panel.source_location_name)
     update_map.put("dest_location_id",panel.dest_location_id)
+    if(!common.isNullOrEmpty(panel.dest_location_id)){
+        var location_list=$.queryService.select("md_location").eq("id",panel.dest_location_id).findAll();
+        update_map.put("dest_location_country",location_list[0].country)
+        update_map.put("dest_location_province",location_list[0].province)
+        update_map.put("dest_location_city",location_list[0].city)
+        update_map.put("dest_location_district",location_list[0].district)
+    }
     update_map.put("dest_location_name",panel.dest_location_name)
     update_map.put("transport_mode",panel.transport_mode)
     if (rows[0].order_type.indexOf("国际")>=0){
@@ -283,6 +297,18 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     //新增承运商
     update_map.put("carrier_id",panel.carrier_id)
     update_map.put("carrier",panel.carrier)
+    if(!common.isNullOrEmpty(panel.channel)){
+        update_map.put("channel",panel.channel)
+    }
+    if(!common.isNullOrEmpty(panel.sales_area)){
+        update_map.put("sales_area",panel.sales_area)
+    }
+    if(!common.isNullOrEmpty(panel.booking_no)){
+        update_map.put("booking_no",panel.booking_no)
+    }
+    if(!common.isNullOrEmpty(panel.quotation_form)){
+        update_map.put("quotation_form",panel.quotation_form)
+    }
     var order_release_id_list=common.arrayList()
     rows.forEach(function (row) {
         order_release_id_list.add(row.id)
