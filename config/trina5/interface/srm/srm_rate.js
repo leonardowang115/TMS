@@ -102,7 +102,7 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("is_transit",common.isNullOrEmptyNew(row.isTransit)==true?"":row.isTransit);//是否中转
             gkMap.put("goods_description",common.isNullOrEmptyNew(row.goodsDescription)==true?"":row.goodsDescription);//货物说明
             gkMap.put("goods_unit",common.isNullOrEmptyNew(row.goodsUnit)==true?"":row.goodsUnit);//单位
-            gkMap.put("number",row.number);//需求数量
+            gkMap.put("number",common.isNullOrEmptyNew(row.number)==true?0:row.number);//需求数量
             gkMap.put("quotation_description",common.isNullOrEmptyNew(row.quotationEscription)==true?"":row.quotationEscription);//报价说明
             gkMap.put("remark",row.remark);//备注
             gkMap.put("rate_name",row.rateName);//类型
