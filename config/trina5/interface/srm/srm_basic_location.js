@@ -7,46 +7,50 @@
 */
 common.srm_all_basic_message = function ($, lcoationList, carrierList) {
     var sendList =common.arrayList();
-    lcoationList.forEach(function(loc){
-        var locMap = common.hashMap();
-        var type;
-        locMap.put("id",loc.id);//基础id
-        locMap.put("syncIdentifier",loc.srm_status);//同步标识
-        locMap.put("code",loc.code);//代码
-        locMap.put("name",loc.name);//名称
-        locMap.put("fullName",loc.full_name);//中文全称
-        locMap.put("englishName",loc.english_name);//英文名称
-        locMap.put("isActive",loc.is_active);//是否有效
-        locMap.put("country",loc.country==null?"":loc.country);//国家
-        locMap.put("province",loc.province==null?"":loc.province);//省份
-        locMap.put("city",loc.city==null?"":loc.city);//城市  
-        locMap.put("district",loc.district==null?"":loc.district);//区县
-        locMap.put("description",loc.description==null?"":loc.description);//详细地址
-        
-        //查询联系人
-        var contList =$.queryService.select("md_contact").eq("location_id",loc.id).findAll();
-        locMap.put("contacts",contList.size()==0?"":contList.get(0).name);//联系人
-        locMap.put("tel",contList.size()==0?"":contList.get(0).phone);//电话
-        locMap.put("email",contList.size()==0?"":contList.get(0).email);//邮箱
-        //判断类型
-        if(loc.type =="warehouse"){ type="仓库"; }
-        else if(loc.type =="warehouse_location"){ 
-                type="库位";
-                locMap.put("reservoirCode",loc.warehouse_code);//所属库区
-                locMap.put("reservoirName",loc.warehouse_name);//所属库区
+    if(lcoationList.size()>0){
+        lcoationList.forEach(function(loc){
+            var locMap = common.hashMap();
+            var type;
+            locMap.put("id",loc.id);//基础id
+            locMap.put("syncIdentifier",loc.srm_status);//同步标识
+            locMap.put("code",loc.code);//代码
+            locMap.put("name",loc.name);//名称
+            locMap.put("fullName",loc.full_name);//中文全称
+            locMap.put("englishName",loc.english_name);//英文名称
+            locMap.put("isActive",loc.is_active);//是否有效
+            locMap.put("country",loc.country==null?"":loc.country);//国家
+            locMap.put("province",loc.province==null?"":loc.province);//省份
+            locMap.put("city",loc.city==null?"":loc.city);//城市  
+            locMap.put("district",loc.district==null?"":loc.district);//区县
+            locMap.put("description",loc.description==null?"":loc.description);//详细地址
+            
+            //查询联系人
+            var contList =$.queryService.select("md_contact").eq("location_id",loc.id).findAll();
+            locMap.put("contacts",contList.size()==0?"":contList.get(0).name);//联系人
+            locMap.put("tel",contList.size()==0?"":contList.get(0).phone);//电话
+            locMap.put("email",contList.size()==0?"":contList.get(0).email);//邮箱
+            //判断类型
+            if(loc.type =="warehouse"){ type="仓库"; }
+            else if(loc.type =="warehouse_location"){ 
+                    type="库位";
+                    locMap.put("reservoirCode",loc.warehouse_code);//所属库区
+                    locMap.put("reservoirName",loc.warehouse_name);//所属库区
+    
+                }else if(loc.type =="warehouse_area"){ 
+                type="库区";
+                locMap.put("warehouseCode",loc.warehouse_code);//所属仓库
+                locMap.put("warehouseName",loc.warehouse_name);//所属仓库名称
+    
+            } else if(loc.type =="port"){ type="交通港";}
+            else if(loc.type =="transportation"){ type="地址";}
+            locMap.put("type",type);//地址类型
+            sendList.add(locMap);
+          //更新原表状态
+          $.queryService.createUpdate("md_location").set("srm_status","Y").eq("id", loc.id).update(); 
+        })
+    }
 
-            }else if(loc.type =="warehouse_area"){ 
-            type="库区";
-            locMap.put("warehouseCode",loc.warehouse_code);//所属仓库
-            locMap.put("warehouseName",loc.warehouse_name);//所属仓库名称
-
-        } else if(loc.type =="port"){ type="交通港";}
-        else if(loc.type =="transportation"){ type="地址";}
-        locMap.put("type",type);//地址类型
-        sendList.add(locMap);
-      //更新原表状态
-      $.queryService.createUpdate("md_location").set("srm_status","Y").eq("id", loc.id).update(); 
-    })
+    if(carrierList.size()>0){
     //查询承运商信息
     carrierList.forEach(function(car){
         var carrMap = common.hashMap();
@@ -72,7 +76,7 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
         //更新原表状态
         $.queryService.createUpdate("md_party").set("srm_status","Y").eq("id", car.id).update();       
     })
-
+  }
     logger.info("sendList============="+common.toJson(sendList))    
     var result = $.getSpringBean("AdapterProtocolService").output("", "srm_basic_message_interface", sendList); 
     logger.info("result============="+common.toJson(result))
@@ -94,3 +98,26 @@ tasks.tms_to_srm_basic_task = function ($, taskContext, args) {
      common.srm_all_basic_message($, lcoationList, carrierList);
 }
 tasks.tms_to_srm_basic_task.transaction = true;
+
+
+
+//接口按钮
+actions.srm_basic_message_interface_ac = function($, namespace, request, response) {
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    var lcoationList=common.arrayList();//仓库交通岗按钮
+    var carrierList=common.arrayList();//承运商list
+    carrierList.forEach(function(row){
+            if(row.type=="carrier"){
+                carrierList.add(row) 
+            }
+            if(row.type=="warehouse" || row.type=="warehouse_location" 
+                || row.type=="warehouse_area" || row.type=="port" || row.type=="transportation"){
+                    lcoationList.add(row) 
+               }
+    })
+    //===循环处理车次信息====
+    common.srm_all_basic_message($, lcoationList, carrierList);
+  }
+  

@@ -24,6 +24,7 @@
                 ]]>
             </attribute>
         </button>
+     <button title="发送SRM" use="lw-button" event="action" action="srm_basic_message_interface_ac" dialogSize="tiny" confirmMessage="确定发送SRM么？" afterActionEvent="md_transportation_search.refresh" />
 
     </toolbar>
     <list use="lw-list" name="mdTransportationData" index="true" multiple="true" editColumn="true" viewColumn="true">
