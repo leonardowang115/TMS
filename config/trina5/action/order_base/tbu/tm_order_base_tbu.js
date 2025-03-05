@@ -75,6 +75,7 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("ac_set",aux.ac_set);//结算公司
         oreMap.put("carrier_id",row.carrier_id);//承运商
         oreMap.put("carrier",row.carrier);
+        oreMap.put("cost_center",row.cost_center);//成本中心
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
@@ -126,7 +127,8 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
             lineMap.put("qty",aux.qty);//数量
             lineMap.put("specification",aux.specification);//规格
-
+            lineMap.put("cost_center",aux.cost_center);//成本中心
+            lineMap.put("budget_number",aux.budget_number);//预算号
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
