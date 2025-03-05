@@ -69,7 +69,7 @@
                     <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
 
                     <field use="lw-list-label" width="100" name="source_location_name" title="始发地"/>
-                    <field use="lw-list-label" width="100" name="dest_location_name" title="目的地"/>
+                    <field use="lw-list-label" width="100" name="port_of_source_location_name" title="起运港"/>
 
                     <field use="lw-list-label" width="60" name="20gp" title="20GP"/>
                     <field use="lw-list-label" width="60" name="20dc" title="20DC"/>
@@ -134,8 +134,7 @@
                     <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
                     <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
 
-                    <field use="lw-list-label" width="100" name="source_location_name" title="起始地"/>
-                    <field use="lw-list-label" width="100" name="dest_location_name" title="目的地"/>
+                    <field use="lw-list-label" width="100" name="port_of_source_location_name" title="起运港"/>
 
                     <field use="lw-list-label" width="60" name="equipment" title="箱型"/>
                     <field use="lw-list-label" width="60" name="customs_charges" title="报关费"/>
@@ -196,8 +195,8 @@
                     <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
                     <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
 
-                    <field use="lw-list-label" width="100" name="source_location_name" title="始发地"/>
-                    <field use="lw-list-label" width="100" name="dest_location_name" title="目的地"/>
+                    <field use="lw-list-label" width="100" name="port_of_source_location_name" title="起运港"/>
+                    <field use="lw-list-label" width="100" name="port_of_dest_location_name" title="目的港"/>
 
                     <field use="lw-list-label" width="60" name="equipment" title="箱型"/>
                     <field use="lw-list-label" width="150" name="sea_container_fees" title="海运单柜费用"/>
@@ -252,7 +251,7 @@
                     <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
                     <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
 
-                    <field use="lw-list-label" width="100" name="source_location_name" title="始发地"/>
+                    <field use="lw-list-label" width="100" name="port_of_dest_location_name" title="目的港"/>
                     <field use="lw-list-label" width="100" name="dest_location_name" title="目的地"/>
 
                     <field use="lw-list-label" width="60" name="equipment" title="箱型"/>
