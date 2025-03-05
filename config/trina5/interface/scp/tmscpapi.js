@@ -168,8 +168,10 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
             var list_i = common.arrayList();
             var list_d = common.arrayList();
             var list_u = common.arrayList();
+            var interfaceLineIdList = common.arrayList(); //适配初始无柜信息行的更新
             // var list_empty = common.arrayList();  //无明细同步标识的数据--SCP第二层可能有更新
             for (var i = 0; i < shipping_advice_line_list.length; i++) {
+              interfaceLineIdList.add(shipping_advice_line_list[i].shipping_advice_line_no)
               shipping_advice_line_list[i].shipping_advice_id = check_list[0].id
               if (shipping_advice_line_list[i].lineSyncIdentifier == 'I') {
                 scp_change_status = 'UPDATED_HEAD_LINES';
@@ -207,6 +209,11 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                 // list_u.add(shipping_advice_line_list[i]);
                 //240319 END
               }
+            }
+            //适配初始无柜信息行的更新-查询是否有原始信息行的数据保留，有且有一条，并且id同发货通知头ID相同，则打上删除标识
+            var interfaceOrgLineDataList=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).notIn("shipping_advice_line_no",interfaceLineIdList).eq("scp_deleted","Y").findAll();
+            if (interfaceOrgLineDataList.length == 1 && interfaceOrgLineDataList[0].shipping_advice_line_no == check_list[0].shipping_advice_refer_id) {
+              list_d.add(interfaceOrgLineDataList[0].shipping_advice_line_no);
             }
             logmsg("==========list_i==========" + list_i)
             logmsg("==========list_d==========" + list_d)
@@ -851,7 +858,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
             if (line.total_qty<=0){
                 throw '发货通知单号为['+item.shipping_advice_id+']的总片数小于等于0'
             }else{
-                if (shipping_advice_lines.length == 1 && (scpStrIsNullOrEmpty(line.qty) || line.qty==0)) {
+                if (line.lot_line_id == item.shipping_advice_line_id && (scpStrIsNullOrEmpty(line.qty) || line.qty==0)) {
                   line.qty=line.total_qty
                 }
                 if (i > 0) {
