@@ -840,8 +840,8 @@
     </lw-panel>
     <lw-panel name="reservoir_area_data" use="lw-panel" isDialog="true" query="tm_order_base_line_query" dialogSize="tiny" datasetName="reservoir_area_data">
         <dataset name="reservoir_area_data" create="true"/>
-        <lw-form title="账套" colspan="24" >
-            <field width="100" name="ac_set" title="账套" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="ac_set" template="${code}"/>
+        <lw-form title="结算公司" colspan="24" >
+            <field width="100" name="ac_set" title="结算公司" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="ac_set" template="${code}"/>
         </lw-form>
         <toolbar use="lw-toolbar">
             <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="tm_batch_update_ac_set" afterActionEvents="reservoir_area_data.hidePanel,line1.refresh" fixed="right" noSelection="true">
