@@ -85,7 +85,7 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
         }
      })
      var result = $.getSpringBean("AdapterProtocolService").outputs("", "srm_basic_message_interface", sendList); 
-    logger.info("result============="+result)   
+    //logger.info("result============="+result)   
     result = JSON.parse(result)
     if(result.success==true){
         result.code=200;
