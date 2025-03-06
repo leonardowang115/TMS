@@ -165,6 +165,9 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
       if (rate_head_check_map.get(land_rate_id) == null || land_rate_line_check_map.get(land_rate_id) == null) {
         var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",land_rate_id).findAll();
         if (list.length > 0) {
+          if (common.isNullOrEmpty(land_rate_id,list[0].head__currency)) {
+            throw '费率['+ list[0].head__rate_mark +']无币种信息，请联系管理员处理'
+          }
           rate_head_check_map.put(land_rate_id,list[0].head__currency);
         }
         var map = common.hashMap();
@@ -179,6 +182,9 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
       if (rate_head_check_map.get(trailer_rate_id) == null || trailer_rate_line_check_map.get(trailer_rate_id) == null) {
         var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",trailer_rate_id).findAll();
         if (list.length > 0) {
+          if (common.isNullOrEmpty(land_rate_id,list[0].head__currency)) {
+            throw '费率['+ list[0].head__rate_mark +']无币种信息，请联系管理员处理'
+          }
           rate_head_check_map.put(trailer_rate_id,list[0].head__currency);
         }
         var map = common.hashMap();
@@ -193,6 +199,9 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
       if (rate_head_check_map.get(local_charge_rate_id) == null || local_charge_rate_line_check_map.get(local_charge_rate_id) == null) {
         var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",local_charge_rate_id).findAll();
         if (list.length > 0) {
+          if (common.isNullOrEmpty(land_rate_id,list[0].head__currency)) {
+            throw '费率['+ list[0].head__rate_mark +']无币种信息，请联系管理员处理'
+          }
           rate_head_check_map.put(local_charge_rate_id,list[0].head__currency);
         }
         var map = common.hashMap();
@@ -207,6 +216,9 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
       if (rate_head_check_map.get(ocean_rate_id) == null || ocean_rate_line_check_map.get(ocean_rate_id) == null) {
         var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",ocean_rate_id).findAll();
         if (list.length > 0) {
+          if (common.isNullOrEmpty(land_rate_id,list[0].head__currency)) {
+            throw '费率['+ list[0].head__rate_mark +']无币种信息，请联系管理员处理'
+          }
           rate_head_check_map.put(ocean_rate_id,list[0].head__currency);
         }
         var map = common.hashMap();
@@ -221,6 +233,9 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
       if (rate_head_check_map.get(ocean_dest_rate_id) == null || ocean_dest_rate_line_check_map.get(ocean_dest_rate_id) == null) {
         var list = $.queryService.select("line_rate_rule_query").eq("basic_rate_id",ocean_dest_rate_id).findAll();
         if (list.length > 0) {
+          if (common.isNullOrEmpty(land_rate_id,list[0].head__currency)) {
+            throw '费率['+ list[0].head__rate_mark +']无币种信息，请联系管理员处理'
+          }
           rate_head_check_map.put(ocean_dest_rate_id,list[0].head__currency);
         }
         var map = common.hashMap();
