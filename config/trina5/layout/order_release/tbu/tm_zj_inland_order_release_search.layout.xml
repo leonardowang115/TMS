@@ -256,7 +256,7 @@
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_inland_order_release_search.field.order_no"/>
         <field use="lw-list-label" width="135" name="confirm_status_label" title="确认状态" titleCode="layout.tm_zj_inland_order_release_search.field.confirm_status_label"/>
         <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_zj_inland_order_release_search.field.dispatch_status_label"/>
-        <field use="lw-list-label" width="150" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_order_release_search.field.channel"/>
+        <!-- <field use="lw-list-label" width="150" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_order_release_search.field.channel"/> -->
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_zj_inland_order_release_search.field.clearing_company"/>
         <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式" titleCode="layout.tm_zj_inland_order_release_search.field.quotation_form_label"/>
         <field use="lw-list-label" width="80" name="quarter" title="Quarter" titleCode="layout.tm_zj_inland_order_release_search.field.quarter"/>
@@ -293,7 +293,7 @@
         <field use="lw-list-label" width="120" name="lwh_per_pallets" title="单拖长宽高(mm)" titleCode="layout.tm_zj_inland_order_release_search.field.lwh_per_pallets"/>
         <field use="lw-list-label" width="120" name="weight" title="货物总毛重(kg)" titleCode="layout.tm_zj_inland_order_release_search.field.weight"/>
         <field use="lw-list-label" width="120" name="volume" title="货物总体积(m³)" titleCode="layout.tm_zj_inland_order_release_search.field.volume"/>
-        <field use="lw-list-label" width="120" name="vehicle_demand" title="车辆需求数" titleCode="layout.tm_zj_inland_order_release_search.field.vehicle_demand"/>
+        <!-- <field use="lw-list-label" width="120" name="vehicle_demand" title="车辆需求数" titleCode="layout.tm_zj_inland_order_release_search.field.vehicle_demand"/> -->
         <field use="lw-list-label" width="120" name="equipment" title="车型" titleCode="layout.tm_zj_inland_order_release_search.field.equipment"/>
         <field use="lw-list-label" width="120" name="project_manager_label" title="项目经理" titleCode="layout.tm_zj_inland_order_release_search.field.project_manager_label"/>
         <field use="lw-list-label" width="150" name="order_remark" title="订单备注" titleCode="layout.tm_zj_inland_order_release_search.field.order_remark"/>

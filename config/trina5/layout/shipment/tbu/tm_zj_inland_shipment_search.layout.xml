@@ -418,7 +418,7 @@
         <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_type_label"/>
         <field use="lw-list-label" width="110" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_inland_shipment_search.field.current_node_label"/>
          <field use="lw-list-label" width="110" name="wms_status_label" title="WMS是否作业" titleCode="layout.tm_zj_shipment_search.field.wms_status_label"/>
-        <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_shipment_search.field.channel"/>
+        <!-- <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_shipment_search.field.channel"/> -->
         <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_zj_inland_shipment_search.field.sales_area"/>
         <field use="lw-list-label" width="135" name="project_code" title="项目编号" titleCode="layout.tm_zj_inland_shipment_search.field.project_code"/>
         <field use="lw-list-label" width="135" name="project_name" title="项目名称" titleCode="layout.tm_zj_inland_shipment_search.field.project_name"/>
@@ -435,7 +435,7 @@
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_inland_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_inland_shipment_search.field.carrier"/>
         <field use="lw-list-label" width="135" name="bl_no" title="委托书号" titleCode="layout.tm_zj_inland_shipment_search.field.bl_no"/>
-        <field use="lw-list-label" width="135" name="transport_mode_label" title="运输方式" titleCode="layout.tm_zj_inland_shipment_search.field.transport_mode_label"/>
+        <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_zj_inland_shipment_search.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_zj_inland_shipment_search.field.cost_center"/>
         <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_zj_inland_shipment_search.field.budget_number"/>
         <field use="lw-list-label" width="135" name="clearing_company_name" title="结算公司" titleCode="layout.tm_zj_inland_shipment_search.field.clearing_company_name"/>

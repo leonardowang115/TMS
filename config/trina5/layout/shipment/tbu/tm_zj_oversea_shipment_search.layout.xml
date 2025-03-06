@@ -345,7 +345,7 @@
         <field use="lw-list-label" width="135" name="sub_pi" title="sub_pi" titleCode="layout.tm_zj_oversea_shipment_search.field.sub_pi"/>
         <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_zj_oversea_shipment_search.field.is_free_label"/>
         <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否COPQ" titleCode="layout.tm_zj_oversea_shipment_search.field.is_cq_pq_label"/>
-        <field use="lw-list-label" width="135" name="transport_mode_label" title="运输方式" titleCode="layout.tm_zj_oversea_shipment_search.field.transport_mode_label"/>
+        <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_zj_oversea_shipment_search.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="multimodal_transport" title="MODE" titleCode="layout.tm_zj_oversea_shipment_search.field.multimodal_transport"/>
         <field use="lw-list-label" width="135" name="inco_term" title="贸易条款" titleCode="layout.tm_zj_oversea_shipment_search.field.inco_term"/>
         <field use="lw-list-label" width="135" name="port_of_source_location_name" title="POL" titleCode="layout.tm_zj_oversea_shipment_search.field.port_of_source_location_name"/>
