@@ -1213,7 +1213,7 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("dispatch_status","OR_NOT_PLANNED");//调度状态默认未调度
         oreMap.put("order_type",row.order_type);//订单类型
         oreMap.put("business_type", row.business_type);//业务类型
-        oreMap.put("project_code",row.project_code);//项目编码
+       
         //提货地
         var org = $.queryService.select("md_location").eq("id",row.source_location_id).find(); 
         if(org==null){
@@ -1226,6 +1226,7 @@ common.srm_create_order_release = function ($, row, dataList){
         //查询发货通知单信息
         var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", row.sale_notices_id).find();
         oreMap.put("project_name",adviceDate.project_name);//项目名称
+        oreMap.put("project_code",adviceDate.project_code);//项目编码
         oreMap.put("dest_location_id",adviceDate.dest_id);//收货地址ID
         oreMap.put("dest_location_name",adviceDate.dest_name);//收货地址NAME
         oreMap.put("dest_location_description",adviceDate.dest_detail);//收货点详细地址
@@ -1252,6 +1253,8 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("cost_center",adviceDate.cost_center);//成本中心
         oreMap.put("budget_number",adviceDate.budget_number);
         oreMap.put("pi_no",adviceDate.pi_number);//合同号
+        oreMap.put("clearing_company",adviceDate.new_ac_set);//账套
+        
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
@@ -1497,9 +1500,9 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("status","new");//状态默认新增
         orbMap.put("order_type",orl.order_type);//订单类型
         orbMap.put("business_type", orl.business_type);//业务类型
-        orbMap.put("project_code",orl.project_code);//项目编码
         //查询发货通知单信息
         var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", orl.sale_notices_id).find();
+        orbMap.put("project_code",adviceDate.project_code);//项目编码
         orbMap.put("project_name",adviceDate.project_name);//项目名称
         orbMap.put("project_size",adviceDate.project_size);//项目容量
         orbMap.put("customer",adviceDate.customer_name);//客户名称
@@ -1529,6 +1532,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("notify_party",adviceDate.notify_party);//NotifyParty
         orbMap.put("file_require",adviceDate.file_require);//文件要求
         orbMap.put("opi_number",adviceDate.pi_number);//合同号
+        orbMap.put("new_ac_set",adviceDate.new_ac_set);//账套
      //===写入基础订单表===
       $.queryService.insert("tm_order_base", orbMap);  
      //===循环处理车次信息====
