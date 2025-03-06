@@ -430,6 +430,16 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_list.add(shipment_map)
     logmsg("======生成的国内运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
+    try {
+        var shipment_id_list = common.arrayList()
+        shipment_list.forEach(function (shipment) {
+            shipment_id_list.add(shipment.id)
+        })
+        var shipment_list = $.queryService.select("tm_shipment").in("id", shipment_id_list).findAll()
+        common.tm_resolve_loading_plan_result($, shipment_list)
+    } catch (e) {
+        logmsg("====调用装车计划接口报错为"+e)
+    }
     //生成运单明细
     common.tm_generate_shipment_line($,row.id,shipment_no,shipment_map.id,row.dest_location_id)
 
@@ -637,6 +647,21 @@ common.tm_oversea_generate_shipment=function ($,row) {
     }
     logmsg("======生成的国际运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
+
+    try {
+        var shipment_id_list = common.arrayList()
+        shipment_list.forEach(function (shipment) {
+            if(shipment.shipment_type=='2' || shipment.shipment_type=='4'){
+
+            }else{
+                shipment_id_list.add(shipment.id)
+            }
+        })
+        var shipment_list = $.queryService.select("tm_shipment").in("id", shipment_id_list).findAll()
+        common.tm_resolve_loading_plan_result($, shipment_list)
+    } catch (e) {
+        logmsg("====调用装车计划接口报错为"+e)
+    }
     shipment_list.forEach(function (shipment){
         //生成运单明细
         common.tm_generate_shipment_line($,row.id,shipment.shipment_no,shipment.id,shipment.dest_location_id)

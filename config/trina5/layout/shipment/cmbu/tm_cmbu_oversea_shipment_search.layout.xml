@@ -153,7 +153,7 @@
                     for(var i = 0; i < $.selection.length; i++){
                         var row = $.selection[i];
                         <!-- 国内或者国际第二段运单可点击 -->
-                        if(row.shipment_type != "1" && row.shipment_type != "3"){
+                        if(row.shipment_type == "2" && row.shipment_type == "4"){
                             ret = false;
                             break;
                         }
