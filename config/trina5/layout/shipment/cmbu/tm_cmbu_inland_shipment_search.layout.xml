@@ -200,7 +200,7 @@
                     <attribute name="copyTo" value="driver_name,driver_tel"/>
                 </field>
                 <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'" enabled="true"/>
-                <field use="lw-date" type="date" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                <field use="lw-date" type="date" name="local_etd" title="要求提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
                 <field use="lw-text" name="container_no" title="箱号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                 <field use="lw-text" name="seal_no" title="封号" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                 <field use="lw-text" name="tare_weight" title="皮重" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
@@ -563,7 +563,7 @@
             ]]>
             </attribute>
         </lw-date>
-        <lw-date name="local_etd" title="预计提货时间" ignoreNameCheck="true" labelWidth="80px" colspan="12" type="date"/>
+        <lw-date name="local_etd" title="要求提货时间" ignoreNameCheck="true" labelWidth="80px" colspan="12" type="date"/>
 
     </lw-quick-filter-form>
     <list use="lw-list" name="" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
@@ -601,7 +601,7 @@
         <field use="lw-list-label" width="120" name="driver_tel" title="司机电话"/>
         <field use="lw-list-label" width="120" name="customer_name" title="客户"/>
         <field use="lw-list-label" width="120" name="pi_no" title="OPINO"/>
-        <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
+        <field use="lw-list-label" width="125" name="local_etd" title="要求提货时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="local_atd" title="实际提货时间" type="datetime"/>
         <!-- 实际出厂 -->
         <field use="lw-list-label" width="125" name="local_eta" title="预计到达时间" type="datetime"/>
