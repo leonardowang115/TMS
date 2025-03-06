@@ -14,7 +14,7 @@
         <decimal name="volumewatt" verboseName="总功率" decimalPlaces="6" maxDigits="24"/>
         <string name="channel" verboseName="销售类型"  primaryKey = "false" length="100"/>
         <string name="agentinchargebl" verboseName="AgentInChargeBL"  primaryKey = "false" length="100"/>
-        <string name="originaleta" verboseName="OriginalETA"  primaryKey = "false" length="100"/>
+        <dateTime name="originaleta" nullable="true" primaryKey="false" verboseName="OriginalETA"/>
         <dateTime name="lastesteta" nullable="true" primaryKey="false" verboseName="预计到港日期"/>
         <string name="unlaodingdate" verboseName="UnlaodingDate"  primaryKey = "false" length="100"/>
         <dateTime name="warehouseeta" nullable="true" primaryKey="false" verboseName="预计送达/入仓时间"/>

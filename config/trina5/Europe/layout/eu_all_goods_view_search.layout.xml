@@ -15,7 +15,7 @@
         <field use="lw-list-label" name="volumewatt" title="总功率" titleCode="layout.eu_all_goods_view_search.volumewatt" width="100"/>
         <field use="lw-list-label" name="channel" title="销售类型" titleCode="layout.eu_all_goods_view_search.channel" width="100"/>
         <field use="lw-list-label" name="agentinchargebl" title="AgentInChargeBL" titleCode="layout.eu_all_goods_view_search.agentinchargebl" width="100"/>
-        <field use="lw-list-label" name="originaleta" title="OriginalETA" titleCode="layout.eu_all_goods_view_search.originaleta" width="100"/>
+        <field use="lw-list-label" name="originaleta" title="OriginalETA" titleCode="layout.eu_all_goods_view_search.originaleta" width="100" type="date"/>
         <field use="lw-list-label" name="lastesteta" title="预计到港日期" titleCode="layout.eu_all_goods_view_search.lastesteta" width="100" type="date"/>
         <field use="lw-list-label" name="unlaodingdate" title="UnlaodingDate" titleCode="layout.eu_all_goods_view_search.unlaodingdate" width="100" type="date"/>
         <field use="lw-list-label" name="warehouseeta" title="预计送达/入仓时间" titleCode="layout.eu_all_goods_view_search.warehouseeta" width="100" type="date"/>
