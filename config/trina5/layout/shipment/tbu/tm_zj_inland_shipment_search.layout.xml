@@ -132,6 +132,7 @@
             </attribute>
         </item>
       </button>
+        <button title="装车计划下发WMS" use="lw-button" event="action" action="loading_plan_interface_test" dialogSize="tiny"  checkRequired="true"  afterActionEvents="tm_zj_inland_shipment_search.refresh" />
           <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">
