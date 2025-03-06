@@ -1262,7 +1262,7 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
                     //业务类型在其中的,两个都确认才生成结算单
                     settlement_list.add(item)
                     finish_shipment_no_list.add(item.shipment_no)
-                }else if(flag && item.user_defined1_time){
+                }else if(flag && item.log_confirm_time){
                     settlement_list.add(item)
                     finish_shipment_no_list.add(item.shipment_no)
                 }
@@ -1740,4 +1740,39 @@ common.generate_settlement_cost=function ($,settlement_list){
             $.queryService.batchInsert("tm_settlement_cost",settlement_cost_list);
         }
     })
+}
+
+//支架运单-项目经理确认
+actions.project_manager_confirm = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var shipment_gid_list=common.arrayList()
+    var confirm = '项目经理确认';
+    logmsg("====rows为"+common.toJson(rows))
+    var base_manage_list=$.queryService.select("tms_base_model").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
+    rows.forEach(function (row) {
+        shipment_gid_list.add(row.id)
+        if (row.order_type == '国际支架') {
+          confirm = '运营确认';
+        }else{
+            var flag=true;
+            base_manage_list.forEach(function (item){
+                if (item.des==row.business_type){
+                    flag=false;
+                }
+            })
+            if (flag){
+                //表示业务类型不在其中,报错
+                throw '运单号:'+row.shipment_xid+"的业务类型:"+row.business_type+"未在参数管理中配置,不能进行项目经理确认;"
+            }
+        }
+    })
+    //都更新为确认状态
+    $.queryService.createUpdate("tm_shipment").in("id", shipment_gid_list)
+        .set("opr_confirm_status", "BS_CONFIRMED")
+        .set("opr_confirm_user", $.userName)
+        .set("opr_confirm_time", common.now())
+        .update()
+    //判断是否要生成结算单
+    common.tm_generate_settlement($,"TBU",shipment_gid_list,base_manage_list)
+    // response.message='确认成功'
 }
