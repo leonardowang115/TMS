@@ -86,6 +86,22 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
     logger.info("sendMap===="+common.toJson(sendMap))
     var result = $.getSpringBean("AdapterProtocolService").output("", "loading_plan_interface", sendMap); 
     result= JSON.parse(result);
+    //{"success":false,"code":500,"message":"cProjectcode:项目号cProjectcode不能为空 ","data":null}
+    //{"success":true,"code":200,"message":"成功","data":null}
+    var idsList = common.arrayList();
+   
+    if(result.code==200){
+      shipmentList.forEach(function(row){
+        row.put("wms_load_status","推送成功");
+        row.put("wms_load_reason",null);
+      })
+    }else{
+      shipmentList.forEach(function(row){
+        row.put("wms_load_status","推送失败");
+        row.put("wms_load_reason",result.message);
+      })
+    }
+    $.queryService.batchUpdate('tm_shipment', shipmentList, "wms_load_status","wms_load_reason");
      //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","loading_plan_to_wms","TMS装车计划下发WMS接口", common.toJson(sendMap), result, "WMS")
   

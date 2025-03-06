@@ -306,6 +306,8 @@
       <!--wms接口-->
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="wms_status" titleCode="model.tm_shipment.wms_status" nullable="true" primaryKey="false" verboseName="WMS作业状态"/>
         <string length="200" name="wms_reason" titleCode="model.tm_shipment.wms_reason" nullable="true" primaryKey="false" verboseName="运单不可修改的原因"/>
+        <string length="200" name="wms_load_status" titleCode="model.tm_shipment.wms_load_status" nullable="true" primaryKey="false" verboseName="WMS装车计划状态"/>
+        <string length="2000" name="wms_load_reason" titleCode="model.tm_shipment.wms_load_reason" nullable="true" primaryKey="false" verboseName="WMS装车计划原因"/>
       <!-- 对应海外订单类型 -->
         <choice choicesCategory="oversea_order_type" titleCode="model.tm_shipment.oversea_order_type" decimalPlaces="0" length="200" name="oversea_order_type" nullable="true" primaryKey="false" verboseName="海外业务类型"/>
       <!--新增编号-->
