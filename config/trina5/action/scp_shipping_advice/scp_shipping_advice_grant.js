@@ -678,7 +678,7 @@ actions.scpSaReleaseCancel = function($,namespace, request, response) {
 }
 
 //发货通知发放生成运输订单头
-function scpCreateOrderRelease($,head,line) {
+function scpCreateOrderRelease($,head,line,equipment_id,equipment) {
     var order_no=$.businessNumberService.generateByCode("order_release_no");
     var order_release_map = common.hashMap();
     order_release_map.put("order_no",order_no);
@@ -755,6 +755,10 @@ function scpCreateOrderRelease($,head,line) {
     order_release_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_release_map.put("execute_bu",head.execute_bu);  //bu
     order_release_map.put("data_source",head.data_source);  //bu
+    if(!common.isNullOrEmpty(equipment)){
+        order_release_map.put("equipment_id",equipment_id);  //车型id
+        order_release_map.put("equipment",equipment);  //车型
+    }
     $.queryService.insert("tm_order_release",order_release_map);
     return order_no;
 }
@@ -1095,7 +1099,7 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
     // var linesDataMap = splitLinesDateByPallet(pallets,linesData);
     var linesDataMap = common.splReleasesplitLinesDataByPallet1(pallets,linesData,type_of_release_by_mode);
     logmsg("=====linesDataMap===" + linesDataMap)
-    spInlandReleaseToOrByModel($,rows[0],linesDataMap);
+    spInlandReleaseToOrByModel($,rows[0],linesDataMap,equipment_id,equipment_group);
 
     //免费片数处理
     var orId_str = '';
@@ -1169,7 +1173,7 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
 }
 
 // 发货通知-按车次发放-国内
-function spInlandReleaseToOrByModel($,row,linesDataMap) {
+function spInlandReleaseToOrByModel($,row,linesDataMap,equipment_id,equipment) {
   logmsg("==========spInlandReleaseToOrByModel========")
   var linesDataSplitListA = linesDataMap.linesDataSplitListA; //分别发放
   var linesDataSplitListB = linesDataMap.linesDataSplitListB; //合并发放
@@ -1181,7 +1185,7 @@ function spInlandReleaseToOrByModel($,row,linesDataMap) {
       var list = common.arrayList();
       list.add(linesDataSplitListA[i])
       // 生成运输订单头
-      var order_no = scpCreateOrderRelease($,row,list[0]);
+      var order_no = scpCreateOrderRelease($,row,list[0],equipment_id,equipment);
       // 生成运输订单明细
       var total_map = common.scpCreateOrderReleaseLine($,list,order_no,row.order_type,row.customer);
       // 更新运输订单头的总功率和总片数
