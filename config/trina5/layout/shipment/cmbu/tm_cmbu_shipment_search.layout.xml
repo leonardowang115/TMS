@@ -16,6 +16,30 @@
     <dataset name="costList" create="true" multiRows="true">
     </dataset>
     <toolbar use="lw-search-form">
+      <button title="重新计费" use="lw-button" event="action" permission="tm_shipment_rebms1" action="tm_shipment_rebms1" dialogSize="tiny" afterActionEvents="tm_shipment_rebms2.click" confirmMessage="确定重新计费？"/>
+      <button title="重新计费" use="lw-button" event="action" action="tm_shipment_rebms2" name="tm_shipment_rebms2" dialogSize="small" afterActionEvents="tm_cmbu_shipment_search.refresh" showJs="false"/>
+      <button title="查看费用明细" use="lw-button" event="action" permission="tmShipmentCostSearchOpenPanel" action="tmShipmentCostSearchOpenPanel" dialogSize="small">
+        <attribute name="enabledJs">
+          <![CDATA[
+              var ret = true
+              if ($.selection.length <= 0) {
+                ret = false;
+              }
+              ret;
+          ]]>
+        </attribute>
+      </button>
+      <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_shipment_cost_export">
+          <attribute name="enabledJs">
+              <![CDATA[
+              var ret = true
+              if ($.selection.length == 0) {
+                ret = false
+              }
+              ret
+          ]]>
+          </attribute>
+      </button>
         <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_cmbu_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">
@@ -404,7 +428,7 @@
                          <button name='defaultCurrency' title="默认获取" use="lw-button" event="action" action="default_currency"  showJs="true" visibleJs="false" >
                           <attribute name="auxJs">
                                 <![CDATA[
-                                var curr = $$.tm_cmbu_shipment_search.selection[0].currency; 
+                                var curr = $$.tm_cmbu_shipment_search.selection[0].currency;
                                   var aux={
                                     currency: curr,
                                     costList:$$.tm_abnormal_event_page__cost.rows,
@@ -655,5 +679,18 @@
             <lw-list-footer pagingOptions="50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计瓦数=${total_vol}" summaryFields="qty,total_vol" aggregationFields="qty||sum,total_vol||sum"/>
         </lw-inner-search>
     </div>
-
+    
+    <lw-panel name="costData" use="lw-panel" isDialog="true" query="tm_shipment_cost" dialogSize="small" datasetName="costData">
+        <dataset name="costData" create="true" multiRows="true"/>
+        <lw-form>
+            <list use="lw-list" index="true" multiple="false" name="line" datasetName="costData" height="300">
+                <field name="shipment_no" title="运单号" use="lw-list-label" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+                <field name="cost_classification_label" title="分类" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="rate_item" title="费用类型" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="cost" title="金额" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+                <field name="currency" title="币种" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+                <field name="exchange_rate" title="汇率" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+            </list>
+        </lw-form>
+    </lw-panel>
 </layout>

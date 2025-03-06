@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_cmbu_settlement_search" title="结算单" use="lw-search-layout" query="tm_cmbu_settlement_query" pageLayout="tm_cmbu_settlement_page" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false" >
     <toolbar use="lw-search-form">
+      <button title="费用分摊" use="lw-button" event="action" permission="tm_settlement_cost_share" action="tm_settlement_cost_share" dialogSize="tiny" afterActionEvents="tm_cmbu_settlement_search.refresh" confirmMessage="确定操作费用分摊？"/>
         <button title="承运商确认" titleCode="button.tm_cmbu_settlement_search.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_cmbu_settlement_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
