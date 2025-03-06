@@ -200,6 +200,8 @@
         <dateTime name="m_atd" titleCode="model.tm_shipment.m_atd" nullable="true" primaryKey="false" verboseName="实际开船日期"/>
         <dateTime name="f_atd" titleCode="model.tm_shipment.f_atd" nullable="true" primaryKey="false" verboseName="驳船实际开船时间"/>
         <dateTime name="m_eta" titleCode="model.tm_shipment.m_eta" nullable="true" primaryKey="false" verboseName="预计到港日期"/>
+        <dateTime name="last_eta" titleCode="model.tm_shipment.last_eta" nullable="true" primaryKey="false" verboseName="上次预计到港日期"/>
+        <dateTime name="first_eta" titleCode="model.tm_shipment.last_eta" nullable="true" primaryKey="false" verboseName="第一次有值的预计到港日期"/>
         <dateTime name="f_eta" titleCode="model.tm_shipment.f_eta" nullable="true" primaryKey="false" verboseName="驳船预计到港日期"/>
         <dateTime name="m_ata" titleCode="model.tm_shipment.m_ata" nullable="true" primaryKey="false" verboseName="实际到港日期"/>
         <dateTime name="f_ata" titleCode="model.tm_shipment.f_ata" nullable="true" primaryKey="false" verboseName="驳船实际到港时间"/>

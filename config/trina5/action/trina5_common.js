@@ -819,3 +819,77 @@ common.getNewDayToDayStr = function(date){
     var dayStr = '';
     return date.getFullYear() + '-' +common.getMonthToMon(date.getMonth())+ '-' +common.getDayToDayStr((date.getDate()).toString()) + ' ' +common.getDayToDayStr((date.getHours()).toString()) + ':' +common.getDayToDayStr((date.getMinutes()).toString()) + ':' +common.getDayToDayStr((date.getSeconds()).toString());;
 }
+// eta修改超过三天预警邮件
+common.tmOverseaEtaChangeEmail = function($,data){
+    // 1、构造填入数据
+
+    // 2、构造excel
+    // 一、创建工作簿
+    var workbook = new HSSFWorkbook();  //创建工作簿
+    var sheet1 = workbook.createSheet('sheet1'); //创建sheet页
+    sheet1.setColumnWidth(0, 12*256);  //列宽
+    sheet1.setColumnWidth(1, 12*256);  //列宽
+    sheet1.setColumnWidth(2, 12*256);  //列宽
+    sheet1.setColumnWidth(3, 12*256);  //列宽
+    sheet1.setColumnWidth(4, 12*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet1.setColumnWidth(5, 12*256);  //列宽
+    sheet1.setColumnWidth(6, 16*256);  //列宽
+    sheet1.setColumnWidth(7, 16*256);  //列宽
+    sheet1.setColumnWidth(8, 16*256);  //列宽
+    sheet1.setColumnWidth(9, 18*256);  //列宽
+
+    // 二、创建合并单元格对象
+    // 三、设置style
+    // 四、填充数据
+    // a、首行数据
+    var row0 = sheet1.createRow(0);  //第一行
+    var cell0Value_list = ["基础订单号","OPI NO.","委托货代","提单号","船公司","船名船次","预计开船时间","实际开船时间","原预计到港时间","当前预计到港时间","项目名称","起运港","目的港"];
+    var value_title_list = ["order_base_no","opi_number","carrier","bl_no","shipowner","m_vsl_voy","etd","atd","origin_eta","eta","customer","portofl","portofd"];
+    var cell0Value_count = 0;
+    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style2 = createCellStyleFun(workbook,false,'tan','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list.forEach(function(cell0Value){
+        var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+        if(cell0Value_count>7){
+            row0_cell.setCellStyle(cell0Style2);
+        }else {
+            row0_cell.setCellStyle(cell0Style1);
+        }
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count++;
+    })
+    // b、数据行
+    var rowNum = 1;
+    var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+    for (var i = 0; i < data.length; i++) {
+        // 创建数据行对象
+        var rown = sheet1.createRow(rowNum);
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            rown_cellk.setCellStyle(cellStyle);
+            logmsg("=======value_title_list[k]========" + value_title_list[k])
+            logmsg("==========data[i]=========" + data[i])
+            logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
+            var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            logmsg("==========value=========" + value)
+            // 230524 gaoyang 增加客户、起运港、目的港
+            if (value_title_list[k] == 'customer' && value == '') {
+                value = _isNullOrEmpty(data[i].get("terminal_customer")) ? '' : data[i].get("terminal_customer").toString();
+            }else if (value_title_list[k] == 'portofl' || value_title_list[k] == 'portofd') {
+                value = value.toString().replace('TRINA.','');
+            }
+            rown_cellk.setCellValue(value);
+        }
+        rowNum++;
+    }
+
+    // 返回文件信息
+    var outstream = new ByteArrayOutputStream();
+    workbook.write(outstream);
+    workbook.close();
+    var file_return = common.hashMap();
+    file_return.put("filename","123.xls");
+    file_return.put("outstream",outstream);
+    return file_return;
+}

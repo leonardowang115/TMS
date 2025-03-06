@@ -2,6 +2,7 @@ function logmsg(msg) {
     common.getLogger("**********tm_order_base_common.js**********").info(msg);
 }
 var Collectors = Java.type("java.util.stream.Collectors");
+var Document = Java.type("logwire.web.service.document.Document")
 //基础订单-退回发货通知
 actions.tmObReturnToSa = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
@@ -640,7 +641,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
 
 
     // 触发更新eta超过三天预警
-    //common.overseaEtaChangeEmailSend($,null,ob_id_list,null);
+    common.tmOverseaEtaChangeEmailSend($,null,ob_id_list,null);
 
     //重新触发报关同步接口（页面上已触发）
 
@@ -4500,4 +4501,176 @@ actions.tm_get_sales_path = function($,namespace, request, response) {
         response.messageType = 'error'
     }
 
+}
+// eta修改超过三天预警邮件
+common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list) {
+    var set = new java.util.HashSet();
+    var work_group_list = new java.util.HashSet();
+    var logwireHost = common.get_preference($,'LogwireHost', '');    // 1、构造excel数据
+    // 1.1、如果data有数据，则直接使用data作为excel数据集，否则则根据ob_gid和ship_gid分别查询基础订单或运单的报警情况
+    if (_isNullOrEmpty(data) || data.length <= 0) {
+        data = common.arrayList();
+        if (!_isNullOrEmpty(ob_id_list) && ob_id_list.length > 0) {
+            // 基础订单gid有值，则查询基础订单ETA的报警情况
+            // 基础订单报警情况，需要根据船期修改记录查询最近两条记录的ETA，是否相差3天判断
+            // I、查询船期修改记录
+            for (var i = 0; i < ob_id_list.length; i++) {
+                var ob_id = ob_id_list[i];
+                var ob_sql = "select ob.order_base_no as order_base_no,ob.opi_number as opi_number,nvl2(ob.carrier,ob.carrier,'') as carrier,ob.bl_no as bl_no,ob.shipowner as shipowner,ob.m_vsl_voy as m_vsl_voy,(ob.etd + 1/3) as etd,(ob.actual_sail_time + 1/3) as atd,(ob.eta + 1/3) as eta,(a.eta + 1/3) as origin_eta,ob.customer,ob.terminal_customer,ob.port_of_source_location_name as portofl,ob.port_of_dest_location_name as portofd from tri_tm_shipping_date_log a left join tri_tm_order_base ob on ob.id = a.order_base_id where ob.id = '"+ ob_id +"' order by a.insert_date desc";
+                logmsg("================ob_sql===========" + ob_sql)
+                var ob_list = $.queryService.jdbcTemplate.queryForList(ob_sql);
+                logmsg("================ob_list===========" + ob_list)
+                if (ob_list.size() > 1) {
+                    // II、有两条记录才判断和处理
+                    logmsg("================ob_list[1].eta===========" + ob_list[1].eta)
+                    logmsg("================ob_list[1].origin_eta===========" + ob_list[1].origin_eta)
+                    var date_check = ((new Date(ob_list[1].eta).getTime() - new Date(ob_list[1].origin_eta).getTime())/(1000*24*60*60)).toFixed(4);
+                    logmsg("================date_check===========" + date_check)
+                    if (date_check <= -3 || date_check >= 3) {
+                        // III、记录data
+                        data.add(ob_list[1]);
+                        // IV、记录发起该单订舱委托的人员用户id
+                        var booking_user_sql = "select insert_user from tri_tm_bl_event where order_base_id = '"+ ob_id +"' and bl_event_code = 'booking_commission' order by insert_date desc";
+                        logmsg("==========booking_user_sql=========");
+                        var booking_user = $.queryService.jdbcTemplate.queryForList(booking_user_sql);
+                        if (booking_user.size() > 0) {
+                            set.add(booking_user[0].insert_user);
+                        }
+                    }
+                }
+            }
+        }else if (!_isNullOrEmpty(shipment_id_list) && shipment_id_list.length > 0) {
+            // 基础订单gid无值，运单gid有值，则查询运单ETA的报警情况
+            // 运单报警情况，需要根据新ETA和原ETA判断，是否相差三天，报警后更新原ETA字段值为新ETA
+            // I、根据运单号查询对应的eta时间以及原始eta时间，且相差大于三天的
+            var ship_gid_str = '';
+            for (var i = 0; i < shipment_id_list.length; i++) {
+                var ship_id = shipment_id_list[i];
+                if (i == 0) {
+                    ship_gid_str = "'" + ship_id + "'";
+                }else {
+                    ship_gid_str = ship_gid_str + ",'" + ship_id + "'";
+                }
+            }
+            var ship_sql = "select nvl2(ship.order_base_no,ship.order_base_no,'') as order_base_no,ship.pi_no as opi_number,ship.carrier as carrier,ship.bl_no as bl_no,nvl2(ship.shipowner,ship.shipowner,'') as shipowner,ship.m_vsl_voy as m_vsl_voy,(ship.m_etd + 1/3) as etd,(ship.m_atd + 1/3) as atd,(ship.last_eta + 1/3) as origin_eta,(ship.eta + 1/3) as eta,orr.port_of_source_location_name as portofl,orr.port_of_dest_location_name as portofd,orr.customer_name as customer from tri_tm_shipment ship left join tri_tm_order_release orr on orr.id = ship.order_release_id where ship.id in ("+ ship_gid_str +") and abs(nvl2(to_number(to_date(to_char(ship.m_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ship.last_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),round(to_number(to_date(to_char(ship.m_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ship.last_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),2),0)) >= 3";
+            var ship_list = $.queryService.jdbcTemplate.queryForList(ship_sql);
+            if (ship_list.size() > 0) {
+                // II、有数据，则根据提单号去重，同一提单号仅取其中一条
+                var map_group_by_bl = common.hashMap();
+                for (var i = 0; i < ship_list.length; i++) {
+                    var bl_no = ship_list[i].bl_no;
+                    if (!map_group_by_bl[bl_no]) {
+                        map_group_by_bl[bl_no] = ship_list[i];
+                    }
+                }
+                // III、记录至data数据集中
+                for (var key in map_group_by_bl) {
+                    data.add(map_group_by_bl.get(key));
+                }
+                // IV、记录发起该单订舱委托的人员用户id
+                var booking_user_sql = "select insert_user,log_work_group from tri_tm_shipment where id in (" + "select id from tri_tm_shipment where id in (" + ship_gid_str + ") and abs(nvl2(to_number(to_date(to_char(m_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(last_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),round(to_number(to_date(to_char(m_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(last_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),2),0)) >= 3 " + ") group by insert_user,log_work_group";
+                logmsg("==========booking_user_sql=========" + booking_user_sql);
+                var booking_user = $.queryService.jdbcTemplate.queryForList(booking_user_sql);
+                logmsg("==========booking_user=========" + booking_user);
+                for (var k = 0; k < booking_user.length; k++) {
+                    set.add(booking_user[k].insert_user);
+                    if (!_isNullOrEmpty(booking_user[k].log_work_group)) {
+                        work_group_list.add(booking_user[k].log_work_group);
+                    }
+                }
+                logmsg("==========set1=========" + set);
+                logmsg("==========work_group_list1=========" + work_group_list);
+            }
+        } else {
+            throw '程序出错，无数据，请联系管理员处理'
+        }
+    }
+    if (data.length > 0) {
+        // 230524 gaoyang 获取项目名拼接字符串，用于文件名和邮件主题
+        var customer_name = '';
+        var customer_name_hashset=new java.util.HashSet()
+        for (var k = 0; k < data.length; k++) {
+            var data_customer = _isNullOrEmpty(data[k].customer) ? (_isNullOrEmpty(data[k].terminal_customer) ? '' : data[k].terminal_customer) : data[k].customer;
+            if (data_customer == '') {
+                continue;
+            }else {
+                /*if (customer_name == '') {
+                  customer_name = data_customer;
+                }else {
+                  customer_name = customer_name + '/' + data_customer
+                }*/
+                customer_name_hashset.add(data_customer)
+            }
+        }
+        if (customer_name_hashset.size()>0){
+            customer_name=customer_name_hashset.toString().replace("[","").replace("]","").replaceAll(",","/")
+        }
+        // 2、构造邮件
+        // 2.1、标题
+        var title=(customer_name == '') ? "船期延迟提醒邮件" : ("船期延迟提醒邮件-"+customer_name);
+        // 2.2、正文
+        var content=(customer_name == '') ? "船期延迟提醒邮件" : ("船期延迟提醒邮件-"+customer_name);
+        // content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>基础订单号</th><th>销售区域</th><th>销售类型</th><th>客户名称</th><th>合同PI</th><th>物流工作组</th><th>贸易条款</th><th>起运港</th><th>目的港</th><th>要求ETA</th><th>要求ETD</th><th>要求免箱期</th><th>委托货代</th><th>明细行号</th><th>LotNo</th><th>CTR</th><th>Type</th><th>Power</th><th>Qty</th><th>发货地名称</th><th>发货省份</th><th>发货城市</th><th>发货详细地址</th><th>发货联系人</th><th>发货联系人电话</th></tr>"
+        // for (var k = 0; k < data.length; k++) {
+        //   content = content + "<tr><td>"+ data[k].order_base_xid +"</td><td>"+ data[k].sales_area +"</td><td>"+ data[k].channel +"</td><td>"+ data[k].customer +"</td><td>"+ data[k].pi_number +"</td><td>"+ data[k].log_work_group +"</td><td>"+ data[k].inco_term_gid +"</td><td>"+ data[k].s_port +"</td><td>"+ data[k].d_port +"</td><td>"+ data[k].require_etd +"</td><td>"+ data[k].require_eta +"</td><td>"+ data[k].destination_port_free_date +"</td><td>"+ data[k].servprov_xid +"</td><td>"+ data[k].order_base_line_xid +"</td><td>"+ data[k].lot_no +"</td><td>"+ data[k].ctr +"</td><td>"+ data[k].type +"</td><td>"+ data[k].power +"</td><td>"+ data[k].qty +"</td><td>"+ data[k].location_xid +"</td><td>"+ data[k].province_code +"</td><td>"+ data[k].city +"</td><td>"+ data[k].description +"</td><td>"+ data[k].attribute2 +"</td><td>"+ data[k].attribute3 +"</td></tr>";
+        // }
+        // content = content + "</table>"
+        // content = content + "谢谢！"
+
+        // 2.3、邮箱列表
+        var emailList = common.arrayList();//接收邮箱列表
+
+        // emailList.add("ian.gao@greaconsulting.com");//gaoyang
+        logmsg("==========set2=========" + set);
+        logmsg("==========work_group_list2=========" + work_group_list);
+        if (work_group_list.size() > 0) {
+            var work_group_list1 = common.arrayList();
+            work_group_list.forEach(function(setr){
+                work_group_list1.add(setr)
+            })
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+            if(work_group_emails.size()>0){
+                work_group_emails.forEach(function (work_email){
+                    emailList.add(work_email.user__email);
+                })
+            }
+        }else {
+            if (set.size() > 0) {
+                var set1 = common.arrayList();
+                set.forEach(function(setr){
+                    set1.add(setr)
+                })
+                var user_email_list = $.queryService.select("user").in("user_gid",set1).findAll();
+                if (user_email_list.size() <= 0) {
+                    throw '未查询到收件人'+ set1 +'的邮箱,请先进行维护';
+                }else {
+                    for (var k = 0; k < user_email_list.length; k++) {
+                        emailList.add(user_email_list[k].email);
+                    }
+                }
+            }else {
+                throw '未查询到收件人，请刷新后重试'
+            }
+        }
+        logmsg("emailList=============" + emailList);
+
+        var file_return = common.tmOverseaEtaChangeEmail($,data);
+        var file_list=common.arrayList()
+        var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
+        var code1 = $.documentService.save(document)
+        file_list.add(code1)
+        // var fileName = "船期延迟提醒邮件.xls"
+        //var fileName= ((customer_name == '') ? "船期延迟提醒邮件.xls" : ("船期延迟提醒邮件-"+customer_name+".xls"));
+        var fileName= ((customer_name == '') ? "船期延迟提醒邮件.xls" : ("船期延迟提醒邮件-"+common.formatDateTime(common.now(), "yyyy-MM-dd")+".xls"));
+        if (logwireHost.indexOf('172')>=0) {
+            // title="船期延迟提醒邮件(测试)";
+            // fileName = "船期延迟提醒邮件(测试).xls"
+            title = title + "(测试)";
+            //fileName=((customer_name == '') ? "船期延迟提醒邮件.xls" : ("船期延迟提醒邮件-"+customer_name+"(测试).xls"));
+            fileName=((customer_name == '') ? "船期延迟提醒邮件.xls" : ("船期延迟提醒邮件-"+common.formatDateTime(common.now(), "yyyy-MM-dd")+"(测试).xls"));
+        }
+        var email_list=common.arrayList()
+        email_list.add('719603766@qq.com')
+        messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }
 }
