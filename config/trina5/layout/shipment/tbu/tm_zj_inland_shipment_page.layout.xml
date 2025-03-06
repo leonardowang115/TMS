@@ -30,7 +30,7 @@
         <lw-text name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_inland_shipment_page.field.total_base_cost" colspan="6"  enabled="true" enabledByStatus="new"/>
         <lw-text name="currency" title="运费币值" titleCode="layout.tm_zj_inland_shipment_page.field.currency" colspan="6"  enabled="true" enabledByStatus="new"/>
         <lw-text name="shipowner" title="船公司" titleCode="layout.tm_zj_inland_shipment_page.field.shipowner" colspan="6"  enabled="true" enabledByStatus="new"/>
-        <lw-text name="supplier" title="产品供应商" titleCode="layout.tm_zj_inland_shipment_page.field.supplier" colspan="6"  enabled="true" enabledByStatus="new"/>
+        <lw-text name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_inland_shipment_page.field.supplier_name" colspan="6"  enabled="true" enabledByStatus="new"/>
         <lw-text name="carrier" title="承运商" titleCode="layout.tm_zj_inland_shipment_page.field.carrier" colspan="6"  enabled="true" enabledByStatus="new"/>
         <field name="pod_file" title="提单文件"  titleCode="layout.tm_zj_inland_shipment_page.field.pod_file" use="lw-upload-file" colspan="12"/>
     </lw-form>
