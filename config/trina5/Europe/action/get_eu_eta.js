@@ -39,7 +39,8 @@ tasks.getEuOrderEtaTask = function ($, taskContext, args) {
                 // logmsg("=========eta=======222======" + eta);
                 checkMap.put(list[j].order_no, eta);
               }
-              break;
+              list.remove(j);
+      				j--;
             }
           }
         }
