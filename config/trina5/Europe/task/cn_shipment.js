@@ -74,7 +74,7 @@ tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
               if (!common.isNullOrEmpty(port_of_dest_location_name) && (port_of_dest_location_name.toString().toUpperCase() == 'ROTTERDAM' || port_of_dest_location_name.toString().toUpperCase() == 'KOPER')) {
                 //非RMA备货-承运商-海航
                 bsBlNoByEuInbound_HIH.add(bl_no);//欧洲非RMA备货-HIH
-              }else if (!common.isNullOrEmpty(port_of_dest_location_name) && port_of_dest_location_name.toString().toUpperCase() == 'ANTWERP') {
+              }else if (!common.isNullOrEmpty(port_of_dest_location_name) && (port_of_dest_location_name.toString().toUpperCase() == 'ANTWERP' || port_of_dest_location_name.toString().toUpperCase() == 'ANTWERPEN')) {
                 //非RMA备货-承运商-VMR
                 bsBlNoByEuInbound_VMR.add(bl_no);//欧洲非RMA备货-VMR
               }else {
