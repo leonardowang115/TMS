@@ -259,8 +259,12 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("project_id",panel.project_id)
     update_map.put("project_name",panel.project_name)
     update_map.put("project_code",panel.project_code)
-    update_map.put("supplier_id",panel.supplier_id)
-    update_map.put("supplier_name",panel.supplier_name)
+    if(!common.isNullOrEmpty(panel.supplier_id)){
+        update_map.put("supplier_id",panel.supplier_id)
+        update_map.put("supplier_name",panel.supplier_name)
+    }
+    update_map.put("carrier_id",panel.carrier_id)
+    update_map.put("carrier",panel.carrier)
     update_map.put("source_location_id",panel.source_location_id)
     update_map.put("bl_no",panel.bl_no)//委托书号
     if(!common.isNullOrEmpty(panel.source_location_id)){
@@ -306,8 +310,8 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     if(!common.isNullOrEmpty(panel.sales_area)){
         update_map.put("sales_area",panel.sales_area)
     }
-    if(!common.isNullOrEmpty(panel.booking_no)){
-        update_map.put("booking_no",panel.booking_no)
+    if(!common.isNullOrEmpty(panel.bl_no)){
+        update_map.put("bl_no",panel.bl_no)
     }
     if(!common.isNullOrEmpty(panel.quotation_form)){
         update_map.put("quotation_form",panel.quotation_form)

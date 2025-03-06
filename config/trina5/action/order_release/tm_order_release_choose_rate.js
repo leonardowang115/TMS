@@ -1825,7 +1825,7 @@ common.tm_city_to_city_zd_rate_mate = function ($,order_release){
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
         .eq("head__rate_name","国内陆运费率")
-        .eq("head__rate_type","国内大表格城市-城市")
+        .eq("head__rate_type","国内大表格点-点")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -1846,7 +1846,7 @@ common.tm_inland_zb_rate_mate = function ($,order_release){
     //匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__quotation_form","国内招标")
+        .eq("head__quotation_form","招标")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -1867,7 +1867,7 @@ common.tm_inland_xj_rate_mate = function ($,order_release){
     //匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__quotation_form","国内询价")
+        .eq("head__quotation_form","询价")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -1888,7 +1888,7 @@ common.tm_inland_dt_rate_mate = function ($,order_release){
     //匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .in("head__quotation_form","国内招标,国内询价")
+        .in("head__quotation_form","招标,询价")
         .eq("equipment",order_release.equipment)
         .in("head__equipment","公路按托,公水按托,公铁按托")
         .eq("head__execute_bu",order_release.execute_bu)
@@ -1951,11 +1951,22 @@ actions.tm_inland_city_to_city_choose_contract = function ($, namespace, request
 
     }
     //更新此费率
-    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
-        .set("land_rate_id", rows[0].id)//国内陆运费率
-        .set("land_rate_name", rows[0].rate_mark)
-        .set("land_rate_label", rows[0].rate_geo_desc)
-        .update()
+    if(common.isNullOrEmpty(rows[0].carrier)){
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].id)//国内陆运费率
+            .set("land_rate_name", rows[0].rate_mark)
+            .set("land_rate_label", rows[0].rate_geo_desc)
+            .update()
+    }else{
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].id)//国内陆运费率
+            .set("land_rate_name", rows[0].rate_mark)
+            .set("land_rate_label", rows[0].rate_geo_desc)
+            .set("carrier", rows[0].carrier)
+            .set("carrier_id", rows[0].carrier_id)
+            .update()
+    }
+
     response.message="选中成功"
 }
 
@@ -1994,12 +2005,25 @@ actions.tm_inland_stop_to_stop_choose_contract = function ($, namespace, request
         }
 
     }
-    //更新此费率
-    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
-        .set("land_rate_id", rows[0].id)//国内陆运费率
-        .set("land_rate_name", rows[0].rate_mark)
-        .set("land_rate_label", rows[0].rate_geo_desc)
-        .update()
+    if(common.isNullOrEmpty(rows[0].carrier)){
+        //更新此费率
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].id)//国内陆运费率
+            .set("land_rate_name", rows[0].rate_mark)
+            .set("land_rate_label", rows[0].rate_geo_desc)
+            .update()
+    }else{
+        //更新此费率
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].id)//国内陆运费率
+            .set("land_rate_name", rows[0].rate_mark)
+            .set("land_rate_label", rows[0].rate_geo_desc)
+            .set("carrier", rows[0].carrier)
+            .set("carrier_id", rows[0].carrier_id)
+            .update()
+    }
+
+
     response.message="选中成功"
 }
 
@@ -2038,12 +2062,23 @@ actions.tm_inland_zb_xj_choose_contract = function ($, namespace, request, respo
         }
 
     }
-    //更新此费率
-    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
-        .set("land_rate_id", rows[0].id)//国内陆运费率
-        .set("land_rate_name", rows[0].rate_mark)
-        .set("land_rate_label", rows[0].rate_geo_desc)
-        .update()
+    if(common.isNullOrEmpty(rows[0].carrier)){
+        //更新此费率
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].id)//国内陆运费率
+            .set("land_rate_name", rows[0].rate_mark)
+            .set("land_rate_label", rows[0].rate_geo_desc)
+            .update()
+    }else{
+        //更新此费率
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].id)//国内陆运费率
+            .set("land_rate_name", rows[0].rate_mark)
+            .set("land_rate_label", rows[0].rate_geo_desc)
+            .set("carrier", rows[0].carrier)
+            .set("carrier_id", rows[0].carrier_id)
+            .update()
+    }
     response.message="选中成功"
 }
 
@@ -2083,12 +2118,23 @@ actions.tm_inland_dt_choose_contract = function ($, namespace, request, response
         }
 
     }
-    //更新此费率
-    $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
-        .set("land_rate_id", rows[0].id)//国内陆运费率
-        .set("land_rate_name", rows[0].rate_mark)
-        .set("land_rate_label", rows[0].rate_geo_desc)
-        .update()
+    if(common.isNullOrEmpty(rows[0].carrier)){
+        //更新此费率
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].id)//国内陆运费率
+            .set("land_rate_name", rows[0].rate_mark)
+            .set("land_rate_label", rows[0].rate_geo_desc)
+            .update()
+    }else{
+        //更新此费率
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].id)//国内陆运费率
+            .set("land_rate_name", rows[0].rate_mark)
+            .set("land_rate_label", rows[0].rate_geo_desc)
+            .set("carrier", rows[0].carrier)
+            .set("carrier_id", rows[0].carrier_id)
+            .update()
+    }
     response.message="选中成功"
 }
 //获取其他费率类型
