@@ -35,7 +35,28 @@ actions.tm_shipment_rebms2 = function($,namespace, request, response) {
   var rows = request.body.selectedRows;
 
   // 1、计费
-  var returnShipmentMap = common.trina5BsBms($,rows);
+  // 1.1、获取对应结算单ID
+  var settlementDataMap = common.hashMap();
+  var shipmentNoList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    if (!common.isNullOrEmpty(rows[i].shipment_no)) {
+      shipmentNoList.add(rows[i].shipment_no)
+    }
+  }
+  var settlementList = $.queryService.select("tm_settlement").in("shipment_no",shipmentNoList).findAll();
+  for (var i = 0; i < settlementList.length; i++) {
+    if (!common.isNullOrEmpty(settlementList[i].shipment_no)) {
+      if (!settlementDataMap.get(settlementList[i].shipment_no)) {
+        var list = common.arrayList();
+        list.add(settlementList[i]);
+        settlementDataMap.put(settlementList[i].shipment_no, list)
+      }else {
+        settlementDataMap.get(settlementList[i].shipment_no).add(settlementList[i]);
+      }
+    }
+  }
+  // 1.2、执行计费
+  var returnShipmentMap = common.trina5BsBms($,rows,settlementDataMap);
   var errorShipmentIdList = returnShipmentMap.errorShipmentIdList;
   var errorShipmentNoList = returnShipmentMap.errorShipmentNoList;
   var successShipmentNoList = returnShipmentMap.successShipmentNoList;
@@ -98,9 +119,10 @@ actions.tm_shipment_rebms2 = function($,namespace, request, response) {
 }
 
 // 支架自动计费公共方法
-common.trina5BsBms = function($,shipmentList){
+common.trina5BsBms = function($,shipmentList,settlementDataMap){
   logmsg("==========trina5BsBms==========start==========")
   var shipmentCostList = common.arrayList();
+  var settlementCostList = common.arrayList();
   var returnShipmentMap = common.hashMap();
   var errorShipmentIdList = common.arrayList();
   var errorShipmentNoList = common.arrayList();
@@ -308,6 +330,23 @@ common.trina5BsBms = function($,shipmentList){
         shipmentCostMap.put("pricing_method",rate_line_currency_map.get(rate_pricing).custom_arg1);//计价方式
         shipmentCostMap.put("cost_classification",'basic');//费用分类
         shipmentCostList.add(shipmentCostMap);
+
+        var settlementDataList = settlementDataMap.get(shipmentList[i].shipment_no);
+        if (!common.isNullOrEmpty(settlementDataList) && settlementDataList.length > 0) {
+          var settlementCostMap = common.hashMap();
+          for (var kk = 0; kk < settlementDataList.length; kk++) {
+            settlementDataList[kk]
+            settlementCostMap.put("settlement_id",settlementDataList[kk].id);
+            settlementCostMap.put("shipment_no",settlementDataList[kk].shipment_no);
+            settlementCostMap.put("rate_item",bill_rate_item_map.get(bill_rate_item_code).name);
+            settlementCostMap.put("cost",price);
+            settlementCostMap.put("execute_bu",execute_bu);//执行BU
+            settlementCostMap.put("currency",rate_line_currency_map.get(rate_pricing).currency);//币种
+            settlementCostMap.put("pricing_method",rate_line_currency_map.get(rate_pricing).custom_arg1);//计价方式
+            settlementCostMap.put("cost_classification",'basic');//费用分类
+            settlementCostList.add(settlementCostMap);
+          }
+        }
       }
       //2.3、获取运单币种
       if (shipment_type == '1') {
@@ -333,12 +372,14 @@ common.trina5BsBms = function($,shipmentList){
       }
       //2.4、删除原费用明细
       $.queryService.delete("tm_shipment_cost").eq("shipment_id",shipmentList[i].id).execute();
+      $.queryService.delete("tm_settlement_cost").eq("shipment_no",shipmentList[i].shipment_no).eq("cost_classification","basic").execute();
       successShipmentNoList.add(shipmentList[i].shipment_no)
     }
   }
 
-  //查费用明细表
+  //插入费用明细表
   $.queryService.batchInsert("tm_shipment_cost",shipmentCostList);
+  $.queryService.batchInsert("tm_settlement_cost",settlementCostList);
   //更新运单币种
   $.queryService.batchUpdate("tm_shipment",shipmentList,"currency");
   logmsg("==========trina5BsBms===========end===========")

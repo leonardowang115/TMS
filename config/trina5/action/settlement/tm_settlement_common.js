@@ -1022,6 +1022,24 @@ function getFieldStr(str1,str2) {
 	return str1;
 }
 
+
+//结算单-费用分摊
+actions.tm_settlement_cost_share = function($,namespace,request,response){
+  logmsg("========tm_settlement_cost_share============start=========")
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+
+  if (rows.length <= 0) {
+    throw '请勾选结算单操作'
+  }else {
+    common.shareTmSettlementCost($,rows);
+  }
+  response.code = 'none';
+  response.message = '操作成功';
+  logmsg("========tm_settlement_cost_share=============end==========")
+}
+
+//结算单分摊公共方法
 common.shareTmSettlementCost = function($,settlementList){
   // 1、数据校验
   if (common.isNullOrEmpty(settlementList)) {
@@ -1197,7 +1215,6 @@ common.checkShareTmSettlementCost = function($,settlement, shipmentLineDataList)
   shareFlagMap.put("shareProportionDataList",shipmentLineDataList);
   return shareFlagMap;
 }
-
 
 //创建分摊表数据
 common.createTmSettlementCostShareMap = function($, settlementData, settlementCostData, share_proportion, ac_set){

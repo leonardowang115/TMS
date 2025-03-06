@@ -7,11 +7,10 @@
 */
 common.srm_all_basic_message = function ($, lcoationList, carrierList) {
     var sendList =common.arrayList();
-    var result;
-    try{
     $.doInNewTransaction(function (status) {
             if(lcoationList.size()>0){
                 lcoationList.forEach(function(loc){
+                    loc.put("srm_status","Y");
                     var locMap = common.hashMap();
                     var type;
                     locMap.put("id",loc.id);//基础id
@@ -54,14 +53,13 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
                     else if(loc.type =="transportation"){ type="地址";}
                     locMap.put("type",type);//地址类型
                     sendList.add(locMap);
-                //更新原表状态
-                $.queryService.createUpdate("md_location").set("srm_status","Y").eq("id", loc.id).update(); 
                 })
             }
 
             if(carrierList.size()>0){
             //查询承运商信息
             carrierList.forEach(function(car){
+                car.put("srm_status","Y");
                 var carrMap = common.hashMap();
                     carrMap.put("id",car.id);//基础id
                     carrMap.put("syncIdentifier",car.srm_status);//同步标识
@@ -81,21 +79,25 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
                     carrMap.put("contacts",contList.size()==0?"":contList.get(0).name);//联系人
                     carrMap.put("tel",contList.size()==0?"":contList.get(0).phone);//电话
                     carrMap.put("email",contList.size()==0?"":contList.get(0).email);//邮箱
-                    sendList.add(carrMap);
-                //更新原表状态
-                $.queryService.createUpdate("md_party").set("srm_status","Y").eq("id", car.id).update();       
+                    sendList.add(carrMap); 
+
             })
         }
      })
-       result = $.getSpringBean("AdapterProtocolService").output("", "srm_basic_message_interface", sendList); 
-     }catch(e) {
-        result=e;
-        
-     }
-    logger.info("2222============="+result)   
-    logger.info("result============="+common.toJson(result))
-    result= JSON.parse(result);
-    logger.info("11111============="+result)
+     var result = $.getSpringBean("AdapterProtocolService").outputs("", "srm_basic_message_interface", sendList); 
+    //logger.info("result============="+result)   
+    result = JSON.parse(result)
+    if(result.success==true){
+        result.code=200;
+        if(carrierList.size()>0){
+           //更新原表状态
+           $.queryService.batchUpdate('md_party', carrierList, "srm_status");
+        }
+        if(lcoationList.size()>0){
+            //更新原表状态
+            $.queryService.batchUpdate('md_location', lcoationList, "srm_status");
+        }
+    }
     //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","srm_basic_message_interface","SRM基础数接口", common.toJson(sendList), result, "SRM")
 }

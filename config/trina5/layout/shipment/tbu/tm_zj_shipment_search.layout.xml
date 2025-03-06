@@ -325,6 +325,7 @@
        <attribute name="selectedJs">
             <![CDATA[
             EventBus.$emit('line.refresh');
+            EventBus.$emit('line2.refresh');
           ]]>
         </attribute>
         <field use="lw-list-label" width="110" name="shipment_no" title="运单号" titleCode="layout.tm_zj_shipment_search.field.shipment_no"/>
@@ -494,6 +495,31 @@
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
         </lw-inner-search>
+        <lw-inner-search name="line2" title="出库结果明细" query="tm_tbu_order_pallet_query" keyFields="shipment_no,out_no" loadData="true" >
+            <dataset name="line2" query="tm_tbu_order_pallet_query" master="true" dynamic="true">
+                <restriction shipment_id.in.1="!var a= $$.tm_zj_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
+            </dataset>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipmentid">
+                <field use="lw-list-label" width="130" name="shipment_no" title="运单号" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.shipment_no"/>
+               <field use="lw-list-label" width="130" name="out_no" title="出库单号" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.out_no"/>
+                <field use="lw-list-label" width="130" name="pallet_no" title="托盘号" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.pallet_no"/>
+                <field use="lw-list-label" width="120" name="line__product_code" title="料号" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.product_code"/>
+                <field use="lw-list-label" width="130" name="line__product_name" title="货物名称" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.product_name"/>
+                <field use="lw-list-label" width="100" name="line__qty" title="出库数量" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.qty"/>
+                <field use="lw-list-label" width="100" name="line__sign_qty" title="签收数量" ignoreNameCheck="true" enabledJs="true" required="true " titleCode="model.tm_zj_shipment_search.sign_qty" />
+                <field use="lw-list-label" width="130" name="source_location_name" title="提货地名称" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.source_location_name"/>
+                <field use="lw-list-label" width="150" name="source_location_detail" title="提货地地址" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.source_location_detail"/>
+                <field use="lw-list-label" width="130" name="dest_location_name" title="收货地名称" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.dest_location_name"/>
+                <field use="lw-list-label" width="150" name="dest_location_detail" title="收货地地址" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.dest_location_detail"/>
+                <field use="lw-list-label" width="100" name="total_weight" title="毛重(kg)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.total_weight" />
+                <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.volume_per_pallet"/>
+                <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.length"/>
+                <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.width"/>
+                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.height"/> 
+            </list>
+            <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+        </lw-inner-search>
+
     </div>
 
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_zj_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
