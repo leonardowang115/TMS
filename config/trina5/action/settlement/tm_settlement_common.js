@@ -1239,6 +1239,7 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
   insertMap.put("bl_no",settlementData.bl_no);//提单号
   insertMap.put("booking_no",settlementData.booking_no);//订舱号
 
+  insertMap.put("execute_bu",settlementCostData.execute_bu);//执行BU
   insertMap.put("cost_classification",settlementCostData.cost_classification);//费用分类
   insertMap.put("rate_item",settlementCostData.rate_item);//费用类型
   insertMap.put("cost",settlementCostData.cost*share_proportion);//金额
