@@ -214,6 +214,8 @@ common.trina5BsBms = function($,shipmentList){
     var bms_return_flag = true;//计费事务、计费过程是否失败
     if (execute_bu == 'TBU') {
       bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, true);
+    }else if (execute_bu == 'CMBU') {
+      bms_return = $.getSpringBean("batchRateService").rate($, "CMBU计费事务", id, true);
     }else {
       throw execute_bu+'暂未配置计费事务或计费规则'
     }
