@@ -240,7 +240,7 @@
             <form use="lw-form">
                 <lw-select name="cost_classification" title="费用大类" colspan="24" labelWidth="90px"  required="true" category="cost_classification" ignoreNameCheck="true" enabledValues="addition,exception" visibleJs=" $$.tm_cmbu_oversea_settlement_search.selection[0].settlement_stage != 'TRINA.SH_FIN_APPROVED'"/>
                 <lw-select name="cost_classification" title="费用大类" colspan="24" labelWidth="90px"  required="true" category="cost_classification" ignoreNameCheck="true" enabledValues="difference" visibleJs=" $$.tm_cmbu_oversea_settlement_search.selection[0].settlement_stage == 'TRINA.SH_FIN_APPROVED'"/>
-                <field name="rate_item" title="费用类型" use="lw-auto" valueField="sou1" labelWidth="90px" required="true" ignoreNameCheck="true" api="tm_base_active_query/auto" selectionOnly="true" enabled="true" dynamic="true" afterSelectEvents="">
+                <field name="rate_item" title="费用名称" use="lw-auto" valueField="sou1" labelWidth="90px" required="true" ignoreNameCheck="true" api="tm_base_active_query/auto" selectionOnly="true" enabled="true" dynamic="true" afterSelectEvents="">
                     <attribute name="matchFields" value="sou1"/>
                     <attribute name="copyFrom" value="sou1,sou3"/>
                     <attribute name="copyTo" value="rate_item,tax_rate"/>
@@ -412,7 +412,8 @@
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
                 <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.shipment_no" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="rate_item" title="费用类型" titleCode="layout.tm_cmbu_oversea_settlement_search.field.rate_item" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_cmbu_oversea_settlement_search.field.cost_classification_label" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_cmbu_oversea_settlement_search.field.rate_item" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_cmbu_oversea_settlement_search.field.tax_rate" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_cmbu_oversea_settlement_search.field.cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_cmbu_oversea_settlement_search.field.currency" ignoreNameCheck="true"/>
@@ -439,7 +440,7 @@
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
                 <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.shipment_no" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_cmbu_oversea_settlement_search.field.cost_classification_label" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="rate_item" title="费用类型" titleCode="layout.tm_cmbu_oversea_settlement_search.field.rate_item" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_cmbu_oversea_settlement_search.field.rate_item" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_cmbu_oversea_settlement_search.field.tax_rate" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_cmbu_oversea_settlement_search.field.cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="original_cost" title="原始金额" titleCode="layout.tm_cmbu_oversea_settlement_search.field.original_cost" ignoreNameCheck="true"/>

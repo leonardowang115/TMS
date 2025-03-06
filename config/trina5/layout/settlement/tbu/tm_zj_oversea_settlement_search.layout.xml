@@ -128,7 +128,8 @@
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
                 <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_zj_oversea_settlement_search.field.shipment_no" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="rate_item" title="费用类型" titleCode="layout.tm_zj_oversea_settlement_search.field.rate_item" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_zj_oversea_settlement_search.field.cost_classification_label" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_zj_oversea_settlement_search.field.rate_item" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_zj_oversea_settlement_search.field.tax_rate" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_zj_oversea_settlement_search.field.cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_zj_oversea_settlement_search.field.currency" ignoreNameCheck="true"/>
@@ -155,7 +156,7 @@
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
                 <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_zj_oversea_settlement_search.field.shipment_no" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_zj_oversea_settlement_search.field.cost_classification_label" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="rate_item" title="费用类型" titleCode="layout.tm_zj_oversea_settlement_search.field.rate_item" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_zj_oversea_settlement_search.field.rate_item" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_zj_oversea_settlement_search.field.tax_rate" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_zj_oversea_settlement_search.field.cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="original_cost" title="原始金额" titleCode="layout.tm_zj_oversea_settlement_search.field.original_cost" ignoreNameCheck="true"/>
