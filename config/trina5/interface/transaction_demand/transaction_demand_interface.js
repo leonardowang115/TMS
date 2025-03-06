@@ -82,10 +82,10 @@ function create_transaction_demand_lines($,lines) {
         map.put("destLocationDescription",line.dest_location_description)//收货地详细地址
         map.put("isHighspeed",line.is_high_speed)//是否高速
         map.put("incoTerm",line.inco_term)//贸易条款
-        map.put("transitStartDate",line.start_time)//运输开始时间
-        map.put("transitEndDate",line.end_time)//运输截至时间
+        map.put("transitStartDate",common.isNullOrEmpty(line.start_time)?null:line.start_time.toString().substring(0,10))//运输开始时间
+        map.put("transitEndDate",common.isNullOrEmpty(line.end_time)?null:line.end_time.toString().substring(0,10))//运输截至时间
         map.put("serviceTime",line.transportation_efficiency)//运输时效
-        map.put("deliveryTime",line.delivery_time)//货好时间
+        map.put("deliveryTime",common.isNullOrEmpty(line.delivery_time)?null:line.delivery_time.toString().substring(0,10))//货好时间
         map.put("weight",line.quantity_of_goods)//货量（MW）
         map.put("requireEtd",line.require_etd)//客户要求ETD
         map.put("requireEtaPort",line.require_eta_site)//客户要求ETA PORT
