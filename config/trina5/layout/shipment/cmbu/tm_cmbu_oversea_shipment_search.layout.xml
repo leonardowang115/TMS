@@ -119,6 +119,26 @@
                 <field use="lw-upload-image" name="exception_image_addr" title="异常图片" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'"/>
             </form>
         </button>
+        <button title="装车计划WMS" use="lw-button" event="action" permission="tm_loading_plan" action="tm_loading_plan" dialogSize="tiny"  afterActionEvents="tm_cmbu_oversea_shipment_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length <= 0){
+                        ret = false;
+                    }
+                    for(var i = 0; i < $.selection.length; i++){
+                        var row = $.selection[i];
+                        <!-- 国内或者国际第二段运单可点击 -->
+                        if(row.shipment_type != "1" && row.shipment_type != "3"){
+                            ret = false;
+                            break;
+                        }
+                    }
+                    ret;
+                ]]>
+            </attribute>
+        </button>
+
         <lw-button title="陆运调度信息导出" titleCode="button.tm_cmbu_oversea_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" />
         <button title="陆运调度信息导入" titleCode="button.tm_cmbu_oversea_shipment_search.dispatching_information_import" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_cmbu_oversea_shipment_search.refresh">
             <form use="lw-form">
