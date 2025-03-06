@@ -39,7 +39,8 @@ tasks.getEuOrderEtaTask = function ($, taskContext, args) {
                 // logmsg("=========eta=======222======" + eta);
                 checkMap.put(list[j].order_no, eta);
               }
-              break;
+              list.remove(j);
+      				j--;
             }
           }
         }
@@ -68,8 +69,8 @@ common.getEuOrderEtaFunc = function($, blNoList){
   var returnMap = common.hashMap();
   if (blNoList.length > 0) {
     returnMap = common.httpRequest
-                  // .post("http://otmlw.trinasolar.com/handler/getEtaByBlNo")
-                  .post("http://10.32.140.217:8888/handler/getEtaByBlNo")
+                  .post("http://otmlw.trinasolar.com/handler/getEtaByBlNo")
+                  // .post("http://10.32.140.217:8888/handler/getEtaByBlNo")
                   .bodyText(common.toJson(blNoList), 'application/json', 'UTF-8')
                   .header("Content-Type", "application/json")
                   .timeout(30000) // 调用别人的接口，都需要设置超时任务

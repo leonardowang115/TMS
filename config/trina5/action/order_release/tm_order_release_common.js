@@ -253,6 +253,15 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     var rows=aux.rows
     var panel=aux.oRBatchUpdatePanel
     logmsg("====panel的值为"+common.toJson(panel))
+    if(!common.isNullOrEmpty(panel.order_type) && panel.order_type.indexOf("国内")>=0){
+        //国内信息更新
+        if(common.isNullOrEmpty(panel.early_pickup_date)){
+            throw '预计提货时间必填'
+        }
+        if(common.isNullOrEmpty(panel.bl_no)){
+            throw '委托书号必填'
+        }
+    }
     var update_map=common.hashMap()
     update_map.put("clearing_company",panel.clearing_company)
     update_map.put("cost_center",panel.cost_center)
