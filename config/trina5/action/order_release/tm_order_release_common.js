@@ -266,6 +266,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("carrier_id",panel.carrier_id)
     update_map.put("carrier",panel.carrier)
     update_map.put("source_location_id",panel.source_location_id)
+    update_map.put("bl_no",panel.bl_no)//委托书号
     if(!common.isNullOrEmpty(panel.source_location_id)){
         var location_list=$.queryService.select("md_location").eq("id",panel.source_location_id).findAll();
         update_map.put("source_location_country",location_list[0].country)
@@ -373,7 +374,9 @@ common.tm_check_inland_batch_schedule=function ($,row) {
             "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.transport_mode"),
             "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.cost_center"),
             "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.order_type"),
-            "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.business_type")
+            "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.business_type"),
+            "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.bl_no")
+
         )
     }else{
         attribute_map=common.hashMap(
