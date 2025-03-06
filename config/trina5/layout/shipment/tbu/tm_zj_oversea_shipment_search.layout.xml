@@ -408,9 +408,9 @@
         <field use="lw-list-label" width="100" name="log_confirm_user_label" title="物流确认人" titleCode="layout.tm_zj_oversea_shipment_search.field.log_confirm_user_label"/>
         <field use="lw-list-label" width="130" name="opr_confirm_time" title="运营确认时间" titleCode="layout.tm_zj_oversea_shipment_search.field.opr_confirm_time" type="datetime"/>
         <field use="lw-list-label" width="100" name="opr_confirm_user_label" title="运营确认人" titleCode="layout.tm_zj_oversea_shipment_search.field.opr_confirm_user_label"/>
-        <field use="lw-list-label" width="120" name="wms_reason" title="WMS作业原因" titleCode="layout.tm_zj_shipment_search.field.wms_reason"/>
-        <field use="lw-list-label" width="110" name="wms_load_status" title="WMS装车计划状态" titleCode="layout.tm_zj_shipment_search.field.wms_load_status"/>
-        <field use="lw-list-label" width="110" name="wms_load_reason" title="WMS装车计划原因" titleCode="layout.tm_zj_shipment_search.field.wms_load_reason"/>
+        <field use="lw-list-label" width="120" name="wms_reason" title="WMS作业原因" titleCode="layout.tm_zj_oversea_shipment_search.field.wms_reason"/>
+        <field use="lw-list-label" width="110" name="push_wms_flag_label" title="推送WMS标识" titleCode="layout.tm_zj_oversea_shipment_search.field.push_wms_flag_label"/>
+        <field use="lw-list-label" width="110" name="wms_load_reason" title="WMS装车计划原因" titleCode="layout.tm_zj_oversea_shipment_search.field.wms_load_reason"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_zj_oversea_shipment_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_zj_oversea_shipment_search.field.update_date" type="datetime"/>
