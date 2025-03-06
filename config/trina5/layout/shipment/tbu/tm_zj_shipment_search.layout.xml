@@ -47,7 +47,24 @@
           ]]>
           </attribute>
       </button>
-         <button title="装车计划下发WMS" use="lw-button" event="action" action="loading_plan_interface_test" dialogSize="tiny"  checkRequired="true"  afterActionEvents="tm_zj_shipment_search.refresh" />
+         <button title="装车计划下发WMS" use="lw-button" event="action" action="loading_plan_interface_test" dialogSize="tiny"  checkRequired="true"  afterActionEvents="tm_zj_shipment_search.refresh" >
+          <attribute name="enabledJs">
+                  <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                          if (row.wms_status=='1') {
+                            totle += 1;
+                          }else{
+                            totle +=0;
+                          }
+                        })
+                      }
+                   if(totle==0){ret=true}
+                  ret
+                ]]>
+              </attribute>
+         </button>
           <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">
@@ -315,8 +332,7 @@
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_shipment_search.field.order_no"/>
         <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_shipment_search.field.shipment_type_label"/>
         <field use="lw-list-label" width="110" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_shipment_search.field.current_node_label"/>
-        <field use="lw-list-label" width="110" name="wms_status_label" title="WMS作业状态" titleCode="layout.tm_zj_shipment_search.field.wms_status_label"/>
-        <field use="lw-list-label" width="120" name="wms_reason" title="WMS不可修改原因" titleCode="layout.tm_zj_shipment_search.field.wms_reason"/>
+        <field use="lw-list-label" width="110" name="wms_status_label" title="WMS是否作业" titleCode="layout.tm_zj_shipment_search.field.wms_status_label"/>
         <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_shipment_search.field.channel"/>
         <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_zj_shipment_search.field.sales_area"/>
         <field use="lw-list-label" width="135" name="project_code" title="项目编号" titleCode="layout.tm_zj_shipment_search.field.project_code"/>
@@ -330,7 +346,7 @@
         <field use="lw-list-label" width="135" name="sub_pi" title="sub_pi" titleCode="layout.tm_zj_shipment_search.field.sub_pi"/>
         <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_zj_shipment_search.field.is_free_label"/>
         <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否COPQ" titleCode="layout.tm_zj_shipment_search.field.is_cq_pq_label"/>
-        <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_zj_shipment_search.field.transport_mode"/>
+        <field use="lw-list-label" width="135" name="transport_mode_label" title="运输方式" titleCode="layout.tm_zj_shipment_search.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="multimodal_transport" title="多式联运" titleCode="layout.tm_zj_shipment_search.field.multimodal_transport"/>
         <field use="lw-list-label" width="135" name="inco_term" title="贸易条款" titleCode="layout.tm_zj_shipment_search.field.inco_term"/>
         <field use="lw-list-label" width="135" name="port_of_source_location_name" title="母船起始港" titleCode="layout.tm_zj_shipment_search.field.port_of_source_location_name"/>
@@ -401,6 +417,10 @@
         <field use="lw-list-label" width="100" name="log_confirm_user_label" title="物流确认人" titleCode="layout.tm_zj_shipment_search.field.log_confirm_user_label"/>
         <field use="lw-list-label" width="130" name="opr_confirm_time" title="项目经理确认时间" titleCode="layout.tm_zj_shipment_search.field.opr_confirm_time" type="datetime"/>
         <field use="lw-list-label" width="100" name="opr_confirm_user_label" title="项目经理确认人" titleCode="layout.tm_zj_shipment_search.field.opr_confirm_user_label"/>
+        <field use="lw-list-label" width="120" name="wms_reason" title="WMS作业原因" titleCode="layout.tm_zj_shipment_search.field.wms_reason"/>
+        <field use="lw-list-label" width="110" name="push_wms_flag_label" title="推送WMS标识" titleCode="layout.tm_zj_shipment_search.field.push_wms_flag_label"/>
+        <field use="lw-list-label" width="110" name="wms_load_reason" title="WMS装车计划原因" titleCode="layout.tm_zj_shipment_search.field.wms_load_reason"/>
+
     </list>
     <paging use="lw-paging" />
 

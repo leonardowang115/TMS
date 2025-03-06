@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="获取四期eta信息中间表" managed="true">
+    <fields>
+        <string name="order_no" verboseName="欧洲订单号" length="200" titleCode="model.eu_eta_table.order_no" />
+        <dateTime name="eta" verboseName="eta" titleCode="model.eu_eta_table.eta" />
+    </fields>
+</model>

@@ -487,7 +487,7 @@
                 <field name="arrange_date" title="放货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
                 <field name="goods_info" title="货物信息" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
                 <field name="pi_no" title="PI" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
-                <field name="tc_carrier" title="拖车段承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true" selectionOnly="true">
+                 <!--<field name="tc_carrier" title="拖车段承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true" selectionOnly="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="tc_carrier_id,tc_carrier"/>
@@ -502,7 +502,7 @@
                         ]]>
                     </attribute>
                 </field>
-                <field name="tc_carrier_id" title="拖车段承运商ID" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
+                <field name="tc_carrier_id" title="拖车段承运商ID" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/> -->
                 <field name="project_id" title="项目ID" use="lw-text"  ignoreNameCheck="true" visibleJs="false"/>
                 <field name="source_location_id" title="提货地id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
                 <field name="dest_location_id" title="收货地id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>

@@ -7,6 +7,8 @@
 */
 common.srm_all_basic_message = function ($, lcoationList, carrierList) {
     var sendList =common.arrayList();
+    var result;
+    try{
     $.doInNewTransaction(function (status) {
             if(lcoationList.size()>0){
                 lcoationList.forEach(function(loc){
@@ -84,11 +86,16 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
                 $.queryService.createUpdate("md_party").set("srm_status","Y").eq("id", car.id).update();       
             })
         }
-    })
-  
-    var result = $.getSpringBean("AdapterProtocolService").output("", "srm_basic_message_interface", sendList); 
+     })
+       result = $.getSpringBean("AdapterProtocolService").output("", "srm_basic_message_interface", sendList); 
+     }catch(e) {
+        result=e;
+        
+     }
+    logger.info("2222============="+result)   
     logger.info("result============="+common.toJson(result))
     result= JSON.parse(result);
+    logger.info("11111============="+result)
     //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","srm_basic_message_interface","SRM基础数接口", common.toJson(sendList), result, "SRM")
 }

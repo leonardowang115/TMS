@@ -1290,6 +1290,8 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
     logmsg("===要生成的结算单列表为"+common.toJson(settlement_list))
     if (settlement_list.length){
         $.queryService.batchInsert("tm_settlement", settlement_list);
+        //生成结算单时结算单明细赋值
+        common.generate_settlement_cost($,settlement_list)
     }
     if (finish_shipment_no_list.length){
         $.queryService.createUpdate("tm_shipment").in("shipment_no", finish_shipment_no_list)
@@ -1717,3 +1719,25 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
    response.code = "none";
    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
  }
+common.generate_settlement_cost=function ($,settlement_list){
+    logmsg("===生成的结算单列表为"+common.toJson(settlement_list))
+    //结算单列表循环
+    settlement_list.forEach(function (settlement){
+        var sp_cost_list=$.queryService.select("tm_shipment_cost").eq("shipment_no", settlement.shipment_no).findAll();
+        var settlement_cost_list=common.arrayList()
+        if(sp_cost_list.length){
+            sp_cost_list.forEach(function (sp_cost){
+                sp_cost.insert_date=common.now()
+                sp_cost.update_date=null
+                sp_cost.update_user=null
+                sp_cost.settlement_id=settlement.id
+                settlement_cost_list.add(sp_cost)
+            })
+        }
+        if(settlement_cost_list.length){
+            //开始插入结算单明细
+            logmsg("====要新增的结算单明细为"+common.toJson(settlement_cost_list))
+            $.queryService.batchInsert("tm_settlement_cost",settlement_cost_list);
+        }
+    })
+}

@@ -253,6 +253,15 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     var rows=aux.rows
     var panel=aux.oRBatchUpdatePanel
     logmsg("====panel的值为"+common.toJson(panel))
+    if(!common.isNullOrEmpty(panel.order_type) && panel.order_type.indexOf("国内")>=0){
+        //国内信息更新
+        if(common.isNullOrEmpty(panel.early_pickup_date)){
+            throw '预计提货时间必填'
+        }
+        if(common.isNullOrEmpty(panel.bl_no)){
+            throw '委托书号必填'
+        }
+    }
     var update_map=common.hashMap()
     update_map.put("clearing_company",panel.clearing_company)
     update_map.put("cost_center",panel.cost_center)
@@ -266,6 +275,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("carrier_id",panel.carrier_id)
     update_map.put("carrier",panel.carrier)
     update_map.put("source_location_id",panel.source_location_id)
+    update_map.put("bl_no",panel.bl_no)//委托书号
     if(!common.isNullOrEmpty(panel.source_location_id)){
         var location_list=$.queryService.select("md_location").eq("id",panel.source_location_id).findAll();
         update_map.put("source_location_country",location_list[0].country)
@@ -373,7 +383,9 @@ common.tm_check_inland_batch_schedule=function ($,row) {
             "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.transport_mode"),
             "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.cost_center"),
             "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.order_type"),
-            "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.business_type")
+            "business_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.business_type"),
+            "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.bl_no")
+
         )
     }else{
         attribute_map=common.hashMap(
@@ -476,6 +488,10 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("ams_no",row.ams_no) //AMS单号
     shipment_map.put("log_work_group",row.log_work_group) //物流工作组
     shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
+    shipment_map.put("customer_name",row.customer_name) //客户
+    shipment_map.put("customer_id",row.customer_id) //客户id
+    shipment_map.put("quotation_form",row.quotation_form) //报价形式
+    shipment_map.put("delivery_time",row.delivery_time) //货好时间
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
     return shipment_map
