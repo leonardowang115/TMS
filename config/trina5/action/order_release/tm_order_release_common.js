@@ -479,6 +479,10 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("ams_no",row.ams_no) //AMS单号
     shipment_map.put("log_work_group",row.log_work_group) //物流工作组
     shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
+    shipment_map.put("customer_name",row.customer_name) //客户
+    shipment_map.put("customer_id",row.customer_id) //客户id
+    shipment_map.put("quotation_form",row.quotation_form) //报价形式
+    shipment_map.put("delivery_time",row.delivery_time) //货好时间
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
     return shipment_map

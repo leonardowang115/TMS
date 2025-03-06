@@ -575,6 +575,7 @@
         <field use="lw-list-label" width="120" name="truck_no" title="车牌号"/>
         <field use="lw-list-label" width="120" name="driver_name" title="司机"/>
         <field use="lw-list-label" width="120" name="driver_tel" title="司机电话"/>
+        <field use="lw-list-label" width="120" name="customer_name" title="客户"/>
         <field use="lw-list-label" width="120" name="pi_no" title="OPINO"/>
         <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="local_atd" title="实际提货时间" type="datetime"/>
@@ -590,13 +591,16 @@
 
         <field use="lw-list-label" width="100" name="inco_term" title="贸易条款"/>
         <field use="lw-list-label" width="150" name="send_email_date" title="委托书发送时间" type="datetime"/>
+        <field use="lw-list-label" width="150" name="delivery_time" title="货好时间" type="datetime"/>
         <field use="lw-list-label" width="120" name="is_outgoing_label" title="WMS是否出库"/>
         <field use="lw-list-label" width="250" name="actual_eta_etd_time" title="运输跟踪起止时间"/>
         <field use="lw-list-label" width="200" name="warehouse_remark" title="仓库备注"/>
         <field use="lw-list-label" width="100" name="term_location_text" title="其他备注"/>
         <field use="lw-list-label" width="100" name="channel" title="销售类型"/>
+        <field use="lw-list-label" width="100" name="quotation_form_label" title="报价形式"/>
 
         <field use="lw-list-label" width="180" name="transaction_path" title="交易路径"/>
+        <field use="lw-list-label" width="180" name="project_name" title="项目名称"/>
 
         <field use="lw-list-label" width="80" name="weight" title="总毛重"/>
         <field use="lw-list-label" width="80" name="volume" title="总体积"/>
