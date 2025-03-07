@@ -162,7 +162,7 @@
             <item title="国内运单" link="/l/tm_mmbu_inland_shipment_search"/>
         </menu>
         <menu title="回单管理" icon="list" order="10">
-            <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
+            <item title="国内回单" link="/l/tm_mmbu_order_pod_search"/>
         </menu>
 
     </menu>
