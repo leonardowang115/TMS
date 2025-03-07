@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_mmbu_bpm_shipping_advice_search_head" title="BPM发货通知" use="lw-search-layout" query="tm_mmbu_bpm_shipping_advice_query" pageLayout="tm_mmbu_bpm_shipping_advice_page_main" keyFields="" loadData="true" afterPagingRawEvent="">
+    <toolbar use="lw-search-form">
+        <button title="发放" use="lw-button-group">
+            <button title="按通知发放" use="lw-button-group-item" event="action" action="bpmSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_mmbu_bpm_shipping_advice_search_head.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_mmbu_bpm_shipping_advice_search_head.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+            </button>
+            <button title="按数量发放" use="lw-button-group-item" event="action" action="bpmSaReleaseToObByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_mmbu_bpm_shipping_advice_search_head.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_mmbu_bpm_shipping_advice_search_head.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        linesData : $$.line1.selection,
+                        selectAll : $$.line1.selectAll
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+
+        </button>
+        <button title="取消发放" use="lw-button" event="action" action="bpmSaReleaseCancel" dialogSize="tiny" confirmMessage="确定取消发放？" afterActionEvents="tm_mmbu_bpm_shipping_advice_search_head.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_mmbu_bpm_shipping_advice_search_head.selection;
+                      if(rows.length > 0){
+                        rows.forEach(function(row) {
+                          if (row.status == 'partial_released' || row.status == 'released') {
+                            ena = true;
+                          }
+                        })
+                      }
+                      ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                    var aux = {
+                      linesData : $$.line.selection
+                    }
+                    aux;
+                ]]>
+            </attribute>
+        </button>
+
+        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\bpm_shipping_advice_import" ></button>
+        <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
+        <button title="工作组变更"  use="lw-button" event="action" action="open_bpm_work_group_panel" permission=""  dialogSize="tiny"/>
+        <lw-button-group title="导入"  permission ="query/tm_mmbu_bpm_shipping_advice_query/import0" >
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\bpm_shipping_advice_import" noSelection="true" permission =""/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\bpm_shipping_advice_import,\bpm_shipping_advice_import" noSelection="true"
+                  afterActionEvents="tm_mmbu_bpm_shipping_advice_search.refresh"  permission ="query/tm_mmbu_bpm_shipping_advice_query/import1">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="true" deleteColumn="true" afterSelectEvents="line1.refresh">
+        <!-- <attribute name="selectedJs">
+            <![CDATA[
+            EventBus.$emit('line1.refresh');
+          ]]>
+        </attribute> -->
+        <field use="lw-list-label" name="shipping_advice_no" title="编号" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.shipping_advice_no" width="150"/>
+        <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.data_source" width="100"/>
+        <field use="lw-list-label" name="execute_bu" title="BU" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.execute_bu" width="100"/>
+        <field use="lw-list-label" name="status_label" title="状态" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.status" width="100"/>
+        <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.order_type" width="100"/>
+        <field use="lw-list-label" name="business_type" title="业务类型" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.business_type" width="100"/>
+        <field use="lw-list-label" name="channel_label" title="销售类型" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.channel" width="100"/>
+        <field use="lw-list-label" name="sales_area" title="销售区域" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.sales_area" width="100"/>
+        <field use="lw-list-label" name="ctr" title="CTR" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.ctr" width="100"/>
+        <field use="lw-list-label" name="total_number" title="总数量" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.total_number" width="100"/>
+        <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.total_weight" width="100"/>
+        <field use="lw-list-label" name="total_pallets" title="总托数" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.total_pallets" width="100"/>
+        <field use="lw-list-label" name="total_volume" title="总体积" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.total_volume" width="100"/>
+        <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.remark" width="100"/>
+        <field use="lw-list-label" name="sales_quarter" title="销售季度" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.sales_quarter" width="100"/>
+        <field use="lw-list-label" name="log_work_group" title="物流工作组" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.work_group" width="100"/>
+        <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
+        <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
+        <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
+        <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+    </list>
+    <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+
+</layout>

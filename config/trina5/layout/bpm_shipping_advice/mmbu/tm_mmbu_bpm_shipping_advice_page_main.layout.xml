@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_mmbu_bpm_shipping_advice_page_main" use="lw-page-layout" title="发货通知" titleCode="" searchLayout="tm_mmbu_bpm_shipping_advice_search_main" query="tm_bpm_shipping_advice_query">
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
+        <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit,view"  />
+    </lw-toolbar>
+    <lw-form>
+        <lw-text name="shipping_advice_no" title="发货通知单号" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.shipping_advice_no" colspan="6" enabled="false" enabledByStatus="new"  />
+        <lw-select name="data_source" title="数据来源" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.data_source" colspan="6" enabled="false"  required="true"  category="data_source"/>
+        <lw-select name="status" title="状态" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.status" colspan="6" enabled="false" required="true"  category = "release_status"/>
+        <field name="execute_bu" title="BU" use="lw-auto" colspan="6"  titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.execute_bu" enabled="false" required="true" >
+            <attribute name="defaultJs">
+                <![CDATA[
+            var def = "MMBU";
+            console.log('$$=======',$$);
+            def;
+            ]]>
+            </attribute>
+        </field>
+
+        <field name="business_type" title="业务类型" use="lw-auto" colspan="6" api="md_bpm_business_type_query/auto" required="true" dynamic="true" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.business_type" >
+            <attribute name="template"><![CDATA[${des!}]]></attribute>
+            <attribute name="matchFields" value="des,sou1"/>
+            <attribute name="copyFrom" value="des,sou1"></attribute>
+            <attribute name="copyTo" value="business_type"></attribute>
+            <attribute name="restriction">
+                <![CDATA[
+                     md_bpm_business_type_query.execute_bu = '<%=$.execute_bu %>'
+                  ]]>
+            </attribute>
+
+        </field>
+        <field name="order_type" title="订单类型" use="lw-auto" colspan="6" api="md_bpm_order_type_query/auto" required="true" dynamic="true" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.order_type" >
+            <attribute name="template"><![CDATA[${des!}]]></attribute>
+            <attribute name="matchFields" value="des,sou1"/>
+            <attribute name="copyFrom" value="des,sou1"></attribute>
+            <attribute name="copyTo" value="order_type"></attribute>
+            <attribute name="restriction">
+                <![CDATA[
+                     md_bpm_order_type_query.execute_bu = '<%=$.execute_bu %>'
+                  ]]>
+            </attribute>
+
+        </field>
+        <!--        <lw-select name="order_type" title="订单类型" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.order_type" colspan="6" enabled="true"  category="order_type_tbu" required="true"/>-->
+        <!--        <lw-select name="business_type" title="业务类型" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.business_type" colspan="6" enabled="true"  labelWidth="90px"  category="business_type" required="true"/>-->
+
+        <lw-select name="channel" title="销售类型" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.channel" colspan="6"  category="channel_cmbu" required="false"/>
+        <field name="sales_area" title="销售区域" use="lw-auto" valueField="des" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_cmbu_sale_zone_query/auto" dynamic="true" selectionOnly="true" required="true">
+            <attribute name="matchFields" value="des"/>
+            <attribute name="copyFrom" value="des"/>
+            <attribute name="copyTo" value="sales_area"/>
+        </field>
+        <lw-number name="total_power" title="总功率" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.total_power" colspan="6" dynamic="true" enabled="true"/>
+        <lw-number name="ctr" title="CTR" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.ctr" colspan="6" enabled="true"/>
+        <lw-number name="total_number" title="总数量" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.total_number" colspan="6" dynamic="true" enabled="true"/>
+        <lw-number name="total_power" title="总毛重"  titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.total_power" colspan="6"  dynamic="true" enabled="true"/>
+        <lw-number name="total_pallets" title="总托数" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.total_pallets" colspan="6"  dynamic="true" enabled="true"/>
+        <lw-number name="total_volume" title="总体积" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.total_volume" colspan="6"  dynamic="true" enabled="true"/>
+        <lw-text name="remark" title="备注" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.remark" colspan="6" enabled="true"/>
+        <lw-text name="sales_quarter" title="销售季度" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.sales_quarter" colspan="6"  enabled="true"/>
+        <field name="log_work_group" title="物流工作组" use="lw-auto" valueField="name" colspan="6" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.log_work_group"  ignoreNameCheck="true" api="md_org_workinggroupsub_query/auto" dynamic="true" selectionOnly="true" required="true">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="name"/>
+            <attribute name="copyTo" value="log_work_group"/>
+        </field>
+    </lw-form>
+
+    <item use="lw-item-list" name="line" title="发货通知明细" height="550" multiple="true">
+        <field use="lw-list-text" width="120" name="shipping_advice_line_no" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.shipping_advice_line_no" title="发货通知行号" enabledJs="false"/>
+        <field name="product_code" title="料号" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.product_code" ignoreNameCheck="true" api="md_product_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="code"/>
+            <attribute name="copyFrom" value="code,name,description"/>
+            <attribute name="copyTo" value="product_code,product_name,description"/>
+        </field>
+        <field use="lw-list-text" width="120" name="product_name" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.product_name" title="货物名称" enabledJs="false" required="true"/>
+        <field use="lw-list-text" width="120" name="description" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.description" title="货物描述" enabledJs="false" required="true"/>
+        <field use="lw-list-text" width="120" name="power" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.power" title="功率" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="lot_no" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.lot_no" title="柜号" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="qty" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.qty" title="数量" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="pallets" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.pallets" title="托盘数" enabledJs="true"/>
+        <field use="lw-list-text" width="150" name="qty_per_pallet" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.qty_per_pallet" title="单托片数（玻璃等）" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="ctr" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.ctr" title="CTR" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="vehicle_transfer_volume" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.vehicle_transfer_volume" title="整车调拨量" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="length" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.length" title="长度" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="width" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.width" title="宽度" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="height" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.height" title="高度" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="volume" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.volume" title="体积" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="gross_weight" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.gross_weight" title="毛重" enabledJs="true" required="true"/>
+        <field use="lw-list-date" width="120" name="delivery_time" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.delivery_time" title="货好时间" enabledJs="true" required="true" type="date"/>
+        <field use="lw-list-text" width="120" name="cost_center" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.cost_center" title="成本中心" enabledJs="true" required="true"/>
+        <field name="ac_set" title="账套" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.ac_set" ignoreNameCheck="true" api="md_clearing_company_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="code"/>
+            <attribute name="copyFrom" value="code"/>
+            <attribute name="copyTo" value="ac_set"/>
+        </field>
+        <field use="lw-list-text" width="120" name="budget_number" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.budget_number" title="预算号" enabledJs="true" required="true"/>
+        <!--        <field use="lw-list-text" width="120" name="transport_mode" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.transport_mode" title="运输方式" enabledJs="true" required="true"/>-->
+        <field name="transport_mode" title="运输方式" use="lw-list-select" category="transport_mode_for_cmbu" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <!--        <field use="lw-list-text" width="120" name="terminal_customer" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.terminal_customer" title="运输贸易条款" enabledJs="true"/>-->
+        <field name="inco_term" title="运输贸易条款" use="lw-list-auto" valueField="code" colspan="6"  titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.inco_term" ignoreNameCheck="true" api="md_inco_term_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="code"/>
+            <attribute name="copyFrom" value="code"/>
+            <attribute name="copyTo" value="inco_term"/>
+        </field>
+        <field use="lw-list-text" width="120" name="terminal_customer" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.terminal_customer" title="终端客户" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="customer_pi_number" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.customer_pi_number" title="PI号" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="out_so" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.out_so" title="外部SO" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="out_so_line_no" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.out_so_line_no" title="外部SO行" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="so" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.so" title="内部SO" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="so_line_no" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.so_line_no" title="内部SO行" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="sales_path" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.sales_path" title="交易路径" enabledJs="true"/>
+        <!--        <field use="lw-list-text" width="120" name="source_location_name" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.source_location_name" title="提货地名称" enabledJs="true" required="true"/>-->
+        <field name="source_location_name" title="提货地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.source_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="name"/>
+            <attribute name="copyTo" value="source_location_name"/>
+        </field>
+        <field use="lw-list-text" width="120" name="source_location_postal_code" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.source_location_postal_code" title="提货地邮编" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="source_location_province" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.source_location_province" title="提货地省" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="source_location_city" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.source_location_city" title="提货地市" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="source_location_district" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.source_location_district" title="提货地区/县" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="source_location_detail" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.source_location_detail" title="提货地详细地址" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="source_location_contact" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.source_location_contact" title="提货联系人姓名" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="source_location_contact_phone" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.source_location_contact_phone" title="提货联系人电话" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="port_of_dest_location_name" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.port_of_dest_location_name" title="目的港" enabledJs="true" required="true"/>
+        <!--        <field use="lw-list-text" width="120" name="dest_location_name" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.dest_location_name" title="送货地名称" enabledJs="true" required="true"/>-->
+        <field name="dest_location_name" title="送货地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.dest_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="name"/>
+            <attribute name="copyTo" value="dest_location_name"/>
+        </field>
+        <field use="lw-list-text" width="120" name="dest_location_postal_code" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.dest_location_postal_code" title="送货地邮编" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="dest_location_province" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.dest_location_province" title="送货地省" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="dest_location_city" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.dest_location_city" title="送货地市" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="dest_location_district" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.dest_location_detail" title="送货地区/县" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="dest_location_detail" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.shipping_advice_line_no" title="送货地详细地址" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="dest_location_contact" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.dest_location_contact" title="送货联系人姓名" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="dest_location_contact_phone" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.dest_location_contact_phone" title="送货联系人电话" enabledJs="true" required="true"/>
+        <field use="lw-list-date" width="120" name="required_delivery_date" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.required_delivery_date" title="要求交货日期" enabledJs="true" required="true" type="date"/>
+        <field use="lw-list-text" width="120" name="package" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.package" title="大小包装" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="cargo_value" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.cargo_value" title="货值" enabledJs="true"/>
+        <lw-list-select name="is_free" title="是否免费" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.is_free" colspan="6"   enabled="true" category ="是否"  />
+        <lw-list-select name="is_breakable" title="是否免费" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.is_breakable" colspan="6"   enabled="true" category ="是否"  />
+        <lw-list-select name="is_tackable" title="是否可堆叠" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.is_tackable" colspan="6"  enabled="true"  category ="是否"  />
+        <lw-list-select name="is_carpooling" title="是否可拼车" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.is_carpooling" colspan="6"  enabled="true"  category ="是否"  />
+        <lw-list-select name="is_highspeed" title="是否全程高速" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.is_highspeed" colspan="6"  enabled="true"  category ="是否"  />
+        <field use="lw-list-text" width="120" name="pcs_source" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.pcs_source" title="片源" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="color" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.color" title="COLOR" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="max_model" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.max_model" title="最大车型" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="packing_requirement" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.packing_requirement" title="包装要求" enabledJs="true"/>
+        <field use="lw-list-text" width="120" name="other_requirements" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.other_requirements" title="其他要求" enabledJs="true"/>
+    </item>
+</layout>
