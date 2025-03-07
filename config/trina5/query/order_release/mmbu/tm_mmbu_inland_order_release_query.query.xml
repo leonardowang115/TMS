@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_order_release" name="tm_mmbu_inland_order_release_query" verboseName="tm_mmbu_inland_order_release_query" sql="tm_mmbu_inland_order_release_query.execute_bu='MMBU'">
+    <join fetch="shipping_advice_refer_id" localKey="shipping_advice_id" model="tm_scp_shipping_advice" name="sp" referKey="id" title="发货通知"/>
+    <join fetch="code,name,description" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地ID"/>
+    <join fetch="code,name,description" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地ID"/>
+    <item name="line" model="tm_order_release_line" localKey="id" referKey="order_release_id"  title="明细">
+    </item>
+</query>

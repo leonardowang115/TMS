@@ -153,65 +153,16 @@
         </menu>
         <menu title="发货通知" icon="list" order="10">
             <item title="BPM发货通知" link="/l/tm_mmbu_bpm_shipping_advice_search_main"/>
-            <item title="组件发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
-        </menu>
-        <menu title="基础订单" icon="list" order="10">
-            <item title="基础订单" link="/l/tm_cmbu_order_base_search_main"/>
-            <item title="国际基础订单" link="/l/tm_cmbu_oversea_order_base_search_main"/>
-            <item title="国内基础订单" link="/l/tm_cmbu_inland_order_base_search_main"/>
-        </menu>
-        <menu title="订舱委托" icon="list" order="10">
-            <item title="订舱委托" link="/l/tm_cmbu_booking_order_search"/>
+            <item title="发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
         </menu>
         <menu title="运输订单" icon="list" order="10">
-            <item title="运输订单查询" link="/l/tm_cmbu_order_release_search"/>
-            <item title="国际运输订单" link="/l/tm_cmbu_oversea_order_release_search"/>
-            <item title="国内运输订单" link="/l/tm_cmbu_inland_order_release_search"/>
-            <item title="国内运输订单(承运商)" link="/l/tm_cmbu_inland_order_release_search_for_carrier"/>
-            <!-- <item title="CMBU运输订单" link="/l/tm_cmbu_order_release_search"/>
-             <item title="TBU运输订单" link="/l/tm_tbu_order_release_search"/>
-             <item title="MMBU运输订单" link="/l/tm_mmbu_order_release_search"/>
-             <item title="ESBU运输订单" link="/l/tm_esbu_order_release_search"/>
-             <item title="SO订单" link="/l/tm_so_order_search"/>
-             <item title="RMA订单" link="/l/tm_rma_order_search"/-->>
+            <item title="国内运输订单" link="/l/tm_mmbu_inland_order_release_search"/>
         </menu>
         <menu title="运单管理" icon="list" order="10">
-            <item title="运单查询" link="/l/tm_cmbu_shipment_search"/>
-            <item title="国际运单" link="/l/tm_cmbu_oversea_shipment_search"/>
             <item title="国内运单" link="/l/tm_cmbu_inland_shipment_search"/>
-            <item title="在途跟踪数据" link="/l/tm_cmbu_report_data_search"/>
         </menu>
         <menu title="回单管理" icon="list" order="10">
             <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
-            <item title="国际回单" link="/l/tm_cmbu_oversea_order_pod_search"/>
-        </menu>
-        <menu title="海外pod管理" icon="list" order="10">
-            <item title="pod状态" link="/l/tm_lw_pod_lot_line_search"/>
-            <item title="pod上传-承运商" link="/l/tm_lw_pod_lot_line_carrier_search"/>
-            <item title="pod关闭" link="/l/tm_lw_pod_lot_line_close_search"/>
-        </menu>
-        <menu title="应付计费" icon="list" order="10">
-            <item title="运费结算单" link="/l/tm_cmbu_settlement_search"/>
-            <item title="国际结算单" link="/l/tm_cmbu_oversea_settlement_search"/>
-            <item title="国内结算单" link="/l/tm_cmbu_inland_settlement_search"/>
-            <item title="运费对账单" link="/l/tm_cmbu_checkbook_search"/>
-            <item title="国际对账单" link="/l/tm_cmbu_oversea_checkbook_search"/>
-            <item title="国内对账单" link="/l/tm_cmbu_inland_checkbook_search"/>
-        </menu>
-        <menu title="承运商协同" icon="list" order="10">
-            <item title="订舱委托" link="/l/tm_cmbu_booking_order_search"/>
-            <item title="国际运单" link="/l/tm_cmbu_oversea_shipment_search"/>
-            <item title="国内运单" link="/l/tm_cmbu_inland_shipment_search"/>
-            <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
-            <item title="国际结算单" link="/l/tm_cmbu_oversea_settlement_search"/>
-            <item title="国内结算单" link="/l/tm_cmbu_inland_settlement_search"/>
-        </menu>
-
-        <menu title="报表管理" icon="list" order="10">
-        </menu>
-        <menu title="日志管理" icon="list" order="10">
-            <item title="接口日志" link="/l/tm_interface_log_search"/>
-            <item title="CMS接口日志" link="/l/tm_cms_interface_log_search"/>
         </menu>
 
     </menu>
