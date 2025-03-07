@@ -40,87 +40,87 @@
           ]]>
           </attribute>
       </button>
-    <!-- 委托书 -->
-    <button title="委托书" use="lw-button-group" permission="tmCmbuInlandMeandateGroup">
-      <item title="PDF预览" use="lw-report-button-group-item" reportOutputType="pdf" reportDataUse="retrieve" reportId="tmCmbuInlandMeandate" permission="tmCmbuInlandMeandatePdf">
-        <attribute name="enabledJs">
-          <![CDATA[
-            var ena = true;
-            var rows = $$.tm_cmbu_inland_shipment_search.selection;
-            if(rows.length > 0){
-              rows.forEach(function(row) {
-                if (row.order_type != '国内组件' && row.order_type != '国内料件') {
-                  ena = false;
-                }
-                if(row.order_type != rows[0].order_type){
-                  ena = false;
-                }
-              })
-            }
-            ena;
-          ]]>
-        </attribute>
-      </item>
-      <item title="EXCEL下载" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="tmCmbuInlandMeandate" permission="tmCmbuInlandMeandateExcel">
-        <attribute name="enabledJs">
-          <![CDATA[
-            var ena = true;
-            var rows = $$.tm_cmbu_inland_shipment_search.selection;
-            if(rows.length > 0){
-              rows.forEach(function(row) {
-                if(row.order_type != rows[0].order_type){
-                  ena = false;
-                }
-                if (row.order_type != '国内组件' && row.order_type != '国内料件') {
-                  ena = false;
-                }
-              })
-            }
-            ena;
-          ]]>
-        </attribute>
-      </item>
-      <item title="发送委托书" use="lw-button-group-item" event="action" permission="sendTmCmbuInlandMeandate" action="sendTmCmbuInlandMeandate" dialogSize="tiny" confirmMessage="确认发送委托书？" afterActionEvent="tm_cmbu_inland_shipment_search.refresh">
-          <attribute name="enabledJs">
+      <!-- 委托书 -->
+      <button title="委托书" use="lw-button-group" permission="tmCmbuInlandMeandateGroup">
+          <item title="PDF预览" use="lw-report-button-group-item" reportOutputType="pdf" reportDataUse="retrieve" reportId="tmCmbuInlandMeandate" permission="tmCmbuInlandMeandatePdf">
+            <attribute name="enabledJs">
               <![CDATA[
-          var ena = true;
-          var rows = $$.tm_cmbu_inland_shipment_search.selection;
-          if(rows.length > 0){
-            rows.forEach(function(row) {
-              if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
-                ena = false;
-              }
-              if (row.order_type != '国内组件' && row.order_type != '国内料件') {
-                ena = false;
-              }
-            })
-          }
-          ena;
-        ]]>
-          </attribute>
-      </item>
-      <item title="删除委托书发送记录" use="lw-button-group-item" event="action" permission="deleteTmCmbuInlandMeandate" action="deleteTmCmbuInlandMeandate" dialogSize="tiny" confirmMessage="确认删除委托书发送记录？" afterActionEvent="tm_cmbu_inland_shipment_search.refresh">
-          <attribute name="enabledJs">
+                var ena = true;
+                var rows = $$.tm_cmbu_inland_shipment_search.selection;
+                if(rows.length > 0){
+                  rows.forEach(function(row) {
+                    if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                      ena = false;
+                    }
+                    if(row.order_type != rows[0].order_type){
+                      ena = false;
+                    }
+                  })
+                }
+                ena;
+              ]]>
+            </attribute>
+          </item>
+          <item title="EXCEL下载" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="tmCmbuInlandMeandate" permission="tmCmbuInlandMeandateExcel">
+            <attribute name="enabledJs">
               <![CDATA[
-          var ena = true;
-          var rows = $$.tm_cmbu_inland_shipment_search.selection;
-          if(rows.length > 0){
-            rows.forEach(function(row) {
-              if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
-                ena = false;
+                var ena = true;
+                var rows = $$.tm_cmbu_inland_shipment_search.selection;
+                if(rows.length > 0){
+                  rows.forEach(function(row) {
+                    if(row.order_type != rows[0].order_type){
+                      ena = false;
+                    }
+                    if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                      ena = false;
+                    }
+                  })
+                }
+                ena;
+              ]]>
+            </attribute>
+          </item>
+          <item title="发送委托书" use="lw-button-group-item" event="action" permission="sendTmCmbuInlandMeandate" action="sendTmCmbuInlandMeandate" dialogSize="tiny" confirmMessage="确认发送委托书？" afterActionEvent="tm_cmbu_inland_shipment_search.refresh">
+              <attribute name="enabledJs">
+                  <![CDATA[
+              var ena = true;
+              var rows = $$.tm_cmbu_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
+                    ena = false;
+                  }
+                  if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                    ena = false;
+                  }
+                })
               }
-              if (row.order_type != '国内组件' && row.order_type != '国内料件') {
-                ena = false;
+              ena;
+            ]]>
+              </attribute>
+          </item>
+          <item title="删除委托书发送记录" use="lw-button-group-item" event="action" permission="deleteTmCmbuInlandMeandate" action="deleteTmCmbuInlandMeandate" dialogSize="tiny" confirmMessage="确认删除委托书发送记录？" afterActionEvent="tm_cmbu_inland_shipment_search.refresh">
+              <attribute name="enabledJs">
+                  <![CDATA[
+              var ena = true;
+              var rows = $$.tm_cmbu_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
+                    ena = false;
+                  }
+                  if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                    ena = false;
+                  }
+                })
               }
-            })
-          }
-          ena;
-        ]]>
-          </attribute>
-      </item>
-    </button>
-        <!-- 异常反馈 -->
-        <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_cmbu_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
+              ena;
+            ]]>
+              </attribute>
+          </item>
+        </button>
+      <!-- 异常反馈 -->
+      <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_cmbu_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">
                 <![CDATA[
                     $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
@@ -140,7 +140,7 @@
                ]]>
             </attribute>
         </button>
-        <button title="进度更新" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_event_update" action="tm_shipment_event_update" dialogSize="small" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
+      <button title="进度更新" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_event_update" action="tm_shipment_event_update" dialogSize="small" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true
@@ -222,7 +222,7 @@
                 <field use="lw-upload-image" name="exception_image_addr" title="异常图片" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'"/>
             </form>
         </button>
-        <button title="装车计划WMS" use="lw-button" event="action" permission="tm_loading_plan" action="tm_loading_plan" dialogSize="tiny"  afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
+      <button title="装车计划WMS" use="lw-button" event="action" permission="tm_loading_plan" action="tm_loading_plan" dialogSize="tiny"  afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                     var ret = true;
@@ -240,14 +240,14 @@
                     ret;
                 ]]>
             </attribute>
-        </button>
-        <lw-button title="陆运调度信息导出" titleCode="button.tm_cmbu_inland_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" />
-        <button title="陆运调度信息导入" titleCode="button.tm_cmbu_inland_shipment_search.dispatching_information_import" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_cmbu_inland_shipment_search.refresh">
+      </button>
+      <lw-button title="陆运调度信息导出" titleCode="button.tm_cmbu_inland_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" />
+      <button title="陆运调度信息导入" titleCode="button.tm_cmbu_inland_shipment_search.dispatching_information_import" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_cmbu_inland_shipment_search.refresh">
             <form use="lw-form">
                 <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
             </form>
-        </button>
-        <button title="修改派车信息" titleCode="button.tm_cmbu_inland_shipment_search.tm_open_update_pc_info_panel" use="lw-button" event="action" permission="" action="tm_open_update_pc_info_panel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true">
+      </button>
+      <button title="修改派车信息" titleCode="button.tm_cmbu_inland_shipment_search.tm_open_update_pc_info_panel" use="lw-button" event="action" permission="" action="tm_open_update_pc_info_panel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -264,7 +264,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="查看派车信息修改记录" titleCode="button.tm_cmbu_inland_shipment_search.tmDispatchChangeLogOpenPanel" use="lw-button" event="action" permission="tmDispatchChangeLogOpenPanel" action="tmDispatchChangeLogOpenPanel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true">
+      <button title="查看派车信息修改记录" titleCode="button.tm_cmbu_inland_shipment_search.tmDispatchChangeLogOpenPanel" use="lw-button" event="action" permission="tmDispatchChangeLogOpenPanel" action="tmDispatchChangeLogOpenPanel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -276,7 +276,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="运单确认" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_confirm" use="lw-button" event="action" permission="tm_shipment_confirm" action="tm_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="是否要确认?">
+      <button title="运单确认" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_confirm" use="lw-button" event="action" permission="tm_shipment_confirm" action="tm_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="是否要确认?">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = true;
@@ -324,7 +324,7 @@
               ]]>
             </attribute>-->
         </button>
-        <button title="退回到订单" titleCode="button.tm_cmbu_inland_shipment_search.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="确定要退回到订单吗？">
+      <button title="退回到订单" titleCode="button.tm_cmbu_inland_shipment_search.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="确定要退回到订单吗？">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
@@ -342,7 +342,7 @@
               ]]>
             </attribute>
         </button>
-        <button title="节点信息导出" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_inland_shipment_node_export" permission="">
+      <button title="节点信息导出" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_inland_shipment_node_export" permission="">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
@@ -353,7 +353,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="运单关闭" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
+      <button title="运单关闭" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -374,7 +374,7 @@
                 <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
             </form>
         </button>
-        <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneRoadSubscribe" afterActionEvents="tm_cmbu_shipment_search.refresh" dialogSize="small">
+      <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneRoadSubscribe" afterActionEvents="tm_cmbu_shipment_search.refresh" dialogSize="small">
             <attribute name="enabledJs">
                 <![CDATA[
                     var ret = true;
@@ -401,7 +401,7 @@
                 <field name="actual_arrive_time" title="实际到达时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
             </lw-form>
         </button>
-        <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneRoadMap">
+      <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneRoadMap">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true;
@@ -416,6 +416,27 @@
                   }
                   ret;
                 ]]>
+            </attribute>
+        </button>
+      <button title="运单删除" titleCode="button.tm_cmbu_inland_shipment_search.tm_delete_shipment" use="lw-button" event="action" permission="tm_delete_shipment" action="tm_delete_shipment" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="确定要删除吗？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else{
+                    var rows = $$.tm_cmbu_inland_shipment_search.selection;
+                    rows.forEach(function(row) {
+                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                        ret = false;
+                      }
+                      if(row.dispatch_type!='carrier'){
+                        ret = false;
+                      }
+                    })
+                  }
+                  ret
+              ]]>
             </attribute>
         </button>
 

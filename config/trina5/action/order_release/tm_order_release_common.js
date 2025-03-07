@@ -1203,27 +1203,23 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
         throw '数量必须大于0'
     }
     logmsg("======选中的数据为"+common.toJson(rows))
-
-    /*rows.forEach(function (row) {
-        if (row.order_type.indexOf("国内")>=0){
-            //校验字段信息
-            common.tm_check_inland_batch_schedule($,row)
+    rows.forEach(function (row) {
+        //校验字段信息
+        common.tm_check_inland_batch_schedule($,row)
+        for (var i = 0; i < number; i++) {
             //分别生成运单以及明细
             common.tm_inland_generate_shipment($,row)
-            //更新调度状态
-            $.queryService.createUpdate("tm_order_release").eq("id", row.id)
-                .set("dispatch_status", "OR_PLANNED").update()
-        }else{
-            //字段校验
-            common.tm_check_oversea_batch_schedule($,row)
-            //生成运单和及明细
-            common.tm_oversea_generate_shipment($,row)
-            //更新调度状态
-            $.queryService.createUpdate("tm_order_release").eq("id", row.id)
-                .set("dispatch_status", "OR_PLANNED").update()
         }
-
-    })*/
+        //更新调度状态
+        $.queryService.createUpdate("tm_order_release").eq("id", row.id)
+            .set("dispatch_status", "OR_PLANNED")
+            .set("dispatch_type", "carrier")
+            .update()
+        //更新运单的调度方式
+        $.queryService.createUpdate("tm_shipment").eq("order_release_id", row.id)
+            .set("dispatch_type", "carrier")
+            .update()
+    })
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_scheduling.success");
     response.code = "none";
 }

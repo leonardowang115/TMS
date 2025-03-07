@@ -300,6 +300,7 @@
         <string length="200" name="new_ac_set" titleCode="model.tm_shipment.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free" titleCode="model.tm_order_release.is_free" nullable="true" primaryKey="false" verboseName="是否免费" defaultValue="0"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_cq_pq" titleCode="model.tm_order_release.is_cq_pq" nullable="true" primaryKey="false" verboseName="是否COPQ" defaultValue="0"/>
+        <choice choicesCategory="dispatch_type" length="150" name="dispatch_type" titleCode="model.tm_order_release.dispatch_type" nullable="true" primaryKey="false" verboseName="调度方式"/>
         <!--新系统迁移使用-->
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_old_system" titleCode="model.tm_shipment.is_old_system" nullable="true" primaryKey="false" verboseName="是否来源老系统" defaultValue="0"/>
         <string name="in_order_no" verboseName="欧洲订单号" length="100" titleCode="model.tm_shipment.in_order_no" />

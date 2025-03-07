@@ -99,6 +99,9 @@
                       if(row.dispatch_status!='OR_PLANNED'){
                         ena = false;
                       }
+                      if(row.dispatch_type && row.dispatch_type!='carrier'){
+                        ena = false;
+                      }
                   })
                   ena;
                 ]]>

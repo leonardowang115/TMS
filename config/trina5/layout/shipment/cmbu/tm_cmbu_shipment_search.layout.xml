@@ -338,6 +338,27 @@
                 ]]>
             </attribute>
         </button>
+        <button title="运单删除" titleCode="button.tm_cmbu_shipment_search.tm_delete_shipment" use="lw-button" event="action" permission="tm_delete_shipment" action="tm_delete_shipment" dialogSize="tiny" afterActionEvents="tm_cmbu_shipment_search.refresh" confirmMessage="确定要删除吗？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else{
+                    var rows = $$.tm_cmbu_shipment_search.selection;
+                    rows.forEach(function(row) {
+                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                        ret = false;
+                      }
+                      if(row.dispatch_type!='carrier'){
+                        ret = false;
+                      }
+                    })
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
