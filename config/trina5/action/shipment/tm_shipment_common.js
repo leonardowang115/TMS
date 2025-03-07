@@ -1232,9 +1232,9 @@ actions.tm_close_shipment = function($,namespace, request, response) {
 //物流确认更新节点
 common.tm_check_update_current_node=function ($,shipment_id_list,node){
     if (shipment_id_list.length){
-        var list=$.queryService.select("tm_shipment_event").eq("current_node","truck_vehicle_dispatching").in("shipment_id", shipment_id_list).findAll("id")
+        var list=$.queryService.select("tm_shipment_event").eq("current_code","truck_vehicle_dispatching").in("shipment_id", shipment_id_list).findAll("id")
         if (list.length){
-            $.queryService.createUpdate("tm_shipment").in("shipment_id", shipment_id_list)
+            $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
                 .set("current_node",node)
                 .update()
         }else{
