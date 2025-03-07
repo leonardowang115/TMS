@@ -1800,3 +1800,29 @@ actions.change_project_manager = function($,namespace, request, response) {
      response.code = "none";
      response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
 }
+//运单-运单删除(目前仅承运商调度使用)
+actions.tm_delete_shipment = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var shipment_id_list=common.arrayList()
+    rows.forEach(function (shipment) {
+        shipment_id_list.add(shipment.id)
+        if (shipment.confirm_status=='CONFIRMED'){
+            //throw "运单["+shipment.shipment_xid+"]已确认,不能退回"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.confirmed", [shipment.shipment_no], "默认内容");
+        }else if (shipment.order_type=="国内支架" && !_isNullOrEmpty(shipment.send_email_date)) {
+            //throw "运单["+shipment.shipment_xid+"]已发送委托书，不能退回"
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.have_wts", [shipment.shipment_no], "默认内容");
+        }
+    })
+    //删除节点明细
+    $.queryService.delete("tm_shipment_event").in("shipment_id",shipment_id_list).execute();
+    //删除运单
+    $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
+    //更新订单状态为取消调度
+    var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",rows[0].order_release_id).findAll("id")
+    if(shipment_list.length<=0){
+        $.queryService.createUpdate("tm_order_release").eq("id", rows[0].order_release_id)
+            .set("dispatch_status", "OR_PLANNED_CANCEL").update()
+    }
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_delete_shipment.success")
+}
