@@ -600,7 +600,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             }
         }
 
-        if (update_sp_ob_map.get(aux.ship_event_code)=='actual_arrive_port_time' && !common.isNullOrEmpty(aux[update_sp_value_map[aux.ship_event_code]]) && $.queryService.select("tm_bl_event").eq("order_base_id",order_base_id).eq("ship_event_code","vessel_arrival").findAll().length<=0){
+        if (update_sp_ob_map.get(aux.ship_event_code)=='actual_arrive_port_time' && !common.isNullOrEmpty(aux[update_sp_value_map[aux.ship_event_code]]) && $.queryService.select("tm_bl_event").eq("order_base_id",order_base_id).eq("bl_event_code","vessel_arrival").findAll().length<=0){
             $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("actual_arrive_port_time",aux[update_sp_value_map[aux.ship_event_code]]).update()
             /*event_update_map.put("order_base_gid",order_base_id)
             $.queryService.insert("bl_event",event_update_map);*/
@@ -685,7 +685,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
                 //var result=adapterProtocolService.outputs(null, "blInformationSync", ob_list);
             }
         }
-        if (count==shipment_current_node_list.length && update_sp_ob_map.get(aux.ship_event_code)=='actual_arrive_port_time' && !common.isNullOrEmpty(aux[update_sp_value_map[aux.ship_event_code]]) && $.queryService.select("tm_bl_event").eq("order_base_id",order_base_id).eq("ship_event_code","vessel_arrival").findAll().length<=0){
+        if (count==shipment_current_node_list.length && update_sp_ob_map.get(aux.ship_event_code)=='actual_arrive_port_time' && !common.isNullOrEmpty(aux[update_sp_value_map[aux.ship_event_code]]) && $.queryService.select("tm_bl_event").eq("order_base_id",order_base_id).eq("bl_event_code","vessel_arrival").findAll().length<=0){
             $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("actual_arrive_port_time",aux[update_sp_value_map[aux.ship_event_code]]).update()
             /*event_update_map.put("order_base_gid",order_base_id)
             $.queryService.insert("bl_event",event_update_map);*/

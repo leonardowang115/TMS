@@ -54,7 +54,7 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
             if (!common.isNullOrEmpty((existingIeRow.get("image_address")))) {
                 image_group += existingIeRow.get("image_address") + "|"
                 pod_count ++
-                pod_status = "1"
+                pod_status = "uploaded"
             }
         })
         if(image_group) image_group = image_group.substring(0,image_group.length-1)
