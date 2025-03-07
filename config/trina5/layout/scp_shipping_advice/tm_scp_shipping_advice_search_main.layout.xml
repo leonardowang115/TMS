@@ -183,7 +183,7 @@
       </lw-form>
       <lw-form title="确认取消" colspan="24">
         <toolbar use="lw-toolbar">
-          <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="update_sp_work_group" afterActionEvents="work_group_data.hidePanel,tm_scp_shipping_advice_search_head.refresh" fixed="right" noSelection="true">
+          <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="update_scp_sp_work_group" afterActionEvents="work_group_data.hidePanel,tm_scp_shipping_advice_search_head.refresh" fixed="right" noSelection="true">
             <attribute name="auxJs">
               <![CDATA[
                   var aux = {
