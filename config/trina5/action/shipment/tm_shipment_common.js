@@ -59,10 +59,10 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
     }else if (aux.ship_event_code == 'out_gate') { //已提重箱
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("destination_pickup_time",aux.destination_pickup_time);  //提重箱时间
-    }else if (aux.ship_event_code == 'customer_signature') { //仓库/客户签收
+    }else if (aux.ship_event_code == 'customer_sign') { //仓库/客户签收
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("customer_sign_time",aux.customer_sign_time);  //签收时间
-        update_map.put("pod_file",aux.pod_file);  //pod文件
+        //update_map.put("pod_file",aux.pod_file);  //pod文件
     }else if (aux.ship_event_code == 'empty_committed') { //已还箱
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("back_empty_box_time",aux.back_empty_box_time);  //还空箱时间
@@ -456,13 +456,13 @@ function tm_ship_event_check_for_layout($,aux,code,rows) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.no_vessel_arrival_to_customs_clearance",[row.shipment_no],'默认内容');
             }
         })
-    }else if(code=='customer_signature'){ //仓库/客户签收
+    }else if(code=='customer_sign'){ //仓库/客户签收
         if (common.isNullOrEmpty(aux.customer_sign_time)){
             //throw '签收时间为空'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.customer_sign_time_empty");
         }
         rows.forEach(function (row) {
-            if (row.current_node!='truck_departure'){
+            if (row.current_node!='truck_entry'){
                 //throw '运单号为'+row.shipment_xid+'的节点不为进港(到目的地),不能更新为仓库/客户签收节点'
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.no_truck_departure_to_customer_signature",[row.shipment_no],'默认内容');
             }
@@ -1748,7 +1748,7 @@ actions.project_manager_confirm = function($,namespace, request, response) {
     var shipment_gid_list=common.arrayList()
     var confirm = '项目经理确认';
     logmsg("====rows为"+common.toJson(rows))
-    var base_manage_list=$.queryService.select("tms_base_model").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
+    var base_manage_list=$.queryService.select("md_base_data").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
     rows.forEach(function (row) {
         shipment_gid_list.add(row.id)
         if (row.order_type == '国际支架') {
@@ -1774,5 +1774,29 @@ actions.project_manager_confirm = function($,namespace, request, response) {
         .update()
     //判断是否要生成结算单
     common.tm_generate_settlement($,"TBU",shipment_gid_list,base_manage_list)
-    // response.message='确认成功'
+     //返回信息
+     response.code = "none";
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
+}
+
+
+//修改项目经理
+actions.change_project_manager = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("====aux为"+common.toJson(aux))
+
+    var project_manager = aux.project_manager;//项目经理
+    var project_manager_value = aux.project_manager_value;
+
+    var bsGidList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        bsGidList.add(rows[i].id);
+    }
+    $.queryService.createUpdate("tm_shipment").in("id",bsGidList).set("project_manager",project_manager_value).update();
+    $.queryService.createUpdate("tm_settlement").in("id",bsGidList).set("project_manager",project_manager_value).update();
+
+     //返回信息
+     response.code = "none";
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
 }

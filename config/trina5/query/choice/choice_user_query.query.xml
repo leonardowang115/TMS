@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="choice" name="choice_user_query" verboseName="choice_user_query" sql="choice_user_query.category='user_id'" orderBy="seq" ASC="true">
+  <string name="choice_value" dbColumn="(choice_user_query.value)" />
+</query>

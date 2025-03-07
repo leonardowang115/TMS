@@ -149,6 +149,9 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
             var type_check_map = common.hashMap();  //产品类型
             var location_map = common.hashMap();  //用于记录始发目的地的省市区联系人等信息；
             logmsg("============更新之前的头数据为"+common.toJson(shipping_advice_map))
+            var shipping_advice_map1 = common.hashMap();
+            shipping_advice_map1.putAll(check_list[0]);
+            shipping_advice_map1.putAll(shipping_advice_map);
             logmsg("============更新之前的明细数据为"+common.toJson(shipping_advice_line_list))
             var exist_list=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).ne("scp_deleted","Y").findAll();
             var exist_list_deleted=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).eq("scp_deleted","Y").findAll();
@@ -532,6 +535,77 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   }
               }
             }
+            //更新基础订单状态
+            if (order_base_gid_list.length > 0) {
+              var order_base_gid_str = '';
+              for (var ii = 0; ii < order_base_gid_list.length; ii++) {
+                if (ii == 0) {
+                  order_base_gid_str = "'" + order_base_gid_list[0] + "'";
+                }else {
+                  order_base_gid_str = order_base_gid_str + ",'" + order_base_gid_list[ii] + "'";
+                }
+              }
+              if (order_base_gid_str != '') {
+                var select_obl_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum,order_base_id from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id in ("+ order_base_gid_str +") group by order_base_id";
+                logmsg("======select_obl_sql======" + select_obl_sql);
+                var select_obl_list = $.queryService.jdbcTemplate.queryForList(select_obl_sql);
+                logmsg("======select_obl_list======" + select_obl_list);
+                for (var iii = 0; iii < select_obl_list.length; iii++) {
+                  if (select_obl_list[iii].unreleased_sum == 0) {
+                    // 全部发放
+                    $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","released").update();
+                  }else if (parseFloat(select_obl_list[iii].qty_sum.toString()) > parseFloat(select_obl_list[iii].unreleased_sum.toString())) {
+                    // 部分发放
+                    $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","partial_released").update();
+                  }else {
+                    // 取消发放
+                    $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","release_cancel").update();
+                  }
+                }
+              }
+            }
+            //更新发货通知头状态
+            if (check_list[0].status != 'new') {
+              var select_sd_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum,sum(released_pallets) as released_sum1,sum(unreleased_pallets) as unreleased_sum1,sum(pallets) as pallets_sum from tri_tm_scp_shipping_advice_line where shipping_advice_refer_id = '"+ check_list[0].shipping_advice_refer_id +"' and scp_deleted <> 'Y'";
+              logmsg("======select_sd_sql======" + select_sd_sql);
+              var select_sd_list = $.queryService.jdbcTemplate.queryForList(select_sd_sql);
+              logmsg("======select_sd_list======" + select_sd_list);
+              if (scpStrIsNullOrEmpty(select_sd_list[0].released_sum.toString())) {
+                //发放总数为0或为空-取消发放/未发放
+                shipping_advice_map1.status="release_cancel";
+              }else if (scpStrIsNullOrEmpty(select_sd_list[0].unreleased_sum.toString())) {
+                //未发放总数为0或为空-全部发放
+                shipping_advice_map1.status="released";
+              }else {
+                //发放总数不为0或不为空，且，未发放总数不为0或不为空--部分发放
+                shipping_advice_map1.status="partial_released";
+              }
+            }
+
+            if(shipping_advice_line_list.length){
+                shipping_advice_map1.total_qty=shipping_advice_line_list[0].total_qty
+                shipping_advice_map1.qty=shipping_advice_line_list[0].total_qty
+                shipping_advice_map1.ctr=shipping_advice_line_list[0].ctr
+                shipping_advice_map1.scp_change_status=scp_change_status
+            }
+            shipping_advice_map1.put("is_scp_update","1")
+            for (var i = 0; i < shipping_advice_line_list.length; i++) {
+                // 230719 gaoyang 更新头上的目的港、贸易条款信息
+                if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].port_of_dest_location_name) && !scpStrIsNullOrEmpty(shipping_advice_line_list[i].port_of_dest_location_id)) {
+                    shipping_advice_map1.put("destination_port",shipping_advice_line_list[i].port_of_dest_location_name)
+                    shipping_advice_map1.put("destination_port_id",shipping_advice_line_list[i].port_of_dest_location_id)
+                }else {
+                  shipping_advice_map1.put("destination_port",null)
+                }
+                if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].customer_inco_term_gid)) {
+                    shipping_advice_map1.put("customer_inco_term_gid",shipping_advice_line_list[i].customer_inco_term_gid)
+
+                }
+                if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].inco_term_gid)) {
+                    shipping_advice_map1.put("inco_term_gid",shipping_advice_line_list[i].inco_term_gid)
+                }
+            }
+            $.queryService.update("tm_scp_shipping_advice", shipping_advice_map1);
           }
         }else if ("D".equals(sync_identifier)) {
           // 230706 gaoyang 更改接口删除逻辑，非物理删除，检查是否存在后续单据，而更新不同状态
@@ -540,7 +614,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
           } else if (check_list.size() > 1) {
               throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知多条重复数据'
           }else {
-            if (!_isNullOrEmpty(check_list[0].scp_change_status)) {
+            if (!scpStrIsNullOrEmpty(check_list[0].scp_change_status)) {
               if (check_list[0].scp_change_status.toString().indexOf('DELETE') >= 0) {
                 throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知已被删除，无法重复删除'
               }

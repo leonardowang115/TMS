@@ -72,7 +72,7 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("m_eta",row.eta);//预计到港时间
         oreMap.put("pi_no",row.opi_number);//合同号
         oreMap.put("new_ac_set",row.new_ac_set);//账套
-        oreMap.put("ac_set",aux.ac_set);//结算公司
+        oreMap.put("clearing_company",row.clearing_company);//结算公司
         oreMap.put("carrier_id",row.carrier_id);//承运商
         oreMap.put("carrier",row.carrier);
         oreMap.put("cost_center",row.cost_center);//成本中心
@@ -124,6 +124,7 @@ common.tbu_base_create_release = function ($, row, dataList){
             lineMap.put("equipment_id",aux.equipment_id);
             lineMap.put("sales_route",aux.sales_route);//销售路径
             lineMap.put("new_ac_set",aux.new_ac_set);//账套
+            lineMap.put("ac_set",aux.new_ac_set);//账套
             lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
             lineMap.put("qty",aux.qty);//数量
             lineMap.put("specification",aux.specification);//规格
@@ -169,6 +170,9 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
+     var allCtMap = common.hashMap();//成本中心map
+     var bmMap = common.hashMap();//成本中心map
+     var dtMap = common.hashMap();//默认成本中心
      var groupMap =common.hashMap();
      var list = common.arrayList();
     //===循环处理基础信息====
@@ -177,6 +181,24 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
          var dataList =$.queryService.select("tm_order_base_line").eq("order_base_id", row.id).findAll();
          list.addAll(dataList);
     });
+    //查询枚举进行赋值成本中心map
+    var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                            .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
+    checkList.forEach(function(ck){    
+        allCtMap.put(ck.sou1,ck.des)
+    })
+    //查询预算号信息
+    var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                            .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
+        budgetNumber.forEach(function(bm){    
+            bmMap.put(bm.sou1+bm.sou3,bm.des);
+        }) 
+    //查询默认成本中心
+    var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                     .eq("query_type", "DEFAULT_COST_CENTER").findAll();  
+        dtCenter.forEach(function(dt){    
+            dtMap.put(dt.sou1,dt.des);
+        }) 
     //获取所有明细进行分组，根据车次信息
     list.forEach(function(aux){
         var boxCode = aux.srm_box_no;
@@ -193,8 +215,9 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
         var first = groupMap[key][0];//获取第一条数据
         var lineList = groupMap[key];
         var orbList =$.queryService.select("tm_order_base").eq("id", first.order_base_id).find();
-        logger.info("orbList==="+orbList)
         logger.info("222==="+typeof orbList)
+        //调用生成成本中心和预算号
+        common.create_cost_center_or_budget($, orbList, lineList, checkList, allCtMap, bmMap, dtMap)
         //调用生成运输订单公共方法
         common.tbu_base_create_release($, orbList,  lineList);
         //更新基础订单表发放状态
@@ -232,3 +255,11 @@ actions.order_base_item_pallet = function($, namespace, request, response) {
 		}
 	};
  }
+
+ /*
+
+
+
+
+
+  */                                          
