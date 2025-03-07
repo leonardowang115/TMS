@@ -67,11 +67,11 @@ httpHandlers.tm_user_save = function($, httpRequest, httpResponse) {
         }
 
         // 处理枚举字典表
-        var choiceCheck = $.queryService.select("choice").eq("category","user_id").eq("value",empno).findAll();
+        var choiceCheck = $.queryService.select("choice").eq("category","user_id").eq("value","DEFAULT."+empno).findAll();
         if (choiceCheck.length <= 0 && !common.isNullOrEmpty(name)) {
             var insertChoiceMap = common.hashMap();
             insertChoiceMap.put("category","user_id");
-            insertChoiceMap.put("value",empno);
+            insertChoiceMap.put("value","DEFAULT."+empno);
             insertChoiceMap.put("label",name);
             $.queryService.insert("choice",insertChoiceMap);
         }
