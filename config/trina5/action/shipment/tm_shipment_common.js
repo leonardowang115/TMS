@@ -59,10 +59,10 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
     }else if (aux.ship_event_code == 'out_gate') { //已提重箱
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("destination_pickup_time",aux.destination_pickup_time);  //提重箱时间
-    }else if (aux.ship_event_code == 'customer_signature') { //仓库/客户签收
+    }else if (aux.ship_event_code == 'customer_sign') { //仓库/客户签收
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("customer_sign_time",aux.customer_sign_time);  //签收时间
-        update_map.put("pod_file",aux.pod_file);  //pod文件
+        //update_map.put("pod_file",aux.pod_file);  //pod文件
     }else if (aux.ship_event_code == 'empty_committed') { //已还箱
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("back_empty_box_time",aux.back_empty_box_time);  //还空箱时间
@@ -456,13 +456,13 @@ function tm_ship_event_check_for_layout($,aux,code,rows) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.no_vessel_arrival_to_customs_clearance",[row.shipment_no],'默认内容');
             }
         })
-    }else if(code=='customer_signature'){ //仓库/客户签收
+    }else if(code=='customer_sign'){ //仓库/客户签收
         if (common.isNullOrEmpty(aux.customer_sign_time)){
             //throw '签收时间为空'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.customer_sign_time_empty");
         }
         rows.forEach(function (row) {
-            if (row.current_node!='truck_departure'){
+            if (row.current_node!='truck_entry'){
                 //throw '运单号为'+row.shipment_xid+'的节点不为进港(到目的地),不能更新为仓库/客户签收节点'
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.no_truck_departure_to_customer_signature",[row.shipment_no],'默认内容');
             }
