@@ -1199,7 +1199,7 @@ function spInlandReleaseToOrByModel($,row,linesDataMap,equipment_id,equipment) {
     for (var i = 0; i < linesDataSplitListB.length; i++) {
       var list = linesDataSplitListB[i];
       // 生成运输订单头
-      var order_no = scpCreateOrderRelease($,row,list[0]);
+      var order_no = scpCreateOrderRelease($,row,list[0],equipment_id,equipment);
       // 生成运输订单明细
       var total_map = common.scpCreateOrderReleaseLine($,list,order_no,row.order_type,row.customer);
       // 更新运输订单头的总功率和总片数
