@@ -85,6 +85,12 @@ actions.inland_transaction_demand_batch_import = function ($,ns,request, respons
                 if (source_list.length<=0){
                     throw '起始地名称：'+lines[k].source_location_name+'在系统中查不到，请维护后导入'
                 }
+                if(lines[k].is_high_speed=='是'){
+                    lines_tdl_map.put("is_high_speed","1")
+                }else{
+                    lines_tdl_map.put("is_high_speed","0")
+                }
+
                 logmsg("=======dest_list====" + dest_list[0].description)
                 lines_tdl_map.put("source_location_description",source_list[0].description)
                 lines_tdl_map.put("dest_location_description",dest_list[0].description)
@@ -92,7 +98,7 @@ actions.inland_transaction_demand_batch_import = function ($,ns,request, respons
                 lines_tdl_map.put("version",lines[k].version)
                 updateList.add(lines_tdl_map);
                 if(updateList.length>0){
-                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed")
                 }
             }
         } catch (e) {
@@ -200,6 +206,11 @@ actions.oversea_transaction_demand_batch_import = function ($,ns,request, respon
                 if (source_list.length<=0){
                     throw '起始地名称：'+lines[k].source_location_name+'在系统中查不到，请维护后导入'
                 }
+                if(lines[k].is_high_speed=='是'){
+                    lines_tdl_map.put("is_high_speed","1")
+                }else{
+                    lines_tdl_map.put("is_high_speed","0")
+                }
                 logmsg("=======dest_list====" + dest_list[0].description)
                 lines_tdl_map.put("source_location_description",source_list[0].description)
                 lines_tdl_map.put("dest_location_description",dest_list[0].description)
@@ -207,7 +218,7 @@ actions.oversea_transaction_demand_batch_import = function ($,ns,request, respon
                 lines_tdl_map.put("version",lines[k].version)
                 updateList.add(lines_tdl_map);
                 if(updateList.length>0){
-                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed")
                 }
             }
         } catch (e) {
@@ -303,6 +314,11 @@ actions.tbu_oversea_transaction_demand_batch_import = function ($,ns,request, re
                 if (source_list.length<=0){
                     throw '起始地名称：'+lines[k].source_location_name+'在系统中查不到，请维护后导入'
                 }
+                if(lines[k].is_high_speed=='是'){
+                    lines_tdl_map.put("is_high_speed","1")
+                }else{
+                    lines_tdl_map.put("is_high_speed","0")
+                }
                 logmsg("=======dest_list====" + dest_list[0].description)
                 lines_tdl_map.put("source_location_description",source_list[0].description)
                 lines_tdl_map.put("dest_location_description",dest_list[0].description)
@@ -310,7 +326,7 @@ actions.tbu_oversea_transaction_demand_batch_import = function ($,ns,request, re
                 lines_tdl_map.put("version",lines[k].version)
                 updateList.add(lines_tdl_map);
                 if(updateList.length>0){
-                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed")
                 }
             }
         } catch (e) {
@@ -406,6 +422,11 @@ actions.tbu_inland_transaction_demand_batch_import = function ($,ns,request, res
                 if (source_list.length<=0){
                     throw '起始地名称：'+lines[k].source_location_name+'在系统中查不到，请维护后导入'
                 }
+                if(lines[k].is_high_speed=='是'){
+                    lines_tdl_map.put("is_high_speed","1")
+                }else{
+                    lines_tdl_map.put("is_high_speed","0")
+                }
                 logmsg("=======dest_list====" + dest_list[0].description)
                 lines_tdl_map.put("source_location_description",source_list[0].description)
                 lines_tdl_map.put("dest_location_description",dest_list[0].description)
@@ -413,7 +434,7 @@ actions.tbu_inland_transaction_demand_batch_import = function ($,ns,request, res
                 lines_tdl_map.put("version",lines[k].version)
                 updateList.add(lines_tdl_map);
                 if(updateList.length>0){
-                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description")
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed")
                 }
             }
         } catch (e) {
