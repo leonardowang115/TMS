@@ -1533,6 +1533,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("file_require",adviceDate.file_require);//文件要求
         orbMap.put("opi_number",adviceDate.pi_number);//合同号
         orbMap.put("new_ac_set",adviceDate.new_ac_set);//账套
+        orbMap.put("clearing_company",adviceDate.new_ac_set);//结算公司
      //===写入基础订单表===
       $.queryService.insert("tm_order_base", orbMap);  
      //===循环处理车次信息====
