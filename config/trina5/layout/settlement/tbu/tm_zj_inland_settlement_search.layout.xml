@@ -133,6 +133,7 @@
                 <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_zj_inland_settlement_search.field.cost_classification_label" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_zj_inland_settlement_search.field.rate_item" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_zj_inland_settlement_search.field.tax_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_zj_inland_settlement_search.field.clearing_company" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_zj_inland_settlement_search.field.cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="original_cost" title="原始金额" titleCode="layout.tm_zj_inland_settlement_search.field.original_cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="share_proportion" title="分摊比例" titleCode="layout.tm_zj_inland_settlement_search.field.share_proportion" ignoreNameCheck="true"/>
