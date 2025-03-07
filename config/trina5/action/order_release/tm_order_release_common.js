@@ -752,7 +752,12 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
     })
     var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll("id","confirm_status","order_type","shipment_no","send_email_date","order_no","bs_close_time")
     var shipment_id_list=common.arrayList()
+    var delete_shipment_list=common.arrayList()
     shipments.forEach(function (shipment) {
+        if(shipment.push_wms_flag!="0"){
+            shipment.put("push_wms_flag","2")
+            delete_shipment_list.add(shipment)
+        }
         shipment_id_list.add(shipment.id)
         if (shipment.confirm_status=='CONFIRMED'){
             //throw "订单["+ shipment.order_release_gid.toString().replace("TRINA","") +"]对应的运单["+shipment.shipment_xid+"]物流已确认,不能取消调度"
@@ -768,8 +773,18 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
     //删除节点明细
     $.queryService.delete("tm_shipment_event").in("shipment_id",shipment_id_list).execute();
 
+
     //删除运单
+    if(delete_shipment_list.size()>0){
+        try {
+            logmsg("====取消调度装车计划接口参数为"+common.toJson(delete_shipment_list))
+            common.tm_resolve_loading_plan_result($, delete_shipment_list)
+        } catch (e) {
+            logmsg("====取消调度装车计划接口报错为"+e)
+        }
+    }
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
+
     //更新订单状态为取消调度
     $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
         .set("dispatch_status", "OR_PLANNED_CANCEL").update()
