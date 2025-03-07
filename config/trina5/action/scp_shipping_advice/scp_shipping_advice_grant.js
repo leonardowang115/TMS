@@ -206,6 +206,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("delivery_plan_id",linesData[i].delivery_plan_id); //发运计划ID
         order_base_line_map.put("shipping_advice_id",linesData[i].shipping_advice_id); //发货通知ID
         order_base_line_map.put("shipping_advice_line_id",linesData[i].id); //发货通知明细id
+        order_base_line_map.put("shipping_advice_line_no",linesData[i].shipping_advice_line_no); //发货通知明细id
         order_base_line_map.put("shipping_advice_refer_id",shipping_advice_refer_id); //发货通知行号
 
         order_base_line_map.put("ori_receiving_warehouse",linesData[i].ori_receiving_warehouse) //原始收货仓库
