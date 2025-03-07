@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_mmbu_inland_shipment_query" model="tm_shipment" sql="tm_mmbu_inland_shipment_query.is_old_system='0' and tm_mmbu_inland_shipment_query.execute_bu='MMBU'">
+
+    <item fetch="shipment_no" name="line" model="tm_shipment_line" localKey="id" referKey="shipment_id"/>
+    <item fetch="shipment_no" name="line2" model="tm_shipment_loadbox" localKey="shipment_no" referKey="shipment_no"/>
+
+    <join fetch="code,name,province,city,district,description,route" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
+    <join fetch="code,name,province,city,district,description,route" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
+
+    <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
+
+</query>
