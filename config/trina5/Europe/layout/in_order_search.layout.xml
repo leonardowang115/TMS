@@ -274,6 +274,7 @@
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
 
     <field use="lw-list-hidden" name="agg__lot_nos" title="批次Lot" titleCode="layout.in_order_search.lot_nos" width="150"/>
+    <field use="lw-list-hidden" name="agg__releases_batchs" title="行放货批次" titleCode="layout.in_order_search.releases_batchs" width="150"/>
     <field use="lw-list-hidden" name="agg__locations" title="Location" titleCode="layout.in_order_search.locations" width="150"/>
     <!-- <field use="lw-list-hidden" name="agg__inter_company_pos" title="PO" titleCode="layout.in_order_search.inter_company_pos" width="150"/> -->
     <field use="lw-list-hidden" name="agg__products" title="产品类型" titleCode="layout.in_order_search.products" width="150"/>
