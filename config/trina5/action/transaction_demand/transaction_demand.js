@@ -590,6 +590,7 @@ common.transaction_demand_cancel_result=function ($,rows) {
     var respData = common.hashMap()
     var data=JSON.parse(result).data
     var transaction_demand_no_list=common.arrayList()
+    logmsg("返回结果为----"+common.toJson(data))
     rows.forEach(function (item){
         transaction_demand_no_list.add(item.transaction_demand_no)
     })

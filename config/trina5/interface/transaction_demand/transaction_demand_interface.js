@@ -7,6 +7,13 @@ common.build_transaction_demand_information = function($,datas){
     var json_data = common.arrayList();
     var logwireHost = $.getUserPreferenceService().getString("LogwireHost");
     datas.forEach(function(data){
+        var createUserName=$.queryService.select("userQuery").eq("user_gid",data.insert_user).findAll()
+        if (createUserName!=null&&createUserName.length>0){
+            createUserName=createUserName[0].common_name
+        }else{
+            createUserName=''
+        }
+
         var lines=$.queryService.select("tm_transaction_demand_line_query").eq("transaction_demand_no",data.transaction_demand_no).findAll()
             lines=create_transaction_demand_lines($,lines)
         var file_path1 = data.tender_annex
@@ -39,6 +46,7 @@ common.build_transaction_demand_information = function($,datas){
             "isAttachment",data.is_attachment_bidding, //是否附件招标
             "projectCode",data.project_id, //项目代码
             "projectName",data.project_code, //项目
+            "createUserName",createUserName,
             "expectedRecruitmentVolume",data.expected_recruitment_volume, //预计招标总量
             "technologyAttachments",url1,//技术标附件
             "attribute1",'', //预留字段1
@@ -91,6 +99,7 @@ function create_transaction_demand_lines($,lines) {
         map.put("requireEtaPort",line.require_eta_site)//客户要求ETA PORT
         map.put("requireEtaSite",line.dest__attribute3)//客户要求ETA SITE
         map.put("remark",line.remark)//备注
+
 
         var file_path = line.special_requirements_attachment;
         logmsg("=======file_path"+file_path)
