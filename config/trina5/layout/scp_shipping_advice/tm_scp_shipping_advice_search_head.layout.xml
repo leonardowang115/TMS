@@ -151,7 +151,25 @@
             ]]>
           </attribute>
         </button>
-        <button title="工作组变更"  use="lw-button" event="action" action="open_scp_sp_work_group_panel" permission="open_scp_sp_work_group_panel"  dialogSize="tiny"/>
+        <button title="工作组变更"  use="lw-button" event="action" action="open_scp_sp_work_group_panel" permission="open_scp_sp_work_group_panel"  dialogSize="tiny">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tm_scp_shipping_advice_search_head.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.order_type != rows[0].order_type) {
+                    ena = false;
+                  }
+                  if (row.status != 'new') {
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+          </attribute>
+        </button>
         <button title="关闭"  use="lw-button" event="action" action="shut_scp_shipping_advice" permission="shut_scp_shipping_advice" afterActionEvents="tm_scp_shipping_advice_search_head.refresh" dialogSize="tiny" confirmMessage="确认关闭所选发货通知？">
           <attribute name="enabledJs">
             <![CDATA[

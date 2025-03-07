@@ -248,7 +248,7 @@ actions.update_scp_sp_work_group = function($,namespace, request, response) {
         row.put("log_work_group",log_work_group)
         row.put("is_scp_update","0")
     })
-    $.queryService.batchUpdate("shipping_advice", rows, "log_work_group","is_scp_update");
+    $.queryService.batchUpdate("tm_scp_shipping_advice", rows, "log_work_group","is_scp_update");
     response.code = "none";
     response.message = "更新成功";
 }
