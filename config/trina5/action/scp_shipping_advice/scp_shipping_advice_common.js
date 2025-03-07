@@ -217,3 +217,102 @@ actions.scp_exw_truck_query_import = function($,namespace, request, response) {
         $.queryService.createUpdate("tm_scp_shipping_advice").in("id", sd_id_list).set("zt_status","1").set("is_send_email","1").set("is_scp_update","0").update()
     }
 }
+
+//打开更新物流工作组
+actions.open_scp_sp_work_group_panel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    if (rows.length>1){
+        rows[0].log_work_group=""
+        rows[0]._TX_CODE="I"
+    }
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'work_group_data',
+        'value': rows[0]
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'work_group_data.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+//更新发货通知物流工作组
+actions.update_scp_sp_work_group = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var log_work_group=aux.work_group_data.log_work_group
+    if (common.isNullOrEmpty(log_work_group)){
+        throw '物流工作组必填！'
+    }
+    var rows=aux.rows
+    rows.forEach(function (row) {
+        row.put("log_work_group",log_work_group)
+        row.put("is_scp_update","0")
+    })
+    $.queryService.batchUpdate("shipping_advice", rows, "log_work_group","is_scp_update");
+    response.code = "none";
+    response.message = "更新成功";
+}
+
+// 发货通知关闭开启功能
+actions.shut_scp_shipping_advice = function($,namespace, request, response) {
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+
+  var sd_gid_list = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    sd_gid_list.add(rows[i].id);
+  }
+  $.queryService.createUpdate("tm_scp_shipping_advice").in("id",sd_gid_list).set("is_shut","1").set("is_scp_update","0").update();
+
+  response.code = 'none';
+  response.message = '操作成功';
+}
+
+
+//更新取消状态
+actions.change_tm_scp_change_status = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var sp_gid_list=common.arrayList()
+    rows.forEach(function (row) {
+        sp_gid_list.add(row.shipping_advice_refer_id)
+    })
+    //更新勾选的发货通知的改单状态为【取消(已确认)】
+    $.queryService.createUpdate("tm_scp_shipping_advice").in("shipping_advice_refer_id", sp_gid_list).set("scp_change_status","DELETED_HANDLED").update()
+    //将发货通知明细及后续明细删除标识都更新
+    //更新发货通知明细删除标识
+    $.queryService.createUpdate("tm_scp_shipping_advice_line").in("shipping_advice_refer_id", sp_gid_list).set("scp_deleted","Y").update()
+    //更新基础基础订单明细
+    $.queryService.createUpdate("tm_order_base_line").in("shipping_advice_refer_id", sp_gid_list).set("scp_deleted","Y").update()
+    //更新订单、运单明细的删除标识
+    var scpspdl_gid_list=$.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_refer_id", sp_gid_list).findAll("shipping_advice_line_no")
+    var scpspdl_gid_list1=common.arrayList()
+    if (scpspdl_gid_list.length){
+        scpspdl_gid_list.forEach(function (scpspdl) {
+            scpspdl_gid_list1.add(scpspdl.shipping_advice_line_no)
+        })
+        logmsg("========基础订单明细gid列表为"+common.toJson(scpspdl_gid_list1))
+        $.queryService.createUpdate("tm_order_release_line").in("shipping_advice_line_no", scpspdl_gid_list1).set("scp_deleted","Y").update()
+        //更新运单明细的删除标识
+        $.queryService.createUpdate("tm_shipment_line").in("shipping_advice_line_no", scpspdl_gid_list1).set("scp_deleted","Y").update()
+
+    }
+    //查询涉及到的所有运单，重新推送装车计划接口
+    if (scpspdl_gid_list1.length > 0) {
+      var shipment_line_datas=$.queryService.select("tm_shipment_line").in("shipping_advice_line_no",scpspdl_gid_list1).findAll("shipment_id")
+      var shipment_id_list=common.arrayList()
+      shipment_line_datas.forEach(function (sml) {
+        shipment_id_list.add(sml.shipment_id)
+      })
+      logmsg("======shipment_id_list"+common.toJson(shipment_id_list))
+      if (shipment_id_list.length > 0) {
+        var shipment=$.queryService.select("tm_shipment").in("id",shipment_id_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
+        logmsg("======运单信息为"+common.toJson(shipment))
+        //调用装车计划接口并生成日志
+        if (shipment.length){
+          common.tm_resolve_loading_plan_result($,shipment)
+        }
+      }
+    }
+    response.code = "none";
+    response.message = "更新成功";
+}

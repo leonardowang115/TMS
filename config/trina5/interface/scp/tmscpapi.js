@@ -241,7 +241,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                 // var shipments=$.queryService.select("tm_shipment").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6").eq("is_outgoing","0").findAll()
                 // if (shipments.length){
                 //     try {
-                //         common.resolve_loading_plan_result($, shipments)
+                //         common.tm_resolve_loading_plan_result($, shipments)
                 //     } catch (e) {
                 //         logmsg("======调用装车计划接口报错"+e)
                 //     }
@@ -476,7 +476,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                         var shipments= $.queryService.select("tm_shipment").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6").eq("is_outgoing","0").findAll()
                         if (shipments.length){
                             //重新调用装车计划接口
-                            common.resolve_loading_plan_result($,shipments)
+                            common.tm_resolve_loading_plan_result($,shipments)
                         }
                     }
                 }
@@ -529,7 +529,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                           var shipments= $.queryService.select("tm_shipment").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6").eq("is_outgoing","0").findAll()
                           if (shipments.length){
                               //重新调用装车计划接口
-                              common.resolve_loading_plan_result($,shipments)
+                              common.tm_resolve_loading_plan_result($,shipments)
                           }
                       }
                   }
