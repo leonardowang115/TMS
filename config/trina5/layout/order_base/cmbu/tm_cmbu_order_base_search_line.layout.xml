@@ -78,7 +78,7 @@
                 <field use="lw-list-label" width="120" name="out_so_line_no" title="外部SO行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="so" title="SO" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="so_line_no" title="内部SO行号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="sales_path" title="交易路径" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="sales_route" title="交易路径" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="acid" title="ACID" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="fob" title="FOB代理" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" ignoreNameCheck="true" type="datetime"/>

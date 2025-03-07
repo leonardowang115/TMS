@@ -211,6 +211,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             var lw_pod_t = common.hashMap();
                             lw_pod_t.put("pod_no", pod_no);
                             lw_pod_t.put("shipment_no", shipment_no);
+                            lw_pod_t.put("shipment_id", shipment_num[0].id);
                             lw_pod_t.put("source_location_name", source_location_name);
                             lw_pod_t.put("dest_location_name", dest_location_name);
                             lw_pod_t.put("servprov_name", servprov_name);
@@ -441,6 +442,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             var lw_pod_t = common.hashMap();
                             lw_pod_t.put("pod_no", pod_no);
                             lw_pod_t.put("shipment_no", shipment_no);
+                            lw_pod_t.put("shipment_id", shipment_num[0].id);
                             lw_pod_t.put("source_location_name", source_location_name);
                             lw_pod_t.put("dest_location_name", dest_location_name);
                             lw_pod_t.put("servprov_name", servprov_name);
