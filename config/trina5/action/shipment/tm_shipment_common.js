@@ -1774,7 +1774,9 @@ actions.project_manager_confirm = function($,namespace, request, response) {
         .update()
     //判断是否要生成结算单
     common.tm_generate_settlement($,"TBU",shipment_gid_list,base_manage_list)
-    // response.message='确认成功'
+     //返回信息
+     response.code = "none";
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
 }
 
 
@@ -1794,5 +1796,7 @@ actions.change_project_manager = function($,namespace, request, response) {
     $.queryService.createUpdate("tm_shipment").in("id",bsGidList).set("project_manager",project_manager_value).update();
     $.queryService.createUpdate("tm_settlement").in("id",bsGidList).set("project_manager",project_manager_value).update();
 
-    response.message='更新成功'
+     //返回信息
+     response.code = "none";
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
 }
