@@ -1776,3 +1776,23 @@ actions.project_manager_confirm = function($,namespace, request, response) {
     common.tm_generate_settlement($,"TBU",shipment_gid_list,base_manage_list)
     // response.message='确认成功'
 }
+
+
+//修改项目经理
+actions.change_project_manager = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("====aux为"+common.toJson(aux))
+
+    var project_manager = aux.project_manager;//项目经理
+    var project_manager_value = aux.project_manager_value;
+
+    var bsGidList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        bsGidList.add(rows[i].id);
+    }
+    $.queryService.createUpdate("tm_shipment").in("id",bsGidList).set("project_manager",project_manager_value).update();
+    $.queryService.createUpdate("tm_settlement").in("id",bsGidList).set("project_manager",project_manager_value).update();
+
+    response.message='更新成功'
+}

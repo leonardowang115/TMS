@@ -354,6 +354,40 @@
             ]]>
             </attribute>
         </button>
+        <button title="修改项目经理" use="lw-button" event="action" permission="change_project_manager" action="change_project_manager" dialogSize="tiny" afterActionEvents="tm_zj_inland_shipment_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+              <![CDATA[
+                var ena = true;
+                var rows = $.selection;
+                rows.forEach(function(row){
+                    if(row.order_type != '国内支架'){
+                      ena = false;
+                    }
+                    if(row.opr_confirm_status == 'TRINA.BS_CLOSED'){
+                      ena = false;
+                    }
+                })
+                ena;
+              ]]>
+            </attribute>
+             <form use="lw-form">
+              <field name="project_manager_label" title="姓名" use="lw-auto" valueField="label" required="true" ignoreNameCheck="true" api="choice_user_query/auto" selectionOnly="true" enabled="true" dynamic="true">
+                  <attribute name="matchFields" value="label"/>
+                  <attribute name="copyFrom" value="label,choice_value"/>
+                  <attribute name="copyTo" value="project_manager_label,project_manager_value"/>
+                  <attribute name="restriction">
+                      <![CDATA[
+                      <%
+                        var ss = "choice_user_query.category='user_id'";
+                        return ss;
+                      %>
+                    ]]>
+                  </attribute>
+              </field>
+              <field name="project_manager_value" title="工号" use="lw-text" required="true" ignoreNameCheck="true" enabledJs="false"/>
+          </form>
+        </button>
+       
         <button title="退回到订单" titleCode="button.tm_zj_inland_shipment_search.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_zj_inland_shipment_search.refresh" confirmMessage="确定要退回到订单吗？">
             <attribute name="enabledJs">
                 <![CDATA[
