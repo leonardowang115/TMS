@@ -25,7 +25,7 @@
                     for(var i = 0; i < $.selection.length; i++){
                         var row = $.selection[i];
                         <!-- 状态为新增可点击 -->
-                        if(row.status != "NEW"){
+                        if(row.status != "NEW" || row.status == "CANCELLED"){
                             ret =true;
                             break;
                         }
