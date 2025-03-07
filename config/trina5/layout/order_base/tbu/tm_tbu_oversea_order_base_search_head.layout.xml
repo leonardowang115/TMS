@@ -321,6 +321,7 @@
         <field use="lw-list-label" width="100" name="push_cms_label" title="是否推送cms" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.push_cms_label"/>
         <field use="lw-list-label" width="120" name="order_type_label" title="订单类型" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.order_type_label"/>
         <field use="lw-list-label" width="120" name="business_type_label" title="业务类型" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.business_type_label"/>
+       <field use="lw-list-label" width="120" name="clearing_company" title="结算公司" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.clearing_company"/>
         <field use="lw-list-label" width="120" name="project_code" title="项目编码" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.project_code"/>
         <field use="lw-list-label" width="120" name="project_name" title="项目名称" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.project_name"/>
         <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.is_free_label"/>
