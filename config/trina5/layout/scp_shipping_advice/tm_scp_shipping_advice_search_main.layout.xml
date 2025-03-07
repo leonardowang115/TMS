@@ -134,15 +134,51 @@
         </toolbar>
     </lw-panel>
 
-    <lw-panel name="work_group_data" use="lw-panel" isDialog="true" query="shipping_advice" dialogSize="tiny" datasetName="work_group_data">
-      <dataset name="work_group_data" create="true" multiRows="true"/>
+    <lw-panel name="work_group_data" use="lw-panel" isDialog="true" query="tm_scp_shipping_advice" dialogSize="tiny" datasetName="work_group_data">
+      <dataset name="work_group_data" create="true"/>
       <lw-form title="物流工作组" colspan="24" >
-        <field width="300" name="log_work_group" title="物流工作组" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_org_workinggroupsub_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="log_work_group" template="${code}">
-          <attribute name="restriction">
+        <!-- <field width="300" name="log_work_group" title="物流工作组" use="lw-auto" ignoreNameCheck="true" required="true" enabledJs="true" api="md_org_workinggroupsub_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="log_work_group" template="${code}" dynamic="true"> -->
+
+        <field name="log_work_group" title="国内物流工作组" use="lw-auto" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" >
+          <attribute name="visibleJs">
             <![CDATA[
-              md_org_workinggroupsub_query.dp__owner_code = 'CMBU'
+              var vis = false;
+              var order_type = $$.work_group_data.currentData.order_type;
+              if(order_type.indexOf('国内') >= 0){
+                vis = true;
+              }
+              var vis = false;
             ]]>
           </attribute>
+           <attribute name="matchFields" value="code"/>
+           <attribute name="copyFrom" value="code"></attribute>
+           <attribute name="copyTo" value="log_work_group"></attribute>
+           <attribute name="restriction">
+              <![CDATA[
+                dp.owner_code = 'CMBU' and md_org_workinggroupsub_query.code like '国内%'
+             ]]>
+           </attribute>
+        </field>
+
+        <field name="log_work_group" title="国际物流工作组" use="lw-auto" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" >
+          <attribute name="visibleJs">
+            <![CDATA[
+              var vis = false;
+              var order_type = $$.work_group_data.currentData.order_type;
+              if(order_type.indexOf('国内') < 0){
+                vis = true;
+              }
+              var vis = false;
+            ]]>
+          </attribute>
+           <attribute name="matchFields" value="code"/>
+           <attribute name="copyFrom" value="code"></attribute>
+           <attribute name="copyTo" value="log_work_group"></attribute>
+           <attribute name="restriction">
+              <![CDATA[
+                dp.owner_code = 'CMBU' and md_org_workinggroupsub_query.code not like '国内%'
+             ]]>
+           </attribute>
         </field>
       </lw-form>
       <lw-form title="确认取消" colspan="24">
