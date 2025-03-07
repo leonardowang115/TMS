@@ -57,7 +57,7 @@ actions.scpSaReleaseToObByLot = function($,namespace, request, response) {
                 var total_map = common.scpCreateOrderReleaseLine($,linesData,order_no,row.order_type,row.customer);
                 // 5、更新运输订单头的总功率和总片数
                 var total_mw = scpStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
-                $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).update();
+                $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).set("shipping_advice_refer_id",total_map.shipping_advice_refer_id).update();
             }
 
         }else {
@@ -539,7 +539,7 @@ actions.scpSaReleaseToObByQty = function($,namespace, request, response) {
         var total_map = common.scpCreateOrderReleaseLine($,linesData,order_no,rows[0].order_type,rows[0].customer);
         // 5、更新运输订单头的总功率和总片数
         var total_mw = scpStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
-        $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).update();
+        $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).set("shipping_advice_refer_id",total_map.shipping_advice_refer_id).update();
     }
     // 6、更新发货通知未发放数量及状态
     for (var i = 0; i < rows.length; i++) {
@@ -783,6 +783,7 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
 
     var updateSdlList = common.arrayList(); //用于记录需要更新目的地的发货通知明细行号；
     var location_map = common.hashMap();  //用于记录始发目的地的省市区联系人等信息；
+    var shipping_advice_id_set = new java.util.HashSet()
     for (var i = 0; i < linesData.length; i++) {
         // 23-02-09 gaoyang 增加校验国际业务-EXW条款不可发放；
         total_power_count = total_power_count + linesData[i].power*linesData[i].unreleased_qty; //累加功率？累加总功率
@@ -801,6 +802,7 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         }
         logmsg("===========传进来的长度为"+shipping_advice_line_length)
         logmsg("===========生成的order_line_no为"+order_line_no)
+        shipping_advice_id_set.add(linesData[i].shipping_advice_id)
         /*构造基础订单明细数据*/
         var order_release_line_map = common.hashMap();
         order_release_line_map.put("order_line_no",order_line_no); //运输订单明细行号
@@ -892,6 +894,17 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
     map.put("exw_code",exw_code);
     map.put("total_weight",weight_volume_map.total_weight);
     map.put("total_volume",weight_volume_map.total_volume);
+    var shipping_advice_id_list=common.arrayList()
+    shipping_advice_id_set.forEach(function (item){
+        shipping_advice_id_list.add(item)
+    })
+    var shipping_advice_refer_id_list=$.queryService.select("tm_scp_shipping_advice").in("id",shipping_advice_id_list).findAll("shipping_advice_refer_id")
+    var shipping_advice_refer_id_str=""
+    shipping_advice_refer_id_list.forEach(function (sar){
+        shipping_advice_refer_id_str+=sar.shipping_advice_refer_id+","
+    })
+    shipping_advice_refer_id_str=shipping_advice_refer_id_str.substring(0,shipping_advice_refer_id_str.lastIndexOf(","))
+    map.put("shipping_advice_refer_id",shipping_advice_refer_id_str);
     return map;
 }
 
@@ -1191,7 +1204,7 @@ function spInlandReleaseToOrByModel($,row,linesDataMap,equipment_id,equipment) {
       var total_map = common.scpCreateOrderReleaseLine($,list,order_no,row.order_type,row.customer);
       // 更新运输订单头的总功率和总片数
       var total_mw = scpStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
-      $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).update();
+      $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).set("shipping_advice_refer_id",total_map.shipping_advice_refer_id).update();
     }
   }
 
@@ -1204,7 +1217,7 @@ function spInlandReleaseToOrByModel($,row,linesDataMap,equipment_id,equipment) {
       var total_map = common.scpCreateOrderReleaseLine($,list,order_no,row.order_type,row.customer);
       // 更新运输订单头的总功率和总片数
       var total_mw = scpStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
-      $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).update();
+      $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).set("shipping_advice_refer_id",total_map.shipping_advice_refer_id).update();
     }
   }
 }

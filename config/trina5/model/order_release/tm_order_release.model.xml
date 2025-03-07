@@ -18,6 +18,7 @@
         <string length="200" name="order_base_no" titleCode="model.tm_order_release.order_base_no" nullable="true" primaryKey="false" verboseName="基础订单号"/>
         <string length="200" name="shipping_advice_id" titleCode="model.tm_order_release.shipping_advice_id" nullable="true" primaryKey="false" verboseName="发货通知Id"/>
         <string length="200" name="shipping_advice_no" titleCode="model.tm_order_release.shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
+        <string length="200" name="shipping_advice_refer_id" titleCode="model.tm_order_release.shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知行号"/>
         <!-- <string length="200" name="delivery_type" titleCode="model.tm_order_release.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
         <string length="200" name="upstream_data_source" titleCode="model.tm_order_release.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/> -->
      <!-- 业务信息 -->
