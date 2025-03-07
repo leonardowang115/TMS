@@ -1748,7 +1748,7 @@ actions.project_manager_confirm = function($,namespace, request, response) {
     var shipment_gid_list=common.arrayList()
     var confirm = '项目经理确认';
     logmsg("====rows为"+common.toJson(rows))
-    var base_manage_list=$.queryService.select("tms_base_model").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
+    var base_manage_list=$.queryService.select("md_base_data").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
     rows.forEach(function (row) {
         shipment_gid_list.add(row.id)
         if (row.order_type == '国际支架') {
