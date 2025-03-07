@@ -139,7 +139,7 @@
       <lw-form title="物流工作组" colspan="24" >
         <!-- <field width="300" name="log_work_group" title="物流工作组" use="lw-auto" ignoreNameCheck="true" required="true" enabledJs="true" api="md_org_workinggroupsub_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="log_work_group" template="${code}" dynamic="true"> -->
 
-        <field name="log_work_group" title="国内物流工作组" use="lw-auto" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" >
+        <field name="log_work_group" title="物流工作组" use="lw-auto" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" >
           <attribute name="visibleJs">
             <![CDATA[
               var vis = false;
@@ -160,7 +160,7 @@
            </attribute>
         </field>
 
-        <field name="log_work_group" title="国际物流工作组" use="lw-auto" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" >
+        <field name="log_work_group" title="物流工作组" use="lw-auto" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" >
           <attribute name="visibleJs">
             <![CDATA[
               var vis = false;
