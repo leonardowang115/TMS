@@ -662,8 +662,8 @@ common.tm_oversea_generate_shipment=function ($,row) {
                 shipment_id_list.add(shipment.id)
             }
         })
-        var shipment_list = $.queryService.select("tm_shipment").in("id", shipment_id_list).findAll()
-        common.tm_resolve_loading_plan_result($, shipment_list)
+        var shipment_interface_list = $.queryService.select("tm_shipment").in("id", shipment_id_list).findAll()
+        common.tm_resolve_loading_plan_result($, shipment_interface_list)
     } catch (e) {
         logmsg("====调用装车计划接口报错为"+e)
     }
