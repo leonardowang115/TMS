@@ -115,7 +115,7 @@
                           var row = rows[0];
                           var ss = '';
                           if(row.shipment_type == 1 && (row.order_type.indexOf('国内')>=0)){
-                            ss ="ship_event_code_query.value in ('report','truck_vehicle_dispatching','truck_arrive','truck_departure','truck_entry')"
+                            ss ="ship_event_code_query.value in ('report','truck_vehicle_dispatching','truck_arrive','truck_departure','truck_entry','customer_sign')"
                           }else if(row.shipment_type == 1 && (row.order_type.indexOf('国际')>=0)){
                             ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
                           }else if(row.shipment_type == 2){
@@ -159,8 +159,10 @@
                  <field use="lw-date" type="date" name="m_ata" title="实际到港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='vessel_arrival'"/>
                  <field use="lw-date" type="date" name="actual_clearance_time" title="实际清关时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customs_clearance'"/>
                  <field use="lw-date" type="date" name="destination_pickup_time" title="提重箱时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='out_gate'"/>
-                 <field use="lw-date" type="datetime" name="customer_sign_time" title="签收时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customer_signature'"/>
+                 <field use="lw-date" type="datetime" name="customer_sign_time" title="签收时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customer_sign'"/>
+<!--
                  <field use="lw-upload-file" name="pod_file" title="POD文件" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customer_signature'"/>
+-->
                  <field use="lw-date" type="date" name="back_empty_box_time" title="实际还箱时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_committed'"/>
                  <field name="exception_type" title="异常类型" use="lw-select" category="exception_type" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'" required="true"/>
                  <field use="lw-text" name="exception_description" title="异常描述" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'" required="true"/>
