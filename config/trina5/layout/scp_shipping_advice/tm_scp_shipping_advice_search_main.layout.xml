@@ -133,4 +133,33 @@
           <button name="scpSaInlandReleaseToOrByModelOpenPanelCancel" title="取消" use="lw-button" rawEvent="scpSaInlandReleaseToOrByModelOpenPanel1.hidePanel" fixed="right"/>
         </toolbar>
     </lw-panel>
+
+    <lw-panel name="work_group_data" use="lw-panel" isDialog="true" query="shipping_advice" dialogSize="tiny" datasetName="work_group_data">
+      <dataset name="work_group_data" create="true" multiRows="true"/>
+      <lw-form title="物流工作组" colspan="24" >
+        <field width="300" name="log_work_group" title="物流工作组" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_org_workinggroupsub_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="log_work_group" template="${code}">
+          <attribute name="restriction">
+            <![CDATA[
+              md_org_workinggroupsub_query.dp__owner_code = 'CMBU'
+            ]]>
+          </attribute>
+        </field>
+      </lw-form>
+      <lw-form title="确认取消" colspan="24">
+        <toolbar use="lw-toolbar">
+          <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="update_sp_work_group" afterActionEvents="work_group_data.hidePanel,tm_scp_shipping_advice_search_head.refresh" fixed="right" noSelection="true">
+            <attribute name="auxJs">
+              <![CDATA[
+                  var aux = {
+                    work_group_data:$$.work_group_data,
+                    rows:$$.tm_scp_shipping_advice_search_head.selection,
+                  }
+                  aux;
+                ]]>
+            </attribute>
+          </button>
+          <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="work_group_data.hidePanel" fixed="right"/>
+        </toolbar>
+      </lw-form>
+    </lw-panel>
 </layout>

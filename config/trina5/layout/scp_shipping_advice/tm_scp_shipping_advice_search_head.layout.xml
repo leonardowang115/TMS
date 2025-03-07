@@ -151,6 +151,23 @@
             ]]>
           </attribute>
         </button>
+        <button title="工作组变更"  use="lw-button" event="action" action="open_scp_sp_work_group_panel" permission="open_scp_sp_work_group_panel"  dialogSize="tiny"/>
+        <button title="关闭"  use="lw-button" event="action" action="shut_scp_shipping_advice" permission="shut_scp_shipping_advice" afterActionEvents="tm_scp_shipping_advice_search_head.refresh" dialogSize="tiny" confirmMessage="确认关闭所选发货通知？">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tm_scp_shipping_advice_search_head.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.is_shut != '0') {
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+          </attribute>
+        </button>
         <button title="自提车辆登记" use="lw-button" event="action"  action="scp_shipping_advice_pickup_vehicle_open_panel">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -174,6 +191,22 @@
                 </lw-form>
             </item>
         </lw-button-group>
+        <button title="确认取消" use="lw-button" event="action"  action="change_tm_scp_change_status">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tm_scp_shipping_advice_search_head.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.scp_change_status != 'DELETED_PENDING') {
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+          </attribute>
+        </button>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
