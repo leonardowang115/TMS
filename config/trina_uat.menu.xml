@@ -27,6 +27,7 @@
             <item title="运输订单查询" link="/l/tm_cmbu_order_release_search"/>
             <item title="国际运输订单" link="/l/tm_cmbu_oversea_order_release_search"/>
             <item title="国内运输订单" link="/l/tm_cmbu_inland_order_release_search"/>
+            <item title="国内运输订单(承运商)" link="/l/tm_cmbu_inland_order_release_search_for_carrier"/>
            <!-- <item title="CMBU运输订单" link="/l/tm_cmbu_order_release_search"/>
             <item title="TBU运输订单" link="/l/tm_tbu_order_release_search"/>
             <item title="MMBU运输订单" link="/l/tm_mmbu_order_release_search"/>
