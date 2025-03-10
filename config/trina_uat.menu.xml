@@ -153,7 +153,6 @@
         </menu>
         <menu title="发货通知" icon="list" order="10">
             <item title="BPM发货通知" link="/l/tm_mmbu_bpm_shipping_advice_search_main"/>
-            <item title="发货通知" link="/l/tm_scp_shipping_advice_search_main"/>
         </menu>
         <menu title="运输订单" icon="list" order="10">
             <item title="国内运输订单" link="/l/tm_mmbu_inland_order_release_search"/>
