@@ -41,12 +41,14 @@ actions.tm_upload_pod_file = function($,namespace, request, response) {
             for (var i = 0; i < split_files.length; i++) {
                 var name_code_list=split_files[i].split("=")
                 file_name+=row.pod_no+"_"+row.sp__bl_no+"_"+(i+1)+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]+"|"
+                $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",row.pod_no+"_"+row.sp__bl_no+"_"+(i+1)+"."+name_code_list[0].split(".")[1]).update()
             }
             file_name=file_name.substring(0,file_name.lastIndexOf("|"))
             logmsg("===多file_name为"+file_name)
         }else{
             var name_code_list=file.split("=")
             file_name=row.pod_no+"_"+row.sp__bl_no+"_"+split_files.length+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]
+            $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",row.pod_no+"_"+row.sp__bl_no+"_"+split_files.length+"."+name_code_list[0].split(".")[1]).update()
             logmsg("===file_name为"+file_name)
         }
         $.queryService.createUpdate("tm_lw_pod").eq("id", row.id)
@@ -979,3 +981,92 @@ common.tm_build_podData_to_sf_jsonObject = function($,datas){
     logmsg("====json=======" + json)
     return json;
 }
+
+//国内回单-批量下载pod
+actions.tm_pod_batch_download = function($, namespace, request, response){
+    var rows=request.body.selectedRows
+    var pod_no_str=""
+    rows.forEach(function (row){
+        pod_no_str+=row.pod_no+"$"
+    })
+    pod_no_str=pod_no_str.substring(0, pod_no_str.length-1)
+    logmsg("===回单号列表为"+pod_no_str)
+    var url = "/handler/tm_pod_image_download?"+pod_no_str;
+    response.code = "open";
+    response.data = {
+        url: url
+    }
+}
+httpHandlers.tm_pod_image_download = function ($, httpRequest, httpResponse) {
+    var queryString = httpRequest.getQueryString();
+    queryString = Java.type("java.net.URLDecoder").decode(queryString,"UTF-8");
+    print('请求参数'+queryString);
+    var rawCover=queryString.split("$")
+    logger.info("=========rawcover=========" + rawCover);
+    var pod_no_list = common.arrayList();
+    for (var i=0;i<rawCover.length;i++) {
+        pod_no_list.add(rawCover[i]);
+    }
+    logger.info("=========pod_no_list=========" + pod_no_list);
+
+    var pod_list=$.queryService.select("tm_lw_pod").in("pod_no",pod_no_list).findAll()
+    logger.info("=========回单列表为=========" + common.toJson(pod_list));
+    var pod_file_list=''
+    pod_list.forEach(function (pod){
+        var c = pod.image_group;
+        if (!common.isNullOrEmpty(c)) {
+            var files = c.split("|");
+            var files_list = common.arrayList();
+            for (var j = 0; j < files.length; j++) {
+                var file = files[j].split("=");
+                files_list.add(file[file.length-1])
+            }
+
+            for (var j = 0; j < files_list.length; j++) {
+                if (pod_file_list == '') {
+                    pod_file_list = files_list[j];
+                } else {
+                    pod_file_list +=  ","+files_list[j];
+                }
+            }
+        }
+    })
+    var coverFiles = $.queryService.select("docQuery").in("code",pod_file_list).findAll();
+    print('得到的数据'+ coverFiles);
+    if (coverFiles.length < 1) {
+        httpResponse.setStatus(Java.type("javax.servlet.http.HttpServletResponse").SC_NOT_FOUND);
+    } else {
+        httpResponse.setContentType("application/x-msdownload" );
+        // 下载的压缩文件名称 demo.zip 可修改
+        httpResponse.setHeader("content-disposition", "attachment;filename=pod.zip");
+        var ByteArrayInputStream = Java.type("java.io.ByteArrayInputStream");
+        var ZipOutputStream = Java.type("org.apache.tools.zip.ZipOutputStream");
+        var ZipEntry = Java.type("org.apache.tools.zip.ZipEntry");
+        var zos = new ZipOutputStream(httpResponse.getOutputStream());
+        for (var i=0;i<coverFiles.length;i++) {
+            var bl_no=""
+            pod_list.forEach(function (sp){
+                if (sp.pod_file && sp.pod_file.indexOf(coverFiles[i].code)>=0){
+                    if (common.isNullOrEmpty(bl_no)){
+                        bl_no=sp.bl_no+"_"
+                    }else if(bl_no.indexOf(sp.bl_no)>=0){
+                        bl_no=bl_no
+                    }else{
+                        bl_no+=sp.bl_no+"_"
+                    }
+                }
+            })
+            var bytes = coverFiles[i].storage__data;
+            if (common.isNullOrEmpty(bytes)) {
+                continue;
+            }
+            var zet = new ZipEntry(bl_no+coverFiles[i].filename);
+            zos.putNextEntry(zet);
+            Java.type("logwire.core.support.StreamUtil").copyStream(new ByteArrayInputStream(bytes),zos);
+            zos.setEncoding("gbk");
+        }
+        zos.close();
+    }
+}
+httpHandlers.tm_pod_image_download.auth=true
+httpHandlers.tm_pod_image_download.path='/tm_pod_image_download'
