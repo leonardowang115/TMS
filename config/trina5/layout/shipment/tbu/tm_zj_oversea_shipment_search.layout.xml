@@ -260,6 +260,9 @@
                   if(row.opr_confirm_time != '' && row.opr_confirm_time != null && row.opr_confirm_time != undefined){
                     ena = false;
                   }
+                   if(row.order_type=='国际支架' && row.inco_term && row.inco_term.indexOf("D")!=0){
+                       ena = false;
+                  }
                   if(row.opr_confirm_status == 'BS_CLOSED'){
                     ena = false;
                   }
