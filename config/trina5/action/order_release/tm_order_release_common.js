@@ -268,6 +268,12 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("project_id",panel.project_id)
     update_map.put("project_name",panel.project_name)
     update_map.put("project_code",panel.project_code)
+    var projects=$.queryService.select("md_project").eq("project_code",panel.project_code).findAll("id")
+    if(projects.size()<=0){
+        update_map.put("project_id",null)
+        update_map.put("project_name",panel.project_code)
+        update_map.put("project_code",panel.project_code)
+    }
     if(!common.isNullOrEmpty(panel.supplier_id)){
         update_map.put("supplier_id",panel.supplier_id)
         update_map.put("supplier_name",panel.supplier_name)
