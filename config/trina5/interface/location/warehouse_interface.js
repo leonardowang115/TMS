@@ -156,13 +156,14 @@ httpHandlers.warehouse_address = {
          }
         });
             //定义返回数据参数
-             dataMap.put("code",'200');
+             dataMap.put("code","200");
              dataMap.put("msg",'success');
              dataMap.put("data",'');
             respData.put("result", dataMap);
             //返回报文
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
+            respData.put("code", "200");
             
      } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
@@ -173,6 +174,7 @@ httpHandlers.warehouse_address = {
             respData.put("result", dataMap);
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
+            respData.put("code", "400");
         }
      //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","warehouse_address","仓库库区信息同步",jsonText,respData,"WMS")

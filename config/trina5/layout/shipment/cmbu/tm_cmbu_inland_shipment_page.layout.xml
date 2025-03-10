@@ -124,6 +124,7 @@
         <lw-inner-search name="lw_pod_data" title="回单信息" query="tm_cmbu_order_pod_query" keyFields="" relationField="shipment_id" loadData="true">
             <list use="lw-list" multiple="false" index="true" height="260" addJs="false" removeJs="false">
                 <field name="pod_no" title="回单号" titleCode="layout.tm_cmbu_order_pod_search.field.pod_no" use="lw-list-label" width="160"/>
+                <button title="查看详情" use="lw-list-button" url="tm_order_pod_page"  queryFields="id" queryFieldsFrom="id" width="160" fixed="right"/>
                 <field name="pod_type_label" title="回单类型" titleCode="layout.tm_cmbu_order_pod_search.field.pod_type_label" use="lw-list-label" width="70" />
                 <field name="servprov_name" title="承运商" titleCode="layout.tm_cmbu_order_pod_search.field.servprov_name" use="lw-list-label"   required="true" width="80" />
                 <field name="source_location_name" titleCode="layout.tm_cmbu_order_pod_search.field.source_location_name" use="lw-list-label"   required="true" width="100" />

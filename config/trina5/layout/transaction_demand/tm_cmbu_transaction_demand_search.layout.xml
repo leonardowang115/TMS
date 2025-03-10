@@ -97,6 +97,7 @@
         <field use="lw-list-label" name="is_attachment_bidding_label" title="是否附件招标" titleCode="layout.tm_cmbu_transaction_demand_search.is_attachment_bidding" width="100"/>
         <field use="lw-list-label" name="srm_order_number" title="SRM单号" titleCode="layout.tm_cmbu_transaction_demand_search.srm_order_number" width="100" enabledJs="false" editable="false" />
         <field use="lw-list-upload-file" name="tender_annex" title="招标附件" titleCode="layout.tm_cmbu_transaction_demand_search.tender_annex"  shadowColumn="true" width="100" enabledJs="false" editable="false" />
+        <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_cmbu_transaction_demand_search.remark" width="100"/>
         <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
         <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
         <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />

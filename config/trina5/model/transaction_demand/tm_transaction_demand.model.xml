@@ -23,8 +23,10 @@
         <string length="200" name="srm_order_number" titleCode="model.tm_transaction_demand.srm_order_number" nullable="true" primaryKey="false" verboseName="SRM单号"/>
         <choice choicesCategory = "td_channel" length="200" name="channel" titleCode="model.tm_transaction_demand.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
         <choice choicesCategory = "是否" length="200" name="is_attachment_bidding" titleCode="model.tm_transaction_demand.is_attachment_bidding" nullable="true" primaryKey="false" verboseName="是否附件招标" defaultValue="0"/>
-        <string length="4000" name="tender_annex" titleCode="model.tm_transaction_demand_line.tender_annex" nullable="true" primaryKey="false" verboseName="招标附件"/>
+        <string length="4000" name="tender_annex" titleCode="model.tm_transaction_demand.tender_annex" nullable="true" primaryKey="false" verboseName="招标附件"/>
         <string length="200" name="push_srm_flag" titleCode="model.tm_transaction_demand.push_srm_flag" nullable="true" primaryKey="false" verboseName="推送标识"/>
+        <string length="200" name="dest_location_name" titleCode="model.tm_transaction_demand.dest_location_name" nullable="true" primaryKey="false" verboseName="目的地(非基础数据,手动新增)"/>
+        <string length="500" name="remark" titleCode="model.tm_transaction_demand.remark" nullable="true" primaryKey="false" verboseName="备注"/>
 
     </fields>
 </model>

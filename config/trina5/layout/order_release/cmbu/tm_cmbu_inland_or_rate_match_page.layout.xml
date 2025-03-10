@@ -17,7 +17,7 @@
         <field name="booking_no" title="订舱号" titleCode="" use="lw-text" colspan="6" enabled="false" />
         <field name="equipment" title="车型厢型" titleCode="" use="lw-text" colspan="6" enabled="false" />
 
-        <field name="early_pickup_date" title="预计提货时间" titleCode="" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+        <field name="early_pickup_date" title="要求提货时间" titleCode="" use="lw-date" colspan="6" type="datetime"  enabled="false" />
 
         <field name="source_location_name" title="始发地" titleCode="" use="lw-text" enabled="false" colspan="6"/>
         <field name="source_location_city" title="始发城市" titleCode="" use="lw-text" enabled="false" colspan="6"/>
