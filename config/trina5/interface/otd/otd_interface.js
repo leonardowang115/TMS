@@ -1,0 +1,97 @@
+function logmsg(msg) {
+    common.getLogger("**********otdapi.js**********").info(msg);
+}
+/**
+ * 国内otd达成率
+ *
+ */
+actions.OtdInlandBsData = function($, namespace, request, response){
+    var jsonData = request.body.selectedRows[0].body;
+    logmsg("-----------jsonData---------"+ common.toJson(jsonData))
+    //var  rows=common.fromJson(jsonData)
+    var rows = JSON.parse(jsonData);
+    var otd_inland_bs_data_list2=common.arrayList()
+    logmsg("-----------rows---------"+ common.toJson(rows))
+    logmsg(""+ common.toJson(rows.expectArrivalTimeBegin))
+    var otd_inland_bs_data_list=$.queryService.select("otd_inland_bs_data").ge("expectarrivaltime", rows.expectArrivalTimeBegin +" 00:00:00").le("expectarrivaltime", rows.expectArrivalTimeEnd + " 24:00:00").find(rows.pageNo-1,rows.pageSize);
+    var otd_inland_bs_data_list3=$.queryService.select("otd_inland_bs_data").ge("expectarrivaltime", rows.expectArrivalTimeBegin +" 00:00:00").le("expectarrivaltime", rows.expectArrivalTimeEnd + " 24:00:00").findAll();
+
+    logmsg("-----------otd_inland_bs_data_list---------"+ common.toJson(otd_inland_bs_data_list))
+    otd_inland_bs_data_list.forEach(function(otd_inland_bs_data_list){
+        var map = common.hashMap();
+
+        map.put("shipmentXid", otd_inland_bs_data_list.shipmentxid);
+        map.put("licensePlateNo", otd_inland_bs_data_list.licenseplateno);
+        map.put("transport", otd_inland_bs_data_list.transport);
+        map.put("expectPickupTime", otd_inland_bs_data_list.expectpickuptime);
+        map.put("actualPickupTime", otd_inland_bs_data_list.actualpickuptime);
+        map.put("expectArrivalTime", otd_inland_bs_data_list.expectarrivaltime);
+        map.put("actualArrivalTime", otd_inland_bs_data_list.actualarrivaltime);
+        map.put("orderType", otd_inland_bs_data_list.ordertype);
+        map.put("salesType", otd_inland_bs_data_list.salestype);
+        map.put("salesRegion", otd_inland_bs_data_list.salesregion);
+        map.put("insertTime", otd_inland_bs_data_list.inserttime);
+        map.put("carrier", otd_inland_bs_data_list.carrier);
+        map.put("bu", otd_inland_bs_data_list.bu);
+        map.put("bookNumber", otd_inland_bs_data_list.booknumber);
+        otd_inland_bs_data_list2.add(map)
+    })
+    var result_map=common.hashMap()
+    result_map.put("code",200)
+    result_map.put("message","success")
+    result_map.put("data",otd_inland_bs_data_list2)
+    result_map.put("total",otd_inland_bs_data_list3.size())
+    response.data=result_map;
+    response.code = "200";
+    response.message = "success";
+    common.insertInterfaceLogCommon ($,"tm_interface_log","OtdInlandBsData","国际OTD达成率",jsonData,response,"数字化风控")
+
+}
+
+
+/**
+ * 国际otd达成率
+ *
+ */
+actions.OtdOverseaBsData = function($, namespace, request, response){
+    var jsonData = request.body.selectedRows[0].body;
+    logmsg("-----------jsonData---------"+ common.toJson(jsonData))
+    //var  rows=common.fromJson(jsonData)
+    var rows = JSON.parse(jsonData);
+    var otd_oversea_bs_data_list2=common.arrayList()
+
+    logmsg("-----------rows---------"+ common.toJson(rows))
+    var otd_oversea_bs_data_list=$.queryService.select("otd_oversea_bs_data").ge("expectdeparturetime", rows.expectDepartureTimeBegin + " 00:00:00").le("expectdeparturetime", rows.expectDepartureTimeEnd + " 24:00:00").find(rows.pageNo-1,rows.pageSize);
+    logmsg("-----------otd_inland_bs_data_list---------"+ common.toJson(otd_oversea_bs_data_list))
+    var otd_oversea_bs_data_list3=$.queryService.select("otd_oversea_bs_data").ge("expectdeparturetime", rows.expectDepartureTimeBegin + " 00:00:00").le("expectdeparturetime", rows.expectDepartureTimeEnd + " 24:00:00").findAll();
+    otd_oversea_bs_data_list.forEach(function(otd_oversea_bs_data_list){
+        var map = common.hashMap();
+        map.put("shipmentXid", otd_oversea_bs_data_list.shipmentxid);
+        map.put("expectDepartureTime", otd_oversea_bs_data_list.expectdeparturetime);
+        map.put("expectArrivalPortTime", otd_oversea_bs_data_list.expectarrivalporttime);
+        map.put("actualInPortTime", otd_oversea_bs_data_list.actualinporttime);
+        map.put("actualShipmentTime", otd_oversea_bs_data_list.actualshipmenttime);
+        map.put("actualSailTime", otd_oversea_bs_data_list.actualsailtime);
+        map.put("actualArrivalPortTime", otd_oversea_bs_data_list.actualarrivalporttime);
+        map.put("orderType", otd_oversea_bs_data_list.ordertype);
+        map.put("salesType", otd_oversea_bs_data_list.salestype);
+        map.put("salesRegion", otd_oversea_bs_data_list.salesregion);
+        map.put("insertTime", otd_oversea_bs_data_list.inserttime);
+        map.put("carrier", otd_oversea_bs_data_list.carrier);
+        map.put("bu", otd_oversea_bs_data_list.bu);
+        map.put("eta", otd_oversea_bs_data_list.eta);
+        map.put("incoTerm", otd_oversea_bs_data_list.incoterm);
+        otd_oversea_bs_data_list2.add(map)
+
+    })
+    var result_map=common.hashMap()
+    result_map.put("code",200)
+    result_map.put("message","success")
+    result_map.put("data",otd_oversea_bs_data_list2)
+    result_map.put("total",otd_oversea_bs_data_list3.size())
+    response.data=result_map;
+    response.code = "200";
+    response.message = "success";
+    common.insertInterfaceLogCommon ($,"tm_interface_log","OtdOverseaBsData","国际OTD达成率",jsonData,response,"数字化风控")
+
+}

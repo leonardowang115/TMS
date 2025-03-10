@@ -14,5 +14,7 @@
         <string 	name ="inserttime" 	length="255" 	verbosename = "INSERT_DATE"/>
         <string 	name ="carrier" 			length="255" 	verbosename = "承运商"/>
         <string 	name ="bu" 				length="255" 	verbosename = "BU"/>
+        <string 	name ="eta" 		length="255" 	verbosename = "eta"/>
+        <string 	name ="incoterm" 		length="255" 	verbosename = "incoTerm"/>
     </fields>
 </model>
