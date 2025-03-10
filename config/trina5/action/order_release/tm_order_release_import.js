@@ -13,10 +13,13 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
         var number = i+2;
         var row=rows[i].header //头数据
         if(row.vehicle_demand<=0){
-           throw "第"+[number]+"行，车辆需求数必须大于零"
+           var args= [number];
+           throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.vehicle_demand", args, "默认内容");                   
         }
+        
         if(row.order_type!="国际组件" && row.order_type!="国际料件"){
-            throw "第"+[number]+"行，订单类型错误,必须是国际组件或国际料件"
+            var args= [number];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.order_type", args, "默认内容");                   
         }
         //根据车辆需求数生成订单数量
         for(var j=0 ;j < row.vehicle_demand; j++){
