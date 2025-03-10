@@ -33,6 +33,7 @@ actions.OtdInlandBsData = function($, namespace, request, response){
         map.put("insertTime", otd_inland_bs_data_list.inserttime);
         map.put("carrier", otd_inland_bs_data_list.carrier);
         map.put("bu", otd_inland_bs_data_list.bu);
+        map.put("bookNumber", otd_inland_bs_data_list.booknumber);
         otd_inland_bs_data_list2.add(map)
     })
     var result_map=common.hashMap()
@@ -78,6 +79,8 @@ actions.OtdOverseaBsData = function($, namespace, request, response){
         map.put("insertTime", otd_oversea_bs_data_list.inserttime);
         map.put("carrier", otd_oversea_bs_data_list.carrier);
         map.put("bu", otd_oversea_bs_data_list.bu);
+        map.put("eta", otd_oversea_bs_data_list.eta);
+        map.put("incoTerm", otd_oversea_bs_data_list.incoterm);
         otd_oversea_bs_data_list2.add(map)
 
     })
