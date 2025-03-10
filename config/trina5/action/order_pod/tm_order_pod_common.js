@@ -29,14 +29,31 @@ actions.tm_upload_pod_file = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var aux = request.body.aux;
     var file=aux.pod_file
-    var pod_id_list=common.arrayList()
+    logmsg("====file的值为"+file)
+    var split_files = file.split("|");
+    logmsg("====split_files"+split_files)
+    logmsg("====split_files_length"+split_files.length)
+    //var pod_id_list=common.arrayList()
     rows.forEach(function (row) {
-        pod_id_list.add(row.id)
+        //pod_id_list.add(row.id)
+        var file_name=""
+        if(split_files.length>1){
+            for (var i = 0; i < split_files.length; i++) {
+                var name_code_list=split_files[i].split("=")
+                file_name+=row.pod_no+"_"+row.sp__bl_no+"_"+(i+1)+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]+"|"
+            }
+            file_name=file_name.substring(0,file_name.lastIndexOf("|"))
+            logmsg("===多file_name为"+file_name)
+        }else{
+            var name_code_list=file.split("=")
+            file_name=row.pod_no+"_"+row.sp__bl_no+"_"+split_files.length+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]
+            logmsg("===file_name为"+file_name)
+        }
+        $.queryService.createUpdate("tm_lw_pod").eq("id", row.id)
+            .set("image_group", file_name)
+            .set("pod_status", "uploaded")
+            .update()
     })
-    $.queryService.createUpdate("tm_lw_pod").in("id", pod_id_list)
-        .set("image_group", file)
-        .set("pod_status", "uploaded")
-        .update()
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.success");
 }
 //海外pod-审核pod
