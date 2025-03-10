@@ -49,6 +49,7 @@ common.build_transaction_demand_information = function($,datas){
             "createUserName",createUserName,
             "expectedRecruitmentVolume",data.expected_recruitment_volume, //预计招标总量
             "technologyAttachments",url1,//技术标附件
+            "remark",data.remark,//备注
             "attribute1",'', //预留字段1
             "attribute2",'', //预留字段2
             "attribute3",'', //预留字段3
