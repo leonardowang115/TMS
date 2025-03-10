@@ -250,6 +250,11 @@ common.srm_rate_carrier_mark =function ($, carrierCode, gkMap) {
 
 //====为空判断=====
 common.srm_rate_check_empty =function ($, map, mjMap) {
+   if(map.rateName!= mjMap.get("国内陆运费率") && map.rateName!= mjMap.get("国际起运港港杂费") 
+      && map.rateName!= mjMap.get("国际拖车费率") && map.rateName!= mjMap.get("国际运费(海、陆、空)")
+   && map.rateName!= mjMap.get("国际目的港费用")){
+       throw "非陆运、拖车、港杂、海陆空、目的港运费或费用rateName名称错误";
+   }
     //公共判断部分
      if (common.isNullOrEmptyNew(map.srmId)) {
          throw "SRM唯一标识不能为空";
@@ -338,8 +343,6 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
           }else if(common.isNullOrEmptyNew(map.portOfDestLocationName)){
             throw "目的港不能为空";
           }
-      }else{
-         throw "非陆运、拖车、港杂、海陆空、目的港运费";
       }
 }
 
