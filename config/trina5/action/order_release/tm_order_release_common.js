@@ -432,6 +432,13 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_list.add(shipment_map)
     logmsg("======生成的国内运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
+    if(row.order_type=='国内组件' || row.order_type=='国内料件'){
+        var last_str=row.bl_no.substring(row.bl_no.lastIndexOf("-"),row.bl_no.length)
+        logmsg("===最后两位为"+last_str)
+        if(last_str=='-D' || last_str=='-R' || last_str=='-Y' || last_str=='-Z'){
+            common.generate_lw_pod($,shipment_list)
+        }
+    }
     try {
         var shipment_id_list = common.arrayList()
         shipment_list.forEach(function (shipment) {
@@ -1237,4 +1244,27 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
     })
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_scheduling.success");
     response.code = "none";
+}
+//生成回单数据
+common.generate_lw_pod=function ($,shipmen_list){
+    logmsg("===进来的运单列表为"+common.toJson(shipmen_list))
+    var lw_pod_list=common.arrayList()
+    shipmen_list.forEach(function (shipment){
+        var lw_pod_map=common.hashMap()
+        lw_pod_map.put("shipment_id",shipment.id)
+        lw_pod_map.put("shipment_no",shipment.shipment_no)
+        lw_pod_map.put("pod_no",shipment.shipment_no)
+        lw_pod_map.put("execute_bu",shipment.execute_bu)
+        lw_pod_map.put("pod_type","1")
+        lw_pod_map.put("source_location_name",shipment.source_location_name)
+        lw_pod_map.put("dest_location_name",shipment.dest_location_name)
+        lw_pod_map.put("servprov_name",shipment.carrier)
+        lw_pod_map.put("carrier_id",shipment.carrier_id)
+        lw_pod_map.put("pi_no",shipment.pi_no)
+        lw_pod_list.add(lw_pod_map)
+    })
+    if(lw_pod_list.size()>0){
+        $.queryService.batchInsert("tm_lw_pod",lw_pod_list)
+    }
+
 }
