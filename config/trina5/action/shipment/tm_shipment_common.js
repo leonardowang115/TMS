@@ -1237,10 +1237,10 @@ common.tm_check_update_current_node=function ($,shipment_id_list,node){
             $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
                 .set("current_node",node)
                 .update()
-        }else{
+        }/*else{
             //throw shipment_id_list+'没有派车,不能进行确认'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.not_dispatch_can_not_confirm");
-        }
+        }*/
     }
 }
 
