@@ -353,6 +353,11 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
 actions.tm_order_release_batch_scheduling = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     logmsg("======选中的数据为"+common.toJson(rows))
+    var or_id_list=common.arrayList()
+    rows.forEach(function (row){
+        or_id_list.add(row.id)
+    })
+    rows=$.queryService.select("tm_order_release_query").in("id",or_id_list).findAll()
     rows.forEach(function (row) {
         if (row.order_type.indexOf("国内")>=0){
             //校验字段信息
@@ -1227,6 +1232,11 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
         throw '数量必须大于0'
     }
     logmsg("======选中的数据为"+common.toJson(rows))
+    var or_id_list=common.arrayList()
+    rows.forEach(function (row){
+        or_id_list.add(row.id)
+    })
+    rows=$.queryService.select("tm_order_release_query").in("id",or_id_list).findAll()
     rows.forEach(function (row) {
         //校验字段信息
         common.tm_check_inland_batch_schedule($,row)
