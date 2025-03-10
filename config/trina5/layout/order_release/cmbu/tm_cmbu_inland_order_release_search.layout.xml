@@ -203,6 +203,16 @@
                 </field>
             </form>
         </button>
+         <lw-button-group title="导入导出" >
+            <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_cmbu_inland_order_release_import" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_cmbu_inland_order_release_import,\tm_cmbu_inland_order_release_import_ac" noSelection="true" 
+            afterActionEvents="tm_cmbu_inland_order_release_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
         <button title="删除" titleCode="layout.delete" event="action" permission="" action="order_release_delete" use="lw-button" afterActionEvents="tm_cmbu_inland_order_release_search.refresh" confirmMessage="确定要删除吗？" dialogSize="small">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -263,6 +273,7 @@
         <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_cmbu_inland_order_release_search.field.carrier"/>
         <field use="lw-list-label" width="120" name="goods_info" title="货物信息" titleCode="layout.tm_cmbu_inland_order_release_search.field.goods_info"/>
         <field use="lw-list-label" width="120" name="pallets" title="托数" titleCode="layout.tm_cmbu_inland_order_release_search.field.pallets"/>
+        <field use="lw-list-label" width="120" name="qty_per_pallets" title="单托数量" titleCode="layout.tm_cmbu_inland_order_release_search.field.qty_per_pallets"/>
         <field use="lw-list-label" width="120" name="weight_per_pallets" title="单拖重量(kg)" titleCode="layout.tm_cmbu_inland_order_release_search.field.weight_per_pallets"/>
         <field use="lw-list-label" width="120" name="volume_per_pallets" title="单拖体积(m³)" titleCode="layout.tm_cmbu_inland_order_release_search.field.volume_per_pallets"/>
         <field use="lw-list-label" width="120" name="lwh_per_pallets" title="单拖长宽高(mm)" titleCode="layout.tm_cmbu_inland_order_release_search.field.lwh_per_pallets"/>

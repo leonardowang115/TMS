@@ -209,5 +209,7 @@
       <decimal decimalPlaces="6" maxDigits="12" name="billing_volume" titleCode="model.tm_order_release.billing_volume" nullable="true" primaryKey="false" verboseName="计费体积" defaultValue="0"/>
       <string length="200" name="abroad_carrier_id" titleCode="model.tm_order_release.abroad_carrier_id" nullable="true" primaryKey="false" verboseName="海外承运商(货代)ID"/>
       <string length="200" name="abroad_carrier" titleCode="model.tm_order_release.abroad_carrier" nullable="true" primaryKey="false" verboseName="海外承运商(货代)"/>
+       <decimal decimalPlaces="6" maxDigits="15" name="qty_per_pallets" titleCode="model.tm_order_release.qty_per_pallets" verboseName="单拖数量"/>
+
     </fields>
 </model>
