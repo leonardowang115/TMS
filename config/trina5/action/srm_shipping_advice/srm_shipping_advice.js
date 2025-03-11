@@ -1254,6 +1254,7 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("budget_number",adviceDate.budget_number);
         oreMap.put("pi_no",adviceDate.pi_number);//合同号
         oreMap.put("clearing_company",adviceDate.new_ac_set);//账套
+        oreMap.put("is_rate_bs","0");//国内业务统一is_rate_bs='0'
         
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
@@ -1523,7 +1524,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("shipping_advice_id",adviceDate.id);//发货通知
         orbMap.put("execute_bu","TBU");//默认bo
         orbMap.put("srm_shipment_no",orl.shipment_no);//srm车次号
-        orbMap.put("srm_box_no",orl.srm_box_no);//虚拟箱号
+        orbMap.put("srm_box_no",orl.box_code);//虚拟箱号
         orbMap.put("ob_generate_source","srm");//订单生成来源
         orbMap.put("equipment_id",orl.equipment_id);//车型/箱型
         orbMap.put("equipment_group",orl.equipment);

@@ -4,7 +4,7 @@
 * @param $  
 * @auth hss 20241209
 */
-common.tbu_base_create_release = function ($, row, dataList){
+common.tbu_base_create_release = function ($, row, dataList, number){
 
     var oreMap = common.hashMap();
     var totleVolume=0,totleWeight=0;
@@ -37,9 +37,6 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("is_cq_pq",row.is_cq_pq);//是否COPQ
         oreMap.put("is_free",row.is_free);//是否免费
         oreMap.put("execute_bu","TBU");//默认bo
-        //生成SRM粘贴虚拟箱号
-        oreMap.put("srm_shipment_no",row.srm_shipment_no);//srm车次号
-        oreMap.put("srm_box_no",row.srm_box_no);//虚拟箱号
         oreMap.put("or_generate_source","ob");//运输订单生成来源
         oreMap.put("order_base_id", row.id);
         oreMap.put("order_base_no",row.order_base_no);
@@ -76,11 +73,16 @@ common.tbu_base_create_release = function ($, row, dataList){
         oreMap.put("carrier_id",row.carrier_id);//承运商
         oreMap.put("carrier",row.carrier);
         oreMap.put("cost_center",row.cost_center);//成本中心
+        if(number==1){
+            oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可； 
+        }else{
+            oreMap.put("is_rate_bs","0");  
+        }
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
      //写入明细表,根据车次查询托盘信息
-     var length=0;
+     var length=0;var srmShipmentNo,srmBoxNo;
      dataList.forEach(function(aux){
         var lineMap =common.hashMap();//明细
         var orderRelLineNo = oreMap.order_no + '-' + common.PrefixInteger((length+1),5);
@@ -138,17 +140,24 @@ common.tbu_base_create_release = function ($, row, dataList){
         weightPer=aux.total_weight,
         volumePer=aux.volume_per_pallet,
         lwhPer=aux.unit_length+'*'+aux.unit_width+'*'+aux.unit_height;
+        srmShipmentNo=aux.srm_shipment_no;
+        srmBoxNo=aux.srm_box_no;
           //===查询托盘对应的料号====
           var itemList =$.queryService.select("tm_order_base_item").eq("order_base_line_id", aux.id).findAll();
           itemList.forEach(function(itm){
+            var map =common.hashMap();
               itm.put("order_release_line_id",lineMap.id);//order_release_line的id
               itm.put("order_release_id",oreMap.id);//基础订单id
               itm.put("order_release_no",oreMap.order_no);//基础订单号
-              $.queryService.insert("tm_order_release_item", itm);   
+              map.putAll(itm)
+              $.queryService.insert("tm_order_release_item", map);   
           });
      });
       //更新订单表的总体积等
      var upMap = common.hashMap();
+     //生成SRM粘贴虚拟箱号
+     upMap.put("srm_shipment_no",srmShipmentNo);//srm车次号
+     upMap.put("srm_box_no",srmBoxNo);//虚拟箱号
      upMap.put("weight_per_pallets",weightPer);//单托重量
      upMap.put("volume_per_pallets",volumePer);//单托体积
      upMap.put("lwh_per_pallets",lwhPer);//单托长宽高
@@ -211,18 +220,20 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
         groupMap[boxCode].push(detailMap);       
     });
      //基础订单明细，根据车次信息分组之后,生成多个运输订单
+     var number=0;
      for (var key in groupMap) {
         var first = groupMap[key][0];//获取第一条数据
         var lineList = groupMap[key];
+        number++; 
         var orbList =$.queryService.select("tm_order_base").eq("id", first.order_base_id).find();
         logger.info("222==="+typeof orbList)
         //调用生成成本中心和预算号
         common.create_cost_center_or_budget($, orbList, lineList, checkList, allCtMap, bmMap, dtMap)
         //调用生成运输订单公共方法
-        common.tbu_base_create_release($, orbList,  lineList);
+        common.tbu_base_create_release($, orbList,  lineList, number);
         //更新基础订单表发放状态
          $.queryService.createUpdate("tm_order_base").set("status", "released").eq("id", first.order_base_id).update();
-     }
+    }
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");    
