@@ -836,7 +836,7 @@
             <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
         </list>
     </lw-panel>
-    <lw-panel name="oblBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新基础订单明细" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="tiny" datasetName="oblBatchUpdatePanel">
+    <lw-panel name="oblBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新基础订单明细" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="small" datasetName="oblBatchUpdatePanel">
         <dataset name="oblBatchUpdatePanel" create="true"/>
         <lw-card title="" colspan="24">
             <lw-form datasetName="oblBatchUpdatePanel" height="400" rowSpanNames="id">
