@@ -652,6 +652,11 @@
                 <field use="lw-list-label" width="120" name="dest_location_description" title="收货详细地址" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="early_pickup_date" title="预计提货(到厂)时间" type="datetime" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="actual_arrival_time" title="实际提货(到厂)时间" type="datetime" ignoreNameCheck="true"/>
+                <field use="lw-list-label" name="net_weight" title="净重" titleCode="layout.tm_cmbu_oversea_shipment_search.field.net_weight" width="100"/>
+                <field use="lw-list-label" name="ac_set" title="结算公司" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ac_set" width="100"/>
+                <field use="lw-list-label" name="new_ac_set" title="账套" titleCode="layout.tm_cmbu_oversea_shipment_search.field.new_ac_set" width="100"/>
+                <field use="lw-list-label" name="gd_no" title="关单号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.gd_no" width="100"/>
+                <field use="lw-list-label" name="sales_route" title="交易路径" titleCode="layout.tm_cmbu_oversea_shipment_search.field.sales_route" width="100"/>
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>

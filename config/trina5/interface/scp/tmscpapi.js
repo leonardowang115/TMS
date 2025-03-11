@@ -1739,7 +1739,7 @@ common.tm_shipping_advice_transport_feedback = function($,datas){
     )
     json_data.add(c_map)
   })
-  logmsg("=====发货通知反馈接口参数为========" + json_data)
   var json = common.toJson(json_data)
+  logmsg("=====发货通知反馈接口参数为========" + json)
   return json
 }
