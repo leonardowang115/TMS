@@ -27,7 +27,10 @@ tasks.getEuOrderEtaTask = function ($, taskContext, args) {
           requestSplitList.clear();
           if (returnSplitMap.result.code == '200') {
             if (!common.isNullOrEmpty(returnSplitMap.result.data) && returnSplitMap.result.data.length > 0) {
-              dataSplitList.addAll(returnSplitMap.result.data)
+              var data1 = returnSplitMap.result.data;
+              for (var jj = 0; jj < data1.length; jj++) {
+                dataSplitList.add(data1[jj])
+              }
               checkFlag = false;
             }
           }else {
