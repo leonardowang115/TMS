@@ -1094,7 +1094,13 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         common.tm_check_update_current_node($,c_air_shipment_gid_list,"已降落")
         //判断是否要生成结算单
         var base_manage_list=$.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
-        common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
+        common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list);
+        //====运单确认的时候调用计费功能，自动计费======
+        try {
+            actions.tm_shipment_rebms2($,namespace, request, response);
+        } catch (e) {
+            logmsg("====调用重新计费，自动计费："+e)
+        }
     }else{
         if(rows[0].confirm_status=='CONFIRMED'){
             throw '已确认状态,不能重复确认,请检查'
