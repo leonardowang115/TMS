@@ -461,6 +461,20 @@ common.tm_inland_generate_shipment=function ($,row) {
         } catch (e) {
             logmsg("====调用装车计划接口报错为"+e)
         }
+    }else if(row.execute_bu=='TBU' && row.data_source !="input" ){
+        //国内支架-生成运单时自动推送WMS(人工导入不推）
+        try {
+            var shipmentZjListId = common.arrayList()
+            shipment_list.forEach(function (shipment) {
+                    shipmentZjListId.add(shipment.id)
+            })
+            var shipmentZjIn = $.queryService.select("tm_shipment").in("id", shipmentZjListId).findAll()
+             //===循环处理车次信息====
+             common.loading_plan_to_wms ($,  shipmentZjIn, "I");
+        } catch (e) {
+            logmsg("====支架调用装车计划接口报错为"+e)
+        }
+
     }
     //生成运单明细shipment_no,shipment_map.id,row.dest_location_id
     common.tm_generate_shipment_line($,row.id,shipment_map)
@@ -683,6 +697,22 @@ common.tm_oversea_generate_shipment=function ($,row) {
         } catch (e) {
             logmsg("====调用装车计划接口报错为"+e)
         }
+    }else if(row.execute_bu=='TBU'){
+        //国际支架-国际只推拖车段。
+        try {
+            var shipmentZjListId = common.arrayList()
+            shipment_list.forEach(function (shipment) {
+                if(shipment.shipment_type=='2'){
+                    shipmentZjListId.add(shipment.id)
+                }
+            })
+            var shipmentZjInterface = $.queryService.select("tm_shipment").in("id", shipmentZjListId).findAll()
+             //===循环处理车次信息====
+             common.loading_plan_to_wms ($,  shipmentZjInterface, "I");
+        } catch (e) {
+            logmsg("====支架调用装车计划接口报错为"+e)
+        }
+
     }
     shipment_list.forEach(function (shipment){
         //生成运单明细shipment.shipment_no,shipment.id,shipment.dest_location_id
@@ -740,6 +770,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("log_work_group",row.log_work_group) //物流工作组
     shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
     shipment_map.put("multimodal_transport",row.multimodal_transport) //多式联运
+    shipment_map.put("data_source",row.data_source) 
    /* shipment_map.put("trailer_rate_id",row.trailer_rate_id)
     shipment_map.put("trailer_rate_name",row.trailer_rate_name)
     shipment_map.put("trailer_rate_label",row.trailer_rate_label)
@@ -769,12 +800,23 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
     })
     var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll("id","confirm_status","order_type","shipment_no","send_email_date","order_no","bs_close_time")
     var shipment_id_list=common.arrayList()
-    var delete_shipment_list=common.arrayList()
+    var delete_shipment_list=common.arrayList();//组件删除list
+    var deleteTbushipment=common.arrayList();//支架删除list
     shipments.forEach(function (shipment) {
-        if(shipment.push_wms_flag!="0"){
-            shipment.put("push_wms_flag","2")
-            delete_shipment_list.add(shipment)
+        if(shipment.execute_bu=="CMBU"){
+            if(shipment.push_wms_flag!="0"){
+                shipment.put("push_wms_flag","2")
+                delete_shipment_list.add(shipment)
+            }
+        }else if(shipment.execute_bu=="TBU"){
+             if(shipment.order_type=='国内支架'){
+                deleteTbushipment.add(shipment)
+
+             }else if(shipment.order_type=='国际支架' && shipment.shipment_type=='2'){//国际拖车段才会传输wms
+                deleteTbushipment.add(shipment)
+             }
         }
+        
         shipment_id_list.add(shipment.id)
         if (shipment.confirm_status=='CONFIRMED'){
             //throw "订单["+ shipment.order_release_gid.toString().replace("TRINA","") +"]对应的运单["+shipment.shipment_xid+"]物流已确认,不能取消调度"
@@ -785,6 +827,8 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
         }else if (shipment.order_type=="国内支架" && !common.isNullOrEmptyNew(shipment.send_email_date)) {
             //throw "订单["+ shipment.order_release_gid.toString().replace("TRINA.","") +"]对应的运单["+shipment.shipment_xid+"]已发送委托书,不能取消调度"
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_schedule_cancel.have_send_email_date", [shipment.order_no,shipment.shipment_no], "默认内容");
+        }else if (shipment.wms_status=="1" && shipment.execute_bu=="TBU") {//如果wms已经作业，则无法取消调度
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_schedule_cancel.wms_status_delete", [shipment.order_no,shipment.shipment_no], "默认内容");
         }
     })
     //删除节点明细
@@ -798,6 +842,15 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
             common.tm_resolve_loading_plan_result($, delete_shipment_list)
         } catch (e) {
             logmsg("====取消调度装车计划接口报错为"+e)
+        }
+    }
+    //删除运单,调用wms
+    if(deleteTbushipment.size()>0){
+        try {
+            logmsg("====支架取消调度装车计划接口参数为"+common.toJson(deleteTbushipment))
+            common.loading_plan_to_wms ($,  deleteTbushipment, "D");
+        } catch (e) {
+            logmsg("====支架取消调度装车计划接口报错为"+e)
         }
     }
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
