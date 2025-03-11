@@ -275,7 +275,16 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     }*/
 
     // 发送发货通知反馈接口
-    //common.tm_shipping_advice_transport_feedback_send($,rows,"","booking_commission","",common.now());
+    logmsg("====发货通知反馈前")
+    var task = $.newTaskContext('shipping_advice_transport_feedback_task')
+    var args=[]
+    args[0]=rows
+    args[1]=""
+    args[2]="booking_commission"
+    args[3]=""
+    args[4]=common.now()
+    $.task(task, args)
+    logmsg("====发货通知反馈后")
 
     //返回信息
     response.code = "none";
@@ -1158,9 +1167,23 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         // 发送发货通知反馈接口
         if (aux.bl_event_code == "customs_clearance") {
             // 清关完成取清关完成时间
-            //common.tm_shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",aux.actual_clearance_time);
+            var task = $.newTaskContext('shipping_advice_transport_feedback_task')
+            var args=[]
+            args[0]=rows
+            args[1]=""
+            args[2]=aux.bl_event_code
+            args[3]=""
+            args[4]=aux.actual_clearance_time
+            $.task(task, args)
         }else {
-            //common.tm_shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",common.now());
+            var task = $.newTaskContext('shipping_advice_transport_feedback_task')
+            var args=[]
+            args[0]=rows
+            args[1]=""
+            args[2]=aux.bl_event_code
+            args[3]=""
+            args[4]=common.now()
+            $.task(task, args)
         }
 
     }
@@ -4672,5 +4695,19 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
         var email_list=common.arrayList()
         email_list.add('719603766@qq.com')
         messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }
+}
+/*异步发货通知反馈接口*/
+tasks.shipping_advice_transport_feedback_task = function ($, taskContext, args) {
+    var rows=args[0]
+    var order_base_id=args[1]
+    var ship_event_code=args[2]
+    var paraname=args[3]
+    var paravalue=args[4]
+    logmsg("=======发货通知反馈进来的参数"+common.toJson(rows))
+    try {
+        common.tm_shipping_advice_transport_feedback_send($, rows, order_base_id, ship_event_code, paraname,paravalue);
+    } catch (e) {
+        logmsg("发货通知反馈接口报错为"+e)
     }
 }
