@@ -834,7 +834,7 @@
             <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
         </list>
     </lw-panel>
-    <lw-panel name="oblBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新基础订单明细" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="tiny" datasetName="oblBatchUpdatePanel">
+    <lw-panel name="oblBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新基础订单明细" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="small" datasetName="oblBatchUpdatePanel">
         <dataset name="oblBatchUpdatePanel" create="true"/>
         <lw-card title="" colspan="24">
             <lw-form datasetName="oblBatchUpdatePanel" height="400" rowSpanNames="id">
@@ -889,7 +889,7 @@
             <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="reservoir_area_data.hidePanel" fixed="right"/>
         </toolbar>
     </lw-panel>
-    <lw-panel name="BatchUpdateNewAcSetPanel" use="lw-panel" dialogTitle="批量更新账套等" isPanel="true" isDialog="true" query="tm_order_base_line_query" dialogSize="tiny" datasetName="BatchUpdateNewAcSetPanel">
+    <lw-panel name="BatchUpdateNewAcSetPanel" use="lw-panel" dialogTitle="批量更新账套等" isPanel="true" isDialog="true" query="tm_order_base_line_query" dialogSize="small" datasetName="BatchUpdateNewAcSetPanel">
         <dataset name="BatchUpdateNewAcSetPanel" create="true"/>
         <lw-form datasetName="BatchUpdateNewAcSetPanel" height="400" rowSpanNames="id">
             <field width="100" name="gd_no" title="关单号" use="lw-text" ignoreNameCheck="true" enabledJs="true"/>
