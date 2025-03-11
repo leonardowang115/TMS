@@ -20,6 +20,13 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.status_code_verify"))
     }
 
+    if(common.isNullOrEmpty(header.remark) && header.sign_status=='异常签收'){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.remark_verify")
+    }
+    if(header.sign_status=='异常签收'){
+        $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
+            .set("sign_status", '异常签收').update()
+    }
 
     if (common.isNullOrEmpty(header.sign_time)) {
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.eventdate_verify"))
@@ -113,13 +120,25 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
 eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
     var header = event.data.data.header;
 
-    var ie_list=$.queryService.select("tm_ie_shipmentstatus").eq('pod_no',header.pod_no).findAll("sign_qty")
+    var ie_list=$.queryService.select("tm_ie_shipmentstatus").eq('pod_no',header.pod_no).findAll("sign_qty","sign_status")
     var count=0
+    var sign_status_count=0
     if (ie_list.length){
         ie_list.forEach(function (ie) {
             count+=parseInt(ie.sign_qty)
+            if(ie.sign_status=='正常签收'){
+                sign_status_count++
+            }
         })
     }
-    $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
-        .set("sign_qty", count).update()
+    if(sign_status_count==ie_list.size()){
+        $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
+            .set("sign_qty", count)
+            .set("sign_status", "正常签收")
+            .update()
+    }else{
+        $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
+            .set("sign_qty", count).update()
+    }
+
 }

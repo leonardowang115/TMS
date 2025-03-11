@@ -43,6 +43,8 @@
                         <field name="image_address" title="图片" titleCode=""  use="lw-list-images" width="100"/>
                         <field name="sign_time" title="签收时间" titleCode="" use="lw-list-label" type="datetime" width="150"/>
                         <field name="sign_qty" title="签收数量" titleCode="" use="lw-list-label" width="80"/>
+                        <field name="sign_status_label" title="签收状态" titleCode="" use="lw-list-label" width="80"/>
+                        <field name="remark" title="备注" titleCode="" use="lw-list-label" width="80"/>
                         <field name="insert_user_label" title="上传人" titleCode="" use="lw-list-text" width="150" />
                         <field name="insert_date" title="上传时间" titleCode="" use="lw-list-label" type="datetime" width="150"/>
                     </list>
@@ -92,6 +94,8 @@
                             </attribute>
                         </field>
                         <field name="image_address" title="图片" titleCode="" use="lw-upload-image" colspan="24" enabledByStatus="new" required="true"/>
+                        <field name="sign_status" title="签收状态" use="lw-select" colspan="24" enabledByStatus="new" category="sign_status"/>
+                        <field name="remark" title="备注" titleCode="" use="lw-text" enabledByStatus="new" colspan="24" />
                         <field name="insert_user" title="上传人" titleCode="" use="lw-text"  enabled="false" colspan="24" />
                         <field name="insert_date" title="上传时间" titleCode="" use="lw-date" type="datetime"  enabled="false" colspan="24"  />
                     </form>

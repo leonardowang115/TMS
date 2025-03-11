@@ -40,8 +40,9 @@
       <string name="out_bond_id" verboseName="出库id" length="200" titleCode="model.in_shipment_status.out_bond_id" />
       <string name="out_bond_no" verboseName="出库单号" length="200" titleCode="model.in_shipment_status.out_bond_no" />
       <dateTime name="sign_time" verboseName="签收时间" titleCode="model.in_shipment_status.sign_time" />
-      <string name="sign_status" verboseName="签收状态" length="200" titleCode="model.in_shipment_status.sign_status" />
-      <decimal name="sign_qty" verboseName="签收数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number1" />
+    <choice choicesCategory="sign_status"  length="200" name="sign_status" titleCode="model.in_shipment_status.sign_status" nullable="true" primaryKey="false" verboseName="签收状态"/>
+
+    <decimal name="sign_qty" verboseName="签收数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_shipment_status.event_number1" />
       <string name="sign_type" verboseName="签收类型" length="200" titleCode="model.in_shipment_status.sign_type" />
       <string name="files" verboseName="文件" length="500" titleCode="model.in_shipment_status.files" />
       <string name="remark" verboseName="备注" length="500" titleCode="model.in_shipment_status.remark" />

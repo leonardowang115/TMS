@@ -41,7 +41,7 @@
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_old_system" titleCode="model.tm_shipment.is_old_system" nullable="true" primaryKey="false" verboseName="是否来源老系统" defaultValue="0"/>
         <choice choicesCategory="confirm_status"  length="50" name="confirm_status" titleCode="model.tm_shipment.confirm_status" nullable="true" primaryKey="false" verboseName="确认状态"/>
        <!--新增配送方式hss 20250120-->
-        <string length="200" name="sign_status" titleCode="model.tm_lw_pod.sign_status" nullable="true" primaryKey="false" verboseName="签收状态"/>
+        <choice choicesCategory="sign_status"  length="200" name="sign_status" titleCode="model.tm_lw_pod.sign_status" nullable="true" primaryKey="false" verboseName="签收状态"/>
         <string length="200" name="sign_remark" titleCode="model.tm_lw_pod.sign_remark" nullable="true" primaryKey="false" verboseName="签收备注"/>
         <string length="200" name="file" titleCode="model.tm_lw_pod.file" nullable="true" primaryKey="false" verboseName="文件"/>
         <string decimalPlaces="0" length="200" name="distribution_mode" nullable="true" primaryKey="false" verboseName="配送方式"/>
