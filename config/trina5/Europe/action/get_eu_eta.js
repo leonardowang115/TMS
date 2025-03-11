@@ -14,7 +14,10 @@ tasks.getEuOrderEtaTask = function ($, taskContext, args) {
     }
     var returnMap = common.hashMap();
     returnMap.put("result","noData")
+    var dataSplitList = common.arrayList();
+    var lengthFlag = false;
     if (requestList.length > 500) {
+      lengthFlag = true;
       var checkFlag = true;
       //数据量过大，则分批处理
       var requestSplitList = common.arrayList();
@@ -24,15 +27,7 @@ tasks.getEuOrderEtaTask = function ($, taskContext, args) {
           requestSplitList.clear();
           if (returnSplitMap.result.code == '200') {
             if (!common.isNullOrEmpty(returnSplitMap.result.data) && returnSplitMap.result.data.length > 0) {
-              if (returnMap.result == 'noData') {
-                var resultMap = common.hashMap();
-                resultMap.put("code","200")
-                resultMap.put("msg",returnSplitMap.result.msg)
-                resultMap.put("data",returnSplitMap.result.data)
-                returnMap.put("result",resultMap)
-              }else {
-                returnMap.result.data.addAll(returnSplitMap.result.data);
-              }
+              dataSplitList.addAll(returnSplitMap.result.data)
               checkFlag = false;
             }
           }else {
@@ -49,10 +44,12 @@ tasks.getEuOrderEtaTask = function ($, taskContext, args) {
       returnMap = common.getEuOrderEtaFunc($, requestList);
     }
 
-
-    var code = returnMap.result.code;
-    var msg = returnMap.result.msg;
-    var data = returnMap.result.data;
+    var code = lengthFlag ? "200" : returnMap.result.code;
+    var msg = lengthFlag ? "" : returnMap.result.msg;
+    var data = lengthFlag ? dataSplitList : returnMap.result.data;
+    // var code = returnMap.result.code;
+    // var msg = returnMap.result.msg;
+    // var data = returnMap.result.data;
     logmsg("=========code=============" + code);
     logmsg("=========msg=============" + msg);
     logmsg("=========data=============" + data);
