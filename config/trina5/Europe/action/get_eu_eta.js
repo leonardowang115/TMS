@@ -15,30 +15,40 @@ tasks.getEuOrderEtaTask = function ($, taskContext, args) {
     var returnMap = common.hashMap();
     returnMap.put("result","noData")
     if (requestList.length > 500) {
+      var checkFlag = true;
       //数据量过大，则分批处理
       var requestSplitList = common.arrayList();
       for (var i = 0; i < requestList.length; i++) {
-        if (requestSplitList.length >= 500) {
+        if (requestSplitList.length >= 500 || i == requestList.length-1) {
           var returnSplitMap = common.getEuOrderEtaFunc($, requestSplitList);
           requestSplitList.clear();
-          if (returnSplitMap.result.code == '200' && !common.isNullOrEmpty(returnSplitMap.result.data) && returnSplitMap.result.data.length > 0) {
-            if (returnMap.result == 'noData') {
-              var resultMap = common.hashMap();
-              resultMap.put("code","200")
-              resultMap.put("msg",returnSplitMap.result.msg)
-              resultMap.put("data",returnSplitMap.result.data)
-              returnMap.put("result",resultMap)
-            }else {
-              returnMap.result.data.addAll(returnSplitMap.result.data);
+          if (returnSplitMap.result.code == '200') {
+            if (!common.isNullOrEmpty(returnSplitMap.result.data) && returnSplitMap.result.data.length > 0) {
+              if (returnMap.result == 'noData') {
+                var resultMap = common.hashMap();
+                resultMap.put("code","200")
+                resultMap.put("msg",returnSplitMap.result.msg)
+                resultMap.put("data",returnSplitMap.result.data)
+                returnMap.put("result",resultMap)
+              }else {
+                returnMap.result.data.addAll(returnSplitMap.result.data);
+              }
+              checkFlag = false;
             }
+          }else {
+            throw '执行失败1'
           }
         }else {
           requestSplitList.add(requestList[i])
         }
       }
+      if (checkFlag) {
+        throw '执行失败2'
+      }
     }else {
       returnMap = common.getEuOrderEtaFunc($, requestList);
     }
+
 
     var code = returnMap.result.code;
     var msg = returnMap.result.msg;
