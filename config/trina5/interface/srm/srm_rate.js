@@ -281,12 +281,12 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
        }
        //有就效验，无则不要效验
        if(!common.isNullOrEmptyNew(map.channel)){
-         if(map.channel!="DISTRIBUTION" || map.channel!="UTILITY" || map.channel!="COMMON"){
+         if(map.channel!="DISTRIBUTION" && map.channel!="UTILITY" && map.channel!="COMMON"){
             throw "销售类型错误,必须是DISTRIBUTION、UTILITY、COMMON"
          }
          //throw "销售类型不能为空";//DISTRIBUTION/UTILITY/COMMON
       }else if(!common.isNullOrEmptyNew(map.quotationForm)){
-         if(map.quotationForm!="物流招标" || map.quotationForm!="物流询价" || map.quotationForm!="物流竞价"){
+         if(map.quotationForm!="物流招标" && map.quotationForm!="物流询价" && map.quotationForm!="物流竞价"){
             throw "销售类型错误,必须是物流招标、物流询价、物流竞价"
          }
           //throw "报价方式不能为空"//物流招标\询价\竞价
