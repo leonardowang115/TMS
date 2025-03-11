@@ -555,6 +555,22 @@
                         aux;
                     ]]>
                 </attribute>
+                <attribute name="enabledJs">
+                <![CDATA[
+                    var flag = true;
+                      var rows = $$.tm_zj_inland_shipment_search.selection;
+                      var totle=0;
+                      rows.forEach(function(row){
+                        if(row.complete_status == 'COMPLETED'){
+                            totle+=1
+                        }else{
+                            totle+=0
+                        }
+                      });
+                  if(totle==1){flag = false}
+                    flag
+                ]]> 
+              </attribute>
               <lw-form datasetName="acSetData">
                 <field colspan="20" name="ac_set" title="账套" labelWidth="90px"  use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_shipment_search.field.ac_set" />
               </lw-form>
