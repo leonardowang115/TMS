@@ -1333,7 +1333,6 @@ common.srm_create_order_release = function ($, row, dataList){
               itm.put("order_release_line_id",lineMap.id);//order_release_line的id
               itm.put("order_release_id",oreMap.id);//基础订单id
               itm.put("order_release_no",oreMap.order_no);//基础订单号
-              logger.info("itm=============="+common.toJson(itm))
               $.queryService.insert("tm_order_release_item", itm);   
           });
      });

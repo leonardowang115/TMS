@@ -89,6 +89,8 @@ common.tbu_base_create_release = function ($, row, dataList, number){
             lineMap.put("order_line_no",orderRelLineNo);//行号
             lineMap.put("order_release_id",oreMap.id);//运输订单关系
             lineMap.put("order_no",oreMap.order_no);//运输订单
+            lineMap.put("order_base_id", row.id);
+            lineMap.put("order_base_no",row.order_base_no);
             lineMap.put("pallet_number",aux.pallet_number);//托盘号
             lineMap.put("business_type",row.business_type);//业务类型(获取头表类型)
             lineMap.put("shipping_advice_id",aux.shipping_advice_id);//发货通知id
@@ -231,8 +233,18 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
         common.create_cost_center_or_budget($, orbList, lineList, checkList, allCtMap, bmMap, dtMap)
         //调用生成运输订单公共方法
         common.tbu_base_create_release($, orbList,  lineList, number);
+       
         //更新基础订单表发放状态
          $.queryService.createUpdate("tm_order_base").set("status", "released").eq("id", first.order_base_id).update();
+         //批量更新订单明细
+         var allList=common.arrayList();
+         var list =$.queryService.select("tm_order_base_line").eq("order_base_id", first.order_base_id).findAll();
+         list.forEach(function(da){
+            da.put("released_qty",1);//已发放数量
+            allList.add(da)
+         })
+         $.queryService.batchUpdate("tm_order_base_line", allList,"released_qty")
+
     }
     //返回信息
     response.code = "none";
