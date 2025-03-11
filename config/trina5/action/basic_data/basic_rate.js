@@ -58,10 +58,11 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
                  }
                 self.put("equipment",row.equipment);
                 self.put("equipment_id",row.equipment_id); 
+                self.put("basic_rate_id",rateList.id);//主键关联
                 totleMap.put("equipment", row.equipment);
                 totleMap.put("equipment_id", row.equipment_id);
                 if(self.cost_type=="目的港拖车单票"){
-                    if (lineMap.get("目的港拖车单票").cost_type!=self.cost_type) {
+                    if (lineMap.get("目的港拖车单票")==null) {
                         totleMap.put("dest_trailer_per", self.price);
                         lineInsertL.add(self);
                     }else { 
@@ -74,7 +75,7 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
                 }
                
              if(self.cost_type=="目的港拖车单价"){  
-                if (lineMap.get("目的港拖车单价").cost_type!=self.cost_type) {
+                if (lineMap.get("目的港拖车单价")==null) {
                     totleMap.put("dest_trailer_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -86,7 +87,7 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
                 }
               }
               if(self.cost_type=="目的港单票费用"){  
-                if (lineMap.get("目的港单票费用").cost_type!=self.cost_type) {
+                if (lineMap.get("目的港单票费用")==null) {
                     totleMap.put("dest_per_bl", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -99,7 +100,7 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
              }
     
              if(self.cost_type=="目的港单柜费用"){  
-                if (lineMap.get("目的港单柜费用").cost_type!=self.cost_type) {
+                if (lineMap.get("目的港单柜费用")==null) {
                     totleMap.put("dest_per_container", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -185,11 +186,12 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                     throw "币种["+self.currency+"]基础数据不存在";
                  } 
                 self.put("equipment",row.equipment);
-                self.put("equipment_id",row.equipment_id);   
+                self.put("equipment_id",row.equipment_id);  
+                self.put("basic_rate_id",rateList.id);//主键关联 
                 totleMap.put("equipment", row.equipment);
                 totleMap.put("equipment_id", row.equipment_id);          
                 if(self.cost_type=="海运费单价"){
-                    if (lineMap.get("海运费单价").cost_type!=self.cost_type) {
+                    if (lineMap.get("海运费单价")==null) {
                         totleMap.put("sea_container_fees", self.price);
                         lineInsertL.add(self);
                     }else { 
@@ -202,7 +204,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                 }
                
              if(self.cost_type=="海运单票费用"){  
-                if (lineMap.get("海运单票费用").cost_type!=self.cost_type) {
+                if (lineMap.get("海运单票费用")==null) {
                     totleMap.put("sea_vote_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -214,7 +216,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                 }
               }
               if(self.cost_type=="空运费"){  
-                if (lineMap.get("空运费").cost_type!=self.cost_type) {
+                if (lineMap.get("空运费")==null) {
                     totleMap.put("air_unit_price", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -227,7 +229,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
              }
     
              if(self.cost_type=="空运单票费用"){  
-                if (lineMap.get("空运单票费用").cost_type!=self.cost_type) {
+                if (lineMap.get("空运单票费用")==null) {
                     totleMap.put("air_single_vote", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -240,7 +242,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
              }
             
              if(self.cost_type=="国际陆运单柜费用"){  
-                if (lineMap.get("国际陆运单柜费用").cost_type!=self.cost_type) {
+                if (lineMap.get("国际陆运单柜费用")==null) {
                     totleMap.put("land_unit_price", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -253,7 +255,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
              }
     
              if(self.cost_type=="国际陆运单票费用"){  
-                if (lineMap.get("国际陆运单票费用").cost_type!=self.cost_type) {
+                if (lineMap.get("国际陆运单票费用")==null) {
                     totleMap.put("land_single_vote", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -266,7 +268,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
             }
     
             if(self.cost_type=="国际铁路单柜费用"){  
-                if (lineMap.get("国际铁路单柜费用").cost_type!=self.cost_type) {
+                if (lineMap.get("国际铁路单柜费用")==null) {
                     totleMap.put("rail_unit_price", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -279,7 +281,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
             }
     
             if(self.cost_type=="国际铁路单票费用"){  
-                if (lineMap.get("国际铁路单票费用").cost_type!=self.cost_type) {
+                if (lineMap.get("国际铁路单票费用")==null) {
                     totleMap.put("rail_single_vote", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -292,7 +294,7 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
             }
     
             if(self.cost_type=="操作费"){  
-                if (lineMap.get("操作费").cost_type!=self.cost_type) {
+                if (lineMap.get("操作费")==null) {
                     totleMap.put("operation_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -382,11 +384,12 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                     throw "币种["+self.currency+"]基础数据不存在";
                  }
                 self.put("equipment",row.equipment);
-                self.put("equipment_id",row.equipment_id);  
+                self.put("equipment_id",row.equipment_id); 
+                self.put("basic_rate_id",rateList.id);//主键关联 
                 totleMap.put("equipment", row.equipment);
                 totleMap.put("equipment_id", row.equipment_id);             
                 if(self.cost_type=="报关费"){
-                    if (lineMap.get("报关费").cost_type!=self.cost_type) {
+                    if (lineMap.get("报关费")==null) {
                         totleMap.put("customs_charges", self.price);
                         lineInsertL.add(self);
                     }else { 
@@ -399,7 +402,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
                
              if(self.cost_type=="THC"){  
-                if (lineMap.get("THC").cost_type!=self.cost_type) {
+                if (lineMap.get("THC")==null) {
                     totleMap.put("thc", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -411,7 +414,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
               }
               if(self.cost_type=="订舱费"){  
-                if (lineMap.get("订舱费").cost_type!=self.cost_type) {
+                if (lineMap.get("订舱费")==null) {
                     totleMap.put("booking_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -424,7 +427,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
              }
     
              if(self.cost_type=="文件费"){  
-                if (lineMap.get("文件费").cost_type!=self.cost_type) {
+                if (lineMap.get("文件费")==null) {
                     totleMap.put("doc_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -437,7 +440,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
              }
             
              if(self.cost_type=="封志"){  
-                if (lineMap.get("封志").cost_type!=self.cost_type) {
+                if (lineMap.get("封志")==null) {
                     totleMap.put("seal_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -450,7 +453,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
              }
     
              if(self.cost_type=="VGM"){  
-                if (lineMap.get("VGM").cost_type!=self.cost_type) {
+                if (lineMap.get("VGM")==null) {
                     totleMap.put("vgm", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -463,7 +466,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
             }
     
             if(self.cost_type=="舱单费"){  
-                if (lineMap.get("舱单费").cost_type!=self.cost_type) {
+                if (lineMap.get("舱单费")==null) {
                     totleMap.put("manifest_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -476,7 +479,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
             }
     
             if(self.cost_type=="安保费"){  
-                if (lineMap.get("安保费").cost_type!=self.cost_type) {
+                if (lineMap.get("安保费")==null) {
                     totleMap.put("security_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -489,7 +492,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
             }
     
             if(self.cost_type=="港杂费"){  
-                if (lineMap.get("港杂费").cost_type!=self.cost_type) {
+                if (lineMap.get("港杂费")==null) {
                     totleMap.put("port_charges", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -502,7 +505,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
             }
     
             if(self.cost_type=="进场费"){  
-                if (lineMap.get("进场费").cost_type!=self.cost_type) {
+                if (lineMap.get("进场费")==null) {
                     totleMap.put("slotting_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -514,7 +517,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
             }
             if(self.cost_type=="单柜费用"){  
-                if (lineMap.get("单柜费用").cost_type!=self.cost_type) {
+                if (lineMap.get("单柜费用")==null) {
                     totleMap.put("per_container_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -526,7 +529,7 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                 }
             }
             if(self.cost_type=="单票费用"){  
-                if (lineMap.get("单票费用").cost_type!=self.cost_type) {
+                if (lineMap.get("单票费用")==null) {
                     totleMap.put("per_vote_fees", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -618,9 +621,11 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         lines.forEach(function(self){  
             if(cyNewlist.indexOf(self.currency) === -1){
                 throw "币种["+self.currency+"]基础数据不存在";
-             }              
+             } 
+             self.put("cost_type","内陆运费")
+             self.put("basic_rate_id",rateList.id);//主键关联             
             if(self.equipment=="20GP"){
-                if (lineMap.get("20GP").equipment!=self.equipment) {
+                if (lineMap.get("20GP")==null) {
                     totleMap.put("20gp", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -633,7 +638,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
             }
            
          if(self.equipment=="20DC"){  
-            if (lineMap.get("20DC").equipment!=self.equipment) {
+            if (lineMap.get("20DC")==null) {
                 totleMap.put("20dc", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -645,7 +650,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
             }
           }
           if(self.equipment=="20OT"){  
-            if (lineMap.get("20OT").equipment!=self.equipment) {
+            if (lineMap.get("20OT")==null) {
                 totleMap.put("20ot", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -658,7 +663,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
          }
 
          if(self.equipment=="20RF"){  
-            if (lineMap.get("20RF").equipment!=self.equipment) {
+            if (lineMap.get("20RF")==null) {
                 totleMap.put("20rf", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -671,7 +676,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
          }
         
          if(self.equipment=="20FR"){  
-            if (lineMap.get("20FR").equipment!=self.equipment) {
+            if (lineMap.get("20FR")==null) {
                 totleMap.put("20fr", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -683,7 +688,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
             }
          }
          if(self.equipment=="40GP"){  
-            if (lineMap.get("40GP").equipment!=self.equipment) {
+            if (lineMap.get("40GP")==null) {
                 totleMap.put("40gp", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -696,7 +701,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         }
 
         if(self.equipment=="40DC"){  
-            if (lineMap.get("40DC").equipment!=self.equipment) {
+            if (lineMap.get("40DC")==null) {
                 totleMap.put("40dc", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -709,7 +714,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         }
 
         if(self.equipment=="40HC"){  
-            if (lineMap.get("40HC").equipment!=self.equipment) {
+            if (lineMap.get("40HC")==null) {
                 totleMap.put("40hc", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -722,7 +727,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         }
 
         if(self.equipment=="40RF"){  
-            if (lineMap.get("40RF").equipment!=self.equipment) {
+            if (lineMap.get("40RF")==null) {
                 totleMap.put("40rf", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -735,7 +740,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         }
 
         if(self.equipment=="40RH"){  
-            if (lineMap.get("40RH").equipment!=self.equipment) {
+            if (lineMap.get("40RH")==null) {
                 totleMap.put("40rh", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -747,7 +752,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
             }
         }
         if(self.equipment=="40OT"){  
-            if (lineMap.get("40OT").equipment!=self.equipment) {
+            if (lineMap.get("40OT")==null) {
                 totleMap.put("40ot", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -759,7 +764,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
             }
         }
         if(self.equipment=="40FR"){  
-            if (lineMap.get("40FR").equipment!=self.equipment) {
+            if (lineMap.get("40FR")==null) {
                 totleMap.put("40fr", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -771,7 +776,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
             }
         }
         if(self.equipment=="45GP"){  
-            if (lineMap.get("45GP").equipment!=self.equipment) {
+            if (lineMap.get("45GP")==null) {
                 totleMap.put("45gp", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -783,7 +788,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
             }
         }
         if(self.equipment=="45HC"){ 
-            if (lineMap.get("45HC").equipment!=self.equipment) {
+            if (lineMap.get("45HC")==null) {
                 totleMap.put("45hc", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -796,7 +801,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         }
 
         if(self.equipment=="45RF"){  
-            if (lineMap.get("45RF").equipment!=self.equipment) {
+            if (lineMap.get("45RF")==null) {
                 totleMap.put("45rf", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -809,7 +814,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         }
 
         if(self.equipment=="45RH"){  
-            if (lineMap.get("45RH").equipment!=self.equipment) {
+            if (lineMap.get("45RH")==null) {
                 totleMap.put("45rh", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -822,7 +827,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         }
 
         if(self.equipment=="LCL"){  
-            if (lineMap.get("LCL").equipment!=self.equipment) {
+            if (lineMap.get("LCL")==null) {
                 totleMap.put("lcl", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -835,7 +840,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         }
 
         if(self.equipment=="AIR"){  
-            if (lineMap.get("AIR").equipment!=self.equipment) {
+            if (lineMap.get("AIR")==null) {
                 totleMap.put("air", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -848,7 +853,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
         }
 
         if(self.equipment=="框架箱"){  
-            if (lineMap.get("框架箱").equipment!=self.equipment) {
+            if (lineMap.get("框架箱")==null) {
                 totleMap.put("large", self.price);
                 lineInsertL.add(self);
             }else { 
@@ -944,9 +949,11 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             lines.forEach(function(self){   
                 if(cyNewlist.indexOf(self.currency) === -1){
                     throw "币种["+self.currency+"]基础数据不存在";
-                 }             
+                 }   
+                 self.put("cost_type","单车运费") 
+                 self.put("basic_rate_id",rateList.id);//主键关联         
                 if(self.equipment=="4M2平板"){
-                    if (lineMap.get("4M2平板").equipment!=self.equipment) {
+                    if (lineMap.get("4M2平板")==null) {
                         totleMap.put("4m2_flat", self.price);
                         lineInsertL.add(self);
                     }else { 
@@ -959,7 +966,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                 }
                
              if(self.equipment=="6M8平板"){  
-                if (lineMap.get("6M8平板").equipment!=self.equipment) {
+                if (lineMap.get("6M8平板")==null) {
                     totleMap.put("6m8_flat", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -971,7 +978,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                 }
               }
               if(self.equipment=="9M6平板"){  
-                if (lineMap.get("9M6平板").equipment!=self.equipment) {
+                if (lineMap.get("9M6平板")==null) {
                     totleMap.put("9m6_flat", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -984,7 +991,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
              }
 
              if(self.equipment=="13M平板"){  
-                if (lineMap.get("13M平板").equipment!=self.equipment) {
+                if (lineMap.get("13M平板")==null) {
                     totleMap.put("13m_flat", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -997,7 +1004,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
              }
             
              if(self.equipment=="13M75平板"){  
-                if (lineMap.get("13M75平板").equipment!=self.equipment) {
+                if (lineMap.get("13M75平板")==null) {
                     totleMap.put("13m75_flat", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1010,7 +1017,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
              }
 
              if(self.equipment=="17M5平板"){  
-                if (lineMap.get("17M5平板").equipment!=self.equipment) {
+                if (lineMap.get("17M5平板")==null) {
                     totleMap.put("17m5_flat", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1023,7 +1030,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="4M2厢车"){  
-                if (lineMap.get("4M2厢车").equipment!=self.equipment) {
+                if (lineMap.get("4M2厢车")==null) {
                     totleMap.put("4m2_box", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1036,7 +1043,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="6M8厢车"){  
-                if (lineMap.get("6M8厢车").equipment!=self.equipment) {
+                if (lineMap.get("6M8厢车")==null) {
                     totleMap.put("6m8_box", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1049,7 +1056,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="9M6厢车"){  
-                if (lineMap.get("9M6厢车").equipment!=self.equipment) {
+                if (lineMap.get("9M6厢车")==null) {
                     totleMap.put("9m6_box", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1062,7 +1069,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="13M厢车"){  
-                if (lineMap.get("13M厢车").equipment!=self.equipment) {
+                if (lineMap.get("13M厢车")==null) {
                     totleMap.put("13m_box", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1074,7 +1081,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                 }
             }
             if(self.equipment=="16M5厢车"){  
-                if (lineMap.get("16M5厢车").equipment!=self.equipment) {
+                if (lineMap.get("16M5厢车")==null) {
                     totleMap.put("16m5_box", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1086,7 +1093,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                 }
             }
             if(self.equipment=="17M5厢车"){  
-                if (lineMap.get("17M5厢车").equipment!=self.equipment) {
+                if (lineMap.get("17M5厢车")==null) {
                     totleMap.put("17m5_box", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1098,7 +1105,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                 }
             }
             if(self.equipment=="6M8飞翼"){  
-                if (lineMap.get("6M8飞翼").equipment!=self.equipment) {
+                if (lineMap.get("6M8飞翼")==null) {
                     totleMap.put("6m8_wing", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1110,7 +1117,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                 }
             }
             if(self.equipment=="9M6飞翼"){ 
-                if (lineMap.get("9M6飞翼").equipment!=self.equipment) {
+                if (lineMap.get("9M6飞翼")==null) {
                     totleMap.put("9m6_wing", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1123,7 +1130,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="13M飞翼"){  
-                if (lineMap.get("13M飞翼").equipment!=self.equipment) {
+                if (lineMap.get("13M飞翼")==null) {
                     totleMap.put("13m_wing", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1136,7 +1143,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="16M5飞翼"){  
-                if (lineMap.get("16M5飞翼").equipment!=self.equipment) {
+                if (lineMap.get("16M5飞翼")==null) {
                     totleMap.put("16m5_wing", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1149,7 +1156,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="17M5飞翼"){  
-                if (lineMap.get("17M5飞翼").equipment!=self.equipment) {
+                if (lineMap.get("17M5飞翼")==null) {
                     totleMap.put("17m5_wing", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1162,7 +1169,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="4M2危化品车"){  
-                if (lineMap.get("4M2危化品车").equipment!=self.equipment) {
+                if (lineMap.get("4M2危化品车")==null) {
                     totleMap.put("4m2_danger", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1175,7 +1182,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="6M8危化品车"){  
-                if (lineMap.get("6M8危化品车").equipment!=self.equipment) {
+                if (lineMap.get("6M8危化品车")==null) {
                     totleMap.put("6m8_danger", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1188,7 +1195,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="6M8恒温车"){  
-                if (lineMap.get("6M8恒温车").equipment!=self.equipment) {
+                if (lineMap.get("6M8恒温车")==null) {
                     totleMap.put("6m8_ct", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1202,7 +1209,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="9M6恒温车"){  
-                if (lineMap.get("9M6恒温车").equipment!=self.equipment) {
+                if (lineMap.get("9M6恒温车")==null) {
                     totleMap.put("9m6_ct", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1215,7 +1222,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="配载"){  
-                if (lineMap.get("配载").equipment!=self.equipment) {
+                if (lineMap.get("配载")==null) {
                     totleMap.put("stowage", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1228,7 +1235,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="公路按托"){  
-                if (lineMap.get("公路按托").equipment!=self.equipment) {
+                if (lineMap.get("公路按托")==null) {
                     totleMap.put("gl_pallet", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1241,7 +1248,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="公铁按托"){  
-                if (lineMap.get("公铁按托").equipment!=self.equipment) {
+                if (lineMap.get("公铁按托")==null) {
                     totleMap.put("gt_pallet", self.price);
                     lineInsertL.add(self);
                 }else { 
@@ -1254,7 +1261,7 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
             }
 
             if(self.equipment=="公水按托"){ 
-                if (lineMap.get("公水按托").equipment!=self.equipment) {
+                if (lineMap.get("公水按托")==null) {
                     totleMap.put("gs_pallet", self.price);
                     lineInsertL.add(self);
                 }else { 
