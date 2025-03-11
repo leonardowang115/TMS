@@ -7,6 +7,12 @@
 actions.tm_international_dest_port_rate_import_ac = function ($, namespace, request, response) {
     logger.info("===================开始执行》国际目的港费用导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
+      //====查询一次币种,放入map对比====
+      var cyNewlist = common.arrayList();
+      var cyList = $.queryService.select("rate_currency").findAll();
+      cyList.forEach(function(cy){
+         cyNewlist.add(cy.code);
+      });
     //对数据进行循环操作
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
@@ -20,6 +26,9 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
           var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际目的港费用").find();
         if(rateList ==null){ 
             lines.forEach(function(aux){
+                if(cyNewlist.indexOf(aux.currency) === -1){
+                    throw "币种["+aux.currency+"]基础数据不存在";
+                 }
                 aux.put("equipment",row.equipment);
                 aux.put("equipment_id",row.equipment_id);
                 if(aux.cost_type == "目的港拖车单票"){ 
@@ -44,6 +53,9 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
             })
            //更新明细数据
             lines.forEach(function(self){    
+                if(cyNewlist.indexOf(self.currency) === -1){
+                    throw "币种["+self.currency+"]基础数据不存在";
+                 }
                 self.put("equipment",row.equipment);
                 self.put("equipment_id",row.equipment_id); 
                 totleMap.put("equipment", row.equipment);
@@ -122,6 +134,12 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
 actions.tm_international_transport_rate_import_ac = function ($, namespace, request, response) {
     logger.info("===================开始执行》国际运费(海陆空)导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
+      //====查询一次币种,放入map对比====
+      var cyNewlist = common.arrayList();
+      var cyList = $.queryService.select("rate_currency").findAll();
+      cyList.forEach(function(cy){
+         cyNewlist.add(cy.code);
+      });
     //对数据进行循环操作
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
@@ -135,6 +153,9 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
           var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际运费(海、陆、空)").find();
         if(rateList ==null){ 
             lines.forEach(function(aux){
+                if(cyNewlist.indexOf(aux.currency) === -1){
+                    throw "币种["+aux.currency+"]基础数据不存在";
+                 }
                 aux.put("equipment",row.equipment);
                 aux.put("equipment_id",row.equipment_id);
                 if(aux.cost_type == "海运费单价"){ row.put("sea_container_fees", aux.price)
@@ -159,7 +180,10 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
                lineMap.put(aux.cost_type,aux);
             })
            //更新明细数据
-            lines.forEach(function(self){    
+            lines.forEach(function(self){   
+                if(cyNewlist.indexOf(self.currency) === -1){
+                    throw "币种["+self.currency+"]基础数据不存在";
+                 } 
                 self.put("equipment",row.equipment);
                 self.put("equipment_id",row.equipment_id);   
                 totleMap.put("equipment", row.equipment);
@@ -304,6 +328,12 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
 actions.tm_international_port_rate_search_ac = function ($, namespace, request, response) {
     logger.info("===================开始执行》国际起运港港杂费导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
+      //====查询一次币种,放入map对比====
+      var cyNewlist = common.arrayList();
+      var cyList = $.queryService.select("rate_currency").findAll();
+      cyList.forEach(function(cy){
+         cyNewlist.add(cy.code);
+      });
     //对数据进行循环操作
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
@@ -317,6 +347,9 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
           var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际起运港港杂费").find();
           if(rateList ==null){
                 lines.forEach(function(aux){
+                    if(cyNewlist.indexOf(aux.currency) === -1){
+                        throw "币种["+aux.currency+"]基础数据不存在";
+                     }
                     aux.put("equipment",row.equipment);
                     aux.put("equipment_id",row.equipment_id);
                     if(aux.cost_type == "报关费"){ row.put("customs_charges", aux.price)
@@ -345,6 +378,9 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
             })
            //更新明细数据
             lines.forEach(function(self){  
+                if(cyNewlist.indexOf(self.currency) === -1){
+                    throw "币种["+self.currency+"]基础数据不存在";
+                 }
                 self.put("equipment",row.equipment);
                 self.put("equipment_id",row.equipment_id);  
                 totleMap.put("equipment", row.equipment);
@@ -526,6 +562,12 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
 actions.tm_international_trailer_rate_import_ac = function ($, namespace, request, response) {
     logger.info("===================开始执行》国际拖车费率导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
+      //====查询一次币种,放入map对比====
+      var cyNewlist = common.arrayList();
+      var cyList = $.queryService.select("rate_currency").findAll();
+      cyList.forEach(function(cy){
+         cyNewlist.add(cy.code);
+      });
     //对数据进行循环操作
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
@@ -539,6 +581,9 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
       var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际拖车费率").find();
       if(rateList ==null){
         lines.forEach(function(aux){
+            if(cyNewlist.indexOf(aux.currency) === -1){
+                throw "币种["+aux.currency+"]基础数据不存在";
+             }
             aux.put("cost_type","内陆运费")
             if(aux.equipment == "20GP"){ row.put("20gp", aux.price)
             }else if(aux.equipment == "20DC"){ row.put("20dc", aux.price)
@@ -570,7 +615,10 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
            lineMap.put(aux.equipment,aux);
         })
        //更新明细数据
-        lines.forEach(function(self){                
+        lines.forEach(function(self){  
+            if(cyNewlist.indexOf(self.currency) === -1){
+                throw "币种["+self.currency+"]基础数据不存在";
+             }              
             if(self.equipment=="20GP"){
                 if (lineMap.get("20GP").equipment!=self.equipment) {
                     totleMap.put("20gp", self.price);
@@ -834,6 +882,12 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
 actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, response) {
     logger.info("===================开始执行》国内陆运费率导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行    
+      //====查询一次币种,放入map对比====
+      var cyNewlist = common.arrayList();
+      var cyList = $.queryService.select("rate_currency").findAll();
+      cyList.forEach(function(cy){
+         cyNewlist.add(cy.code);
+      });
     //对数据进行循环操作
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
@@ -847,6 +901,9 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
       var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国内陆运费率").find();
        if(rateList ==null){
             lines.forEach(function(aux){
+                if(cyNewlist.indexOf(aux.currency) === -1){
+                    throw "币种["+aux.currency+"]基础数据不存在";
+                 }
                 aux.put("cost_type","单车运费")
                 if(aux.equipment == "4M2平板"){  row.put("4m2_flat", aux.price)
                 }else if(aux.equipment == "6M8平板"){ row.put("6m8_flat", aux.price)
@@ -884,7 +941,10 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                lineMap.put(aux.equipment,aux);
             })
            //更新明细数据
-            lines.forEach(function(self){                
+            lines.forEach(function(self){   
+                if(cyNewlist.indexOf(self.currency) === -1){
+                    throw "币种["+self.currency+"]基础数据不存在";
+                 }             
                 if(self.equipment=="4M2平板"){
                     if (lineMap.get("4M2平板").equipment!=self.equipment) {
                         totleMap.put("4m2_flat", self.price);
