@@ -275,7 +275,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     }*/
 
     // 发送发货通知反馈接口
-    common.tm_shipping_advice_transport_feedback_send($,rows,"","booking_commission","",common.now());
+    //common.tm_shipping_advice_transport_feedback_send($,rows,"","booking_commission","",common.now());
 
     //返回信息
     response.code = "none";
@@ -1158,9 +1158,9 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         // 发送发货通知反馈接口
         if (aux.bl_event_code == "customs_clearance") {
             // 清关完成取清关完成时间
-            common.tm_shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",aux.actual_clearance_time);
+            //common.tm_shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",aux.actual_clearance_time);
         }else {
-            common.tm_shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",common.now());
+            //common.tm_shipping_advice_transport_feedback_send($,rows,"",aux.bl_event_code,"",common.now());
         }
 
     }
