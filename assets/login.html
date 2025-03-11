@@ -133,8 +133,12 @@
       document.querySelector('#login-btn').addEventListener('click', evt => {
         login(vm)
       })
-      document.querySelector('#sso-login-btn').addEventListener('click', evt => {
-        window.location.href = 'https://otmuat.trinasolar.com/handler/authorize';
+      document.querySelector('#sso-login-btn').addEventListener('click', () => {
+        var hostName = window.location.hostname;
+        var redirectUrl = "https://"+hostName+"/handler/am-authorize";
+        // window.location.href = 'https://otmuat.trinasolar.com/handler/am-authorize';
+        // window.location.replace("https://otmuat.trinasolar.com/handler/am-authorize");
+        window.open(redirectUrl);
       })
     }
 
