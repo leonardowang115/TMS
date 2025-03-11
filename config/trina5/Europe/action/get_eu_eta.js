@@ -17,9 +17,9 @@ tasks.getEuOrderEtaTask = function ($, taskContext, args) {
     var code = returnMap.result.code;
     var msg = returnMap.result.msg;
     var data = returnMap.result.data;
-    // logmsg("=========code=============" + code);
-    // logmsg("=========msg=============" + msg);
-    // logmsg("=========data=============" + data);
+    logmsg("=========code=============" + code);
+    logmsg("=========msg=============" + msg);
+    logmsg("=========data=============" + data);
     if (code == '200' && !common.isNullOrEmpty(data) && data.length > 0) {
       //中间表插表处理
       var deleteSql = "delete from tri_eu_eta_table";
