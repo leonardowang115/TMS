@@ -450,6 +450,8 @@ common.tm_inland_generate_shipment=function ($,row) {
             common.generate_lw_pod($,shipment_list)
         }
     }
+    //生成运单明细shipment_no,shipment_map.id,row.dest_location_id
+    common.tm_generate_shipment_line($,row.id,shipment_map)
     if(row.execute_bu=='CMBU'){
         try {
             var shipment_id_list = common.arrayList()
@@ -466,18 +468,16 @@ common.tm_inland_generate_shipment=function ($,row) {
         try {
             var shipmentZjListId = common.arrayList()
             shipment_list.forEach(function (shipment) {
-                    shipmentZjListId.add(shipment.id)
+                shipmentZjListId.add(shipment.id)
             })
             var shipmentZjIn = $.queryService.select("tm_shipment").in("id", shipmentZjListId).findAll()
-             //===循环处理车次信息====
-             common.loading_plan_to_wms ($,  shipmentZjIn, "I");
+            //===循环处理车次信息====
+            common.loading_plan_to_wms ($,  shipmentZjIn, "I");
         } catch (e) {
             logmsg("====支架调用装车计划接口报错为"+e)
         }
 
     }
-    //生成运单明细shipment_no,shipment_map.id,row.dest_location_id
-    common.tm_generate_shipment_line($,row.id,shipment_map)
 
 }
 //构造运单的公共方法
@@ -682,6 +682,10 @@ common.tm_oversea_generate_shipment=function ($,row) {
     }
     logmsg("======生成的国际运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
+    shipment_list.forEach(function (shipment){
+        //生成运单明细shipment.shipment_no,shipment.id,shipment.dest_location_id
+        common.tm_generate_shipment_line($,row.id,shipment)
+    })
     if(row.execute_bu=='CMBU'){
         try {
             var shipment_id_list = common.arrayList()
@@ -714,10 +718,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
         }
 
     }
-    shipment_list.forEach(function (shipment){
-        //生成运单明细shipment.shipment_no,shipment.id,shipment.dest_location_id
-        common.tm_generate_shipment_line($,row.id,shipment)
-    })
+
 }
 //国际运单体公共方法
 common.tm_generate_oversea_shipment_body=function ($,row) {
