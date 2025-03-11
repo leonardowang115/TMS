@@ -51,11 +51,16 @@ httpHandlers.srm_to_tms_rate= {
             if(common.isNullOrEmptyNew(row.rateName)){   throw "费用类型不能为空"; }
             //不同费率，不同必填项判断=====
             common.srm_rate_check_empty($, row, mjMap);//为空判断公共方法
-            
+             //查询箱型
+             var equipmentId;
+             var boxCar = $.queryService.select("md_equipment").eq("code",row.equipment).findAll("id","code","name");
+             if(boxCar.size()==0){
+                 throw "箱/车型["+row.equipment+"]基础数据不存在";
+             }
             //====明细数据=====
              DataList.forEach(function(lin){
                 //=====调用公共方法把明细价格，放入头表====
-               common.srm_update_basic_rate($, lin, mjMap, row.rateName, gkMap);
+               common.srm_update_basic_rate($, lin, mjMap, row.rateName, gkMap, boxCar);
             });
           var effectiveDate = row.effectiveDate+" 00:00:00";
           var expirationDate = row.expirationDate+" 00:00:00";
@@ -69,12 +74,7 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("effective_date",row.effectiveDate==null?"":common.parseDateTime(effectiveDate, "yyyy/MM/dd HH:mm:ss"));//生效时间
             gkMap.put("expiration_date",row.expirationDate==null?"":common.parseDateTime(expirationDate, "yyyy/MM/dd HH:mm:ss"));//失效时间
             gkMap.put("shipowner",common.isNullOrEmptyNew(row.shipowner)==true?"":row.shipowner);//船公司
-            //查询箱型
-            var equipmentId;
-            var boxCar = $.queryService.select("md_equipment").eq("code",row.equipment).findAll("id");
-            if(boxCar.size()==0){
-                throw "箱/车型["+row.equipment+"]基础数据不存在";
-            }
+           
             equipmentId=boxCar.get(0).id;
             gkMap.put("equipment_id",equipmentId);//车型/箱型ID
             gkMap.put("equipment",row.equipment);//车型/箱型
@@ -104,7 +104,7 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("goods_unit",common.isNullOrEmptyNew(row.goodsUnit)==true?"":row.goodsUnit);//单位
             gkMap.put("number",common.isNullOrEmptyNew(row.number)==true?0:row.number);//需求数量
             gkMap.put("quotation_description",common.isNullOrEmptyNew(row.quotationEscription)==true?"":row.quotationEscription);//报价说明
-            gkMap.put("remark",row.remark);//备注
+            gkMap.put("remark",common.isNullOrEmptyNew(row.remark)==true?"":row.remark);//备注
             gkMap.put("rate_name",row.rateName);//类型
             gkMap.put("rate_status",row.rateStatus);//费率状态
             gkMap.put("attribute1",common.isNullOrEmptyNew(row.attribute1)==true?"":row.attribute1);//备用字段1
@@ -273,20 +273,28 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
          throw "失效时间不能为空";
       }else if(common.isNullOrEmptyNew(map.executeBu)){
          throw "事业部不能为空";
-      }else if(common.isNullOrEmptyNew(map.quotationForm)){
-         throw "报价方式不能为空"
       }else if(common.isNullOrEmptyNew(map.rateStatus)){
          throw "费率状态不能为空";
       }
       if(common.isNullOrEmptyNew(map.equipment)){
          throw "箱/车型不能为空";
        }
+       //有就效验，无则不要效验
+       if(!common.isNullOrEmptyNew(map.channel)){
+         if(map.channel!="DISTRIBUTION" || map.channel!="UTILITY" || map.channel!="COMMON"){
+            throw "销售类型错误,必须是DISTRIBUTION、UTILITY、COMMON"
+         }
+         //throw "销售类型不能为空";//DISTRIBUTION/UTILITY/COMMON
+      }else if(!common.isNullOrEmptyNew(map.quotationForm)){
+         if(map.quotationForm!="物流招标" || map.quotationForm!="物流询价" || map.quotationForm!="物流竞价"){
+            throw "销售类型错误,必须是物流招标、物流询价、物流竞价"
+         }
+          //throw "报价方式不能为空"//物流招标\询价\竞价
+      }
       //====非公共，单独判断部分=====
       if(map.rateName== mjMap.get("国内陆运费率")){
           if(common.isNullOrEmptyNew(map.isHighspeed)){
             throw "是否高速不能为空";
-         }else if(common.isNullOrEmptyNew(map.channel)){
-            throw "销售类型不能为空";
          }
          //始发地、始发地城市、始发地区县、目的地、目的地城市、目的地区县，不能同时为空
          if(common.isNullOrEmptyNew(map.sourceLocationName) && common.isNullOrEmptyNew(map.sourceLocationCity) &&
@@ -348,9 +356,10 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
 
 
 //====查询明细数据，并把明细数据放入头表=====
-common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap) {
-
-   var code = common.isNullOrEmptyNew(map.costType)==true?map.equipment:map.costType;
+common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
+   var equipmentName = boxCar.size()==0?"":boxCar.get(0).code
+   var code = common.isNullOrEmptyNew(map.costType)==true?equipmentName:map.costType;
+ 
      //====非公共，单独判断部分=====
      if(rateName== mjMap.get("国内陆运费率")){
          if(code == "4M2平板"){   gkMap.put("4m2_flat", map.price)
