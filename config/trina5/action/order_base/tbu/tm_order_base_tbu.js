@@ -80,7 +80,9 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         }
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
-      
+      if(row.order_type.indexOf("国际")>=0){
+          common.set_rate_bs($,row.order_base_no)
+      }
      //写入明细表,根据车次查询托盘信息
      var length=0;var srmShipmentNo,srmBoxNo;
      dataList.forEach(function(aux){

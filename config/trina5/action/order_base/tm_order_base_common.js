@@ -3162,7 +3162,9 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("or_generate_source","ob");//运输订单生成来源
   // order_release_map.put("support_line",tmOrderBaseDataBase.support_line);//线路-弃用
   $.queryService.insert("tm_order_release",order_release_map);
-
+  if(tmOrderBaseDataBase.order_type.indexOf("国际")>=0){
+      common.set_rate_bs($,tmOrderBaseDataBase.order_base_no)
+  }
   var total_qty = 0;
   var total_pallets = 0;
   var total_w = 0;
@@ -4710,4 +4712,20 @@ tasks.shipping_advice_transport_feedback_task = function ($, taskContext, args) 
     } catch (e) {
         logmsg("发货通知反馈接口报错为"+e)
     }
+}
+//赋值运输订单上的按票计费标识字段
+common.set_rate_bs=function ($,order_base_no){
+    var or_list = $.queryService.select("tm_order_release").eq("order_base_no",order_base_no).findAll("is_rate_bs","id");
+    var count=0
+    if(or_list.size()>0){
+        or_list.forEach(function (or){
+            if(common.isNullOrEmpty(or.is_rate_bs) || or.is_rate_bs!='1'){
+                count++
+            }
+        })
+        if(count==or_list.length){
+            $.queryService.createUpdate("tm_order_release").eq("id",or_list[0].id).set("is_rate_bs","1").update()
+        }
+    }
+
 }
