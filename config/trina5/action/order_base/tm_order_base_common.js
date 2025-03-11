@@ -2853,7 +2853,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     /*if (tmOrderBaseLines[0].ac_set != tmOrderBaseLines[k].ac_set) {
       throw '勾选的明细数据中结算公司不一致，不能合并发放'
     }*/
-    if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].weight)) {
+    if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].net_weight)) {
           //'重量不能为空'
           throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoweight");
     }
