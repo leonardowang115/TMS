@@ -5,7 +5,7 @@ function logmsg(msg) {
 
 tasks.getEuOrderEtaTask = function ($, taskContext, args) {
   logmsg("=========定时获取四期基础订单的ETA=============");
-  var sql = "select orl.bl_no,orr.id,orr.order_no from tri_in_order_line orl left join tri_in_order orr on orl.order_id = orr.id where orr.lane_type in ('Inbound','direct') group by orl.bl_no,orr.id,orr.order_no"
+  var sql = "select orl.bl_no,orr.id,orr.order_no from tri_in_order_line orl left join tri_in_order orr on orl.order_id = orr.id where orr.lane_type in ('Inbound','direct','Outbound') group by orl.bl_no,orr.id,orr.order_no"
   var list = $.queryService.jdbcTemplate.queryForList(sql);
   if (list.length > 0) {
     var requestList = common.arrayList();
