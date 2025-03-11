@@ -105,17 +105,17 @@
   <choice category="multimodal_transport" seq="100" value="sixth_port" label="第六港" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="multimodal_transport" seq="100" value="interior" label="内装" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 报价形式 -->
-  <choice category="quotation_form" seq="100" value="1" label="招标" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="quotation_form" seq="100" value="2" label="询价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="quotation_form" seq="100" value="1" label="物流招标" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="quotation_form" seq="100" value="2" label="物流询价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="quotation_form" seq="100" value="3" label="约价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="quotation_form" seq="100" value="4" label="大表格" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="quotation_form" seq="100" value="5" label="指代" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="quotation_form" seq="100" value="6" label="竞价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="quotation_form" seq="100" value="6" label="物流竞价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="quotation_form" seq="100" value="7" label="商务谈判" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 报价形式CMBU专用 -->
-  <choice category="quotation_form_for_cmbu" seq="100" value="1" label="招标" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="quotation_form_for_cmbu" seq="100" value="2" label="询价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="quotation_form_for_cmbu" seq="100" value="3" label="竞价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="quotation_form_for_cmbu" seq="100" value="1" label="物流招标" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="quotation_form_for_cmbu" seq="100" value="2" label="物流询价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="quotation_form_for_cmbu" seq="100" value="6" label="物流竞价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="quotation_form_for_cmbu" seq="100" value="4" label="商务谈判" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 改单状态 -->
   <choice category="change_status" seq="100" value="none" label="否" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
