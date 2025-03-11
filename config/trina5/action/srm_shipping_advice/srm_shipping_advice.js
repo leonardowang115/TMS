@@ -200,10 +200,10 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
     var totleVolume=0,totleWeight=0;totlePlastic=0;
       //查询客户信息进行写入明细
        var customerDate =$.queryService.select("md_customer_query").eq("name", mian.customer_name).findAll();
-        //根据主表的批次+项目，查找装箱资料的数据，进行匹配添加
+        //查找装箱资料的数据，进行匹配添加
         lines.forEach(function(row){
-             // 因为存在为空的项目代码，暂时不效验项目代码。mian.project_code==row.project_code  && 
-              if(mian.batch_no==row.batch_no){
+             // 只要相同订单类型、未绑定的装箱资料表都允许添加 hss 20250311
+              if(mian.order_type==row.order_type){
                 logger.info("111====="+mian.project_code+"==="+row.project_code)
                 row.put("sale_notices_id",mian.id);
                 row.put("business_type",row.business_type);   
