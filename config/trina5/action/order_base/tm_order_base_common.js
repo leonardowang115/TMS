@@ -2098,7 +2098,7 @@ actions.tm_batch_update_new_ac_set_open = function($,namespace, request, respons
         rows[0].ac_set=""
         rows[0].gd_no=""
         rows[0].volume=""
-        rows[0].weight=""
+        rows[0].net_weight=""
         rows[0].sales_route=""
     }
     rows.forEach(function (row) {
@@ -2143,7 +2143,7 @@ actions.tmBatchUpdateNewAcSetPanelSubmit = function($,namespace, request, respon
     })
     var update_map=common.hashMap(
         "gd_no",BatchUpdateNewAcSetPanel.gd_no,
-        "weight",BatchUpdateNewAcSetPanel.weight,
+        "net_weight",BatchUpdateNewAcSetPanel.net_weight,
         "volume",BatchUpdateNewAcSetPanel.volume,
         "ac_set",BatchUpdateNewAcSetPanel.ac_set,
         "new_ac_set",BatchUpdateNewAcSetPanel.new_ac_set,
