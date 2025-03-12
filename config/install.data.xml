@@ -916,6 +916,10 @@
   <choice category="pricing_method" seq="100" value="按柜" label="按柜" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--调度方式（先添加承运商调度方式）-->
   <choice category="dispatch_type" seq="100" value="carrier" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pricing_method" seq="100" value="按柜" label="按柜" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--时效地理层级-->
+  <choice category="地理层级" seq="100" value="CITY" label="城市-城市" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -954,7 +958,8 @@
   <!-- 欧洲订单-->
   <event_handler namespace="in_order_line" event_name="MODEL_DELETE_BEFORE" handler="in_order_line_delete" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="in_bl_attachment_query" event_name="QUERY_UPDATE_AFTER" handler="in_bl_attachment_query_update_after" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-
+  <!--时效-->
+  <event_handler namespace="md_x_lane" event_name="MODEL_INSERT_BEFORE" handler="md_x_lane_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
 
   <!-- 定时任务 -->

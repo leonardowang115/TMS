@@ -252,6 +252,8 @@
             <item title="国际运费(海陆空)" link="/l/tm_international_transport_rate_search"/>
             <item title="国际目的港费用" link="/l/tm_international_dest_port_rate_search"/>
         </menu>
+        <item title="时效维护" link="/l/md_x_lane_search"/>
+
     </menu>
     <!--<menu title="系统管理" icon="list" order="10">
         <item title="用户管理" link="/l/userSearch"/>
