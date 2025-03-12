@@ -1196,13 +1196,14 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment){
             sl_map.put("customer_id",or_line.customer_id);//客户
             sl_map.put("customer",or_line.customer_name);//客户名称
             var budgetNumber =or_line.budget_number;
+
             if(or_line.execute_bu=='TBU'){
               sl_map.put("dest_location_id",or_line.dest_location_id);//收货地址
               //=========获取预算号==========
               //等于国际支架
               if(shipment.order_type.indexOf("国际")>=0){
                 //海运、空运、铁运业务
-                if(shipment.shipment_type=='3' || shipment.shipment_type=='5' || shipment.shipment_type=='5'){
+                if(shipment.shipment_type=='3' || shipment.shipment_type=='5' || shipment.shipment_type=='6'){
                     if(shipment.is_cq_pq == "1" ){
                         budgetNumber=budgetNumber+"_Sea"
                       }else{
@@ -1214,7 +1215,6 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment){
                 }
               }
             }
-              
             sl_map.put("dest_location_name",or_line.dest_location_name);
             sl_map.put("dest_location_description",or_line.dest_location_description);
             sl_map.put("dest_supplier_id",or_line.dest_supplier_id);//收货供应商
@@ -1230,7 +1230,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment){
             sl_map.put("packing_list_no",or_line.packing_list_no);//装箱单号
             sl_map.put("specification",or_line.specification);//规格
             sl_map.put("cost_center",or_line.cost_center);//成本中心
-            sl_map.put("budget_number",or_line.budget_number);//预算号
+            sl_map.put("budget_number",budgetNumber);//预算号
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();
