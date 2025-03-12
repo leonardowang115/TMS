@@ -1099,7 +1099,7 @@ actions.order_release_delete = function($,namespace, request, response) {
             }
           
               
-        }else if(row.or_generate_source=='input'){
+        }else if(row.data_source=='input'){
             //人工录入直接删除
         }else{
             //报错未知的数据来源

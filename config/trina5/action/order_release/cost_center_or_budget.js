@@ -32,16 +32,13 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                 //效验固定S0928是否维护基础数据
                  common.center_base_check($, checkList, dtMap.get("COPQ"));
                    
-                row.cost_center=dtMap.get("COPQ");//默认成本中心
-                row.put("cost_center_attribute",allCtMap.get(row.cost_center));//成本中心属性
-                logger.info("==="+row.cost_center)
+                row.cost_center=dtMap.get("COPQ");//默认成本中心            
             }else{
               //成本中心效验
                common.center_base_check($, checkList, row.cost_center);
-             
-              row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
             }
-          
+
+            row.put("cost_center_attribute",allCtMap.get(row.cost_center));//成本中心属性
             //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
             dataList.forEach(function(obl){
                 //预算号为空的情况
@@ -59,22 +56,19 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
             if(row.business_type=="售后业务"){
                 if(common.isNullOrEmpty(row.cost_center)){ 
                     //效验固定S0917是否维护基础数据
-                   common.center_base_check($, checkList, dtMap.get(row.business_type));
-                                    
+                   common.center_base_check($, checkList, dtMap.get(row.business_type));           
                     row.cost_center= dtMap.get(row.business_type);//默认成本中心
-                    row.put("cost_center_attribute",allCtMap.get(row.cost_center));//成本中心属性   
                 }else{
                     //成本中心效验
                     common.center_base_check($, checkList, row.cost_center);
-                
-                    row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
                 }
+                row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
                  //=======预算号:账套_GCS(TRACKER)_W
                  dataList.forEach(function(obl){
                     //预算号为空的情况
                     if(common.isNullOrEmpty(obl.budget_number)){
                         //如果账套、项目号其中换一个为空,预算号也为空，不报错
-                        if(!common.isNullOrEmpty(obl.ac_set) && !common.isNullOrEmpty(obl.project_code)){
+                        if(!common.isNullOrEmpty(obl.ac_set)){
                                 obl.budget_number=obl.ac_set+bmMap.get(row.business_type+row.cost_center);//获取配载默认预算号
                                 obl.cost_center=row.cost_center;
                         }
@@ -87,20 +81,17 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                     common.center_base_check($, checkList, dtMap.get(row.business_type));
                                       
                     row.cost_center=dtMap.get(row.business_type);//默认成本中心
-                    row.put("cost_center_attribute",allCtMap.get(row.cost_center));//成本中心属性   
                 }else{
                     //成本中心效验
                     common.center_base_check($, checkList, row.cost_center);
-                   
-                    row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
-                }
-
+                 }
+                row.put("cost_center_attribute",allCtMap.get(row.cost_center));//成本中心属性   
                 //=======预算号:账套_TWGM_B999_OH
                 dataList.forEach(function(obl){
                     //预算号为空的情况
                     if(common.isNullOrEmpty(obl.budget_number)){
                         //如果账套、项目号其中换一个为空,预算号也为空，不报错
-                        if(!common.isNullOrEmpty(obl.ac_set) && !common.isNullOrEmpty(obl.project_code)){
+                        if(!common.isNullOrEmpty(obl.ac_set)){
                                 obl.budget_number=obl.ac_set+bmMap.get(row.business_type+row.cost_center)
                                 obl.cost_center=row.cost_center;
                         }
@@ -120,14 +111,12 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                     common.center_base_check($, checkList, dtMap.get(row.business_type));
                                           
                     row.cost_center=dtMap.get(row.business_type);//默认成本中心
-                    row.put("cost_center_attribute",allCtMap.get(row.cost_center));//成本中心属性
                 }else{
                   //成本中心效验
                    common.center_base_check($, checkList, row.cost_center);
- 
-                   row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
-                }
-              
+                 }
+
+                row.put("cost_center_attribute",allCtMap.get(row.cost_center));//成本中心属性
                 //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
                 dataList.forEach(function(obl){
                     //预算号为空的情况
