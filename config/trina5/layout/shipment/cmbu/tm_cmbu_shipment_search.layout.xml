@@ -161,7 +161,7 @@
                 ]]>
             </attribute>
         </button>
-        <lw-button title="陆运调度信息导出" titleCode="button.tm_cmbu_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "tm_cmbu_shipment_search/dispatching_information_export" />
+        <lw-button title="陆运调度信息导出" titleCode="button.tm_cmbu_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" permission="tm_cmbu_shipment_search/dispatching_information_export"/>
         <button title="陆运调度信息导入" titleCode="button.tm_cmbu_shipment_search.dispatching_information_import" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_cmbu_shipment_search.refresh">
             <form use="lw-form">
                 <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
