@@ -56,10 +56,10 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.vehicle_demand", args, "默认内容");                   
         }
         
-        if(row.order_type!="国内组件" && row.order_type!="国内料件"){
+        /*if(row.order_type!="国内组件" && row.order_type!="国内料件"){
             var args= [number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_inland_order_release_import_ac.order_type", args, "默认内容");                   
-        }
+        }*/
         //根据车辆需求数生成订单数量
         for(var j=0 ;j < row.vehicle_demand; j++){
             var map = common.hashMap();
