@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_tbu_bpm_shipping_advice_search_head" title="BPM发货通知" use="lw-search-layout" query="tm_tbu_bpm_shipping_advice_query" pageLayout="tm_tbu_bpm_shipping_advice_page_main" keyFields="" loadData="true" afterPagingRawEvent="">
+<layout name="tm_tbu_bpm_shipping_advice_search_head" title="BPM发货通知" use="lw-search-layout" query="tm_tbu_bpm_shipping_advice_query" pageLayout="tm_tbu_bpm_shipping_advice_page_main" keyFields="shipping_advice_no,log_work_group,sales_area,business_type,order_type" loadData="true" afterPagingRawEvent="">
     <toolbar use="lw-search-form">
         <button title="发放" use="lw-button-group">
             <button title="按通知发放" use="lw-button-group-item" event="action" action="bpmSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_tbu_bpm_shipping_advice_search_head.refresh">
