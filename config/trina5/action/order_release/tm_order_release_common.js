@@ -463,21 +463,24 @@ common.tm_inland_generate_shipment=function ($,row) {
         } catch (e) {
             logmsg("====调用装车计划接口报错为"+e)
         }
-    }else if(row.execute_bu=='TBU' && row.data_source !="input" ){
-         common.generate_lw_pod($,shipment_list);//支架来源是人工导入的时候自动生成回单数据
-        //国内支架-生成运单时自动推送WMS(人工导入不推）
-        try {
-            var shipmentZjListId = common.arrayList()
-            shipment_list.forEach(function (shipment) {
-                shipmentZjListId.add(shipment.id)
-            })
-            var shipmentZjIn = $.queryService.select("tm_shipment").in("id", shipmentZjListId).findAll()
-            //===循环处理车次信息====
-            common.loading_plan_to_wms ($,  shipmentZjIn, "I");
-        } catch (e) {
-            logmsg("====支架调用装车计划接口报错为"+e)
+    }else if(row.execute_bu=='TBU'){
+        if( row.data_source =="input" ){
+            common.generate_lw_pod($,shipment_list);//支架来源是人工导入的时候自动生成回单数据
+        }else{
+            //国内支架-生成运单时自动推送WMS(人工导入不推）
+            try {
+                var shipmentZjListId = common.arrayList()
+                shipment_list.forEach(function (shipment) {
+                    shipmentZjListId.add(shipment.id)
+                })
+                var shipmentZjIn = $.queryService.select("tm_shipment").in("id", shipmentZjListId).findAll()
+                //===循环处理车次信息====
+                common.loading_plan_to_wms ($,  shipmentZjIn, "I");
+            } catch (e) {
+                logmsg("====支架调用装车计划接口报错为"+e)
+            }
         }
-
+    
     }
 
 }
