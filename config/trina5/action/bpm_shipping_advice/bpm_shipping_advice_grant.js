@@ -116,16 +116,7 @@ common.bpmCreateOrderBase=function ($,head,line) {
     }
     // 始发地
     logmsg("======始发地1"+line.source_location_name)
-    logmsg("======始发地2"+line.source_location_province)
-    logmsg("======始发地3"+line.source_location_city)
-    logmsg("======始发地4"+line.source_location_district)
-    logmsg("======始发地5"+line.source_location_detail)
-
-
-
     var source_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.source_location_name).findAll();
-    logmsg("======始发地6"+source_location_name_list)
-    logmsg("======始发地7"+source_location_name_list.length)
     if(source_location_name_list.length>0){
         if(source_location_name_list[0].province==line.source_location_province && source_location_name_list[0].city==line.source_location_city && source_location_name_list[0].district==line.source_location_district){
             order_base_map.put("source_location_id",line.source_location_name);  //始发地
