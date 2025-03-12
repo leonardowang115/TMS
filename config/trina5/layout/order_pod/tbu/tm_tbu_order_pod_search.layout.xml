@@ -25,10 +25,24 @@
             </attribute>
         </button>
           <button title="整单签收" use="lw-button" event="action"  action="tbu_pod_all_sign" titleCode="button.tm_tbu_order_pod_search.tbu_pod_all_sign" dialogSize="small" checkRequired="true" afterActionEvents="tm_tbu_order_pod_search.refresh" >
+             <attribute name="enabledJs">
+                    <![CDATA[
+                      var vis = true;
+                      var totle=0;
+                      var rows = $$.tm_tbu_order_pod_search.selection;
+                      rows.forEach(function(row){
+                        if(row.pod_count == row.sign_qty){
+                            totle +=1;
+                        }
+                      })
+                     if(totle>0){vis=false}
+                      vis;
+                    ]]>
+                </attribute>
             <lw-form datasetName="signDate">
-               <field colspan="10" name="time" title="签收时间"  use="lw-date"  type="datetime" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.time"/>
-               <field colspan="10" name="sign_status"  title="签收状态" use="lw-select"  category="sign_status"  ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.sign_status" required="true" dynamic="true" />
-               <field colspan="10" name="plan_qty"  title="应签收数量" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.plan_qty" enabledJs="false" dynamic="true" >
+               <field colspan="10" name="time" title="签收时间"  use="lw-date"  type="datetime" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.time"/>
+               <field colspan="10" name="sign_status"  title="签收状态" use="lw-select"  category="sign_status"  ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.sign_status" required="true" dynamic="true" />
+               <field colspan="10" name="plan_qty"  title="应签收数量" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.plan_qty" enabledJs="false" dynamic="true" >
                   <attribute name="defaultJs">
                     <![CDATA[
                      var qty=0;
@@ -40,7 +54,7 @@
                     ]]>
                     </attribute>
                </field>
-               <field colspan="10" name="sign_qty"  title="签收数量" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.sign_qty" enabledJs="false" dynamic="true"  >
+               <field colspan="10" name="sign_qty"  title="签收数量" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.sign_qty" enabledJs="false" dynamic="true"  >
                    <attribute name="defaultJs">
                      <![CDATA[
                         var qty=0;
@@ -52,7 +66,7 @@
                     ]]>
                   </attribute>
                </field>
-               <field colspan="10" name="remark"  title="备注" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.remark" >
+               <field colspan="10" name="remark"  title="备注" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.remark" >
                   <attribute name="requiredJs">
                     <![CDATA[
                         var ret = false 
@@ -63,10 +77,25 @@
                     ]]>
                  </attribute>
                 </field>
-               <field colspan="10" name="files"  title="文件" use="lw-upload-file"  ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.files"/>
+               <field colspan="10" name="files"  title="文件" use="lw-upload-file"  ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.files"/>
              </lw-form>
           </button>
-          <button title="明细签收" use="lw-button" event="action" action="tbu_pod_detail_line"  afterActionEvents="detailPanel.showDialog" dialogSize="large" />
+          <button title="明细签收" use="lw-button" event="action" action="tbu_pod_detail_line"  afterActionEvents="detailPanel.showDialog" dialogSize="large" >
+             <attribute name="enabledJs">
+                    <![CDATA[
+                      var vis = true;
+                      var totle=0;
+                      var rows = $$.tm_tbu_order_pod_search.selection;
+                      rows.forEach(function(row){
+                        if(row.pod_count == row.sign_qty){
+                            totle +=1;
+                        }
+                      })
+                     if(totle>0){vis=false}
+                      vis;
+                    ]]>
+                </attribute>
+          </button>
     </toolbar>
 
     <lw-quick-filter-form expand="true">
@@ -161,7 +190,7 @@
                                  <attribute name="enabledJs">
                                     <![CDATA[    
                                         var ret = true
-                                        if($.this_qty==0){
+                                        if($.this_qty!=null && $.this_qty!="" && $.this_qty==0){
                                            ret = false
                                         };
                                         ret;
@@ -192,7 +221,7 @@
                     <layout name="tm_tbu_order_pod_page" use="lw-inner-page" colspan="8" query="tm_tbu_order_pallet_query" datasetName="headData" >
                         <form use="lw-form" datasetName="headData">
                             <field name="time" title="签收日期" use="lw-date" type="datetime" colspan="24" required="true" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.time"/>
-                            <field name="sign_status"  title="签收状态" use="lw-select" colspan="24" category="sign_status"  ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.sign_status" required="true" dynamic="true" />
+                            <field name="sign_status"  title="签收状态" use="lw-select" colspan="24" category="sign_status"  ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.sign_status" required="true" dynamic="true" />
                             <field name="remark"  title="备注" use="lw-text" colspan="24" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.remark" >
                              <attribute name="requiredJs">
                                     <![CDATA[

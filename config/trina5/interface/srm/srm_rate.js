@@ -359,7 +359,9 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
 common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
    var equipmentName = boxCar.size()==0?"":boxCar.get(0).code
    var code = common.isNullOrEmptyNew(map.costType)==true?equipmentName:map.costType;
- 
+      if(common.isNullOrEmptyNew(map.price)){
+         throw "价格不能为空";
+      }
      //====非公共，单独判断部分=====
      if(rateName== mjMap.get("国内陆运费率")){
          if(code == "4M2平板"){   gkMap.put("4m2_flat", map.price)
