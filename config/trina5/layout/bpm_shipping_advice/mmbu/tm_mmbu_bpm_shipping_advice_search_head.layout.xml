@@ -92,7 +92,7 @@
           ]]>
         </attribute> -->
         <field use="lw-list-label" name="shipping_advice_no" title="编号" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.shipping_advice_no" width="150"/>
-        <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.data_source" width="100"/>
+        <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.data_source" width="100"/>
         <field use="lw-list-label" name="execute_bu" title="BU" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.execute_bu" width="100"/>
         <field use="lw-list-label" name="status_label" title="状态" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.status" width="100"/>
         <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.order_type" width="100"/>
