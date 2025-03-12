@@ -13,13 +13,13 @@ common.cms_tbu_delivery_details = function ($, shipmentList) {
         shipmentList.forEach(function(row){
           var totleArr = common.arrayList();
           var detailArr = common.arrayList();
-             headMap.put("bl_no",row.bl_no);//提单号
-             headMap.put("projectName",row.project_code);//项目名
-             headMap.put("equipment",row.equipment_group);//箱型
-             headMap.put("volumePerPallet",row.volume);//体积
+             headMap.put("BlNo",row.bl_no);//提单号
+             headMap.put("ProjectName",row.project_code);//项目名
+             headMap.put("Equipment",row.equipment_group);//箱型
+             headMap.put("VolumePerPallet",row.volume);//体积
              headMap.put("ContainerNo",row.shipment_no);//集装箱号(运单)
-             headMap.put("sealNo",row.seal_no);//铅封号
-             headMap.put("totalWeight",row.weight);//毛重
+             headMap.put("SealNo",row.seal_no);//铅封号
+             headMap.put("TotalWeight",row.weight);//毛重
              
            //获取托盘信息
            var orlines =$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
@@ -30,17 +30,17 @@ common.cms_tbu_delivery_details = function ($, shipmentList) {
                 obItemList.forEach(function(itm){
                      var liMap = common.hashMap();
                          liMap.put("palletId","");//相同托标识
-                         liMap.put("productCode",itm.product_name);//料号（货物品名）
-                         liMap.put("itemGoods",itm.item_goods);//零件号
-                         liMap.put("packingSpecification",itm.packing_specification);//包装规格
-                         liMap.put("weightPer",itm.weight_per);//单支重量
-                         liMap.put("pieceNum",itm.qty);//单件数量
-                         liMap.put("qty",0);//总数量 = 单件数量 * 总托数
-                         liMap.put("pieceQty",0);//总托数(不同托盘下，相同明细的数量) 
-                         liMap.put("netWeigh",itm.net_weight);//净重
-                         liMap.put("length",pallt.length);//长mm
-                         liMap.put("width",pallt.width);//宽mm
-                         liMap.put("height",pallt.height);//高mm
+                         liMap.put("ProductCode",itm.product_name);//料号（货物品名）
+                         liMap.put("ItemGoods",itm.item_goods);//零件号
+                         liMap.put("PackingSpecification",itm.packing_specification);//包装规格
+                         liMap.put("WeightPer",itm.weight_per);//单支重量
+                         liMap.put("PieceNum",itm.qty);//单件数量
+                         liMap.put("Qty",0);//总数量 = 单件数量 * 总托数
+                         liMap.put("PieceQty",0);//总托数(不同托盘下，相同明细的数量) 
+                         liMap.put("NetWeight",itm.net_weight);//净重
+                         liMap.put("Length",pallt.length);//长mm
+                         liMap.put("Width",pallt.width);//宽mm
+                         liMap.put("Height",pallt.height);//高mm
                       list.add(liMap);
                 });
                 totleArr.add(list);//汇总一个运单的所有托下相关信息
@@ -50,13 +50,13 @@ common.cms_tbu_delivery_details = function ($, shipmentList) {
             logger.info("merged==========="+merged)
             merged.forEach(function(meg){
                    var itemList=meg.array;//料号数组 
-                   var pieceQty=meg.count;//托数
+                   var PieceQty=meg.count;//托数
                    var palletId=meg.pjName;//相同托标识
-                   var pieceNum= meg.pieceNum;//单件数量
+                   var PieceNum= meg.PieceNum;//单件数量
                    itemList.forEach(function(lh){
-                         lh.put("qty",pieceNum * pieceQty );//总数=件数*每件数量
-                         lh.put("pieceQty",pieceQty);
-                         lh.put("palletId",palletId);
+                         lh.put("Qty",PieceNum * PieceQty );//总数=件数*每件数量
+                         lh.put("PieceQty",PieceQty);
+                         lh.put("RefSeqNo",palletId);
                      detailArr.add(lh);
                 })
              })
@@ -84,9 +84,9 @@ var map = common.hashMap();
          var key = JSON.stringify(curr);//sort排序并定义key
          if (!map[key]) {
           //生成拼接字符串
-          var name=curr.length>0?curr[0].productCode:"";
+          var name=curr.length>0?curr[0].ProductCode:"";
           for(var i=1;i<curr.length;i++){
-               name = curr[i].productCode + '|' + name;
+               name = curr[i].ProductCode + '|' + name;
           }
              map[key] = { array: curr, count: 1 , pjName: name};//增加计数
          } else {
