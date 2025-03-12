@@ -35,15 +35,7 @@
                     <field name="insert_user" title="上传人" titleCode="model.ie_shipmentstatus.insert_user" use="lw-list-text" width="120" />
                     <field name="insert_date" title="上传时间" titleCode="model.ie_shipmentstatus.insert_date" use="lw-list-label" type="datetime" width="137"/>
                     <field title="查看" event="action" action="tbu_pod_sign_middle_relation" use="lw-list-button" width="60" fixed="right"/>
-                    <field title="删除" event="action" action="tbu_pod_sign_middle_delete" use="lw-list-button" width="60" fixed="right" afterActionEvents="tm_tbu_order_pod_page.refresh,ie_shipmentstatus_search.refresh">
-                       <attribute name="auxJs">
-                            <![CDATA[
-                              var aux = {
-                                 rows:$$.ie_shipmentstatus_search.rows
-                              }
-                            aux;
-                            ]]>
-                        </attribute>
+                    <field title="删除" event="action" action="tbu_pod_sign_middle_delete" use="lw-list-button" width="60" fixed="right" confirmMessage="是否确认删除？"  dialogSize="tiny" afterActionEvents="tm_tbu_order_pod_page.refresh,ie_shipmentstatus_search.refresh">
                     </field>
                 </list>
                 <paging use="lw-paging" />
