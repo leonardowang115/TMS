@@ -185,16 +185,17 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     if (common.isNullOrEmpty(order_release.early_pickup_date)){
         throw '预计提货时间不能为空'
     }
-    if (!common.isNullOrEmpty(order_release.source_location_id)){
+    if (!common.isNullOrEmpty(order_release.source_location_name)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.source_location_id]) {
+        if (!check_map[order_release.source_location_name]) {
             //没有此类数据
-            check_map[order_release.source_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.source_location_id).findAll();
+            check_map[order_release.source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.source_location_name).findAll();
         }
-        check_list = check_map[order_release.source_location_id];
+        check_list = check_map[order_release.source_location_name];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].id == order_release.source_location_id) {
+            if (check_list[n].name == order_release.source_location_name) {
+                order_release.source_location_id=check_list[n].id
                 order_release.source_location_name=check_list[n].name
                 order_release.source_location_country=check_list[n].country
                 order_release.source_location_province=check_list[n].province
@@ -214,16 +215,17 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     }else{
         throw '提货地点为空'
     }
-    if (!common.isNullOrEmpty(order_release.dest_location_id)){
+    if (!common.isNullOrEmpty(order_release.dest_location_name)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.dest_location_id]) {
+        if (!check_map[order_release.dest_location_name]) {
             //没有此类数据
-            check_map[order_release.dest_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.dest_location_id).findAll();
+            check_map[order_release.dest_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.dest_location_name).findAll();
         }
-        check_list = check_map[order_release.dest_location_id];
+        check_list = check_map[order_release.dest_location_name];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].id == order_release.dest_location_id) {
+            if (check_list[n].name == order_release.dest_location_name) {
+                order_release.dest_location_id=check_list[n].id
                 order_release.dest_location_name=check_list[n].name
                 order_release.dest_location_country=check_list[n].country
                 order_release.dest_location_province=check_list[n].province
