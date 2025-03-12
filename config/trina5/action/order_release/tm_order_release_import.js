@@ -323,7 +323,9 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
         }
         for (var j = 0; j < row.vehicle_demand; j++) {
             logmsg("======j为" + j + "时row为" + common.toJson(row))
-            item_list.add(row)
+            var insert_map=common.hashMap()
+            insert_map.putAll(row);
+            item_list.add(insert_map)
         }
     } else if (row.order_type.indexOf("国际")>=0) {
         /*//报价形式
@@ -598,7 +600,7 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
 //订单导入公共方法
 common.tm_common_check_or_import = function ($, row, check_map) {
     //销售类型
-    if (common.isNullOrEmpty(row.channel)) {
+    /*if (common.isNullOrEmpty(row.channel)) {
         throw '销售类型为空'
     } else {
         var channel_check_list = common.arrayList();
@@ -619,7 +621,7 @@ common.tm_common_check_or_import = function ($, row, check_map) {
         } else {
             row.channel = row.channel.toUpperCase()
         }
-    }
+    }*/
     //结算公司
     if (common.isNullOrEmpty(row.clearing_company)) {
         if (!check_map["默认结算公司"]) {
