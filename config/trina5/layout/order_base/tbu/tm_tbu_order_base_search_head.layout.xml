@@ -4,7 +4,7 @@
 	  </dataset>
     <toolbar use="lw-search-form">
         <!-- 异常反馈 -->
-        <button title="异常反馈" use="lw-button"  dialogSize="medium"  titleCode="button.tm_tbu_order_base_search_head.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
+        <button title="异常反馈" use="lw-button"  dialogSize="medium"  titleCode="button.tm_tbu_order_base_search_head.new_shipment_abnormal_event" rawEvent="newPanel.showDialog" permission="tm_zj_order_new_shipment_abnormal_event">
             <attribute name="onClickJs">
                 <![CDATA[
                     $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
