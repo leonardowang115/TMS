@@ -90,7 +90,7 @@ function create_bpm_shipping_advice_head($,item) {
         bpm_shipping_advice_map.put('applicant',item.applicant);//申请人
         bpm_shipping_advice_map.put('applicant_name',item.applicantName);//申请人名
         bpm_shipping_advice_map.put('rr_quarter',item.rrQuarter);//销售季度
-        bpm_shipping_advice_map.put('work_group',item.logWorkGroup);//物流工作组
+        bpm_shipping_advice_map.put('log_work_group',item.logWorkGroup);//物流工作组
         bpm_shipping_advice_map.put('remark',item.remark);//备注
         bpm_shipping_advice_map.put('attribute1',item.attribute1);//
         bpm_shipping_advice_map.put('attribute2',item.attribute2);
