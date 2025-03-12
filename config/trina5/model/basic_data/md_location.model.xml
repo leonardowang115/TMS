@@ -84,5 +84,6 @@
         <string length="200" name="warehouse_type" titleCode="model.md_location.warehouse_type" nullable="true" primaryKey="false" verboseName="仓库类型"/>
         <choice choicesCategory="srmStatus" decimalPlaces="0" length="100" name="srm_status" titleCode="model.md_location.srm_status" nullable="true" primaryKey="false" verboseName="是否发送srm状态" />
         <string decimalPlaces="0" length="100" name="original_name" titleCode="model.md_location.original_name" nullable="true" primaryKey="false" verboseName="港口原名称"/>
+        <string decimalPlaces="0" length="100" name="old_location_type" titleCode="model.md_location.old_location_type" nullable="true" primaryKey="false" verboseName="四期系统类型"/>
     </fields>
 </model>
