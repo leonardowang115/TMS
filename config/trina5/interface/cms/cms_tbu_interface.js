@@ -4,17 +4,17 @@
 * @param $  提单->多个运单->多个托盘—>多个料号
 * @auth hss 20250109
 */
-common.cms_tbu_delivery_details = function ($, shipmentList, order) {
+common.cms_tbu_delivery_details = function ($, shipmentList) {
         var logger = common.getLogger("===========cms_tbu_delivery_details");
            var totleList = common.arrayList();
            var headMap = common.hashMap();
-               headMap.put("bl_no",order.bl_no);//提单号
-               headMap.put("projectName",order.project_code);//项目名
                headMap.put("ContainersNum","1"); 
         //循环获取数据shipment_type =3、6、7
         shipmentList.forEach(function(row){
           var totleArr = common.arrayList();
           var detailArr = common.arrayList();
+             headMap.put("bl_no",row.bl_no);//提单号
+             headMap.put("projectName",row.project_code);//项目名
              headMap.put("equipment",row.equipment_group);//箱型
              headMap.put("volumePerPallet",row.volume);//体积
              headMap.put("ContainerNo",row.shipment_no);//集装箱号(运单)
@@ -52,6 +52,7 @@ common.cms_tbu_delivery_details = function ($, shipmentList, order) {
                    var itemList=meg.array;//料号数组 
                    var pieceQty=meg.count;//托数
                    var palletId=meg.pjName;//相同托标识
+                   var pieceNum= meg.pieceNum;//单件数量
                    itemList.forEach(function(lh){
                          lh.put("qty",pieceNum * pieceQty );//总数=件数*每件数量
                          lh.put("pieceQty",pieceQty);
@@ -62,7 +63,8 @@ common.cms_tbu_delivery_details = function ($, shipmentList, order) {
            headMap.put("list",detailArr);
            totleList.add(headMap);
        });
-     var result = $.getSpringBean("AdapterProtocolService").output("", "cms_delivery_details_interface",totleList);
+       logger.info("totleList==="+common.toJson(totleList));
+     var result = $.getSpringBean("AdapterProtocolService").outputs("", "cms_delivery_details_interface",totleList);
      logger.info("result==="+result);
      result= JSON.parse(result);
      //调用过公共日志接口方法

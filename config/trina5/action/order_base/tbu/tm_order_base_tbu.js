@@ -11,9 +11,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("confirm_status","NEW");//确认状态默认新增
         oreMap.put("dispatch_status","OR_NOT_PLANNED");//调度状态默认未调度
         oreMap.put("order_type",row.order_type);//订单类型
-        oreMap.put("business_type", row.business_type);//业务类型
-        logger.info("5555==="+row.business_type)
-     
+        oreMap.put("business_type", row.business_type);//业务类型     
         //提货地
         var org = $.queryService.select("md_location").eq("id",row.source_location_id).find(); 
         oreMap.put("source_location_id",org.id);//提货地址ID
