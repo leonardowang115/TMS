@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="md_x_lane_search" title="时效维护" titleCode="layout.md_x_lane_search" use="lw-search-layout" pageLayout="md_x_lane_page" query="md_x_lane" keyFields="x_lane_name,source_location_city,dest_location_city" loadData="true">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+        <button title="New" titleCode="layout.new" event="new" use="lw-button" permission="query/md_x_lane_search/new" />
+        <lw-button-group title="导入" >
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_x_lane_search" noSelection="true"/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\x_lane_service_import,\x_lane_service_timeQueryImport" noSelection="true" afterActionEvents="md_x_lane_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+        <field name="source_geo_hierarchy_label" title="地理层级" titleCode="model.x_lane.source_geo_hierarchy_gid" use="lw-list-label" width='120'/>
+        <field name="x_lane_name" title="线路名称" titleCode="model.x_lane.x_lane_xid" use="lw-list-label" width="100"/>
+        <field name="source_location_city" title="Source City" titleCode="model.x_lane.source_city" use="lw-list-label" width="100"/>
+        <field name="dest_location_city" title="Dest City" titleCode="model.x_lane.dest_city" use="lw-list-label" width="100"/>
+        <field name="valid_days" title="Service Time(days)" titleCode="model.x_lane.source_zone2" use="lw-list-label" width="140"/>
+        <field name="is_active" title="Active"  titleCode="model.x_lane.source_zone4" use="lw-list-checkbox" width="50"/>
+
+
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>
