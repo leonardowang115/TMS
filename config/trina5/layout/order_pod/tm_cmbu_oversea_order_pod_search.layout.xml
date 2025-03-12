@@ -5,6 +5,7 @@
         <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+<!--
         <button title="POD上传" use="lw-button" event="action" action="tm_upload_pod_file" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true" permission="upload_pod_file" afterActionEvents="tm_cmbu_oversea_order_pod_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -26,6 +27,7 @@
                 <field name="pod_file" title="文件" titleCode="" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
             </lw-form>
         </button>
+-->
         <button title="OCR图片接口" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_oversea_order_pod_search.ocr_interface_test" action="ocr_interface_test" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_order_pod_search.refresh"/>
         <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_oversea_order_pod_search.ocr_interface_test" action="tm_lw_pod_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_order_pod_search.refresh">
             <attribute name="enabledJs">

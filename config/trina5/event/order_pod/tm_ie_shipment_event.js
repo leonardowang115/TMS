@@ -37,6 +37,27 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
             throw ($.getProject().getMessageSourceAccessor().getMessage("response.image_verify"))
         }
     }
+    //给上传的文件改名
+    var file=header.image_address
+    var split_files = file.split("|");
+    var file_name=""
+    var head_item=$.queryService.select("tm_cmbu_order_pod_query").eq("id", header.pod_no).findAll("pod_no","sp__bl_no")[0]
+    var pre_name=head_item.pod_no+"_"+head_item.sp__bl_no
+    if(split_files.length>1){
+        for (var i = 0; i < split_files.length; i++) {
+            var name_code_list=split_files[i].split("=")
+            file_name+=pre_name+"_"+(i+1)+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]+"|"
+            $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+(i+1)+"."+name_code_list[0].split(".")[1]).update()
+        }
+        file_name=file_name.substring(0,file_name.lastIndexOf("|"))
+        logmsg("===多file_name为"+file_name)
+    }else{
+        var name_code_list=file.split("=")
+        file_name=pre_name+"_"+split_files.length+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]
+        $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+split_files.length+"."+name_code_list[0].split(".")[1]).update()
+        logmsg("===file_name为"+file_name)
+    }
+    header.image_address=file_name
 }
 
 // 汇总ie_shipmentstatus到lw_pod
@@ -131,14 +152,31 @@ eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
             }
         })
     }
+    var existingIeRows = $.queryService.select("tm_ie_shipmentstatus")
+        .eq('pod_no',header.pod_no)
+        .and('tm_ie_shipmentstatus.status_code_gid=? OR tm_ie_shipmentstatus.status_code_gid=?', ['status_code_gid','status_code_gid'],['TRINA.POD_APP','TRINA.POD_MANUAL'])
+        .findAll()
+    logger.debug("*************** existingIeRows *******************"+existingIeRows)
+    var image_group = ""
+
+    existingIeRows.forEach(function(existingIeRow){
+        //图片链接合并，POD数量合计，状态更新
+        if (!common.isNullOrEmpty((existingIeRow.get("image_address")))) {
+            image_group += existingIeRow.get("image_address") + "|"
+        }
+    })
+    if(image_group) image_group = image_group.substring(0,image_group.length-1)
     if(sign_status_count==ie_list.size()){
         $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
             .set("sign_qty", count)
             .set("sign_status", "正常签收")
+            .set("image_group", image_group)
             .update()
     }else{
         $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
-            .set("sign_qty", count).update()
+            .set("sign_qty", count)
+            .set("image_group", image_group)
+            .update()
     }
 
 }

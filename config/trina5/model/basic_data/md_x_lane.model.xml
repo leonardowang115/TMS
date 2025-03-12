@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="线路">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" name="x_lane_name" titleCode="model.md_x_lane.x_lane_name" nullable="true" primaryKey="false" verboseName="线路名称"/>
+
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+
+        <choice choicesCategory="地理层级" decimalPlaces="0" length="400" name="source_geo_hierarchy" nullable="true" primaryKey="false" verboseName="始发地理层级"/>
+        <choice choicesCategory="地理层级" decimalPlaces="0" length="400" name="dest_geo_hierarchy" nullable="true" primaryKey="false" verboseName="目的地理层级"/>
+
+        <string length="200" name="source_location_id" nullable="true" primaryKey="false" verboseName="始发地id"/>
+        <string length="200" name="source_location_name" nullable="true" primaryKey="false" verboseName="始发地名称"/>
+        <string length="200" name="source_location_country" nullable="true" primaryKey="false" verboseName="始发地国家"/>
+        <string length="200" name="source_location_city" nullable="true" primaryKey="false" verboseName="始发地城市"/>
+
+        <string length="200" name="dest_location_id" nullable="true" primaryKey="false" verboseName="目的地id"/>
+        <string length="200" name="dest_location_name" nullable="true" primaryKey="false" verboseName="目的地名称"/>
+        <string length="200" name="dest_location_country" nullable="true" primaryKey="false" verboseName="目的地国家"/>
+        <string length="200" name="dest_location_city" nullable="true" primaryKey="false" verboseName="目的地城市"/>
+
+        <string decimalPlaces="0" length="400" name="valid_days" nullable="true" primaryKey="false" verboseName="时效天数"/>
+        <boolean name="is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
+    </fields>
+</model>

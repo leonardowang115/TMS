@@ -109,7 +109,7 @@
             <attribute name="copyTo" value="source_location_name"/>
         </field>
         <field use="lw-list-text" width="120" name="source_location_postal_code" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_postal_code" title="提货地邮编" enabledJs="true"/>
-        <field use="lw-list-text" width="120" name="source_location_province" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_province" title="提货地省" enabledJs="true" required="true"/>
+        <field use="lw-list-text" width="120" name="source_location_provincesource_location_province" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_province" title="提货地省" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="source_location_city" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_city" title="提货地市" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="source_location_district" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_district" title="提货地区/县" enabledJs="true" required="true"/>
         <field use="lw-list-text" width="120" name="source_location_detail" titleCode="layout.tm_bpm_shipping_advice_page_main.source_location_detail" title="提货地详细地址" enabledJs="true" required="true"/>
