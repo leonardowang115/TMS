@@ -85,6 +85,9 @@
                     <![CDATA[
                       var vis = true;
                       var totle=0;
+                      if ($.selection.length >1){
+                          totle+=1;
+                       }
                       var rows = $$.tm_tbu_order_pod_search.selection;
                       rows.forEach(function(row){
                         if(row.pod_count == row.sign_qty){
