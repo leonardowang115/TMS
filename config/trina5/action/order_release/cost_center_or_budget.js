@@ -22,7 +22,6 @@
 * @auth hss 20250305
 */
 common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtMap, bmMap, dtMap){
-    logger.info("orbList==="+dtMap);
     logger.info("row==="+common.toJson(row))
    //判断预算号-明细上
    if(row.execute_bu=="TBU"){
@@ -57,7 +56,7 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
             
         }else{
             //COPQ为否的时候逻辑
-            if(row.business_type="售后业务"){
+            if(row.business_type=="售后业务"){
                 if(common.isNullOrEmpty(row.cost_center)){ 
                     //效验固定S0917是否维护基础数据
                    common.center_base_check($, checkList, dtMap.get(row.business_type));
@@ -135,7 +134,7 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                     if(common.isNullOrEmpty(obl.budget_number)){
                         //如果账套、项目号其中换一个为空,预算号也为空，不报错
                         if(!common.isNullOrEmpty(obl.ac_set) && !common.isNullOrEmpty(obl.project_code)){
-                                obl.budget_number=obl.ac_set+obl.project_code+bmMap.get(row.business_type+row.cost_center);
+                                obl.budget_number=obl.ac_set+"_"+obl.project_code+bmMap.get(row.business_type+row.cost_center);
                                 obl.cost_center=row.cost_center;
                         }
                     } 

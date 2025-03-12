@@ -5,7 +5,6 @@
 * @auth hss 20241209
 */
 common.tbu_base_create_release = function ($, row, dataList, number){
-
     var oreMap = common.hashMap();
     var totleVolume=0,totleWeight=0;
     var weightPer=0,volumePer=0,lwhPer=0;
@@ -13,6 +12,8 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("dispatch_status","OR_NOT_PLANNED");//调度状态默认未调度
         oreMap.put("order_type",row.order_type);//订单类型
         oreMap.put("business_type", row.business_type);//业务类型
+        logger.info("5555==="+row.business_type)
+     
         //提货地
         var org = $.queryService.select("md_location").eq("id",row.source_location_id).find(); 
         oreMap.put("source_location_id",org.id);//提货地址ID
@@ -230,9 +231,10 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
         var lineList = groupMap[key];
         number++; 
         var orbList =$.queryService.select("tm_order_base").eq("id", first.order_base_id).find();
-        logger.info("222==="+typeof orbList)
+
         //调用生成成本中心和预算号
         common.create_cost_center_or_budget($, orbList, lineList, checkList, allCtMap, bmMap, dtMap)
+       
         //调用生成运输订单公共方法
         common.tbu_base_create_release($, orbList,  lineList, number);
        

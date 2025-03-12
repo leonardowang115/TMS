@@ -555,7 +555,7 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
             //"multimodal_transport",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.multimodal_transport"),
             "inco_term",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.inco_term"),
             "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.source_location_name"),
-            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.carrier"),
+            //"carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.carrier"),
             "early_pickup_date",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.early_pickup_date"),
             "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.bl_no"),
             "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.transport_mode"),
