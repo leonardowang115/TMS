@@ -36,7 +36,7 @@
           ]]>
         </attribute>
       </button>
-      <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_zj_shipment_cost_export">
+      <button title="费用明细导出" event="export" action ="adaptExport"  use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_zj_shipment_cost_export">
           <attribute name="enabledJs">
               <![CDATA[
               var ret = true
