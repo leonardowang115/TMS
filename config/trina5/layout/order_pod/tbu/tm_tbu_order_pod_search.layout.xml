@@ -7,7 +7,23 @@
     </dataset>
       <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
           <button title="签收下发WMS" use="lw-button" event="action" action="sign_result_to_wms_test" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true"  afterActionEvents="tm_tbu_order_pod_search.refresh" />
-          <button title="下载POD" use="lw-button" event="action" action="tm_upload_pod_file" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true" permission="upload_pod_file" afterActionEvents="tm_tbu_order_pod_search.refresh" />
+           <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_tbu_order_pod_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_tbu_order_pod_search.selection;
+                  if( rows.length <= 0){
+                    ena = false;
+                  }
+                  rows.forEach(function(row) {
+                      if( row.image_group == null){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
           <button title="整单签收" use="lw-button" event="action"  action="tbu_pod_all_sign" titleCode="button.tm_tbu_order_pod_search.tbu_pod_all_sign" dialogSize="small" checkRequired="true" afterActionEvents="tm_tbu_order_pod_search.refresh" >
             <lw-form datasetName="signDate">
                <field colspan="10" name="time" title="签收时间"  use="lw-date"  type="datetime" ignoreNameCheck="true" titleCode="layout.tm_srm_shipment_out_search.field.time"/>

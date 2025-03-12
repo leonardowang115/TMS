@@ -43,7 +43,6 @@
        <!--新增配送方式hss 20250120-->
         <choice choicesCategory="sign_status"  length="200" name="sign_status" titleCode="model.tm_lw_pod.sign_status" nullable="true" primaryKey="false" verboseName="签收状态"/>
         <string length="200" name="sign_remark" titleCode="model.tm_lw_pod.sign_remark" nullable="true" primaryKey="false" verboseName="签收备注"/>
-        <string length="200" name="file" titleCode="model.tm_lw_pod.file" nullable="true" primaryKey="false" verboseName="文件"/>
         <string decimalPlaces="0" length="200" name="distribution_mode" nullable="true" primaryKey="false" verboseName="配送方式"/>
         <choice choicesCategory="business_type" length="200" name="business_type" titleCode="model.tm_lw_pod.business_type" primaryKey="false" verboseName="业务类型"/>
         <choice choicesCategory="order_type_tbu" decimalPlaces="0"  length="200" name="order_type" titleCode="model.tm_lw_pod.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
