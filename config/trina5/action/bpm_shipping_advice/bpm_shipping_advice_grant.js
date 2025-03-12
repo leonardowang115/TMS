@@ -79,6 +79,7 @@ common.bpmCreateOrderBase=function ($,head,line) {
     logmsg("=====发货通知-按通知发放生成基础订单开始line====="+line.transport_mode);
     var order_base_no = $.businessNumberService.generateByCode("order_base_no");
     var order_base_map = common.hashMap();
+    var location_map = common.hashMap();
     order_base_map.put("order_base_no",order_base_no); //基础订单号
     order_base_map.put("shipping_advice_id",head.id); //发货通知ID
     order_base_map.put("shipping_advice_no",head.shipping_advice_no);
@@ -111,8 +112,58 @@ common.bpmCreateOrderBase=function ($,head,line) {
         order_base_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_base_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
     }
-    order_base_map.put("source_location_id",line.source_location_name);  //始发地
-    order_base_map.put("dest_location_id",line.dest_location_name);  //目的地
+    // 始发地
+    logmsg("======始发地"+line.source_location_name)
+
+    var source_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.source_location_name)
+    if(source_location_name_list.length>0){
+        if(source_location_name_list[0].province==line.source_location_province && source_location_name_list[0].city==line.source_location_city && source_location_name_list[0].district==line.source_location_district){
+            order_base_map.put("source_location_id",line.source_location_name);  //始发地
+
+        }else{
+            logmsg("始发地不正确，检查后重新发放")
+            throw '始发地不正确，检查后重新发放'
+        }
+    }else{
+        location_map.put("name",line.source_location_name);
+        location_map.put("code",line.source_location_name);
+        location_map.put("province",line.source_location_province);
+        location_map.put("city",line.source_location_city);
+        location_map.put("district",line.source_location_district);
+        location_map.put("description",line.source_location_detail);
+        location_map.put("type","destination");
+        location_map.put("cmbu",'1');
+        location_map.put("tbu",'1');
+        location_map.put("mmbu",'1');
+        location_map.put("esbu",'1');
+        location_map.put("status","1");
+        $.queryService.insert("md_location",location_map);
+    }
+    var dest_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.dest_location_name)
+    if(dest_location_name_list.length>0){
+        if(dest_location_name_list[0].province==line.dest_location_province && dest_location_name_list[0].city==line.dest_location_city && dest_location_name_list[0].district==line.dest_location_district){
+            order_base_map.put("dest_location_id",line.dest_location_name);  //目的地
+
+        }else{
+            throw '目的地不正确，检查后重新发放'
+        }
+    }else{
+
+        location_map.put("name",line.dest_location_name);
+        location_map.put("code",line.dest_location_name);
+        location_map.put("province",line.dest_location_province);
+        location_map.put("city",line.dest_location_city);
+        location_map.put("district",line.dest_location_district);
+        location_map.put("description",line.dest_location_detail);
+        location_map.put("type","destination");
+        location_map.put("cmbu",'1');
+        location_map.put("tbu",'1');
+        location_map.put("mmbu",'1');
+        location_map.put("esbu",'1');
+        location_map.put("status","1");
+        $.queryService.insert("md_location",location_map);
+
+    }
     order_base_map.put("max_model",line.max_model);  //车型-最大车型
     order_base_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_base_map.put("execute_bu",head.execute_bu);  //bu
@@ -459,6 +510,7 @@ function bpmListIsNullOrEmpty(list) {
 common.bpmCreateOrderRelease=function ($,head,line) {
     var order_no=$.businessNumberService.generateByCode("order_release_no");
     var order_release_map = common.hashMap();
+    var location_map = common.hashMap();
     order_release_map.put("order_no",order_no);
     order_release_map.put("shipping_advice_id",head.id); //发货通知ID
     order_release_map.put("shipping_advice_no",head.shipping_advice_no); //发货通知
@@ -489,11 +541,60 @@ common.bpmCreateOrderRelease=function ($,head,line) {
     }
     // 始发地
     logmsg("======始发地"+line.source_location_name)
-    order_release_map.put("source_location_name",line.source_location_name);  //始发地
+
+    var source_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.source_location_name)
+    if(source_location_name_list.length>0){
+        if(source_location_name_list[0].province==line.source_location_province && source_location_name_list[0].city==line.source_location_city && source_location_name_list[0].district==line.source_location_district){
+            order_base_map.put("source_location_id",line.source_location_name);  //始发地
+
+        }else{
+            throw '始发地不正确，检查后重新发放'
+        }
+    }else{
+        location_map.put("name",line.source_location_name);
+        location_map.put("code",line.source_location_name);
+        location_map.put("province",line.source_location_province);
+        location_map.put("city",line.source_location_city);
+        location_map.put("district",line.source_location_district);
+        location_map.put("description",line.source_location_detail);
+        location_map.put("type","destination");
+        location_map.put("cmbu",'1');
+        location_map.put("tbu",'1');
+        location_map.put("mmbu",'1');
+        location_map.put("esbu",'1');
+        location_map.put("status","1");
+        $.queryService.insert("md_location",location_map);
+    }
+    var dest_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.dest_location_name)
+    if(dest_location_name_list.length>0){
+        if(dest_location_name_list[0].province==line.dest_location_province && dest_location_name_list[0].city==line.dest_location_city && dest_location_name_list[0].district==line.dest_location_district){
+            order_base_map.put("dest_location_id",line.dest_location_name);  //目的地
+
+        }else{
+            throw '目的地不正确，检查后重新发放'
+        }
+    }else{
+
+        location_map.put("name",line.dest_location_name);
+        location_map.put("code",line.dest_location_name);
+        location_map.put("province",line.dest_location_province);
+        location_map.put("city",line.dest_location_city);
+        location_map.put("district",line.dest_location_district);
+        location_map.put("description",line.dest_location_detail);
+        location_map.put("type","destination");
+        location_map.put("cmbu",'1');
+        location_map.put("tbu",'1');
+        location_map.put("mmbu",'1');
+        location_map.put("esbu",'1');
+        location_map.put("status","1");
+        $.queryService.insert("md_location",location_map);
+
+    }
+    // order_release_map.put("source_location_name",line.source_location_name);  //始发地
     order_release_map.put("source_location_description",line.source_location_description);  //始发地详细地址
     order_release_map.put("source_location_contact",line.source_location_contact);  //始发地联系人
     order_release_map.put("source_location_contact_phone",line.source_location_contact_phone);  //始发地联系电话
-    order_release_map.put("dest_location_name",line.dest_location_name);  //目的地
+    // order_release_map.put("dest_location_name",line.dest_location_name);  //目的地
     order_release_map.put("dest_location_description",line.dest_location_description);  //目的地详细地址
     order_release_map.put("dest_location_contact",line.dest_location_contact);  //目的地联系人
     order_release_map.put("dest_location_contact_phone",line.dest_location_contact_phone);  //目的地地联系电话
@@ -574,7 +675,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("weight_per_pallet",linesData[i].gross_weight)  //重量
 
 
-        // 2加始发地、目的地、始发港(发放后手动填写)、目的港
+        // 始发地、目的地、始发港(发放后手动填写)、目的港
         order_release_line_map.put("source_location_id",linesData[i].reservoir_area_id)  //始发地id--库区
         // 库区id是否存在，存在则记录地点信息，并发放至基础订单
         if (!_isNullOrEmpty(linesData[i].reservoir_area_id)) {
