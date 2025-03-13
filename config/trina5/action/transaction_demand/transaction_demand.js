@@ -541,8 +541,15 @@ actions.transaction_demand = function($,namespace, request, response) {
 //运力需求同步SRM按钮
 actions.transaction_demand_action= function($,namespace, request, response) {
     var rows = request.body.selectedRows;
-    common.transaction_demand_result($,rows)
-    response.message = "推送成功";
+    // common.transaction_demand_result($,rows)
+    // response.message = respData;
+    try {
+        var respData = common.transaction_demand_result($, rows);
+        response.message = respData;
+    } catch (error) {
+        logmsg("Error in transaction_demand_action: " + error.message);
+        response.message = error.message;
+    }
 }
 /*运力需求同步SRM接口日志生成的方法*/
 common.transaction_demand_result=function ($,rows) {
@@ -567,10 +574,12 @@ common.transaction_demand_result=function ($,rows) {
                 .set("status", "INITIATED")
                 .set("push_srm_flag","1")
                 .update()
+            return respData
         }
         if (data.code!="0000"){
             respData.put("code","400");
             respData.put("Message",'调用失败:'+data.message);
+            return respData
        }
 
     common.insertInterfaceLogCommon ($,"tm_srm_interface_log","build_transaction_demand","运力需求同步接口",resultData,respData,"SRM")
@@ -580,8 +589,15 @@ common.transaction_demand_result=function ($,rows) {
 //运力需求取消SRM按钮
 actions.transaction_demand_cancel_action= function($,namespace, request, response) {
     var rows = request.body.selectedRows;
-    common.transaction_demand_cancel_result($,rows)
-        response.message = "取消成功";
+    // common.transaction_demand_cancel_result($,rows)
+    //     response.message = "取消成功";
+    try {
+        var respData = common.transaction_demand_result($, rows);
+        response.message = respData;
+    } catch (error) {
+        logmsg("Error in transaction_demand_action: " + error.message);
+        response.message = error.message;
+    }
 }
 common.transaction_demand_cancel_result=function ($,rows) {
     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
@@ -598,14 +614,16 @@ common.transaction_demand_cancel_result=function ($,rows) {
         if (data.code=="0000"){
             //更新状态
             respData.put("code",'200');
-            respData.put("Message",'调用成功');
+            respData.put("Message",'推送成功');
             $.queryService.createUpdate("tm_transaction_demand").eq("transaction_demand_no",transaction_demand_no_list[0])
                 .set("status", "CANCELLED")
                 .set("push_srm_flag","0").update()
+            return respData
         }
         if (data.code!="0000"){
             respData.put("code","400");
-            respData.put("Message",'调用失败:'+data.message);
+            respData.put("Message",'推送失败:'+data.message);
+            return respData
         }
     common.insertInterfaceLogCommon ($,"tm_srm_interface_log","build_transaction_demand","运力需求同步接口",resultData,respData,"SRM")
 
