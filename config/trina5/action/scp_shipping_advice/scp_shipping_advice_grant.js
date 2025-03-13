@@ -709,6 +709,27 @@ function scpCreateOrderRelease($,head,line,equipment_id,equipment) {
         order_release_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_release_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
     }
+    var cost_center = '';
+    var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+    var sales_area_check_list = $.queryService.jdbcTemplate.queryForList(sql);
+    var check_sales_area_to_center = true;
+    for (var k = 0; k < sales_area_check_list.length; k++) {
+        if (sales_area_check_list[k].sou1 == head.sales_area) {
+            if (common.scpStrIsNullOrEmpty(sales_area_check_list[k].sou2)) {
+                check_sales_area_to_center = false;
+                cost_center = sales_area_check_list[k].des;
+            }else {
+                if (sales_area_check_list[k].sou2 == head.channel) {
+                    // sou2不为空时
+                    check_sales_area_to_center = false;
+                    cost_center = sales_area_check_list[k].des;
+                    break;
+                }
+            }
+        }
+    }
+    order_release_map.put("cost_center",cost_center); //成本中心
+
     // 始发地
     /*var source_list= $.queryService.select("md_location").eq("id",line.reservoir_area_id).findAll("city");
     if (source_list.size() > 0) {
