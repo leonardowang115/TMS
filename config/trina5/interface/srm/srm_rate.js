@@ -74,13 +74,18 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("effective_date",row.effectiveDate==null?"":common.parseDateTime(effectiveDate, "yyyy/MM/dd HH:mm:ss"));//生效时间
             gkMap.put("expiration_date",row.expirationDate==null?"":common.parseDateTime(expirationDate, "yyyy/MM/dd HH:mm:ss"));//失效时间
             gkMap.put("shipowner",common.isNullOrEmptyNew(row.shipowner)==true?"":row.shipowner);//船公司
-           
+            //车型
             equipmentId=boxCar.get(0).id;
             gkMap.put("equipment_id",equipmentId);//车型/箱型ID
             gkMap.put("equipment",row.equipment);//车型/箱型
             gkMap.put("rate_type",common.isNullOrEmptyNew(row.rateType)==true?"":row.rateType);//费率类型
             gkMap.put("channel",common.isNullOrEmptyNew(row.channel)==true?"":row.channel);//销售类型
-            gkMap.put("quotation_form",row.quotationForm);//报价方式
+            //报价方式
+            var quotationForm = "";
+            if(row.quotationForm=="物流招标"){quotationForm="1"}
+            else if(row.quotationForm=="物流询价"){quotationForm="2"}
+            else if(row.quotationForm=="物流竞价"){quotationForm="6"}
+            gkMap.put("quotation_form",quotationForm);//报价方式
             gkMap.put("multimodal_transport",common.isNullOrEmptyNew(row.multimodalTransport)==true?"":row.multimodalTransport);//多式联运
             gkMap.put("source_location_id",common.isNullOrEmptyNew(row.sourceLocationId)==true?"":row.sourceLocationId);//始发地ID
             gkMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName);//始发地
@@ -284,12 +289,10 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
          if(map.channel!="DISTRIBUTION" && map.channel!="UTILITY" && map.channel!="COMMON"){
             throw "销售类型错误,必须是DISTRIBUTION、UTILITY、COMMON"
          }
-         //throw "销售类型不能为空";//DISTRIBUTION/UTILITY/COMMON
       }else if(!common.isNullOrEmptyNew(map.quotationForm)){
          if(map.quotationForm!="物流招标" && map.quotationForm!="物流询价" && map.quotationForm!="物流竞价"){
             throw "销售类型错误,必须是物流招标、物流询价、物流竞价"
          }
-          //throw "报价方式不能为空"//物流招标\询价\竞价
       }
       //====非公共，单独判断部分=====
       if(map.rateName== mjMap.get("国内陆运费率")){

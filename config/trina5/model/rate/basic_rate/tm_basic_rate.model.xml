@@ -24,8 +24,9 @@
     <string length="200" name="equipment_id" titleCode="model.tm_basic_rate.equipment_id" nullable="true" primaryKey="false" verboseName="车型/箱型ID"/>
     <string length="200" name="equipment" titleCode="model.tm_basic_rate.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
     <string length="200" name="rate_type" titleCode="model.tm_basic_rate.rate_type" nullable="true" primaryKey="false" verboseName="费率类型"/>
-    <string length="200" name="channel" titleCode="model.tm_basic_rate.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
-    <string length="200" name="quotation_form" titleCode="model.tm_basic_rate.quotation_form" nullable="true" primaryKey="false" verboseName="报价方式"/>
+    <choice choicesCategory="channel" length="200" name="channel" titleCode="model.tm_basic_rate.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
+    <choice choicesCategory="quotation_form" length="200" name="quotation_form" titleCode="model.tm_basic_rate.quotation_form" nullable="true" primaryKey="false" verboseName="报价方式"/>
+    
     <choice choicesCategory="multimodal_transport" titleCode="model.tm_basic_rate.multimodal_transport"  length="150" name="multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
     <string length="200" name="source_location_id" titleCode="model.tm_basic_rate.source_location_id" nullable="true" primaryKey="false" verboseName="始发地ID"/>
     <string length="200" name="source_location_name" titleCode="model.tm_basic_rate.source_location_name" nullable="true" primaryKey="false" verboseName="始发地"/>
