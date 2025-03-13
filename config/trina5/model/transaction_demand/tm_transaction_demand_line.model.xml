@@ -33,7 +33,7 @@
         <string length="200" name="dest_location_id" titleCode="model.tm_transaction_demand_line.dest_location_id" nullable="true" primaryKey="false" verboseName="目的地ID"/>
         <string length="200" name="dest_location_name" titleCode="model.tm_transaction_demand_line.dest_location_name" nullable="true" primaryKey="false" verboseName="目的地名称"/>
         <string length="200" name="dest_location_description" titleCode="model.tm_transaction_demand_line.dest_location_description" nullable="true" primaryKey="false" verboseName="目的地地址"/>
-        <choice length="200" choicesCategory = "是否" titleCode="model.tm_transaction_demand.is_high_speed"  name="is_high_speed" nullable="true" primaryKey="false" verboseName="是否高速"/>
+        <choice length="200" choicesCategory = "是否" titleCode="model.tm_transaction_demand.is_high_speed"  name="is_high_speed" nullable="true" primaryKey="false" verboseName="是否高速" defaultValue="0" />
         <string length="200" name="inco_term" titleCode="model.tm_transaction_demand_line.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
         <dateTime  name="start_time" titleCode="model.tm_transaction_demand_line.start_time" nullable="true" primaryKey="false" verboseName="运输开始时间"/>
         <dateTime name="end_time" titleCode="model.tm_transaction_demand_line.end_time" nullable="true" primaryKey="false" verboseName="运输截至时间"/>
