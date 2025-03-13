@@ -36,7 +36,7 @@
             ]]>
           </attribute>
         </button>
-        <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_shipment_cost_export">
+        <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_zj_oversea_shipment_cost_export">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
@@ -66,7 +66,7 @@
               </attribute>
          </button>
         <!-- 异常反馈 -->
-        <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_oversea_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
+        <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_oversea_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog" permission="tm_zj_oversea_new_shipment_abnormal_event">
             <attribute name="onClickJs">
                 <![CDATA[
                     $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
@@ -145,7 +145,7 @@
                      <attribute name="copyTo" value="driver_name,driver_tel"/>
                  </field>
                  <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'" enabled="true"/>
-                 <field use="lw-date" type="date" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                 <field use="lw-date" type="date" name="local_etd" title="要求提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
                  <field use="lw-text" name="container_no" title="箱号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                  <field use="lw-text" name="seal_no" title="封号" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                  <field use="lw-text" name="tare_weight" title="皮重" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
@@ -167,7 +167,7 @@
                  <field use="lw-upload-image" name="exception_image_addr" title="异常图片" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'"/>
              </form>
         </button>
-        <lw-button title="陆运调度信息导出" titleCode="button.tm_zj_oversea_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" />
+        <lw-button title="陆运调度信息导出" titleCode="button.tm_zj_oversea_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" permission="tm_zj_oversea_dispatching_information_export"/>
         <button title="陆运调度信息导入" titleCode="button.tm_zj_oversea_shipment_search.dispatching_information_import" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_zj_oversea_shipment_search.refresh">
             <form use="lw-form">
                 <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
@@ -290,7 +290,7 @@
               ]]>
             </attribute>
         </button>
-        <button title="节点信息导出" titleCode="button.tm_zj_oversea_shipment_search.tm_cmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_inland_shipment_node_export" permission="">
+        <button title="节点信息导出" titleCode="button.tm_zj_oversea_shipment_search.tm_cmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_inland_shipment_node_export" permission="tm_zj_oversea_shipment_node_export">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
@@ -322,6 +322,51 @@
                 <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
             </form>
         </button>
+        <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneRoadSubscribe" afterActionEvents="tm_zj_oversea_shipment_search.refresh" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length != 1){
+                        ret = false;
+                    }
+                    for(var i = 0; i < $.selection.length; i++){
+                        var row = $.selection[i];
+                        <!-- 未订阅,运单类型为公路 -->
+                        if(row.shipment_type != "1" &&  row.shipment_type != "2"){
+                            ret = false;
+                            break;
+                        }
+                        if(row.inco_term == "FOB"){
+                            ret = false;
+                            break;
+                        }
+                    }
+                    ret;
+                ]]>
+            </attribute>
+            <lw-form>
+                <field name="actual_delivery_time" title="实际发货时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
+                <field name="actual_arrive_time" title="实际到达时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
+            </lw-form>
+        </button>
+        <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneRoadMap">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if($.selection.length != 1){
+                    ret = false;
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                    if($.selection[i].whether_subscribed != "1"){
+                      ret = false;
+                      break;
+                    }
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
+
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -380,7 +425,7 @@
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="120" name="equipment" title="箱型" titleCode="layout.tm_zj_oversea_shipment_search.field.equipment"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_oversea_shipment_search.field.carrier"/>
-        <field use="lw-list-label" width="135" name="local_etd" title="预计提货日期" type="date" titleCode="layout.tm_zj_oversea_shipment_search.field.local_etd"/>
+        <field use="lw-list-label" width="135" name="local_etd" title="要求提货时间" type="date" titleCode="layout.tm_zj_oversea_shipment_search.field.local_etd"/>
         <field use="lw-list-label" width="135" name="expected_arrival_factory_time" title="预计到厂时间" titleCode="layout.tm_zj_oversea_shipment_search.field.expected_arrival_factory_time" type="date"/>
         <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点" titleCode="layout.tm_zj_oversea_shipment_search.field.empty_container_address"/>
         <field use="lw-list-label" width="135" name="empty_container_finish_time" title="提空箱时间" titleCode="layout.tm_zj_oversea_shipment_search.field.empty_container_finish_time" type="date"/>

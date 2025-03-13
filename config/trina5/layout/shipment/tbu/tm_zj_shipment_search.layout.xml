@@ -36,7 +36,7 @@
           ]]>
         </attribute>
       </button>
-      <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_shipment_cost_export">
+      <button title="费用明细导出" event="export" action ="adaptExport"  use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_zj_shipment_cost_export">
           <attribute name="enabledJs">
               <![CDATA[
               var ret = true
@@ -66,7 +66,7 @@
               </attribute>
          </button>
           <!-- 异常反馈 -->
-        <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
+        <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog" permission="tm_zj_new_shipment_abnormal_event">
             <attribute name="onClickJs">
                 <![CDATA[
                     $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
@@ -145,7 +145,7 @@
                      <attribute name="copyTo" value="driver_name,driver_tel"/>
                  </field>
                  <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'" enabled="true"/>
-                 <field use="lw-date" type="date" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
+                 <field use="lw-date" type="date" name="local_etd" title="要求提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
                  <field use="lw-text" name="container_no" title="箱号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                  <field use="lw-text" name="seal_no" title="封号" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                  <field use="lw-text" name="tare_weight" title="皮重" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
@@ -169,7 +169,7 @@
                  <field use="lw-upload-image" name="exception_image_addr" title="异常图片" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'"/>
              </form>
         </button>
-        <lw-button title="陆运调度信息导出" titleCode="button.tm_zj_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" />
+        <lw-button title="陆运调度信息导出" titleCode="button.tm_zj_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\dispatching_information_export" permission="tm_zj_dispatching_information_export"/>
         <button title="陆运调度信息导入" titleCode="button.tm_zj_shipment_search.dispatching_information_import" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_zj_shipment_search.refresh">
             <form use="lw-form">
                 <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
@@ -270,7 +270,7 @@
               ]]>
             </attribute>
         </button>
-        <button title="节点信息导出" titleCode="button.tm_zj_shipment_search.tm_cmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_inland_shipment_node_export" permission="">
+        <button title="节点信息导出" titleCode="button.tm_zj_shipment_search.tm_cmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_inland_shipment_node_export" permission="tm_zj_shipment_node_export">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
@@ -362,7 +362,7 @@
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_shipment_search.field.carrier"/>
         <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点" titleCode="layout.tm_zj_shipment_search.field.empty_container_address"/>
-        <field use="lw-list-label" width="135" name="local_etd" title="预计提货日期" type="date" titleCode="layout.tm_zj_shipment_search.field.local_etd"/>
+        <field use="lw-list-label" width="135" name="local_etd" title="要求提货时间" type="date" titleCode="layout.tm_zj_shipment_search.field.local_etd"/>
         <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_zj_shipment_search.field.bl_no"/>
         <field use="lw-list-label" width="135" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_zj_shipment_search.field.booking_no"/>
         <field use="lw-list-label" width="135" name="truck_no" title="车牌号" titleCode="layout.tm_zj_shipment_search.field.truck_no"/>

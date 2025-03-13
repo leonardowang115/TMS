@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_zj_oversea_settlement_search_for_carrier" title="国际支架结算单" use="lw-search-layout" query="tm_zj_oversea_settlement_query" pageLayout="tm_zj_oversea_settlement_page_for_carrier" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false">
+    <toolbar use="lw-search-form">
+        <button title="费用分摊" use="lw-button" event="action" permission="tm_settlement_cost_share" action="tm_settlement_cost_share" dialogSize="tiny" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh" confirmMessage="确定操作费用分摊？"/>
+        <button title="承运商确认" titleCode="button.tm_zj_oversea_settlement_search_for_carrier.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                           if (row.settlement_stage_label != '承运商') {
+                            ret = false
+                           }
+                           if(row.execute_bu != rows[0].execute_bu){
+                            ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+        <button title="物流审核" use="lw-button" event="action" permission="" action="tm_log_audit" dialogSize="tiny" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                            if (row.settlement_stage_label != '物流'){
+                              ret = false
+                            }
+                            if(row.execute_bu != rows[0].execute_bu){
+                            ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+            </form>
+        </button>
+        <button title="单证/关务审核" use="lw-button" event="action" permission="" action="tm_cus_audit" dialogSize="tiny" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                            if(row.settlement_stage_label != '单证/关务'){
+                              ret = false
+                            }
+                            if(row.execute_bu != rows[0].execute_bu){
+                              ret = false
+                            }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+            </form>
+        </button>
+        <button title="一级财务审核" use="lw-button" event="action" permission="" action="tm_fin1_audit" dialogSize="tiny" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                           if(row.settlement_stage_label != '一级财务'){
+                            ret = false
+                           }
+                           if(row.execute_bu != rows[0].execute_bu){
+                              ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+            </form>
+        </button>
+        <button title="采购审核" use="lw-button" event="action" permission="" action="tm_pur_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                            if(row.settlement_stage_label != '采购'){
+                              ret = false
+                            }
+                            if(row.execute_bu != rows[0].execute_bu){
+                              ret = false
+                            }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true" />
+                <field use="lw-empty" colspan="24"/>
+                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.FIN1_AUDIT,TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+            </form>
+        </button>
+        <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_fin_audit" dialogSize="tiny" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                           if(row.settlement_stage_label != '二级财务'){
+                            ret = false
+                           }
+                           if(row.execute_bu != rows[0].execute_bu){
+                              ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true" />
+                <field use="lw-empty" colspan="24"/>
+                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.PUR_AUDIT,TRINA.FIN1_AUDIT,TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field use="lw-empty" colspan="24"/>
+                <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+            </form>
+        </button>
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ret = true
+              if ($.selection.length == 0) {
+                ret = false
+              }
+              ret
+            ]]>
+            </attribute>
+        </button>
+        <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_settlement_cost_export" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+        <button title="手工生成对账单" use="lw-button" event="action" permission="" action="tmShipmentCheck" dialogSize="tiny" confirmMessage="是否生成对账单？" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ret = true
+              if ($.selection.length == 0) {
+                ret = false
+              }
+              var rows = $.selection;
+              rows.forEach(function(row){
+                if(row.settlement_stage!='TRINA.SH_FIN_APPROVED' && (row.settlement_stage!='' || row.settlement_stage!=null || row.settlement_stage!=undefined)){
+                  ret = false;
+                }
+                if(row.execute_bu!=rows[0].execute_bu){
+                  ret = false;
+                }
+              })
+              ret
+            ]]>
+            </attribute>
+        </button>
+        <button title="费用录入" use="lw-button" event="action" action="tm_expense_entry" dialogSize="tiny" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh" checkRequired="true" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  if(rows.length < 1){
+                    ena=false
+                  }
+                  rows.forEach(function(row){
+                    if(row.settlement_stage!='TRINA.SER_AUDIT' && row.settlement_stage!='TRINA.SH_FIN_APPROVED'){
+                      ena = false;
+                    }
+                    if(row.settlement_stage != rows[0].settlement_stage){
+                      ena = false;
+                    }
+                    if(row.execute_bu != rows[0].execute_bu){
+                      ena = false
+                    }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <lw-select name="cost_classification" title="费用大类" colspan="24" labelWidth="90px"  required="true" category="cost_classification" ignoreNameCheck="true" enabledValues="addition,exception" visibleJs=" $$.tm_zj_oversea_settlement_search_for_carrier.selection[0].settlement_stage != 'TRINA.SH_FIN_APPROVED'"/>
+                <lw-select name="cost_classification" title="费用大类" colspan="24" labelWidth="90px"  required="true" category="cost_classification" ignoreNameCheck="true" enabledValues="difference" visibleJs=" $$.tm_zj_oversea_settlement_search_for_carrier.selection[0].settlement_stage == 'TRINA.SH_FIN_APPROVED'"/>
+                <field name="rate_item" title="费用名称" use="lw-auto" valueField="sou1" labelWidth="90px" required="true" ignoreNameCheck="true" api="tm_base_active_query/auto" selectionOnly="true" enabled="true" dynamic="true" afterSelectEvents="">
+                    <attribute name="matchFields" value="sou1"/>
+                    <attribute name="copyFrom" value="sou1,sou3"/>
+                    <attribute name="copyTo" value="rate_item,tax_rate"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                        <%
+                          var ss = "tm_base_active_query.query_type='COST_TYPE' and tm_base_active_query.execute_bu='TBU'";
+                          return ss;
+                        %>
+                      ]]>
+                    </attribute>
+                </field>
+                <field use="lw-number" name="tax_rate" colspan="24" title="税率" required="true" labelWidth="90px"  ignoreNameCheck="true" enabledJs="false"/>
+                <field name="currency" title="币种" use="lw-auto" valueField="label" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="tm_currency_query/auto" selectionOnly="true" required="true" afterSelectEvents="">
+                    <attribute name="matchFields" value="label"/>
+                    <attribute name="copyFrom" value="label"/>
+                    <attribute name="copyTo" value="currency"/>
+                </field>
+                <field use="lw-number" name="cost" colspan="24" title="金额" required="true" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field use="lw-text" name="person_responsible" title="责任人" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+                <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" ignoreNameCheck="true" colspan="24" labelWidth="90px" api="tm_base_active_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="sou1"/>
+                    <attribute name="copyFrom" value="sou1"/>
+                    <attribute name="copyTo" value="cost_center"/>
+                    <attribute name="restriction">
+                        <![CDATA[
+                          tm_base_active_query.query_type = 'COST_CENTER_TO_CC_TYPE'
+                        ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" name="remark" title="备注" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+            </form>
+        </button>
+        <button title="批量更新" use="lw-button" event="action" action="tm_sp_BatchUpdateOpenPanel" permission="" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  if(rows.length < 1){
+                    ena=false
+                  }else{
+                    rows.forEach(function(row) {
+                      if (row.audit_status != null) {
+                          if (row.settlement_stage_label != '一级财务'){
+                            ena = false
+                          }
+                          if(row.execute_bu != rows[0].execute_bu){
+                            ena = false
+                          }
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                var aux={
+                    selectAll:$$.tm_zj_oversea_settlement_search_for_carrier.selectAll
+                }
+                aux;
+                ]]>
+            </attribute>
+        </button>
+
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                var d = new Date(new Date().toLocaleDateString());
+                var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+                date1;
+              ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                var d = new Date(new Date().toLocaleDateString());
+                var date2 = new Date(d.getTime() + 1000*60*60*24);
+                date2;
+              ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="tm_zj_oversea_shipment_data" index="true" multiple="true" editColumn="true" viewColumn="false" height="300" enableSelectAll="true">
+        <attribute name="selectedJs">
+            <![CDATA[
+                EventBus.$emit('line.refresh');
+                EventBus.$emit('line2.refresh');
+            ]]>
+        </attribute>
+        <field use="lw-list-label" width="135" name="shipment_no" title="运单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.shipment_no"/>
+        <field use="lw-list-label" width="135" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.shipment_type_label"/>
+        <field use="lw-list-label" width="135" name="audit_status_label" title="审批状态" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.audit_status_label"/>
+        <field use="lw-list-label" width="135" name="settlement_stage_label" title="处理阶段" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.settlement_stage_label"/>
+        <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.order_no"/>
+        <field use="lw-list-label" width="135" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.current_node_label"/>
+        <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.channel"/>
+        <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.sales_area"/>
+        <field use="lw-list-label" width="135" name="project_code" title="项目编号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.project_code"/>
+        <field use="lw-list-label" width="135" name="project_name" title="项目名称" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.project_name"/>
+        <field use="lw-list-label" width="135" name="module_type" title="产品型号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.module_type"/>
+        <field use="lw-list-label" width="135" name="source_location_name" title="起始地" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.source_location_name"/>
+        <field use="lw-list-label" width="135" name="dest_location_name" title="目的地" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.dest_location_name"/>
+        <field use="lw-list-label" width="135" name="pi_no" title="PI号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.pi_no"/>
+        <field use="lw-list-label" width="135" name="sub_pi" title="sub_pi" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.sub_pi"/>
+        <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.transport_mode"/>
+        <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_center"/>
+        <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.budget_number"/>
+        <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.clearing_company"/>
+        <field use="lw-list-label" width="135" name="eflow" title="eflow号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.eflow"/>
+        <field use="lw-list-label" width="135" name="order_type" title="订单类型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.order_type"/>
+        <field use="lw-list-label" width="135" name="multimodal_transport" title="MODE" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.multimodal_transport"/>
+        <field use="lw-list-label" width="135" name="inco_term" title="贸易条款" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.inco_term"/>
+        <field use="lw-list-label" width="135" name="port_of_source_location_name" title="POL" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.port_of_source_location_name"/>
+        <field use="lw-list-label" width="135" name="port_of_dest_location_name" title="POD" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.port_of_dest_location_name"/>
+        <field use="lw-list-label" width="135" name="business_type" title="业务类型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.business_type"/>
+        <field use="lw-list-label" width="135" name="serv_audit_user_label" title="承运商审核人" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.serv_audit_user_label"/>
+        <field use="lw-list-label" width="135" name="serv_audit_date" title="承运商审核时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.serv_audit_date" type="datetime"/>
+        <field use="lw-list-label" width="135" name="log_audit_user_label" title="物流审核人" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.log_audit_user_label"/>
+        <field use="lw-list-label" width="135" name="log_audit_date" title="物流审核时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.log_audit_date" type="datetime"/>
+        <field use="lw-list-label" width="135" name="doc_audit_user_label" title="单证/关务审核人" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.doc_audit_user_label"/>
+        <field use="lw-list-label" width="135" name="doc_audit_date" title="单证/关务审核时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.doc_audit_date" type="datetime"/>
+        <field use="lw-list-label" width="135" name="fin1_audit_user_label" title="一级财务审人" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.fin1_audit_user_label"/>
+        <field use="lw-list-label" width="135" name="fin1_audit_date" title="一级财务审核时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.fin1_audit_date" type="datetime"/>
+        <field use="lw-list-label" width="135" name="pur_audit_user_label" title="采购审核人" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.pur_audit_user_label"/>
+        <field use="lw-list-label" width="135" name="pur_audit_date" title="采购审核时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.pur_audit_date" type="datetime"/>
+        <field use="lw-list-label" width="135" name="fin_audit_user" title="二级财务审核人" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.fin_audit_user"/>
+        <field use="lw-list-label" width="135" name="fin_audit_date" title="二级财务审核时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.fin_audit_date" type="datetime"/>
+        <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.total_actual_cost"/>
+        <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.total_base_cost"/>
+        <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.currency"/>
+        <field use="lw-list-label" width="135" name="shipowner" title="船公司" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.shipowner"/>
+        <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.supplier"/>
+        <field use="lw-list-label" width="120" name="equipment" title="箱型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.equipment"/>
+        <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.carrier"/>
+        <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.bl_no"/>
+        <field use="lw-list-label" width="135" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.booking_no"/>
+        <field use="lw-list-label" width="135" name="driver_name" title="司机姓名" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.driver_name"/>
+        <field use="lw-list-label" width="135" name="driver_tel" title="司机电话" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.driver_tel"/>
+        <field use="lw-list-label" width="135" name="truck_no" title="车牌号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.truck_no"/>
+        <field use="lw-list-label" width="135" name="container_no" title="箱号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.container_no"/>
+        <field use="lw-list-label" width="135" name="seal_no" title="封号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.seal_no"/>
+        <field use="lw-list-label" width="135" name="local_etd" title="预计提货时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.local_etd" type="datetime" />
+        <field use="lw-list-label" width="135" name="expected_arrival_factory_time" title="预计到厂时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.expected_arrival_factory_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.empty_container_address"/>
+        <field use="lw-list-label" width="135" name="empty_container_finish_time" title="提空箱时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.empty_container_finish_time"/>
+        <field use="lw-list-label" width="135" name="actual_arrival_factory_time" title="实际到厂时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.actual_arrival_factory_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="expected_leave_factory_time" title="预计离厂时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.expected_leave_factory_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="local_atd" title="实际离厂时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.local_atd" type="datetime"/>
+        <field use="lw-list-label" width="135" name="local_eta" title="预计到达时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.local_eta" type="datetime"/>
+        <field use="lw-list-label" width="135" name="local_ata" title="实际到达时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.local_ata" type="datetime"/>
+        <field use="lw-list-label" width="135" name="actual_shipment_time" title="装船完成时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.actual_shipment_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="m_etd" title="预计开船时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.m_etd" type="datetime"/>
+        <field use="lw-list-label" width="135" name="m_atd" title="实际开船时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.m_atd" type="datetime"/>
+        <field use="lw-list-label" width="135" name="m_eta" title="预计到港时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.m_eta" type="datetime"/>
+        <field use="lw-list-label" width="135" name="m_ata" title="实际到港时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.m_ata" type="datetime"/>
+        <field use="lw-list-label" width="135" name="actual_clearance_time" title="实际清关时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.actual_clearance_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="destination_pickup_time" title="提重箱时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.destination_pickup_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="back_empty_box_time" title="还箱时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.back_empty_box_time" type="datetime"/>
+        <field use="lw-list-label" width="135" name="order_remark" title="备注" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.order_remark"/>
+        <field use="lw-list-label" width="135" name="packing_list_no" title="装箱单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.packing_list_no"/>
+        <field use="lw-list-label" width="135" name="weight" title="货物总毛重" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.weight"/>
+        <field use="lw-list-label" width="135" name="volume" title="货物总体积" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.volume"/>
+        <field use="lw-list-label" width="135" name="pallets" title="托数" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.pallets"/>
+        <field use="lw-list-label" width="135" name="lwh_per_pallets" title="单拖长宽高" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.lwh_per_pallets"/>
+        <field use="lw-list-label" width="135" name="checkbook_ids" title="对账单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.checkbook_ids"/>
+        <field use="lw-list-label" width="135" name="erp_return_pos" title="PO号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.erp_return_pos"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.update_user_label"/>
+        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.trailer_rate_name"/>
+        <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.trailer_rate_label"/>
+        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.ocean_rate_name"/>
+        <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.ocean_rate_label"/>
+        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.local_charge_rate_name"/>
+        <field use="lw-list-label" width="150" name="local_charge_rate_label" title="localCharge费率标号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.local_charge_rate_label"/>
+    </list>
+    <paging use="lw-paging" />
+    <div use="lw-tabs" colspan="24">
+        <lw-inner-search name="line" title="费用明细" query="tm_zj_settlement_cost_query" keyFields="" loadData="true" aggregationFields="cost||sum">
+            <dataset name="line" query="tm_zj_settlement_cost_query" master="true" dynamic="true">
+                <restriction shipment_no.in.1="!var a= $$.tm_zj_oversea_settlement_search_for_carrier.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
+                <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.shipment_no" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_classification_label" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.rate_item" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.tax_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.currency" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="cost_remark" title="费用备注" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_remark" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.accounting_subject" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_center" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.erp_cost_type" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_classification_label" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="exchange_rate" title="汇率" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.exchange_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-images" width="80" name="cost_file" title="上传文件" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_file" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="cost_upload_time" title="上传时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_upload_time" ignoreNameCheck="true"  type="datetime"/>
+                <field use="lw-list-label" width="80" name="person_responsible" title="责任人" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.person_responsible"  ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="checkbook_id" title="对账单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.checkbook_id" ignoreNameCheck="true"/>
+            </list>
+            <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/>
+        </lw-inner-search>
+
+        <lw-inner-search name="line2" title="费用分摊结果" query="tm_settlement_cost_share" keyFields="" loadData="true" aggregationFields="cost||sum">
+            <dataset name="line2" query="tm_settlement_cost_share" master="true" dynamic="true">
+                <restriction shipment_no.in.1="!var a= $$.tm_zj_oversea_settlement_search_for_carrier.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
+                <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.shipment_no" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_classification_label" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.rate_item" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.tax_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.clearing_company" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="original_cost" title="原始金额" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.original_cost" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="share_proportion" title="分摊比例" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.share_proportion" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.currency" ignoreNameCheck="true"/>
+            </list>
+            <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/>
+        </lw-inner-search>
+    </div>
+</layout>

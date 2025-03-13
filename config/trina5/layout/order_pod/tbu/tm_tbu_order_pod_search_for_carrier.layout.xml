@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_tbu_order_pod_search_for_carrier" title="回单管理" titleCode="layout.tm_tbu_order_pod_search_for_carrier" use="lw-search-layout" pageLayout="tm_tbu_order_pod_page" query="tm_tbu_order_pod_query" keyFields="pod_no,shipment_no">
+    <dataset create="true" name="signDate">
+        <fields>
+            <string defaultValue="正常签收" name="sign_status" nullable="false"/>
+        </fields>
+    </dataset>
+    <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+        <button title="签收下发WMS" use="lw-button" event="action" action="sign_result_to_wms_test" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true"  afterActionEvents="tm_tbu_order_pod_search_for_carrier.refresh" />
+        <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_tbu_order_pod_search_for_carrier.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_tbu_order_pod_search_for_carrier.selection;
+                  if( rows.length <= 0){
+                    ena = false;
+                  }
+                  rows.forEach(function(row) {
+                      if( row.image_group == null){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="整单签收" use="lw-button" event="action"  action="tbu_pod_all_sign" titleCode="button.tm_tbu_order_pod_search_for_carrier.tbu_pod_all_sign" dialogSize="small" checkRequired="true" afterActionEvents="tm_tbu_order_pod_search_for_carrier.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var vis = true;
+                      var totle=0;
+                      var rows = $$.tm_tbu_order_pod_search_for_carrier.selection;
+                      rows.forEach(function(row){
+                        if(row.pod_count == row.sign_qty){
+                            totle +=1;
+                        }
+                      })
+                     if(totle>0){vis=false}
+                      vis;
+                    ]]>
+            </attribute>
+            <lw-form datasetName="signDate">
+                <field colspan="10" name="time" title="签收时间"  use="lw-date"  type="datetime" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.time"/>
+                <field colspan="10" name="sign_status"  title="签收状态" use="lw-select"  category="sign_status"  ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sign_status" required="true" dynamic="true" />
+                <field colspan="10" name="plan_qty"  title="应签收数量" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.plan_qty" enabledJs="false" dynamic="true" >
+                    <attribute name="defaultJs">
+                        <![CDATA[
+                     var qty=0;
+                     var rows=$$.tm_tbu_order_pod_search_for_carrier.rows;
+                      rows.forEach(function(row) {
+                          qty+=row.pod_count;
+                      })
+                     qty;
+                    ]]>
+                    </attribute>
+                </field>
+                <field colspan="10" name="sign_qty"  title="签收数量" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sign_qty" enabledJs="false" dynamic="true"  >
+                    <attribute name="defaultJs">
+                        <![CDATA[
+                        var qty=0;
+                        var rows=$$.tm_tbu_order_pod_search_for_carrier.rows;
+                        rows.forEach(function(row) {
+                            qty+=row.pod_count;
+                        })
+                        qty;
+                    ]]>
+                    </attribute>
+                </field>
+                <field colspan="10" name="remark"  title="备注" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.remark" >
+                    <attribute name="requiredJs">
+                        <![CDATA[
+                        var ret = false 
+                        if($.sign_status=="异常签收") {
+                            ret = true 
+                        }
+                        ret
+                    ]]>
+                    </attribute>
+                </field>
+                <field colspan="10" name="files"  title="文件" use="lw-upload-file"  ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.files"/>
+            </lw-form>
+        </button>
+        <button title="明细签收" use="lw-button" event="action" action="tbu_pod_detail_line"  afterActionEvents="detailPanel.showDialog" dialogSize="large" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var vis = true;
+                      var totle=0;
+                      if ($.selection.length >1){
+                          totle+=1;
+                       }
+                      var rows = $$.tm_tbu_order_pod_search_for_carrier.selection;
+                      rows.forEach(function(row){
+                        if(row.pod_count == row.sign_qty){
+                            totle +=1;
+                        }
+                      })
+                     if(totle>0){vis=false}
+                      vis;
+                    ]]>
+            </attribute>
+        </button>
+    </toolbar>
+
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="回单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+          var d = new Date(new Date().toLocaleDateString());
+          var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+          date1;
+        ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+          var d = new Date(new Date().toLocaleDateString());
+          var date2 = new Date(d.getTime() + 1000*60*60*24);
+          date2;
+        ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="true"  multiple="true" viewColumn="false"  height="300"  enableSelectAll="true">
+        <attribute name="selectedJs">
+            <![CDATA[
+            EventBus.$emit('line.refresh');
+          ]]>
+        </attribute>
+        <field name="pod_no" title="出库单号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.pod_no" use="lw-list-label" width="150"/>
+        <field name="shipment_no" title="运单号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.shipment_no" use="lw-list-label" width="150"/>
+        <field name="servprov_name" title="承运商" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.servprov_name" use="lw-list-label"   required="true" width="100" />
+        <field name="local_ata" title="实际到达时间" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.local_ata" use="lw-list-label" width="137" type="datetime"/>
+        <field name="distribution_mode" title="配送方式" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.distribution_mode" use="lw-list-label" width="100" />
+        <field name="business_type_label" title="业务类型" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.business_type" use="lw-list-label" width="110" />
+        <field name="order_type_label" title="订单类型" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.order_type" use="lw-list-label" width="110" />
+        <field name="project" title="项目号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.project" use="lw-list-label" width="110" />
+        <field name="batch_no" title="批次号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.batch_no" use="lw-list-label" width="110" />
+        <field name="source_location_name" title="始发地" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.source_location_name" use="lw-list-label" width="110" />
+        <field name="dest_location_name" title="目的地" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.dest_location_name" use="lw-list-label" width="110" />
+        <field name="booking_no" title="订舱号/托书号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.booking_no" use="lw-list-label" width="110" />
+        <field name="pi_no" title="PI" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.pi_no" use="lw-list-label" width="110" />
+        <field name="truck_no" title="车牌号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.truck_no" use="lw-list-label" width="110" />
+        <field name="driver_name" title="司机姓名" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.driver_name" use="lw-list-label" width="110" />
+        <field name="driver_tel" title="司机电话" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.driver_tel" use="lw-list-label" width="110" />
+        <field name="pod_count" title="出库数量" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.pod_count" use="lw-list-label" width="100"/>
+        <field name="sign_qty" title="实际签收数量" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sign_qty" use="lw-list-label" width="100"/>
+        <field name="pod_status_label" title="回单状态" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.pod_status_label" use="lw-list-label" width="100"/>
+        <field name="sign_status" title="签收状态" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sign_status" use="lw-list-label" width="100"/>
+        <field name="sign_time" title="签收时间" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sign_time" use="lw-list-label" width="137"  type="datetime"/>
+        <field name="sign_remark" title="签收备注" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sign_remark" use="lw-list-label" width="110"/>
+        <field name="image_group" title="图片或文件" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.image_group" use="lw-list-label" width="110"/>
+        <field name="insert_user" title="创建人" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.insert_user" use="lw-list-label" width="150"/>
+        <field name="insert_date" title="创建日期" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.insert_date" use="lw-list-label" width="150" type="datetime"/>
+        <field name="update_user" title="更新人" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.update_user" use="lw-list-label" width="150"/>
+        <field name="update_date" title="更新日期" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.update_date" use="lw-list-label" width="150" type="datetime"/>
+    </list>
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "实际签收总数:${sign_qty}" summaryFields="sign_qty" aggregationFields="sign_qty||sum"/>
+    <lw-panel name="detailPanel" dialogSize="large" dialogTitle="明细签收" isDialog="true" isPanel="true" >
+        <dataset name="detailData" create="true" multiRows="true"/>
+        <dataset name="headData" create="true"/>
+        <layout name="tm_tbu_pod_information"  titleCode="layout.tm_tbu_pod_information" use="lw-search-layout" query="tm_tbu_order_pallet_query" pageLayout="" keyFields="" loadData="true">
+            <toolbar use="lw-toolbar">
+                <button title="确认" use="lw-button" event="action"  action="tbu_pod_detail_sign" titleCode="button.tm_tbu_order_pod_search_for_carrier.tbu_pod_detail_sign" afterActionEvents="detailPanel.hidePanel,tm_tbu_order_pod_search_for_carrier.refresh" noSelection="false">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                      var aux = {
+                        detailData:$$.detailData,
+                        rows:$$.tm_tbu_order_pod_search_for_carrier.selection,
+                        headData:$$.headData
+                      }
+                      aux;
+                    ]]>
+                    </attribute>
+                </button>
+                <button name="detailDataCancel" title="取消" titleCode="button.detailDataCancel"  use="lw-button" rawEvent="detailPanel.hidePanel" fixed="right"/>
+            </toolbar>
+            <div use="lw-tabs" >
+                <form use="lw-form" title="明细签收">
+                    <div use="lw-row">
+                        <layout name="tm_tbu_pallet_pod_search" use="lw-inner-search" query="tm_tbu_order_pallet_query" datasetName="detailData" colspan="16">
+                            <list name="detailData" use="lw-list" multiple="false" index="false" title="签收" titleCode="model.tm_tbu_order_pod_search_for_carrier.detailData" viewColumn="false" editColumn="false" datasetName="detailData" height="380">
+                                <field use="lw-list-label" width="120" name="product_code" title="料号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.product_code"/>
+                                <field use="lw-list-label" width="120" name="product_name" title="货物名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.product_name"/>
+                                <field use="lw-list-label" width="100" name="qty" title="出库数量" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.qty"/>
+                                <field use="lw-list-number" width="100" name="this_qty" title="本次签收数量" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.this_qty"  dynamic="true" >
+                                    <attribute name="columnStyleJs">
+                                        <![CDATA[
+                                      var style='text-decoration:none; color:#FF0000; font-size: 12px'
+                                      style;
+                                    ]]>
+                                    </attribute>
+                                    <attribute name="enabledJs">
+                                        <![CDATA[    
+                                        var ret = true
+                                        if($.this_qty!=null && $.this_qty!="" && $.this_qty==0){
+                                           ret = false
+                                        };
+                                        ret;
+                                    ]]>
+                                    </attribute>
+                                </field>
+                                <field use="lw-list-label" width="100" name="sign_qty" title="已签收数量" ignoreNameCheck="true" enabledJs="true" required="true " titleCode="model.tm_tbu_order_pod_search_for_carrier.sign_qty" >
+                                    <attribute name="columnStyleJs">
+                                        <![CDATA[
+                                      var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+                                      style;
+                                    ]]>
+                                    </attribute>
+                                </field>
+                                <field use="lw-list-label" width="120" name="pallet_no" title="托盘号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.pallet_no"/>
+                                <field use="lw-list-label" width="120" name="source_location_name" title="提货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.source_location_name"/>
+                                <field use="lw-list-label" width="150" name="source_location_detail" title="提货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.source_location_detail"/>
+                                <field use="lw-list-label" width="120" name="dest_location_name" title="收货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.dest_location_name"/>
+                                <field use="lw-list-label" width="150" name="dest_location_detail" title="收货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.dest_location_detail"/>
+                                <field use="lw-list-label" width="100" name="total_weight" title="毛重(kg)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.total_weight" />
+                                <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.volume_per_pallet"/>
+                                <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.length"/>
+                                <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.width"/>
+                                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.height"/>
+                            </list>
+                            <paging use="lw-paging" />
+                        </layout>
+                        <layout name="tm_tbu_order_pod_page" use="lw-inner-page" colspan="8" query="tm_tbu_order_pallet_query" datasetName="headData" >
+                            <form use="lw-form" datasetName="headData">
+                                <field name="time" title="签收日期" use="lw-date" type="datetime" colspan="24" required="true" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.time"/>
+                                <field name="sign_status"  title="签收状态" use="lw-select" colspan="24" category="sign_status"  ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sign_status" required="true" dynamic="true" />
+                                <field name="remark"  title="备注" use="lw-text" colspan="24" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.remark" >
+                                    <attribute name="requiredJs">
+                                        <![CDATA[
+                                        var ret = false 
+                                        if($.sign_status=="异常签收") {
+                                            ret = true 
+                                        }
+                                        ret
+                                    ]]>
+                                    </attribute>
+                                </field>
+                                <field name="image_group" title="文件" use="lw-upload-file" colspan="12" required="true" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.image_group" multiple="true"/>
+                            </form>
+                        </layout>
+                    </div>
+                </form>
+            </div>
+        </layout>
+    </lw-panel>
+
+    <div use="lw-tabs" colspan="24">
+        <lw-inner-search name="line" title="签收明细" query="tm_tbu_order_pallet_query" keyFields="shipment_line_no" loadData="true">
+            <dataset name="line" query="tm_tbu_order_pallet_query" master="true" dynamic="true">
+                <restriction lw_pod_id.in.1="!var a= $$.tm_tbu_order_pod_search_for_carrier.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+                <field use="lw-list-label" width="130" name="pallet_no" title="托盘号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.pallet_no"/>
+                <field use="lw-list-label" width="120" name="line__product_code" title="料号" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.product_code"/>
+                <field use="lw-list-label" width="130" name="line__product_name" title="货物名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.product_name"/>
+                <field use="lw-list-label" width="100" name="line__qty" title="出库数量" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.qty"/>
+                <field use="lw-list-label" width="100" name="line__sign_qty" title="签收数量" ignoreNameCheck="true" enabledJs="true" required="true " titleCode="model.tm_tbu_order_pod_search_for_carrier.sign_qty" />
+                <field use="lw-list-label" width="130" name="source_location_name" title="提货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.source_location_name"/>
+                <field use="lw-list-label" width="150" name="source_location_detail" title="提货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.source_location_detail"/>
+                <field use="lw-list-label" width="130" name="dest_location_name" title="收货地名称" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.dest_location_name"/>
+                <field use="lw-list-label" width="150" name="dest_location_detail" title="收货地地址" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.dest_location_detail"/>
+                <field use="lw-list-label" width="100" name="total_weight" title="毛重(kg)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.total_weight" />
+                <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.volume_per_pallet"/>
+                <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.length"/>
+                <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.width"/>
+                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search_for_carrier.height"/>
+            </list>
+            <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+        </lw-inner-search>
+    </div>
+</layout>

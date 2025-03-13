@@ -13,8 +13,9 @@ actions.tbu_pod_all_sign = function($, namespace, request, response) {
     //===循环增加处理记录====
     rows.forEach(function(row){
         //如果状态等于处理驳回
-        if(row.sign_status ==null || row.sign_status ==""){
-            throw "出库单已经签收，无法再次签收"
+        if(row.sign_status =="正常签收" || row.sign_status =="异常签收"){
+            var args= [row.pod_no];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_all_sign.sign", args, "默认内容"); 
         }
         var map=common.hashMap();
         //处理时间为空，则为当前时间
@@ -26,8 +27,10 @@ actions.tbu_pod_all_sign = function($, namespace, request, response) {
         map.put("sign_qty",aux.sign_qty);//签收数量
         map.put("sign_status",aux.sign_status);//签收状态
         map.put("sign_remark",aux.remark);//备注
-        map.put("file",aux.files);//文件
-        map.put("pod_status","allSign");//回单状态-全部签收
+        map.put("image_group",aux.files);//文件
+        if(!common.isNullOrEmptyNew(aux.files)){
+          map.put("pod_status","uploaded");//回单状态-已上传
+        }
         $.queryService.createUpdate("tm_lw_pod").set(map).eq("id",row.id).update();
         //====记录签收记录=========
         map.put("pod_no",row.pod_no);
@@ -53,6 +56,7 @@ actions.tbu_pod_detail_line = function($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var list = common.arrayList();
+    var headMap = common.hashMap();
     //===循环查询记录====
     rows.forEach(function(row){
          //查询出库下托盘物料明细
@@ -78,10 +82,10 @@ actions.tbu_pod_detail_line = function($, namespace, request, response) {
                 map.put("id",aux.line__id);//物料表id
                 list.add(map)
         })  
+        headMap.put("image_group",row.image_group);
     });
-    var headMap = common.hashMap();
+    
         headMap.put("time",common.now());
-        headMap.put("file",null);
         headMap.put("sign_status","正常签收");
     //构造panel的空数组数据
     response.code="dataset";
@@ -116,18 +120,20 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
     var rows = aux.rows;
     var headData = aux.headData;
     var singTime = headData.time;
-    var filse = headData.file;
+    var filse = headData.image_group;
     var uploadSignTime=0
     if(singTime==null || singTime=="") {
-         throw '签收时间不能为空，请选择签收时间';
+         throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.time_empty")
+
       }else {
         uploadSignTime = (parseFloat((new Date().getTime()) - (new Date(singTime).getTime()))/(1000*60*60*24)).toFixed(2);
         if (uploadSignTime < 0) {
-           throw '签收时间不能晚于当前时间';
+           throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.evening_time")
+
         }
       }
       if (filse==null || filse=="") {
-         throw '请上传签收文件'
+         throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.file")
       } 
     //获取签收明细数据
       var listLine= common.arrayList();
@@ -136,9 +142,9 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
         var line = detailData[i];
         var signQty=line.sign_qty+line.this_qty;
         if(signQty>line.qty){
-           throw '签收总数量不能大于出库数量'
+           throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.qty")
         }
-        totleQty+=signQty;
+        totleQty+=line.this_qty;
         var lineMap =common.hashMap();
             lineMap.put("sign_qty",signQty);//签收数量
             lineMap.put("product_code",line.product_code);//料号
@@ -155,13 +161,11 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
         handMap.put("sign_time",singTime);
         handMap.put("sign_qty",totleQty);
         handMap.put("sign_status",headData.sign_status);//签收状态
-        if(totleQty<rows.get(0).pod_count){
-            handMap.put("pod_status","部分签收");//部分签收
-        }else{
-            handMap.put("pod_status","全部签收");//全部签收
+        if(!common.isNullOrEmptyNew(filse)){
+          handMap.put("pod_status","uploaded");//回单状态-已上传
         }
         handMap.put("sign_remark",headData.remark);//备注
-        handMap.put("file",filse);//文件
+        handMap.put("image_group",filse);//文件
       $.queryService.createUpdate("tm_lw_pod").set(handMap).eq("id",rows.get(0).id).update();
      //====记录签收记录=========
       handMap.put("out_bond_no",rows.get(0).pod_no);
@@ -219,9 +223,6 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
   var queryService = $.getQueryService()
   var actionData = request.body;
   var rows = actionData.selectedRows;
-  var aux = actionData.aux;
-  var rows = aux.rows;
-  logger.info("============aux============" + common.toJson(rows))
 
   //===循环查询记录====
   rows.forEach(function(row){
@@ -246,9 +247,9 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
            map.put("sign_status",null);
            map.put("pod_status",null);
            map.put("sign_time",null);
-           map.put("file",null);
+           map.put("image_group",null);
        }else{
-           map.put("pod_status","部分签收");
+           map.put("pod_status","uploaded");
        }
        //还原主表的签收数据
        $.queryService.createUpdate("tm_lw_pod").set(map).eq("id",row.out_bond_id).update();
@@ -270,7 +271,7 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
         logMap.put("sign_status",row.sign_status);//签收状态
         logMap.put("sign_qty",row.sign_qty);//签收数量
         logMap.put("sign_type",type);//签收类型
-        logMap.put("files",row.file);//文件
+        logMap.put("files",row.image_group);//文件
         logMap.put("remark",row.remark);//备注
     $.queryService.insert("tm_ie_shipmentstatus", logMap);  
 

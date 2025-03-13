@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_mmbu_inland_order_release_search" title="运输订单" titleCode="layout.tm_mmbu_inland_order_release_search" use="lw-search-layout" query="tm_mmbu_inland_order_release_query" pageLayout="tm_mmbu_inland_order_release_page" keyFields="order_no,bl_no,booking_no,pi_no" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
+        <lw-button-group title="导入导出" >
+            <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" permission="tm_mmbu_inland_order_release_search/export"/>
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_mmbu_inland_order_release_import" noSelection="true" permission="tm_mmbu_inland_order_release_search/templateDownload"/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_mmbu_inland_order_release_import,\tm_cmbu_inland_order_release_import_ac" noSelection="true" permission="tm_mmbu_inland_order_release_search/import"
+                  afterActionEvents="tm_cmbu_inland_order_release_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
         <button title="订单确认" titleCode="button.tm_mmbu_inland_order_release_search.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_order_release_search.refresh" confirmMessage="确认操作？">
             <attribute name="enabledJs">
                 <![CDATA[

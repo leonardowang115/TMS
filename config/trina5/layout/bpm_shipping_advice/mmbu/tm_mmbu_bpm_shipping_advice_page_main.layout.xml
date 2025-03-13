@@ -18,18 +18,7 @@
             </attribute>
         </field>
 
-        <field name="business_type" title="业务类型" use="lw-auto" colspan="6" api="md_bpm_business_type_query/auto" required="true" dynamic="true" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.business_type" >
-            <attribute name="template"><![CDATA[${des!}]]></attribute>
-            <attribute name="matchFields" value="des,sou1"/>
-            <attribute name="copyFrom" value="des,sou1"></attribute>
-            <attribute name="copyTo" value="business_type"></attribute>
-            <attribute name="restriction">
-                <![CDATA[
-                     md_bpm_business_type_query.execute_bu = '<%=$.execute_bu %>'
-                  ]]>
-            </attribute>
 
-        </field>
         <field name="order_type" title="订单类型" use="lw-auto" colspan="6" api="md_bpm_order_type_query/auto" required="true" dynamic="true" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.order_type" >
             <attribute name="template"><![CDATA[${des!}]]></attribute>
             <attribute name="matchFields" value="des,sou1"/>
@@ -38,6 +27,18 @@
             <attribute name="restriction">
                 <![CDATA[
                      md_bpm_order_type_query.execute_bu = '<%=$.execute_bu %>'
+                  ]]>
+            </attribute>
+
+        </field>
+        <field name="business_type" title="业务类型" use="lw-auto" colspan="6" api="md_bpm_business_type_query/auto" required="true" dynamic="true" titleCode="layout.tm_mmbu_bpm_shipping_advice_page_main.business_type" >
+            <attribute name="template"><![CDATA[${des!}]]></attribute>
+            <attribute name="matchFields" value="des,sou1"/>
+            <attribute name="copyFrom" value="des,sou1"></attribute>
+            <attribute name="copyTo" value="business_type"></attribute>
+            <attribute name="restriction">
+                <![CDATA[
+                     md_bpm_business_type_query.execute_bu = '<%=$.execute_bu %>'
                   ]]>
             </attribute>
 
