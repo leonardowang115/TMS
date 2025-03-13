@@ -274,6 +274,7 @@
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_inland_order_release_search.field.clearing_company"/>
         <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式" titleCode="layout.tm_cmbu_inland_order_release_search.field.quotation_form_label"/>
         <field use="lw-list-label" width="80" name="delivery_time" title="货好时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.delivery_time" type="date"/>
+        <field use="lw-list-label" width="80" name="arrange_date" title="放货时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.arrange_date" type="date"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_cmbu_inland_order_release_search.field.project_name"/>
         <field use="lw-list-label" width="150" name="pi_no" title="PI号" titleCode="layout.tm_cmbu_inland_order_release_search.field.pi_no"/>
         <field use="lw-list-label" width="120" name="sub_pi" title="Sub-PI" titleCode="layout.tm_cmbu_inland_order_release_search.field.sub_pi"/>
