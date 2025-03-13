@@ -19,7 +19,9 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
     if (common.isNullOrEmpty(header.status_code_gid)) {
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.status_code_verify"))
     }
-
+    if(common.isNullOrEmpty(header.sign_status)){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.sign_sttaus_verify")
+    }
     if(common.isNullOrEmpty(header.remark) && header.sign_status=='异常签收'){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.remark_verify")
     }

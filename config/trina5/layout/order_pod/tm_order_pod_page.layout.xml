@@ -93,9 +93,19 @@
                                 ]]>
                             </attribute>
                         </field>
+                        <field name="sign_status" title="签收状态" use="lw-select" colspan="24" enabledByStatus="new" category="sign_status" required="true"/>
+                        <field name="remark" title="备注" titleCode="" use="lw-text" enabledByStatus="new" colspan="24" >
+                            <attribute name="requiredJs">
+                                <![CDATA[
+                                        var ret = false
+                                        if($.sign_status=="异常签收") {
+                                            ret = true
+                                        }
+                                        ret
+                                    ]]>
+                            </attribute>
+                        </field>
                         <field name="image_address" title="图片" titleCode="" use="lw-upload-image" colspan="24" enabledByStatus="new" required="true"/>
-                        <field name="sign_status" title="签收状态" use="lw-select" colspan="24" enabledByStatus="new" category="sign_status"/>
-                        <field name="remark" title="备注" titleCode="" use="lw-text" enabledByStatus="new" colspan="24" />
                         <field name="insert_user" title="上传人" titleCode="" use="lw-text"  enabled="false" colspan="24" />
                         <field name="insert_date" title="上传时间" titleCode="" use="lw-date" type="datetime"  enabled="false" colspan="24"  />
                     </form>
