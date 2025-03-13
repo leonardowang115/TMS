@@ -5,12 +5,16 @@ function logmsg(msg) {
 eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
     var header = event.data.data.header;
     logmsg("进入回单签收数据之前的方法了--")
-    var ie_list=$.queryService.select("tm_ie_shipmentstatus").eq('pod_no',header.pod_no).findAll("sign_qty")
+    var ie_list=$.queryService.select("tm_ie_shipmentstatus").eq('pod_no',header.pod_no).findAll("sign_qty","image_address")
     var count=0
+    var image_count=0
     if (ie_list.length){
         ie_list.forEach(function (ie) {
             count+=parseInt(ie.sign_qty)
+            var image_number = ie.image_address.split("|").length
+            image_count+=image_number
         })
+
     }
     count+=parseInt(header.sign_qty)
     //更新到头上的签收数量
@@ -19,7 +23,9 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
     if (common.isNullOrEmpty(header.status_code_gid)) {
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.status_code_verify"))
     }
-
+    if(common.isNullOrEmpty(header.sign_status)){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.sign_sttaus_verify")
+    }
     if(common.isNullOrEmpty(header.remark) && header.sign_status=='异常签收'){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.remark_verify")
     }
@@ -46,14 +52,14 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
     if(split_files.length>1){
         for (var i = 0; i < split_files.length; i++) {
             var name_code_list=split_files[i].split("=")
-            file_name+=pre_name+"_"+(i+1)+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]+"|"
+            file_name+=pre_name+"_"+(parseInt(image_count)+(i+1))+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]+"|"
             $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+(i+1)+"."+name_code_list[0].split(".")[1]).update()
         }
         file_name=file_name.substring(0,file_name.lastIndexOf("|"))
         logmsg("===多file_name为"+file_name)
     }else{
         var name_code_list=file.split("=")
-        file_name=pre_name+"_"+split_files.length+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]
+        file_name=pre_name+"_"+(parseInt(image_count)+split_files.length)+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]
         $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+split_files.length+"."+name_code_list[0].split(".")[1]).update()
         logmsg("===file_name为"+file_name)
     }

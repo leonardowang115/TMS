@@ -19,7 +19,7 @@
 
        <lw-date name="effective_date" title="生效时间" titleCode="layout.tm_international_port_rate_page.field.effective_date" colspan="6" labelWidth="90px" required="true" />
        <lw-date name="expiration_date" title="失效时间" titleCode="layout.tm_international_port_rate_page.field.expiration_date" colspan="6" labelWidth="90px"  required="true" />
-       <lw-text name="quotation_form" title="报价方式" titleCode="layout.tm_international_port_rate_page.field.quotation_form" labelWidth="90px" colspan="6" required="true" />
+       <lw-select name="quotation_form" title="报价方式" titleCode="layout.tm_international_port_rate_page.field.quotation_form" labelWidth="90px" colspan="6" category="quotation_form"  required="true" />
        <field name="equipment" title="箱/车型" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_truck_and_box_query/auto" dynamic="true"  required="true" titleCode="layout.tm_international_port_rate_page.field.equipment">
         <attribute name="matchFields" value="name"/>
         <attribute name="copyFrom" value="id,name"/>

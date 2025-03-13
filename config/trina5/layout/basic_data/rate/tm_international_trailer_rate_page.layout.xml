@@ -24,7 +24,7 @@
           <attribute name="copyFrom" value="id,code,name"/>
           <attribute name="copyTo" value="carrier_id,carrier_code,carrier"/>
       </field>
-      <lw-text name="quotation_form" title="报价方式" titleCode="layout.tm_international_trailer_rate_page.field.quotation_form" labelWidth="90px" colspan="6" required="true" />
+      <lw-select name="quotation_form" title="报价方式" titleCode="layout.tm_international_trailer_rate_page.field.quotation_form" labelWidth="90px" colspan="6" category="quotation_form"  required="true" />
    <lw-empty colspan="24"/>
 
       <lw-text name="multimodal_transport" title="多式联运" titleCode="layout.tm_international_trailer_rate_page.field.multimodal_transport" labelWidth="90px" colspan="6" required="true" />

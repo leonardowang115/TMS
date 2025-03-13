@@ -23,10 +23,10 @@
           <attribute name="copyFrom" value="id,code,name"/>
           <attribute name="copyTo" value="carrier_id,carrier_code,carrier"/>
       </field>       
-      <lw-text name="channel" title="销售类型" titleCode="layout.tm_domestic_land_rate_page.field.channel" labelWidth="90px" colspan="6" required="false" />
+      <lw-select name="channel" title="销售类型" titleCode="layout.tm_domestic_land_rate_page.field.channel" labelWidth="90px" colspan="6" category="channel_cmbu"  required="false" />
       <lw-empty colspan="24"/>
 
-      <lw-text name="quotation_form" title="报价方式" titleCode="layout.tm_domestic_land_rate_page.field.quotation_form" labelWidth="90px" colspan="6"  required="true"  />
+      <lw-select name="quotation_form" title="报价方式" titleCode="layout.tm_domestic_land_rate_page.field.quotation_form" labelWidth="90px" colspan="6" category="quotation_form"  required="true"  />
       <lw-text name="multimodal_transport" title="多式联运" titleCode="layout.tm_domestic_land_rate_page.field.multimodal_transport" labelWidth="90px" colspan="6" required="false" />
       <lw-select name="rate_status" title="费率状态" titleCode="layout.tm_domestic_land_rate_page.field.rate_status" labelWidth="90px" colspan="6"  category="是否" required="false" default="1"/>
       <field name="currency" title="币种" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="rate_currency/auto" dynamic="true" selectionOnly="true" titleCode="layout.tm_international_dest_port_rate_page.field.currency">

@@ -28,7 +28,7 @@
         <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_international_transport_rate_search.field.shipowner"/>
         <field use="lw-list-label" width="130" name="effective_date" title="生效时间" titleCode="layout.tm_international_transport_rate_search.field.effective_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="expiration_date" title="失效时间" titleCode="layout.tm_international_transport_rate_search.field.expiration_date" type="datetime"/>
-        <field use="lw-list-label" width="120" name="quotation_form" title="报价方式" titleCode="layout.tm_international_transport_rate_search.field.quotation_form"/>
+        <field use="lw-list-label" width="120" name="quotation_form_label" title="报价方式" titleCode="layout.tm_international_transport_rate_search.field.quotation_form_label"/>
         <field use="lw-list-label" width="140" name="equipment" title="车型/箱型" titleCode="layout.tm_international_transport_rate_search.field.equipment"/>
         <field use="lw-list-label" width="120" name="port_of_source_location_name" title="起运港" titleCode="layout.tm_international_transport_rate_search.field.port_of_source_location_name"/>
         <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_international_transport_rate_search.field.port_of_dest_location_name"/>

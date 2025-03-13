@@ -34,7 +34,7 @@
         <div use="lw-tabs">
             <layout subDatasetName="inland_city_to_city" name="inland_city_to_city" title="国内大表格城市-城市" use="lw-inner-search" query="tm_inland_city_to_city_query" keyFields="rate_mark">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="shipment_search.refresh">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_inland_or_rate_match_page.refresh">
                         <attribute name="enabledJs">
                             <![CDATA[
                                 var ret = true
@@ -98,7 +98,7 @@
             </layout>
             <layout subDatasetName="city_to_city_zx_list" name="city_to_city_zx_list" title="国内大表格城市-城市(直销)" use="lw-inner-search" query="tm_inland_city_to_city_query" keyFields="rate_mark">
                     <toolbar use="lw-search-form" keyPlaceholder="">
-                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="shipment_search.refresh" >
+                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_inland_or_rate_match_page.refresh" >
                             <attribute name="enabledJs">
                                 <![CDATA[
                                     var ret = true
@@ -162,7 +162,7 @@
             </layout>
             <layout subDatasetName="city_to_city_fx_list" name="city_to_city_fx_list" title="国内大表格城市-城市(分销)" use="lw-inner-search" query="tm_inland_city_to_city_query" keyFields="rate_mark">
                 <toolbar use="lw-search-form" keyPlaceholder="">
-                    <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="shipment_search.refresh">
+                    <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_inland_or_rate_match_page.refresh">
                         <attribute name="enabledJs">
                             <![CDATA[
                                     var ret = true
@@ -226,7 +226,7 @@
                 </layout>
             <layout subDatasetName="city_to_city_zd_list" name="city_to_city_zd_list" title="国内大表格站点-站点" use="lw-inner-search" query="tm_inland_city_to_city_query" keyFields="rate_mark">
                     <toolbar use="lw-search-form" keyPlaceholder="">
-                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_stop_to_stop_choose_contract"  actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="shipment_search.refresh">
+                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_stop_to_stop_choose_contract"  actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_inland_or_rate_match_page.refresh">
                             <attribute name="enabledJs">
                                 <![CDATA[
                                     var ret = true
@@ -289,7 +289,7 @@
                 </layout>
             <layout subDatasetName="inland_zb_list" name="inland_zb_list" title="国内招标" use="lw-inner-search" query="tm_inland_zb_query" keyFields="rate_mark">
                     <toolbar use="lw-search-form" keyPlaceholder="">
-                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_zb_xj_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="shipment_search.refresh" >
+                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_zb_xj_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_inland_or_rate_match_page.refresh" >
                             <attribute name="enabledJs">
                                 <![CDATA[
                                     var ret = true
@@ -352,7 +352,7 @@
                 </layout>
             <layout subDatasetName="inland_xj_list" name="inland_xj_list" title="国内询价" use="lw-inner-search" query="tm_inland_xj_query" keyFields="rate_mark">
                     <toolbar use="lw-search-form" keyPlaceholder="">
-                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_zb_xj_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="shipment_search.refresh">
+                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_zb_xj_choose_contract"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_inland_or_rate_match_page.refresh">
                             <attribute name="enabledJs">
                                 <![CDATA[
                                         var ret = true
@@ -415,7 +415,7 @@
                 </layout>
             <layout subDatasetName="inland_dt_list" name="inland_dt_list" title="国内单托报价" use="lw-inner-search" query="tm_inland_dt_query" keyFields="rate_mark">
                     <toolbar use="lw-search-form" keyPlaceholder="">
-                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_dt_choose_contract"  actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="shipment_search.refresh">
+                        <button title="选定合同" use="lw-button" event="action" action="tm_inland_dt_choose_contract"  actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_inland_or_rate_match_page.refresh">
                             <attribute name="enabledJs">
                                 <![CDATA[
                                     var ret = true

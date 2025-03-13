@@ -2932,67 +2932,27 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
   //3、匹配成本中心
   // 根据销售区域或EFLOW号，找到对应的成本中心
   var cost_center = '';
-  var eflow_sale_zone_to_cost_flag = true;
-  if (!common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.eflow)) {
-    // 3.1、eflow号不为空时
-    var check_eflowto_cost_sql = "SELECT COST_CENTER_CODE des from TRI_VW_OTM_DOMESTICTRANSAPP WHERE TASK_ID = trim('"+ tmOrderBaseDataBase.eflow +"')";
-    var check_eflowto_cost_list = $.queryService.jdbcTemplate.queryForList(check_eflowto_cost_sql);
-    if (check_eflowto_cost_list.size() > 0) {
-      eflow_sale_zone_to_cost_flag = false;
-      cost_center = check_eflowto_cost_list[0].des;
-    }
-  }
-
-  if (eflow_sale_zone_to_cost_flag) {
-    //3.2、根据eflow号查询不到成本中心，或eflow号为空，则校验销售区域是否能找到对应的成本中心
-    if (!common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.sales_area)) {
-      // 销售区域不为空时，查询基础数据对应关系-SALE_ZONE_TO_COST_CENTER
-      //eFlow号为空时，销售区域不能为空
-      if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.eflow)) {
-        if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.sales_area)) {
-          //基础订单[{0}]eflow号为空时，销售区域不能为空
-          var args=[tmOrderBaseDataBase.order_base_no]
-          throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoEFlowAndCostCenter", args, "默认内容");
-        }
-      }
-      var sales_area_check_list = common.arrayList();
-      if (!check_map.sales_area) {
+  var sales_area_check_list = common.arrayList();
+  if (!check_map.sales_area) {
         var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
         check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+  }
+  sales_area_check_list = check_map.sales_area;
+  var check_sales_area_to_center = true;
+  for (var k = 0; k < sales_area_check_list.length; k++) {
+      if (sales_area_check_list[k].sou1 == tmOrderBaseDataBase.sales_area) {
+           if (common.scpStrIsNullOrEmpty(sales_area_check_list[k].sou2)) {
+               check_sales_area_to_center = false;
+               cost_center = sales_area_check_list[k].des;
+           }else {
+               if (sales_area_check_list[k].sou2 == tmOrderBaseDataBase.channel) {
+                    // sou2不为空时
+                    check_sales_area_to_center = false;
+                    cost_center = sales_area_check_list[k].des;
+                    break;
+               }
+           }
       }
-      sales_area_check_list = check_map.sales_area;
-      var check_sales_area_to_center = true;
-      for (var k = 0; k < sales_area_check_list.length; k++) {
-        if (sales_area_check_list[k].sou1 == tmOrderBaseDataBase.sales_area) {
-          if (common.scpStrIsNullOrEmpty(sales_area_check_list[k].sou2)) {
-            // sou2为空时
-            check_sales_area_to_center = false;
-            cost_center = sales_area_check_list[k].des;
-            // break; //2023-02-20 gaoyang 国际成本中心需要根据销售类型判断-若sou2为空时匹配到的成本中心，不再break
-          }else {
-            if (sales_area_check_list[k].sou2 == tmOrderBaseDataBase.channel) {
-              // sou2不为空时
-              check_sales_area_to_center = false;
-              cost_center = sales_area_check_list[k].des;
-              break;
-            }
-          }
-        }
-      }
-      if (check_sales_area_to_center) {
-        //基础订单[{0}]根据销售区域或EFLOW号，找不到对应的成本中心
-        var args=[tmOrderBaseDataBase.order_base_no]
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoCostCenter", args, "默认内容");
-      }
-    }else {
-      // 3.3、国际订单，销售区域为空时，成本中心为0
-      var cost_center_null = $.queryService.select("basemodel").eq("query_type","SALE_ZONE_TO_COST_CENTER").isNull("sou1").findAll();
-      if (cost_center_null.size() > 0) {
-        cost_center = cost_center_null[0].des;
-      }else {
-        cost_center = '0';
-      }
-    }
   }
   var returnMap = common.hashMap()
   returnMap.put("cost_center",cost_center)

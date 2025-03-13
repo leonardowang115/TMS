@@ -462,11 +462,12 @@
           ]]>
         </attribute>
         <field use="lw-list-label" width="110" name="shipment_no" title="运单号" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_no"/>
-        <field use="lw-list-label" width="70" name="complete_status_label" title="运单状态" titleCode="layout.tm_zj_inland_shipment_search.field.complete_status_label"/>
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_inland_shipment_search.field.order_no"/>
-        <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_type_label"/>
+        <field use="lw-list-label" width="100" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_type_label"/>
+        <field use="lw-list-label" width="100" name="complete_status_label" title="运单状态" titleCode="layout.tm_zj_inland_shipment_search.field.complete_status_label"/>
         <field use="lw-list-label" width="110" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_inland_shipment_search.field.current_node_label"/>
-         <field use="lw-list-label" width="110" name="wms_status_label" title="WMS是否作业" titleCode="layout.tm_zj_shipment_search.field.wms_status_label"/>
+        <field use="lw-list-label" width="110" name="push_wms_flag_label" title="是否已推送WMS" titleCode="layout.tm_zj_inland_shipment_search.field.push_wms_flag_label"/>
+        <field use="lw-list-label" width="110" name="wms_status_label" title="WMS是否已作业" titleCode="layout.tm_zj_shipment_search.field.wms_status_label"/>
         <!-- <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_shipment_search.field.channel"/> -->
         <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_zj_inland_shipment_search.field.sales_area"/>
         <field use="lw-list-label" width="135" name="project_code" title="项目编号" titleCode="layout.tm_zj_inland_shipment_search.field.project_code"/>
@@ -496,7 +497,6 @@
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_zj_inland_shipment_search.field.cost_center"/>
         <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_zj_inland_shipment_search.field.budget_number"/>
         <field use="lw-list-label" width="135" name="clearing_company_name" title="结算公司" titleCode="layout.tm_zj_inland_shipment_search.field.clearing_company_name"/>
-        <field use="lw-list-label" width="135" name="eflow" title="eflow号" titleCode="layout.tm_zj_inland_shipment_search.field.eflow"/>
         <field use="lw-list-label" width="135" name="order_type" title="订单类型" titleCode="layout.tm_zj_inland_shipment_search.field.order_type"/>
         <field use="lw-list-label" width="135" name="business_type" title="业务类型" titleCode="layout.tm_zj_inland_shipment_search.field.business_type"/>
         <field use="lw-list-label" width="135" name="truck_no" title="车牌号" titleCode="layout.tm_zj_inland_shipment_search.field.truck_no"/>
@@ -528,8 +528,7 @@
         <field use="lw-list-label" width="130" name="opr_confirm_time" title="项目经理确认时间" titleCode="layout.tm_zj_inland_shipment_search.field.opr_confirm_time" type="datetime"/>
         <field use="lw-list-label" width="100" name="opr_confirm_user_label" title="项目经理确认人" titleCode="layout.tm_zj_inland_shipment_search.field.opr_confirm_user_label"/>
         <field use="lw-list-label" width="120" name="wms_reason" title="WMS作业原因" titleCode="layout.tm_zj_inland_shipment_search.field.wms_reason"/>
-        <field use="lw-list-label" width="110" name="push_wms_flag_label" title="推送WMS标识" titleCode="layout.tm_zj_inland_shipment_search.field.push_wms_flag_label"/>
-        <field use="lw-list-label" width="110" name="wms_load_reason" title="WMS装车计划原因" titleCode="layout.tm_zj_inland_shipment_search.field.wms_load_reason"/>
+        <field use="lw-list-label" width="120" name="wms_load_reason" title="推送WMS失败原因" titleCode="layout.tm_zj_inland_shipment_search.field.wms_load_reason"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_zj_inland_shipment_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_zj_inland_shipment_search.field.update_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_zj_inland_shipment_search.field.insert_user_label"/>
