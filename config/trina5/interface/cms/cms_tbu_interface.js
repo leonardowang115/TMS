@@ -8,6 +8,7 @@ common.cms_tbu_delivery_details = function ($, shipmentList) {
         var logger = common.getLogger("===========cms_tbu_delivery_details");
            var totleList = common.arrayList();
            var headMap = common.hashMap();
+           var headerSend = common.hashMap();
                headMap.put("ContainersNum","1"); 
         //循环获取数据shipment_type =3、6、7
         shipmentList.forEach(function(row){
@@ -29,7 +30,7 @@ common.cms_tbu_delivery_details = function ($, shipmentList) {
                 var obItemList =$.queryService.select("tm_shipment_item").eq("shipment_line_id", pallt.id).findAll();
                 obItemList.forEach(function(itm){
                      var liMap = common.hashMap();
-                         liMap.put("palletId","");//相同托标识
+                         liMap.put("RefSeqNo","");//相同托标识
                          liMap.put("ProductCode",itm.product_name);//料号（货物品名）
                          liMap.put("ItemGoods",itm.item_goods);//零件号
                          liMap.put("PackingSpecification",itm.packing_specification);//包装规格
@@ -60,8 +61,9 @@ common.cms_tbu_delivery_details = function ($, shipmentList) {
                      detailArr.add(lh);
                 })
              })
-           headMap.put("list",detailArr);
-           totleList.add(headMap);
+           headerSend.put("Header",headMap);
+           headerSend.put("Items",detailArr)
+           totleList.add(headerSend);
        });
        logger.info("totleList==="+common.toJson(totleList));
      var result = $.getSpringBean("AdapterProtocolService").outputs("", "cms_delivery_details_interface",totleList);
