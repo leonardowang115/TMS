@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_tbu_inland_order_base_search_head" title="基础订单头" titleCode="layout.tm_tbu_inland_order_base_search_head" use="lw-search-layout" query="tm_tbu_inland_order_base_query" pageLayout="tm_tbu_inland_order_base_page_main" keyFields="" loadData="true" afterPagingRawEvent="line1.refresh">
+<layout name="tm_tbu_inland_order_base_search_head" title="基础订单头" titleCode="layout.tm_tbu_inland_order_base_search_head" use="lw-search-layout" query="tm_tbu_inland_order_base_query" pageLayout="tm_tbu_inland_order_base_page_main" keyFields="order_base_no,bl_no,booking_no" loadData="true" afterPagingRawEvent="line1.refresh">
   <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
     <toolbar use="lw-search-form">
