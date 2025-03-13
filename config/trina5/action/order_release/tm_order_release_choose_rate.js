@@ -1848,7 +1848,7 @@ common.tm_inland_zb_rate_mate = function ($,order_release){
     //匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__quotation_form","物流招标")
+        .eq("head__quotation_form","1")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -1869,7 +1869,7 @@ common.tm_inland_xj_rate_mate = function ($,order_release){
     //匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__quotation_form","物流询价")
+        .eq("head__quotation_form","2")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -1890,7 +1890,7 @@ common.tm_inland_dt_rate_mate = function ($,order_release){
     //匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .in("head__quotation_form","物流招标,物流询价")
+        .in("head__quotation_form","1,2")
         .eq("equipment",order_release.equipment)
         .in("head__equipment","公路按托,公水按托,公铁按托")
         .eq("head__execute_bu",order_release.execute_bu)

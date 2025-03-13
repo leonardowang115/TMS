@@ -15,7 +15,7 @@
         <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_basic_rate_search.field.shipowner"/>
         <field use="lw-list-label" width="140" name="equipment" title="车型/箱型" titleCode="layout.tm_basic_rate_search.field.equipment"/>
         <field use="lw-list-label" width="150" name="channel" title="销售类型" titleCode="layout.tm_basic_rate_search.field.channel"/>
-        <field use="lw-list-label" width="120" name="quotation_form" title="报价方式" titleCode="layout.tm_basic_rate_search.field.quotation_form"/>
+        <field use="lw-list-label" width="120" name="quotation_form_label" title="报价方式" titleCode="layout.tm_basic_rate_search.field.quotation_form"/>
         <field use="lw-list-label" width="120" name="multimodal_transport" title="多式联运" titleCode="layout.tm_basic_rate_search.field.multimodal_transport"/>
         <field use="lw-list-label" width="120" name="source_location_name" title="始发地" titleCode="layout.tm_basic_rate_search.field.source_location_name"/>
         <field use="lw-list-label" width="120" name="source_location_country" title="始发国" titleCode="layout.tm_basic_rate_search.field.source_location_country"/>
