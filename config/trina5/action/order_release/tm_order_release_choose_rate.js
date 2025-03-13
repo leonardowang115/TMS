@@ -142,8 +142,8 @@ actions.tm_inland_order_release_filter_rate = function($,namespace, request, res
         throw '该功能不支持全选操作'
     }
     logmsg("=====勾选订单bu为"+row.execute_bu)
-    if('CMBU'.equals(row.execute_bu)){
-        //组件的使用单独的筛选费率页面
+    if('CMBU'.equals(row.execute_bu) || 'MMBU'.equals(row.execute_bu)){
+        //组件和主材的使用单独的筛选费率页面
         var order_release_id_str=''
         rows.forEach(function (row){
             order_release_id_str+=row.id+"&"
