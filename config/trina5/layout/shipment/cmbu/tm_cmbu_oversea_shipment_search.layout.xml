@@ -29,7 +29,7 @@
           ]]>
         </attribute>
       </button>
-      <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_cmbu_oversea_shipment_search/tm_shipment_cost_export">
+      <button title="费用明细导出显示" event="export"  use="lw-button" onClickJs="fees_details_export.click" afterActionEvents="fees_details_export.click">
           <attribute name="enabledJs">
               <![CDATA[
               var ret = true
@@ -38,6 +38,17 @@
               }
               ret
           ]]>
+          </attribute>
+      </button>
+      <button title="费用明细导出" name="fees_details_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_cost_export" permission="tm_cmbu_oversea_shipment_search/tm_shipment_cost_export">
+          <attribute name="enabledJs">
+              <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
           </attribute>
       </button>
         <!-- 异常反馈 -->
