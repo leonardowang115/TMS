@@ -141,6 +141,7 @@
                 ]]>
             </attribute>
         </button>
+        <button title="发货明细推送CMS" use="lw-button" event="action" action="cms_tbu_delivery_details_ac" dialogSize="tiny" confirmMessage="确定推送CMS么？" afterActionEvent="tm_tbu_oversea_order_base_search_head.refresh" />
         <button title="修改船期" titleCode="button.tm_tbu_oversea_order_base_search_head.tmChangeShippingDateOpenPanel" use="lw-button" event="action" permission="" action="tmChangeShippingDateOpenPanel" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[

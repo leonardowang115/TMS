@@ -4,7 +4,7 @@
 * @param $  提单->多个运单->多个托盘—>多个料号
 * @auth hss 20250109
 */
-common.cms_tbu_delivery_details = function ($, shipmentList) {
+common.cms_tbu_delivery_details = function ($, shipmentList, blNo) {
         var logger = common.getLogger("===========cms_tbu_delivery_details");
            var totleList = common.arrayList();
            var headMap = common.hashMap();
@@ -14,7 +14,7 @@ common.cms_tbu_delivery_details = function ($, shipmentList) {
         shipmentList.forEach(function(row){
           var totleArr = common.arrayList();
           var detailArr = common.arrayList();
-             headMap.put("BlNo",row.bl_no);//提单号
+             headMap.put("BlNo",blNo);//提单号
              headMap.put("ProjectName",row.project_code);//项目名
              headMap.put("Equipment",row.equipment);//箱型
              headMap.put("VolumePerPallet",row.volume);//体积
@@ -72,6 +72,11 @@ common.cms_tbu_delivery_details = function ($, shipmentList) {
      var result = $.getSpringBean("AdapterProtocolService").outputs("", "cms_delivery_details_interface",totleList);
      logger.info("result==="+result);
      result= JSON.parse(result);
+     if(result.Success==true){
+        result.code="200";
+        //更具提单号更新推送标识push_cms=1
+        $.queryService.createUpdate("tm_order_base").set("push_cms", "1").eq("bl_no", blNo).update();
+     }
      //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","cms_tbu_delivery_interface","发货明细推送CMS接口",common.toJson(totleList),result,"CMS");
 }
@@ -116,7 +121,7 @@ tasks.tms_to_srm_basic1111_task = function ($, taskContext, args) {
     map.put("id","781338187779145728")
     var list = common.arrayList();
         list.add(map)
-     common.cms_tbu_delivery_details($, list);
+     common.cms_tbu_delivery_details($, list,"11");
 }
 tasks.tms_to_srm_basic1111_task.transaction = true;
 
@@ -126,7 +131,6 @@ actions.cms_tbu_delivery_details_ac = function($, namespace, request, response) 
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    var list=common.arrayList();
     rows.forEach(function(row){
         if(common.isNullOrEmptyNew(row.bl_no)){
            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.bl_no_not_empty");
@@ -148,7 +152,7 @@ actions.cms_tbu_delivery_details_ac = function($, namespace, request, response) 
         //根据提单号查询运单数据,值包含拖车段信息。
         var shipmentList =$.queryService.select("tm_shipment").eq("bl_no", row.bl_no).eq("shipment_type","2").findAll();
         if(shipmentList.size()>0){
-            common.cms_tbu_delivery_details($, shipmentList);
+            common.cms_tbu_delivery_details($, shipmentList,row.bl_no);
         }
       
     })
