@@ -1031,7 +1031,7 @@ httpHandlers.tm_pod_image_download = function ($, httpRequest, httpResponse) {
             }
         }
     })
-    var coverFiles = $.queryService.select("docQuery").in("code",pod_file_list).findAll();
+    var coverFiles = $.queryService.select("tm_doc_query").in("code",pod_file_list).findAll();
     print('得到的数据'+ coverFiles);
     if (coverFiles.length < 1) {
         httpResponse.setStatus(Java.type("javax.servlet.http.HttpServletResponse").SC_NOT_FOUND);
