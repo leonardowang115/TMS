@@ -86,6 +86,32 @@
             ]]>
             </attribute>
         </button>
+        <button title="批量调度(按托)" titleCode="button.tm_cmbu_inland_order_release_search.tm_order_release_batch_scheduling_for_carrier" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling_for_carrier" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_order_release_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_inland_order_release_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.confirm_status != 'CONFIRMED'){
+                        ena = false;
+                      }
+                      if(row.dispatch_status == 'OR_PLANNED'){
+                        ena = false;
+                      }
+                      if(row.equipment && row.equipment.indexOf('按托')<=0){
+                        ena = false;
+                      }
+                    })
+                  }
+                ena;
+            ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="number" title="数量" use="lw-text"  ignoreNameCheck="true"  enabled="true" >
+                </field>
+            </form>
+        </button>
         <button title="取消调度" titleCode="button.tm_cmbu_inland_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
             <attribute name="enabledJs">
                 <![CDATA[

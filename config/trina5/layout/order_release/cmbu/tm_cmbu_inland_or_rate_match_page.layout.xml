@@ -26,7 +26,7 @@
         <field name="port_of_source_location_name" title="起运港" titleCode="" use="lw-text" enabled="false" colspan="6"/>
         <field name="port_of_dest_location_name" title="目的港" titleCode="" use="lw-text" enabled="false" colspan="6"/>
         <field name="inco_term" title="贸易条款" titleCode="" use="lw-text" colspan="6" enabled="false"  />
-        <field name="quotation_form" title="报价方式" titleCode="" use="lw-select"  category="报价方式"  colspan="6" enabled="false"  />
+        <field name="quotation_form_label" title="报价方式" titleCode="" use="lw-select"  category="报价方式"  colspan="6" enabled="false"  />
         <field name="land_rate_name" title="费率名称" titleCode="" use="lw-text" colspan="6" enabled="false"  />
     </form>
 
