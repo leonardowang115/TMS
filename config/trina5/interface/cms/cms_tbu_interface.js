@@ -74,8 +74,8 @@ common.cms_tbu_delivery_details = function ($, shipmentList, blNo) {
      result= JSON.parse(result);
      if(result.Success==true){
         result.code="200";
-        //更具提单号更新推送标识push_cms=1
-        $.queryService.createUpdate("tm_order_base").set("push_cms", "1").eq("bl_no", blNo).update();
+        //更具提单号更新推送标识delivery_cms=1
+        $.queryService.createUpdate("tm_order_base").set("delivery_cms", "1").eq("bl_no", blNo).update();
      }
      //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","cms_tbu_delivery_interface","发货明细推送CMS接口",common.toJson(totleList),result,"CMS");
