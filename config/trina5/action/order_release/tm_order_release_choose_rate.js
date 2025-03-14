@@ -23,7 +23,7 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
             response.data = {
                 url: url
             }
-        }/*else if('TBU'.equals(row.execute_bu)){
+        }else if('TBU'.equals(row.execute_bu)){
                 //直接的使用单独的筛选费率页面
                 var order_release_id_str=''
                 rows.forEach(function (row){
@@ -35,7 +35,7 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
                 response.data = {
                     url: url
                 }
-        }*/else{
+        }else{
             //构造数据
             var list=common.tm_inland_rate_mate($,row,common.hashMap(),true)
             logmsg("=====费率列表为"+common.toJson(list))
@@ -272,7 +272,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
         throw '销售类型为空'
     }
     if (ignore_carrier){
-        var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
+        //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
         //忽略承运商条件
         var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
             .eq("equipment",order_release.equipment)
@@ -2896,5 +2896,72 @@ actions.tm_inland_dt_choose_contract_line = function ($, namespace, request, res
             .set("carrier_id", rows[0].head__carrier_id)
             .update()
     }
+    response.message="选中成功"
+}
+/*支架费率自动筛选按钮*/
+actions.tm_tbu_automatically_choose_contracts_line = function ($, namespace, request, response) {
+    var rows = request.body.selectedRows
+    logmsg("====国内组件进来的数据为"+common.toJson(rows))
+    //筛选国内大表格城市-城市费率
+    var inland_rate=common.tm_inland_rate_mate($,rows[0],common.hashMap(),true)
+    logmsg("=====筛选费率_list为"+common.toJson(inland_rate))
+
+    response.code = 'dataset_set'
+    response.data = common.createDataset(
+        {
+            name: 'inland_rate',
+            value: {
+                rows: inland_rate
+            }
+        }
+    )
+
+}
+
+//国内支架-选定合同
+actions.tm_inland_tbu_choose_contract_line = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var source_location_city=request.body.aux.source_location_city
+    var dest_location_city=request.body.aux.dest_location_city
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var channel=request.body.aux.channel
+    var rows = request.body.selectedRows
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].head__effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    //var attribute=common.tm_get_equipment_para_name($,equipment)
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+
+
+    }
+    //更新此费率
+    if(common.isNullOrEmpty(rows[0].head__carrier)){
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].head__id)//国内陆运费率
+            .set("land_rate_name", rows[0].head__rate_mark)
+            .set("land_rate_label", rows[0].head__rate_geo_desc)
+            .update()
+    }else{
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].head__id)//国内陆运费率
+            .set("land_rate_name", rows[0].head__rate_mark)
+            .set("land_rate_label", rows[0].head__rate_geo_desc)
+            .set("carrier", rows[0].head__carrier)
+            .set("carrier_id", rows[0].head__carrier_id)
+            .update()
+    }
+
     response.message="选中成功"
 }
