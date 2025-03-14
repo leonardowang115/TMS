@@ -86,6 +86,32 @@
             ]]>
             </attribute>
         </button>
+        <button title="批量调度(按托)" titleCode="button.tm_cmbu_inland_order_release_search.tm_order_release_batch_scheduling_for_carrier" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling_for_carrier" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_order_release_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_inland_order_release_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.confirm_status != 'CONFIRMED'){
+                        ena = false;
+                      }
+                      if(row.dispatch_status == 'OR_PLANNED'){
+                        ena = false;
+                      }
+                      if(row.equipment && row.equipment.indexOf('按托')<=0){
+                        ena = false;
+                      }
+                    })
+                  }
+                ena;
+            ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="number" title="数量" use="lw-text"  ignoreNameCheck="true"  enabled="true" >
+                </field>
+            </form>
+        </button>
         <button title="取消调度" titleCode="button.tm_cmbu_inland_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -248,6 +274,7 @@
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_inland_order_release_search.field.clearing_company"/>
         <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式" titleCode="layout.tm_cmbu_inland_order_release_search.field.quotation_form_label"/>
         <field use="lw-list-label" width="80" name="delivery_time" title="货好时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.delivery_time" type="date"/>
+        <field use="lw-list-label" width="80" name="arrange_date" title="放货时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.arrange_date" type="date"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_cmbu_inland_order_release_search.field.project_name"/>
         <field use="lw-list-label" width="150" name="pi_no" title="PI号" titleCode="layout.tm_cmbu_inland_order_release_search.field.pi_no"/>
         <field use="lw-list-label" width="120" name="sub_pi" title="Sub-PI" titleCode="layout.tm_cmbu_inland_order_release_search.field.sub_pi"/>

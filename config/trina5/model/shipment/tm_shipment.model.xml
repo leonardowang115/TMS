@@ -191,6 +191,7 @@
         <dateTime name="local_atd" titleCode="model.tm_shipment.local_atd" nullable="true" primaryKey="false" verboseName="实际发货时间"/>
         <dateTime name="local_eta" titleCode="model.tm_shipment.local_eta" nullable="true" primaryKey="false" verboseName="预计到达日期/预计进港日期"/>
         <dateTime name="customer_sign_time" titleCode="model.tm_shipment.customer_sign_time" nullable="true" primaryKey="false" verboseName="实际签收时间"/>
+        <choice choicesCategory="sign_status"  length="200" name="sign_status" titleCode="model.tm_shipment.sign_status" nullable="true" primaryKey="false" verboseName="实际签收状态"/>
         <dateTime name="local_ata" titleCode="model.tm_shipment.local_ata" nullable="true" primaryKey="false" verboseName="实际到达时间/实际进港时间"/>
         <dateTime name="actual_clearance_time" titleCode="model.tm_shipment.actual_clearance_time" nullable="true" primaryKey="false" verboseName="实际清关时间(起运港)"/>
         <dateTime name="estimate_shipment_time" titleCode="model.tm_shipment.estimate_shipment_time" nullable="true" primaryKey="false" verboseName="预计装船日期"/>

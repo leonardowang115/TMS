@@ -9,7 +9,9 @@ actions.tbu_pod_all_sign = function($, namespace, request, response) {
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
-    var aux = actionData.aux;//获取弹出框数据
+    var sign = actionData.aux;//获取弹出框数据
+     var aux= sign.signDate
+  
     //===循环增加处理记录====
     rows.forEach(function(row){
         //如果状态等于处理驳回
@@ -17,25 +19,29 @@ actions.tbu_pod_all_sign = function($, namespace, request, response) {
             var args= [row.pod_no];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_all_sign.sign", args, "默认内容"); 
         }
-        var map=common.hashMap();
+        if (common.isNullOrEmptyNew(aux.files)) {
+          throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.file")
+       } 
+        //var map=common.hashMap();
         //处理时间为空，则为当前时间
         if(aux.time==null || aux.time==''){
-            map.put("sign_time",$.now());
+          row.put("sign_time",$.now());
         }else{
-            map.put("sign_time",aux.time) 
+          row.put("sign_time",aux.time) 
         }
-        map.put("sign_qty",aux.sign_qty);//签收数量
-        map.put("sign_status",aux.sign_status);//签收状态
-        map.put("sign_remark",aux.remark);//备注
-        map.put("image_group",aux.files);//文件
+        logger.info("aux.sign_status===="+aux.sign_status)
+        row.put("sign_qty",aux.sign_qty);//签收数量
+        row.put("sign_status",aux.sign_status);//签收状态
+        row.put("sign_remark",aux.remark);//备注
+        row.put("image_group",aux.files);//文件
         if(!common.isNullOrEmptyNew(aux.files)){
-          map.put("pod_status","uploaded");//回单状态-已上传
+          row.put("pod_status","uploaded");//回单状态-已上传
         }
-        $.queryService.createUpdate("tm_lw_pod").set(map).eq("id",row.id).update();
+        //因createUpdate不能触发事件,必须使用update
+        $.queryService.update("tm_lw_pod", row);
         //====记录签收记录=========
-        map.put("pod_no",row.pod_no);
-        map.put("pod_id",row.id);
-        common.tbu_sign_event_log ($, map, "整单签收", common.arrayList());
+        row.put("pod_id",row.id);
+        common.tbu_sign_event_log ($, row, "整单签收", common.arrayList());
     });
     
     response.code = "none";
@@ -157,21 +163,23 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
       }
      
     //更新头表回单表信息
-    var handMap = common.hashMap();
-        handMap.put("sign_time",singTime);
-        handMap.put("sign_qty",totleQty);
-        handMap.put("sign_status",headData.sign_status);//签收状态
+    var row =rows.get(0);
+    //var handMap = common.hashMap();
+        row.put("sign_time",singTime);
+        row.put("sign_qty",totleQty);
+        row.put("sign_status",headData.sign_status);//签收状态
         if(!common.isNullOrEmptyNew(filse)){
-          handMap.put("pod_status","uploaded");//回单状态-已上传
+          row.put("pod_status","uploaded");//回单状态-已上传
         }
-        handMap.put("sign_remark",headData.remark);//备注
-        handMap.put("image_group",filse);//文件
-      $.queryService.createUpdate("tm_lw_pod").set(handMap).eq("id",rows.get(0).id).update();
+        row.put("sign_remark",headData.remark);//备注
+        row.put("image_group",filse);//文件
+         //因createUpdate不能触发事件,必须使用update
+         $.queryService.update("tm_lw_pod", row);
+       //$.queryService.createUpdate("tm_lw_pod").set(handMap).eq("id",rows.get(0).id).update();
      //====记录签收记录=========
-      handMap.put("out_bond_no",rows.get(0).pod_no);
-      handMap.put("out_bond_id",rows.get(0).id);
+      row.put("pod_id",rows.get(0).id);
       logger.info("listLine==========="+listLine.size())
-      common.tbu_sign_event_log ($, handMap, "明细签收", listLine);
+      common.tbu_sign_event_log ($, row, "明细签收", listLine);
       //记录签收记录表和签收明细物料的关系
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
@@ -265,8 +273,8 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
   //写入签收记录表相关信息
   common.tbu_sign_event_log = function($, row, type, detalList) {
     var logMap = common.hashMap();
-        logMap.put("out_bond_id",row.out_bond_id);//id
-        logMap.put("out_bond_no",row.out_bond_no);//出库单号
+        logMap.put("out_bond_id",row.pod_id);//id
+        logMap.put("out_bond_no",row.pod_no);//出库单号
         logMap.put("sign_time",row.sign_time);//签收时间
         logMap.put("sign_status",row.sign_status);//签收状态
         logMap.put("sign_qty",row.sign_qty);//签收数量

@@ -12,14 +12,14 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
                 lcoationList.forEach(function(loc){
                     loc.put("srm_status","Y");
                     var locMap = common.hashMap();
-                    var type;
+                    var type,isActive;
                     locMap.put("id",loc.id);//基础id
                     locMap.put("syncIdentifier",loc.srm_status);//同步标识
                     locMap.put("locationXid",loc.code);//代码
                     locMap.put("locationName",loc.name);//名称
                     locMap.put("fullName",loc.full_name);//中文全称
                     locMap.put("englishName",loc.english_name);//英文名称
-                    locMap.put("isActive",loc.is_active);//是否有效
+                    
                     locMap.put("country",loc.country==null?"":loc.country);//国家
                     locMap.put("province",loc.province==null?"":loc.province);//省份
                     locMap.put("city",loc.city==null?"":loc.city);//城市  
@@ -50,7 +50,16 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
                         locMap.put("portCode",loc.port_code==null?"":loc.port_code);//港口国际代码(MDM)
                         locMap.put("portElane",loc.elane_port_code==null?"":loc.elane_port_code);//港口国际代码(ELANE)
                     }
-                    else if(loc.type =="transportation"){ type="地址";}
+                    else if(loc.type =="transportation"){ 
+                        type="地址";
+                    }
+                    //调整传输参数
+                    if(loc.is_active=="1"){
+                        isActive="Y"
+                    }else{
+                        isActive="N"  
+                    }
+                    locMap.put("isActive",isActive);//是否有效
                     locMap.put("type",type);//地址类型
                     sendList.add(locMap);
                 })
@@ -60,6 +69,7 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
             //查询承运商信息
             carrierList.forEach(function(car){
                 car.put("srm_status","Y");
+                var isActive;
                 var carrMap = common.hashMap();
                     carrMap.put("id",car.id);//基础id
                     carrMap.put("syncIdentifier",car.srm_status);//同步标识
@@ -68,7 +78,12 @@ common.srm_all_basic_message = function ($, lcoationList, carrierList) {
                     carrMap.put("locationName",car.name);//名称
                     carrMap.put("fullName",car.full_name);//中文全称
                     carrMap.put("englishName",car.english_name);//英文名称
-                    carrMap.put("isActive",car.is_active);//是否有效
+                    if(car.is_active=="1"){
+                        isActive="Y"
+                    }else{
+                        isActive="N"  
+                    }
+                    carrMap.put("isActive",isActive);//是否有效
                     carrMap.put("country",car.country==null?"":car.country);//国家
                     carrMap.put("province",car.province==null?"":car.province);//省份
                     carrMap.put("city",car.city==null?"":car.city);//城市  

@@ -250,7 +250,7 @@
               ]]>
             </attribute>
         </button>
-         <button title="运营确认" use="lw-button" event="action" permission="project_manager_confirm" action="project_manager_confirm" dialogSize="tiny" afterActionEvents="bsConfirmedAfterBms.click" confirmMessage="是否要确认?">
+         <button title="运营确认" use="lw-button" event="action" permission="project_manager_confirm" action="project_manager_confirm" dialogSize="tiny" afterActionEvents="tm_zj_oversea_shipment_search.refresh" confirmMessage="是否要确认?">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = true;
@@ -460,6 +460,7 @@
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_zj_oversea_shipment_search.field.ocean_rate_label"/>
         <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率" titleCode="layout.tm_zj_oversea_shipment_search.field.local_charge_rate_name"/>
         <field use="lw-list-label" width="150" name="local_charge_rate_label" title="localCharge费率标号" titleCode="layout.tm_zj_oversea_shipment_search.field.local_charge_rate_label"/>
+        <field use="lw-list-label" width="120" name="sign_status_label" title="签收状态" titleCode="layout.tm_zj_oversea_shipment_search.field.sign_status_label"/>
         <field use="lw-list-images" width="135" name="pod_file" title="POD文件" titleCode="layout.tm_zj_oversea_shipment_search.field.pod_file"/>
         <field use="lw-list-images" width="100" name="packing_file" title="做箱资料附件" titleCode="layout.tm_zj_oversea_shipment_search.field.packing_file"/>
         <field use="lw-list-label" width="135" name="pod_upload_time" title="POD上传时间" titleCode="layout.tm_zj_oversea_shipment_search.field.pod_upload_time" type="date"/>

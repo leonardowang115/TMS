@@ -955,6 +955,8 @@
   <event_handler namespace="tm_ie_shipmentstatus_query" event_name="QUERY_INSERT_BEFORE" handler="tm_ie_shipmentstatusQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="tm_ie_shipmentstatus_query" event_name="QUERY_INSERT_AFTER" handler="tm_ie_shipmentstatusQueryInsertAfter" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="tm_ie_shipmentstatus_query" event_name="QUERY_DELETE_AFTER" handler="tm_ie_shipmentstatusDeleteAfter" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="tm_lw_pod" event_name="MODEL_UPDATE_AFTER" handler="tm_lw_pod_update_after" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!-- 欧洲订单-->
   <event_handler namespace="in_order_line" event_name="MODEL_DELETE_BEFORE" handler="in_order_line_delete" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="in_bl_attachment_query" event_name="QUERY_UPDATE_AFTER" handler="in_bl_attachment_query_update_after" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

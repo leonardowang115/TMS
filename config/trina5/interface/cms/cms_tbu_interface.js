@@ -19,18 +19,24 @@ common.cms_tbu_delivery_details = function ($, shipmentList, blNo) {
              headMap.put("Equipment",row.equipment);//箱型
              headMap.put("VolumePerPallet",row.volume);//体积
              if(common.isNullOrEmptyNew(row.container_no)){
-                 throw "集装箱号为空,不能发送CMS" 
+                 var args= [row.shipment_no];
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.cms_tbu_delivery_details_ac.containerNo", args, "默认内容"); 
+
             }
              headMap.put("ContainerNo",row.container_no);//集装箱号(运单)
              headMap.put("SealNo",row.seal_no);//铅封号
              headMap.put("TotalWeight",row.weight);//毛重
              
-           //获取托盘信息
-           var orlines =$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
+           //获取托盘信息(查询回单出库的相关信息),如未出库，则报错
+           var orlines =$.queryService.select("tm_loading_result").eq("shipment_no", row.shipment_no).findAll();
+           if(orlines.size()==0){
+               var args= [row.shipment_no];
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.cms_tbu_delivery_details_ac.loading", args, "默认内容"); 
+           }
            orlines.forEach(function(pallt){
                var list = common.arrayList();
                  //获取托盘下的物料明细
-                var obItemList =$.queryService.select("tm_shipment_item").eq("shipment_line_id", pallt.id).findAll();
+                var obItemList =$.queryService.select("tm_loading_result_line").eq("loading_result_id", pallt.id).findAll();
                 obItemList.forEach(function(itm){
                      var liMap = common.hashMap();
                          liMap.put("RefSeqNo","");//相同托标识
@@ -55,10 +61,9 @@ common.cms_tbu_delivery_details = function ($, shipmentList, blNo) {
             merged.forEach(function(meg){
                    var itemList=meg.array;//料号数组 
                    var PieceQty=meg.count;//托数
-                   var palletId=meg.pjName;//相同托标识
-                   var PieceNum= meg.PieceNum;//单件数量
+                   var palletId=meg.pjName;//相同托标识                              
                    itemList.forEach(function(lh){
-                         lh.put("Qty",PieceNum * PieceQty );//总数=件数*每件数量
+                         lh.put("Qty",lh.PieceNum * PieceQty );//总数=件数*每件数量
                          lh.put("PieceQty",PieceQty);
                          lh.put("RefSeqNo",palletId);
                      detailArr.add(lh);
@@ -74,8 +79,8 @@ common.cms_tbu_delivery_details = function ($, shipmentList, blNo) {
      result= JSON.parse(result);
      if(result.Success==true){
         result.code="200";
-        //更具提单号更新推送标识push_cms=1
-        $.queryService.createUpdate("tm_order_base").set("push_cms", "1").eq("bl_no", blNo).update();
+        //更具提单号更新推送标识delivery_cms=1
+        $.queryService.createUpdate("tm_order_base").set("delivery_cms", "1").eq("bl_no", blNo).update();
      }
      //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","cms_tbu_delivery_interface","发货明细推送CMS接口",common.toJson(totleList),result,"CMS");

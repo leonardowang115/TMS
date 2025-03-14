@@ -705,6 +705,7 @@ function scpCreateOrderRelease($,head,line,equipment_id,equipment) {
     order_release_map.put("area_sub_no",head.area_sub_no); //区域细分
     order_release_map.put("release_batch",head.release_batch); //发货批次
     order_release_map.put("or_generate_source","scp"); //运输订单生成来源
+    order_release_map.put("arrange_date",head.plan_arrange_date); //放货时间
     if (line.inco_term != 'FCA') {
         order_release_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_release_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港

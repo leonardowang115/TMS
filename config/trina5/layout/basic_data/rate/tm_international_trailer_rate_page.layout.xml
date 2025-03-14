@@ -83,7 +83,7 @@
 
 <lw-tabs>
     <lw-form labelWidth="100px" title="地址信息">
-        <field name="source_location_name" title="始发地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_transportation_query/auto" dynamic="true" required="true" titleCode="layout.tm_international_trailer_rate_page.field.source_location_name">
+        <field name="source_location_name" title="始发地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location_all/auto" dynamic="true" required="true" titleCode="layout.tm_international_trailer_rate_page.field.source_location_name">
           <attribute name="matchFields" value="name"/>
           <attribute name="copyFrom" value="id,name,city,district"/>
           <attribute name="copyTo" value="source_location_id,source_location_name,source_location_city,source_location_district"/>
@@ -94,7 +94,7 @@
           <attribute name="copyFrom" value="id,name"/>
           <attribute name="copyTo" value="port_of_source_location_id,port_of_source_location_name"/>
       </field>
-       <field name="transifer_location" title="中转地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_transportation_query/auto" dynamic="true"  titleCode="layout.tm_international_trailer_rate_page.field.transifer_location">
+       <field name="transifer_location" title="中转地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location_all/auto" dynamic="true"  titleCode="layout.tm_international_trailer_rate_page.field.transifer_location">
           <attribute name="matchFields" value="name"/>
           <attribute name="copyFrom" value="id,name"/>
           <attribute name="copyTo" value="transifer_location_id,transifer_location"/>
