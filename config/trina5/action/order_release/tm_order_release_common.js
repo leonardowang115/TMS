@@ -529,7 +529,6 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("volume",row.volume)
     shipment_map.put("release_batch",row.release_batch)
     shipment_map.put("execute_bu",row.execute_bu)
-    shipment_map.put("local_etd",row.early_pickup_date)
     shipment_map.put("inco_term",row.nco_term)
     shipment_map.put("entry_ship_no",row.entry_ship_no) //进仓编号
     shipment_map.put("booking_no",row.booking_no) //订舱号
@@ -765,7 +764,6 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("volume",row.volume)
     shipment_map.put("release_batch",row.release_batch)
     shipment_map.put("execute_bu",row.execute_bu)
-    shipment_map.put("local_etd",row.early_pickup_date)
     shipment_map.put("inco_term",row.inco_term)
     shipment_map.put("entry_ship_no",row.entry_ship_no) //进仓编号
     shipment_map.put("booking_no",row.booking_no) //订舱号
