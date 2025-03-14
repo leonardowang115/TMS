@@ -40,7 +40,7 @@ common.cms_tbu_delivery_details = function ($, shipmentList, blNo) {
                 obItemList.forEach(function(itm){
                      var liMap = common.hashMap();
                          liMap.put("RefSeqNo","");//相同托标识
-                         liMap.put("ProductCode",itm.product_name);//料号（货物品名）
+                         liMap.put("ProductCode",itm.product_code);//料号（货物品名）
                          liMap.put("ItemGoods",itm.item_goods);//零件号
                          liMap.put("PackingSpecification",itm.packing_specification);//包装规格
                          liMap.put("WeightPer",itm.weight_per);//单支重量
