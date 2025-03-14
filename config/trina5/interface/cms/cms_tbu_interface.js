@@ -27,12 +27,16 @@ common.cms_tbu_delivery_details = function ($, shipmentList, blNo) {
              headMap.put("SealNo",row.seal_no);//铅封号
              headMap.put("TotalWeight",row.weight);//毛重
              
-           //获取托盘信息
-           var orlines =$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
+           //获取托盘信息(查询回单出库的相关信息),如未出库，则报错
+           var orlines =$.queryService.select("tm_loading_result").eq("shipment_no", row.shipment_no).findAll();
+           if(orlines.size()==0){
+               var args= [row.shipment_no];
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.cms_tbu_delivery_details_ac.loading", args, "默认内容"); 
+           }
            orlines.forEach(function(pallt){
                var list = common.arrayList();
                  //获取托盘下的物料明细
-                var obItemList =$.queryService.select("tm_shipment_item").eq("shipment_line_id", pallt.id).findAll();
+                var obItemList =$.queryService.select("tm_loading_result_line").eq("loading_result_id", pallt.id).findAll();
                 obItemList.forEach(function(itm){
                      var liMap = common.hashMap();
                          liMap.put("RefSeqNo","");//相同托标识
