@@ -1348,6 +1348,10 @@ common.generate_lw_pod=function ($,shipmen_list){
         lw_pod_map.put("servprov_name",shipment.carrier)
         lw_pod_map.put("carrier_id",shipment.carrier_id)
         lw_pod_map.put("pi_no",shipment.pi_no)
+        //hss 新增字段
+        lw_pod_map.put("business_type",shipment.business_type)
+        lw_pod_map.put("order_type",shipment.order_type)
+        lw_pod_map.put("booking_no",shipment.booking_no)
         lw_pod_list.add(lw_pod_map)
     })
     if(lw_pod_list.size()>0){
