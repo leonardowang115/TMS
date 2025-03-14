@@ -46,7 +46,7 @@
         <lw-text name="source_location_name" title="始发地" colspan="6"  enabled="true"  />
         <lw-text name="dest_location_name" title="目的地" colspan="6" enabled="true"   />
         <lw-text name="rate__rate_geo_xid" title="运输价格标识" colspan="6"  enabled="true"/>
-        <lw-text name="equ__equipment_group_xid" title="运输工具" colspan="6" enabled="true"/>
+        <lw-text name="equipment" title="运输工具" colspan="6" enabled="true"/>
         <lw-text name="shipowner" title="船公司" colspan="6"  enabled="true"/>
         <lw-text name="bl_no" title="提单号" colspan="6"  enabled="true"  />
         <lw-text name="booking_no" title="托书/订舱号" colspan="6" enabled="true"  />

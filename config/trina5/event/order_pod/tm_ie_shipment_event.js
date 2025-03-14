@@ -47,7 +47,7 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
     var file=header.image_address
     var split_files = file.split("|");
     var file_name=""
-    var head_item=$.queryService.select("tm_cmbu_order_pod_query").eq("id", header.pod_no).findAll("pod_no","sp__bl_no")[0]
+    var head_item=$.queryService.select("tm_order_pod_query").eq("id", header.pod_no).findAll("pod_no","sp__bl_no")[0]
     var pre_name=head_item.pod_no+"_"+head_item.sp__bl_no
     if(split_files.length>1){
         for (var i = 0; i < split_files.length; i++) {
