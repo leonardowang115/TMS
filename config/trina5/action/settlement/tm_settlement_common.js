@@ -1174,7 +1174,7 @@ common.shareTmSettlementCost = function($,settlementList){
       }
     }
     if (tm_settlement_cost_share_insert_data_list.length > 0) {
-      $.queryService.delete("tm_settlement_cost_share").eq("settlement_id", settlementData.id).execute();
+      $.queryService.delete("tm_settlement_cost_share").eq("shipment_no", settlementData.shipment_no).execute();
       $.queryService.batchInsert("tm_settlement_cost_share", tm_settlement_cost_share_insert_data_list);
     }
   }
@@ -1229,12 +1229,12 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
     share_proportion = 1;
   }else {
     // insertMap.put("clearing_company_erpid",settlementData.clearing_company_erpid);//结算公司ERPID
-    insertMap.put("clearing_company",settlementData.ac_set);//结算公司
+    insertMap.put("clearing_company",ac_set);//结算公司
     // insertMap.put("clearing_company_name",settlementData.clearing_company_name);//结算公司名称
   }
 
   insertMap.put("share_proportion",share_proportion);//分摊比例
-  insertMap.put("settlement_id",settlementData.settlement_id);//结算单ID
+  insertMap.put("settlement_id",settlementData.id);//结算单ID
   insertMap.put("shipment_no",settlementData.shipment_no);//运单号
   insertMap.put("bl_no",settlementData.bl_no);//提单号
   insertMap.put("booking_no",settlementData.booking_no);//订舱号
