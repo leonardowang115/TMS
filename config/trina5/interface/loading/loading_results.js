@@ -50,9 +50,13 @@ httpHandlers.loading_results= {
             podMap.put("carrier_id",shipmentData.size()==0?"":shipmentData.get(0).carrier_id); //承运商ID
             podMap.put("servprov_name",common.isNullOrEmptyNew(head.agent)==true?"":head.agent); //承运商
             podMap.put("equipment",head.equipment);//车型/箱型
-            podMap.put("truck_no",common.isNullOrEmptyNew(head.truckNo)==true?"":head.truckNo);//车牌
-            podMap.put("driver_name",common.isNullOrEmptyNew(head.driverName)==true?"":head.driverName); //司机姓名
-            podMap.put("driver_tel",common.isNullOrEmptyNew(head.driveTel)==true?"":head.driveTel); //司机电话
+            //如果车辆信息为空，则获取运单上的信息
+            var truckNo=shipmentData.size()==0?"":shipmentData.get(0).truck_no;
+            var driverName=shipmentData.size()==0?"":shipmentData.get(0).driver_name;
+            var driveTel=shipmentData.size()==0?"":shipmentData.get(0).driver_tel;
+            podMap.put("truck_no",common.isNullOrEmptyNew(head.truckNo)==true?truckNo:head.truckNo);//车牌
+            podMap.put("driver_name",common.isNullOrEmptyNew(head.driverName)==true?driverName:head.driverName); //司机姓名
+            podMap.put("driver_tel",common.isNullOrEmptyNew(head.driveTel)==true?driveTel:head.driveTel); //司机电话
             podMap.put("attribute1",common.isNullOrEmptyNew(head.attribute1)==true?"":head.attribute1); //备用字段
             podMap.put("attribute2",common.isNullOrEmptyNew(head.attribute2)==true?"":head.attribute2); //备用字段
             podMap.put("attribute3",common.isNullOrEmptyNew(head.attribute3)==true?"":head.attribute3);//备用字段
