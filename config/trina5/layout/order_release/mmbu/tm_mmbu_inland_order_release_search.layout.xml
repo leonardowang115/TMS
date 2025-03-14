@@ -110,7 +110,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_inland_order_release_filter_rate" dialogSize="small" afterActionEvents="">
+        <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_order_release_filter_rate" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
