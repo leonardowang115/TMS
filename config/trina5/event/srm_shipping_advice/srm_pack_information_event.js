@@ -91,6 +91,15 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
     var args =[data.pallet_number];
         throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.pallert_adready_empty", args, "默认内容");  
     }  
+    //判断提货地址
+    var orgLocation = $.queryService.select("md_location").eq("description",data.source_destination).findAll("id","name");
+    if(orgLocation.size()==0){
+        var args =[data.source_destination];
+       throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty", args, "默认内容");  
+    }else{
+        event.data.data.source_location_id=orgLocation.get(0).id;
+        event.data.data.source_location_name=orgLocation.get(0).name;
+    }
      //车型箱型 md_equipment
      if(data.equipment!=null && data.equipment!=""){
         var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll("id");
