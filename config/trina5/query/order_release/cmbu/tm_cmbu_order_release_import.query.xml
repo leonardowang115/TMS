@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="tm_order_release" name="tm_cmbu_order_release_import" verboseName="tm_cmbu_order_release_query" sql="tm_cmbu_order_release_import.execute_bu='CMBU'">
-    <join fetch="id,code,name,description" localKey="source_location_id" model="md_transportation_import" name="sour" referKey="id" title="始发地ID"/>
-    <join fetch="id,code,name,description" localKey="dest_location_id" model="md_transportation_import" name="dest" referKey="id" title="目的地ID"/>
+    <join fetch="id,code,name,description,country,city,district" localKey="source_location_id" model="md_location_all" name="sour" referKey="id" title="始发地ID"/>
+    <join fetch="id,code,name,description,country,city,district" localKey="dest_location_id" model="md_location_all" name="dest" referKey="id" title="目的地ID"/>
     <join fetch="id,name" localKey="port_of_dest_location_id" model="md_port_query" name="dest_port" referKey="id" title="目的港"/>
     <join fetch="id,name" localKey="port_of_source_location_id" model="md_port_query" name="org_port" referKey="id" title="起运港"/>
     <join fetch="id,name" localKey="tc_carrier_id" model="md_carrier_query" name="carrier" referKey="id" title="承运商"/>
