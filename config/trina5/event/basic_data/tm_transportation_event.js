@@ -26,9 +26,5 @@ eventHandlers.tm_transportation_insert_before = function ($, event) {
 eventHandlers.tm_transportation_update_before = function ($, event) {
    var header = event.data.header;
        header.srm_status="U";
- //在所有地址信息中，效验运输名称唯一   
- if(orgLocation.size()>0){
-    var args= [header.name];
-    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_transportation_insert_before.repeat", args, "默认内容"); 
- }
+
 }
