@@ -337,7 +337,7 @@
               ]]>
             </attribute>
         </button>
-         <button title="项目经理确认" use="lw-button" event="action" permission="project_manager_confirm" action="project_manager_confirm" dialogSize="tiny" afterActionEvents="bsConfirmedAfterBms.click" confirmMessage="是否要确认?">
+         <button title="项目经理确认" use="lw-button" event="action" permission="project_manager_confirm" action="project_manager_confirm" dialogSize="tiny" afterActionEvents="tm_zj_inland_shipment_search.refresh" confirmMessage="是否要确认?">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = true;
