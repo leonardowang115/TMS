@@ -94,11 +94,13 @@ actions.inland_transaction_demand_batch_import = function ($,ns,request, respons
                 logmsg("=======dest_list====" + dest_list[0].description)
                 lines_tdl_map.put("source_location_description",source_list[0].description)
                 lines_tdl_map.put("dest_location_description",dest_list[0].description)
+                lines_tdl_map.put("dest_location_id",dest_list[0].id)
+                lines_tdl_map.put("source_location_id",source_list[0].id)
                 lines_tdl_map.put("id",lines[k].id)
                 lines_tdl_map.put("version",lines[k].version)
                 updateList.add(lines_tdl_map);
                 if(updateList.length>0){
-                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed")
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed","source_location_id","dest_location_id")
                 }
             }
         } catch (e) {
@@ -214,11 +216,13 @@ actions.oversea_transaction_demand_batch_import = function ($,ns,request, respon
                 logmsg("=======dest_list====" + dest_list[0].description)
                 lines_tdl_map.put("source_location_description",source_list[0].description)
                 lines_tdl_map.put("dest_location_description",dest_list[0].description)
+                lines_tdl_map.put("dest_location_id",dest_list[0].id)
+                lines_tdl_map.put("source_location_id",source_list[0].id)
                 lines_tdl_map.put("id",lines[k].id)
                 lines_tdl_map.put("version",lines[k].version)
                 updateList.add(lines_tdl_map);
                 if(updateList.length>0){
-                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed")
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed","dest_location_id","source_location_id","dest_location_id")
                 }
             }
         } catch (e) {
@@ -322,11 +326,13 @@ actions.tbu_oversea_transaction_demand_batch_import = function ($,ns,request, re
                 logmsg("=======dest_list====" + dest_list[0].description)
                 lines_tdl_map.put("source_location_description",source_list[0].description)
                 lines_tdl_map.put("dest_location_description",dest_list[0].description)
+                lines_tdl_map.put("dest_location_id",dest_list[0].id)
+                lines_tdl_map.put("source_location_id",source_list[0].id)
                 lines_tdl_map.put("id",lines[k].id)
                 lines_tdl_map.put("version",lines[k].version)
                 updateList.add(lines_tdl_map);
                 if(updateList.length>0){
-                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed")
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed","dest_location_id","source_location_id")
                 }
             }
         } catch (e) {
@@ -430,11 +436,13 @@ actions.tbu_inland_transaction_demand_batch_import = function ($,ns,request, res
                 logmsg("=======dest_list====" + dest_list[0].description)
                 lines_tdl_map.put("source_location_description",source_list[0].description)
                 lines_tdl_map.put("dest_location_description",dest_list[0].description)
+                lines_tdl_map.put("dest_location_id",dest_list[0].id)
+                lines_tdl_map.put("source_location_id",source_list[0].id)
                 lines_tdl_map.put("id",lines[k].id)
                 lines_tdl_map.put("version",lines[k].version)
                 updateList.add(lines_tdl_map);
                 if(updateList.length>0){
-                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed")
+                    $.queryService.batchUpdate("tm_transaction_demand_line", updateList,"dest_location_description","source_location_description","is_high_speed","source_location_id","dest_location_id")
                 }
             }
         } catch (e) {
