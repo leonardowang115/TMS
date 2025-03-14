@@ -95,5 +95,6 @@
         <!-- 货物信息 -->
         <string decimalPlaces="0" length="200" name="sizes" titleCode="model.tm_scp_shipping_advice_line.sizes" nullable="true" primaryKey="false" verboseName="尺寸"/>
         <string decimalPlaces="0" length="200" name="weight" titleCode="model.tm_scp_shipping_advice_line.weight" nullable="true" primaryKey="false" verboseName="重量"/>
+        <string length="200" name="release_batch" titleCode="model.tm_scp_shipping_advice_line.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
     </fields>
 </model>
