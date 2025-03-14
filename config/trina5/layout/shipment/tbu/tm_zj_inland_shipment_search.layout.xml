@@ -513,6 +513,7 @@
         <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_zj_inland_shipment_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_zj_inland_shipment_search.field.land_rate_label"/>
         <field use="lw-list-label" width="135" name="customer_sign_time" title="签收时间" titleCode="layout.tm_zj_inland_shipment_search.field.customer_sign_time" type="datetime"/>
+        <field use="lw-list-label" width="120" name="sign_status_label" title="签收状态" titleCode="layout.tm_zj_inland_shipment_search.field.sign_status_label"/>
         <field use="lw-list-images" width="100" name="pod_file" title="POD文件" titleCode="layout.tm_zj_inland_shipment_search.field.pod_file"/>
         <field use="lw-list-label" width="135" name="pod_upload_time" title="POD上传时间" titleCode="layout.tm_zj_inland_shipment_search.field.pod_upload_time" type="datetime"/>
         <field use="lw-list-label" width="70" name="project_manager_label" title="项目经理" titleCode="layout.tm_zj_inland_shipment_search.field.project_manager_label"/>
