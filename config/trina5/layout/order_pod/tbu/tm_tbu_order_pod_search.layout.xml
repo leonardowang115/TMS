@@ -3,6 +3,10 @@
       <dataset create="true" name="signDate">
         <fields>
             <string defaultValue="正常签收" name="sign_status" nullable="false"/>
+            <string defaultValue="" name="files" nullable="false"/>
+            <date name="time" defaultValue="" />
+            <number defaultValue="" name="plan_qty" nullable="false"/>
+            <number defaultValue="" name="sign_qty" nullable="false"/>
         </fields>
     </dataset>
       <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
@@ -37,6 +41,12 @@
                       })
                      if(totle>0){vis=false}
                       vis;
+                    ]]>
+                </attribute>
+                <attribute name="onClickJs">
+                    <![CDATA[
+                        $$.signDate.files=""; $$.signDate.sign_qty="";
+                        $$.signDate.time=""; $$.signDate.plan_qty="";
                     ]]>
                 </attribute>
                 <attribute name="auxJs">
@@ -83,7 +93,7 @@
                     ]]>
                  </attribute>
                 </field>
-               <field colspan="10" name="files"  title="文件" use="lw-upload-file"  ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.files"/>
+               <field colspan="10" name="files"  title="文件" use="lw-upload-file"  ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.files"  required="true"/>
              </lw-form>
           </button>
           <button title="明细签收" use="lw-button" event="action" action="tbu_pod_detail_line"  afterActionEvents="detailPanel.showDialog" dialogSize="large" >
