@@ -5,26 +5,22 @@
         <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
-        <button title="POD上传" use="lw-button" event="action" action="tm_upload_pod_file" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true" permission="upload_pod_file" afterActionEvents="tm_mmbu_order_pod_search.refresh">
+        <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_mmbu_order_pod_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
-          				var ena = true;
-          				var rows = $$.tm_mmbu_order_pod_search.selection;
-          				if(rows.length <= 0){
-          					ena = false;
-          				}else{
-          					rows.forEach(function(row){
-          						if(row.pod_status != 'uploaded' && row.pod_status != 'unuploaded' && row.pod_status != 'returned'){
-          							ena = false;
-          						}
-          					})
-          				}
-          				ena;
-        		]]>
+                  var ena = true;
+                  var rows = $$.tm_mmbu_order_pod_search.selection;
+                  if( rows.length <= 0){
+                    ena = false;
+                  }
+                  rows.forEach(function(row) {
+                      if( row.image_group == null){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
             </attribute>
-            <lw-form>
-                <field name="pod_file" title="文件" titleCode="" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
-            </lw-form>
         </button>
         <button title="OCR图片接口" use="lw-button" event="action" permission="" titleCode="button.tm_mmbu_order_pod_search.ocr_interface_test" action="ocr_interface_test" dialogSize="tiny" afterActionEvents="tm_mmbu_order_pod_search.refresh"/>
         <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_mmbu_order_pod_search.ocr_interface_test" action="tm_lw_pod_confirm" dialogSize="tiny" afterActionEvents="tm_mmbu_order_pod_search.refresh">
