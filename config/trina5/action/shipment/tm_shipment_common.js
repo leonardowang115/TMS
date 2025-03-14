@@ -1147,7 +1147,7 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
     var shipment_id_list=common.arrayList()
     var delete_shipment_list=common.arrayList()
     shipments.forEach(function (shipment) {
-        if(shipment.push_wms_flag!="0"){
+        if(shipment.push_wms_flag!="0" && shipment.execute_bu=='CMBU'){
             shipment.put("push_wms_flag","2")
             delete_shipment_list.add(shipment)
         }
@@ -1830,7 +1830,7 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
     var shipment_id_list=common.arrayList()
     var delete_shipment_list=common.arrayList()
     rows.forEach(function (shipment) {
-        if(shipment.push_wms_flag!="0"){
+        if(shipment.push_wms_flag!="0"  && shipment.execute_bu=='CMBU'){
             shipment.put("push_wms_flag","2")
             delete_shipment_list.add(shipment)
         }
