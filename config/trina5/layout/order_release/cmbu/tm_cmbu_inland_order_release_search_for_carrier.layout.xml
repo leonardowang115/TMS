@@ -261,7 +261,6 @@
         <field use="lw-list-label" width="120" name="source_location_contact" title="提货联系人" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.source_location_contact"/>
         <field use="lw-list-label" width="120" name="source_location_contact_phone" title="提货联系人电话" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.source_location_contact_phone"/>
         <field use="lw-list-label" width="120" name="early_pickup_date" title="要求提货时间" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.early_pickup_date" type="date"/>
-        <field use="lw-list-label" width="120" name="estimated_delivery_date" title="预计到达时间" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.estimated_delivery_date" type="date"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="收货地点" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.dest_location_name"/>
         <field use="lw-list-label" width="120" name="dest_location_province" title="收货地省份" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.dest_location_province"/>
         <field use="lw-list-label" width="120" name="dest_location_city" title="收货地城市" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.dest_location_city"/>
