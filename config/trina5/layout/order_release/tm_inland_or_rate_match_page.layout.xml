@@ -13,8 +13,6 @@
     <form use="lw-form">
         <field name="order_no" title="订单号" titleCode="" use="lw-text" colspan="6" enabled="false" />
         <field name="order_type" title="订单类型" titleCode="" use="lw-text" colspan="6"  enabled="false" />
-        <field name="eflow" title="eFlow号" titleCode="" use="lw-text" colspan="6" enabled="false" />
-        <field name="booking_no" title="订舱号" titleCode="" use="lw-text" colspan="6" enabled="false" />
         <field name="equipment" title="车型厢型" titleCode="" use="lw-text" colspan="6" enabled="false" />
 
         <field name="early_pickup_date" title="要求提货时间" titleCode="" use="lw-date" colspan="6" type="datetime"  enabled="false" />
@@ -23,11 +21,8 @@
         <field name="source_location_city" title="始发城市" titleCode="" use="lw-text" enabled="false" colspan="6"/>
         <field name="dest_location_name" title="目的地" titleCode="" use="lw-text" enabled="false" colspan="6"/>
         <field name="dest_location_city" title="目的城市" titleCode="" use="lw-text" enabled="false" colspan="6"/>
-        <field name="port_of_source_location_name" title="起运港" titleCode="" use="lw-text" enabled="false" colspan="6"/>
-        <field name="port_of_dest_location_name" title="目的港" titleCode="" use="lw-text" enabled="false" colspan="6"/>
-        <field name="inco_term" title="贸易条款" titleCode="" use="lw-text" colspan="6" enabled="false"  />
-        <field name="quotation_form_label" title="报价方式" titleCode="" use="lw-select"  category="报价方式"  colspan="6" enabled="false"  />
-        <field name="land_rate_name" title="费率名称" titleCode="" use="lw-text" colspan="6" enabled="false"  />
+
+        <field name="land_rate_name" title="选定费率名称" titleCode="" use="lw-text" colspan="6" enabled="false"  />
     </form>
 
     <form use="lw-form" title="">
@@ -65,18 +60,19 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
-                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
                 <paging use="lw-paging" />
             </layout>
@@ -113,19 +109,20 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__channel" title="销售类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
-                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__channel" title="销售类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
                 <paging use="lw-paging" />
             </layout>
@@ -162,19 +159,20 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__channel" title="销售类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
-                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__channel" title="销售类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
                 <paging use="lw-paging" />
             </layout>
@@ -210,18 +208,19 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
-                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
                 <paging use="lw-paging" />
             </layout>
@@ -257,19 +256,20 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__quotation_form_label" title="报价方式" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
-                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__quotation_form_label" title="报价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
                 <paging use="lw-paging" />
             </layout>
@@ -305,18 +305,20 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
-                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__quotation_form_label" title="报价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
                 <paging use="lw-paging" />
             </layout>
@@ -352,20 +354,22 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="160"/>
-                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
-                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="160" type="date"/>
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__quotation_form_label" title="报价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
                 <paging use="lw-paging" />
             </layout>
