@@ -13,18 +13,24 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier) {
         var deteMap = common.hashMap();
           var palletList=$.queryService.select("tm_tbu_order_pallet_query").eq("lw_pod_id",row.id).findAll()
           palletList.forEach(function(aux){
-              var map=common.hashMap();
-                  map.put("orderType",aux.pallet_no);//orderType:上游单据号（托盘号）
-                  map.put("outboundNum",row.pod_no);//出库单号(回单号)
-                  map.put("cProjectcode",aux.project);//项目编码
-                  map.put("cFromsupplier",aux.shipper_no);//发出方编码
-                  map.put("cTosupplier",aux.recipient_no);//接收方编码
-                  map.put("externlineno",aux.pallet_no);//SRM中托维度的单据号
-                  map.put("externlineno2",aux.line__line_id);//物料行号
-                  map.put("sku",aux.line__product_code);//料号
-                  map.put("shippedQty",aux.line__qty);//天合发货数量
+            if(aux.line__sign_qty>0){//签收数量必须大于零
+                var map=common.hashMap();
+                map.put("orderType",aux.pallet_no);//orderType:上游单据号（托盘号）
+                map.put("outboundNum",row.pod_no);//出库单号(回单号)
+                map.put("cProjectcode",aux.project);//项目编码
+                map.put("cFromsupplier",aux.shipper_no);//发出方编码
+                map.put("cTosupplier",aux.recipient_no);//接收方编码
+                map.put("externlineno",aux.pallet_no);//SRM中托维度的单据号
+                map.put("externlineno2",aux.line__line_id);//物料行号
+                map.put("sku",aux.line__product_code);//料号
+                map.put("shippedQty",aux.line__qty);//天合发货数量
+                if(syncIdentifier=="D"){
+                  map.put("cReceivedqty",aux.line__qty-aux.line__sign_qty);//客户签收数量
+                }else{
                   map.put("cReceivedqty",aux.line__sign_qty);//客户签收数量
-                  list.add(map)
+                }
+               list.add(map)
+             }    
            });
         //签收相关维度
         deteMap.put("syncIdentifier", syncIdentifier);//同步标识
@@ -39,11 +45,25 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier) {
     sendMap.put("code","TMS_SIGN_RESULT");
     sendMap.put("data",wmsList);
     logger.info("sendMap============"+common.toJson(sendMap));
+   
     var result = $.getSpringBean("AdapterProtocolService").output("", "sign_result_to_wms", sendMap); 
     result= JSON.parse(result);
+    if(result.code==200){
+      signList.forEach(function(self){ 
+        var map=common.hashMap();
+        if(self.sign_qty==self.pod_count){
+           if(syncIdentifier=="D"){
+            map.put("push_wms_flag","0")
+           }else{
+            map.put("push_wms_flag","1")
+           }
+            //更新推送标识
+            $.queryService.createUpdate("tm_lw_pod").set(map).eq("id",self.id).update();
+        }
+      })
+    }
      //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","sign_result_to_wms","TMS签收结果下发WMS接口", common.toJson(sendMap), result, "WMS")
-  
     return result; 
 }
 

@@ -163,6 +163,7 @@ httpHandlers.loading_results= {
                  lineMap.put("gross_weight",row.grossWeight);//毛重
                  lineMap.put("execute_bu",head.executeBu==null?"TBU":head.executeBu); //BU
                  lineMap.put("data_source","WMS");//数据来源
+                 lineMap.put("lw_pod_id",podId); //回单主表ID
                  pod_count+=row.qty;
              //====查询参与者联系人数据是否存在，根据手机号+客户参与者查询===
              var dataM = $.queryService.select("tm_loading_result_line").eq("line_id",row.lineId).eq("loading_result_id",loadingId).count();

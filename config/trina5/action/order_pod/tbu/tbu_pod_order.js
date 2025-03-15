@@ -10,8 +10,9 @@ actions.tbu_pod_all_sign = function($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var sign = actionData.aux;//获取弹出框数据
-     var aux= sign.signDate
-  
+    var aux= sign.signDate
+  var sendList =common.arrayList();
+ 
     //===循环增加处理记录====
     rows.forEach(function(row){
         //如果状态等于处理驳回
@@ -34,16 +35,33 @@ actions.tbu_pod_all_sign = function($, namespace, request, response) {
         row.put("sign_status",aux.sign_status);//签收状态
         row.put("sign_remark",aux.remark);//备注
         row.put("image_group",aux.files);//文件
+        
         if(!common.isNullOrEmptyNew(aux.files)){
           row.put("pod_status","uploaded");//回单状态-已上传
         }
+        //====更新明细========
+        var detaileD=$.queryService.select("tm_loading_result_line").eq("lw_pod_id",row.id).findAll()
+        detaileD.forEach(function(aux){
+           $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",aux.qty).eq("id",aux.id).update();
+        })
+
         //因createUpdate不能触发事件,必须使用update
         $.queryService.update("tm_lw_pod", row);
+        //发送wms签收数据
+        sendList.add(row)
         //====记录签收记录=========
         row.put("pod_id",row.id);
+        row.put("event_qty",aux.sign_qty);
         common.tbu_sign_event_log ($, row, "整单签收", common.arrayList());
     });
-    
+    //===发送签收数据====
+    try{  
+      if(sendList.size()>0){
+       common.sign_result_to_wms($, sendList, "I");
+      }
+    }catch(e){
+       logger.info("整单签收错误信息："+e)
+    }
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
   }
@@ -121,13 +139,13 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
     logger.info("===================开始执行》明细签收========================")
     var queryService = $.getQueryService()
     var aux = request.body.aux;
-    logger.info("============aux============" + aux)
     var detailData = aux.detailData.rows;
     var rows = aux.rows;
     var headData = aux.headData;
     var singTime = headData.time;
     var filse = headData.image_group;
     var uploadSignTime=0
+    var sendList =common.arrayList();
     if(singTime==null || singTime=="") {
          throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.time_empty")
 
@@ -144,6 +162,8 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
     //获取签收明细数据
       var listLine= common.arrayList();
       var totleQty=0;
+      logger.info("detailData===="+common.toJson(detailData))
+     
       for (var i = 0; i < detailData.length; i++) {
         var line = detailData[i];
         var signQty=line.sign_qty+line.this_qty;
@@ -164,9 +184,8 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
      
     //更新头表回单表信息
     var row =rows.get(0);
-    //var handMap = common.hashMap();
         row.put("sign_time",singTime);
-        row.put("sign_qty",totleQty);
+        row.put("sign_qty",row.sign_qty+totleQty);
         row.put("sign_status",headData.sign_status);//签收状态
         if(!common.isNullOrEmptyNew(filse)){
           row.put("pod_status","uploaded");//回单状态-已上传
@@ -175,11 +194,19 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
         row.put("image_group",filse);//文件
          //因createUpdate不能触发事件,必须使用update
          $.queryService.update("tm_lw_pod", row);
-       //$.queryService.createUpdate("tm_lw_pod").set(handMap).eq("id",rows.get(0).id).update();
      //====记录签收记录=========
       row.put("pod_id",rows.get(0).id);
-      logger.info("listLine==========="+listLine.size())
+      row.put("event_qty",totleQty);
       common.tbu_sign_event_log ($, row, "明细签收", listLine);
+    //===发送签收数据给wms====
+    sendList.add(row);
+    try{  
+      if(sendList.size()>0){
+        common.sign_result_to_wms($, sendList, "I");
+      }
+    }catch(e){
+       logger.info("明细签收错误信息："+e)
+    }
       //记录签收记录表和签收明细物料的关系
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
@@ -231,6 +258,7 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
   var queryService = $.getQueryService()
   var actionData = request.body;
   var rows = actionData.selectedRows;
+  var sendList =common.arrayList();
 
   //===循环查询记录====
   rows.forEach(function(row){
@@ -244,6 +272,13 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
             if(qtys<0){qtys=0}
               $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",qtys).eq("id",aux.result_line_id).update();
           }) 
+       }else{
+          //整单签收逻辑
+          var resultLine=$.queryService.select("tm_loading_result_line").eq("lw_pod_id",row.out_bond_id).findAll();
+          resultLine.forEach(function(aux){
+              aux.put("sign_qty",0);
+          })
+          $.queryService.batchUpdate("tm_loading_result_line",resultLine, "sign_qty");
        }
        var map =common.hashMap();
        var podLits=$.queryService.select("tm_lw_pod").eq("id",row.out_bond_id).findAll()
@@ -263,8 +298,17 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
        $.queryService.createUpdate("tm_lw_pod").set(map).eq("id",row.out_bond_id).update();
        //删除关系表
        $.queryService.delete('tm_ie_shipmentstatus').eq("id", row.id).execute();
+       sendList=podLits;
   });
- 
+
+  //===发送签收数据给wms====
+  try{  
+    if(sendList.size()>0){
+      common.sign_result_to_wms($, sendList, "D");
+    }
+  }catch(e){
+     logger.info("明细签收错误信息："+e)
+  }
   response.code = "none";
   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
@@ -277,7 +321,7 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
         logMap.put("out_bond_no",row.pod_no);//出库单号
         logMap.put("sign_time",row.sign_time);//签收时间
         logMap.put("sign_status",row.sign_status);//签收状态
-        logMap.put("sign_qty",row.sign_qty);//签收数量
+        logMap.put("sign_qty",row.event_qty);//签收数量
         logMap.put("sign_type",type);//签收类型
         logMap.put("files",row.image_group);//文件
         logMap.put("remark",row.remark);//备注
