@@ -12,7 +12,7 @@
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_loading_result_line.loading_result_id" name="loading_result_id" nullable="true" primaryKey="false" verboseName="装车头id"/>
-
+        <string length="200"  name="lw_pod_id" titleCode="model.tm_loading_result_line.lw_pod_id" nullable="true" primaryKey="false" verboseName="回单主表id"/> 
       <!-- 业务信息 -->
         <string length="200" name="product_code" titleCode="model.tm_loading_result_line.product_code" nullable="true" primaryKey="false" verboseName="料号"/>
         <string length="200" name="product_name" titleCode="model.tm_loading_result_line.product_name" nullable="true" primaryKey="false" verboseName="货物品名"/>
