@@ -44,8 +44,9 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                 //预算号为空的情况
                 if(common.isNullOrEmpty(obl.budget_number)){
                     //如果账套、项目号其中换一个为空,预算号也为空，不报错
-                    if(!common.isNullOrEmpty(obl.ac_set) && !common.isNullOrEmpty(obl.project_code)){
-                            obl.budget_number=obl.ac_set+"_COPQ_"+obl.project_code+bmMap.get(row.business_type+row.cost_center);
+                    var acSet =common.isNullOrEmptyNew(obl.ac_set)==true?obl.new_ac_set:obl.ac_set
+                    if(!common.isNullOrEmpty(acSet) && !common.isNullOrEmpty(obl.project_code)){
+                            obl.budget_number=acSet+"_COPQ_"+obl.project_code+bmMap.get(row.cost_center);
                             obl.cost_center=row.cost_center;
                     }
                 } 
@@ -68,8 +69,9 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                     //预算号为空的情况
                     if(common.isNullOrEmpty(obl.budget_number)){
                         //如果账套、项目号其中换一个为空,预算号也为空，不报错
-                        if(!common.isNullOrEmpty(obl.ac_set)){
-                                obl.budget_number=obl.ac_set+bmMap.get(row.business_type+row.cost_center);//获取配载默认预算号
+                        var acSet =common.isNullOrEmptyNew(obl.ac_set)==true?obl.new_ac_set:obl.ac_set
+                        if(!common.isNullOrEmpty(acSet)){
+                                obl.budget_number=acSet+bmMap.get(row.business_type+row.cost_center);//获取配载默认预算号
                                 obl.cost_center=row.cost_center;
                         }
                     } 
@@ -91,8 +93,9 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                     //预算号为空的情况
                     if(common.isNullOrEmpty(obl.budget_number)){
                         //如果账套、项目号其中换一个为空,预算号也为空，不报错
-                        if(!common.isNullOrEmpty(obl.ac_set)){
-                                obl.budget_number=obl.ac_set+bmMap.get(row.business_type+row.cost_center)
+                        var acSet =common.isNullOrEmptyNew(obl.ac_set)==true?obl.new_ac_set:obl.ac_set
+                        if(!common.isNullOrEmpty(acSet)){
+                                obl.budget_number=acSet+bmMap.get(row.business_type+row.cost_center)
                                 obl.cost_center=row.cost_center;
                         }
                     } 
@@ -122,8 +125,9 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                     //预算号为空的情况
                     if(common.isNullOrEmpty(obl.budget_number)){
                         //如果账套、项目号其中换一个为空,预算号也为空，不报错
-                        if(!common.isNullOrEmpty(obl.ac_set) && !common.isNullOrEmpty(obl.project_code)){
-                                obl.budget_number=obl.ac_set+"_"+obl.project_code+bmMap.get(row.business_type+row.cost_center);
+                        var acSet =common.isNullOrEmptyNew(obl.ac_set)==true?obl.new_ac_set:obl.ac_set
+                        if(!common.isNullOrEmpty(acSet) && !common.isNullOrEmpty(obl.project_code)){
+                                obl.budget_number=acSet+"_"+obl.project_code+bmMap.get(row.cost_center);
                                 obl.cost_center=row.cost_center;
                         }
                     } 

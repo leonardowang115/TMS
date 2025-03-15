@@ -203,7 +203,11 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
     var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                             .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
         budgetNumber.forEach(function(bm){    
-            bmMap.put(bm.sou1+bm.sou3,bm.des);
+            if(bm.sou1!=null) {
+                bmMap.put(bm.sou1+bm.sou3,bm.des);
+            }else{
+                bmMap.put(bm.sou3,bm.des);
+            }
         }) 
     //查询默认成本中心
     var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")

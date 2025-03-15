@@ -435,7 +435,11 @@ common.tm_common_check_or_import = function ($, row, check_map) {
         var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                              .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
         budgetNumber.forEach(function(bm){    
-             bmMap.put(bm.sou1+bm.sou3,bm.des);
+             if(bm.sou1!=null) {
+                bmMap.put(bm.sou1+bm.sou3,bm.des);
+            }else{
+                bmMap.put(bm.sou3,bm.des);
+            }
         }) 
         //查询默认成本中心
         var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
@@ -507,7 +511,7 @@ common.create_import_center_or_budget=function($, row, checkList, allCtMap, bmMa
             row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
             //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
             if(!common.isNullOrEmptyNew(row.clearing_company) && !common.isNullOrEmptyNew(row.project_code)){
-                row.budget_number=row.clearing_company+"_COPQ_"+row.project_code+bmMap.get(row.business_type+row.cost_center);
+                row.budget_number=row.clearing_company+"_COPQ_"+row.project_code+bmMap.get(row.cost_center);
             }
            
         }else{
@@ -565,7 +569,7 @@ common.create_import_center_or_budget=function($, row, checkList, allCtMap, bmMa
                 row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
                 //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
                 if(!common.isNullOrEmptyNew(row.clearing_company) && !common.isNullOrEmptyNew(row.project_code)){
-                    row.budget_number=row.clearing_company+"_"+row.project_code+bmMap.get(row.business_type+row.cost_center);
+                    row.budget_number=row.clearing_company+"_"+row.project_code+bmMap.get(row.cost_center);
                 }
               //===结束
             }

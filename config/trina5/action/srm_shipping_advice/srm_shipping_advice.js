@@ -1205,7 +1205,7 @@ common.srm_update_pack_information = function ($, srmP, status) {
 * @param $  row 车次或者托盘(其中换一个托盘); dataList托盘明细
 * @auth hss 20241209
 */
-common.srm_create_order_release = function ($, row, dataList){
+common.srm_create_order_release = function ($, row, dataList, checkList, allCtMap, bmMap, dtMap){
 
     var oreMap = common.hashMap();
     var totleVolume=0,totleWeight=0;
@@ -1250,17 +1250,17 @@ common.srm_create_order_release = function ($, row, dataList){
         oreMap.put("equipment",row.equipment);
         oreMap.put("dest_location_contact",adviceDate.dest_contact);//联系人
         oreMap.put("dest_location_contact_phone",adviceDate.phone);
-        oreMap.put("cost_center",adviceDate.cost_center);//成本中心
-        oreMap.put("budget_number",adviceDate.budget_number);
+        oreMap.put("cost_center",row.cost_center);//成本中心
         oreMap.put("pi_no",adviceDate.pi_number);//合同号
         oreMap.put("clearing_company",adviceDate.new_ac_set);//账套
         oreMap.put("is_rate_bs","0");//国内业务统一is_rate_bs='0'
-        
+    //调用生成成本中心和预算号
+    common.create_cost_center_or_budget($, oreMap, dataList, checkList, allCtMap, bmMap, dtMap)
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);   
       
      //写入明细表,根据车次查询托盘信息
-     var length=0;var equipmentN,equipmentId,newAcSet;
+     var length=0;var equipmentN,equipmentId,newAcSet,budgetNumber;
      dataList.forEach(function(aux){
         var lineMap =common.hashMap();//明细
         if(aux.grant_status=="已发放"){
@@ -1315,8 +1315,9 @@ common.srm_create_order_release = function ($, row, dataList){
             lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
             lineMap.put("qty",aux.qty);//数量
             lineMap.put("specification",aux.specification);//规格
-            lineMap.put("cost_center",aux.cost_center);//成本中心
+            lineMap.put("cost_center",common.isNullOrEmptyNew(aux.cost_center)==true?row.cost_center:aux.cost_center);//成本中心
             lineMap.put("budget_number",aux.budget_number);//预算号
+       
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1324,6 +1325,7 @@ common.srm_create_order_release = function ($, row, dataList){
         equipmentN= aux.equipment;//车型箱型
         equipmentId= aux.equipment_id;
         newAcSet = aux.new_ac_set;
+        budgetNumber=aux.budget_number;
         length++;
         //更新发放状态
         $.queryService.createUpdate("tm_srm_packing").set("grant_status", "已发放").eq("id", aux.id).update();
@@ -1344,6 +1346,8 @@ common.srm_create_order_release = function ($, row, dataList){
      upMap.put("weight",totleWeight);//总重量  
      upMap.put("volume",totleVolume);//总体积
      upMap.put("new_ac_set",newAcSet);//账套
+     upMap.put("budget_number",common.isNullOrEmptyNew(adviceDate.budget_number)==true?budgetNumber:adviceDate.budget_number);//预算号
+
      if(row.equipment=="" && row.equipment==null){
         upMap.put("equipment_id",equipmentId);//车型/箱型
         upMap.put("equipment",equipmentN);
@@ -1365,8 +1369,34 @@ actions.srm_grant_create_order_db = function($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var orl = rows.get(0);//第一个托盘的信息
+    var allCtMap = common.hashMap();//成本中心map
+    var bmMap = common.hashMap();//成本中心map
+    var dtMap = common.hashMap();//默认成本中心
+     //查询枚举进行赋值成本中心map
+      var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                                .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
+        checkList.forEach(function(ck){    
+                allCtMap.put(ck.sou1,ck.des)
+        })
+        //查询预算号信息
+        var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                                .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
+        budgetNumber.forEach(function(bm){   
+            if(bm.sou1!=null) {
+                bmMap.put(bm.sou1+bm.sou3,bm.des);
+            }else{
+                bmMap.put(bm.sou3,bm.des);
+            }
+        }) 
+        //查询默认成本中心
+        var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                                .eq("query_type", "DEFAULT_COST_CENTER").findAll();  
+        dtCenter.forEach(function(dt){    
+              dtMap.put(dt.sou1,dt.des);
+        }) 
+  logger.info("bmMap==============="+bmMap)
    //调用生成运输订单公共方法
-    common.srm_create_order_release($, orl, rows);
+    common.srm_create_order_release($, orl, rows, checkList, allCtMap, bmMap, dtMap);
 }
 
 
@@ -1381,12 +1411,39 @@ actions.srm_grant_create_order = function($, namespace, request, response) {
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
+    var allCtMap = common.hashMap();//成本中心map
+    var bmMap = common.hashMap();//成本中心map
+    var dtMap = common.hashMap();//默认成本中心
+     //查询枚举进行赋值成本中心map
+      var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                                .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
+        checkList.forEach(function(ck){    
+                allCtMap.put(ck.sou1,ck.des)
+        })
+        //查询预算号信息
+        var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                                .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
+        budgetNumber.forEach(function(bm){    
+             if(bm.sou1!=null) {
+                bmMap.put(bm.sou1+bm.sou3,bm.des);
+            }else{
+                bmMap.put(bm.sou3,bm.des);
+            }
+        }) 
+        //查询默认成本中心
+        var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                                .eq("query_type", "DEFAULT_COST_CENTER").findAll();  
+        dtCenter.forEach(function(dt){    
+              dtMap.put(dt.sou1,dt.des);
+        }) 
      //===循环处理车次信息====
      rows.forEach(function(row){
           //写入明细表,根据车次查询托盘信息
           var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("business_type",row.business_type).findAll();
+        
           //===调用生成运输订单公共方法====
-           common.srm_create_order_release($, row, dataList);
+           common.srm_create_order_release($, row, dataList, checkList, allCtMap, bmMap, dtMap);
+           
          //更新车次表发放状态
          $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "已发放").eq("id", row.id).update();
      });  
