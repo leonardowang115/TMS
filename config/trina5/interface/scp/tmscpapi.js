@@ -1401,6 +1401,7 @@ function createShippingAdviceMap($,item) {
   var map = common.hashMap();
   map.put("shipping_advice_refer_id",item.shipping_advice_line_id);//发货通知行号
   map.put("shipping_advice_no",item.shipping_advice_id);//发货通知单号
+  map.put("release_batch",common.isNullOrEmpty(item.releaseBatch)?null:item.releaseBatch);
   map.put("rr_quarter",common.isNullOrEmpty(item.rr_quarter)?null:item.rr_quarter);
   map.put("channel",item.channel);
   map.put("create_date",common.isNullOrEmpty(item.create_date)?null:item.create_date);  //创建日期
@@ -1440,6 +1441,7 @@ function createShippingAdviceLinesMap($,lines_date,shipping_advice_refer_id,regi
     map.put("shipping_advice_refer_id",shipping_advice_refer_id);
     map.put("is_orig", line.is_orig);
     map.put("ori_receiving_warehouse", common.isNullOrEmpty(line.ori_receiving_warehouse)?null:line.ori_receiving_warehouse); //原始收货仓库
+    map.put("release_batch",common.isNullOrEmpty(item.releaseBatch)?null:item.releaseBatch);
     map.put("out_so", common.isNullOrEmpty(line.out_so)?null:line.out_so);
     map.put("out_so_line_no", common.isNullOrEmpty(line.out_so_line_no)?null:line.out_so_line_no);
     map.put("so", common.isNullOrEmpty(line.so)?null:line.so);
