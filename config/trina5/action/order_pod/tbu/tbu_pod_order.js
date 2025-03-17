@@ -48,7 +48,10 @@ actions.tbu_pod_all_sign = function($, namespace, request, response) {
         //因createUpdate不能触发事件,必须使用update
         $.queryService.update("tm_lw_pod", row);
         //发送wms签收数据
-        sendList.add(row)
+       if(row.data_source!='input'){
+          sendList.add(row)
+       }
+        
         //====记录签收记录=========
         row.put("pod_id",row.id);
         row.put("event_qty",aux.sign_qty);
@@ -57,7 +60,7 @@ actions.tbu_pod_all_sign = function($, namespace, request, response) {
     //===发送签收数据====
     try{  
       if(sendList.size()>0){
-       common.sign_result_to_wms($, sendList, "I");
+       common.sign_result_to_wms($, sendList, "I", "整单签收", common.arrayList());
       }
     }catch(e){
        logger.info("整单签收错误信息："+e)
@@ -104,6 +107,11 @@ actions.tbu_pod_detail_line = function($, namespace, request, response) {
                 var qtys =aux.line__qty-aux.line__sign_qty;
                 map.put("this_qty",qtys<0?0:qtys);//本次签收数量
                 map.put("id",aux.line__id);//物料表id
+                //接口信息
+                map.put("project",aux.project);
+                map.put("shipper_no",aux.shipper_no);
+                map.put("recipient_no",aux.recipient_no);
+                map.put("line__line_id",aux.line__line_id);
                 list.add(map)
         })  
         headMap.put("image_group",row.image_group);
@@ -146,6 +154,9 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
     var filse = headData.image_group;
     var uploadSignTime=0
     var sendList =common.arrayList();
+    var detailSend =common.arrayList();//发送接口明细
+    var row =rows.get(0);//头信息
+    //判断提示
     if(singTime==null || singTime=="") {
          throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.time_empty")
 
@@ -180,10 +191,14 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
             lineMap.put("result_line_id",line.id);//物料id
             lineMap.put("this_qty",line.this_qty);//本次签收数量
             listLine.add(lineMap);
+         //=====明细数据发送wms数据===========     
+         if(row.data_source!='input'){  
+            line.put("line__sign_qty",line.this_qty);
+            detailSend.add(line);
+         }
       }
      
     //更新头表回单表信息
-    var row =rows.get(0);
         row.put("sign_time",singTime);
         row.put("sign_qty",row.sign_qty+totleQty);
         row.put("sign_status",headData.sign_status);//签收状态
@@ -199,10 +214,12 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
       row.put("event_qty",totleQty);
       common.tbu_sign_event_log ($, row, "明细签收", listLine);
     //===发送签收数据给wms====
-    sendList.add(row);
+      if(row.data_source!='input'){
+        sendList.add(row)
+     }
     try{  
       if(sendList.size()>0){
-        common.sign_result_to_wms($, sendList, "I");
+        common.sign_result_to_wms($, sendList, "I", "明细签收", detailSend);
       }
     }catch(e){
        logger.info("明细签收错误信息："+e)
@@ -249,7 +266,7 @@ actions.tbu_pod_sign_middle_relation = function($, namespace, request, response)
 
 
 /**
-* 查询记录表中间,并恢复已经得签收的数据
+* 删除签收数据,并恢复已经得签收的数据
 * @param $
 * @auth hss 20250121
 */
@@ -259,20 +276,35 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
   var actionData = request.body;
   var rows = actionData.selectedRows;
   var sendList =common.arrayList();
-
+  var typeSend;
+  var detailSend =common.arrayList();//发送接口明细
+  //查询托盘数据
+  var podLits=common.arrayList();
+  if(rows.size()>0){
+     podLits=$.queryService.select("tm_lw_pod").eq("id",rows.get(0).out_bond_id).findAll();
+  }
+  if(podLits.size()==0){
+     throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_sign_middle_delete.out_bond");
+  }
   //===循环查询记录====
   rows.forEach(function(row){
        //查询出库下托盘物料明细，同时更新头上签收数据
        var middleList=$.queryService.select("tm_sign_middle_relation").eq("shipment_status_id",row.id).findAll();
        if(middleList.size()>0){
-
+        typeSend="明细签收";
           middleList.forEach(function(aux){
-            var liens=$.queryService.select("tm_loading_result_line").eq("id",aux.result_line_id).find()
-            var  qtys = liens.sign_qty-aux.qty;
+            var liens=$.queryService.select("tm_tbu_order_pallet_query").eq("line__id",aux.result_line_id).find();
+            var  qtys = liens.line__sign_qty-aux.qty;
             if(qtys<0){qtys=0}
-              $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",qtys).eq("id",aux.result_line_id).update();
-          }) 
+            $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",qtys).eq("id",aux.result_line_id).update();
+              
+            if(podLits.get(0).data_source!='input'){//只限制非手工创建
+                  liens.put("line__sign_qty",aux.qty);
+                  detailSend.add(liens);//放入接口明细
+              }
+         }) 
        }else{
+        typeSend="整单签收";
           //整单签收逻辑
           var resultLine=$.queryService.select("tm_loading_result_line").eq("lw_pod_id",row.out_bond_id).findAll();
           resultLine.forEach(function(aux){
@@ -281,7 +313,6 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
           $.queryService.batchUpdate("tm_loading_result_line",resultLine, "sign_qty");
        }
        var map =common.hashMap();
-       var podLits=$.queryService.select("tm_lw_pod").eq("id",row.out_bond_id).findAll()
        var totleQty = podLits.get(0).sign_qty-row.sign_qty;
            totleQty = totleQty<0?0:totleQty
            map.put("sign_qty",totleQty);//签收数量
@@ -294,17 +325,22 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
        }else{
            map.put("pod_status","uploaded");
        }
+       
        //还原主表的签收数据
        $.queryService.createUpdate("tm_lw_pod").set(map).eq("id",row.out_bond_id).update();
        //删除关系表
        $.queryService.delete('tm_ie_shipmentstatus').eq("id", row.id).execute();
-       sendList=podLits;
+       //删除回单,导入的不发送WMS
+        if(podLits.get(0).data_source!='input'){
+           sendList.add(podLits.get(0));     
+         }
+       
   });
 
   //===发送签收数据给wms====
   try{  
     if(sendList.size()>0){
-      common.sign_result_to_wms($, sendList, "D");
+      common.sign_result_to_wms($, sendList, "D", typeSend, detailSend);
     }
   }catch(e){
      logger.info("明细签收错误信息："+e)

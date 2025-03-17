@@ -1,17 +1,22 @@
 /**
 * TMS签收结果下发WMS
 * 描述: 1、TMS->IPAAS->WMS; IPAAS签收结果下发WMS数据
-* @param $ signList 签收数组；
+* @param $ signList 签收数组;type是整单签收,明细list
 * @auth hss 20250102;提单号>=运单>=出库单>=托盘>=物料
 */
-common.sign_result_to_wms = function ($,  signList, syncIdentifier) {
+common.sign_result_to_wms = function ($,  signList, syncIdentifier, type, detailData) {
     var sendMap = common.hashMap();
     var wmsList = common.arrayList();
    //===签收信息
    signList.forEach(function(row){ 
         var list = common.arrayList();
         var deteMap = common.hashMap();
-          var palletList=$.queryService.select("tm_tbu_order_pallet_query").eq("lw_pod_id",row.id).findAll()
+          var palletList=common.arrayList();
+          if(type=="整单签收"){
+            palletList= $.queryService.select("tm_tbu_order_pallet_query").eq("lw_pod_id",row.id).findAll()
+          }else{
+            palletList= detailData;
+          }
           palletList.forEach(function(aux){
             if(aux.line__sign_qty>0){//签收数量必须大于零
                 var map=common.hashMap();
@@ -22,13 +27,10 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier) {
                 map.put("cTosupplier",aux.recipient_no);//接收方编码
                 map.put("externlineno",aux.pallet_no);//SRM中托维度的单据号
                 map.put("externlineno2",aux.line__line_id);//物料行号
-                map.put("sku",aux.line__product_code);//料号
-                map.put("shippedQty",aux.line__qty);//天合发货数量
-                if(syncIdentifier=="D"){
-                  map.put("cReceivedqty",aux.line__qty-aux.line__sign_qty);//客户签收数量
-                }else{
-                  map.put("cReceivedqty",aux.line__sign_qty);//客户签收数量
-                }
+                map.put("sku",common.isNullOrEmptyNew(aux.line__product_code)==true?aux.product_code:aux.line__product_code);//料号
+                map.put("shippedQty",common.isNullOrEmptyNew(aux.line__qty)==true?aux.qty:aux.line__qty);//天合发货数量
+                map.put("cReceivedqty",aux.line__sign_qty);//客户签收数量
+          
                list.add(map)
              }    
            });
@@ -46,7 +48,7 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier) {
     sendMap.put("data",wmsList);
     logger.info("sendMap============"+common.toJson(sendMap));
    
-    var result = $.getSpringBean("AdapterProtocolService").output("", "sign_result_to_wms", sendMap); 
+   /* var result = $.getSpringBean("AdapterProtocolService").output("", "sign_result_to_wms", sendMap); 
     result= JSON.parse(result);
     if(result.code==200){
       signList.forEach(function(self){ 
@@ -64,7 +66,7 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier) {
     }
      //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","sign_result_to_wms","TMS签收结果下发WMS接口", common.toJson(sendMap), result, "WMS")
-    return result; 
+    return result; */
 }
 
 
