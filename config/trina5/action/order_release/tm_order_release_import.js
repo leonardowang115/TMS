@@ -298,6 +298,12 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
                     row.dest_location_district = check_list[n].district
                     row.dest_location_description = check_list[n].description
                     check_flag = false;
+                    if(!common.isNullOrEmptyNew(row.dest_location_id)){
+                        var destC =$.queryService.select("md_contact").eq("location_id",row.dest_location_id).findAll();
+                        row.put("dest_location_contact_id",destC.size()==0?"":destC.get(0).id);
+                        row.put("dest_location_contact",destC.size()==0?"":destC.get(0).name);
+                        row.put("dest_location_contact_phone",destC.size()==0?"":destC.get(0).phone);
+                   }
                     break;
                 }
             }
@@ -497,6 +503,13 @@ common.tm_common_check_or_import = function ($, row, check_map) {
                 row.source_location_district = check_list[n].district
                 row.source_location_description = check_list[n].description
                 check_flag = false;
+                //新增联系人
+                if(!common.isNullOrEmptyNew(row.source_location_id)){
+                var orgC =$.queryService.select("md_contact").eq("location_id",row.source_location_id).findAll();
+                    row.put("source_location_contact_id",orgC.size()==0?"":orgC.get(0).id);//提货点联系人
+                    row.put("source_location_contact",orgC.size()==0?"":orgC.get(0).name);
+                    row.put("source_location_contact_phone",orgC.size()==0?"":orgC.get(0).phone);
+                }
                 break;
             }
         }
