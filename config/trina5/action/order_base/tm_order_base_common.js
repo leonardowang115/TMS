@@ -878,6 +878,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("port_of_dest_location_id",obBatchUpdatePanel.port_of_dest_location_id); //到货港
     update_map.put("port_of_dest_location_name",obBatchUpdatePanel.port_of_dest_location_name); //到货港
     update_map.put("equipment_group",obBatchUpdatePanel.equipment_group); //车厢车型
+    update_map.put("equipment_id",obBatchUpdatePanel.equipment_id); //
     update_map.put("quotation_form",obBatchUpdatePanel.quotation_form); //报价方式
     update_map.put("business_type",obBatchUpdatePanel.business_type); //业务类型
     update_map.put("multimodal_transport",obBatchUpdatePanel.multimodal_transport); //MODE(多式联运)
