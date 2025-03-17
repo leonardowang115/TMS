@@ -50,7 +50,11 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
          }
          row.cost_center=cost_center
          logmsg("====成本中心为2"+cost_center)
-         logger.info("============="+common.toJson(row))
+         //销售区域、销售类型为小写，需要转成大写并展示
+         var channelStr = row.channel.toUpperCase();
+         var salesArea = row.sales_area.toUpperCase();
+         row.put("channel",channelStr);
+         row.put("sales_area",salesArea);
          //查询起始点、目的地联系人
          if(!common.isNullOrEmptyNew(row.source_location_id)){
          var orgC =$.queryService.select("md_contact").eq("location_id",row.source_location_id).findAll();
@@ -123,6 +127,11 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
              }
          }
          row.cost_center=cost_center
+           //销售区域、销售类型为小写，需要转成大写并展示
+           var channelStr = row.channel.toUpperCase();
+           var salesArea = row.sales_area.toUpperCase();
+           row.put("channel",channelStr);
+           row.put("sales_area",salesArea);
         //查询起始点、目的地联系人
         if(!common.isNullOrEmptyNew(row.source_location_id)){
             var orgC =$.queryService.select("md_contact").eq("location_id",row.source_location_id).findAll();
