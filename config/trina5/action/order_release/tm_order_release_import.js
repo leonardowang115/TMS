@@ -11,6 +11,7 @@ var Collectors = Java.type("java.util.stream.Collectors");
 actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, request, response) {
     logger.info("===================开始执行》国际组件运输订单导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
+    var check_map=common.hashMap()
     //对数据进行循环操作
     var insertList = common.arrayList();//插入数据
      for (var i = 0; i < rows.length; i++) {
@@ -25,12 +26,36 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             var args= [number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.order_type", args, "默认内容");                   
         }
-        //根据车辆需求数生成订单数量
-        for(var j=0 ;j < row.vehicle_demand; j++){
-            var map = common.hashMap();
-            map.putAll(row)
-            insertList.add(map)
-        }
+
+         var cost_center = '';
+         var sales_area_check_list = common.arrayList();
+         if (!check_map.sales_area) {
+             var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+             check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+         }
+         sales_area_check_list = check_map.sales_area;
+         for (var k = 0; k < sales_area_check_list.length; k++) {
+             if (sales_area_check_list[k].sou1 == row.sales_area) {
+                 if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
+                     cost_center = sales_area_check_list[k].des;
+                     logmsg("====成本中心为1"+cost_center)
+                 }else {
+                     if (sales_area_check_list[k].sou2 == row.channel) {
+                         // sou2不为空时
+                         cost_center = sales_area_check_list[k].des;
+                         break;
+                     }
+                 }
+             }
+         }
+         row.cost_center=cost_center
+         logmsg("====成本中心为2"+cost_center)
+         //根据车辆需求数生成订单数量
+         for(var j=0 ;j < row.vehicle_demand; j++){
+             var map = common.hashMap();
+             map.putAll(row)
+             insertList.add(map)
+         }
      }
           
      $.queryService.batchInsert("tm_order_release",insertList);  
@@ -46,6 +71,7 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
 actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request, response) {
     logger.info("===================开始执行》国内组件运输订单导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
+    var check_map=common.hashMap()
     //对数据进行循环操作
     var insertList = common.arrayList();//插入数据
      for (var i = 0; i < rows.length; i++) {
@@ -60,12 +86,34 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
             var args= [number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_inland_order_release_import_ac.order_type", args, "默认内容");                   
         }*/
-        //根据车辆需求数生成订单数量
-        for(var j=0 ;j < row.vehicle_demand; j++){
-            var map = common.hashMap();
-            map.putAll(row)
-            insertList.add(map)
-        }
+
+         var cost_center = '';
+         var sales_area_check_list = common.arrayList();
+         if (!check_map.sales_area) {
+             var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+             check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+         }
+         sales_area_check_list = check_map.sales_area;
+         for (var k = 0; k < sales_area_check_list.length; k++) {
+             if (sales_area_check_list[k].sou1 == row.sales_area) {
+                 if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
+                     cost_center = sales_area_check_list[k].des;
+                 }else {
+                     if (sales_area_check_list[k].sou2 == row.channel) {
+                         // sou2不为空时
+                         cost_center = sales_area_check_list[k].des;
+                         break;
+                     }
+                 }
+             }
+         }
+         row.cost_center=cost_center
+         //根据车辆需求数生成订单数量
+         for(var j=0 ;j < row.vehicle_demand; j++){
+             var map = common.hashMap();
+             map.putAll(row)
+             insertList.add(map)
+         }
      }
           
      $.queryService.batchInsert("tm_order_release",insertList);  
