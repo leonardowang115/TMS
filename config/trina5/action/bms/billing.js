@@ -33,7 +33,7 @@ actions.tm_shipment_rebms1 = function($,namespace, request, response) {
 actions.tm_shipment_rebms2 = function($,namespace, request, response) {
   logmsg("=======tm_shipment_rebms2======start=======")
   var rows = request.body.selectedRows;
-
+  logmsg("====进来的数据为"+common.toJson(rows))
   // 1、计费
   // 1.1、获取对应结算单ID
   var settlementDataMap = common.hashMap();
