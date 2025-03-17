@@ -13,6 +13,15 @@ eventHandlers.tm_transportation_insert_before = function ($, event) {
       var args= [header.name];
       throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_transportation_insert_before.repeat", args, "默认内容"); 
    }
+   if(header.country_code=='CN'){
+       //中国的城市和区县必须为下拉框选择
+       if(common.isNullOrEmpty(header.city_code) && !common.isNullOrEmpty(header.city)){
+           throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_transportation_insert_before.city_have_to_choose");
+       }
+       if(common.isNullOrEmpty(header.district_code) && !common.isNullOrEmpty(header.district)){
+           throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_transportation_insert_before.district_have_to_choose");
+       }
+   }
 
 }
 
