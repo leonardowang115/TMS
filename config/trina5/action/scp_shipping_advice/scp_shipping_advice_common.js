@@ -44,7 +44,7 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
         insert_map.put("shipping_advice_refer_id",rows[0].shipping_advice_refer_id)
         pickup_vehicle_list.add(insert_map)
 
-        if (_isNullOrEmpty(line.truck_no)) {
+        if (common.isNullOrEmpty(line.truck_no)) {
             throw '车牌号不能为空'
         }
     })
@@ -70,7 +70,7 @@ actions.scp_exw_truck_query_import = function($,namespace, request, response) {
     var rows = request.body.selectedRows
     var error_msg = '';
 
-    if (_isNullOrEmpty(rows)) {
+    if (common.isNullOrEmpty(rows)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.scp_exw_truck_query_import.import_no_data");
     }
     var sd_refer_id_list = common.arrayList();
@@ -133,7 +133,7 @@ actions.scp_exw_truck_query_import = function($,namespace, request, response) {
                     insert_map.put("early_pickup_date",line[j].early_pickup_date);
                     insert_map.put("remark",line[j].remark);
                     insert_map.put("shipping_advice_refer_id",header.shipping_advice_refer_id)
-                    if (_isNullOrEmpty(line[j].truck_no)) {
+                    if (common.isNullOrEmpty(line[j].truck_no)) {
                         //error_msg = error_msg + '第'+ (line[j]._row_num + 1) +'行车牌号不能为空;'
                         var args=[line[j]._row_num + 1]
                         error_msg = error_msg +$.getProject().getMessageSourceAccessor().getMessage("response.scp_exw_truck_query_import.truck_no_not_empty", args, "默认内容");
@@ -192,7 +192,7 @@ actions.scp_exw_truck_query_import = function($,namespace, request, response) {
                     insert_map.put("early_pickup_date",line[j].early_pickup_date);
                     insert_map.put("remark",line[j].remark);
                     insert_map.put("shipping_advice_refer_id",header.shipping_advice_refer_id)
-                    if (_isNullOrEmpty(line[j].truck_no)) {
+                    if (common.isNullOrEmpty(line[j].truck_no)) {
                         var args=[line[j]._row_num + 1]
                         error_msg = error_msg +$.getProject().getMessageSourceAccessor().getMessage("response.scp_exw_truck_query_import.truck_no_not_empty", args, "默认内容");
                     }else {
