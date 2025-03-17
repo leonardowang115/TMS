@@ -802,10 +802,11 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
     rows.forEach(function (row) {
         order_release_id_list.add(row.id)
     })
-    var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll("id","confirm_status","order_type","shipment_no","send_email_date","order_no","bs_close_time")
+    var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll()
     var shipment_id_list=common.arrayList()
     var delete_shipment_list=common.arrayList();//组件删除list
     var deleteTbushipment=common.arrayList();//支架删除list
+    var podList=common.arrayList();//删除回单list
     shipments.forEach(function (shipment) {
         if(shipment.execute_bu=="CMBU"){
             if(shipment.push_wms_flag!="0"){
@@ -820,7 +821,16 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
                 deleteTbushipment.add(shipment)
              }
         }
-        
+        //删除回单：组件 hhs20250317
+       if((shipment.execute_bu=='CMBU' || shipment.execute_bu=='MMBU') && shipment.order_type.indexOf("国内")>=0){
+        var last_str=shipment.bl_no.substring(shipment.bl_no.lastIndexOf("-"),shipment.bl_no.length)
+        logmsg("===最后两位为"+last_str)
+        if(last_str.toUpperCase()=='-D' || last_str.toUpperCase()=='-R' || last_str.toUpperCase()=='-Y' || last_str.toUpperCase()=='-Z'){
+            podList.add(shipment.id)
+        }
+      }else if(shipment.execute_bu=='TBU' &&  shipment.data_source=='input'){
+             podList.add(shipment.id)
+      } 
         shipment_id_list.add(shipment.id)
         if (shipment.confirm_status=='CONFIRMED'){
             //throw "订单["+ shipment.order_release_gid.toString().replace("TRINA","") +"]对应的运单["+shipment.shipment_xid+"]物流已确认,不能取消调度"
@@ -857,8 +867,12 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
             logmsg("====支架取消调度装车计划接口报错为"+e)
         }
     }
-    $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
 
+    //删除回单信息
+    if(podList.size()>0){
+        $.queryService.delete("tm_lw_pod").in("shipment_id",podList).execute()
+    }
+    $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
     //更新订单状态为取消调度
     $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
         .set("dispatch_status", "OR_PLANNED_CANCEL").update()
