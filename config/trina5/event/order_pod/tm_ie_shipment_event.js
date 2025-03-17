@@ -53,14 +53,14 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
         for (var i = 0; i < split_files.length; i++) {
             var name_code_list=split_files[i].split("=")
             file_name+=pre_name+"_"+(parseInt(image_count)+(i+1))+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]+"|"
-            $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+(i+1)+"."+name_code_list[0].split(".")[1]).update()
+            $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+(parseInt(image_count)+(i+1))+"."+name_code_list[0].split(".")[1]).update()
         }
         file_name=file_name.substring(0,file_name.lastIndexOf("|"))
         logmsg("===多file_name为"+file_name)
     }else{
         var name_code_list=file.split("=")
         file_name=pre_name+"_"+(parseInt(image_count)+split_files.length)+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]
-        $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+split_files.length+"."+name_code_list[0].split(".")[1]).update()
+        $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+(parseInt(image_count)+split_files.length)+"."+name_code_list[0].split(".")[1]).update()
         logmsg("===file_name为"+file_name)
     }
     header.image_address=file_name
