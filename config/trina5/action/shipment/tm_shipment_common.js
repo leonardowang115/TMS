@@ -1897,3 +1897,34 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_delete_shipment.success")
 }
+
+//运单-录入计费重量体积
+actions.tm_update_billing_weight_volume = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("====rows为"+common.toJson(rows))
+    logmsg("====aux为"+common.toJson(aux))
+    if(common.isNullOrEmpty(aux.billing_weight)){
+        throw '计费重量不能为空'
+    }else if(common.isNullOrEmpty(aux.billing_volume)){
+        throw '计费体积不能为空'
+    }
+    if(isNaN(aux.billing_weight) || isNaN(aux.billing_volume)){
+        throw '计费重量体积必须为数字';
+    }
+    var shipment_id_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        shipment_id_list.add(rows[i].id);
+    }
+    $.queryService.createUpdate("tm_shipment").in("id",shipment_id_list)
+        .set("billing_weight",aux.billing_weight)
+        .set("billing_volume",aux.billing_volume)
+        .update()
+    try {
+        actions.tm_shipment_rebms2($,namespace, request, response);
+    } catch (e) {
+        logmsg("====录入计费重量体积调用重新计费，自动计费："+e)
+    }
+
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_fob_change_carrier.success");
+}

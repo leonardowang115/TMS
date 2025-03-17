@@ -173,6 +173,27 @@
                 <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
             </form>
         </button>
+        <button title="录入计费重量体积" titleCode="button.tm_zj_oversea_shipment_search.tm_update_billing_weight_volume" use="lw-button" event="action" permission="" action="tm_update_billing_weight_volume" dialogSize="tiny" afterActionEvents="tm_zj_oversea_shipment_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ena = true;
+                var rows = $$.tm_zj_oversea_shipment_search.selection;
+                rows.forEach(function(row){
+                     if(row.confirm_status=='CONFIRMED'){
+                            ena = false;
+                     }
+                     if(row.equipment!='AIR' && row.equipment!='LCL'){
+                            ena = false;
+                     }
+                })
+                ena;
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="billing_weight" title="计费重量" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
+                <field name="billing_volume" title="计费体积" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
+            </form>
+        </button>
         <button title="修改派车信息" titleCode="button.tm_zj_oversea_shipment_search.tm_open_update_pc_info_panel" use="lw-button" event="action" permission="" action="tm_open_update_pc_info_panel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true">
             <attribute name="enabledJs">
                 <![CDATA[

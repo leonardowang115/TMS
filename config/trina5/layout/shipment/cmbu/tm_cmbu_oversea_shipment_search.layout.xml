@@ -311,6 +311,27 @@
               ]]>
             </attribute>
         </button>
+        <button title="录入计费重量体积" titleCode="button.tm_cmbu_oversea_shipment_search.tm_update_billing_weight_volume" use="lw-button" event="action" permission="" action="tm_update_billing_weight_volume" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ena = true;
+                var rows = $$.tm_cmbu_oversea_shipment_search.selection;
+                rows.forEach(function(row){
+                     if(row.confirm_status=='CONFIRMED'){
+                            ena = false;
+                     }
+                     if(row.equipment!='AIR' && row.equipment!='LCL'){
+                            ena = false;
+                     }
+                })
+                ena;
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="billing_weight" title="计费重量" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
+                <field name="billing_volume" title="计费体积" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
+            </form>
+        </button>
         <button title="节点信息导出隐藏" name="tm_cmbu_oversea_shipment_node_export" titleCode="button.tm_cmbu_oversea_shipment_search.tm_cmbu_oversea_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_node_export" showJs="false">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -620,6 +641,9 @@
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ocean_rate_label"/>
         <field use="lw-list-label" width="135" name="ocean_dest_rate_name" title="目的段费率" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ocean_dest_rate_name"/>
         <field use="lw-list-label" width="150" name="ocean_dest_rate_label" title="目的段费率标号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ocean_dest_rate_name"/>
+        <field use="lw-list-label" width="100" name="billing_weight" title="计费重量(KG)"/>
+        <field use="lw-list-label" width="100" name="billing_volume" title="计费体积(m³)"/>
+
         <field use="lw-list-label" width="120" name="insert_user" title="创建人"/>
         <field use="lw-list-label" width="150" name="insert_date" title="创建时间" type="datetime"/>
         <field use="lw-list-label" width="120" name="update_user" title="更新人"/>
