@@ -1042,6 +1042,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
     var execute_bu=rows[0].execute_bu
     //判断执行bu
     var shipment_id_list=common.arrayList()
+    var podConfirmL=common.arrayList();
     if (execute_bu=='TBU'){
         //支架的当做物料确认
         var f_lcl_shipment_gid_list=common.arrayList()
@@ -1078,8 +1079,27 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
                     c_air_shipment_gid_list.add(row.id)
                 }
             }
-
+           //国内，运单确认同时，调用回单确认
+           if(row.order_type=='国内支架'){
+              //查询是否存在回单信息
+            var podLits=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll();
+             if(podLits.size==0){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.pod_no", [row.shipment_no], "默认内容");
+             }else{
+                podLits.forEach(function (pod) {
+                    if(pod.sign_status!="正常签收" && pod.sign_status!="异常签收"){
+                        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.pod_not_sign", [pod.pod_no], "默认内容");
+                      }
+                })
+             }
+             podConfirmL=podLits;
+           }
         })
+        if(podConfirmL.size()){
+            //调用确认公共方法
+            common.tub_pod_common_confirm($, podConfirmL);
+        }
+       
         //都更新为确认状态
         $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
             .set("confirm_status", "CONFIRMED")
