@@ -60,7 +60,8 @@ httpHandlers.loading_results= {
             podMap.put("attribute1",common.isNullOrEmptyNew(head.attribute1)==true?"":head.attribute1); //备用字段
             podMap.put("attribute2",common.isNullOrEmptyNew(head.attribute2)==true?"":head.attribute2); //备用字段
             podMap.put("attribute3",common.isNullOrEmptyNew(head.attribute3)==true?"":head.attribute3);//备用字段
-
+            podMap.put("data_source","WMS");
+            
           var DataList = head.data;//明细数据
           DataList.forEach(function(row){
             var newHeadMap = common.hashMap();
