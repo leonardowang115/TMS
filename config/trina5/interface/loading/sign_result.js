@@ -48,7 +48,7 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier, type, detail
     sendMap.put("data",wmsList);
     logger.info("sendMap============"+common.toJson(sendMap));
    
-   /* var result = $.getSpringBean("AdapterProtocolService").output("", "sign_result_to_wms", sendMap); 
+    var result = $.getSpringBean("AdapterProtocolService").output("", "sign_result_to_wms", sendMap); 
     result= JSON.parse(result);
     if(result.code==200){
       signList.forEach(function(self){ 
@@ -66,7 +66,7 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier, type, detail
     }
      //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","sign_result_to_wms","TMS签收结果下发WMS接口", common.toJson(sendMap), result, "WMS")
-    return result; */
+    return result; 
 }
 
 

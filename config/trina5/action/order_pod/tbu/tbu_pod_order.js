@@ -373,3 +373,29 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
       })
     
 }   
+
+
+//回单确认按钮
+actions.tm_lw_pod_tub_confirm = function($,namespace, request, response) {
+  var rows = request.body.selectedRows;
+  //调用确认公共方法
+  common.tub_pod_common_confirm($, rows);
+
+  //运单也进行确认
+  /*if(shipemnt_id_list.size()>0){
+      common.tm_generate_settlement($,rows[0].execute_bu,shipemnt_id_list)
+  }*/
+}
+
+
+
+//回单确认公共方法
+common.tub_pod_common_confirm = function($, podList) {
+  var shipemntList=common.arrayList()
+  podList.forEach(function (item){
+     shipemntList.add(item.id)
+})
+  $.queryService.createUpdate("tm_lw_pod").in("id",shipemntList)
+        .set("confirm_status","CONFIRMED").update();
+  
+}   
