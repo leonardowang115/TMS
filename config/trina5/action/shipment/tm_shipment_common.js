@@ -1054,7 +1054,6 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             shipment_id_list.add(row.id)
             if (row.order_type=='国内支架' && row.current_node!='customer_sign'){
                 //国内运单已签收才能物流确认
-                //throw row.shipment_xid+"节点为已签收才能确认,请检查"
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.current_node_not_customer_sign", [row.shipment_no], "默认内容");
             }
             if (row.inco_term&& row.inco_term.indexOf("F")==0){
