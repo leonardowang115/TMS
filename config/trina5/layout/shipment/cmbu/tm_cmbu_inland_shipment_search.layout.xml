@@ -707,7 +707,7 @@
 
 
     <div use="lw-tabs" colspan="24">
-        <lw-inner-search name="line" title="运单明细" query="tm_shipment_line_query" keyFields="shipment_no" loadData="true">
+        <lw-inner-search name="line" title="运单明细" query="tm_shipment_line_query" keyFields="shipment_no" loadData="true" aggregationFields="qty||sum,power||sum,pallets||sum">
             <dataset name="line" query="tm_shipment_line_query" master="true" dynamic="true">
                 <restriction shipment_id.in.1="!var a= $$.tm_cmbu_inland_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
@@ -740,7 +740,7 @@
                 <field use="lw-list-label" name="gd_no" title="关单号" titleCode="layout.tm_cmbu_inland_shipment_search.field.gd_no" width="100"/>
                 <field use="lw-list-label" name="sales_route" title="交易路径" titleCode="layout.tm_cmbu_inland_shipment_search.field.sales_route" width="100"/>
             </list>
-            <paging use="lw-paging" />
+            <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计兆瓦数=${power},合计托盘数=${pallets}" summaryFields="qty,power,pallets" aggregationFields="qty||sum,power||sum,pallets||sum"/>
         </lw-inner-search>
         <lw-inner-search name="line2" title="出库结果明细" query="tm_shipment_loadbox" keyFields="shipment_no" loadData="true" aggregationFields="qty||sum,total_vol||sum">
             <dataset name="line2" query="tm_shipment_loadbox" master="true" dynamic="true">
