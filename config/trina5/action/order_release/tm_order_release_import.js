@@ -50,6 +50,21 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
          }
          row.cost_center=cost_center
          logmsg("====成本中心为2"+cost_center)
+         logger.info("============="+common.toJson(row))
+         //查询起始点、目的地联系人
+         if(!common.isNullOrEmptyNew(row.source_location_id)){
+         var orgC =$.queryService.select("md_contact").eq("location_id",row.source_location_id).findAll();
+            row.put("source_location_contact_id",orgC.size()==0?"":orgC.get(0).id);//提货点联系人
+            row.put("source_location_contact",orgC.size()==0?"":orgC.get(0).name);
+            row.put("source_location_contact_phone",orgC.size()==0?"":orgC.get(0).phone);
+         }
+       if(!common.isNullOrEmptyNew(row.dest_location_id)){
+            var destC =$.queryService.select("md_contact").eq("location_id",row.dest_location_id).findAll();
+            row.put("dest_location_contact_id",destC.size()==0?"":destC.get(0).id);
+            row.put("dest_location_contact",destC.size()==0?"":destC.get(0).name);
+            row.put("dest_location_contact_phone",destC.size()==0?"":destC.get(0).phone);
+       }
+         
          //根据车辆需求数生成订单数量
          for(var j=0 ;j < row.vehicle_demand; j++){
              var map = common.hashMap();
@@ -108,6 +123,19 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
              }
          }
          row.cost_center=cost_center
+        //查询起始点、目的地联系人
+        if(!common.isNullOrEmptyNew(row.source_location_id)){
+            var orgC =$.queryService.select("md_contact").eq("location_id",row.source_location_id).findAll();
+               row.put("source_location_contact_id",orgC.size()==0?"":orgC.get(0).id);//提货点联系人
+               row.put("source_location_contact",orgC.size()==0?"":orgC.get(0).name);
+               row.put("source_location_contact_phone",orgC.size()==0?"":orgC.get(0).phone);
+            }
+          if(!common.isNullOrEmptyNew(row.dest_location_id)){
+               var destC =$.queryService.select("md_contact").eq("location_id",row.dest_location_id).findAll();
+               row.put("dest_location_contact_id",destC.size()==0?"":destC.get(0).id);
+               row.put("dest_location_contact",destC.size()==0?"":destC.get(0).name);
+               row.put("dest_location_contact_phone",destC.size()==0?"":destC.get(0).phone);
+          }
          //根据车辆需求数生成订单数量
          for(var j=0 ;j < row.vehicle_demand; j++){
              var map = common.hashMap();
