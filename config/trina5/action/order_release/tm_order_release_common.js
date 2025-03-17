@@ -541,6 +541,7 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("customer_id",row.customer_id) //客户id
     shipment_map.put("quotation_form",row.quotation_form) //报价形式
     shipment_map.put("delivery_time",row.delivery_time) //货好时间
+    shipment_map.put("data_source",row.data_source);//导入还是人工
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
     return shipment_map

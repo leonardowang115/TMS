@@ -1143,10 +1143,11 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
     if (order_release_id_list.length<=0){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.no_order_release");
     }
-    var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll("id","confirm_status","order_type","shipment_no","send_email_date")
+    var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll()
     var shipment_id_list=common.arrayList()
     var delete_shipment_list=common.arrayList()
     var deleteTbushipment=common.arrayList();//支架删除list
+    var podList=common.arrayList();//删除回单list
     shipments.forEach(function (shipment) {
         if(shipment.push_wms_flag!="0" && shipment.execute_bu=='CMBU'){
             shipment.put("push_wms_flag","2")
@@ -1160,6 +1161,16 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
                deleteTbushipment.add(shipment)
             }
        }
+       //删除回单：组件 hhs20250317
+       if((shipment.execute_bu=='CMBU' || shipment.execute_bu=='MMBU') && shipment.order_type.indexOf("国内")>=0){
+        var last_str=shipment.bl_no.substring(shipment.bl_no.lastIndexOf("-"),shipment.bl_no.length)
+        logmsg("===最后两位为"+last_str)
+        if(last_str.toUpperCase()=='-D' || last_str.toUpperCase()=='-R' || last_str.toUpperCase()=='-Y' || last_str.toUpperCase()=='-Z'){
+            podList.add(shipment.id)
+        }
+      }else if(shipment.execute_bu=='TBU' &&  shipment.data_source=='input'){
+             podList.add(shipment.id)
+      } 
         shipment_id_list.add(shipment.id)
         if (shipment.confirm_status=='CONFIRMED'){
             //throw "运单["+shipment.shipment_xid+"]已确认,不能退回"
@@ -1187,6 +1198,11 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
         } catch (e) {
             logmsg("====支架取消调度装车计划接口报错为"+e)
         }
+    }
+
+    //删除回单信息
+    if(podList.size()>0){
+        $.queryService.delete("tm_lw_pod").in("shipment_id",podList).execute()
     }
     //删除运单
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
