@@ -15,6 +15,7 @@
 
     <join fetch="code,name,province,city,district,description,route" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
     <join fetch="code,name,province,city,district,description,route" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
+    <join fetch="rate_type" localKey="land_rate_id" model="tm_basic_rate" name="basic" referKey="id"/>
 
 
     <string name="serv__location_xid" dbColumn="(CASE WHEN tm_cmbu_inland_shipment_query.CARRIER_ID IS NULL THEN '' ELSE REPLACE(tm_cmbu_inland_shipment_query.CARRIER_ID,'TRINA.','') END)"/>
