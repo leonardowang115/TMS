@@ -392,6 +392,8 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
          }else if(code == "公路按托"){ gkMap.put("gl_pallet", map.price)
          }else if(code == "公铁按托"){ gkMap.put("gt_pallet", map.price)
          }else if(code == "公水按托"){ gkMap.put("gs_pallet", map.price)
+         }else{
+            throw "非国内陆运费率的类型";
          }
    }else if(rateName== mjMap.get("国际拖车费率")){
       if(code == "20GP"){ gkMap.put("20gp", map.price)
@@ -413,6 +415,8 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
       }else if(code == "LCL"){ gkMap.put("lcl", map.price)
       }else if(code == "AIR"){ gkMap.put("air", map.price)
       }else if(code == "框架箱"){ gkMap.put("large", map.price)
+      }else{
+         throw "非国际拖车费率的类型";
       }
    }else if(rateName==  mjMap.get("国际起运港港杂费")){
       if(code == "报关费"){ gkMap.put("customs_charges", map.price)
@@ -427,6 +431,8 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
       }else if(code == "进场费"){ gkMap.put("slotting_fees", map.price)
       }else if(code == "单柜费用"){ gkMap.put("per_container_fees", map.price)
       }else if(code == "单票费用"){ gkMap.put("per_vote_fees", map.price)
+      }else{
+         throw "非国际起运港港杂费的类型";
       }
    }else if(rateName== mjMap.get("国际运费(海、陆、空)")){
       if(code == "海运费单价"){ gkMap.put("sea_container_fees", map.price)
@@ -438,12 +444,16 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
       }else if(code == "国际铁路单柜费用"){ gkMap.put("rail_unit_price", map.price)
       }else if(code == "国际铁路单票费用"){ gkMap.put("rail_single_vote", map.price)
       }else if(code == "操作费"){ gkMap.put("operation_fees", map.price)
+      }else{
+         throw "非国际运费的类型";
       }
    }else if(rateName== mjMap.get("国际目的港费用")){
       if(code == "目的港单柜费用"){ gkMap.put("dest_per_container", map.price)
       }else if(code == "目的港单票费用"){ gkMap.put("dest_per_bl", map.price)
       }else if(code == "目的港拖车单价"){ gkMap.put("dest_trailer_fees", map.price)
       }else if(code == "目的港拖车单票"){ gkMap.put("dest_trailer_per", map.price)
+      }else{
+         throw "非国际目的港费用的类型";
       }
    }
 }
