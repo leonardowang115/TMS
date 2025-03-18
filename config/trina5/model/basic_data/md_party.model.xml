@@ -42,7 +42,7 @@
         <string decimalPlaces="0" length="100" name="erp_operating_unit" titleCode="model.md_party.erp_operating_unit" nullable="true" primaryKey="false" verboseName="ERP业务实体分配ID"/>
         <string decimalPlaces="0" length="100" name="erp_operating_unit_en" titleCode="model.md_party.erp_operating_unit_en" nullable="true" primaryKey="false" verboseName="ERP业务实体分配Name"/>
         <choice choicesCategory="business_area" decimalPlaces="0" length="100" name="business_area" titleCode="model.md_party.business_area" nullable="true" primaryKey="false" verboseName="业务区域"/>
-        <choice choicesCategory="srmStatus" decimalPlaces="0" length="100" name="srm_status" titleCode="model.md_party.srm_status" nullable="true" primaryKey="false" verboseName="是否发送srm状态" />
+        <choice choicesCategory="srmStatus" decimalPlaces="0" length="100" name="srm_status" titleCode="model.md_party.srm_status" nullable="true" primaryKey="false" verboseName="是否发送srm状态" defaultValue="I"/>
 
     </fields>
 </model>
