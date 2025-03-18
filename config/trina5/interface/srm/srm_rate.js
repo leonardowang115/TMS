@@ -429,8 +429,8 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
       }else if(code == "安保费"){ gkMap.put("security_fees", map.price)
       }else if(code == "港杂费"){ gkMap.put("port_charges", map.price)
       }else if(code == "进场费"){ gkMap.put("slotting_fees", map.price)
-      }else if(code == "单柜费用"){ gkMap.put("per_container_fees", map.price)
-      }else if(code == "单票费用"){ gkMap.put("per_vote_fees", map.price)
+      }else if(code == "起运港单柜费用"){ gkMap.put("per_container_fees", map.price)
+      }else if(code == "起运港单票费用"){ gkMap.put("per_vote_fees", map.price)
       }else{
          throw "非国际起运港港杂费的类型";
       }
