@@ -67,8 +67,10 @@ httpHandlers.customer_supplier_basic= {
             var carrierId;
              if(data.size()==0){
                 carrierId= gkMap.id;//获取id
+                gkMap.put("srm_status","I");//SRM状态
                 $.queryService.insert("md_party",gkMap);
              }else{
+               gkMap.put("srm_status","U");//SRM状态
                $.queryService.createUpdate("md_party").set(gkMap).eq("refer_id", erpId).eq("type",type).update(); 
                carrierId =data.get(0).id;
              }
