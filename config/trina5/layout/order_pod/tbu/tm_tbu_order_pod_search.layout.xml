@@ -174,7 +174,7 @@
         <field name="batch_no" title="批次号" titleCode="layout.tm_tbu_order_pod_search.field.batch_no" use="lw-list-label" width="110" />
         <field name="source_location_name" title="始发地" titleCode="layout.tm_tbu_order_pod_search.field.source_location_name" use="lw-list-label" width="110" />
         <field name="dest_location_name" title="目的地" titleCode="layout.tm_tbu_order_pod_search.field.dest_location_name" use="lw-list-label" width="110" />
-        <field name="booking_no" title="订舱号/托书号" titleCode="layout.tm_tbu_order_pod_search.field.booking_no" use="lw-list-label" width="110" />
+        <field name="booking_no" title="委托书号" titleCode="layout.tm_tbu_order_pod_search.field.booking_no" use="lw-list-label" width="110" />
         <field name="pi_no" title="PI" titleCode="layout.tm_tbu_order_pod_search.field.pi_no" use="lw-list-label" width="110" />
         <field name="truck_no" title="车牌号" titleCode="layout.tm_tbu_order_pod_search.field.truck_no" use="lw-list-label" width="110" />
         <field name="driver_name" title="司机姓名" titleCode="layout.tm_tbu_order_pod_search.field.driver_name" use="lw-list-label" width="110" />

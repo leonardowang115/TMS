@@ -1375,7 +1375,8 @@ common.generate_lw_pod=function ($,shipmen_list){
         //hss 新增字段
         lw_pod_map.put("business_type",shipment.business_type)
         lw_pod_map.put("order_type",shipment.order_type)
-        lw_pod_map.put("booking_no",shipment.booking_no)
+        //先取委托书号，再取订舱号
+        lw_pod_map.put("booking_no",common.isNullOrEmptyNew(shipment.bl_no)==true?shipment.booking_no:shipment.bl_no)
         lw_pod_map.put("data_source",shipment.data_source)
         lw_pod_list.add(lw_pod_map)
     })
