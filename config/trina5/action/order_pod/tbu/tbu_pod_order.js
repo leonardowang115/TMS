@@ -286,6 +286,16 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
   if(podLits.size()==0){
      throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_sign_middle_delete.out_bond");
   }
+
+  var pods= podLits.get(0);
+    //运单已经确认的数据就无法删除
+    var shipmentS = $.queryService.select("tm_shipment").eq('shipment_no',pods.shipment_no).in("shipment_type","2,1").findAll()
+    shipmentS.forEach(function(st){
+      if(st.confirm_status == 'CONFIRMED' || st.confirm_status=='CLOSED' || st.confirm_status=='BS_COMPLETED'){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_sign_middle_delete.confirm_status");
+      }
+    })
+   
   //===循环查询记录====
   rows.forEach(function(row){
        //查询出库下托盘物料明细，同时更新头上签收数据
@@ -298,7 +308,7 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
             if(qtys<0){qtys=0}
             $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",qtys).eq("id",aux.result_line_id).update();
               
-            if(podLits.get(0).data_source!='input'){//只限制非手工创建
+            if(pods.data_source!='input'){//只限制非手工创建
                   liens.put("line__sign_qty",aux.qty);
                   detailSend.add(liens);//放入接口明细
               }
@@ -312,27 +322,26 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
           })
           $.queryService.batchUpdate("tm_loading_result_line",resultLine, "sign_qty");
        }
-       var map =common.hashMap();
-       var totleQty = podLits.get(0).sign_qty-row.sign_qty;
+       //var map =common.hashMap();
+       var totleQty = pods.sign_qty-row.sign_qty;
            totleQty = totleQty<0?0:totleQty
-           map.put("sign_qty",totleQty);//签收数量
+           pods.put("sign_qty",totleQty);//签收数量
        if(totleQty==0 || totleQty<0){
            //TODO 待确认
-           map.put("sign_status",null);
-           map.put("pod_status",null);
-           map.put("sign_time",null);
-           map.put("image_group",null);
+           pods.put("sign_status",null);
+           pods.put("pod_status",null);
+           pods.put("sign_time",null);
+           pods.put("image_group",null);
        }else{
-           map.put("pod_status","uploaded");
+          pods.put("pod_status","uploaded");
        }
-
-       //还原主表的签收数据
-       $.queryService.createUpdate("tm_lw_pod").set(map).eq("id",row.out_bond_id).update();
+      //因createUpdate不能触发事件,必须使用update,还原主表的签收数据
+      $.queryService.update("tm_lw_pod", pods);
        //删除关系表
        $.queryService.delete('tm_ie_shipmentstatus').eq("id", row.id).execute();
        //删除回单,导入的不发送WMS
-        if(podLits.get(0).data_source!='input'){
-           sendList.add(podLits.get(0));     
+        if(pods.data_source!='input'){
+           sendList.add(pods);     
          }
        
   });

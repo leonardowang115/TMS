@@ -3,6 +3,7 @@
 eventHandlers.tm_lw_pod_update_after = function ($, event) {
     var header = event.data.data;
      logger.info("header.execute_bu=============="+header.execute_bu)
+     var mapDel=common.hashMap();
     //只处理TBU直接的回单信息
     if (header.execute_bu == 'TBU') {
         if(!common.isNullOrEmptyNew(header.image_group)){
@@ -27,7 +28,6 @@ eventHandlers.tm_lw_pod_update_after = function ($, event) {
                 signStatus="正常签收"
             }
             //if(imageGroup) imageGroup = imageGroup.substring(0,imageGroup.length-1)
-    
             //更新到图片、签收状态
             if (imageGroup) {
                 map.put("pod_file",imageGroup);//图片文件
@@ -39,6 +39,15 @@ eventHandlers.tm_lw_pod_update_after = function ($, event) {
             $.queryService.createUpdate("tm_shipment").set(map).eq("shipment_no",header.shipment_no).in("shipment_type","2,1").update();
         }
        
+       }else{
+            //如果不存在图片,且syncIdentifier等于删除
+            if(header.sign_qty==0 && header.sign_status==null){
+                mapDel.put("pod_file",null);//图片文件
+                mapDel.put("sign_status",null);//签收状态
+                mapDel.put("customer_sign_time",null);//最后签收时间
+                // 只更新拖车段和陆运段
+                $.queryService.createUpdate("tm_shipment").set(mapDel).eq("shipment_no",header.shipment_no).in("shipment_type","2,1").update();
+            }
        }
     }
 }
