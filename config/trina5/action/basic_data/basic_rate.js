@@ -364,8 +364,8 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
                     }else if(aux.cost_type == "安保费"){ row.put("security_fees", aux.price)
                     }else if(aux.cost_type == "港杂费"){ row.put("port_charges", aux.price)
                     }else if(aux.cost_type == "进场费"){ row.put("slotting_fees", aux.price)
-                    }else if(aux.cost_type == "单柜费用"){ row.put("per_container_fees", aux.price)
-                    }else if(aux.cost_type == "单票费用"){ row.put("per_vote_fees", aux.price)
+                    }else if(aux.cost_type == "起运港单柜费用"){ row.put("per_container_fees", aux.price)
+                    }else if(aux.cost_type == "起运港单票费用"){ row.put("per_vote_fees", aux.price)
                     }
                 })  
                 //查询明细和头数据;batchInsert批量插入暂时报错
