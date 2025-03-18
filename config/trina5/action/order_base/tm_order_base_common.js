@@ -2842,7 +2842,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
         //2.2.1、基础订单明细上无组件货物类型标识
         var product_type = '';
         if (!type_check_map.get(tmOrderBaseLines[k].product_id)) {
-          var zjlj_list= $.queryService.select("md_product").eq("id",tmOrderBaseLines[k].product_id).findAll("type")
+          var zjlj_list= $.queryService.select("md_product").eq("id",tmOrderBaseLines[k].product_id).findAll("type","category1")
           if (zjlj_list.length && zjlj_list[0].category1.indexOf("组件") >= 0){
             type_check_map.put(tmOrderBaseLines[k].product_id,"组件");
             product_type = "组件"; //产品-产品类型
@@ -3016,8 +3016,11 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("source_location_district_code",line0.source_location_district_code);//提货地区县代码
   order_release_map.put("source_location_description",line0.source_destination);//提货地详细地址
   order_release_map.put("source_location_contact_id",line0.source_contact_id);//提货地联系人ID
-  order_release_map.put("source_location_contact",line0.source_contact_name);//提货地联系人
-  order_release_map.put("source_location_contact_phone",line0.source_contact_tel);//提货地联系人电话
+  var contacts_list=$.queryService.select("md_location_with_contact_query").eq("id",line0.source_location_id).findAll("contact__name","contact__phone")
+  if(contacts_list.size()>0){
+      order_release_map.put("source_location_contact",contacts_list[0].contact__name);//提货地联系人
+      order_release_map.put("source_location_contact_phone",contacts_list[0].contact__phone);//提货地联系人电话
+  }
   order_release_map.put("dest_location_id",line0.dest_location_id);//收货地点(目的地)ID
   order_release_map.put("dest_location_name",line0.dest_location_name);//收货地点(目的地)名称
   // order_release_map.put("dest_location_type",line0.dest_location_type);//收货地类型
@@ -3032,8 +3035,11 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("dest_location_district_code",line0.dest_location_district_code);//收货地点(目的地)区县代码
   order_release_map.put("dest_location_description",line0.dest_location_detail);//收货地点(目的地)详细地址
   order_release_map.put("dest_location_contact_id",line0.dest_contact_id);//收货地点(目的地)联系人ID
-  order_release_map.put("dest_location_contact",line0.dest_contact_name);//收货地点(目的地)联系人
-  order_release_map.put("dest_location_contact_phone",line0.dest_contact_tel);//收货地点(目的地)联系人电话
+  contacts_list=$.queryService.select("md_location_with_contact_query").eq("id",line0.dest_location_id).findAll("contact__name","contact__phone")
+  if(contacts_list.size()>0){
+        order_release_map.put("dest_location_contact",contacts_list[0].contact__name);//提货地联系人
+        order_release_map.put("dest_location_contact_phone",contacts_list[0].contact__phone);//提货地联系人电话
+  }
   order_release_map.put("port_of_source_location_id",tmOrderBaseDataBase.port_of_source_location_id);//起运港ID
   order_release_map.put("port_of_source_location_name",tmOrderBaseDataBase.port_of_source_location_name);//起运港
   order_release_map.put("port_of_dest_location_id",tmOrderBaseDataBase.port_of_dest_location_id);//目的港ID
