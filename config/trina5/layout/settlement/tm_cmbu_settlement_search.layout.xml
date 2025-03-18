@@ -356,7 +356,7 @@
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_cmbu_settlement_search.field.carrier"/>
         <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点" titleCode="layout.tm_cmbu_settlement_search.field.empty_container_address"/>
         <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_cmbu_settlement_search.field.bl_no"/>
-        <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_cmbu_settlement_search.field.transport_mode"/>
+        <field use="lw-list-label" width="135" name="transport_mode_label" title="运输方式" titleCode="layout.tm_cmbu_settlement_search.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_settlement_search.field.cost_center"/>
         <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_settlement_search.field.budget_number"/>
         <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_settlement_search.field.clearing_company"/>
