@@ -458,7 +458,7 @@ common.tm_inland_generate_shipment=function ($,row) {
             shipment_list.forEach(function (shipment) {
                 shipment_id_list.add(shipment.id)
             })
-            var shipmentListIn = $.queryService.select("tm_shipment").in("id", shipment_id_list).findAll()
+            var shipmentListIn = $.queryService.select("tm_shipment_query").in("id", shipment_id_list).findAll()
             common.tm_resolve_loading_plan_result($, shipmentListIn)
             //组件国内同时也要调用计费方法
             common.tm_shipment_billing($,shipmentListIn)

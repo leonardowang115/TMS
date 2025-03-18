@@ -448,7 +448,7 @@ actions.tmShipmentCostSearchOpenPanel = function($,namespace, request, response)
 }
 /*运单计费的公共方法,参数运单list*/
 common.tm_shipment_billing=function ($,rows){
-  var responseMessage="";
+  var responseMessage="计费成功";
   // 1、计费
   // 1.1、获取对应结算单ID
   var settlementDataMap = common.hashMap();
