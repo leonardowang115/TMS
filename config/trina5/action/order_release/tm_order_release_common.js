@@ -461,7 +461,7 @@ common.tm_inland_generate_shipment=function ($,row) {
             var shipmentListIn = $.queryService.select("tm_shipment_query").in("id", shipment_id_list).findAll()
             common.tm_resolve_loading_plan_result($, shipmentListIn)
             //组件国内同时也要调用计费方法
-            common.tm_shipment_billing($,shipmentListIn)
+            //common.tm_shipment_billing($,shipmentListIn)
         } catch (e) {
             logmsg("====调用装车计划接口报错或计费为"+e)
         }
@@ -708,9 +708,9 @@ common.tm_oversea_generate_shipment=function ($,row) {
             })
             var shipment_interface_list = $.queryService.select("tm_shipment").in("id", shipment_id_list).findAll()
             common.tm_resolve_loading_plan_result($, shipment_interface_list)
-            var shipment_all_list = $.queryService.select("tm_shipment_query").in("id", shipment_id_list).findAll()
+            //var shipment_all_list = $.queryService.select("tm_shipment_query").in("id", shipment_id_list).findAll()
             //组件国内同时也要调用计费方法
-            common.tm_shipment_billing($,shipment_all_list)
+            //common.tm_shipment_billing($,shipment_all_list)
         } catch (e) {
             logmsg("====调用装车计划接口或计费报错为"+e)
         }
@@ -1384,4 +1384,18 @@ common.generate_lw_pod=function ($,shipmen_list){
         $.queryService.batchInsert("tm_lw_pod",lw_pod_list)
     }
 
+}
+
+//运输订单页面-批量调度之后给运单计费
+actions.tm_billing_by_or = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("===勾选的运输订单为"+common.toJson(rows))
+    var id_list=common.arrayList()
+    rows.forEach(function (row){
+        id_list.add(row.id)
+    })
+    var shipment_list=$.queryService.select("tm_shipment_query").in("order_release_id",id_list).findAll()
+    var message=common.tm_shipment_billing($,shipment_list)
+    response.code = "none";
+    response.message=message
 }
