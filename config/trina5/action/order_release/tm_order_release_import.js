@@ -128,8 +128,8 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
          }
          row.cost_center=cost_center
            //销售区域、销售类型为小写，需要转成大写并展示
-           var channelStr = row.channel.toUpperCase();
-           var salesArea = row.sales_area.toUpperCase();
+           var channelStr = common.isNullOrEmpty(row.channel)?'':row.channel.toUpperCase();
+           var salesArea = common.isNullOrEmpty(row.sales_area)?'':row.sales_area.toUpperCase();
            row.put("channel",channelStr);
            row.put("sales_area",salesArea);
         //查询起始点、目的地联系人
