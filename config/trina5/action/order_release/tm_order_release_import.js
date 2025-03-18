@@ -269,6 +269,7 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
     var item_list = common.arrayList()
     //共同校验
     common.tm_common_check_or_import($, row, check_map)
+  
     if (row.order_type.indexOf("国内")>=0) {
         //报价方式
         if (!common.isNullOrEmpty(row.quotation_form)) {
@@ -284,7 +285,7 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
             var check_list = common.arrayList();
             if (!check_map[row.dest_location_name]) {
                 //没有此类数据
-                check_map[row.dest_location_name] = $.queryService.select("md_location").eq("name", row.dest_location_name).findAll();
+                check_map[row.dest_location_name] = $.queryService.select("md_location_with_contact_query").eq("name", row.dest_location_name).findAll();
             }
             check_list = check_map[row.dest_location_name];
             var check_flag = true;
@@ -297,13 +298,11 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
                     row.dest_location_city = check_list[n].city
                     row.dest_location_district = check_list[n].district
                     row.dest_location_description = check_list[n].description
+                    row.dest_location_contact_id=check_list[n].contact__id
+                    row.dest_location_contact=check_list[n].contact__name
+                    row.dest_location_contact_phone=check_list[n].contact__phone
                     check_flag = false;
-                    if(!common.isNullOrEmptyNew(row.dest_location_id)){
-                        var destC =$.queryService.select("md_contact").eq("location_id",row.dest_location_id).findAll();
-                        row.put("dest_location_contact_id",destC.size()==0?"":destC.get(0).id);
-                        row.put("dest_location_contact",destC.size()==0?"":destC.get(0).name);
-                        row.put("dest_location_contact_phone",destC.size()==0?"":destC.get(0).phone);
-                   }
+                    
                     break;
                 }
             }
@@ -314,7 +313,6 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
         } else {
             throw '收货地点为空'
         }
-
         //委托书号
         if (common.isNullOrEmpty(row.bl_no)) {
             throw '委托书号为空'
@@ -412,6 +410,7 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
         if (common.isNullOrEmpty(row.vehicle_demand)) {
             row.vehicle_demand = 1
         }
+
         for (var j = 0; j < row.vehicle_demand; j++) {
             logmsg("======j为" + j + "时row为" + common.toJson(row))
             var insert_map=common.hashMap()
@@ -421,6 +420,8 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
     } else if (row.order_type.indexOf("国际")>=0) {
       
     }
+    logger.info("333313=="+common.toJson(item_list))
+
     return item_list
 }
 //订单导入公共方法
@@ -489,7 +490,7 @@ common.tm_common_check_or_import = function ($, row, check_map) {
         var check_list = common.arrayList();
         if (!check_map[row.source_location_name]) {
             //没有此类数据
-            check_map[row.source_location_name] = $.queryService.select("md_location").eq("name", row.source_location_name).findAll();
+            check_map[row.source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name", row.source_location_name).findAll();
         }
         check_list = check_map[row.source_location_name];
         var check_flag = true;
@@ -502,14 +503,10 @@ common.tm_common_check_or_import = function ($, row, check_map) {
                 row.source_location_city = check_list[n].city
                 row.source_location_district = check_list[n].district
                 row.source_location_description = check_list[n].description
+                row.source_location_contact_id=check_list[n].contact__id
+                row.source_location_contact=check_list[n].contact__name
+                row.source_location_contact_phone=check_list[n].contact__phone
                 check_flag = false;
-                //新增联系人
-                if(!common.isNullOrEmptyNew(row.source_location_id)){
-                var orgC =$.queryService.select("md_contact").eq("location_id",row.source_location_id).findAll();
-                    row.put("source_location_contact_id",orgC.size()==0?"":orgC.get(0).id);//提货点联系人
-                    row.put("source_location_contact",orgC.size()==0?"":orgC.get(0).name);
-                    row.put("source_location_contact_phone",orgC.size()==0?"":orgC.get(0).phone);
-                }
                 break;
             }
         }

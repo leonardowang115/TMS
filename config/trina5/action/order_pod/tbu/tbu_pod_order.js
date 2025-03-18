@@ -325,7 +325,7 @@ actions.tbu_pod_sign_middle_delete = function($, namespace, request, response) {
        }else{
            map.put("pod_status","uploaded");
        }
-       
+
        //还原主表的签收数据
        $.queryService.createUpdate("tm_lw_pod").set(map).eq("id",row.out_bond_id).update();
        //删除关系表
