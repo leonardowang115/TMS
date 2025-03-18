@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="domestic_loading_information_search" title="国内装箱装车信息" use="lw-search-layout"  query="domestic_loading_information" keyFields="shipment_no,pod_no">
+    <toolbar use="lw-search-form">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+        <field name="shipment_no" title="运单号"  use="lw-list-label" width="150"/>
+        <field name="bl_no" title="提单号"  use="lw-list-label" width="150" />
+        <field name="lot_no" title="柜号" use="lw-list-label"/>
+        <field name="pi_number" title="合同号"  use="lw-list-label"/>
+        <field name="type" title="销售料号"  use="lw-list-label" width="150" />
+        <field name="power" title="组件功率"  use="lw-list-label" width="150" />
+        <field name="parcel_zone" title="订单类型"  use="lw-list-label" width="150" />
+        <field name="qty" title="数量" use="lw-list-label"/>
+        <field name="part_no" title="生产料号"  use="lw-list-label"/>
+        <field name="total_vol" title="瓦数"  use="lw-list-label" width="150" />
+        <field name="warehouse" title="发货仓库"  use="lw-list-label" width="150" />
+        <field name="container_no" title="集装箱号" use="lw-list-label"/>
+        <field name="seal_no" title="封号"  use="lw-list-label"/>
+        <field name="tare_weight" title="空箱重"  use="lw-list-label" width="150" />
+        <field name="truck_no" title="车牌号"  use="lw-list-label" width="150" />
+        <field name="load_start_time" title="装载开始时间" use="lw-list-label" type="datetime"/>
+        <field name="leave_time" title="装载结束时间"  use="lw-list-label" type="datetime"/>
+        <field name="pkgs" title="托数"  use="lw-list-label"/>
+        <field name="gw" title="毛重"  use="lw-list-label" width="150" />
+        <field name="volume" title="体积"  use="lw-list-label" width="150" />
+        <field name="dest_location_name" title="目的地" use="lw-list-label"/>
+        <field name="dest_location_city" title="目的地城市"  use="lw-list-label"/>
+        <field name="pod_no" title="货单编号"  use="lw-list-label"/>
+        <field name="channel" title="销售类型"  use="lw-list-label" />
+        <field name="equipment" title="销售类型"  use="lw-list-label"/>
+        <field name="servprov" title="承运商"  use="lw-list-label"/>
+    </list>
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "托数总和为:${pkgs},片数总和:${qty},瓦数总和:${power}" summaryFields="pkgs,qty,power" aggregationFields="pkgs||sum,qty||sum,power||sum"  />
+</layout>
