@@ -129,7 +129,7 @@
         <!-- 运输信息 -->
         <string length="200" name="carrier_id" titleCode="model.tm_settlement.carrier_id" nullable="true" primaryKey="false" verboseName="承运商(货代)ID"/>
         <string length="200" name="carrier" titleCode="model.tm_settlement.carrier" nullable="true" primaryKey="false" verboseName="承运商(货代)"/>
-        <string length="200" name="transport_mode" titleCode="model.tm_settlement.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
+        <choice choicesCategory="transport_mode" length="200" name="transport_mode" titleCode="model.tm_settlement.transport_mode" nullable="true" primaryKey="false" verboseName="运输方式"/>
         <string length="200" name="equipment_id" titleCode="model.tm_settlement.equipment_id" nullable="true" primaryKey="false" verboseName="运输工具ID"/>
         <string length="200" name="equipment" titleCode="model.tm_settlement.equipment" nullable="true" primaryKey="false" verboseName="运输工具"/>
         <string length="200" name="entry_ship_no" titleCode="model.tm_settlement.entry_ship_no" nullable="true" primaryKey="false" verboseName="进仓编号"/>

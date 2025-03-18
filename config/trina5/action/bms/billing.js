@@ -181,6 +181,7 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
     if (execute_bu == 'TBU') {
       bms_return = $.getSpringBean("batchRateService").rate($, "TBU计费事务", id, true);
     }else if (execute_bu == 'CMBU') {
+      logmsg("====查询的id为"+id)
       bms_return = $.getSpringBean("batchRateService").rate($, "CMBU计费事务", id, true);
     }else {
       throw execute_bu+'暂未配置计费事务或计费规则'
