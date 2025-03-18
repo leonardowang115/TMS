@@ -508,7 +508,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
     var order_base_item=common.hashMap()
     logmsg("======list为"+common.toJson(shipment_current_node_list))
 
-    var order_base_list=$.getQueryService().select("tm_order_base").eq("id",order_base_id).findAll("current_node","actual_sail_time","id")
+    var order_base_list=$.getQueryService().select("tm_order_base").eq("id",order_base_id).findAll("current_node","actual_sail_time","id","execute_bu")
     logmsg("======查到的基础订单为"+common.toJson(order_base_list))
     //更新节点对应基础订单要更新的字段map
     var update_sp_ob_map=common.hashMap()
@@ -551,14 +551,16 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             //插入基础订单节点明细
             common.insertObEvent($,order_base_list[0],aux,data_source)
             // 发送发货通知反馈接口
-            var task = $.newTaskContext('shipping_advice_transport_feedback_task')
-            var args=[]
-            args[0]=null
-            args[1]=order_base_id
-            args[2]=aux.ship_event_code
-            args[3]=null
-            args[4]=aux[update_sp_value_map[aux.ship_event_code]]
-            $.task(task, args)
+            if(order_base_list[0].execute_bu=='CMBU'){
+                var task = $.newTaskContext('shipping_advice_transport_feedback_task')
+                var args=[]
+                args[0]=null
+                args[1]=order_base_id
+                args[2]=aux.ship_event_code
+                args[3]=null
+                args[4]=aux[update_sp_value_map[aux.ship_event_code]]
+                $.task(task, args)
+            }
             //开船节点需要同步到cms
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")
@@ -644,14 +646,16 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             //插入基础订单明细
             common.insertObEvent($,order_base_list[0],aux,data_source)
             // 发送发货通知反馈接口
-            var task = $.newTaskContext('shipping_advice_transport_feedback_task')
-            var args=[]
-            args[0]=null
-            args[1]=order_base_id
-            args[2]=aux.ship_event_code
-            args[3]=null
-            args[4]=aux[update_sp_value_map[aux.ship_event_code]]
-            $.task(task, args)
+            if(order_base_list[0].execute_bu=='CMBU'){
+                var task = $.newTaskContext('shipping_advice_transport_feedback_task')
+                var args=[]
+                args[0]=null
+                args[1]=order_base_id
+                args[2]=aux.ship_event_code
+                args[3]=null
+                args[4]=aux[update_sp_value_map[aux.ship_event_code]]
+                $.task(task, args)
+            }
             //开船节点需要同步到cms
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")

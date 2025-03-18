@@ -273,19 +273,19 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     }else {
         throw '选择的承运商未维护邮箱地址'
     }*/
-
-    // 发送发货通知反馈接口
-    logmsg("====发货通知反馈前")
-    var task = $.newTaskContext('shipping_advice_transport_feedback_task')
-    var args=[]
-    args[0]=rows
-    args[1]=""
-    args[2]="booking_commission"
-    args[3]=""
-    args[4]=common.now()
-    $.task(task, args)
-    logmsg("====发货通知反馈后")
-
+    if(rows && rows[0].execute_bu=='CMBU'){
+        // 发送发货通知反馈接口
+        logmsg("====发货通知反馈前")
+        var task = $.newTaskContext('shipping_advice_transport_feedback_task')
+        var args=[]
+        args[0]=rows
+        args[1]=""
+        args[2]="booking_commission"
+        args[3]=""
+        args[4]=common.now()
+        $.task(task, args)
+        logmsg("====发货通知反馈后")
+    }
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_ob_generate_booking_submit.success");
@@ -1168,23 +1168,27 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         // 发送发货通知反馈接口
         if (aux.bl_event_code == "customs_clearance") {
             // 清关完成取清关完成时间
-            var task = $.newTaskContext('shipping_advice_transport_feedback_task')
-            var args=[]
-            args[0]=rows
-            args[1]=""
-            args[2]=aux.bl_event_code
-            args[3]=""
-            args[4]=aux.actual_clearance_time
-            $.task(task, args)
+            if(rows && rows[0].execute_bu=='CMBU'){
+                var task = $.newTaskContext('shipping_advice_transport_feedback_task')
+                var args=[]
+                args[0]=rows
+                args[1]=""
+                args[2]=aux.bl_event_code
+                args[3]=""
+                args[4]=aux.actual_clearance_time
+                $.task(task, args)
+            }
         }else {
-            var task = $.newTaskContext('shipping_advice_transport_feedback_task')
-            var args=[]
-            args[0]=rows
-            args[1]=""
-            args[2]=aux.bl_event_code
-            args[3]=""
-            args[4]=common.now()
-            $.task(task, args)
+            if(rows && rows[0].execute_bu=='CMBU'){
+                var task = $.newTaskContext('shipping_advice_transport_feedback_task')
+                var args=[]
+                args[0]=rows
+                args[1]=""
+                args[2]=aux.bl_event_code
+                args[3]=""
+                args[4]=common.now()
+                $.task(task, args)
+            }
         }
 
     }
