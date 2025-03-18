@@ -363,7 +363,7 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
             //校验字段信息
             common.tm_check_inland_batch_schedule($,row)
             //分别生成运单以及明细
-            common.tm_inland_generate_shipment($,row,namespace,request,response)
+            common.tm_inland_generate_shipment($,row)
             //更新调度状态
             $.queryService.createUpdate("tm_order_release").eq("id", row.id)
                 .set("dispatch_status", "OR_PLANNED").update()
@@ -371,7 +371,7 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
             //字段校验
             common.tm_check_oversea_batch_schedule($,row)
             //生成运单和及明细
-            common.tm_oversea_generate_shipment($,row,namespace,request,response)
+            common.tm_oversea_generate_shipment($,row)
             //更新调度状态
             $.queryService.createUpdate("tm_order_release").eq("id", row.id)
                 .set("dispatch_status", "OR_PLANNED").update()
@@ -422,7 +422,7 @@ common.tm_check_inland_batch_schedule=function ($,row) {
 }
 
 //国内订单生成运单的公共方法
-common.tm_inland_generate_shipment=function ($,row,namespace,request,response) {
+common.tm_inland_generate_shipment=function ($,row) {
     var shipment_list=common.arrayList()
     var shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
     var shipment_map=common.tm_generate_shipment_body($,row)
@@ -461,8 +461,7 @@ common.tm_inland_generate_shipment=function ($,row,namespace,request,response) {
             var shipmentListIn = $.queryService.select("tm_shipment").in("id", shipment_id_list).findAll()
             common.tm_resolve_loading_plan_result($, shipmentListIn)
             //组件国内同时也要调用计费方法
-            request.body.selectedRows=shipmentListIn
-            actions.tm_shipment_rebms2($,namespace, request, response);
+            common.tm_shipment_billing($,shipmentListIn)
         } catch (e) {
             logmsg("====调用装车计划接口报错或计费为"+e)
         }
@@ -604,7 +603,7 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
     }
 }
 //国际订单生成运单的公共方法
-common.tm_oversea_generate_shipment=function ($,row,namespace,request,response) {
+common.tm_oversea_generate_shipment=function ($,row) {
     var shipment_list=common.arrayList()
     var shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
     var shipment_map=common.tm_generate_oversea_shipment_body($,row)
@@ -711,8 +710,7 @@ common.tm_oversea_generate_shipment=function ($,row,namespace,request,response) 
             common.tm_resolve_loading_plan_result($, shipment_interface_list)
             var shipment_all_list = $.queryService.select("tm_shipment_query").in("id", shipment_id_list).findAll()
             //组件国内同时也要调用计费方法
-            request.body.selectedRows=shipment_all_list
-            actions.tm_shipment_rebms2($,namespace, request, response);
+            common.tm_shipment_billing($,shipment_all_list)
         } catch (e) {
             logmsg("====调用装车计划接口或计费报错为"+e)
         }
@@ -1343,7 +1341,7 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
         common.tm_check_inland_batch_schedule($,row)
         for (var i = 0; i < number; i++) {
             //分别生成运单以及明细
-            common.tm_inland_generate_shipment($,row,namespace,request,response)
+            common.tm_inland_generate_shipment($,row)
         }
         //更新调度状态
         $.queryService.createUpdate("tm_order_release").eq("id", row.id)
