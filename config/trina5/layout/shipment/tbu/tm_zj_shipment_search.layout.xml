@@ -457,7 +457,8 @@
                           totle+=0
                       }
                     });
-                 if(totle==1){flag = false}
+                   console.log(totle)
+                 if(totle>=1){flag = false}
                   flag
               ]]> 
             </attribute>
