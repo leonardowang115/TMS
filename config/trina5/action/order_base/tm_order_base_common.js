@@ -3143,7 +3143,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   for (var k = 0; k < lines.length; k++) {
     var line = lines[k]
     var order_release_line_map = common.hashMap();
-    var order_line_no = order_release_map.order_no + '-' + common.PrefixInteger((k+1),3);
+    var order_line_no = order_release_map.order_no + '-' + common.PrefixInteger((k+1),5);
     order_release_line_map.put("order_line_no",order_line_no);//运输订单行号
     order_release_line_map.put("order_release_id",order_release_map.id);//运输订单ID
     order_release_line_map.put("order_no",order_release_map.order_no);//运输订单号

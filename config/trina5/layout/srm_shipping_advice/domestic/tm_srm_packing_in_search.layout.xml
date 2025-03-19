@@ -24,7 +24,7 @@ keyFields="order_no,pallet_number" loadData="true" >
                 ]]>
             </attribute>
              <lw-form>
-               <field colspan="18" name='box_no'  title="虚拟车号" use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_srm_packing_in_search.field.box_no"/>
+               <!-- <field colspan="18" name='box_no'  title="虚拟车号" use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_srm_packing_in_search.field.box_no"/> -->
                <field name="equipment" title="车型" use="lw-auto" valueField="name" colspan="18"  ignoreNameCheck="true" api="md_equipment_truck_query/auto" dynamic="true" selectionOnly="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>

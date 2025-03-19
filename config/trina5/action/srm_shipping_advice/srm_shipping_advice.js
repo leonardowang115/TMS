@@ -322,11 +322,10 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
     var actionData = request.body;
     var aux = actionData.aux;//获取弹出框数据
     var boxNo = aux.box_no;
-    var equipment = aux.equipment;//车型
     var rows = actionData.selectedRows;
     var stMap = common.hashMap();
     var volume=0,weight=0,totleMaterial=0;
-
+    var palletNumberNo = $.businessNumberService.generateByCode("srmboxCode"); //获取车次业务编号
      //===循环处理提交记录====
      rows.forEach(function(row){
         if(row.srm_shipment_id!=null && row.srm_shipment_id!=""){
@@ -341,14 +340,14 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
         totleMaterial += totalMaterial;
      });
       //判断是否存在该车次信息:箱号唯一;20250117
-      var data =$.queryService.select("tm_srm_shipment").eq("box_code", boxNo).eq("order_type",rows.get(0).order_type).findAll();
-      if(data.size()>1){
+      var data =$.queryService.select("tm_srm_shipment").eq("box_code", palletNumberNo).eq("order_type",rows.get(0).order_type).findAll();
+     /* if(data.size()>1){
           var args =[boxNo];
           throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.only", args, "默认内容"); 
-      }
+      }*/
        //判断该虚拟箱号是否已经发放
        if(data.size()>0 && data.get(0).grant_status=="已发放"){
-        var args =[boxNo];
+        var args =[palletNumberNo];
         throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.grant", args, "默认内容"); 
       }
       var Mid,shipmentNo;
@@ -374,7 +373,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
         stMap.put("volume_per_pallet",volume);
         stMap.put("plastic_packaging_material",totleMaterial);
         stMap.put("data_source","manual");
-        stMap.put("box_code",boxNo);//虚拟箱号
+        stMap.put("box_code",palletNumberNo);//虚拟箱号
         stMap.put("equipment_id",common.isNullOrEmptyNew(aux.equipment_id)==true?rows.get(0).equipment_id:aux.equipment_id);//车型箱型ID
         stMap.put("equipment",common.isNullOrEmptyNew(aux.equipment)==true?rows.get(0).equipment:aux.equipment);//
     $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
@@ -434,11 +433,6 @@ actions.srm_shipment_add = function ($, namespace, request, response) {
         $.queryService.createUpdate("tm_srm_packing").set("srm_shipment_id", shipment.id)
                                                      .set("srm_shipment_no",shipment.shipment_no).eq("id", row.id).update();
     });
-     //====调用wms接口信息;新增明细====
-     /*var result =  common.preplan_shipment_to_wms ($,  data, "II");
-     if(result.code!=200){
-         throw result.msg;
-      }*/
      var stMap = common.hashMap()
         stMap.put("total_weight",shipment.total_weight+weight);
         stMap.put("volume_per_pallet",shipment.volume_per_pallet+volume);
@@ -750,6 +744,8 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             Mid=data.get(0).id;//主键id
             shipmentNo= data.get(0).shipment_no;
         }else{
+            var palletNumberNo = $.businessNumberService.generateByCode("srmboxCode"); //获取车次业务编号
+            logger.info("box========="+palletNumberNo);
             stMap.put("sale_notices_id",first.sale_notices_id);
             stMap.put("business_type",first.business_type);
             stMap.put("order_type",first.order_type);
@@ -763,7 +759,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             stMap.put("total_weight",weight);
             stMap.put("volume_per_pallet",volume);
             stMap.put("plastic_packaging_material",totleMaterial);
-            stMap.put("box_code",first.box_code);//箱号
+            stMap.put("box_code",palletNumberNo);//箱号
             stMap.put("data_source","manual");
             stMap.put("equipment",first.equipmentNo==null?first.equipment:first.equipmentNo);//车型
             stMap.put("equipment_id",first.equipmentId==null?first.equipment_id:first.equipmentId);
