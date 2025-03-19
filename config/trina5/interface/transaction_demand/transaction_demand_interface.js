@@ -13,9 +13,13 @@ common.build_transaction_demand_information = function($,datas){
         }else{
             createUserName=''
         }
-
-        var lines=$.queryService.select("tm_transaction_demand_line_query").eq("transaction_demand_no",data.transaction_demand_no).findAll()
+        if(data.is_attachment_bidding=='0'){
+            var lines=$.queryService.select("tm_transaction_demand_line_query").eq("transaction_demand_no",data.transaction_demand_no).findAll()
             lines=create_transaction_demand_lines($,lines)
+        }else{
+            lines=[]
+        }
+
         var file_path1 = data.tender_annex
         logmsg("=======file_pat1"+file_path1)
         var url1 = '';
