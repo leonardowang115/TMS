@@ -7,7 +7,7 @@
        <lw-form labelWidth="100px" title="基本信息">
           <lw-text name="code"  title="车牌号" titleCode="layout.md_vehicle_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
           <lw-text name="name" title="车牌名称" titleCode="layout.md_vehicle_page.field.name" labelWidth="90px" colspan="6" required="false" enabledByStatus="new"/>
-          <lw-auto name="party_name" title="所属机构名称" titleCode="layout.md_vehicle_page.field.party_name" labelWidth="90px" colspan="6" api="md_carrier_query/auto" enabledByStatus="new">
+          <lw-auto name="party_name" title="所属机构名称" titleCode="layout.md_vehicle_page.field.party_name" labelWidth="90px" colspan="6" api="md_carrier_query/auto" required="true">
               <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
               <attribute name="matchFields" value="code,name"/>
               <attribute name="copyFrom" value="name,code,id"></attribute>
@@ -21,7 +21,7 @@
           <lw-select name="esbu" title="是否储能车型" titleCode="layout.md_vehicle_page.field.esbu" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
           <lw-empty colspan="24"/>
 
-          <lw-textarea name="description" title="描述" titleCode="layout.md_vehicle_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" enabledByStatus="new"/>
+          <lw-textarea name="description" title="描述" titleCode="layout.md_vehicle_page.field.description" labelWidth="90px" colspan="12" rows="6" required="false" />
       </lw-form>
     </lw-tabs>
 
