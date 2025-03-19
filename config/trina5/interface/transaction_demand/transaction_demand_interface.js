@@ -13,16 +13,20 @@ common.build_transaction_demand_information = function($,datas){
         }else{
             createUserName=''
         }
-
-        var lines=$.queryService.select("tm_transaction_demand_line_query").eq("transaction_demand_no",data.transaction_demand_no).findAll()
+        if(data.is_attachment_bidding=='0'){
+            var lines=$.queryService.select("tm_transaction_demand_line_query").eq("transaction_demand_no",data.transaction_demand_no).findAll()
             lines=create_transaction_demand_lines($,lines)
+        }else{
+            lines=[]
+        }
+
         var file_path1 = data.tender_annex
         logmsg("=======file_pat1"+file_path1)
         var url1 = '';
         if (file_path1 != null && file_path1 != '' && file_path1 != undefined) {
             if (file_path1.indexOf("|")>=0){
                 var file_paths1=file_path1.split("|")
-                for (var j = 0; j < file_paths.length; j++) {
+                for (var j = 0; j < file_paths1.length; j++) {
                     var file1=file_paths1[j]
                     if (j!=file_paths1.length-1){
                         url1 = url1 + file1.substring(0,file1.indexOf("="))+"|" + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)+"|"
