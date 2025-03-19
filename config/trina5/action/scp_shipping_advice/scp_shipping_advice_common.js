@@ -30,12 +30,20 @@ actions.scp_shipping_advice_pickup_vehicle_open_panel = function($,namespace, re
 actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response) {
     var aux = request.body.aux;
     var rows = aux.rows;
+    logger.info("rows===="+common.toJson(rows))
+    throw '===================='
     $.queryService.delete("sp_pickup_vehicle").eq("shipping_advice_refer_id",rows[0].shipping_advice_refer_id).execute();
     var pickup_vehicle_data = aux.pickup_vehicle_data.rows;
     var pickup_vehicle_list = common.arrayList();
     pickup_vehicle_data.forEach(function(line){
+        if (common.isNullOrEmpty(line.truck_no)) {
+            throw '车牌号不能为空'
+        }
+        if (common.isNullOrEmpty(line.carrier_name)) {
+            throw '承运商不能为空'
+        }
         var insert_map = common.hashMap()
-
+        insert_map.put("carrier_name",line.carrier_name);//承运商
         insert_map.put("truck_no",line.truck_no);
         insert_map.put("driver",line.driver);
         insert_map.put("driver_tel",line.driver_tel);
@@ -43,10 +51,6 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
         insert_map.put("remark",line.remark);
         insert_map.put("shipping_advice_refer_id",rows[0].shipping_advice_refer_id)
         pickup_vehicle_list.add(insert_map)
-
-        if (common.isNullOrEmpty(line.truck_no)) {
-            throw '车牌号不能为空'
-        }
     })
 
     // 校验勾选的数据中是否有非EXW业务的数据
