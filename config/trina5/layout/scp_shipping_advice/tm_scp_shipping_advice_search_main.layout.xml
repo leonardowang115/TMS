@@ -24,6 +24,7 @@
                                     value:{
                                     seq_id: newId1,
                                     _TX_CODE:'I',
+                                    carrier_name:'',
                                     driver_tel:'',
                                     truck_no:'',
                                     driver:'',
@@ -65,9 +66,42 @@
                 </button>
             </toolbar>
             <list use="lw-list" index="true" multiple="true" name="sp_pickup_vehicle_data" datasetName="sp_pickup_vehicle_data" height="150">
-                <field name="truck_no" title="车牌号" titleCode="layout.tm_scp_shipping_advice_search_main.truck_no" use="lw-list-text" width="120" required="true" ignoreNameCheck="true" enabledJs="true"/>
-                <field name="driver" title="司机" titleCode="layout.tm_scp_shipping_advice_search_main.driver" use="lw-list-text" width="90" ignoreNameCheck="true" enabledJs="true"/>
-                <field name="driver_tel" title="联系方式" titleCode="layout.tm_scp_shipping_advice_search_main.driver_tel" use="lw-list-text" width="150" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="carrier_name" title="承运商" use="lw-list-auto" valueField="name"  api="md_carrier_query/auto" width="120" required="true" ignoreNameCheck="true" enabled="true" dynamic="true" titleCode="layout.tm_scp_shipping_advice_search_main.carrier_name">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,code,name,id"/>
+                    <attribute name="copyTo" value="carrier_id,carrier_code,carrier_name,id"/>
+                </field>
+                <field name="truck_no" title="车牌号" use="lw-list-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_scp_shipping_advice_search_main.truck_no" queryFields="party_id" queryFieldsFrom="id">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="id,code"/>
+                    <attribute name="copyTo" value="truck_id,truck_no"/>
+                    <attribute name="enabledJs">
+                            <![CDATA[
+                                var ret=true;
+                                if($.carrier_name==null || $.carrier_name==""){
+                                   ret=false;
+                                }
+                            ret;
+                            ]]>
+                        </attribute>
+                </field>
+                <field name="driver" title="司机" use="lw-list-auto" valueField="name"  labelWidth="90px"  ignoreNameCheck="true" api="md_driver_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_scp_shipping_advice_search_main.driver" queryFields="party_id" queryFieldsFrom="id">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name,tel"/>
+                    <attribute name="copyTo" value="driver_id,driver,driver_tel"/>
+                    <attribute name="enabledJs">
+                            <![CDATA[
+                                var ret=true;
+                                if($.carrier_name==null || $.carrier_name==""){
+                                   ret=false;
+                                }
+                            ret;
+                            ]]>
+                        </attribute>
+                </field>
+                <!-- <field name="truck_no" title="车牌号" titleCode="layout.tm_scp_shipping_advice_search_main.truck_no" use="lw-list-text" width="120" required="true" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="driver" title="司机" titleCode="layout.tm_scp_shipping_advice_search_main.driver" use="lw-list-text" width="90" ignoreNameCheck="true" enabledJs="true"/> -->
+                <field name="driver_tel" title="联系方式" titleCode="layout.tm_scp_shipping_advice_search_main.driver_tel" use="lw-list-text" width="150" ignoreNameCheck="true" />
                 <field name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_scp_shipping_advice_search_main.early_pickup_date" use="lw-list-date" width="150" ignoreNameCheck="true" enabledJs="true" type="date"/>
                 <field name="remark" title="备注" titleCode="layout.tm_scp_shipping_advice_search_main.remark" use="lw-list-text" width="200" ignoreNameCheck="true" enabledJs="true"/>
             </list>

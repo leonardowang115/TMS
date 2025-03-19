@@ -397,21 +397,14 @@
         <field use="lw-list-label" width="120" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.rr_quarter"/>
         <field use="lw-list-label" width="120" name="channel" title="销售类型" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.channel"/>
         <field use="lw-list-label" width="80" name="sales_area" title="销售区域" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.sales_area"/>
-        <field use="lw-list-label" width="120" name="region" title="实际发货区域" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.region"/>
-        <field use="lw-list-label" width="120" name="salesman_responsible_area" title="销售员负责区域" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.salesman_responsible_area"/>
         <field use="lw-list-label" width="120" name="customer" title="客户名称" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.customer"/>
-        <field use="lw-list-label" width="120" name="terminal_customer" title="终端客户" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.terminal_customer"/>
         <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.inco_term"/>
-        <field use="lw-list-label" width="120" name="customer_inco_term" title="客户贸易条款" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.customer_inco_term"/>
         <field use="lw-list-label" width="120" name="plan_arrange_date" type="date" title="计划放货日期" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.plan_arrange_date"/>
-        <field use="lw-list-label" width="100" name="saler" title="销售员" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.saler"/>
         <field use="lw-list-label" width="80" name="power" title="总功率" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.power"/>
-        <field use="lw-list-label" width="80" name="total_mw" title="兆瓦数" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.total_mw"/>
-        <field use="lw-list-label" width="100" name="qty" title="总片数" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.qty"/>
+        <field use="lw-list-label" width="100" name="qty" title="总数" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.qty"/>
         <field use="lw-list-label" width="100" name="ctr" title="CTR" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.ctr"/>
-        <field use="lw-list-label" width="120" name="free_qty" title="免费片数" ignoreNameCheck="true" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.free_qty"/>
         <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.carrier"/>
-        <field use="lw-list-label" width="120" name="equipment__code" title="车型" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.equipment__code"/>
+        <field use="lw-list-label" width="120" name="equipment_group" title="车型" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.equipment_group"/>
         <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.shipowner"/>
         <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.bl_no"/>
         <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_tbu_oversea_order_base_search_head.field.booking_no"/>

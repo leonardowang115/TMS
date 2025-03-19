@@ -31,7 +31,7 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
     var aux = request.body.aux;
     var rows = aux.rows;
     logger.info("rows===="+common.toJson(rows))
-    throw '===================='
+ 
     $.queryService.delete("sp_pickup_vehicle").eq("shipping_advice_refer_id",rows[0].shipping_advice_refer_id).execute();
     var pickup_vehicle_data = aux.pickup_vehicle_data.rows;
     var pickup_vehicle_list = common.arrayList();
