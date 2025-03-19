@@ -115,7 +115,7 @@
   <choice category="quotation_form" seq="100" value="4" label="大表格" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="quotation_form" seq="100" value="5" label="指代" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/> -->
   <choice category="quotation_form" seq="100" value="6" label="物流竞价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <!-- <choice category="quotation_form" seq="100" value="7" label="商务谈判" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/> -->
+  <choice category="quotation_form" seq="100" value="7" label="商务谈判" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 报价形式CMBU专用 -->
   <choice category="quotation_form_for_cmbu" seq="100" value="1" label="物流招标" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="quotation_form_for_cmbu" seq="100" value="2" label="物流询价" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
