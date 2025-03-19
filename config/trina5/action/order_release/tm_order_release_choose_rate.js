@@ -1557,8 +1557,8 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
             ocean_rate_list=ocean_rate_list.findAll()
         }else{
             //其他bu和支架执行一样的逻辑
-            if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
-                ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_rate_label).findAll()
+            if(!common.isNullOrEmpty(order_release.ocean_dest_rate_label)){
+                ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_dest_rate_label).findAll()
             }else{
                 ocean_rate_list=ocean_rate_list.findAll()
             }
@@ -1606,8 +1606,8 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
                 ocean_rate_list=ocean_rate_list.findAll()
             }else{
                 //其他bu和支架执行一样的逻辑
-                if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
-                    ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_rate_label).findAll()
+                if(!common.isNullOrEmpty(order_release.ocean_dest_rate_label)){
+                    ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_dest_rate_label).findAll()
                 }else{
                     ocean_rate_list=ocean_rate_list.findAll()
                 }
@@ -1642,8 +1642,8 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
                 ocean_rate_list=ocean_rate_list.findAll()
             }else{
                 //其他bu和支架执行一样的逻辑
-                if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
-                    ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_rate_label).findAll()
+                if(!common.isNullOrEmpty(order_release.ocean_dest_rate_label)){
+                    ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_dest_rate_label).findAll()
                 }else{
                     ocean_rate_list=ocean_rate_list.findAll()
                 }
