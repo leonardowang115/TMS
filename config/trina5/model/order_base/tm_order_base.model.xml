@@ -189,7 +189,6 @@
         <!-- 亿海蓝相关-目的港和基础订单不一致时使用 -->
         <dateTime  name="bl_eta" titleCode="model.tm_order_base.bl_eta" nullable="true" primaryKey="false" verboseName="提单预计到港日期"/>
         <dateTime  name="bl_ata" titleCode="model.tm_order_base.bl_ata" nullable="true" primaryKey="false" verboseName="提单实际到港日期"/>
-        <string length="200" name="port_of_destination_id" titleCode="model.tm_order_base.port_of_destination_id" nullable="true" primaryKey="false" verboseName="提单目的港ID"/>
         <string length="200" name="port_of_destination" titleCode="model.tm_order_base.port_of_destination" nullable="true" primaryKey="false" verboseName="提单目的港"/>
     </fields>
 </model>

@@ -328,5 +328,9 @@
         <string length="200" name="consignee" titleCode="model.tm_shipment.consignee" nullable="true" primaryKey="false" verboseName="Consignee"/>
         <string length="200" name="notify_party" titleCode="model.tm_shipment.notify_party" nullable="true" primaryKey="false" verboseName="NotifyParty"/>
         <string length="2000" name="file_require" titleCode="model.tm_shipment.file_require" nullable="true" primaryKey="false" verboseName="文件要求"/>
+        <!-- 亿海蓝相关-->
+        <dateTime decimalPlaces="0" length="0" name="bl_eta" nullable="true" titleCode="model.tm_shipment.bl_eta" primaryKey="false" verboseName="提单预计到港日期"/>
+        <dateTime decimalPlaces="0" length="0" name="bl_ata" nullable="true" titleCode="model.tm_shipment.bl_ata" primaryKey="false" verboseName="提单实际到港日期"/>
+        <string decimalPlaces="0" length="200" name="bl_port_of_destination" titleCode="model.tm_shipment.bl_port_of_destination" nullable="true" primaryKey="false" verboseName="提单目的港"/>
     </fields>
 </model>

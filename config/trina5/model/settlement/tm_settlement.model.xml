@@ -233,6 +233,8 @@
         <dateTime name="cus_audit_date" titleCode="model.tm_settlement.cus_audit_date" nullable="true" primaryKey="false" verboseName="关务审核时间"/>
         <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="doc_audit_user" titleCode="model.tm_settlement.doc_audit_user" nullable="true" primaryKey="false" verboseName="单证审核人" />
         <dateTime name="doc_audit_date" titleCode="model.tm_settlement.doc_audit_date" nullable="true" primaryKey="false" verboseName="单证审核时间"/>
+        <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="cus_doc_audit_user" titleCode="model.tm_settlement.cus_doc_audit_user" nullable="true" primaryKey="false" verboseName="单证关务审核人" />
+        <dateTime name="cus_doc_audit_date" titleCode="model.tm_settlement.cus_doc_audit_date" nullable="true" primaryKey="false" verboseName="单证关务审核时间"/>
         <!--海南天合信息-->
         <string length="150" name="hainan_clearing_company" titleCode="model.tm_settlement.hainan_clearing_company" nullable="true" primaryKey="false" verboseName="海南结算公司"/>
         <string length="150" name="hainan_budget_number" titleCode="model.tm_settlement.hainan_budget_number" nullable="true" primaryKey="false" verboseName="海南天合预算号"/>
