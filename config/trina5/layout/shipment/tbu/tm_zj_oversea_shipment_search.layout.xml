@@ -542,7 +542,7 @@
                             totle+=0
                         }
                       });
-                  if(totle==1){flag = false}
+                  if(totle>=1){flag = false}
                     flag
                 ]]> 
               </attribute>
