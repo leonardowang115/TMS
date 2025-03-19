@@ -26,7 +26,7 @@ common.build_transaction_demand_information = function($,datas){
         if (file_path1 != null && file_path1 != '' && file_path1 != undefined) {
             if (file_path1.indexOf("|")>=0){
                 var file_paths1=file_path1.split("|")
-                for (var j = 0; j < file_paths.length; j++) {
+                for (var j = 0; j < file_paths1.length; j++) {
                     var file1=file_paths1[j]
                     if (j!=file_paths1.length-1){
                         url1 = url1 + file1.substring(0,file1.indexOf("="))+"|" + logwireHost+'/handler/fileDownload?path=' + file1.substring(file1.indexOf("=")+1)+"|"
