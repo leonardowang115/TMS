@@ -6,13 +6,13 @@
      <lw-tabs>
        <lw-form labelWidth="100px" title="基本信息">
         <lw-text name="code"  title="司机代码" titleCode="layout.md_driver_page.field.code" labelWidth="90px" colspan="6" required="true" enabledByStatus="new"/>
-        <lw-text name="name" title="司机姓名" titleCode="layout.md_driver_page.field.name" labelWidth="90px" colspan="6"  required="true" enabledByStatus="new"/>
-        <lw-text name="english_name" title="英文名称" titleCode="layout.md_driver_page.field.english_name" labelWidth="90px" colspan="6" enabledByStatus="new"/>
-        <lw-number name="tel" title="电话" titleCode="layout.md_driver_page.field.tel" labelWidth="90px" colspan="6"  required="true" enabledByStatus="new"/>
+        <lw-text name="name" title="司机姓名" titleCode="layout.md_driver_page.field.name" labelWidth="90px" colspan="6"  required="true"/>
+        <lw-text name="english_name" title="英文名称" titleCode="layout.md_driver_page.field.english_name" labelWidth="90px" colspan="6" />
+        <lw-number name="tel" title="电话" titleCode="layout.md_driver_page.field.tel" labelWidth="90px" colspan="6"  required="true" />
         <lw-empty colspan="24"/>
 
         <lw-select name="type" title="参与者类型" titleCode="layout.md_driver_page.field.type" labelWidth="90px" colspan="6" category="player_type" default="driver" enabledJs="false"/>
-        <lw-auto name="party_name" title="所属机构名称" titleCode="layout.md_driver_page.field.party_name" labelWidth="90px" colspan="6" api="md_carrier_query/auto" enabledByStatus="new">
+        <lw-auto name="party_name" title="所属承运商" titleCode="layout.md_driver_page.field.party_name" labelWidth="90px" colspan="6" api="md_carrier_query/auto" >
               <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
               <attribute name="matchFields" value="code,name"/>
               <attribute name="copyFrom" value="name,code,id"></attribute>
