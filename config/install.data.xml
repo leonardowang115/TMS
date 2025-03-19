@@ -937,6 +937,9 @@
   <event_handler namespace="md_transportation_query" event_name="QUERY_INSERT_BEFORE" handler="tm_transportation_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="md_transportation_query" event_name="QUERY_UPDATE_BEFORE" handler="tm_transportation_update_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="tm_order_release_query" event_name="QUERY_DELETE_BEFORE" handler="tmOrderReleaseQueryDeleteBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="md_warehouse_query" event_name="QUERY_INSERT_BEFORE" handler="tm_md_warehouse_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="md_warehouse_area_query" event_name="QUERY_INSERT_BEFORE" handler="tm_md_warehouse_area_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="md_port_query" event_name="QUERY_INSERT_BEFORE" handler="tm_md_port_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 运力需求-->
   <event_handler namespace="tm_transaction_demand_query" event_name="QUERY_INSERT_BEFORE" handler="insert_transaction_demand_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="tm_transaction_demand_query" event_name="QUERY_UPDATE_BEFORE" handler="update_transaction_demand_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
