@@ -70,6 +70,7 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
                     truckMap.put("mmbu","1");
                     truckMap.put("esbu","1");
                     truckMap.put("is_active","1");
+                    truckMap.put("data_source","TMS");
                     truckList.add(truckMap)
             }  
         var driverCount = $.queryService.select("md_driver_query").eq("tel",line.driver_tel).eq("party_name",line.carrier_name).count();
@@ -85,6 +86,7 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
             driverMap.put("esbu","1");
             driverMap.put("type","driver");
             driverMap.put("is_active","1");
+            driverMap.put("data_source","TMS");
             driverList.add(driverMap);
         }
     })
