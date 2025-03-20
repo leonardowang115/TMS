@@ -104,12 +104,32 @@ httpHandlers.customer_basic= {
                  contactMap.put("party_code",CcustomerCode);
                  contactMap.put("party_name",CcustomerName);
              //====查询参与者联系人数据是否存在，根据手机号+客户参与者查询===
-             var dataM = $.queryService.select("md_party_contact_query").eq("phone",Cattr3).eq("party_code",CcustomerCode).count();
+             var dataM=0;
+             var select= $.queryService.select("md_party_contact_query");  
+             if(!common.isNullOrEmptyNew(Cattr3) && common.isNullOrEmptyNew(Cattr2)){
+                  dataM = select.eq("phone",Cattr3).isNull("email").eq("party_code",CcustomerCode).count();
+
+             }else if(common.isNullOrEmptyNew(Cattr3) && !common.isNullOrEmptyNew(Cattr2)){
+                  dataM = select.isNull("phone").eq("email",Cattr2).eq("party_code",CcustomerCode).count();
+
+             }else if(!common.isNullOrEmptyNew(Cattr3) && !common.isNullOrEmptyNew(Cattr2)){
+                  dataM = select.eq("phone",Cattr3).eq("email",Cattr2).eq("party_code",CcustomerCode).count();
+             }
+             //判断是否更新
              if(dataM==0){
                 $.queryService.insert("md_party_contact_query",contactMap);
 
              }else{
-                $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone", Cattr3).eq("party_code",CcustomerCode).update(); 
+               if(!common.isNullOrEmptyNew(Cattr3) && common.isNullOrEmptyNew(Cattr2)){
+                  $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone",Cattr3).isNull("email").eq("party_code",CcustomerCode).update();
+
+               }else if(common.isNullOrEmptyNew(Cattr3) && !common.isNullOrEmptyNew(Cattr2)){
+                     $.queryService.createUpdate("md_party_contact_query").set(contactMap).isNull("phone").eq("email",Cattr2).eq("party_code",CcustomerCode).update(); 
+
+               }else if(!common.isNullOrEmptyNew(Cattr3) && !common.isNullOrEmptyNew(Cattr2)){
+                     $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone",Cattr3).eq("email",Cattr2).eq("party_code",CcustomerCode).update(); 
+
+               }
 
              }     
          })

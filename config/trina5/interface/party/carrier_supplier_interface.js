@@ -90,13 +90,31 @@ httpHandlers.customer_supplier_basic= {
                contactMap.put("party_code",erpCode);
                contactMap.put("party_name",locationId);
              //====查询参与者联系人数据是否存在，根据手机号+承运商/供应商查询===
-             var dataM = $.queryService.select("md_party_contact_query").eq("phone",tel).eq("party_code",erpCode).count();
+             var dataM=0;
+             var select= $.queryService.select("md_party_contact_query");  
+             if(!common.isNullOrEmptyNew(tel) && common.isNullOrEmptyNew(email)){
+                  dataM = select.eq("phone",tel).isNull("email").eq("party_code",erpCode).count();
+
+             }else if(common.isNullOrEmptyNew(tel) && !common.isNullOrEmptyNew(email)){
+                  dataM = select.isNull("phone").eq("email",email).eq("party_code",erpCode).count();
+
+             }else if(!common.isNullOrEmptyNew(tel) && !common.isNullOrEmptyNew(email)){
+                  dataM = select.eq("phone",tel).eq("email",email).eq("party_code",erpCode).count();
+             }
+              //判断更新或者新增
              if(dataM==0){
                 $.queryService.insert("md_party_contact_query",contactMap);
 
              }else{
-                $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone", tel).eq("party_code",erpCode).update(); 
+                if(!common.isNullOrEmptyNew(tel) && common.isNullOrEmptyNew(email)){
+                  $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone",tel).isNull("email").eq("party_code",erpCode).update(); 
 
+                }else if(common.isNullOrEmptyNew(tel) && !common.isNullOrEmptyNew(email)){
+                      $.queryService.createUpdate("md_party_contact_query").set(contactMap).isNull("phone").eq("email",email).eq("party_code",erpCode).update(); 
+
+                }else if(!common.isNullOrEmptyNew(tel) && !common.isNullOrEmptyNew(email)){
+                    $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone",tel).eq("email",email).eq("party_code",erpCode).update(); 
+                }
              }   
             });  
           //定义返回数据参数
