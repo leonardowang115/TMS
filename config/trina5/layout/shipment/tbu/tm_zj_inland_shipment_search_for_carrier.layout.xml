@@ -466,7 +466,7 @@
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.order_no"/>
         <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.shipment_type_label"/>
         <field use="lw-list-label" width="110" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.current_node_label"/>
-        <field use="lw-list-label" width="110" name="wms_status_label" title="WMS是否作业" titleCode="layout.tm_zj_shipment_search.field.wms_status_label"/>
+        <field use="lw-list-label" width="110" name="wms_status_label" title="WMS是否作业" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.wms_status_label"/>
         <!-- <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.channel"/> -->
         <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.sales_area"/>
         <field use="lw-list-label" width="135" name="project_code" title="项目编号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.project_code"/>
@@ -572,7 +572,7 @@
                 ]]>
                     </attribute>
                     <lw-form datasetName="acSetData">
-                        <field colspan="20" name="ac_set" title="账套" labelWidth="90px"  use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_shipment_search.field.ac_set" />
+                        <field colspan="20" name="ac_set" title="账套" labelWidth="90px"  use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.ac_set" />
                     </lw-form>
                 </button>
             </toolbar>
@@ -626,25 +626,25 @@
 
         <lw-inner-search name="line2" title="出库结果明细" query="tm_tbu_order_pallet_query" keyFields="shipment_no,out_no" loadData="true" >
             <dataset name="line2" query="tm_tbu_order_pallet_query" master="true" dynamic="true">
-                <restriction shipment_id.in.1="!var a= $$.tm_zj_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
+                <restriction shipment_id.in.1="!var a= $$.tm_zj_inland_shipment_search_for_carrier.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
             </dataset>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipmentid">
-                <field use="lw-list-label" width="130" name="shipment_no" title="运单号" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.shipment_no"/>
-                <field use="lw-list-label" width="130" name="out_no" title="出库单号" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.out_no"/>
-                <field use="lw-list-label" width="130" name="pallet_no" title="托盘号" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.pallet_no"/>
-                <field use="lw-list-label" width="120" name="line__product_code" title="料号" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.product_code"/>
-                <field use="lw-list-label" width="130" name="line__product_name" title="货物名称" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.product_name"/>
-                <field use="lw-list-label" width="100" name="line__qty" title="出库数量" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.qty"/>
-                <field use="lw-list-label" width="100" name="line__sign_qty" title="签收数量" ignoreNameCheck="true" enabledJs="true" required="true " titleCode="model.tm_zj_shipment_search.sign_qty" />
-                <field use="lw-list-label" width="130" name="source_location_name" title="提货地名称" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.source_location_name"/>
-                <field use="lw-list-label" width="150" name="source_location_detail" title="提货地地址" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.source_location_detail"/>
-                <field use="lw-list-label" width="130" name="dest_location_name" title="收货地名称" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.dest_location_name"/>
-                <field use="lw-list-label" width="150" name="dest_location_detail" title="收货地地址" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.dest_location_detail"/>
-                <field use="lw-list-label" width="100" name="total_weight" title="毛重(kg)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.total_weight" />
-                <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.volume_per_pallet"/>
-                <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.length"/>
-                <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.width"/>
-                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.height"/>
+                <field use="lw-list-label" width="130" name="shipment_no" title="运单号" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.shipment_no"/>
+                <field use="lw-list-label" width="130" name="out_no" title="出库单号" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.out_no"/>
+                <field use="lw-list-label" width="130" name="pallet_no" title="托盘号" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.pallet_no"/>
+                <field use="lw-list-label" width="120" name="line__product_code" title="料号" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.product_code"/>
+                <field use="lw-list-label" width="130" name="line__product_name" title="货物名称" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.product_name"/>
+                <field use="lw-list-label" width="100" name="line__qty" title="出库数量" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.qty"/>
+                <field use="lw-list-label" width="100" name="line__sign_qty" title="签收数量" ignoreNameCheck="true" enabledJs="true" required="true " titleCode="model.tm_zj_inland_shipment_search_for_carrier.sign_qty" />
+                <field use="lw-list-label" width="130" name="source_location_name" title="提货地名称" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.source_location_name"/>
+                <field use="lw-list-label" width="150" name="source_location_detail" title="提货地地址" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.source_location_detail"/>
+                <field use="lw-list-label" width="130" name="dest_location_name" title="收货地名称" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.dest_location_name"/>
+                <field use="lw-list-label" width="150" name="dest_location_detail" title="收货地地址" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.dest_location_detail"/>
+                <field use="lw-list-label" width="100" name="total_weight" title="毛重(kg)" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.total_weight" />
+                <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.volume_per_pallet"/>
+                <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.length"/>
+                <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.width"/>
+                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_inland_shipment_search_for_carrier.height"/>
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
         </lw-inner-search>
@@ -778,9 +778,27 @@
     <lw-panel name="update_dispatcher_info" use="lw-panel" dialogTitle="修改派车信息" isPanel="true" isDialog="true" query="tm_cmbu_inland_shipment_query" dialogSize="tiny" datasetName="update_dispatcher_info">
         <dataset name="update_dispatcher_info" create="true" />
         <lw-form datasetName="update_dispatcher_info" height="400" rowSpanNames="id">
-            <field name="truck_no" title="车牌号" use="lw-text" labelWidth="90px" ignoreNameCheck="true"/>
-            <field use="lw-text" labelWidth="90px" name="driver_name" title="司机" ignoreNameCheck="true"/>
-            <field use="lw-text" labelWidth="90px" name="driver_tel" title="司机电话" ignoreNameCheck="true"/>
+             <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.truck_no" >
+              <attribute name="matchFields" value="code"/>
+              <attribute name="copyFrom" value="id,code"/>
+              <attribute name="copyTo" value="truck_id,truck_no"/>
+                <attribute name="restriction">
+                    <![CDATA[
+                      md_vehicle_query.party_name = '<%=$$.tm_zj_inland_shipment_search_for_carrier.selection[0].carrier%>' 
+                    ]]>
+                </attribute>
+          </field>
+            <field name="driver_name" title="司机" use="lw-auto" valueField="name"  labelWidth="90px"  ignoreNameCheck="true" api="md_driver_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.driver_name" >
+              <attribute name="matchFields" value="name"/>
+              <attribute name="copyFrom" value="id,name,tel"/>
+              <attribute name="copyTo" value="driver_id,driver_name,driver_tel"/>
+                <attribute name="restriction">
+                <![CDATA[
+                  md_driver_query.party_name = '<%=$$.tm_zj_inland_shipment_search_for_carrier.selection[0].carrier%>' 
+                ]]>
+            </attribute>
+          </field>
+            <field use="lw-text" labelWidth="90px" name="driver_tel" title="司机电话" ignoreNameCheck="true" required="true" />
             <field use="lw-text" labelWidth="90px" name="container_no" title="集装箱号" ignoreNameCheck="true"/>
             <field use="lw-text" labelWidth="90px" name="seal_no" title="铅封号" ignoreNameCheck="true"/>
             <field use="lw-text" labelWidth="90px" name="pallets" title="托盘数" ignoreNameCheck="true"/>
