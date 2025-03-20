@@ -12,11 +12,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("dispatch_status","OR_NOT_PLANNED");//调度状态默认未调度
         oreMap.put("order_type",row.order_type);//订单类型
         oreMap.put("business_type", row.business_type);//业务类型     
-        //提货地
-        var org = $.queryService.select("md_location").eq("id",row.source_location_id).find(); 
-        oreMap.put("source_location_id",org.id);//提货地址ID
-        oreMap.put("source_location_name",org.name);//提货地址NAME
-        oreMap.put("source_location_description",org.description);//提货点详细地址
+    
         //目的地
         if(row.dest_location_id!=null && row.dest_location_id!=""){
             var dest = $.queryService.select("md_location").eq("id",row.dest_location_id).find(); 
@@ -84,6 +80,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
       }
      //写入明细表,根据车次查询托盘信息
      var length=0;var srmShipmentNo,srmBoxNo;
+     var sourceLocationId,sourceLocationName,sourceDestination;
      dataList.forEach(function(aux){
         var lineMap =common.hashMap();//明细
         var orderRelLineNo = oreMap.order_no + '-' + common.PrefixInteger((length+1),5);
@@ -145,6 +142,10 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         lwhPer=aux.unit_length+'*'+aux.unit_width+'*'+aux.unit_height;
         srmShipmentNo=aux.srm_shipment_no;
         srmBoxNo=aux.srm_box_no;
+        //获取地址信息
+        sourceLocationId=aux.source_location_id;
+        sourceLocationName=aux.source_location_name;
+        sourceDestination=aux.source_destination;
           //===查询托盘对应的料号====
           var itemList =$.queryService.select("tm_order_base_item").eq("order_base_line_id", aux.id).findAll();
           itemList.forEach(function(itm){
@@ -159,6 +160,10 @@ common.tbu_base_create_release = function ($, row, dataList, number){
       //更新订单表的总体积等
      var upMap = common.hashMap();
      //生成SRM粘贴虚拟箱号
+      //提货地
+     upMap.put("source_location_id",sourceLocationId);//提货地址ID
+     upMap.put("source_location_name",sourceLocationName);//提货地址NAME
+     upMap.put("source_location_description",sourceDestination);//提货点详细地址
      upMap.put("srm_shipment_no",srmShipmentNo);//srm车次号
      upMap.put("srm_box_no",srmBoxNo);//虚拟箱号
      upMap.put("weight_per_pallets",weightPer);//单托重量

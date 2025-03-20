@@ -869,6 +869,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
       head.put("order_type","国内支架");//国际变成国内
    }
      head.put("business_type","调拨业务");//业务变成调拨
+     head.put("shipping_method","1");//运输方式默认为陆运
     //一个正常业务单子可以生成多个调拨单，即调拨单号不能重复。加上-1、-2区分
     var shippingNo= head.shipping_advice_no;
     var markList=$.queryService.select("tm_srm_shipping_advice").llike("shipping_advice_no", shippingNo+"-").orderBy("shipping_advice_no", "DESC").findAll("shipping_advice_no");
