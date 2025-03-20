@@ -496,6 +496,7 @@
         <field use="lw-list-label" width="100" name="portofl__name" title="起运港" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.portofl__code"/>
         <field use="lw-list-label" width="100" name="portofd__name" title="目的港" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.portofd__code"/>
         <field use="lw-list-label" width="100" name="portofd__route" title="航线" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.portofd__route"/>
+        <field use="lw-list-label" width="100" name="release_batch" title="发货批次" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.release_batch"/>
         <field use="lw-list-label" width="100" name="sour__name" title="始发地" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.sour__code"/>
         <field use="lw-list-label" width="100" name="dest__name" title="目的地" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.dest__code"/>
         <field use="lw-list-label" width="120" name="require_etd" type="date" title="要求ETD" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.require_etd"/>

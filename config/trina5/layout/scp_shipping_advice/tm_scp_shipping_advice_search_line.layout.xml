@@ -60,6 +60,7 @@
                 <field use="lw-list-label" width="120" name="actual_source_location" title="实际发货区域" titleCode="layout.tm_scp_shipping_advice_search_line.field.actual_source_location" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="busbar" title="Busbar" titleCode="layout.tm_scp_shipping_advice_search_line.field.busbar" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="color" title="Color" titleCode="layout.tm_scp_shipping_advice_search_line.field.color" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="release_batch" title="发货批次" titleCode="layout.tm_scp_shipping_advice_search_line.field.release_batch" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="current_grading" title="电流分档" titleCode="layout.tm_scp_shipping_advice_search_line.field.current_grading" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="terminal" title="端子" titleCode="layout.tm_scp_shipping_advice_search_line.field.terminal" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="pcs_source" title="片源" titleCode="layout.tm_scp_shipping_advice_search_line.field.pcs_source" ignoreNameCheck="true"/>
