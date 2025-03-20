@@ -278,6 +278,7 @@
         <field use="lw-list-label" width="120" name="supplier_full_name" title="产品供应商全称" titleCode="layout.tm_cmbu_order_release_search.field.supplier_full_name"/>
         <field use="lw-list-label" width="120" name="carrier" title="操作代理" titleCode="layout.tm_cmbu_order_release_search.field.carrier"/>
         <field use="lw-list-label" width="120" name="route" title="航线" titleCode="layout.tm_cmbu_order_release_search.field.route"/>
+        <field use="lw-list-label" width="120" name="release_batch" title="发货批次" titleCode="layout.tm_cmbu_order_release_search.field.release_batch"/>
         <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_cmbu_order_release_search.field.shipowner"/>
         <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="layout.tm_cmbu_order_release_search.field.bl_no"/>
         <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_cmbu_order_release_search.field.booking_no"/>

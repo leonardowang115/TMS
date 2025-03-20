@@ -10,7 +10,11 @@
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <!-- 业务信息 -->
         <string decimalPlaces="0" length="200" titleCode="model.sp_pickup_vehicle.shipping_advice_refer_id" name="shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知行号"/>
+         <string decimalPlaces="0" length="200" name="carrier_id" titleCode="model.sp_pickup_vehicle.carrier_id" nullable="true" primaryKey="false" verboseName="承运商ID"/>
+        <string decimalPlaces="0" length="200" name="carrier_name" titleCode="model.sp_pickup_vehicle.carrier_name" nullable="true" primaryKey="false" verboseName="承运商"/>
+        <string decimalPlaces="0" length="200" name="truck_id" titleCode="model.sp_pickup_vehicle.truck_id" nullable="true" primaryKey="false" verboseName="车牌号ID"/>
         <string decimalPlaces="0" length="200" name="truck_no" titleCode="model.sp_pickup_vehicle.truck_no" nullable="true" primaryKey="false" verboseName="车牌号"/>
+         <string decimalPlaces="0" length="200"  name="driver_id" titleCode="model.sp_pickup_vehicle.driver_id" nullable="true" primaryKey="false" verboseName="箱司机ID"/>
         <string decimalPlaces="0" length="200"  name="driver" titleCode="model.sp_pickup_vehicle.driver" nullable="true" primaryKey="false" verboseName="箱司机量"/>
         <string decimalPlaces="0" length="200"  name="driver_tel" titleCode="model.sp_pickup_vehicle.driver_tel" nullable="true" primaryKey="false" verboseName="联系方式"/>
         <dateTime name="early_pickup_date" titleCode="model.sp_pickup_vehicle.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货时间"/>

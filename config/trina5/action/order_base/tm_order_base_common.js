@@ -3020,10 +3020,22 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("source_location_district_code",line0.source_location_district_code);//提货地区县代码
   order_release_map.put("source_location_description",line0.source_destination);//提货地详细地址
   order_release_map.put("source_location_contact_id",line0.source_contact_id);//提货地联系人ID
-  var contacts_list=$.queryService.select("md_location_with_contact_query").eq("id",line0.source_location_id).findAll("contact__name","contact__phone")
+  var contacts_list=$.queryService.select("md_location_with_contact_query").eq("id",line0.source_location_id).findAll()
   if(contacts_list.size()>0){
       order_release_map.put("source_location_contact",contacts_list[0].contact__name);//提货地联系人
       order_release_map.put("source_location_contact_phone",contacts_list[0].contact__phone);//提货地联系人电话
+      order_release_map.put("source_location_name",contacts_list[0].name);//提货地名称
+      order_release_map.put("source_location_postal",contacts_list[0].postal_code);//提货地邮编
+      order_release_map.put("source_location_country",contacts_list[0].country);//提货地邮编
+      order_release_map.put("source_location_country_code",contacts_list[0].country_code);//提货地国家代码
+      order_release_map.put("source_location_province",contacts_list[0].province);//提货地省份
+      order_release_map.put("source_location_province_code",contacts_list[0].province_code);//提货地省份代码
+      order_release_map.put("source_location_city",contacts_list[0].city);//提货地城市
+      order_release_map.put("source_location_city_code",contacts_list[0].city_code);//提货地城市代码
+      order_release_map.put("source_location_district",contacts_list[0].district);//提货地区县
+      order_release_map.put("source_location_district_code",contacts_list[0].district_code);//提货地区县代码
+      order_release_map.put("source_location_description",contacts_list[0].description);//提货地详细地址
+
   }
   order_release_map.put("dest_location_id",line0.dest_location_id);//收货地点(目的地)ID
   order_release_map.put("dest_location_name",line0.dest_location_name);//收货地点(目的地)名称
@@ -3039,15 +3051,30 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("dest_location_district_code",line0.dest_location_district_code);//收货地点(目的地)区县代码
   order_release_map.put("dest_location_description",line0.dest_location_detail);//收货地点(目的地)详细地址
   order_release_map.put("dest_location_contact_id",line0.dest_contact_id);//收货地点(目的地)联系人ID
-  contacts_list=$.queryService.select("md_location_with_contact_query").eq("id",line0.dest_location_id).findAll("contact__name","contact__phone")
+  contacts_list=$.queryService.select("md_location_with_contact_query").eq("id",line0.dest_location_id).findAll()
   if(contacts_list.size()>0){
         order_release_map.put("dest_location_contact",contacts_list[0].contact__name);//提货地联系人
         order_release_map.put("dest_location_contact_phone",contacts_list[0].contact__phone);//提货地联系人电话
+        order_release_map.put("dest_location_name",contacts_list[0].name);//提货地名称
+        order_release_map.put("dest_location_postal",contacts_list[0].postal_code);//提货地邮编
+        order_release_map.put("dest_location_country",contacts_list[0].country);//提货地邮编
+        order_release_map.put("dest_location_country_code",contacts_list[0].country_code);//提货地国家代码
+        order_release_map.put("dest_location_province",contacts_list[0].province);//提货地省份
+        order_release_map.put("dest_location_province_code",contacts_list[0].province_code);//提货地省份代码
+        order_release_map.put("dest_location_city",contacts_list[0].city);//提货地城市
+        order_release_map.put("dest_location_city_code",contacts_list[0].city_code);//提货地城市代码
+        order_release_map.put("dest_location_district",contacts_list[0].district);//提货地区县
+        order_release_map.put("dest_location_district_code",contacts_list[0].district_code);//提货地区县代码
+        order_release_map.put("dest_location_description",contacts_list[0].description);//提货地详细地址
   }
   order_release_map.put("port_of_source_location_id",tmOrderBaseDataBase.port_of_source_location_id);//起运港ID
   order_release_map.put("port_of_source_location_name",tmOrderBaseDataBase.port_of_source_location_name);//起运港
   order_release_map.put("port_of_dest_location_id",tmOrderBaseDataBase.port_of_dest_location_id);//目的港ID
   order_release_map.put("port_of_dest_location_name",tmOrderBaseDataBase.port_of_dest_location_name);//目的港
+  contacts_list=$.queryService.select("md_location_with_contact_query").eq("id",tmOrderBaseDataBase.port_of_dest_location_id).findAll("route")
+  if(contacts_list.size()>0){
+      order_release_map.put("route",contacts_list[0].route);//线路
+  }
   order_release_map.put("f_pol_id",tmOrderBaseDataBase.f_pol_id);//驳船起运港ID
   order_release_map.put("f_pol",tmOrderBaseDataBase.f_pol);//驳船起运港
   order_release_map.put("f_pod_id",tmOrderBaseDataBase.f_pod_id);//驳船目的港ID
