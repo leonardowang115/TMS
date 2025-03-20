@@ -120,5 +120,9 @@
         <decimal decimalPlaces="6" maxDigits="18" name="net_weight" titleCode="model.tm_shipment_line.net_weight" nullable="true" primaryKey="false" verboseName="总净重"/>
        <string length="200" name="cost_center" titleCode="model.tm_shipment_line.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string length="200" name="budget_number" titleCode="model.tm_shipment_line.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.transaction_path" name="transaction_path" nullable="true" primaryKey="false" verboseName="交易路径"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.terminal_trade_terms" name="terminal_trade_terms" nullable="true" primaryKey="false" verboseName="终端贸易条款"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.factory_trade_terms" name="factory_trade_terms" nullable="true" primaryKey="false" verboseName="工厂端贸易条款"/>
+
     </fields>
 </model>

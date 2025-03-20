@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="交易路径匹配账套配置表">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!-- 业务信息 -->
+        <string length="200" name="transaction_path_type"  nullable="true" primaryKey="false" verboseName="交易路径类型"/>
+        <string length="200" name="terminal_trade_terms"  nullable="true" primaryKey="false" verboseName="终端贸易条款"/>
+        <string length="200" name="factory_trade_terms"  nullable="true" primaryKey="false" verboseName="工厂端贸易条款"/>
+        <string length="200" name="trailer_value"  nullable="true" primaryKey="false" verboseName="国内段结算-内陆段费用（拖车段）"/>
+        <string length="200" name="ocean_value"  nullable="true" primaryKey="false" verboseName="国外段结算-海运费（海运段）"/>
+        <string length="200" name="ocean_dest_value"  nullable="true" primaryKey="false" verboseName="目的港运杂费（目的段）"/>
+    </fields>
+</model>
