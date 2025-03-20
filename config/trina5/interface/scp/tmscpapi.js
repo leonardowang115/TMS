@@ -47,7 +47,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
         logmsg("====校验之后的item"+common.toJson(item))
         var shipping_advice_map = createShippingAdviceMap($, item);
         logmsg("=========头数据=========" + shipping_advice_map);
-        var shipping_advice_line_list = createShippingAdviceLinesMap($,shipping_advice_lines, shipping_advice_refer_id, item.region, item.customer, sync_identifier);
+        var shipping_advice_line_list = createShippingAdviceLinesMap($,shipping_advice_lines, shipping_advice_refer_id, item.region, item.customer, sync_identifier, item);
         logmsg("=========明细数据=========" + common.toJson(shipping_advice_line_list));
         // 校验是否已存在
         var check_list = $.queryService.select("tm_scp_shipping_advice").eq("shipping_advice_refer_id", shipping_advice_refer_id).findAll();
@@ -1427,7 +1427,7 @@ function createShippingAdviceMap($,item) {
 }
 
 //创建发货通知明细map
-function createShippingAdviceLinesMap($,lines_date,shipping_advice_refer_id,region,customer,sync_identifier) {
+function createShippingAdviceLinesMap($,lines_date,shipping_advice_refer_id,region,customer,sync_identifier,item) {
   var lines = common.arrayList();
   var qty_check = 0;
   var total_qty_check = 0;
