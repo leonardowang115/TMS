@@ -24,7 +24,7 @@ keyFields="order_no,pallet_number" loadData="true" >
                 ]]>
             </attribute>
              <lw-form>
-               <!-- <field colspan="18" name='box_no'  title="虚拟车号" use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_srm_packing_in_search.field.box_no"/> -->
+                <field colspan="18" name='box_no'  title="送货单号" use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_srm_packing_in_search.field.box_no"/> 
                <field name="equipment" title="车型" use="lw-auto" valueField="name" colspan="18"  ignoreNameCheck="true" api="md_equipment_truck_query/auto" dynamic="true" selectionOnly="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
@@ -140,19 +140,8 @@ keyFields="order_no,pallet_number" loadData="true" >
        </button>
         <field use="lw-list-label" width="150" name="order_no" title="TMS单号" titleCode="layout.tm_srm_packing_in_search.field.order_no"/>
         <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_srm_packing_in_search.field.pallet_number"/>
-         <field use="lw-list-label" width="150" name="st__shipment_no" title="预配单号" titleCode="layout.tm_srm_packing_in_search.field.st__shipment_no"/>
-        <field use="lw-list-label" width="150" name="st__box_code" title="虚拟车号" titleCode="layout.tm_srm_packing_in_search.field.st__box_code">
-          <attribute name="titleJs">
-                <![CDATA[
-                	var title =  "虚拟车号";
-                  var orderType = $$.title.name;
-                  if(orderType=="国际支架"){
-                     title =  "虚拟箱号"
-                  }
-		             title;
-                ]]>
-          </attribute>
-        </field>
+         <!-- <field use="lw-list-label" width="150" name="st__shipment_no" title="预配单号" titleCode="layout.tm_srm_packing_in_search.field.st__shipment_no"/> -->
+        <field use="lw-list-label" width="150" name="st__box_code" title="送货单号" titleCode="layout.tm_srm_packing_in_search.field.st__box_code" />
         <field use="lw-list-label" width="110" name="grant_status" title="是否发放" titleCode="layout.tm_srm_packing_in_search.field.grant_status"/>
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_packing_in_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_packing_in_search.field.order_type"/>

@@ -64,8 +64,8 @@ common.sign_image_to_ocr = function ($, image) {
          logger.info("code===:"+parts[1]);
          var doc = $.documentService.get(parts[1]);
          if (doc == null) {
-            httpResponse.setStatus(Java.type("javax.servlet.http.HttpServletResponse").SC_NOT_FOUND);
-             return;
+            // httpResponse.setStatus(Java.type("javax.servlet.http.HttpServletResponse").SC_NOT_FOUND);
+            throw "数据中不含图片信息，请检查数据"
          }
          var bytes = doc.getBytes();
          //================调用接口============
