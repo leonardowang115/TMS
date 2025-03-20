@@ -443,13 +443,13 @@ common.order_import_check = function ($, import_data) {
         // 24-12-19:非RMA的出库订单，订单类型=组件，业务类型=销售，渠道=Excel导入数据
         import_data.order__order_type = "Module";
         import_data.order__business_type = "Sales";
-        import_data.order__channel = "Excel";
+        // import_data.order__channel = "Excel";//250320取导入文件的Channel
     }
     else if (import_data.order__lane_type == "direct") {
         // 24-12-19:港口直发订单，订单类型=组件，业务类型=销售，渠道=Excel导入数据
         import_data.order__order_type = "Module";
         import_data.order__business_type = "Sales";
-        import_data.order__channel = "Excel";
+        // import_data.order__channel = "Excel";//250320取导入文件的Channel
 
         // 3.2、订单导入时校验release_batch和batch字段不能同时为空；
         // 3.3、按照订单导入的情况，去查询WMS接口【该接口待WMS确认，本周三前完成确认】：
