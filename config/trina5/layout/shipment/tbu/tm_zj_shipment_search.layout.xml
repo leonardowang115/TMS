@@ -152,8 +152,8 @@
                       <![CDATA[
                         md_driver_query.party_name = '<%=$$.tm_zj_shipment_search.selection[0].carrier%>' 
                       ]]>
-                  </attribute>
-                 </field>
+                   </attribute>
+                 </field> 
                  <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'" required="true" enabled="true"/>
                  <field use="lw-date" type="date" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
                  <field use="lw-text" name="container_no" title="箱号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
