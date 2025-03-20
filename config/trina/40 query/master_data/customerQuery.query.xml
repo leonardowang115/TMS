@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="location" name="customerQuery" verboseName="customerQuery" sql="customerQuery.attribute5='客商' and customerQuery.is_active='Y'">
-</query>

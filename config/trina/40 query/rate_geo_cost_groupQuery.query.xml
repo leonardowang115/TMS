@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="rate_geo_cost_group" name="rate_geo_cost_groupQuery" verboseName="rate_geo_cost_group">
-    <item localKey="rate_geo_cost_group_gid" model="rate_geo_cost" name="rate_geo_cost" referKey="rate_geo_cost_group_gid" title="rate_geo_cost"/>
-</query>

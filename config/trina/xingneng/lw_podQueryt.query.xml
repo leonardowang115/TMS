@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<query xmlns="http://logwire.com/schema/query" model="lw_pod" name="lw_podQueryt" verboseName="回单" orderBy="insert_date" asc="false" joinAsScalarSubquery="false" sql="shipment_gid.parcel_zone in ('国内料件','国内组件','国内调拨料件','国内调拨组件')" includeFields="pod_no,shipment_gid,pod_type,pod_count,pod_status,image_group,source_location_name,dest_location_name,servprov_name,insert_user,insert_date,update_user,update_date,sign_qty,sf_status,sf_return">
-  <join fetch="shipment_xid,shipment_name,attribute2,attribute11,attribute12,attribute13,attribute_date5,attribute17" localKey="shipment_gid" model="shipment" name="shipment_gid" referKey="shipment_gid" title="运单gid"/>
-</query>

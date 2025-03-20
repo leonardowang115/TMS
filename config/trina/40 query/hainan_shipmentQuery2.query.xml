@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="shipment" name="hainan_shipmentQuery2" verboseName="海南天合-海外料件运单" sql="hainan_shipmentQuery2.parcel_zone = '海外料件' and hainan_shipmentQuery2.hainan_attribute_number3 is not null and to_char(hainan_shipmentQuery2.insert_date,'yymmdd')>='220101'" includeFields="shipment_gid,shipment_xid,parcel_zone,attribute3,attribute4,attribute_number4,hainan_attribute1,hainan_attribute_number3,hainan_attribute_number5,hainan_attribute_number6,hainan_attribute_number8,insert_date"/>

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false"
-  managed="true" dbTable="bs_d_wms"  verboseName="bs_d_to_wms">
-  <fields>
-    <string name="shipment_xid" verboseName="shipment_xid"  length="100"/>
-    <string name="i_transaction_no" verboseName="i_transaction_no"  length="100"/>
-    <string name="remark" verboseName="remark"  length="400"/>
-  </fields>
-</model>

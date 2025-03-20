@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="loc_srm" name="loc_srmQuery"
-   verboseName="send_to_srm">
-</query>

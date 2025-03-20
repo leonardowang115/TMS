@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tms_checkbook" name="tms_checkbook_line_item" verboseName="对账单明细导出">
-    <item name="node" model="tms_checkbook_line" localKey="checkbook_id" referKey="checkbook_id"/>
-</query>

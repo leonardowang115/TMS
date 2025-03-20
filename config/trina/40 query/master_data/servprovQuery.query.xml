@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="location" name="servprovQuery" verboseName="servprovQuery" sql="servprovQuery.attribute5='承运商' and servprovQuery.is_active='Y'">
-</query>

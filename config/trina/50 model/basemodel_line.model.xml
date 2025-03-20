@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="不同系统基础数据对应规则-基础数据明细表">
-  <fields>
-    <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
-    <foreignKey decimalPlaces="0" length="200" name="basemodel_id" nullable="true" otherModel="basemodel" primaryKey="false" verboseName="基础数据id"/>
-    <string name="gl_user_gid" verboseName="账号gid" length="100"/>
-    <string name="gl_user_xid" verboseName="账号" length="100"/>
-  </fields>
-</model>

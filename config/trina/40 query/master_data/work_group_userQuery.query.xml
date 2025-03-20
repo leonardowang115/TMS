@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="basemodel_line" name="work_group_userQuery" verboseName="work_group_userQuery" sql="base.query_type = 'WORK_GROUP'">
-  <join fetch="query_type,des" localKey="basemodel_id" model="basemodel" name="base" referKey="id"/>
-</query>

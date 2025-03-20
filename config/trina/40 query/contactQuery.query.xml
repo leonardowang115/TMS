@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="contact" name="contactQuery" verboseName="contactQuery" sql="contactQuery.last_name is not null and contactQuery.email_address is not null and (gl_user_gid.expiration_date > sysdate or gl_user_gid.expiration_date is null)">
-  <join fetch="gl_user_gid,gl_user_xid,effective_date,expiration_date" localKey="contact_gid" model="gl_user" name="gl_user_gid" referKey="gl_user_gid" title="OTM用户表"/>
-</query>

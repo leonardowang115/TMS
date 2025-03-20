@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tms_oversea_shipmentCost_query" model="tms_shipment" sql="order_type='国际支架' and execute_bu='支架' and user_defined1_icon_gid='TRINA.BS_CONFIRMED' and user_defined2_icon_gid='TRINA.BS_CONFIRMED'">
-    <item fetch="rate_item,tax_rate,cost,cost_remark,responsible_person,accounting_subject,erp_cost_type,cost_classification" name="line" model="tms_shipment_cost" localKey="shipment_gid" referKey="shipment_gid"/>
-</query>

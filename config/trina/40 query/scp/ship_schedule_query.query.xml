@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="ship_schedule"   name="ship_schedule_query" verboseName="船期查询"  >
-<item name="line1" model="ship_schedule_line_one" localKey="id" referKey="shipping_id"/>
-<item name="line2" model="ship_schedule_line_two" localKey="id" referKey="shipping_id"/>
-</query>

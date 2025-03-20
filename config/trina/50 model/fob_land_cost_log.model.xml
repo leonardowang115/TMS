@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" dbTable="fob_land_cost_log"  verboseName="FOB陆运费用导入日志表">
-  <fields>
-    <string decimalPlaces="0" length="150" name="shipment_xid" nullable="false" primaryKey="true" verboseName="B/L"/>
-    <string name="wrong_information" verboseName="错误信息"  length="200"/>
-  </fields>
-</model>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model" dbTable="oversea_pod_image_view" managed="false" verboseName="oversea_pod_image_view">
-    <fields>
-        <string length="200" name="pi"  verboseName="合同号"/>
-        <string length="200" name="image_path"  primaryKey="true" verboseName="pod"/>
-    </fields>
-</model>

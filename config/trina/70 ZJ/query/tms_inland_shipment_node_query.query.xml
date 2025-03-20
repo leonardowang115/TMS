@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tms_shipment" name="tms_inland_shipment_node_query" verboseName="运单明细的query">
-    <item name="node" model="tms_ship_event" localKey="shipment_gid" referKey="shipment_gid"/>
-</query>

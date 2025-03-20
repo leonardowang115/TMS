@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="location" name="location_cn_portQuery"
-  verboseName="location_cn_portQuery" sql="location_cn_portQuery.COUNTRY_CODE3_GID = 'CN' and location_cn_portQuery.attribute5 = '交通港'">
-</query>

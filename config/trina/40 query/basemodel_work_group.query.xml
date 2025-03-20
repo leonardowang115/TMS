@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="basemodel" name="basemodel_work_group" verboseName="物流工作组查询" sql="query_type='WORK_GROUP'">
-
-</query>
