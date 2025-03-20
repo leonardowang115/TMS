@@ -151,7 +151,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.tm_order_base_line.volume" nullable="true" primaryKey="false" verboseName="体积"/>
         <string length="200" name="packing_list_no" titleCode="model.tm_order_base_line.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
          <string length="200" name="specification" titleCode="model.tm_order_base_line.specification" nullable="true" primaryKey="false" verboseName="规格"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="net_weight" titleCode="model.tm_order_base_line.net_weight" nullable="true" primaryKey="false" verboseName="总净重"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="net_weight" titleCode="model.tm_order_base_line.net_weight" nullable="true" primaryKey="false" verboseName="毛重"/>
        <string length="200" name="cost_center" titleCode="model.tm_order_base_line.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string length="200" name="budget_number" titleCode="model.tm_order_base_line.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
     </fields>

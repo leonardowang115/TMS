@@ -44,6 +44,16 @@
                     </attribute>
                 </button>
                 <button title="添加至运单" titleCode="button.tm_cmbu_oversea_order_base_search_line.tm_add_to_shipment_open" use="lw-button" event="action" action="tm_add_to_shipment_open" afterActionEvents=""/>
+                <lw-button-group title="件毛体导入导出" >
+                    <item title="导出" titleCode="button.tm_cmbu_shipment_search.dispatching_information_export" event="export" action ="adaptExport" queryFields="code" queryFieldsFrom= "\tm_order_base_search_line_export" permission="tm_cmbu_oversea_order_base_search_line/dispatching_information_export"/>
+                    <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_order_base_search_line_export,\tm_order_base_search_line_export_ac" noSelection="true"
+                          afterActionEvents="line.refresh">
+                        <lw-form colspan="10">
+                            <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                        </lw-form>
+                    </item>
+                </lw-button-group>
+
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
                 <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
@@ -117,7 +127,9 @@
                 <field use="lw-list-label" width="120" name="portofd__route" title="航线" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="supplier" title="供应商" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sizes" title="尺寸" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="weight" title="重量" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="net_weight" title="毛重" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="gd_no" title="关单号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="volume" title="体积" ignoreNameCheck="true"/>
 
             </list>
             <lw-list-footer selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计发放数量=${unreleased_qty},合计托盘数=${pallets}" summaryFields="qty,unreleased_qty,pallets" aggregationFields="qty||sum,unreleased_qty||sum,pallets||sum"/>
