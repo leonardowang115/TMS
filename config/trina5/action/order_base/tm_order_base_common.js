@@ -4727,3 +4727,31 @@ common.set_rate_bs=function ($,order_base_no){
     }
 
 }
+
+//基础订单明细-导入件毛体
+actions.tm_order_base_search_line_export_ac = function($,namespace, request, response) {
+    var rows = request.body.selectedRows
+    var wrong_delivery = common.arrayList();
+    logmsg("=======件毛体数据为=======" + common.toJson(rows));
+
+    if (_isNullOrEmpty(rows)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.no_data");
+    }
+    for (var i = 0; i < rows.length; i++) {
+        var header = rows[i].header;
+        var order_base_line_no = header.order_base_line_no;
+        var gd_no = header.gd_no;
+        var net_weight = header.net_weight;
+        var volume = header.volume;
+        $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
+            .set("gd_no",gd_no)
+            .set("net_weight",net_weight)
+            .set("volume",volume)
+            .update()
+    }
+    // 返回信息
+    if (wrong_delivery.length <= 0) {
+        response.code = 'none';
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_success")
+    }
+}
