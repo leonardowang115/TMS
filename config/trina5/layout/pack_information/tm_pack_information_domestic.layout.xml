@@ -43,6 +43,7 @@ keyFields="order_no,pallet_number" loadData="true" loadedRawEvents="fuzhi.click,
         <field use="lw-list-label" width="150" name="pallet_number" title="托盘号" titleCode="layout.tm_pack_information_domestic.field.pallet_number"/>
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_pack_information_domestic.field.business_type"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_pack_information_domestic.field.order_type"/>
+        <field use="lw-list-label" width="130" name="packing_list_no" title="装箱单号" titleCode="layout.tm_pack_information_domestic.field.packing_list_no" />
         <field use="lw-list-label" width="150" name="project_code" title="项目编码" titleCode="layout.tm_pack_information_domestic.field.project_code" />
          <field use="lw-list-label" width="150" name="project_name" title="项目名称" titleCode="layout.tm_pack_information_domestic.field.project_name" />
         <field use="lw-list-label" width="150" name="batch_no" title="批次号" titleCode="layout.tm_pack_information_domestic.field.batch_no"/>

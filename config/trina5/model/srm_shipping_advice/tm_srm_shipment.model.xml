@@ -30,5 +30,7 @@
         <choice choicesCategory="grant_status" decimalPlaces="0" length="100" name="grant_status" titleCode="model.tm_srm_shipment.grant_status" nullable="true" primaryKey="false" verboseName="发放状态" defaultValue="未发放"/>
         <string length="200" name="equipment_id" titleCode="model.tm_srm_shipment.equipment_id" nullable="true" primaryKey="false" verboseName="车型/箱型ID"/>
         <string length="200" name="equipment" titleCode="model.tm_srm_shipment.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
+        <string length="200" name="packing_list_no" titleCode="model.tm_srm_shipment.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
+
     </fields>
 </model>

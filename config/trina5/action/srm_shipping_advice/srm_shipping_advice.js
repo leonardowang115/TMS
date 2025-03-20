@@ -374,6 +374,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
         stMap.put("plastic_packaging_material",totleMaterial);
         stMap.put("data_source","manual");
         stMap.put("box_code",boxNo);//虚拟箱号
+        stMap.put("packing_list_no",rows.get(0).packing_list_no);//装箱单号
         stMap.put("equipment_id",common.isNullOrEmptyNew(aux.equipment_id)==true?rows.get(0).equipment_id:aux.equipment_id);//车型箱型ID
         stMap.put("equipment",common.isNullOrEmptyNew(aux.equipment)==true?rows.get(0).equipment:aux.equipment);//
     $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
