@@ -143,7 +143,7 @@
                 var rows = $$.tm_mmbu_inland_shipment_search.selection;
                 if(rows.length > 0){
                   rows.forEach(function(row) {
-                    if (row.order_type.indexOf("国内")<=0){
+                    if (row.order_type.indexOf("国内")<0){
                       ena = false;
                     }
                     if(row.order_type != rows[0].order_type){
@@ -165,7 +165,7 @@
                     if(row.order_type != rows[0].order_type){
                       ena = false;
                     }
-                    if (row.order_type.indexOf("国内")<=0) {
+                    if (row.order_type.indexOf("国内")<0) {
                       ena = false;
                     }
                   })
@@ -184,7 +184,7 @@
                   if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
                     ena = false;
                   }
-                  if (row.order_type.indexOf("国内")<=0) {
+                  if (row.order_type.indexOf("国内")<0) {
                     ena = false;
                   }
                 })
@@ -203,7 +203,7 @@
                   if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
                     ena = false;
                   }
-                  if (row.order_type.indexOf("国内")<=0) {
+                  if (row.order_type.indexOf("国内")<0) {
                     ena = false;
                   }
                 })

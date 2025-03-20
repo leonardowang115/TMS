@@ -1407,7 +1407,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 	var attribute12_liaojian_map = common.hashMap();
 	var attribute12_liaojian_str = '';
 	for (var i = 0; i < rows.length; i++) {
-		if (rows[i].order_type == '国内料件') {
+		if (rows[i].order_type.indexOf("国内")>=0) {
 			if (!attribute12_liaojian_map[rows[i].bl_no]) {
 				attribute12_liaojian_map[rows[i].bl_no] = rows[i];
 				attribute12_liaojian_str = getBlNoStr(attribute12_liaojian_str,rows[i].bl_no);
@@ -1949,7 +1949,7 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows){
 	var attribute12_liaojian_map = common.hashMap();
 	var attribute12_liaojian_str = '';
 	for (var i = 0; i < rows.length; i++) {
-		if (rows[i].order_type == '国内料件') {
+		if (rows[i].order_type.indexOf("国内")>=0) {
 			if (!attribute12_liaojian_map[rows[i].bl_no]) {
 				attribute12_liaojian_map[rows[i].bl_no] = rows[i];
 				attribute12_liaojian_str = getBlNoStr(attribute12_liaojian_str,rows[i].bl_no);
