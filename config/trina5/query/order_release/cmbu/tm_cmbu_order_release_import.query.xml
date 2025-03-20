@@ -5,7 +5,7 @@
     <join fetch="id,name" localKey="port_of_dest_location_id" model="md_port_query" name="dest_port" referKey="id" title="目的港"/>
     <join fetch="id,name" localKey="port_of_source_location_id" model="md_port_query" name="org_port" referKey="id" title="起运港"/>
     <join fetch="id,name" localKey="tc_carrier_id" model="md_carrier_query" name="carrier" referKey="id" title="承运商"/>
-    <join fetch="id,name" localKey="goods_info" model="md_product_query" name="product" referKey="code" title="物料"/>
+    <join fetch="id,code,name,category1" localKey="goods_info" model="md_product_query" name="product" referKey="code" title="物料"/>
     <join fetch="id,name" localKey="customer_id" model="md_customer_query" name="customer" referKey="id" title="客户"/>
 
 </query>

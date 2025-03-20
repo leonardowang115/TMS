@@ -26,7 +26,10 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             var args= [number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.order_type", args, "默认内容");                   
         }
-
+        //当订单类型为国际组件时，物料编码需为具体的物料，当订单类型非国际组件时，物料编码为一级分类
+        if(row.order_type!="国际组件" ){
+            row.goods_info=row.category1;
+        }
          var cost_center = '';
          var sales_area_check_list = common.arrayList();
          if (!check_map.sales_area) {
@@ -101,11 +104,10 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.vehicle_demand", args, "默认内容");                   
         }
         
-        /*if(row.order_type!="国内组件" && row.order_type!="国内料件"){
-            var args= [number];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_inland_order_release_import_ac.order_type", args, "默认内容");                   
-        }*/
-
+        //当订单类型为国际组件时，物料编码需为具体的物料，当订单类型非国际组件时，物料编码为一级分类
+        if(row.order_type!="国内组件" ){
+            row.goods_info=row.category1;
+        }
          var cost_center = '';
          var sales_area_check_list = common.arrayList();
          if (!check_map.sales_area) {
