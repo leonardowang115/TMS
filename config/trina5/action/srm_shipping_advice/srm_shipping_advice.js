@@ -1253,6 +1253,8 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
         oreMap.put("pi_no",adviceDate.pi_number);//合同号
         oreMap.put("clearing_company",adviceDate.new_ac_set);//账套
         oreMap.put("is_rate_bs","0");//国内业务统一is_rate_bs='0'
+        oreMap.put("bl_no",row.box_code);//送货单号赋值到委托书号
+       
     //调用生成成本中心和预算号
     common.create_cost_center_or_budget($, oreMap, dataList, checkList, allCtMap, bmMap, dtMap)
      //===写入运输订单表===
