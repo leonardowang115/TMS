@@ -24,9 +24,12 @@
                                     value:{
                                     seq_id: newId1,
                                     _TX_CODE:'I',
+                                    carrier_id:'',
                                     carrier_name:'',
                                     driver_tel:'',
+                                    truck_id:'',
                                     truck_no:'',
+                                    driver_id:'',
                                     driver:'',
                                     early_pickup_date:'',
                                     remark:''
@@ -99,11 +102,11 @@
                             ]]>
                         </attribute>
                 </field>
-                <!-- <field name="truck_no" title="车牌号" titleCode="layout.tm_scp_shipping_advice_search_main.truck_no" use="lw-list-text" width="120" required="true" ignoreNameCheck="true" enabledJs="true"/>
-                <field name="driver" title="司机" titleCode="layout.tm_scp_shipping_advice_search_main.driver" use="lw-list-text" width="90" ignoreNameCheck="true" enabledJs="true"/> -->
                 <field name="driver_tel" title="联系方式" titleCode="layout.tm_scp_shipping_advice_search_main.driver_tel" use="lw-list-text" width="150" ignoreNameCheck="true" />
                 <field name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_scp_shipping_advice_search_main.early_pickup_date" use="lw-list-date" width="150" ignoreNameCheck="true" enabledJs="true" type="date"/>
                 <field name="remark" title="备注" titleCode="layout.tm_scp_shipping_advice_search_main.remark" use="lw-list-text" width="200" ignoreNameCheck="true" enabledJs="true"/>
+                <!-- <field name="truck_id" title="车牌ID" titleCode="layout.tm_scp_shipping_advice_search_main.truck_id" use="lw-list-text" width="0" ignoreNameCheck="true" enabledJs="true" visibleJs="false"/>
+                <field name="driver_id" title="司机ID" titleCode="layout.tm_scp_shipping_advice_search_main.driver_id" use="lw-list-text" width="0" ignoreNameCheck="true" enabledJs="true" visibleJs="false"/> -->
             </list>
         </lw-form>
         <lw-form title="确认/取消" colspan="24">

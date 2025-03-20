@@ -30,11 +30,13 @@ actions.scp_shipping_advice_pickup_vehicle_open_panel = function($,namespace, re
 actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response) {
     var aux = request.body.aux;
     var rows = aux.rows;
-    logger.info("rows===="+common.toJson(rows))
- 
+    var truckList =common.arrayList();
+    var driverList =common.arrayList();
     $.queryService.delete("sp_pickup_vehicle").eq("shipping_advice_refer_id",rows[0].shipping_advice_refer_id).execute();
     var pickup_vehicle_data = aux.pickup_vehicle_data.rows;
     var pickup_vehicle_list = common.arrayList();
+    logger.info("rows===="+common.toJson(pickup_vehicle_data))
+    
     pickup_vehicle_data.forEach(function(line){
         if (common.isNullOrEmpty(line.truck_no)) {
             throw '车牌号不能为空'
@@ -43,7 +45,10 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
             throw '承运商不能为空'
         }
         var insert_map = common.hashMap()
+        insert_map.put("carrier_id",line.carrier_id);
         insert_map.put("carrier_name",line.carrier_name);//承运商
+        insert_map.put("truck_id",line.truck_id);//车辆
+        insert_map.put("driver_id",line.driver_id);//司机
         insert_map.put("truck_no",line.truck_no);
         insert_map.put("driver",line.driver);
         insert_map.put("driver_tel",line.driver_tel);
@@ -51,13 +56,53 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
         insert_map.put("remark",line.remark);
         insert_map.put("shipping_advice_refer_id",rows[0].shipping_advice_refer_id)
         pickup_vehicle_list.add(insert_map)
+        //基础数据不存在的车辆和司机需要新建
+        //查询车辆信息是否存在
+       if(common.isNullOrEmpty(line.truck_id)){
+        var truckCount = $.queryService.select("md_vehicle_query").eq("code",line.truck_no).eq("party_name",line.carrier_name).count();
+            if(truckCount==0){
+                var truckMap = common.hashMap();
+                    truckMap.put("code",line.truck_no);//车牌
+                    truckMap.put("name",line.truck_no);
+                    truckMap.put("party_id",line.carrier_id);
+                    truckMap.put("party_name",line.carrier_name);
+                    truckMap.put("cmbu","1");
+                    truckMap.put("tbu","1");
+                    truckMap.put("mmbu","1");
+                    truckMap.put("esbu","1");
+                    truckMap.put("is_active","1");
+                    truckList.add(truckMap)
+            }  
+       }
+      if(common.isNullOrEmpty(line.driver_id)){
+        var driverCount = $.queryService.select("md_driver_query").eq("tel",line.driver_tel).eq("party_name",line.carrier_name).count();
+        if(driverCount==0){
+            var driverMap = common.hashMap();
+            driverMap.put("name",line.driver);//司机名称
+            driverMap.put("party_id",line.carrier_id);
+            driverMap.put("party_name",line.carrier_name);
+            driverMap.put("tel",line.driver_tel);//车牌
+            driverMap.put("cmbu","1");
+            driverMap.put("tbu","1");
+            driverMap.put("mmbu","1");
+            driverMap.put("esbu","1");
+            driverMap.put("type","driver");
+            driverMap.put("is_active","1");
+            driverList.add(driverMap);
+        }
+       }
     })
-
+    if(truckList.size()>0){
+        $.queryService.batchInsert('md_facility', truckList);//车辆
+    }
+    if(driverList.size()>0){
+        $.queryService.batchInsert('md_player', driverList);//司机
+    }
     // 校验勾选的数据中是否有非EXW业务的数据
     // 1、分组查询所有勾选的发货通知下的贸易条款
     var list=$.queryService.select("tm_scp_shipping_advice_line_query").eq("inco_term","EXW").eq("shipping_advice_id",rows[0].id).findAll("id")
     if (list.size() <= 0) {
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.sp_pickup_vehicle_data_confirm.no_exw_data");
+       throw $.getProject().getMessageSourceAccessor().getMessage("response.sp_pickup_vehicle_data_confirm.no_exw_data");
     }else {
         // 没问题，直接更新
         $.queryService.batchInsert("sp_pickup_vehicle",pickup_vehicle_list);

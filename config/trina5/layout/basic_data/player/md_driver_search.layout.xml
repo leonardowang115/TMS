@@ -18,7 +18,7 @@
         <field use="lw-list-label" width="150" name="code" title="司机代码" titleCode="layout.md_driver_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="司机姓名" titleCode="layout.md_driver_search.field.name"/>
         <field use="lw-list-label" width="150" name="english_name" title="英文名称" titleCode="layout.md_driver_search.field.english_name"/>
-        <field use="lw-list-label" width="120" name="party_code" title="所属承运商代码" titleCode="layout.md_driver_search.field.party_code"/>
+        <!-- <field use="lw-list-label" width="120" name="party_code" title="所属承运商代码" titleCode="layout.md_driver_search.field.party_code"/> -->
         <field use="lw-list-label" width="120" name="party_name" title="所属承运商名称" titleCode="layout.md_driver_search.field.party_name"/>
         <field use="lw-list-label" width="100" name="type_label" title="类型" titleCode="layout.md_driver_search.field.type"/>
         <field use="lw-list-label" width="100" name="is_active_label" title="是否生效" titleCode="layout.md_driver_search.field.is_active"/>
