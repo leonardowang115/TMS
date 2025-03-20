@@ -58,7 +58,6 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
         pickup_vehicle_list.add(insert_map)
         //基础数据不存在的车辆和司机需要新建
         //查询车辆信息是否存在
-       if(common.isNullOrEmpty(line.truck_id)){
         var truckCount = $.queryService.select("md_vehicle_query").eq("code",line.truck_no).eq("party_name",line.carrier_name).count();
             if(truckCount==0){
                 var truckMap = common.hashMap();
@@ -73,8 +72,6 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
                     truckMap.put("is_active","1");
                     truckList.add(truckMap)
             }  
-       }
-      if(common.isNullOrEmpty(line.driver_id)){
         var driverCount = $.queryService.select("md_driver_query").eq("tel",line.driver_tel).eq("party_name",line.carrier_name).count();
         if(driverCount==0){
             var driverMap = common.hashMap();
@@ -90,7 +87,6 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
             driverMap.put("is_active","1");
             driverList.add(driverMap);
         }
-       }
     })
     if(truckList.size()>0){
         $.queryService.batchInsert('md_facility', truckList);//车辆

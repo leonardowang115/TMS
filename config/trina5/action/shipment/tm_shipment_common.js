@@ -946,6 +946,7 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
     var aux = request.body.aux;
     var update_dispatcher_info=aux.update_dispatcher_info
     logmsg("=====填写的信息为"+common.toJson(update_dispatcher_info))
+    
     //运单信息
     var rows=aux.rows
     //非海运段
@@ -1942,7 +1943,6 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
     for (var i = 0; i < shipmentList.length; i++) {
        var shipment = shipmentList[i];
          //查询车辆信息是否存在
-     if(common.isNullOrEmpty(line.truck_id)){
         var truckCount = $.queryService.select("md_vehicle_query").eq("code",line.truck_no).eq("party_name",shipment.carrier).count();
             if(truckCount==0){
                 var truckMap = common.hashMap();
@@ -1957,8 +1957,7 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
                     truckMap.put("is_active","1");
                     truckList.add(truckMap)
             }  
-       }
-      if(common.isNullOrEmpty(line.driver_id)){
+       
         var driverCount = $.queryService.select("md_driver_query").eq("tel",line.driver_tel).eq("party_name",shipment.carrier).count();
         if(driverCount==0){
             var driverMap = common.hashMap();
@@ -1974,11 +1973,9 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
             driverMap.put("is_active","1");
             driverList.add(driverMap);
         }
-       }
+       
     }
     logger.info("truckList==="+truckList.size())
-    logger.info("1111==="+common.toJson(truckList))
-
    if(truckList.size()>0){
      $.queryService.batchInsert('md_facility', truckList);//车辆
     }
