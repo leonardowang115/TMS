@@ -43,6 +43,8 @@
                         <field name="image_address" title="图片" titleCode=""  use="lw-list-images" width="100"/>
                         <field name="sign_time" title="签收时间" titleCode="" use="lw-list-label" type="datetime" width="150"/>
                         <field name="sign_qty" title="签收数量" titleCode="" use="lw-list-label" width="80"/>
+                        <field name="sign_status_label" title="签收状态" titleCode="" use="lw-list-label" width="80"/>
+                        <field name="remark" title="备注" titleCode="" use="lw-list-label" width="80"/>
                         <field name="insert_user_label" title="上传人" titleCode="" use="lw-list-text" width="150" />
                         <field name="insert_date" title="上传时间" titleCode="" use="lw-list-label" type="datetime" width="150"/>
                     </list>
