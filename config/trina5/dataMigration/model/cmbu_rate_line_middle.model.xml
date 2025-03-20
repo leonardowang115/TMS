@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="组件费率明细数据中间表">
+    <fields>
+     <!-- 系统字段 -->
+      <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+      <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+      <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+      <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+      <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+     <!-- 费用信息 -->
+      <string length="200" name="rate_geo_gid" titleCode="model.cmbu_oversea_inland_middle.rate_geo_gid" nullable="true" primaryKey="false" verboseName="rate_geo_gid"/>
+
+      <string length="200" name="oper1_gid" titleCode="model.cmbu_oversea_inland_middle.oper1_gid" nullable="true" primaryKey="false" verboseName="oper1_gid"/>
+      <dateTime name="left_operand1" titleCode="model.cmbu_oversea_inland_middle.left_operand1" nullable="true" primaryKey="false" verboseName="left_operand1"/>
+      <dateTime name="low_value1" titleCode="model.cmbu_oversea_inland_middle.low_value1" nullable="true" primaryKey="false" verboseName="low_value1"/>
+      <string length="200" name="and_or1" titleCode="model.cmbu_oversea_inland_middle.and_or1" nullable="true" primaryKey="false" verboseName="and_or1"/>
+      <string length="200" name="oper2_gid" titleCode="model.cmbu_oversea_inland_middle.oper2_gid" nullable="true" primaryKey="false" verboseName="oper2_gid"/>
+      <string length="200" name="left_operand2" titleCode="model.cmbu_oversea_inland_middle.left_operand2" nullable="true" primaryKey="false" verboseName="left_operand2"/>
+      <string length="200" name="attribute10" titleCode="model.cmbu_oversea_inland_middle.attribute10" nullable="true" primaryKey="false" verboseName="attribute10"/>
+      <string length="200" name="low_value2" titleCode="model.cmbu_oversea_inland_middle.low_value2" nullable="true" primaryKey="false" verboseName="low_value2"/>
+      <string length="200" name="and_or2" titleCode="model.cmbu_oversea_inland_middle.and_or2" nullable="true" primaryKey="false" verboseName="and_or2"/>
+      <string length="200" name="oper3_gid" titleCode="model.cmbu_oversea_inland_middle.oper3_gid" nullable="true" primaryKey="false" verboseName="oper3_gid"/>
+      <string length="200" name="left_operand3" titleCode="model.cmbu_oversea_inland_middle.left_operand3" nullable="true" primaryKey="false" verboseName="left_operand3"/>
+      <string length="200" name="low_value3" titleCode="model.cmbu_oversea_inland_middle.low_value3" nullable="true" primaryKey="false" verboseName="low_value3"/>
+      <string length="200" name="attribute20" titleCode="model.cmbu_oversea_inland_middle.attribute20" nullable="true" primaryKey="false" verboseName="导入类型"/>
+
+      <decimal decimalPlaces="4" maxDigits="15" name="charge_amount" nullable="true" primaryKey="false" verboseName="价格"/>
+      <string length="200" name="charge_currency_gid" titleCode="model.cmbu_oversea_inland_middle.charge_currency_gid" nullable="true" primaryKey="false" verboseName="币种"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="charge_amount_base" nullable="true" primaryKey="false" verboseName="基础价格"/>
+      <string length="200" name="charge_unit_uom_code" titleCode="model.cmbu_oversea_inland_middle.charge_unit_uom_code" nullable="true" primaryKey="false" verboseName="计价单位"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="charge_unit_count" nullable="true" primaryKey="false" verboseName="单位价格数量"/>
+      <string length="200" name="charge_multiplier" titleCode="model.cmbu_oversea_inland_middle.charge_multiplier" nullable="true" primaryKey="false" verboseName="计价方式"/>
+      <string length="200" name="cost_code_gid" titleCode="model.cmbu_oversea_inland_middle.cost_code_gid" nullable="true" primaryKey="false" verboseName="费用名称"/>
+    </fields>
+</model>
