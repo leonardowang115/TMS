@@ -975,7 +975,11 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
             "empty_container_address",update_dispatcher_info.empty_container_address
         )
         $.queryService.insert("md_dispatch_change_log",log_map);
-
+         //新增车辆和司机信息
+         if (common.isNullOrEmpty(update_dispatcher_info.driver_tel)){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.driver_tel_not_empty");
+        }
+         common.creat_driver_vehicle($, update_dispatcher_info, rows);
         logmsg("===更新的map为"+common.toJson(update_map))
         var update = $.queryService.createUpdate("tm_shipment").eq("id",rows[0].id);
         for (var key in update_map) {
@@ -1955,6 +1959,7 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
                     truckMap.put("mmbu","1");
                     truckMap.put("esbu","1");
                     truckMap.put("is_active","1");
+                    truckMap.put("data_source","TMS");
                     truckList.add(truckMap)
             }  
        
@@ -1970,7 +1975,8 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
             driverMap.put("mmbu","1");
             driverMap.put("esbu","1");
             driverMap.put("type","driver");
-            driverMap.put("is_active","1");
+            driverMap.put("is_active","1");//
+            driverMap.put("data_source","TMS");
             driverList.add(driverMap);
         }
        

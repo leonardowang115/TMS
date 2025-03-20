@@ -478,9 +478,27 @@
     <lw-panel name="update_dispatcher_info" use="lw-panel" dialogTitle="修改派车信息" isPanel="true" isDialog="true" query="tm_mmbu_inland_shipment_query" dialogSize="tiny" datasetName="update_dispatcher_info">
         <dataset name="update_dispatcher_info" create="true" />
         <lw-form datasetName="update_dispatcher_info" height="400" rowSpanNames="id">
-            <field name="truck_no" title="车牌号" use="lw-text" labelWidth="90px" ignoreNameCheck="true"/>
-            <field use="lw-text" labelWidth="90px" name="driver_name" title="司机" ignoreNameCheck="true"/>
-            <field use="lw-text" labelWidth="90px" name="driver_tel" title="司机电话" ignoreNameCheck="true"/>
+            <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_mmbu_inland_shipment_search.truck_no" >
+              <attribute name="matchFields" value="code"/>
+              <attribute name="copyFrom" value="id,code"/>
+              <attribute name="copyTo" value="truck_id,truck_no"/>
+                <attribute name="restriction">
+                    <![CDATA[
+                      md_vehicle_query.party_name = '<%=$$.tm_mmbu_inland_shipment_search.selection[0].carrier%>' 
+                    ]]>
+                </attribute>
+          </field>
+            <field name="driver_name" title="司机" use="lw-auto" valueField="name"  labelWidth="90px"  ignoreNameCheck="true" api="md_driver_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_mmbu_inland_shipment_search.driver_name" >
+              <attribute name="matchFields" value="name"/>
+              <attribute name="copyFrom" value="id,name,tel"/>
+              <attribute name="copyTo" value="driver_id,driver_name,driver_tel"/>
+                <attribute name="restriction">
+                <![CDATA[
+                  md_driver_query.party_name = '<%=$$.tm_mmbu_inland_shipment_search.selection[0].carrier%>' 
+                ]]>
+            </attribute>
+          </field>
+            <field use="lw-text" labelWidth="90px" name="driver_tel" title="司机电话" ignoreNameCheck="true" required="true" />
             <field use="lw-text" labelWidth="90px" name="container_no" title="集装箱号" ignoreNameCheck="true"/>
             <field use="lw-text" labelWidth="90px" name="seal_no" title="铅封号" ignoreNameCheck="true"/>
             <field use="lw-text" labelWidth="90px" name="pallets" title="托盘数" ignoreNameCheck="true"/>
