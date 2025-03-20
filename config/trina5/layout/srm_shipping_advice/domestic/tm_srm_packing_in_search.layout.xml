@@ -69,7 +69,7 @@ keyFields="order_no,pallet_number" loadData="true" >
             </attribute>
           </item>   
         </lw-button-group> 
-        <lw-button-group title="发放取消订单" >
+        <lw-button-group title="发放(运输订单)" >
           <item title="发放(运输订单)" use="lw-button"  event="action" action="srm_grant_create_order_db" dialogSize="tiny" confirmMessage="确定发放吗！"  afterActionEvents="tm_srm_packing_in_search.refresh,tm_srm_shipment_in_search.refresh"
             titleCode="layout.tm_srm_shipment_in_search.button.srm_grant_create_order_db" >
                <attribute name="enabledJs">

@@ -218,18 +218,28 @@
                  <field use="lw-date" type="datetime" name="report_time" title="上报时间" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'"/>
                  <field use="lw-text" name="report_remark" title="备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'"/>
 
-                 <field use="lw-text" name="ship_event_code" title="layout.tm_cmbu_shipment_search.filed.ship_event_code" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="false"/>
+                 <field use="lw-text" name="ship_event_code" title="layout.tm_zj_inland_shipment_search.filed.ship_event_code" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="false"/>
                  <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto" selectionOnly="false" enabled="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
                      <attribute name="matchFields" value="code"/>
-                     <attribute name="copyFrom" value="code"/>
-                     <attribute name="copyTo" value="truck_no"/>
+                      <attribute name="copyFrom" value="code,id"/>
+                     <attribute name="copyTo" value="truck_no,truck_id"/>
+                     <attribute name="restriction">
+                      <![CDATA[
+                        md_vehicle_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>' 
+                      ]]>
+                  </attribute>
                  </field>
                  <field name="driver_name" title="司机" use="lw-auto" valueField="name"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_driver_query/auto" selectionOnly="false" enabled="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
                      <attribute name="matchFields" value="name"/>
-                     <attribute name="copyFrom" value="name,tel"/>
-                     <attribute name="copyTo" value="driver_name,driver_tel"/>
+                     <attribute name="copyFrom" value="name,tel,id"/>
+                     <attribute name="copyTo" value="driver_name,driver_tel,driver_id"/>
+                      <attribute name="restriction">
+                      <![CDATA[
+                        md_driver_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>' 
+                      ]]>
+                  </attribute>
                  </field>
-                 <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'" enabled="true"/>
+                 <field use="lw-text" name="driver_tel" title="司机电话" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'" enabled="true" required="true"/>
                  <field use="lw-date" type="date" name="local_etd" title="预计提货时间" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"/>
                  <field use="lw-text" name="container_no" title="箱号" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                  <field use="lw-text" name="seal_no" title="封号" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
