@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="组件海外国内陆运标准费率头表数据中间表">
+    <fields>
+     <!-- 系统字段 -->
+      <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+      <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+      <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+      <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+      <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+     <!-- 费用信息 -->
+      <string length="200" name="rate_geo_gid" titleCode="model.cmbu_oversea_inland_middle.rate_geo_gid" nullable="true" primaryKey="false" verboseName="rate_geo_gid"/>
+      <string length="200" name="rate_geo_xid" titleCode="model.cmbu_oversea_inland_middle.rate_geo_xid" nullable="true" primaryKey="false" verboseName="rate_geo_xid"/>
+      <dateTime name="effective_date" titleCode="model.cmbu_oversea_inland_middle.effective_date" nullable="true" primaryKey="false" verboseName="effective_date"/>
+      <dateTime name="expiration_date" titleCode="model.cmbu_oversea_inland_middle.expiration_date" nullable="true" primaryKey="false" verboseName="expiration_date"/>
+      <string length="200" name="is_active" titleCode="model.cmbu_oversea_inland_middle.is_active" nullable="true" primaryKey="false" verboseName="is_active"/>
+      <string length="200" name="rate_geo_seq" titleCode="model.cmbu_oversea_inland_middle.rate_geo_seq" nullable="true" primaryKey="false" verboseName="rate_geo_seq"/>
+      <string length="200" name="rate_geo_desc" titleCode="model.cmbu_oversea_inland_middle.rate_geo_desc" nullable="true" primaryKey="false" verboseName="rate_geo_desc"/>
+
+      <string length="200" name="attribute10" titleCode="model.cmbu_oversea_inland_middle.attribute10" nullable="true" primaryKey="false" verboseName="备注"/>
+      <string length="200" name="attribute11" titleCode="model.cmbu_oversea_inland_middle.attribute11" nullable="true" primaryKey="false" verboseName="唯一标识"/>
+      <string length="200" name="attribute17" titleCode="model.cmbu_oversea_inland_middle.attribute17" nullable="true" primaryKey="false" verboseName="是否高速中转"/>
+      <string length="200" name="attribute18" titleCode="model.cmbu_oversea_inland_middle.attribute18" nullable="true" primaryKey="false" verboseName="版本"/>
+      <string length="200" name="attribute19" titleCode="model.cmbu_oversea_inland_middle.attribute20" nullable="true" primaryKey="false" verboseName="箱型车型"/>
+      <string length="200" name="attribute20" titleCode="model.cmbu_oversea_inland_middle.attribute20" nullable="true" primaryKey="false" verboseName="导入类型"/>
+
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number1" nullable="true" primaryKey="false" verboseName="内陆运费"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number2" nullable="true" primaryKey="false" verboseName="THC"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number3" nullable="true" primaryKey="false" verboseName="订舱费"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number4" nullable="true" primaryKey="false" verboseName="封志"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number5" nullable="true" primaryKey="false" verboseName="VGM"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number6" nullable="true" primaryKey="false" verboseName="港建费"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number7" nullable="true" primaryKey="false" verboseName="场站费"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number8" nullable="true" primaryKey="false" verboseName="安保费"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number9" nullable="true" primaryKey="false" verboseName="文件"/>
+      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number10" nullable="true" primaryKey="false" verboseName="报关费"/>
+
+      <string length="200" name="attribute1" nullable="true" primaryKey="false" verboseName="舱单费"/>
+      <string length="200" name="attribute2" nullable="true" primaryKey="false" verboseName="数据传输费"/>
+      <string length="200" name="attribute3" nullable="true" primaryKey="false" verboseName="设备管理费"/>
+
+      <string length="200" name="servprov_gid" nullable="true" primaryKey="false" verboseName="servprov_gid"/>
+      <string length="200" name="currency_gid" nullable="true" primaryKey="false" verboseName="currency_gid"/>
+      <string length="200" name="source_geo_hierarchy_gid" nullable="true" primaryKey="false" verboseName="source_geo_hierarchy_gid"/>
+      <string length="200" name="source_location_gid" nullable="true" primaryKey="false" verboseName="source_location_gid"/>
+      <string length="200" name="source_city" nullable="true" primaryKey="false" verboseName="source_city"/>
+      <string length="200" name="source_province_code" nullable="true" primaryKey="false" verboseName="source_province_code"/>
+      <string length="200" name="source_country_code3_gid" nullable="true" primaryKey="false" verboseName="source_country_code3_gid"/>
+      <string length="200" name="source_postal_code" nullable="true" primaryKey="false" verboseName="source_postal_code"/>
+      <string length="200" name="dest_geo_hierarchy_gid" nullable="true" primaryKey="false" verboseName="dest_geo_hierarchy_gid"/>
+      <string length="200" name="dest_location_gid" nullable="true" primaryKey="false" verboseName="dest_location_gid"/>
+      <string length="200" name="dest_city" nullable="true" primaryKey="false" verboseName="dest_city"/>
+      <string length="200" name="dest_province_code" nullable="true" primaryKey="false" verboseName="dest_province_code"/>
+      <string length="200" name="dest_country_code3_gid" nullable="true" primaryKey="false" verboseName="dest_country_code3_gid"/>
+      <string length="200" name="dest_postal_code" nullable="true" primaryKey="false" verboseName="dest_postal_code"/>
+
+    </fields>
+</model>
