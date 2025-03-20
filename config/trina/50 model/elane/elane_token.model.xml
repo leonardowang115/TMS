@@ -1,7 +1,0 @@
-﻿<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDomainField="true" includeVersionField="true" verboseName="亿海蓝Token">
-    <fields>
-        <text name="token" verboseName="token" />
-        <choice name="elane_interface_type" choicesCategory="elane_interface_type" length="50" />
-        <date name="token_date" verboseName="token时间" />
-    </fields>
-</model>

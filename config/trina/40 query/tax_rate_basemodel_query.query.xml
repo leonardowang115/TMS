@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="basemodel" name="tax_rate_basemodel_query" verboseName="税率基础数据" sql="tax_rate_basemodel_query.query_type = 'EXPENSE_TAXRATE'">
-    <item name="line" model="basemodel_line" localKey="id" referKey="basemodel_id"/>
-</query>

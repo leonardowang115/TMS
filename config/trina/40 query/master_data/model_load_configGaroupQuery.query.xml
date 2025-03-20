@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<groupQuery model="model_load_config" name="model_load_configGaroupQuery" verboseName="车辆装载配置车型汇总" sql="model_load_configGaroupQuery.domain_name = 'TRINA'" >
-    <group refer="equipment_group_xid"/>
-</groupQuery>

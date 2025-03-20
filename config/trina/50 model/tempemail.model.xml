@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="false" includeVersionField="false"
-  managed="true" dbTable="tempemail"  verboseName="做箱资料发邮件临时表">
-  <fields>
-    <string name="email_sender" verboseName="发件人"  length="500" primaryKey="true"/>
-  </fields>
-</model>

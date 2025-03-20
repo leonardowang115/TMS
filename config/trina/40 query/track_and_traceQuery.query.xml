@@ -1,2 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="ie_shipmentstatus" name="track_and_traceQuery" verboseName="运单事件" sql="track_and_traceQuery.status_code_gid  NOT IN ('') "  />

@@ -1,4 +1,0 @@
-<query name="checkbookmodel_lineQuery" model="checkbookmodel_line" >
-  <join fetch="shipment_refnum_value" localKey="shipment_id" model="shipment_refnum" name="shipment_refnum1" referKey="shipment_gid" title="销售类型" verboseName="sale_type"  />
-  <string length="150" name="sale_type" dbColumn= "(SELECT SHIPMENT_REFNUM_VALUE FROM SHIPMENT_REFNUM WHERE SHIPMENT_GID = shipment_with_costCn_hwQuery.shipment_gid AND SHIPMENT_REFNUM_QUAL_GID  = 'TRINA.SALE_TYPE')"  verboseName="SALE_TYPE"   />
-</query>

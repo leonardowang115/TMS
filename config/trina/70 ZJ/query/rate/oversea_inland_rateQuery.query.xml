@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="oversea_inland_rateQuery" model="oversea_inland_rate" sql="oversea_inland_rateQuery.execute_bu='支架'">
-  <string name="tax_rate1" dbColumn="(select ttb.sou3 from tri_tms_base_model ttb where ttb.query_type = 'COST_TYPE_FOR_ZHIJIA' and ttb.sou1 = '内陆运费' and rownum = 1)" />
-
-  <item name="line" model="oversea_inland_rate_line" localKey="rate_geo_gid" referKey="rate_geo_gid" title="费率明细"/>
-</query>

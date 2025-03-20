@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="location" name="whFactoryQuery" verboseName="whFactoryQuery" sql="whFactoryQuery.attribute5='仓库工厂' and whFactoryQuery.is_active='Y'">
-</query>

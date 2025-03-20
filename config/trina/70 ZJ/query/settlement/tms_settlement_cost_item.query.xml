@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tms_settlement" name="tms_settlement_cost_item" verboseName="结算单费用明细导出">
-    <item name="node" model="tms_settlement_cost" localKey="shipment_gid" referKey="shipment_gid"/>
-</query>

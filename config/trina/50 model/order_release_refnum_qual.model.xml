@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<model xmlns="http://logwire.com/schema/model" includeAuditFields="false" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="QUAL信息" dbTable="order_release_refnum_qual">
-    <fields>
-      <gid name="order_release_refnum_qual_gid" primaryKey="true" verboseName="qual_gid"/>
-      <xid name="order_release_refnum_qual_xid" verboseName="qual_xid"/>
-      <string name="order_release_refnum_qual_desc" length="120" verboseName="描述"/>
-    </fields>
-</model>

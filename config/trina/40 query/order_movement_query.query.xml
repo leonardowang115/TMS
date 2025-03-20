@@ -1,3 +1,0 @@
-<query name="order_movement_query" model="order_movement">
-    <join fetch="shipment_gid,attribute_number4,current_node" localKey="shipment_gid" model="shipment" name="sm" referKey="shipment_gid" title=""/>
-</query>

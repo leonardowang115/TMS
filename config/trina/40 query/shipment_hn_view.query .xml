@@ -1,4 +1,0 @@
-<query name="shipment_hn_view" model="shipment_hn_view" orderBy="erp_return" asc ="false"> 
-  <item name="shipment_hn_view" model="shipment_hn_view" localKey="checkbook_id" referKey="">
-    </item>
-</query>

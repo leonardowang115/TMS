@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="item_query" model="packaged_item" includeFields="item_gid,packaged_item_xid">
-    <join fetch="item_gid,attribute1" localKey="item_gid" model="item" name="item" referKey="item_gid"/>
-</query>
-

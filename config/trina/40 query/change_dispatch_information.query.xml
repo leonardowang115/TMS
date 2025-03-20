@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<query verboseName="change_dispatch_information" name="change_dispatch_information" model="bs_dispatch_change_log" xmlns="http://logwire.com/schema/query">
-    <join fetch="servprov_gid,attribute1,attribute12" localKey="shipment_gid" model="shipment" name="sp" referKey="shipment_gid" title="运单gid" />
-    <join fetch="location_xid" localKey="servprov_gid" model="location" name="lo" referKey="location_gid" title="" relation="sp"/>
-    <string name="shipment_xid" dbColumn="(CASE WHEN change_dispatch_information.shipment_gid IS NULL THEN '' ELSE REPLACE(change_dispatch_information.shipment_gid,'TRINA.','') END)"/>
-</query>

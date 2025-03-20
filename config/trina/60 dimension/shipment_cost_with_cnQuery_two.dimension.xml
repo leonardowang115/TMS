@@ -1,4 +1,0 @@
-
-<dimension verboseName="审批状态1" type="cascade" model="shipment">
-	<choice  name="user_defined4_icon_gid" dimension="shipment_cost_with_cnQuery"/>
-</dimension>

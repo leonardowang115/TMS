@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="自动调整之前负数对账单日志表">
-    <fields>
-        <string decimalPlaces="0" length="150" name="order_release_gid" nullable="true" primaryKey="true" verboseName="订单GID"/>
-        <string decimalPlaces="0" length="150" name="order_release_xid" nullable="true" primaryKey="false" verboseName="订单XID"/>
-        <string decimalPlaces="0" length="150" name="packaged_item_gid" nullable="true" primaryKey="false" verboseName="物料"/>
-    </fields>
-</model>
