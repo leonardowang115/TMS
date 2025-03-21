@@ -68,6 +68,9 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("carrier_id",row.carrier_id);//承运商
         oreMap.put("carrier",row.carrier);
         oreMap.put("cost_center",row.cost_center);//成本中心
+        oreMap.put("quarter",row.rr_quarter);
+        oreMap.put("arrange_date",row.arrange_date);
+        
         if(number==1){
             oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可； 
         }else{

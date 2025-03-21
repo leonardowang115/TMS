@@ -373,6 +373,7 @@
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_shipment_search.field.carrier"/>
         <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点" titleCode="layout.tm_zj_shipment_search.field.empty_container_address"/>
+        <field use="lw-list-label" width="135" name="early_pickup_date" title="要求提货日期" type="date" titleCode="layout.tm_zj_shipment_search.field.early_pickup_date"/>
         <field use="lw-list-label" width="135" name="local_etd" title="预计提货时间" type="date" titleCode="layout.tm_zj_shipment_search.field.local_etd"/>
         <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_zj_shipment_search.field.bl_no"/>
         <field use="lw-list-label" width="135" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_zj_shipment_search.field.booking_no"/>

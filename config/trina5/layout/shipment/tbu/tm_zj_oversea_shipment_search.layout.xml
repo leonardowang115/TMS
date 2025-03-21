@@ -457,6 +457,7 @@
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="120" name="equipment" title="箱型" titleCode="layout.tm_zj_oversea_shipment_search.field.equipment"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_oversea_shipment_search.field.carrier"/>
+         <field use="lw-list-label" width="135" name="early_pickup_date" title="要求提货日期" type="date" titleCode="layout.tm_zj_oversea_shipment_search.field.early_pickup_date"/>
         <field use="lw-list-label" width="135" name="local_etd" title="预计提货时间" type="date" titleCode="layout.tm_zj_oversea_shipment_search.field.local_etd"/>
         <field use="lw-list-label" width="135" name="expected_arrival_factory_time" title="预计到厂时间" titleCode="layout.tm_zj_oversea_shipment_search.field.expected_arrival_factory_time" type="date"/>
         <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点" titleCode="layout.tm_zj_oversea_shipment_search.field.empty_container_address"/>

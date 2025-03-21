@@ -27,6 +27,7 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
    if(row.execute_bu=="TBU"){
         //COPQ有默认值,不可能为空:1代表是;0代表否
         if(row.is_cq_pq == "1"){
+            var budgetNumber;
             //===判断成本中心是否为空，如果为空则取默认值
             if(common.isNullOrEmpty(row.cost_center)){  
                 //效验固定S0928是否维护基础数据
@@ -48,11 +49,13 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                     if(!common.isNullOrEmpty(acSet) && !common.isNullOrEmpty(obl.project_code)){
                             obl.budget_number=acSet+"_COPQ_"+obl.project_code+bmMap.get(row.cost_center);
                             obl.cost_center=row.cost_center;
+                            budgetNumber=obl.budget_number;
                     }
                 } 
             })
-            
+            row.put("budget_number",budgetNumber);//头上预算号 
         }else{
+            var budgetNumber;
             //COPQ为否的时候逻辑
             if(row.business_type=="售后业务"){
                 if(common.isNullOrEmpty(row.cost_center)){ 
@@ -73,6 +76,7 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                         if(!common.isNullOrEmpty(acSet)){
                                 obl.budget_number=acSet+bmMap.get(row.business_type+row.cost_center);//获取配载默认预算号
                                 obl.cost_center=row.cost_center;
+                                budgetNumber=obl.budget_number;
                         }
                     } 
                 })
@@ -97,6 +101,7 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                         if(!common.isNullOrEmpty(acSet)){
                                 obl.budget_number=acSet+bmMap.get(row.business_type+row.cost_center)
                                 obl.cost_center=row.cost_center;
+                                budgetNumber=obl.budget_number;
                         }
                     } 
                 })
@@ -129,11 +134,13 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                         if(!common.isNullOrEmpty(acSet) && !common.isNullOrEmpty(obl.project_code)){
                                 obl.budget_number=acSet+"_"+obl.project_code+bmMap.get(row.cost_center);
                                 obl.cost_center=row.cost_center;
+                                budgetNumber=obl.budget_number;
                         }
                     } 
                 })
               //===结束
             }
+            row.put("budget_number",budgetNumber);//头上预算号 
         }
 
     }
