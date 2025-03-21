@@ -430,6 +430,7 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_map.put("shipment_type","1")
     shipment_map.put("source_location_id",row.source_location_id)
     shipment_map.put("source_location_name",row.source_location_name)
+    shipment_map.put("source_location_description",row.source_location_description)
     shipment_map.put("dest_location_id",row.dest_location_id)
     shipment_map.put("dest_location_name",row.dest_location_name)
     shipment_map.put("port_of_source_location_id",row.port_of_source_location_id)
@@ -498,7 +499,7 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("project_id",row.project_id)
     shipment_map.put("project_name",row.project_name)
     shipment_map.put("project_code",row.project_code)
-    shipment_map.put("total_mw",row.total_mw)
+    shipment_map.put("total_mw",row.total_mw==null?row.project_size:row.total_mw);//项目容量
     shipment_map.put("pi_no",row.pi_no)
     shipment_map.put("sub_pi",row.sub_pi)
     shipment_map.put("supplier_id",row.supplier_id)
@@ -544,6 +545,9 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("quotation_form",row.quotation_form) //报价形式
     shipment_map.put("delivery_time",row.delivery_time) //货好时间
     shipment_map.put("data_source",row.data_source);//导入还是人工
+    shipment_map.put("sales_area",row.sales_area);//销售区域
+    shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
+    
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
      shipment_map.put("shipowner",row.shipowner);//船公司
@@ -784,6 +788,8 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
     shipment_map.put("multimodal_transport",row.multimodal_transport) //多式联运
     shipment_map.put("data_source",row.data_source) 
+    shipment_map.put("sales_area",row.sales_area);//销售区域
+    shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
    /* shipment_map.put("trailer_rate_id",row.trailer_rate_id)
     shipment_map.put("trailer_rate_name",row.trailer_rate_name)
     shipment_map.put("trailer_rate_label",row.trailer_rate_label)

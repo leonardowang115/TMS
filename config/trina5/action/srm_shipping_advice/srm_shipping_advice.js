@@ -949,6 +949,8 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
             pat.put("dest_supplier_id",aux.initial_supplier_id);//收货供应商
             pat.put("dest_supplier",aux.initial_supplier);//
             pat.put("id",null);
+            pat.put("equipment",null);//车型箱型置为空
+            pat.put("equipment_id",null);
           srmMap.putAll(pat);
         $.queryService.insert("tm_srm_packing", srmMap); 
         logger.info("srmMap.id=============="+srmMap.id)
@@ -1230,6 +1232,7 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
         oreMap.put("dest_location_name",adviceDate.dest_name);//收货地址NAME
         oreMap.put("dest_location_description",adviceDate.dest_detail);//收货点详细地址
         oreMap.put("project_size",adviceDate.project_size);//项目容量
+        oreMap.put("total_mw",adviceDate.project_size);//项目容量
         oreMap.put("inco_term",adviceDate.incoterm);//贸易条款
         oreMap.put("transport_mode",adviceDate.shipping_method);//运输方式
         oreMap.put("plan_arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
