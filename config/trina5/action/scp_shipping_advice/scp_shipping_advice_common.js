@@ -115,8 +115,7 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
 // 发货通知-自提车辆登记导入
 actions.scp_exw_truck_query_import = function($,namespace, request, response) {
     var rows = request.body.selectedRows
-    var error_msg = '';
-
+    var error_msg = '';   
     if (common.isNullOrEmpty(rows)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.scp_exw_truck_query_import.import_no_data");
     }
@@ -124,6 +123,9 @@ actions.scp_exw_truck_query_import = function($,namespace, request, response) {
     for (var i = 0; i < rows.length; i++) {
         var header = rows[i].header;
         sd_refer_id_list.add(header.shipping_advice_refer_id);
+        var lineLists=rows[i].line.rows //明细数据 
+        //司机新增方法
+        common.creat_driver_vehicle_import($, lineLists)
     }
     var head_check_list = $.queryService.select("tm_scp_shipping_advice").in("shipping_advice_refer_id",sd_refer_id_list).findAll("shipping_advice_refer_id","id");
     var true_gid_list = common.arrayList();
@@ -362,4 +364,55 @@ actions.change_tm_scp_change_status = function($,namespace, request, response) {
     }
     response.code = "none";
     response.message = "更新成功";
+}
+
+
+//新增车辆和司机信息导入公共方法
+common.creat_driver_vehicle_import=function ($, lineList) {
+    var truckList =common.arrayList();
+    var driverList =common.arrayList();
+    for (var i = 0; i < lineList.length; i++) {
+       var line = lineList[i];
+         //查询车辆信息是否存在
+        var truckCount = $.queryService.select("md_vehicle_query").eq("code",line.truck_no).eq("party_name",line.carrier_name).count();
+            if(truckCount==0){
+                var truckMap = common.hashMap();
+                    truckMap.put("code",line.truck_no);//车牌
+                    truckMap.put("name",line.truck_no);
+                    truckMap.put("party_id",line.carrier_id);
+                    truckMap.put("party_name",line.carrier_name);
+                    truckMap.put("cmbu","1");
+                    truckMap.put("tbu","1");
+                    truckMap.put("mmbu","1");
+                    truckMap.put("esbu","1");
+                    truckMap.put("is_active","1");
+                    truckMap.put("data_source","TMS");
+                    truckList.add(truckMap)
+            }  
+       
+        var driverCount = $.queryService.select("md_driver_query").eq("tel",line.driver_tel).eq("party_name",line.carrier_name).count();
+        if(driverCount==0){
+            var driverMap = common.hashMap();
+            driverMap.put("name",line.driver_name);//司机名称
+            driverMap.put("party_id",line.carrier_id);
+            driverMap.put("party_name",line.carrier_name);
+            driverMap.put("tel",line.driver_tel);//车牌
+            driverMap.put("cmbu","1");
+            driverMap.put("tbu","1");
+            driverMap.put("mmbu","1");
+            driverMap.put("esbu","1");
+            driverMap.put("type","driver");
+            driverMap.put("is_active","1");//
+            driverMap.put("data_source","TMS");
+            driverList.add(driverMap);
+        }
+       
+    }
+    logger.info("truckList==="+truckList.size())
+   if(truckList.size()>0){
+     $.queryService.batchInsert('md_facility', truckList);//车辆
+    }
+    if(driverList.size()>0){
+        $.queryService.batchInsert('md_player', driverList);//司机
+    }   
 }

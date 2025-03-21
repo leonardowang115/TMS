@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="tm_scp_shipping_advice" name="tm_sa_exw_truck_query" verboseName="tm_sa_exw_truck_query" sql="" >
-    <item name="line" model="sp_pickup_vehicle" localKey="id" referKey="shipping_advice_refer_id"/>
+    <item name="line" model="sp_pickup_vehicle" localKey="id" referKey="shipping_advice_refer_id">
+         <join fetch="id,code,name" name="carrier"  model="md_carrier_query" localKey="carrier_id" referKey="id" title="承运商"/>
+    </item>
 </query>
