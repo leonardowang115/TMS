@@ -49,7 +49,7 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                     if(!common.isNullOrEmpty(acSet) && !common.isNullOrEmpty(obl.project_code)){
                             obl.budget_number=acSet+"_COPQ_"+obl.project_code+bmMap.get(row.cost_center);
                             obl.cost_center=row.cost_center;
-                            budgetNumber=obl.budget_number;
+                            budgetNumber=acSet+"_COPQ_"+obl.project_code+bmMap.get(row.cost_center);
                     }
                 } 
             })
@@ -76,7 +76,7 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                         if(!common.isNullOrEmpty(acSet)){
                                 obl.budget_number=acSet+bmMap.get(row.business_type+row.cost_center);//获取配载默认预算号
                                 obl.cost_center=row.cost_center;
-                                budgetNumber=obl.budget_number;
+                                budgetNumber=acSet+bmMap.get(row.business_type+row.cost_center);
                         }
                     } 
                 })
@@ -101,7 +101,7 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                         if(!common.isNullOrEmpty(acSet)){
                                 obl.budget_number=acSet+bmMap.get(row.business_type+row.cost_center)
                                 obl.cost_center=row.cost_center;
-                                budgetNumber=obl.budget_number;
+                                budgetNumber=acSet+bmMap.get(row.business_type+row.cost_center)
                         }
                     } 
                 })
@@ -134,7 +134,7 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                         if(!common.isNullOrEmpty(acSet) && !common.isNullOrEmpty(obl.project_code)){
                                 obl.budget_number=acSet+"_"+obl.project_code+bmMap.get(row.cost_center);
                                 obl.cost_center=row.cost_center;
-                                budgetNumber=obl.budget_number;
+                                budgetNumber=acSet+"_"+obl.project_code+bmMap.get(row.cost_center);
                         }
                     } 
                 })
