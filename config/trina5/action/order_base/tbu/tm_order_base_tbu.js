@@ -26,9 +26,6 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("transport_mode",row.transport_mode);//运输方式
         oreMap.put("plan_arrange_date",row.plan_arrange_date);//放货日期（发运开始日期）
         oreMap.put("delivery_time",row.delivery_time);//货好日期（发运开始日期）
-        oreMap.put("supplier_id",row.supplier_id);//供应商ID
-        oreMap.put("supplier_name",row.supplier_name);//产品供应商
-        oreMap.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
         oreMap.put("is_cq_pq",row.is_cq_pq);//是否COPQ
         oreMap.put("is_free",row.is_free);//是否免费
         oreMap.put("execute_bu","TBU");//默认bo
@@ -70,7 +67,9 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("cost_center",row.cost_center);//成本中心
         oreMap.put("quarter",row.rr_quarter);
         oreMap.put("arrange_date",row.arrange_date);
-        
+        oreMap.put("budget_number",row.budget_number);
+        oreMap.put("cost_center_attribute",row.cost_center_attribute);//成本中心属性
+
         if(number==1){
             oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可； 
         }else{
@@ -135,6 +134,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
             lineMap.put("specification",aux.specification);//规格
             lineMap.put("cost_center",aux.cost_center);//成本中心
             lineMap.put("budget_number",aux.budget_number);//预算号
+            
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -167,6 +167,12 @@ common.tbu_base_create_release = function ($, row, dataList, number){
      upMap.put("source_location_id",sourceLocationId);//提货地址ID
      upMap.put("source_location_name",sourceLocationName);//提货地址NAME
      upMap.put("source_location_description",sourceDestination);//提货点详细地址
+     //查询供对应地址的供应商
+    var lcoationL =$.queryService.select("md_transportation_query").eq("id", sourceLocationId).findAll("cyz__id","cyz__name","cyz__full_name");
+    //取提货地址上对应的供应商
+     upMap.put("supplier_id",lcoationL.size()==0?"":lcoationL.get(0).cyz__id);
+     upMap.put("supplier_name",lcoationL.size()==0?"":lcoationL.get(0).cyz__name);//产品供应商
+     upMap.put("supplier_full_name",lcoationL.size()==0?"":lcoationL.get(0).cyz__full_name);//产品供应商全称
      upMap.put("srm_shipment_no",srmShipmentNo);//srm车次号
      upMap.put("srm_box_no",srmBoxNo);//虚拟箱号
      upMap.put("weight_per_pallets",weightPer);//单托重量

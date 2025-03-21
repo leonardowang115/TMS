@@ -498,7 +498,6 @@
         <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否COPQ" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.is_cq_pq_label"/>
         <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.total_actual_cost"/>
         <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.total_base_cost"/>
-        <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.currency"/>
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.supplier"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.carrier"/>
         <field use="lw-list-label" width="135" name="bl_no" title="委托书号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.bl_no"/>

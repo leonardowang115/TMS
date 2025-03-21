@@ -28,7 +28,6 @@
         <lw-text name="business_type" title="业务类型" titleCode="layout.tm_zj_oversea_shipment_page_for_carrier.field.business_type" colspan="6"  enabled="true" enabledByStatus="new"/>
         <lw-text name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_oversea_shipment_page_for_carrier.field.total_actual_cost" colspan="6"  enabled="true" enabledByStatus="new"/>
         <lw-text name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_oversea_shipment_page_for_carrier.field.total_base_cost" colspan="6"  enabled="true" enabledByStatus="new"/>
-        <lw-text name="currency" title="运费币值" titleCode="layout.tm_zj_oversea_shipment_page_for_carrier.field.currency" colspan="6"  enabled="true" enabledByStatus="new"/>
         <lw-text name="shipowner" title="船公司" titleCode="layout.tm_zj_oversea_shipment_page_for_carrier.field.shipowner" colspan="6"  enabled="true" enabledByStatus="new"/>
         <lw-text name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_shipment_page_for_carrier.field.supplier_name" colspan="6"  enabled="true" enabledByStatus="new"/>
         <lw-text name="carrier" title="承运商" titleCode="layout.tm_zj_oversea_shipment_page_for_carrier.field.carrier" colspan="6"  enabled="true" enabledByStatus="new"/>

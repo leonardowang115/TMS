@@ -2333,7 +2333,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         shipment_unreleased_qty+=row.unreleased_qty
         logmsg("====明细总功率为"+total_power)
         //运输订单信息
-        var orrs=$.queryService.select("tm_order_release").eq("order_base_id",row.order_base_id).findAll("total_mw","qty","customer_name","pi_no","early_pickup_date","order_no")
+        var orrs=$.queryService.select("tm_order_release").eq("order_base_id",row.order_base_id).findAll("total_mw","qty","customer_name","pi_no","early_pickup_date","order_no","id")
         if (orrs.length){
             $.queryService.createUpdate("tm_order_release").eq("order_base_id",row.order_base_id).set("total_mw",orrs[0].total_mw+total_power).set("qty",orrs[0].qty+row.unreleased_qty).update()
         }else{
@@ -2355,7 +2355,12 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         /*构造运单明细*/
         var insert_map=common.hashMap()
         insert_map.put("order_base_line_id",row.id)
+        insert_map.put("order_base_line_no",row.order_base_line_no)
+        insert_map.put("shipment_id",shipment.id)
+        insert_map.put("shipment_no",shipment_no)
         insert_map.put("lot_no",row.lot_no)
+        insert_map.put("gpi",row.gpi_no)
+        insert_map.put("new_ac_set",row.new_ac_set)
         insert_map.put("qty",row.unreleased_qty)
         insert_map.put("pallets",row.unreleased_pallets)
         insert_map.put("product_id",row.product_id)
@@ -2374,6 +2379,24 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         }else{
             insert_map.put("source_location_id",row.source_location_id)
             insert_map.put("dest_location_id",row.dest_location_id)
+        }
+        if(!common.isNullOrEmpty(insert_map.source_location_id)){
+            var location_list=$.queryService.select("md_location").eq("id",insert_map.source_location_id).findAll();
+            insert_map.put("source_location_country",location_list[0].country)
+            insert_map.put("source_location_name",location_list[0].name)
+            insert_map.put("source_location_province",location_list[0].province)
+            insert_map.put("source_location_city",location_list[0].city)
+            insert_map.put("source_location_district",location_list[0].district)
+            insert_map.put("source_location_description",location_list[0].description)
+        }
+        if(!common.isNullOrEmpty(insert_map.dest_location_id)){
+            var location_list=$.queryService.select("md_location").eq("id",insert_map.dest_location_id).findAll();
+            insert_map.put("dest_location_name",location_list[0].name)
+            insert_map.put("dest_location_country",location_list[0].country)
+            insert_map.put("dest_location_province",location_list[0].province)
+            insert_map.put("dest_location_city",location_list[0].city)
+            insert_map.put("dest_location_district",location_list[0].district)
+            insert_map.put("dest_location_description",location_list[0].description)
         }
         insert_map.put("insert_date",$.now())
         insert_map.put("insert_user",$.userName)
@@ -2395,22 +2418,30 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         var orl_map=common.hashMap()
         logmsg("=====此时row为"+common.toJson(row))
         var length=0
-        var lengths=$.queryService.select("tm_order_release_line").eq("order_base_id",ob.id).findAll()
+        var lengths=$.queryService.select("tm_order_release_line").eq("order_release_id",orrs[0].id).findAll("id")
         if (lengths.length){
             length=lengths.length
         }
         length+=count
-        var order_release_line_xid = orrs[0].order_no + '-' + common.PrefixInteger(length+1,3);
-        orl_map.put("order_release_line_no",order_release_line_xid)
+        var order_release_line_no = orrs[0].order_no + '-' + common.PrefixInteger(length+1,5);
+        orl_map.put("order_line_no",order_release_line_no)
+        insert_map.put("shipment_line_no",shipment.shipment_no+"-"+common.PrefixInteger(length+1,5))
         orl_map.put("order_release_id",orrs[0].id)
-        orl_map.put("order_base_line_id",row.order_base_line_id)
+        orl_map.put("order_no",orrs[0].order_no)
+        orl_map.put("order_base_line_id",row.id)
         orl_map.put("order_base_line_no",row.order_base_line_no)
+        orl_map.put("shipping_advice_refer_id",row.shipping_advice_refer_id)
+        orl_map.put("shipping_advice_line_no",row.shipping_advice_line_no)
         orl_map.put("free_qty",row.free_qty)
         orl_map.put("weight",row.weight_per_pallet)
         orl_map.put("volume",row.volume_per_pallet)
         orl_map.put("pallets",row.unreleased_pallets)
         orl_map.put("qty",row.unreleased_qty)
         orl_map.put("lot_no",row.lot_no)
+        orl_map.put("product_id",row.product_id)
+        orl_map.put("product_name",row.product_name)
+        orl_map.put("product_code",row.product_code)
+        orl_map.put("product_type",row.product_type)
         orl_map.put("power",(_isNullOrEmpty(row.power) ? 0 : row.power))
         orl_map.put("insert_user",$.userName)
         orl_map.put("reservoir_area",row.reservoir_area)
@@ -2419,6 +2450,37 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         orl_map.put("warehouse_id",row.warehouse_id)
         orl_map.put("warehouse_name",row.warehouse_name)
         orl_map.put("warehouse_code",row.warehouse_code)
+        if (shipment.shipment_type=='3'){
+            orl_map.put("source_location_id",ob.port_of_source_location_id)
+            orl_map.put("dest_location_id",ob.port_of_dest_location_id)
+        }else if(shipment.shipment_type=='4'){
+            orl_map.put("source_location_id",ob.port_of_dest_location_id)
+            orl_map.put("dest_location_id",row.dest_location_id)
+        }else if(shipment.shipment_type=='2'){
+            orl_map.put("source_location_id",row.source_location_id)
+            orl_map.put("dest_location_id",ob.port_of_source_location_id)
+        }else{
+            orl_map.put("source_location_id",row.source_location_id)
+            orl_map.put("dest_location_id",row.dest_location_id)
+        }
+        if(!common.isNullOrEmpty(orl_map.source_location_id)){
+            var location_list=$.queryService.select("md_location").eq("id",orl_map.source_location_id).findAll();
+            orl_map.put("source_location_country",location_list[0].country)
+            orl_map.put("source_location_name",location_list[0].name)
+            orl_map.put("source_location_province",location_list[0].province)
+            orl_map.put("source_location_city",location_list[0].city)
+            orl_map.put("source_location_district",location_list[0].district)
+            orl_map.put("source_location_description",location_list[0].description)
+        }
+        if(!common.isNullOrEmpty(orl_map.dest_location_id)){
+            var location_list=$.queryService.select("md_location").eq("id",orl_map.dest_location_id).findAll();
+            orl_map.put("dest_location_name",location_list[0].name)
+            orl_map.put("dest_location_country",location_list[0].country)
+            orl_map.put("dest_location_province",location_list[0].province)
+            orl_map.put("dest_location_city",location_list[0].city)
+            orl_map.put("dest_location_district",location_list[0].district)
+            orl_map.put("dest_location_description",location_list[0].description)
+        }
         orl_list.add(orl_map)
         index_i++
         count++

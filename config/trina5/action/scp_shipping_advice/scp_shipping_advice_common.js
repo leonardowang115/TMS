@@ -416,3 +416,203 @@ common.creat_driver_vehicle_import=function ($, lineList) {
         $.queryService.batchInsert('md_player', driverList);//司机
     }   
 }
+// 添加至基础订单-打开panel
+actions.tm_add_to_order_base_open_panel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("===进来的rows"+common.toJson(rows))
+    var map = common.hashMap();
+    var port = '';
+    var port_id = '';
+    for (var i = 0; i < rows.length; i++) {
+        if (!common.isNullOrEmpty(rows[i].port_of_dest_location_name)) {
+            port = rows[i].port_of_dest_location_name;
+            port_id = rows[i].port_of_dest_location_id;
+            break;
+        }
+    }
+    map.put("port_of_dest_location_name",port);
+    map.put("port_of_dest_location_id",port_id);
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'add_to_order_base_panel',
+        'value': map
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'add_to_order_base_panel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+//scp发货通知-添加至基础订单
+actions.tm_add_to_order_base = function($,namespace, request, response) {
+    var aux = request.body.aux.add_to_order_base_panel
+    var rows = request.body.aux.rows;
+
+    if (common.isNullOrEmpty(aux.order_base_no)) {
+        throw '请先选择基础订单'
+    }
+
+    var port_of_dest_location_name = aux.port_of_dest_location_name;
+    var port_of_dest_location_id = aux.port_of_dest_location_id
+
+    var update_list=common.arrayList()
+    var shipping_advice_id_list=common.arrayList()
+    var shipping_advice_id_version_map=common.hashMap()
+    var order_type=null
+    var customer=null
+    var ob=$.queryService.select("tm_order_base").eq("order_base_no",aux.order_base_no).findAll()[0]
+    var obl_lines=$.queryService.select("tm_order_base_line").eq("order_base_id",ob.id).findAll()
+    var number=obl_lines.length
+    var count=0
+    logmsg("=======基础订单明细为"+common.toJson(obl_lines))
+    obl_lines.forEach(function (line) {
+        if (line.scp_deleted=='Y'){
+            count++
+        }
+    })
+    if (count==number){
+        logmsg("=====需要更新发货通知gid")
+        //表示此基础订单下的明细已经全部有删除标识,发货通知gid用新添加的明细的发货通知gid
+        $.queryService.createUpdate("tm_order_base").eq("order_base_no", aux.order_base_no)
+            .set("shipping_advice_id", rows[0].id).update()
+    }
+    rows.forEach(function (row) {
+        if (!common.isNullOrEmpty(port_of_dest_location_name)) {
+            row.port_of_dest_location_name = port_of_dest_location_name;
+            row.port_of_dest_location_id = port_of_dest_location_id;
+        }
+        //1.校验发货通知明细是否可以发放
+        //基础订单及其明细信息
+        if (row.scp_deleted=='Y'){
+            throw row.shipping_advice_line_no+"已有删除标记,不能添加至基础订单"
+        }
+        var shipping_advice_and_lines=$.queryService.select("tm_scp_shipping_advice_query").eq("id",row.shipping_advice_id).findAll("order_type","customer")[0]
+        check_shipping_advice_to_order_base($,row,ob,shipping_advice_and_lines)
+        order_type=shipping_advice_and_lines.order_type
+        customer=shipping_advice_and_lines.customer
+        //计算发放托盘数
+        var line_split = common.hashMap();
+        for (var key in row) {
+            line_split.put(key,row.get(key))
+        }
+        //
+        if (!common.isNullOrEmpty(line_split.unreleased_pallets) && !common.isNullOrEmpty(line_split.qty_per_pallet) && line_split.unreleased_pallets>0 && line_split.qty_per_pallet>0) {
+            logmsg("============row==========" + row)
+            logmsg("============row.pallets======1====" + row.pallets)
+            logmsg("============row.unreleased_pallets======1====" + row.unreleased_pallets)
+            logmsg("============row.released_pallets======1====" + row.released_pallets)
+            // 23-02-21 gaoyang 每托片数/托数/未发放托盘数不为空且大于0
+            var multiple = Math.ceil(parseInt(line_split.unreleased_qty.toString())/parseInt(line_split.qty_per_pallet.toString())) //倍数-向上取整
+            if (multiple >= line_split.unreleased_pallets) {
+                // 若算出的托数，大于等于未发放托数，则托数全部发放
+                row.unreleased_pallets = 0;
+                row.released_pallets = line_split.pallets;
+            }else {
+                // 若算出的托数，小于未发放托数，则按倍数发放托数
+                line_split.unreleased_pallets = multiple;
+                row.unreleased_pallets = line_split.unreleased_pallets-multiple;
+                row.released_pallets = line_split.released_pallets+multiple;
+            }
+        }
+        logmsg("============row.pallets======2====" + row.pallets)
+        logmsg("============row.unreleased_pallets======2====" + row.unreleased_pallets)
+        logmsg("============row.released_pallets======2====" + row.released_pallets)
+
+        var release_list = common.arrayList();
+        release_list.add(line_split)
+        common.scpCreateOrderBaseLine($,release_list,aux.order_base_no,order_type,customer,number);
+        //2.发货通知明细数据更新
+        row.released_qty+=row.unreleased_qty
+        row.unreleased_qty=row.qty-row.released_qty
+        update_list.add(row)
+        //4.添加发货通知gid列表
+        shipping_advice_id_list.add("'"+row.shipping_advice_id+"'")
+        shipping_advice_id_version_map.put(row.shipping_advice_id,row.version)
+    })
+    //插入基础订单明细
+    //批量更新发货通知明细
+    if (update_list.length>0){
+        $.queryService.batchUpdate("tm_scp_shipping_advice_line", update_list,"released_qty","unreleased_qty","released_pallets","unreleased_pallets")
+    }
+    //基础订单头处理
+    var sql="select order_base_id,sum(qty) qty ,sum(released_qty) released_qty,sum(unreleased_qty) unreleased_qty,sum(qty*power) power,sum(free_qty) free_qty,sum(pallets) pallets " +
+        "from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id = '"+ob.id+ "' group by order_base_id"
+    var datas=$.queryService.jdbcTemplate.queryForList(sql);
+    update_list.clear()
+    datas.forEach(function (data) {
+        data.id=data.order_base_id
+        data.version=ob.version
+        if (data.qty.toString()==0){
+            //订单全部回退，删除此订单
+            $.queryService.delete("tm_order_base_query").eq(data.order_base_id).execute()
+        }else if(data.qty.toString()>0){
+            //没有全部回退
+            if (data.qty.toString()==data.released_qty.toString()){
+                //更新状态为全部发放
+                data.status='released'
+            }else if((parseFloat(data.released_qty.toString())<parseFloat(data.qty.toString())) && data.released_qty.toString()>0){
+                data.status='partial_released'
+            }else if(data.released_qty.toString()==0){
+                data.status='new'
+            }
+            data.total_mw = common.isNullOrEmpty(data.power) ? 0 : (data.power/1000000).toFixed(4);
+            update_list.add(data)
+        }
+    })
+    //没有被删除，统一更新状态、总功率和总数量
+    if (update_list.length>0) {
+        $.queryService.batchUpdate("tm_order_base", update_list, "status", 'qty', 'total_mw', 'power', 'pallets', "free_qty");
+    }
+    update_list.clear()
+    //发货通知头处理
+    sql="select shipping_advice_id,sum(qty) qty ,sum(released_qty) released_qty,sum(unreleased_qty) unreleased_qty " +
+        "from tri_tm_scp_shipping_advice_line where scp_deleted!='Y' and shipping_advice_id in "+shipping_advice_id_list.toString().replace("[","(").replace("]",")")+ " group by shipping_advice_id"
+    datas=$.queryService.jdbcTemplate.queryForList(sql);
+    datas.forEach(function (data) {
+        data.id=data.shipping_advice_id
+        data.version=shipping_advice_id_version_map.get(data.shipping_advice_id)
+        if (data.released_qty.toString()==0){
+            data.status='release_cancel'
+        }else if(data.released_qty.toString()>0 && (parseFloat(data.released_qty.toString())<parseFloat(data.qty.toString()))){
+            data.status='partial_released'
+        }else if(data.released_qty.toString()==data.qty.toString()){
+            data.status='released'
+        }
+        update_list.add(data)
+    })
+    //统一更新发货通知状态
+    if (update_list.length>0) {
+        $.queryService.batchUpdate("tm_scp_shipping_advice", update_list, "status",'released_qty','unreleased_qty')
+    }
+    response.code = "none";
+    response.message = "添加成功";
+}
+//校验发货通知明细是否可以发放
+function check_shipping_advice_to_order_base($,row,order_base_and_lines,shipping_advice_and_lines) {
+    //发货通知及其明细
+    if(common.isNullOrEmpty(shipping_advice_and_lines.order_type)){
+        throw '发货通知订单类型为空，请检查;'
+    }else{
+        if (!shipping_advice_and_lines.order_type.equals(order_base_and_lines.order_type)){
+            throw '发货通知订单类型和基础订单订单类型不一致，请检查;'
+        }
+    }
+    if (row.inco_term=='EXW'){
+        throw '贸易条款为EXW不能发放;'
+    }else if(!row.inco_term==order_base_and_lines.inco_term){
+        throw '贸易条款和基础订单的贸易条款不一致，请检查;'
+    }
+    logmsg("=========row=======" + row);
+    logmsg("=========row.destination_port_gid=======" + row.port_of_dest_location_name);
+    logmsg("=========order_base_and_lines=======" + order_base_and_lines);
+    logmsg("=========order_base_and_lines.port_of_dis_location_gid=======" + order_base_and_lines.port_of_dest_location_name);
+    if (shipping_advice_and_lines.order_type.indexOf("国际")>=0 && row.port_of_dest_location_name!=order_base_and_lines.port_of_dest_location_name){
+        throw '发货通知订单类型为国际,发货通知明细和基础订单的目的港不一致;'
+    }
+    if (common.isNullOrEmpty(row.unreleased_qty) ||row.unreleased_qty<=0){
+        throw '发放数量大于0才可以发放'
+    }
+    if ((row.unreleased_qty+row.released_qty)>row.qty){
+        throw '填写的发放数量不能大于未发放数量'
+    }
+}

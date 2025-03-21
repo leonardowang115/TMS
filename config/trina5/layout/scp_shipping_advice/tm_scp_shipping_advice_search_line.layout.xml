@@ -6,7 +6,23 @@
                 <restriction shipping_advice_id.in.1="!var a= $$.tm_scp_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细1的gid=====',b);console.log('$$bbb=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
+                <button title="添加至基础订单" use="lw-button" event="action" action="tm_add_to_order_base_open_panel" dialogSize="small">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_scp_shipping_advice_search_head.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.order_type.indexOf("国际")>=0) {
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                    </attribute>
 
+                </button>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false">
                 <attribute name="rowStyleJs">
