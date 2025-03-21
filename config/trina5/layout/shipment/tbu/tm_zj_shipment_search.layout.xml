@@ -368,7 +368,6 @@
         <field use="lw-list-label" width="135" name="business_type" title="业务类型" titleCode="layout.tm_zj_shipment_search.field.business_type"/>
         <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_shipment_search.field.total_actual_cost"/>
         <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_shipment_search.field.total_base_cost"/>
-        <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_zj_shipment_search.field.currency"/>
         <field use="lw-list-label" width="135" name="shipowner" title="船公司" titleCode="layout.tm_zj_shipment_search.field.shipowner"/>
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_shipment_search.field.carrier"/>
