@@ -30,14 +30,16 @@ common.getMdLocationDataFrom4Sys = function($, locNameList){
       }
     }
 
+    // logmsg("=====1111=====mdLocationDataMap======" + mdLocationDataMap);
     if (noDataLocNameList1.length > 0) {
       var mdLocationPortDataMap = common.getMdLocationPortDataFrom4Sys($, noDataLocNameList1);
       for (var key in mdLocationPortDataMap) {
-        mdLocationDataMap.put(key, mdLocationPortDataMap);
+        mdLocationDataMap.put(key, mdLocationPortDataMap.get(key));
       }
     }
   }
 
+  // logmsg("=====2222=====mdLocationDataMap======" + mdLocationDataMap);
   return mdLocationDataMap;
 }
 
@@ -48,6 +50,7 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
   if (portNameList.length > 0) {
     var mdLocPortData = $.queryService.select("md_location").in("original_name", portNameList).eq("type", "port").findAll();
     for (var i = 0; i < portNameList.length; i++) {
+      // logmsg("==========portNameList[i]======" + portNameList[i]);
       var flag = true;
       for (var j = 0; j < mdLocPortData.length; j++) {
         if (portNameList[i] == mdLocPortData[j].original_name) {
@@ -68,6 +71,7 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
     }
   }
 
+  // logmsg("==========mdLocationPortDataMap======" + mdLocationPortDataMap);
   return mdLocationPortDataMap;
 }
 
