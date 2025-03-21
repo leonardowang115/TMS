@@ -419,6 +419,7 @@ common.creat_driver_vehicle_import=function ($, lineList) {
 // 添加至基础订单-打开panel
 actions.tm_add_to_order_base_open_panel = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
+    logmsg("===进来的rows"+common.toJson(rows))
     var map = common.hashMap();
     var port = '';
     var port_id = '';
@@ -456,6 +457,7 @@ actions.tm_add_to_order_base = function($,namespace, request, response) {
 
     var update_list=common.arrayList()
     var shipping_advice_id_list=common.arrayList()
+    var shipping_advice_id_version_map=common.hashMap()
     var order_type=null
     var customer=null
     var ob=$.queryService.select("tm_order_base").eq("order_base_no",aux.order_base_no).findAll()[0]
@@ -525,6 +527,7 @@ actions.tm_add_to_order_base = function($,namespace, request, response) {
         update_list.add(row)
         //4.添加发货通知gid列表
         shipping_advice_id_list.add("'"+row.shipping_advice_id+"'")
+        shipping_advice_id_version_map.put(row.shipping_advice_id,row.version)
     })
     //插入基础订单明细
     //批量更新发货通知明细
@@ -537,6 +540,8 @@ actions.tm_add_to_order_base = function($,namespace, request, response) {
     var datas=$.queryService.jdbcTemplate.queryForList(sql);
     update_list.clear()
     datas.forEach(function (data) {
+        data.id=data.order_base_id
+        data.version=ob.version
         if (data.qty.toString()==0){
             //订单全部回退，删除此订单
             $.queryService.delete("tm_order_base_query").eq(data.order_base_id).execute()
@@ -550,7 +555,7 @@ actions.tm_add_to_order_base = function($,namespace, request, response) {
             }else if(data.released_qty.toString()==0){
                 data.status='new'
             }
-            data.total_mw = scpStrIsNullOrEmpty(data.power) ? 0 : (data.power/1000000).toFixed(4);
+            data.total_mw = common.isNullOrEmpty(data.power) ? 0 : (data.power/1000000).toFixed(4);
             update_list.add(data)
         }
     })
@@ -564,6 +569,8 @@ actions.tm_add_to_order_base = function($,namespace, request, response) {
         "from tri_tm_scp_shipping_advice_line where scp_deleted!='Y' and shipping_advice_id in "+shipping_advice_id_list.toString().replace("[","(").replace("]",")")+ " group by shipping_advice_id"
     datas=$.queryService.jdbcTemplate.queryForList(sql);
     datas.forEach(function (data) {
+        data.id=data.shipping_advice_id
+        data.version=shipping_advice_id_version_map.get(data.shipping_advice_id)
         if (data.released_qty.toString()==0){
             data.status='release_cancel'
         }else if(data.released_qty.toString()>0 && (parseFloat(data.released_qty.toString())<parseFloat(data.qty.toString()))){
