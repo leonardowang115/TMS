@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="report_unnormal_cost" managed="false" verboseName="异常费用报表">
+    <fields>
+        <integer  	name="rn" nullable="false" primaryKey="true" verboseName="rownum"/>
+        <string 	name ="shipment_no" 	length="255" 	verboseName = "运单号"/>
+        <string 	name ="booking_no"		length="300" 	verboseName = "托书号"/>
+        <string 	name ="order_type" 		length="200" 	verboseName = "类型"/>
+        <string   name ="carrier" 	  	length="100" 	verboseName = "承运商"/>
+        <string 	name ="equipment" 		length="190" 	verboseName = "车型"/>
+        <string 	name ="rate_item" 		length="255" 	verboseName = "费用类型"/>
+        <string 	name ="cost_remark" 			length="255" 	verboseName = "说明"/>
+        <string 	name ="currency" 		length="120" 	verboseName = "币种"/>
+        <decimal 	name ="cost" 			length="200" 	verboseName = "金额" decimalPlaces="3" maxDigits="10"/>
+        <dateTime 	name="bill_date" 						verboseName = "运单创建日期"/>
+        <dateTime 	name="cost_date" 						verboseName = "费用创建日期"/>
+        <dateTime 	name="log_audit_date" 						verboseName = "物流审核时间"/>
+        <string 	name ="pi_no" 		length="700" 	verboseName = "PI号"/>
+        <string name="sales_area" verboseName="销售区域" length="130" />
+        <string name="settlement_stage" verboseName="结算状态" length="130"/>
+        <string name="clearing_company" verboseName="结算公司" length="180"/>
+        <string name="cost_center" verboseName="成本中心" length="130"/>
+    </fields>
+</model>
