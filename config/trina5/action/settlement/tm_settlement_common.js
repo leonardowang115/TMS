@@ -60,7 +60,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
     }
 
     // 2、更新数据
-    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.SER_AUDIT").eq("execute_bu","TBU").findAll();
+    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.SER_AUDIT").findAll();
     if (checkList.length == shipment_no_list.length) {
         $.queryService.createUpdate("tm_settlement").in("shipment_no",shipment_no_list)
             .set("audit_status", "TRINA.SH_SERV_APPROVED")
@@ -204,7 +204,7 @@ actions.tm_log_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
     }
     //更新
-    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.LOG_AUDIT").eq("execute_bu","TBU").findAll();
+    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.LOG_AUDIT").findAll();
     if (checkList.length == shipment_no_ist.length){
         $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date")
         if (updateCusNoList.length > 0) {
@@ -323,7 +323,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
     }
     // 1.3、校验勾选数据是否全部为单证关务处理阶段
-    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.CUSTOMOS_AUDIT").eq("execute_bu","TBU").findAll();
+    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.CUSTOMOS_AUDIT").findAll();
     if (checkList.length == shipment_no_ist.length) {
         // 2、批量更新
         $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","cus_audit_user","cus_audit_date");
@@ -458,7 +458,7 @@ actions.tm_fin1_audit = function($,namespace,request,response){
             }
         }
         // 1.3、校验勾选数据是否全部为一级财务处理阶段
-        var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.FIN1_AUDIT").eq("execute_bu","TBU").findAll();
+        var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.FIN1_AUDIT").findAll();
         if (checkList.length == shipment_no_list.length) {
             if (status==1) {
                 // 3、校验费用明细的会计科目、ERP费用类型是否全部不为空
@@ -515,7 +515,7 @@ actions.tm_fin1_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
     }
     //进行更新
-    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.FIN1_AUDIT").eq("execute_bu","TBU").findAll();
+    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.FIN1_AUDIT").findAll();
     if (checkList.length == shipment_no_list.length) {
         $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","fin1_audit_user","fin1_audit_date","clearing_company_erpid")
         if(pur_audit_no_list.length>0){
@@ -609,7 +609,7 @@ actions.tm_pur_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
     }
     // 1.3、校验勾选数据是否全部为采购处理阶段
-    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.PUR_AUDIT").eq("execute_bu","TBU").findAll();
+    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.PUR_AUDIT").findAll();
     if (checkList.length == shipment_no_list.length) {
         // 2、批量更新
         $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","pur_audit_user","pur_audit_date");
@@ -703,7 +703,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
     }
     // 1.3、校验勾选数据是否全部为二级财务处理阶段
-    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.FIN_AUDIT").eq("execute_bu","TBU").findAll();
+    var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).eq("settlement_stage","TRINA.FIN_AUDIT").findAll();
     if (checkList.length == shipment_no_list.length) {
         // 2、批量更新
         $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","fin_audit_user","fin_audit_date");
