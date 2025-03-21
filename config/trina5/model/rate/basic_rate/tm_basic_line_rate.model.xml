@@ -22,5 +22,6 @@
     <choice choicesCategory="pricing_method" length="200" name="custom_arg1" titleCode="model.tm_basic_line_rate.custom_arg1" nullable="true" primaryKey="false" verboseName="计价方式1"/>
     <string length="200" name="code" titleCode="model.tm_basic_line_rate.code" nullable="true" primaryKey="false" verboseName="类型和箱型"/>
 
+    <decimal maxDigits="15" name="old_sys_id" nullable="true" primaryKey="false" verboseName="老系统ID"/>
   </fields>
 </model>

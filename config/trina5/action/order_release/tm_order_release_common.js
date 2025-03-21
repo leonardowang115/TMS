@@ -1,6 +1,7 @@
 function logmsg(msg) {
     common.getLogger("**********tm_order_release_common.js**********").info(msg);
 }
+var Collectors = Java.type("java.util.stream.Collectors");
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
 var _isNullOrEmpty = function(obj) {
     if (typeof(obj) == "undefined") {
@@ -1298,7 +1299,10 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment){
     }
     if(shipment.execute_bu=='CMBU' && shipment.order_type.indexOf("国际")>=0){
         //组件国际业务,运单明细要获取交易路径并且更新账套
-        common.get_transpath_and_ac_set($,shipment)
+        var task = $.newTaskContext('get_transpath_and_ac_set_task')
+        var args=[]
+        args[0]=shipment
+        $.task(task, args)
     }
      
 }
@@ -1422,8 +1426,9 @@ common.get_transpath_and_ac_set=function ($,shipment){
                     "pomPi",key
                 )
                 //调用获取交易路径
+                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
                 var result=adapterProtocolService.output(null, "get_erp_sales_path", attribute_map);
-                logmsg("==返回结果为"+result)
+                logmsg("==获取交易路径返回结果为"+result)
                 result=JSON.parse(result)
                 if(result.bizcode==10000){
                     //表示接收成功
@@ -1434,7 +1439,7 @@ common.get_transpath_and_ac_set=function ($,shipment){
                     logmsg("====返回的销售路径为"+result.data.xpathName)
                     if(!common.isNullOrEmpty(result.data.xpathName)){
                         var ac_set=common.get_ac_set_by_trans_path($,result.data.xpathName,result.data.xfactoryFob,result.data.xfob,shipment)
-                        if(common.isNullOrEmpty){
+                        if(common.isNullOrEmpty(ac_set)){
                             $.queryService.createUpdate("tm_shipment_line").in("id",spl_id_list).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).update()
                         }else{
                             $.queryService.createUpdate("tm_shipment_line").in("id",spl_id_list).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).set("new_ac_set",ac_set).update()
@@ -1507,4 +1512,13 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
     }
     return return_ac_set
 
+}
+/*异步获取交易路径接口*/
+tasks.get_transpath_and_ac_set_task = function ($, taskContext, args) {
+    var shipment=args[0]
+    try {
+        common.get_transpath_and_ac_set($,shipment)
+    } catch (e) {
+        logmsg("获取交易路径报错为"+e)
+    }
 }

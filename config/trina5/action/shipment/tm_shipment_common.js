@@ -1989,3 +1989,22 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
         $.queryService.batchInsert('md_player', driverList);//司机
     }   
 }
+//运单-获取交易路径
+actions.tm_get_sales_path = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var error_message=""
+    try {
+        common.get_transpath_and_ac_set($, rows[0])
+    } catch (e) {
+        error_message=e
+    }
+    logmsg("===========message为"+error_message)
+    if (common.isNullOrEmpty(error_message)){
+        response.code = "none";
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.success")
+    }else{
+        response.message = error_message
+        response.messageType = 'error'
+    }
+
+}
