@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="receipt_management" managed="false" verboseName="回单管理报表">
+    <fields>
+        <string	name ="pod_no"   	 length="300"  primaryKey="true"	verboseName = "回单号"/>
+        <choice choicesCategory="POD收集状态" decimalPlaces="0" defaultValue="0" length="200" name="pod_status" nullable="true" primaryKey="false" verboseName="POD Status">
+            <helpText>已收集/未收集</helpText>
+        </choice>
+        <choice choicesCategory="pod类型" decimalPlaces="0" length="200" name="pod_type" nullable="true" primaryKey="false" verboseName="POD Type">
+            <helpText>国内货单/海外提单</helpText>
+        </choice>
+        <string	name ="servprov_name"		     length="300" 	verboseName = "承运商"/>
+        <string	name ="local_ata"	  	 length="300" 	verboseName = "实际到达"/>
+        <string	name ="source_location_name"		     length="300" 	verboseName = "始发地"/>
+        <string	name ="dest_location_name"      length="300" 	verboseName = "目的地"/>
+        <string	name ="booking_no" 		   length="300" 	verboseName = "订舱/托书号"/>
+        <string	name ="pi_no" 		   length="300" 	verboseName = "PI"/>
+        <string	name ="truck_no" 		   length="300" 	verboseName = "车牌号"/>
+        <string	name ="container_no" 			     length="300" 	verboseName = "集装箱号"/>
+        <string	name ="equipment" 		     length="300" 	verboseName = "运输工具"/>
+        <string	name ="shipment_no" 		     length="300" 	verboseName = "运单号"/>
+        <string name ="pod_count" 			       length="300" 	verboseName = "回单数量"/>
+        <string name ="sign_qty" 			       length="300" 	verboseName = "实际签收数量"/>
+        <string name ="order_type" 			       length="300" 	verboseName = "订单类型"/>
+        <string name ="channel" 			       length="300" 	verboseName = "销售类型"/>
+        <string	name ="image_group"   length="300" 	verboseName = "图片"/>
+        <string name ="sf_status"        length="300"   verboseName="接口状态"  />
+        <string name ="sf_return" length="300"   verboseName="SF接口返回信息" />
+        <string name ="insert_user"      length="300"   verboseName="创建人" />
+        <dateTime name ="lp_insert_date"      length="300"   verboseName="创建日期" />
+        <string 	name ="update_user"      length="300" 	verboseName = "更新人"/>
+        <dateTime	name ="update_date"      length="300" 	verboseName = "更新日期"/>
+        <dateTime	name ="event_date" 			     length="300" 	verboseName = "签收日期"/>
+        <dateTime 	name ="ie_insert_date" 		     length="300" 	verboseName = "上传日期"/>
+        <string	name ="time_difference" 		 length="300" 	verboseName = "时间差"/>
+        <dateTime 	name ="insert_date" 		     length="300" 	verboseName = "运单创建日期"/>
+
+
+    </fields>
+</model>
