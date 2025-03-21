@@ -68,6 +68,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("quarter",row.rr_quarter);
         oreMap.put("arrange_date",row.arrange_date);
         oreMap.put("budget_number",row.budget_number);
+        oreMap.put("cost_center_attribute",row.cost_center_attribute);//成本中心属性
 
         if(number==1){
             oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可； 
@@ -133,6 +134,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
             lineMap.put("specification",aux.specification);//规格
             lineMap.put("cost_center",aux.cost_center);//成本中心
             lineMap.put("budget_number",aux.budget_number);//预算号
+            
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
