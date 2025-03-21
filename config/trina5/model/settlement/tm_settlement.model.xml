@@ -218,8 +218,8 @@
         <decimal decimalPlaces="0" maxDigits="10" name="s_no_count" titleCode="model.tm_settlement.s_no_count" nullable="true" primaryKey="false" verboseName="正向汇率"/>
         <string length="150" titleCode="model.tm_settlement.rate_type" name="rate_type" nullable="true" primaryKey="false" verboseName="费率类型"/>
         <!--审批流程信息-->
-        <choice choicesCategory = "settlement_status" decimalPlaces="0" length="200" name="audit_status" titleCode="model.tm_settlement.audit_status" nullable="true" primaryKey="false" verboseName="审批状态" />
-        <choice choicesCategory = "settlement_status" decimalPlaces="0" length="200" name="log_audit_status" titleCode="model.tm_settlement.log_audit_status" nullable="true" primaryKey="false" verboseName="物流审批状态" />
+        <choice choicesCategory = "audit_status" decimalPlaces="0" length="200" name="audit_status" titleCode="model.tm_settlement.audit_status" nullable="true" primaryKey="false" verboseName="审批状态" />
+        <choice choicesCategory = "audit_status" decimalPlaces="0" length="200" name="log_audit_status" titleCode="model.tm_settlement.log_audit_status" nullable="true" primaryKey="false" verboseName="物流审批状态" />
         <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="log_audit_user" titleCode="model.tm_settlement.log_audit_user" nullable="true" primaryKey="false" verboseName="物流审核人" />
         <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="pur_audit_user" titleCode="model.tm_settlement.pur_audit_user" nullable="true" primaryKey="false" verboseName="采购审核人" />
         <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="fin_audit_user" titleCode="model.tm_settlement.fin_audit_user" nullable="true" primaryKey="false" verboseName="二级财务审核人" />

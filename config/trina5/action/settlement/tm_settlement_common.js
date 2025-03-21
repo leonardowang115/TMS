@@ -331,8 +331,8 @@ actions.tm_cus_audit = function($,namespace,request,response){
             $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_ist)
                 .set("audit_status", "TRINA.SH_CUSTOMOS_APPROVED")
                 .set("settlement_stage", "TRINA.FIN1_AUDIT")
-                .set("cus_audit_user",user)
-                .set("cus_audit_date",nowdate)
+                .set("customs_audit_user",user)
+                .set("customs_audit_time",nowdate)
                 .update()
         }else {
             $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_ist)
