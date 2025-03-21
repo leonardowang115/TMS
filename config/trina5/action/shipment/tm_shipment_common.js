@@ -1318,6 +1318,7 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
         item.insert_date=common.now()
         item.update_date=null
         item.update_user=null
+        item.settlement_stage="TRINA.SER_AUDIT"
         if (execute_bu=='TBU'){
             //支架BU
             if (item.order_type=='国内支架'){
