@@ -1595,10 +1595,12 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("opi_number",adviceDate.pi_number);//合同号
         orbMap.put("new_ac_set",adviceDate.new_ac_set);//账套
         orbMap.put("clearing_company",adviceDate.new_ac_set);//结算公司
+        
      //===写入基础订单表===
       $.queryService.insert("tm_order_base", orbMap);  
      //===循环处理车次信息====
      var dataList,length=0;var equipmentN,equipmentId,newAcSet="";
+     var sourceLocationId;
      var upMap = common.hashMap();
      rows.forEach(function(row){
          //写入明细表,根据车次查询托盘信息
@@ -1669,8 +1671,10 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 itm.put("order_base_no",orbMap.order_base_no);//基础订单号
                 $.queryService.insert("tm_order_base_item", itm);   
             });
+            sourceLocationId=aux.source_location_id;
             upMap.put("source_location_id",aux.source_location_id);//始发地，随机一个托盘
             upMap.put("source_location_name",aux.source_location_name);//始发地名称
+            
          });
          //更新车次表发放状态
          $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "已发放").eq("id", row.id).update();
@@ -1682,6 +1686,13 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         upMap.put("total_weight",totleWeight);//总重量
         upMap.put("total_volume",totleVolume);//总体积
         upMap.put("new_ac_set",newAcSet);//账套
+        //查询供对应地址的供应商
+        
+        var lcoationL =$.queryService.select("md_transportation_query").eq("id", sourceLocationId).findAll("cyz__id","cyz__name","cyz__full_name");
+         //取提货地址上对应的供应商
+         upMap.put("supplier_id",lcoationL.size()==0?"":lcoationL.get(0).cyz__id);
+         upMap.put("supplier_name",lcoationL.size()==0?"":lcoationL.get(0).cyz__name);//产品供应商
+         upMap.put("supplier_full_name",lcoationL.size()==0?"":lcoationL.get(0).cyz__full_name);//产品供应商全称
         if(orl.equipment=="" && orl.equipment==null){
             upMap.put("equipment_id",equipmentId);//车型/箱型
             upMap.put("equipment",equipmentN);
