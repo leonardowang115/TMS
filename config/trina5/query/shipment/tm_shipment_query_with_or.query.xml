@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_shipment_query_with_or" model="tm_order_release" >
+    <join fetch="shipment_no" localKey="id" model="tm_shipment" name="sp" referKey="order_release_id"/>
+
+</query>

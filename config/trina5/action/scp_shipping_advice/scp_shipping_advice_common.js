@@ -644,11 +644,7 @@ actions.tm_scp_add_to_shipment_open = function($,namespace, request, response) {
     if (datas.length<=0){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_open.select_scp_no_shipment");
     }
-    logmsg("datas的值为"+common.toJson(datas))
-    var list =  []
-    datas.forEach(function(row){
-        list.push({label:row.shipment_no,value:row.shipment_no})
-    })
+
     response.setCode('dataset')
     response.appendCode('raw_event')
     response.appendData({
@@ -659,10 +655,5 @@ actions.tm_scp_add_to_shipment_open = function($,namespace, request, response) {
         'rawEventName': 'shipment_no_data.showDialog',
         'rawEventData': 'data'
     }))
-    var map1 = {
-        "name": "spNoData",
-        "value": list
-    };
-    response.appendCode('dataset_set');
-    response.appendData(map1);
+
 }
