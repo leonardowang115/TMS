@@ -51,12 +51,47 @@ httpHandlers.srm_to_tms_rate= {
             if(common.isNullOrEmptyNew(row.rateName)){   throw "费用类型不能为空"; }
             //不同费率，不同必填项判断=====
             common.srm_rate_check_empty($, row, mjMap);//为空判断公共方法
-             //查询箱型
+             //=====查询箱型
              var equipmentId;
              var boxCar = $.queryService.select("md_equipment").eq("code",row.equipment).findAll("id","code","name");
              if(boxCar.size()==0){
                  throw "箱/车型["+row.equipment+"]基础数据不存在";
              }
+            //=====效验承运商，如果承运商不为空，就效验
+            if(!common.isNullOrEmptyNew(row.carrierCode)){
+               var carrierCount = $.queryService.select("md_carrier_query").eq("code",row.carrierCode).count();
+               if(carrierCount==0){
+                  throw "承运商["+row.carrier+"]基础数据不存在";
+               }
+            }
+             //=====效验起运港，如果起运港不为空，就效验
+             if(!common.isNullOrEmptyNew(row.port_of_source_location_name)){
+               var sourePort = $.queryService.select("md_port_query").eq("name",row.port_of_source_location_name).count();
+               if(sourePort==0){
+                  throw "起运港["+row.port_of_source_location_name+"]基础数据不存在";
+               }
+            }
+             //=====效验目的港，如果目的港不为空，就效验
+             if(!common.isNullOrEmptyNew(row.port_of_dest_location_name)){
+               var destPort = $.queryService.select("md_port_query").eq("name",row.port_of_dest_location_name).count();
+               if(destPort==0){
+                  throw "目的港["+row.port_of_dest_location_name+"]基础数据不存在";
+               }
+            }
+             //=====效验始发地，如果始发地不为空，就效验
+             if(!common.isNullOrEmptyNew(row.source_location_name)){
+               var orgAddress = $.queryService.select("md_location_all").eq("name",row.source_location_name).count();
+               if(orgAddress==0){
+                  throw "始发地["+row.source_location_name+"]基础数据不存在";
+               }
+            }
+             //=====效验目的地，如果目的地不为空，就效验
+             if(!common.isNullOrEmptyNew(row.dest_location_name)){
+               var destAddress = $.queryService.select("md_location_all").eq("name",row.dest_location_name).count();
+               if(destAddress==0){
+                  throw "目的地["+row.dest_location_name+"]基础数据不存在";
+               }
+            }
             //====明细数据=====
              DataList.forEach(function(lin){
                 //=====调用公共方法把明细价格，放入头表====
