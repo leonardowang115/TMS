@@ -265,7 +265,7 @@
         <field use="lw-list-label" width="130" name="plan_arrange_date" title="放货日期" titleCode="layout.tm_zj_oversea_order_release_search.field.plan_arrange_date" type="date" />
         <field use="lw-list-label" width="80" name="sales_area" title="销售区域" titleCode="layout.tm_zj_oversea_order_release_search.field.sales_area"/>
         <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_zj_oversea_order_release_search.field.project_code"/>
-        <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_zj_oversea_order_release_search.field.project_name"/>        <field use="lw-list-label" width="120" name="module_type" title="产品型号" titleCode="layout.tm_zj_oversea_order_release_search.field.module_type"/>
+        <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_zj_oversea_order_release_search.field.project_name"/>        
         <field use="lw-list-label" width="150" name="project_size" title="项目容量" titleCode="layout.tm_zj_oversea_order_release_search.field.project_size"/>
         <field use="lw-list-label" width="150" name="pi_no" title="PI号" titleCode="layout.tm_zj_oversea_order_release_search.field.pi_no"/>
         <field use="lw-list-label" width="120" name="sub_pi" title="Sub-PI" titleCode="layout.tm_zj_oversea_order_release_search.field.sub_pi_number"/>
@@ -287,7 +287,7 @@
         <field use="lw-list-label" width="120" name="dest_location_contact" title="目的地联系人" titleCode="layout.tm_zj_oversea_order_release_search.field.dest_location_contact"/>
         <field use="lw-list-label" width="120" name="dest_location_contact_phone" title="目的地联系人电话" titleCode="layout.tm_zj_oversea_order_release_search.field.dest_location_contact_phone"/>
         <field use="lw-list-label" width="120" name="equipment" title="箱型" titleCode="layout.tm_zj_oversea_order_release_search.field.equipment"/>
-        <field use="lw-list-label" width="120" name="vehicle_demand" title="箱量" titleCode="layout.tm_zj_oversea_order_release_search.field.vehicle_demand"/>
+        <!-- <field use="lw-list-label" width="120" name="vehicle_demand" title="箱量" titleCode="layout.tm_zj_oversea_order_release_search.field.vehicle_demand"/> -->
         <field use="lw-list-label" width="120" name="carrier" title="操作代理" titleCode="layout.tm_zj_oversea_order_release_search.field.carrier"/>
         <field use="lw-list-label" width="120" name="tc_carrier" title="拖车承运商" titleCode="layout.tm_zj_oversea_order_release_search.field.tc_carrier"/>
         <field use="lw-list-label" width="120" name="abroad_carrier" title="海外承运商" titleCode="layout.tm_zj_oversea_order_release_search.field.abroad_carrier"/>
