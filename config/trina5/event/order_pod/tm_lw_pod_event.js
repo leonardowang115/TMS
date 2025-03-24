@@ -33,7 +33,7 @@ eventHandlers.tm_lw_pod_update_after = function ($, event) {
                 map.put("pod_file",imageGroup);//图片文件
                 map.put("sign_status",signStatus);//签收状态
                 if (!common.isNullOrEmptyNew(header.sign_time)) {
-                    map.put("customer_sign_time",header.sign_time);//最后签收时间
+                    map.put("pod_upload_time",header.sign_time);//最后签收时间
                 }
              // 只更新拖车段和陆运段
             $.queryService.createUpdate("tm_shipment").set(map).eq("shipment_no",header.shipment_no).in("shipment_type","2,1").update();
@@ -44,7 +44,7 @@ eventHandlers.tm_lw_pod_update_after = function ($, event) {
             if(header.sign_qty==0 && header.sign_status==null){
                 mapDel.put("pod_file",null);//图片文件
                 mapDel.put("sign_status",null);//签收状态
-                mapDel.put("customer_sign_time",null);//最后签收时间
+                mapDel.put("pod_upload_time",null);//最后签收时间
                 // 只更新拖车段和陆运段
                 $.queryService.createUpdate("tm_shipment").set(mapDel).eq("shipment_no",header.shipment_no).in("shipment_type","2,1").update();
             }
