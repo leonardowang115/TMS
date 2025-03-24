@@ -554,6 +554,7 @@ common.tm_generate_shipment_body=function($,row){
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
      shipment_map.put("shipowner",row.shipowner);//船公司
      shipment_map.put("shipowner_id",row.shipowner_id);//船公司
+     shipment_map.put("srm_box_no",row.srm_box_no);
     return shipment_map
 }
 

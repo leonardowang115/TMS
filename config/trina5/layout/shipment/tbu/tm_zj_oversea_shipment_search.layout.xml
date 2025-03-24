@@ -579,6 +579,8 @@
               </button>
                 <field use="lw-list-label" width="120" name="shipment_line_no" title="行号" titleCode="layout.tm_zj_oversea_shipment_search.field.shipment_line_no"/>
                 <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_oversea_shipment_search.field.pallet_number"/>
+                <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" titleCode="layout.tm_zj_oversea_shipment_search.field.srm_shipment_no"/>
+                <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" titleCode="layout.tm_zj_oversea_shipment_search.field.srm_box_no"/>
                 <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_oversea_shipment_search.field.batch_no"/>
                 <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_oversea_shipment_search.field.site_no"/>
                 <field use="lw-list-label" width="120" name="packing_list_no" title="装箱单号" titleCode="layout.tm_zj_oversea_shipment_search.field.packing_list_no"/>
