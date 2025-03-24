@@ -1207,6 +1207,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment){
             sl_map.put("free_qty",or_line.free_qty)
             sl_map.put("qty",or_line.qty)
             sl_map.put("power",or_line.power)
+            sl_map.put("total_power",(common.isNullOrEmpty(or_line.qty)?0:or_line.qty)*(common.isNullOrEmpty(or_line.power)?0:or_line.power))
             sl_map.put("volume",or_line.volume)
             sl_map.put("weight",or_line.weight)
             sl_map.put("pallets",or_line.pallets)

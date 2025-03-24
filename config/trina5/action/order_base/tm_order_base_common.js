@@ -2402,6 +2402,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("insert_user",$.userName)
         insert_map.put("free_qty",row.free_qty)
         insert_map.put("power",row.power)
+        insert_map.put("total_qty",(common.isNullOrEmpty(row.power)?0:row.power)*(common.isNullOrEmpty(row.unreleased_qty)?0:row.unreleased_qty))
         insert_map.put("current_grading",row.current_grading)
         insert_map.put("so",row.so)
         insert_map.put("so_line_no",row.so_line_no)
