@@ -5,7 +5,8 @@
     <dataset name="line2" query="tm_scp_shipping_advice_line" master="true" dynamic="true">
         <restriction shipping_advice_id.in.1="!var a= $$.tm_scp_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细2为=====',b);console.log('$$=====',$$);b;"/>
     </dataset>
-
+    <dataset name="spNoData" create="true" multiRows="true">
+    </dataset>
     <layout name="tm_scp_shipping_advice_search_main" query="tm_scp_shipping_advice_query" use="lw-inner-page">
         <lw-tabs filter="IncludeFilter" _include="tm_scp_shipping_advice_search_head"/>
         <lw-tabs filter="IncludeFilter" _include="tm_scp_shipping_advice_search_line"/>
@@ -268,6 +269,38 @@
                 <button name="add_to_order_base_cancel" title="取消" use="lw-button" rawEvent="add_to_order_base_panel.hidePanel" fixed="right"/>
             </toolbar>
         </lw-form>
+    </lw-panel>
+    <lw-panel name="shipment_no_data" use="lw-panel" isDialog="true" dialogTitle="添加至运单" query="tm_shipment_query" dialogSize="tiny" datasetName="shipment_no_data">
+<!--
+        <dataset name="shipment_no_data" create="true"/>
+-->
+        <lw-form title="运单号" colspan="24" >
+            <!--<field width="100" name="shipment_no" title="运单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_shipment_query/auto" valueField="shipment_no" matchFields="shipment_no"  copyFrom="shipment_no" copyTo="shipment_no" template="${shipment_no}" dynamic="true">
+                <attribute name="restriction">
+                    <![CDATA[
+                        tm_shipment_query.shipping_advice_id = '<%=$$.tm_scp_shipping_advice_search_head.selection[0].id%>'
+                    ]]>
+                </attribute>
+            </field>-->
+            <field width="120" name="shipment_no" title="运单号" use="lw-list-select" required="true" ignoreNameCheck="true" enabledJs="true" choicesJs="var choices=$$.spNoData;choices">
+            </field>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="shipment_no_data_submit" title="确认" use="lw-button" event="action" action="tm_add_to_shipment_line" afterActionEvents="shipment_no_data.hidePanel,line1.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                       var aux = {
+                          shipment_no_data:$$.shipment_no_data,
+                          rows:$$.line1.selection,
+                          headrows:$$.tm_scp_shipping_advice_search_head.selection,
+                          selectAll:$$.line1.selectAll
+                       }
+                       aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="shipment_no_data_cancel" title="取消" use="lw-button" rawEvent="shipment_no_data.hidePanel" fixed="right"/>
+        </toolbar>
     </lw-panel>
 
 </layout>

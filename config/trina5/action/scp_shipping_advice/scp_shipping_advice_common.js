@@ -616,3 +616,53 @@ function check_shipping_advice_to_order_base($,row,order_base_and_lines,shipping
         throw '填写的发放数量不能大于未发放数量'
     }
 }
+//发货通知-添加至运单-打开panel
+actions.tm_scp_add_to_shipment_open = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("====进来的rows为"+common.toJson(rows))
+    var shipping_advice_id_list=common.arrayList()
+    var set = new java.util.HashSet();
+    rows.forEach(function (row) {
+        shipping_advice_id_list.add(row.shipping_advice_id)
+        set.add(row.shipping_advice_id)
+    })
+    if (set.size()>1){
+        //throw '只能勾选一条基础订单的明细'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_open.only_one_scp_data");
+    }
+    var shipping_advice_refer_id_list=$.queryService.select("tm_scp_shipping_advice").in("id",shipping_advice_id_list).findAll("shipping_advice_refer_id")
+    var or_list=$.queryService.select("tm_order_release").like("shipping_advice_refer_id",shipping_advice_refer_id_list[0].shipping_advice_refer_id).findAll("id","order_no")
+    if(or_list.size()<=0){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_open.scp_no_order_release");
+    }
+    var or_id_list=common.arrayList()
+    or_list.forEach(function (or){
+        or_id_list.add(or.id)
+    })
+    var datas=$.queryService.select("tm_shipment_query").in("order_release_id",or_id_list).findAll("shipment_no")
+
+    if (datas.length<=0){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_open.select_scp_no_shipment");
+    }
+    logmsg("datas的值为"+common.toJson(datas))
+    var list =  []
+    datas.forEach(function(row){
+        list.push({label:row.shipment_no,value:row.shipment_no})
+    })
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        name: "shipment_no_data",
+        value: null
+    });
+    response.appendData(common.arrayList({
+        'rawEventName': 'shipment_no_data.showDialog',
+        'rawEventData': 'data'
+    }))
+    var map1 = {
+        "name": "spNoData",
+        "value": list
+    };
+    response.appendCode('dataset_set');
+    response.appendData(map1);
+}

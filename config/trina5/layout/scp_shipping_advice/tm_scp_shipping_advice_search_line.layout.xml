@@ -21,7 +21,22 @@
                         ena;
                     ]]>
                     </attribute>
-
+                </button>
+                <button title="添加至运单" titleCode="button.tm_scp_shipping_advice_search_line.tm_scp_add_to_shipment_open" use="lw-button" event="action" action="tm_scp_add_to_shipment_open" afterActionEvents="">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_scp_shipping_advice_search_head.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.order_type.indexOf("国内")>=0) {
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                    </attribute>
                 </button>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false">
