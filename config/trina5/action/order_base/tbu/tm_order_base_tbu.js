@@ -69,8 +69,9 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("arrange_date",row.arrange_date);
         oreMap.put("budget_number",row.budget_number);
         oreMap.put("cost_center_attribute",row.cost_center_attribute);//成本中心属性
-        oreMap.put("project_size",row.project_size);//项目容量
-        oreMap.put("total_mw",row.project_size);//项目容量
+        oreMap.put("project_size",row.total_mw);//项目容量
+        oreMap.put("total_mw",row.total_mw);//项目容量
+        logger.info("oreMap==="+row.project_size)
         if(number==1){
             oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可； 
         }else{

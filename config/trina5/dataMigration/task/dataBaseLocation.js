@@ -223,6 +223,7 @@ tasks.getLocationPortFrom4Datas = function($, taskContext, args){
                                   +"where port.type = 'port')";
   logmsg("=========selectSql=========" + selectSql)
   var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+  logmsg("=========selectDatas.length=========" + selectDatas.length)
 
   var selectGroupCitySql = "select loc.city from location@otmoldprod loc where loc.attribute5 = '交通港' group by loc.city";
   logmsg("=========selectGroupCitySql=========" + selectGroupCitySql)

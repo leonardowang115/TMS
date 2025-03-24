@@ -1565,6 +1565,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("project_code",adviceDate.project_code);//项目编码
         orbMap.put("project_name",adviceDate.project_name);//项目名称
         orbMap.put("project_size",adviceDate.project_size);//项目容量
+        orbMap.put("total_mw",adviceDate.project_size);//项目容量
         orbMap.put("customer",adviceDate.customer_name);//客户名称
         orbMap.put("inco_term",adviceDate.incoterm);//贸易条款
         orbMap.put("transport_mode",adviceDate.shipping_method);//运输方式

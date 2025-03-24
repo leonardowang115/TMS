@@ -48,6 +48,7 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
   var mdLocationPortDataMap = common.hashMap();
 
   if (portNameList.length > 0) {
+    var nameErrorPortList = common.arrayList();
     var mdLocPortData = $.queryService.select("md_location").in("original_name", portNameList).eq("type", "port").findAll();
     for (var i = 0; i < portNameList.length; i++) {
       // logmsg("==========portNameList[i]======" + portNameList[i]);
@@ -66,7 +67,54 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
         }
       }
       if (flag) {
-        mdLocationPortDataMap.put(portNameList[i], "noMdLocData");
+        //可能老系统表location_name不等于location_xid导致的，收集起来重新处理
+        nameErrorPortList.add(portNameList[i]);
+        // mdLocationPortDataMap.put(portNameList[i], "noMdLocData");
+      }
+    }
+
+    if (nameErrorPortList.length > 0) {
+      var errorNamePortStr = '';
+      for (var i = 0; i < nameErrorPortList.length; i++) {
+        if (i == 0) {
+          errorNamePortStr = nameErrorPortList[i];
+        }else {
+          errorNamePortStr = errorNamePortStr + "','" + nameErrorPortList[i];
+        }
+      }
+      if (errorNamePortStr != '') {
+        var sql = "select location_xid from location@otmoldprod where location_name in ('"+ errorNamePortStr +"') and attribute5 = '交通港'";
+        logmsg("=========sql=========" + sql)
+        var list = $.queryService.jdbcTemplate.queryForList(sql);
+
+        var nameErrorPortXidList = common.arrayList();
+        for (var i = 0; i < list.length; i++) {
+          nameErrorPortXidList.add(list[i].location_xid)
+        }
+        if (nameErrorPortXidList.length > 0) {
+          var nameErrorPortNewDataList = $.queryService.select("md_location").in("name", nameErrorPortXidList).eq("type", "port").eq("data_source", "TMS4").findAll();
+
+          for (var i = 0; i < nameErrorPortList.length; i++) {
+            // logmsg("==========nameErrorPortList[i]======" + nameErrorPortList[i]);
+            var flag = true;
+            for (var j = 0; j < nameErrorPortNewDataList.length; j++) {
+              if (nameErrorPortList[i] == nameErrorPortNewDataList[j].full_name) {
+                var map = common.hashMap();
+                map.put("md_location_id", nameErrorPortNewDataList[j].id);
+                map.put("md_location_name", nameErrorPortNewDataList[j].name);
+                map.put("md_location_city", nameErrorPortNewDataList[j].city);
+                map.put("md_location_district", nameErrorPortNewDataList[j].district);
+                map.put("md_location_country", nameErrorPortNewDataList[j].country);
+                mdLocationPortDataMap.put(nameErrorPortList[i], map);
+                flag = false;
+                break;
+              }
+            }
+            if (flag) {
+              mdLocationPortDataMap.put(nameErrorPortList[i], "noMdLocData");
+            }
+          }
+        }
       }
     }
   }
