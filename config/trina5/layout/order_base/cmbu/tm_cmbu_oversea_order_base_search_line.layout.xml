@@ -47,7 +47,7 @@
                 <lw-button-group title="件毛体导入导出" >
                     <item title="导出" titleCode="button.tm_cmbu_shipment_search.dispatching_information_export" event="export" action ="adaptExport" queryFields="code" queryFieldsFrom= "\tm_order_base_search_line_export" permission="tm_cmbu_oversea_order_base_search_line/dispatching_information_export"/>
                     <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_order_base_search_line_export,\tm_order_base_search_line_export_ac" noSelection="true"
-                          afterActionEvents="line.refresh">
+                          afterActionEvents="line1.refresh">
                         <lw-form colspan="10">
                             <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                         </lw-form>
