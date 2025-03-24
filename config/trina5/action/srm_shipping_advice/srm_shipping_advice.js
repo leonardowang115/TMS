@@ -725,8 +725,9 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             volume += totalVolume;
             totleMaterial += totalMaterial;
         });
+        var Mid,shipmentNo;
         //判断是否存在该车次信息:箱号唯一;20250117
-        var data =$.queryService.select("tm_srm_shipment").eq("box_code", key).eq("order_type",first.order_type).findAll();
+        /*var data =$.queryService.select("tm_srm_shipment").eq("box_code", key).eq("order_type",first.order_type).findAll();
         if(data.size()>1){
             var args =[key];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.only", args, "默认内容"); 
@@ -736,7 +737,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             var args =[key];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.grant", args, "默认内容"); 
         }
-        var Mid,shipmentNo;
+       
         if(data.size()>0){
                 stMap.put("total_weight",data.get(0).total_weight+weight);
                 stMap.put("volume_per_pallet",data.get(0).volume_per_pallet+volume);
@@ -744,9 +745,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             $.queryService.createUpdate("tm_srm_shipment").set(stMap).eq("id", data.get(0).id).update();
             Mid=data.get(0).id;//主键id
             shipmentNo= data.get(0).shipment_no;
-        }else{
-            //var palletNumberNo = $.businessNumberService.generateByCode("srmboxCode"); //获取车次业务编号
-            
+        }else{ */           
             stMap.put("sale_notices_id",first.sale_notices_id);
             stMap.put("business_type",first.business_type);
             stMap.put("order_type",first.order_type);
@@ -767,7 +766,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
          $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
          Mid=stMap.id;//主键id
          shipmentNo=stMap.shipment_no
-        }
+      //  }
       
        //更新关联关系
        self.forEach(function(row){
