@@ -23,7 +23,7 @@ keyFields="interface_code,interface_name" loadData="true" >
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" name="date" index="true" multiple="true" editColumn="true" viewColumn="false" height="350">
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="true" viewColumn="false">
         <field use="lw-list-label" width="130" name="interface_code" title="接口代码" titleCode="layout.tm_interface_log_search.field.interface_code"/>
         <field use="lw-list-label" width="130" name="interface_name" title="接口描述" titleCode="layout.tm_interface_log_search.field.interface_name"/>
         <field use="lw-list-label" width="120" name="interface_status_label" title="接口状态" titleCode="layout.tm_interface_log_search.field.interface_status"/>
@@ -41,6 +41,5 @@ keyFields="interface_code,interface_name" loadData="true" >
         <field use="lw-list-label" width="120" name="update_user" title="更新用户" titleCode="layout.tm_interface_log_search.field.update_user"/>
 
     </list>
-     <paging use="lw-paging" /> 
- 
+     <paging use="lw-paging" pagingOptions="50,100,150,500"/>
 </layout>
