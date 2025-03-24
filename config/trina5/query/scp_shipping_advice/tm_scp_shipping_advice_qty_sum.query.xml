@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<groupQuery model="tm_scp_shipping_advice_line" name="tm_scp_shipping_advice_qty_sum" verboseName="根据明细统计qty" sql="tm_scp_shipping_advice_qty_sum.scp_deleted!='Y'" >
+    <sum name="released_sum" type="decimal" refer="released_qty"/>
+    <sum name="unreleased_sum" type="decimal" refer="unreleased_qty"/>
+    <sum name="qty_sum" type="decimal" refer="qty"/>
+</groupQuery>
