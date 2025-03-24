@@ -845,7 +845,7 @@
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="source_location_id,sour__name"/>
                 </field>
-                <field name="dest__name" title="目的地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true">
+                <field name="dest__name" title="目的地" use="lw-auto" valueField="name" colspan="12" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" caseSensitive="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="dest_location_id,dest__name"/>
