@@ -249,6 +249,8 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
         var lineList = groupMap[key];
         number++; 
         var orbList =$.queryService.select("tm_order_base").eq("id", first.order_base_id).find();
+        //效验订舱委托且是否订舱委托完成
+        common.tmObSeaCheckToReleaseTbu($, orbList);
 
         //调用生成成本中心和预算号
         common.create_cost_center_or_budget($, orbList, lineList, checkList, allCtMap, bmMap, dtMap)
@@ -301,10 +303,33 @@ actions.order_base_item_pallet = function($, namespace, request, response) {
 	};
  }
 
- /*
+ 
+ 
+//TBU国际基础订单发放校验公共方法
+common.tmObSeaCheckToReleaseTbu = function($,tmOrderBaseDataBase){
+    //1、基础订单校验
+    //1.2、校验是否需要订舱委托且是否订舱委托完成
+    if (common.isNullOrEmptyNew(tmOrderBaseDataBase.transport_mode)) {
+      //基础订单[{0}]未填写运输方式
+      var args=[tmOrderBaseDataBase.order_base_no]
+      throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoTransportMode", args, "默认内容");
+    }
+    if (tmOrderBaseDataBase.booking_status == 'unbooking' || tmOrderBaseDataBase.booking_status == 'booking_commission' || _isNullOrEmpty(tmOrderBaseDataBase.booking_status)) {
+      // 未订舱委托，则校验是否需要订舱委托--海运非F条款
+      if (tmOrderBaseDataBase.inco_term != 'FOB' && tmOrderBaseDataBase.inco_term != 'FCA') {
+        if (tmOrderBaseDataBase.transport_mode == '2' || tmOrderBaseDataBase.transport_mode == '3') {
+          //基础订单[{0}]未完成订舱委托
+          var args=[tmOrderBaseDataBase.order_base_no]
+          throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoBookingConfirm", args, "默认内容");
+        }
+      }
+    }
+  
+    //1.3、托书号/订舱号、提单号不能同时为空
+    if (common.isNullOrEmptyNew(tmOrderBaseDataBase.bl_no) && common.isNullOrEmptyNew(tmOrderBaseDataBase.booking_no)) {
+      //基础订单[{0}]的托书号/订舱号和提单号不能全部为空
+      var args=[tmOrderBaseDataBase.order_base_no]
+      throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoBookingNoOrBlNo", args, "默认内容");
+    }
 
-
-
-
-
-  */                                          
+  }
