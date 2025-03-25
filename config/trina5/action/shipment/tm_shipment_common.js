@@ -1017,7 +1017,7 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
             }
          update.update()
     }
-
+    var deleteTbushipment=common.arrayList();//支架调用wms
     var update_list=$.queryService.select("tm_shipment_query").eq("order_release_id",rows[0].order_release_id).findAll()
     try { //调用装车计划接口并生成日志
         if (update_list.length){
@@ -1026,6 +1026,15 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
                 if( (item.shipemnt_type=='1' || item.shipemnt_type=='3' || item.shipemnt_type=='5' || item.shipemnt_type=='6' || item.shipemnt_type=='7') && item.execute_bu=='CMBU'){
                     push_list.add(item)
                 }
+                //支架运单
+                if(item.execute_bu=="TBU"){
+                    if(item.order_type=='国内支架'){
+                        deleteTbushipment.add(item)
+        
+                    }else if(item.order_type=='国际支架' && item.shipment_type=='2'){//国际拖车段才会传输wms
+                        deleteTbushipment.add(item)
+                    }
+               }
             })
             logmsg("====修改派车信息要重新推送的节点数据为"+common.toJson(push_list))
             if(push_list.size()>0){
@@ -1035,6 +1044,16 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
     } catch (e) {
         logmsg("=======修改派车信息调用装车计划接口报错为"+e)
     }
+
+     //运单更新,支架调用wms
+     if(deleteTbushipment.size()>0){
+        try {
+            logmsg("====支架更新调度装车计划接口参数为"+common.toJson(deleteTbushipment))
+            common.loading_plan_to_wms ($,  deleteTbushipment, "U");
+        } catch (e) {
+            logmsg("====支架更新调度装车计划接口报错为"+e)
+        }
+     }
 
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_update_fob.success");
