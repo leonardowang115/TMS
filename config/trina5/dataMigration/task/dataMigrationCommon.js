@@ -127,8 +127,35 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
 common.getMdLocationCityDataFrom4Sys = function($, cityNameList){
   var mdLocationCityDataMap = common.hashMap();
 
-  if (portNameList.length > 0) {
+  var mdCityDivision = $.queryService.select("md_location").eq("type", "division").eq("division_type", "city").findAll();
+  if (cityNameList.length > 0) {
+    for (var i = 0; i < cityNameList.length; i++) {
+      if (!common.isNullOrEmpty(cityNameList[i])) {
+        var cityName = cityNameList[i];
+        var flag = true;
+        for (var j = 0; j < mdCityDivision.length; j++) {
+          if (!common.isNullOrEmpty(mdCityDivision[j].name)) {
+            if (mdCityDivision[j].name.indexOf(cityName) >= 0) {
+              var map = common.hashMap();
+              map.put("md_location_id", mdCityDivision[j].id);
+              map.put("md_location_name", mdCityDivision[j].name);
+              map.put("md_location_country", mdCityDivision[j].country);
+              map.put("md_location_province", mdCityDivision[j].province);
+              map.put("md_location_city", mdCityDivision[j].city);
+              map.put("md_location_district", mdCityDivision[j].district);
+              map.put("md_location_country", mdCityDivision[j].country);
+              mdLocationCityDataMap.put(cityNameList[i], map);
+              flag = false;
+              break;
+            }
+          }
+        }
 
+        if (flag) {
+          mdLocationCityDataMap.put(cityNameList[i], "noMdCityData");
+        }
+      }
+    }
   }
   return mdLocationCityDataMap;
 }

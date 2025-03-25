@@ -16,7 +16,7 @@
       <string length="200" name="rate_geo_seq" titleCode="model.cmbu_oversea_rate_middle.rate_geo_seq" nullable="true" primaryKey="false" verboseName="rate_geo_seq"/>
       <string length="200" name="rate_geo_desc" titleCode="model.cmbu_oversea_rate_middle.rate_geo_desc" nullable="true" primaryKey="false" verboseName="rate_geo_desc"/>
 
-      <string length="200" name="attribute10" titleCode="model.cmbu_oversea_rate_middle.attribute10" nullable="true" primaryKey="false" verboseName="备注"/>
+      <string length="1000" name="attribute10" titleCode="model.cmbu_oversea_rate_middle.attribute10" nullable="true" primaryKey="false" verboseName="备注"/>
       <string length="200" name="attribute11" titleCode="model.cmbu_oversea_rate_middle.attribute11" nullable="true" primaryKey="false" verboseName="唯一标识"/>
       <string length="200" name="attribute12" titleCode="model.cmbu_oversea_rate_middle.attribute11" nullable="true" primaryKey="false" verboseName="船公司"/>
       <string length="200" name="attribute13" titleCode="model.cmbu_oversea_rate_middle.attribute11" nullable="true" primaryKey="false" verboseName="船期"/>
@@ -29,7 +29,7 @@
       <decimal decimalPlaces="4" maxDigits="15" name="attribute_number1" nullable="true" primaryKey="false" verboseName="单价"/>
       <decimal decimalPlaces="4" maxDigits="15" name="attribute_number2" nullable="true" primaryKey="false" verboseName="票价"/>
       <decimal decimalPlaces="4" maxDigits="15" name="attribute_number3" nullable="true" primaryKey="false" verboseName="招标数量"/>
-      <decimal decimalPlaces="4" maxDigits="15" name="attribute_number4" nullable="true" primaryKey="false" verboseName="参考总价"/>
+      <decimal decimalPlaces="4" maxDigits="18" name="attribute_number4" nullable="true" primaryKey="false" verboseName="参考总价"/>
 
       <decimal decimalPlaces="4" maxDigits="15" name="attribute_number100" nullable="true" primaryKey="false" verboseName="长约操作费"/>
 
@@ -48,5 +48,7 @@
       <string length="200" name="dest_country_code3_gid" nullable="true" primaryKey="false" verboseName="dest_country_code3_gid"/>
       <string length="200" name="dest_postal_code" nullable="true" primaryKey="false" verboseName="dest_postal_code"/>
 
+      <string length="1" name="handle_status" nullable="true" primaryKey="false" verboseName="数据处理标识(空/S/E)"/>
+      <string length="200" name="handle_msg" nullable="true" primaryKey="false" verboseName="数据处理标识信息"/>
     </fields>
 </model>

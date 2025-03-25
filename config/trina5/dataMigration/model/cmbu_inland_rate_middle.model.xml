@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="组件国内运输费率头表数据中间表">
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="组件国内运输费率头表数据中间表">
     <fields>
      <!-- 系统字段 -->
       <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
@@ -16,7 +16,7 @@
       <string length="200" name="rate_geo_seq" titleCode="model.cmbu_inland_rate_middle.rate_geo_seq" nullable="true" primaryKey="false" verboseName="rate_geo_seq"/>
       <string length="200" name="rate_geo_desc" titleCode="model.cmbu_inland_rate_middle.rate_geo_desc" nullable="true" primaryKey="false" verboseName="rate_geo_desc"/>
 
-      <string length="200" name="attribute10" titleCode="model.cmbu_inland_rate_middle.attribute10" nullable="true" primaryKey="false" verboseName="备注"/>
+      <string length="1000" name="attribute10" titleCode="model.cmbu_inland_rate_middle.attribute10" nullable="true" primaryKey="false" verboseName="备注"/>
       <string length="200" name="attribute11" titleCode="model.cmbu_inland_rate_middle.attribute11" nullable="true" primaryKey="false" verboseName="唯一标识"/>
       <string length="200" name="attribute17" titleCode="model.cmbu_inland_rate_middle.attribute17" nullable="true" primaryKey="false" verboseName="是否高速中转"/>
       <string length="200" name="attribute18" titleCode="model.cmbu_inland_rate_middle.attribute18" nullable="true" primaryKey="false" verboseName="版本"/>
@@ -59,5 +59,7 @@
       <string length="200" name="dest_country_code3_gid" nullable="true" primaryKey="false" verboseName="dest_country_code3_gid"/>
       <string length="200" name="dest_postal_code" nullable="true" primaryKey="false" verboseName="dest_postal_code"/>
 
+      <string length="1" name="handle_status" nullable="true" primaryKey="false" verboseName="数据处理标识(空/S/E)"/>
+      <string length="200" name="handle_msg" nullable="true" primaryKey="false" verboseName="数据处理标识信息"/>
     </fields>
 </model>
