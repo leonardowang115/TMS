@@ -354,7 +354,7 @@ actions.change_tm_scp_change_status = function($,namespace, request, response) {
       })
       logmsg("======shipment_id_list"+common.toJson(shipment_id_list))
       if (shipment_id_list.length > 0) {
-        var shipment=$.queryService.select("tm_shipment").in("id",shipment_id_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
+        var shipment=$.queryService.select("tm_shipment").in("id",shipment_id_list).eq("execute_bu","CMBU").in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
         logmsg("======运单信息为"+common.toJson(shipment))
         //调用装车计划接口并生成日志
         if (shipment.length){

@@ -96,7 +96,7 @@ actions.tmElaneShipPortInfo = function($, namespace, request, response){
                 //更新对应运单的预计到港时间
                 $.queryService.createUpdate("tm_shipment").eq("order_base_id",ob_list[0].id).set("m_eta",data.arrportarrive_e).update()
                 //重新调用wms装车计划接口
-                var sp_list=$.queryService.select("tm_shipment_query").eq("order_base_id",ob_list[0].id).in("shipment_type","1,3").eq("is_outgoing","0").findAll()
+                var sp_list=$.queryService.select("tm_shipment_query").eq("execute_bu","CMBU").eq("order_base_id",ob_list[0].id).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
                 common.tm_resolve_loading_plan_result($,sp_list)
             }
         }catch(e){

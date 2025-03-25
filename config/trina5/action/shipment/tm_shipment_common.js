@@ -202,7 +202,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 update_part.update();
             }
             logmsg("=====报错运单id列表为"+shipment_id_list)
-            var shipment_list=$.queryService.select("tm_shipment").in("id",shipment_id_list).findAll()
+            var shipment_list=$.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("shipment_type","1,3,5,6,7").in("id",shipment_id_list).findAll()
             shipment_list.forEach(function (item) {
                 //如果为派车或者已提空箱节点并且为运单类型为1或3,自动触发装车计划接口
                 if((aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ) && (item.push_wms_flag=='1')){

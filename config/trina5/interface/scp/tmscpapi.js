@@ -473,7 +473,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                         })
                         order_base_gid_list.addAll(ob_gid_list);
                         //使用对应的基础订单号查询对应的运单信息
-                        var shipments= $.queryService.select("tm_shipment").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6").eq("is_outgoing","0").findAll()
+                        var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
                         if (shipments.length){
                             //重新调用装车计划接口
                             common.tm_resolve_loading_plan_result($,shipments)
@@ -526,7 +526,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                           })
                           order_base_gid_list.addAll(ob_gid_list);
                           //使用对应的基础订单号查询对应的运单信息
-                          var shipments= $.queryService.select("tm_shipment").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6").eq("is_outgoing","0").findAll()
+                          var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
                           if (shipments.length){
                               //重新调用装车计划接口
                               common.tm_resolve_loading_plan_result($,shipments)
