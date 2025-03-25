@@ -38,6 +38,7 @@ httpHandlers.customer_supplier_basic= {
             var tel = row.tel;//电话
             var email = row.email;//邮箱
             var erpCode = row.erp_code;//erp代码
+            var isActive = row.is_active;//是否生效
           
          //==根据类型判断是新增承运商还是供应商: Y是承运商, N是产品供应商
          var type;
@@ -51,7 +52,7 @@ httpHandlers.customer_supplier_basic= {
               gkMap.put("city_code",city); //城市
               gkMap.put("province",province);//省份
               gkMap.put("data_source","ERP");//数据来源
-              gkMap.put("is_active",1);//数据来源
+              gkMap.put("is_active",isActive);//是否生效
               gkMap.put("cmbu",1);//是否组件参与者
               gkMap.put("tbu",1);//是否支架参与者
               gkMap.put("mmbu",1);//是否主材参与者
