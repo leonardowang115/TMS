@@ -98,6 +98,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowNew.agent_name = row.order__agent_name;
               rowNew.customer_id = row.order__customer_id;
               rowNew.customer_name = row.order__customer_name;
+              //新增导入关联
+              rowNew.import_log_id = importNew.id;//导入ID
+              rowNew.import_log_no = importNew.import_no;//导入编码
               $.queryService.insert("in_order", rowNew);
 
           } else if (orderRows.size() > 1) {
@@ -141,6 +144,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowNew.lane_type = row.order__lane_type;
               rowNew.discharge_port_id = rowNew.discharge_port_id || row.order__discharge_port_id;
               rowNew.discharge_port_name = rowNew.discharge_port_name || row.order__discharge_port_name;
+             //新增导入关联
+              rowNew.import_log_id = importNew.id;//导入ID
+              rowNew.import_log_no = importNew.import_no;//导入编码
               // rowNew.agent_sys_status = "New";
               // rowNew.bu = "EUMU";
               // orderRow.channel = row.order__channel;
@@ -320,6 +326,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               }
               //构造明细更新so等数据
               var updateLineData = common.arrayList();
+              var updateHeadList = common.arrayList();//头参数;hss
               for (var i = 0; i < checkOrderLineExist.length; i++) {
                 for (var j = 0; j < batchArray.length; j++) {
                   if(checkOrderLineExist[i].lot_no == batchArray[j].lotNo){
@@ -329,8 +336,13 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                     updateLineData.add(checkOrderLineExist[i]);
                   }
                 }
+                updateHeadList.add(checkOrderLineExist[i].order_id);
               }
               $.queryService.batchUpdate("in_order_line", updateLineData, "so_no", "so_tax", "releases_batch");
+              //更新头表导入参数数据:导入编码、导入ID
+              $.queryService.createUpdate("in_order").in("id", updateHeadList).set("import_log_id", importNew.id)
+                                        .set("import_log_no", importNew.import_no).update()
+
             }
             //校验通过，更新releaseBatch至订单上
           }else {
