@@ -10,6 +10,10 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
     var dataList =common.arrayList(); 
   //===运单信息
   shipmentList.forEach(function(row){ 
+      //如果已经作业,则不允许发送wms
+      if(row.wms_status=="1"){
+        return;
+      }
       var shipmentMap =common.hashMap();
       var wmsList = common.arrayList();
         //运单相关维度
@@ -102,7 +106,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
     }
     $.queryService.batchUpdate('tm_shipment', shipmentList, "push_wms_flag","wms_load_reason");
      //调用过公共日志接口方法
-    common.insertInterfaceLogCommon ($,"tm_interface_log","loading_plan_to_wms","TMS装车计划下发WMS接口", common.toJson(sendMap), result, "WMS")
+    common.insertInterfaceLogCommon ($,"tm_interface_log","loading_plan_to_wms","TBU-装车计划下发WMS接口", common.toJson(sendMap), result, "WMS")
   
     return result; 
 }

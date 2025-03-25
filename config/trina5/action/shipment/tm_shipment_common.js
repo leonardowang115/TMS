@@ -74,7 +74,8 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
         return row.order_base_id==null?"":row.order_base_id
     }));
   
-    var interface_list=common.arrayList()
+    var interface_list=common.arrayList();
+    var deleteTbushipment=common.arrayList()
     map.forEach(function (key,shipment_list) {
         // 记录运单号
         var shipment_id_list = common.arrayList();
@@ -202,12 +203,26 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 update_part.update();
             }
             logmsg("=====报错运单id列表为"+shipment_id_list)
-            var shipment_list=$.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("shipment_type","1,3,5,6,7").in("id",shipment_id_list).findAll()
+            var shipment_list=$.queryService.select("tm_shipment").in("id",shipment_id_list).findAll()
             shipment_list.forEach(function (item) {
-                //如果为派车或者已提空箱节点并且为运单类型为1或3,自动触发装车计划接口
-                if((aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ) && (item.push_wms_flag=='1')){
-                    interface_list.add(item)
-                }
+               if(item.execute_bu=="CMBU") {
+                  if(item.shipment_type=="1" || item.shipment_type=="3" || item.shipment_type=="5" || item.shipment_type=="6" || item.shipment_type=="7"){
+                        //如果为派车或者已提空箱节点并且为运单类型为1或3,自动触发装车计划接口
+                        if((aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ) && (item.push_wms_flag=='1')){
+                            interface_list.add(item)
+                        }
+                  }
+               }else if(item.execute_bu=="TBU"){
+                    if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ){
+                        if(item.order_type=='国内支架'){
+                            deleteTbushipment.add(item)
+            
+                        }else if(item.order_type=='国际支架' && item.shipment_type=='2'){//国际拖车段才会传输wms
+                            deleteTbushipment.add(item)
+                        }
+                    } 
+               }
+                
             })
             //判断是否要更新基础订单,如果基础订单为空直接跳过
             if(!common.isNullOrEmpty(key)){
@@ -261,6 +276,15 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
             logmsg("============进度更新装车计划报错为"+e)
         }
 
+    }
+    //运单更新,支架调用wms
+    if(deleteTbushipment.size()>0){
+        try {
+            logmsg("====支架更新调度装车计划接口参数为"+common.toJson(deleteTbushipment))
+            common.loading_plan_to_wms ($,  deleteTbushipment, "U");
+        } catch (e) {
+            logmsg("====支架更新调度装车计划接口报错为"+e)
+        }
     }
 }
 
