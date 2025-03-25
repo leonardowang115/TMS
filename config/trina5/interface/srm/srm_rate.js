@@ -439,6 +439,7 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
       }else if(code == "40GP"){ gkMap.put("40gp", map.price)
       }else if(code == "40DC"){ gkMap.put("40dc", map.price)
       }else if(code == "40HC"){ gkMap.put("40hc", map.price)
+      }else if(code == "40HQ"){ gkMap.put("40hq", map.price)
       }else if(code == "40RF"){ gkMap.put("40rf", map.price)
       }else if(code == "40RH"){ gkMap.put("40rh", map.price)
       }else if(code == "40OT"){ gkMap.put("40ot", map.price)
