@@ -327,6 +327,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               //构造明细更新so等数据
               var updateLineData = common.arrayList();
               var updateHeadList = common.arrayList();//头参数;hss
+              var uniqueSet = new java.util.HashSet();//去重参数
               for (var i = 0; i < checkOrderLineExist.length; i++) {
                 for (var j = 0; j < batchArray.length; j++) {
                   if(checkOrderLineExist[i].lot_no == batchArray[j].lotNo){
@@ -336,10 +337,11 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                     updateLineData.add(checkOrderLineExist[i]);
                   }
                 }
-                updateHeadList.add(checkOrderLineExist[i].order_id);
+                uniqueSet.add(checkOrderLineExist[i].order_id)
               }
               $.queryService.batchUpdate("in_order_line", updateLineData, "so_no", "so_tax", "releases_batch");
               //更新头表导入参数数据:导入编码、导入ID
+              updateHeadList.addAll(uniqueSet);
               $.queryService.createUpdate("in_order").in("id", updateHeadList).set("import_log_id", importNew.id)
                                         .set("import_log_no", importNew.import_no).update()
 
