@@ -74,6 +74,10 @@
         <string name="rma_dest_contact3" verboseName="联系电话3" length="100" titleCode="model.in_order.rma_dest_contact3" />
         <string name="rma_cs_code" verboseName="仓库项目分类" length="100" titleCode="model.in_order.rma_cs_code" />
         <choice name="ori_lane_type" verboseName="来源运输段类型" length="100" titleCode="model.in_shipment.lane_type" nullable="true" choicesCategory="lane_type_eumu" />
+        <!--新增导入日志关联-->
+        <string name="import_log_id" verboseName="导入记录表ID" length="200" titleCode="model.in_order.import_log_id" nullable="true" />
+        <string name="import_log_no" verboseName="导入记录编码" length="200" titleCode="model.in_order.import_log_no" nullable="true" />
+
     </fields>
     <indices>
         <index>
