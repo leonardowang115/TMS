@@ -5,6 +5,8 @@
         <string name="import_type" verboseName="类型" length="100" titleCode="model.in_import.import_type" />
         <string name="file_name" verboseName="文件名称" length="200" titleCode="model.in_import.file_name" />
         <string name="file_code" verboseName="文件编码" length="200" titleCode="model.in_import.file_code" />
+          <!--运输段类型-->
+        <string name="lane_type" verboseName="运输段类型" length="200" titleCode="model.in_import.lane_type" nullable="true"/>
     </fields>
 
 </model>

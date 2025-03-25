@@ -268,6 +268,7 @@
     <field use="lw-list-label" name="owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="120"/>
     <field use="lw-list-label" name="source_port_name" title="起运地港口" titleCode="layout.in_order_page.source_port_name" width="120"/>
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" width="120"/>
+    <field use="lw-list-label" name="import_log_no" title="导入日志编号" titleCode="layout.in_order_page.import_log_no" width="120"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
     <field use="lw-list-label" name="insert_user_common_name" title="创建人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
