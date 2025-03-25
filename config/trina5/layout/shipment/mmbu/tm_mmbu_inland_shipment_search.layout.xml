@@ -86,7 +86,7 @@
                 <field use="lw-text" name="report_remark" title="备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'"/>
 
                 <field use="lw-text" name="ship_event_code" title="layout.tm_mmbu_inland_shipment_search.filed.ship_event_code" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="false"/>
-                <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto" selectionOnly="false" enabled="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
+                <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  dynamic="true" selectionOnly="false" enabled="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
                     <attribute name="matchFields" value="code"/>
                     <attribute name="copyFrom" value="code,id"/>
                      <attribute name="copyTo" value="truck_no,truck_id"/>
@@ -96,7 +96,7 @@
                       ]]>
                   </attribute>
                 </field>
-                <field name="driver_name" title="司机" use="lw-auto" valueField="name"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_driver_query/auto" selectionOnly="false" enabled="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
+                <field name="driver_name" title="司机" use="lw-auto" valueField="name"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_driver_query/auto" selectionOnly="false" enabled="true"  dynamic="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="name,tel,id"/>
                      <attribute name="copyTo" value="driver_name,driver_tel,driver_id"/>
