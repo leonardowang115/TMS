@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="组件海外国内陆运标准费率头表数据中间表">
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="组件海外国内陆运标准费率头表数据中间表">
     <fields>
      <!-- 系统字段 -->
       <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
@@ -20,7 +20,7 @@
       <string length="200" name="attribute11" titleCode="model.cmbu_oversea_inland_middle.attribute11" nullable="true" primaryKey="false" verboseName="唯一标识"/>
       <string length="200" name="attribute17" titleCode="model.cmbu_oversea_inland_middle.attribute17" nullable="true" primaryKey="false" verboseName="是否高速中转"/>
       <string length="200" name="attribute18" titleCode="model.cmbu_oversea_inland_middle.attribute18" nullable="true" primaryKey="false" verboseName="版本"/>
-      <string length="200" name="attribute19" titleCode="model.cmbu_oversea_inland_middle.attribute20" nullable="true" primaryKey="false" verboseName="箱型车型"/>
+      <string length="200" name="attribute19" titleCode="model.cmbu_oversea_inland_middle.attribute19" nullable="true" primaryKey="false" verboseName="箱型车型"/>
       <string length="200" name="attribute20" titleCode="model.cmbu_oversea_inland_middle.attribute20" nullable="true" primaryKey="false" verboseName="导入类型"/>
 
       <decimal decimalPlaces="4" maxDigits="15" name="attribute_number1" nullable="true" primaryKey="false" verboseName="内陆运费"/>
