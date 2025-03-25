@@ -209,7 +209,7 @@
                     ena = false;
                   }
                   rows.forEach(function(row){
-                       if (row.shipment_type=='3' || row.shipment_type=='4'){
+                       if (row.shipment_type=='3' || row.shipment_type=='4' || row.shipment_type=='5' || row.shipment_type=='6'){
                              ena = false;
                        }
                   })

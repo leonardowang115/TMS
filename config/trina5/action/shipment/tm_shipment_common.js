@@ -985,7 +985,7 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
             "empty_container_finish_time",update_dispatcher_info.empty_container_finish_time,
             "empty_container_address",update_dispatcher_info.empty_container_address
         )
-        //230421 gaoyang 增加派车信息修改记录
+        //增加派车信息修改记录
         var log_map=common.hashMap(
             "shipment_id",rows[0].id,
             "shipment_no",rows[0].shipment_no,
@@ -1002,30 +1002,36 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
          //新增车辆和司机信息
          if (common.isNullOrEmpty(update_dispatcher_info.driver_tel)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.driver_tel_not_empty");
-        }
+         }
          common.creat_driver_vehicle($, update_dispatcher_info, rows);
-        logmsg("===更新的map为"+common.toJson(update_map))
-        var update = $.queryService.createUpdate("tm_shipment").eq("id",rows[0].id);
-        for (var key in update_map) {
-            if (key=="truck_no"){
-                //更新车牌号时更新对应的订单
-                var shipment_id_list_all=common.arrayList()
-                shipment_id_list_all.add(rows[0].id)
-                common.update_or_truck_no($,shipment_id_list_all,update_map[key])
+         logmsg("===更新的map为"+common.toJson(update_map))
+         var update = $.queryService.createUpdate("tm_shipment").eq("order_release_id",rows[0].order_release_id);
+         for (var key in update_map) {
+                if (key=="truck_no"){
+                    //更新车牌号时更新对应的订单
+                    var shipment_id_list_all=common.arrayList()
+                    shipment_id_list_all.add(rows[0].id)
+                    common.update_or_truck_no($,shipment_id_list_all,update_map[key])
+                }
+                update.set(key,update_map[key]);
             }
-            update.set(key,update_map[key]);
-        }
-        update.update()
+         update.update()
     }
 
-    var update_list=common.arrayList()
-    if(rows[0].shipment_type=='1'){
-        update_list=$.queryService.select("tm_shipment_query").eq("id",rows[0].id).findAll()
-    }
+    var update_list=$.queryService.select("tm_shipment_query").eq("order_release_id",rows[0].order_release_id).findAll()
     try { //调用装车计划接口并生成日志
-       /* if (update_list.length && (update_list[0].attribute_number4=='1' || update_list[0].attribute_number4=='3')){
-            common.resolve_loading_plan_result($, update_list)
-        }*/
+        if (update_list.length){
+            var push_list=common.arrayList()
+            update_list.forEach(function (item){
+                if( (item.shipemnt_type=='1' || item.shipemnt_type=='3' || item.shipemnt_type=='5' || item.shipemnt_type=='6' || item.shipemnt_type=='7') && item.execute_bu=='CMBU'){
+                    push_list.add(item)
+                }
+            })
+            logmsg("====修改派车信息要重新推送的节点数据为"+common.toJson(push_list))
+            if(push_list.size()>0){
+                common.tm_resolve_loading_plan_result($,push_list)
+            }
+        }
     } catch (e) {
         logmsg("=======修改派车信息调用装车计划接口报错为"+e)
     }
