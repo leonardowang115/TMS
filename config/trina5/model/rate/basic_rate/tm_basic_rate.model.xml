@@ -92,6 +92,7 @@
     <decimal decimalPlaces="6" maxDigits="18" name="40gp" titleCode="model.tm_basic_rate.40gp" nullable="true" primaryKey="false" verboseName="40GP-40通用箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40dc" titleCode="model.tm_basic_rate.40dc" nullable="true" primaryKey="false" verboseName="40DC-40dc箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40hc" titleCode="model.tm_basic_rate.40hc" nullable="true" primaryKey="false" verboseName="40HC-40大型箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="40hq" titleCode="model.tm_basic_rate.40hq" nullable="true" primaryKey="false" verboseName="40HQ-40大型箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40rf" titleCode="model.tm_basic_rate.40rf" nullable="true" primaryKey="false" verboseName="40RF-40重冷藏箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40rh" titleCode="model.tm_basic_rate.40rh" nullable="true" primaryKey="false" verboseName="40RH-40RH箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40ot" titleCode="model.tm_basic_rate.40ot" nullable="true" primaryKey="false" verboseName="40OT-40OT箱"/>
