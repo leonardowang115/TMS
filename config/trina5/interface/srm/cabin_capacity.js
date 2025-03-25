@@ -24,9 +24,7 @@ httpHandlers.srm_cabin_capacity= {
             //判断数据是否为空
             if (common.isNullOrEmptyNew(row.srmId)) {
                throw "SRM唯一标识不能为空";
-            } else if(common.isNullOrEmptyNew(row.syncIdentifier)){
-               throw "同步标识不能为空";
-            }else if(common.isNullOrEmptyNew(row.shippingCompany)){
+            } else if(common.isNullOrEmptyNew(row.shippingCompany)){
                throw "船公司不能为空";
             }else if(common.isNullOrEmptyNew(row.approx)){
                 throw "约号不能为空";
@@ -61,15 +59,9 @@ httpHandlers.srm_cabin_capacity= {
          
               //根据同步标识，进行更新或者新增
               var dataM = $.queryService.select("tm_cabin_allowance").eq("srm_id", row.srmId).findAll("id");
-              if(row.syncIdentifier=="I"){//==新增==
-                  if(dataM.size()>0){
-                      throw "新增状态下, SRM唯一标识["+row.srmId+"]已存在";
-                  }
+              if(dataM.size()==0){//==新增==
                 $.queryService.insert("tm_cabin_allowance",gkMap);
-              }else if(row.syncIdentifier=="U"){//==更新==
-                  if(dataM.size()==0){
-                     throw "更新状态下, SRM唯一标识["+row.srmId+"]不存在，请先发送新增"; 
-                  }
+              }else{//==更新==
                 $.queryService.createUpdate("tm_cabin_allowance").set(gkMap).eq("srm_id", row.srmId).update(); 
               }
 

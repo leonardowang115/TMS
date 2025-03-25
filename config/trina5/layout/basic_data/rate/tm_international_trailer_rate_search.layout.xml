@@ -43,6 +43,7 @@
         <field use="lw-list-label" width="120" name="40gp" title="40GP" titleCode="layout.tm_international_trailer_rate_search.field.40gp"/>
         <field use="lw-list-label" width="120" name="40dc" title="40DC" titleCode="layout.tm_international_trailer_rate_search.field.40dc"/>
         <field use="lw-list-label" width="120" name="40hc" title="40HC" titleCode="layout.tm_international_trailer_rate_search.field.40hc"/>
+        <field use="lw-list-label" width="120" name="40hq" title="40HQ" titleCode="layout.tm_international_trailer_rate_search.field.40hq"/>
         <field use="lw-list-label" width="120" name="40rf" title="40RF" titleCode="layout.tm_international_trailer_rate_search.field.40rf"/>
         <field use="lw-list-label" width="120" name="40rh" title="40RH" titleCode="layout.tm_international_trailer_rate_search.field.40rh"/>
         <field use="lw-list-label" width="120" name="40ot" title="40OT" titleCode="layout.tm_international_trailer_rate_search.field.40ot"/>

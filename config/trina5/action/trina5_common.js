@@ -893,3 +893,356 @@ common.tmOverseaEtaChangeEmail = function($,data){
     file_return.put("outstream",outstream);
     return file_return;
 }
+// 发起订舱委托确认-自动发送邮件给货代和关务
+common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
+    var require_etd = _isNullOrEmpty(aux.require_etd) ? '' : common.getDateStr(aux.require_etd);
+    var require_eta = _isNullOrEmpty(aux.require_eta) ? '' : common.getDateStr(aux.require_eta);
+    var logwireHost = common.get_preference($,'LogwireHost', '');    // 1、构造excel数据
+    // 1、构造excel数据
+    var ob_id_str = '';
+    var ob_id_list=common.arrayList()
+    for (var i = 0; i < rows.length; i++) {
+        ob_id_str = "'" + rows[i].id + "'";
+        ob_id_list.add(rows[i].id)
+        var select_sql = "select ob.plan_arrange_date,ob.opi_number,ob.booking_remark,ob.booking_no as booking_no,ob.terminal_customer as head_terminal_customer,ob.bl_no as bl_no,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,ob.pi_number as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,obl.ctr as ctr,obl.product_code as product_code,obl.power as power,obl.qty as qty,lsour.name as location_name,lsour.province as province,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,ob.f_etd as f_etd,obl.source_location_id from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and  ob.id in ("+ ob_id_str +")"+"order by obl.gpi_no";
+        logmsg("============select_sql=============" + select_sql)
+        var data = $.queryService.jdbcTemplate.queryForList(select_sql);
+        logmsg("=========查到的数据为"+common.toJson(data))
+        data=common.sort_by_gpi($,data)
+        logmsg("=========排序后的数据为"+common.toJson(data))
+        var box_sql = "select ob.order_base_no,b.container_mode,b.container_quantity from tri_tm_box_volume_line b left join tri_tm_order_base ob on ob.id = b.order_base_id where b.order_base_id in ("+ ob_id_str +")";
+        var box_data = $.queryService.jdbcTemplate.queryForList(box_sql);
+
+        var region_list = new java.util.HashSet();
+        var work_group_list = new java.util.HashSet();
+        if (data.size() <= 0) {
+            throw '未查到基础订单数据，请刷新后重试'
+        }else {
+            for (var j = 0; j < data.length; j++) {
+                data[j].put("require_etd",require_etd); //要求ETD
+                data[j].put("require_eta",require_eta); //要求ETA
+                data[j].put("destination_port_free_date",aux.destination_port_free_date); //目的港免箱期
+                data[j].put("carrier",aux.carrier); //委托货代
+                data[j].put("f_etd",aux.f_etd); //驳船ETD
+                if(!common.isNullOrEmpty(data[j].source_location_id)){
+                   var location_contacts= $.queryService.select("md_location_with_contact_query").eq("id",data[j].source_location_id).findAll("contact__name","contact__phone")
+                   if(location_contacts.size()>0){
+                       data[j].put("contact__name",location_contacts[0].contact__name);
+                       data[j].put("contact__phone",location_contacts[0].contact__phone);
+                   }
+                }else{
+                    data[j].put("contact__name","");
+                    data[j].put("contact__phone","");
+                }
+                region_list.add(data[j].region);
+                work_group_list.add(data[j].log_work_group);
+            }
+        }
+
+        // 2、构造邮件
+        // 2.1、标题
+        var bl_event_list=$.queryService.select("tm_bl_event").in("order_base_id",ob_id_list).eq("bl_event_code","booking_cancel").findAll("bl_event_code");
+        var carrier = common.isNullOrEmpty(aux.carrier)?'': aux.carrier
+        var dc_time=common.formatDateTime(common.now(), 'yyyy-MM-dd').toString()
+        var title="订舱委托("+ carrier + "/" + rows[i].inco_term + "/" + rows[i].portofd__name + "/" + rows[i].opi_number + "/" + rows[i].customer +")"+"/"+dc_time+(bl_event_list.length>0?"[更新]":"");
+        if (logwireHost.indexOf('172')>=0) {
+            title="订舱委托("+ carrier + "/" + rows[i].inco_term + "/" + rows[i].portofd__name + "/" + rows[i].opi_number + "/"+ rows[i].customer +")(测试)"+"/"+dc_time+(bl_event_list.length>0?"[更新]":"");
+        }
+        // 2.2、正文
+        var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
+        content += "<h4>订舱备注:"+(common.isNullOrEmpty(data[0].booking_remark)?"":data[0].booking_remark)+"</h4>"
+        content += "<h4>订舱委托邮件提醒，具体信息如下：</h4>"
+
+        content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='0.5px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>区域</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>PI到行</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>提单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>托书号/订舱号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>shipper</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>供应商</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>航程(ETD起运港ETA目的港)</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>驳船ETD</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>客户名</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>贸易方式</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>免用箱</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>物流操作人员</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>end  coustmer</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>预计提货时间</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>UTILITY  OR DISTRIBUTION</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>计划放货日期</th></tr>"
+        var user_map = common.hashMap();
+        for (var k = 0; k < data.length; k++) {
+            var user = data[k].update_user
+            if (!user_map.get(data[k].update_user)) {
+                var user_list = $.queryService.select("choice").eq("category","user_id").eq("value",data[k].update_user).findAll();
+                if (user_list.length > 0) {
+                    user_map.put(data[k].update_user,user_list[0].label);
+                    user = user_list[0].label;
+                }
+            }else {
+                user = user_map.get(data[k].update_user);
+            }
+            data[k].early_pickup_date = _isNullOrEmpty(data[k].early_pickup_date) ? '' : data[k].early_pickup_date.toString().substring(0,10);
+            data[k].require_etd = _isNullOrEmpty(data[k].require_etd) ? '' : data[k].require_etd.toString().substring(0,10);
+            data[k].require_eta = _isNullOrEmpty(data[k].require_eta) ? '' : data[k].require_eta.toString().substring(0,10);
+            data[k].port_of_source_location_name = _isNullOrEmpty(data[k].port_of_source_location_name) ? '' : data[k].port_of_source_location_name;
+            data[k].port_of_dest_location_name = _isNullOrEmpty(data[k].port_of_dest_location_name) ? '' : data[k].port_of_dest_location_name;
+            data[k].customer = _isNullOrEmpty(data[k].customer) ? '' : data[k].customer;
+            data[k].booking_no = _isNullOrEmpty(data[k].booking_no) ? '' : data[k].booking_no;
+            data[k].booking_remark = _isNullOrEmpty(data[k].booking_remark) ? '' : data[k].booking_remark;
+            data[k].plan_arrange_date = _isNullOrEmpty(data[k].plan_arrange_date) ? '' : common.formatDateTime(common.parseDateTime(data[k].plan_arrange_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+            data[k].f_etd = _isNullOrEmpty(data[k].f_etd) ? '' : data[k].f_etd.toString().substring(0,10);
+
+
+            content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].region +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].gpi_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].BL_NO +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].booking_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].new_ac_set +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].carrier +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ ((_isNullOrEmpty(data[k].require_etd) && _isNullOrEmpty(data[k].require_eta)) ? '' : (data[k].require_etd +"("+ data[k].port_of_load_location_gid +")/"+ data[k].require_eta+"("+ data[k].port_of_dis_location_gid +")"))+"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].f_etd +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].INCO_TERM +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].destination_port_free_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ user +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].head_terminal_customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].early_pickup_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].CHANNEL +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].plan_arrange_date +"</td></tr>";
+        }
+        content = content + "</table>"
+
+
+        content += "<META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>箱型箱量信息如下：</h4>"
+
+        //正文新增箱型箱量
+        content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='0.5px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>基础订单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>箱型</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>箱量</th></tr>"
+        for (var b = 0; b < box_data.length; b++) {
+            box_data[b].order_base_no = _isNullOrEmpty(box_data[b].order_base_no) ? '' : box_data[b].order_base_no;
+            box_data[b].container_mode = _isNullOrEmpty(box_data[b].container_mode) ? '' : box_data[b].container_mode;
+            box_data[b].container_quantity = _isNullOrEmpty(box_data[b].container_quantity) ? '' : box_data[b].container_quantity;
+            content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ box_data[b].order_base_xid +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ box_data[b].container_mode +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ box_data[b].container_quantity +"</td></tr>";
+        }
+        content = content + "</table>"
+        content = content + "<h5>谢谢！</h5></body></html>"
+        // 2.3、邮箱列表
+        var emailList = common.arrayList();//接收邮箱列表
+        if (region_list.size() <= 0) {
+            throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
+        }else {
+            var log_work_group_list1 = common.arrayList();
+            region_list.forEach(function(setr){
+                log_work_group_list1.add(setr)
+            })
+            logmsg("======log_work_group_list====" + region_list);
+            logmsg("======log_work_group_list1====" + log_work_group_list1);
+            var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
+            if (basemodel_list.size() <= 0) {
+                throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+            }else {
+                for (var k = 0; k < basemodel_list.length; k++) {
+                    if (!common.isNullOrEmpty(basemodel_list[k].des)){
+                        emailList.add(basemodel_list[k].des);
+                    }
+                }
+            }
+        }
+        //承运商邮箱添加
+        if (contact_list.size()>0) {
+            contact_list.forEach(function (contact){
+                emailList.add(contact.email)
+            })
+        }
+        //物流工作组邮件
+        if (work_group_list.size() <= 0){
+            throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
+        }else {
+            var work_group_list1=common.arrayList()
+            work_group_list.forEach(function (log_work_group) {
+                work_group_list1.add(log_work_group)
+            })
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+            if(work_group_emails.size()>0){
+                work_group_emails.forEach(function (work_email){
+                    emailList.add(work_email.user__email);
+                })
+            }
+        }
+        logmsg("最后的emailList=========="+emailList);
+
+        var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
+        //var fileName = "订舱委托("+ aux.carrier +").xls"
+        var file_list=common.arrayList()
+        var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
+        var code1 = $.documentService.save(document)
+        file_list.add(code1)
+        //记录邮件发送日志
+        var email_log_map=common.hashMap()
+        email_log_map.put("email_type","生成订舱委托")
+        email_log_map.put("email_from","mail.trinasolar.com")
+        email_log_map.put("email_to",emailList)
+        email_log_map.put("email_title",title)
+        email_log_map.put("email_text",content)
+        email_log_map.put("insert_user",$.userName)
+        $.queryService.insert("tm_email_log",email_log_map);
+        var email_list=common.arrayList()
+        email_list.add('719603766@qq.com')
+        messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }
+
+}
+/*按照gpi排序*/
+common.sort_by_gpi=function ($,line_list) {
+    var map_group = common.hashMap();
+    var list_other = common.arrayList();
+
+    for(var i=0; i<line_list.length; i++){
+        var gpi_no = line_list[i].gpi_no;
+        var gpi_list = common.isNullOrEmpty(gpi_no)?common.arrayList():gpi_no.split('-');
+        if(gpi_list.length <= 4){
+            list_other.add(line_list[i])
+        }else if(gpi_list.length == 5){
+            //四个-的情况
+            if(!map_group.get(gpi_no)){
+                line_list[i].put("sort","00000");
+                var list = common.arrayList();
+                list.add(line_list[i])
+                map_group.put(gpi_no,list)
+            }else{
+                line_list[i].put("sort","00000");
+                map_group.get(gpi_no).add(line_list[i])
+            }
+        }else{
+            var sss = gpi_list[0]+'-'+gpi_list[1]+'-'+gpi_list[2]+'-'+gpi_list[3]+'-'+gpi_list[4];
+            if(!map_group.get(sss)){
+                line_list[i].put("sort",common.PrefixInteger(gpi_list[gpi_list.length-1],5));
+                var list = common.arrayList();
+                list.add(line_list[i])
+                map_group.put(sss,list)
+            }else{
+                line_list[i].put("sort",common.PrefixInteger(gpi_list[gpi_list.length-1],5));
+                map_group.get(sss).add(line_list[i])
+            }
+        }
+    }
+    logmsg("=========map_group为"+common.toJson(map_group))
+    map_group.forEach(function (key,list) {
+        var n=list.size()
+        for (var i = 0; i < n - 1; i++) {
+            for (var j = 0; j < n - i - 1; j++) {
+                var obj1 = list[j];
+                var obj2 = list[j + 1];
+                if (parseInt(obj1.sort) > parseInt(obj2.sort)){
+                    list[j]=obj2;
+                    list[j+1]=obj1;
+                }
+            }
+        }
+        list_other.addAll(list);
+        logmsg("===list为"+common.toJson(list))
+    })
+    return list_other
+}
+
+// 订舱委托提醒邮件
+common.tmDesignateServprovCreateEmail = function($,data,ob_gid_str){
+    logmsg("============tmDesignateServprovCreateEmail===============");
+
+
+    // 1、构造填入数据
+    // 1.1、箱型箱量数据
+    var box_sql = "select ob.order_base_no,b.container_mode,b.container_quantity from tri_tm_box_volume_line b left join tri_tm_order_base ob on ob.id = b.order_base_id where b.order_base_id in ("+ ob_gid_str +")";
+    var box_data = $.queryService.jdbcTemplate.queryForList(box_sql);
+
+    // 2、构造excel
+    // 一、创建工作簿
+    var workbook = new HSSFWorkbook();  //创建工作簿
+    var sheet1 = workbook.createSheet('订舱需求信息'); //创建sheet页
+    var sheet2 = workbook.createSheet('箱型箱量'); //创建sheet页
+    sheet1.setColumnWidth(0, 16*256);  //列宽
+    sheet1.setColumnWidth(1, 12*256);  //列宽
+    sheet1.setColumnWidth(2, 12*256);  //列宽
+    sheet1.setColumnWidth(3, 12*256);  //列宽
+    sheet1.setColumnWidth(4, 12*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet1.setColumnWidth(5, 12*256);  //列宽
+    sheet1.setColumnWidth(6, 12*256);  //列宽
+    sheet1.setColumnWidth(7, 12*256);  //列宽
+    sheet1.setColumnWidth(8, 12*256);  //列宽
+    sheet1.setColumnWidth(9, 12*256);  //列宽
+    sheet1.setColumnWidth(10, 12*256);  //列宽
+    sheet1.setColumnWidth(11, 12*256);  //列宽
+    sheet1.setColumnWidth(12, 12*256);  //列宽
+    sheet1.setColumnWidth(13, 12*256);  //列宽
+    sheet1.setColumnWidth(14, 12*256);  //列宽
+    sheet1.setColumnWidth(15, 12*256);  //列宽
+    sheet1.setColumnWidth(16, 12*256);  //列宽
+    sheet1.setColumnWidth(17, 12*256);  //列宽
+    sheet1.setColumnWidth(18, 12*256);  //列宽
+    sheet1.setColumnWidth(19, 12*256);  //列宽
+    sheet1.setColumnWidth(20, 12*256);  //列宽
+    sheet1.setColumnWidth(21, 12*256);  //列宽
+    sheet1.setColumnWidth(22, 12*256);  //列宽
+    sheet1.setColumnWidth(23, 12*256);  //列宽
+    sheet1.setColumnWidth(24, 16*256);  //列宽
+    sheet1.setColumnWidth(25, 12*256);  //列宽
+    sheet1.setColumnWidth(26, 18*256);  //列宽
+    sheet1.setColumnWidth(27, 18*256);  //列宽
+    sheet2.setColumnWidth(0, 16*256);  //列宽
+    sheet2.setColumnWidth(1, 12*256);  //列宽
+    sheet2.setColumnWidth(2, 12*256);  //列宽
+
+    // 二、创建合并单元格对象
+    // 三、设置style
+    // 四、填充数据
+    // a、首行数据
+    var row0 = sheet1.createRow(0);  //第一行
+    var cell0Value_list = ["基础订单号","销售区域","提单号","销售类型","客户名称","OPI NO","物流工作组","贸易条款","起运港","目的港","要求ETA","要求ETD","要求免箱期","委托货代","明细行号","LotNo","Type","Power","Qty","托数","GPI","片源","发货地名称","发货省份","发货城市","发货详细地址","发货联系人","发货联系人电话"];
+    var value_title_list = ["order_base_no","region","bl_no","channel","customer","opi_number","log_work_group","inco_term","s_port","d_port","require_eta","require_etd","destination_port_free_date","carrier","order_base_line_no","lot_no","product_code","power","qty","pallets","gpi_no","pcs_source","location_name","province","city","description","contact__name","contact__phone"];
+    var cell0Value_count = 0;
+    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style2 = createCellStyleFun(workbook,false,'grey_25_percent','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list.forEach(function(cell0Value){
+        var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+        if(cell0Value_count>13){
+            row0_cell.setCellStyle(cell0Style2);
+        }else {
+            row0_cell.setCellStyle(cell0Style1);
+        }
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count++;
+    })
+
+    var sheet2_row0 = sheet2.createRow(0);  //第一行
+    var value_title_list2 = ["order_base_no","container_mode","container_quantity"];
+    var cell0Style = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    for (var i = 0; i < 3; i++) {
+        var sheet2_row0_cell = sheet2_row0.createCell(i);
+        sheet2_row0_cell.setCellStyle(cell0Style);
+        if (i == 0) {
+            sheet2_row0_cell.setCellValue("基础订单号");
+        }else if (i == 1) {
+            sheet2_row0_cell.setCellValue("箱型");
+        }else {
+            sheet2_row0_cell.setCellValue("箱量");
+        }
+    }
+    // b、数据行
+    var rowNum = 1;
+    var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+    for (var i = 0; i < data.length; i++) {
+        // 创建数据行对象
+        var rown = sheet1.createRow(rowNum);
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            rown_cellk.setCellStyle(cellStyle);
+            logmsg("=======value_title_list[k]========" + value_title_list[k])
+            logmsg("==========data[i]=========" + data[i])
+            logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
+            if (value_title_list[k]=='qty' || value_title_list[k]=='power' || value_title_list[k]=='pallets'){
+                var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]);
+            }else{
+                var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            }
+            logmsg("==========value=========" + value)
+            rown_cellk.setCellValue(value);
+        }
+        rowNum++;
+    }
+    var rowNum2 = 1;
+    for (var i = 0; i < box_data.length; i++) {
+        // 创建数据行对象
+        var rown = sheet2.createRow(rowNum2);
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list2.length; k++) {
+            var rown_cellk2 = rown.createCell(k);
+            rown_cellk2.setCellStyle(cellStyle);
+            logmsg("=======value_title_list2[k]========" + value_title_list2[k])
+            logmsg("==========box_data[i]=========" + box_data[i])
+            logmsg("==========box_data[i].get(value_title_list2[k])=======" + box_data[i].get(value_title_list2[k]))
+            var value = _isNullOrEmpty(box_data[i].get(value_title_list2[k])) ? '' : box_data[i].get(value_title_list2[k]).toString();
+            logmsg("==========value=========" + value)
+            rown_cellk2.setCellValue(value);
+        }
+        rowNum2++;
+    }
+
+    // 返回文件信息
+    var outstream = new ByteArrayOutputStream();
+    workbook.write(outstream);
+    workbook.close();
+    var file_return = common.hashMap();
+    file_return.put("filename","123.xls");
+    file_return.put("outstream",outstream);
+    return file_return;
+}

@@ -194,9 +194,9 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     if (operate_log_list.length){
         $.queryService.batchInsert("ob_booking_operate_log",operate_log_list)
     }
+    var insert_box_volume_list=common.arrayList()
     if(box_volume_lines.length){
         $.queryService.delete("tm_box_volume_line").in("order_base_id",ob_id_list).execute()
-        var insert_box_volume_list=common.arrayList()
         box_volume_lines.forEach(function (box_volume) {
             if(common.isNullOrEmpty(box_volume.order_base_no)){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ob_generate_booking_submit.order_base_no_not_empty");
@@ -266,13 +266,13 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         $.queryService.batchInsert("tm_bl_event", insert_list);
     }
 
-    // 23-03-17 gaoyang 增加发送订舱委托邮件功能
-    // common.designateServprovCreateEmailFunc($,rows,aux);
-    /*if (!_isNullOrEmpty(aux.serv_attribute4)) {
-        common.designateServprovCreateEmailFunc($,rows,aux);
+    //增加发送订舱委托邮件功能
+    var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__name",aux.carrier).findAll()
+    if (contact_list.size()>0) {
+        common.tmDesignateServprovCreateEmailFunc($,rows,aux,contact_list);
     }else {
-        throw '选择的承运商未维护邮箱地址'
-    }*/
+        throw '选择的承运商'+aux.carrier+'未维护邮箱地址'
+    }
     if(rows && rows[0].execute_bu=='CMBU'){
         // 发送发货通知反馈接口
         logmsg("====发货通知反馈前")
@@ -1223,16 +1223,16 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
         }else{
             if(common.isNullOrEmpty(aux.destination_port_free_date)){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date_not_empty");
-    
+
             }else if(isNaN(aux.destination_port_free_date)){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date_be_number");
-    
+
             }else if(!common.isNullOrEmpty(aux.destination_port_free_date2) && isNaN(aux.destination_port_free_date2)){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date2_be_number");
-    
+
             }else if(aux.destination_port_free_date<=0){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.destination_port_free_date_gt_zero");
-    
+
             }
         }
          if(scpStrIsNullOrEmpty(aux.estimated_pack_time)){

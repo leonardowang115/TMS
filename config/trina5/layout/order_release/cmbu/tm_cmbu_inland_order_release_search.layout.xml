@@ -359,7 +359,7 @@
                 <field use="lw-list-label" name="weight_per_pallet" title="单托重量" titleCode="layout.tm_cmbu_inland_order_release_search.field.weight_per_pallet" width="100"/>
 
             </list>
-            <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计兆瓦数=${total_power},合计托盘数=${pallets}" summaryFields="qty,total_power,pallets" aggregationFields="qty||sum,total_power||sum,pallets||sum"/>
+            <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计瓦数=${total_power},合计托盘数=${pallets}" summaryFields="qty,total_power,pallets" aggregationFields="qty||sum,total_power||sum,pallets||sum"/>
         </lw-inner-search>
     </div>
     <lw-panel name="oRBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新订单" isPanel="true" isDialog="true" query="tm_order_release_query" dialogSize="large" datasetName="oRBatchUpdatePanel">

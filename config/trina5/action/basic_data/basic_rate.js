@@ -596,6 +596,7 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
             }else if(aux.equipment == "40GP"){ row.put("40gp", aux.price)
             }else if(aux.equipment == "40DC"){ row.put("40dc", aux.price)
             }else if(aux.equipment == "40HC"){ row.put("40hc", aux.price)
+            }else if(aux.equipment == "40HQ"){ row.put("40hq", aux.price)
             }else if(aux.equipment == "40RF"){ row.put("40rf", aux.price)
             }else if(aux.equipment == "40RH"){ row.put("40rh", aux.price)
             }else if(aux.equipment == "40OT"){ row.put("40ot", aux.price)
@@ -723,6 +724,19 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
                 lineMap.get("40HC").currency = self.currency;//币种
                 lineMap.get("40HC").custom_arg1 = self.custom_arg1;//计价方式
                 lineUpdateL.add(lineMap.get("40HC"));
+            }
+        }
+
+        if(self.equipment=="40HQ"){  
+            if (lineMap.get("40HQ")==null) {
+                totleMap.put("40hq", self.price);
+                lineInsertL.add(self);
+            }else { 
+                totleMap.put("40hq", self.price)
+                lineMap.get("40HQ").price = self.price;
+                lineMap.get("40HQ").currency = self.currency;//币种
+                lineMap.get("40HQ").custom_arg1 = self.custom_arg1;//计价方式
+                lineUpdateL.add(lineMap.get("40HQ"));
             }
         }
 

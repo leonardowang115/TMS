@@ -74,7 +74,8 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
         return row.order_base_id==null?"":row.order_base_id
     }));
   
-    var interface_list=common.arrayList()
+    var interface_list=common.arrayList();
+    var deleteTbushipment=common.arrayList()
     map.forEach(function (key,shipment_list) {
         // 记录运单号
         var shipment_id_list = common.arrayList();
@@ -202,12 +203,26 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 update_part.update();
             }
             logmsg("=====报错运单id列表为"+shipment_id_list)
-            var shipment_list=$.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("shipment_type","1,3,5,6,7").in("id",shipment_id_list).findAll()
+            var shipment_list=$.queryService.select("tm_shipment").in("id",shipment_id_list).findAll()
             shipment_list.forEach(function (item) {
-                //如果为派车或者已提空箱节点并且为运单类型为1或3,自动触发装车计划接口
-                if((aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ) && (item.push_wms_flag=='1')){
-                    interface_list.add(item)
-                }
+               if(item.execute_bu=="CMBU") {
+                  if(item.shipment_type=="1" || item.shipment_type=="3" || item.shipment_type=="5" || item.shipment_type=="6" || item.shipment_type=="7"){
+                        //如果为派车或者已提空箱节点并且为运单类型为1或3,自动触发装车计划接口
+                        if((aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ) && (item.push_wms_flag=='1')){
+                            interface_list.add(item)
+                        }
+                  }
+               }else if(item.execute_bu=="TBU"){
+                    if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ){
+                        if(item.order_type=='国内支架'){
+                            deleteTbushipment.add(item)
+            
+                        }else if(item.order_type=='国际支架' && item.shipment_type=='2'){//国际拖车段才会传输wms
+                            deleteTbushipment.add(item)
+                        }
+                    } 
+               }
+                
             })
             //判断是否要更新基础订单,如果基础订单为空直接跳过
             if(!common.isNullOrEmpty(key)){
@@ -261,6 +276,15 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
             logmsg("============进度更新装车计划报错为"+e)
         }
 
+    }
+    //运单更新,支架调用wms
+    if(deleteTbushipment.size()>0){
+        try {
+            logmsg("====支架更新调度装车计划接口参数为"+common.toJson(deleteTbushipment))
+            common.loading_plan_to_wms ($,  deleteTbushipment, "U");
+        } catch (e) {
+            logmsg("====支架更新调度装车计划接口报错为"+e)
+        }
     }
 }
 
@@ -961,7 +985,7 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
             "empty_container_finish_time",update_dispatcher_info.empty_container_finish_time,
             "empty_container_address",update_dispatcher_info.empty_container_address
         )
-        //230421 gaoyang 增加派车信息修改记录
+        //增加派车信息修改记录
         var log_map=common.hashMap(
             "shipment_id",rows[0].id,
             "shipment_no",rows[0].shipment_no,
@@ -978,33 +1002,58 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
          //新增车辆和司机信息
          if (common.isNullOrEmpty(update_dispatcher_info.driver_tel)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.driver_tel_not_empty");
-        }
+         }
          common.creat_driver_vehicle($, update_dispatcher_info, rows);
-        logmsg("===更新的map为"+common.toJson(update_map))
-        var update = $.queryService.createUpdate("tm_shipment").eq("id",rows[0].id);
-        for (var key in update_map) {
-            if (key=="truck_no"){
-                //更新车牌号时更新对应的订单
-                var shipment_id_list_all=common.arrayList()
-                shipment_id_list_all.add(rows[0].id)
-                common.update_or_truck_no($,shipment_id_list_all,update_map[key])
+         logmsg("===更新的map为"+common.toJson(update_map))
+         var update = $.queryService.createUpdate("tm_shipment").eq("order_release_id",rows[0].order_release_id);
+         for (var key in update_map) {
+                if (key=="truck_no"){
+                    //更新车牌号时更新对应的订单
+                    var shipment_id_list_all=common.arrayList()
+                    shipment_id_list_all.add(rows[0].id)
+                    common.update_or_truck_no($,shipment_id_list_all,update_map[key])
+                }
+                update.set(key,update_map[key]);
             }
-            update.set(key,update_map[key]);
-        }
-        update.update()
+         update.update()
     }
-
-    var update_list=common.arrayList()
-    if(rows[0].shipment_type=='1'){
-        update_list=$.queryService.select("tm_shipment_query").eq("id",rows[0].id).findAll()
-    }
+    var deleteTbushipment=common.arrayList();//支架调用wms
+    var update_list=$.queryService.select("tm_shipment_query").eq("order_release_id",rows[0].order_release_id).findAll()
     try { //调用装车计划接口并生成日志
-       /* if (update_list.length && (update_list[0].attribute_number4=='1' || update_list[0].attribute_number4=='3')){
-            common.resolve_loading_plan_result($, update_list)
-        }*/
+        if (update_list.length){
+            var push_list=common.arrayList()
+            update_list.forEach(function (item){
+                if( (item.shipemnt_type=='1' || item.shipemnt_type=='3' || item.shipemnt_type=='5' || item.shipemnt_type=='6' || item.shipemnt_type=='7') && item.execute_bu=='CMBU'){
+                    push_list.add(item)
+                }
+                //支架运单
+                if(item.execute_bu=="TBU"){
+                    if(item.order_type=='国内支架'){
+                        deleteTbushipment.add(item)
+        
+                    }else if(item.order_type=='国际支架' && item.shipment_type=='2'){//国际拖车段才会传输wms
+                        deleteTbushipment.add(item)
+                    }
+               }
+            })
+            logmsg("====修改派车信息要重新推送的节点数据为"+common.toJson(push_list))
+            if(push_list.size()>0){
+                common.tm_resolve_loading_plan_result($,push_list)
+            }
+        }
     } catch (e) {
         logmsg("=======修改派车信息调用装车计划接口报错为"+e)
     }
+
+     //运单更新,支架调用wms
+     if(deleteTbushipment.size()>0){
+        try {
+            logmsg("====支架更新调度装车计划接口参数为"+common.toJson(deleteTbushipment))
+            common.loading_plan_to_wms ($,  deleteTbushipment, "U");
+        } catch (e) {
+            logmsg("====支架更新调度装车计划接口报错为"+e)
+        }
+     }
 
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_update_fob.success");

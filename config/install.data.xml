@@ -920,7 +920,9 @@
   <choice category="pricing_method" seq="100" value="按柜" label="按柜" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--时效地理层级-->
   <choice category="地理层级" seq="100" value="CITY" label="城市-城市" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-
+<!--发货通知模式-->
+  <choice category="advice_mode_tbu" seq="100" value="自寄" label="自寄" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="advice_mode_tbu" seq="100" value="调拨" label="调拨" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

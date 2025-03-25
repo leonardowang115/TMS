@@ -26,7 +26,7 @@
     <string length="200" name="rate_type" titleCode="model.tm_basic_rate.rate_type" nullable="true" primaryKey="false" verboseName="费率类型"/>
     <choice choicesCategory="channel" length="200" name="channel" titleCode="model.tm_basic_rate.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
     <choice choicesCategory="quotation_form" length="200" name="quotation_form" titleCode="model.tm_basic_rate.quotation_form" nullable="true" primaryKey="false" verboseName="报价方式"/>
-    
+
     <choice choicesCategory="multimodal_transport" titleCode="model.tm_basic_rate.multimodal_transport"  length="150" name="multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
     <string length="200" name="source_location_id" titleCode="model.tm_basic_rate.source_location_id" nullable="true" primaryKey="false" verboseName="始发地ID"/>
     <string length="200" name="source_location_name" titleCode="model.tm_basic_rate.source_location_name" nullable="true" primaryKey="false" verboseName="始发地"/>
@@ -92,6 +92,7 @@
     <decimal decimalPlaces="6" maxDigits="18" name="40gp" titleCode="model.tm_basic_rate.40gp" nullable="true" primaryKey="false" verboseName="40GP-40通用箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40dc" titleCode="model.tm_basic_rate.40dc" nullable="true" primaryKey="false" verboseName="40DC-40dc箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40hc" titleCode="model.tm_basic_rate.40hc" nullable="true" primaryKey="false" verboseName="40HC-40大型箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="40hq" titleCode="model.tm_basic_rate.40hq" nullable="true" primaryKey="false" verboseName="40HQ-40大型箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40rf" titleCode="model.tm_basic_rate.40rf" nullable="true" primaryKey="false" verboseName="40RF-40重冷藏箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40rh" titleCode="model.tm_basic_rate.40rh" nullable="true" primaryKey="false" verboseName="40RH-40RH箱"/>
     <decimal decimalPlaces="6" maxDigits="18" name="40ot" titleCode="model.tm_basic_rate.40ot" nullable="true" primaryKey="false" verboseName="40OT-40OT箱"/>
@@ -116,6 +117,11 @@
     <decimal decimalPlaces="6" maxDigits="18" name="slotting_fees" titleCode="model.tm_basic_rate.slotting_fees" nullable="true" primaryKey="false" verboseName="进场费"/>
     <decimal decimalPlaces="6" maxDigits="18" name="per_container_fees" titleCode="model.tm_basic_rate.per_container_fees" nullable="true" primaryKey="false" verboseName="单柜费用"/>
     <decimal decimalPlaces="6" maxDigits="18" name="per_vote_fees" titleCode="model.tm_basic_rate.per_vote_fees" nullable="true" primaryKey="false" verboseName="单票费用"/>
+    <!-- 组件四期港杂费用项 -->
+    <decimal decimalPlaces="6" maxDigits="18" name="port_construction_fee" titleCode="model.tm_basic_rate.port_construction_fee" nullable="true" primaryKey="false" verboseName="港建费"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="station_fees" titleCode="model.tm_basic_rate.station_fees" nullable="true" primaryKey="false" verboseName="场站费"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="equip_management_fee" titleCode="model.tm_basic_rate.equip_management_fee" nullable="true" primaryKey="false" verboseName="设备管理费"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="data_transmission_fee" titleCode="model.tm_basic_rate.data_transmission_fee" nullable="true" primaryKey="false" verboseName="数据传输费"/>
    <!-- 国际运费(海、陆、空)-价格 -->
     <decimal decimalPlaces="6" maxDigits="18" name="sea_container_fees" titleCode="model.tm_basic_rate.sea_container_fees" nullable="true" primaryKey="false" verboseName="海运费单价"/>
     <decimal decimalPlaces="6" maxDigits="18" name="sea_vote_fees" titleCode="model.tm_basic_rate.sea_vote_fees" nullable="true" primaryKey="false" verboseName="海运单票费用"/>
