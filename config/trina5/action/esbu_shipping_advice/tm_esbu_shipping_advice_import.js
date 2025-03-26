@@ -304,6 +304,73 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
                     _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
                 }
             }
+        }for (var j = 0; j < lines.length; j++) {
+            if (!_isNullOrEmpty(lines[j]._row_num)) {
+                if (_row_nums == null) {
+                    _row_nums = (lines[j]._row_num + 1);
+                }else {
+                    _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
+                }
+            }
+            //明细校验
+            logmsg("lines:"+lines[0].project_name)
+            logmsg("lines:"+lines[0].qty)
+            if (common.isNullOrEmpty(lines[j].product_name)){
+                throw '货物名称不能为空;'
+            }
+            if (common.isNullOrEmpty(lines[j].qty)){
+                throw '件数不能为空;'
+            }
+            if (common.isNullOrEmpty(lines[j].source_location_name)){
+                throw '发货地名称不能为空;'
+            }else{
+                var check_list = common.arrayList();
+                if (!check_map[lines[j].source_location_name]) {
+                    //没有此类数据
+                    check_map[lines[j].source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",lines[j].source_location_name).findAll();
+                }
+                check_list = check_map[lines[j].source_location_name];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == lines[j].source_location_name) {
+                        lines[j].source_location_id=check_list[n].id
+                        lines[j].source_location_name=check_list[n].name
+                        lines[j].source_location_description=check_list[n].description
+                        lines[j].source_location_contact=check_list[n].contact__name
+                        lines[j].source_location_phone=check_list[n].contact__phone
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '系统中不存在的发货地:'+lines[j].source_location_name
+                }
+            }
+            if (common.isNullOrEmpty(lines[j].dest_location_name)){
+                throw '收货地名称不能为空;'
+            }else{
+                var check_list = common.arrayList();
+                if (!check_map[lines[j].dest_location_name]) {
+                    //没有此类数据
+                    check_map[lines[j].dest_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",lines[j].dest_location_name).findAll();
+                }
+                check_list = check_map[lines[j].dest_location_name];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == lines[j].dest_location_phone) {
+                        lines[j].dest_location_id=check_list[n].id
+                        lines[j].dest_location_name=check_list[n].name
+                        lines[j].dest_location_description=check_list[n].description
+                        lines[j].dest_location_contact=check_list[n].contact__name
+                        lines[j].dest_location_phone=check_list[n].contact__phone
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '系统中不存在的收货地:'+lines[j].dest_location_name
+                }
+            }
         }
         try {
             insert_map.put("header",row)
@@ -321,6 +388,27 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
                 message+='发货通知号为'+row.esbu_shipping_advice_no+'的发货通知'+e;
             }
         }
+    }
+    //头校验
+    if (common.isNullOrEmpty(row.transport_mode)){
+        throw '运输方式不能为空;'
+    }
+    if (common.isNullOrEmpty(row.cost_center)){
+        throw '成本中心不能为空;'
+    }
+    if (common.isNullOrEmpty(row.business_type)){
+        throw '业务类型不能为空;'
+    }
+    if(row.business_type='销售业务'){
+        if (common.isNullOrEmpty(row.customer)){
+            throw '客户简称不能为空;'
+        }
+        if (common.isNullOrEmpty(row.so)){
+            throw 'SO不能为空;'
+        }
+    }
+    if (common.isNullOrEmpty(row.order_type)){
+        throw '订单类型不能为空;'
     }
     if (!common.isNullOrEmpty(message)) {
         //response.message = message
