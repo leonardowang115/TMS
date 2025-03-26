@@ -3379,7 +3379,28 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
       }else if (tmOrderBaseDataBase.execute_bu == 'MMBU') {
         throw '暂不支持MMBU数据发放'
       }else if (tmOrderBaseDataBase.execute_bu == 'ESBU') {
-        throw '暂不支持ESBU数据发放'
+          var returnMap = common.tmObSeaCheckToReleaseESbu($,tmOrderBaseDataBase,tmOrderBaseLinesDataBase,check_map,type_check_map);
+          var cost_center = returnMap.get("cost_center");
+          var booking_no_str = ""
+          //4.1.4、构造头明细数据插表
+          //4.1.4.1、检查是否已存在按票计费标记订单
+          var is_rate_bs_flag = 1;
+          var orCheckIsRate = $.queryService.select("tm_order_release").eq("is_rate_bs","1").eq("order_base_id",tmOrderBaseDataBase.id).findAll();
+          if (orCheckIsRate != null && orCheckIsRate.size() > 0) {
+              is_rate_bs_flag = 0;
+          }
+          //4.1.4.2、循环基础订单明细分别构造数据
+          for (var k = 0; k < tmOrderBaseLinesDataBase.length; k++) {
+              if (k > 0) {
+                  is_rate_bs_flag = 0;
+              }
+              if (tmOrderBaseLinesDataBase[k].unreleased_qty > 0) {
+                  //a、有发放数量的明细数据才参与发放
+                  var releaseLines = common.arrayList();
+                  releaseLines.add(tmOrderBaseLinesDataBase[k]);
+                  createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,releaseLines,booking_no_str,is_rate_bs_flag,check_map)
+              }
+          }
       }else {
         throw '暂不支持执行BU['+tmOrderBaseDataBase.execute_bu+']的数据发放'
       }
@@ -3437,7 +3458,29 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
       }else if (tmOrderBaseDataBase.execute_bu == 'MMBU') {
         throw '暂不支持MMBU数据发放'
       }else if (tmOrderBaseDataBase.execute_bu == 'ESBU') {
-        throw '暂不支持ESBU数据发放'
+          //4.1.3、校验数据
+          var returnMap = common.tmObSeaCheckToReleaseESbu($,tmOrderBaseDataBase,tmOrderBaseLinesDataBase,check_map,type_check_map);
+          var cost_center = returnMap.get("cost_center");
+          var booking_no_str = returnMap.get("booking_no_str");
+          //4.1.4、构造头明细数据插表
+          //4.1.4.1、检查是否已存在按票计费标记订单
+          var is_rate_bs_flag = 1;
+          var orCheckIsRate = $.queryService.select("tm_order_release").eq("is_rate_bs","1").eq("order_base_id",tmOrderBaseDataBase.id).findAll();
+          if (orCheckIsRate != null && orCheckIsRate.size() > 0) {
+              is_rate_bs_flag = 0;
+          }
+          //4.1.4.2、循环基础订单明细分别构造数据
+          for (var k = 0; k < tmOrderBaseLinesDataBase.length; k++) {
+              if (k > 0) {
+                  is_rate_bs_flag = 0;
+              }
+              if (tmOrderBaseLinesDataBase[k].unreleased_qty > 0) {
+                  //a、有发放数量的明细数据才参与发放
+                  var releaseLines = common.arrayList();
+                  releaseLines.add(tmOrderBaseLinesDataBase[k]);
+                  createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,releaseLines,booking_no_str,is_rate_bs_flag,check_map)
+              }
+          }
       }else {
         throw '暂不支持执行BU['+tmOrderBaseDataBase.execute_bu+']的数据发放'
       }
@@ -4771,4 +4814,88 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
         response.code = 'none';
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_success")
     }
+}
+//ESBU国际基础订单发放校验公共方法
+common.tmObSeaCheckToReleaseESbu = function($,tmOrderBaseDataBase,tmOrderBaseLines,check_map,type_check_map){
+
+    //1.4、校验预计提货时间是否填写
+    if (_isNullOrEmpty(tmOrderBaseDataBase.early_pickup_date)) {
+        //基础订单[{0}]未填写预计提货时间
+        var args=[tmOrderBaseDataBase.order_base_no]
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoEarlyPickDate", args, "默认内容");
+    }
+
+    //1.5、订单类型校验
+
+
+    //1.6、贸易条款-仅非空校验
+    if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.inco_term)) {
+        //基础订单[{0}]的贸易条款不能为空
+        var args=[tmOrderBaseDataBase.order_base_no]
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoIncoTerm", args, "默认内容");
+    }
+
+
+
+    //2、基础订单明细校验
+    for (var k = 0; k < tmOrderBaseLines.length; k++) {
+        //2.0、数据有效性校验
+        if(tmOrderBaseLines[k].scp_deleted=="Y"){
+            throw "基础订单明细：["+tmOrderBaseLines[k].order_base_line_no+"]已有删除标识,不能发放"
+        }
+        if (scpStrIsNullOrEmpty(tmOrderBaseLines[k].unreleased_qty)) {
+            throw '基础订单明细：['+ tmOrderBaseLines[k].order_base_line_no +']未填写发放数量';
+        }else if (tmOrderBaseLines[k].unreleased_qty <= 0) {
+            throw '基础订单明细：['+ tmOrderBaseLines[k].order_base_line_no +']填写的发放数量不能小于或等于0';
+        }
+        var tmOrderBaseDataBaseLineCheck = $.queryService.select("tm_order_base_line").eq("id",tmOrderBaseLines[k].id).find();
+        if (common.isNullOrEmptyNew(tmOrderBaseDataBaseLineCheck) || tmOrderBaseDataBaseLineCheck.version != tmOrderBaseLines[k].version) {
+            throw '基础订单明细['+ tmOrderBaseLines[k].order_base_line_no +']已被他人更新，请刷新后重试'
+        }
+
+
+
+        //2.4、始发地/目的地/起运港/目的港----去除有效性校验？
+        if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].source_location_id)) {
+            //'始发地不能为空'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoSourceLoc");
+        }
+        // if(common.is_field_exist($,tmOrderBaseLines[k].source_location_gid,"始发地")){
+        //   throw '始发地'+tmOrderBaseLines[k].source_location_gid+'不存在或已停用'
+        // }
+        if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].dest_location_id)) {
+            //'目的地不能为空'
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoDestLoc");
+        }
+
+    }
+
+    //3、匹配成本中心
+    // 根据销售区域或EFLOW号，找到对应的成本中心
+    var cost_center = '';
+    var sales_area_check_list = common.arrayList();
+    if (!check_map.sales_area) {
+        var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+        check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+    }
+    sales_area_check_list = check_map.sales_area;
+    var check_sales_area_to_center = true;
+    for (var k = 0; k < sales_area_check_list.length; k++) {
+        if (sales_area_check_list[k].sou1 == tmOrderBaseDataBase.sales_area) {
+            if (common.scpStrIsNullOrEmpty(sales_area_check_list[k].sou2)) {
+                check_sales_area_to_center = false;
+                cost_center = sales_area_check_list[k].des;
+            }else {
+                if (sales_area_check_list[k].sou2 == tmOrderBaseDataBase.channel) {
+                    // sou2不为空时
+                    check_sales_area_to_center = false;
+                    cost_center = sales_area_check_list[k].des;
+                    break;
+                }
+            }
+        }
+    }
+    var returnMap = common.hashMap()
+    returnMap.put("cost_center",cost_center)
+    return returnMap;
 }
