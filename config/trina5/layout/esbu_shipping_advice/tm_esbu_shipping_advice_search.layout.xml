@@ -2,22 +2,6 @@
 <layout name="tm_esbu_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_shipping_advice_query" pageLayout="tm_esbu_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
         <button title="发放" use="lw-button-group">
-            <button title="按通知发放" use="lw-button-group-item" event="action" action="esbuSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_esbu_shipping_advice_search.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                        var ena = false;
-                        var rows = $$.tm_esbu_shipping_advice_search.selection;
-                        if(rows.length > 0){
-                          rows.forEach(function(row) {
-                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
-                              ena = true;
-                            }
-                          })
-                        }
-                        ena;
-                    ]]>
-                </attribute>
-            </button>
             <button title="按数量发放" use="lw-button-group-item" event="action" action="esbuSaReleaseToObByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_esbu_shipping_advice_search.refresh">
                 <attribute name="enabledJs">
                     <![CDATA[
@@ -94,7 +78,7 @@
             </item>
         </lw-button-group>
         <lw-button-group title="国际导入"  permission ="query/tm_esbu_shipping_advice_query/import3" >
-            <item title="国内项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+            <item title="国际项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
                   queryFieldsFrom="\esbu_oversea_shipping_advice_batch_import" noSelection="true" permission =""/>
             <item title="国际导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
                   queryFieldsFrom="\esbu_oversea_shipping_advice_batch_import,\esbu_oversea_shipping_advice_batch_import" noSelection="true"
@@ -107,15 +91,15 @@
 
 
     </toolbar>
-    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+    <list use="lw-list" index="true" editColumn="true" height="400" multiple="true" viewColumn="true" deleteColumn="false">
         <attribute name="selectedJs">
             <![CDATA[
             EventBus.$emit('line.refresh');
           ]]>
         </attribute>
         <field use="lw-list-label" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_esbu_shipping_advice_search.shipping_advice_no" width="150"/>
-        <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.tm_esbu_shipping_advice_search.data_source" width="100"/>
-        <field use="lw-list-label" name="status" title="状态" titleCode="layout.tm_esbu_shipping_advice_search.status" width="100"/>
+        <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.tm_esbu_shipping_advice_search.data_source" width="100"/>
+        <field use="lw-list-label" name="status_label" title="状态" titleCode="layout.tm_esbu_shipping_advice_search.status" width="100"/>
         <field use="lw-list-label" name="project_code" title="项目号" titleCode="layout.tm_esbu_shipping_advice_search.project_code" width="100"/>
         <field use="lw-list-label" name="project_name" title="项目名称" titleCode="layout.tm_esbu_shipping_advice_search.project_name" width="100"/>
         <field use="lw-list-label" name="customer" title="客户简称" titleCode="layout.tm_esbu_shipping_advice_search.customer" width="100"/>
@@ -154,9 +138,9 @@
                 <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_esbu_shipping_advice_search.packaging_specifications" width="150"/>
                 <field use="lw-list-label" name="module_type" title="型号" titleCode="layout.tm_esbu_shipping_advice_search.module_type" width="100"/>
                 <field use="lw-list-label" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_esbu_shipping_advice_search.weight_per_pallet" width="100"/>
-                <field use="lw-list-label" name="qty" title="件数" titleCode="layout.tm_esbu_shipping_advice_search.qty" width="100"/>
-                <field use="lw-list-label" width="200" name="released_qty" title="已发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.released_qty" ignoreNameCheck="true"/>
+                <field use="lw-list-label" name="qty" title="Qty" titleCode="layout.tm_esbu_shipping_advice_search.qty" width="100"/>
                 <field use="lw-list-number" width="200" name="unreleased_qty" title="发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.unreleased_qty" ignoreNameCheck="true" enabledJs="true" required="true"/>
+                <field use="lw-list-label" width="200" name="released_qty" title="已发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.released_qty" ignoreNameCheck="true"/>
                 <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_name" width="100"/>
                 <field use="lw-list-label" name="source_location_description" title="发货地地址" titleCode="layout.tm_esbu_shipping_advice_search.source_location_description" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="source_location_contact" title="发货联系人" titleCode="layout.tm_esbu_shipping_advice_search.source_location_contact" width="150"/>
