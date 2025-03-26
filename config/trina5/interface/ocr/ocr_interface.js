@@ -19,6 +19,7 @@ common.get_ocr_token = function ($) {
     //如果等于空，则直接调用接口，进行新增。
     if (row ==null){
         var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "get_ocr_token", rowMap);
+        logger.info("result====="+common.toJson(result));
         result= JSON.parse(result);
         token= result.data.accessToken;
         tokenMap.title = "OCR获取Token";
