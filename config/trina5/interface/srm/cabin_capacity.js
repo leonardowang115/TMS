@@ -41,6 +41,15 @@ httpHandlers.srm_cabin_capacity= {
              }else if(common.isNullOrEmptyNew(row.endTime)){
                 throw "结束时间不能为空";
              }
+             //交通港效验
+             var portPol = $.queryService.select("md_port_query").eq("name", row.pol).count();
+             if(portPol==0){
+               throw "POL["+row.pol+"]基础数据不存在";
+             }
+             var portPod = $.queryService.select("md_port_query").eq("name", row.pod).count();
+             if(portPod==0){
+               throw "POD["+row.pod+"]基础数据不存在";
+             }
           //===========更新标识信息，业务判断============
           var gkMap = common.hashMap();
               gkMap.put("srm_id",row.srmId); //SRM唯一标识
@@ -52,9 +61,9 @@ httpHandlers.srm_cabin_capacity= {
               gkMap.put("hold_capacity",row.holdCapacity); //舱保量
               gkMap.put("start_time",row.startTime); //开始时间
               gkMap.put("end_time",row.endTime);//结束时间
-              gkMap.put("free_box_at_the_starting_port",row.freeBoxAtTheStartingPort); //起始港免用箱
-              gkMap.put("free_box_at_destination_port",row.freeBoxAtDestinationPort); //目的港免用箱
-              gkMap.put("remark",row.remark); //备注
+              gkMap.put("free_box_at_the_starting_port",common.isNullOrEmptyNew(row.freeBoxAtTheStartingPort)==true?"":row.freeBoxAtTheStartingPort); //起始港免用箱
+              gkMap.put("free_box_at_destination_port",common.isNullOrEmptyNew(row.freeBoxAtDestinationPort)==true?"":row.freeBoxAtDestinationPort); //目的港免用箱
+              gkMap.put("remark", common.isNullOrEmptyNew(row.remark)==true?"":row.remark); //备注
               gkMap.put("data_source","SRM");//数据来源
          
               //根据同步标识，进行更新或者新增

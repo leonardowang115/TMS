@@ -4,6 +4,7 @@ keyFields="shipping_company,approx" loadData="true" >
     <toolbar use="lw-search-form">        
     </toolbar>
     <list use="lw-list" index="true" multiple="true" editColumn="false" viewColumn="false">
+         <field use="lw-list-label" width="150" name="srm_id" title="SRMID" titleCode="layout.tm_cabin_allowance_search.field.srm_id"/>
         <field use="lw-list-label" width="150" name="shipping_company" title="船公司" titleCode="layout.tm_cabin_allowance_search.field.shipping_company"/>
         <field use="lw-list-label" width="150" name="approx" title="约号" titleCode="layout.tm_cabin_allowance_search.field.approx"/>
         <field use="lw-list-label" width="150" name="route" title="航线" titleCode="layout.tm_cabin_allowance_search.field.route"/>

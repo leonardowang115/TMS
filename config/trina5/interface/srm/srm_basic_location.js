@@ -126,9 +126,9 @@ tasks.tms_to_srm_basic_task = function ($, taskContext, args) {
   logger.info("=========同步基础数据数据=============");//eq("code","VMR")
      //查询仓库(warehouse)、库位(warehouse_location)、库区(warehouse_area)、交通港(port)、运输地点(transportation)
      var lcoationList =$.queryService.select("md_location").ne("srm_status","Y")
-           .in("type", "warehouse,warehouse_location,warehouse_area,port,transportation").find(1, 500);
+           .in("type", "warehouse,warehouse_location,warehouse_area,port,transportation").find(1, 100);
      //查询承运商信息,不等于已推送的数据
-     var carrierList =$.queryService.select("md_party").ne("srm_status","Y").eq("type", "carrier").find(1, 500);
+     var carrierList =$.queryService.select("md_party").ne("srm_status","Y").eq("type", "carrier").find(1, 100);
     logger.info("lcoationList=="+lcoationList.size())
     logger.info("carrierList=="+carrierList.size())
      common.srm_all_basic_message($, lcoationList, carrierList);
