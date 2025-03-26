@@ -440,6 +440,29 @@
                         ]]>
             </attribute>
         </button>
+        <button title="批量更新" use="lw-button" event="action" permission="tm_batch_update_etd_and_remark" action="tm_batch_update_etd_and_remark" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length == 0){
+                        ret = false;
+                    }
+                    ret;
+                ]]>
+            </attribute>
+            <lw-form>
+                <field name="local_etd" title="预计提货时间" titleCode="" use="lw-date" colspan="24"   ignoreNameCheck="true" enabledJs="true" type="date"/>
+                <field name="warehouse_remark" title="仓库备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+                <field name="term_location_text" title="其他备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+                <field name="s_vsl_voy" title="甩箱船名船次" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+                <field name="transit_port_name" title="中转港" use="lw-auto" valueField="name" colspan="24"   ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="false">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="transit_port_id,transit_port_name"/>
+                </field>
+            </lw-form>
+        </button>
+
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_oversea_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
         <form use="lw-form" datasetName="addEvent">

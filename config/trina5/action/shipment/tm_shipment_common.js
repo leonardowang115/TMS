@@ -2110,3 +2110,35 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
     $.queryService.delete("tm_settlement_cost").in("settlement_id",settlement_id_list).execute()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.cancel_success");
 }
+
+//组件国际运单-批量更新
+actions.tm_batch_update_etd_and_remark = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var rows = request.body.selectedRows;
+    var sp_id_list=common.arrayList()
+    rows.forEach(function (row) {
+        sp_id_list.add(row.id)
+    })
+    var update=$.queryService.createUpdate("tm_shipment").in("id", sp_id_list)
+    if(!common.isNullOrEmpty(aux.local_etd)) {
+        update.set("local_etd",aux.local_etd)
+    }
+    if(!common.isNullOrEmpty(aux.warehouse_remark)) {
+        update.set("warehouse_remark",aux.warehouse_remark)
+    }
+    if(!common.isNullOrEmpty(aux.term_location_text)) {
+        update.set("term_location_text",aux.term_location_text)
+    }
+    if(!common.isNullOrEmpty(aux.s_vsl_voy)) {
+        update.set("s_vsl_voy",aux.s_vsl_voy)
+    }
+    if(!common.isNullOrEmpty(aux.transit_port_name)) {
+        update.set("transit_port_name",aux.transit_port_name)
+    }
+    if(!common.isNullOrEmpty(aux.transit_port_id)) {
+        update.set("transit_port_id",aux.transit_port_id)
+    }
+    update.update()
+    response.code = "none";
+    response.message = "更新成功";
+}
