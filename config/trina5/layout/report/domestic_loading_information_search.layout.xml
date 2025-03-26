@@ -38,8 +38,8 @@
         <field name="dest_location_city" title="目的地城市"  use="lw-list-label"/>
         <field name="pod_no" title="货单编号"  use="lw-list-label"/>
         <field name="channel" title="销售类型"  use="lw-list-label" />
-        <field name="equipment" title="销售类型"  use="lw-list-label"/>
+        <field name="equipment" title="运输工具"  use="lw-list-label"/>
         <field name="servprov" title="承运商"  use="lw-list-label"/>
     </list>
-    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "托数总和为:${pkgs},片数总和:${qty},瓦数总和:${power}" summaryFields="pkgs,qty,power" aggregationFields="pkgs||sum,qty||sum,power||sum"  />
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "托数总和为:${pkgs},片数总和:${qty},瓦数总和:${total_vol}" summaryFields="pkgs,qty,total_vol" aggregationFields="pkgs||sum,qty||sum,total_vol||sum"  />
 </layout>

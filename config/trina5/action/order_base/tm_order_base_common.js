@@ -266,14 +266,15 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         $.queryService.batchInsert("tm_bl_event", insert_list);
     }
 
-    //增加发送订舱委托邮件功能
-    var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__name",aux.carrier).findAll()
-    if (contact_list.size()>0) {
-        common.tmDesignateServprovCreateEmailFunc($,rows,aux,contact_list);
-    }else {
-        throw '选择的承运商'+aux.carrier+'未维护邮箱地址'
-    }
+
     if(rows && rows[0].execute_bu=='CMBU'){
+        //增加发送订舱委托邮件功能
+        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__name",aux.carrier).findAll()
+        if (contact_list.size()>0) {
+            common.tmDesignateServprovCreateEmailFunc($,rows,aux,contact_list);
+        }else {
+            throw '选择的承运商'+aux.carrier+'未维护邮箱地址'
+        }
         // 发送发货通知反馈接口
         logmsg("====发货通知反馈前")
         var task = $.newTaskContext('shipping_advice_transport_feedback_task')

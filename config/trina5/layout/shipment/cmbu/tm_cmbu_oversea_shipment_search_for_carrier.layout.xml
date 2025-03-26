@@ -151,6 +151,27 @@
                 ]]>
             </attribute>
         </button>
+        <button title="录入计费重量体积" titleCode="button.tm_cmbu_oversea_shipment_search_for_carrier.tm_update_billing_weight_volume" use="lw-button" event="action" permission="" action="tm_update_billing_weight_volume" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_shipment_search_for_carrier.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ena = true;
+                var rows = $$.tm_cmbu_oversea_shipment_search_for_carrier.selection;
+                rows.forEach(function(row){
+                     if(row.confirm_status=='CONFIRMED'){
+                            ena = false;
+                     }
+                     if(row.equipment!='AIR' && row.equipment!='LCL'){
+                            ena = false;
+                     }
+                })
+                ena;
+              ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="billing_weight" title="计费重量" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
+                <field name="billing_volume" title="计费体积" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
+            </form>
+        </button>
 
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_oversea_shipment_search_for_carrier__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
