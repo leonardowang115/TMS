@@ -178,6 +178,7 @@
         <menu title="物流管理" titleCode="menu.distribution_managed" icon="list" order="10">
             <item title="订单查询" titleCode="menu.in_order_search" link="/l/in_order_search"/>
             <item title="订单手明细" titleCode="menu.in_order_line_search" link="/l/in_order_line_search"/>
+            <item title="导入最新订单查询" titleCode="menu.in_order_new_import_search" link="/l/in_order_new_import_search"/>
             <item title="提单附件查询" titleCode="menu.in_bl_attachment_search" link="/l/in_bl_attachment_search"/>
             <item title="运单查询" titleCode="menu.in_shipment_search" link="/l/in_shipment_search"/>
             <item title="欧洲全节点查询" titleCode="menu.eu_all_goods_view_search" link="/l/eu_all_goods_view_search"/>
@@ -199,8 +200,6 @@
             <item title="运单事件查询" titleCode="menu.in_shipment_status_search" link="/l/in_shipment_status_search"/>
             <item title="导入记录" titleCode="menu.in_import_search" link="/l/in_import_search"/>
             <item title="运单事件配置" titleCode="menu.in_shipment_status_config_search" link="/l/in_shipment_status_config_search"/>
-            <item title="导入最新订单查询" titleCode="menu.in_order_new_import_search" link="/l/in_order_new_import_search"/>
-
         </menu>
 
 
