@@ -334,6 +334,25 @@
               ]]>
             </attribute>-->
         </button>
+      <button title="运单取消确认" titleCode="button.tm_cmbu_inland_shipment_search.tm_shipment_confirm_cancel" use="lw-button" event="action" permission="tm_shipment_confirm_cancel" action="tm_shipment_confirm_cancel" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="是否要取消确认?">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tm_cmbu_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.execute_bu!='CMBU'){
+                     ena = false;
+                  }
+                  if(row.confirm_status != 'CONFIRMED'){
+                      ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
       <button title="退回到订单" titleCode="button.tm_cmbu_inland_shipment_search.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="确定要退回到订单吗？">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -405,7 +424,7 @@
                 <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
             </form>
         </button>
-      <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneRoadSubscribe" afterActionEvents="tm_cmbu_shipment_search.refresh" dialogSize="small">
+      <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneRoadSubscribe" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" dialogSize="small">
             <attribute name="enabledJs">
                 <![CDATA[
                     var ret = true;
