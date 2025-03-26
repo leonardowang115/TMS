@@ -15,8 +15,9 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
         row=rows[i].header //头数据
         row.esbu_shipping_advice_no=$.businessNumberService.generateByCode("esbu_shipping_advice_no");
         lines=rows[i].line.rows //明细数据
+        logmsg("lines:"+lines)
         var _row_nums = null;
-        for (var j = 0; j < line.length; j++) {
+        for (var j = 0; j < lines.length; j++) {
             if (!_isNullOrEmpty(lines[j]._row_num)) {
                 if (_row_nums == null) {
                     _row_nums = (lines[j]._row_num + 1);
