@@ -12,7 +12,7 @@
 
         <string name="name" verboseName="名称" length="200" titleCode="model.eu_email_group.name" />
         <string name="email" verboseName="邮箱" length="200" titleCode="model.eu_email_group.email" />
-        <string name="work_group" verboseName="所属工作组" length="100" titleCode="model.eu_email_group.work_group" />
+        <choice name="work_group" verboseName="所属工作组" length="100" titleCode="model.eu_email_group.work_group" choicesCategory="eu_email_group" />
     </fields>
 
 </model>

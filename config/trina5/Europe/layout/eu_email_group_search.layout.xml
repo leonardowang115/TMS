@@ -6,7 +6,7 @@
     <list use="lw-list" name="emailGroupData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="name" title="名称" titleCode="layout.eu_email_group_search.field.name"/>
         <field use="lw-list-label" width="150" name="email" title="邮箱" titleCode="layout.eu_email_group_search.field.email"/>
-        <field use="lw-list-label" width="150" name="work_group" title="工作组" titleCode="layout.eu_email_group_search.field.work_group"/>
+        <field use="lw-list-label" width="150" name="work_group_label" title="工作组" titleCode="layout.eu_email_group_search.field.work_group"/>
         <field use="lw-list-label" width="150" name="insert_date" title="创建时间" titleCode="layout.eu_email_group_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="150" name="update_date" title="更新时间" titleCode="layout.eu_email_group_search.field.update_date" type="datetime"/>
         <field use="lw-list-label" width="150" name="insert_user" title="创建用户" titleCode="layout.eu_email_group_search.field.insert_user"/>
