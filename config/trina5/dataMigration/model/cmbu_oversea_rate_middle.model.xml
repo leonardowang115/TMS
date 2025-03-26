@@ -9,6 +9,7 @@
       <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
      <!-- 费用信息 -->
       <string length="200" name="rate_geo_gid" titleCode="model.cmbu_oversea_rate_middle.rate_geo_gid" nullable="true" primaryKey="false" verboseName="rate_geo_gid"/>
+      <string length="200" name="rate_geo_gid1" titleCode="model.cmbu_oversea_rate_middle.rate_geo_gid1" nullable="true" primaryKey="false" verboseName="关联操作费GID"/>
       <string length="200" name="rate_geo_xid" titleCode="model.cmbu_oversea_rate_middle.rate_geo_xid" nullable="true" primaryKey="false" verboseName="rate_geo_xid"/>
       <dateTime name="effective_date" titleCode="model.cmbu_oversea_rate_middle.effective_date" nullable="true" primaryKey="false" verboseName="effective_date"/>
       <dateTime name="expiration_date" titleCode="model.cmbu_oversea_rate_middle.expiration_date" nullable="true" primaryKey="false" verboseName="expiration_date"/>
