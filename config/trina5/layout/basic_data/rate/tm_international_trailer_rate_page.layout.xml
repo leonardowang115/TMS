@@ -45,30 +45,30 @@
         <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="40gp" title="40GP" titleCode="layout.tm_international_trailer_rate_page.field.40gp"/>
         <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="40dc" title="40DC" titleCode="layout.tm_international_trailer_rate_page.field.40dc"/>
         <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="40hc" title="40HC" titleCode="layout.tm_international_trailer_rate_page.field.40hc"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="40rf" title="40RF" titleCode="layout.tm_international_trailer_rate_page.field.40rf"/>
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="40hq" title="40HQ" titleCode="layout.tm_international_trailer_rate_page.field.40hq"/>
       <lw-empty colspan="24"/> 
-
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="40rf" title="40RF" titleCode="layout.tm_international_trailer_rate_page.field.40rf"/>
         <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="40rh" title="40RH" titleCode="layout.tm_international_trailer_rate_page.field.40rh"/>
         <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="40ot" title="40OT" titleCode="layout.tm_international_trailer_rate_page.field.40ot"/>
         <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="40fr" title="40FR" titleCode="layout.tm_international_trailer_rate_page.field.40fr"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="45gp" title="45GP" titleCode="layout.tm_international_trailer_rate_page.field.45gp"/>
     <lw-empty colspan="24"/>  
-
+        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="45gp" title="45GP" titleCode="layout.tm_international_trailer_rate_page.field.45gp"/>
         <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="45hc" title="45HC" titleCode="layout.tm_international_trailer_rate_page.field.45hc"/>
         <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="45rf" title="45RF" titleCode="layout.tm_international_trailer_rate_page.field.45rf"/>
         <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="45rh" title="45RH" titleCode="layout.tm_international_trailer_rate_page.field.45rh"/>
-        <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="lcl" title="LCL" titleCode="layout.tm_international_trailer_rate_page.field.lcl"/>
     <lw-empty colspan="24"/>  
-
-      <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="air" title="AIR" titleCode="layout.tm_international_trailer_rate_page.field.air"/>
-      <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="large" title="框架箱" titleCode="layout.tm_international_trailer_rate_page.field.large"/>
-      <lw-select name="is_high_speed" title="是否高速" titleCode="layout.tm_international_trailer_rate_page.field.is_high_speed" labelWidth="90px" category="是否"  colspan="6" required="false" />
-      <lw-select name="is_transit" title="是否中转" titleCode="layout.tm_international_trailer_rate_page.field.is_transit" labelWidth="90px" colspan="6" category="是否"  required="false" />
+       <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="lcl" title="LCL" titleCode="layout.tm_international_trailer_rate_page.field.lcl"/>
+       <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="air" title="AIR" titleCode="layout.tm_international_trailer_rate_page.field.air"/>
+       <field use="lw-number" labelWidth="90px" colspan="6" required="false" name="large" title="框架箱" titleCode="layout.tm_international_trailer_rate_page.field.large"/>
+       <lw-select name="is_high_speed" title="是否高速" titleCode="layout.tm_international_trailer_rate_page.field.is_high_speed" labelWidth="90px" category="是否"  colspan="6" required="false" />
      <lw-empty colspan="24"/> 
 
+    <lw-select name="is_transit" title="是否中转" titleCode="layout.tm_international_trailer_rate_page.field.is_transit" labelWidth="90px" colspan="6" category="是否"  required="false" />
     <lw-text name="goods_description" title="货物说明" titleCode="layout.tm_international_trailer_rate_page.field.goods_description" labelWidth="90px" colspan="6" required="false" />
     <lw-number name="number" title="需求数量" titleCode="layout.tm_international_trailer_rate_page.field.number" labelWidth="90px" colspan="6" required="false" />
     <lw-text name="quotation_description" title="报价说明" titleCode="layout.tm_international_trailer_rate_page.field.quotation_description" labelWidth="90px" colspan="6" required="false" />
+   <lw-empty colspan="24"/> 
+   
     <lw-text name="remark" title="备注" titleCode="layout.tm_international_trailer_rate_page.field.remark" labelWidth="90px" colspan="6" required="false" />
     <lw-text name="rate_name"  title="费率大类" titleCode="layout.tm_domestic_land_rate_page.field.rate_name" labelWidth="90px" colspan="6" required="false"  dynamic="true" enabledJs="false">
             <attribute name="defaultJs">
