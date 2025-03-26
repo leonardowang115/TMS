@@ -43,6 +43,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
    var lanyTypesSet = new java.util.HashSet();//去重参数
     // 遍历每一行数据
     rows.forEach(function (rowHead) {
+        var row = rowHead.header;
+        var rowNew = common.hashMap();
         var lanyType="";
         if(row.order__lane_type=="Outbound"){
             lanyType="出仓";
@@ -52,8 +54,6 @@ actions.in_order_line_import = function ($, namespace, request, response) {
             lanyType="港口直发客户";
         }
         lanyTypesSet.add(lanyType);
-        var row = rowHead.header;
-        var rowNew = common.hashMap();
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。
         var orderRows;
         if (row.order__lane_type == "Outbound") {
