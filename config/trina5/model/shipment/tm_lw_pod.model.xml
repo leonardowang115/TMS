@@ -62,6 +62,7 @@
         <string length="200" name="attribute3" titleCode="model.tm_lw_pod.attribute3" nullable="true" primaryKey="false" verboseName="备用字段3"/>
         <string name="wms_unique_id" titleCode="model.tm_lw_pod.wms_unique_id" verboseName="wms出库唯一编号"  length="200"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="60" name="push_wms_flag" titleCode="model.tm_lw_pod.push_wms_flag" nullable="true" primaryKey="false" verboseName="推送wms标识" defaultValue="0"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="60" name="push_ocr_flag" titleCode="model.tm_lw_pod.push_ocr_flag" nullable="true" primaryKey="false" verboseName="推送ocr标识" defaultValue="0"/>
 
     </fields>
 </model>
