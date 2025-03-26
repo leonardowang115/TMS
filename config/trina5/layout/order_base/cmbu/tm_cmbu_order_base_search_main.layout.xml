@@ -895,7 +895,7 @@
         <dataset name="BatchUpdateNewAcSetPanel" create="true"/>
         <lw-form datasetName="BatchUpdateNewAcSetPanel" height="400" rowSpanNames="id">
             <field width="100" name="gd_no" title="关单号" use="lw-text" ignoreNameCheck="true" enabledJs="true"/>
-            <field width="100" name="net_weight" title="净重" use="lw-text" ignoreNameCheck="true" enabledJs="true"/>
+            <field width="100" name="net_weight" title="毛重" use="lw-text" ignoreNameCheck="true" enabledJs="true"/>
             <field width="100" name="volume" title="体积" use="lw-text" ignoreNameCheck="true" enabledJs="true"/>
             <field width="100" name="ac_set" title="结算公司" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="ac_set" template="${code}"/>
             <field width="100" name="new_ac_set" title="账套" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="new_ac_set" template="${code}"/>
