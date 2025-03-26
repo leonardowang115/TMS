@@ -402,6 +402,17 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     //===循环处理提交记录====
     rows.forEach(function(row){
         logger.info("===row==="+row.shipment_no)
+        var orderId="",shipmentId="";
+        if(common.isNullOrEmptyNew(row.shipment_no)){
+            //如果运单为空，则是基础订单异常
+            orderId= row.id;
+        }else{
+            shipmentId=row.id;
+        }
+        //判断承运商为空
+        if(common.isNullOrEmptyNew(row.carrier)){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent.booking_order");
+        }
         var headerMap = common.hashMap();//头表信息
         var execute_bu = row.execute_bu;
         //查询用户信息，根据角色信息判断走那个流程
@@ -425,9 +436,9 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("occur_time",header.occur_time);//发生时间
             headerMap.put("abnormal_reason",header.abnormal_reason);//异常原因
             headerMap.put("abnormal_file",header.abnormal_file);//异常文件
-            headerMap.put("order_base_id",row.order_base_id);//基地订单ID
+            headerMap.put("order_base_id",orderId);//基地订单ID
             headerMap.put("order_base_no",row.order_base_no);//基地订单号
-            headerMap.put("shipment_id",row.id);//运单id
+            headerMap.put("shipment_id",shipmentId);//运单id
             headerMap.put("shipment_no",row.shipment_no);//运单号
             headerMap.put("execute_bu",execute_bu);//execute_bu来源
             //2025/2/21 新增单据类型、创建人、工作组等
@@ -436,6 +447,8 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("log_work_group",row.log_work_group);
             headerMap.put("cms_work_gourp",row.cms_work_gourp);
             headerMap.put("original_insert_user",row.insert_user);
+            headerMap.put("carrier_id",row.carrier_id);//承运商
+            headerMap.put("carrier_name",row.carrier);
             logger.info("===header.event_id==="+header.event_id)
         //查询是否存在数据    
        var abnormalEvent = $.queryService.select("tm_abnormal_event").eq("id", header.event_id).find(); 
