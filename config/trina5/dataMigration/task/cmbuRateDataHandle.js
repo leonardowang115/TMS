@@ -928,9 +928,9 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
             mdBasicRateUpdateMap.put(selectDatas[i].rate1_id, map)
           }
           //车型箱型处理
-          var equipmentName = selectDatas[i].low_value3;
-          if (common.isNullOrEmpty(selectDatas[i].low_value3)) {
-            equipmentName = selectDatas[i].low_value1;
+          var equipmentName = selectDatas[i].low_value1;
+          if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
+            equipmentName = selectDatas[i].low_value3;
           }
           if (common.isNullOrEmpty(equipmentName)) {
             selectDatas[i].put("handle_msg", "未找到对应运输工具-1["+ equipmentName +"]")
@@ -1020,9 +1020,9 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
             mdBasicRateUpdateMap.put(selectDatas[i].rate2_id, map)
           }
           //车型箱型处理
-          var equipmentName = selectDatas[i].low_value3;
-          if (common.isNullOrEmpty(selectDatas[i].low_value3)) {
-            equipmentName = selectDatas[i].low_value1;
+          var equipmentName = selectDatas[i].low_value1;
+          if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
+            equipmentName = selectDatas[i].low_value3;
           }
           if (common.isNullOrEmpty(equipmentName)) {
             selectDatas[i].put("handle_msg", "未找到对应运输工具-3["+ equipmentName +"]")
@@ -1059,6 +1059,7 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
               }else if(equipmentName == "40GP"){ mdBasicRateUpdateMap.put("40gp", selectDatas[i].charge_amount)
               }else if(equipmentName == "40DC"){ mdBasicRateUpdateMap.put("40dc", selectDatas[i].charge_amount)
               }else if(equipmentName == "40HC"){ mdBasicRateUpdateMap.put("40hc", selectDatas[i].charge_amount)
+              }else if(equipmentName == "40HQ"){ mdBasicRateUpdateMap.put("40hq", selectDatas[i].charge_amount)
               }else if(equipmentName == "40RF"){ mdBasicRateUpdateMap.put("40rf", selectDatas[i].charge_amount)
               }else if(equipmentName == "40RH"){ mdBasicRateUpdateMap.put("40rh", selectDatas[i].charge_amount)
               }else if(equipmentName == "40OT"){ mdBasicRateUpdateMap.put("40ot", selectDatas[i].charge_amount)
@@ -1162,7 +1163,7 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
           //海运费2
           var rate_id = selectDatas[i].rate5_id;
           if (common.isNullOrEmpty(selectDatas[i].rate5_id)) {
-            if (common.isNullOrEmpty(selectDatas[i].rate4_id) {
+            if (common.isNullOrEmpty(selectDatas[i].rate4_id)) {
               selectDatas[i].put("handle_msg", "未找到对应海运费率费率头-操作费1["+ selectDatas[i].rate_geo_gid +"]")
               selectDatas[i].put("handle_status", "E");
               // var errorMap = selectDatas[i]
