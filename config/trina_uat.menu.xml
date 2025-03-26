@@ -163,6 +163,10 @@
         <menu title="回单管理" icon="list" order="10">
             <item title="国内回单" link="/l/tm_mmbu_order_pod_search"/>
         </menu>
+        <menu title="应付计费" icon="list" order="10">
+            <item title="国内结算单" link="/l/tm_mmbu_inland_settlement_search"/>
+            <item title="国内对账单" link="/l/tm_mmbu_inland_checkbook_search"/>
+        </menu>
         <menu title="承运商协同" icon="list" order="10">
             <item title="国内运单" link="/l/tm_mmbu_inland_shipment_search_for_carrier"/>
             <item title="国内回单" link="/l/tm_mmbu_order_pod_search_for_carrier"/>

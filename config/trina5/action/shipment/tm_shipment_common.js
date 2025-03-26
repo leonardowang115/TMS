@@ -2064,3 +2064,81 @@ actions.tm_get_sales_path = function($,namespace, request, response) {
     }
 
 }
+//运单-运单取消确认
+actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var execute_bu=rows[0].execute_bu
+    //判断执行bu
+    var shipment_id_list=common.arrayList()
+    var shipment_no_list=common.arrayList()
+    rows.forEach(function (row) {
+        shipment_id_list.add(row.id)
+        shipment_no_list.add(row.shipment_no)
+    })
+    var settlement_id_list=common.arrayList()
+    var settlement_list=$.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).findAll()
+    if(settlement_list.size()<=0){
+        throw '未查到对应的结算单,请检查'
+    }else{
+       //
+        settlement_list.forEach(function (settlement){
+            if(settlement.settlement_stage && settlement.settlement_stage!='TRINA.SER_AUDIT'){
+                throw settlement.shipment_no+'已经审核,不能取消确认'
+            }
+            settlement_id_list.add(settlement.id)
+        })
+    }
+    $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
+        .set("confirm_status", "CANCEL")
+        .set("log_confirm_status", "CANCEL")
+        .set("log_confirm_user", null)
+        .set("log_confirm_time", null)
+        .update()
+    //对应回单也取消确认
+    var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
+    if(pod_list.size()>0){
+        var pod_id_list=common.arrayList()
+        pod_list.forEach(function (item){
+            pod_id_list.add(item.id)
+        })
+        $.queryService.createUpdate("tm_lw_pod")
+            .in("id",pod_id_list)
+            .set("confirm_status","CANCEL")
+            .update();
+    }
+    $.queryService.delete("tm_settlement").in("id",settlement_id_list).execute()
+    $.queryService.delete("tm_settlement_cost").in("settlement_id",settlement_id_list).execute()
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.cancel_success");
+}
+
+//组件国际运单-批量更新
+actions.tm_batch_update_etd_and_remark = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var rows = request.body.selectedRows;
+    var sp_id_list=common.arrayList()
+    rows.forEach(function (row) {
+        sp_id_list.add(row.id)
+    })
+    var update=$.queryService.createUpdate("tm_shipment").in("id", sp_id_list)
+    if(!common.isNullOrEmpty(aux.local_etd)) {
+        update.set("local_etd",aux.local_etd)
+    }
+    if(!common.isNullOrEmpty(aux.warehouse_remark)) {
+        update.set("warehouse_remark",aux.warehouse_remark)
+    }
+    if(!common.isNullOrEmpty(aux.term_location_text)) {
+        update.set("term_location_text",aux.term_location_text)
+    }
+    if(!common.isNullOrEmpty(aux.s_vsl_voy)) {
+        update.set("s_vsl_voy",aux.s_vsl_voy)
+    }
+    if(!common.isNullOrEmpty(aux.transit_port_name)) {
+        update.set("transit_port_name",aux.transit_port_name)
+    }
+    if(!common.isNullOrEmpty(aux.transit_port_id)) {
+        update.set("transit_port_id",aux.transit_port_id)
+    }
+    update.update()
+    response.code = "none";
+    response.message = "更新成功";
+}
