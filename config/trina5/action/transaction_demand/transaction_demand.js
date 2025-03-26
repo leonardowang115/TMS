@@ -582,15 +582,18 @@ common.transaction_demand_result=function ($,rows) {
                 .set("status", "INITIATED")
                 .set("push_srm_flag","1")
                 .update()
+            common.insertInterfaceLogCommon ($,"tm_srm_interface_log","build_transaction_demand","运力需求同步接口",resultData,respData,"SRM")
+
             return respData
         }
         if (data.code!="0000"){
             respData.put("code","400");
             respData.put("Message",'调用失败:'+data.message);
+            common.insertInterfaceLogCommon ($,"tm_srm_interface_log","build_transaction_demand","运力需求同步接口",resultData,respData,"SRM")
+
             return respData
        }
 
-    common.insertInterfaceLogCommon ($,"tm_srm_interface_log","build_transaction_demand","运力需求同步接口",resultData,respData,"SRM")
 
 }
 

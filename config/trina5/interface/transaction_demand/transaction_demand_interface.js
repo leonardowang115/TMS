@@ -13,13 +13,6 @@ common.build_transaction_demand_information = function($,datas){
         }else{
             createUserName=''
         }
-        if(data.is_attachment_bidding=='0'){
-            var lines=$.queryService.select("tm_transaction_demand_line_query").eq("transaction_demand_no",data.transaction_demand_no).findAll()
-            lines=create_transaction_demand_lines($,lines)
-        }else{
-            lines=[]
-        }
-
         var file_path1 = data.tender_annex
         logmsg("=======file_pat1"+file_path1)
         var url1 = '';
@@ -38,28 +31,54 @@ common.build_transaction_demand_information = function($,datas){
                 url1 = url1 + file_path1.substring(0,file_path1.indexOf("="))+"|"+  logwireHost+'/handler/fileDownload?path=' + file_path1.substring(file_path1.indexOf("=")+1)
             }
         }
-        var c_map = common.hashMap(
-            "syncIdentifier",data.push_srm_flag=='1'?"D":(data.push_srm_flag=='2'?'U':'I'),  //同步标识
-            "tmsId",data.transaction_demand_no, //TMS运力需求单号
-            "sourceDemand",data.data_source, //需求来源
-            "executeBu",data.execute_bu, //执行BU
-            "totalRecruitmentAmount",data.total_recruitment_amount, //合计招标量
-            "transportType",data.transportation_type, //运输类型
-            "transportationRequirements ",data.transportation_requirements, //运输要求
-            "channel",data.channel, //销售类型
-            "isAttachment",data.is_attachment_bidding, //是否附件招标
-            "projectCode",data.project_id, //项目代码
-            "projectName",data.project_code, //项目
-            "createUserName",createUserName,
-            "expectedRecruitmentVolume",data.expected_recruitment_volume, //预计招标总量
-            "technologyAttachments",url1,//技术标附件
-            "remark",data.remark,//备注
-            "attribute1",'', //预留字段1
-            "attribute2",'', //预留字段2
-            "attribute3",'', //预留字段3
-            "attribute4",'', //预留字段4
-            "lines",lines //明细信息
-        )
+        if(data.is_attachment_bidding=='0'){
+            var lines=$.queryService.select("tm_transaction_demand_line_query").eq("transaction_demand_no",data.transaction_demand_no).findAll()
+            lines=create_transaction_demand_lines($,lines)
+            var c_map = common.hashMap(
+                "syncIdentifier",data.push_srm_flag=='1'?"D":(data.push_srm_flag=='2'?'U':'I'),  //同步标识
+                "tmsId",data.transaction_demand_no, //TMS运力需求单号
+                "sourceDemand",data.data_source, //需求来源
+                "executeBu",data.execute_bu, //执行BU
+                "totalRecruitmentAmount",data.total_recruitment_amount, //合计招标量
+                "transportType",data.transportation_type, //运输类型
+                "transportationRequirements ",data.transportation_requirements, //运输要求
+                "channel",data.channel, //销售类型
+                "isAttachment",data.is_attachment_bidding, //是否附件招标
+                "projectCode",data.project_id, //项目代码
+                "projectName",data.project_code, //项目
+                "createUserName",createUserName,
+                "expectedRecruitmentVolume",data.expected_recruitment_volume, //预计招标总量
+                "technologyAttachments",url1,//技术标附件
+                "remark",data.remark,//备注
+                "attribute1",'', //预留字段1
+                "attribute2",'', //预留字段2
+                "attribute3",'', //预留字段3
+                "attribute4",'', //预留字段4
+                "lines",lines //明细信息
+            )
+        }else{
+            var c_map = common.hashMap(
+                "syncIdentifier",data.push_srm_flag=='1'?"D":(data.push_srm_flag=='2'?'U':'I'),  //同步标识
+                "tmsId",data.transaction_demand_no, //TMS运力需求单号
+                "sourceDemand",data.data_source, //需求来源
+                "executeBu",data.execute_bu, //执行BU
+                "totalRecruitmentAmount",data.total_recruitment_amount, //合计招标量
+                "transportType",data.transportation_type, //运输类型
+                "transportationRequirements ",data.transportation_requirements, //运输要求
+                "channel",data.channel, //销售类型
+                "isAttachment",data.is_attachment_bidding, //是否附件招标
+                "projectCode",data.project_id, //项目代码
+                "projectName",data.project_code, //项目
+                "createUserName",createUserName,
+                "expectedRecruitmentVolume",data.expected_recruitment_volume, //预计招标总量
+                "technologyAttachments",url1,//技术标附件
+                "remark",data.remark,//备注
+                "attribute1",'', //预留字段1
+                "attribute2",'', //预留字段2
+                "attribute3",'', //预留字段3
+                "attribute4",'' //预留字段4
+            )
+        }
         json_data.add(c_map)
     })
     var json = common.toJson(json_data)

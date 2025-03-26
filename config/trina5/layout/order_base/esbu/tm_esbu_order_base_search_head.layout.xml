@@ -3,52 +3,8 @@
 
     <toolbar use="lw-search-form">
         <!-- 异常反馈 -->
-        <button title="异常反馈" use="lw-button"  dialogSize="medium"  titleCode="button.tm_esbu_order_base_search_head.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
-            <attribute name="onClickJs">
-                <![CDATA[
-                    $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
-                    $$.addEvent.person_liable=""; $$.addEvent.occur_location="";
-                    $$.addEvent.occur_time="";$$.addEvent.abnormal_reason="";
-                    $$.addEvent.abnormal_file="";$$.addEvent.pass=0; 
-                    $$.addEvent.event_id="";
-                ]]>
-            </attribute>
-            <attribute name="enabledJs">
-                <![CDATA[
-                 var ret = false;
-                 if($$.tm_esbu_order_base_search_head.selection.length >=1){
-                   ret=true
-                 }
-                 ret
-               ]]>
-            </attribute>
-        </button>
-        <button title="回退发货通知" titleCode="button.tm_esbu_order_base_search_head.tmObReturnToSa" use="lw-button" event="action" action="tmObReturnToSa" dialogSize="tiny" confirmMessage="确定退回发货通知？" afterActionEvents="tm_esbu_order_base_search_head.refresh">
-            <attribute name="enabledJs">
-                <![CDATA[
-                      var ena = false;
-                      var rows = $$.tm_esbu_order_base_search_head.selection;
-                      if(rows.length > 0){
-                        rows.forEach(function(row) {
-                          if (row.status == 'new' || row.status == 'release_cancel') {
-                            ena = true;
-                          }
-                        })
-                      }
-                      ena;
-                ]]>
-            </attribute>
-            <attribute name="auxJs">
-                <![CDATA[
-                    var aux = {
-                      linesData : $$.line1.selection
-                    }
-                    aux;
-                ]]>
-            </attribute>
-        </button>
-        <button title="国际订单发放" use="lw-button-group">
-            <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_esbu_order_base_search_head.refresh,line1.refresh">
+        <button title="订单发放" use="lw-button-group">
+            <button title="按明细发放" use="lw-button-group-item" event="action" permission="tmObSeaReleaseToOrByLines" action="tmObSeaReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_esbu_order_base_search_head.refresh,line1.refresh">
                 <attribute name="enabledJs">
                     <![CDATA[
                 var ena = true;
@@ -64,138 +20,6 @@
                     ena = false;
                   }
                 })
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-            <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObSeaReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_esbu_order_base_search_head.refresh,line1.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_esbu_order_base_search_head.selection;
-                if(rows != undefined || rows != null){
-                  if(rows.length > 1){
-                    ena = false;
-                  }else if(rows.length == 1){
-                    if(rows[0].status == 'released'){
-                      ena = false;
-                    }
-                    if(rows[0].order_type.indexOf('国际') < 0){
-                      ena = false;
-                    }
-                  }
-                }
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-        </button>
-        <button title="国内订单发放" use="lw-button-group">
-            <button title="按明细发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByLines" dialogSize="tiny" confirmMessage="确定按明细发放？" afterActionEvents="tm_esbu_order_base_search_head.refresh,line1.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_esbu_order_base_search_head.selection;
-                rows.forEach(function(row){
-                  if(row.order_type.indexOf('国内') < 0){
-                    ena = false;
-                  }
-                  if(row.order_type != rows[0].order_type){
-                    ena = false;
-                  }
-                  if(row.status == 'released'){
-                    ena = false;
-                  }
-                })
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-            <button title="按数量发放" use="lw-button-group-item" event="action" action="tmObInlandReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_esbu_order_base_search_head.refresh,line1.refresh">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_esbu_order_base_search_head.selection;
-                  if(rows.length > 1){
-                    ena = false;
-                  }else if(rows.length == 1){
-                    if(rows[0].status == 'released'){
-                      ena = false;
-                    }
-                    if(rows[0].order_type.indexOf('国内') < 0){
-                      ena = false;
-                    }
-                  }
-                ena;
-              ]]>
-                </attribute>
-                <attribute name="auxJs">
-                    <![CDATA[
-              console.log('$$=====',$$);
-              var aux = {
-                linesData : $$.line1.selection,
-                selectAll : $$.line1.selectAll
-              }
-              aux;
-              ]]>
-                </attribute>
-            </button>
-            <button title="按车次发放" use="lw-button-group-item" event="action" permission="tmObInlandReleaseToOrByModelOpenPanel" action="tmObInlandReleaseToOrByModelOpenPanel" dialogSize="tiny" afterActionEvents="">
-                <attribute name="enabledJs">
-                    <![CDATA[
-                var ena = true;
-                var rows = $$.tm_esbu_order_base_search_head.selection;
-                if(rows.length > 1){
-                  ena = false;
-                }else if(rows.length == 1){
-                  if(rows[0].order_type.indexOf('国内') < 0){
-                    ena = false;
-                  }
-                  if(rows[0].status == 'released'){
-                    //有订单已全部发放
-                    ena = false;
-                  }else{
-                    var lines = $$.line1.selection;
-                    if(lines.length > 1){
-                      //勾选的明细产品不同
-                      lines.forEach(function(line){
-                        if(lines[0].type != line.type){
-                          ena = false;
-                        }
-                      })
-                    }
-                  }
-                }
                 ena;
               ]]>
                 </attribute>
@@ -249,7 +73,7 @@
                     ena = false;
                   }else{
                     rows.forEach(function(row){
-                      if(row.inco_term == 'FOB' || row.inco_term == 'FCA'){
+                      if(row.inco_term == 'FCA'){
                         ena = false;
                       }else if(row.transport_mode != '2'  && row.transport_mode != '3'){
                         ena = false;
@@ -282,60 +106,6 @@
                         ena = false;
                       }
                     })
-                  }
-                  ena;
-                ]]>
-            </attribute>
-        </button>
-        <button title="修改船期" titleCode="button.tm_esbu_order_base_search_head.tmChangeShippingDateOpenPanel" use="lw-button" event="action" permission="" action="tmChangeShippingDateOpenPanel" dialogSize="small" afterActionEvents="">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  $.selection.forEach(function(row) {
-                     if(row.current_node == 'loaded_on_vessel' || row.current_node =='vessel_departure' || row.current_node =='vessel_arrival' ||
-                      row.current_node == 'customs_clearance' || row.current_node == 'out_gate' || row.current_node == 'customer_signature' || row.current_node == 'empty_committed' || row.current_node == 'booking_commission'){
-                      ena = false;
-                     }
-                  })
-                  ena;
-                ]]>
-            </attribute>
-        </button>
-        <button title="船期修改记录" titleCode="button.tm_esbu_order_base_search_head.tmShippingDateLogOpenPanel" use="lw-button" event="action" permission="" action="tmShippingDateLogOpenPanel" dialogSize="small" afterActionEvents="" showJs="true">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows = $$.tm_esbu_order_base_search_head.selection;
-                  if(rows.length > 1 || rows.length <= 0){
-                    ena = false;
-                  }
-                  ena;
-                ]]>
-            </attribute>
-        </button>
-        <button title="提单文件上传" titleCode="button.tm_esbu_order_base_search_head.tm_upload_loading_bill" use="lw-button" event="action" action="tm_upload_loading_bill" dialogSize="small"    afterDialogCloseEvents="tm_esbu_order_base_search_head.refresh" checkRequired="true">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows = $$.tm_esbu_order_base_search_head.selection;
-                  if(rows.length > 1 || rows.length <= 0){
-                    ena = false;
-                  }
-                  ena;
-                ]]>
-            </attribute>
-            <lw-form>
-                <field name="on_board_time" title="On board 日期" titleCode="layout.tm_esbu_order_base_search_head.field.on_board_time" use="lw-date" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
-                <field name="image_group" title="文件" titleCode="layout.tm_esbu_order_base_search_head.field.image_group" use="lw-upload-file" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
-            </lw-form>
-        </button>
-        <button title="运单查询" titleCode="button.tm_esbu_order_base_search_head.tmObShipmentOpenPanel" use="lw-button" event="action" action="tmObShipmentOpenPanel" dialogSize="small" afterActionEvents=""  noSelection="true" showJs="true">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows = $$.tm_esbu_order_base_search_head.selection;
-                  if(rows.length > 1 || rows.length <= 0){
-                    ena = false;
                   }
                   ena;
                 ]]>
@@ -376,75 +146,6 @@
                 <field use="lw-date" type="date" name="actual_clearance_time" title="清关完成时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='customs_clearance'"/>
             </form>
         </button>
-        <button title="修改订舱货代" titleCode="button.tm_esbu_order_base_search_head.tm_update_fob" event="action" action="tm_update_fob" dialogSize="tiny" use="lw-button" afterDialogCloseEvents="" checkRequired="true" afterActionEvents="tm_esbu_order_base_search_head.refresh">
-            <lw-form>
-                <field name="carrier" title="货代" use="lw-auto" valueField="name" labelWidth="90px" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true">
-                    <attribute name="matchFields" value="name"/>
-                    <attribute name="copyFrom" value="id,name"/>
-                    <attribute name="copyTo" value="carrier_id,carrier"/>
-                </field>
-                <field use="lw-date" labelWidth="90px" name="require_etd" title="要求ETD" type="date" ignoreNameCheck="true" enabledJs="true"/>
-                <field use="lw-date" labelWidth="90px" name="require_eta" title="要求ETA" type="date" ignoreNameCheck="true" enabledJs="true"/>
-                <field use="lw-date" labelWidth="90px" name="f_etd" title="驳船ETD" type="date" ignoreNameCheck="true" enabledJs="true"/>
-                <field use="lw-date" labelWidth="90px" name="f_eta" title="驳船ETA" type="date" ignoreNameCheck="true" enabledJs="true"/>
-                <field use="lw-text" labelWidth="90px" name="destination_port_free_date" title="目的港免箱期"  ignoreNameCheck="true" enabledJs="true"/>
-                <field use="lw-text" labelWidth="90px" name="booking_remark" title="订舱委托备注" ignoreNameCheck="true" enabledJs="true"/>
-                <field use="lw-text" labelWidth="90px" name="cancel_reason" title="变更原因" required="true" ignoreNameCheck="true" enabledJs="true"/>
-            </lw-form>
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows = $$.tm_esbu_order_base_search_head.selection;
-                  if(rows.length <= 0){
-                    ena = false;
-                  }else{
-                    rows.forEach(function(row){
-                      if(row.current_node != "booking_commission" && row.current_node != "booking_confirmed"){
-                        ena = false;
-                      }else if(row.status != 'new' && row.status != 'release_cancel'){
-                        ena = false;
-                      }
-                    })
-                  }
-                  ena;
-                ]]>
-            </attribute>
-        </button>
-        <button title="订舱委托记录" titleCode="button.tm_esbu_order_base_search_head.tmBookingOperateLogOpenPanel" use="lw-button" event="action" permission="" action="tmBookingOperateLogOpenPanel" dialogSize="small" afterActionEvents="" showJs="true">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows = $$.tm_esbu_order_base_search_head.selection;
-                  if(rows.length > 1 || rows.length <= 0){
-                    ena = false;
-                  }
-                  ena;
-                ]]>
-            </attribute>
-        </button>
-        <button title="获取所属仓库" titleCode="button.tm_esbu_order_base_search_head.tm_get_warehouse_info"  use="lw-button" event="action" action="tm_get_warehouse_info" permission=""  dialogSize="tiny"/>
-        <button title="报关信息同步CMS" use="lw-button" event="action" action="customs_declaration_info_sync"  showJs="true" afterActionEvents="bg_mcs.click" dialogSize="tiny">
-            <attribute name="enabledJs">
-                <![CDATA[
-          var ena = true;
-          var rows = $$.tm_esbu_order_base_search_head.selection;
-          if(rows.length <= 0){
-            ena = false;
-          }
-          rows.forEach(function(row){
-              if(row.inco_term!='FAS' && row.inco_term!='FOB' && row.inco_term!='FCA' && row.booking_status!='booking_completed'){
-                 ena = false;
-              }
-          })
-          ena;
-        ]]>
-            </attribute>
-            <lw-form>
-                <field name="remark" title="备注" titleCode="" use="lw-text" colspan="24" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
-            </lw-form>
-        </button>
-        <button name='bg_mcs' title="报关信息同步CMS隐藏" use="lw-button" event="action" action="bg_mcs_click"  showJs="true" visibleJs="false" afterActionEvents="order_base_oversea_search_head.refresh"/>
-
     </toolbar>
     <list use="lw-list" name="orderBaseData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
         <attribute name="selectedJs">
@@ -454,7 +155,7 @@
         ]]>
         </attribute>
         <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号" titleCode="layout.tm_esbu_order_base_search_head.field.order_base_no"/>
-        <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_esbu_order_base_search_head.field.sa__shipping_advice_refer_id"/>
+        <field use="lw-list-label" width="120" name="es__shipping_advice_no" title="发货通知号" titleCode="layout.tm_esbu_order_base_search_head.field.sa__shipping_advice_refer_id"/>
         <field use="lw-list-label" width="120" name="status_label" title="状态" titleCode="layout.tm_esbu_order_base_search_head.field.status_label"/>
         <field use="lw-list-label" width="100" name="current_node_label" title="当前节点" titleCode="layout.tm_esbu_order_base_search_head.field.current_node_label"/>
         <field use="lw-list-label" width="100" name="whether_subscribed_label" title="是否订阅" titleCode="layout.tm_esbu_order_base_search_head.field.whether_subscribed_label"/>

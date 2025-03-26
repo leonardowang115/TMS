@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_oversea_order_release_searc" title="储能国际运输订单" titleCode="layout.tm_esbu_oversea_order_release_searc" use="lw-search-layout" query="tm_esbu_oversea_order_release_query" pageLayout="tm_esbu_oversea_order_release_page" keyFields="" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_esbu_oversea_order_release_searc" title="储能国际运输订单" titleCode="layout.tm_esbu_oversea_order_release_searc" use="lw-search-layout" query="tm_esbu_oversea_order_release_query" pageLayout="tm_esbu_oversea_order_release_page" keyFields="order_no,order_base_no" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
         <button title="订单确认" titleCode="button.tm_esbu_oversea_order_release_searc.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_searc.refresh" confirmMessage="确认操作？">
             <attribute name="enabledJs">
@@ -100,50 +100,9 @@
                 ]]>
             </attribute>
         </button>
-        <button title="F条款修改承运商" titleCode="button.tm_esbu_oversea_order_release_searc.tm_fob_change_carrier" use="lw-button" event="action" permission="" action="tm_fob_change_carrier" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_searc.refresh" checkRequired="true">
-            <attribute name="enabledJs">
-                <![CDATA[
-                var ena = true;
-                var rows = $$.tm_esbu_oversea_order_release_searc.selection;
-                rows.forEach(function(row){
-                     if (row.inco_term && row.inco_term.indexOf('F')!=0){
-                           ena = false;
-                     }
-                     if(row.dispatch_status=='OR_PLANNED'){
-                            ena = false;
-                     }
-                })
-                ena;
-              ]]>
-            </attribute>
-            <form use="lw-form">
-                <field name="carrier" title="承运商" use="lw-auto" valueField="name" required="true" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" enabled="true" dynamic="true">
-                    <attribute name="matchFields" value="name"/>
-                    <attribute name="copyFrom" value="id,name"/>
-                    <attribute name="copyTo" value="carrier_id,carrier"/>
-                </field>
-            </form>
-        </button>
-        <button title="删除" titleCode="layout.delete" event="action" permission="" action="delete" use="lw-button" afterActionEvents="tm_esbu_oversea_order_release_searc.refresh" confirmMessage="确定要删除吗？" dialogSize="small">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows=$.selection
-                  if(rows.length<1){
-                    ena=false
-                  }
-                  rows.forEach(function(row) {
-                    if (row.confirm_status == 'OR_CONFIRMED' || row.dispatch_status=='OR_PLANNED') {
-                      ena = false;
-                    }
-                  })
-                  ena;
-                ]]>
-            </attribute>
-        </button>
 
     </toolbar>
-    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="true">
+    <list use="lw-list" index="true" editColumn="true" height="350" multiple="true" viewColumn="true">
         <attribute name="selectedJs">
             <![CDATA[
                 EventBus.$emit('line.refresh');
@@ -152,6 +111,7 @@
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.order_no"/>
         <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态" titleCode="layout.tm_esbu_oversea_order_release_searc.field.confirm_status_label"/>
         <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_esbu_oversea_order_release_searc.field.dispatch_status_label"/>
+        <field use="lw-list-label" width="100" name="order_base_no" title="基础订单号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.order_base_no"/>
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_oversea_order_release_searc.field.clearing_company"/>
         <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_oversea_order_release_searc.field.cost_center"/>
         <field use="lw-list-label" width="150" name="so" title="SO" titleCode="layout.tm_esbu_oversea_order_release_searc.field.SO"/>
@@ -206,7 +166,7 @@
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
-                <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.order_line_no" width="100"/>
+                <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.order_line_no" width="120"/>
                 <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.product_code" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_esbu_oversea_order_release_searc.field.product_name" width="100"/>
                 <!--                <field use="lw-list-label" name="product_name" title="包装规格" titleCode="layout.tm_esbu_oversea_order_release_searc.field.product_name" width="100"/>-->

@@ -15,7 +15,7 @@
             </attribute>
         </button>
         <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" />
-        <button title="运力需求同步SRM" use="lw-button" event="action" permission="transaction_demand_action" action="transaction_demand_action" dialogSize="tiny"  afterActionEvents="tm_cmbu_transaction_demand_search.refresh">
+        <button title="运力需求同步SRM" use="lw-button" event="action" permission="transaction_dmeand_action" action="transaction_demand_action" dialogSize="tiny"  afterActionEvents="tm_cmbu_transaction_demand_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                     var ret ="";
