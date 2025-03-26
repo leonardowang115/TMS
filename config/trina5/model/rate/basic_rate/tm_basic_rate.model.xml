@@ -59,6 +59,7 @@
 
    <!-- 国内陆运车型-价格 -->
     <decimal decimalPlaces="6" maxDigits="18" name="stowage" titleCode="model.tm_basic_rate.stowage" nullable="true" primaryKey="false" verboseName="配载"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="by_pallet" titleCode="model.tm_basic_rate.by_pallet" nullable="true" primaryKey="false" verboseName="按托"/>
     <decimal decimalPlaces="6" maxDigits="18" name="gl_pallet" titleCode="model.tm_basic_rate.gl_pallet" nullable="true" primaryKey="false" verboseName="公路按托"/>
     <decimal decimalPlaces="6" maxDigits="18" name="gt_pallet" titleCode="model.tm_basic_rate.gt_pallet" nullable="true" primaryKey="false" verboseName="公铁按托"/>
     <decimal decimalPlaces="6" maxDigits="18" name="gs_pallet" titleCode="model.tm_basic_rate.gs_pallet" nullable="true" primaryKey="false" verboseName="公水按托"/>

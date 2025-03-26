@@ -883,7 +883,408 @@ tasks.getCmbuOverSeaRate4DatasFromMiddle = function($, taskContext, args){
 //从中间表获取组件费率明细并更新对应费率头数据
 tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
   logmsg("===============getCmbuRateLine4DatasFromMiddle==============start===========")
-
+  //预获取运输工具基础数据
+  var equipmentDataList = $.queryService.select("md_equipment").findAll();
+  var equipmentDataMap = common.hashMap();
+  for (var i = 0; i < equipmentDataList.length; i++) {
+    equipmentDataMap.put(equipmentDataList[i].code, equipmentDataList[i].id);
+  }
   //查询所有数据
+  var flag = true;
+  while (flag) {
+    var selectSql = "select line.*,rate1.id as rate1_id, rate2.id as rate2_id, rate3.id as rate3_id, rate4.id as rate4_id, rate5.id as rate5_id from tri_cmbu_rate_line_middle line left join tri_tm_basic_rate rate1 on rate1.rate_mark = line.rate_geo_gid and rate1.rate_name = '国内陆运费率' and rate1.execute_bu = 'CMBU' left join tri_tm_basic_rate rate2 on rate2.rate_mark = line.rate_geo_gid and rate2.rate_name = '国际拖车费率' and rate2.execute_bu = 'CMBU' left join tri_tm_basic_rate rate3 on rate3.rate_mark = 'localCharge-'||line.rate_geo_gid and rate3.rate_name = '国际起运港港杂费' and rate3.execute_bu = 'CMBU' left join tri_tm_basic_rate rate4 on rate4.rate_mark = line.rate_geo_gid and rate4.rate_name = '国际运费(海、陆、空)' and rate4.execute_bu = 'CMBU' left join tri_cmbu_oversea_rate_middle middle on middle.rate_geo_gid1 = line.rate_geo_gid left join tri_tm_basic_rate rate5 on rate5.rate_mark = middle.rate_geo_gid where rownum <= 100000"
+    logmsg("=========selectSql=========" + selectSql)
+    var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+    logmsg("===========selectDatas.length============" + selectDatas.length);
+
+    if (selectDatas.length > 0) {
+      var mdBasicLineRateInsertList = common.arrayList();
+      var errorList = common.arrayList();
+      var successList = common.arrayList();
+      var mdBasicRateUpdateMap = common.hashMap();
+      for (var i = 0; i < selectDatas.length; i++) {
+        var mdBasicLineRateInsertMap = common.hashMap();
+        mdBasicLineRateInsertMap.put("cost_type",selectDatas[i].cost_code_gid.replaceAll("TRINA.",""));
+
+        if (selectDatas[i].cost_code_gid == 'TRINA.单车运费') {
+          //国内陆运费率明细
+          if (common.isNullOrEmpty(selectDatas[i].rate1_id)) {
+            selectDatas[i].put("handle_msg", "未找到对应陆运费率头["+ selectDatas[i].rate_geo_gid +"]")
+            selectDatas[i].put("handle_status", "E");
+            // var errorMap = selectDatas[i]
+            // errorMap.remove("rate1_id");
+            // errorMap.remove("rate2_id");
+            // errorMap.remove("rate3_id");
+            // errorMap.remove("rate4_id");
+            errorList.add(selectDatas[i]);
+            continue;
+          }else {
+            mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate1_id);
+          }
+
+          //费率表头数据处理
+          if (!mdBasicRateUpdateMap.get(selectDatas[i].rate1_id)) {
+            var map = common.hashMap();
+            mdBasicRateUpdateMap.put(selectDatas[i].rate1_id, map)
+          }
+          //车型箱型处理
+          var equipmentName = selectDatas[i].low_value1;
+          if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
+            equipmentName = selectDatas[i].low_value3;
+          }
+          if (common.isNullOrEmpty(equipmentName)) {
+            selectDatas[i].put("handle_msg", "未找到对应运输工具-1["+ equipmentName +"]")
+            selectDatas[i].put("handle_status", "E");
+            // var errorMap = selectDatas[i]
+            // errorMap.remove("rate1_id");
+            // errorMap.remove("rate2_id");
+            // errorMap.remove("rate3_id");
+            // errorMap.remove("rate4_id");
+            errorList.add(selectDatas[i]);
+            continue;
+          }else {
+            equipmentName = equipmentName.replaceAll("TRINA.","")
+            if (!equipmentDataMap.get(equipmentName)) {
+              selectDatas[i].put("handle_msg", "未找到对应运输工具-2["+ equipmentName +"]")
+              selectDatas[i].put("handle_status", "E");
+              // var errorMap = selectDatas[i]
+              // errorMap.remove("rate1_id");
+              // errorMap.remove("rate2_id");
+              // errorMap.remove("rate3_id");
+              // errorMap.remove("rate4_id");
+              errorList.add(selectDatas[i]);
+              continue;
+            }else {
+              mdBasicLineRateInsertMap.put("equipment_id",equipmentDataMap.get(equipmentName));
+              mdBasicLineRateInsertMap.put("equipment",equipmentName);
+              mdBasicLineRateInsertMap.put("code",equipmentName);
+
+              if(equipmentName == "4M2平板"){ mdBasicRateUpdateMap.put("4m2_flat", selectDatas[i].charge_amount)
+              }else if(equipmentName == "6M8平板"){ mdBasicRateUpdateMap.put("6m8_flat", selectDatas[i].charge_amount)
+              }else if(equipmentName == "9M6平板"){ mdBasicRateUpdateMap.put("9m6_flat", selectDatas[i].charge_amount)
+              }else if(equipmentName == "13M平板"){ mdBasicRateUpdateMap.put("13m_flat", selectDatas[i].charge_amount)
+              }else if(equipmentName == "13M75平板"){ mdBasicRateUpdateMap.put("13m75_flat", selectDatas[i].charge_amount)
+              }else if(equipmentName == "17M5平板"){ mdBasicRateUpdateMap.put("4m2_box", selectDatas[i].charge_amount)
+              }else if(equipmentName == "4M2厢车"){ mdBasicRateUpdateMap.put("4m2_flat", selectDatas[i].charge_amount)
+              }else if(equipmentName == "6M8厢车"){ mdBasicRateUpdateMap.put("6m8_box", selectDatas[i].charge_amount)
+              }else if(equipmentName == "9M6厢车"){ mdBasicRateUpdateMap.put("9m6_box", selectDatas[i].charge_amount)
+              }else if(equipmentName == "13M厢车"){ mdBasicRateUpdateMap.put("13m_box", selectDatas[i].charge_amount)
+              }else if(equipmentName == "16M5厢车"){ mdBasicRateUpdateMap.put("16m5_box", selectDatas[i].charge_amount)
+              }else if(equipmentName == "17M5厢车"){ mdBasicRateUpdateMap.put("17m5_box", selectDatas[i].charge_amount)
+              }else if(equipmentName == "6M8飞翼"){  mdBasicRateUpdateMap.put("6m8_wing", selectDatas[i].charge_amount)
+              }else if(equipmentName == "9M6飞翼"){ mdBasicRateUpdateMap.put("9m6_wing", selectDatas[i].charge_amount)
+              }else if(equipmentName == "13M飞翼"){ mdBasicRateUpdateMap.put("13m_wing", selectDatas[i].charge_amount)
+              }else if(equipmentName == "16M5飞翼"){ mdBasicRateUpdateMap.put("16m5_wing", selectDatas[i].charge_amount)
+              }else if(equipmentName == "17M5飞翼"){ mdBasicRateUpdateMap.put("17m5_wing", selectDatas[i].charge_amount)
+              }else if(equipmentName == "4M2危化品车"){ mdBasicRateUpdateMap.put("4m2_danger", selectDatas[i].charge_amount)
+              }else if(equipmentName == "6M8危化品车"){ mdBasicRateUpdateMap.put("6m8_danger", selectDatas[i].charge_amount)
+              }else if(equipmentName == "6M8恒温车"){ mdBasicRateUpdateMap.put("6m8_ct", selectDatas[i].charge_amount)
+              }else if(equipmentName == "9M6恒温车"){ mdBasicRateUpdateMap.put("9m6_ct", selectDatas[i].charge_amount)
+              }else if(equipmentName == "配载"){ mdBasicRateUpdateMap.put("stowage", selectDatas[i].charge_amount)
+              }else if(equipmentName == "公路按托"){ mdBasicRateUpdateMap.put("gl_pallet", selectDatas[i].charge_amount)
+              }else if(equipmentName == "公铁按托"){ mdBasicRateUpdateMap.put("gt_pallet", selectDatas[i].charge_amount)
+              }else if(equipmentName == "公水按托"){ mdBasicRateUpdateMap.put("gs_pallet", selectDatas[i].charge_amount)
+              }else if(equipmentName == "按托"){ mdBasicRateUpdateMap.put("by_pallet", selectDatas[i].charge_amount)
+              }else{
+                selectDatas[i].put("handle_msg", "非国内陆运费率明细车型["+ equipmentName +"]")
+                selectDatas[i].put("handle_status", "E");
+                // var errorMap = selectDatas[i]
+                // errorMap.remove("rate1_id");
+                // errorMap.remove("rate2_id");
+                // errorMap.remove("rate3_id");
+                // errorMap.remove("rate4_id");
+                errorList.add(selectDatas[i]);
+                continue;
+              }
+            }
+          }
+        }else if (selectDatas[i].cost_code_gid == 'TRINA.内陆运费') {
+          //国际拖车费率
+          if (common.isNullOrEmpty(selectDatas[i].rate2_id)) {
+            selectDatas[i].put("handle_msg", "未找到对应拖车费率头["+ selectDatas[i].rate_geo_gid +"]")
+            selectDatas[i].put("handle_status", "E");
+            // var errorMap = selectDatas[i]
+            // errorMap.remove("rate1_id");
+            // errorMap.remove("rate2_id");
+            // errorMap.remove("rate3_id");
+            // errorMap.remove("rate4_id");
+            errorList.add(selectDatas[i]);
+            continue;
+          }else {
+            mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate2_id);
+          }
+
+          //费率表头数据处理
+          if (!mdBasicRateUpdateMap.get(selectDatas[i].rate2_id)) {
+            var map = common.hashMap();
+            mdBasicRateUpdateMap.put(selectDatas[i].rate2_id, map)
+          }
+          //车型箱型处理
+          var equipmentName = selectDatas[i].low_value1;
+          if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
+            equipmentName = selectDatas[i].low_value3;
+          }
+          if (common.isNullOrEmpty(equipmentName)) {
+            selectDatas[i].put("handle_msg", "未找到对应运输工具-3["+ equipmentName +"]")
+            selectDatas[i].put("handle_status", "E");
+            // var errorMap = selectDatas[i]
+            // errorMap.remove("rate1_id");
+            // errorMap.remove("rate2_id");
+            // errorMap.remove("rate3_id");
+            // errorMap.remove("rate4_id");
+            errorList.add(selectDatas[i]);
+            continue;
+          }else {
+            equipmentName = equipmentName.replaceAll("TRINA.","")
+            if (!equipmentDataMap.get(equipmentName)) {
+              selectDatas[i].put("handle_msg", "未找到对应运输工具-4["+ equipmentName +"]")
+              selectDatas[i].put("handle_status", "E");
+              // var errorMap = selectDatas[i]
+              // errorMap.remove("rate1_id");
+              // errorMap.remove("rate2_id");
+              // errorMap.remove("rate3_id");
+              // errorMap.remove("rate4_id");
+              errorList.add(selectDatas[i]);
+              continue;
+            }else {
+              mdBasicLineRateInsertMap.put("equipment_id",equipmentDataMap.get(equipmentName));
+              mdBasicLineRateInsertMap.put("equipment",equipmentName);
+              mdBasicLineRateInsertMap.put("code",equipmentName);
+
+              if(equipmentName == "20GP"){ mdBasicRateUpdateMap.put("20gp", selectDatas[i].charge_amount)
+              }else if(equipmentName == "20DC"){ mdBasicRateUpdateMap.put("20dc", selectDatas[i].charge_amount)
+              }else if(equipmentName == "20RF"){ mdBasicRateUpdateMap.put("20rf", selectDatas[i].charge_amount)
+              }else if(equipmentName == "20OT"){ mdBasicRateUpdateMap.put("20ot", selectDatas[i].charge_amount)
+              }else if(equipmentName == "20FR"){ mdBasicRateUpdateMap.put("20fr", selectDatas[i].charge_amount)
+              }else if(equipmentName == "40GP"){ mdBasicRateUpdateMap.put("40gp", selectDatas[i].charge_amount)
+              }else if(equipmentName == "40DC"){ mdBasicRateUpdateMap.put("40dc", selectDatas[i].charge_amount)
+              }else if(equipmentName == "40HC"){ mdBasicRateUpdateMap.put("40hc", selectDatas[i].charge_amount)
+              }else if(equipmentName == "40HQ"){ mdBasicRateUpdateMap.put("40hq", selectDatas[i].charge_amount)
+              }else if(equipmentName == "40RF"){ mdBasicRateUpdateMap.put("40rf", selectDatas[i].charge_amount)
+              }else if(equipmentName == "40RH"){ mdBasicRateUpdateMap.put("40rh", selectDatas[i].charge_amount)
+              }else if(equipmentName == "40OT"){ mdBasicRateUpdateMap.put("40ot", selectDatas[i].charge_amount)
+              }else if(equipmentName == "40FR"){  mdBasicRateUpdateMap.put("40fr", selectDatas[i].charge_amount)
+              }else if(equipmentName == "45GP"){ mdBasicRateUpdateMap.put("45gp", selectDatas[i].charge_amount)
+              }else if(equipmentName == "45HC"){ mdBasicRateUpdateMap.put("45hc", selectDatas[i].charge_amount)
+              }else if(equipmentName == "45RF"){ mdBasicRateUpdateMap.put("45rf", selectDatas[i].charge_amount)
+              }else if(equipmentName == "45RH"){ mdBasicRateUpdateMap.put("45rh", selectDatas[i].charge_amount)
+              }else if(equipmentName == "LCL"){ mdBasicRateUpdateMap.put("lcl", selectDatas[i].charge_amount)
+              }else if(equipmentName == "AIR"){ mdBasicRateUpdateMap.put("air", selectDatas[i].charge_amount)
+              }else if(equipmentName == "框架箱"){ mdBasicRateUpdateMap.put("large", selectDatas[i].charge_amount)
+              }else{
+                selectDatas[i].put("handle_msg", "非拖车费率明细箱型["+ equipmentName +"]")
+                selectDatas[i].put("handle_status", "E");
+                // var errorMap = selectDatas[i]
+                // errorMap.remove("rate1_id");
+                // errorMap.remove("rate2_id");
+                // errorMap.remove("rate3_id");
+                // errorMap.remove("rate4_id");
+                errorList.add(selectDatas[i]);
+                continue;
+              }
+            }
+          }
+        }else if (selectDatas[i].cost_code_gid == 'TRINA.订舱费' || selectDatas[i].cost_code_gid == 'TRINA.报关费' || selectDatas[i].cost_code_gid == 'TRINA.THC' || selectDatas[i].cost_code_gid == 'TRINA.港建费' || selectDatas[i].cost_code_gid == 'TRINA.安保费' || selectDatas[i].cost_code_gid == 'TRINA.设备管理费' || selectDatas[i].cost_code_gid == 'TRINA.VGM' || selectDatas[i].cost_code_gid == 'TRINA.舱单费' || selectDatas[i].cost_code_gid == 'TRINA.文件' || selectDatas[i].cost_code_gid == 'TRINA.封志' || selectDatas[i].cost_code_gid == 'TRINA.场站费') {
+          //港杂费
+          if (common.isNullOrEmpty(selectDatas[i].rate3_id)) {
+            selectDatas[i].put("handle_msg", "未找到对应localCharge费率头["+ selectDatas[i].rate_geo_gid +"]")
+            selectDatas[i].put("handle_status", "E");
+            // var errorMap = selectDatas[i]
+            // errorMap.remove("rate1_id");
+            // errorMap.remove("rate2_id");
+            // errorMap.remove("rate3_id");
+            // errorMap.remove("rate4_id");
+            errorList.add(selectDatas[i]);
+            continue;
+          }else {
+            mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate3_id);
+          }
+
+          //费率表头数据处理
+          if (!mdBasicRateUpdateMap.get(selectDatas[i].rate3_id)) {
+            var map = common.hashMap();
+            mdBasicRateUpdateMap.put(selectDatas[i].rate3_id, map)
+          }
+          if (selectDatas[i].cost_code_gid == 'TRINA.订舱费') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("booking_fees", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.报关费') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("customs_charges", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.THC') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("thc", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.港建费') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("port_construction_fee", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.安保费') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("security_fees", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.设备管理费') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("equip_management_fee", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.VGM') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("vgm", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.舱单费') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("manifest_fees", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.文件') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("doc_fees", selectDatas[i].charge_amount);
+            mdBasicLineRateInsertMap.put("cost_type", "文件费");
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.封志') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("seal_fees", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.场站费') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate3_id).put("station_fees", selectDatas[i].charge_amount);
+          }
+        }else if (selectDatas[i].cost_code_gid == 'TRINA.空运费' || selectDatas[i].cost_code_gid == 'TRINA.海运费' || selectDatas[i].cost_code_gid == 'TRINA.单票费用') {
+          //海运费1
+          if (common.isNullOrEmpty(selectDatas[i].rate4_id)) {
+            selectDatas[i].put("handle_msg", "未找到对应海运费率费率头-1["+ selectDatas[i].rate_geo_gid +"]")
+            selectDatas[i].put("handle_status", "E");
+            // var errorMap = selectDatas[i]
+            // errorMap.remove("rate1_id");
+            // errorMap.remove("rate2_id");
+            // errorMap.remove("rate3_id");
+            // errorMap.remove("rate4_id");
+            errorList.add(selectDatas[i]);
+            continue;
+          }else {
+            mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate4_id);
+          }
+
+          //费率表头数据处理
+          if (!mdBasicRateUpdateMap.get(selectDatas[i].rate4_id)) {
+            var map = common.hashMap();
+            mdBasicRateUpdateMap.put(selectDatas[i].rate4_id, map)
+          }
+          if (selectDatas[i].cost_code_gid == 'TRINA.空运费') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate4_id).put("air_unit_price", selectDatas[i].charge_amount);
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.海运费') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate4_id).put("sea_container_fees", selectDatas[i].charge_amount);
+            mdBasicLineRateInsertMap.put("cost_type", "海运费单价");
+          }else if (selectDatas[i].cost_code_gid == 'TRINA.单票费用') {
+            mdBasicRateUpdateMap.get(selectDatas[i].rate4_id).put("sea_vote_fees", selectDatas[i].charge_amount);
+            mdBasicLineRateInsertMap.put("cost_type", "海运单票费用");
+          }
+        }else if (selectDatas[i].cost_code_gid == 'TRINA.长约操作费') {
+          //海运费2
+          var rate_id = selectDatas[i].rate5_id;
+          if (common.isNullOrEmpty(selectDatas[i].rate5_id)) {
+            if (common.isNullOrEmpty(selectDatas[i].rate4_id)) {
+              selectDatas[i].put("handle_msg", "未找到对应海运费率费率头-操作费1["+ selectDatas[i].rate_geo_gid +"]")
+              selectDatas[i].put("handle_status", "E");
+              // var errorMap = selectDatas[i]
+              // errorMap.remove("rate1_id");
+              // errorMap.remove("rate2_id");
+              // errorMap.remove("rate3_id");
+              // errorMap.remove("rate4_id");
+              errorList.add(selectDatas[i]);
+              continue;
+            }else {
+              rate_id = selectDatas[i].rate4_id;
+              mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate4_id);
+            }
+          }else {
+            mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate5_id);
+          }
+
+          //费率表头数据处理
+          if (!mdBasicRateUpdateMap.get(rate_id)) {
+            var map = common.hashMap();
+            mdBasicRateUpdateMap.put(rate_id, map)
+          }
+          mdBasicRateUpdateMap.get(rate_id).put("operation_fees", selectDatas[i].charge_amount);
+          mdBasicLineRateInsertMap.put("cost_type", "操作费");
+        }else {
+          //目的港费用暂不处理
+          selectDatas[i].put("handle_msg", "暂不处理费用类型["+ selectDatas[i].cost_code_gid +"]")
+          selectDatas[i].put("handle_status", "E");
+          // var errorMap = selectDatas[i]
+          // errorMap.remove("rate1_id");
+          // errorMap.remove("rate2_id");
+          // errorMap.remove("rate3_id");
+          // errorMap.remove("rate4_id");
+          errorList.add(selectDatas[i]);
+          continue;
+        }
+
+        mdBasicLineRateInsertMap.put("price",selectDatas[i].charge_amount);//价格
+        mdBasicLineRateInsertMap.put("currency",((selectDatas[i].charge_currency_gid == 'CNY') ? "RMB" : selectDatas[i].charge_currency_gid));//币种
+        mdBasicLineRateInsertMap.put("data_source","TMS4");
+        mdBasicLineRateInsertMap.put("execute_bu","CMBU");
+        // mdBasicLineRateInsertMap.put("old_sys_id","CMBU");//老系统ID
+
+        //判断计费方式
+        var oper1_gid = selectDatas[i].oper1_gid;
+        var left_operand1 = selectDatas[i].left_operand1;
+        var low_value1 = selectDatas[i].low_value1;
+        var and_or1 = selectDatas[i].and_or1;
+
+        var oper2_gid = selectDatas[i].oper2_gid;
+        var left_operand2 = selectDatas[i].left_operand2;
+        var low_value2 = selectDatas[i].low_value2;
+        var and_or2 = selectDatas[i].and_or2;
+
+        var oper3_gid = selectDatas[i].oper3_gid;
+        var left_operand3 = selectDatas[i].left_operand3;
+        var low_value3 = selectDatas[i].low_value3;
+        var and_or3 = selectDatas[i].and_or3;
+
+        var charge_multiplier = selectDatas[i].charge_multiplier;
+        if (low_value1 == 'TRINA.RATE_ORDER') {
+          if (charge_multiplier == 'SHIPMENT') {
+            mdBasicLineRateInsertMap.put("pricing_method","按票");
+            mdBasicLineRateInsertMap.put("custom_arg1","按票");
+          }else {
+            selectDatas[i].put("handle_msg", "未知计费方式-1["+ charge_multiplier +"]")
+            selectDatas[i].put("handle_status", "E");
+            // var errorMap = selectDatas[i]
+            // errorMap.remove("rate1_id");
+            // errorMap.remove("rate2_id");
+            // errorMap.remove("rate3_id");
+            // errorMap.remove("rate4_id");
+            errorList.add(selectDatas[i]);
+            continue;
+          }
+        }else if (left_operand1 == 'SHIPMENT.EQUIPMENT.EQUIPMENT_GROUP_GID') {
+          if (!common.isNullOrEmpty(low_value3)) {
+            //low_value3不为空时，low_value1：TRINA.箱型--LOW_VALUE3:关联的操作费率标识
+            mdBasicLineRateInsertMap.put("pricing_method","按车");
+            mdBasicLineRateInsertMap.put("custom_arg1","按车");
+          }else {
+            //low_value3为空时，low_value1:TRINA.车型/TRINA.AIR/TRINA.LCL--看计价方式字段charge_multiplie：SHIPMENT=按车、SHIPMENT.VOLUME=按体积、SHIPMENT.WEIGHT=按重量、SHIPMENT.SHIPUNITS=按托
+            if (charge_multiplie == 'SHIPMENT') {
+              mdBasicLineRateInsertMap.put("pricing_method","按车");
+              mdBasicLineRateInsertMap.put("custom_arg1","按车");
+            }else if (charge_multiplie == 'SHIPMENT.VOLUME') {
+              mdBasicLineRateInsertMap.put("pricing_method","按体积");
+              mdBasicLineRateInsertMap.put("custom_arg1","按体积");
+            }else if (charge_multiplie == 'SHIPMENT.WEIGHT') {
+              mdBasicLineRateInsertMap.put("pricing_method","按重量");
+              mdBasicLineRateInsertMap.put("custom_arg1","按重量");
+            }else if (charge_multiplie == 'SHIPMENT.SHIPUNITS') {
+              mdBasicLineRateInsertMap.put("pricing_method","按托");
+              mdBasicLineRateInsertMap.put("custom_arg1","按托");
+            }else {
+              selectDatas[i].put("handle_msg", "未知计费方式-2["+ charge_multiplier +"]")
+              selectDatas[i].put("handle_status", "E");
+              // var errorMap = selectDatas[i]
+              // errorMap.remove("rate1_id");
+              // errorMap.remove("rate2_id");
+              // errorMap.remove("rate3_id");
+              // errorMap.remove("rate4_id");
+              errorList.add(selectDatas[i]);
+              continue;
+            }
+          }
+        }else {
+          selectDatas[i].put("handle_msg", "未知计费方式-3["+ charge_multiplier +"]")
+          selectDatas[i].put("handle_status", "E");
+          // var errorMap = selectDatas[i]
+          // errorMap.remove("rate1_id");
+          // errorMap.remove("rate2_id");
+          // errorMap.remove("rate3_id");
+          // errorMap.remove("rate4_id");
+          errorList.add(selectDatas[i]);
+          continue;
+        }
+      }
+    }else {
+      flag = false;
+    }
+  }
   logmsg("===============getCmbuRateLine4DatasFromMiddle===============end============")
 }

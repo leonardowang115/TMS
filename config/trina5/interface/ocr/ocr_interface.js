@@ -52,12 +52,14 @@ common.get_ocr_token = function ($) {
 * @param $  image (string类型的图片字段)
 * @auth hss 20241127
 */
-common.sign_image_to_ocr = function ($, image) {
+common.sign_image_to_ocr = function ($, row) {
     var appKey = $.getStringPreference('ocrAppKey', '');
     logger.info("appKey===:"+appKey)
+    var totle=0;
     // 查询是否已经有token
-    var pairs = image.split('|'); // 按照'|'拆分
+    var pairs = row.image_group.split('|'); // 按照'|'拆分
     pairs.forEach(function(img) {
+        totle+=1;
          //获取回单信息
         var ocrMap = common.hashMap();
         var parts = img.split('='); // 按照'='拆分
@@ -79,9 +81,18 @@ common.sign_image_to_ocr = function ($, image) {
             .form("appKey",appKey).form("type","OutboundOrder").form("Content",bytes).form("channelCode","custom")
             .contentType("application/json", "UTF-8").timeout(15000).send();*/
          logger.info("result==:"+result);
+         result= JSON.parse(result);
+         if(result.bizmsg=="SUCCESS"){
+            result.code=200; 
+         }
+        //调用过公共日志接口方法
+      common.insertInterfaceLogCommon ($,"tm_interface_log","sign_image_to_ocr","签收图片下放OCR", common.toJson(ocrMap), result, "OCR")   
      //返回参数：{"bizcode":10000,"bizmsg":"SUCCESS","data":{"trackId":"c1c7056f-eea0-4173-ac55-7bc9756ad4ee","requestDate":"2024-12-05T01:20:39.052+00:00","responseDate":"2024-12-05T01:20:40.338+00:00","apiData":{"ocrType":"成品出库单","ocrTypeCode":"OutboundOrder"}}}
     });
-
+    logger.info("totle==="+totle+"===="+pairs.size())
+    if(totle==pairs.size()){
+        $.queryService.createUpdate("tm_lw_pod").set("push_ocr_flag","1").eq("id", row.id).update();  
+    }
 }
 
 /**
@@ -123,6 +134,6 @@ actions.ocr_interface_test = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
       //循环获取数据
       rows.forEach(function(row){
-          common.sign_image_to_ocr($, row.image_group);
+          common.sign_image_to_ocr($, row);
       });
 }

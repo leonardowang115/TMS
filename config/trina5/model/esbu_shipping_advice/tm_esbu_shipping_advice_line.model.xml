@@ -21,10 +21,12 @@
         <string decimalPlaces="0" length="200" name="module_type" titleCode="model.tm_esbu_shipping_advice_line.module_type" nullable="true" primaryKey="false" verboseName="型号"/>
         <string decimalPlaces="0" length="200" name="weight_per_pallet" titleCode="model.tm_esbu_shipping_advice_line.weight_per_pallet" nullable="true" primaryKey="false" verboseName="单件重量(KG)"/>
         <string decimalPlaces="0" length="200" name="qty" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.qty" primaryKey="false" verboseName="件数"/>
+        <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.source_location_id" primaryKey="false" verboseName="发货地id"/>
         <string decimalPlaces="0" length="200" name="source_location_name" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.source_location_name" primaryKey="false" verboseName="发货地名称"/>
         <string decimalPlaces="0" length="200" name="source_location_description" titleCode="model.tm_esbu_shipping_advice_line.source_location_description" nullable="true" primaryKey="false" verboseName="发货地址"/>
         <string decimalPlaces="0" length="200" name="source_location_contact" titleCode="model.tm_esbu_shipping_advice_line.source_location_contact" nullable="true" primaryKey="false" verboseName="发货联系人"/>
         <string decimalPlaces="0" length="200" name="source_location_phone" titleCode="model.tm_esbu_shipping_advice_line.source_location_phone" nullable="true" primaryKey="false" verboseName="发货联系人电话"/>
+        <string decimalPlaces="0" length="200" name="dest_location_id" titleCode="model.tm_esbu_shipping_advice_line.dest_location_id" nullable="true" primaryKey="false" verboseName="收货地id"/>
         <string decimalPlaces="0" length="200" name="dest_location_name" titleCode="model.tm_esbu_shipping_advice_line.dest_location_name" nullable="true" primaryKey="false" verboseName="收货地名称"/>
         <string decimalPlaces="0" length="200" name="dest_location_detail" titleCode="model.tm_esbu_shipping_advice_line.dest_location_detail" nullable="true" primaryKey="false" verboseName="收货地地址"/>
         <string decimalPlaces="0" length="200" name="dest_location_contact" nullable="true" titleCode="model.tm_esbu_shipping_advice_line.dest_location_contact" primaryKey="false" verboseName="收货联系人"/>

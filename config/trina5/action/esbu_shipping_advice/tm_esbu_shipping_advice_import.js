@@ -8,6 +8,7 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
     var lines;
     var message='';
     var insert_map=common.hashMap() //插入的map构造
+    var check_map=common.hashMap() //插入的map构造
     var count=0
     //对每一条数据进行操作
     for (var i = 0; i < rows.length; i++) {
@@ -32,10 +33,56 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
                 throw '单件重量(KG)不能为空;'
             }else if (common.isNullOrEmpty(lines[j].qty)){
                 throw '件数不能为空;'
-            }else if (common.isNullOrEmpty(lines[j].source_location_name)){
+            }
+            if (common.isNullOrEmpty(lines[j].source_location_name)){
                 throw '发货地名称不能为空;'
-            }else if (common.isNullOrEmpty(lines[j].dest_location_name)){
+            }else{
+                var check_list = common.arrayList();
+                if (!check_map[lines[j].source_location_name]) {
+                    //没有此类数据
+                    check_map[lines[j].source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",lines[j].source_location_name).findAll();
+                }
+                check_list = check_map[lines[j].source_location_name];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == lines[j].source_location_name) {
+                        lines[j].source_location_id=check_list[n].id
+                        lines[j].source_location_name=check_list[n].name
+                        lines[j].source_location_description=check_list[n].description
+                        lines[j].source_location_contact=check_list[n].contact__name
+                        lines[j].source_location_phone=check_list[n].contact__phone
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '系统中不存在的发货地:'+lines[j].source_location_name
+                }
+            }
+            if (common.isNullOrEmpty(lines[j].dest_location_name)){
                 throw '收货地名称不能为空;'
+            }else{
+                var check_list = common.arrayList();
+                if (!check_map[lines[j].dest_location_name]) {
+                    //没有此类数据
+                    check_map[lines[j].dest_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",lines[j].dest_location_name).findAll();
+                }
+                check_list = check_map[lines[j].dest_location_name];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == lines[j].dest_location_phone) {
+                        lines[j].dest_location_id=check_list[n].id
+                        lines[j].dest_location_name=check_list[n].name
+                        lines[j].dest_location_description=check_list[n].description
+                        lines[j].dest_location_contact=check_list[n].contact__name
+                        lines[j].dest_location_phone=check_list[n].contact__phone
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '系统中不存在的收货地:'+lines[j].dest_location_name
+                }
             }
 
         }
@@ -108,6 +155,7 @@ actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
     var message='';
     var insert_map=common.hashMap() //插入的map构造
     var count=0
+    var check_map=common.hashMap()
     //对每一条数据进行操作
     for (var i = 0; i < rows.length; i++) {
         row=rows[i].header //头数据
@@ -135,9 +183,53 @@ actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
             }
             if (common.isNullOrEmpty(lines[j].source_location_name)){
                 throw '发货地名称不能为空;'
+            }else{
+                var check_list = common.arrayList();
+                if (!check_map[lines[j].source_location_name]) {
+                    //没有此类数据
+                    check_map[lines[j].source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",lines[j].source_location_name).findAll();
+                }
+                check_list = check_map[lines[j].source_location_name];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == lines[j].source_location_name) {
+                        lines[j].source_location_id=check_list[n].id
+                        lines[j].source_location_name=check_list[n].name
+                        lines[j].source_location_description=check_list[n].description
+                        lines[j].source_location_contact=check_list[n].contact__name
+                        lines[j].source_location_phone=check_list[n].contact__phone
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '系统中不存在的发货地:'+lines[j].source_location_name
+                }
             }
             if (common.isNullOrEmpty(lines[j].dest_location_name)){
                 throw '收货地名称不能为空;'
+            }else{
+                var check_list = common.arrayList();
+                if (!check_map[lines[j].dest_location_name]) {
+                    //没有此类数据
+                    check_map[lines[j].dest_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",lines[j].dest_location_name).findAll();
+                }
+                check_list = check_map[lines[j].dest_location_name];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == lines[j].dest_location_phone) {
+                        lines[j].dest_location_id=check_list[n].id
+                        lines[j].dest_location_name=check_list[n].name
+                        lines[j].dest_location_description=check_list[n].description
+                        lines[j].dest_location_contact=check_list[n].contact__name
+                        lines[j].dest_location_phone=check_list[n].contact__phone
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '系统中不存在的收货地:'+lines[j].dest_location_name
+                }
             }
         }
         try {
