@@ -314,7 +314,7 @@ common.tmObSeaCheckToReleaseTbu = function($,tmOrderBaseDataBase){
       var args=[tmOrderBaseDataBase.order_base_no]
       throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoTransportMode", args, "默认内容");
     }
-    if (tmOrderBaseDataBase.booking_status == 'unbooking' || tmOrderBaseDataBase.booking_status == 'booking_commission' || _isNullOrEmpty(tmOrderBaseDataBase.booking_status)) {
+    if (tmOrderBaseDataBase.booking_status == 'unbooking' || tmOrderBaseDataBase.booking_status == 'booking_commission' || common.isNullOrEmptyNew(tmOrderBaseDataBase.booking_status)) {
       // 未订舱委托，则校验是否需要订舱委托--海运非F条款
       if (tmOrderBaseDataBase.inco_term != 'FOB' && tmOrderBaseDataBase.inco_term != 'FCA') {
         if (tmOrderBaseDataBase.transport_mode == '2' || tmOrderBaseDataBase.transport_mode == '3') {
