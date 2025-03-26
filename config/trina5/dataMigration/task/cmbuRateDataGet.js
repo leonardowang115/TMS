@@ -274,6 +274,7 @@ tasks.getCmbuOverseaRate4Datas2MiddleTable = function($, taskContext, args){
   while (flag) {
     var selectSql = "select * from (select a.*, rownum rn from "
                       +"(select rg.rate_geo_gid as rate_geo_gid, "
+                      +"rg1.rate_geo_gid as rate_geo_gid1 , "
                       +"rg.rate_geo_xid as rate_geo_xid, "
                       +"rg.effective_date as effective_date, "
                       +"rg.expiration_date as expiration_date, "
@@ -330,6 +331,7 @@ tasks.getCmbuOverseaRate4Datas2MiddleTable = function($, taskContext, args){
     for (var i = 0; i < selectDatas.length; i++) {
       var insertDataMap = common.hashMap();
       insertDataMap.put("rate_geo_gid", selectDatas[i].rate_geo_gid);
+      insertDataMap.put("rate_geo_gid1", selectDatas[i].rate_geo_gid1);
       insertDataMap.put("rate_geo_xid", selectDatas[i].rate_geo_xid);
       insertDataMap.put("effective_date", selectDatas[i].effective_date);
       insertDataMap.put("expiration_date", selectDatas[i].expiration_date);
@@ -476,4 +478,125 @@ tasks.getCmbuRateLine4Datas2MiddleTable = function($, taskContext, args){
     }
   }
   logmsg("===============getCmbuRate4Datas2MiddleTable===============end============")
+}
+
+//获取组件操作费率头表数据进中间表
+tasks.getCmbuOverseaOperationRate4Datas2MiddleTable = function($, taskContext, args){
+  logmsg("===============getCmbuOverseaOperationRate4Datas2MiddleTable==============start===========")
+
+  var flag = true;
+  var countt = 0;
+  while (flag) {
+    var selectSql = "select * from (select a.*, rownum rn from "
+                      +"(select rg.rate_geo_gid as rate_geo_gid, "
+                      +"rg.rate_geo_xid as rate_geo_xid, "
+                      +"rg.effective_date as effective_date, "
+                      +"rg.expiration_date as expiration_date, "
+                      +"rg.is_active as is_active, "
+                      +"rg.rate_geo_seq as rate_geo_seq, "
+                      +"rg.rate_geo_desc as rate_geo_desc, "
+                      +"rg.attribute10 as attribute10, "//备注,
+                      +"rg.attribute11 as attribute11, "//唯一标识,
+                      +"rg.attribute12 as attribute12, "//船公司,
+                      +"rg.attribute13 as attribute13, "//船期,
+                      +"rg.attribute14 as attribute14, "//航程,
+                      +"rg.attribute17 as attribute17, "//是否高速中转,
+                      +"rg.attribute18 as attribute18, "//版本,
+                      +"rg.attribute19 as attribute19, "//箱型车型,
+                      +"rg.attribute20 as attribute20, "//导入类型,
+                      +"rg.attribute_number1 as attribute_number1, "//单价,
+                      +"rg.attribute_number2 as attribute_number2, "//票价,
+                      // +"rg1.attribute_number1 as attribute_number100, "//长约操作费,
+                      +"rg.attribute_number3 as attribute_number3, "//招标数量,
+                      +"rg.attribute_number4 as attribute_number4, "//参考总价,
+                      +"ro.servprov_gid as servprov_gid, "
+                      +"ro.currency_gid as currency_gid, "//ro币种
+                      +"lane.source_geo_hierarchy_gid as source_geo_hierarchy_gid, "
+                      +"lane.source_location_gid as source_location_gid, "
+                      +"lane.source_city as source_city, "
+                      +"lane.source_province_code as source_province_code, "
+                      +"lane.source_country_code3_gid as source_country_code3_gid, "
+                      +"lane.source_postal_code as source_postal_code, "
+                      +"lane.dest_geo_hierarchy_gid as dest_geo_hierarchy_gid, "
+                      +"lane.dest_location_gid as dest_location_gid, "
+                      +"lane.dest_city as dest_city, "
+                      +"lane.dest_province_code as dest_province_code, "
+                      +"lane.dest_country_code3_gid as dest_country_code3_gid, "
+                      +"lane.dest_postal_code as dest_postal_code, "
+                      +"rg.insert_user as insert_user, "
+                      +"rg.insert_date as insert_date "
+                      +"from rate_geo@otmoldprod rg "
+                      +"left join rate_offering@otmoldprod ro "
+                      +"on rg.rate_offering_gid = ro.rate_offering_gid "
+                      +"left join x_lane@otmoldprod lane "
+                      +"on rg.x_lane_gid = lane.x_lane_gid "
+                      // +"left join rate_geo@otmoldprod rg1 "
+                      // +"on rg.attribute11 = rg1.attribute11 "
+                      +"where rg.attribute20 = '海外海运操作费' "
+                      +"and NOT EXISTS (SELECT '1' FROM rate_geo@otmoldprod rg1 WHERE rg.attribute11 = rg1.attribute11 and rg1.rate_geo_gid <> rg.rate_geo_gid) "
+                      +"order by rg.insert_date desc) a "
+                      +"where rownum <= "+ (countt+1)*100000 +")"
+                      +"where rn > "+ countt*100000
+    logmsg("=========selectSql=========" + selectSql)
+    var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+    logmsg("=========selectDatas.length=========" + selectDatas.length)
+
+    var insertDataList = common.arrayList();
+    for (var i = 0; i < selectDatas.length; i++) {
+      var insertDataMap = common.hashMap();
+      insertDataMap.put("rate_geo_gid", selectDatas[i].rate_geo_gid);
+      insertDataMap.put("rate_geo_xid", selectDatas[i].rate_geo_xid);
+      insertDataMap.put("effective_date", selectDatas[i].effective_date);
+      insertDataMap.put("expiration_date", selectDatas[i].expiration_date);
+      insertDataMap.put("is_active", selectDatas[i].is_active);
+      insertDataMap.put("rate_geo_seq", selectDatas[i].rate_geo_seq);
+      insertDataMap.put("rate_geo_desc", selectDatas[i].rate_geo_desc);
+      insertDataMap.put("attribute10", selectDatas[i].attribute10);	//备注,
+      insertDataMap.put("attribute11", selectDatas[i].attribute11);	//唯一标识,
+      insertDataMap.put("attribute12", selectDatas[i].attribute12);	//船公司,
+      insertDataMap.put("attribute13", selectDatas[i].attribute13);	//船期,
+      insertDataMap.put("attribute14", selectDatas[i].attribute14);	//航程,
+      insertDataMap.put("attribute17", selectDatas[i].attribute17);	//是否高速中转,
+      insertDataMap.put("attribute18", selectDatas[i].attribute18);	//版本,
+      insertDataMap.put("attribute19", selectDatas[i].attribute19);	//箱型车型,
+      insertDataMap.put("attribute20", selectDatas[i].attribute20);	//导入类型,
+      insertDataMap.put("attribute_number1", selectDatas[i].attribute_number1);	//单价,
+      insertDataMap.put("attribute_number2", selectDatas[i].attribute_number2);	//票价,
+      insertDataMap.put("attribute_number1", selectDatas[i].attribute_number100);	//长约操作费,
+      insertDataMap.put("attribute_number3", selectDatas[i].attribute_number3);	//招标数量,
+      insertDataMap.put("attribute_number4", selectDatas[i].attribute_number4);	//参考总价,
+      insertDataMap.put("servprov_gid", selectDatas[i].servprov_gid);
+      insertDataMap.put("currency_gid", selectDatas[i].currency_gid);	//ro币种
+      insertDataMap.put("source_geo_hierarchy_gid", selectDatas[i].source_geo_hierarchy_gid);
+      insertDataMap.put("source_location_gid", selectDatas[i].source_location_gid);
+      insertDataMap.put("source_city", selectDatas[i].source_city);
+      insertDataMap.put("source_province_code", selectDatas[i].source_province_code);
+      insertDataMap.put("source_country_code3_gid", selectDatas[i].source_country_code3_gid);
+      insertDataMap.put("source_postal_code", selectDatas[i].source_postal_code);
+      insertDataMap.put("dest_geo_hierarchy_gid", selectDatas[i].dest_geo_hierarchy_gid);
+      insertDataMap.put("dest_location_gid", selectDatas[i].dest_location_gid);
+      insertDataMap.put("dest_city", selectDatas[i].dest_city);
+      insertDataMap.put("dest_province_code", selectDatas[i].dest_province_code);
+      insertDataMap.put("dest_country_code3_gid", selectDatas[i].dest_country_code3_gid);
+      insertDataMap.put("dest_postal_code", selectDatas[i].dest_postal_code);
+      // insertDataList.add(insertDataMap);
+      if (insertDataList.length <= 1999) {
+        insertDataList.add(insertDataMap);
+      }else {
+        $.queryService.batchInsert("cmbu_oversea_rate_middle", insertDataList);
+        insertDataList.clear();
+        insertDataList.add(insertDataMap);
+      }
+
+      if (i == selectDatas.length - 1) {
+        $.queryService.batchInsert("cmbu_oversea_rate_middle", insertDataList);
+      }
+    }
+    // $.queryService.batchInsert("cmbu_oversea_rate_middle", insertDataList);
+    countt++;
+    if (selectDatas.length < 100000) {
+      flag = false;
+    }
+  }
+  logmsg("===============getCmbuOverseaOperationRate4Datas2MiddleTable===============end============")
 }
