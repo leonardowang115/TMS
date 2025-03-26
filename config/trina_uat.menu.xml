@@ -153,7 +153,7 @@
             <item title="国际回单" link="/l/tm_esbu_oversea_order_pod_search"/>
         </menu>
         <menu title="应付计费" icon="list" order="10">
-            <item title="国际结算单" link="/l/tm_cmbu_oversea_settlement_search"/>
+            <item title="国际结算单" link="/l/tm_esbu_oversea_settlement_search"/>
             <item title="国内结算单" link="/l/tm_cmbu_inland_settlement_search"/>
         </menu>
     </menu>
