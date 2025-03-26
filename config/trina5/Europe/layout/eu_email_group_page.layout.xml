@@ -1,0 +1,15 @@
+<layout name="eu_email_group_page" title="工作组" titleCode="layout.eu_email_group_page" use="lw-page-layout" query="eu_email_group" searchLayout="eu_email_group_search" >
+    <lw-toolbar>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/eu_email_group/save"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+    <lw-form>
+      <lw-text name="name" title="名称" titleCode="layout.eu_email_group_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+      <lw-text name="email" title="邮箱" titleCode="layout.eu_email_group_page.field.email" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+      <lw-text name="work_group" title="工作组" titleCode="layout.eu_email_group_page.field.work_group" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
+
+      <lw-empty colspan="24"/>
+
+  </lw-form>
+
+</layout>

@@ -144,6 +144,18 @@
             <item title="储能国内运输订单" link="/l/tm_esbu_inland_order_release_search"/>
             <item title="储能国际运输订单" link="/l/tm_esbu_oversea_order_release_search"/>
         </menu>
+        <menu title="运单管理" icon="list" order="10">
+            <item title="国际运单" link="/l/tm_esbu_oversea_shipment_search"/>
+            <item title="国内运单" link="/l/tm_esbu_inland_shipment_search"/>
+        </menu>
+        <menu title="回单管理" icon="list" order="10">
+            <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
+            <item title="国际回单" link="/l/tm_cmbu_oversea_order_pod_search"/>
+        </menu>
+        <menu title="应付计费" icon="list" order="10">
+            <item title="国际结算单" link="/l/tm_cmbu_oversea_settlement_search"/>
+            <item title="国内结算单" link="/l/tm_cmbu_inland_settlement_search"/>
+        </menu>
     </menu>
     <menu title="主材" icon="list" order="10">
         <menu title="运力管理" icon="list" order="10">
@@ -180,6 +192,7 @@
             <item title="提单附件查询" titleCode="menu.in_bl_attachment_search" link="/l/in_bl_attachment_search"/>
             <item title="运单查询" titleCode="menu.in_shipment_search" link="/l/in_shipment_search"/>
             <item title="欧洲全节点查询" titleCode="menu.eu_all_goods_view_search" link="/l/eu_all_goods_view_search"/>
+            <item title="邮箱工作组" titleCode="menu.eu_email_group_search" link="/l/eu_email_group_search"/>
         </menu>
         <menu title="外部数据" titleCode="menu.external_data"  icon="list" order="10">
             <item title="SO订单" titleCode="menu.so_order"  link="/l/tm_so_order_search"/>
