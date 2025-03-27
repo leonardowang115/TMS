@@ -4,6 +4,7 @@
         <!-- 系统字段 -->
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
         <string decimalPlaces="0" length="200" name="shipping_advice_line_no" titleCode="model.tm_scp_shipping_advice_line.shipping_advice_line_no" nullable="true" primaryKey="false" verboseName="发货通知明细号"/>
+        <string decimalPlaces="0" length="200" name="shipping_advice_line_xid" titleCode="model.tm_scp_shipping_advice_line.shipping_advice_line_xid" nullable="true" primaryKey="false" verboseName="四期发货通知明细号"/>
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
         <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
@@ -26,6 +27,7 @@
         <string decimalPlaces="0" length="200" name="customer_inco_term" titleCode="model.tm_scp_shipping_advice_line.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
         <string length="100" name="acid" titleCode="model.tm_scp_shipping_advice_line.acid" nullable="true" primaryKey="false" verboseName="埃及海关要求"/>
         <string length="100" name="fob" titleCode="model.tm_scp_shipping_advice_line.fob" nullable="true" primaryKey="false" verboseName="FOB代理"/>
+        <string decimalPlaces="0" length="200" name="region" titleCode="model.tm_scp_shipping_advice_line.region" nullable="true" primaryKey="false" verboseName="Region"/>
         <string length="100" name="max_model" titleCode="model.tm_scp_shipping_advice_line.max_model" nullable="true" primaryKey="false" verboseName="最大车型"/>
         <string length="100" name="arrival_quantity" titleCode="model.tm_scp_shipping_advice_line.arrival_quantity" nullable="true" primaryKey="false" verboseName="每天到货量"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_mixed" titleCode="model.tm_scp_shipping_advice_line.is_mixed" nullable="true" primaryKey="false" verboseName="能否混装"/>
