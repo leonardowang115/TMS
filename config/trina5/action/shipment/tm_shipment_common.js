@@ -2138,6 +2138,24 @@ actions.tm_batch_update_etd_and_remark = function($,namespace, request, response
     if(!common.isNullOrEmpty(aux.transit_port_id)) {
         update.set("transit_port_id",aux.transit_port_id)
     }
+    if(!common.isNullOrEmpty(aux.pallets)) {
+        update.set("pallets",aux.pallets)
+    }
+    if(!common.isNullOrEmpty(aux.qty)) {
+        update.set("qty",aux.qty)
+    }
+    if(!common.isNullOrEmpty(aux.power)) {
+        update.set("power",aux.power)
+    }
+    if(!common.isNullOrEmpty(aux.early_pickup_date)) {
+        update.set("early_pickup_date",aux.early_pickup_date)
+    }
+    if(!common.isNullOrEmpty(aux.combined_current_grading)) {
+        update.set("combined_current_grading",aux.combined_current_grading)
+    }
+    if(!common.isNullOrEmpty(aux.cost_center)) {
+        update.set("cost_center",aux.cost_center)
+    }
     update.update()
     response.code = "none";
     response.message = "更新成功";
