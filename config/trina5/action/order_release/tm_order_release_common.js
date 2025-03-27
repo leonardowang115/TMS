@@ -443,6 +443,19 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_map.put("dest_location_description",row.dest_location_description);//新增详细地址
     shipment_map.put("is_cq_pq",row.is_cq_pq);//COPQ
     shipment_map.put("is_free",row.is_free);
+    var or_line_list=$.queryService.select("tm_order_release_line").eq("order_release_id",row.id).findAll();
+    var combined_current_grading=""
+    if(or_line_list.size()>0){
+        or_line_list.forEach(function (or){
+            if(!common.isNullOrEmptyNew(or.current_grading)){
+                combined_current_grading+=or.current_grading+","
+            }
+        })
+        if(!common.isNullOrEmptyNew(combined_current_grading)){
+            combined_current_grading=combined_current_grading.substring(0,combined_current_grading.lastIndexOf(","))
+        }
+    }
+    shipment_map.put("combined_current_grading",combined_current_grading);
     shipment_list.add(shipment_map)
     logmsg("======生成的国内运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
@@ -458,7 +471,7 @@ common.tm_inland_generate_shipment=function ($,row) {
         common.generate_lw_pod($,shipment_list)
     }
     //生成运单明细shipment_no,shipment_map.id,row.dest_location_id
-    common.tm_generate_shipment_line($,row.id,shipment_map)
+    common.tm_generate_shipment_line($,row.id,shipment_map,or_line_list)
     if(row.execute_bu=='CMBU'){
         try {
             var shipment_id_list = common.arrayList()
@@ -703,7 +716,8 @@ common.tm_oversea_generate_shipment=function ($,row) {
     $.queryService.batchInsert("tm_shipment", shipment_list);
     shipment_list.forEach(function (shipment){
         //生成运单明细shipment.shipment_no,shipment.id,shipment.dest_location_id
-        common.tm_generate_shipment_line($,row.id,shipment)
+        var or_line_list=$.queryService.select("tm_order_release_line").eq("order_release_id",row.id).findAll();
+        common.tm_generate_shipment_line($,row.id,shipment,or_line_list)
     })
     if(row.execute_bu=='CMBU'){
         try {
@@ -1164,9 +1178,8 @@ function scpStrIsNullOrEmpty(str) {
 }
 
 //构造运单的公共方法shipment_no,shipment_id,dest_location_id
-common.tm_generate_shipment_line=function($,order_release_id,shipment){
+common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_list){
     //生成运单明细,运单明细和订单明细一一对应
-    var or_line_list=$.queryService.select("tm_order_release_line").eq("order_release_id",order_release_id).findAll();
     logmsg("======查到的运输订单明细为"+common.toJson(or_line_list))
     if(or_line_list.size()>0){
         var shipment_line_list=common.arrayList()
@@ -1276,6 +1289,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment){
             sl_map.put("specification",or_line.specification);//规格
             sl_map.put("cost_center",or_line.cost_center);//成本中心
             sl_map.put("budget_number",budgetNumber);//预算号
+            sl_map.put("current_grading",or_line.current_grading);//电流分档
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();

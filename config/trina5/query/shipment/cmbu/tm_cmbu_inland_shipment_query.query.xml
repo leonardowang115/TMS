@@ -11,6 +11,5 @@
     <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
     <string name="pod_count" dbColumn="select count(1) from tri_tm_lw_pod tlw where tlw.shipment_id = tm_cmbu_inland_shipment_query.id"/>
     <string name="combined_location" dbColumn="SELECT source_location_name || '-' || DEST_LOCATION_NAME FROM tri_tm_shipment sp where sp.id = tm_cmbu_inland_shipment_query.id"/>
-    <string name="combined_current_grading" dbColumn="SELECT LISTAGG(current_grading, ', ') WITHIN GROUP (ORDER BY current_grading) FROM tri_tm_shipment_line tsl WHERE tsl.current_grading IS NOT NULL  AND tsl.SHIPMENT_ID =tm_cmbu_inland_shipment_query.id"/>
 
 </query>

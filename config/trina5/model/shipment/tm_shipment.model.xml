@@ -76,7 +76,7 @@
         <string decimalPlaces="0" length="150" titleCode="model.tm_shipment.email_mark" name="email_mark" nullable="true" primaryKey="false" verboseName="邮件标记"/>
         <dateTime name="confirm_time" titleCode="model.tm_shipment.confirm_time" nullable="true" primaryKey="false" verboseName="运单确认时间"/>
         <string length="100" name="is_checkbook" titleCode="model.tm_shipment.is_checkbook" nullable="true" primaryKey="false" verboseName="是否生成对账单"/>
-        <choice choicesCategory="报价形式" decimalPlaces="0" length="200" name="quotation_form" titleCode="model.tm_shipment.quotation_form" nullable="true" primaryKey="false" verboseName="报价形式"/>
+        <choice choicesCategory="quotation_form" decimalPlaces="0" length="200" name="quotation_form" titleCode="model.tm_shipment.quotation_form" nullable="true" primaryKey="false" verboseName="报价形式"/>
         <choice choicesCategory = "lane_type" titleCode="model.tm_shipment.shipment_type" decimalPlaces="0" length="200" name="shipment_type" nullable="true" primaryKey="false" verboseName="运单类型">
         </choice>
         <choice choicesCategory ="confirm_status" decimalPlaces="0" length="200" name="confirm_status" titleCode="model.tm_shipment.confirm_status" nullable="true" primaryKey="false" verboseName="确认状态" defaultValue="NEW" />
@@ -86,6 +86,8 @@
         <string decimalPlaces="0" length="200" name="serv_email" nullable="true" primaryKey="false" verboseName="承运商邮箱"/>
         <string length="200" name="release_batch" titleCode="model.tm_shipment.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
         <choice choicesCategory="是否" titleCode="model.tm_shipment.is_changed"  length="100" name="is_changed" nullable="true" primaryKey="false" verboseName="是否能够更改" defaultValue="0"/>
+        <string length="200" name="combined_current_grading" titleCode="model.tm_shipment.combined_current_grading" nullable="true" primaryKey="false" verboseName="档位(国内组件使用,默认明细电流分档拼接)"/>
+
         <!-- 地址信息 -->
         <string length="200" name="source_location_id" titleCode="model.tm_shipment.source_location_id" nullable="true" primaryKey="false" verboseName="提货地点(始发地)ID"/>
         <string length="200" name="source_location_name" titleCode="model.tm_shipment.source_location_name" nullable="true" primaryKey="false" verboseName="提货地点(始发地)"/>
@@ -334,5 +336,6 @@
         <dateTime decimalPlaces="0" length="0" name="bl_eta" nullable="true" titleCode="model.tm_shipment.bl_eta" primaryKey="false" verboseName="提单预计到港日期"/>
         <dateTime decimalPlaces="0" length="0" name="bl_ata" nullable="true" titleCode="model.tm_shipment.bl_ata" primaryKey="false" verboseName="提单实际到港日期"/>
         <string decimalPlaces="0" length="200" name="bl_port_of_destination" titleCode="model.tm_shipment.bl_port_of_destination" nullable="true" primaryKey="false" verboseName="提单目的港"/>
+
     </fields>
 </model>
