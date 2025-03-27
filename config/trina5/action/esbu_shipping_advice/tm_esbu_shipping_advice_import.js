@@ -124,9 +124,6 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
         if (common.isNullOrEmpty(row.customer)){
             throw '客户简称不能为空;'
         }
-        if (common.isNullOrEmpty(row.so)){
-            throw 'SO不能为空;'
-        }
     }
     if (common.isNullOrEmpty(row.order_type)){
         throw '订单类型不能为空;'
@@ -403,9 +400,7 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
         if (common.isNullOrEmpty(row.customer)){
             throw '客户简称不能为空;'
         }
-        if (common.isNullOrEmpty(row.so)){
-            throw 'SO不能为空;'
-        }
+
     }
     if (common.isNullOrEmpty(row.order_type)){
         throw '订单类型不能为空;'

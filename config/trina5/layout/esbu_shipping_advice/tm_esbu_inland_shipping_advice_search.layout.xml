@@ -36,7 +36,7 @@
         <field use="lw-list-label" name="project_code" title="项目号" titleCode="layout.tm_esbu_inland_shipping_advice_search.project_code" width="100"/>
         <field use="lw-list-label" name="project_name" title="项目名称" titleCode="layout.tm_esbu_inland_shipping_advice_search.project_name" width="100"/>
         <field use="lw-list-label" name="customer" title="客户简称" titleCode="layout.tm_esbu_inland_shipping_advice_search.customer" width="100"/>
-        <field use="lw-list-label" name="so" title="SO" titleCode="layout.tm_esbu_inland_shipping_advice_search.so" width="100"/>
+<!--        <field use="lw-list-label" name="so" title="SO" titleCode="layout.tm_esbu_inland_shipping_advice_search.so" width="100"/>-->
         <field use="lw-list-label" name="business_type" title="业务类型" titleCode="layout.tm_esbu_inland_shipping_advice_search.business_type" width="100"/>
         <field use="lw-list-label" name="order_type" title="订单类型" titleCode="layout.tm_esbu_inland_shipping_advice_search.order_type" width="100"/>
         <field use="lw-list-label" name="transport_mode" title="运输方式" titleCode="layout.tm_esbu_inland_shipping_advice_search.transport_mode" width="100"/>

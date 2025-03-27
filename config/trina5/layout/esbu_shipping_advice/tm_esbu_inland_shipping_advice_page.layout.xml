@@ -10,7 +10,7 @@
         <field use="lw-text" name="project_code" title="项目号" titleCode="layout.tm_inland_shipping_advice_page.project_code" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="project_name" title="项目名称" titleCode="layout.tm_inland_shipping_advice_page.project_name" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="customer" title="客户简称" titleCode="layout.tm_inland_shipping_advice_page.customer" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="so" title="SO" titleCode="layout.tm_inland_shipping_advice_page.so" colspan="6" labelWidth="90px" editable="true"/>
+<!--        <field use="lw-text" name="so" title="SO" titleCode="layout.tm_inland_shipping_advice_page.so" colspan="6" labelWidth="90px" editable="true"/>-->
         <field use="lw-text" name="business_type" title="业务类型" titleCode="layout.tm_inland_shipping_advice_page.business_type" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="order_type" title="订单类型" titleCode="layout.tm_inland_shipping_advice_page.order_type" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="transport_mode" title="运输方式" titleCode="layout.tm_inland_shipping_advice_page.transport_mode" colspan="6" labelWidth="90px" editable="true"/>

@@ -339,7 +339,7 @@ common.esbuCreateOrderRelease=function ($,head,line) {
     order_release_map.put("shipping_advice_no",head.shipping_advice_no); //发货通知
     order_release_map.put("order_type",head.order_type);  //订单类型
     order_release_map.put("channel",head.channel);  //销售类型
-    order_release_map.put("so",head.so);
+    // order_release_map.put("so",head.so);
     order_release_map.put("cost_center",head.cost_center);//成本中心
     order_release_map.put("project_code",head.project_code);//项目编号
     order_release_map.put("project_name",head.project_name);//项目名称
