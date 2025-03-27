@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_oversea_order_release_searc" title="储能国际运输订单" titleCode="layout.tm_esbu_oversea_order_release_searc" use="lw-search-layout" query="tm_esbu_oversea_order_release_query" pageLayout="tm_esbu_oversea_order_release_page" keyFields="order_no,order_base_no" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_esbu_oversea_order_release_search" title="储能国际运输订单" titleCode="layout.tm_esbu_oversea_order_release_search" use="lw-search-layout" query="tm_esbu_oversea_order_release_query" pageLayout="tm_esbu_oversea_order_release_page" keyFields="order_no,order_base_no" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
-        <button title="订单确认" titleCode="button.tm_esbu_oversea_order_release_searc.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_searc.refresh" confirmMessage="确认操作？">
+        <button title="订单确认" titleCode="button.tm_esbu_oversea_order_release_search.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_search.refresh" confirmMessage="确认操作？">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
-                  var rows = $$.tm_esbu_oversea_order_release_searc.selection;
+                  var rows = $$.tm_esbu_oversea_order_release_search.selection;
                   if(rows.length > 0){
                     rows.forEach(function(row) {
                       if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
@@ -20,11 +20,11 @@
                 ]]>
             </attribute>
         </button>
-        <button title="取消确认" titleCode="button.tm_esbu_oversea_order_release_searc.tm_support_or_confirm_cancel" use="lw-button" event="action" permission="" action="tm_support_or_confirm_cancel" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_searc.refresh" confirmMessage="确认取消？">
+        <button title="取消确认" titleCode="button.tm_esbu_oversea_order_release_search.tm_support_or_confirm_cancel" use="lw-button" event="action" permission="" action="tm_support_or_confirm_cancel" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_search.refresh" confirmMessage="确认取消？">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = true;
-              var rows = $$.tm_esbu_oversea_order_release_searc.selection;
+              var rows = $$.tm_esbu_oversea_order_release_search.selection;
               if(rows.length > 0){
                 rows.forEach(function(row) {
                   if(row.confirm_status != 'CONFIRMED'){
@@ -39,7 +39,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="信息更新" titleCode="button.tm_esbu_oversea_order_release_searc.tm_or_BatchUpdateOpenPanel" use="lw-button" event="action" permission="" action="tm_or_BatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
+        <button title="信息更新" titleCode="button.tm_esbu_oversea_order_release_search.tm_or_BatchUpdateOpenPanel" use="lw-button" event="action" permission="" action="tm_or_BatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -61,17 +61,56 @@
             <attribute name="auxJs">
                 <![CDATA[
                 var aux={
-                    selectAll:$$.tm_esbu_oversea_order_release_searc.selectAll
+                    selectAll:$$.tm_esbu_oversea_order_release_search.selectAll
                 }
                 aux;
                 ]]>
             </attribute>
         </button>
-        <button title="批量调度" titleCode="button.tm_esbu_oversea_order_release_searc.tm_order_release_batch_scheduling" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_searc.refresh" confirmMessage="是否确认调度?">
+        <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_order_release_filter_rate" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
-                  var rows = $$.tm_esbu_oversea_order_release_searc.selection;
+                  var rows = $.selection;
+                  if(rows.length>0){
+                  var first=rows[0];
+                  rows.forEach(function(row){
+                      if(row.order_type!=first.order_type){
+                          ena=false;
+                      }else{
+                         if(first.order_type.indexOf('国内')>=0){
+                             if(row.source_location_id!=first.source_location_id  || row.dest_location_id!=first.dest_location_id ||
+                             row.source_location_city!=first.source_location_city || row.dest_location_city!=first.dest_location_city || row.equipment!=first.equipment || (row.early_pickup_date && first.early_pickup_date && row.early_pickup_date.toString().substring(0,10)!=first.early_pickup_date.toString().substring(0,10))){
+                                ena = false;
+                             }
+                         }else{
+                           if(row.source_location_id!=first.source_location_id || row.port_of_source_location_name!=first.port_of_source_location_name || row.multimodal_transport!=first.multimodal_transport ||
+                            row.inco_term!=first.inco_term || row.equipment!=first.equipment || row.port_of_dest_location_name!=first.port_of_dest_location_name || (row.early_pickup_date && first.early_pickup_date && row.early_pickup_date.toString().substring(0,10)!=first.early_pickup_date.toString().substring(0,10)) || (row.m_etd && first.m_etd && row.m_etd.toString().substring(0,10)!=first.m_etd.toString().substring(0,10)) || (row.m_eta && first.m_eta && row.m_eta.toString().substring(0,10)!=first.m_eta.toString().substring(0,10))){
+                                    ena = false;
+                            }
+                         }
+                      }
+
+                  })
+                  }
+
+                  ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                var aux={
+                    selectAll:$$.tm_esbu_oversea_order_release_search.selectAll
+                }
+                aux;
+                ]]>
+            </attribute>
+        </button>
+        <button title="批量调度" titleCode="button.tm_esbu_oversea_order_release_search.tm_order_release_batch_scheduling" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_search.refresh" confirmMessage="是否确认调度?">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_esbu_oversea_order_release_search.selection;
                   if(rows.length > 0){
                     rows.forEach(function(row) {
                       if(row.confirm_status != 'CONFIRMED'){
@@ -86,7 +125,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="取消调度" titleCode="button.tm_esbu_oversea_order_release_searc.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_searc.refresh" confirmMessage="确定要取消调度吗？">
+        <button title="取消调度" titleCode="button.tm_esbu_oversea_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -108,21 +147,21 @@
                 EventBus.$emit('line.refresh');
             ]]>
         </attribute>
-        <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.order_no"/>
-        <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态" titleCode="layout.tm_esbu_oversea_order_release_searc.field.confirm_status_label"/>
-        <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_esbu_oversea_order_release_searc.field.dispatch_status_label"/>
-        <field use="lw-list-label" width="100" name="order_base_no" title="基础订单号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.order_base_no"/>
-        <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_oversea_order_release_searc.field.clearing_company"/>
-        <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_oversea_order_release_searc.field.cost_center"/>
-        <field use="lw-list-label" width="150" name="so" title="SO" titleCode="layout.tm_esbu_oversea_order_release_searc.field.SO"/>
-        <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.project_code"/>
-        <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_esbu_oversea_order_release_searc.field.project_name"/>
-        <field use="lw-list-label" width="80" name="customer_name" title="客户名称" titleCode="layout.tm_esbu_oversea_order_release_searc.field.customer_name"/>
-        <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" titleCode="layout.tm_esbu_oversea_order_release_searc.field.transport_mode"/>
-        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_esbu_oversea_order_release_searc.field.business_type"/>
-        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_esbu_oversea_order_release_searc.field.order_type"/>
-        <field use="lw-list-label" width="120" name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_esbu_oversea_order_release_searc.field.early_pickup_date" type="date"/>
-        <field use="lw-list-label" width="120" name="estimated_delivery_date" title="要求送达日期" titleCode="layout.tm_esbu_oversea_order_release_searc.field.estimated_delivery_date" type="date"/>
+        <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_esbu_oversea_order_release_search.field.order_no"/>
+        <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态" titleCode="layout.tm_esbu_oversea_order_release_search.field.confirm_status_label"/>
+        <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_esbu_oversea_order_release_search.field.dispatch_status_label"/>
+        <field use="lw-list-label" width="100" name="order_base_no" title="基础订单号" titleCode="layout.tm_esbu_oversea_order_release_search.field.order_base_no"/>
+        <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_oversea_order_release_search.field.clearing_company"/>
+        <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_oversea_order_release_search.field.cost_center"/>
+        <field use="lw-list-label" width="150" name="so" title="SO" titleCode="layout.tm_esbu_oversea_order_release_search.field.SO"/>
+        <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_esbu_oversea_order_release_search.field.project_code"/>
+        <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_esbu_oversea_order_release_search.field.project_name"/>
+        <field use="lw-list-label" width="80" name="customer_name" title="客户名称" titleCode="layout.tm_esbu_oversea_order_release_search.field.customer_name"/>
+        <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" titleCode="layout.tm_esbu_oversea_order_release_search.field.transport_mode"/>
+        <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_esbu_oversea_order_release_search.field.business_type"/>
+        <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_esbu_oversea_order_release_search.field.order_type"/>
+        <field use="lw-list-label" width="120" name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_esbu_oversea_order_release_search.field.early_pickup_date" type="date"/>
+        <field use="lw-list-label" width="120" name="estimated_delivery_date" title="要求送达日期" titleCode="layout.tm_esbu_oversea_order_release_search.field.estimated_delivery_date" type="date"/>
 
         <field use="lw-list-label" width="120" name="route" title="航线" titleCode="layout.tm_zj_oversea_order_release_search.field.route"/>
         <field use="lw-list-label" width="120" name="support_line" title="线路" titleCode="layout.tm_zj_oversea_order_release_search.field.support_line"/>
@@ -152,30 +191,30 @@
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_zj_oversea_order_release_search.field.ocean_rate_label"/>
         <field use="lw-list-label" width="150" name="order_remark" title="订单备注" titleCode="layout.tm_zj_oversea_order_release_search.field.order_remark"/>
 
-        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_esbu_oversea_order_release_searc.field.insert_date" type="datetime"/>
-        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_esbu_oversea_order_release_searc.field.update_date" type="datetime"/>
-        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_esbu_oversea_order_release_searc.field.insert_user_label"/>
-        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_esbu_oversea_order_release_searc.field.update_user_label"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_esbu_oversea_order_release_search.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_esbu_oversea_order_release_search.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_esbu_oversea_order_release_search.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_esbu_oversea_order_release_search.field.update_user_label"/>
     </list>
     <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line" title="运输订单明细" query="tm_order_release_line_query" keyFields="order_line_no" loadData="true">
             <dataset name="line" query="tm_order_release_line_query" master="true" dynamic="true">
-                <restriction order_release_id.in.1="!var a= $$.tm_esbu_oversea_order_release_searc.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+                <restriction order_release_id.in.1="!var a= $$.tm_esbu_oversea_order_release_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
-                <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.order_line_no" width="120"/>
-                <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_esbu_oversea_order_release_searc.field.product_code" width="100"/>
-                <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_esbu_oversea_order_release_searc.field.product_name" width="100"/>
-                <!--                <field use="lw-list-label" name="product_name" title="包装规格" titleCode="layout.tm_esbu_oversea_order_release_searc.field.product_name" width="100"/>-->
-                <field use="lw-list-label" name="weight" title="单个重量" titleCode="layout.tm_esbu_oversea_order_release_searc.field.weight" width="100"/>
-                <field use="lw-list-label" name="qty" title="数量" titleCode="layout.tm_esbu_oversea_order_release_searc.field.qty" width="100"/>
-                <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_esbu_oversea_order_release_searc.field.source_location_name" width="100"/>
-                <field use="lw-list-label" name="source_destination" title="发货地详细地址" titleCode="layout.tm_esbu_oversea_order_release_searc.field.source_destination" width="100"/>
-                <field use="lw-list-label" name="source_contact_name" title="发货联系人" titleCode="layout.tm_esbu_oversea_order_release_searc.field.source_contact_name" width="100"/>
-                <field use="lw-list-label" name="source_contact_tel" title="发货联系电话" titleCode="layout.tm_esbu_oversea_order_release_searc.field.source_contact_tel" width="100"/>
+                <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_esbu_oversea_order_release_search.field.order_line_no" width="120"/>
+                <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_esbu_oversea_order_release_search.field.product_code" width="100"/>
+                <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_esbu_oversea_order_release_search.field.product_name" width="100"/>
+                <!--                <field use="lw-list-label" name="product_name" title="包装规格" titleCode="layout.tm_esbu_oversea_order_release_search.field.product_name" width="100"/>-->
+                <field use="lw-list-label" name="weight" title="单个重量" titleCode="layout.tm_esbu_oversea_order_release_search.field.weight" width="100"/>
+                <field use="lw-list-label" name="qty" title="数量" titleCode="layout.tm_esbu_oversea_order_release_search.field.qty" width="100"/>
+                <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_esbu_oversea_order_release_search.field.source_location_name" width="100"/>
+                <field use="lw-list-label" name="source_destination" title="发货地详细地址" titleCode="layout.tm_esbu_oversea_order_release_search.field.source_destination" width="100"/>
+                <field use="lw-list-label" name="source_contact_name" title="发货联系人" titleCode="layout.tm_esbu_oversea_order_release_search.field.source_contact_name" width="100"/>
+                <field use="lw-list-label" name="source_contact_tel" title="发货联系电话" titleCode="layout.tm_esbu_oversea_order_release_search.field.source_contact_tel" width="100"/>
 
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
@@ -226,7 +265,7 @@
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
-                           var rows=$$.tm_esbu_oversea_order_release_searc.selection
+                           var rows=$$.tm_esbu_oversea_order_release_search.selection
                            if(rows[0].order_type=='国际支架'){
                                 ret=true
                            }
@@ -242,7 +281,7 @@
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
-                           var rows=$$.tm_esbu_oversea_order_release_searc.selection
+                           var rows=$$.tm_esbu_oversea_order_release_search.selection
                            if(rows[0].order_type=='国际支架'){
                                 ret=true
                            }
@@ -258,7 +297,7 @@
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
-                           var rows=$$.tm_esbu_oversea_order_release_searc.selection
+                           var rows=$$.tm_esbu_oversea_order_release_search.selection
                            if(rows[0].order_type.indexOf('国际')>=0){
                                 ret=true
                            }
@@ -273,7 +312,7 @@
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
-                           var rows=$$.tm_esbu_oversea_order_release_searc.selection
+                           var rows=$$.tm_esbu_oversea_order_release_search.selection
                            if(rows[0].order_type.indexOf('国内')>=0){
                                 ret=true
                            }
@@ -293,7 +332,7 @@
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
-                           var rows=$$.tm_esbu_oversea_order_release_searc.selection
+                           var rows=$$.tm_esbu_oversea_order_release_search.selection
                            if(rows[0].order_type=='国际支架'){
                                 ret=true
                            }
@@ -315,7 +354,7 @@
                         <![CDATA[
                          var aux = {
                            oRBatchUpdatePanel:$$.oRBatchUpdatePanel,
-                           rows:$$.tm_esbu_oversea_order_release_searc.selection
+                           rows:$$.tm_esbu_oversea_order_release_search.selection
                          }
                          aux;
                         ]]>
