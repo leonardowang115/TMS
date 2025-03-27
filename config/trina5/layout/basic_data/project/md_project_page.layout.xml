@@ -1,13 +1,37 @@
 <layout name="md_project_page" title="项目信息管理" titleCode="layout.md_project_page" use="lw-page-layout" query="md_project_query" searchLayout="md_project_search" >
     <lw-toolbar>
-        <!-- <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" /> -->
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_project_query/save" checkRequired="true"/>
         <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
     <lw-form>
-        <lw-text name="project_code" title="项目编码" titleCode="layout.md_project_page.field.project_code" colspan="10"  enabled="true"/>
-        <lw-text name="project_name" title="项目名称" titleCode="layout.md_project_page.field.project_name" colspan="10"  enabled="true"/>
-        <lw-text name="description" title="项目说明" titleCode="layout.md_project_page.field.description" colspan="10" enabled="true"/>
-        <lw-select name="is_active" category="是否激活" title="是否启用" titleCode="layout.md_project_page.field.is_active" colspan="10" enabled="true"/>
+        <lw-text name="project_code" title="项目编码" titleCode="layout.md_project_page.field.project_code" colspan="6"   enabled="true" required="true" enabledByStatus="new"/>
+        <lw-text name="project_name" title="项目名称" titleCode="layout.md_project_page.field.project_name" colspan="6"   enabled="true" />
+        <lw-text name="description" title="项目说明" titleCode="layout.md_project_page.field.description" colspan="6"  enabled="true" required="true"/>
+        <lw-select name="is_active" title="是否激活" titleCode="layout.md_project_page.field.is_active" labelWidth="90px" colspan="6" category="是否" default="1" required="true" enabledJs="false"/>
+       <lw-empty colspan="24"/>
+       
+        <lw-text name="parent_value_set_name" title="值集名称" titleCode="layout.md_project_page.field.parent_value_set_name" colspan="6"  enabled="true"/>
+        <lw-text name="flex_value_rule_name" title="规则名称" titleCode="layout.md_project_page.field.flex_value_rule_name" colspan="6"  enabled="true"/>
+        <lw-text name="rule_description" title="规则描述" titleCode="layout.md_project_page.field.rule_description" colspan="6"  enabled="true"/>
+        <lw-text name="range" title="项目号是否涵盖在内" titleCode="layout.md_project_page.field.range" colspan="6"  enabled="true"/>
+       <lw-empty colspan="24"/>
+
+        <lw-text name="flex_value_low" title="项目号范围下限" titleCode="layout.md_project_page.field.flex_value_low" colspan="6"  enabled="true"/>
+        <lw-text name="flex_value_high" title="项目号范围上限" titleCode="layout.md_project_page.field.flex_value_high" colspan="6"  enabled="true"/>
+        <lw-text name="develop_regional_code" title="开发区域代码" titleCode="layout.md_project_page.field.develop_regional_code" colspan="6"  enabled="true"/>
+        <lw-text name="develop_regional_description" title="开发区域描述" titleCode="layout.md_project_page.field.develop_regional_description" colspan="6"  enabled="true"/>
+        <lw-empty colspan="24"/>
+
+        <lw-text name="ledger_name" title="帐套名称" titleCode="layout.md_project_page.field.ledger_name" colspan="6"  enabled="true"/>
+        <lw-text name="ledger_code" title="帐套编码" titleCode="layout.md_project_page.field.ledger_code" colspan="6"  enabled="true"/>
+        <lw-text name="ledger_state" title="账套状态" titleCode="layout.md_project_page.field.ledger_state" colspan="6"  enabled="true"/>
+        <lw-text name="enabled_flag" title="是否有效" titleCode="layout.md_project_page.field.enabled_flag" colspan="6"  enabled="true"/>
+      <lw-empty colspan="24"/>
+
+        <lw-text name="set_of_books_id" title="帐套ID" titleCode="layout.md_project_page.field.set_of_books_id" colspan="6"  enabled="true"/>
+        <lw-text name="organization_id" title="业务实体ID" titleCode="layout.md_project_page.field.organization_id" colspan="6"  enabled="true"/>
+        <lw-text name="currency_code" title="本位币" titleCode="layout.md_project_page.field.currency_code" colspan="6"  enabled="true"/>
+        <lw-select name="data_source" title="数据来源" titleCode="layout.md_project_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
     </lw-form>
 
 </layout>

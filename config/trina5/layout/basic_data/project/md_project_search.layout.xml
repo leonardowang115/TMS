@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_project_search" title="项目信息管理" titleCode="layout.md_project_search" use="lw-search-layout" query="md_project_query" pageLayout="tms_project_page" keyFields="project_code,description" loadData="true">
+<layout name="md_project_search" title="项目信息管理" titleCode="layout.md_project_search" use="lw-search-layout" query="md_project_query" pageLayout="md_project_page" keyFields="project_code,description" loadData="true">
     <toolbar use="lw-search-form">
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_project_query/new"/>
         <button title="导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     </toolbar>
     <list use="lw-list" name="DeliveryPlanData" index="true" multiple="true" editColumn="false" viewColumn="false">
