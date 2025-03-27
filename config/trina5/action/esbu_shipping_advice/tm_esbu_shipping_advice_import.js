@@ -215,7 +215,7 @@ actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
                 check_list = check_map[lines[j].dest_location_name];
                 var check_flag = true;
                 for (var n = 0; n < check_list.length; n++) {
-                    if (check_list[n].name == lines[j].dest_location_phone) {
+                    if (check_list[n].name == lines[j].dest_location_name) {
                         lines[j].dest_location_id=check_list[n].id
                         lines[j].dest_location_name=check_list[n].name
                         lines[j].dest_location_description=check_list[n].description
