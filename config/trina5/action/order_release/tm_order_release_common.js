@@ -453,6 +453,10 @@ common.tm_inland_generate_shipment=function ($,row) {
             common.generate_lw_pod($,shipment_list)
         }
     }
+    if(row.execute_bu=='ESBU'){
+        //储能的生成运单之后直接生成回单
+        common.generate_lw_pod($,shipment_list)
+    }
     //生成运单明细shipment_no,shipment_map.id,row.dest_location_id
     common.tm_generate_shipment_line($,row.id,shipment_map)
     if(row.execute_bu=='CMBU'){
@@ -737,6 +741,9 @@ common.tm_oversea_generate_shipment=function ($,row) {
             logmsg("====支架调用装车计划接口报错为"+e)
         }
 
+    }else if(row.execute_bu=='ESBU'){
+        //储能的生成运单之后直接生成回单
+        common.generate_lw_pod($,shipment_list)
     }
 
 }

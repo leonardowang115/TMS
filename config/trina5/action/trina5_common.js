@@ -1246,3 +1246,14 @@ common.tmDesignateServprovCreateEmail = function($,data,ob_gid_str){
     file_return.put("outstream",outstream);
     return file_return;
 }
+common.excludeSpecial = function(s){
+    if(common.isNull(s)==""){
+        return s;
+    }
+    // 去掉转义字符
+    s = s.replace(/[\'\"\\\/\b\f\n\r\t]/g, '');
+    // 去掉特殊字符
+    //var str="./55~!@#$%^&*()[]{},./-_？~！@#￥%……&*（）{【《》】}，。、";
+    s = s.replace(/[\，\。\、\！\￥\……\）\（\【\】\》\《\@\@\？\[\]\.\/\_\,\!\|\~\`\(\)\#\$\%\^\&\*\{\}\:\;\"\L\<\>\?]/g, '');
+    return s;
+}
