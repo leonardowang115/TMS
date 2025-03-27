@@ -18,7 +18,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
       var wmsList = common.arrayList();
         //运单相关维度
         shipmentMap.put("sourceSystem","TMS");//上游系统名称
-        shipmentMap.put("externorderkey","");//预配编号(预配运单号)
+        shipmentMap.put("externorderkey",row.srm_box_no);//预配编号(预配运单号)
         shipmentMap.put("stotrekey","");//货主
         shipmentMap.put("bolnumber",row.shipment_no);//运单号
         shipmentMap.put("executeBu",row.execute_bu);//BU
