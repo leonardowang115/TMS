@@ -54,7 +54,7 @@ httpHandlers.loading_status_feedback= {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","loading_status_feedback"," WMS作业状态反馈TMS接口",jsonText,respData,"WMS")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","loading_status_feedback","TBU-WMS作业状态反馈接口",jsonText,respData,"WMS")
     }
 }
 httpHandlers.loading_status_feedback.user = "DEFAULT.ADMIN"

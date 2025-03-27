@@ -4,7 +4,7 @@ function logmsg(msg) {
 
 //获取四期CMBU基础订单头
 tasks.getCmbuOrderBase4Datas = function($, taskContext, args){
-  logmsg("===============getCmbuShippingAdviceLine4Datas==============start===========")
+  logmsg("===============getCmbuOrderBase4Datas==============start===========")
 
   var selectSql = "select ob.*, loc.attribute20, (case when sorceLoc.attribute5 = '交通港' then sorceLoc.location_name else sorceLoc.location_xid end) as source_name, (case when destLoc.attribute5 = '交通港' then destLoc.location_name else destLoc.location_xid end) as dest_name, (case when sorcePort.attribute5 = '交通港' then sorcePort.location_name else sorcePort.location_xid end) as source_port_name, (case when destPort.attribute5 = '交通港' then destPort.location_name else destPort.location_xid end) as dest_port_name, (case when transitPort.attribute5 = '交通港' then transitPort.location_name else transitPort.location_xid end) as transit_port_name from tri_order_base@otmoldprod ob left join location@otmoldprod sorceLoc on sorceLoc.location_gid = ob.SOURCE_LOCATION_GID left join location@otmoldprod destLoc on destLoc.location_gid = ob.DEST_LOCATION_GID left join location@otmoldprod sorcePort on sorcePort.location_gid = ob.PORT_OF_LOAD_LOCATION_GID left join location@otmoldprod destPort on destPort.location_gid = ob.PORT_OF_DIS_LOCATION_GID left join location@otmoldprod transitPort on transitPort.location_xid = ob.TRANSIT_PORT left join location@otmoldprod loc on loc.location_gid = ob.servprov_gid where ob.order_type like '海外%'";
   logmsg("=========selectSql=========" + selectSql)
@@ -290,5 +290,381 @@ tasks.getCmbuOrderBase4Datas = function($, taskContext, args){
   logmsg("===========错误未同步数据============" + errorList);
   logmsg("===========errorList.length============" + errorList.length);
   $.queryService.batchInsert("tm_order_base", tmOrderBaseInsertList);
-  logmsg("===============getCmbuShippingAdviceLine4Datas===============end============")
+  logmsg("===============getCmbuOrderBase4Datas===============end============")
+}
+
+//获取四期CMBU基础订单明细
+tasks.getCmbuOrderBaseLine4Datas = function($, taskContext, args){
+  logmsg("===============getCmbuOrderBaseLine4Datas==============start===========")
+
+  var selectGroupSourceAndDestLocSql = "select * from (select (case when sourLoc.attribute5 = '交通港' then sourLoc.location_name else sourLoc.location_xid end) as loc_xid from tri_order_base_line@otmoldprod sp left join location@otmoldprod sourLoc on sourLoc.location_gid = sp.SOURCE_LOCATION_GID group by (case when sourLoc.attribute5 = '交通港' then sourLoc.location_name else sourLoc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from tri_order_base_line@otmoldprod sp left join location@otmoldprod loc on loc.location_gid = sp.DEST_LOCATION_GID group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from tri_order_base_line@otmoldprod sp left join location@otmoldprod loc on loc.location_gid = sp.RESERVOIR_AREA_GID group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from tri_order_base_line@otmoldprod sp left join location@otmoldprod loc on loc.location_gid = sp.PORT_OF_DIS_LOCATION_GID group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end)) order by loc_xid desc";
+  logmsg("=========selectGroupSourceAndDestLocSql=========" + selectGroupSourceAndDestLocSql)
+  var selectGroupSourceAndDestLocDatas = $.queryService.jdbcTemplate.queryForList(selectGroupSourceAndDestLocSql);
+
+  var checkLocDataMap = common.hashMap()
+  //地址数据处理
+  var locNameList = common.arrayList();
+  for (var i = 0; i < selectGroupSourceAndDestLocDatas.length; i++) {
+    locNameList.add(selectGroupSourceAndDestLocDatas[i].loc_xid);
+  }
+  checkLocDataMap = common.getMdLocationDataFrom4Sys($, locNameList);
+
+  //预获取物料基础数据
+  var productDataList = $.queryService.select("md_product").findAll();
+  var productDataMap = common.hashMap();
+  for (var i = 0; i < productDataList.length; i++) {
+    productDataMap.put(productDataList[i].code, productDataList[i]);
+  }
+
+  var flag = true;
+  var countt = 0;
+  while (flag) {
+    var selectSql = "select * from (select a.*, rownum rn from (select spl.*, (case when portLoc.attribute5 = '交通港' then portLoc.location_name else portLoc.location_xid end) as port_name, (case when sourLoc.attribute5 = '交通港' then sourLoc.location_name else sourLoc.location_xid end) as source_name, (case when destLoc.attribute5 = '交通港' then destLoc.location_name else destLoc.location_xid end) as dest_name, (case when reareaLoc.attribute5 = '交通港' then reareaLoc.location_name else reareaLoc.location_xid end) as rearea_name from tri_order_base_line@otmoldprod spl left join location@otmoldprod portLoc on portLoc.location_gid = spl.PORT_OF_DIS_LOCATION_GID left join location@otmoldprod sourLoc on sourLoc.location_gid = spl.SOURCE_LOCATION_GID left join location@otmoldprod destLoc on destLoc.location_gid = spl.DEST_LOCATION_GID left join location@otmoldprod reareaLoc on reareaLoc.location_gid = spl.RESERVOIR_AREA_GID left join tri_order_base@otmoldprod ob on ob.order_base_gid = spl.order_base_gid where ob.order_type like '海外%') a "
+    +"where rownum <= "+ (countt+1)*10000 +")"
+    +"where rn > "+ countt*10000
+    logmsg("=========selectSql=========" + selectSql)
+    var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+    logmsg("=========selectDatas.length=========" + selectDatas.length)
+
+    //预处理发货通知头信息
+    var spHeadSet = new java.util.HashSet();
+    var spHeadList = common.arrayList();
+    var newSpData = common.arrayList();
+    for (var i = 0; i < selectDatas.length; i++) {
+      spHeadSet.add(selectDatas[i].shipping_advice_gid.replace("TRINA.",""))
+    }
+    var spHeadCount = 0;
+    logmsg("===========spHeadSet.size()==========" + spHeadSet.size());
+    spHeadSet.forEach(function(setr){
+      spHeadCount++;
+      if (spHeadList.length <= 1999) {
+        spHeadList.add(setr)
+      }else {
+        var newSpData1 = $.queryService.select("tm_scp_shipping_advice").in("shipping_advice_refer_id", spHeadList).findAll("shipping_advice_no","shipping_advice_refer_id","id");
+        newSpData.addAll(newSpData1);
+        newSpData1.clear()
+        spHeadList.clear()
+        spHeadList.add(setr)
+      }
+
+      if (spHeadCount == spHeadSet.size()) {
+        var newSpData1 = $.queryService.select("tm_scp_shipping_advice").in("shipping_advice_refer_id", spHeadList).findAll("shipping_advice_no","shipping_advice_refer_id","id");
+        newSpData.addAll(newSpData1);
+        newSpData1.clear()
+        spHeadList.clear()
+      }
+    })
+    var newSpDataMap = common.hashMap();
+    for (var i = 0; i < newSpData.length; i++) {
+      newSpDataMap.put(newSpData[i].shipping_advice_refer_id, newSpData[i])
+    }
+
+    //预处理基础订单头信息
+    var obHeadSet = new java.util.HashSet();
+    var obHeadList = common.arrayList();
+    var newObData = common.arrayList();
+    for (var i = 0; i < selectDatas.length; i++) {
+      obHeadSet.add(selectDatas[i].order_base_gid.replace("TRINA.",""))
+    }
+    var obHeadCount = 0;
+    logmsg("===========obHeadSet.size()==========" + obHeadSet.size());
+    obHeadSet.forEach(function(setr){
+      obHeadCount++;
+      if (obHeadList.length <= 1999) {
+        obHeadList.add(setr)
+      }else {
+        var newObData1 = $.queryService.select("tm_order_base").in("order_base_no", obHeadList).findAll("order_base_no","id");
+        newObData.addAll(newObData1);
+        newObData1.clear()
+        obHeadList.clear()
+        obHeadList.add(setr)
+      }
+
+      if (obHeadCount == obHeadSet.size()) {
+        var newObData1 = $.queryService.select("tm_order_base").in("order_base_no", obHeadList).findAll("order_base_no","id");
+        newObData.addAll(newObData1);
+        newObData1.clear()
+        obHeadList.clear()
+      }
+    })
+    var newObDataMap = common.hashMap();
+    for (var i = 0; i < newObData.length; i++) {
+      newObDataMap.put(newObData[i].order_base_no, newObData[i])
+    }
+
+    //预处理发货通知明细信息
+    var splSet = new java.util.HashSet();
+    var splSet1 = new java.util.HashSet();//LX开头的数据
+    var splList = common.arrayList();
+    var splList1 = common.arrayList();
+    var newSplData = common.arrayList();
+    for (var i = 0; i < selectDatas.length; i++) {
+      var splGid = selectDatas[i].shipping_advice_line_gid.replace("TRINA.","");
+      if (splGid.indexOf('LX') == 0) {
+        splSet1.add(splGid)
+      }else {
+        splSet.add(splGid)
+      }
+    }
+    var splCount = 0;
+    logmsg("===========splSet.size()==========" + splSet.size());
+    splSet.forEach(function(setr){
+      splCount++;
+      if (splList.length <= 1999) {
+        splList.add(setr)
+      }else {
+        var newSplData1 = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_line_no", splList).findAll("shipping_advice_line_no","id");
+        newSplData.addAll(newSplData1);
+        newSplData1.clear()
+        splList.clear()
+        splList.add(setr)
+      }
+
+      if (splCount == splSet.size()) {
+        var newSplData1 = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_line_no", splList).findAll("shipping_advice_line_no","id");
+        newSplData.addAll(newSplData1);
+        newSplData1.clear()
+        splList.clear()
+      }
+    })
+
+    var splCount1 = 0;
+    logmsg("===========splSet1.size()==========" + splSet1.size());
+    splSet1.forEach(function(setr){
+      splCount1++;
+      if (splList1.length <= 1999) {
+        splList1.add(setr)
+      }else {
+        var newSplData1 = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_line_xid", splList1).findAll("shipping_advice_line_no","id");
+        newSplData.addAll(newSplData1);
+        newSplData1.clear()
+        splList1.clear()
+        splList1.add(setr)
+      }
+
+      if (splCount1 == splSet1.size()) {
+        var newSplData1 = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_line_xid", splList1).findAll("shipping_advice_line_no","id");
+        newSplData.addAll(newSplData1);
+        newSplData1.clear()
+        splList1.clear()
+      }
+    })
+    var newSplDataMap = common.hashMap();
+    for (var i = 0; i < newSplData.length; i++) {
+      newSplDataMap.put(newSplData[i].shipping_advice_line_no, newSplData[i])
+    }
+
+    var tmOrderBaseLineInsertList = common.arrayList();
+    var errorList = common.arrayList();
+    for (var i = 0; i < selectDatas.length; i++) {
+      var tmOrderBaseLineInsertMap = common.hashMap();
+
+      //物料基础数据校验
+      if (!common.isNullOrEmpty(selectDatas[i].type)) {
+        if (!productDataMap.get(selectDatas[i].type)) {
+          // selectDatas[i].put("error_msg", "物料无数据：["+ selectDatas[i].type +"]");
+          // errorList.add(selectDatas[i]);
+          // continue;
+          tmOrderBaseLineInsertMap.put("product_name", selectDatas[i].type);
+          tmOrderBaseLineInsertMap.put("product_code", selectDatas[i].type);
+        }else {
+          tmOrderBaseLineInsertMap.put("product_id", productDataMap.get(selectDatas[i].type).get("id"));
+          tmOrderBaseLineInsertMap.put("product_name", productDataMap.get(selectDatas[i].type).get("name"));
+          tmOrderBaseLineInsertMap.put("product_code", productDataMap.get(selectDatas[i].type).get("code"));
+          tmOrderBaseLineInsertMap.put("category1", productDataMap.get(selectDatas[i].type).get("category1"));
+          tmOrderBaseLineInsertMap.put("category2", productDataMap.get(selectDatas[i].type).get("category2"));
+          tmOrderBaseLineInsertMap.put("category3", productDataMap.get(selectDatas[i].type).get("category3"));
+          tmOrderBaseLineInsertMap.put("category4", productDataMap.get(selectDatas[i].type).get("category4"));
+        }
+      }
+
+      //港口数据处理
+      if (!common.isNullOrEmpty(selectDatas[i].port_name)) {
+        if (!checkLocDataMap.get(selectDatas[i].port_name) || checkLocDataMap.get(selectDatas[i].port_name) == 'noMdLocData') {
+          selectDatas[i].put("error_msg", "港口无数据：["+ selectDatas[i].port_name +"]");
+          errorList.add(selectDatas[i]);
+          continue;
+        }else {
+          tmOrderBaseLineInsertMap.put("port_of_dest_location_id", checkLocDataMap.get(selectDatas[i].port_name).md_location_id);
+          tmOrderBaseLineInsertMap.put("port_of_dest_location_name", checkLocDataMap.get(selectDatas[i].port_name).md_location_name);
+        }
+      }
+
+      //库区数据处理
+      if (!common.isNullOrEmpty(selectDatas[i].rearea_name)) {
+        if (!checkLocDataMap.get(selectDatas[i].rearea_name) || checkLocDataMap.get(selectDatas[i].rearea_name) == 'noMdLocData') {
+          selectDatas[i].put("error_msg", "库区无数据：["+ selectDatas[i].rearea_name +"]");
+          errorList.add(selectDatas[i]);
+          continue;
+        }else {
+          tmOrderBaseLineInsertMap.put("reservoir_area_id", checkLocDataMap.get(selectDatas[i].rearea_name).md_location_id);
+          tmOrderBaseLineInsertMap.put("reservoir_area", checkLocDataMap.get(selectDatas[i].rearea_name).md_location_name);
+          tmOrderBaseLineInsertMap.put("reservoir_area_code", checkLocDataMap.get(selectDatas[i].rearea_name).md_location_code);
+        }
+      }
+
+      //始发地数据检查
+      if (!common.isNullOrEmpty(selectDatas[i].source_name)) {
+        if (!checkLocDataMap.get(selectDatas[i].source_name) || checkLocDataMap.get(selectDatas[i].source_name) == 'noMdLocData') {
+          selectDatas[i].put("error_msg", "始发地无数据：["+ selectDatas[i].source_name +"]");
+          errorList.add(selectDatas[i]);
+          continue;
+        }else {
+          tmOrderBaseLineInsertMap.put("source_location_id", checkLocDataMap.get(selectDatas[i].source_name).md_location_id);
+          tmOrderBaseLineInsertMap.put("source_location_name", checkLocDataMap.get(selectDatas[i].source_name).md_location_name);
+          tmOrderBaseLineInsertMap.put("source_location_country", checkLocDataMap.get(selectDatas[i].source_name).md_location_country);
+          tmOrderBaseLineInsertMap.put("source_location_province", checkLocDataMap.get(selectDatas[i].source_name).md_location_province);
+          tmOrderBaseLineInsertMap.put("source_location_city", checkLocDataMap.get(selectDatas[i].source_name).md_location_city);
+          tmOrderBaseLineInsertMap.put("source_location_district", checkLocDataMap.get(selectDatas[i].source_name).md_location_district);
+        }
+      }
+
+      //目的地数据检查
+      if (!common.isNullOrEmpty(selectDatas[i].dest_name)) {
+        if (!checkLocDataMap.get(selectDatas[i].dest_name) || checkLocDataMap.get(selectDatas[i].dest_name) == 'noMdLocData') {
+          selectDatas[i].put("error_msg", "目的地无数据：["+ selectDatas[i].dest_name +"]");
+          errorList.add(selectDatas[i]);
+          continue;
+        }else {
+          tmOrderBaseLineInsertMap.put("dest_location_id", checkLocDataMap.get(selectDatas[i].dest_name).md_location_id);
+          tmOrderBaseLineInsertMap.put("dest_location_name", checkLocDataMap.get(selectDatas[i].dest_name).md_location_name);
+          tmOrderBaseLineInsertMap.put("dest_location_country", checkLocDataMap.get(selectDatas[i].dest_name).md_location_country);
+          tmOrderBaseLineInsertMap.put("dest_location_province", checkLocDataMap.get(selectDatas[i].dest_name).md_location_province);
+          tmOrderBaseLineInsertMap.put("dest_location_city", checkLocDataMap.get(selectDatas[i].dest_name).md_location_city);
+          tmOrderBaseLineInsertMap.put("dest_location_district", checkLocDataMap.get(selectDatas[i].dest_name).md_location_district);
+        }
+      }
+
+      //发货通知头数据处理
+      if (!common.isNullOrEmpty(selectDatas[i].shipping_advice_gid)) {
+        if (!newSpDataMap.get(selectDatas[i].shipping_advice_gid.replace("TRINA.",""))) {
+          selectDatas[i].put("error_msg", "发货通知表头无数据：["+ selectDatas[i].shipping_advice_gid +"]");
+          errorList.add(selectDatas[i]);
+          continue;
+        }else {
+          var spHead = newSpDataMap.get(selectDatas[i].shipping_advice_gid.replace("TRINA.",""));
+          tmOrderBaseLineInsertMap.put("shipping_advice_id", spHead.id);
+          tmOrderBaseLineInsertMap.put("shipping_advice_line_no", spHead.shipping_advice_refer_id);//明细号先直接赋值表头行号
+          tmOrderBaseLineInsertMap.put("shipping_advice_refer_id", spHead.shipping_advice_refer_id);
+          tmOrderBaseLineInsertMap.put("shipping_advice_no", spHead.shipping_advice_no);
+        }
+      }else {
+        selectDatas[i].put("error_msg", "无发货通知GID数据：["+ selectDatas[i].shipping_advice_gid +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+
+      //基础订单头数据处理
+      if (!common.isNullOrEmpty(selectDatas[i].order_base_gid)) {
+        if (!newObDataMap.get(selectDatas[i].order_base_gid.replace("TRINA.",""))) {
+          selectDatas[i].put("error_msg", "基础订单表头无数据：["+ selectDatas[i].order_base_gid +"]");
+          errorList.add(selectDatas[i]);
+          continue;
+        }else {
+          var spHead = newObDataMap.get(selectDatas[i].order_base_gid.replace("TRINA.",""));
+          tmOrderBaseLineInsertMap.put("order_base_id", spHead.id);
+        }
+      }else {
+        selectDatas[i].put("error_msg", "无基础订单GID数据：["+ selectDatas[i].order_base_gid +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+
+      //发货通知明细数据处理
+      if (!common.isNullOrEmpty(selectDatas[i].shipping_advice_line_gid)) {
+        var splGid = selectDatas[i].shipping_advice_line_gid.replace("TRINA.","");
+        if (splGid.indexOf('LX') == 0) {
+          splGid = tmOrderBaseLineInsertMap.shipping_advice_line_no;
+        }
+        if (!newSplDataMap.get(splGid)) {
+          selectDatas[i].put("error_msg", "发货通知明细无数据：["+ splGid +"]["+ tmOrderBaseLineInsertMap.shipping_advice_line_no +"]");
+          errorList.add(selectDatas[i]);
+          continue;
+        }else {
+          var spHead = newSplDataMap.get(splGid);
+          tmOrderBaseLineInsertMap.put("shipping_advice_line_id", spHead.id);
+          tmOrderBaseLineInsertMap.put("shipping_advice_line_no", spHead.shipping_advice_line_no);
+        }
+      }else {
+        selectDatas[i].put("error_msg", "无发货通知明细GID数据：["+ selectDatas[i].shipping_advice_line_gid +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+
+      tmOrderBaseLineInsertMap.put("order_base_line_no",selectDatas[i].order_base_line_xid);//基础订单明细XID
+      tmOrderBaseLineInsertMap.put("ori_receiving_warehouse",selectDatas[i].ori_receiving_warehouse);//原始收货仓库
+      tmOrderBaseLineInsertMap.put("out_so",selectDatas[i].out_so);//外部so
+      tmOrderBaseLineInsertMap.put("out_so_line_no",selectDatas[i].out_so_line_no);//外部so行号
+      tmOrderBaseLineInsertMap.put("so",selectDatas[i].so);//内部so
+      tmOrderBaseLineInsertMap.put("so_line_no",selectDatas[i].so_line_no);//SO行号
+      tmOrderBaseLineInsertMap.put("",selectDatas[i].sales_path);//销售路径
+      tmOrderBaseLineInsertMap.put("inco_term",selectDatas[i].inco_term_gid);//贸易条款
+      tmOrderBaseLineInsertMap.put("customer_inco_term",selectDatas[i].customer_inco_term_gid);//客户贸易条款
+      tmOrderBaseLineInsertMap.put("acid",selectDatas[i].acid);//埃及海关要求
+      tmOrderBaseLineInsertMap.put("fob",selectDatas[i].fob);//FOB代理
+      tmOrderBaseLineInsertMap.put("required_delivery_date",selectDatas[i].required_delivery_date);//要求交货日期
+      tmOrderBaseLineInsertMap.put("signatory",selectDatas[i].sign);//签收人
+      tmOrderBaseLineInsertMap.put("tel",selectDatas[i].tel);//联系方式
+      tmOrderBaseLineInsertMap.put("max_model",selectDatas[i].max_model);//最大车型
+      tmOrderBaseLineInsertMap.put("arrival_quantity",selectDatas[i].arrival_quantity);//每天到货量
+      tmOrderBaseLineInsertMap.put("is_mixed",selectDatas[i].is_mixed);//能否混装
+      tmOrderBaseLineInsertMap.put("ac_set",selectDatas[i].ac_set);//结算公司
+      tmOrderBaseLineInsertMap.put("execute_bu","CMBU");//BU默认【CMBU】
+      tmOrderBaseLineInsertMap.put("bonded_status",selectDatas[i].bonded_status);//保税状态
+      tmOrderBaseLineInsertMap.put("gpi_no",selectDatas[i].gpi_no);//GPI NO.
+      tmOrderBaseLineInsertMap.put("lot_no",selectDatas[i].lot_no);//Lot No.
+      tmOrderBaseLineInsertMap.put("ctr",selectDatas[i].ctr);//CTR
+      tmOrderBaseLineInsertMap.put("product_type",selectDatas[i].item_type);//产品类型
+      tmOrderBaseLineInsertMap.put("power",selectDatas[i].power);//功率
+      tmOrderBaseLineInsertMap.put("qty",selectDatas[i].qty);//Qty
+      tmOrderBaseLineInsertMap.put("actual_source_location",selectDatas[i].actual_source_location);//实际发货区域
+      tmOrderBaseLineInsertMap.put("busbar",selectDatas[i].busbar);//Busbar
+      tmOrderBaseLineInsertMap.put("color",selectDatas[i].color);//Color
+      tmOrderBaseLineInsertMap.put("current_grading",selectDatas[i].current_grading);//电流分档
+      tmOrderBaseLineInsertMap.put("terminal",selectDatas[i].terminal);//端子
+      tmOrderBaseLineInsertMap.put("pcs_source",selectDatas[i].pcs_source);//片源
+      tmOrderBaseLineInsertMap.put("remark",selectDatas[i].remark);//备注
+      tmOrderBaseLineInsertMap.put("inbound_pi",selectDatas[i].inbound_pi);//入区PI
+      tmOrderBaseLineInsertMap.put("source_destination",selectDatas[i].source_destination);//发货详细地址
+      tmOrderBaseLineInsertMap.put("source_contact_name",selectDatas[i].source_contacts);//发货联系人
+      tmOrderBaseLineInsertMap.put("source_contact_tel",selectDatas[i].source_tel);//发货联系方式
+      tmOrderBaseLineInsertMap.put("dest_location_detail",selectDatas[i].destination);//收货详细地址
+      tmOrderBaseLineInsertMap.put("dest_contact_name",selectDatas[i].dest_contacts);//收货联系人
+      tmOrderBaseLineInsertMap.put("dest_contact_tel",selectDatas[i].dest_tel);//收货联系方式
+      tmOrderBaseLineInsertMap.put("qty_per_pallet",selectDatas[i].qty_per_pallet);//每托片数(单托数量)
+      tmOrderBaseLineInsertMap.put("pallets",selectDatas[i].pallets);//托盘数
+      tmOrderBaseLineInsertMap.put("package",selectDatas[i].package);//大小包装
+      tmOrderBaseLineInsertMap.put("released_qty",selectDatas[i].released_qty);//已发放数量
+      tmOrderBaseLineInsertMap.put("unreleased_qty",selectDatas[i].unreleased_qty);//未发放数量
+      tmOrderBaseLineInsertMap.put("total_w",selectDatas[i].total_w);//Vol(W)
+      tmOrderBaseLineInsertMap.put("insert_date",selectDatas[i].insert_date);//创建日期
+      tmOrderBaseLineInsertMap.put("update_date",selectDatas[i].update_date);//更新日期
+      tmOrderBaseLineInsertMap.put("insert_user",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户【TRINA】改为【DEFAULT】
+      tmOrderBaseLineInsertMap.put("update_user",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户【TRINA】改为【DEFAULT】
+      tmOrderBaseLineInsertMap.put("single_left_piece",selectDatas[i].single_left_piece);//单拖剩余片数
+      tmOrderBaseLineInsertMap.put("single_left_piece_re",selectDatas[i].single_left_piece_re);//是否发放单拖剩余片数
+      tmOrderBaseLineInsertMap.put("released_pallets",selectDatas[i].released_pallets);//已发放托盘数
+      tmOrderBaseLineInsertMap.put("unreleased_pallets",selectDatas[i].unreleased_pallets);//未发放托盘数
+      tmOrderBaseLineInsertMap.put("free_qty",selectDatas[i].free_qty);//免费片数
+      tmOrderBaseLineInsertMap.put("is_free_qty",selectDatas[i].is_free_qty);//免费片数标记
+      tmOrderBaseLineInsertMap.put("scp_deleted",selectDatas[i].scp_deleted);//改单标识
+      tmOrderBaseLineInsertMap.put("new_ac_set",selectDatas[i].new_ac_set);//账套
+      tmOrderBaseLineInsertMap.put("supplier",selectDatas[i].supplier);//供应商
+      tmOrderBaseLineInsertMap.put("sizes",selectDatas[i].sizes);//尺寸
+      tmOrderBaseLineInsertMap.put("weight",selectDatas[i].weight);//重量
+      tmOrderBaseLineInsertMap.put("release_batch",selectDatas[i].release_batch);//发货批次
+      tmOrderBaseLineInsertList.add(tmOrderBaseLineInsertMap);
+    }
+
+
+    logmsg("===========错误未同步数据============" + errorList);
+    logmsg("===========errorList.length============" + errorList.length);
+    $.queryService.batchInsert("tm_order_base_line", tmOrderBaseLineInsertList);
+
+    countt++;
+    if (selectDatas.length < 10000) {
+      flag = false;
+    }
+  }
+  logmsg("===============getCmbuOrderBaseLine4Datas===============end============")
 }
