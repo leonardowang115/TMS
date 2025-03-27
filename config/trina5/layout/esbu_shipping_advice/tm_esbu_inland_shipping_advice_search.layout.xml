@@ -103,20 +103,15 @@
         <field use="lw-list-label" name="project_code" title="项目号" titleCode="layout.tm_esbu_inland_shipping_advice_search.project_code" width="100"/>
         <field use="lw-list-label" name="project_name" title="项目名称" titleCode="layout.tm_esbu_inland_shipping_advice_search.project_name" width="100"/>
         <field use="lw-list-label" name="customer" title="客户简称" titleCode="layout.tm_esbu_inland_shipping_advice_search.customer" width="100"/>
-<!--        <field use="lw-list-label" name="so" title="SO" titleCode="layout.tm_esbu_inland_shipping_advice_search.so" width="100"/>-->
         <field use="lw-list-label" name="business_type" title="业务类型" titleCode="layout.tm_esbu_inland_shipping_advice_search.business_type" width="100"/>
         <field use="lw-list-label" name="order_type" title="订单类型" titleCode="layout.tm_esbu_inland_shipping_advice_search.order_type" width="100"/>
-        <field use="lw-list-label" name="transport_mode" title="运输方式" titleCode="layout.tm_esbu_inland_shipping_advice_search.transport_mode" width="100"/>
-        <field use="lw-list-label" name="early_pickup_date" title="预计提货时间" titleCode="layout.tm_esbu_inland_shipping_advice_search.early_pickup_date" width="100"/>
-        <field use="lw-list-label" name="request_delivery_time" title="要求送达日期" titleCode="layout.tm_esbu_inland_shipping_advice_search.request_delivery_time" width="100"/>
+        <field use="lw-list-label" name="transport_mode_label" title="运输方式" titleCode="layout.tm_esbu_inland_shipping_advice_search.transport_mode" width="100"/>
+        <field use="lw-list-label" name="early_pickup_date" title="预计提货时间" titleCode="layout.tm_esbu_inland_shipping_advice_search.early_pickup_date" width="100" type="date"/>
+        <field use="lw-list-label" name="request_delivery_time" title="要求送达日期" titleCode="layout.tm_esbu_inland_shipping_advice_search.request_delivery_time" width="100" type="date"/>
         <field use="lw-list-label" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_inland_shipping_advice_search.cost_center" width="100" enabledJs="false" editable="false" />
-        <field use="lw-list-label" name="submitter" title="报备人" titleCode="layout.tm_esbu_inland_shipping_advice_search.submitter" width="100"/>
+        <field use="lw-list-label" name="submitter" title="提报人" titleCode="layout.tm_esbu_inland_shipping_advice_search.submitter" width="100"/>
         <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_esbu_inland_shipping_advice_search.remark" width="100"/>
-        <field use="lw-list-label" name="sales_area" title="销售区域" titleCode="layout.tm_esbu_inland_shipping_advice_search.sales_area" width="100"/>
-        <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.tm_esbu_inland_shipping_advice_search.inco_term" width="100" enabledJs="false" editable="false" />
-        <field use="lw-list-label" name="port_of_source_location_name" title="起运港" titleCode="layout.tm_esbu_inland_shipping_advice_search.port_of_source_location_name" width="100"/>
-        <field use="lw-list-label" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_esbu_inland_shipping_advice_search.sales_area" width="100"/>
-        <field use="lw-list-label" name="sales_path" title="销售路径" titleCode="layout.tm_esbu_inland_shipping_advice_search.sales_path" width="100" enabledJs="false" editable="false" />
+
         <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
         <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
         <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
