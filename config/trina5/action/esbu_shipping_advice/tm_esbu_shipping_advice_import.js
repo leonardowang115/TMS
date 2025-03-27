@@ -302,14 +302,6 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
                     _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
                 }
             }
-        }for (var j = 0; j < lines.length; j++) {
-            if (!_isNullOrEmpty(lines[j]._row_num)) {
-                if (_row_nums == null) {
-                    _row_nums = (lines[j]._row_num + 1);
-                }else {
-                    _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
-                }
-            }
             //明细校验
             logmsg("lines:"+lines[0].project_name)
             logmsg("lines:"+lines[0].qty)
