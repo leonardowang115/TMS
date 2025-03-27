@@ -1257,3 +1257,6 @@ common.excludeSpecial = function(s){
     s = s.replace(/[\，\。\、\！\￥\……\）\（\【\】\》\《\@\@\？\[\]\.\/\_\,\!\|\~\`\(\)\#\$\%\^\&\*\{\}\:\;\"\L\<\>\?]/g, '');
     return s;
 }
+common.isNull = function(arg1){
+    return arg1!=null ?arg1:"";
+}
