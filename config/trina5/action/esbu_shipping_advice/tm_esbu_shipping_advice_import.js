@@ -292,6 +292,7 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
         row.esbu_shipping_advice_no=$.businessNumberService.generateByCode("esbu_shipping_advice_no");
         lines=rows[i].line.rows //明细数据
         logmsg("lines:"+lines)
+        var check_map=common.hashMap()
         var _row_nums = null;
         for (var j = 0; j < lines.length; j++) {
             if (!_isNullOrEmpty(lines[j]._row_num)) {
