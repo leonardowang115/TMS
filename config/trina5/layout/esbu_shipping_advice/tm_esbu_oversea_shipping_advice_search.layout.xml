@@ -91,7 +91,7 @@
         <field use="lw-list-label" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_oversea_ishipping_advice_search.shipping_advice_no" width="150"/>
         <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.tm_oversea_ishipping_advice_search.data_source" width="100"/>
         <field use="lw-list-label" name="project_code" title="项目号" titleCode="layout.tm_oversea_ishipping_advice_search.project_code" width="100"/>
-        <field use="lw-list-label" name="customer" title="收货人（公司名）" titleCode="layout.tm_oversea_ishipping_advice_search.customer" width="100"/>
+        <field use="lw-list-label" name="customer" title="收货人（公司名）" titleCode="layout.tm_oversea_ishipping_advice_search.customer" width="120"/>
 <!--        <field use="lw-list-label" name="so" title="SO" titleCode="layout.tm_oversea_ishipping_advice_search.so" width="100"/>-->
         <field use="lw-list-label" name="business_type" title="业务类型" titleCode="layout.tm_oversea_ishipping_advice_search.business_type" width="100"/>
         <field use="lw-list-label" name="order_type" title="订单类型" titleCode="layout.tm_oversea_ishipping_advice_search.order_type" width="100"/>
@@ -120,7 +120,7 @@
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
-                <field use="lw-list-label" name="shipping_advice_no" title="发货通知行号" titleCode="layout.tm_oversea_ishipping_advice_search.shipping_advice_no" width="100"/>
+                <field use="lw-list-label" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_oversea_ishipping_advice_search.shipping_advice_no" width="100"/>
                 <field use="lw-list-label" name="shipping_advice_line_no" title="发货通知行号" titleCode="layout.tm_oversea_ishipping_advice_search.shipping_advice_line_no" width="100"/>
                 <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_oversea_ishipping_advice_search.product_code" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_oversea_ishipping_advice_search.product_name" width="100"/>

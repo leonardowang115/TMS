@@ -131,7 +131,7 @@
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
-                <field use="lw-list-label" name="shipping_advice_no" title="发货通知行号" titleCode="layout.tm_esbu_inland_shipping_advice_search.shipping_advice_no" width="100"/>
+                <field use="lw-list-label" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_esbu_inland_shipping_advice_search.shipping_advice_no" width="100"/>
                 <field use="lw-list-label" name="shipping_advice_line_no" title="发货通知行号" titleCode="layout.tm_esbu_inland_shipping_advice_search.shipping_advice_line_no" width="100"/>
                 <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_esbu_inland_shipping_advice_search.product_code" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_esbu_inland_shipping_advice_search.product_name" width="100"/>
