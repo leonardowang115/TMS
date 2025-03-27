@@ -69,6 +69,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("cPhone1",customers.size()>0?customers.get(0).contant__phone:"");//接收方电话
             map.put("cAddress1",row.dest_location_description);//收货地址
         //托盘下的物料相关维度
+        //物料行号截取后面五位数
           map.put("externlineno2",line.line_id);//物料行号
           map.put("sku",line.product_name);//料号
           map.put("cPartno",line.item_goods);//零件号

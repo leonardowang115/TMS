@@ -212,6 +212,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="120" name="cost_center" title="成本中心" titleCode="layout.tm_srm_shipping_advice_in_search.field.cost_center"/>
         <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_srm_shipping_advice_in_search.field.budget_number"/>
         <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_srm_shipping_advice_in_search.field.new_ac_set"/>
+        <field use="lw-list-label" width="120" name="delivery_mode" title="模式" titleCode="layout.tm_srm_shipping_advice_in_search.field.delivery_mode"/>
         <field use="lw-list-label" width="150" name="dest_name" title="目的地名称" titleCode="layout.tm_srm_shipping_advice_in_search.field.dest_name"/>
         <field use="lw-list-label" width="150" name="dest_detail" title="目的地详细地址" titleCode="layout.tm_srm_shipping_advice_in_search.field.dest_detail"/>
         <field use="lw-list-label" width="120" name="dest_contact" title="联系人" titleCode="layout.tm_srm_shipping_advice_in_search.field.dest_contact"/>
