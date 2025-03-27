@@ -302,14 +302,6 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
                     _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
                 }
             }
-        }for (var j = 0; j < lines.length; j++) {
-            if (!_isNullOrEmpty(lines[j]._row_num)) {
-                if (_row_nums == null) {
-                    _row_nums = (lines[j]._row_num + 1);
-                }else {
-                    _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
-                }
-            }
             //明细校验
             logmsg("lines:"+lines[0].project_name)
             logmsg("lines:"+lines[0].qty)
@@ -345,7 +337,7 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
                 }
             }
             if (common.isNullOrEmpty(lines[j].dest_location_name)){
-                throw '收货地名称不能为空;'
+                //throw '收货地名称不能为空;'
             }else{
                 var check_list = common.arrayList();
                 if (!check_map[lines[j].dest_location_name]) {
@@ -396,12 +388,6 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
     }
     if (common.isNullOrEmpty(row.business_type)){
         throw '业务类型不能为空;'
-    }
-    if(row.business_type='销售业务'){
-        if (common.isNullOrEmpty(row.customer)){
-            throw '客户简称不能为空;'
-        }
-
     }
     if (common.isNullOrEmpty(row.order_type)){
         throw '订单类型不能为空;'

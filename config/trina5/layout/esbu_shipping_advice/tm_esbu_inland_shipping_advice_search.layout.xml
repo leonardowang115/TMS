@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_inland_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_inland_shipping_advice_query" pageLayout="tm_esbu_inland_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_esbu_inland_shipping_advice_search" title="储能国内发货通知" use="lw-search-layout" query="tm_esbu_inland_shipping_advice_query" pageLayout="tm_esbu_inland_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
         <button title="发放" use="lw-button-group">
             <button title="按通知发放" use="lw-button-group-item" event="action" action="esbuSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_esbu_inland_shipping_advice_search.refresh">
@@ -92,7 +92,7 @@
             </item>
         </lw-button-group>
     </toolbar>
-    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+    <list use="lw-list" index="true" editColumn="true" height="350" multiple="true" viewColumn="true" deleteColumn="false">
         <attribute name="selectedJs">
             <![CDATA[
             EventBus.$emit('line.refresh');
@@ -131,7 +131,7 @@
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
-                <field use="lw-list-label" name="shipping_advice_no" title="发货通知行号" titleCode="layout.tm_esbu_inland_shipping_advice_search.shipping_advice_no" width="100"/>
+                <field use="lw-list-label" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_esbu_inland_shipping_advice_search.shipping_advice_no" width="100"/>
                 <field use="lw-list-label" name="shipping_advice_line_no" title="发货通知行号" titleCode="layout.tm_esbu_inland_shipping_advice_search.shipping_advice_line_no" width="100"/>
                 <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_esbu_inland_shipping_advice_search.product_code" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_esbu_inland_shipping_advice_search.product_name" width="100"/>
