@@ -17,8 +17,12 @@ keyFields="order_no,pallet_number" loadData="true" >
                         }else{
                           totle +=1;
                         }
+                        if(row.delivery_mode =="自寄" && row.business_type !="调拨业务"){
+                          totle +=1;
+                        }
                       })
                     }
+                    console.log(totle)
                   if(totle==0){ret=true}
                   ret
                 ]]>
@@ -43,6 +47,9 @@ keyFields="order_no,pallet_number" loadData="true" >
                         }else{
                           totle +=1;
                         }
+                        if(row.delivery_mode =="自寄" && row.business_type !="调拨业务"){
+                          totle +=1;
+                        }
                       })
                     }
                   if(totle==0){ret=true}
@@ -59,6 +66,9 @@ keyFields="order_no,pallet_number" loadData="true" >
                         if ((row.st__shipment_no ==null || row.st__shipment_no =="") && row.business_type !="调拨业务") {
                           totle += 0;
                         }else{
+                          totle +=1;
+                        }
+                        if(row.delivery_mode =="自寄" && row.business_type !="调拨业务"){
                           totle +=1;
                         }
                       })

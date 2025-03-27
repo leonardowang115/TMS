@@ -468,7 +468,14 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
         if(shippList>0){
             var args =[item.pallet_number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.db", args, "默认内容"); 
-        }             
+        }     
+         //查询调拨是否已经生成自寄
+       var zjList =$.queryService.select("tm_srm_packing").eq("pallet_number", item.pallet_number)
+                                                                  .eq("delivery_mode","自寄").count();    
+        if(zjList>0){
+            var args =[item.pallet_number];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.zj", args, "默认内容"); 
+        }                                                          
         var shipmentNo = item.srm_shipment_no;
         if (!grouped[shipmentNo]) {
             grouped[shipmentNo] = { 
@@ -667,12 +674,19 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
     logger.info("===================开始执行》srm导入配载========================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
     var groupMap =common.hashMap();
+    var zjList =common.arrayList();//自寄数组
+    var dbList =common.arrayList();//调拨数组
     //对数据进行循环操作
     for (var i = 0; i < rows.length; i++) {
         var row=rows[i].header //头数据 
         logger.info("row==="+common.toJson(row))
-         //查询托盘对应的装箱资料数据
-         var dataM =$.queryService.select("tm_srm_packing_query").eq("pallet_number", row.pallet_number).eq("business_type",row.business_type_label).find();
+         //查询托盘对应的装箱资料数据：托盘+业务类型+订单类型+模式
+         var dataM =$.queryService.select("tm_srm_packing_query").eq("pallet_number", row.pallet_number).eq("order_type",row.order_type_label)
+                                                                               .eq("business_type",row.business_type_label).isNull("delivery_mode").find();
+        if(row.delivery_mode!="自寄" && row.delivery_mode!="调拨"){
+            var args= [row.delivery_mode];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.delivery_mode", args, "默认内容"); 
+        } 
          //根据运单号分组
        if(dataM!=null) {
             if(dataM.st__shipment_no){
@@ -689,22 +703,32 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
                 }
                 equipmentId=boxCar.get(0).id;
             }
-           
+            if(row.delivery_mode=="调拨" && (row.dest_location_id==null || row.dest_supplier_id==null)){
+                var args =[row.pallet_number];
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.delivery_mode_db", args, "默认内容");  
+             }
             var boxCode = row.st__box_code;
             var detailMap = common.hashMap();
                 detailMap.put("box_code",row.st__box_code);
                 detailMap.put("equipmentNo",row.equipment);
                 detailMap.put("equipmentId",equipmentId);
+                dataM.put("delivery_mode",row.delivery_mode);
+                dataM.put("dest_location_id",row.dest_location_id);//收货地址，填写的收货地址
+                dataM.put("dest_location_name",row.dest_location_name);
+                dataM.put("dest_location_description",row.dest_location_description);
+                dataM.put("dest_supplier_id",row.dest_supplier_id);//收货供应商
+                dataM.put("dest_supplier",row.dest_supplier);//
                 detailMap.putAll(dataM);
             if (!groupMap[boxCode]) {
                 groupMap[boxCode] = [];
             }
-            groupMap[boxCode].push(detailMap);       
+            groupMap[boxCode].push(detailMap); 
        }else{
           var args= [row.pallet_number];
          throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.empty", args, "默认内容"); 
        }  
     }  
+
     //根据车次信息分组之后,生成srm车次
     for (var key in groupMap) {
         var volume=0,weight=0,totleMaterial=0;
@@ -725,27 +749,8 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             volume += totalVolume;
             totleMaterial += totalMaterial;
         });
-        var Mid,shipmentNo;
-        //判断是否存在该车次信息:箱号唯一;20250117
-        /*var data =$.queryService.select("tm_srm_shipment").eq("box_code", key).eq("order_type",first.order_type).findAll();
-        if(data.size()>1){
-            var args =[key];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.only", args, "默认内容"); 
-        }
-        //判断该虚拟箱号是否已经发放
-        if(data.size()>0 && data.get(0).grant_status=="已发放"){
-            var args =[key];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.grant", args, "默认内容"); 
-        }
-       
-        if(data.size()>0){
-                stMap.put("total_weight",data.get(0).total_weight+weight);
-                stMap.put("volume_per_pallet",data.get(0).volume_per_pallet+volume);
-                stMap.put("plastic_packaging_material",data.get(0).plastic_packaging_material+totleMaterial);
-            $.queryService.createUpdate("tm_srm_shipment").set(stMap).eq("id", data.get(0).id).update();
-            Mid=data.get(0).id;//主键id
-            shipmentNo= data.get(0).shipment_no;
-        }else{ */           
+        //=======新增车次信息===========
+        var Mid,shipmentNo;          
             stMap.put("sale_notices_id",first.sale_notices_id);
             stMap.put("business_type",first.business_type);
             stMap.put("order_type",first.order_type);
@@ -766,24 +771,173 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
          $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
          Mid=stMap.id;//主键id
          shipmentNo=stMap.shipment_no
-      //  }
        //更新关联关系
        self.forEach(function(row){
-         /*1、自寄: 赋值新增一个发货通知和明细,模式为导入自寄，订单类型调整国内支架。自寄不能生成运输订单
-           2、调拨: 生成车次的同时，生成一个调拨单信息。生成调拨的时候，装箱点和装箱地址不能为空。
-           3、空: 只生成车次信息
-         */
         var smap=common.hashMap();
+           row.srm_shipment_id=Mid;
+           row.srm_shipment_no=shipmentNo;
+         if(row.equipmentNo!=null && row.equipmentNo!=""){
+             smap.put("equipment",row.equipmentNo);
+             smap.put("equipment_id",row.equipmentId);
+             row.put("equipment",row.equipmentNo);
+             row.put("equipment_id",row.equipmentId);
+          }
+          //自寄和调拨单生成
+          logger.info("row.delivery_mode=================="+row.delivery_mode)
+          if(row.delivery_mode=="自寄"){
+            zjList.add(row);
+          }else if(row.delivery_mode=="调拨"){
+            dbList.add(row);
+          }
             smap.put("srm_shipment_id",Mid);
             smap.put("srm_shipment_no",shipmentNo);
-            if(row.equipmentNo!=null && row.equipmentNo!=""){
-                smap.put("equipment",row.equipmentNo);
-                smap.put("equipment_id",row.equipmentId);
-            }
+            smap.put("delivery_mode",null);
             $.queryService.createUpdate("tm_srm_packing").set(smap).eq("id", row.id).update();
-        });
-    
+      });
    }
+     /*1、自寄: 赋值新增一个发货通知和明细,模式为导入自寄，订单类型调整国内支架。自寄不能生成运输订单
+       2、调拨: 生成车次的同时，生成一个调拨单信息。生成调拨的时候，装箱点和装箱地址不能为空。
+       3、空: 只生成车次信息
+     */
+     //================生成自寄单：根据托盘模式+发货通知分组生成新的单子=================
+     logger.info("=======开始生成自寄======")
+     var zjGpoupMap=common.hashMap();
+     zjList.forEach(function(zj){ 
+        var saleId = zj.sale_notices_id;
+        var map = common.hashMap();
+            map.putAll(zj);
+        if (!zjGpoupMap[saleId]) {
+            zjGpoupMap[saleId] = [];
+        }
+         zjGpoupMap[saleId].push(map);   
+     })
+     //循环生成自寄单
+     logger.info("zjGpoupMap==="+zjGpoupMap)
+     for (var key in zjGpoupMap) {
+        var rows = zjGpoupMap[key];
+        var onrOrder = zjGpoupMap[key][0];//获取第一条数据
+        //新增国内发货通知单，查询原单据发货通知
+        var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", onrOrder.sale_notices_id).find();
+        var newMap = common.hashMap();
+        adviceDate.id=null;
+        adviceDate.shipping_advice_no=null;
+        adviceDate.order_type="国内支架";
+        adviceDate.delivery_mode="自寄";
+        newMap.putAll(adviceDate);
+        //新增发货通知
+        $.queryService.insert('tm_srm_shipping_advice', newMap);
+        //新增明细
+        rows.forEach(function(row){ 
+            var linList = common.arrayList();//明细
+            var packId = row.id;
+            row.put("id",null);
+            row.put("sale_notices_id",newMap.id)
+            var map =common.hashMap();
+            map.putAll(row)
+             //插入托盘
+             $.queryService.insert("tm_srm_packing", map);  
+            //查询装箱资料料号明细，并插入
+            var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
+            linesList.forEach(function(line){
+                line.put("pack_information_id",map.id);
+                line.put("id",null);
+                linList.add(line);
+            });      
+            //批量插入明细
+           $.queryService.batchInsert('tm_srm_packing_line', linList);
+        });
+     }
+     logger.info("======开始生成调拨========")
+     //============================生成调拨================================
+     var dbGpoupMap=common.hashMap();
+     dbList.forEach(function(db){ 
+        var saleId = db.sale_notices_id;
+        var map = common.hashMap();
+            map.putAll(db);
+        if (!dbGpoupMap[saleId]) {
+            dbGpoupMap[saleId] = [];
+        }
+        dbGpoupMap[saleId].push(map);   
+     })
+      //生成调拨单
+      for (var key in dbGpoupMap) {
+         var rows = dbGpoupMap[key];
+         var onrOrder = dbGpoupMap[key][0];//获取第一条数据
+         //新增国内发货通知单，查询原单据发货通知
+         var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", onrOrder.sale_notices_id).find();
+         var newMap = common.hashMap();
+         adviceDate.id=null;
+         adviceDate.order_type="国内支架";
+         adviceDate.delivery_mode="调拨";
+         adviceDate.put("business_type","调拨业务");//业务变成调拨
+         adviceDate.put("shipping_method","1");//运输方式默认为陆运
+        //一个正常业务单子可以生成多个调拨单，即调拨单号不能重复。加上-1、-2区分
+        var shippingNo= adviceDate.shipping_advice_no;
+        var markList=$.queryService.select("tm_srm_shipping_advice").llike("shipping_advice_no", shippingNo+"-").orderBy("shipping_advice_no", "DESC").findAll("shipping_advice_no");
+        if (markList.length > 0) {
+            var markDate = markList[0].shipping_advice_no.toString().split('-');
+            var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+                rateMarkId = shippingNo+'-' + common.PrefixInteger(markIndex,2);
+            adviceDate.put("shipping_advice_no", rateMarkId);
+          }else {
+            adviceDate.put("shipping_advice_no", shippingNo+"-01");
+          }
+         //更新目的地 
+         adviceDate.put("dest_id",onrOrder.dest_location_id);//收货地址，填写的收货地址
+         adviceDate.put("dest_name",onrOrder.dest_location_name);
+         adviceDate.put("dest_detail",onrOrder.dest_location_description);
+         newMap.putAll(adviceDate);
+         //新增发货通知
+         $.queryService.insert('tm_srm_shipping_advice', newMap);
+         //新增明细
+         rows.forEach(function(row){ 
+               //查询调拨是否已经生成
+           var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).
+                                                       eq("business_type","调拨业务").eq("order_type","国内支架").count();
+            logger.info("adviceList================"+shippList)
+            if(shippList>0){
+            var args =[row.pallet_number];
+               throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.repeat", args, "默认内容");
+            }  
+            var packId = row.id;
+            //3、同时更新原托盘地址
+            var addMap =common.hashMap();
+            addMap.put("initial_address_id",row.source_location_id);//原始提货地址--方便查看
+            addMap.put("initial_address_name",row.source_location_name);
+            addMap.put("initial_address_destination",row.source_destination);
+            addMap.put("source_location_id",row.dest_location_id);//调拨地址
+            addMap.put("source_location_name",row.dest_location_name);
+            addMap.put("source_destination",row.dest_location_description);
+            addMap.put("supplier",row.dest_supplier);//调拨
+            addMap.put("initial_supplier",row.supplier);//原始供应商
+            $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("id", packId).update();
+            //4、插入对应托盘料号====
+            var linList = common.arrayList();//明细
+            var srmMap = common.hashMap();//头
+            row.put("order_type","国内支架");//国际变成国内
+            row.put("business_type","调拨业务");//业务变成调拨
+            row.put("sale_notices_id",newMap.id);
+            row.put("dest_location_id",row.dest_location_id);//收货地址，填写的收货地址
+            row.put("dest_location_name",row.dest_location_name);
+            row.put("dest_location_description",row.dest_location_description);
+            row.put("dest_supplier_id",row.dest_supplier_id);//收货供应商
+            row.put("dest_supplier",row.dest_supplier);//
+            row.put("id",null);
+            row.put("equipment",null);//车型箱型置为空
+            row.put("equipment_id",null);
+            srmMap.putAll(row);
+            $.queryService.insert("tm_srm_packing", srmMap); 
+            logger.info("srmMap.id=============="+srmMap.id)
+            //查询装箱资料料号明细，并插入
+            var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
+            linesList.forEach(function(line){
+                line.put("pack_information_id",srmMap.id);
+                line.put("id",null);
+                linList.add(line);
+            });
+            $.queryService.batchInsert("tm_srm_packing_line", linList);
+         });
+      }
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
@@ -1014,26 +1168,29 @@ actions.srm_advice_delete = function($, namespace, request, response) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.grant", args, "默认内容"); 
         }
          //判断调拨和车次信息
-         if(pat.business_type!="调拨业务"){
-            if(pat.srm_shipment_id!=null && pat.srm_shipment_id!=""){
+         if(pat.business_type!="调拨业务" && pat.delivery_mode!="自寄"){
+             if(pat.srm_shipment_id!=null && pat.srm_shipment_id!=""){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.shipment", args, "默认内容"); 
             }
            //更新接口字段：是否生成发货通知为空
            $.queryService.createUpdate("tm_pack_information").set("is_already", null).eq("pallet_number", pat.pallet_number).update();
         }else{
-            //如果等于调拨，则还原地址
-            var addMap =common.hashMap();
-                addMap.put("initial_address_id",null);//原始提货地址
-                addMap.put("initial_address_destination",null);//原始地址代码
-                addMap.put("initial_address_name",null);//原始地址名称
-                addMap.put("initial_supplier",null);//原始供应商
-                addMap.put("initial_supplier_id",null);//原始供应商ID
-                addMap.put("source_location_id",pat.source_location_id);//提货地址
-                addMap.put("source_destination",pat.source_destination);
-                addMap.put("source_location_name",pat.source_location_name);
-                addMap.put("supplier_id",pat.supplier_id);//供应商
-                addMap.put("supplier",pat.supplier);
-            $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", pat.pallet_number).ne("business_type",pat.business_type).update();
+            if(pat.business_type=="调拨业务"){
+                //如果等于调拨，则还原地址
+                var addMap =common.hashMap();
+                    addMap.put("initial_address_id",null);//原始提货地址
+                    addMap.put("initial_address_destination",null);//原始地址代码
+                    addMap.put("initial_address_name",null);//原始地址名称
+                    addMap.put("initial_supplier",null);//原始供应商
+                    addMap.put("initial_supplier_id",null);//原始供应商ID
+                    addMap.put("source_location_id",pat.source_location_id);//提货地址
+                    addMap.put("source_destination",pat.source_destination);
+                    addMap.put("source_location_name",pat.source_location_name);
+                    addMap.put("supplier_id",pat.supplier_id);//供应商
+                    addMap.put("supplier",pat.supplier);
+                $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", pat.pallet_number).ne("business_type",pat.business_type).update();
+            }
+           
         }
         //1、删除托盘明细  
         $.queryService.delete('tm_srm_packing_line').eq("pack_information_id", pat.id).execute();
