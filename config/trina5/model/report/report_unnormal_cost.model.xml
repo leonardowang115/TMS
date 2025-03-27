@@ -19,5 +19,6 @@
         <string name="settlement_stage" verboseName="结算状态" length="130"/>
         <string name="clearing_company" verboseName="结算公司" length="180"/>
         <string name="cost_center" verboseName="成本中心" length="130"/>
+        <string name="dest_location_province" verboseName="目的地省份" length="150"/>
     </fields>
 </model>

@@ -31,6 +31,7 @@
         <field name = "bill_date" 			title = "运单创建日期" 			use="lw-list-label" 	type="datetime"/>
         <field name = "cost_date" 			title = "费用创建日期" 			use="lw-list-label" 	type="datetime"/>
         <field name = "log_audit_date" 			title = "物流审核时间" 			use="lw-list-label" 	type="datetime"/>
+        <field name = "dest_location_province" 	title = "目的地省份" 	use="lw-list-label" />
 
     </list>
     <paging use="lw-paging" />
