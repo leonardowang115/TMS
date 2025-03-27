@@ -2414,7 +2414,47 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("warehouse_id",row.warehouse_id)
         insert_map.put("warehouse_name",row.warehouse_name)
         insert_map.put("warehouse_refer_code",row.warehouse_refer_code)
-
+        var other_shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",orrs[0].id).ne("shipment_no",shipment_no).findAll("id","shipment_no","shipment_type")
+        if(other_shipment_list.size()>0){
+            other_shipment_list.forEach(function (other_lane){
+                var other_lane_type_map=common.hashMap()
+                other_lane_type_map.putAll(insert_map)
+                other_lane_type_map.put("shipment_id",other_lane.id)
+                other_lane_type_map.put("shipment_no",other_lane.shipment_no)
+                if (other_lane.shipment_type=='3'){
+                    other_lane_type_map.put("source_location_id",ob.port_of_source_location_id)
+                    other_lane_type_map.put("dest_location_id",ob.port_of_dest_location_id)
+                }else if(other_lane.shipment_type=='4'){
+                    other_lane_type_map.put("source_location_id",ob.port_of_dest_location_id)
+                    other_lane_type_map.put("dest_location_id",row.dest_location_id)
+                }else if(other_lane.shipment_type=='2'){
+                    other_lane_type_map.put("source_location_id",row.source_location_id)
+                    other_lane_type_map.put("dest_location_id",ob.port_of_source_location_id)
+                }else{
+                    other_lane_type_map.put("source_location_id",row.source_location_id)
+                    other_lane_type_map.put("dest_location_id",row.dest_location_id)
+                }
+                if(!common.isNullOrEmpty(other_lane_type_map.source_location_id)){
+                    var location_list=$.queryService.select("md_location").eq("id",other_lane_type_map.source_location_id).findAll();
+                    other_lane_type_map.put("source_location_country",location_list[0].country)
+                    other_lane_type_map.put("source_location_name",location_list[0].name)
+                    other_lane_type_map.put("source_location_province",location_list[0].province)
+                    other_lane_type_map.put("source_location_city",location_list[0].city)
+                    other_lane_type_map.put("source_location_district",location_list[0].district)
+                    other_lane_type_map.put("source_location_description",location_list[0].description)
+                }
+                if(!common.isNullOrEmpty(other_lane_type_map.dest_location_id)){
+                    var location_list=$.queryService.select("md_location").eq("id",other_lane_type_map.dest_location_id).findAll();
+                    other_lane_type_map.put("dest_location_name",location_list[0].name)
+                    other_lane_type_map.put("dest_location_country",location_list[0].country)
+                    other_lane_type_map.put("dest_location_province",location_list[0].province)
+                    other_lane_type_map.put("dest_location_city",location_list[0].city)
+                    other_lane_type_map.put("dest_location_district",location_list[0].district)
+                    other_lane_type_map.put("dest_location_description",location_list[0].description)
+                }
+                shipment_line_list.add(other_lane_type_map)
+            })
+        }
         shipment_line_list.add(insert_map)
         //添加订单明细
         var orl_map=common.hashMap()
