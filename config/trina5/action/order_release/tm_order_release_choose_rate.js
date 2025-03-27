@@ -23,7 +23,7 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
             response.data = {
                 url: url
             }
-        }else if('TBU'.equals(row.execute_bu)){
+        }else if('TBU'.equals(row.execute_bu) || 'ESBU'.equals(row.execute_bu)){
                 //直接的使用单独的筛选费率页面
                 var order_release_id_str=''
                 rows.forEach(function (row){
@@ -183,7 +183,7 @@ actions.tm_inland_order_release_filter_rate = function($,namespace, request, res
 common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     logmsg("=====订单信息为"+common.toJson(order_release))
     if (common.isNullOrEmpty(order_release.early_pickup_date)){
-        throw '预计提货时间不能为空'
+        throw '要求提货时间不能为空'
     }
     if (!common.isNullOrEmpty(order_release.source_location_name)){
         var check_list = common.arrayList();

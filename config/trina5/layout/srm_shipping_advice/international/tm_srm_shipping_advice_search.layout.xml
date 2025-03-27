@@ -82,7 +82,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
                    <attribute name="copyFrom" value="name,id"></attribute>
                    <attribute name="copyTo" value="initial_supplier,initial_supplier_id"></attribute>
              </field>
-             <field colspan="20" name="initial_address_name" title="收货地址" labelWidth="90px"  use="lw-auto" api="md_transportation_query/auto" ignoreNameCheck="true" required="true"  titleCode="layout.tm_srm_shipping_advice_search.field.initial_address_name" queryFields="party_id" queryFieldsFrom="initial_supplier_id">
+             <field colspan="20" name="initial_address_name" title="收货地址" labelWidth="90px"  use="lw-auto" api="md_location_all/auto" ignoreNameCheck="true" required="true"  titleCode="layout.tm_srm_shipping_advice_search.field.initial_address_name" queryFields="party_id" queryFieldsFrom="initial_supplier_id">
                    <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
                    <attribute name="matchFields" value="code,name"/>
                    <attribute name="copyFrom" value="name,id,description"></attribute>

@@ -16,6 +16,7 @@ common.getMdLocationDataFrom4Sys = function($, locNameList){
         if (locNameList[i] == mdLocData1[j].name) {
           var map = common.hashMap();
           map.put("md_location_id", mdLocData1[j].id);
+          map.put("md_location_code", mdLocData1[j].code);
           map.put("md_location_name", mdLocData1[j].name);
           map.put("md_location_city", mdLocData1[j].city);
           map.put("md_location_district", mdLocData1[j].district);
@@ -57,6 +58,7 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
         if (portNameList[i] == mdLocPortData[j].original_name) {
           var map = common.hashMap();
           map.put("md_location_id", mdLocPortData[j].id);
+          map.put("md_location_code", mdLocPortData[j].code);
           map.put("md_location_name", mdLocPortData[j].name);
           map.put("md_location_city", mdLocPortData[j].city);
           map.put("md_location_district", mdLocPortData[j].district);
@@ -101,6 +103,7 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
               if (nameErrorPortList[i] == nameErrorPortNewDataList[j].full_name) {
                 var map = common.hashMap();
                 map.put("md_location_id", nameErrorPortNewDataList[j].id);
+                map.put("md_location_code", nameErrorPortNewDataList[j].code);
                 map.put("md_location_name", nameErrorPortNewDataList[j].name);
                 map.put("md_location_city", nameErrorPortNewDataList[j].city);
                 map.put("md_location_district", nameErrorPortNewDataList[j].district);
@@ -138,6 +141,7 @@ common.getMdLocationCityDataFrom4Sys = function($, cityNameList){
             if (mdCityDivision[j].name.indexOf(cityName) >= 0) {
               var map = common.hashMap();
               map.put("md_location_id", mdCityDivision[j].id);
+              map.put("md_location_code", mdCityDivision[j].code);
               map.put("md_location_name", mdCityDivision[j].name);
               map.put("md_location_country", mdCityDivision[j].country);
               map.put("md_location_province", mdCityDivision[j].province);

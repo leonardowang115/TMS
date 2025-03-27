@@ -641,7 +641,7 @@
 
          <lw-inner-search name="line2" title="出库结果明细" query="tm_tbu_order_pallet_query" keyFields="shipment_no,out_no" loadData="true" >
             <dataset name="line2" query="tm_tbu_order_pallet_query" master="true" dynamic="true">
-                <restriction shipment_id.in.1="!var a= $$.tm_zj_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
+                <restriction shipment_id.in.1="!var a= $$.tm_zj_inland_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
             </dataset>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipmentid">
                 <field use="lw-list-label" width="130" name="shipment_no" title="运单号" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.shipment_no"/>

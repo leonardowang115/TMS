@@ -1,7 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_esbu_inland_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_inland_shipping_advice_query" pageLayout="tm_esbu_inland_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
-        <!--        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\esbu_shipping_advice_batch_import" ></button>-->
+        <button title="发放" use="lw-button-group">
+            <button title="按通知发放" use="lw-button-group-item" event="action" action="esbuSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_esbu_inland_shipping_advice_search.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_esbu_inland_shipping_advice_search.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+            </button>
+            <button title="按数量发放" use="lw-button-group-item" event="action" action="esbuSaReleaseToObByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_esbu_inland_shipping_advice_search.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_esbu_inland_shipping_advice_search.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        linesData : $$.line.selection,
+                        selectAll : $$.line.selectAll
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+        </button>
+        <button title="取消发放" use="lw-button" event="action" action="esbuSaReleaseCancel" dialogSize="tiny" confirmMessage="确定取消发放？" afterActionEvents="tm_esbu_inland_shipping_advice_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_esbu_inland_shipping_advice_search.selection;
+                      if(rows.length > 0){
+                        rows.forEach(function(row) {
+                          if (row.status == 'partial_released' || row.status == 'released') {
+                            ena = true;
+                          }
+                        })
+                      }
+                      ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                    var aux = {
+                      linesData : $$.line.selection
+                    }
+                    aux;
+                ]]>
+            </attribute>
+        </button>
+
         <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
 
         <lw-button-group title="国内导入"  permission ="query/tm_esbu_inlamd_shipping_advice_query/import0" >
@@ -32,7 +99,7 @@
           ]]>
         </attribute>
         <field use="lw-list-label" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_esbu_inland_shipping_advice_search.shipping_advice_no" width="150"/>
-        <field use="lw-list-label" name="data_source" title="数据来源" titleCode="layout.tm_esbu_inland_shipping_advice_search.data_source" width="100"/>
+        <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.tm_esbu_inland_shipping_advice_search.data_source" width="100"/>
         <field use="lw-list-label" name="project_code" title="项目号" titleCode="layout.tm_esbu_inland_shipping_advice_search.project_code" width="100"/>
         <field use="lw-list-label" name="project_name" title="项目名称" titleCode="layout.tm_esbu_inland_shipping_advice_search.project_name" width="100"/>
         <field use="lw-list-label" name="customer" title="客户简称" titleCode="layout.tm_esbu_inland_shipping_advice_search.customer" width="100"/>

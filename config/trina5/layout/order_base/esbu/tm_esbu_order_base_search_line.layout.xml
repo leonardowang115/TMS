@@ -6,7 +6,7 @@
                 <restriction order_base_id.in.1="!console.log('1=====');var a= $$.tm_esbu_order_base_search_head.selection;console.log('2=====');var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
-                <button title="批量更新明细" titleCode="button.tm_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
+                <button title="批量更新明细" titleCode="button.tm_cmbu_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
                     <attribute name="enabledJs">
                         <![CDATA[
                           var ena = true;
@@ -18,8 +18,7 @@
                         ]]>
                     </attribute>
                 </button>
-                <button title="回退发货通知明细" titleCode="button.tm_order_base_search_line.tm_back_shipment_advice_lines" use="lw-button" event="action" action="tm_back_shipment_advice_lines" afterActionEvents="line1.refresh,tm_esbu_order_base_search_head.refresh"/>
-                <button title="批量更新结算公司" titleCode="button.tm_order_base_search_line.tm_batch_update_sp_lines_open" use="lw-button" event="action" action="tm_batch_update_sp_lines_open" afterActionEvents="">
+                <button title="批量更新账套等" titleCode="button.tm_cmbu_order_base_search_line.tm_batch_update_new_ac_set_open" use="lw-button" event="action" action="tm_batch_update_new_ac_set_open" dialogSize="small" afterActionEvents="" >
                     <attribute name="auxJs">
                         <![CDATA[
                           var aux = {
@@ -30,18 +29,6 @@
                         ]]>
                     </attribute>
                 </button>
-                <button title="批量更新账套" titleCode="button.tm_order_base_search_line.tm_batch_update_new_ac_set_open" use="lw-button" event="action" action="tm_batch_update_new_ac_set_open" dialogSize="small" afterActionEvents="" >
-                    <attribute name="auxJs">
-                        <![CDATA[
-                          var aux = {
-                            ob_list:$$.tm_esbu_order_base_search_head.selection,
-                            selectAll:$$.line1.selectAll
-                          }
-                          aux;
-                        ]]>
-                    </attribute>
-                </button>
-                <button title="添加至运单" titleCode="button.tm_order_base_search_line.tm_add_to_shipment_open" use="lw-button" event="action" action="tm_add_to_shipment_open" afterActionEvents=""/>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
                 <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
