@@ -28,8 +28,8 @@
         <string length="200" name="bl_no" titleCode="model.tm_bl_event.bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
         <string length="200" name="booking_no" titleCode="model.tm_bl_event.booking_no" nullable="true" primaryKey="false" verboseName="托书号/订舱号"/>
         <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date" titleCode="model.tm_bl_event.destination_port_free_date" nullable="true" primaryKey="false" verboseName="目的港免箱期"/>
-        <dateTime  name="estimated_pack_time" titleCode="model.tm_bl_event.estimated_pack_time" nullable="true" primaryKey="false" verboseName="预计装箱时间"/>        
-        <dateTime  name="etd" titleCode="model.tm_bl_event.etd" nullable="true" primaryKey="false" verboseName="预计开船时间"/>        
+        <dateTime  name="estimated_pack_time" titleCode="model.tm_bl_event.estimated_pack_time" nullable="true" primaryKey="false" verboseName="预计装箱时间"/>
+        <dateTime  name="etd" titleCode="model.tm_bl_event.etd" nullable="true" primaryKey="false" verboseName="预计开船时间"/>
         <dateTime  name="m_atd" titleCode="model.tm_bl_event.m_atd" nullable="true" primaryKey="false" verboseName="实际开船时间"/>
         <dateTime  name="eta" titleCode="model.tm_bl_event.eta" nullable="true" primaryKey="false" verboseName="预计到港时间"/>
         <dateTime  name="actual_arrive_port_time" titleCode="model.tm_bl_event.actual_arrive_port_time" nullable="true" primaryKey="false" verboseName="实际到港时间"/>
@@ -53,10 +53,10 @@
         <dateTime name="back_empty_box_time" titleCode="model.tm_bl_event.back_empty_box_time" nullable="true" primaryKey="false" verboseName="还空箱时间"/>
         <dateTime name="arrive_customer_time" titleCode="model.tm_bl_event.arrive_customer_time" nullable="true" primaryKey="false" verboseName="到达客户时间"/>
         <dateTime name="customer_sign_time" titleCode="model.tm_bl_event.customer_sign_time" nullable="true" primaryKey="false" verboseName="客户签收时间"/>
-        <string length="200" name="remark" titleCode="model.tm_bl_event.remark" nullable="true" primaryKey="false" verboseName="备注"/>
+        <string length="1000" name="remark" titleCode="model.tm_bl_event.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <string length="200" name="identify" titleCode="model.tm_bl_event.identify" nullable="true" primaryKey="false" verboseName="身份验证"/>
         <dateTime name="event_received_date" titleCode="model.tm_bl_event.event_received_date" nullable="true" primaryKey="false" verboseName="事件时间"/>
-        <string length="200" name="image" titleCode="model.tm_bl_event.image" nullable="true" primaryKey="false" verboseName="图片附件"/>
+        <string length="4000" name="image" titleCode="model.tm_bl_event.image" nullable="true" primaryKey="false" verboseName="图片附件"/>
         <dateTime name="early_pickup_date" titleCode="model.tm_bl_event.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
         <dateTime name="require_etd" titleCode="model.tm_bl_event.require_etd" nullable="true" primaryKey="false" verboseName="要求ETD"/>
         <dateTime name="require_eta" titleCode="model.tm_bl_event.require_eta" nullable="true" primaryKey="false" verboseName="要求ETA"/>
