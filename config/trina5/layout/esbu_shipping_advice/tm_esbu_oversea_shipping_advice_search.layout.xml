@@ -1,7 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_oversea_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_oversea_shipping_advice_query" pageLayout="tm_esbu_oversea_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
-        <!--        <button title="导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\esbu_shipping_advice_batch_import" ></button>-->
+        <button title="发放" use="lw-button-group">
+            <button title="按通知发放" use="lw-button-group-item" event="action" action="esbuSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_oversea_shipping_advice_search.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_oversea_shipping_advice_search.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+            </button>
+            <button title="按数量发放" use="lw-button-group-item" event="action" action="esbuSaReleaseToObByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_oversea_shipping_advice_search.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_oversea_shipping_advice_search.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        linesData : $$.line.selection,
+                        selectAll : $$.line.selectAll
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+        </button>
+        <button title="取消发放" use="lw-button" event="action" action="esbuSaReleaseCancel" dialogSize="tiny" confirmMessage="确定取消发放？" afterActionEvents="tm_oversea_shipping_advice_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_oversea_shipping_advice_search.selection;
+                      if(rows.length > 0){
+                        rows.forEach(function(row) {
+                          if (row.status == 'partial_released' || row.status == 'released') {
+                            ena = true;
+                          }
+                        })
+                      }
+                      ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                    var aux = {
+                      linesData : $$.line.selection
+                    }
+                    aux;
+                ]]>
+            </attribute>
+        </button>
         <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
         <lw-button-group title="国际导入"  permission ="query/tm_esbu_oversea_shipping_advice_query/import0" >
             <item title="国内项目模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
@@ -63,8 +129,8 @@
                 <field use="lw-list-label" name="module_type" title="型号" titleCode="layout.tm_oversea_ishipping_advice_search.module_type" width="100"/>
                 <field use="lw-list-label" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_oversea_ishipping_advice_search.weight_per_pallet" width="100"/>
                 <field use="lw-list-label" name="qty" title="件数" titleCode="layout.tm_oversea_ishipping_advice_search.qty" width="100"/>
-                <field use="lw-list-label" width="200" name="released_qty" title="已发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.released_qty" ignoreNameCheck="true"/>
-                <field use="lw-list-number" width="200" name="unreleased_qty" title="发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.unreleased_qty" ignoreNameCheck="true" enabledJs="true" required="true"/>
+                <field use="lw-list-label" width="200" name="released_qty" title="已发放数量" titleCode="layout.tm_oversea_shipping_advice_search.released_qty" ignoreNameCheck="true"/>
+                <field use="lw-list-number" width="200" name="unreleased_qty" title="发放数量" titleCode="layout.tm_oversea_shipping_advice_search.unreleased_qty" ignoreNameCheck="true" enabledJs="true" required="true"/>
                 <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_oversea_ishipping_advice_search.source_location_name" width="100"/>
                 <field use="lw-list-label" name="source_location_description" title="发货地地址" titleCode="layout.tm_oversea_ishipping_advice_search.source_location_description" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="source_location_contact" title="发货联系人" titleCode="layout.tm_oversea_ishipping_advice_search.source_location_contact" width="150"/>
