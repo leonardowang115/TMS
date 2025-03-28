@@ -27,7 +27,9 @@
         <string decimalPlaces="0" length="200" name="remark" titleCode="model.tm_esbu_shipping_advice.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <string decimalPlaces="0" length="200" name="sales_area" titleCode="model.tm_esbu_shipping_advice.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
         <string decimalPlaces="0" length="200" name="inco_term" titleCode="model.tm_esbu_shipping_advice.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
+        <string decimalPlaces="0" length="200" name="port_of_source_location_id"  titleCode="model.tm_esbu_shipping_advice.port_of_source_location_id" nullable="true" primaryKey="false" verboseName="起运港id"/>
         <string decimalPlaces="0" length="200" name="port_of_source_location_name"  titleCode="model.tm_esbu_shipping_advice.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港"/>
+        <string decimalPlaces="0" length="200" name="port_of_dest_location_id" titleCode="model.tm_esbu_shipping_advice.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="目的港id"/>
         <string decimalPlaces="0" length="200" name="port_of_dest_location_name" titleCode="model.tm_esbu_shipping_advice.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
         <string decimalPlaces="0" length="200" name="sales_path" titleCode="model.tm_esbu_shipping_advice.sales_path" nullable="true" primaryKey="false" verboseName="销售路径"/>
         <decimal decimalPlaces="0" maxDigits="15" name="released_qty" titleCode="model.tm_esbu_shipping_advice.released_qty" nullable="true" primaryKey="false" verboseName="已发放数量"/>
