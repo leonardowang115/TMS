@@ -325,7 +325,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
     var stMap = common.hashMap();
     var volume=0,weight=0,totleMaterial=0;
-    //var palletNumberNo = $.businessNumberService.generateByCode("srmboxCode"); //获取车次业务编号
+
      //===循环处理提交记录====
      rows.forEach(function(row){
         if(row.srm_shipment_id!=null && row.srm_shipment_id!=""){

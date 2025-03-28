@@ -69,8 +69,14 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("cPhone1",customers.size()>0?customers.get(0).contant__phone:"");//接收方电话
             map.put("cAddress1",row.dest_location_description);//收货地址
         //托盘下的物料相关维度
-        //物料行号截取后面五位数
-          map.put("externlineno2",line.line_id);//物料行号
+        //调整: hss 20240328 曹龙要求调整截取行号后面5位数
+         var lineIds;
+          if(!common.isNullOrEmptyNew(line.line_id)){
+            var index = line.line_id.lastIndexOf('-');
+            lineIds = index !== -1 ? line.line_id.substring(index + 1) : line.line_id;
+          }
+          logger.info("lineIds=="+lineIds);
+          map.put("externlineno2",lineIds);//物料行号
           map.put("sku",line.product_name);//料号
           map.put("cPartno",line.item_goods);//零件号
           map.put("cSpecations",line.packing_specification);//规格
