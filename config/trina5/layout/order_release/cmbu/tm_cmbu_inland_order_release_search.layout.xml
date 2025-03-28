@@ -300,7 +300,10 @@
         <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_inland_order_release_search.field.budget_number"/>
         <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_cmbu_inland_order_release_search.field.carrier"/>
         <field use="lw-list-label" width="120" name="goods_info" title="货物信息" titleCode="layout.tm_cmbu_inland_order_release_search.field.goods_info"/>
-        <field use="lw-list-label" width="120" name="pallets" title="托数" titleCode="layout.tm_cmbu_inland_order_release_search.field.pallets"/>
+        <field use="lw-list-label" width="120" name="pallets" title="总托数" titleCode="layout.tm_cmbu_inland_order_release_search.field.pallets"/>
+        <field use="lw-list-label" width="120" name="qty" title="总片数" titleCode="layout.tm_cmbu_inland_order_release_search.field.qty"/>
+        <field use="lw-list-label" width="120" name="power" title="总功率" titleCode="layout.tm_cmbu_inland_order_release_search.field.power"/>
+
         <field use="lw-list-label" width="120" name="qty_per_pallets" title="单托数量" titleCode="layout.tm_cmbu_inland_order_release_search.field.qty_per_pallets"/>
         <field use="lw-list-label" width="120" name="weight_per_pallets" title="单拖重量(kg)" titleCode="layout.tm_cmbu_inland_order_release_search.field.weight_per_pallets"/>
         <field use="lw-list-label" width="120" name="volume_per_pallets" title="单拖体积(m³)" titleCode="layout.tm_cmbu_inland_order_release_search.field.volume_per_pallets"/>
