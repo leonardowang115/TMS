@@ -45,7 +45,8 @@ actions.scpSaReleaseToObByLot = function($,namespace, request, response) {
                 var total_map = common.scpCreateOrderBaseLine($,linesData,order_base_no,row.order_type,row.customer,row.shipping_advice_refer_id);
                 // 5、更新基础订单头的总功率和总片数
                 var total_mw = scpStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
-                $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
+                $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("pallets",total_map.totle_pallets)
+                      .set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
             }else {
                 //国内发货通知-直接生成运输订单
                 if (check_term_map_length > 1) {
@@ -57,7 +58,7 @@ actions.scpSaReleaseToObByLot = function($,namespace, request, response) {
                 var total_map = common.scpCreateOrderReleaseLine($,linesData,order_no,row.order_type,row.customer);
                 // 5、更新运输订单头的总功率和总片数
                 var total_mw = scpStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
-                $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).set("shipping_advice_refer_id",total_map.shipping_advice_refer_id).update();
+                $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("power",total_map.total_power_count).set("pallets",total_map.totle_pallets).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).set("shipping_advice_refer_id",total_map.shipping_advice_refer_id).update();
             }
 
         }else {
@@ -165,6 +166,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
     }
     var total_power_count = 0;
     var total_qty_count = 0;
+    var totle_pallets=0;
     //定义总重量总体积和存放基础订单明细的产品list
     var type_list=common.arrayList()
     var total_free_qty_count = 0;  //总免费片数
@@ -300,7 +302,8 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("unreleased_pallets",linesData[i].unreleased_pallets)  //未发放托盘数-发放托盘数
         order_base_line_map.put("released_pallets",0)  //已发放托盘数-0
         order_base_line_map.put("single_left_piece",linesData[i].single_left_piece)  //单托剩余片数-单托剩余片数
-
+       //hss 20250328 增加托盘数量
+       totle_pallets = totle_pallets + parseInt(linesData[i].unreleased_pallets);
         // 23-02-09 gaoyang 明细增加始发地、目的地、始发港(发放后手动填写)、目的港
         order_base_line_map.put("port_of_dest_location_id",linesData[i].port_of_dest_location_id)  //目的港id--港口
         order_base_line_map.put("source_location_id",linesData[i].reservoir_area_id)  //始发地id--库区
@@ -371,6 +374,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
     map.put("exw_code",exw_code);
     map.put("total_weight",weight_volume_map.total_weight);
     map.put("total_volume",weight_volume_map.total_volume);
+    map.put("totle_pallets",totle_pallets);
     return map;
 }
 // 根据产品列表计算总重量和总体积

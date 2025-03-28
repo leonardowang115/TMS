@@ -67,7 +67,6 @@ common.sign_image_to_ocr = function ($, row) {
          logger.info("code===:"+parts[1]);
          var doc = $.documentService.get(parts[1]);
          if (doc == null) {
-            // httpResponse.setStatus(Java.type("javax.servlet.http.HttpServletResponse").SC_NOT_FOUND);
             throw "数据中不含图片信息，请检查数据"
          }
          var bytes = doc.getBytes();
@@ -77,9 +76,7 @@ common.sign_image_to_ocr = function ($, row) {
          ocrMap.put("Content",bytes);//图片二进制流
          ocrMap.put("channelCode","custom");//渠道,固定custom
          var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "sign_image_to_ocr", ocrMap);
-        /*var response = common.httpRequest.post("http://10.180.71.82/service/ocr").header("token", row.token)
-            .form("appKey",appKey).form("type","OutboundOrder").form("Content",bytes).form("channelCode","custom")
-            .contentType("application/json", "UTF-8").timeout(15000).send();*/
+         //返回参数
          logger.info("result==:"+result);
          result= JSON.parse(result);
          if(result.bizmsg=="SUCCESS"){
