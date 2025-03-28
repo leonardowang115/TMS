@@ -954,7 +954,6 @@ actions.tmShipmentCheck = function($,namespace,request,response){
         // 检查是否存在未审核完成的费用明细
         var cost_check1 = $.queryService.select("tm_settlement_cost")
             .eq("shipment_no", rows[i].shipment_no)
-            .eq("execute_bu","TBU")
             .eq("audit_status", "TRINA.SH_FIN_APPROVED")
             .isNull("checkbook")
             .ne("cost",0)
@@ -974,7 +973,6 @@ actions.tmShipmentCheck = function($,namespace,request,response){
     }
     $.queryService.createUpdate("tm_settlement_cost")
         .in("shipment_no",shipment_no_list)
-        .eq("execute_bu","TBU")
         .eq("audit_status", "TRINA.SH_FIN_APPROVED")
         .isNull("checkbook")
         .ne("cost",0)
@@ -983,7 +981,7 @@ actions.tmShipmentCheck = function($,namespace,request,response){
 
     /*调用生成对账单方法*/
     //$.jdbcTemplate.update("call tms_checkbook_create(" +cb_version+ ",'支架','"+ userName +"')")
-
+    //common.tm_checkbook_create($,)
     if (message == '') {
         response.code = 'none';
         response.message = $.getProject().getMessageSourceAccessor().getMessage("common.message.success");

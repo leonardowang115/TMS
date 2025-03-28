@@ -22,7 +22,7 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
                 if (_row_nums == null) {
                     _row_nums = (lines[j]._row_num + 1);
                 }else {
-                    _row_nums = _row_nums + '/' + (line[j]._row_num + 1);
+                    _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
                 }
             }
             //明细校验
@@ -71,7 +71,7 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
                 check_list = check_map[lines[j].dest_location_name];
                 var check_flag = true;
                 for (var n = 0; n < check_list.length; n++) {
-                    if (check_list[n].name == lines[j].dest_location_phone) {
+                    if (check_list[n].name == lines[j].dest_location_name) {
                         lines[j].dest_location_id=check_list[n].id
                         lines[j].dest_location_name=check_list[n].name
                         lines[j].dest_location_description=check_list[n].description
@@ -97,7 +97,7 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
             try {
                 insert_map.put("header",row)
                 var line_map=common.hashMap()
-                line_map.put("rows",line)
+                line_map.put("rows",lines)
                 insert_map.put("line",line_map)
                 logmsg("导入之前的数据为"+common.toJson(insert_map))
                 $.queryService.insert("tm_esbu_shipping_advice_query", insert_map)
@@ -215,7 +215,7 @@ actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
                 check_list = check_map[lines[j].dest_location_name];
                 var check_flag = true;
                 for (var n = 0; n < check_list.length; n++) {
-                    if (check_list[n].name == lines[j].dest_location_phone) {
+                    if (check_list[n].name == lines[j].dest_location_name) {
                         lines[j].dest_location_id=check_list[n].id
                         lines[j].dest_location_name=check_list[n].name
                         lines[j].dest_location_description=check_list[n].description
@@ -292,16 +292,9 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
         row.esbu_shipping_advice_no=$.businessNumberService.generateByCode("esbu_shipping_advice_no");
         lines=rows[i].line.rows //明细数据
         logmsg("lines:"+lines)
+        var check_map=common.hashMap()
         var _row_nums = null;
         for (var j = 0; j < lines.length; j++) {
-            if (!_isNullOrEmpty(lines[j]._row_num)) {
-                if (_row_nums == null) {
-                    _row_nums = (lines[j]._row_num + 1);
-                }else {
-                    _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
-                }
-            }
-        }for (var j = 0; j < lines.length; j++) {
             if (!_isNullOrEmpty(lines[j]._row_num)) {
                 if (_row_nums == null) {
                     _row_nums = (lines[j]._row_num + 1);
@@ -344,7 +337,7 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
                 }
             }
             if (common.isNullOrEmpty(lines[j].dest_location_name)){
-                throw '收货地名称不能为空;'
+                //throw '收货地名称不能为空;'
             }else{
                 var check_list = common.arrayList();
                 if (!check_map[lines[j].dest_location_name]) {
@@ -395,12 +388,6 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
     }
     if (common.isNullOrEmpty(row.business_type)){
         throw '业务类型不能为空;'
-    }
-    if(row.business_type='销售业务'){
-        if (common.isNullOrEmpty(row.customer)){
-            throw '客户简称不能为空;'
-        }
-
     }
     if (common.isNullOrEmpty(row.order_type)){
         throw '订单类型不能为空;'

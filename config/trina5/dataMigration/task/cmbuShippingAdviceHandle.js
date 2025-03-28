@@ -44,6 +44,11 @@ tasks.getCmbuShippingAdvice4Datas = function($, taskContext, args){
     tmScpShippingAdviceInsertMap.put("status",selectDatas[i].status);//状态
     tmScpShippingAdviceInsertMap.put("order_type",selectDatas[i].order_type.replace("海外","国际"));//订单类型
     tmScpShippingAdviceInsertMap.put("sales_area",selectDatas[i].sales_area);//销售区域
+    if (!common.isNullOrEmpty(selectDatas[i].sales_area) && selectDatas[i].sales_area.indexOf("RMA")>=0) {
+      tmScpShippingAdviceInsertMap.put("business_type", "RMA业务");//业务类型
+    }else {
+      tmScpShippingAdviceInsertMap.put("business_type", "销售业务");//业务类型
+    }
     tmScpShippingAdviceInsertMap.put("power",selectDatas[i].power);//总功率
     tmScpShippingAdviceInsertMap.put("qty",selectDatas[i].qty);//总片数
     tmScpShippingAdviceInsertMap.put("data_source",selectDatas[i].data_source);//数据来源

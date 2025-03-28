@@ -49,6 +49,8 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier, type, detail
     logger.info("sendMap============"+common.toJson(sendMap));
    
     var result = $.getSpringBean("AdapterProtocolService").output("", "sign_result_to_wms", sendMap); 
+    logger.info("result============"+common.toJson(result));
+
     result= JSON.parse(result);
     if(result.code==200){
       signList.forEach(function(self){ 
@@ -65,17 +67,16 @@ common.sign_result_to_wms = function ($,  signList, syncIdentifier, type, detail
       })
     }
      //调用过公共日志接口方法
-    common.insertInterfaceLogCommon ($,"tm_interface_log","sign_result_to_wms","TMS签收结果下发WMS接口", common.toJson(sendMap), result, "WMS")
+    common.insertInterfaceLogCommon ($,"tm_interface_log","sign_result_to_wms","TBU-签收结果下发WMS接口", common.toJson(sendMap), result, "WMS")
     return result; 
 }
 
 
 //测试接口按钮
-actions.sign_result_to_wms_test = function($, namespace, request, response) {
+actions.sign_result_to_wms_ac = function($, namespace, request, response) {
   var queryService = $.getQueryService()
   var actionData = request.body;
   var rows = actionData.selectedRows;
-
   //===循环处理车次信息====
   common.sign_result_to_wms($, rows, "I");
 }

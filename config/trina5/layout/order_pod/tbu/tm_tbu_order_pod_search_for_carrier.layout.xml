@@ -6,7 +6,7 @@
         </fields>
     </dataset>
     <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
-        <button title="签收下发WMS" use="lw-button" event="action" action="sign_result_to_wms_test" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true"  afterActionEvents="tm_tbu_order_pod_search_for_carrier.refresh" />
+        <button title="签收下发WMS" use="lw-button" event="action" action="sign_result_to_wms_ac" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true"  afterActionEvents="tm_tbu_order_pod_search_for_carrier.refresh" />
         <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_tbu_order_pod_search_for_carrier.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[

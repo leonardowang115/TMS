@@ -17,8 +17,12 @@ keyFields="order_no,pallet_number" loadData="true" >
                         }else{
                           totle +=1;
                         }
+                        if(row.delivery_mode =="自寄" && row.business_type !="调拨业务"){
+                          totle +=1;
+                        }
                       })
                     }
+                    console.log(totle)
                   if(totle==0){ret=true}
                   ret
                 ]]>
@@ -43,6 +47,9 @@ keyFields="order_no,pallet_number" loadData="true" >
                         }else{
                           totle +=1;
                         }
+                        if(row.delivery_mode =="自寄" && row.business_type !="调拨业务"){
+                          totle +=1;
+                        }
                       })
                     }
                   if(totle==0){ret=true}
@@ -59,6 +66,9 @@ keyFields="order_no,pallet_number" loadData="true" >
                         if ((row.st__shipment_no ==null || row.st__shipment_no =="") && row.business_type !="调拨业务") {
                           totle += 0;
                         }else{
+                          totle +=1;
+                        }
+                        if(row.delivery_mode =="自寄" && row.business_type !="调拨业务"){
                           totle +=1;
                         }
                       })
@@ -84,8 +94,6 @@ keyFields="order_no,pallet_number" loadData="true" >
                         }
                       })
                     }
-                    console.log("1111")
-                    console.log(totle)
                   if(totle==0){ret=true}
                   ret
                 ]]>
@@ -160,6 +168,7 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="120" name="cost_center" title="成本中心" titleCode="layout.tm_srm_packing_in_search.field.cost_center"/>
         <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_srm_packing_in_search.field.budget_number"/> 
         <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_srm_packing_in_search.field.sales_route"/>
+        <field use="lw-list-label" width="120" name="delivery_mode" title="模式" titleCode="layout.tm_srm_packing_in_search.field.delivery_mode"/>
         <field use="lw-list-label" width="120" name="package_type" title="包装类型" titleCode="layout.tm_srm_packing_in_search.field.package_type"/>
          <field use="lw-list-label" width="110" name="qty" title="件数" titleCode="layout.tm_srm_packing_in_search.field.qty"/>
         <field use="lw-list-label" width="110" name="total_weight" title="毛重/按件(kg)" titleCode="layout.tm_srm_packing_in_search.field.total_weight"/>
