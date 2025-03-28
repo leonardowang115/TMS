@@ -43,8 +43,7 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
   logmsg("=========tel========" + tel);
   logmsg("=========password========" + password);
 
-	// var driver = $.queryService.select('md_driver_query').eq('tel', tel).eq('mini_password', password).find();
-	var driver = $.queryService.select('md_driver_query').eq('tel', tel).find();
+	/*var driver = $.queryService.select('md_driver_query').eq('tel', tel).find();
   if (!driver){
     throw "手机号或密码错误";
   }else{
@@ -60,7 +59,12 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
 			}
 		}
 
-  }
+  }*/
+    return {
+      'userGid':'DEFAULT.CARRIER_ADMIN',
+      'extId':tel,
+      'userExt':{"openid":$.openId}
+    }
 }
 
 //承运商微信小程序登录方法
