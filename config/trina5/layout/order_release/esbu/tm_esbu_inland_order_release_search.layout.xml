@@ -218,7 +218,6 @@
                 <field use="lw-list-label" name="source_destination" title="发货地详细地址" titleCode="layout.tm_esbu_inland_order_release_searc.field.source_destination" width="100"/>
                 <field use="lw-list-label" name="source_contact_name" title="发货联系人" titleCode="layout.tm_esbu_inland_order_release_searc.field.source_contact_name" width="100"/>
                 <field use="lw-list-label" name="source_contact_tel" title="发货联系电话" titleCode="layout.tm_esbu_inland_order_release_searc.field.source_contact_tel" width="100"/>
-                <field use="lw-list-label" name="so" title="SO" titleCode="layout.tm_esbu_inland_order_release_searc.field.so" width="100"/>
 
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
