@@ -392,6 +392,20 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
     if (common.isNullOrEmpty(row.order_type)){
         throw '订单类型不能为空;'
     }
+    var source_port_check = $.queryService.select("md_port_query").and("upper(name)='" + row.port_of_source_location_name.toUpperCase() + "'").findAll("id","name");
+    if(source_port_check.size() <= 0){
+        throw '系统中不存在的港口:'+row.port_of_source_location_name
+    }else {
+        row.port_of_source_location_id = source_port_check[0].id;
+        row.port_of_source_location_name = source_port_check[0].name;
+    }
+    var dest_port_check = $.queryService.select("md_port_query").and("upper(name)='" + row.port_of_dest_location_name.toUpperCase() + "'").findAll("id","name");
+    if(dest_port_check.size() <= 0){
+        throw '系统中不存在的港口:'+row.port_of_dest_location_name
+    }else {
+        row.port_of_dest_location_id= dest_port_check[0].id;
+        row.port_of_dest_location_name = dest_port_check[0].name;
+    }
     if (!common.isNullOrEmpty(message)) {
         //response.message = message
         //response.messageType = 'error'

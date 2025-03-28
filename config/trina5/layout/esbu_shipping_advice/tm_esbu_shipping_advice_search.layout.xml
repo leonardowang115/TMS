@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_shipping_advice_query" pageLayout="tm_esbu_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_esbu_shipping_advice_search" title="储能发货通知" use="lw-search-layout" query="tm_esbu_shipping_advice_query" pageLayout="tm_esbu_shipping_advice_page" keyFields="shipping_advice_no" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
         <button title="发放" use="lw-button-group">
             <button title="按通知发放" use="lw-button-group-item" event="action" action="esbuSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_esbu_shipping_advice_search.refresh">
