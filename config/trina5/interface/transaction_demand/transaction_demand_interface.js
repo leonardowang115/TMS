@@ -41,7 +41,7 @@ common.build_transaction_demand_information = function($,datas){
                 "executeBu",data.execute_bu, //执行BU
                 "totalRecruitmentAmount",data.total_recruitment_amount, //合计招标量
                 "transportType",data.transportation_type, //运输类型
-                "transportationRequirements ",data.transportation_requirements, //运输要求
+                "transportationRequirements",data.transportation_requirements, //运输要求
                 "channel",data.channel, //销售类型
                 "isAttachment",data.is_attachment_bidding, //是否附件招标
                 "projectCode",data.project_id, //项目代码
@@ -64,7 +64,7 @@ common.build_transaction_demand_information = function($,datas){
                 "executeBu",data.execute_bu, //执行BU
                 "totalRecruitmentAmount",data.total_recruitment_amount, //合计招标量
                 "transportType",data.transportation_type, //运输类型
-                "transportationRequirements ",data.transportation_requirements, //运输要求
+                "transportationRequirements",data.transportation_requirements, //运输要求
                 "channel",data.channel, //销售类型
                 "isAttachment",data.is_attachment_bidding, //是否附件招标
                 "projectCode",data.project_id, //项目代码
@@ -113,7 +113,7 @@ function create_transaction_demand_lines($,lines) {
         map.put("lineId",line.id)//明细行ID
         map.put("lineNo",line.transaction_demand_line_no)//行号
         map.put("sourceLocationCode",sourceLocationCode[0].code)//运力需求单号
-        map.put("sourceLocationId ",sourceLocationCode[0].id)//起始地ID
+        map.put("sourceLocationId",sourceLocationCode[0].id)//起始地ID
         map.put("sourceLocationName",line.source_location_name)//起始地
         map.put("sourceLocationDescription",line.source_location_description)//起始地详细地址
         map.put("productName",line.product_name)//货物名称

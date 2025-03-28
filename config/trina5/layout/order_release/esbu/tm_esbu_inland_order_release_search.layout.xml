@@ -177,12 +177,12 @@
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line" title="运输订单明细" query="tm_order_release_line_query" keyFields="order_line_no" loadData="true">
             <dataset name="line" query="tm_order_release_line_query" master="true" dynamic="true">
-                <restriction order_release_id.in.1="!var a= $$.tm_esbu_inland_order_release_searc.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+                <restriction order_release_id.in.1="!var a= $$.tm_esbu_inland_order_release_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
-                <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_esbu_inland_order_release_searc.field.order_line_no" width="100"/>
+                <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_esbu_inland_order_release_searc.field.order_line_no" width="130"/>
                 <field use="lw-list-label" name="product_code" title="料号" titleCode="layout.tm_esbu_inland_order_release_searc.field.product_code" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_esbu_inland_order_release_searc.field.product_name" width="100"/>
                 <!--                <field use="lw-list-label" name="product_name" title="包装规格" titleCode="layout.tm_esbu_inland_order_release_searc.field.product_name" width="100"/>-->
