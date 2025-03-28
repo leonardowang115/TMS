@@ -49,6 +49,13 @@
                     </attribute>
                 </field>
                 <field use="lw-list-label" width="120" name="released_qty" title="已发放数量" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="source_location_name" title="费率始发地" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="source_location_province" title="始发地省份" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="source_location_city" title="始发地城市" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="dest_location_name" title="目的地" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="dest_location_province" title="目的地省份" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="dest_location_city" title="目的地城市" ignoreNameCheck="true"/>
+
                 <field use="lw-list-label" width="120" name="so" title="SO" ignoreNameCheck="true"/>
 
             </list>
