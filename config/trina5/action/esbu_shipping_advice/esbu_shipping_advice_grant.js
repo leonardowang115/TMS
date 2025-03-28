@@ -83,9 +83,9 @@ common.esbuCreateOrderBase=function ($,head,line) {
     order_base_map.put("order_type",head.order_type);  //订单类型
     order_base_map.put("channel",head.channel);  //销售类型
     order_base_map.put("sales_area",head.sales_area); //销售区域
-    order_base_map.put("inco_term",line.inco_term);  //贸易条款
+    order_base_map.put("inco_term",head.inco_term);  //贸易条款
     order_base_map.put("released_qty",0);  //已发放数量--0
-    order_base_map.put("transport_mode",line.transport_mode); //运输方式
+    order_base_map.put("transport_mode",head.transport_mode); //运输方式
     order_base_map.put("business_type",head.business_type); //业务类型
     order_base_map.put("source_location_id",line.source_location_id);  //始发地
     order_base_map.put("dest_location_id",line.dest_location_id);  //目的地
