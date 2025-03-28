@@ -981,7 +981,7 @@ actions.tmShipmentCheck = function($,namespace,request,response){
 
     /*调用生成对账单方法*/
     //$.jdbcTemplate.update("call tms_checkbook_create(" +cb_version+ ",'支架','"+ userName +"')")
-    //common.tm_checkbook_create($,)
+    common.tm_checkbook_create($,2,rows[0].execute_bu)
     if (message == '') {
         response.code = 'none';
         response.message = $.getProject().getMessageSourceAccessor().getMessage("common.message.success");
@@ -1245,4 +1245,67 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
   insertMap.put("original_cost",settlementCostData.cost);//原始金额
   insertMap.put("pricing_method",settlementCostData.pricing_method);//计价方式
   return insertMap;
+}
+/*生成对账单的公共方法*/
+common.tm_checkbook_create=function ($,checkbook_add_type,execute_bu){
+    if(checkbook_add_type=="2"){
+        //更新所有没生成过对账单且没标记的 审批通过的 费用不为0的 不是优惠价格的 国内费用数据的CHECKBOOK标记2
+        var settlement_list=$.queryService.select("tm_settlement").like("order_type","国内").eq("execute_bu",execute_bu).findAll("id")
+        var settle_id_list=common.arrayList()
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (settlement){
+                settle_id_list.add(settlement.id)
+            })
+            $.queryService.createUpdate("tm_settlement_cost")
+                .in("settlement_id",settle_id_list)
+                .eq("audit_status", "TRINA.SH_FIN_APPROVED")
+                .isNull("checkbook")
+                .ne("cost",0)
+                .set("checkbook","2")
+                .update()
+        }
+    }else if(checkbook_add_type=="3"){
+        //更新所有没生成过对账单且没标记的 审批通过的 费用不为0的 不是优惠价格的 海外费用数据的CHECKBOOK标记3
+        var bl_list=$.queryService.select("tm_settlement").ne("audit_status","TRINA.SH_FIN_APPROVED").ne("shipment_type","4").eq("execute_bu",execute_bu).findAll("bl_no")
+        var bl_no_list=common.arrayList()
+        if(bl_list.size()>0){
+            bl_list.forEach(function (bl){
+                bl_no_list.add(bl.bl_no)
+            })
+        }
+        var settle_id_list=common.arrayList()
+        if(bl_no_list.size()>0){
+            var settlement_list=$.queryService.select("tm_settlement").notIn("bl_no",bl_no_list).like("order_type","国际").eq("execute_bu",execute_bu).findAll("id")
+            if(settlement_list.size()>0){
+                settlement_list.forEach(function (settlement){
+                    settle_id_list.add(settlement.id)
+                })
+            }
+        }else{
+            var settlement_list=$.queryService.select("tm_settlement").like("order_type","国际").eq("execute_bu",execute_bu).findAll("id")
+            if(settlement_list.size()>0){
+                settlement_list.forEach(function (settlement){
+                    settle_id_list.add(settlement.id)
+                })
+            }
+        }
+        logmsg("=====最终的结算单id为"+settle_id_list)
+        if(settle_id_list.size()>0){
+            $.queryService.createUpdate("tm_settlement_cost")
+                .in("settlement_id",settle_id_list)
+                .eq("audit_status", "TRINA.SH_FIN_APPROVED")
+                .isNull("checkbook")
+                .ne("cost",0)
+                .set("checkbook","3")
+                .update()
+        }
+    }
+    //统计此次要生成对账单的数量
+   /* var sql="SELECT NVL(MAX(RN), 0) maxvalue from (SELECT DENSE_RANK() OVER(ORDER BY SM.carrier_id, SM.ORDER_TYPE, SM.PUR_AUDIT_USER, SM.Clearing_Company, SC.currency, SM.clearing_company_erpid, SC.TAX_RATE) RN FROM TRI_TM_SETTLEMENT_COST SC LEFT JOIN TRI_TM_SETTLEMENT SM ON SC.SETTLEMENT_ID = SM.ID WHERE SC.CHECKBOOK = '"+checkbook_add_type+"')";
+    var max_rn = $.queryService.jdbcTemplate.queryForList(sql);
+    logmsg("===分组查到的最大值为"+max_rn.maxValue)
+    var v_cb_seq_add=max_rn.maxValue*/
+    var checkbook_no=$.businessNumberService.generateByCode("tm_checkbook_no");
+    //var sql="SM.carrier_id,sm.clearing_company, SM.ORDER_TYPE, SM.PUR_AUDIT_USER, SM.Clearing_Company, SC.currency, SM.clearing_company_erpid, SC.TAX_RATE) RN FROM TRI_TM_SETTLEMENT_COST SC LEFT JOIN TRI_TM_SETTLEMENT SM ON SC.SETTLEMENT_ID = SM.ID WHERE SC.CHECKBOOK";
+
 }

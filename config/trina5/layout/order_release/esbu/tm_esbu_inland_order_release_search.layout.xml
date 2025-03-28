@@ -152,7 +152,9 @@
         <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_esbu_inland_order_release_searc.field.dispatch_status_label"/>
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_inland_order_release_searc.field.clearing_company"/>
         <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_inland_order_release_searc.field.cost_center"/>
+<!--
         <field use="lw-list-label" width="150" name="so" title="SO" titleCode="layout.tm_esbu_inland_order_release_searc.field.SO"/>
+-->
         <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_esbu_inland_order_release_searc.field.project_code"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_esbu_inland_order_release_searc.field.project_name"/>
         <field use="lw-list-label" width="80" name="customer_name" title="客户名称" titleCode="layout.tm_esbu_inland_order_release_searc.field.customer_name"/>
@@ -192,6 +194,7 @@
                 <field use="lw-list-label" name="source_destination" title="发货地详细地址" titleCode="layout.tm_esbu_inland_order_release_searc.field.source_destination" width="100"/>
                 <field use="lw-list-label" name="source_contact_name" title="发货联系人" titleCode="layout.tm_esbu_inland_order_release_searc.field.source_contact_name" width="100"/>
                 <field use="lw-list-label" name="source_contact_tel" title="发货联系电话" titleCode="layout.tm_esbu_inland_order_release_searc.field.source_contact_tel" width="100"/>
+                <field use="lw-list-label" name="so" title="SO" titleCode="layout.tm_esbu_inland_order_release_searc.field.so" width="100"/>
 
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
