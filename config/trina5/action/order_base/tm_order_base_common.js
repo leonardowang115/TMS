@@ -3332,9 +3332,11 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     order_release_line_map.put("qty",line.unreleased_qty);//数量(片数)
     order_release_line_map.put("power",line.power);//单片功率(W)
     order_release_line_map.put("pallets",line.unreleased_pallets);//托数
+    
     //总量计算
     total_qty = total_qty + line.unreleased_qty;
     line_total_w = line.unreleased_qty * line.power;
+    order_release_line_map.put("total_power",line_total_w);//总功率
     total_w = total_w + line_total_w;
     total_pallets = total_pallets + line.unreleased_pallets
     order_release_line_map.put("volume",line.volume);//单个体积--缺失
