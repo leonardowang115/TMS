@@ -1,3 +1,4 @@
+var ByteArrayInputStream = Java.type("java.io.ByteArrayInputStream");
 /**
 * OCR--TOKEN获取
 * 描述: TMS->OCR; 获取OCR接口的Token。
@@ -52,7 +53,7 @@ common.get_ocr_token = function ($) {
 * @param $  image (string类型的图片字段)
 * @auth hss 20241127
 */
-common.sign_image_to_ocr = function ($, row) {
+common.sign_image_to_ocr = function ($, row, response) {
     var appKey = $.getStringPreference('ocrAppKey', '');
     var logwireHost = $.getUserPreferenceService().getString("LogwireHost");
     logger.info("appKey===:"+appKey)
@@ -73,11 +74,24 @@ common.sign_image_to_ocr = function ($, row) {
          if (doc == null) {
             throw "数据中不含图片信息，请检查数据"
          }
-         var bytes = doc.getBytes();
+           //字节读
+           var bytes = doc.getBytes();
+           //字节读
+           var inStream = new ByteArrayInputStream(bytes);
+           var ByteArrayType = Java.type("byte[]");
+           var byte = new ByteArrayType(1024);
+           var ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream");
+           var out = new ByteArrayOutputStream(1024);
+           var size = 0;
+           //读文本到最后一行为-1时，退出
+            while ((size = inStream.read(byte)) != -1) {
+                out.write(byte, 0, size);
+            }
+        logger.info("=====111====="+out.toByteArray())      
          //================调用接口============
          ocrMap.put("appKey",appKey);//应用key,必填
          ocrMap.put("type","OutboundOrder");//成品出库单OutboundOrder
-         ocrMap.put("Content",bytes);//图片二进制流
+         ocrMap.put("Content",out.toByteArray());//图片二进制流
          //ocrMap.put("fileUrl",tets2);
          ocrMap.put("channelCode","custom");//渠道,固定custom
          var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "sign_image_to_ocr", ocrMap);
@@ -108,6 +122,9 @@ common.image_to_ocr_before = function ($, request, data) {
             .form("type",data.type)
             .form("Content",data.Content)
             .form("channelCode",data.channelCode)
+            .form("source","api")
+            .form("verify",false)
+            .form("async",false)
             .header("token", row.token)
             .contentType("multipart/form-data", "UTF-8");  
 }
@@ -136,6 +153,6 @@ actions.ocr_interface_test = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
       //循环获取数据
       rows.forEach(function(row){
-          common.sign_image_to_ocr($, row);
+          common.sign_image_to_ocr($, row, response);
       });
 }
