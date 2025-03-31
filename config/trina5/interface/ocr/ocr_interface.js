@@ -54,15 +54,19 @@ common.get_ocr_token = function ($) {
 */
 common.sign_image_to_ocr = function ($, row) {
     var appKey = $.getStringPreference('ocrAppKey', '');
+    var logwireHost = $.getUserPreferenceService().getString("LogwireHost");
     logger.info("appKey===:"+appKey)
     var totle=0;
     // 查询是否已经有token
     var pairs = row.image_group.split('|'); // 按照'|'拆分
     pairs.forEach(function(img) {
+        var url = logwireHost+'/handler/fileDownload?path=';;
         totle+=1;
          //获取回单信息
         var ocrMap = common.hashMap();
         var parts = img.split('='); // 按照'='拆分
+        url= url+ parts[1];
+        logger.info("url========="+url)
         //查询图片信息,将BLOB转换为字节数组
          logger.info("code===:"+parts[1]);
          var doc = $.documentService.get(parts[1]);
@@ -74,6 +78,7 @@ common.sign_image_to_ocr = function ($, row) {
          ocrMap.put("appKey",appKey);//应用key,必填
          ocrMap.put("type","OutboundOrder");//成品出库单OutboundOrder
          ocrMap.put("Content",bytes);//图片二进制流
+         //ocrMap.put("fileUrl",tets2);
          ocrMap.put("channelCode","custom");//渠道,固定custom
          var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "sign_image_to_ocr", ocrMap);
          //返回参数
@@ -86,10 +91,10 @@ common.sign_image_to_ocr = function ($, row) {
       common.insertInterfaceLogCommon ($,"tm_interface_log","sign_image_to_ocr","签收图片下放OCR", common.toJson(ocrMap), result, "OCR")   
      //返回参数：{"bizcode":10000,"bizmsg":"SUCCESS","data":{"trackId":"c1c7056f-eea0-4173-ac55-7bc9756ad4ee","requestDate":"2024-12-05T01:20:39.052+00:00","responseDate":"2024-12-05T01:20:40.338+00:00","apiData":{"ocrType":"成品出库单","ocrTypeCode":"OutboundOrder"}}}
     });
-    logger.info("totle==="+totle+"===="+pairs.size())
+    /*logger.info("totle==="+totle+"===="+pairs.size())
     if(totle==pairs.size()){
         $.queryService.createUpdate("tm_lw_pod").set("push_ocr_flag","1").eq("id", row.id).update();  
-    }
+    }*/
 }
 
 /**
