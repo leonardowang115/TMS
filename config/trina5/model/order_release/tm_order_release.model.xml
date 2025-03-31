@@ -38,7 +38,7 @@
         <string length="200" name="gpi" titleCode="model.tm_order_release.gpi" nullable="true" primaryKey="false" verboseName="GPINO."/>
         <string length="200" name="pi_no" titleCode="model.tm_order_release.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
         <string length="200" name="sub_pi" titleCode="model.tm_order_release.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
-        <string length="200" name="order_remark" titleCode="model.tm_order_release.order_remark" nullable="true" primaryKey="false" verboseName="订单备注"/>
+        <string length="2000" name="order_remark" titleCode="model.tm_order_release.order_remark" nullable="true" primaryKey="false" verboseName="订单备注"/>
         <string length="200" name="cost_center" titleCode="model.tm_order_release.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string length="200" name="cost_center_attribute" titleCode="model.tm_order_release.cost_center_attribute" nullable="true" primaryKey="false" verboseName="成本中心属性"/>
         <string length="200" name="eflow" titleCode="model.tm_order_release.eflow" nullable="true" primaryKey="false" verboseName="eflow号"/>
