@@ -21,7 +21,6 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
   var selectGroupServSql = "select * from ((select serv.attribute20 from tri_tms_order_release@otmoldprod orr left join location@otmoldprod serv on orr.servprov_gid = serv.location_gid) UNION (select serv.attribute20 from tri_tms_order_release@otmoldprod orr left join location@otmoldprod serv on orr.TC_SERVPROV_XID = serv.location_xid) UNION (select serv.attribute20 from tri_tms_order_release@otmoldprod orr left join location@otmoldprod serv on orr.SUPPLIER_GID = serv.location_gid))"
   logmsg("=========selectGroupServSql=========" + selectGroupServSql)
   var selectGroupServDatas = $.queryService.jdbcTemplate.queryForList(selectGroupServSql);
-  logmsg("===============getTbuOrderRelease4Datas===============end============")
 
   var checkLocDataMap = common.hashMap()
   var checkServDataMap = common.hashMap();
@@ -275,8 +274,8 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     tmOrderReleaseInsertMap.put("f_eta", selectDatas[i].f_eta);//驳船预计到港时间
     tmOrderReleaseInsertMap.put("m_vsl_voy", selectDatas[i].m_vsl_voy);//船名船次
     tmOrderReleaseInsertMap.put("f_vsl_voy", selectDatas[i].f_vsl_voy);//驳船船名船次
-    tmOrderReleaseInsertMap.put("confirm_status", selectDatas[i].user_defined1_icon_gid.replace("TRINA",""));//确认状态去除[TRINA.]
-    tmOrderReleaseInsertMap.put("dispatch_status", selectDatas[i].user_defined2_icon_gid.replace("TRINA",""));//调度状态去除[TRINA.]
+    tmOrderReleaseInsertMap.put("confirm_status", selectDatas[i].user_defined1_icon_gid.replace("TRINA.OR_",""));//确认状态去除[TRINA.]
+    tmOrderReleaseInsertMap.put("dispatch_status", selectDatas[i].user_defined2_icon_gid.replace("TRINA.",""));//调度状态去除[TRINA.]
     tmOrderReleaseInsertMap.put("support_line", selectDatas[i].fixed_itinerary_gid);//线路
     tmOrderReleaseInsertMap.put("sales_area", selectDatas[i].sales_area);//销售区域
     tmOrderReleaseInsertMap.put("execute_bu", "TBU");//执行bu默认[TBU]
@@ -298,7 +297,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
   logmsg("===========错误未同步数据============" + errorMap);
   logmsg("===========errorList.length============" + errorList.length);
   $.queryService.batchInsert("tm_order_release", tmOrderReleaseInsertList);
-  logmsg("===============getCmbuOrderBase4Datas===============end============")
+  logmsg("===============getTbuOrderRelease4Datas===============end============")
 }
 
 
