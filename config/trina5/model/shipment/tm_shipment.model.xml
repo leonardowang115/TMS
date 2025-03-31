@@ -166,7 +166,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="total_mw" titleCode="model.tm_shipment.total_mw" nullable="true" primaryKey="false" verboseName="兆瓦数(MW)(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_shipment.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
         <!-- 订舱信息 -->
-        <string length="200" name="route" titleCode="model.tm_shipment.ship_name" nullable="true" primaryKey="false" verboseName="航线"/>
+        <string length="200" name="route" titleCode="model.tm_shipment.route" nullable="true" primaryKey="false" verboseName="航线"/>
         <dateTime name="require_etd" titleCode="model.tm_shipment.require_etd" nullable="true" primaryKey="false" verboseName="要求ETD"/>
         <dateTime name="require_eta" titleCode="model.tm_shipment.require_eta" nullable="true" primaryKey="false" verboseName="要求ETA"/>
         <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date" titleCode="model.tm_shipment.destination_port_free_date" nullable="true" primaryKey="false" verboseName="目的港免箱期"/>

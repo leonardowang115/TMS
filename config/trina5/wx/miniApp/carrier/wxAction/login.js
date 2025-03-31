@@ -3,13 +3,11 @@ function logmsg(msg) {
 }
 
 //微信小程序Auth方法
-mobileAuths.miniAppCarrierAuth = function ($, entryName) {
+mobileLogins.miniAppCarrierAuth = function ($, entryName) {
   logmsg("=========miniAppCarrierAuth========");
   var wx_openid = $.openId;//获取openId
-  logmsg("=========wx_openid========" + wx_openid);
-
-  var driver = $.queryService.select('md_driver_query').eq('wx_openid', wx_openid).find();
-  if(!driver){
+  var driverList = $.queryService.select('md_driver_query').eq('wx_openid', wx_openid).findAll();
+  if(driverList.size()==0){
 		//未绑定司机，检查是否绑定用户
 		var serv = $.queryService.select('user').eq('wx_openid', wx_openid).find();
 		if (!serv) {
@@ -18,14 +16,14 @@ mobileAuths.miniAppCarrierAuth = function ($, entryName) {
 			return {
 	      'userGid':serv.user_gid,
 	      'extId':serv.user_xid,
-	      'userExt':{"openid":$.openId}
+	      'userExt':{"openid": $.openId}
 	    }
 		}
   }else{
     return {
       'userGid':'DEFAULT.CARRIER_ADMIN',
       'extId':driver.tel,
-      'userExt':{"openid":$.openId}
+      'userExt':{"openid": $.openId}
     }
   }
 }
@@ -33,29 +31,34 @@ mobileAuths.miniAppCarrierAuth = function ($, entryName) {
 //司机微信小程序登录方法
 mobileLogins.miniAppDriverLogin = function ($, request) {
   logmsg("=========miniAppDriverLogin========");
-  var wx_openid = $.openId;//获取openId
-  logmsg("=========wx_openid========" + wx_openid);
+  var row = request.getBody();//获取参数信息
+  logmsg("=========row========" + row);
+  var params = row.params
+  //获取手机号和密码
+  var tel = params.phone;//手机号
+  var password = params.telPassword;//密码
 
-  var code = request.getBody().get("code");
-  var tel = request.getBody().get("tel");
-  var password = request.getBody().get("password");
-  logmsg("=========code========" + code);
-  logmsg("=========tel========" + tel);
-  logmsg("=========password========" + password);
-
-	var driver = $.queryService.select('md_driver_query').eq('tel', tel).find();
-  if (!driver){
+	var driverList = $.queryService.select('md_driver_query').eq('tel', tel).findAll();
+  if (driverList.size()==0){
     throw "手机号或密码错误";
   }else{
-		if (driver.wx_openid != null && driver.wx_openid != '' && driver.wx_openid != undefined) {
-			throw "该手机号已被其他微信登陆";
+		if (common.isNullOrEmptyNew(driverList.get(0).wx_openid)) {
+       //如果openid等于空,则调用接口获取openid。
+      var wxOpenid =  common.getWxUnionidAndOpenid($, row.code);
+      driverList.forEach(function(aux){
+        aux.put('wx_openid', wxOpenid.openid);
+      })
+      $.queryService.batchUpdate('md_player', driverList, 'wx_openid'); 
+      return {
+				'userGid':'DEFAULT.CARRIER_ADMIN',
+				'extId':tel,
+				'userExt':{"openid":wxOpenid.openid}
+			}
 		}else {
-			driver.put('wx_openid', wx_openid);
-			$.queryService.update('md_driver_query', driver, 'wx_openid');
 			return {
 				'userGid':'DEFAULT.CARRIER_ADMIN',
 				'extId':tel,
-				'userExt':{"openid":$.openId}
+				'userExt':{"openid":driverList.get(0).wx_openid}
 			}
 		}
   }
@@ -65,30 +68,33 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
 //承运商微信小程序登录方法
 mobileLogins.miniAppServLogin = function ($, request) {
   logmsg("=========miniAppServLogin========");
-  var wx_openid = $.openId;//获取openId
-  logmsg("=========wx_openid========" + wx_openid);
-
-  var code = request.getBody().get("code");
-  var tel = request.getBody().get("tel");
-  var password = request.getBody().get("password");
-  logmsg("=========code========" + code);
-  logmsg("=========tel========" + tel);
-  logmsg("=========password========" + password);
-
-	// var serv = $.queryService.select('user').eq('user_xid', tel).eq('mini_password', password).find();
-	var serv = $.queryService.select('user').eq('user_xid', tel).find();
+  var row = request.getBody();//获取参数信息
+  var params = row.params
+  //获取账号和密码
+  var userName = params.userName;//账号
+  var password = params.password;//密码
+ 
+	var serv = $.queryService.select('user').eq('user_xid', userName).find();
 	if (!serv) {
 		throw "用户名或密码错误";
 	}else {
-		if (serv.wx_openid != null && serv.wx_openid != '' && serv.wx_openid != undefined) {
-			throw "该用户已被其他微信登陆";
+		if (common.isNullOrEmptyNew(serv.wx_openid)) {
+         //如果openid等于空,则调用接口获取openid。
+         var wxOpenid =  common.getWxUnionidAndOpenid($, row.code);
+          serv.put('wx_openid', wxOpenid.openid);
+         $.queryService.batchUpdate('user', serv, 'wx_openid'); 
+
+         return {
+           'userGid': serv.user_gid,
+           'extId': serv.user_xid,
+           'userExt':{"openid":wxOpenid.openid}
+         }
+			//throw "该用户已被其他微信登陆";
 		}else {
-			serv.put('wx_openid', wx_openid);
-			$.queryService.update('user', serv, 'wx_openid');
 			return {
 				'userGid':serv.user_gid,
 				'extId':serv.user_xid,
-				'userExt':{"openid":$.openId}
+				'userExt':{"openid":serv.wx_openid}
 			}
 		}
 	}
@@ -96,15 +102,15 @@ mobileLogins.miniAppServLogin = function ($, request) {
 
 //获取微信unionid和openid
 common.getWxUnionidAndOpenid=function ($, code) {
-  var appid = $.preferenceService.getString("pordminiappid1", null, null);
-  var secret = $.preferenceService.getString("pordminiscope1", null, null);
-  print("appid  :  " + appid);
-  print("secret  :  " + secret);
+  var appid = $.preferenceService.getString("appId", null, null);
+  var secret = $.preferenceService.getString("appSecret", null, null);
+  logmsg("appid  :  " + appid);
+  logmsg("secret  :  " + secret);
   var url = "https://api.weixin.qq.com/sns/jscode2session?appid=" + appid +
       "&secret=" + secret +
       "&js_code=" + code +
       "&grant_type=authorization_code";
-  print("url  :  " + url);
+
   var result = common.httpRequest
       .get("https://api.weixin.qq.com/sns/jscode2session?")
       .query("grant_type", "authorization_code")
@@ -116,9 +122,6 @@ common.getWxUnionidAndOpenid=function ($, code) {
 
   result = result.toString();
   var resultData = result.substring(result.indexOf("{"));
-  print("jscode2session " + resultData);
   resultData = JSON.parse(resultData);
-  print("unionid " + resultData.unionid);
-  print("openid " + resultData.openid);
   return resultData;
 }

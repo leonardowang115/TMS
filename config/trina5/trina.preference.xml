@@ -1,6 +1,9 @@
 <preferences>
   <!-- 系统首选项设置 -->
   <category name="TRINA" order="1">
+     <!-- YMS接口 -->
+    <preference name="appId" maxScope="system" type="string" order="1" helpText="小程序AppID"/>
+    <preference name="appSecret" maxScope="system" type="string" order="1" helpText="小程序AppSecret"/>
     <!-- YMS接口 -->
     <preference name="ymsParkId" maxScope="system" type="string" order="1" helpText="YMS园区Id"/>
     <!-- OCR接口 -->
