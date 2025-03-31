@@ -218,7 +218,19 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     tmOrderReleaseInsertMap.put("project_size", selectDatas[i].total_mw);//兆瓦MW(项目容量)
     tmOrderReleaseInsertMap.put("pi_no", selectDatas[i].pi_number);//PI号
     tmOrderReleaseInsertMap.put("sub_pi", selectDatas[i].sub_pi_number);//sub_pi
-    tmOrderReleaseInsertMap.put("transport_mode", selectDatas[i].transport_mode);//运输方式
+    var transport_mode = '';
+    if (selectDatas[i].transport_mode == '铁路') {
+      transport_mode = '4';
+    }else if (selectDatas[i].transport_mode == '陆运') {
+      transport_mode = '1';
+    }else if (selectDatas[i].transport_mode == '海运') {
+      transport_mode = '2';
+    }else if (selectDatas[i].transport_mode == '空运') {
+      transport_mode = '3';
+    }else {
+      transport_mode = '5';
+    }
+    tmOrderReleaseInsertMap.put("transport_mode", transport_mode);//运输方式
     tmOrderReleaseInsertMap.put("early_pickup_date", selectDatas[i].early_pickup_date);//预计提货日期
     tmOrderReleaseInsertMap.put("estimated_delivery_date", selectDatas[i].eta);//预计到达时间
     tmOrderReleaseInsertMap.put("cost_center", selectDatas[i].cost_center);//成本中心
@@ -263,8 +275,8 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     tmOrderReleaseInsertMap.put("f_eta", selectDatas[i].f_eta);//驳船预计到港时间
     tmOrderReleaseInsertMap.put("m_vsl_voy", selectDatas[i].m_vsl_voy);//船名船次
     tmOrderReleaseInsertMap.put("f_vsl_voy", selectDatas[i].f_vsl_voy);//驳船船名船次
-    tmOrderReleaseInsertMap.put("confirm_status", selectDatas[i].user_defined1_icon_gid);//确认状态去除[TRINA.]
-    tmOrderReleaseInsertMap.put("dispatch_status", selectDatas[i].user_defined2_icon_gid);//调度状态去除[TRINA.]
+    tmOrderReleaseInsertMap.put("confirm_status", selectDatas[i].user_defined1_icon_gid.replace("TRINA",""));//确认状态去除[TRINA.]
+    tmOrderReleaseInsertMap.put("dispatch_status", selectDatas[i].user_defined2_icon_gid.replace("TRINA",""));//调度状态去除[TRINA.]
     tmOrderReleaseInsertMap.put("support_line", selectDatas[i].fixed_itinerary_gid);//线路
     tmOrderReleaseInsertMap.put("sales_area", selectDatas[i].sales_area);//销售区域
     tmOrderReleaseInsertMap.put("execute_bu", "TBU");//执行bu默认[TBU]
@@ -361,4 +373,12 @@ tasks.handleTbuOrderReleaseRatesId = function($, taskContext, args){
   logmsg("=============errorList.length============" + errorList.length);
   $.queryService.batchUpdate("tm_order_release", selectDatas, "land_rate_id", "land_rate_name", "land_rate_label", "trailer_rate_id", "trailer_rate_name", "trailer_rate_label", "local_charge_rate_id", "local_charge_rate_name", "local_charge_rate_label", "ocean_rate_id", "ocean_rate_name", "ocean_rate_label", "ocean_dest_rate_id", "ocean_dest_rate_name", "ocean_dest_rate_label")
   logmsg("===============handleTbuOrderReleaseRatesId===============end============")
+}
+
+
+//获取四期CMBU运输订单头
+tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
+  logmsg("===============getCmbuOrderRelease4Datas==============start===========")
+
+  logmsg("===============getCmbuOrderRelease4Datas===============end============")
 }
