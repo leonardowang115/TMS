@@ -48,7 +48,7 @@
         <string length="200" name="so" titleCode="model.tm_order_release.so" nullable="true" primaryKey="false" verboseName="SO"/>
         <string length="200" name="bonded_area" titleCode="model.tm_order_release.bonded_area" nullable="true" primaryKey="false" verboseName="保税区"/>
         <string length="200" name="sales_path" titleCode="model.tm_order_release.sales_path" nullable="true" primaryKey="false" verboseName="销售路径"/>
-        <string length="200" name="consignee_name" titleCode="model.tm_order_release.consignee_name" nullable="true" primaryKey="false" verboseName="收货人信息"/>
+        <string length="2000" name="consignee_name" titleCode="model.tm_order_release.consignee_name" nullable="true" primaryKey="false" verboseName="收货人信息"/>
         <string length="200" name="inco_term" titleCode="model.tm_order_release.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
         <string length="200" name="customer_inco_term" titleCode="model.tm_order_release.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
         <string length="200" name="log_work_group" titleCode="model.tm_order_release.log_work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
@@ -149,7 +149,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_order_release.qty" nullable="true" primaryKey="false" verboseName="总数量(片数)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="weight" titleCode="model.tm_order_release.weight" nullable="true" primaryKey="false" verboseName="总重量"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.tm_order_release.volume" nullable="true" primaryKey="false" verboseName="总体积"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_order_release.power" nullable="true" primaryKey="false" verboseName="总功率(W)"/>
+        <decimal decimalPlaces="0" maxDigits="18" name="power" titleCode="model.tm_order_release.power" nullable="true" primaryKey="false" verboseName="总功率(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_mw" titleCode="model.tm_order_release.total_mw" nullable="true" primaryKey="false" verboseName="兆瓦数(MW)(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_order_release.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
         <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_order_release.pallets" nullable="true" primaryKey="false" verboseName="总托数" defaultValue="0"/>

@@ -22,6 +22,7 @@ common.getMdLocationDataFrom4Sys = function($, locNameList){
           map.put("md_location_city", mdLocData1[j].city);
           map.put("md_location_district", mdLocData1[j].district);
           map.put("md_location_country", mdLocData1[j].country);
+          map.put("md_location_description", mdLocData1[j].description);
           mdLocationDataMap.put(mdLocData1[j].name, map);
           flag = false;
           break;
@@ -65,6 +66,7 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
           map.put("md_location_city", mdLocPortData[j].city);
           map.put("md_location_district", mdLocPortData[j].district);
           map.put("md_location_country", mdLocPortData[j].country);
+          map.put("md_location_description", mdLocPortData[j].description);
           mdLocationPortDataMap.put(portNameList[i], map);
           flag = false;
           break;
@@ -111,6 +113,7 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
                 map.put("md_location_city", nameErrorPortNewDataList[j].city);
                 map.put("md_location_district", nameErrorPortNewDataList[j].district);
                 map.put("md_location_country", nameErrorPortNewDataList[j].country);
+                map.put("md_location_description", nameErrorPortNewDataList[j].description);
                 mdLocationPortDataMap.put(nameErrorPortList[i], map);
                 flag = false;
                 break;
@@ -150,7 +153,7 @@ common.getMdLocationCityDataFrom4Sys = function($, cityNameList){
               map.put("md_location_province", mdCityDivision[j].province);
               map.put("md_location_city", mdCityDivision[j].city);
               map.put("md_location_district", mdCityDivision[j].district);
-              map.put("md_location_country", mdCityDivision[j].country);
+              map.put("md_location_description", mdCityDivision[j].description);
               mdLocationCityDataMap.put(cityNameList[i], map);
               flag = false;
               break;
