@@ -32,9 +32,9 @@
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
                 <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="sal__shipping_advice_line_no" title="发货通知明细行号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="shipping_advice_line_no" title="发货通知明细行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="scp_deleted_label" title="改单标识" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="product_code" title="产品代码" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="product_name" title="产品" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="weight" title="重量" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="size" title="包装规格" ignoreNameCheck="true"/>
@@ -49,6 +49,13 @@
                     </attribute>
                 </field>
                 <field use="lw-list-label" width="120" name="released_qty" title="已发放数量" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="source_location_name" title="费率始发地" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="source_location_province" title="始发地省份" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="source_location_city" title="始发地城市" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="dest_location_name" title="目的地" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="dest_location_province" title="目的地省份" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="dest_location_city" title="目的地城市" ignoreNameCheck="true"/>
+
                 <field use="lw-list-label" width="120" name="so" title="SO" ignoreNameCheck="true"/>
 
             </list>

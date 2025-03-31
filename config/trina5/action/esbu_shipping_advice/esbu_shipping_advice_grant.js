@@ -83,14 +83,16 @@ common.esbuCreateOrderBase=function ($,head,line) {
     order_base_map.put("order_type",head.order_type);  //订单类型
     order_base_map.put("channel",head.channel);  //销售类型
     order_base_map.put("sales_area",head.sales_area); //销售区域
-    order_base_map.put("inco_term",line.inco_term);  //贸易条款
+    order_base_map.put("inco_term",head.inco_term);  //贸易条款
     order_base_map.put("released_qty",0);  //已发放数量--0
-    order_base_map.put("transport_mode",line.transport_mode); //运输方式
+    order_base_map.put("transport_mode",head.transport_mode); //运输方式
     order_base_map.put("business_type",head.business_type); //业务类型
     order_base_map.put("source_location_id",line.source_location_id);  //始发地
     order_base_map.put("dest_location_id",line.dest_location_id);  //目的地
-    order_base_map.put("port_of_source_location_name",head.port_of_dest_location_name);//起运港
-    order_base_map.put("port_of_dest_location_name",line.port_of_dest_location_name);//目的港
+    order_base_map.put("port_of_source_location_name",head.port_of_source_location_name);//起运港
+    order_base_map.put("port_of_source_location_id",head.port_of_source_location_id);//起运港
+    order_base_map.put("port_of_dest_location_id",head.port_of_dest_location_id);//目的港
+    order_base_map.put("port_of_dest_location_name",head.port_of_dest_location_name);//目的港
     order_base_map.put("execute_bu","ESBU");  //bu
     order_base_map.put("data_source",head.data_source);  //数据来源
     $.queryService.insert("tm_order_base",order_base_map);
@@ -133,7 +135,8 @@ common.esbuCreateOrderBaseLine = function($,linesData,order_base_no,order_type,c
         order_base_line_map.put("order_base_line_no",order_base_line_no); //基础订单明细XID
         var ob=$.queryService.select("tm_order_base").eq("order_base_no",order_base_no).find();
         order_base_line_map.put("order_base_id",ob.id); //基础订单GID
-        order_base_line_map.put("shipping_advice_id",linesData[i].shipping_advice_id); //发货通知ID
+        order_base_line_map.put("shipping_advice_line_id",linesData[i].id); //发货通知ID
+        order_base_line_map.put("shipping_advice_line_no",linesData[i].shipping_advice_line_no); //发货通知明细行号
         order_base_line_map.put("so",linesData[i].so) //so
         order_base_line_map.put("product_name",linesData[i].product_name)
         order_base_line_map.put("product_code",linesData[i].product_code)

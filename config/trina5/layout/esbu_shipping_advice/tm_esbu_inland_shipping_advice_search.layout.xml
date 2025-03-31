@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_inland_shipping_advice_search" title="储能国内发货通知" use="lw-search-layout" query="tm_esbu_inland_shipping_advice_query" pageLayout="tm_esbu_inland_shipping_advice_page" keyFields="transaction_demand_no,project_code,transportation_type" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_esbu_inland_shipping_advice_search" title="储能国内发货通知" use="lw-search-layout" query="tm_esbu_inland_shipping_advice_query" pageLayout="tm_esbu_inland_shipping_advice_page" keyFields="shipping_advice_no" loadData="true" afterPagingRawEvent="line.refresh">
     <toolbar use="lw-search-form">
         <button title="发放" use="lw-button-group">
             <button title="按通知发放" use="lw-button-group-item" event="action" action="esbuSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_esbu_inland_shipping_advice_search.refresh">
@@ -100,6 +100,7 @@
         </attribute>
         <field use="lw-list-label" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_esbu_inland_shipping_advice_search.shipping_advice_no" width="150"/>
         <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.tm_esbu_inland_shipping_advice_search.data_source" width="100"/>
+        <field use="lw-list-label" name="status_label" title="状态" titleCode="layout.tm_esbu_inland_shipping_advice_search.status" width="100"/>
         <field use="lw-list-label" name="project_code" title="项目号" titleCode="layout.tm_esbu_inland_shipping_advice_search.project_code" width="100"/>
         <field use="lw-list-label" name="project_name" title="项目名称" titleCode="layout.tm_esbu_inland_shipping_advice_search.project_name" width="100"/>
         <field use="lw-list-label" name="customer" title="客户简称" titleCode="layout.tm_esbu_inland_shipping_advice_search.customer" width="100"/>
@@ -108,7 +109,10 @@
         <field use="lw-list-label" name="transport_mode_label" title="运输方式" titleCode="layout.tm_esbu_inland_shipping_advice_search.transport_mode" width="100"/>
         <field use="lw-list-label" name="early_pickup_date" title="预计提货时间" titleCode="layout.tm_esbu_inland_shipping_advice_search.early_pickup_date" width="100" type="date"/>
         <field use="lw-list-label" name="request_delivery_time" title="要求送达日期" titleCode="layout.tm_esbu_inland_shipping_advice_search.request_delivery_time" width="100" type="date"/>
+        <field use="lw-list-label" name="new_ac_set" title="账套" titleCode="layout.tm_esbu_inland_shipping_advice_search.new_ac_set" width="100" type="date"/>
+
         <field use="lw-list-label" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_inland_shipping_advice_search.cost_center" width="100" enabledJs="false" editable="false" />
+
         <field use="lw-list-label" name="submitter" title="提报人" titleCode="layout.tm_esbu_inland_shipping_advice_search.submitter" width="100"/>
         <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_esbu_inland_shipping_advice_search.remark" width="100"/>
 

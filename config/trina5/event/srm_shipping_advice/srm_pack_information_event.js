@@ -181,10 +181,10 @@ eventHandlers.tm_pack_information_line_before = function ($, event) {
     if (markList.length > 0) {
         var markDate = markList[0].line_id.toString().split('-');
         var markIndex = parseInt(markDate[markDate.length-1]) + 1;
-            rateMarkId = lineNo+'-' + common.PrefixInteger(markIndex,3);
+            rateMarkId = lineNo+'-' + common.PrefixInteger(markIndex,5);
         event.data.data.line_id=rateMarkId;
     }else {
-        event.data.data.line_id=lineNo+"-001";
+        event.data.data.line_id=lineNo+"-00001";
     }
     //净重=单支重量×数量
     event.data.data.net_weight=data.weight_per*data.qty

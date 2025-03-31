@@ -22,7 +22,7 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
                 if (_row_nums == null) {
                     _row_nums = (lines[j]._row_num + 1);
                 }else {
-                    _row_nums = _row_nums + '/' + (line[j]._row_num + 1);
+                    _row_nums = _row_nums + '/' + (lines[j]._row_num + 1);
                 }
             }
             //明细校验
@@ -71,7 +71,7 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
                 check_list = check_map[lines[j].dest_location_name];
                 var check_flag = true;
                 for (var n = 0; n < check_list.length; n++) {
-                    if (check_list[n].name == lines[j].dest_location_phone) {
+                    if (check_list[n].name == lines[j].dest_location_name) {
                         lines[j].dest_location_id=check_list[n].id
                         lines[j].dest_location_name=check_list[n].name
                         lines[j].dest_location_description=check_list[n].description
@@ -97,7 +97,7 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
             try {
                 insert_map.put("header",row)
                 var line_map=common.hashMap()
-                line_map.put("rows",line)
+                line_map.put("rows",lines)
                 insert_map.put("line",line_map)
                 logmsg("导入之前的数据为"+common.toJson(insert_map))
                 $.queryService.insert("tm_esbu_shipping_advice_query", insert_map)
@@ -288,12 +288,39 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
     //对每一条数据进行操作
     for (var i = 0; i < rows.length; i++) {
         row=rows[i].header //头数据
-        logmsg("row+++++++++:"+row)
+        logmsg("row+++++++++:"+common.toJson(row))
         row.esbu_shipping_advice_no=$.businessNumberService.generateByCode("esbu_shipping_advice_no");
         lines=rows[i].line.rows //明细数据
         logmsg("lines:"+lines)
         var check_map=common.hashMap()
         var _row_nums = null;
+        //头校验
+        if (common.isNullOrEmpty(row.transport_mode)){
+            throw '运输方式不能为空;'
+        }
+        if (common.isNullOrEmpty(row.cost_center)){
+            throw '成本中心不能为空;'
+        }
+        if (common.isNullOrEmpty(row.business_type)){
+            throw '业务类型不能为空;'
+        }
+        if (common.isNullOrEmpty(row.order_type)){
+            throw '订单类型不能为空;'
+        }
+        var source_port_check = $.queryService.select("md_port_query").and("upper(name)='" + row.port_of_source_location_name.toUpperCase() + "'").findAll("id","name");
+        if(source_port_check.size() <= 0){
+            throw '系统中不存在的港口:'+row.port_of_source_location_name
+        }else {
+            row.port_of_source_location_id = source_port_check[0].id;
+            row.port_of_source_location_name = source_port_check[0].name;
+        }
+        var dest_port_check = $.queryService.select("md_port_query").and("upper(name)='" + row.port_of_dest_location_name.toUpperCase() + "'").findAll("id","name");
+        if(dest_port_check.size() <= 0){
+            throw '系统中不存在的港口:'+row.port_of_dest_location_name
+        }else {
+            row.port_of_dest_location_id= dest_port_check[0].id;
+            row.port_of_dest_location_name = dest_port_check[0].name;
+        }
         for (var j = 0; j < lines.length; j++) {
             if (!_isNullOrEmpty(lines[j]._row_num)) {
                 if (_row_nums == null) {
@@ -379,19 +406,7 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
             }
         }
     }
-    //头校验
-    if (common.isNullOrEmpty(row.transport_mode)){
-        throw '运输方式不能为空;'
-    }
-    if (common.isNullOrEmpty(row.cost_center)){
-        throw '成本中心不能为空;'
-    }
-    if (common.isNullOrEmpty(row.business_type)){
-        throw '业务类型不能为空;'
-    }
-    if (common.isNullOrEmpty(row.order_type)){
-        throw '订单类型不能为空;'
-    }
+
     if (!common.isNullOrEmpty(message)) {
         //response.message = message
         //response.messageType = 'error'
