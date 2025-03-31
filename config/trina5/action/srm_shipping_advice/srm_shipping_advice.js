@@ -1430,9 +1430,9 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
         oreMap.put("shipping_advice_id",adviceDate.id);//发货通知
         oreMap.put("supplier_name",row.supplier);//产品供应商
         oreMap.put("supplier_full_name",row.supplier);//产品供应商全称
-        oreMap.put("srm_shipment_no",row.shipment_no);//srm车次号
+        oreMap.put("srm_shipment_no",row.shipment_no==null?row.st__shipment_no:row.shipment_no);//srm车次号
         //始发地取其中一个托盘的
-        oreMap.put("srm_box_no",row.box_code);//虚拟箱号
+        oreMap.put("srm_box_no",row.box_code==null?row.st__box_code:row.box_code);//虚拟箱号
         oreMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否COPQ
         oreMap.put("is_free",adviceDate.is_free);//是否免费
         oreMap.put("execute_bu","TBU");//默认bo
@@ -1525,10 +1525,13 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
           //===查询托盘对应的料号====
           var itemList =$.queryService.select("tm_srm_packing_line").eq("pack_information_id", aux.id).findAll();
           itemList.forEach(function(itm){
+            var itemMap =common.hashMap();
+              itm.put("id",null)
               itm.put("order_release_line_id",lineMap.id);//order_release_line的id
               itm.put("order_release_id",oreMap.id);//基础订单id
               itm.put("order_release_no",oreMap.order_no);//基础订单号
-              $.queryService.insert("tm_order_release_item", itm);   
+              itemMap.putAll(itm)
+              $.queryService.insert("tm_order_release_item", itemMap);   
           });
      });
      var upMap = common.hashMap();
@@ -1856,10 +1859,13 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
             //===查询托盘对应的料号====
             var itemList =$.queryService.select("tm_srm_packing_line").eq("pack_information_id", aux.id).findAll();
             itemList.forEach(function(itm){
+                var itemMap =common.hashMap();
+                itm.put("id",null)
                 itm.put("order_base_line_id",lineMap.id);//order_base_line的id
                 itm.put("order_base_id",orbMap.id);//基础订单id
                 itm.put("order_base_no",orbMap.order_base_no);//基础订单号
-                $.queryService.insert("tm_order_base_item", itm);   
+                itemMap.putAll(itm)
+                $.queryService.insert("tm_order_base_item", itemMap);   
             });
             sourceLocationId=aux.source_location_id;
             upMap.put("source_location_id",aux.source_location_id);//始发地，随机一个托盘
