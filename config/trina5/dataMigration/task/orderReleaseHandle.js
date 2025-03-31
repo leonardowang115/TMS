@@ -766,7 +766,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       if (oblHeadList.length <= 1999) {
         oblHeadList.add(setr)
       }else {
-        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).findAll("order_base_line_no","id","order_base_id");
+        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
         newOblData.addAll(newOblData1);
         newOblData1.clear()
         oblHeadList.clear()
@@ -774,7 +774,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       }
 
       if (oblHeadCount == oblHeadSet.size()) {
-        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).findAll("order_base_line_no","id","order_base_id");
+        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
         newOblData.addAll(newOblData1);
         newOblData1.clear()
         oblHeadList.clear()
@@ -856,6 +856,12 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
           tmOrderReleaseLineInsertMap.put("order_base_line_id", spHead.id);
           tmOrderReleaseLineInsertMap.put("order_base_line_no", spHead.order_base_line_no);
           tmOrderReleaseLineInsertMap.put("order_base_id", spHead.order_base_id);
+          tmOrderReleaseLineInsertMap.put("shipping_advice_id", spHead.shipping_advice_id);
+          tmOrderReleaseLineInsertMap.put("shipping_advice_refer_id", spHead.shipping_advice_refer_id);
+          tmOrderReleaseLineInsertMap.put("shipping_advice_no", spHead.shipping_advice_no);
+          tmOrderReleaseLineInsertMap.put("shipping_advice_line_id", spHead.shipping_advice_line_id);
+          tmOrderReleaseLineInsertMap.put("shipping_advice_line_no", spHead.shipping_advice_line_no);
+          // tmOrderReleaseLineInsertMap.put("shipping_advice_line_xid", spHead.shipping_advice_line_xid);
           // tmOrderReleaseLineInsertMap.put("order_base_no", spHead.order_base_no);
         }
       }
