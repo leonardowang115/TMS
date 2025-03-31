@@ -1070,3 +1070,42 @@ httpHandlers.tm_pod_image_download = function ($, httpRequest, httpResponse) {
 }
 httpHandlers.tm_pod_image_download.auth=true
 httpHandlers.tm_pod_image_download.path='/tm_pod_image_download'
+
+
+//打开更新运单号
+actions.tm_update_shipment_no_open = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'update_shipment_no_data',
+        'value': rows[0]
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'update_shipment_no_data.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//更新货单编号运单号
+actions.tm_update_shipment_no = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var shipment_no=aux.shipment_no
+    if (common.isNullOrEmpty(shipment_no)){
+        throw '运单号不能为空！'
+    }else{
+        var shipment_list=$.queryService.select("tm_shipment").eq("shipment_no",shipment_no).findAll("id")
+        if(shipment_list.size()<=0){
+            throw '填写的运单号'+shipment_no+"不存在,请检查"
+        }else{
+            var rows=aux.rows
+            var row=rows[0]
+            $.queryService.createUpdate("tm_lw_pod").eq("id", row.id)
+                .set("shipment_no", shipment_no)
+                .set("shipment_id", shipment_list[0].id)
+                .update()
+        }
+    }
+    response.code = "none";
+    response.message = "更新成功";
+}

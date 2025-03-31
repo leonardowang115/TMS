@@ -833,7 +833,7 @@
                 <field use="lw-list-label" name="gd_no" title="关单号" titleCode="layout.tm_cmbu_inland_shipment_search.field.gd_no" width="100"/>
                 <field use="lw-list-label" name="sales_route" title="交易路径" titleCode="layout.tm_cmbu_inland_shipment_search.field.sales_route" width="100"/>
             </list>
-            <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计兆瓦数=${total_power},合计托盘数=${pallets}" summaryFields="qty,total_power,pallets" aggregationFields="qty||sum,total_power||sum,pallets||sum"/>
+            <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计瓦数=${total_power},合计托盘数=${pallets}" summaryFields="qty,total_power,pallets" aggregationFields="qty||sum,total_power||sum,pallets||sum"/>
         </lw-inner-search>
         <lw-inner-search name="line2" title="出库结果明细" query="tm_shipment_loadbox" keyFields="shipment_no" loadData="true" aggregationFields="qty||sum,total_vol||sum">
             <dataset name="line2" query="tm_shipment_loadbox" master="true" dynamic="true">
