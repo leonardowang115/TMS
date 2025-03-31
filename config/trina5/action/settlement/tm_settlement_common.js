@@ -1345,6 +1345,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
             checkbook_map.put("tax_rate",data.tax_rate)
             checkbook_map.put("pur_audit_user",data.pur_audit_user)
             checkbook_map.put("cost",data.cost)
+            checkbook_map.put("execute_bu",execute_bu)
             $.queryService.insert("tm_checkbook",checkbook_map); // 插入数据
 
             var line_sql="select sc.shipment_bill_id,SM.shipment_no,sc.cost_classification, sc.rate_item, sc.cost, SC.erp_cost_type, sc.accounting_subject,CASE WHEN sc.COST_CENTER IS NULL THEN sm.cost_center ELSE sc.COST_CENTER END cost_center, SM.budget_number,SM.project_id,SM.project_code,SM.bl_no,SM.truck_no,SM.container_no,SM.pi_no,SM.sales_area,SM.carrier_id,sm.carrier,SM.CLEARING_COMPANY,SM.ORDER_TYPE,SC.currency,sc.tax_rate,SM.PUR_AUDIT_USER,SM.CLEARING_COMPANY_ERPID,SM.channel FROM TRI_TM_SETTLEMENT_COST SC LEFT JOIN TRI_TM_SETTLEMENT SM ON SC.SETTLEMENT_ID = SM.ID  WHERE SC.CHECKBOOK='"+checkbook_add_type+"'";
@@ -1379,6 +1380,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                     line_map.put("pur_audit_user",line.pur_audit_user)
                     line_map.put("clearing_company_erpid",line.clearing_company_erpid)
                     line_map.put("channel",line.channel)
+                    line_map.put("execute_bu",execute_bu)
                     line_list.add(line_map)
                 })
             }
@@ -1390,6 +1392,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
         sp_no_list.forEach(function (sp_no){
            var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.shipment_no ='"+sp_no+"'";
            var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
+            /*生成对账单后,更新对账单号到结算单上*/
            $.queryService.createUpdate("tm_settlement")
                     .eq("shipment_no",sp_no)
                     .set("checkbook_mark","1")
@@ -1397,9 +1400,5 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                     .update()
         })
     }
-    /*生成对账单后,更新对账单号到结算单上*/
-   /* var update_Sql2="UPDATE TRI_TM_SETTLEMENT a set a.checkbook_ids =(select b.checkbook_ids from (select regexp_replace((listagg(tcbl.checkbook_no, '/') within group(order by tcbl.checkbook_no)),'([^/]+)(/\\1)*(/|$)','\1\3') as checkbook_ids from tri_tm_checkbook_line tcbl where tcbl.shipment_no = a.shipment_no) b where a.id IN(SELECT settlement_id from TRI_TM_SETTLEMENT_COST where checkbook='"+checkbook_add_type+"'))";
-    $.queryService.jdbcTemplate.queryForList(update_Sql2);*/
-
 
 }
