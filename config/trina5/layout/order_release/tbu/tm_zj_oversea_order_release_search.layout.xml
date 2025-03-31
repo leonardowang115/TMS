@@ -319,6 +319,8 @@
         <field use="lw-list-label" width="120" name="local_charge_rate_label" title="LOCAL费率标号" titleCode="layout.tm_zj_oversea_order_release_search.field.local_charge_rate_label"/>
         <field use="lw-list-label" width="120" name="ocean_rate_name" title="海运费率" titleCode="layout.tm_zj_oversea_order_release_search.field.ocean_rate_name"/>
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_zj_oversea_order_release_search.field.ocean_rate_label"/>
+        <field use="lw-list-label" width="120" name="ocean_dest_rate_name" title="海运目的段费率" titleCode="layout.tm_zj_oversea_order_release_search.field.ocean_dest_rate_name"/>
+        <field use="lw-list-label" width="120" name="ocean_dest_rate_label" title="海运目的段标号" titleCode="layout.tm_zj_oversea_order_release_search.field.ocean_dest_rate_label"/>
         <field use="lw-list-label" width="150" name="order_remark" title="订单备注" titleCode="layout.tm_zj_oversea_order_release_search.field.order_remark"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_zj_oversea_order_release_search.field.insert_date" type="datetime"/>
