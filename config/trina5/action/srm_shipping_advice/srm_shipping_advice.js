@@ -683,7 +683,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
          //查询托盘对应的装箱资料数据：托盘+业务类型+订单类型+模式
          var dataM =$.queryService.select("tm_srm_packing_query").eq("pallet_number", row.pallet_number).eq("order_type",row.order_type_label)
                                                                                .eq("business_type",row.business_type_label).isNull("delivery_mode").find();
-        if(row.delivery_mode!="自寄" && row.delivery_mode!="调拨"){
+        if(row.delivery_mode!="自寄" && row.delivery_mode!="调拨" && row.delivery_mode!=null){
             var args= [row.delivery_mode];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.delivery_mode", args, "默认内容"); 
         } 

@@ -1,3 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="md_model_load_config" name="md_model_load_configQuery" verboseName="md_model_load_configQuery">
+     <join name="equipment" model="md_equipment_truck_query" localKey="equipment_id" referKey="id" fetch="id,code,name" />
+     <join name="product" model="md_product_query" localKey="product_id" referKey="id" fetch="id,code,name" />
 </query>
