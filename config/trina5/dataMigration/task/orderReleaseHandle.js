@@ -565,7 +565,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
       if (!common.isNullOrEmpty(selectDatas[i].ob_gid)) {
         if (order_type.indexOf("国内") >= 0) {
           or_generate_source = 'scp'
-        }else if ((order_type.indexOf("国际") >= 0) {
+        }else if (order_type.indexOf("国际") >= 0) {
           or_generate_source = 'ob'
         }
       }
