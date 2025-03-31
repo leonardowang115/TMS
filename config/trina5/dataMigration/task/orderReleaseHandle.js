@@ -672,7 +672,6 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
   logmsg("===============getCmbuOrderRelease4Datas===============end============")
 }
 
-
 //获取四期CMBU运输订单头的基础订单ID信息
 tasks.getCmbuOrderReleaseObId4Datas = function($, taskContext, args){
   logmsg("===============getCmbuOrderReleaseObId4Datas==============start===========")
@@ -683,8 +682,6 @@ tasks.getCmbuOrderReleaseObId4Datas = function($, taskContext, args){
 
   logmsg("===============getCmbuOrderReleaseObId4Datas===============end============")
 }
-
-
 
 //获取四期CMBU运输订单明细
 tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
@@ -714,8 +711,8 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
   var countt = 0;
   while (flag) {
     var selectSql = "select * from (select a.*, rownum rn from (select spl.*, (case when portLoc.attribute5 = '交通港' then portLoc.location_name else portLoc.location_xid end) as port_name from order_release_line@otmoldprod spl left join location@otmoldprod portLoc on portLoc.location_xid = spl.PUT_AWAY_ZONE) a "
-    +"where rownum <= "+ (countt+1)*100000 +")"
-    +"where rn > "+ countt*100000
+    +"where rownum <= "+ (countt+1)*20000 +")"
+    +"where rn > "+ countt*20000
     logmsg("=========selectSql=========" + selectSql)
     var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
     logmsg("=========selectDatas.length=========" + selectDatas.length)
@@ -758,7 +755,9 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
     var oblHeadList = common.arrayList();
     var newOblData = common.arrayList();
     for (var i = 0; i < selectDatas.length; i++) {
-      oblHeadSet.add(selectDatas[i].obl_gid.replace("TRINA.",""))
+      if (!common.isNullOrEmpty(selectDatas[i].obl_gid)) {
+        oblHeadSet.add(selectDatas[i].obl_gid.replace("TRINA.",""))
+      }
     }
     var oblHeadCount = 0;
     logmsg("===========oblHeadSet.size()==========" + oblHeadSet.size());
@@ -783,7 +782,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
     })
     var newOblDataMap = common.hashMap();
     for (var i = 0; i < newOblData.length; i++) {
-      newOblDataMap.put(newOblData[i].order_no, newOblData[i])
+      newOblDataMap.put(newOblData[i].order_base_line_no, newOblData[i])
     }
 
     var tmOrderReleaseLineInsertList = common.arrayList();
@@ -894,7 +893,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
     $.queryService.batchInsert("tm_order_release_line", tmOrderReleaseLineInsertList);
 
     countt++;
-    if (selectDatas.length < 100000) {
+    if (selectDatas.length < 20000) {
       flag = false;
     }
   }
