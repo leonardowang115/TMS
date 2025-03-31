@@ -6,7 +6,7 @@
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_model_load_config_import" noSelection="true"/>
             <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\md_model_load_config_import" noSelection="true" 
-            afterActionEvents="md_supplier_search.refresh">
+            afterActionEvents="md_model_load_configQuerySearch.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
