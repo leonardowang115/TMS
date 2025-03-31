@@ -109,5 +109,9 @@
         <string length="200" name="budget_number" titleCode="model.tm_order_release_line.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
         <string length="200" name="so" titleCode="model.tm_order_release_line.so" nullable="true" primaryKey="false" verboseName="SO"/>
 
+        <!-- 四期同步字段 -->
+        <string length="200" name="scp_weight" titleCode="model.tm_order_release_line.scp_weight" nullable="true" primaryKey="false" verboseName="scp_weight"/>
+        <string length="200" name="sizes" titleCode="model.tm_order_release_line.sizes" nullable="true" primaryKey="false" verboseName="sizes"/>
+
     </fields>
 </model>

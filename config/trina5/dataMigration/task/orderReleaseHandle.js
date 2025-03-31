@@ -662,3 +662,12 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
   }
   logmsg("===============getCmbuOrderRelease4Datas===============end============")
 }
+
+//获取四期CMBU运输订单明细头
+tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
+  logmsg("===============getCmbuOrderReleaseLines4Datas==============start===========")
+
+
+  
+  logmsg("===============getCmbuOrderReleaseLines4Datas===============end============")
+}
