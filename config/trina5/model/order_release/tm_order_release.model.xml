@@ -154,6 +154,11 @@
         <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_order_release.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
         <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_order_release.pallets" nullable="true" primaryKey="false" verboseName="总托数" defaultValue="0"/>
    <!--支架字段新增-->
+         <string decimalPlaces="0" length="500" name="land_rate_name1" titleCode="model.tm_order_release.land_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始国内陆运费率名称"/>
+         <string decimalPlaces="0" length="500" name="trailer_rate_name1" titleCode="model.tm_order_release.trailer_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始国际拖车费率名称"/>
+         <string decimalPlaces="0" length="500" name="local_charge_rate_name1" titleCode="model.tm_order_release.local_charge_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始local charge费率名称(起运港杂)"/>
+         <string decimalPlaces="0" length="500" name="ocean_rate_name1" titleCode="model.tm_order_release.ocean_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始海运费率名称(国际运输)"/>
+
         <string decimalPlaces="0" length="200" name="land_rate_id" titleCode="model.tm_order_release.land_rate_id" nullable="true" primaryKey="false" verboseName="国内陆运费率id"/>
         <string decimalPlaces="0" length="500" name="land_rate_name" titleCode="model.tm_order_release.land_rate_name" nullable="true" primaryKey="false" verboseName="国内陆运费率名称"/>
         <string decimalPlaces="0" length="500" name="land_rate_label" titleCode="model.tm_order_release.land_rate_label" nullable="true" primaryKey="false" verboseName="国内陆运费率标号"/>
