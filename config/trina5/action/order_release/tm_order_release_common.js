@@ -435,6 +435,7 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_map.put("source_location_description",row.source_location_description)
     shipment_map.put("dest_location_id",row.dest_location_id)
     shipment_map.put("dest_location_name",row.dest_location_name)
+    shipment_map.put("shipment_name",row.source_location_name+"-"+row.dest_location_name)
     shipment_map.put("port_of_source_location_id",row.port_of_source_location_id)
     shipment_map.put("port_of_source_location_name",row.port_of_source_location_name)
     shipment_map.put("port_of_dest_location_id",row.port_of_dest_location_id)
@@ -647,6 +648,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
     shipment_map.put("local_charge_rate_label",row.local_charge_rate_label)
     shipment_map.put("is_cq_pq",row.is_cq_pq);//COPQ
     shipment_map.put("is_free",row.is_free);
+    shipment_map.put("shipment_name",row.source_location_name+"-"+row.port_of_source_location_name)
     
     if (!common.isNullOrEmpty(row.tc_carrier_id)){
         //订单拖车段承运商不为空时,拖车段运单承运商使用拖车承运商
@@ -668,6 +670,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map7.put("ocean_rate_id",row.ocean_rate_id)
         shipment_map7.put("ocean_rate_name",row.ocean_rate_name)
         shipment_map7.put("ocean_rate_label",row.ocean_rate_label)
+        shipment_map7.put("shipment_name",row.port_of_source_location_name+"-"+row.dest_location_name)
         shipment_list.add(shipment_map7)
     }else{
         //拆成三段
@@ -692,6 +695,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map2.put("ocean_rate_id",row.ocean_rate_id)
         shipment_map2.put("ocean_rate_name",row.ocean_rate_name)
         shipment_map2.put("ocean_rate_label",row.ocean_rate_label)
+        shipment_map2.put("shipment_name",row.port_of_source_location_name+"-"+row.port_of_dest_location_name)
         shipment_list.add(shipment_map2)
         var shipment_map3=common.tm_generate_oversea_shipment_body($,row)
         shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
@@ -705,6 +709,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map3.put("ocean_dest_rate_id",row.ocean_dest_rate_id)
         shipment_map3.put("ocean_dest_rate_name",row.ocean_dest_rate_name)
         shipment_map3.put("ocean_dest_rate_label",row.ocean_dest_rate_label)
+        shipment_map3.put("shipment_name",row.port_of_dest_location_name+"-"+row.dest_location_name)
         if (!common.isNullOrEmpty(row.abroad_carrier_id)){
             //订单海外段承运商不为空时,运单承运商使用海外段承运商
             shipment_map3.put("carrier_id",row.abroad_carrier_id)
