@@ -77,6 +77,7 @@
         <!--新增导入日志关联-->
         <string name="import_log_id" verboseName="导入记录表ID" length="200" titleCode="model.in_order.import_log_id" nullable="true" />
         <string name="import_log_no" verboseName="导入记录编码" length="200" titleCode="model.in_order.import_log_no" nullable="true" />
+        <choice name="email_flag" verboseName="是否发送邮件标记" length="100" titleCode="model.in_order.email_flag" choicesCategory="是否" defaultValue="0"/>
 
     </fields>
     <indices>

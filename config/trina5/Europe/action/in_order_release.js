@@ -183,19 +183,6 @@ actions.in_order_release = function ($, namespace, request, response) {
       })
     rows.forEach(function (row) {
         var emailD = userMap.get(row.owner);//获取邮箱
-        //当运输段类型为出仓并且业务类型为销售、并且渠道为分销，表示需要发送邮件;--hss 20250401
-        if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="Distribution" ){
-         common.eu_order_send_email($, row, emailD, workMap);//调用发送邮件公共方法
-
-        }else if(row.lane_type=="direct" && row.business_type=="Sales" && row.channel=="Distribution"){
-            
-            //港口直发的分销的订单（运输段为港口直发，业务类型为销售，渠道为分销）--hss 20250401
-           common.eu_order_send_email($, row, emailD, workMap);
-        }else if(row.lane_type=="direct" && row.business_type=="Sales" && row.channel=="UTILITY"){
-
-            //港口直发的直销的订单（运输段为港口直发，业务类型为销售，渠道为直销）--hss 20250401
-           common.eu_order_send_email($, row, emailD, workMap);
-        }
       row.is_can_direct = '1';
         var resultMap = common.in_order_release_common($, row, response);
         if (resultMap.sucess) {
@@ -207,7 +194,25 @@ actions.in_order_release = function ($, namespace, request, response) {
             throw resultMap.message;
         }
         common.send_release_email_to_carrier($, row);
-      $.queryService.createUpdate("in_order").set("is_can_direct", "1").eq("id", row.id).update();//更新是否可生成直发客户的运单
+        var emailFlag;          
+        //发送邮件调用
+        //当运输段类型为出仓并且业务类型为销售、并且渠道为分销，表示需要发送邮件;--hss 20250401
+        if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="Distribution" ){
+            //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+            if(common.isNullOrEmptyNew(emailD) && row.lane_type=="Outbound"){
+                    throw "Owner对应邮箱不存在, 发放失败!";
+            }
+            emailFlag=common.eu_order_send_email($, row, emailD, workMap);//调用发送邮件公共方法
+
+         }else if(row.lane_type=="direct" && row.business_type=="Sales"){
+            //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
+            //渠道为分销、直销--hss 20250401
+            if( row.channel=="Distribution" || row.channel=="UTILITY"){
+                emailFlag= common.eu_order_send_email($, row, emailD, workMap);
+            }
+         }
+      $.queryService.createUpdate("in_order").set("is_can_direct", "1").set("email_flag", emailFlag).eq("id", row.id).update();//更新是否可生成直发客户的运单
+
     });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
