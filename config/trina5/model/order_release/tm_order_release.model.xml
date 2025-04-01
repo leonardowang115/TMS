@@ -223,5 +223,9 @@
        <string length="200" name="procurement_no" titleCode="model.tm_order_release.procurement_no" nullable="true" primaryKey="false" verboseName="物流采购号"/>
        <string length="200" name="is_miscellaneous_transport" titleCode="model.tm_order_release.is_miscellaneous_transport" nullable="true" primaryKey="false" verboseName="是否杂项运输"/>
        <string length="200" name="hq" titleCode="model.tm_order_release.hq" nullable="true" primaryKey="false" verboseName="区分总部订单还是欧洲订单"/>
+       <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>
+       <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
+       <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
+       <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
     </fields>
 </model>

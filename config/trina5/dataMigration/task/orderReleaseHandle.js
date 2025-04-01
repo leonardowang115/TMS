@@ -708,7 +708,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
   logmsg("===============getCmbuOrderRelease4Datas===============end============")
 }
 
-//获取四期CMBU运输订单头的基础订单ID信息
+//获取四期CMBU运输订单头的基础订单ID信息-弃用-直接数据库执行
 tasks.getCmbuOrderReleaseObId4Datas = function($, taskContext, args){
   logmsg("===============getCmbuOrderReleaseObId4Datas==============start===========")
 
@@ -767,7 +767,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       if (orHeadList.length <= 1999) {
         orHeadList.add(setr)
       }else {
-        var newOrData1 = $.queryService.select("tm_order_release").in("order_no", orHeadList).findAll("order_no","id");
+        var newOrData1 = $.queryService.select("tm_order_release").in("order_no", orHeadList).eq("execute_bu","CMBU").findAll("order_no","id");
         newOrData.addAll(newOrData1);
         newOrData1.clear()
         orHeadList.clear()
@@ -775,7 +775,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       }
 
       if (orHeadCount == orHeadSet.size()) {
-        var newOrData1 = $.queryService.select("tm_order_release").in("order_no", orHeadList).findAll("order_no","id");
+        var newOrData1 = $.queryService.select("tm_order_release").in("order_no", orHeadList).eq("execute_bu","CMBU").findAll("order_no","id");
         newOrData.addAll(newOrData1);
         newOrData1.clear()
         orHeadList.clear()
@@ -802,7 +802,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       if (oblHeadList.length <= 1999) {
         oblHeadList.add(setr)
       }else {
-        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
+        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).eq("execute_bu","CMBU").findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
         newOblData.addAll(newOblData1);
         newOblData1.clear()
         oblHeadList.clear()
@@ -810,7 +810,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       }
 
       if (oblHeadCount == oblHeadSet.size()) {
-        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
+        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).eq("execute_bu","CMBU").findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
         newOblData.addAll(newOblData1);
         newOblData1.clear()
         oblHeadList.clear()

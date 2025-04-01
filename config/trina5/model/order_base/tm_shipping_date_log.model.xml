@@ -56,6 +56,10 @@
         <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_f_atd_update" nullable="true" primaryKey="false" verboseName="驳船实际开船时间是否更新" />
 
         <string decimalPlaces="0" length="2000" name="change_message" nullable="true" primaryKey="false" verboseName="修改记录"/>
-
+        <!-- 四期同步字段 -->
+        <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>
+        <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
     </fields>
 </model>

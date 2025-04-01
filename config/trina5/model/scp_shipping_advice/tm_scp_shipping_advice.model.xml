@@ -74,5 +74,10 @@
         <decimal decimalPlaces="0" maxDigits="15" name="unreleased_pallets" titleCode="model.tm_scp_shipping_advice.unreleased_pallets" nullable="true" primaryKey="false" verboseName="未发放托数"/>
         <decimal decimalPlaces="0" maxDigits="15" name="free_qty" titleCode="model.tm_scp_shipping_advice.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
 
+        <!-- 四期同步字段 -->
+        <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>
+        <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
     </fields>
 </model>

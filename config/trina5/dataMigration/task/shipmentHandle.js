@@ -480,3 +480,122 @@ tasks.handleTbuShipmentRatesId = function($, taskContext, args){
   $.queryService.batchUpdate("tm_shipment", selectDatas, "land_rate_id", "land_rate_name", "land_rate_label", "trailer_rate_id", "trailer_rate_name", "trailer_rate_label", "local_charge_rate_id", "local_charge_rate_name", "local_charge_rate_label", "ocean_rate_id", "ocean_rate_name", "ocean_rate_label", "ocean_dest_rate_id", "ocean_dest_rate_name", "ocean_dest_rate_label")
   logmsg("===============handleTbuShipmentRatesId===============end============")
 }
+
+//处理四期TBU运单事件
+tasks.handleTbuShipmenteventsId = function($, taskContext, args){
+  logmsg("===============handleTbuShipmenteventsId==============start===========")
+
+  var flag = true;
+  var countt = 0;
+  while (flag) {
+    var selectSql = "select * from (select a.*, rownum rn from (select tse.* from tri_tms_ship_event@otmoldprod tse) a "
+    +"where rownum <= "+ (countt+1)*20000 +")"
+    +"where rn > "+ countt*20000
+    logmsg("=========selectSql=========" + selectSql)
+    var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+    logmsg("=========selectDatas.length=========" + selectDatas.length)
+
+    //预处理运输订单头信息
+    var bsHeadSet = new java.util.HashSet();
+    var bsHeadList = common.arrayList();
+    var newBsData = common.arrayList();
+    for (var i = 0; i < selectDatas.length; i++) {
+      bsHeadSet.add(selectDatas[i].shipment_gid.replace("TRINA.",""))
+    }
+    var bsHeadCount = 0;
+    logmsg("===========bsHeadSet.size()==========" + bsHeadSet.size());
+    bsHeadSet.forEach(function(setr){
+      bsHeadCount++;
+      if (bsHeadList.length <= 1999) {
+        bsHeadList.add(setr)
+      }else {
+        var newBsData1 = $.queryService.select("tm_shipment").in("shipment_no", bsHeadList).eq("execute_bu","TBU").findAll("shipment_no","id");
+        newBsData.addAll(newBsData1);
+        newBsData1.clear()
+        bsHeadList.clear()
+        bsHeadList.add(setr)
+      }
+
+      if (bsHeadCount == bsHeadSet.size()) {
+        var newBsData1 = $.queryService.select("tm_shipment").in("shipment_no", bsHeadList).eq("execute_bu","TBU").findAll("shipment_no","id");
+        newBsData.addAll(newBsData1);
+        newBsData1.clear()
+        bsHeadList.clear()
+      }
+    })
+    var newBsDataMap = common.hashMap();
+    for (var i = 0; i < newBsData.length; i++) {
+      newBsDataMap.put(newBsData[i].shipment_no, newBsData[i])
+    }
+
+    var tmBsEventInsertList = common.arrayList();
+    var errorList = common.arrayList();
+    var errorMap= common.hashMap();
+    for (var i = 0; i < selectDatas.length; i++) {
+      var tmBsEventInsertMap = common.hashMap();
+
+      //运输订单头数据处理
+      if (!common.isNullOrEmpty(selectDatas[i].shipment_gid)) {
+        if (!newBsDataMap.get(selectDatas[i].shipment_gid.replace("TRINA.",""))) {
+          selectDatas[i].put("error_msg", "运单表头无数据：["+ selectDatas[i].shipment_gid +"]");
+          errorList.add(selectDatas[i]);
+          errorMap.put("运单表头无数据：["+ selectDatas[i].shipment_gid +"]","1");
+          continue;
+        }else {
+          var spHead = newBsDataMap.get(selectDatas[i].shipment_gid.replace("TRINA.",""));
+          tmOrderReleaseLineInsertMap.put("shipment_id", spHead.id);
+          tmOrderReleaseLineInsertMap.put("shipment_no", spHead.shipment_no);
+        }
+      }else {
+        selectDatas[i].put("error_msg", "无运单GID数据：["+ selectDatas[i].shipment_gid +"]");
+        errorList.add(selectDatas[i]);
+        errorMap.put("无运单GID数据：["+ selectDatas[i].shipment_gid +"]","1");
+        continue;
+      }
+
+      tmBsEventInsertMap.put("id",selectDatas[i].id);//id
+      tmBsEventInsertMap.put("current_code",selectDatas[i].current_node);//当前节点
+      tmBsEventInsertMap.put("truck_no",selectDatas[i].car_no);//车牌号
+      tmBsEventInsertMap.put("driver_name",selectDatas[i].driver);//司机姓名
+      tmBsEventInsertMap.put("driver_tel",selectDatas[i].driver_phone);//司机电话
+      tmBsEventInsertMap.put("early_pickup_date",selectDatas[i].early_pickup_date);//预计提货日期
+      tmBsEventInsertMap.put("plan_arrival_time",selectDatas[i].expected_arrival_factory_time);//预计到厂时间(派车节点)
+      tmBsEventInsertMap.put("expected_leave_factory_time",selectDatas[i].expected_leave_factory_time);//预计离厂时间(已到厂节点)
+      tmBsEventInsertMap.put("container_no",selectDatas[i].container_no);//箱号
+      tmBsEventInsertMap.put("lead_seal_number",selectDatas[i].seal_no);//封号
+      tmBsEventInsertMap.put("pickup_empty_box_place",selectDatas[i].pick_up_location);//提箱地点
+      tmBsEventInsertMap.put("pickup_empty_box_time",selectDatas[i].lifting_empty_box_time);//提空箱时间
+      tmBsEventInsertMap.put("actual_arrival_time",selectDatas[i].actual_arrival_time);//实际到厂时间
+      tmBsEventInsertMap.put("actual_delivery_time",selectDatas[i].actual_departure_time);//实际离厂(提货)时间
+      tmBsEventInsertMap.put("report_time",selectDatas[i].report_time);//上报时间
+      tmBsEventInsertMap.put("report_location",selectDatas[i].report_location);//上报地点
+      tmBsEventInsertMap.put("report_explain",selectDatas[i].report_explain);//上报说明
+      tmBsEventInsertMap.put("expected_arrive_time",selectDatas[i].expected_arrive_time);//预计到达时间
+      tmBsEventInsertMap.put("actual_dest_port_time",selectDatas[i].actual_arrive_time);//实际到达时间
+      tmBsEventInsertMap.put("actual_shipment_time",selectDatas[i].completion_loading_time);//装船完成时间
+      tmBsEventInsertMap.put("atd",selectDatas[i].actual_sail_time);//实际开船时间
+      tmBsEventInsertMap.put("etd",selectDatas[i].expected_sail_time);//预计开船时间
+      tmBsEventInsertMap.put("ata",selectDatas[i].actual_arrival_dest_port_time);//实际到港时间(更新到港时间)
+      tmBsEventInsertMap.put("eta",selectDatas[i].expect_arrival_dest_port_time);//预计到港时间(更新到港时间)
+      tmBsEventInsertMap.put("actual_clearance_time",selectDatas[i].customs_clearance_time);//实际清关时间
+      tmBsEventInsertMap.put("lifting_box_time",selectDatas[i].lifting_box_time);//提重箱时间
+      tmBsEventInsertMap.put("back_empty_box_time",selectDatas[i].return_box_time);//还箱时间
+      tmBsEventInsertMap.put("customer_sign_time",selectDatas[i].sign_time);//签收日期
+      tmBsEventInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      tmBsEventInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      tmBsEventInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      tmBsEventInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
+      tmBsEventInsertList.add(tmBsEventInsertMap);
+    }
+
+    logmsg("===========errorMap============" + errorMap);
+    logmsg("===========errorList.length============" + errorList.length);
+    $.queryService.batchInsert("tm_order_release_line", tmBsEventInsertList);
+
+    countt++;
+    if (selectDatas.length < 20000) {
+      flag = false;
+    }
+  }
+  logmsg("===============handleTbuShipmenteventsId===============end============")
+}

@@ -190,5 +190,11 @@
         <dateTime  name="bl_eta" titleCode="model.tm_order_base.bl_eta" nullable="true" primaryKey="false" verboseName="提单预计到港日期"/>
         <dateTime  name="bl_ata" titleCode="model.tm_order_base.bl_ata" nullable="true" primaryKey="false" verboseName="提单实际到港日期"/>
         <string length="200" name="bl_port_of_destination" titleCode="model.tm_order_base.bl_port_of_destination" nullable="true" primaryKey="false" verboseName="提单目的港"/>
+
+        <!-- 四期同步字段 -->
+        <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>
+        <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
     </fields>
 </model>

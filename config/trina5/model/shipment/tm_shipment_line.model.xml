@@ -124,5 +124,10 @@
         <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.terminal_trade_terms" name="terminal_trade_terms" nullable="true" primaryKey="false" verboseName="终端贸易条款"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.factory_trade_terms" name="factory_trade_terms" nullable="true" primaryKey="false" verboseName="工厂端贸易条款"/>
 
+        <!-- 四期同步字段 -->
+        <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>
+        <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
     </fields>
 </model>
