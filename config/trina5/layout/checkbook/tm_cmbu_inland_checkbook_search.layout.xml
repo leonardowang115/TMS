@@ -61,7 +61,7 @@
                       var rows = $.selection;
                       $.selection.forEach(function(row) {
                         if (row.audit_status != null) {
-                          if (row.audit_status_label != "发送失败" &&row.audit_status_label != "二级财务通过" && !(row.audit_status_label == "初始状态")) {
+                          if (row.audit_status_label != "二级财务通过") {
                             ret = false
                           }
                           if(row.execute_bu!=rows[0].execute_bu){
