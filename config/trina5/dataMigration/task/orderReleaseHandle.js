@@ -480,7 +480,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
   var flag = true;
   var countt = 0;
   while (flag) {
-    var selectSql = "select * from (select a.*, rownum rn from (select orr.*, (case when sourloc.attribute5 = '交通港' then sourloc.location_name else sourloc.location_xid end) as source_name, (case when destloc.attribute5 = '交通港' then destloc.location_name else destloc.location_xid end) as dest_name, (case when sourPort.attribute5 = '交通港' then sourPort.location_name else sourPort.location_xid end) as source_port_name, (case when destPort.attribute5 = '交通港' then destPort.location_name else destPort.location_xid end) as dest_port_name, loc.attribute20 as loc_serv from order_release@otmoldprod orr left join location@otmoldprod loc on loc.location_gid = orr.servprov_gid left join location@otmoldprod sourloc on sourloc.location_gid = orr.source_location_gid left join location@otmoldprod destloc on destloc.location_gid = orr.dest_location_gid left join location@otmoldprod sourPort on sourPort.location_gid = orr.PORT_OF_LOAD_LOCATION_GID left join location@otmoldprod destPort on destPort.location_gid = orr.PORT_OF_DIS_LOCATION_GID) a "
+    var selectSql = "select * from (select a.*, rownum rn from (select orr.*, (case when orf.order_release_refnum_value = 'BILL' then '1' else null end) as is_rate_bs, (case when sourloc.attribute5 = '交通港' then sourloc.location_name else sourloc.location_xid end) as source_name, (case when destloc.attribute5 = '交通港' then destloc.location_name else destloc.location_xid end) as dest_name, (case when sourPort.attribute5 = '交通港' then sourPort.location_name else sourPort.location_xid end) as source_port_name, (case when destPort.attribute5 = '交通港' then destPort.location_name else destPort.location_xid end) as dest_port_name, loc.attribute20 as loc_serv from order_release@otmoldprod orr left join location@otmoldprod loc on loc.location_gid = orr.servprov_gid left join location@otmoldprod sourloc on sourloc.location_gid = orr.source_location_gid left join location@otmoldprod destloc on destloc.location_gid = orr.dest_location_gid left join location@otmoldprod sourPort on sourPort.location_gid = orr.PORT_OF_LOAD_LOCATION_GID left join location@otmoldprod destPort on destPort.location_gid = orr.PORT_OF_DIS_LOCATION_GID left join order_release_refnum@otmoldprod orf on orf.order_release_gid = orr.order_release_gid and orf.order_release_refnum_qual_gid = 'TRINA.RATE_ORDER') a "
     +" where rownum <= "+ (countt+1)*20000 +")"
     +" where rn > "+ countt*20000
     logmsg("=========selectSql=========" + selectSql)
@@ -619,6 +619,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
       // TRINA.海外料件--【国际料件】
       // TRINA.FGI_EU--最晚数据在20年"
       insertDataMap.put("order_type", order_type);
+      insertDataMap.put("is_rate_bs", (selectDatas[i].is_rate_bs == '1') ? '1' : null);//是否按票计费单据
       insertDataMap.put("early_pickup_date", selectDatas[i].early_pickup_date);//预计提货时间
       insertDataMap.put("estimated_delivery_date", selectDatas[i].late_delivery_date);//预计交货日期
       insertDataMap.put("weight", selectDatas[i].total_weight);//
