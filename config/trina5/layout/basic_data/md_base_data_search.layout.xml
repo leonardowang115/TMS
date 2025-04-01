@@ -51,6 +51,7 @@
         <field name="sou1" title="源字段A" use="lw-list-label" width="200" titleCode="layout.md_base_data_search.field.sou1"/>
         <field name="sou2" title="源字段B" use="lw-list-label" width="100" titleCode="layout.md_base_data_search.field.sou2"/>
         <field name="sou3" title="源字段C" use="lw-list-label" width="100" titleCode="layout.md_base_data_search.field.sou3"/>
+        <field name="sou4" title="源字段D" use="lw-list-label" width="100" titleCode="layout.md_base_data_search.field.sou4"/>
         <field name="des" title="目标字段" use="lw-list-label" width="200" titleCode="layout.md_base_data_search.field.des"/>
         <field name="execute_bu" title="所属BU" use="lw-list-label" width="200" titleCode="layout.md_base_data_search.field.execute_bu"/>
         <field name="is_active" title="是否失效" use="lw-list-label" width="80" titleCode="layout.md_base_data_search.field.is_active"/>
