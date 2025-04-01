@@ -286,10 +286,10 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     tmOrderReleaseInsertMap.put("update_user", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户[TRINA]→[DEFAULT]
 
 
-    tmOrderReleaseInsertMap.put("land_rate_name", selectDatas[i].land_rate_id);//费率预接入
-    tmOrderReleaseInsertMap.put("trailer_rate_name", selectDatas[i].trailer_rate_id);//费率预接入
-    tmOrderReleaseInsertMap.put("local_charge_rate_name", selectDatas[i].local_charge_rate_id);//费率预接入
-    tmOrderReleaseInsertMap.put("ocean_rate_name", selectDatas[i].ocean_rate_id);//费率预接入
+    tmOrderReleaseInsertMap.put("land_rate_name1", selectDatas[i].land_rate_id);//费率预接入
+    tmOrderReleaseInsertMap.put("trailer_rate_name1", selectDatas[i].trailer_rate_id);//费率预接入
+    tmOrderReleaseInsertMap.put("local_charge_rate_name1", selectDatas[i].local_charge_rate_id);//费率预接入
+    tmOrderReleaseInsertMap.put("ocean_rate_name1", selectDatas[i].ocean_rate_id);//费率预接入
     tmOrderReleaseInsertList.add(tmOrderReleaseInsertMap);
   }
 
@@ -304,7 +304,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
 tasks.handleTbuOrderReleaseRatesId = function($, taskContext, args){
   logmsg("===============handleTbuOrderReleaseRatesId==============start===========")
 
-  var selectSql = "select tor.*,land.id as landrate_id, land.rate_mark as landrate_mark, land.rate_geo_desc as landrate_geo, trailer.id as trailerrate_id, trailer.rate_mark as trailerrate_mark, trailer.rate_geo_desc as trailerrate_geo, local.id as localrate_id, local.rate_mark as localrate_mark, local.rate_geo_desc as localrate_geo, ocean.id as oceanrate_id, ocean.rate_mark as oceanrate_mark, ocean.rate_geo_desc as oceanrate_geo, trailer1.id as trailer1_rate_id, trailer1.rate_mark as trailer1_rate_mark, trailer1.rate_geo_desc as trailer1_rate_geo, local1.id as local1_rate_id, local1.rate_mark as local1_rate_mark, local1.rate_geo_desc as local1_rate_geo, dest.id as dest_rate_id, dest.rate_mark as dest_rate_mark, dest.rate_geo_desc as dest_rate_geo from tri_tm_order_release tor left join tri_tm_basic_rate land on land.rate_mark = tor.land_rate_name and land.rate_name = '国内陆运费率' left join tri_tm_basic_rate trailer on trailer.rate_mark = tor.trailer_rate_name and trailer.rate_name = '国际拖车费率' left join tri_tm_basic_rate local on local.rate_mark = tor.local_charge_rate_name and local.rate_name = '国际起运港港杂费' left join tri_tm_basic_rate ocean on ocean.rate_mark = tor.ocean_rate_name and ocean.rate_name = '国际运费(海、陆、空)' left join tri_tm_basic_rate trailer1 on trailer1.rate_mark = '拖车-'||tor.ocean_rate_name and trailer1.rate_name = '国际拖车费率' left join tri_tm_basic_rate local1 on local1.rate_mark = 'localCharge-'||tor.ocean_rate_name and local1.rate_name = '国际起运港港杂费' left join tri_tm_basic_rate dest on dest.rate_mark = '目的段-'||tor.ocean_rate_name and dest.rate_name = '国际目的港费用' where tor.execute_bu = 'TBU'"
+  var selectSql = "select tor.*,land.id as landrate_id, land.rate_mark as landrate_mark, land.rate_geo_desc as landrate_geo, trailer.id as trailerrate_id, trailer.rate_mark as trailerrate_mark, trailer.rate_geo_desc as trailerrate_geo, local.id as localrate_id, local.rate_mark as localrate_mark, local.rate_geo_desc as localrate_geo, ocean.id as oceanrate_id, ocean.rate_mark as oceanrate_mark, ocean.rate_geo_desc as oceanrate_geo, trailer1.id as trailer1_rate_id, trailer1.rate_mark as trailer1_rate_mark, trailer1.rate_geo_desc as trailer1_rate_geo, local1.id as local1_rate_id, local1.rate_mark as local1_rate_mark, local1.rate_geo_desc as local1_rate_geo, dest.id as dest_rate_id, dest.rate_mark as dest_rate_mark, dest.rate_geo_desc as dest_rate_geo from tri_tm_order_release tor left join tri_tm_basic_rate land on land.rate_mark = tor.land_rate_name1 and land.rate_name = '国内陆运费率' left join tri_tm_basic_rate trailer on trailer.rate_mark = tor.trailer_rate_name1 and trailer.rate_name = '国际拖车费率' left join tri_tm_basic_rate local on local.rate_mark = tor.local_charge_rate_name1 and local.rate_name = '国际起运港港杂费' left join tri_tm_basic_rate ocean on ocean.rate_mark = tor.ocean_rate_name1 and ocean.rate_name = '国际运费(海、陆、空)' left join tri_tm_basic_rate trailer1 on trailer1.rate_mark = '拖车-'||tor.ocean_rate_name1 and trailer1.rate_name = '国际拖车费率' left join tri_tm_basic_rate local1 on local1.rate_mark = 'localCharge-'||tor.ocean_rate_name1 and local1.rate_name = '国际起运港港杂费' left join tri_tm_basic_rate dest on dest.rate_mark = '目的段-'||tor.ocean_rate_name1 and dest.rate_name = '国际目的港费用' where tor.execute_bu = 'TBU'"
   logmsg("=========selectSql=========" + selectSql)
   var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
   logmsg("=========selectDatas.length=========" + selectDatas.length)
@@ -343,13 +343,13 @@ tasks.handleTbuOrderReleaseRatesId = function($, taskContext, args){
       errorList.add(selectDatas[i]);
       continue;
     }else if (common.isNullOrEmpty(trailerrate_id) && !common.isNullOrEmpty(trailer1_rate_id)) {
-      selectDatas[i].put("trailer_rate_id", selectDatas[i].trailerrate_id);
-      selectDatas[i].put("trailer_rate_name", selectDatas[i].trailerrate_mark);
-      selectDatas[i].put("trailer_rate_label", selectDatas[i].trailerrate_geo);
-    }else {
       selectDatas[i].put("trailer_rate_id", selectDatas[i].trailer1_rate_id);
       selectDatas[i].put("trailer_rate_name", selectDatas[i].trailer1_rate_mark);
       selectDatas[i].put("trailer_rate_label", selectDatas[i].trailer1_rate_geo);
+    }else {
+      selectDatas[i].put("trailer_rate_id", selectDatas[i].trailerrate_id);
+      selectDatas[i].put("trailer_rate_name", selectDatas[i].trailerrate_mark);
+      selectDatas[i].put("trailer_rate_label", selectDatas[i].trailerrate_geo);
     }
 
     if (!common.isNullOrEmpty(localrate_id) && !common.isNullOrEmpty(local1_rate_id)) {
@@ -357,13 +357,13 @@ tasks.handleTbuOrderReleaseRatesId = function($, taskContext, args){
       errorList.add(selectDatas[i]);
       continue;
     }else if (common.isNullOrEmpty(localrate_id) && !common.isNullOrEmpty(local1_rate_id)) {
-      selectDatas[i].put("local_charge_rate_id", selectDatas[i].localrate_id);
-      selectDatas[i].put("local_charge_rate_name", selectDatas[i].localrate_mark);
-      selectDatas[i].put("local_charge_rate_label", selectDatas[i].localrate_geo);
-    }else {
       selectDatas[i].put("local_charge_rate_id", selectDatas[i].local1_rate_id);
       selectDatas[i].put("local_charge_rate_name", selectDatas[i].local1_rate_mark);
       selectDatas[i].put("local_charge_rate_label", selectDatas[i].local1_rate_geo);
+    }else {
+      selectDatas[i].put("local_charge_rate_id", selectDatas[i].localrate_id);
+      selectDatas[i].put("local_charge_rate_name", selectDatas[i].localrate_mark);
+      selectDatas[i].put("local_charge_rate_label", selectDatas[i].localrate_geo);
     }
   }
 

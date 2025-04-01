@@ -356,6 +356,11 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
     tmShipmentInsertMap.put("trailer_rate_name", selectDatas[i].trailer_rate_id);//费率预接入
     tmShipmentInsertMap.put("local_charge_rate_name", selectDatas[i].local_charge_rate_id);//费率预接入
     tmShipmentInsertMap.put("ocean_rate_name", selectDatas[i].ocean_rate_id);//费率预接入
+
+    tmShipmentInsertMap.put("land_rate_name1", selectDatas[i].land_rate_id);//费率预接入
+    tmShipmentInsertMap.put("trailer_rate_name1", selectDatas[i].trailer_rate_id);//费率预接入
+    tmShipmentInsertMap.put("local_charge_rate_name1", selectDatas[i].local_charge_rate_id);//费率预接入
+    tmShipmentInsertMap.put("ocean_rate_name1", selectDatas[i].ocean_rate_id);//费率预接入
     tmShipmentInsertList.add(tmShipmentInsertMap);
   }
 
@@ -410,13 +415,13 @@ tasks.handleTbuShipmentRatesId = function($, taskContext, args){
       errorList.add(selectDatas[i]);
       continue;
     }else if (common.isNullOrEmpty(trailerrate_id) && !common.isNullOrEmpty(trailer1_rate_id)) {
-      selectDatas[i].put("trailer_rate_id", selectDatas[i].trailerrate_id);
-      selectDatas[i].put("trailer_rate_name", selectDatas[i].trailerrate_mark);
-      selectDatas[i].put("trailer_rate_label", selectDatas[i].trailerrate_geo);
-    }else {
       selectDatas[i].put("trailer_rate_id", selectDatas[i].trailer1_rate_id);
       selectDatas[i].put("trailer_rate_name", selectDatas[i].trailer1_rate_mark);
       selectDatas[i].put("trailer_rate_label", selectDatas[i].trailer1_rate_geo);
+    }else {
+      selectDatas[i].put("trailer_rate_id", selectDatas[i].trailerrate_id);
+      selectDatas[i].put("trailer_rate_name", selectDatas[i].trailerrate_mark);
+      selectDatas[i].put("trailer_rate_label", selectDatas[i].trailerrate_geo);
     }
 
     if (!common.isNullOrEmpty(localrate_id) && !common.isNullOrEmpty(local1_rate_id)) {
@@ -424,13 +429,13 @@ tasks.handleTbuShipmentRatesId = function($, taskContext, args){
       errorList.add(selectDatas[i]);
       continue;
     }else if (common.isNullOrEmpty(localrate_id) && !common.isNullOrEmpty(local1_rate_id)) {
-      selectDatas[i].put("local_charge_rate_id", selectDatas[i].localrate_id);
-      selectDatas[i].put("local_charge_rate_name", selectDatas[i].localrate_mark);
-      selectDatas[i].put("local_charge_rate_label", selectDatas[i].localrate_geo);
-    }else {
       selectDatas[i].put("local_charge_rate_id", selectDatas[i].local1_rate_id);
       selectDatas[i].put("local_charge_rate_name", selectDatas[i].local1_rate_mark);
       selectDatas[i].put("local_charge_rate_label", selectDatas[i].local1_rate_geo);
+    }else {
+      selectDatas[i].put("local_charge_rate_id", selectDatas[i].localrate_id);
+      selectDatas[i].put("local_charge_rate_name", selectDatas[i].localrate_mark);
+      selectDatas[i].put("local_charge_rate_label", selectDatas[i].localrate_geo);
     }
   }
 

@@ -337,5 +337,10 @@
         <dateTime decimalPlaces="0" length="0" name="bl_ata" nullable="true" titleCode="model.tm_shipment.bl_ata" primaryKey="false" verboseName="提单实际到港日期"/>
         <string decimalPlaces="0" length="200" name="bl_port_of_destination" titleCode="model.tm_shipment.bl_port_of_destination" nullable="true" primaryKey="false" verboseName="提单目的港"/>
 
+        <!-- 数据同步逻辑字段 -->
+        <string decimalPlaces="0" length="500" name="land_rate_name1" titleCode="model.tm_shipment.land_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始国内陆运费率名称"/>
+        <string decimalPlaces="0" length="500" name="trailer_rate_name1" titleCode="model.tm_shipment.trailer_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始国际拖车费率名称"/>
+        <string decimalPlaces="0" length="500" name="local_charge_rate_name1" titleCode="model.tm_shipment.local_charge_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始local charge费率名称(起运港杂)"/>
+        <string decimalPlaces="0" length="500" name="ocean_rate_name1" titleCode="model.tm_shipment.ocean_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始海运费率名称(国际运输)"/>
     </fields>
 </model>
