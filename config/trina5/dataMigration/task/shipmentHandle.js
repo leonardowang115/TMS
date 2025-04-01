@@ -543,8 +543,8 @@ tasks.handleTbuShipmenteventsId = function($, taskContext, args){
           continue;
         }else {
           var spHead = newBsDataMap.get(selectDatas[i].shipment_gid.replace("TRINA.",""));
-          tmOrderReleaseLineInsertMap.put("shipment_id", spHead.id);
-          tmOrderReleaseLineInsertMap.put("shipment_no", spHead.shipment_no);
+          tmBsEventInsertMap.put("shipment_id", spHead.id);
+          tmBsEventInsertMap.put("shipment_no", spHead.shipment_no);
         }
       }else {
         selectDatas[i].put("error_msg", "无运单GID数据：["+ selectDatas[i].shipment_gid +"]");
@@ -590,7 +590,7 @@ tasks.handleTbuShipmenteventsId = function($, taskContext, args){
 
     logmsg("===========errorMap============" + errorMap);
     logmsg("===========errorList.length============" + errorList.length);
-    $.queryService.batchInsert("tm_order_release_line", tmBsEventInsertList);
+    $.queryService.batchInsert("tm_shipment_event", tmBsEventInsertList);
 
     countt++;
     if (selectDatas.length < 20000) {
