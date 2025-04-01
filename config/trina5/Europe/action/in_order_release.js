@@ -169,7 +169,33 @@ common.in_order_release_common = function ($, row, response) {
 actions.in_order_release = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
+      //=======查询用户信息、邮箱=======
+      var userMap = common.hashMap();
+      var usetList = $.queryService.select("user").findAll()
+      usetList.forEach(function(usr){
+         userMap.put(usr.common_name,usr.email);
+      })
+      //====查询所有邮箱组信息=======
+      var workMap= common.hashMap();
+      var emailGroup = $.queryService.select("eu_email_group").findAll();
+      emailGroup.forEach(function(gp){
+         workMap.put(gp.work_group,gp.email);
+      })
     rows.forEach(function (row) {
+        var emailD = userMap.get(row.owner);//获取邮箱
+        //当运输段类型为出仓并且业务类型为销售、并且渠道为分销，表示需要发送邮件;--hss 20250401
+        if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="Distribution" ){
+         common.eu_order_send_email($, row, emailD, workMap);//调用发送邮件公共方法
+
+        }else if(row.lane_type=="direct" && row.business_type=="Sales" && row.channel=="Distribution"){
+            
+            //港口直发的分销的订单（运输段为港口直发，业务类型为销售，渠道为分销）--hss 20250401
+           common.eu_order_send_email($, row, emailD, workMap);
+        }else if(row.lane_type=="direct" && row.business_type=="Sales" && row.channel=="UTILITY"){
+
+            //港口直发的直销的订单（运输段为港口直发，业务类型为销售，渠道为直销）--hss 20250401
+           common.eu_order_send_email($, row, emailD, workMap);
+        }
       row.is_can_direct = '1';
         var resultMap = common.in_order_release_common($, row, response);
         if (resultMap.sucess) {
