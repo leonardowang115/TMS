@@ -289,7 +289,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
         // 1.1、审批通过时构造通过数据
         if (status==1) {
             rows[i].audit_status = "TRINA.SH_CUSTOMOS_APPROVED";
-            rows[i].settlement_stage = "TRINA.FIN1_AUDIT";
+            rows[i].settlement_stage = "TRINA.PUR_AUDIT";
             rows[i].cus_audit_user = user;
             rows[i].cus_audit_date = nowdate;
         }else {
@@ -331,7 +331,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
         if (status==1) {
             $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_ist)
                 .set("audit_status", "TRINA.SH_CUSTOMOS_APPROVED")
-                .set("settlement_stage", "TRINA.FIN1_AUDIT")
+                .set("settlement_stage", "TRINA.PUR_AUDIT")
                 .set("customs_audit_user",user)
                 .set("customs_audit_time",nowdate)
                 .update()
@@ -348,7 +348,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
     }
     if (status == '1') {
-        tm_settlement_record($,shipment_no_ist,"TRINA.SH_FIN_APPROVED","TRINA.CUSTOMOS_AUDIT","TRINA.FIN1_AUDIT",user,aux.remark)
+        tm_settlement_record($,shipment_no_ist,"TRINA.PUR_AUDIT","TRINA.CUSTOMOS_AUDIT","TRINA.PUR_AUDIT",user,aux.remark)
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
     }else {

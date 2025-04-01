@@ -83,6 +83,7 @@
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
         </button>
+<!--
         <button title="一级财务审核" use="lw-button" event="action" permission="" action="tm_fin1_audit" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_settlement_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -113,6 +114,7 @@
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
         </button>
+-->
         <button title="采购审核" use="lw-button" event="action" permission="" action="tm_pur_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_cmbu_inland_settlement_search.refresh" >
             <attribute name="enabledJs">
                 <![CDATA[
