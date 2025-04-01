@@ -376,17 +376,17 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
 tasks.handleTbuShipmentRatesId = function($, taskContext, args){
   logmsg("===============handleTbuShipmentRatesId==============start===========")
 
-  var selectSql = "select tor.*,land.id as landrate_id, land.rate_mark as landrate_mark, land.rate_geo_desc as landrate_geo, trailer.id as trailerrate_id, trailer.rate_mark as trailerrate_mark, trailer.rate_geo_desc as trailerrate_geo, local.id as localrate_id, local.rate_mark as localrate_mark, local.rate_geo_desc as localrate_geo, ocean.id as oceanrate_id, ocean.rate_mark as oceanrate_mark, ocean.rate_geo_desc as oceanrate_geo, trailer1.id as trailer1_rate_id, trailer1.rate_mark as trailer1_rate_mark, trailer1.rate_geo_desc as trailer1_rate_geo, local1.id as local1_rate_id, local1.rate_mark as local1_rate_mark, local1.rate_geo_desc as local1_rate_geo, dest.id as dest_rate_id, dest.rate_mark as dest_rate_mark, dest.rate_geo_desc as dest_rate_geo from tri_tm_shipment tor left join tri_tm_basic_rate land on land.rate_mark = tor.land_rate_name and land.rate_name = '国内陆运费率' left join tri_tm_basic_rate trailer on trailer.rate_mark = tor.trailer_rate_name and trailer.rate_name = '国际拖车费率' left join tri_tm_basic_rate local on local.rate_mark = tor.local_charge_rate_name and local.rate_name = '国际起运港港杂费' left join tri_tm_basic_rate ocean on ocean.rate_mark = tor.ocean_rate_name and ocean.rate_name = '国际运费(海、陆、空)' left join tri_tm_basic_rate trailer1 on trailer1.rate_mark = '拖车-'||tor.ocean_rate_name and trailer1.rate_name = '国际拖车费率' left join tri_tm_basic_rate local1 on local1.rate_mark = 'localCharge-'||tor.ocean_rate_name and local1.rate_name = '国际起运港港杂费' left join tri_tm_basic_rate dest on dest.rate_mark = '目的段-'||tor.ocean_rate_name and dest.rate_name = '国际目的港费用' where tor.execute_bu = 'TBU'"
+  var selectSql = "select tor.*,land.id as landrate_id, land.rate_mark as landrate_mark, land.rate_geo_desc as landrate_geo, trailer.id as trailerrate_id, trailer.rate_mark as trailerrate_mark, trailer.rate_geo_desc as trailerrate_geo, local.id as localrate_id, local.rate_mark as localrate_mark, local.rate_geo_desc as localrate_geo, ocean.id as oceanrate_id, ocean.rate_mark as oceanrate_mark, ocean.rate_geo_desc as oceanrate_geo, trailer1.id as trailer1_rate_id, trailer1.rate_mark as trailer1_rate_mark, trailer1.rate_geo_desc as trailer1_rate_geo, local1.id as local1_rate_id, local1.rate_mark as local1_rate_mark, local1.rate_geo_desc as local1_rate_geo, dest.id as dest_rate_id, dest.rate_mark as dest_rate_mark, dest.rate_geo_desc as dest_rate_geo from tri_tm_shipment tor left join tri_tm_basic_rate land on land.rate_mark = tor.land_rate_name1 and land.rate_name = '国内陆运费率' and land.execute_bu = 'TBU' left join tri_tm_basic_rate trailer on trailer.rate_mark = tor.trailer_rate_name1 and trailer.rate_name = '国际拖车费率' and trailer.execute_bu = 'TBU' left join tri_tm_basic_rate local on local.rate_mark = tor.local_charge_rate_name1 and local.rate_name = '国际起运港港杂费' and local.execute_bu = 'TBU' left join tri_tm_basic_rate ocean on ocean.rate_mark = tor.ocean_rate_name1 and ocean.rate_name = '国际运费(海、陆、空)' and ocean.execute_bu = 'TBU' left join tri_tm_basic_rate trailer1 on trailer1.rate_mark = '拖车-'||tor.ocean_rate_name1 and trailer1.rate_name = '国际拖车费率' and trailer1.execute_bu = 'TBU' left join tri_tm_basic_rate local1 on local1.rate_mark = 'localCharge-'||tor.ocean_rate_name1 and local1.rate_name = '国际起运港港杂费' and local1.execute_bu = 'TBU' left join tri_tm_basic_rate dest on dest.rate_mark = '目的段-'||tor.ocean_rate_name1 and dest.rate_name = '国际目的港费用' and dest.execute_bu = 'TBU' where tor.execute_bu = 'TBU'"
   logmsg("=========selectSql=========" + selectSql)
   var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
   logmsg("=========selectDatas.length=========" + selectDatas.length)
 
   var errorList = common.arrayList();
   for (var i = 0; i < selectDatas.length; i++) {
-    var land_rate_name = selectDatas[i].land_rate_name;
-    var trailer_rate_name = selectDatas[i].trailer_rate_name;
-    var local_charge_rate_name = selectDatas[i].local_charge_rate_name;
-    var ocean_rate_name = selectDatas[i].ocean_rate_name;
+    var land_rate_name1 = selectDatas[i].land_rate_name1;
+    var trailer_rate_name1 = selectDatas[i].trailer_rate_name1;
+    var local_charge_rate_name1 = selectDatas[i].local_charge_rate_name1;
+    var ocean_rate_name1 = selectDatas[i].ocean_rate_name1;
 
     var landrate_id = selectDatas[i].landrate_id; //常规陆运ID
     var trailerrate_id = selectDatas[i].trailerrate_id; //常规拖车ID
@@ -397,17 +397,41 @@ tasks.handleTbuShipmentRatesId = function($, taskContext, args){
     var dest_rate_id = selectDatas[i].dest_rate_id; //拆解的目的地费率ID
 
     //陆运费、海运费、目的段费率直接赋值
-    selectDatas[i].put("land_rate_id", selectDatas[i].landrate_id);
-    selectDatas[i].put("land_rate_name", selectDatas[i].landrate_mark);
-    selectDatas[i].put("land_rate_label", selectDatas[i].landrate_geo);
+    if (!common.isNullOrEmpty(land_rate_name1)) {
+      if (!common.isNullOrEmpty(selectDatas[i].landrate_id)) {
+        selectDatas[i].put("land_rate_id", selectDatas[i].landrate_id);
+        selectDatas[i].put("land_rate_name", selectDatas[i].landrate_mark);
+        selectDatas[i].put("land_rate_label", selectDatas[i].landrate_geo);
+      }else {
+        selectDatas[i].put("error_msg", "未找到陆运费率:["+ land_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
 
-    selectDatas[i].put("ocean_rate_id", selectDatas[i].oceanrate_id);
-    selectDatas[i].put("ocean_rate_name", selectDatas[i].oceanrate_mark);
-    selectDatas[i].put("ocean_rate_label", selectDatas[i].oceanrate_geo);
+    if (!common.isNullOrEmpty(ocean_rate_name1)) {
+      if (!common.isNullOrEmpty(selectDatas[i].oceanrate_id)) {
+        selectDatas[i].put("ocean_rate_id", selectDatas[i].oceanrate_id);
+        selectDatas[i].put("ocean_rate_name", selectDatas[i].oceanrate_mark);
+        selectDatas[i].put("ocean_rate_label", selectDatas[i].oceanrate_geo);
+      }else {
+        selectDatas[i].put("error_msg", "未找到海运费率:["+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
 
-    selectDatas[i].put("ocean_dest_rate_id", selectDatas[i].dest_rate_id);
-    selectDatas[i].put("ocean_dest_rate_name", selectDatas[i].dest_rate_mark);
-    selectDatas[i].put("ocean_dest_rate_label", selectDatas[i].dest_rate_geo);
+    if (!common.isNullOrEmpty(ocean_rate_name1)) {
+      if (!common.isNullOrEmpty(selectDatas[i].oceanrate_id)) {
+        selectDatas[i].put("ocean_dest_rate_id", selectDatas[i].dest_rate_id);
+        selectDatas[i].put("ocean_dest_rate_name", selectDatas[i].dest_rate_mark);
+        selectDatas[i].put("ocean_dest_rate_label", selectDatas[i].dest_rate_geo);
+      }else {
+        selectDatas[i].put("error_msg", "未找到目的费率:[目的段-"+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
 
     //拖车、港杂费率需校验
     if (!common.isNullOrEmpty(trailerrate_id) && !common.isNullOrEmpty(trailer1_rate_id)) {
@@ -418,10 +442,16 @@ tasks.handleTbuShipmentRatesId = function($, taskContext, args){
       selectDatas[i].put("trailer_rate_id", selectDatas[i].trailer1_rate_id);
       selectDatas[i].put("trailer_rate_name", selectDatas[i].trailer1_rate_mark);
       selectDatas[i].put("trailer_rate_label", selectDatas[i].trailer1_rate_geo);
-    }else {
+    }else if (!common.isNullOrEmpty(trailerrate_id) && common.isNullOrEmpty(trailer1_rate_id)) {
       selectDatas[i].put("trailer_rate_id", selectDatas[i].trailerrate_id);
       selectDatas[i].put("trailer_rate_name", selectDatas[i].trailerrate_mark);
       selectDatas[i].put("trailer_rate_label", selectDatas[i].trailerrate_geo);
+    }else {
+      if (!common.isNullOrEmpty(trailer_rate_name1) || !common.isNullOrEmpty(ocean_rate_name1)) {
+        selectDatas[i].put("error_msg", "未找到拖车费率:["+ trailerrate_id +"]["+ trailer_rate_name1 +"]-["+ trailer1_rate_id +"][拖车-"+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
     }
 
     if (!common.isNullOrEmpty(localrate_id) && !common.isNullOrEmpty(local1_rate_id)) {
@@ -432,10 +462,16 @@ tasks.handleTbuShipmentRatesId = function($, taskContext, args){
       selectDatas[i].put("local_charge_rate_id", selectDatas[i].local1_rate_id);
       selectDatas[i].put("local_charge_rate_name", selectDatas[i].local1_rate_mark);
       selectDatas[i].put("local_charge_rate_label", selectDatas[i].local1_rate_geo);
-    }else {
+    }else if (!common.isNullOrEmpty(localrate_id) && common.isNullOrEmpty(local1_rate_id)) {
       selectDatas[i].put("local_charge_rate_id", selectDatas[i].localrate_id);
       selectDatas[i].put("local_charge_rate_name", selectDatas[i].localrate_mark);
       selectDatas[i].put("local_charge_rate_label", selectDatas[i].localrate_geo);
+    }else {
+      if (!common.isNullOrEmpty(local_charge_rate_name1) || !common.isNullOrEmpty(ocean_rate_name1)) {
+        selectDatas[i].put("error_msg", "未找到港杂费率费率:["+ localrate_id +"]["+ local_charge_rate_name1 +"]-["+ local1_rate_id +"][localCharge-"+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
     }
   }
 
