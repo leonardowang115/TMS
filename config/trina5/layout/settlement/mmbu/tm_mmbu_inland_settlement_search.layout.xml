@@ -108,7 +108,7 @@
             <form use="lw-form">
                 <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true" />
                 <field use="lw-empty" colspan="24"/>
-                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.FIN1_AUDIT,TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.CUSTOMOS_AUDIT,TRINA.LOG_AUDIT,TRINA.SER_AUDIT" visibleJs="$.status.toString()=='0'"/>
                 <field use="lw-empty" colspan="24"/>
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
@@ -138,7 +138,7 @@
             <form use="lw-form">
                 <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true" />
                 <field use="lw-empty" colspan="24"/>
-                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.PUR_AUDIT,TRINA.FIN1_AUDIT,TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.PUR_AUDIT,TRINA.CUSTOMOS_AUDIT,TRINA.LOG_AUDIT,TRINA.SER_AUDIT" visibleJs="$.status.toString()=='0'"/>
                 <field use="lw-empty" colspan="24"/>
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
