@@ -117,7 +117,7 @@ function create_transaction_demand_lines($,lines) {
         map.put("sourceLocationName",line.source_location_name)//起始地
         map.put("sourceLocationDescription",line.source_location_description)//起始地详细地址
         map.put("productName",line.product_name)//货物名称
-        map.put("equipment",line.equipment_code)//车型/箱型
+        map.put("equipment",line.equipment_name)//车型/箱型
         map.put("packingSpecification",line.packaging_specifications)//包装规格
         map.put("qty",line.quantity)//数量
         map.put("unit",line.unit)//单位
