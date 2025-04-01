@@ -290,6 +290,7 @@
     </menu>
     <menu title="日志管理" icon="list" order="10">
         <item title="接口日志" link="/l/tm_interface_log_search"/>
+        <item title="邮件日志" link="/l/tm_email_log_search"/>
         <item title="SRM系统相关接口日志" link="/l/tm_srm_interface_log_search"/>
         <item title="ERP系统相关接口日志" link="/l/tm_erp_interface_log_search"/>
         <item title="MDM系统相关接口日志" link="/l/tm_mdm_interface_log_search"/>
