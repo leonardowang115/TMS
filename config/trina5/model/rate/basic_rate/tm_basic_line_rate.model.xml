@@ -23,5 +23,10 @@
     <string length="200" name="code" titleCode="model.tm_basic_line_rate.code" nullable="true" primaryKey="false" verboseName="类型和箱型"/>
 
     <decimal maxDigits="18" name="old_sys_id" nullable="true" primaryKey="false" verboseName="老系统ID"/>
+    <!-- 四期同步字段 -->
+    <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>
+    <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
+    <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
+    <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
   </fields>
 </model>

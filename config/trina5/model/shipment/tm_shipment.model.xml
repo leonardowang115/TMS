@@ -342,5 +342,9 @@
         <string decimalPlaces="0" length="500" name="trailer_rate_name1" titleCode="model.tm_shipment.trailer_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始国际拖车费率名称"/>
         <string decimalPlaces="0" length="500" name="local_charge_rate_name1" titleCode="model.tm_shipment.local_charge_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始local charge费率名称(起运港杂)"/>
         <string decimalPlaces="0" length="500" name="ocean_rate_name1" titleCode="model.tm_shipment.ocean_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始海运费率名称(国际运输)"/>
+        <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>
+        <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
     </fields>
 </model>
