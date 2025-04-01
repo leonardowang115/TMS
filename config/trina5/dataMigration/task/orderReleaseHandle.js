@@ -29,7 +29,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
   var attribute20List = common.arrayList();
   for (var i = 0; i < selectGroupServDatas.length; i++) {
     if (!common.isNullOrEmpty(selectGroupServDatas[i].attribute20)) {
-      var servAttribute20 = selectGroupServDatas[i].attribute20.replace("2","");
+      var servAttribute20 = selectGroupServDatas[i].attribute20;
       attribute20List.add(servAttribute20);
     }
   }
