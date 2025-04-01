@@ -929,7 +929,7 @@
   <choice category="eu_email_group" seq="100" value="TSP" label="TSP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eu_email_group" seq="100" value="TLB" label="TLB" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eu_email_group" seq="100" value="TIL" label="TIL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="eu_email_group" seq="100" value="other" label="other" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="eu_email_group" seq="100" value="other" label="其他" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->

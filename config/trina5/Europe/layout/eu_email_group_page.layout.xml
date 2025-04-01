@@ -6,7 +6,7 @@
     <lw-form>
       <lw-text name="name" title="名称" titleCode="layout.eu_email_group_page.field.name" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
       <lw-text name="email" title="邮箱" titleCode="layout.eu_email_group_page.field.email" labelWidth="90px" colspan="6" required="true" enabledJs="true"/>
-      <lw-select name="work_group" title="工作组" titleCode="layout.eu_email_group_page.field.work_group" labelWidth="90px" colspan="6" category="eu_email_group"  required="true" enabledJs="false"/>
+      <lw-select name="work_group" title="工作组" titleCode="layout.eu_email_group_page.field.work_group" labelWidth="90px" colspan="6" category="eu_email_group"  required="true" enabledJs="true"/>
 
       <lw-empty colspan="24"/>
 
