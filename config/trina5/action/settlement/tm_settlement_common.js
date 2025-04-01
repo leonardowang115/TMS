@@ -1346,7 +1346,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                     line_map.put("checkbook_no",shipment_bill_id)
                     line_map.put("checkbook_id",checkbook_map.id)
                     line_map.put("shipment_no",line.shipment_no)
-                    sp_no_list.add(line.shipment_no)
+                    line_map.put("settlement_id",line.st__id)
                     line_map.put("cost_classification",line.cost_classification)
                     line_map.put("rate_item",line.rate_item)
                     line_map.put("cost",line.cost)
@@ -1378,18 +1378,16 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
 
 
         /*更新结算单对账单标记*/
-        if(sp_no_list.size()>0){
-            sp_no_list.forEach(function (sp_no){
-                var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.shipment_no ='"+sp_no+"'";
-                var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
-                /*生成对账单后,更新对账单号到结算单上*/
-                $.queryService.createUpdate("tm_settlement")
-                    .eq("shipment_no",sp_no)
-                    .set("checkbook_mark","1")
-                    .set("checkbook_ids",checkbook_ids[0].CHECKBOOK_NO)
-                    .update()
-            })
-        }
+        settle_id_list.forEach(function (st_id){
+            var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.settlement_id ='"+st_id+"'";
+            var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
+            /*生成对账单后,更新对账单号到结算单上*/
+            $.queryService.createUpdate("tm_settlement")
+                .eq("id",st_id)
+                .set("checkbook_mark","1")
+                .set("checkbook_ids",checkbook_ids[0].CHECKBOOK_NO)
+                .update()
+        })
 
     }
 
