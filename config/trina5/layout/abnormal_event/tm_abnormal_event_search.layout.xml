@@ -283,6 +283,7 @@
         <field name="execute_bu" title="执行BU" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.execute_bu"/>
         <field name="order_type" title="订单类型" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.order_type"/>
         <field name="business_type" title="业务类型" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.business_type"/>
+        <field name="shipment__booking_no" title="托书号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.shipment__booking_no"/>
         <field name="one_level_abnormal" title="一级异常" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
         <field name="two_level_abnormal" title="二级异常" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
         <field name="abnormal_reason" title="异常原因" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.abnormal_reason"/>
