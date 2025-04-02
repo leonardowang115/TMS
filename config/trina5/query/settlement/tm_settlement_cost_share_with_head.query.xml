@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_settlement_cost_share_with_head" model="tm_settlement_cost_share" sql="" orderBy="shipment_no" asc="true">
+    <join fetch="carrier_id,carrier,order_type,pur_audit_user,clearing_company,clearing_company_erpid,id" localKey="settlement_id" model="tm_settlement" name="st" referKey="id" title="结算单"/>
+    <join fetch="id,shipment_bill_id,checkbook,checkbook_id" localKey="settlement_cost_id" model="tm_settlement_cost" name="st_cost" referKey="id" title="费用明细"/>
+</query>

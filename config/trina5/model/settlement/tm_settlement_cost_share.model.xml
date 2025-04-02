@@ -10,6 +10,7 @@
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
         <string length="100" name="settlement_id" nullable="true" primaryKey="false" verboseName="结算单ID"/>
+        <string length="100" name="settlement_cost_id" nullable="true" primaryKey="false" verboseName="费用明细id"/>
         <string length="100" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
         <string length="200" name="bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
         <string length="200" name="booking_no" nullable="true" primaryKey="false" verboseName="订舱号"/>
