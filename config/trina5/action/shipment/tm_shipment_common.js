@@ -878,19 +878,23 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
                 common.tm_sp_update_progress($,check_ship_list,aux1,"import");
             }
         }
-        //更新托盘数
-        if (!common.isNullOrEmpty(pallets)){
-            $.queryService.createUpdate("tm_shipment").eq("shipment_no",shipment_no).eq("order_type","国内组件").set("pallets",pallets).update();
-            /*var equipments=$.queryService.select("shipment").eq("shipment_gid","TRINA."+shipment_no).eq("parcel_zone","国内组件").findAll("first_equipment_group_gid","pallets")
-            if (equipments.length && equipments[0].first_equipment_group_gid && equipments[0].first_equipment_group_gid.indexOf("按托")>=0){
-                //车型为按托类型的更新了托盘数重新计算运单费用
-                try {
-                    logmsg("=========运单号为"+shipment_no)
-                    common.recalculate_shipment_cost($, "TRINA."+shipment_no)
-                } catch (e) {
-                    logmsg("===========重新计算运单费用报错"+e)
-                }
-            }*/
+        //更新托盘数、数量、总功率
+        var maps = common.hashMap();
+        if(!common.isNullOrEmptyNew(header.qty)){
+            maps.put("qty",header.qty);
+        }
+         if(!common.isNullOrEmptyNew(header.power)){
+            maps.put("power",header.power);
+        }
+         if(!common.isNullOrEmptyNew(header.warehouse_remark)){
+            maps.put("warehouse_remark",header.warehouse_remark);
+        }
+         if(!common.isNullOrEmptyNew(pallets)){
+            maps.put("pallets",pallets);
+        }
+        logger.info("maps====="+common.toJson(maps)+"==="+maps.size())
+        if (maps.size()>0){
+            $.queryService.createUpdate("tm_shipment").eq("shipment_no",shipment_no).eq("order_type","国内组件").set(maps).update();
         }
 
     }
