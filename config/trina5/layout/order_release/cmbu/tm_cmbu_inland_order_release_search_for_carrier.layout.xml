@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_cmbu_inland_order_release_search_for_carrier" title="运输订单" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier" use="lw-search-layout" query="tm_cmbu_inland_order_release_query" pageLayout="tm_cmbu_inland_order_release_page" keyFields="order_no,bl_no,booking_no,pi_no,shipping_advice_refer_id" loadData="true" afterPagingRawEvent="line.refresh">
     <dataset name="tm_cmbu_inland_order_release_search_for_carrier" query="tm_cmbu_inland_order_release_query">
-        <restriction equipment.eq.1="\公路按托" />
-        <restriction sql="1" />
+        <restriction equipment.in.1="!var a='公路按托,公水按托,公铁按托';a"  confirm_status.eq.2="\CONFIRMED"/>
+        <restriction sql="1 and 2" />
     </dataset>
     <toolbar use="lw-search-form">
         <button title="批量调度" titleCode="button.tm_cmbu_inland_order_release_search_for_carrier.tm_order_release_batch_scheduling_for_carrier" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling_for_carrier" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_order_release_search_for_carrier.refresh">
