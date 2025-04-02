@@ -314,7 +314,7 @@
         <choice choicesCategory="eu_order_process" name="eu_order_process" verboseName="处理欧洲订单状态" length="10" titleCode="model.tm_shipment.eu_order_process" defaultValue="NEW"/>
         <string name="eu_stock_type" verboseName="备货类型" length="10" titleCode="model.tm_shipment.eu_stock_type" defaultValue="A"/>
       <!--wms接口-->
-        <choice choicesCategory="是否" decimalPlaces="0" length="10" name="wms_status" titleCode="model.tm_shipment.wms_status" nullable="true" primaryKey="false" verboseName="WMS作业状态"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="10" name="wms_status" titleCode="model.tm_shipment.wms_status" nullable="true" primaryKey="false" verboseName="WMS作业状态" defaultValue="0"/>
         <string length="200" name="wms_reason" titleCode="model.tm_shipment.wms_reason" nullable="true" primaryKey="false" verboseName="运单不可修改的原因"/>
         <string length="2000" name="wms_load_reason" titleCode="model.tm_shipment.wms_load_reason" nullable="true" primaryKey="false" verboseName="WMS装车计划原因"/>
       <!-- 对应海外订单类型 -->

@@ -861,6 +861,9 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
                 delete_shipment_list.add(shipment)
             }
         }else if(shipment.execute_bu=="TBU"){
+            if(shipment.wms_status=="1"){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.wms_status");
+            }
              if(shipment.order_type=='国内支架'){
                 deleteTbushipment.add(shipment)
 
