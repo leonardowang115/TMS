@@ -34,15 +34,7 @@
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
-                        <attribute name="enabledJs">
-                            <![CDATA[
-                                var ret = true
-                                if ($$.tm_inland_or_rate_match_page.transport_mode == '1' && $$.tm_inland_or_rate_match_page.inco_term == 'FOB' ) {
-                                  ret = false
-                                }
-                                ret
-                            ]]>
-                        </attribute>
+
                         <attribute name="auxJs">
                             <![CDATA[
                                var aux={};
@@ -83,15 +75,7 @@
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh" >
-                        <attribute name="enabledJs">
-                            <![CDATA[
-                                    var ret = true
-                                    if ($$.tm_inland_or_rate_match_page.transport_mode == '1' && $$.tm_inland_or_rate_match_page.inco_term == 'FOB' ) {
-                                      ret = false
-                                    }
-                                    ret
-                                ]]>
-                        </attribute>
+
                         <attribute name="auxJs">
                             <![CDATA[
                                var aux={};
@@ -133,15 +117,7 @@
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
-                        <attribute name="enabledJs">
-                            <![CDATA[
-                                    var ret = true
-                                    if ($$.tm_inland_or_rate_match_page.transport_mode == '1' && $$.tm_inland_or_rate_match_page.inco_term == 'FOB' ) {
-                                      ret = false
-                                    }
-                                    ret
-                                ]]>
-                        </attribute>
+
                         <attribute name="auxJs">
                             <![CDATA[
                                var aux={};
@@ -183,15 +159,7 @@
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_stop_to_stop_choose_contract_line"  actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
-                        <attribute name="enabledJs">
-                            <![CDATA[
-                                    var ret = true
-                                    if ($$.tm_inland_or_rate_match_page.transport_mode == '1' && $$.tm_inland_or_rate_match_page.inco_term == 'FOB' ) {
-                                      ret = false
-                                    }
-                                    ret
-                                ]]>
-                        </attribute>
+
                         <attribute name="auxJs">
                             <![CDATA[
                                var aux={};
@@ -231,15 +199,7 @@
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_zb_xj_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh" >
-                        <attribute name="enabledJs">
-                            <![CDATA[
-                                    var ret = true
-                                    if ($$.tm_inland_or_rate_match_page.transport_mode == '1' && $$.tm_inland_or_rate_match_page.inco_term == 'FOB' ) {
-                                      ret = false
-                                    }
-                                    ret
-                                ]]>
-                        </attribute>
+
                         <attribute name="auxJs">
                             <![CDATA[
                                var aux={};
@@ -280,15 +240,7 @@
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_zb_xj_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
-                        <attribute name="enabledJs">
-                            <![CDATA[
-                                        var ret = true
-                                        if ($$.tm_inland_or_rate_match_page.transport_mode == '1' && $$.tm_inland_or_rate_match_page.inco_term == 'FOB' ) {
-                                          ret = false
-                                        }
-                                        ret
-                                    ]]>
-                        </attribute>
+
                         <attribute name="auxJs">
                             <![CDATA[
                                    var aux={};
@@ -329,15 +281,6 @@
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_dt_choose_contract_line"  actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
-                        <attribute name="enabledJs">
-                            <![CDATA[
-                                    var ret = true
-                                    if ($$.tm_inland_or_rate_match_page.transport_mode == '1' && $$.tm_inland_or_rate_match_page.inco_term == 'FOB' ) {
-                                      ret = false
-                                    }
-                                    ret
-                                ]]>
-                        </attribute>
                         <attribute name="auxJs">
                             <![CDATA[
                                    var aux={};
