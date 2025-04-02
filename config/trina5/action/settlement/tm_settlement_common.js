@@ -696,8 +696,8 @@ actions.tm_fin_audit = function($,namespace,request,response){
         //组件
         //费用明细匹配税率
         if(status==1){
-            var settlement_cost_list=$.queryService.select("tm_settlement_cost_with_shipment").in("settlement_id",settlement_id_list).findAll()
-            common.match_tax_rate_erp_type($,settlement_cost_list,execute_bu)
+            var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
+            common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
         }
     }else if(execute_bu=='TBU'){
         //支架
@@ -1453,5 +1453,5 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
         })
     })
     logmsg("====要更新的列表值为"+common.toJson(settlement_cost_list))
-    $.queryService.batchUpdate("tm_settlement_cost", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject")
+    $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject")
 }
