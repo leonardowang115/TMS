@@ -737,10 +737,10 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
         var first = groupMap[key][0];//获取第一条数据
         logger.info("box========="+first.box_code);
         self.forEach(function(aux){
-            if(first.batch_no != aux.batch_no || first.project_code != aux.project_code){
+           /* if(first.batch_no != aux.batch_no || first.project_code != aux.project_code){
                var args =[first.pallet_number,aux.pallet_number];
                throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.difference", args, "默认内容"); 
-            }
+            }*/
             //计算总和
             var totalWeight=aux.total_weight==null?0:aux.total_weight;
             var totalVolume=aux.volume_per_pallet==null?0:aux.volume_per_pallet;
