@@ -29,7 +29,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
   var attribute20List = common.arrayList();
   for (var i = 0; i < selectGroupServDatas.length; i++) {
     if (!common.isNullOrEmpty(selectGroupServDatas[i].attribute20)) {
-      var servAttribute20 = selectGroupServDatas[i].attribute20.replace("2","");
+      var servAttribute20 = selectGroupServDatas[i].attribute20;
       attribute20List.add(servAttribute20);
     }
   }
@@ -286,10 +286,10 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     tmOrderReleaseInsertMap.put("update_user", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户[TRINA]→[DEFAULT]
 
 
-    tmOrderReleaseInsertMap.put("land_rate_name", selectDatas[i].land_rate_id);//费率预接入
-    tmOrderReleaseInsertMap.put("trailer_rate_name", selectDatas[i].trailer_rate_id);//费率预接入
-    tmOrderReleaseInsertMap.put("local_charge_rate_name", selectDatas[i].local_charge_rate_id);//费率预接入
-    tmOrderReleaseInsertMap.put("ocean_rate_name", selectDatas[i].ocean_rate_id);//费率预接入
+    tmOrderReleaseInsertMap.put("land_rate_name1", selectDatas[i].land_rate_id);//费率预接入
+    tmOrderReleaseInsertMap.put("trailer_rate_name1", selectDatas[i].trailer_rate_id);//费率预接入
+    tmOrderReleaseInsertMap.put("local_charge_rate_name1", selectDatas[i].local_charge_rate_id);//费率预接入
+    tmOrderReleaseInsertMap.put("ocean_rate_name1", selectDatas[i].ocean_rate_id);//费率预接入
     tmOrderReleaseInsertList.add(tmOrderReleaseInsertMap);
   }
 
@@ -304,17 +304,17 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
 tasks.handleTbuOrderReleaseRatesId = function($, taskContext, args){
   logmsg("===============handleTbuOrderReleaseRatesId==============start===========")
 
-  var selectSql = "select tor.*,land.id as landrate_id, land.rate_mark as landrate_mark, land.rate_geo_desc as landrate_geo, trailer.id as trailerrate_id, trailer.rate_mark as trailerrate_mark, trailer.rate_geo_desc as trailerrate_geo, local.id as localrate_id, local.rate_mark as localrate_mark, local.rate_geo_desc as localrate_geo, ocean.id as oceanrate_id, ocean.rate_mark as oceanrate_mark, ocean.rate_geo_desc as oceanrate_geo, trailer1.id as trailer1_rate_id, trailer1.rate_mark as trailer1_rate_mark, trailer1.rate_geo_desc as trailer1_rate_geo, local1.id as local1_rate_id, local1.rate_mark as local1_rate_mark, local1.rate_geo_desc as local1_rate_geo, dest.id as dest_rate_id, dest.rate_mark as dest_rate_mark, dest.rate_geo_desc as dest_rate_geo from tri_tm_order_release tor left join tri_tm_basic_rate land on land.rate_mark = tor.land_rate_name and land.rate_name = '国内陆运费率' left join tri_tm_basic_rate trailer on trailer.rate_mark = tor.trailer_rate_name and trailer.rate_name = '国际拖车费率' left join tri_tm_basic_rate local on local.rate_mark = tor.local_charge_rate_name and local.rate_name = '国际起运港港杂费' left join tri_tm_basic_rate ocean on ocean.rate_mark = tor.ocean_rate_name and ocean.rate_name = '国际运费(海、陆、空)' left join tri_tm_basic_rate trailer1 on trailer1.rate_mark = '拖车-'||tor.ocean_rate_name and trailer1.rate_name = '国际拖车费率' left join tri_tm_basic_rate local1 on local1.rate_mark = 'localCharge-'||tor.ocean_rate_name and local1.rate_name = '国际起运港港杂费' left join tri_tm_basic_rate dest on dest.rate_mark = '目的段-'||tor.ocean_rate_name and dest.rate_name = '国际目的港费用' where tor.execute_bu = 'TBU'"
+  var selectSql = "select tor.*,land.id as landrate_id, land.rate_mark as landrate_mark, land.rate_geo_desc as landrate_geo, trailer.id as trailerrate_id, trailer.rate_mark as trailerrate_mark, trailer.rate_geo_desc as trailerrate_geo, local.id as localrate_id, local.rate_mark as localrate_mark, local.rate_geo_desc as localrate_geo, ocean.id as oceanrate_id, ocean.rate_mark as oceanrate_mark, ocean.rate_geo_desc as oceanrate_geo, trailer1.id as trailer1_rate_id, trailer1.rate_mark as trailer1_rate_mark, trailer1.rate_geo_desc as trailer1_rate_geo, local1.id as local1_rate_id, local1.rate_mark as local1_rate_mark, local1.rate_geo_desc as local1_rate_geo, dest.id as dest_rate_id, dest.rate_mark as dest_rate_mark, dest.rate_geo_desc as dest_rate_geo from tri_tm_order_release tor left join tri_tm_basic_rate land on land.rate_mark = tor.land_rate_name1 and land.rate_name = '国内陆运费率' and land.execute_bu = 'TBU' left join tri_tm_basic_rate trailer on trailer.rate_mark = tor.trailer_rate_name1 and trailer.rate_name = '国际拖车费率' and trailer.execute_bu = 'TBU' left join tri_tm_basic_rate local on local.rate_mark = tor.local_charge_rate_name1 and local.rate_name = '国际起运港港杂费' and local.execute_bu = 'TBU' left join tri_tm_basic_rate ocean on ocean.rate_mark = tor.ocean_rate_name1 and ocean.rate_name = '国际运费(海、陆、空)' and ocean.execute_bu = 'TBU' left join tri_tm_basic_rate trailer1 on trailer1.rate_mark = '拖车-'||tor.ocean_rate_name1 and trailer1.rate_name = '国际拖车费率' and trailer1.execute_bu = 'TBU' left join tri_tm_basic_rate local1 on local1.rate_mark = 'localCharge-'||tor.ocean_rate_name1 and local1.rate_name = '国际起运港港杂费' and local1.execute_bu = 'TBU' left join tri_tm_basic_rate dest on dest.rate_mark = '目的段-'||tor.ocean_rate_name1 and dest.rate_name = '国际目的港费用' and dest.execute_bu = 'TBU' where tor.execute_bu = 'TBU'"
   logmsg("=========selectSql=========" + selectSql)
   var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
   logmsg("=========selectDatas.length=========" + selectDatas.length)
 
   var errorList = common.arrayList();
   for (var i = 0; i < selectDatas.length; i++) {
-    var land_rate_name = selectDatas[i].land_rate_name;
-    var trailer_rate_name = selectDatas[i].trailer_rate_name;
-    var local_charge_rate_name = selectDatas[i].local_charge_rate_name;
-    var ocean_rate_name = selectDatas[i].ocean_rate_name;
+    var land_rate_name1 = selectDatas[i].land_rate_name1;
+    var trailer_rate_name1 = selectDatas[i].trailer_rate_name1;
+    var local_charge_rate_name1 = selectDatas[i].local_charge_rate_name1;
+    var ocean_rate_name1 = selectDatas[i].ocean_rate_name1;
 
     var landrate_id = selectDatas[i].landrate_id; //常规陆运ID
     var trailerrate_id = selectDatas[i].trailerrate_id; //常规拖车ID
@@ -325,17 +325,41 @@ tasks.handleTbuOrderReleaseRatesId = function($, taskContext, args){
     var dest_rate_id = selectDatas[i].dest_rate_id; //拆解的目的地费率ID
 
     //陆运费、海运费、目的段费率直接赋值
-    selectDatas[i].put("land_rate_id", selectDatas[i].landrate_id);
-    selectDatas[i].put("land_rate_name", selectDatas[i].landrate_mark);
-    selectDatas[i].put("land_rate_label", selectDatas[i].landrate_geo);
+    if (!common.isNullOrEmpty(land_rate_name1)) {
+      if (!common.isNullOrEmpty(selectDatas[i].landrate_id)) {
+        selectDatas[i].put("land_rate_id", selectDatas[i].landrate_id);
+        selectDatas[i].put("land_rate_name", selectDatas[i].landrate_mark);
+        selectDatas[i].put("land_rate_label", selectDatas[i].landrate_geo);
+      }else {
+        selectDatas[i].put("error_msg", "未找到陆运费率:["+ land_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
 
-    selectDatas[i].put("ocean_rate_id", selectDatas[i].oceanrate_id);
-    selectDatas[i].put("ocean_rate_name", selectDatas[i].oceanrate_mark);
-    selectDatas[i].put("ocean_rate_label", selectDatas[i].oceanrate_geo);
+    if (!common.isNullOrEmpty(ocean_rate_name1)) {
+      if (!common.isNullOrEmpty(selectDatas[i].oceanrate_id)) {
+        selectDatas[i].put("ocean_rate_id", selectDatas[i].oceanrate_id);
+        selectDatas[i].put("ocean_rate_name", selectDatas[i].oceanrate_mark);
+        selectDatas[i].put("ocean_rate_label", selectDatas[i].oceanrate_geo);
+      }else {
+        selectDatas[i].put("error_msg", "未找到海运费率:["+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
 
-    selectDatas[i].put("ocean_dest_rate_id", selectDatas[i].dest_rate_id);
-    selectDatas[i].put("ocean_dest_rate_name", selectDatas[i].dest_rate_mark);
-    selectDatas[i].put("ocean_dest_rate_label", selectDatas[i].dest_rate_geo);
+    if (!common.isNullOrEmpty(ocean_rate_name1)) {
+      if (!common.isNullOrEmpty(selectDatas[i].oceanrate_id)) {
+        selectDatas[i].put("ocean_dest_rate_id", selectDatas[i].dest_rate_id);
+        selectDatas[i].put("ocean_dest_rate_name", selectDatas[i].dest_rate_mark);
+        selectDatas[i].put("ocean_dest_rate_label", selectDatas[i].dest_rate_geo);
+      }else {
+        selectDatas[i].put("error_msg", "未找到目的费率:[目的段-"+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
 
     //拖车、港杂费率需校验
     if (!common.isNullOrEmpty(trailerrate_id) && !common.isNullOrEmpty(trailer1_rate_id)) {
@@ -343,13 +367,19 @@ tasks.handleTbuOrderReleaseRatesId = function($, taskContext, args){
       errorList.add(selectDatas[i]);
       continue;
     }else if (common.isNullOrEmpty(trailerrate_id) && !common.isNullOrEmpty(trailer1_rate_id)) {
+      selectDatas[i].put("trailer_rate_id", selectDatas[i].trailer1_rate_id);
+      selectDatas[i].put("trailer_rate_name", selectDatas[i].trailer1_rate_mark);
+      selectDatas[i].put("trailer_rate_label", selectDatas[i].trailer1_rate_geo);
+    }else if (!common.isNullOrEmpty(trailerrate_id) && common.isNullOrEmpty(trailer1_rate_id)) {
       selectDatas[i].put("trailer_rate_id", selectDatas[i].trailerrate_id);
       selectDatas[i].put("trailer_rate_name", selectDatas[i].trailerrate_mark);
       selectDatas[i].put("trailer_rate_label", selectDatas[i].trailerrate_geo);
     }else {
-      selectDatas[i].put("trailer_rate_id", selectDatas[i].trailer1_rate_id);
-      selectDatas[i].put("trailer_rate_name", selectDatas[i].trailer1_rate_mark);
-      selectDatas[i].put("trailer_rate_label", selectDatas[i].trailer1_rate_geo);
+      if (!common.isNullOrEmpty(trailer_rate_name1) || !common.isNullOrEmpty(ocean_rate_name1)) {
+        selectDatas[i].put("error_msg", "未找到拖车费率:["+ trailerrate_id +"]["+ trailer_rate_name1 +"]-["+ trailer1_rate_id +"][拖车-"+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
     }
 
     if (!common.isNullOrEmpty(localrate_id) && !common.isNullOrEmpty(local1_rate_id)) {
@@ -357,13 +387,19 @@ tasks.handleTbuOrderReleaseRatesId = function($, taskContext, args){
       errorList.add(selectDatas[i]);
       continue;
     }else if (common.isNullOrEmpty(localrate_id) && !common.isNullOrEmpty(local1_rate_id)) {
+      selectDatas[i].put("local_charge_rate_id", selectDatas[i].local1_rate_id);
+      selectDatas[i].put("local_charge_rate_name", selectDatas[i].local1_rate_mark);
+      selectDatas[i].put("local_charge_rate_label", selectDatas[i].local1_rate_geo);
+    }else if (!common.isNullOrEmpty(localrate_id) && common.isNullOrEmpty(local1_rate_id)) {
       selectDatas[i].put("local_charge_rate_id", selectDatas[i].localrate_id);
       selectDatas[i].put("local_charge_rate_name", selectDatas[i].localrate_mark);
       selectDatas[i].put("local_charge_rate_label", selectDatas[i].localrate_geo);
     }else {
-      selectDatas[i].put("local_charge_rate_id", selectDatas[i].local1_rate_id);
-      selectDatas[i].put("local_charge_rate_name", selectDatas[i].local1_rate_mark);
-      selectDatas[i].put("local_charge_rate_label", selectDatas[i].local1_rate_geo);
+      if (!common.isNullOrEmpty(local_charge_rate_name1) || !common.isNullOrEmpty(ocean_rate_name1)) {
+        selectDatas[i].put("error_msg", "未找到港杂费率费率:["+ localrate_id +"]["+ local_charge_rate_name1 +"]-["+ local1_rate_id +"][localCharge-"+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
     }
   }
 
@@ -444,7 +480,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
   var flag = true;
   var countt = 0;
   while (flag) {
-    var selectSql = "select * from (select a.*, rownum rn from (select orr.*, (case when sourloc.attribute5 = '交通港' then sourloc.location_name else sourloc.location_xid end) as source_name, (case when destloc.attribute5 = '交通港' then destloc.location_name else destloc.location_xid end) as dest_name, (case when sourPort.attribute5 = '交通港' then sourPort.location_name else sourPort.location_xid end) as source_port_name, (case when destPort.attribute5 = '交通港' then destPort.location_name else destPort.location_xid end) as dest_port_name, loc.attribute20 as loc_serv from order_release@otmoldprod orr left join location@otmoldprod loc on loc.location_gid = orr.servprov_gid left join location@otmoldprod sourloc on sourloc.location_gid = orr.source_location_gid left join location@otmoldprod destloc on destloc.location_gid = orr.dest_location_gid left join location@otmoldprod sourPort on sourPort.location_gid = orr.PORT_OF_LOAD_LOCATION_GID left join location@otmoldprod destPort on destPort.location_gid = orr.PORT_OF_DIS_LOCATION_GID) a "
+    var selectSql = "select * from (select a.*, rownum rn from (select orr.*, (case when orf.order_release_refnum_value = 'BILL' then '1' else null end) as is_rate_bs, (case when sourloc.attribute5 = '交通港' then sourloc.location_name else sourloc.location_xid end) as source_name, (case when destloc.attribute5 = '交通港' then destloc.location_name else destloc.location_xid end) as dest_name, (case when sourPort.attribute5 = '交通港' then sourPort.location_name else sourPort.location_xid end) as source_port_name, (case when destPort.attribute5 = '交通港' then destPort.location_name else destPort.location_xid end) as dest_port_name, loc.attribute20 as loc_serv from order_release@otmoldprod orr left join location@otmoldprod loc on loc.location_gid = orr.servprov_gid left join location@otmoldprod sourloc on sourloc.location_gid = orr.source_location_gid left join location@otmoldprod destloc on destloc.location_gid = orr.dest_location_gid left join location@otmoldprod sourPort on sourPort.location_gid = orr.PORT_OF_LOAD_LOCATION_GID left join location@otmoldprod destPort on destPort.location_gid = orr.PORT_OF_DIS_LOCATION_GID left join order_release_refnum@otmoldprod orf on orf.order_release_gid = orr.order_release_gid and orf.order_release_refnum_qual_gid = 'TRINA.RATE_ORDER') a "
     +" where rownum <= "+ (countt+1)*20000 +")"
     +" where rn > "+ countt*20000
     logmsg("=========selectSql=========" + selectSql)
@@ -583,6 +619,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
       // TRINA.海外料件--【国际料件】
       // TRINA.FGI_EU--最晚数据在20年"
       insertDataMap.put("order_type", order_type);
+      insertDataMap.put("is_rate_bs", (selectDatas[i].is_rate_bs == '1') ? '1' : null);//是否按票计费单据
       insertDataMap.put("early_pickup_date", selectDatas[i].early_pickup_date);//预计提货时间
       insertDataMap.put("estimated_delivery_date", selectDatas[i].late_delivery_date);//预计交货日期
       insertDataMap.put("weight", selectDatas[i].total_weight);//
@@ -672,7 +709,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
   logmsg("===============getCmbuOrderRelease4Datas===============end============")
 }
 
-//获取四期CMBU运输订单头的基础订单ID信息
+//获取四期CMBU运输订单头的基础订单ID信息-弃用-直接数据库执行
 tasks.getCmbuOrderReleaseObId4Datas = function($, taskContext, args){
   logmsg("===============getCmbuOrderReleaseObId4Datas==============start===========")
 
@@ -731,7 +768,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       if (orHeadList.length <= 1999) {
         orHeadList.add(setr)
       }else {
-        var newOrData1 = $.queryService.select("tm_order_release").in("order_no", orHeadList).findAll("order_no","id");
+        var newOrData1 = $.queryService.select("tm_order_release").in("order_no", orHeadList).eq("execute_bu","CMBU").findAll("order_no","id");
         newOrData.addAll(newOrData1);
         newOrData1.clear()
         orHeadList.clear()
@@ -739,7 +776,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       }
 
       if (orHeadCount == orHeadSet.size()) {
-        var newOrData1 = $.queryService.select("tm_order_release").in("order_no", orHeadList).findAll("order_no","id");
+        var newOrData1 = $.queryService.select("tm_order_release").in("order_no", orHeadList).eq("execute_bu","CMBU").findAll("order_no","id");
         newOrData.addAll(newOrData1);
         newOrData1.clear()
         orHeadList.clear()
@@ -766,7 +803,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       if (oblHeadList.length <= 1999) {
         oblHeadList.add(setr)
       }else {
-        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
+        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).eq("execute_bu","CMBU").findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
         newOblData.addAll(newOblData1);
         newOblData1.clear()
         oblHeadList.clear()
@@ -774,7 +811,7 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       }
 
       if (oblHeadCount == oblHeadSet.size()) {
-        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
+        var newOblData1 = $.queryService.select("tm_order_base_line").in("order_base_line_no", oblHeadList).eq("execute_bu","CMBU").findAll("order_base_line_no","id","order_base_id","shipping_advice_id","shipping_advice_refer_id","shipping_advice_no","shipping_advice_line_id","shipping_advice_line_no","shipping_advice_line_xid");
         newOblData.addAll(newOblData1);
         newOblData1.clear()
         oblHeadList.clear()

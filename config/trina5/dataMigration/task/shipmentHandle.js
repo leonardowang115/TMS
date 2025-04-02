@@ -1,0 +1,601 @@
+function logmsg(msg) {
+    common.getLogger("**********shipmentHandle.js**********").info(msg);
+}
+
+
+//获取四期TBU运单头
+tasks.getTbuShipment4Datas = function($, taskContext, args){
+  logmsg("===============getTbuShipment4Datas==============start===========")
+
+  //订单数据
+  var selectSql = "select bs.*, orr.id as orr_id, orr.order_no as order_no, loc.attribute20 as loc_serv, supLoc.attribute20 as sup_loc_serv, mp.id as mp_id, mp.project_code as mp_code, mp.description as mp_desc, (case when sorceLoc.attribute5 = '交通港' then sorceLoc.location_name else sorceLoc.location_xid end) as source_name, (case when destLoc.attribute5 = '交通港' then destLoc.location_name else destLoc.location_xid end) as dest_name, (case when sorcePort.attribute5 = '交通港' then sorcePort.location_name else sorcePort.location_xid end) as source_port_name, (case when destPort.attribute5 = '交通港' then destPort.location_name else destPort.location_xid end) as dest_port_name from tri_tms_shipment@otmoldprod bs left join location@otmoldprod sorceLoc on sorceLoc.location_gid = bs.SOURCE_LOCATION_GID left join location@otmoldprod destLoc on destLoc.location_gid = bs.DEST_LOCATION_GID left join location@otmoldprod sorcePort on sorcePort.location_gid = bs.POL_GID left join location@otmoldprod destPort on destPort.location_gid = bs.POD_GID left join location@otmoldprod loc on loc.location_gid = bs.servprov_gid left join location@otmoldprod supLoc on supLoc.location_gid = regexp_replace(bs.SUPPLIER_GID,'2','') left join tri_md_project mp on mp.project_code = bs.PROJECT_ID left join tri_tm_order_release orr on orr.order_no = regexp_replace(bs.order_release_gid,'TRINA.','') and orr.execute_bu = 'TBU'";
+  logmsg("=========selectSql=========" + selectSql)
+  var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+  logmsg("=========selectDatas.length=========" + selectDatas.length)
+
+  //地址数据
+  var selectGroupSourceAndDestLocSql = "select * from (select (case when sourceLoc.attribute5 = '交通港' then sourceLoc.location_name else sourceLoc.location_xid end) as loc_xid from tri_tms_shipment@otmoldprod ob left join location@otmoldprod sourceLoc on sourceLoc.location_gid = ob.SOURCE_LOCATION_GID group by (case when sourceLoc.attribute5 = '交通港' then sourceLoc.location_name else sourceLoc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from tri_tms_shipment@otmoldprod ob left join location@otmoldprod loc on loc.location_gid = ob.DEST_LOCATION_GID group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from tri_tms_shipment@otmoldprod ob left join location@otmoldprod loc on loc.location_gid = ob.POL_GID group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from tri_tms_shipment@otmoldprod ob left join location@otmoldprod loc on loc.location_gid = ob.POD_GID group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end)) order by loc_xid desc";
+  logmsg("=========selectGroupSourceAndDestLocSql=========" + selectGroupSourceAndDestLocSql)
+  var selectGroupSourceAndDestLocDatas = $.queryService.jdbcTemplate.queryForList(selectGroupSourceAndDestLocSql);
+
+  //代理数据
+  var selectGroupServSql = "select * from ((select serv.attribute20 from tri_tms_shipment@otmoldprod bs left join location@otmoldprod serv on bs.servprov_gid = serv.location_gid) UNION (select serv.attribute20 from tri_tms_shipment@otmoldprod bs left join location@otmoldprod serv on bs.SUPPLIER_GID = serv.location_gid))"
+  logmsg("=========selectGroupServSql=========" + selectGroupServSql)
+  var selectGroupServDatas = $.queryService.jdbcTemplate.queryForList(selectGroupServSql);
+
+  var checkLocDataMap = common.hashMap()
+  var checkServDataMap = common.hashMap();
+
+  //承运商数据处理
+  var attribute20List = common.arrayList();
+  for (var i = 0; i < selectGroupServDatas.length; i++) {
+    if (!common.isNullOrEmpty(selectGroupServDatas[i].attribute20)) {
+      var servAttribute20 = selectGroupServDatas[i].attribute20;
+      attribute20List.add(servAttribute20);
+    }
+  }
+  var servDataList = $.queryService.select("md_party").in("refer_id",attribute20List).findAll();
+  for (var i = 0; i < servDataList.length; i++) {
+    var map = common.hashMap();
+    map.put("carrier_id",servDataList[i].id);
+    map.put("carrier",servDataList[i].name);
+    map.put("carrier_code",servDataList[i].code);
+    map.put("carrier_full_name",servDataList[i].full_name);
+    checkServDataMap.put(servDataList[i].refer_id,map);
+  }
+
+  //地址数据处理
+  var locNameList = common.arrayList();
+  for (var i = 0; i < selectGroupSourceAndDestLocDatas.length; i++) {
+    locNameList.add(selectGroupSourceAndDestLocDatas[i].loc_xid);
+  }
+  checkLocDataMap = common.getMdLocationDataFrom4Sys($, locNameList);
+
+  //预获取运输工具基础数据
+  var equipmentDataList = $.queryService.select("md_equipment").findAll();
+  var equipmentDataMap = common.hashMap();
+  for (var i = 0; i < equipmentDataList.length; i++) {
+    equipmentDataMap.put(equipmentDataList[i].code, equipmentDataList[i].id);
+  }
+
+  //预获取船公司基础数据
+  var shipownerDataList = $.queryService.select("md_shipowner_query").findAll();
+  var shipownerDataMap = common.hashMap();
+  for (var i = 0; i < shipownerDataList.length; i++) {
+    shipownerDataMap.put(shipownerDataList[i].code, shipownerDataList[i].id);
+  }
+
+  //预获取账套基础数据
+  var acSetDataList = $.queryService.select("md_clearing_company").findAll();
+  var acSetDataMap = common.hashMap();
+  for (var i = 0; i < acSetDataList.length; i++) {
+    acSetDataMap.put(acSetDataList[i].code, acSetDataList[i]);
+  }
+
+  var tmShipmentInsertList = common.arrayList();
+  var errorList = common.arrayList();
+  var errorMap= common.hashMap();
+  for (var i = 0; i < selectDatas.length; i++) {
+    var tmShipmentInsertMap = common.hashMap();
+
+    //账套数据检查
+    if (!common.isNullOrEmpty(selectDatas[i].clearing_company)) {
+      if (!acSetDataMap.get(selectDatas[i].clearing_company)) {
+        selectDatas[i].put("error_msg", "账套无数据：["+ selectDatas[i].clearing_company +"]")
+        errorList.add(selectDatas[i]);
+        errorMap.put("账套无数据：["+ selectDatas[i].clearing_company +"]", 1);
+        continue;
+      }else {
+        tmShipmentInsertMap.put("clearing_company", acSetDataMap.get(selectDatas[i].clearing_company).code);
+        tmShipmentInsertMap.put("clearing_company_name", acSetDataMap.get(selectDatas[i].clearing_company).name);
+        tmShipmentInsertMap.put("clearing_company_erpid", acSetDataMap.get(selectDatas[i].clearing_company).erp_id);
+      }
+    }
+
+    //承运商数据检查
+    if (!common.isNullOrEmpty(selectDatas[i].loc_serv)) {
+      if (!checkServDataMap.get(selectDatas[i].loc_serv)) {
+        selectDatas[i].put("error_msg", "操作代理无数据：["+ selectDatas[i].servprov_gid +"]+["+ selectDatas[i].loc_serv +"]")
+        errorList.add(selectDatas[i]);
+        errorMap.put("操作代理无数据：["+ selectDatas[i].servprov_gid +"]+["+ selectDatas[i].loc_serv +"]", 1);
+        continue;
+      }else {
+        tmShipmentInsertMap.put("carrier_id", checkServDataMap.get(selectDatas[i].loc_serv).carrier_id);
+        tmShipmentInsertMap.put("carrier", checkServDataMap.get(selectDatas[i].loc_serv).carrier);
+      }
+    }
+
+    //供应商数据检查
+    if (!common.isNullOrEmpty(selectDatas[i].sup_loc_serv)) {
+      if (!checkServDataMap.get(selectDatas[i].sup_loc_serv)) {
+        selectDatas[i].put("error_msg", "产品供应商无数据：["+ selectDatas[i].supplier_gid +"]+["+ selectDatas[i].sup_loc_serv +"]")
+        errorList.add(selectDatas[i]);
+        errorMap.put("产品供应商无数据：["+ selectDatas[i].supplier_gid +"]+["+ selectDatas[i].sup_loc_serv +"]", 1);
+        continue;
+      }else {
+        tmShipmentInsertMap.put("supplier_id", checkServDataMap.get(selectDatas[i].sup_loc_serv).carrier_id);
+        tmShipmentInsertMap.put("supplier_name", checkServDataMap.get(selectDatas[i].sup_loc_serv).carrier);
+        tmShipmentInsertMap.put("supplier_full_name", checkServDataMap.get(selectDatas[i].sup_loc_serv).carrier_full_name);
+      }
+    }
+
+    //运输工具数据检查
+    var equipment = common.isNullOrEmpty(selectDatas[i].equipment_group_xid) ? (common.isNullOrEmpty(selectDatas[i].equipment_group_gid) ? '' : selectDatas[i].equipment_group_gid.toString().replace("TRINA.", "")) : selectDatas[i].equipment_group_xid;
+    if (!common.isNullOrEmpty(equipment) && equipment != 'null') {
+      equipment = (equipment == '9M6飞翼车') ? '9M6飞翼' : equipment;
+      if (!equipmentDataMap.get(equipment)) {
+        selectDatas[i].put("error_msg", "运输工具无数据：["+ equipment +"]");
+        errorList.add(selectDatas[i]);
+        errorMap.put("运输工具无数据：["+ equipment +"]", 1);
+        continue;
+      }else {
+        tmShipmentInsertMap.put("equipment_id", equipmentDataMap.get(equipment));
+        tmShipmentInsertMap.put("equipment_group", equipment);
+      }
+    }
+
+    //船公司数据检查
+    if (!common.isNullOrEmpty(selectDatas[i].inspection_number)) {
+      if (!shipownerDataMap.get(selectDatas[i].inspection_number)) {
+        // selectDatas[i].put("error_msg", "船公司无数据：["+ selectDatas[i].inspection_number +"]");
+        // errorList.add(selectDatas[i]);
+        // continue;
+        tmShipmentInsertMap.put("shipowner", selectDatas[i].inspection_number);
+      }else {
+        tmShipmentInsertMap.put("shipowner_id", shipownerDataMap.get(selectDatas[i].inspection_number));
+        tmShipmentInsertMap.put("shipowner", selectDatas[i].inspection_number);
+      }
+    }
+
+    //始发地数据检查
+    if (!common.isNullOrEmpty(selectDatas[i].source_name)) {
+      if (!checkLocDataMap.get(selectDatas[i].source_name) || checkLocDataMap.get(selectDatas[i].source_name) == 'noMdLocData') {
+        selectDatas[i].put("error_msg", "始发地无数据：["+ selectDatas[i].source_name +"]");
+        errorList.add(selectDatas[i]);
+        errorMap.put("始发地无数据：["+ selectDatas[i].source_name +"]", 1);
+        continue;
+      }else {
+        tmShipmentInsertMap.put("source_location_id", checkLocDataMap.get(selectDatas[i].source_name).md_location_id);
+        tmShipmentInsertMap.put("source_location_name", checkLocDataMap.get(selectDatas[i].source_name).md_location_name);
+        var mdLocationCity = checkLocDataMap.get(selectDatas[i].source_name).md_location_city;
+        tmShipmentInsertMap.put("source_location_city", common.isNullOrEmpty(mdLocationCity) ? selectDatas[i].source_location_city : mdLocationCity);
+
+        tmShipmentInsertMap.put("source_location_description", selectDatas[i].source_location_desc);
+        // tmShipmentInsertMap.put("source_location_contact", selectDatas[i].source_location_contact);
+        // tmShipmentInsertMap.put("source_location_contact_phone", selectDatas[i].source_location_phone);
+      }
+    }
+
+    //目的地数据检查
+    if (!common.isNullOrEmpty(selectDatas[i].dest_name)) {
+      if (!checkLocDataMap.get(selectDatas[i].dest_name) || checkLocDataMap.get(selectDatas[i].dest_name) == 'noMdLocData') {
+        selectDatas[i].put("error_msg", "目的地无数据：["+ selectDatas[i].dest_name +"]");
+        errorList.add(selectDatas[i]);
+        errorMap.put("目的地无数据：["+ selectDatas[i].dest_name +"]", 1);
+        continue;
+      }else {
+        tmShipmentInsertMap.put("dest_location_id", checkLocDataMap.get(selectDatas[i].dest_name).md_location_id);
+        tmShipmentInsertMap.put("dest_location_name", checkLocDataMap.get(selectDatas[i].dest_name).md_location_name);
+        var mdLocationCity = checkLocDataMap.get(selectDatas[i].dest_name).md_location_city;
+        tmShipmentInsertMap.put("dest_location_city",  common.isNullOrEmpty(mdLocationCity) ? selectDatas[i].dest_location_city : mdLocationCity);
+
+        tmShipmentInsertMap.put("dest_location_description", selectDatas[i].dest_location_desc);
+        // tmShipmentInsertMap.put("dest_location_contact", selectDatas[i].dest_location_contact);
+        // tmShipmentInsertMap.put("dest_location_contact_phone", selectDatas[i].dest_location_phone);
+      }
+    }
+
+    //起运港数据检查
+    if (!common.isNullOrEmpty(selectDatas[i].source_port_name)) {
+      if (!checkLocDataMap.get(selectDatas[i].source_port_name) || checkLocDataMap.get(selectDatas[i].source_port_name) == 'noMdLocData') {
+        selectDatas[i].put("error_msg", "起运港无数据：["+ selectDatas[i].source_port_name +"]");
+        errorList.add(selectDatas[i]);
+        errorMap.put("起运港无数据：["+ selectDatas[i].source_port_name +"]", 1);
+        continue;
+      }else {
+        tmShipmentInsertMap.put("port_of_source_location_id", checkLocDataMap.get(selectDatas[i].source_port_name).md_location_id);
+        tmShipmentInsertMap.put("port_of_source_location_name", checkLocDataMap.get(selectDatas[i].source_port_name).md_location_name);
+      }
+    }
+
+    //目的港数据检查
+    if (!common.isNullOrEmpty(selectDatas[i].dest_port_name)) {
+      if (!checkLocDataMap.get(selectDatas[i].dest_port_name) || checkLocDataMap.get(selectDatas[i].dest_port_name) == 'noMdLocData') {
+        selectDatas[i].put("error_msg", "目的港无数据：["+ selectDatas[i].dest_port_name +"]");
+        errorList.add(selectDatas[i]);
+        errorMap.put("目的港无数据：["+ selectDatas[i].dest_port_name +"]", 1);
+        continue;
+      }else {
+        tmShipmentInsertMap.put("port_of_dest_location_id", checkLocDataMap.get(selectDatas[i].dest_port_name).md_location_id);
+        tmShipmentInsertMap.put("port_of_dest_location_name", checkLocDataMap.get(selectDatas[i].dest_port_name).md_location_name);
+      }
+    }
+
+    //订单数据检查
+    if (common.isNullOrEmpty(selectDatas[i].order_no)) {
+      selectDatas[i].put("error_msg", "订单无数据：["+ selectDatas[i].order_no +"]+["+ selectDatas[i].order_release_gid +"]");
+      errorList.add(selectDatas[i]);
+      errorMap.put("订单无数据：["+ selectDatas[i].order_no +"]+["+ selectDatas[i].order_release_gid +"]", 1);
+    }
+    tmShipmentInsertMap.put("order_release_id", selectDatas[i].orr_id);//订单ID
+    tmShipmentInsertMap.put("order_no", selectDatas[i].order_no);//订单号
+    tmShipmentInsertMap.put("shipment_no", selectDatas[i].shipment_xid);//支架运单XID
+    tmShipmentInsertMap.put("confirm_status", selectDatas[i].user_defined1_icon_gid);//确认状态去除[TRINA.]
+    tmShipmentInsertMap.put("log_confirm_user", selectDatas[i].user_defined1_user);//物流确认人[TRINA]→[DEFAULT]
+    tmShipmentInsertMap.put("log_confirm_time", selectDatas[i].user_defined1_time);//物流确认时间
+    tmShipmentInsertMap.put("opr_confirm_status", selectDatas[i].user_defined2_icon_gid);//确认状态2去除[TRINA.]
+    tmShipmentInsertMap.put("opr_confirm_user", selectDatas[i].user_defined2_user);//项目经理/运营确认人[TRINA]→[DEFAULT]
+    tmShipmentInsertMap.put("opr_confirm_time", selectDatas[i].user_defined2_time);//项目经理/运营确认时间
+    tmShipmentInsertMap.put("current_node", selectDatas[i].current_node);//当前节点
+    tmShipmentInsertMap.put("channel", selectDatas[i].channel);//销售类型
+    tmShipmentInsertMap.put("sales_area", selectDatas[i].sales_area);//销售区域
+    tmShipmentInsertMap.put("project_id", selectDatas[i].mp_id);//项目编号
+    tmShipmentInsertMap.put("project_code", selectDatas[i].mp_code);//项目编号
+    tmShipmentInsertMap.put("project_name", selectDatas[i].mp_desc);//项目名称
+    tmShipmentInsertMap.put("total_mw", selectDatas[i].total_mw);//兆瓦MW(项目容量)
+    tmShipmentInsertMap.put("power", selectDatas[i].total_mw);//兆瓦MW(项目容量)总功率字段
+    tmShipmentInsertMap.put("module_type", selectDatas[i].module_type);//产品型号
+    tmShipmentInsertMap.put("pi_no", selectDatas[i].pi_number);//PI号
+    tmShipmentInsertMap.put("sub_pi", selectDatas[i].sub_pi_number);//sub_pi
+    var transport_mode = '';
+    if (selectDatas[i].transport_mode == '铁路') {
+      transport_mode = '4';
+    }else if (selectDatas[i].transport_mode == '陆运') {
+      transport_mode = '1';
+    }else if (selectDatas[i].transport_mode == '海运') {
+      transport_mode = '2';
+    }else if (selectDatas[i].transport_mode == '空运') {
+      transport_mode = '3';
+    }else {
+      transport_mode = '5';
+    }
+    tmShipmentInsertMap.put("transport_mode", transport_mode);//运输方式:陆运→1/海运→2/空运→3/铁运→4/其他→5"
+    var multimodal_transport = selectDatas[i].multimodal_transport;
+    if (selectDatas[i].multimodal_transport == "陆改水") {
+      multimodal_transport = 'land_to_water'
+    }else if (selectDatas[i].multimodal_transport == "陆运") {
+      multimodal_transport = 'road'
+    }else if (selectDatas[i].multimodal_transport == "内装") {
+      multimodal_transport = 'interior'
+    }else if (selectDatas[i].multimodal_transport == "海铁") {
+      multimodal_transport = 'land_to_railway'
+    }
+    tmShipmentInsertMap.put("multimodal_transport", multimodal_transport);//多式联运-数据对应:陆改水-陆改水含短驳-land_to_water/陆运-全程拖车-road/内装-内装-interior/海铁-陆改铁含短驳-land_to_railway"
+    tmShipmentInsertMap.put("inco_term", selectDatas[i].inco_term_gid);//贸易条款
+
+    var shipment_type = selectDatas[i].shipment_type;
+    if (selectDatas[i].shipment_type == 3) {
+      if (selectDatas[i].transport_mode == '铁路') {
+        shipment_type = '6'
+      }else if (selectDatas[i].transport_mode == '陆运') {
+        shipment_type = '7'
+      }else if (selectDatas[i].transport_mode == '海运') {
+        shipment_type = '3'
+      }else if (selectDatas[i].transport_mode == '空运') {
+        shipment_type = '5'
+      }
+    }
+    tmShipmentInsertMap.put("shipment_type", shipment_type);//运单类型"对照运输方式+订单类型字段/SHIPMENT_TYPE=1、2→1、2/国际业务+陆运+3→7/国际业务+海运+3→3/国际业务+空运+3→5/国际业务+铁运+3→6"
+    tmShipmentInsertMap.put("business_type", selectDatas[i].business_type);//业务类型
+    tmShipmentInsertMap.put("total_actual_cost", selectDatas[i].total_amount);//运费总金额
+    tmShipmentInsertMap.put("total_base_cost", selectDatas[i].total_basic_expenses);//基础费用总和
+    tmShipmentInsertMap.put("currency", selectDatas[i].currency);//运费币值
+    tmShipmentInsertMap.put("local_etd", selectDatas[i].early_pickup_date);//预计提货日期
+    tmShipmentInsertMap.put("early_pickup_date", selectDatas[i].early_pickup_date);//预计提货日期
+    tmShipmentInsertMap.put("bl_no", selectDatas[i].bl_no);//提单号其中一个字段为空时，用另一个字段赋值该字段
+    tmShipmentInsertMap.put("booking_no", selectDatas[i].booking_no);//托书号/订舱号
+    tmShipmentInsertMap.put("truck_no", selectDatas[i].car_no);//车牌号
+    tmShipmentInsertMap.put("container_no", selectDatas[i].container_no);//箱号
+    tmShipmentInsertMap.put("seal_no", selectDatas[i].seal_no);//封号
+    tmShipmentInsertMap.put("cost_center", selectDatas[i].cost_center);//成本中心
+    tmShipmentInsertMap.put("cost_center_attribute", selectDatas[i].cost_center_attribute);//成本中心属性
+    tmShipmentInsertMap.put("eflow", selectDatas[i].eflow);//eflow号
+    tmShipmentInsertMap.put("order_type", selectDatas[i].order_type);//订单类型
+    tmShipmentInsertMap.put("driver_name", selectDatas[i].driver);//司机姓名
+    tmShipmentInsertMap.put("driver_tel", selectDatas[i].driver_phone);//司机电话
+    tmShipmentInsertMap.put("order_remark", selectDatas[i].or_remark);//订单备注
+    tmShipmentInsertMap.put("expected_arrival_factory_time", selectDatas[i].expected_arrival_factory_time);//预计到厂时间(派车节点)
+    tmShipmentInsertMap.put("expected_leave_factory_time", selectDatas[i].expected_leave_factory_time);//预计离厂时间(已到厂节点)
+    tmShipmentInsertMap.put("actual_arrival_factory_time", selectDatas[i].actual_arrival_time);//实际到厂时间
+    tmShipmentInsertMap.put("local_atd", selectDatas[i].actual_departure_time);//实际离厂(提货)时间
+    tmShipmentInsertMap.put("local_eta", selectDatas[i].expected_arrive_time);//预计到达时间
+    tmShipmentInsertMap.put("local_ata", selectDatas[i].actual_arrive_time);//实际到达时间
+    tmShipmentInsertMap.put("customer_sign_time", selectDatas[i].sign_time);//签收日期
+    tmShipmentInsertMap.put("pod_upload_time", selectDatas[i].pod_upload_time);//POD上传时间
+    tmShipmentInsertMap.put("local_ata", selectDatas[i].actual_arrival_port_time);//实际进港时间(国内到目的地时间",国际进港时间)
+    tmShipmentInsertMap.put("actual_shipment_time", selectDatas[i].completion_loading_time);//装船完成时间
+    tmShipmentInsertMap.put("m_atd", selectDatas[i].actual_sail_time);//实际开船时间
+    tmShipmentInsertMap.put("m_etd", selectDatas[i].expected_sail_time);//预计开船时间
+    tmShipmentInsertMap.put("m_ata", selectDatas[i].actual_arrival_dest_port_time);//实际到港时间(更新到港时间)
+    tmShipmentInsertMap.put("m_eta", selectDatas[i].expect_arrival_dest_port_time);//预计到港时间(更新到港时间)
+    tmShipmentInsertMap.put("actual_clearance_time", selectDatas[i].customs_clearance_time);//实际清关时间
+    tmShipmentInsertMap.put("destination_pickup_time", selectDatas[i].lifting_box_time);//提重箱时间
+    tmShipmentInsertMap.put("empty_container_finish_time", selectDatas[i].lifting_empty_box_time);//提空箱时间
+    tmShipmentInsertMap.put("back_empty_box_time", selectDatas[i].return_box_time);//还箱时间
+    tmShipmentInsertMap.put("audit_status", selectDatas[i].user_defined4_icon_gid.replace("TRINA.",""));//审批状态
+    tmShipmentInsertMap.put("settlement_stage", selectDatas[i].user_defined6_icon_gid.replace("TRINA.",""));//结算单处理阶段
+    tmShipmentInsertMap.put("complete_status", selectDatas[i].user_defined3_icon_gid.replace("TRINA.BS_",""));//运单完成状态
+    tmShipmentInsertMap.put("project_manager", selectDatas[i].project_manager);//项目经理
+    tmShipmentInsertMap.put("econometric_factor", selectDatas[i].econometric_factor);//计量因子
+    tmShipmentInsertMap.put("is_rate_bs", (selectDatas[i].is_rate_bs == '1' ? '1' : null));//是否按票计费单据
+    tmShipmentInsertMap.put("seller", selectDatas[i].seller);//卖方
+    tmShipmentInsertMap.put("buyer", selectDatas[i].buyer);//买方
+    tmShipmentInsertMap.put("empty_container_address", selectDatas[i].pick_up_location);//提空箱地点
+    tmShipmentInsertMap.put("report_location", selectDatas[i].report_location);//上报地点
+    tmShipmentInsertMap.put("report_explain", selectDatas[i].report_explain);//上报说明
+    tmShipmentInsertMap.put("execute_bu", "TBU");//执行bu默认【TBU】
+    tmShipmentInsertMap.put("pod_file", selectDatas[i].pod_file);//pod文件
+    tmShipmentInsertMap.put("budget_number", selectDatas[i].budget_number);//预算号
+    tmShipmentInsertMap.put("checkbook_mark", selectDatas[i].checkbook_mark);//对账单标记
+    tmShipmentInsertMap.put("erp_return_pos", selectDatas[i].erp_return_pos);//PO号
+    tmShipmentInsertMap.put("checkbook_ids", selectDatas[i].checkbook_ids);//对账单号
+    tmShipmentInsertMap.put("confirm", selectDatas[i].confirm);//当前运单确认操作
+    tmShipmentInsertMap.put("goods_info", selectDatas[i].goods_info);//货物信息
+    tmShipmentInsertMap.put("pallets", selectDatas[i].pallets);//托数
+    tmShipmentInsertMap.put("weight_per_pallets", selectDatas[i].weight_per_pallets);//单拖重量
+    tmShipmentInsertMap.put("volume_per_pallets", selectDatas[i].volume_per_pallets);//单拖体积
+    tmShipmentInsertMap.put("lwh_per_pallets", selectDatas[i].lwh_per_pallets);//单拖长宽高
+    tmShipmentInsertMap.put("packing_list_no", selectDatas[i].packing_list_no);//装箱单号
+    tmShipmentInsertMap.put("weight", selectDatas[i].total_gross_weight);//货物总毛重
+    tmShipmentInsertMap.put("tare_weight", selectDatas[i].tare_weight);//皮重
+    tmShipmentInsertMap.put("packing_file", selectDatas[i].packing_file);//做箱资料附件
+    tmShipmentInsertMap.put("volume", selectDatas[i].total_gross_volume);//货物总体积
+    tmShipmentInsertMap.put("send_meandate_user", (!common.isNullOrEmpty(selectDatas[i].send_meandate_user) ? selectDatas[i].send_meandate_user.replace("TRINA","DEFAULT") : null));//委托书发送人
+    tmShipmentInsertMap.put("send_email_date", selectDatas[i].send_meandate_time);//委托书发送时间
+    tmShipmentInsertMap.put("log_email", selectDatas[i].log_email);//物流邮件
+    tmShipmentInsertMap.put("serv_email", selectDatas[i].serv_email);//承运商邮箱
+    tmShipmentInsertMap.put("bs_close_reason", selectDatas[i].bs_close_reason);//运单关闭原因
+    tmShipmentInsertMap.put("bs_close_time", selectDatas[i].bs_close_time);//运单关闭时间
+    tmShipmentInsertMap.put("bs_close_user", (!common.isNullOrEmpty(selectDatas[i].bs_close_user) ? selectDatas[i].bs_close_user.replace("TRINA","DEFAULT") : null));//运单关闭人
+    tmShipmentInsertMap.put("insert_date", selectDatas[i].insert_date);//创建日期
+    tmShipmentInsertMap.put("update_date", selectDatas[i].update_date);//更新日期
+    tmShipmentInsertMap.put("insert_user", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户[TRINA]→[DEFAULT]
+    tmShipmentInsertMap.put("update_user", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户[TRINA]→[DEFAULT]
+
+    tmShipmentInsertMap.put("land_rate_name", selectDatas[i].land_rate_id);//费率预接入
+    tmShipmentInsertMap.put("trailer_rate_name", selectDatas[i].trailer_rate_id);//费率预接入
+    tmShipmentInsertMap.put("local_charge_rate_name", selectDatas[i].local_charge_rate_id);//费率预接入
+    tmShipmentInsertMap.put("ocean_rate_name", selectDatas[i].ocean_rate_id);//费率预接入
+
+    tmShipmentInsertMap.put("land_rate_name1", selectDatas[i].land_rate_id);//费率预接入
+    tmShipmentInsertMap.put("trailer_rate_name1", selectDatas[i].trailer_rate_id);//费率预接入
+    tmShipmentInsertMap.put("local_charge_rate_name1", selectDatas[i].local_charge_rate_id);//费率预接入
+    tmShipmentInsertMap.put("ocean_rate_name1", selectDatas[i].ocean_rate_id);//费率预接入
+    tmShipmentInsertList.add(tmShipmentInsertMap);
+  }
+
+  // logmsg("===========错误未同步数据============" + errorList);
+  logmsg("===========错误未同步数据============" + errorMap);
+  logmsg("===========errorList.length============" + errorList.length);
+  $.queryService.batchInsert("tm_shipment", tmShipmentInsertList);
+
+  logmsg("===============getTbuShipment4Datas===============end============")
+}
+
+//处理四期TBU运单的费率
+tasks.handleTbuShipmentRatesId = function($, taskContext, args){
+  logmsg("===============handleTbuShipmentRatesId==============start===========")
+
+  var selectSql = "select tor.*,land.id as landrate_id, land.rate_mark as landrate_mark, land.rate_geo_desc as landrate_geo, trailer.id as trailerrate_id, trailer.rate_mark as trailerrate_mark, trailer.rate_geo_desc as trailerrate_geo, local.id as localrate_id, local.rate_mark as localrate_mark, local.rate_geo_desc as localrate_geo, ocean.id as oceanrate_id, ocean.rate_mark as oceanrate_mark, ocean.rate_geo_desc as oceanrate_geo, trailer1.id as trailer1_rate_id, trailer1.rate_mark as trailer1_rate_mark, trailer1.rate_geo_desc as trailer1_rate_geo, local1.id as local1_rate_id, local1.rate_mark as local1_rate_mark, local1.rate_geo_desc as local1_rate_geo, dest.id as dest_rate_id, dest.rate_mark as dest_rate_mark, dest.rate_geo_desc as dest_rate_geo from tri_tm_shipment tor left join tri_tm_basic_rate land on land.rate_mark = tor.land_rate_name1 and land.rate_name = '国内陆运费率' and land.execute_bu = 'TBU' left join tri_tm_basic_rate trailer on trailer.rate_mark = tor.trailer_rate_name1 and trailer.rate_name = '国际拖车费率' and trailer.execute_bu = 'TBU' left join tri_tm_basic_rate local on local.rate_mark = tor.local_charge_rate_name1 and local.rate_name = '国际起运港港杂费' and local.execute_bu = 'TBU' left join tri_tm_basic_rate ocean on ocean.rate_mark = tor.ocean_rate_name1 and ocean.rate_name = '国际运费(海、陆、空)' and ocean.execute_bu = 'TBU' left join tri_tm_basic_rate trailer1 on trailer1.rate_mark = '拖车-'||tor.ocean_rate_name1 and trailer1.rate_name = '国际拖车费率' and trailer1.execute_bu = 'TBU' left join tri_tm_basic_rate local1 on local1.rate_mark = 'localCharge-'||tor.ocean_rate_name1 and local1.rate_name = '国际起运港港杂费' and local1.execute_bu = 'TBU' left join tri_tm_basic_rate dest on dest.rate_mark = '目的段-'||tor.ocean_rate_name1 and dest.rate_name = '国际目的港费用' and dest.execute_bu = 'TBU' where tor.execute_bu = 'TBU'"
+  logmsg("=========selectSql=========" + selectSql)
+  var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+  logmsg("=========selectDatas.length=========" + selectDatas.length)
+
+  var errorList = common.arrayList();
+  for (var i = 0; i < selectDatas.length; i++) {
+    var land_rate_name1 = selectDatas[i].land_rate_name1;
+    var trailer_rate_name1 = selectDatas[i].trailer_rate_name1;
+    var local_charge_rate_name1 = selectDatas[i].local_charge_rate_name1;
+    var ocean_rate_name1 = selectDatas[i].ocean_rate_name1;
+
+    var landrate_id = selectDatas[i].landrate_id; //常规陆运ID
+    var trailerrate_id = selectDatas[i].trailerrate_id; //常规拖车ID
+    var localrate_id = selectDatas[i].localrate_id; //常规港杂ID
+    var oceanrate_id = selectDatas[i].oceanrate_id; //常规海运ID
+    var trailer1_rate_id = selectDatas[i].trailer1_rate_id; //拆解的拖车ID
+    var local1_rate_id = selectDatas[i].local1_rate_id; //拆解的港杂ID
+    var dest_rate_id = selectDatas[i].dest_rate_id; //拆解的目的地费率ID
+
+    //陆运费、海运费、目的段费率直接赋值
+    if (!common.isNullOrEmpty(land_rate_name1)) {
+      if (!common.isNullOrEmpty(selectDatas[i].landrate_id)) {
+        selectDatas[i].put("land_rate_id", selectDatas[i].landrate_id);
+        selectDatas[i].put("land_rate_name", selectDatas[i].landrate_mark);
+        selectDatas[i].put("land_rate_label", selectDatas[i].landrate_geo);
+      }else {
+        selectDatas[i].put("error_msg", "未找到陆运费率:["+ land_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
+
+    if (!common.isNullOrEmpty(ocean_rate_name1)) {
+      if (!common.isNullOrEmpty(selectDatas[i].oceanrate_id)) {
+        selectDatas[i].put("ocean_rate_id", selectDatas[i].oceanrate_id);
+        selectDatas[i].put("ocean_rate_name", selectDatas[i].oceanrate_mark);
+        selectDatas[i].put("ocean_rate_label", selectDatas[i].oceanrate_geo);
+      }else {
+        selectDatas[i].put("error_msg", "未找到海运费率:["+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
+
+    if (!common.isNullOrEmpty(ocean_rate_name1)) {
+      if (!common.isNullOrEmpty(selectDatas[i].oceanrate_id)) {
+        selectDatas[i].put("ocean_dest_rate_id", selectDatas[i].dest_rate_id);
+        selectDatas[i].put("ocean_dest_rate_name", selectDatas[i].dest_rate_mark);
+        selectDatas[i].put("ocean_dest_rate_label", selectDatas[i].dest_rate_geo);
+      }else {
+        selectDatas[i].put("error_msg", "未找到目的费率:[目的段-"+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
+
+    //拖车、港杂费率需校验
+    if (!common.isNullOrEmpty(trailerrate_id) && !common.isNullOrEmpty(trailer1_rate_id)) {
+      selectDatas[i].put("error_msg", "拖车费率出错:["+ trailerrate_id +"]["+ trailer1_rate_id +"]");
+      errorList.add(selectDatas[i]);
+      continue;
+    }else if (common.isNullOrEmpty(trailerrate_id) && !common.isNullOrEmpty(trailer1_rate_id)) {
+      selectDatas[i].put("trailer_rate_id", selectDatas[i].trailer1_rate_id);
+      selectDatas[i].put("trailer_rate_name", selectDatas[i].trailer1_rate_mark);
+      selectDatas[i].put("trailer_rate_label", selectDatas[i].trailer1_rate_geo);
+    }else if (!common.isNullOrEmpty(trailerrate_id) && common.isNullOrEmpty(trailer1_rate_id)) {
+      selectDatas[i].put("trailer_rate_id", selectDatas[i].trailerrate_id);
+      selectDatas[i].put("trailer_rate_name", selectDatas[i].trailerrate_mark);
+      selectDatas[i].put("trailer_rate_label", selectDatas[i].trailerrate_geo);
+    }else {
+      if (!common.isNullOrEmpty(trailer_rate_name1) || !common.isNullOrEmpty(ocean_rate_name1)) {
+        selectDatas[i].put("error_msg", "未找到拖车费率:["+ trailerrate_id +"]["+ trailer_rate_name1 +"]-["+ trailer1_rate_id +"][拖车-"+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
+
+    if (!common.isNullOrEmpty(localrate_id) && !common.isNullOrEmpty(local1_rate_id)) {
+      selectDatas[i].put("error_msg", "港杂费率费率出错:["+ localrate_id +"]["+ local1_rate_id +"]");
+      errorList.add(selectDatas[i]);
+      continue;
+    }else if (common.isNullOrEmpty(localrate_id) && !common.isNullOrEmpty(local1_rate_id)) {
+      selectDatas[i].put("local_charge_rate_id", selectDatas[i].local1_rate_id);
+      selectDatas[i].put("local_charge_rate_name", selectDatas[i].local1_rate_mark);
+      selectDatas[i].put("local_charge_rate_label", selectDatas[i].local1_rate_geo);
+    }else if (!common.isNullOrEmpty(localrate_id) && common.isNullOrEmpty(local1_rate_id)) {
+      selectDatas[i].put("local_charge_rate_id", selectDatas[i].localrate_id);
+      selectDatas[i].put("local_charge_rate_name", selectDatas[i].localrate_mark);
+      selectDatas[i].put("local_charge_rate_label", selectDatas[i].localrate_geo);
+    }else {
+      if (!common.isNullOrEmpty(local_charge_rate_name1) || !common.isNullOrEmpty(ocean_rate_name1)) {
+        selectDatas[i].put("error_msg", "未找到港杂费率费率:["+ localrate_id +"]["+ local_charge_rate_name1 +"]-["+ local1_rate_id +"][localCharge-"+ ocean_rate_name1 +"]");
+        errorList.add(selectDatas[i]);
+        continue;
+      }
+    }
+  }
+
+  logmsg("=============errorList============" + errorList);
+  logmsg("=============errorList.length============" + errorList.length);
+  $.queryService.batchUpdate("tm_shipment", selectDatas, "land_rate_id", "land_rate_name", "land_rate_label", "trailer_rate_id", "trailer_rate_name", "trailer_rate_label", "local_charge_rate_id", "local_charge_rate_name", "local_charge_rate_label", "ocean_rate_id", "ocean_rate_name", "ocean_rate_label", "ocean_dest_rate_id", "ocean_dest_rate_name", "ocean_dest_rate_label")
+  logmsg("===============handleTbuShipmentRatesId===============end============")
+}
+
+//处理四期TBU运单事件
+tasks.handleTbuShipmenteventsId = function($, taskContext, args){
+  logmsg("===============handleTbuShipmenteventsId==============start===========")
+
+  var flag = true;
+  var countt = 0;
+  while (flag) {
+    var selectSql = "select * from (select a.*, rownum rn from (select tse.* from tri_tms_ship_event@otmoldprod tse) a "
+    +"where rownum <= "+ (countt+1)*20000 +")"
+    +"where rn > "+ countt*20000
+    logmsg("=========selectSql=========" + selectSql)
+    var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+    logmsg("=========selectDatas.length=========" + selectDatas.length)
+
+    //预处理运输订单头信息
+    var bsHeadSet = new java.util.HashSet();
+    var bsHeadList = common.arrayList();
+    var newBsData = common.arrayList();
+    for (var i = 0; i < selectDatas.length; i++) {
+      bsHeadSet.add(selectDatas[i].shipment_gid.replace("TRINA.",""))
+    }
+    var bsHeadCount = 0;
+    logmsg("===========bsHeadSet.size()==========" + bsHeadSet.size());
+    bsHeadSet.forEach(function(setr){
+      bsHeadCount++;
+      if (bsHeadList.length <= 1999) {
+        bsHeadList.add(setr)
+      }else {
+        var newBsData1 = $.queryService.select("tm_shipment").in("shipment_no", bsHeadList).eq("execute_bu","TBU").findAll("shipment_no","id");
+        newBsData.addAll(newBsData1);
+        newBsData1.clear()
+        bsHeadList.clear()
+        bsHeadList.add(setr)
+      }
+
+      if (bsHeadCount == bsHeadSet.size()) {
+        var newBsData1 = $.queryService.select("tm_shipment").in("shipment_no", bsHeadList).eq("execute_bu","TBU").findAll("shipment_no","id");
+        newBsData.addAll(newBsData1);
+        newBsData1.clear()
+        bsHeadList.clear()
+      }
+    })
+    var newBsDataMap = common.hashMap();
+    for (var i = 0; i < newBsData.length; i++) {
+      newBsDataMap.put(newBsData[i].shipment_no, newBsData[i])
+    }
+
+    var tmBsEventInsertList = common.arrayList();
+    var errorList = common.arrayList();
+    var errorMap= common.hashMap();
+    for (var i = 0; i < selectDatas.length; i++) {
+      var tmBsEventInsertMap = common.hashMap();
+
+      //运输订单头数据处理
+      if (!common.isNullOrEmpty(selectDatas[i].shipment_gid)) {
+        if (!newBsDataMap.get(selectDatas[i].shipment_gid.replace("TRINA.",""))) {
+          selectDatas[i].put("error_msg", "运单表头无数据：["+ selectDatas[i].shipment_gid +"]");
+          errorList.add(selectDatas[i]);
+          errorMap.put("运单表头无数据：["+ selectDatas[i].shipment_gid +"]","1");
+          continue;
+        }else {
+          var spHead = newBsDataMap.get(selectDatas[i].shipment_gid.replace("TRINA.",""));
+          tmBsEventInsertMap.put("shipment_id", spHead.id);
+          tmBsEventInsertMap.put("shipment_no", spHead.shipment_no);
+        }
+      }else {
+        selectDatas[i].put("error_msg", "无运单GID数据：["+ selectDatas[i].shipment_gid +"]");
+        errorList.add(selectDatas[i]);
+        errorMap.put("无运单GID数据：["+ selectDatas[i].shipment_gid +"]","1");
+        continue;
+      }
+
+      tmBsEventInsertMap.put("id",selectDatas[i].id);//id
+      tmBsEventInsertMap.put("current_code",selectDatas[i].current_node);//当前节点
+      tmBsEventInsertMap.put("truck_no",selectDatas[i].car_no);//车牌号
+      tmBsEventInsertMap.put("driver_name",selectDatas[i].driver);//司机姓名
+      tmBsEventInsertMap.put("driver_tel",selectDatas[i].driver_phone);//司机电话
+      tmBsEventInsertMap.put("early_pickup_date",selectDatas[i].early_pickup_date);//预计提货日期
+      tmBsEventInsertMap.put("plan_arrival_time",selectDatas[i].expected_arrival_factory_time);//预计到厂时间(派车节点)
+      tmBsEventInsertMap.put("expected_leave_factory_time",selectDatas[i].expected_leave_factory_time);//预计离厂时间(已到厂节点)
+      tmBsEventInsertMap.put("container_no",selectDatas[i].container_no);//箱号
+      tmBsEventInsertMap.put("lead_seal_number",selectDatas[i].seal_no);//封号
+      tmBsEventInsertMap.put("pickup_empty_box_place",selectDatas[i].pick_up_location);//提箱地点
+      tmBsEventInsertMap.put("pickup_empty_box_time",selectDatas[i].lifting_empty_box_time);//提空箱时间
+      tmBsEventInsertMap.put("actual_arrival_time",selectDatas[i].actual_arrival_time);//实际到厂时间
+      tmBsEventInsertMap.put("actual_delivery_time",selectDatas[i].actual_departure_time);//实际离厂(提货)时间
+      tmBsEventInsertMap.put("report_time",selectDatas[i].report_time);//上报时间
+      tmBsEventInsertMap.put("report_location",selectDatas[i].report_location);//上报地点
+      tmBsEventInsertMap.put("report_explain",selectDatas[i].report_explain);//上报说明
+      tmBsEventInsertMap.put("expected_arrive_time",selectDatas[i].expected_arrive_time);//预计到达时间
+      tmBsEventInsertMap.put("actual_dest_port_time",selectDatas[i].actual_arrive_time);//实际到达时间
+      tmBsEventInsertMap.put("actual_shipment_time",selectDatas[i].completion_loading_time);//装船完成时间
+      tmBsEventInsertMap.put("atd",selectDatas[i].actual_sail_time);//实际开船时间
+      tmBsEventInsertMap.put("etd",selectDatas[i].expected_sail_time);//预计开船时间
+      tmBsEventInsertMap.put("ata",selectDatas[i].actual_arrival_dest_port_time);//实际到港时间(更新到港时间)
+      tmBsEventInsertMap.put("eta",selectDatas[i].expect_arrival_dest_port_time);//预计到港时间(更新到港时间)
+      tmBsEventInsertMap.put("actual_clearance_time",selectDatas[i].customs_clearance_time);//实际清关时间
+      tmBsEventInsertMap.put("lifting_box_time",selectDatas[i].lifting_box_time);//提重箱时间
+      tmBsEventInsertMap.put("back_empty_box_time",selectDatas[i].return_box_time);//还箱时间
+      tmBsEventInsertMap.put("customer_sign_time",selectDatas[i].sign_time);//签收日期
+      tmBsEventInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      tmBsEventInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      tmBsEventInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      tmBsEventInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
+      tmBsEventInsertList.add(tmBsEventInsertMap);
+    }
+
+    logmsg("===========errorMap============" + errorMap);
+    logmsg("===========errorList.length============" + errorList.length);
+    $.queryService.batchInsert("tm_shipment_event", tmBsEventInsertList);
+
+    countt++;
+    if (selectDatas.length < 20000) {
+      flag = false;
+    }
+  }
+  logmsg("===============handleTbuShipmenteventsId===============end============")
+}

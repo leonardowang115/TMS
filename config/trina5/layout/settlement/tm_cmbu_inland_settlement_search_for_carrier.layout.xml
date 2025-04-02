@@ -159,25 +159,6 @@
             </list>
             <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/>
         </lw-inner-search>
-
-        <lw-inner-search name="line2" title="费用分摊结果" query="tm_settlement_cost_share" keyFields="" loadData="true" aggregationFields="cost||sum">
-            <dataset name="line2" query="tm_settlement_cost_share" master="true" dynamic="true">
-                <restriction shipment_no.in.1="!var a= $$.tm_cmbu_inland_settlement_search_for_carrier.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
-            </dataset>
-            <toolbar use="lw-search-form">
-            </toolbar>
-            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
-                <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.shipment_no" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.cost_classification_label" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.rate_item" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.tax_rate" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.cost" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="original_cost" title="原始金额" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.original_cost" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="80" name="share_proportion" title="分摊比例" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.share_proportion" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.currency" ignoreNameCheck="true"/>
-            </list>
-            <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/>
-        </lw-inner-search>
     </div>
     <lw-panel name="SpBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新结算单" isPanel="true" isDialog="true" query="tm_cmbu_inland_settlement_query" dialogSize="tiny" datasetName="SpBatchUpdatePanel">
         <dataset name="SpBatchUpdatePanel" create="true"/>

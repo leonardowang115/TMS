@@ -795,7 +795,7 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
             $.queryService.createUpdate("tm_srm_packing").set(smap).eq("id", row.id).update();
       });
    }
-     /*1、自寄: 赋值新增一个发货通知和明细,模式为导入自寄，订单类型调整国内支架。自寄不能生成运输订单
+     /*1、自寄: 赋值新增一个发货通知和明细,模式为导入自寄，订单类型调整国内支架。自寄不能生成运输订单（与调拨逻辑一致）
        2、调拨: 生成车次的同时，生成一个调拨单信息。生成调拨的时候，装箱点和装箱地址不能为空。
        3、空: 只生成车次信息
      */

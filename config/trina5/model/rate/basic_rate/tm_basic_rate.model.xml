@@ -140,6 +140,10 @@
     <decimal decimalPlaces="6" maxDigits="18" name="dest_trailer_per" titleCode="model.tm_basic_rate.dest_trailer_per" nullable="true" primaryKey="false" verboseName="目的港拖车单票"/>
    <!--新增字段-->
        <string length="200" name="bidding_number" titleCode="model.tm_basic_rate.bidding_number" nullable="true" primaryKey="false" verboseName="招标单号"/>
-
+   <!-- 四期同步字段 -->
+   <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>
+   <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
+   <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
+   <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
   </fields>
 </model>

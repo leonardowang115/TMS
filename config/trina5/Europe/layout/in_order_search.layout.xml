@@ -243,7 +243,23 @@
     </button>
     <button title="查看修改日志" titleCode="layout.in_order_search.view_order_log" use="lw-button" permission="in_order_search/action/view_order_log" rawEvent="order_log_panel.showDialog" noSelection="false" enabledJs="$.selection.length==1" />
     <button title="查看BL附件" titleCode="layout.in_order_search.view_bl_attachment" use="lw-button" permission="in_order_search/action/view_bl_attachment" rawEvent="order_bl_panel.showDialog" noSelection="false" enabledJs="$.selection.length==1" />
-    <button title="发送邮件" titleCode="layout.in_order_search.eu_order_send_email_ac" event="action" action="eu_order_send_email_ac" use="lw-button"  permission="in_order_search/action/eu_order_send_email_ac" confirmMessage="Are you sure you want to send the email?" dialogSize="tiny" afterActionEvents="in_order_search.refresh"  />
+    <button title="发送邮件" titleCode="layout.in_order_search.eu_order_send_email_ac" event="action" action="eu_order_send_email_ac" use="lw-button"  permission="in_order_search/action/eu_order_send_email_ac" confirmMessage="Are you sure you want to send the email?" dialogSize="tiny" afterActionEvents="in_order_search.refresh"  >
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var count = 0;
+          $.selection.forEach(function (data){
+            if(data.email_flag == '1'){
+              count +=1;
+            }
+          });
+          if(count > 0){
+            ena = false
+          }
+          ena;
+        ]]>
+      </attribute>
+    </button>
 
   </toolbar>
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
@@ -253,6 +269,7 @@
     <field use="lw-list-label" name="status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100"/>
     <field use="lw-list-label" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_search.agent_sys_status" width="100"/>
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="100"/>
+    <field use="lw-list-label" name="email_flag_label" title="是否发送邮件" titleCode="layout.in_order_search.email_flag_label" width="100"/>
     <!-- <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/> -->
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="customer_pi_real" title="客户PI" titleCode="layout.in_order_search.customer_pi_real" width="100"/>
