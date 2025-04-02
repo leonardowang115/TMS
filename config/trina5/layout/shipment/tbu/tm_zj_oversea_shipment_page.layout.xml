@@ -41,34 +41,40 @@
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="node_details" title="节点明细" query="tm_shipment_event" keyFields="" relationField="shipment_id" loadData="true">
             <list use="lw-list" multiple="false" index="true" height="260" addJs="false" removeJs="false">
-                <field use="lw-list-label" width="120" name="current_node_label" title="节点类型" titleCode="layout.tm_zj_oversea_shipment_page.field.current_node_label" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="truck_no" title="车牌号" titleCode="layout.tm_zj_oversea_shipment_page.field.truck_no" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="driver" title="司机姓名及身份证" titleCode="layout.tm_zj_oversea_shipment_page.field.driver" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="driver_tel" title="司机电话" titleCode="layout.tm_zj_oversea_shipment_page.field.driver_tel" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="plan_arrival_time" title="预计到厂时间" titleCode="layout.tm_zj_oversea_shipment_page.field.plan_arrival_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="container_no" title="箱号" titleCode="layout.tm_zj_oversea_shipment_page.field.container_no" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="seal_no" title="封号" titleCode="layout.tm_zj_oversea_shipment_page.field.seal_no" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="pickup_empty_box_place" title="提空箱地点" titleCode="layout.tm_zj_oversea_shipment_page.field.pickup_empty_box_place" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="pickup_empty_box_time" title="提空箱时间" titleCode="layout.tm_zj_oversea_shipment_page.field.pickup_empty_box_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="actual_arrival_time" title="实际到厂时间" titleCode="layout.tm_zj_oversea_shipment_page.field.actual_arrival_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="expected_leave_factory_time" title="预计离厂时间" titleCode="layout.tm_zj_oversea_shipment_page.field.expected_leave_factory_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="actual_delivery_time" title="实际离厂时间" titleCode="layout.tm_zj_oversea_shipment_page.field.actual_delivery_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="report_time" title="上报时间" titleCode="layout.tm_zj_oversea_shipment_page.field.report_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="report_location" title="上报地点" titleCode="layout.tm_zj_oversea_shipment_page.field.report_location" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="report_explain" title="上报说明" titleCode="layout.tm_zj_oversea_shipment_page.field.report_explain" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="expected_arrive_time" title="预计到达时间" titleCode="layout.tm_zj_oversea_shipment_page.field.expected_arrive_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="actual_dest_port_time" title="实际到达时间" titleCode="layout.tm_zj_oversea_shipment_page.field.actual_dest_port_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="customer_sign_time" title="签收时间" titleCode="layout.tm_zj_oversea_shipment_page.field.customer_sign_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="destination_pickup_time" title="装船完成时间" titleCode="layout.tm_zj_oversea_shipment_page.field.destination_pickup_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="etd" title="预计开船时间" titleCode="layout.tm_zj_oversea_shipment_page.field.etd" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="atd" title="实际开船时间" titleCode="layout.tm_zj_oversea_shipment_page.field.atd" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="eta" title="预计到港时间" titleCode="layout.tm_zj_oversea_shipment_page.field.eta" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="ata" title="实际到港时间" titleCode="layout.tm_zj_oversea_shipment_page.field.ata" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="actual_clearance_time" title="实际清关时间" titleCode="layout.tm_zj_oversea_shipment_page.field.actual_clearance_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="lifting_box_time" title="提重箱时间" titleCode="layout.tm_zj_oversea_shipment_page.field.lifting_box_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="back_empty_box_time" title="还箱时间" titleCode="layout.tm_zj_oversea_shipment_page.field.back_empty_box_time" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="135" name="insert_date" title="插入时间" titleCode="layout.tm_zj_oversea_shipment_page.field.insert_date" ignoreNameCheck="true" type="datetime"/>
-                <field use="lw-list-label" width="120" name="insert_user_label" title="创建用户" titleCode="layout.tm_zj_oversea_shipment_page.field.insert_user_label" ignoreNameCheck="true"/>
+                 <field use="lw-list-label" width="120" name="data_source_label" title="数据来源" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="current_code_label" title="节点类型" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="event_time" title="节点时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="time_type_label" title="时间类型" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="elane_event_code" title="亿海蓝节点代码" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="container_status" title="集装箱状态" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="event_status" title="港口类型" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="equipment_type" title="运输工具类型" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="location_name" title="运输点名称" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="truck_no" title="车牌号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="driver_name" title="司机" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="driver_tel" title="司机电话" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="container_no" title="集装箱号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="lead_seal_number" title="铅封号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="pickup_empty_box_place" title="提空箱地点" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="pickup_empty_box_time" title="提空箱时间" ignoreNameCheck="true" type="datetime"/>
+                <field use="lw-list-label" width="150" name="early_pickup_date" title="预计提货时间" ignoreNameCheck="true" type="datetime"/>
+                <field use="lw-list-label" width="150" name="actual_arrival_time" title="实际到厂时间" ignoreNameCheck="true" type="datetime"/>
+                <field use="lw-list-label" width="150" name="actual_delivery_time" title="实际出厂时间" ignoreNameCheck="true" type="datetime"/>
+                <field use="lw-list-label" width="150" name="actual_dest_port_time" title="实际到达时间(进港)" ignoreNameCheck="true" type="datetime"/>
+                <field use="lw-list-label" width="120" name="actual_shipment_time" title="实际装船日期" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="atd" title="实际开船时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="etd" title="预计开船时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="f_etd" title="驳船预计开船时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="eta" title="预计到港时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="f_eta" title="驳船预计到港时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="ata" title="实际到港时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="actual_clearance_time" title="实际清关时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="destination_pickup_time" title="目的港提箱时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="back_empty_box_time" title="还空箱时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="customer_sign_time" title="签收时间" ignoreNameCheck="true" type="datetime"/>
+                <field use="lw-list-label" width="120" name="remark" title="备注" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="identify_label" title="身份验证" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="insert_date" title="创建时间" ignoreNameCheck="true" type="datetime"/>
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>
