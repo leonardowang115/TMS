@@ -601,7 +601,7 @@ tasks.handleTbuShipmenteventsId = function($, taskContext, args){
 }
 
 
-//获取四期TBU运单头
+//获取四期CMBU运单头
 tasks.getCmbuShipment4Datas = function($, taskContext, args){
   logmsg("===============getCmbuShipment4Datas==============start===========")
 
@@ -816,15 +816,22 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
 
       //账套数据检查
       if (!common.isNullOrEmpty(selectDatas[i].attribute3)) {
-        if (!acSetDataMap.get(selectDatas[i].attribute3)) {
-          selectDatas[i].put("error_msg", "账套无数据：["+ selectDatas[i].attribute3 +"]")
+        var clearing_company = selectDatas[i].attribute3;
+        if (clearing_company =='TCZ[N]'){
+          clearing_company = "TCZ"
+        }
+        if(clearing_company =='TST[N]'){
+          clearing_company = "TST"
+        }
+        if (!acSetDataMap.get(clearing_company)) {
+          selectDatas[i].put("error_msg", "账套无数据：["+ clearing_company +"]")
           errorList.add(selectDatas[i]);
-          errorMap.put("账套无数据：["+ selectDatas[i].attribute3 +"]", 1);
+          errorMap.put("账套无数据：["+ clearing_company +"]", 1);
           continue;
         }else {
-          tmShipmentInsertMap.put("clearing_company", acSetDataMap.get(selectDatas[i].attribute3).code);
-          tmShipmentInsertMap.put("clearing_company_name", acSetDataMap.get(selectDatas[i].attribute3).name);
-          tmShipmentInsertMap.put("clearing_company_erpid", acSetDataMap.get(selectDatas[i].attribute3).erp_id);
+          insertDataMap.put("clearing_company", selectDatas[i].attribute3);
+          insertDataMap.put("clearing_company_name", acSetDataMap.get(selectDatas[i].attribute3).name);
+          insertDataMap.put("clearing_company_erpid", acSetDataMap.get(selectDatas[i].attribute3).erp_id);
         }
       }
 
