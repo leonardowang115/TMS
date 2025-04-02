@@ -1075,6 +1075,7 @@ httpHandlers.tm_pod_image_download.path='/tm_pod_image_download'
 //打开更新运单号
 actions.tm_update_shipment_no_open = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
+    logmsg("====勾选的数据为"+common.toJson(rows[0]))
     response.setCode('dataset')
     response.appendCode('raw_event')
     response.appendData({
@@ -1090,7 +1091,8 @@ actions.tm_update_shipment_no_open = function($,namespace, request, response) {
 //更新货单编号运单号
 actions.tm_update_shipment_no = function($,namespace, request, response) {
     var aux = request.body.aux;
-    var shipment_no=aux.shipment_no
+    var shipment_no=aux.update_shipment_no_data.shipment_no
+    logmsg("=====aux的值为"+common.toJson(aux))
     if (common.isNullOrEmpty(shipment_no)){
         throw '运单号不能为空！'
     }else{

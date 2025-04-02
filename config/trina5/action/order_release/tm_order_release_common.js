@@ -435,6 +435,7 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_map.put("source_location_description",row.source_location_description)
     shipment_map.put("dest_location_id",row.dest_location_id)
     shipment_map.put("dest_location_name",row.dest_location_name)
+    shipment_map.put("shipment_name",row.source_location_name+"-"+row.dest_location_name)
     shipment_map.put("port_of_source_location_id",row.port_of_source_location_id)
     shipment_map.put("port_of_source_location_name",row.port_of_source_location_name)
     shipment_map.put("port_of_dest_location_id",row.port_of_dest_location_id)
@@ -647,6 +648,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
     shipment_map.put("local_charge_rate_label",row.local_charge_rate_label)
     shipment_map.put("is_cq_pq",row.is_cq_pq);//COPQ
     shipment_map.put("is_free",row.is_free);
+    shipment_map.put("shipment_name",row.source_location_name+"-"+row.port_of_source_location_name)
     
     if (!common.isNullOrEmpty(row.tc_carrier_id)){
         //订单拖车段承运商不为空时,拖车段运单承运商使用拖车承运商
@@ -668,6 +670,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map7.put("ocean_rate_id",row.ocean_rate_id)
         shipment_map7.put("ocean_rate_name",row.ocean_rate_name)
         shipment_map7.put("ocean_rate_label",row.ocean_rate_label)
+        shipment_map7.put("shipment_name",row.port_of_source_location_name+"-"+row.dest_location_name)
         shipment_list.add(shipment_map7)
     }else{
         //拆成三段
@@ -692,6 +695,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map2.put("ocean_rate_id",row.ocean_rate_id)
         shipment_map2.put("ocean_rate_name",row.ocean_rate_name)
         shipment_map2.put("ocean_rate_label",row.ocean_rate_label)
+        shipment_map2.put("shipment_name",row.port_of_source_location_name+"-"+row.port_of_dest_location_name)
         shipment_list.add(shipment_map2)
         var shipment_map3=common.tm_generate_oversea_shipment_body($,row)
         shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
@@ -705,6 +709,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map3.put("ocean_dest_rate_id",row.ocean_dest_rate_id)
         shipment_map3.put("ocean_dest_rate_name",row.ocean_dest_rate_name)
         shipment_map3.put("ocean_dest_rate_label",row.ocean_dest_rate_label)
+        shipment_map3.put("shipment_name",row.port_of_dest_location_name+"-"+row.dest_location_name)
         if (!common.isNullOrEmpty(row.abroad_carrier_id)){
             //订单海外段承运商不为空时,运单承运商使用海外段承运商
             shipment_map3.put("carrier_id",row.abroad_carrier_id)
@@ -814,18 +819,6 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("data_source",row.data_source) 
     shipment_map.put("sales_area",row.sales_area);//销售区域
     shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
-   /* shipment_map.put("trailer_rate_id",row.trailer_rate_id)
-    shipment_map.put("trailer_rate_name",row.trailer_rate_name)
-    shipment_map.put("trailer_rate_label",row.trailer_rate_label)
-    shipment_map.put("local_charge_rate_id",row.local_charge_rate_id)
-    shipment_map.put("local_charge_rate_name",row.local_charge_rate_name)
-    shipment_map.put("local_charge_rate_label",row.local_charge_rate_label)
-    shipment_map.put("ocean_rate_id",row.ocean_rate_id)
-    shipment_map.put("ocean_rate_name",row.ocean_rate_name)
-    shipment_map.put("ocean_rate_label",row.ocean_rate_label)
-    shipment_map.put("ocean_dest_rate_id",row.ocean_dest_rate_id)
-    shipment_map.put("ocean_dest_rate_name",row.ocean_dest_rate_name)
-    shipment_map.put("ocean_dest_rate_label",row.ocean_dest_rate_label)*/
     //srm新增字段
     shipment_map.put("shipper",row.shipper);
     shipment_map.put("consignee",row.consignee);
@@ -835,6 +828,16 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("shipowner",row.shipowner);//船公司
     shipment_map.put("shipowner_id",row.shipowner_id);//船公司
     shipment_map.put("srm_box_no",row.srm_box_no);
+    shipment_map.put("route",row.route);//航线
+    shipment_map.put("port_of_dest_location_id",row.port_of_dest_location_id);//目的港
+    shipment_map.put("port_of_dest_location_name",row.port_of_dest_location_name);
+    shipment_map.put("port_of_source_location_id",row.port_of_source_location_id);//起运港
+    shipment_map.put("port_of_source_location_name",row.port_of_source_location_name);
+    shipment_map.put("m_etd",row.m_etd);
+    shipment_map.put("m_eta",row.m_eta);
+    shipment_map.put("m_vsl_voy",row.m_vsl_voy);
+    shipment_map.put("s_vsl_voy",row.f_vsl_voy);
+
     return shipment_map
 }
 //运输订单-取消调度
@@ -856,6 +859,9 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
                 delete_shipment_list.add(shipment)
             }
         }else if(shipment.execute_bu=="TBU"){
+            if(shipment.wms_status=="1"){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.wms_status");
+            }
              if(shipment.order_type=='国内支架'){
                 deleteTbushipment.add(shipment)
 

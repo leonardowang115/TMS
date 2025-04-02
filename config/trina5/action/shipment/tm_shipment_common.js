@@ -1219,13 +1219,19 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
             shipment.put("push_wms_flag","2")
             delete_shipment_list.add(shipment)
 
-        }else if(shipment.push_wms_flag!="0" && shipment.execute_bu=="TBU"){
-            if(shipment.order_type=='国内支架'){
-               deleteTbushipment.add(shipment)
-
-            }else if(shipment.order_type=='国际支架' && shipment.shipment_type=='2'){//国际拖车段才会传输wms
-               deleteTbushipment.add(shipment)
+        }else if(shipment.execute_bu=="TBU"){
+            if(shipment.wms_status=="1"){
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.wms_status");
             }
+            if(shipment.push_wms_flag!="0"){
+                if(shipment.order_type=='国内支架'){
+                    deleteTbushipment.add(shipment)
+     
+                 }else if(shipment.order_type=='国际支架' && shipment.shipment_type=='2'){//国际拖车段才会传输wms
+                    deleteTbushipment.add(shipment)
+                 }
+            }
+           
        }
        //删除回单：组件 hhs20250317
        if((shipment.execute_bu=='CMBU' || shipment.execute_bu=='MMBU') && shipment.order_type.indexOf("国内")>=0){

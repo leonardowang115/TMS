@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tm_settlement_cost_with_head" model="tm_settlement_cost" sql="" orderBy="shipment_no" asc="true">
-    <join fetch="carrier_id,carrier,order_type,pur_audit_user,clearing_company,clearing_company_erpid" localKey="settlement_id" model="tm_settlement" name="st" referKey="id" title="结算单"/>
-</query>

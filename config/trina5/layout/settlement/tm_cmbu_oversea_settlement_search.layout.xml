@@ -342,6 +342,8 @@
         <field use="lw-list-label" width="135" name="settlement_stage_label" title="处理阶段" titleCode="layout.tm_cmbu_oversea_settlement_search.field.settlement_stage_label"/>
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.order_no"/>
         <field use="lw-list-label" width="135" name="current_node_label" title="当前节点" titleCode="layout.tm_cmbu_oversea_settlement_search.field.current_node_label"/>
+        <field use="lw-list-label" width="135" name="checkbook_mark" title="生成对账单标记" titleCode="layout.tm_cmbu_oversea_settlement_search.field.checkbook_mark"/>
+        <field use="lw-list-label" width="135" name="checkbook_ids" title="对账单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.checkbook_ids"/>
         <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_cmbu_oversea_settlement_search.field.channel"/>
         <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_cmbu_oversea_settlement_search.field.sales_area"/>
         <field use="lw-list-label" width="135" name="project_code" title="项目编号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.project_code"/>

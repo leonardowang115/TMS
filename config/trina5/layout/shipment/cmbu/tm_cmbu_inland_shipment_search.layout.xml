@@ -683,14 +683,14 @@
         <field use="lw-list-label" width="150" name="send_email_date" title="委托书发送时间" type="datetime"/>
         <field use="lw-list-label" width="150" name="delivery_time" title="货好时间" type="datetime"/>
         <field use="lw-list-label" width="80" name="pallets" title="总托数"/>
-        <field use="lw-list-label" width="80" name="qty" title="总数量"/>
-        <field use="lw-list-label" width="80" name="power" title="总功率"/>
+        <field use="lw-list-number" width="80" name="qty" title="总数量" autoSave="true"/>
+        <field use="lw-list-number" width="80" name="power" title="总功率" autoSave="true"/>
         <field use="lw-list-label" width="120" name="truck_no" title="车牌号"/>
         <field use="lw-list-label" width="120" name="driver_name" title="司机"/>
         <field use="lw-list-label" width="120" name="driver_tel" title="司机电话"/>
         <field use="lw-list-label" width="120" name="combined_current_grading" title="档位"/>
-        <field use="lw-list-label" width="200" name="warehouse_remark" title="仓库备注"/>
-        <field use="lw-list-label" width="100" name="term_location_text" title="其他备注"/>
+        <field use="lw-list-text" width="200" name="warehouse_remark" title="仓库备注" autoSave="true"/>
+        <field use="lw-list-text" width="100" name="term_location_text" title="其他备注" autoSave="true"/>
         <field use="lw-list-label" width="125" name="early_pickup_date" title="要求提货时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
 
@@ -698,7 +698,7 @@
         <field use="lw-list-label" width="120" name="customer_name" title="客户"/>
         <field use="lw-list-label" width="120" name="pi_no" title="OPINO"/>
         <field use="lw-list-label" width="80" name="weight" title="总毛重"/>
-        <field use="lw-list-label" width="80" name="volume" title="总体积"/>
+        <field use="lw-list-number" width="80" name="volume" title="总体积" autoSave="true"/>
         <field use="lw-list-label" width="120" name="source_location_name" title="始发地"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="目的地"/>
         <field use="lw-list-label" width="120" name="clearing_company" title="结算公司"/>

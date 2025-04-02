@@ -605,7 +605,7 @@
                 </button>
                 <field use="lw-list-label" width="120" name="shipment_line_no" title="行号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.shipment_line_no"/>
                 <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.pallet_number"/>
-                <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.srm_shipment_no"/>
+                <!-- <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.srm_shipment_no"/> -->
                 <field use="lw-list-label" width="120" name="srm_box_no" title="送货单号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.srm_box_no"/>
                 <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.batch_no"/>
                 <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.site_no"/>

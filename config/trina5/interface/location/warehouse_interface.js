@@ -63,7 +63,8 @@ httpHandlers.warehouse_address = {
          //===========更新标识信息，业务判断============
          // 3、根据同步标识符执行操作
          if(isActive=='Y'){isActive=1}else{isActive=0}
-        var warehouseData = $.queryService.select("md_location").eq("code",PutawayZone).eq("type","warehouse_area").count();
+         //根据库区名称+所属仓库代码来判断唯一性
+        var warehouseData = $.queryService.select("md_location").eq("code",PutawayZone).eq("warehouse_code",LocationXid).eq("type","warehouse_area").count();
          var args= [PutawayZone];
          var warehouseMap = common.hashMap();//仓库map
          var wmsMap = common.hashMap();//库区map
@@ -140,7 +141,7 @@ httpHandlers.warehouse_address = {
             if (warehouseData <= 0) {
                $.queryService.insert("md_location",wmsMap);
             }else{
-                $.queryService.createUpdate("md_location").set(wmsMap).eq("code", PutawayZone).eq("type","warehouse_area").update(); 
+                $.queryService.createUpdate("md_location").set(wmsMap).eq("code", PutawayZone).eq("warehouse_code",LocationXid).eq("type","warehouse_area").update(); 
             }
 
             
@@ -149,7 +150,7 @@ httpHandlers.warehouse_address = {
             if (warehouseData <= 0) {
                 throw "删除状态下，库区编码不存在["+PutawayZone+"]";               
             }else{
-                $.queryService.createUpdate("md_location").set("is_active","N").eq("code",PutawayZone).eq("type","warehouse_area").update();
+                $.queryService.createUpdate("md_location").set("is_active","N").eq("code",PutawayZone).eq("warehouse_code",LocationXid).eq("type","warehouse_area").update();
             }
          }else{
             throw "同步标识错误";
