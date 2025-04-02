@@ -1235,7 +1235,12 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
     insertMap.put("clearing_company",ac_set);//结算公司
     // insertMap.put("clearing_company_name",settlementData.clearing_company_name);//结算公司名称
   }
-
+  var clearing_company_list = $.queryService.select("md_clearing_company").eq("code",insertMap.clearing_company).findAll();
+  if(clearing_company_list.size()>0){
+      insertMap.put("clearing_company_erpid",clearing_company_list[0].erp_id);//结算公司ERPID
+      insertMap.put("clearing_company",clearing_company_list[0].code);//结算公司
+      insertMap.put("clearing_company_name",clearing_company_list[0].name);//结算公司名称
+  }
   insertMap.put("share_proportion",share_proportion);//分摊比例
   insertMap.put("settlement_id",settlementData.id);//结算单ID
   insertMap.put("shipment_no",settlementData.shipment_no);//运单号
