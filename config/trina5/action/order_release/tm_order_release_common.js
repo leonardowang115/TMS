@@ -840,6 +840,11 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("shipowner",row.shipowner);//船公司
     shipment_map.put("shipowner_id",row.shipowner_id);//船公司
     shipment_map.put("srm_box_no",row.srm_box_no);
+    shipment_map.put("route",row.route);//航线
+    shipment_map.put("port_of_dest_location_id",row.port_of_dest_location_id);//目的港
+    shipment_map.put("port_of_dest_location_name",row.port_of_dest_location_name);
+    shipment_map.put("port_of_source_location_id",row.port_of_source_location_id);//起运港
+    shipment_map.put("port_of_source_location_name",row.port_of_source_location_name);
     return shipment_map
 }
 //运输订单-取消调度

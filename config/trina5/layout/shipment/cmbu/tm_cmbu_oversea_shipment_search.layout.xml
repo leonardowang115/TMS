@@ -694,6 +694,8 @@
         <field use="lw-list-label" width="100" name="scp_onload_remark" title="换单备注"/>
         <field use="lw-list-label" width="100" name="m_vsl_voy" title="船名船次"/>
         <field use="lw-list-label" width="100" name="s_vsl_voy" title="甩箱船名船次"/>
+        <field use="lw-list-label" width="100" name="port_of_source_location_name" title="起运港"/>
+        <field use="lw-list-label" width="100" name="port_of_dest_location_name" title="目的港"/>
         <field use="lw-list-label" width="100" name="transit_port_name" title="中转港"/>
         <field use="lw-list-label" width="180" name="transaction_path" title="交易路径"/>
         <field use="lw-list-label" width="100" name="terminal_trade_terms" title="终端贸易条款"/>
