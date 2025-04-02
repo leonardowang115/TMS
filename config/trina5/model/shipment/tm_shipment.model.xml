@@ -59,6 +59,7 @@
         <dateTime name="hw_last_event_update" titleCode="model.tm_shipment.hw_last_event_update" nullable="true" primaryKey="false" verboseName="运输事件上次更新时间"/>
         <string length="150" name="clearing_company_before" titleCode="model.tm_shipment.clearing_company_before" nullable="true" primaryKey="false" verboseName="修改TED后原ERP结算公司"/>
         <string length="150" name="inner_clearing_company" titleCode="model.tm_shipment.inner_clearing_company" nullable="true" primaryKey="false" verboseName="内部结算公司"/>
+        <string length="150" name="inner_clearing_company_erpid" titleCode="model.tm_shipment.inner_clearing_company_erpid" nullable="true" primaryKey="false" verboseName="内部结算公司"/>
         <string length="100" name="is_back" titleCode="model.tm_shipment.is_back" nullable="true" primaryKey="false" verboseName="回单是否已寄回"/>
         <string length="200" name="receipt_no" titleCode="model.tm_shipment.receipt_no" nullable="true" primaryKey="false" verboseName="回单号"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="60" name="push_wms_flag" titleCode="model.tm_shipment.push_wms_flag" nullable="true" primaryKey="false" verboseName="推送wms标识" defaultValue="0"/>
@@ -221,6 +222,7 @@
         <decimal decimalPlaces="3" maxDigits="10" name="adjustment" titleCode="model.tm_shipment.adjustment" nullable="true" primaryKey="false" verboseName="调整"/>
         <decimal decimalPlaces="3" maxDigits="10" name="total_base_cost" titleCode="model.tm_shipment.total_base_cost" nullable="true" primaryKey="false" verboseName="基础费用总和"/>
         <decimal decimalPlaces="3" maxDigits="10" name="total_extra_cost" titleCode="model.tm_shipment.total_extra_cost" nullable="true" primaryKey="false" verboseName="额外费用总和"/>
+        <decimal decimalPlaces="3" maxDigits="10" name="total_adjustment_cost" titleCode="model.tm_shipment.total_adjustment_cost" nullable="true" primaryKey="false" verboseName="补差费用总和"/>
         <string length="150" titleCode="model.tm_shipment.rate" name="rate" nullable="true" primaryKey="false" verboseName="费率"/>
         <string length="150" titleCode="model.tm_shipment.rate_group" name="rate_group" nullable="true" primaryKey="false" verboseName="费率类型"/>
         <decimal decimalPlaces="3" maxDigits="10" name="ship_sumcostdetail" titleCode="model.tm_shipment.ship_sumcostdetail" nullable="true" primaryKey="false" verboseName="SHIP_SUMCOSTDETAIL"/>
@@ -237,7 +239,7 @@
         <dateTime name="fin_audit_date" titleCode="model.tm_shipment.fin_audit_date" nullable="true" primaryKey="false" verboseName="二级财务审核时间"/>
         <dateTime name="pur_audit_date" titleCode="model.tm_shipment.pur_audit_date" nullable="true" primaryKey="false" verboseName="采购审核时间"/>
         <dateTime name="fin1_audit_date" titleCode="model.tm_shipment.fin1_audit_date" nullable="true" primaryKey="false" verboseName="一级财务审核时间"/>
-        <string length="200" name="approval_opinion" titleCode="model.tm_shipment.approval_opinion" nullable="true" primaryKey="false" verboseName="审批意见"/>
+        <string length="2000" name="approval_opinion" titleCode="model.tm_shipment.approval_opinion" nullable="true" primaryKey="false" verboseName="审批意见"/>
         <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="cus_audit_user" titleCode="model.tm_shipment.cus_audit_user" nullable="true" primaryKey="false" verboseName="关务审核人" />
         <dateTime name="cus_audit_date" titleCode="model.tm_shipment.cus_audit_date" nullable="true" primaryKey="false" verboseName="关务审核时间"/>
         <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="doc_audit_user" titleCode="model.tm_shipment.doc_audit_user" nullable="true" primaryKey="false" verboseName="单证审核人" />
@@ -338,6 +340,9 @@
         <string decimalPlaces="0" length="200" name="bl_port_of_destination" titleCode="model.tm_shipment.bl_port_of_destination" nullable="true" primaryKey="false" verboseName="提单目的港"/>
 
         <!-- 数据同步逻辑字段 -->
+        <string name="tariff_organization_name" titleCode="model.tm_shipment.tariff_organization_name" verboseName="stall" length="2000" />
+        <string length="200" name="hq" titleCode="model.tm_shipment.hq" nullable="true" primaryKey="false" verboseName="区分总部订单还是欧洲订单"/>
+       <string length="200" name="bulk_plan_gid" titleCode="model.tm_shipment.bulk_plan_gid" nullable="true" primaryKey="false" verboseName="批量调度任务号"/>
         <string decimalPlaces="0" length="500" name="land_rate_name1" titleCode="model.tm_shipment.land_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始国内陆运费率名称"/>
         <string decimalPlaces="0" length="500" name="trailer_rate_name1" titleCode="model.tm_shipment.trailer_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始国际拖车费率名称"/>
         <string decimalPlaces="0" length="500" name="local_charge_rate_name1" titleCode="model.tm_shipment.local_charge_rate_name1" nullable="true" primaryKey="false" verboseName="四期原始local charge费率名称(起运港杂)"/>
@@ -346,5 +351,11 @@
         <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
         <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
+        <dateTime name="end_time" titleCode="model.tm_shipment.end_time" nullable="true" primaryKey="false" verboseName="end_time"/>
+        <dateTime name="goods_in_transit_time" titleCode="model.tm_shipment.goods_in_transit_time" nullable="true" primaryKey="false"  verboseName="提货在途时间"/>
+        <string decimalPlaces="0" length="100" name="time_in_factory" titleCode="model.tm_shipment.time_in_factory" nullable="true" primaryKey="false" verboseName="在厂时长"/>
+        <string decimalPlaces="0" length="100" name="time_in_transit" titleCode="model.tm_shipment.time_in_transit" nullable="true" primaryKey="false" verboseName="在途时长"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="150" name="is_miscellaneous_transport" nullable="true" primaryKey="false" verboseName="是否杂项运输"/>
+        <string length="200" name="gpi_no" titleCode="model.tm_shipment.gpi_no" nullable="true" primaryKey="false" verboseName="GPINO."/>
     </fields>
 </model>
