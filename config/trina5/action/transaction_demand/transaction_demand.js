@@ -603,7 +603,7 @@ actions.transaction_demand_cancel_action= function($,namespace, request, respons
     // common.transaction_demand_cancel_result($,rows)
     //     response.message = "取消成功";
     try {
-        var respData = common.transaction_demand_result($, rows);
+        var respData = common.transaction_demand_cancel_result($, rows);
         response.message = respData;
     } catch (error) {
         logmsg("Error in transaction_demand_action: " + error.message);
@@ -622,21 +622,25 @@ common.transaction_demand_cancel_result=function ($,rows) {
         transaction_demand_no_list.add(item.transaction_demand_no)
     })
     logmsg("==========transaction_demand_no_list===========" + transaction_demand_no_list)
+    logmsg("==========code===========" + data.code)
         if (data.code=="0000"){
             //更新状态
             respData.put("code",'200');
             respData.put("Message",'推送成功');
+            logmsg("==========transaction_demand_no_list1===========" + transaction_demand_no_list[0])
+
             $.queryService.createUpdate("tm_transaction_demand").eq("transaction_demand_no",transaction_demand_no_list[0])
                 .set("status", "CANCELLED")
                 .set("push_srm_flag","0").update()
+            common.insertInterfaceLogCommon ($,"tm_srm_interface_log","build_transaction_demand","运力需求同步接口",resultData,respData,"SRM")
             return respData
         }
         if (data.code!="0000"){
             respData.put("code","400");
             respData.put("Message",'推送失败:'+data.message);
+            common.insertInterfaceLogCommon ($,"tm_srm_interface_log","build_transaction_demand","运力需求同步接口",resultData,respData,"SRM")
             return respData
         }
-    common.insertInterfaceLogCommon ($,"tm_srm_interface_log","build_transaction_demand","运力需求同步接口",resultData,respData,"SRM")
 
 }
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
