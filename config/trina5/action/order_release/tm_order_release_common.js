@@ -819,18 +819,6 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("data_source",row.data_source) 
     shipment_map.put("sales_area",row.sales_area);//销售区域
     shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
-   /* shipment_map.put("trailer_rate_id",row.trailer_rate_id)
-    shipment_map.put("trailer_rate_name",row.trailer_rate_name)
-    shipment_map.put("trailer_rate_label",row.trailer_rate_label)
-    shipment_map.put("local_charge_rate_id",row.local_charge_rate_id)
-    shipment_map.put("local_charge_rate_name",row.local_charge_rate_name)
-    shipment_map.put("local_charge_rate_label",row.local_charge_rate_label)
-    shipment_map.put("ocean_rate_id",row.ocean_rate_id)
-    shipment_map.put("ocean_rate_name",row.ocean_rate_name)
-    shipment_map.put("ocean_rate_label",row.ocean_rate_label)
-    shipment_map.put("ocean_dest_rate_id",row.ocean_dest_rate_id)
-    shipment_map.put("ocean_dest_rate_name",row.ocean_dest_rate_name)
-    shipment_map.put("ocean_dest_rate_label",row.ocean_dest_rate_label)*/
     //srm新增字段
     shipment_map.put("shipper",row.shipper);
     shipment_map.put("consignee",row.consignee);
@@ -845,6 +833,11 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("port_of_dest_location_name",row.port_of_dest_location_name);
     shipment_map.put("port_of_source_location_id",row.port_of_source_location_id);//起运港
     shipment_map.put("port_of_source_location_name",row.port_of_source_location_name);
+    shipment_map.put("m_etd",row.m_etd);
+    shipment_map.put("m_eta",row.m_eta);
+    shipment_map.put("m_vsl_voy",row.m_vsl_voy);
+    shipment_map.put("s_vsl_voy",row.f_vsl_voy);
+
     return shipment_map
 }
 //运输订单-取消调度
