@@ -257,7 +257,7 @@
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_zj_order_release_search.field.clearing_company"/>
         <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式" titleCode="layout.tm_zj_order_release_search.field.quotation_form_label"/>
         <field use="lw-list-label" width="80" name="delivery_time" title="货好时间" titleCode="layout.tm_zj_order_release_search.field.delivery_time" type="date"/>
-        <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" titleCode="layout.tm_zj_order_release_search.field.srm_shipment_no"/>
+        <!-- <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" titleCode="layout.tm_zj_order_release_search.field.srm_shipment_no"/> -->
         <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" titleCode="layout.tm_zj_order_release_search.field.srm_box_no"/>
         <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_zj_order_release_search.field.project_code"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_zj_order_release_search.field.project_name"/>
@@ -358,7 +358,7 @@
               </button>
                 <field use="lw-list-label" width="120" name="order_line_no" title="行号" titleCode="layout.tm_zj_order_release_search.field.order_line_no"/>
                 <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_order_release_search.field.pallet_number"/>
-                <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" ignoreNameCheck="true" titleCode="layout.tm_zj_order_release_search.field.srm_shipment_no"/>
+                <!-- <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" ignoreNameCheck="true" titleCode="layout.tm_zj_order_release_search.field.srm_shipment_no"/> -->
                 <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" ignoreNameCheck="true" titleCode="layout.tm_zj_order_release_search.field.srm_box_no"/>
                 <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_zj_order_release_search.field.batch_no"/>
                 <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_zj_order_release_search.field.site_no"/>
