@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="组件国内运输费率头表数据中间表">
+    <fields>
+     <!-- 系统字段 -->
+      <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+      <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+      <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+      <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+      <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+
+     <!-- 费用信息 -->
+     <string length="200" name="query_type" titleCode="model.cmbu_inland_rate_middle.query_type" nullable="true" primaryKey="false" verboseName="query_type"/>
+     <string length="200" name="key_code" titleCode="model.cmbu_inland_rate_middle.key_code" nullable="true" primaryKey="false" verboseName="key_code"/>
+
+
+     <string length="200" name="carrier_id" titleCode="model.cmbu_inland_rate_middle.carrier_id" nullable="true" primaryKey="false" verboseName="carrier_id"/>
+     <string length="200" name="carrier" titleCode="model.cmbu_inland_rate_middle.carrier" nullable="true" primaryKey="false" verboseName="carrier"/>
+     <string length="200" name="carrier_code" titleCode="model.cmbu_inland_rate_middle.carrier_code" nullable="true" primaryKey="false" verboseName="carrier_code"/>
+
+
+     <string length="200" name="md_location_id" titleCode="model.cmbu_inland_rate_middle.md_location_id" nullable="true" primaryKey="false" verboseName="md_location_id"/>
+     <string length="200" name="md_location_name" titleCode="model.cmbu_inland_rate_middle.md_location_name" nullable="true" primaryKey="false" verboseName="md_location_name"/>
+     <string length="200" name="md_location_postal" titleCode="model.cmbu_inland_rate_middle.md_location_postal" nullable="true" primaryKey="false" verboseName="md_location_postal"/>
+     <string length="200" name="md_location_country" titleCode="model.cmbu_inland_rate_middle.md_location_country" nullable="true" primaryKey="false" verboseName="md_location_country"/>
+     <string length="200" name="md_location_province" titleCode="model.cmbu_inland_rate_middle.md_location_province" nullable="true" primaryKey="false" verboseName="md_location_province"/>
+     <string length="200" name="md_location_city" titleCode="model.cmbu_inland_rate_middle.md_location_city" nullable="true" primaryKey="false" verboseName="md_location_city"/>
+     <string length="200" name="md_location_description" titleCode="model.cmbu_inland_rate_middle.md_location_description" nullable="true" primaryKey="false" verboseName="md_location_description"/>
+    </fields>
+</model>
