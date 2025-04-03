@@ -651,8 +651,8 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
   var errorCount = 0;
   while (flag) {
     var selectSql = "select * from (select a.*, rownum rn from (select bs.* from tri_cmbu_shipment_middle bs) a "
-    +" where rownum <= "+ (countt+1)*50000 +")"
-    +" where rn > "+ countt*50000
+    +" where rownum <= "+ (countt+1)*20000 +")"
+    +" where rn > "+ countt*20000
     logmsg("=========selectSql=========" + selectSql)
     var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
     logmsg("===========selectDatas.length============" + selectDatas.length);
@@ -688,7 +688,7 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
 
       counttt++
       if (counttt == 1999) {
-        logmsg("locNameList.length======1=======" + locNameList.length)
+        // logmsg("locNameList.length======1=======" + locNameList.length)
         if (locNameList.length > 0) {
           var locDataList = $.queryService.select("base_data_middle").in("key_code",locNameList).eq("execute_bu", "CMBU").eq("query_type", "bsLoc").findAll();
           for (var j = 0; j < locDataList.length; j++) {
@@ -1085,7 +1085,7 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
     //   flag = false;
     // }
     countt++;
-    if (selectDatas.length < 50000) {
+    if (selectDatas.length < 20000) {
       flag = false;
     }
   }
