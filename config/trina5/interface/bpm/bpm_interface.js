@@ -123,7 +123,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("cost_center",line.costCenter)//成本中心
         map.put("ac_set",line.acSet)//账套
         map.put("budget_number",line.budgetNumber)//预算号
-        map.put("transport_mode",line.transportMode)//运输方式
+        map.put("transport_mode",line.transportMode=='海运'?'2':(line.transportMode=='空运'?'3':(line.transportMode=='陆运'?'1':line.transportMode)))//运输方式
         map.put("inco_term",line.incoTerm)//贸易条款
         map.put("terminal_customer",line.terminalCustomer)//终端客户
         map.put("customer_pi_umber",line.customerPiNumber)//PI号
