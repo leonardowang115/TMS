@@ -600,6 +600,92 @@ tasks.handleTbuShipmenteventsId = function($, taskContext, args){
   logmsg("===============handleTbuShipmenteventsId===============end============")
 }
 
+//预获取CMBU四期运单地址和承运商信息
+tasks.getCmbuBs4ServData = function($, taskContext, args){
+  logmsg("===============getCmbuBs4ServData==============start===========")
+
+  //所有承运商
+  var selectGroupServSql = "select loc.attribute20 from shipment@otmoldprod bs left join location@otmoldprod loc on loc.location_gid = bs.servprov_gid group by loc.attribute20";
+  logmsg("=========selectGroupServSql=========" + selectGroupServSql)
+  var selectGroupServDatas = $.queryService.jdbcTemplate.queryForList(selectGroupServSql);
+
+  //地址数据
+  var selectGroupSourceAndDestLocSql = "select * from (select (case when sourceLoc.attribute5 = '交通港' then sourceLoc.location_name else sourceLoc.location_xid end) as loc_xid from shipment@otmoldprod bs left join location@otmoldprod sourceLoc on sourceLoc.location_gid = bs.SOURCE_LOCATION_GID group by (case when sourceLoc.attribute5 = '交通港' then sourceLoc.location_name else sourceLoc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from shipment@otmoldprod bs left join location@otmoldprod loc on loc.location_gid = bs.DEST_LOCATION_GID group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from shipment@otmoldprod bs left join location@otmoldprod loc on loc.location_gid = bs.PORT_OF_LOAD_LOCATION_GID group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from shipment@otmoldprod bs left join location@otmoldprod loc on loc.location_gid = bs.PORT_OF_DIS_LOCATION_GID group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) UNION select (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end) as loc_xid from shipment@otmoldprod bs left join location@otmoldprod loc on loc.location_xid = bs.TRANSIT_PORT group by (case when loc.attribute5 = '交通港' then loc.location_name else loc.location_xid end)) order by loc_xid desc";
+  logmsg("=========selectGroupSourceAndDestLocSql=========" + selectGroupSourceAndDestLocSql)
+  var selectGroupSourceAndDestLocDatas = $.queryService.jdbcTemplate.queryForList(selectGroupSourceAndDestLocSql);
+
+  var checkLocDataMap = common.hashMap();
+  var checkServDataMap = common.hashMap();
+
+  //承运商数据预处理
+  var attribute20List = common.arrayList();
+  for (var i = 0; i < selectGroupServDatas.length; i++) {
+    attribute20List.add(selectGroupServDatas[i].attribute20);
+  }
+  var servDataList = $.queryService.select("md_party").in("refer_id",attribute20List).findAll();
+  for (var i = 0; i < servDataList.length; i++) {
+    var map = common.hashMap();
+    map.put("carrier_id",servDataList[i].id);
+    map.put("carrier",servDataList[i].name);
+    map.put("carrier_code",servDataList[i].code);
+    checkServDataMap.put(servDataList[i].refer_id,map);
+  }
+
+  //地址数据预处理
+  var locNameList = common.arrayList();
+  for (var i = 0; i < selectGroupSourceAndDestLocDatas.length; i++) {
+    if (!common.isNullOrEmpty(selectGroupSourceAndDestLocDatas[i].loc_xid)) {
+      if (locNameList.length <= 1999) {
+        locNameList.add(selectGroupSourceAndDestLocDatas[i].loc_xid);
+      }else {
+        var checkLocDataMap1 = common.getMdLocationDataFrom4Sys($, locNameList);
+        locNameList.clear();
+        locNameList.add(selectGroupSourceAndDestLocDatas[i].loc_xid);
+        checkLocDataMap.putAll(checkLocDataMap1);
+      }
+
+      if (i == selectGroupSourceAndDestLocDatas.length - 1) {
+        var checkLocDataMap1 = common.getMdLocationDataFrom4Sys($, locNameList);
+        locNameList.clear();
+        checkLocDataMap.putAll(checkLocDataMap1);
+      }
+    }
+  }
+
+  var insertList = common.arrayList();
+
+  for(var key in checkServDataMap){
+    var insertMap = common.hashMap();
+    insertMap.put("execute_bu","CMBU")
+    insertMap.put("query_type","bsServ")
+    insertMap.put("key_code",key)
+    insertMap.put("carrier_id",checkServDataMap.get(key).carrier_id)
+    insertMap.put("carrier",checkServDataMap.get(key).carrier)
+    insertMap.put("carrier_code",checkServDataMap.get(key).carrier_code)
+    insertList.add(insertMap);
+  }
+
+  for(var key in checkLocDataMap){
+    var insertMap = common.hashMap();
+    insertMap.put("execute_bu","CMBU")
+    insertMap.put("query_type","bsLoc")
+    insertMap.put("key_code",key)
+    insertMap.put("md_location_id",checkLocDataMap.get(key).md_location_id)
+    insertMap.put("md_location_name",checkLocDataMap.get(key).md_location_name)
+    insertMap.put("md_location_postal",checkLocDataMap.get(key).md_location_postal)
+    insertMap.put("md_location_country",checkLocDataMap.get(key).md_location_country)
+    insertMap.put("md_location_province",checkLocDataMap.get(key).md_location_province)
+    insertMap.put("md_location_city",checkLocDataMap.get(key).md_location_city)
+    insertMap.put("md_location_description",checkLocDataMap.get(key).md_location_description)
+    insertList.add(insertMap);
+  }
+
+  $.queryService.delete("base_data_middle").eq("execute_bu", "CMBU").eq("query_type", "bsServ").execute();
+  $.queryService.delete("base_data_middle").eq("execute_bu", "CMBU").eq("query_type", "bsLoc").execute();
+  $.queryService.batchInsert("base_data_middle", insertList);
+  logmsg("===============getCmbuBs4ServData===============end============")
+}
+
 //获取四期CMBU运单头-通过中间表
 tasks.getCmbuShipment4Datas = function($, taskContext, args){
   logmsg("===============getCmbuShipment4Datas==============start===========")
