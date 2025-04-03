@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_srm_shipping_advice_search" title="国际支架发货通知" titleCode="layout.tm_srm_shipping_advice_search" use="lw-search-layout" query="tm_srm_shipping_advice_query" pageLayout="tm_pack_information_page"
+<layout name="tm_srm_shipping_advice_search" title="国际支架发货通知" titleCode="layout.tm_srm_shipping_advice_search" use="lw-search-layout" query="tm_srm_shipping_advice_query" pageLayout="tm_srm_shipping_advice_page"
 keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="true" afterPagingRawEvent="tm_srm_shipping_advice_line_search.refresh,tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh">
     <!-- 国际支架条件 -->
      <dataset name="tm_srm_shipping_advice_search" query="tm_srm_shipping_advice_query">
@@ -147,7 +147,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="true" viewColumn="false" height="350">
         <attribute name="selectedJs">
                 <![CDATA[
                   EventBus.$emit('tm_srm_shipping_advice_line_search.refresh');
