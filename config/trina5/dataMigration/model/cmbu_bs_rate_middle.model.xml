@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="运单">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_shipment.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="true" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user" length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+
+        <string decimalPlaces="0" length="200" name="landrate_id" titleCode="model.tm_shipment.landrate_id" nullable="true" primaryKey="false" verboseName="bs国内陆运费率id"/>
+        <string decimalPlaces="0" length="500" name="landrate_mark" titleCode="model.tm_shipment.landrate_mark" nullable="true" primaryKey="false" verboseName="bs国内陆运费率名称"/>
+        <string decimalPlaces="0" length="500" name="landrate_geo" titleCode="model.tm_shipment.landrate_geo" nullable="true" primaryKey="false" verboseName="bs国内陆运费率标号"/>
+        <string decimalPlaces="0" length="200" name="trailerrate_id" titleCode="model.tm_shipment.trailerrate_id" nullable="true" primaryKey="false" verboseName="bs国际拖车费率id"/>
+        <string decimalPlaces="0" length="500" name="trailerrate_mark" titleCode="model.tm_shipment.trailerrate_mark" nullable="true" primaryKey="false" verboseName="bs国际拖车费率名称"/>
+        <string decimalPlaces="0" length="500" name="trailerrate_geo" titleCode="model.tm_shipment.trailerrate_geo" nullable="true" primaryKey="false" verboseName="bs国际拖车费率标号"/>
+        <string decimalPlaces="0" length="200" name="localrate_id" titleCode="model.tm_shipment.localrate_id" nullable="true" primaryKey="false" verboseName="bslocal charge费率id"/>
+        <string decimalPlaces="0" length="500" name="localrate_mark" titleCode="model.tm_shipment.localrate_mark" nullable="true" primaryKey="false" verboseName="bslocal charge费率名称"/>
+        <string decimalPlaces="0" length="500" name="localrate_geo" titleCode="model.tm_shipment.localrate_geo" nullable="true" primaryKey="false" verboseName="bslocal charge费率标号"/>
+        <string decimalPlaces="0" length="200" name="oceanrate_id" titleCode="model.tm_shipment.oceanrate_id" nullable="true" primaryKey="false" verboseName="bs海运费率id"/>
+        <string decimalPlaces="0" length="500" name="oceanrate_mark" titleCode="model.tm_shipment.oceanrate_mark" nullable="true" primaryKey="false" verboseName="bs海运费率名称"/>
+        <string decimalPlaces="0" length="500" name="oceanrate_geo" titleCode="model.tm_shipment.oceanrate_geo" nullable="true" primaryKey="false" verboseName="bs海运费率标号"/>
+    </fields>
+</model>
