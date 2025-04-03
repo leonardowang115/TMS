@@ -42,6 +42,7 @@
         <string name="checkbook_end_user" titleCode="model.tm_checkbook_line.checkbook_end_user" verboseName="对账完成人员" length="100"/>
         <dateTime name="checkbook_end_date" titleCode="model.tm_checkbook_line.checkbook_end_date" verboseName="对账完成时间" />
         <string name="carrier" titleCode="model.tm_checkbook_line.carrier" verboseName="承运商" length="100"/>
+        <string name="carrier_id" titleCode="model.tm_checkbook_line.carrier_id" verboseName="承运商id" length="100"/>
         <string name="clearing_company" titleCode="model.tm_checkbook_line.clearing_company" verboseName="结算公司" length="100"/>
         <string name="clearing_company_erpid" titleCode="model.tm_checkbook_line.clearing_company_erpid" verboseName="结算公司代码" length="100"/>
         <string name="business_type" titleCode="model.tm_checkbook_line.business_type" verboseName="业务类型" length="100" />

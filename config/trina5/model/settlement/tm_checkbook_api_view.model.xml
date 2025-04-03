@@ -19,6 +19,8 @@
         <string name="project_id" verboseName="项目号" length="100"/>
         <string name="insert_user" verboseName="1" length="100"/>
         <date name="insert_date" verboseName="2"/>
+        <string name="update_user" verboseName="3" length="100"/>
+        <date name="update_date" verboseName="4"/>
         <string name="channel" verboseName="销售类型" length="120"/>
     </fields>
 </model>
@@ -38,10 +40,14 @@
               cl.budget_number budget_number,
               cl.project_id project_id,
               cl.channel,
-              cl.tax_rate
+              cl.tax_rate,
+              '' INSERT_user,
+              NULL INSERT_DATE ,
+              '' UPDATE_user,
+              NULL update_DATE
          from tri_tm_checkbook_line cl
-         left join tri_md_location lo
-              on cl.carrier = lo.name
+         left join tri_md_party lo
+              on cl.carrier_id = lo.id
          left join tri_tm_checkbook ttc
               on ttc.id = cl.checkbook_id
          group by cl.checkbook_no,

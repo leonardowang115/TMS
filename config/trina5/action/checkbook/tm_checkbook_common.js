@@ -219,6 +219,7 @@ tasks.erp_po_task = function ($, taskContext, args) {
             }
             //checkbook_api_view.servprov_id是erp接口发来的，在locat.attribute20
             var servprov_id = senddata[0].code
+            logmsg("=====承运商code为"+servprov_id)
             var pur_audit_user = senddata[0].pur_audit_user.substr(6)
             var cmments = senddata[0].cmments
             var create_date = senddata[0].create_date
@@ -255,7 +256,7 @@ tasks.erp_po_task = function ($, taskContext, args) {
             }
             var new_otmData = common.hashMap();
             var otmDat1 = common.hashMap(
-                "OTM_ID",checkbook_id,
+                "OTM_ID",checkbook_no,
                 "ORG_ID",parseInt(clearing_company),
                 "CURRENCY_CODE",currency,
                 "VENDOR_ID",parseInt(servprov_id),
@@ -276,14 +277,16 @@ tasks.erp_po_task = function ($, taskContext, args) {
             logmsg("【po_order_2_erp】=>接口返回参数为 " + returnToken);
             var json = JSON.parse(returnToken);
             var status=json.bizcode === 10000?"S":"E"
-            var P_MSG_DATA=json.data.x_return_mesg
+            var P_MSG_DATA=null
             if(status=="S"){
                 //返回成功,更新对账单的po号
+                P_MSG_DATA=json.data.x_return_mesg
                 $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SH_FIN_END").set("settlement_stage","TRINA.SH_FIN_END").set("erp_return",P_MSG_DATA).update()
                 //
                 var update_sql="update tri_tm_settlement a set a.erp_return_pos =(select b.erp_pos from (select tcbl.settlement_id,regexp_replace((listagg(tcb.erp_return, '/') within group(order by tcb.erp_return)),'([^/]+)(/\\1)*(/|$)', '\\1\\3') as erp_pos from tri_tm_checkbook tcb left join tri_tm_checkbook_line tcbl on tcb.id = tcbl.checkbook_id where tcbl.settlement_id = a.id group by tcbl.settlement_id) b) where a.i IN (SELECT settlement_id FROM TRI_tm_CHECKBOOK_LINE  WHERE CHECKBOOK_no = '"+checkbook_no+"'  GROUP BY settlement_id)";
                 $.queryService.jdbcTemplate.update(update_sql);
             }else{
+                P_MSG_DATA=json.bizmsg
                 $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SEND_FAILED").set("erp_return",P_MSG_DATA).update()
             }
             $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("checkbook_end_user",user).set("checkbook_end_date",common.now()).update()
