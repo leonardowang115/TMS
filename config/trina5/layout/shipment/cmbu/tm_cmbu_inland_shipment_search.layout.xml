@@ -231,7 +231,8 @@
                 <field use="lw-text" name="exception_description" title="异常描述" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'" required="true"/>
                 <field use="lw-upload-image" name="exception_image_addr" title="异常图片" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'"/>
                <!--国内组件 派车节点新增片数、总功率、仓库备注-->
-                <field use="lw-number" name="qty" title="片数" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"  enabled="true"/>
+                <field use="lw-number" name="pallets" title="总托数" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"  enabled="true"/>
+                <field use="lw-number" name="qty" title="总片数" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"  enabled="true"/>
                 <field use="lw-number" name="power" title="总功率" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"  enabled="true"/>
                 <field use="lw-text" name="warehouse_remark" title="仓库备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'"  enabled="true"/>
 

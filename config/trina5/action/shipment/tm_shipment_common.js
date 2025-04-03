@@ -38,6 +38,9 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
         if(!common.isNullOrEmptyNew(aux.warehouse_remark)){
             update_map.put("warehouse_remark",aux.warehouse_remark);
         }
+        if(!common.isNullOrEmptyNew(aux.pallets)){
+            update_map.put("pallets",aux.pallets);
+        }
     }else if (aux.ship_event_code == 'empty_equipment_dispatched') { //已提空箱
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("container_no",aux.container_no);  //箱号
