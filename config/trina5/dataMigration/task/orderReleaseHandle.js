@@ -831,20 +831,20 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       //物料基础数据校验
       if (!common.isNullOrEmpty(selectDatas[i].packaged_item_gid)) {
         var packaged_item_gid = selectDatas[i].packaged_item_gid.replace("TRINA.","");
-        if (!productDataMap.get(selectDatas[i].packaged_item_gid)) {
+        if (!productDataMap.get(packaged_item_gid)) {
           // selectDatas[i].put("error_msg", "物料无数据：["+ selectDatas[i].packaged_item_gid +"]");
           // errorList.add(selectDatas[i]);
           // continue;
-          tmOrderReleaseLineInsertMap.put("product_name", selectDatas[i].packaged_item_gid);
-          tmOrderReleaseLineInsertMap.put("product_code", selectDatas[i].packaged_item_gid);
+          tmOrderReleaseLineInsertMap.put("product_name", packaged_item_gid);
+          tmOrderReleaseLineInsertMap.put("product_code", packaged_item_gid);
         }else {
-          tmOrderReleaseLineInsertMap.put("product_id", productDataMap.get(selectDatas[i].packaged_item_gid).get("id"));
-          tmOrderReleaseLineInsertMap.put("product_name", productDataMap.get(selectDatas[i].packaged_item_gid).get("name"));
-          tmOrderReleaseLineInsertMap.put("product_code", productDataMap.get(selectDatas[i].packaged_item_gid).get("code"));
-          tmOrderReleaseLineInsertMap.put("category1", productDataMap.get(selectDatas[i].packaged_item_gid).get("category1"));
-          tmOrderReleaseLineInsertMap.put("category2", productDataMap.get(selectDatas[i].packaged_item_gid).get("category2"));
-          tmOrderReleaseLineInsertMap.put("category3", productDataMap.get(selectDatas[i].packaged_item_gid).get("category3"));
-          tmOrderReleaseLineInsertMap.put("category4", productDataMap.get(selectDatas[i].packaged_item_gid).get("category4"));
+          tmOrderReleaseLineInsertMap.put("product_id", productDataMap.get(packaged_item_gid).get("id"));
+          tmOrderReleaseLineInsertMap.put("product_name", productDataMap.get(packaged_item_gid).get("name"));
+          tmOrderReleaseLineInsertMap.put("product_code", productDataMap.get(packaged_item_gid).get("code"));
+          tmOrderReleaseLineInsertMap.put("category1", productDataMap.get(packaged_item_gid).get("category1"));
+          tmOrderReleaseLineInsertMap.put("category2", productDataMap.get(packaged_item_gid).get("category2"));
+          tmOrderReleaseLineInsertMap.put("category3", productDataMap.get(packaged_item_gid).get("category3"));
+          tmOrderReleaseLineInsertMap.put("category4", productDataMap.get(packaged_item_gid).get("category4"));
         }
       }
 
