@@ -127,14 +127,8 @@ actions.tm_erp_po= function($,namespace,request,response){
     var auxValues = request.body.aux
     var execute_bu=rows[0].execute_bu
     var TaskContext = Java.type("logwire.web.service.task.TaskContext");
-    var ctx;
     var user = $.userName;
-    if (execute_bu=='TBU'){
-        //支架的对账完成
-        ctx = new TaskContext($.user.tenant,"DEFAULT.ADMIN","tbu_erp_po_task")
-    }else{
-        //其他
-    }
+    var ctx = new TaskContext($.user.tenant,"DEFAULT.EDI","erp_po_task")
     var clearing_company_list = $.queryService.select("md_clearing_company_query").findAll();
     var check_map = common.hashMap();
     for (var i = 0; i < clearing_company_list.length; i++) {
@@ -171,10 +165,128 @@ actions.tm_erp_po= function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_erp_po.processing_no_repeat_operate", [sendingIdList], "默认内容");
     }
     $.queryService.batchUpdate("tm_checkbook",rows,"clearing_company_erpid","audit_status","erp_return")
-    $.task(ctx, [rows,namespace,"",auxValues,user])
+    $.task(ctx, [rows,namespace,execute_bu,auxValues,user])
     //response.message = "已交后台处理，请稍后查询发送结果"
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_erp_po.backend_processing")
 }
-tasks.tbu_erp_po_task = function ($, taskContext, args) {
+tasks.erp_po_task = function ($, taskContext, args) {
+    var rows = args[0]
+    var namespace = args[1]
+    var execute_bu = args[2]
+    var aux = args[3]
+    var user = args[4]
+    logmsg("====================_tms_erp_po_task==========start====================")
+    var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+    if(user_num.size()>0){
+        user = user_num[0].label
+    }
 
+    // 预查询视图数据
+    var checkbook_no_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        checkbook_no_list.add(rows[i].checkbook_no)
+    }
+    logmsg("===============checkbook_id_list===============" + checkbook_no_list)
+    var view_datas =  $.queryService.select("tm_checkbook_api_view").in("checkbook_no",checkbook_no_list).findAll();
+    $.queryService.delete("tm_checkbook_po").in("checkbook_no",checkbook_no_list).execute();
+    $.queryService.batchInsert("tm_checkbook_po",view_datas);
+
+    var po_datas = $.queryService.select("tm_checkbook_po").in("checkbook_no",checkbook_no_list).findAll();
+    logmsg("===============po_datas===============" + po_datas)
+
+    var checkbook_id_map = common.hashMap();
+    for (var i = 0; i < po_datas.length; i++) {
+        if (!checkbook_id_map[po_datas[i].checkbook_no]) {
+            var list = common.arrayList();
+            list.add(po_datas[i]);
+            checkbook_id_map.put(po_datas[i].checkbook_no,list)
+        }else {
+            checkbook_id_map[po_datas[i].checkbook_no].add(po_datas[i])
+        }
+    }
+    logmsg("===============checkbook_id_map===============" + checkbook_id_map)
+
+    for (var key in checkbook_id_map) {
+        logmsg("===============key===============" + key)
+        var senddata = checkbook_id_map.get(key);
+        logmsg("===============senddata===============" + senddata)
+        if (!common.isNullOrEmpty(senddata) && senddata.length > 0) {
+            var checkbook_no = senddata[0].checkbook_no
+            var clearing_company = senddata[0].clearing_company
+            var currency = senddata[0].currency
+            if(currency == "CNY"){
+                currency = "RMB"
+            }
+            //checkbook_api_view.servprov_id是erp接口发来的，在locat.attribute20
+            var servprov_id = senddata[0].code
+            var pur_audit_user = senddata[0].pur_audit_user.substr(6)
+            var cmments = senddata[0].cmments
+            var create_date = senddata[0].create_date
+            var tax_rate = senddata[0].tax_rate //税率
+            //明细
+            var lineData = common.arrayList();
+            for(var j=0;j<senddata.length;j++){
+                var pk = senddata[j].id
+                var erp_type = senddata[j].erp_type
+                var accessorial_code_gid = senddata[j].accessorial_code_gid
+                var quantity = senddata[j].quantity
+                var cost = senddata[j].cost
+                var charge_account = senddata[j].charge_account
+                var center_cost = senddata[j].center_cost
+                var budget_id = senddata[j].budget_number
+                var sale_type = senddata[j].channel
+                var project_id = senddata[j].project_id
+                var lii = {}
+                lii={
+                    "OTM_LINE_ID":parseInt(pk),
+                    "ITEM_CATEGORY":erp_type,
+                    "ITEM_DESCRIPTION":accessorial_code_gid,
+                    "QUANTITY":parseInt(quantity),
+                    "UNIT_PRICE":parseFloat(cost),
+                    "CHARGE_ACCOUNT":charge_account,
+                    "COST_CENTER":center_cost,
+                    "BUDGET_NUM":budget_id,
+                    "CHANNEL":sale_type,
+                    "ORG_ID":parseInt(clearing_company),
+                    "ORIGINAL_ORG_ID":null,
+                    "PROJECT_ID":project_id
+                }
+                lineData.add(lii);
+            }
+            var new_otmData = common.hashMap();
+            var otmDat1 = common.hashMap(
+                "OTM_ID",checkbook_id,
+                "ORG_ID",parseInt(clearing_company),
+                "CURRENCY_CODE",currency,
+                "VENDOR_ID",parseInt(servprov_id),
+                "VENDOR_SITE_ID","",
+                "AGENT_NUMBER",pur_audit_user,
+                "COMMENTS",cmments,
+                "CREATE_DATE",create_date,
+                "TAX_VAT",tax_rate,
+                "ATTRIBUTE5",'N',
+                "ATTRIBUTE10",'Tracker',
+                "TERMS_NAME",'发票90天+6个月银承',
+                "Line_Data",lineData
+            );
+            new_otmData.put("Data",otmDat1)
+            logmsg("========json========"+new_otmData)
+            // 发送数据
+            var returnToken = $.getSpringBean("AdapterProtocolService").output(null, 'po_order_2_erp',new_otmData);
+            logmsg("【po_order_2_erp】=>接口返回参数为 " + returnToken);
+            var json = JSON.parse(returnToken);
+            var status=json.bizcode === 10000?"S":"E"
+            var P_MSG_DATA=json.data.x_return_mesg
+            if(status=="S"){
+                //返回成功,更新对账单的po号
+                $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SH_FIN_END").set("settlement_stage","TRINA.SH_FIN_END").set("erp_return",P_MSG_DATA).update()
+                //
+                var update_sql="update tri_tm_settlement a set a.erp_return_pos =(select b.erp_pos from (select tcbl.settlement_id,regexp_replace((listagg(tcb.erp_return, '/') within group(order by tcb.erp_return)),'([^/]+)(/\\1)*(/|$)', '\\1\\3') as erp_pos from tri_tm_checkbook tcb left join tri_tm_checkbook_line tcbl on tcb.id = tcbl.checkbook_id where tcbl.settlement_id = a.id group by tcbl.settlement_id) b) where a.i IN (SELECT settlement_id FROM TRI_tm_CHECKBOOK_LINE  WHERE CHECKBOOK_no = '"+checkbook_no+"'  GROUP BY settlement_id)";
+                $.queryService.jdbcTemplate.update(update_sql);
+            }else{
+                $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SEND_FAILED").set("erp_return",P_MSG_DATA).update()
+            }
+            $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("checkbook_end_user",user).set("checkbook_end_date",common.now()).update()
+        }
+    }
 }
