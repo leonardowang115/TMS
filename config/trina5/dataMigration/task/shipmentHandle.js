@@ -959,6 +959,12 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       }
 
 
+      if (!common.isNullOrEmpty(selectDatas[i].attribute10) && selectDatas[i].attribute10.indexOf("RMA")>=0) {
+        insertDataMap.put("business_type", "RMA业务");//业务类型
+      }else {
+        insertDataMap.put("business_type", "销售业务");//业务类型
+      }
+
       insertDataMap.put("order_release_id", (selectDatas[i].torr_id == 'null' ? null : selectDatas[i].torr_id));//
       insertDataMap.put("order_no", (selectDatas[i].torr_order_no == 'null' ? null : selectDatas[i].torr_order_no));//
       insertDataMap.put("order_base_id", (selectDatas[i].torr_ob_id == 'null' ? null : selectDatas[i].torr_ob_id));//
@@ -1179,4 +1185,120 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
   logmsg("============errorCount=============" + errorCount);
 
   logmsg("===============getCmbuShipment4Datas===============end============")
+}
+
+//处理四期CMBU运单的费率
+tasks.handleCmbuShipmentRatesId = function($, taskContext, args){
+  logmsg("===============handleCmbuShipmentRatesId==============start===========")
+
+  //分批处理
+  var flag = true;
+  var countt = 0;
+  var errorcount = 0;
+  var errorMap = common.hashMap();
+  while (flag) {
+    var selectSql = "select * from (select a.*, rownum rn from (select bs.*,land.id as landrate_id, land.rate_mark as landrate_mark, land.rate_geo_desc as landrate_geo, trailer.id as trailerrate_id, trailer.rate_mark as trailerrate_mark, trailer.rate_geo_desc as trailerrate_geo, local.id as localrate_id, local.rate_mark as localrate_mark, local.rate_geo_desc as localrate_geo, ocean.id as oceanrate_id, ocean.rate_mark as oceanrate_mark, ocean.rate_geo_desc as oceanrate_geo from tri_tm_shipment bs left join tri_tm_basic_rate land on land.rate_mark = bs.rate_geo_id and land.rate_name = '国内陆运费率' and land.execute_bu = 'CMBU' left join tri_tm_basic_rate trailer on trailer.rate_mark = bs.rate_geo_id and trailer.rate_name = '国际拖车费率' and trailer.execute_bu = 'CMBU' left join tri_tm_basic_rate local on local.rate_mark = 'localCharge-'||bs.rate_geo_id and local.rate_name = '国际起运港港杂费' and local.execute_bu = 'CMBU' left join tri_tm_basic_rate ocean on ocean.rate_mark = bs.rate_geo_id and ocean.rate_name = '国际运费(海、陆、空)' and ocean.execute_bu = 'CMBU' where bs.execute_bu = 'CMBU' and bs.rate_geo_id is not null) a "
+    +" where rownum <= "+ (countt+1)*20000 +")"
+    +" where rn > "+ countt*20000
+    logmsg("=========selectSql=========" + selectSql)
+    var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+    logmsg("=========selectDatas.length=========" + selectDatas.length)
+
+    if (selectDatas.length > 0) {
+      for (var i = 0; i < selectDatas.length; i++) {
+        var landrate_id = selectDatas[i].landrate_id;
+        var trailerrate_id = selectDatas[i].trailerrate_id;
+        var localrate_id = selectDatas[i].localrate_id;
+        var oceanrate_id = selectDatas[i].oceanrate_id;
+
+        if (common.isNullOrEmpty(landrate_id) && common.isNullOrEmpty(trailerrate_id) && common.isNullOrEmpty(localrate_id) && common.isNullOrEmpty(oceanrate_id)) {
+          errorMap.put("未匹配到费率["+ selectDatas[i].shipment_no +"]-["+ selectDatas[i].rate_geo_id +"]", 1);
+          errorcount++;
+        }
+
+        selectDatas[i].land_rate_id = selectDatas[i].landrate_id;
+        selectDatas[i].land_rate_name = selectDatas[i].landrate_mark;
+        selectDatas[i].land_rate_label = selectDatas[i].landrate_geo;
+        selectDatas[i].trailer_rate_id = selectDatas[i].trailerrate_id;
+        selectDatas[i].trailer_rate_name = selectDatas[i].trailerrate_mark;
+        selectDatas[i].trailer_rate_label = selectDatas[i].trailerrate_geo;
+        selectDatas[i].local_charge_rate_id = selectDatas[i].localrate_id;
+        selectDatas[i].local_charge_rate_name = selectDatas[i].localrate_mark;
+        selectDatas[i].local_charge_rate_label = selectDatas[i].localrate_geo;
+        selectDatas[i].ocean_rate_id = selectDatas[i].oceanrate_id;
+        selectDatas[i].ocean_rate_name = selectDatas[i].oceanrate_mark;
+        selectDatas[i].ocean_rate_label = selectDatas[i].oceanrate_geo;
+      }
+
+      $.queryService.batchUpdate("tm_shipment", selectDatas, "land_rate_id", "land_rate_name", "land_rate_label", "trailer_rate_id", "trailer_rate_name", "trailer_rate_label", "local_charge_rate_id", "local_charge_rate_name", "local_charge_rate_label", "ocean_rate_id", "ocean_rate_name", "ocean_rate_label")
+    }else {
+      flag = false;
+    }
+    countt++;
+  }
+
+  logmsg("============errorMap=============" + errorMap);
+  logmsg("============errorCount=============" + errorCount);
+
+  logmsg("===============handleCmbuShipmentRatesId===============end============")
+}
+
+//处理四期CMBU订单的费率
+tasks.handleCmbuOrRatesId = function($, taskContext, args){
+  logmsg("===============handleCmbuOrRatesId==============start===========")
+
+  //分批处理
+  var flag = true;
+  var countt = 0;
+  var errorcount = 0;
+  var errorMap = common.hashMap();
+  while (flag) {
+    var selectSql = "select * from (select a.*, rownum rn from (select tor.*, bs.bs_land_rate_id, bs.bs_land_rate_name, bs.bs_land_rate_label, bs.bs_trailer_rate_id, bs.bs_trailer_rate_name, bs.bs_trailer_rate_label, bs.bs_local_charge_rate_id, bs.bs_local_charge_rate_name, bs.bs_local_charge_rate_label, bs.bs_ocean_rate_id, bs.bs_ocean_rate_name, bs.bs_ocean_rate_label from tri_tm_order_release tor left join tri_tm_shipment bs on bs.order_release_id = tor.id) a "
+    +" where rownum <= "+ (countt+1)*20000 +")"
+    +" where rn > "+ countt*20000
+    logmsg("=========selectSql=========" + selectSql)
+    var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+    logmsg("=========selectDatas.length=========" + selectDatas.length)
+
+    if (selectDatas.length > 0) {
+      var batchUpdateList = common.arrayList();
+      var batchUpdateMap = common.hashMap();
+      for (var i = 0; i < selectDatas.length; i++) {
+        var row = selectDatas[i];
+
+        if (batchUpdateMap.get(selectDatas[i].id)) {
+          row = batchUpdateMap.get(selectDatas[i].id)
+        }
+
+        row.land_rate_id = !common.isNullOrEmpty(selectDatas[i].bs_land_rate_id) ? row.land_rate_id : selectDatas[i].bs_land_rate_id;
+        row.land_rate_name = !common.isNullOrEmpty(selectDatas[i].bs_land_rate_name) ? row.land_rate_name : selectDatas[i].bs_land_rate_name;
+        row.land_rate_label = !common.isNullOrEmpty(selectDatas[i].bs_land_rate_label) ? row.land_rate_label : selectDatas[i].bs_land_rate_label;
+        row.trailer_rate_id = !common.isNullOrEmpty(selectDatas[i].bs_trailer_rate_id) ? row.trailer_rate_id : selectDatas[i].bs_trailer_rate_id;
+        row.trailer_rate_name = !common.isNullOrEmpty(selectDatas[i].bs_trailer_rate_name) ? row.trailer_rate_name : selectDatas[i].bs_trailer_rate_name;
+        row.trailer_rate_label = !common.isNullOrEmpty(selectDatas[i].bs_trailer_rate_label) ? row.trailer_rate_label : selectDatas[i].bs_trailer_rate_label;
+        row.local_charge_rate_id = !common.isNullOrEmpty(selectDatas[i].bs_local_charge_rate_id) ? row.local_charge_rate_id : selectDatas[i].bs_local_charge_rate_id;
+        row.local_charge_rate_name = !common.isNullOrEmpty(selectDatas[i].bs_local_charge_rate_name) ? row.local_charge_rate_name : selectDatas[i].bs_local_charge_rate_name;
+        row.local_charge_rate_label = !common.isNullOrEmpty(selectDatas[i].bs_local_charge_rate_label) ? row.local_charge_rate_label : selectDatas[i].bs_local_charge_rate_label;
+        row.ocean_rate_id = !common.isNullOrEmpty(selectDatas[i].bs_ocean_rate_id) ? row.ocean_rate_id : selectDatas[i].bs_ocean_rate_id;
+        row.ocean_rate_name = !common.isNullOrEmpty(selectDatas[i].bs_ocean_rate_name) ? row.ocean_rate_name : selectDatas[i].bs_ocean_rate_name;
+        row.ocean_rate_label = !common.isNullOrEmpty(selectDatas[i].bs_ocean_rate_label) ? row.ocean_rate_label : selectDatas[i].bs_ocean_rate_label;
+
+        batchUpdateMap.put(selectDatas[i].id, row);
+      }
+
+      for (var key in batchUpdateMap) {
+        batchUpdateList.add(batchUpdateMap.get(key))
+      }
+
+      $.queryService.batchUpdate("tm_order_release", batchUpdateList, "land_rate_id", "land_rate_name", "land_rate_label", "trailer_rate_id", "trailer_rate_name", "trailer_rate_label", "local_charge_rate_id", "local_charge_rate_name", "local_charge_rate_label", "ocean_rate_id", "ocean_rate_name", "ocean_rate_label")
+    }else {
+      flag = false;
+    }
+    countt++;
+  }
+
+  logmsg("============errorMap=============" + errorMap);
+  logmsg("============errorCount=============" + errorCount);
+
+  logmsg("===============handleCmbuOrRatesId===============end============")
 }
