@@ -42,6 +42,10 @@ tasks.getCmbuInlandRate4Datas2MiddleTable = function($, taskContext, args){
     +"rg.attribute16 as attribute16, "//车型16M5厢车
     +"rg.attribute5 as attribute5, "//车型按托
     +"rg.attribute12 as attribute12, "//按托车型
+    +"rg.insert_date as insert_date, "//insert_date
+    +"rg.update_date as update_date, "//update_date
+    +"rg.insert_user as insert_user, "//insert_user
+    +"rg.update_user as update_user, "//update_user
     +"ro.servprov_gid as servprov_gid, "
     +"ro.currency_gid as currency_gid, "
     +"lane.source_geo_hierarchy_gid as source_geo_hierarchy_gid, "
@@ -118,6 +122,10 @@ tasks.getCmbuInlandRate4Datas2MiddleTable = function($, taskContext, args){
       insertDataMap.put("dest_province_code", selectDatas[i].dest_province_code);
       insertDataMap.put("dest_country_code3_gid", selectDatas[i].dest_country_code3_gid);
       insertDataMap.put("dest_postal_code", selectDatas[i].dest_postal_code);
+      insertDataMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      insertDataMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      insertDataMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      insertDataMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       if (insertDataList.length <= 1999) {
         insertDataList.add(insertDataMap);
       }else {
@@ -172,6 +180,10 @@ tasks.getCmbuOverseaInlandRate4Datas2MiddleTable = function($, taskContext, args
     +"rg.attribute1 as attribute1, "//舱单费
     +"rg.attribute2 as attribute2, "//数据传输费
     +"rg.attribute3 as attribute3, "//设备管理费
+    +"rg.insert_date as insert_date, "//insert_date
+    +"rg.update_date as update_date, "//update_date
+    +"rg.insert_user as insert_user, "//insert_user
+    +"rg.update_user as update_user, "//update_user
     +"ro.servprov_gid as servprov_gid, "
     +"ro.currency_gid as currency_gid, "
     +"lane.source_geo_hierarchy_gid as source_geo_hierarchy_gid, "
@@ -242,6 +254,10 @@ tasks.getCmbuOverseaInlandRate4Datas2MiddleTable = function($, taskContext, args
       insertDataMap.put("dest_province_code", selectDatas[i].dest_province_code);
       insertDataMap.put("dest_country_code3_gid", selectDatas[i].dest_country_code3_gid);
       insertDataMap.put("dest_postal_code", selectDatas[i].dest_postal_code);
+      insertDataMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      insertDataMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      insertDataMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      insertDataMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       // insertDataList.add(insertDataMap);
 
       if (insertDataList.length <= 1999) {
@@ -295,6 +311,8 @@ tasks.getCmbuOverseaRate4Datas2MiddleTable = function($, taskContext, args){
                       +"rg1.attribute_number1 as attribute_number100, "//长约操作费,
                       +"rg.attribute_number3 as attribute_number3, "//招标数量,
                       +"rg.attribute_number4 as attribute_number4, "//参考总价,
+                      +"rg.update_date as update_date, "//update_date
+                      +"rg.update_user as update_user, "//update_user
                       +"ro.servprov_gid as servprov_gid, "
                       +"ro.currency_gid as currency_gid, "//ro币种
                       +"lane.source_geo_hierarchy_gid as source_geo_hierarchy_gid, "
@@ -366,6 +384,10 @@ tasks.getCmbuOverseaRate4Datas2MiddleTable = function($, taskContext, args){
       insertDataMap.put("dest_province_code", selectDatas[i].dest_province_code);
       insertDataMap.put("dest_country_code3_gid", selectDatas[i].dest_country_code3_gid);
       insertDataMap.put("dest_postal_code", selectDatas[i].dest_postal_code);
+      insertDataMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      insertDataMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      insertDataMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      insertDataMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       // insertDataList.add(insertDataMap);
       if (insertDataList.length <= 1999) {
         insertDataList.add(insertDataMap);
@@ -416,6 +438,10 @@ tasks.getCmbuRateLine4Datas2MiddleTable = function($, taskContext, args){
     +"rgc.charge_unit_count   as charge_unit_count, "//单位价格数量
     +"rgc.charge_multiplier   as charge_multiplier, "//计价方式
     +"rgc.cost_code_gid as cost_code_gid, "//费用名称
+    +"rgc.insert_date as insert_date, "//insert_date
+    +"rgc.update_date as update_date, "//update_date
+    +"rgc.insert_user as insert_user, "//insert_user
+    +"rgc.update_user as update_user, "//update_user
     +"rgc.insert_user as insert_user, "
     +"rgc.update_user as update_user, "
     +"rgc.insert_date as insert_date, "
@@ -457,6 +483,10 @@ tasks.getCmbuRateLine4Datas2MiddleTable = function($, taskContext, args){
       insertDataMap.put("charge_unit_count", selectDatas[i].charge_unit_count);//单位价格数量
       insertDataMap.put("charge_multiplier", selectDatas[i].charge_multiplier);//计价方式
       insertDataMap.put("cost_code_gid", selectDatas[i].cost_code_gid);//费用名称
+      insertDataMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      insertDataMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      insertDataMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      insertDataMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       // insertDataList.add(insertDataMap);
       if (insertDataList.length <= 1999) {
         insertDataList.add(insertDataMap);
@@ -509,6 +539,8 @@ tasks.getCmbuOverseaOperationRate4Datas2MiddleTable = function($, taskContext, a
                       // +"rg1.attribute_number1 as attribute_number100, "//长约操作费,
                       +"rg.attribute_number3 as attribute_number3, "//招标数量,
                       +"rg.attribute_number4 as attribute_number4, "//参考总价,
+                      +"rg.update_date as update_date, "//update_date
+                      +"rg.update_user as update_user, "//update_user
                       +"ro.servprov_gid as servprov_gid, "
                       +"ro.currency_gid as currency_gid, "//ro币种
                       +"lane.source_geo_hierarchy_gid as source_geo_hierarchy_gid, "
@@ -579,6 +611,10 @@ tasks.getCmbuOverseaOperationRate4Datas2MiddleTable = function($, taskContext, a
       insertDataMap.put("dest_province_code", selectDatas[i].dest_province_code);
       insertDataMap.put("dest_country_code3_gid", selectDatas[i].dest_country_code3_gid);
       insertDataMap.put("dest_postal_code", selectDatas[i].dest_postal_code);
+      insertDataMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      insertDataMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      insertDataMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      insertDataMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       // insertDataList.add(insertDataMap);
       if (insertDataList.length <= 1999) {
         insertDataList.add(insertDataMap);

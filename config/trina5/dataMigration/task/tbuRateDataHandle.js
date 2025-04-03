@@ -123,6 +123,10 @@ tasks.getTbuInlandRate4Datas = function($, taskContext, args){
     mdBasicRateInsertMap.put("rate_name", "国内陆运费率");//费率大类
     mdBasicRateInsertMap.put("currency", "RMB");//币种
     mdBasicRateInsertMap.put("data_source", "TMS4");//数据来源
+    mdBasicRateInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+    mdBasicRateInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+    mdBasicRateInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+    mdBasicRateInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
     mdBasicRateInsertList.add(mdBasicRateInsertMap);
   }
 
@@ -374,6 +378,10 @@ tasks.getTbuOverseaInlandRate4Datas = function($, taskContext, args){
     mdBasicRateInsertMap.put("rate_name", "国际拖车费率");//费率大类
     mdBasicRateInsertMap.put("currency", "RMB");//币种
     mdBasicRateInsertMap.put("data_source", "TMS4");//数据来源
+    mdBasicRateInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+    mdBasicRateInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+    mdBasicRateInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+    mdBasicRateInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
     mdBasicRateInsertList.add(mdBasicRateInsertMap);
   }
 
@@ -477,6 +485,10 @@ tasks.getTbuOverseaInlandRateLine4Datas = function($, taskContext, args){
     mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
     mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
     mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
+    mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+    mdBasicRateLineInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+    mdBasicRateLineInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+    mdBasicRateLineInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
     mdBasicRateLineInsertList.add(mdBasicRateLineInsertMap);
   }
 
@@ -622,6 +634,10 @@ tasks.getTbuLocalChargeRate4Datas = function($, taskContext, args){
     mdBasicRateInsertMap.put("rate_name", "国际起运港港杂费");//费率大类
     mdBasicRateInsertMap.put("currency", "RMB");//币种
     mdBasicRateInsertMap.put("data_source", "TMS4");//数据来源
+    mdBasicRateInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+    mdBasicRateInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+    mdBasicRateInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+    mdBasicRateInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
     mdBasicRateInsertList.add(mdBasicRateInsertMap);
   }
 
@@ -725,6 +741,10 @@ tasks.getTbuLocalChargeRateLine4Datas = function($, taskContext, args){
     mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
     mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
     mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
+    mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+    mdBasicRateLineInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+    mdBasicRateLineInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+    mdBasicRateLineInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
     mdBasicRateLineInsertList.add(mdBasicRateLineInsertMap);
   }
 
@@ -868,6 +888,10 @@ tasks.getTbuOverseaRate4Datas = function($, taskContext, args){
     mdBasicRateInsertMap.put("rate_name", "国际运费(海、陆、空)");//费率大类
     mdBasicRateInsertMap.put("currency", "USD");//币种
     mdBasicRateInsertMap.put("data_source", "TMS4");//数据来源
+    mdBasicRateInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+    mdBasicRateInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+    mdBasicRateInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+    mdBasicRateInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
     mdBasicRateInsertList.add(mdBasicRateInsertMap);
   }
 
@@ -982,6 +1006,10 @@ tasks.getTbuOverseaRateLine4Datas = function($, taskContext, args){
     mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
     mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
     mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
+    mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+    mdBasicRateLineInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+    mdBasicRateLineInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+    mdBasicRateLineInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
     mdBasicRateLineInsertList.add(mdBasicRateLineInsertMap);
   }
 
@@ -1140,6 +1168,10 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
         mdBasicRateInsertMap.put("rate_name", "国际拖车费率");//费率大类
         mdBasicRateInsertMap.put("currency", "RMB");//币种
         mdBasicRateInsertMap.put("data_source", "TMS4");//数据来源
+        mdBasicRateInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+        mdBasicRateInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+        mdBasicRateInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+        mdBasicRateInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
         mdBasicRateInsertList.add(mdBasicRateInsertMap);
         rateHeadGroupMap.put(rate_mark, rate_mark);
       }
@@ -1260,6 +1292,10 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
         mdBasicRateInsertMap.put("rate_name", "国际起运港港杂费");//费率大类
         mdBasicRateInsertMap.put("currency", "RMB");//币种
         mdBasicRateInsertMap.put("data_source", "TMS4");//数据来源
+        mdBasicRateInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+        mdBasicRateInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+        mdBasicRateInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+        mdBasicRateInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
         mdBasicRateInsertList.add(mdBasicRateInsertMap);
         rateHeadGroupMap.put(rate_mark, rate_mark);
       }
@@ -1274,6 +1310,10 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
       mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
       mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
       mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
+      mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      mdBasicRateLineInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      mdBasicRateLineInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      mdBasicRateLineInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       mdBasicRateLineInsertList.add(mdBasicRateLineInsertMap);
       // if (!rateHeadGroupMap.get(rate_mark)) {
       //   var list = common.arrayList();
@@ -1365,6 +1405,10 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
         mdBasicRateInsertMap.put("rate_name", "国际目的港费用");//费率大类
         mdBasicRateInsertMap.put("currency", "USD");//币种
         mdBasicRateInsertMap.put("data_source", "TMS4");//数据来源
+        mdBasicRateInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+        mdBasicRateInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+        mdBasicRateInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+        mdBasicRateInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
         mdBasicRateInsertList.add(mdBasicRateInsertMap);
         rateHeadGroupMap.put(rate_mark, rate_mark);
       }
@@ -1380,6 +1424,10 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
       mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
       mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
       mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
+      mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      mdBasicRateLineInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      mdBasicRateLineInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      mdBasicRateLineInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       mdBasicRateLineInsertList.add(mdBasicRateLineInsertMap);
       // if (!rateHeadGroupMap.get(rate_mark)) {
       //   var list = common.arrayList();

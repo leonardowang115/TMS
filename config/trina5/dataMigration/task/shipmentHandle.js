@@ -347,10 +347,10 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
     tmShipmentInsertMap.put("bs_close_reason", selectDatas[i].bs_close_reason);//运单关闭原因
     tmShipmentInsertMap.put("bs_close_time", selectDatas[i].bs_close_time);//运单关闭时间
     tmShipmentInsertMap.put("bs_close_user", (!common.isNullOrEmpty(selectDatas[i].bs_close_user) ? selectDatas[i].bs_close_user.replace("TRINA","DEFAULT") : null));//运单关闭人
-    tmShipmentInsertMap.put("insert_date", selectDatas[i].insert_date);//创建日期
-    tmShipmentInsertMap.put("update_date", selectDatas[i].update_date);//更新日期
-    tmShipmentInsertMap.put("insert_user", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户[TRINA]→[DEFAULT]
-    tmShipmentInsertMap.put("update_user", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户[TRINA]→[DEFAULT]
+    tmShipmentInsertMap.put("insert_date4", selectDatas[i].insert_date);//创建日期
+    tmShipmentInsertMap.put("update_date4", selectDatas[i].update_date);//更新日期
+    tmShipmentInsertMap.put("insert_user4", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户[TRINA]→[DEFAULT]
+    tmShipmentInsertMap.put("update_user4", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户[TRINA]→[DEFAULT]
 
     tmShipmentInsertMap.put("land_rate_name", selectDatas[i].land_rate_id);//费率预接入
     tmShipmentInsertMap.put("trailer_rate_name", selectDatas[i].trailer_rate_id);//费率预接入
@@ -1514,10 +1514,10 @@ tasks.getCmbuShipmentLines4Datas = function($, taskContext, args){
       insertDataMap.put("current_grading",selectDatas[i].current_grading);//电流分档
       insertDataMap.put("free_qty",selectDatas[i].free_qty);//免费片数
       insertDataMap.put("package_type",selectDatas[i].package);//大小包装
-      insertDataMap.put("insert_user4",selectDatas[i].insert_user);//Insert User
-      insertDataMap.put("insert_date4",selectDatas[i].insert_date);//Insert Date
-      insertDataMap.put("update_user4",selectDatas[i].update_user);//Update User
-      insertDataMap.put("update_date4",selectDatas[i].update_date);//Update Date
+      insertDataMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      insertDataMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      insertDataMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      insertDataMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       insertDataMap.put("scp_deleted",selectDatas[i].scp_deleted);//改单标识
       insertDataMap.put("supplier",selectDatas[i].supplier);//供应商
       insertDataMap.put("sizes",selectDatas[i].sizes);//尺寸
@@ -1552,4 +1552,11 @@ tasks.getCmbuShipmentLines4Datas = function($, taskContext, args){
   logmsg("============errorCount=============" + errorCount);
 
   logmsg("===============getCmbuShipmentLines4Datas===============end============")
+}
+
+
+//处理四期CMBU运单事件
+tasks.handleCmbuShipmenteventsId = function($, taskContext, args){
+  logmsg("===============handleCmbuShipmenteventsId==============start===========")
+  logmsg("===============handleCmbuShipmenteventsId===============end============")
 }
