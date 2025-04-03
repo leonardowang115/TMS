@@ -28,6 +28,16 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
         update_map.put("driver_name",aux.driver_name); //司机
         update_map.put("driver_tel",aux.driver_tel); //司机电话
         update_map.put("local_etd",aux.local_etd); //预计提货时间
+        //更新托盘数、数量、总功率
+        if(!common.isNullOrEmptyNew(aux.qty)){
+            update_map.put("qty",aux.qty);
+        }
+        if(!common.isNullOrEmptyNew(aux.power)){
+            update_map.put("power",aux.power);
+        }
+        if(!common.isNullOrEmptyNew(aux.warehouse_remark)){
+            update_map.put("warehouse_remark",aux.warehouse_remark);
+        }
     }else if (aux.ship_event_code == 'empty_equipment_dispatched') { //已提空箱
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("container_no",aux.container_no);  //箱号
