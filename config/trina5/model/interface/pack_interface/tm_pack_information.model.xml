@@ -22,6 +22,7 @@
         <string length="200" name="batch_no" titleCode="model.md_pack_information.batch_no" nullable="true" primaryKey="false" verboseName="批次"/>
         <string length="200" name="site_no" titleCode="model.md_pack_information.site_no" nullable="true" primaryKey="false" verboseName="地块"/>
         <string length="200" name="supplier_id" titleCode="model.md_pack_information.supplier_id" nullable="true" primaryKey="false" verboseName="供应商ID"/>
+        <string length="200" name="supplier_code" titleCode="model.md_pack_information.supplier_code" nullable="true" primaryKey="false" verboseName="供应商CODE"/>
         <string length="200" name="supplier" titleCode="model.md_pack_information.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
         <string length="200" name="source_location_name" titleCode="model.md_pack_information.source_location_name" nullable="true" primaryKey="false" verboseName="提货地址"/>
         <decimal decimalPlaces="6" maxDigits="18" name="number" titleCode="model.md_pack_information.number" nullable="true" primaryKey="false" verboseName="集装箱/车数"/>

@@ -1251,6 +1251,8 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("initial_address_id",or_line.initial_address_id);//原始地址
             sl_map.put("initial_address_name",or_line.initial_address_name);
             sl_map.put("initial_supplier",or_line.initial_supplier);//原始供应商
+            sl_map.put("initial_supplier_id",or_line.initial_supplier_id);//原始供应商ID
+            sl_map.put("initial_supplier_code",or_line.initial_supplier_code);//原始供应商代码
             sl_map.put("plastic_packaging_material",or_line.plastic_packaging_material);//塑料包材含量
             sl_map.put("package_type",or_line.package_type);
             sl_map.put("supplier",or_line.supplier);//供应商;

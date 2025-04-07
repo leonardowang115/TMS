@@ -17,6 +17,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
             <string defaultValue="" name="initial_address_id" nullable="false"/>
             <string defaultValue="" name="description" nullable="false"/>
             <string defaultValue="" name="initial_supplier" nullable="false"/>
+            <string defaultValue="" name="initial_supplier_code" nullable="false"/>
             <string defaultValue="" name="initial_supplier_id" nullable="false"/>
             <string defaultValue="" name="packList" nullable="false"/>
             <string defaultValue="" name="srmList" nullable="false"/>
@@ -105,7 +106,8 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <attribute name="onClickJs">
                 <![CDATA[
                     $$.dbData.initial_address_name=""; $$.dbData.initial_address_id="";
-                    $$.dbData.description="";$$.dbData.initial_supplier=""; $$.dbData.initial_supplier_id=""
+                    $$.dbData.description="";$$.dbData.initial_supplier=""; $$.dbData.initial_supplier_id="";
+                    $$.dbData.initial_supplier_code="";
                 ]]>
             </attribute>
             <attribute name="auxJs">
@@ -122,8 +124,8 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
              <field colspan="20" name="initial_supplier" title="收货供应商" labelWidth="90px"  use="lw-auto" api="md_supplier_query/auto" ignoreNameCheck="true" required="true" titleCode="layout.tm_srm_shipping_advice_search.field.initial_supplier">
                    <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
                    <attribute name="matchFields" value="code,name"/>
-                   <attribute name="copyFrom" value="name,id"></attribute>
-                   <attribute name="copyTo" value="initial_supplier,initial_supplier_id"></attribute>
+                   <attribute name="copyFrom" value="name,id,code"></attribute>
+                   <attribute name="copyTo" value="initial_supplier,initial_supplier_id,initial_supplier_code"></attribute>
              </field>
              <field colspan="20" name="initial_address_name" title="收货地址" labelWidth="90px"  use="lw-auto" api="md_transportation_query/auto" ignoreNameCheck="true" required="true"  titleCode="layout.tm_srm_shipping_advice_search.field.initial_address_name" queryFields="party_id" queryFieldsFrom="initial_supplier_id">
                    <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>

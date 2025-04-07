@@ -54,6 +54,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
         }else{
             event.data.data.supplier_id=supplerList.get(0).id;//供应商
             event.data.data.supplier = supplerList.get(0).name;
+            event.data.data.supplier_code = supplerList.get(0).code;
         }
     }
     //如果非srm接口数据,即导入的数据
@@ -136,6 +137,7 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
         }else{
             event.data.data.supplier_id=supplerList.get(0).id;//供应商
             event.data.data.supplier = supplerList.get(0).name;
+            event.data.data.supplier_code = supplerList.get(0).code;
         }
     }
     //如果非srm接口数据,即导入的数据

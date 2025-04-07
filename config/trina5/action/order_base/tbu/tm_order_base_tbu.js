@@ -116,6 +116,8 @@ common.tbu_base_create_release = function ($, row, dataList, number){
             lineMap.put("site_no",aux.site_no);//地块
             lineMap.put("supplier",aux.supplier);//供应商
             lineMap.put("initial_supplier",aux.initial_supplier);//原始供应商
+            lineMap.put("initial_supplier_id",aux.initial_supplier_id);//原始供应商ID
+            lineMap.put("initial_supplier_code",aux.initial_supplier_code);//原始供应商代码
             lineMap.put("initial_address_id",aux.initial_address_id);//原始提货地址ID
             lineMap.put("initial_address_name",aux.initial_address_name);//原始提货地址NAME
             lineMap.put("package_type",aux.package_type);//包装类型

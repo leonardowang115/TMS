@@ -100,6 +100,8 @@
         <string decimalPlaces="0" length="200" name="initial_address_id" nullable="true" titleCode="model.tm_shipment_line.initial_address_id" primaryKey="false" verboseName="原始提货地址id"/>
         <string decimalPlaces="0" length="200" name="initial_address_name" nullable="true" titleCode="model.tm_shipment_line.initial_address_name" primaryKey="false" verboseName="原始提货地址名称"/>
         <string decimalPlaces="0" length="200" name="initial_supplier" nullable="true" titleCode="model.tm_shipment_line.initial_supplier" primaryKey="false" verboseName="原始供应商"/>
+        <string decimalPlaces="0" length="200" name="initial_supplier_id" nullable="true" titleCode="model.tm_shipment_line.initial_supplier_id" primaryKey="false" verboseName="原始供应商ID"/>
+        <string decimalPlaces="0" length="200" name="initial_supplier_code" nullable="true" titleCode="model.tm_shipment_line.initial_supplier_code" primaryKey="false" verboseName="原始供应商代码"/>
         <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.tm_shipment_line.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量"/>
         <string length="200" name="package_type" titleCode="model.tm_shipment_line.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
         <string length="200" name="supplier" titleCode="model.tm_shipment_line.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>

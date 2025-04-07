@@ -44,6 +44,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
         }else{
           customers = $.queryService.select("md_customer_contact").eq("name",aux.customer).findAll();
         }
+       
         //查询物料明细
          var productList =$.queryService.select("tm_shipment_item").eq("shipment_line_id", aux.id).findAll();
          productList.forEach(function(line){ 
@@ -68,6 +69,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("cContact1",customers.size()>0?customers.get(0).contant__name:"");//接收方联系人
             map.put("cPhone1",customers.size()>0?customers.get(0).contant__phone:"");//接收方电话
             map.put("cAddress1",row.dest_location_description);//收货地址
+            map.put("cFromsupplier1",aux.initial_supplier_code);//原始供应商代码
         //托盘下的物料相关维度
         //调整: hss 20240328 曹龙要求调整截取行号后面5位数
          var lineIds;
