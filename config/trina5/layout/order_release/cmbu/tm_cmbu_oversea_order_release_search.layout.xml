@@ -483,7 +483,7 @@
                         ]]>
                     </attribute>
                 </field>
-                <field name="early_pickup_date" title="预计提货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field name="early_pickup_date" title="要求提货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
                 <field name="arrange_date" title="放货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
                 <field name="goods_info" title="货物信息" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
                 <field name="pi_no" title="PI" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
