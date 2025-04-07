@@ -8,6 +8,8 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
         var logger=common.getLogger("********insert_transaction_demand_before********")
         var header=data.header
         var lines=data.lines.rows
+        logmsg("----头数据为"+common.toJson(header))
+        logmsg("----明细数据为"+common.toJson(lines))
         logger.info("lines:"+common.isNullOrEmpty(lines))
         if ((header.is_attachment_bidding=='1' || header.is_attachment_bidding=='是') && common.isNullOrEmpty(header.tender_annex)){
             throw '是否附件招标为是时，招标附件不能为空;'
