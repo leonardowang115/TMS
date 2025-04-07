@@ -545,6 +545,8 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("cost_center_attribute",row.cost_center_attribute)
     shipment_map.put("item_goods",row.goods_info)
     shipment_map.put("pallets",row.pallets)
+    shipment_map.put("qty",row.qty);//总片数
+    shipment_map.put("power",row.power);//总功率
     shipment_map.put("weight_per_pallets",row.weight_per_pallets)
     shipment_map.put("volume_per_pallets",row.volume_per_pallets)
     shipment_map.put("lwh_per_pallets",row.lwh_per_pallets)
@@ -800,6 +802,8 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("cost_center_attribute",row.cost_center_attribute)
     shipment_map.put("item_goods",row.goods_info)
     shipment_map.put("pallets",row.pallets)
+    shipment_map.put("qty",row.qty);//总片数
+    shipment_map.put("power",row.power);//总功率
     shipment_map.put("weight_per_pallets",row.weight_per_pallets)
     shipment_map.put("volume_per_pallets",row.volume_per_pallets)
     shipment_map.put("lwh_per_pallets",row.lwh_per_pallets)
