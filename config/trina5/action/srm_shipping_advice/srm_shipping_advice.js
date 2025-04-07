@@ -720,7 +720,8 @@ actions.srm_import_stowage_zc = function ($, namespace, request, response) {
                 dataM.put("dest_location_name",row.dest_location_name);
                 dataM.put("dest_location_description",row.dest_location_description);
                 dataM.put("dest_supplier_id",row.dest_supplier_id);//收货供应商
-                dataM.put("dest_supplier",row.dest_supplier);//
+                dataM.put("dest_supplier",row.dest_supplier);
+                dataM.put("dest_supplier_code",row.dest_supplier_code);
                 detailMap.putAll(dataM);
             if (!groupMap[boxCode]) {
                 groupMap[boxCode] = [];
@@ -1145,8 +1146,8 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
          addMap.put("supplier_id",aux.initial_supplier_id);
          addMap.put("supplier_code",aux.initial_supplier_code);
          addMap.put("initial_supplier",pat.supplier);//原始供应商
-         addMap.put("initial_supplier_id",aux.supplier_id);
-         addMap.put("initial_supplier_code",aux.supplier_code);
+         addMap.put("initial_supplier_id",pat.supplier_id);
+         addMap.put("initial_supplier_code",pat.supplier_code);
       $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("id", packId).update();
       //4、插入对应托盘料号====
          var linList = common.arrayList();//明细
