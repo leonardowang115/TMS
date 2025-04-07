@@ -109,13 +109,13 @@
     </list>
     <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
     <div use="lw-tabs" colspan="24">
-        <lw-inner-search name="lines" title="运力需求明细" query="tm_transaction_demand_line_query" keyFields="id" loadData="true">
+        <lw-inner-search name="lines" title="运力需求明细" query="tm_transaction_demand_line_query" keyFields="td__transaction_demand_no" loadData="true">
             <dataset name="lines" query="tm_transaction_demand_line_query" master="true" dynamic="true">
-                <restriction id.in.1="!var a= $$.tm_transaction_demand_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+                <restriction transaction_demand_no.in.1="!var a= $$.tm_transaction_demand_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.transaction_demand_no}else{b=b+','+row.transaction_demand_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
             </toolbar>
-            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="id">
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="transaction_demand_no">
                 <field use="lw-list-label" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_transaction_demand_search.transaction_demand_line_no" width="100"/>
                 <field use="lw-list-label" name="srm_status" title="招标状态" titleCode="layout.tm_transaction_demand_search.srm_status" width="100"/>
                 <field use="lw-list-label" name="source_location_name" title="起始地名称" titleCode="layout.tm_transaction_demand_search.source_location_name" width="100"/>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="tm_transaction_demand" name="tm_transaction_demand_query" verboseName="tm_transaction_demand_query" sql="">
-    <item name="lines" model="tm_transaction_demand_line" localKey="id" referKey="transaction_demand_id"  title="明细"></item>
+    <item name="lines" model="tm_transaction_demand_line" localKey="transaction_demand_no" referKey="transaction_demand_no"  title="明细"></item>
     <item name="line1" model="tm_transaction_demand_line1" localKey="transaction_demand_no" referKey="transaction_demand_no"  title="明细细"></item>
 
 </query>
