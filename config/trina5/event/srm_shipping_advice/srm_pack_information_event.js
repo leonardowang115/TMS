@@ -44,9 +44,9 @@ eventHandlers.tm_pack_information_before = function ($, event) {
         var supplerList;
         var selects = $.queryService.select("md_supplier_query")
          if(data.data_source =="SRM"){
-            supplerList = selects.eq("code",data.supplier).findAll("id","name");
+            supplerList = selects.eq("code",data.supplier).findAll("id","name","code");
          }else{
-            supplerList = selects.eq("name",data.supplier).findAll("id","name");
+            supplerList = selects.eq("name",data.supplier).findAll("id","name","code");
          }
         if(supplerList.size()==0){
             var args =[data.supplier];
@@ -127,9 +127,9 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
         var supplerList;
         var selects = $.queryService.select("md_supplier_query")
          if(data.data_source =="SRM"){
-            supplerList = selects.eq("code",data.supplier).findAll("id","name");
+            supplerList = selects.eq("code",data.supplier).findAll("id","name","code");
          }else{
-            supplerList = selects.eq("name",data.supplier).findAll("id","name");
+            supplerList = selects.eq("name",data.supplier).findAll("id","name","code");
          }
         if(supplerList.size()==0){
             var args =[data.supplier];

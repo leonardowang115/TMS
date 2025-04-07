@@ -1231,11 +1231,13 @@ actions.srm_advice_delete = function($, namespace, request, response) {
                     addMap.put("initial_address_destination",null);//原始地址代码
                     addMap.put("initial_address_name",null);//原始地址名称
                     addMap.put("initial_supplier",null);//原始供应商
+                    addMap.put("initial_supplier_code",null);//原始供应商代码
                     addMap.put("initial_supplier_id",null);//原始供应商ID
                     addMap.put("source_location_id",pat.source_location_id);//提货地址
                     addMap.put("source_destination",pat.source_destination);
                     addMap.put("source_location_name",pat.source_location_name);
                     addMap.put("supplier_id",pat.supplier_id);//供应商
+                    addMap.put("supplier_code",pat.supplier_code);
                     addMap.put("supplier",pat.supplier);
                 $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", pat.pallet_number).ne("business_type",pat.business_type).update();
             }
