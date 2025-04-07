@@ -1061,7 +1061,14 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
     var aux = actionData.aux;//获取弹出框数据
     var packList = aux.packList;//托盘信息
     var rows = aux.srmList;//发货通知单
+    //判断是否收货地址和目的地是否为空
+     if(common.isNullOrEmptyNew(aux.initial_supplier_id)){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.initial_supplier"); 
 
+     }
+     if(common.isNullOrEmptyNew(aux.initial_address_id)){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.initial_address"); 
+     }
     //===循环处理提交记录====
     var head = rows.get(0);
     var adMap = common.hashMap();//头              
