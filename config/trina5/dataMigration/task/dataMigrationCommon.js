@@ -23,6 +23,7 @@ common.getMdLocationDataFrom4Sys = function($, locNameList){
           map.put("md_location_district", mdLocData1[j].district);
           map.put("md_location_country", mdLocData1[j].country);
           map.put("md_location_description", mdLocData1[j].description);
+          map.put("md_location_type", mdLocData1[j].type);
           mdLocationDataMap.put(mdLocData1[j].name, map);
           flag = false;
           break;
@@ -67,6 +68,7 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
           map.put("md_location_district", mdLocPortData[j].district);
           map.put("md_location_country", mdLocPortData[j].country);
           map.put("md_location_description", mdLocPortData[j].description);
+          map.put("md_location_type", mdLocPortData[j].type);
           mdLocationPortDataMap.put(portNameList[i], map);
           flag = false;
           break;
@@ -114,6 +116,7 @@ common.getMdLocationPortDataFrom4Sys = function($, portNameList){
                 map.put("md_location_district", nameErrorPortNewDataList[j].district);
                 map.put("md_location_country", nameErrorPortNewDataList[j].country);
                 map.put("md_location_description", nameErrorPortNewDataList[j].description);
+                map.put("md_location_type", nameErrorPortNewDataList[j].type);
                 mdLocationPortDataMap.put(nameErrorPortList[i], map);
                 flag = false;
                 break;
@@ -154,6 +157,7 @@ common.getMdLocationCityDataFrom4Sys = function($, cityNameList){
               map.put("md_location_city", mdCityDivision[j].city);
               map.put("md_location_district", mdCityDivision[j].district);
               map.put("md_location_description", mdCityDivision[j].description);
+              map.put("md_location_type", mdCityDivision[j].type);
               mdLocationCityDataMap.put(cityNameList[i], map);
               flag = false;
               break;

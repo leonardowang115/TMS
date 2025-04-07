@@ -79,10 +79,10 @@ tasks.getCmbuShippingAdvice4Datas = function($, taskContext, args){
     tmScpShippingAdviceInsertMap.put("released_pallets",selectDatas[i].released_pallets);//已发放托数
     tmScpShippingAdviceInsertMap.put("unreleased_pallets",selectDatas[i].unreleased_pallets);//未发放托数
     tmScpShippingAdviceInsertMap.put("remark",selectDatas[i].remark);//备注
-    tmScpShippingAdviceInsertMap.put("insert_date",selectDatas[i].insert_date);//创建日期
-    tmScpShippingAdviceInsertMap.put("update_date",selectDatas[i].update_date);//更新日期
-    tmScpShippingAdviceInsertMap.put("insert_user",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
-    tmScpShippingAdviceInsertMap.put("update_user",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
+    tmScpShippingAdviceInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+    tmScpShippingAdviceInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+    tmScpShippingAdviceInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+    tmScpShippingAdviceInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
     // tmScpShippingAdviceInsertMap.put("domain_name",selectDatas[i].domain_name);//域名
     tmScpShippingAdviceInsertMap.put("execute_bu","CMBU");//BU
     tmScpShippingAdviceInsertMap.put("is_lot_post",selectDatas[i].is_lot_post);//lot是否后置
@@ -308,12 +308,12 @@ tasks.getCmbuShippingAdviceLine4Datas = function($, taskContext, args){
       tmScpShippingAdviceLineInsertMap.put("customer_pi_number",selectDatas[i].customer_pi_number);
       tmScpShippingAdviceLineInsertMap.put("region",selectDatas[i].region);
       tmScpShippingAdviceLineInsertMap.put("total_w",selectDatas[i].total_w);
-      tmScpShippingAdviceLineInsertMap.put("insert_date",selectDatas[i].insert_date);
-      tmScpShippingAdviceLineInsertMap.put("update_date",selectDatas[i].update_date);
+      tmScpShippingAdviceLineInsertMap.put("insert_date4",selectDatas[i].insert_date);
+      tmScpShippingAdviceLineInsertMap.put("update_date4",selectDatas[i].update_date);
       // tmScpShippingAdviceLineInsertMap.put("insert_user",selectDatas[i].insert_user);
       // tmScpShippingAdviceLineInsertMap.put("update_user",selectDatas[i].update_user);
-      tmScpShippingAdviceLineInsertMap.put("insert_user",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
-      tmScpShippingAdviceLineInsertMap.put("update_user",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
+      tmScpShippingAdviceLineInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      tmScpShippingAdviceLineInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       tmScpShippingAdviceLineInsertMap.put("single_left_piece",selectDatas[i].single_left_piece);
       tmScpShippingAdviceLineInsertMap.put("single_left_piece_re",selectDatas[i].single_left_piece_re);
       tmScpShippingAdviceLineInsertMap.put("released_pallets",selectDatas[i].released_pallets);

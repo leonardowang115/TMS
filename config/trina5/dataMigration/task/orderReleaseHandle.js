@@ -280,10 +280,10 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     tmOrderReleaseInsertMap.put("sales_area", selectDatas[i].sales_area);//销售区域
     tmOrderReleaseInsertMap.put("execute_bu", "TBU");//执行bu默认[TBU]
     tmOrderReleaseInsertMap.put("is_rate_bs", (selectDatas[i].is_rate_bs == '1') ? '1' : null);//是否按票计费单据
-    tmOrderReleaseInsertMap.put("insert_date", selectDatas[i].insert_date);//创建日期
-    tmOrderReleaseInsertMap.put("update_date", selectDatas[i].update_date);//更新日期
-    tmOrderReleaseInsertMap.put("insert_user", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户[TRINA]→[DEFAULT]
-    tmOrderReleaseInsertMap.put("update_user", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户[TRINA]→[DEFAULT]
+    tmOrderReleaseInsertMap.put("insert_date4", selectDatas[i].insert_date);//创建日期
+    tmOrderReleaseInsertMap.put("update_date4", selectDatas[i].update_date);//更新日期
+    tmOrderReleaseInsertMap.put("insert_user4", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户[TRINA]→[DEFAULT]
+    tmOrderReleaseInsertMap.put("update_user4", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户[TRINA]→[DEFAULT]
 
 
     tmOrderReleaseInsertMap.put("land_rate_name1", selectDatas[i].land_rate_id);//费率预接入
@@ -667,10 +667,10 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
       insertDataMap.put("f_eta", selectDatas[i].attribute_date3);//f_eta
       insertDataMap.put("m_etd", selectDatas[i].attribute_date4);//预计开船时间/m_etd
       insertDataMap.put("f_etd", selectDatas[i].attribute_date5);//m_eta
-      insertDataMap.put("insert_user", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//[TRINA]→[DEFAULT]
-      insertDataMap.put("insert_date", selectDatas[i].insert_date);//
-      insertDataMap.put("update_user", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//[TRINA]→[DEFAULT]
-      insertDataMap.put("update_date", selectDatas[i].update_date);//
+      insertDataMap.put("insert_user4", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//[TRINA]→[DEFAULT]
+      insertDataMap.put("insert_date4", selectDatas[i].insert_date);//
+      insertDataMap.put("update_user4", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//[TRINA]→[DEFAULT]
+      insertDataMap.put("update_date4", selectDatas[i].update_date);//
       insertDataMap.put("multimodal_transport", selectDatas[i].multimodal_transport);//多式联运
       insertDataMap.put("execute_bu", "CMBU");//BU默认[TCMU]
       insertDataMap.put("order_base_no", (!common.isNullOrEmpty(selectDatas[i].ob_gid) ? selectDatas[i].ob_gid.replace("TRINA.","") : null));//基础数据
@@ -831,20 +831,20 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       //物料基础数据校验
       if (!common.isNullOrEmpty(selectDatas[i].packaged_item_gid)) {
         var packaged_item_gid = selectDatas[i].packaged_item_gid.replace("TRINA.","");
-        if (!productDataMap.get(selectDatas[i].packaged_item_gid)) {
+        if (!productDataMap.get(packaged_item_gid)) {
           // selectDatas[i].put("error_msg", "物料无数据：["+ selectDatas[i].packaged_item_gid +"]");
           // errorList.add(selectDatas[i]);
           // continue;
-          tmOrderReleaseLineInsertMap.put("product_name", selectDatas[i].packaged_item_gid);
-          tmOrderReleaseLineInsertMap.put("product_code", selectDatas[i].packaged_item_gid);
+          tmOrderReleaseLineInsertMap.put("product_name", packaged_item_gid);
+          tmOrderReleaseLineInsertMap.put("product_code", packaged_item_gid);
         }else {
-          tmOrderReleaseLineInsertMap.put("product_id", productDataMap.get(selectDatas[i].packaged_item_gid).get("id"));
-          tmOrderReleaseLineInsertMap.put("product_name", productDataMap.get(selectDatas[i].packaged_item_gid).get("name"));
-          tmOrderReleaseLineInsertMap.put("product_code", productDataMap.get(selectDatas[i].packaged_item_gid).get("code"));
-          tmOrderReleaseLineInsertMap.put("category1", productDataMap.get(selectDatas[i].packaged_item_gid).get("category1"));
-          tmOrderReleaseLineInsertMap.put("category2", productDataMap.get(selectDatas[i].packaged_item_gid).get("category2"));
-          tmOrderReleaseLineInsertMap.put("category3", productDataMap.get(selectDatas[i].packaged_item_gid).get("category3"));
-          tmOrderReleaseLineInsertMap.put("category4", productDataMap.get(selectDatas[i].packaged_item_gid).get("category4"));
+          tmOrderReleaseLineInsertMap.put("product_id", productDataMap.get(packaged_item_gid).get("id"));
+          tmOrderReleaseLineInsertMap.put("product_name", productDataMap.get(packaged_item_gid).get("name"));
+          tmOrderReleaseLineInsertMap.put("product_code", productDataMap.get(packaged_item_gid).get("code"));
+          tmOrderReleaseLineInsertMap.put("category1", productDataMap.get(packaged_item_gid).get("category1"));
+          tmOrderReleaseLineInsertMap.put("category2", productDataMap.get(packaged_item_gid).get("category2"));
+          tmOrderReleaseLineInsertMap.put("category3", productDataMap.get(packaged_item_gid).get("category3"));
+          tmOrderReleaseLineInsertMap.put("category4", productDataMap.get(packaged_item_gid).get("category4"));
         }
       }
 
@@ -916,10 +916,10 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
       tmOrderReleaseLineInsertMap.put("total_wm",selectDatas[i].attribute2/1000000);//行总功率(瓦)
       tmOrderReleaseLineInsertMap.put("lot_no",selectDatas[i].attribute3);//柜号
       tmOrderReleaseLineInsertMap.put("power",selectDatas[i].attribute5);//单片功率
-      tmOrderReleaseLineInsertMap.put("insert_user",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//[TRINA]→[DEFAULT]
-      tmOrderReleaseLineInsertMap.put("insert_date",selectDatas[i].insert_date);//
-      tmOrderReleaseLineInsertMap.put("update_user",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//[TRINA]→[DEFAULT]
-      tmOrderReleaseLineInsertMap.put("update_date",selectDatas[i].update_date);//
+      tmOrderReleaseLineInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//[TRINA]→[DEFAULT]
+      tmOrderReleaseLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//
+      tmOrderReleaseLineInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//[TRINA]→[DEFAULT]
+      tmOrderReleaseLineInsertMap.put("update_date4",selectDatas[i].update_date);//
       tmOrderReleaseLineInsertMap.put("free_qty",selectDatas[i].free_qty);//
       tmOrderReleaseLineInsertMap.put("is_free_qty",selectDatas[i].is_free_qty);//免费片数标记
       tmOrderReleaseLineInsertMap.put("scp_deleted",selectDatas[i].scp_deleted);//改单标识

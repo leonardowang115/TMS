@@ -30,7 +30,9 @@ httpHandlers.loading_results= {
                if(common.isNullOrEmptyNew(head.distributionMode)){ throw "运单号为空时，配送方式不能为空"; }
                if(common.isNullOrEmptyNew(head.executeBu)){ throw "运单号为空时，BU不能为空";}
                if(common.isNullOrEmptyNew(head.project)){ throw "运单号为空时，项目号不能为空";}
+/*
                if(common.isNullOrEmptyNew(head.batchNo)){ throw "运单号为空时，批次号不能为空"; }
+*/
                if(common.isNullOrEmptyNew(head.equipment)){  throw "运单号为空时，车型/箱型不能为空"; }
                if(common.isNullOrEmptyNew(head.truckNo)){ throw "运单号为空时，车牌不能为空"; }
                if(common.isNullOrEmptyNew(head.driverName)){ throw "运单号为空时，司机姓名不能为空"; }

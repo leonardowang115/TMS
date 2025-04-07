@@ -229,10 +229,10 @@ tasks.getCmbuOrderBase4Datas = function($, taskContext, args){
     tmOrderBaseInsertMap.put("ctr", selectDatas[i].ctr);//CTR(预估集装箱箱量)
     tmOrderBaseInsertMap.put("pallets", selectDatas[i].pallets);//托盘数
     tmOrderBaseInsertMap.put("remark", selectDatas[i].remark);//备注
-    tmOrderBaseInsertMap.put("insert_date", selectDatas[i].insert_date);//创建日期
-    tmOrderBaseInsertMap.put("update_date", selectDatas[i].update_date);//更新日期
-    tmOrderBaseInsertMap.put("insert_user", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
-    tmOrderBaseInsertMap.put("update_user", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
+    tmOrderBaseInsertMap.put("insert_date4", selectDatas[i].insert_date);//创建日期
+    tmOrderBaseInsertMap.put("update_date4", selectDatas[i].update_date);//更新日期
+    tmOrderBaseInsertMap.put("insert_user4", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+    tmOrderBaseInsertMap.put("update_user4", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
     tmOrderBaseInsertMap.put("cms_status", selectDatas[i].cms_status);//CMS报关信息接口状态
     tmOrderBaseInsertMap.put("image_group", selectDatas[i].image_group);//图片文件集合
     tmOrderBaseInsertMap.put("erp_status", selectDatas[i].erp_status);//ERP-POD状态
@@ -637,10 +637,10 @@ tasks.getCmbuOrderBaseLine4Datas = function($, taskContext, args){
       tmOrderBaseLineInsertMap.put("released_qty",selectDatas[i].released_qty);//已发放数量
       tmOrderBaseLineInsertMap.put("unreleased_qty",selectDatas[i].unreleased_qty);//未发放数量
       tmOrderBaseLineInsertMap.put("total_w",selectDatas[i].total_w);//Vol(W)
-      tmOrderBaseLineInsertMap.put("insert_date",selectDatas[i].insert_date);//创建日期
-      tmOrderBaseLineInsertMap.put("update_date",selectDatas[i].update_date);//更新日期
-      tmOrderBaseLineInsertMap.put("insert_user",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户【TRINA】改为【DEFAULT】
-      tmOrderBaseLineInsertMap.put("update_user",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户【TRINA】改为【DEFAULT】
+      tmOrderBaseLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      tmOrderBaseLineInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      tmOrderBaseLineInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户【TRINA】改为【DEFAULT】
+      tmOrderBaseLineInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户【TRINA】改为【DEFAULT】
       tmOrderBaseLineInsertMap.put("single_left_piece",selectDatas[i].single_left_piece);//单拖剩余片数
       tmOrderBaseLineInsertMap.put("single_left_piece_re",selectDatas[i].single_left_piece_re);//是否发放单拖剩余片数
       tmOrderBaseLineInsertMap.put("released_pallets",selectDatas[i].released_pallets);//已发放托盘数
@@ -819,14 +819,14 @@ tasks.getCmbuOrderBaseEvent4Datas = function($, taskContext, args){
       }
       tmOrderBaseEventInsertMap.put("data_source",data_source);//数据来源
       tmOrderBaseEventInsertMap.put("identify",selectDatas[i].identify);//身份验证
-      tmOrderBaseEventInsertMap.put("insert_date",selectDatas[i].insert_date);//创建日期
+      tmOrderBaseEventInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
       tmOrderBaseEventInsertMap.put("event_date",selectDatas[i].eventdate);//事件时间
       tmOrderBaseEventInsertMap.put("event_received_date",selectDatas[i].event_received_date);//上传时间
       tmOrderBaseEventInsertMap.put("image",selectDatas[i].image);//图片附件
       tmOrderBaseEventInsertMap.put("early_pickup_date",selectDatas[i].early_pickup_date);//预计提货日期
-      tmOrderBaseEventInsertMap.put("update_date",selectDatas[i].update_date);//更新日期
-      tmOrderBaseEventInsertMap.put("insert_user",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
-      tmOrderBaseEventInsertMap.put("update_user",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
+      tmOrderBaseEventInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      tmOrderBaseEventInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户
+      tmOrderBaseEventInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户
       tmOrderBaseEventInsertMap.put("require_etd",selectDatas[i].require_etd);//要求ETD
       tmOrderBaseEventInsertMap.put("require_eta",selectDatas[i].require_eta);//要求ETA
       tmOrderBaseEventInsertMap.put("model",selectDatas[i].model);//车型
@@ -936,10 +936,10 @@ tasks.getCmbuOrderBaseShippingLog4Datas = function($, taskContext, args){
       tmOrderBaseShippingEventInsertMap.put("early_pickup_date",selectDatas[i].early_pickup_date);//预计提货时间
       tmOrderBaseShippingEventInsertMap.put("f_vsl_voy",selectDatas[i].f_vsl_voy);//驳船船名船次
       tmOrderBaseShippingEventInsertMap.put("m_vsl_voy",selectDatas[i].m_vsl_voy);//船名船次
-      tmOrderBaseShippingEventInsertMap.put("insert_date",selectDatas[i].insert_date);//创建日期
-      tmOrderBaseShippingEventInsertMap.put("update_date",selectDatas[i].update_date);//更新日期
-      tmOrderBaseShippingEventInsertMap.put("insert_user",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户[TRINA]→[DEFAULT]
-      tmOrderBaseShippingEventInsertMap.put("update_user",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户[TRINA]→[DEFAULT]
+      tmOrderBaseShippingEventInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
+      tmOrderBaseShippingEventInsertMap.put("update_date4",selectDatas[i].update_date);//更新日期
+      tmOrderBaseShippingEventInsertMap.put("insert_user4",selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//创建用户[TRINA]→[DEFAULT]
+      tmOrderBaseShippingEventInsertMap.put("update_user4",(!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//更新用户[TRINA]→[DEFAULT]
       tmOrderBaseShippingEventInsertMap.put("is_atd_update",selectDatas[i].is_atd_update);//实际开船时间是否更新
       tmOrderBaseShippingEventInsertMap.put("is_epc_update",selectDatas[i].is_epc_update);//预计截港时间是否更新
       tmOrderBaseShippingEventInsertMap.put("is_epo_update",selectDatas[i].is_epo_update);//预计开港时间是否更新

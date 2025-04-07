@@ -117,5 +117,6 @@
         <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
         <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
+        <string length="200" name="release_batch" titleCode="model.tm_scp_shipping_advice_line.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
     </fields>
 </model>
