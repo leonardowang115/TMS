@@ -1066,9 +1066,9 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("total_adjustment_cost", selectDatas[i].attribute_currency1);//补差费用总和
       insertDataMap.put("total_base_cost", selectDatas[i].attribute_currency2);//基础费用总和
       insertDataMap.put("checkbook_mark", selectDatas[i].attribute_currency3);//对账单标记
-      insertDataMap.put("insert_user4", selectDatas[i].insert_user);//
+      insertDataMap.put("insert_user4", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//
       insertDataMap.put("insert_date4", selectDatas[i].insert_date);//
-      insertDataMap.put("update_user4", selectDatas[i].update_user);//
+      insertDataMap.put("update_user4",  (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//
       insertDataMap.put("update_date4", selectDatas[i].update_date);//
       insertDataMap.put("fin_audit_date", selectDatas[i].fin_audit_date);//
       insertDataMap.put("log_audit_user", selectDatas[i].log_audit_user);//
