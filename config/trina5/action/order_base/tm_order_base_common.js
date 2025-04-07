@@ -3212,7 +3212,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("ship_name",tmOrderBaseDataBase.ship_name);//母船船名
   order_release_map.put("voyage_number",tmOrderBaseDataBase.voyage_number);//母船船次
   order_release_map.put("f_vsl_voy",tmOrderBaseDataBase.f_vsl_voy);//驳船船名船次
-  order_release_map.put("route",tmOrderBaseDataBase.route);//航线
+  //order_release_map.put("route",tmOrderBaseDataBase.route);//航线
   order_release_map.put("require_etd",tmOrderBaseDataBase.require_etd);//要求ETD
   order_release_map.put("require_eta",tmOrderBaseDataBase.require_eta);//要求ETA
   order_release_map.put("destination_port_free_date",tmOrderBaseDataBase.destination_port_free_date);//目的港免箱期
