@@ -13,6 +13,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
     var shipment_no_list = common.arrayList();
     var inlandIdList = common.arrayList();
     var overseaIdList = common.arrayList();
+    var settlement_id_list = common.arrayList();
     var execute_bu=rows[0].execute_bu
     logmsg("==========执行bu为"+execute_bu)
     for(var i=0;i<rows.length;i++) {
@@ -22,6 +23,18 @@ actions.tm_ser_audit = function($,namespace,request,response){
         }else {
             overseaIdList.add(rows[i].id)
         }
+        settlement_id_list.add(rows[i].id)
+    }
+    //调用费用分摊
+    try {
+        common.shareTmSettlementCost($, rows);
+    } catch (e) {
+        logmsg("======费用分摊报错"+e)
+    }
+    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
+    if(settlement_cost_share_list.size()>0){
+        //匹配费用明细税率 会计科目等
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
     }
     if (execute_bu=="CMBU"){
         logmsg("==========组件bu进来了"+execute_bu)
