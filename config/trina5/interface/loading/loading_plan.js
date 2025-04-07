@@ -10,10 +10,10 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
     var dataList =common.arrayList(); 
   //===运单信息
   shipmentList.forEach(function(row){ 
-      //如果已经作业,则不允许发送wms
-      if(row.wms_status=="1"){
+      //如果已经作业,则不允许发送wms, 只要有更新就发送wms,wms系统自己判断更新逻辑
+      /*if(row.wms_status=="1"){
         return;
-      }
+      }*/
       var shipmentMap =common.hashMap();
       var wmsList = common.arrayList();
         //运单相关维度
