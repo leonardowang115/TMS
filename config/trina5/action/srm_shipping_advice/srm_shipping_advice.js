@@ -77,6 +77,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                   aux.put("dest_location_id",destId);//目的地
                   aux.put("dest_location_name",destName);
                   aux.put("dest_location_description",destDetail);
+                  aux.put("pi_number",row.pi_number)//合同号
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -162,6 +163,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                   aux.put("dest_location_description",destDetail);
                   aux.put("cost_center",row.cost_center);//成本中心
                   aux.put("budget_number",row.budget_number);//预算中心
+                  aux.put("pi_number",row.pi_number)//合同号
                  $.queryService.insert("tm_srm_packing", aux); 
                 //查询装箱资料明细数
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
@@ -216,6 +218,7 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
                 row.put("dest_location_description",mian.dest_detail);   
                 row.put("cost_center",mian.cost_center);//成本中心
                 row.put("budget_number",mian.budget_number);//预算中心   
+                row.put("pi_number",mian.pi_number)//合同号
                 $.queryService.insert("tm_srm_packing", row); //插入头表
                 //查询装箱资料明细数
                var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
@@ -1510,7 +1513,7 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
             lineMap.put("specification",aux.specification);//规格
             lineMap.put("cost_center",common.isNullOrEmptyNew(aux.cost_center)==true?row.cost_center:aux.cost_center);//成本中心
             lineMap.put("budget_number",aux.budget_number);//预算号
-       
+            lineMap.put("pi_no",aux.pi_number);//合同号--同步到明细
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1847,6 +1850,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
                 lineMap.put("qty",aux.qty);//数量
                 lineMap.put("specification",aux.specification);//规格
+                lineMap.put("pi_no",aux.pi_number);//合同号--同步到明细
               $.queryService.insert("tm_order_base_line", lineMap);  
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_pallet;
@@ -1949,3 +1953,37 @@ actions.srm_cancel_create_order_base = function($, namespace, request, response)
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");     
 }  
+
+
+/**
+* srm发货通知-编辑页面修改
+* 描述: 根据编辑页面就行修改srm发货通知头上信息。
+*      1、生成预配车次之前可以编辑修改, 生成预配之后不允许修改。
+*      2、针对调拨业务,无预配信息，托盘发放之前可以调整，发放之后不能调整。
+* @param $
+* @auth hss 20241202
+*/
+actions.srm_shipping_advice_update = function($, namespace, request, response) {
+    logger.info("===================开始执行》srm编辑页面修改========================");
+    var actionData = request.body;
+    var row = request.body.aux;//获取编辑页面数据
+    var list = common.arrayList();
+     //查询srm发货通知下托盘是否已经预配载
+    var dataList =$.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).eq("order_type",row.order_type)
+                                                            .eq("business_type",row.business_type).findAll();
+    dataList.forEach(function(aux){
+        if(aux.business_type=="调拨业务" && aux.grant_status=="已发放"){
+             throw "发货通知存在托盘["+aux.pallet_number+"]已经发放的托盘，无法修改！"
+        }
+        if(aux.business_type!="调拨业务" && !common.isNullOrEmptyNew(aux.srm_shipment_id)){
+            throw "发货通知存在托盘["+aux.pallet_number+"]已经预配载，请先取消配载！"
+        }
+    })
+    delete row['business_type_label']; // 从map中排除a,剩余属性存入newMap
+    logger.info("row===="+common.toJson(row))
+    //更新发货通知
+   $.queryService.createUpdate("tm_srm_shipping_advice").set(row).eq("id", row.id).update();
+     //返回信息
+     response.code = "none";
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
+}

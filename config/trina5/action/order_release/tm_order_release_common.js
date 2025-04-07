@@ -1296,6 +1296,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("cost_center",or_line.cost_center);//成本中心
             sl_map.put("budget_number",budgetNumber);//预算号
             sl_map.put("current_grading",or_line.current_grading);//电流分档
+            sl_map.put("customer_pi",or_line.pi_no);//合同号
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
          var shipmentItemList=common.arrayList();

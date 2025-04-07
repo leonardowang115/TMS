@@ -53,7 +53,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("externlineno",aux.pallet_number);//上游单据号（托盘号）
             map.put("cProjectcode",aux.project_code);//项目编码
             map.put("cProjectname",aux.project_name);//项目名称
-            map.put("ref12","");//合同编码
+            map.put("ref12",aux.customer_pi);//合同编码
             map.put("cBatch",aux.batch_no);//项目批次
             var volumes=aux.length*aux.width*aux.height;
             map.put("cVolume1",aux.volume_per_pallet==null?volumes:0);//单件体积1.76
