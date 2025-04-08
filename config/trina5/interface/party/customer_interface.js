@@ -49,7 +49,7 @@ httpHandlers.customer_basic= {
             var Cattr2 = row.C_Attr2;//电子邮箱
             var Cattr3 = row.C_Attr3;//联系电话
          //===========更新标识信息，业务判断============
-         var gkMap = common.hashMap();//交通港map
+         var gkMap = common.hashMap();//客户map
              // gkMap.put("refer_id",ProductId); //MDMID
               gkMap.put("name",CcustomerName); //客户名称
               gkMap.put("code",CcustomerCode); //客户编码
