@@ -78,7 +78,7 @@
             <form use="lw-form">
                 <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
                 <field use="lw-empty" colspan="24"/>
-                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field name="reject" title="reject" use="lw-select" category="cus_audit_settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
                 <field use="lw-empty" colspan="24"/>
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
@@ -108,7 +108,7 @@
             <form use="lw-form">
                 <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true" />
                 <field use="lw-empty" colspan="24"/>
-                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.FIN1_AUDIT,TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field name="reject" title="reject" use="lw-select" category="pur_audit_settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.FIN1_AUDIT,TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
                 <field use="lw-empty" colspan="24"/>
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
@@ -138,7 +138,7 @@
             <form use="lw-form">
                 <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true" />
                 <field use="lw-empty" colspan="24"/>
-                <field name="reject" title="reject" use="lw-select" category="settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.PUR_AUDIT,TRINA.FIN1_AUDIT,TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
+                <field name="reject" title="reject" use="lw-select" category="fin_audit_settlement_stage" colspan="18" ignoreNameCheck="true" enabledValues="TRINA.PUR_AUDIT,TRINA.FIN1_AUDIT,TRINA.SER_AUDIT,TRINA.LOG_AUDIT" visibleJs="$.status.toString()=='0'"/>
                 <field use="lw-empty" colspan="24"/>
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
@@ -341,11 +341,10 @@
         <field use="lw-list-label" width="135" name="log_audit_date" title="物流审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.log_audit_date" type="datetime"/>
         <field use="lw-list-label" width="135" name="doc_audit_user_label" title="单证/关务审核人" titleCode="layout.tm_esbu_inland_settlement_search.field.doc_audit_user_label"/>
         <field use="lw-list-label" width="135" name="doc_audit_date" title="单证/关务审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.doc_audit_date" type="datetime"/>
-        <field use="lw-list-label" width="135" name="fin1_audit_user_label" title="一级财务审人" titleCode="layout.tm_esbu_inland_settlement_search.field.fin1_audit_user_label"/>
-        <field use="lw-list-label" width="135" name="fin1_audit_date" title="一级财务审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.fin1_audit_date" type="datetime"/>
+
         <field use="lw-list-label" width="135" name="pur_audit_user_label" title="采购审核人" titleCode="layout.tm_esbu_inland_settlement_search.field.pur_audit_user_label"/>
         <field use="lw-list-label" width="135" name="pur_audit_date" title="采购审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.pur_audit_date" type="datetime"/>
-        <field use="lw-list-label" width="135" name="fin_audit_user" title="二级财务审核人" titleCode="layout.tm_esbu_inland_settlement_search.field.fin_audit_user"/>
+        <field use="lw-list-label" width="135" name="fin_audit_user_label" title="二级财务审核人" titleCode="layout.tm_esbu_inland_settlement_search.field.fin_audit_user_label"/>
         <field use="lw-list-label" width="135" name="fin_audit_date" title="二级财务审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.fin_audit_date" type="datetime"/>
         <field use="lw-list-label" width="135" name="checkbook_ids" title="对账单号" titleCode="layout.tm_esbu_inland_settlement_search.field.checkbook_ids"/>
         <field use="lw-list-label" width="135" name="erp_return_pos" title="PO号" titleCode="layout.tm_esbu_inland_settlement_search.field.erp_return_pos"/>
@@ -417,6 +416,9 @@
                 <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_esbu_inland_settlement_search.field.cost_classification_label" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_esbu_inland_settlement_search.field.rate_item" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_esbu_inland_settlement_search.field.tax_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" titleCode="layout.tm_esbu_inland_settlement_search.field.accounting_subject" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_inland_settlement_search.field.cost_center" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" titleCode="layout.tm_esbu_inland_settlement_search.field.erp_cost_type" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_esbu_inland_settlement_search.field.cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="original_cost" title="原始金额" titleCode="layout.tm_esbu_inland_settlement_search.field.original_cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="share_proportion" title="分摊比例" titleCode="layout.tm_esbu_inland_settlement_search.field.share_proportion" ignoreNameCheck="true"/>

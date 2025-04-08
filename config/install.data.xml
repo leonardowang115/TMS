@@ -807,6 +807,20 @@
   <choice category="settlement_stage" seq="100" value="TRINA.SER_AUDIT" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="settlement_stage" seq="100" value="TRINA.SH_FIN_APPROVED" label="审批通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="settlement_stage" seq="100" value="TRINA.SH_FIN_END" label="对账完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--单证关务驳回结算单处理阶段-->
+  <choice category="cus_audit_settlement_stage" seq="100" value="TRINA.SER_AUDIT" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="cus_audit_settlement_stage" seq="100" value="TRINA.LOG_AUDIT" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--采购驳回结算单处理阶段-->
+  <choice category="pur_audit_settlement_stage" seq="100" value="TRINA.SER_AUDIT" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pur_audit_settlement_stage" seq="100" value="TRINA.LOG_AUDIT" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pur_audit_settlement_stage" seq="100" value="TRINA.CUSTOMOS_AUDIT" label="单证/关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!--二级财务结算单处理阶段-->
+  <choice category="fin_audit_settlement_stage" seq="100" value="TRINA.SER_AUDIT" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="fin_audit_settlement_stage" seq="100" value="TRINA.LOG_AUDIT" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="fin_audit_settlement_stage" seq="100" value="TRINA.CUSTOMOS_AUDIT" label="单证/关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="fin_audit_settlement_stage" seq="100" value="TRINA.PUR_AUDIT" label="采购" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
+
   <!--运单完成状态-->
   <choice category="support_shipment_complete_status" seq="100" value="NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="support_shipment_complete_status" seq="100" value="COMPLETED" label="已完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

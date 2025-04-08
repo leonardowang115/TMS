@@ -303,8 +303,8 @@ actions.tm_cus_audit = function($,namespace,request,response){
         if (status==1) {
             rows[i].audit_status = "TRINA.SH_CUSTOMOS_APPROVED";
             rows[i].settlement_stage = "TRINA.PUR_AUDIT";
-            rows[i].cus_audit_user = user;
-            rows[i].cus_audit_date = nowdate;
+            rows[i].cus_doc_audit_user = user;
+            rows[i].cus_doc_audit_date = nowdate;
         }else {
             // 1.2、驳回时校验aux数据，并构造驳回数据
             if (reject == null || reject == '' || reject == undefined) {
@@ -317,8 +317,8 @@ actions.tm_cus_audit = function($,namespace,request,response){
             }
             rows[i].audit_status = "TRINA.SH_CUSTOMOS_REJECT";
             rows[i].settlement_stage = reject;
-            rows[i].cus_audit_user = user;
-            rows[i].cus_audit_date = nowdate;
+            rows[i].cus_doc_audit_user = user;
+            rows[i].cus_doc_audit_date = nowdate;
         }
         remark = _isNullOrEmpty(remark) ? remark : (user1+':'+remark);
         rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
