@@ -371,7 +371,7 @@
               ]]>
             </attribute>
         </button>
-        <button title="节点信息导出" titleCode="button.tm_esbu_inland_shipment_search.tm_cmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_inland_shipment_node_export" permission="tm_esbu_inland_shipment_search/tm_cmbu_inland_shipment_node_export">
+        <button title="节点信息导出" titleCode="button.tm_esbu_inland_shipment_search.tm_cmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_node_export" permission="tm_esbu_inland_shipment_search/tm_cmbu_inland_shipment_node_export">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
