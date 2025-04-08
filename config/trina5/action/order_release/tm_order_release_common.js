@@ -446,16 +446,21 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_map.put("is_free",row.is_free);
     var or_line_list=$.queryService.select("tm_order_release_line").eq("order_release_id",row.id).findAll();
     var combined_current_grading=""
+    var gradingSet = new java.util.HashSet();//去重参数
     if(or_line_list.size()>0){
         or_line_list.forEach(function (or){
             if(!common.isNullOrEmptyNew(or.current_grading)){
-                combined_current_grading+=or.current_grading+","
+                //combined_current_grading+=or.current_grading+","
+                gradingSet.add(or.current_grading);
             }
+                
         })
-        if(!common.isNullOrEmptyNew(combined_current_grading)){
+        /*if(!common.isNullOrEmptyNew(combined_current_grading)){
             combined_current_grading=combined_current_grading.substring(0,combined_current_grading.lastIndexOf(","))
-        }
+        }*/
     }
+    var rawStr=gradingSet.toString();
+    combined_current_grading =rawStr.substring(1, rawStr.length() - 1);
     shipment_map.put("combined_current_grading",combined_current_grading);
     shipment_list.add(shipment_map)
     logmsg("======生成的国内运单列表为"+common.toJson(shipment_list))

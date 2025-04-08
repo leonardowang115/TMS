@@ -93,13 +93,16 @@ httpHandlers.pack_information= {
               gkMap.put("width",width);//长
               gkMap.put("height",height);//高
               gkMap.put("plastic_packaging_material",plasticPackagingMaterial);//塑料包材含量
-              gkMap.put("specification",length+"*"+width+"*"+height);//规格
               gkMap.put("data_source","SRM");//数据来源
               gkMap.put("execute_bu","TBU");//默认bo
               gkMap.put("qty",qty);//件数,默认1
               gkMap.put("packing_list_no",packingListNo);//件数,默认1
-              gkMap.put("specification",specification);//规格
-              
+              if(common.isNullOrEmptyNew(specification)){
+                gkMap.put("specification",length+"*"+width+"*"+height);//规格
+              }else{
+                gkMap.put("specification",specification);//规格
+              }
+             
               //判断订单类型
               var orderType="";
               if(businessType.indexOf("国内") !== -1){
@@ -109,7 +112,8 @@ httpHandlers.pack_information= {
                   orderType="国际支架"
               }
                gkMap.put("order_type",orderType); //业务类型
-            
+              //===获取总净重===
+              common.pack_information_totle($, DataList, gkMap);
               //根据同步标识，进行更新或者新增
               var mianId;//主表id
               var dataM = $.queryService.select("tm_pack_information").eq("srm_id",srmId).findAll("id");
@@ -183,4 +187,11 @@ httpHandlers.pack_information= {
 httpHandlers.pack_information.user = "DEFAULT.ADMIN"
 httpHandlers.pack_information.transaction = true
 
-
+//获取总净重
+common.pack_information_totle = function ($, list, gkMap) {
+   var totle=0;
+   list.forEach(function(row){
+      totle+=row.nw;//净重  
+   })
+   gkMap.put("net_weight",totle);//总净重  
+}
