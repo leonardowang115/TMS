@@ -1542,6 +1542,8 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
             lineMap.put("cost_center",common.isNullOrEmptyNew(aux.cost_center)==true?row.cost_center:aux.cost_center);//成本中心
             lineMap.put("budget_number",aux.budget_number);//预算号
             lineMap.put("pi_no",aux.pi_number);//合同号--同步到明细
+            lineMap.put("net_weight",aux.net_weight);//净重
+
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;
@@ -1881,6 +1883,8 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("qty",aux.qty);//数量
                 lineMap.put("specification",aux.specification);//规格
                 lineMap.put("pi_no",aux.pi_number);//合同号--同步到明细
+                lineMap.put("net_weight",aux.net_weight);//净重
+                
               $.queryService.insert("tm_order_base_line", lineMap);  
             totleWeight =+ aux.total_weight;
             totleVolume =+ aux.volume_per_pallet;
