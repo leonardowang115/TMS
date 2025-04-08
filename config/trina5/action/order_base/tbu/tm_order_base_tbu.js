@@ -139,6 +139,8 @@ common.tbu_base_create_release = function ($, row, dataList, number){
             lineMap.put("cost_center",aux.cost_center);//成本中心
             lineMap.put("budget_number",aux.budget_number);//预算号
             lineMap.put("pi_no",aux.pi_no);//合同号
+            lineMap.put("net_weight",aux.net_weight);//净重
+
           $.queryService.insert("tm_order_release_line", lineMap);  
 
         totleWeight =+ aux.total_weight;

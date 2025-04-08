@@ -1014,6 +1014,34 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
         } catch (e) {
         }
     }
+    //国际支架：提单文件上传,查询提单下的对应的所有运单,对其运单的查找出库单,进行发放wms签收数据。如果没有出库单,上传报错。
+    if(row.order_type =="国际" && row.execute_bu=="TBU"){
+        var sendList =common.arrayList(); 
+       //根据提单号查询拖车段运单信息
+       var shipments=$.queryService.select("tm_shipment").in("bl_no",row.bl_no).eq("shipment_type","2").findAll()
+       shipments.forEach(function (aux) {
+        //查询出库单信息
+        var podList=$.queryService.select("tm_tbu_order_pod_query").eq("shipment_no",aux.shipment_no).findAll()
+         if(podList.size()){
+             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.pod_empty")
+
+         }
+         podList.forEach(function (pd) {
+            sendList.add(pd);
+         })
+         logger.info("sendList=============="+sendList.size())
+        //===发送签收数据====
+        try{  
+            if(sendList.size()>0){
+               common.sign_result_to_wms($, sendList, "I", "整单签收", common.arrayList());
+            }
+        }catch(e){
+                logger.info("整单签收错误信息："+e)
+         }
+              
+       });
+
+    }  
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.success");
 }
 //基础订单-运单查询--打开panel
