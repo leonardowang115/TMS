@@ -666,7 +666,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
       insertDataMap.put("f_etd", selectDatas[i].attribute_date2);//f_etd
       insertDataMap.put("f_eta", selectDatas[i].attribute_date3);//f_eta
       insertDataMap.put("m_etd", selectDatas[i].attribute_date4);//预计开船时间/m_etd
-      insertDataMap.put("f_etd", selectDatas[i].attribute_date5);//m_eta
+      insertDataMap.put("m_eta", selectDatas[i].attribute_date5);//m_eta
       insertDataMap.put("insert_user4", selectDatas[i].insert_user.replace("TRINA","DEFAULT"));//[TRINA]→[DEFAULT]
       insertDataMap.put("insert_date4", selectDatas[i].insert_date);//
       insertDataMap.put("update_user4", (!common.isNullOrEmpty(selectDatas[i].update_user) ? selectDatas[i].update_user.replace("TRINA","DEFAULT") : null));//[TRINA]→[DEFAULT]

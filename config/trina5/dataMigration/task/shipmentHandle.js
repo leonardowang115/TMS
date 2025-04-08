@@ -302,7 +302,7 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
     tmShipmentInsertMap.put("local_ata", selectDatas[i].actual_arrive_time);//实际到达时间
     tmShipmentInsertMap.put("customer_sign_time", selectDatas[i].sign_time);//签收日期
     tmShipmentInsertMap.put("pod_upload_time", selectDatas[i].pod_upload_time);//POD上传时间
-    tmShipmentInsertMap.put("local_ata", selectDatas[i].actual_arrival_port_time);//实际进港时间(国内到目的地时间",国际进港时间)
+    // tmShipmentInsertMap.put("local_ata", selectDatas[i].actual_arrival_port_time);//实际进港时间(国内到目的地时间",国际进港时间)
     tmShipmentInsertMap.put("actual_shipment_time", selectDatas[i].completion_loading_time);//装船完成时间
     tmShipmentInsertMap.put("m_atd", selectDatas[i].actual_sail_time);//实际开船时间
     tmShipmentInsertMap.put("m_etd", selectDatas[i].expected_sail_time);//预计开船时间

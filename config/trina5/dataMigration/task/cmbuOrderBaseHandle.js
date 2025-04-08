@@ -677,6 +677,11 @@ tasks.getCmbuOrderBaseEvent4Datas = function($, taskContext, args){
   logmsg("=========selectGroupSourceAndDestLocSql=========" + selectGroupSourceAndDestLocSql)
   var selectGroupSourceAndDestLocDatas = $.queryService.jdbcTemplate.queryForList(selectGroupSourceAndDestLocSql);
 
+  //代理数据
+  var selectGroupServSql = "select serv.attribute20 from tri_bl_event@otmoldprod orr left join location@otmoldprod serv on orr.fob = serv.location_gid group by serv.attribute20"
+  logmsg("=========selectGroupServSql=========" + selectGroupServSql)
+  var selectGroupServDatas = $.queryService.jdbcTemplate.queryForList(selectGroupServSql);
+
   var checkLocDataMap = common.hashMap()
   //地址数据处理
   var locNameList = common.arrayList();
@@ -685,10 +690,30 @@ tasks.getCmbuOrderBaseEvent4Datas = function($, taskContext, args){
   }
   checkLocDataMap = common.getMdLocationDataFrom4Sys($, locNameList);
 
+
+  var checkServDataMap = common.hashMap();
+  //承运商数据处理
+  var attribute20List = common.arrayList();
+  for (var i = 0; i < selectGroupServDatas.length; i++) {
+    if (!common.isNullOrEmpty(selectGroupServDatas[i].attribute20)) {
+      var servAttribute20 = selectGroupServDatas[i].attribute20;
+      attribute20List.add(servAttribute20);
+    }
+  }
+  var servDataList = $.queryService.select("md_party").in("refer_id",attribute20List).findAll();
+  for (var i = 0; i < servDataList.length; i++) {
+    var map = common.hashMap();
+    map.put("carrier_id",servDataList[i].id);
+    map.put("carrier",servDataList[i].name);
+    map.put("carrier_code",servDataList[i].code);
+    map.put("carrier_full_name",servDataList[i].full_name);
+    checkServDataMap.put(servDataList[i].refer_id,map);
+  }
+
   var flag = true;
   var countt = 0;
   while (flag) {
-    var selectSql = "select * from (select a.*, rownum rn from (select spl.*, (case when sourPortLoc.attribute5 = '交通港' then sourPortLoc.location_name else sourPortLoc.location_xid end) as source_port_name, (case when destPortLoc.attribute5 = '交通港' then destPortLoc.location_name else destPortLoc.location_xid end) as dest_port_name from tri_bl_event@otmoldprod spl left join location@otmoldprod sourPortLoc on sourPortLoc.location_gid = spl.PORT_OF_DEPARTURE left join location@otmoldprod destPortLoc on destPortLoc.location_gid = spl.DESTINATION_PORT left join tri_order_base@otmoldprod ob on ob.order_base_gid = spl.order_base_gid where ob.order_type like '海外%') a "
+    var selectSql = "select * from (select a.*, rownum rn from (select spl.*, loc.attribute20 as loc_serv, (case when sourPortLoc.attribute5 = '交通港' then sourPortLoc.location_name else sourPortLoc.location_xid end) as source_port_name, (case when destPortLoc.attribute5 = '交通港' then destPortLoc.location_name else destPortLoc.location_xid end) as dest_port_name from tri_bl_event@otmoldprod spl left join location@otmoldprod sourPortLoc on sourPortLoc.location_gid = spl.PORT_OF_DEPARTURE left join location@otmoldprod destPortLoc on destPortLoc.location_gid = spl.DESTINATION_PORT left join tri_order_base@otmoldprod ob on ob.order_base_gid = spl.order_base_gid left join location@otmoldprod loc on loc.location_gid = spl.fob where ob.order_type like '海外%') a "
     +"where rownum <= "+ (countt+1)*30000 +")"
     +"where rn > "+ countt*30000
     logmsg("=========selectSql=========" + selectSql)
@@ -773,13 +798,26 @@ tasks.getCmbuOrderBaseEvent4Datas = function($, taskContext, args){
         continue;
       }
 
+      //承运商数据检查
+      if (!common.isNullOrEmpty(selectDatas[i].loc_serv)) {
+        if (!checkServDataMap.get(selectDatas[i].loc_serv)) {
+          selectDatas[i].put("error_msg", "货代无数据：["+ selectDatas[i].fob +"]+["+ selectDatas[i].loc_serv +"]")
+          errorList.add(selectDatas[i]);
+          errorMap.put("货代无数据：["+ selectDatas[i].fob +"]+["+ selectDatas[i].loc_serv +"]", 1);
+          continue;
+        }else {
+          tmOrderBaseEventInsertMap.put("fob_code", checkServDataMap.get(selectDatas[i].loc_serv).carrier_id);
+          tmOrderBaseEventInsertMap.put("fob", checkServDataMap.get(selectDatas[i].loc_serv).carrier);
+        }
+      }
+
       //处理其他字段
       tmOrderBaseEventInsertMap.put("id",selectDatas[i].id);//id
       tmOrderBaseEventInsertMap.put("bl_event_code",selectDatas[i].bl_event_code);//节点类型
       tmOrderBaseEventInsertMap.put("event_date",selectDatas[i].event_date);//节点时间
       tmOrderBaseEventInsertMap.put("business_type",selectDatas[i].business_type);//业务类型
-      tmOrderBaseEventInsertMap.put("fob",selectDatas[i].fob);//货代
-      tmOrderBaseEventInsertMap.put("fob_code",selectDatas[i].fob_code);//货代代码
+      // tmOrderBaseEventInsertMap.put("fob",selectDatas[i].fob);//货代
+      // tmOrderBaseEventInsertMap.put("fob_code",selectDatas[i].fob_code);//货代代码
       tmOrderBaseEventInsertMap.put("inspection_number",selectDatas[i].inspection_number);//船公司
       tmOrderBaseEventInsertMap.put("scac",selectDatas[i].scac);//SCAC
       tmOrderBaseEventInsertMap.put("m_vsl_voy",selectDatas[i].m_vsl_voy);//船名船次
