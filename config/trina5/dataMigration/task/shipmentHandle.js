@@ -324,6 +324,7 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
     tmShipmentInsertMap.put("report_location", selectDatas[i].report_location);//上报地点
     tmShipmentInsertMap.put("report_explain", selectDatas[i].report_explain);//上报说明
     tmShipmentInsertMap.put("execute_bu", "TBU");//执行bu默认【TBU】
+    tmShipmentInsertMap.put("data_source", "TMS4");//执行bu默认【TMS4】
     tmShipmentInsertMap.put("pod_file", selectDatas[i].pod_file);//pod文件
     tmShipmentInsertMap.put("budget_number", selectDatas[i].budget_number);//预算号
     tmShipmentInsertMap.put("checkbook_mark", selectDatas[i].checkbook_mark);//对账单标记
@@ -1113,6 +1114,7 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("checkbook_ids", selectDatas[i].checkbook_ids);//
       insertDataMap.put("send_email_date", selectDatas[i].send_email_date);//
       insertDataMap.put("execute_bu", 'CMBU');//默认CMBU
+      insertDataMap.put("data_source", "TMS4");//执行bu默认【TMS4】
       insertDataMap.put("empty_container_address", selectDatas[i].empty_container_address);//
       insertDataMap.put("empty_container_finish_time", selectDatas[i].empty_container_finish_time);//
       insertDataMap.put("goods_in_transit_time", selectDatas[i].goods_in_transit_time);//
