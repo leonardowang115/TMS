@@ -1,4 +1,4 @@
-<query name="in_import_group_max" model="in_import" verboseName="导入记录" sql="in_import_group_max.lane_type like '%港口直发%'">
+<query name="in_import_group_max" model="in_import" verboseName="导入记录" sql="">
       <join name="group" model="in_import_group" localKey="insert_user" referKey="insert_user" relationType="inner" fetch="insert_date,insert_user" >
         <moreRelationKey  localKey="insert_date" referKey="insert_date" />
      </join> 
