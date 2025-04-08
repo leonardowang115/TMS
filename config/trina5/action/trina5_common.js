@@ -577,7 +577,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
     var email_list=common.arrayList()
-    email_list.add('719603766@qq.com')
+    email_list.add('dade.dong@greaconsulting.com')
     messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
 }
 // 校验是否存在特殊字符-不含有@和.号
@@ -1056,7 +1056,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         email_log_map.put("insert_user",$.userName)
         $.queryService.insert("tm_email_log",email_log_map);
         var email_list=common.arrayList()
-        email_list.add('719603766@qq.com')
+        email_list.add('dade.dong@greaconsulting.com')
         messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     }
 
@@ -1359,4 +1359,147 @@ common.tm_shipping_schedule_email_attachment = function($,data,ob_id_str){
     file_return.put("filename","修改船期.xls");
     file_return.put("outstream",outstream);
     return file_return;
+}
+
+// 发起订舱委托取消-自动发送邮件给货代和关务
+common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,contact_cancel_list){
+    var require_etd = _isNullOrEmpty(aux.require_etd) ? '' : common.getDateStr(aux.require_etd);
+    var require_eta = _isNullOrEmpty(aux.require_eta) ? '' : common.getDateStr(aux.require_eta);
+    var logwireHost = common.get_preference($,'LogwireHost', '');    // 1、构造excel数据
+    // 1、构造excel数据
+    var ob_id_str = '';
+    var ob_id_list=common.arrayList()
+    for (var i = 0; i < rows.length; i++) {
+        ob_id_list.add(rows[i].id)
+        if (i == 0) {
+            ob_id_str = "'" + rows[0].id + "'";
+        }else {
+            ob_id_str = ob_id_str + ",'" + rows[i].id + "'";
+        }
+    }
+
+    var select_sql = "select ob.plan_arrange_date,ob.opi_number,ob.booking_remark,ob.booking_no as booking_no,ob.terminal_customer as head_terminal_customer,ob.bl_no as bl_no,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,ob.pi_number as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,obl.ctr as ctr,obl.product_code as product_code,obl.power as power,obl.qty as qty,lsour.name as location_name,lsour.province as province,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,ob.f_etd as f_etd,obl.source_location_id from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and  ob.id in ("+ ob_id_str +")"+"order by obl.gpi_no";
+    logmsg("============select_sql=============" + select_sql)
+    var data = $.queryService.jdbcTemplate.queryForList(select_sql);
+    data=common.sort_by_gpi($,data)
+    var region_list = new java.util.HashSet();
+    var work_group_list = new java.util.HashSet();
+    for (var i = 0; i < data.length; i++) {
+        data[i].put("require_etd",require_etd); //要求ETD
+        data[i].put("require_eta",require_eta); //要求ETA
+        data[i].put("destination_port_free_date",aux.destination_port_free_date); //目的港免箱期
+        data[i].put("carrier",aux.carrier); //委托货代
+        data[i].put("f_etd",aux.f_etd); //驳船ETD
+        if(!common.isNullOrEmpty(data[i].source_location_id)){
+            var location_contacts= $.queryService.select("md_location_with_contact_query").eq("id",data[i].source_location_id).findAll("contact__name","contact__phone")
+            if(location_contacts.size()>0){
+                data[i].put("contact__name",location_contacts[0].contact__name);
+                data[i].put("contact__phone",location_contacts[0].contact__phone);
+            }
+        }else{
+            data[i].put("contact__name","");
+            data[i].put("contact__phone","");
+        }
+        region_list.add(data[i].region);
+        work_group_list.add(data[i].log_work_group);
+    }
+    // 2、构造邮件
+    // 2.1、标题
+    var title="取消订舱委托邮件提醒";
+    if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+        title="取消订舱委托邮件提醒(测试)";
+    }
+    // 2.2、正文
+    var content = "取消订舱委托邮件提醒：\n\t"
+    content = content + cancel_reason + "\n\t"
+    content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>区域</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>PI到行</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>shipper</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>供应商</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>航程(ETD起运港ETA目的港)</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>客户名</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>贸易方式</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>免用箱</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>物流操作人员</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>end  coustmer</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>预计提货时间</th><th style='border:0.5px solid #000000' bgcolor='#FFFF00'>UTILITY  OR DISTRIBUTION</th></tr>"
+    var user_map = common.hashMap();
+    for (var k = 0; k < data.length; k++) {
+        var user = data[k].update_user
+        if (!user_map.get(data[k].update_user)) {
+            var user_list = $.queryService.select("choice").eq("category","user_id").eq("value",data[k].update_user).findAll();
+            if (user_list.length > 0) {
+                user_map.put(data[k].update_user,user_list[0].label);
+                user = user_list[0].label;
+            }
+        }else {
+            user = user_map.get(data[k].update_user);
+        }
+        data[k].early_pickup_date = _isNullOrEmpty(data[k].early_pickup_date) ? '' : data[k].early_pickup_date.toString().substring(0,10);
+        data[k].require_etd = _isNullOrEmpty(data[k].require_etd) ? '' : data[k].require_etd.toString().substring(0,10);
+        data[k].require_eta = _isNullOrEmpty(data[k].require_eta) ? '' : data[k].require_eta.toString().substring(0,10);
+        data[k].port_of_source_location_name = _isNullOrEmpty(data[k].port_of_source_location_name) ? '' : data[k].port_of_source_location_name;
+        data[k].port_of_dest_location_name = _isNullOrEmpty(data[k].port_of_dest_location_name) ? '' : data[k].port_of_dest_location_name;
+
+        data[k].customer = _isNullOrEmpty(data[k].customer) ? '' : data[k].customer;
+        data[k].terminal_customer = _isNullOrEmpty(data[k].terminal_customer) ? (_isNullOrEmpty(data[k].head_terminal_customer)?'':data[k].head_terminal_customer ): data[k].terminal_customer;
+
+        content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000'>"+ data[k].region +"</td><td style='border:0.5px solid #000000'>"+ data[k].gpi_no +"</td><td style='border:0.5px solid #000000'>"+ data[k].new_ac_set +"</td><td style='border:0.5px solid #000000'>"+ data[k].carrier +"</td><td style='border:0.5px solid #000000'>"+((_isNullOrEmpty(data[k].require_etd) && _isNullOrEmpty(data[k].require_eta)) ? '' : (data[k].require_etd +"("+ data[k].port_of_load_location_gid +")/"+ data[k].require_eta+"("+ data[k].port_of_dis_location_gid +")"))    +"</td><td style='border:0.5px solid #000000'>"+ data[k].customer +"</td><td style='border:0.5px solid #000000'>"+ data[k].inco_term +"</td><td style='border:0.5px solid #000000'>"+ data[k].destination_port_free_date +"</td><td style='border:0.5px solid #000000'>"+ user +"</td><td style='border:0.5px solid #000000'>"+ data[k].terminal_customer +"</td><td style='border:0.5px solid #000000'>"+ data[k].early_pickup_date +"</td><td style='border:0.5px solid #000000'>"+ data[k].CHANNEL +"</td></tr>";
+    }
+    content = content + "</table>"
+
+    // 2.3、邮箱列表
+    var emailList = common.arrayList();//接收邮箱列表
+
+    if (region_list.size() <= 0) {
+        throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
+    }else {
+        var log_work_group_list1 = common.arrayList();
+        region_list.forEach(function(setr){
+            log_work_group_list1.add(setr)
+        })
+        logmsg("======log_work_group_list====" + region_list);
+        logmsg("======log_work_group_list1====" + log_work_group_list1);
+        var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
+        if (basemodel_list.size() <= 0) {
+            throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+        }else {
+            for (var k = 0; k < basemodel_list.length; k++) {
+                if (!common.isNullOrEmpty(basemodel_list[k].des)){
+                    emailList.add(basemodel_list[k].des);
+                }
+            }
+        }
+    }
+    //承运商邮箱添加
+    if (contact_cancel_list.size()>0) {
+        contact_cancel_list.forEach(function (contact){
+            emailList.add(contact.email)
+        })
+    }
+    //物流工作组邮件
+    if (work_group_list.size() <= 0){
+        throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
+    }else {
+        var work_group_list1=common.arrayList()
+        work_group_list.forEach(function (log_work_group) {
+            work_group_list1.add(log_work_group)
+        })
+        var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+        if(work_group_emails.size()>0){
+            work_group_emails.forEach(function (work_email){
+                emailList.add(work_email.user__email);
+            })
+        }
+    }
+    logmsg("emailList=========="+emailList);
+
+    var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
+    //var fileName = "订舱委托("+ aux.carrier +").xls"
+    var file_list=common.arrayList()
+    var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
+    var code1 = $.documentService.save(document)
+    file_list.add(code1)
+    //记录邮件发送日志
+    var email_log_map=common.hashMap()
+    email_log_map.put("email_type","生成订舱委托")
+    email_log_map.put("email_from","mail.trinasolar.com")
+    email_log_map.put("email_to",emailList)
+    email_log_map.put("email_title",title)
+    email_log_map.put("email_text",content)
+    email_log_map.put("insert_user",$.userName)
+    $.queryService.insert("tm_email_log",email_log_map);
+    var email_list=common.arrayList()
+    email_list.add('dade.dong@greaconsulting.com')
+    messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
 }
