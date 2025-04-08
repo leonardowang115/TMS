@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_cmbu_oversea_checkbook_search" title="对账单" titleCode="layout.tm_checkbook_search" use="lw-search-layout" query="tm_cmbu_oversea_checkbook_query" pageLayout="tm_cmbu_oversea_checkbook_page" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
     <toolbar use="lw-search-form">
+<!--
         <button title="一级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin1_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_cmbu_oversea_checkbook_search.refresh" >
             <attribute name="enabledJs">
                 <![CDATA[
@@ -26,6 +27,7 @@
                 <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
             </form>
         </button>
+-->
         <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_cmbu_oversea_checkbook_search.refresh" >
             <attribute name="enabledJs">
                 <![CDATA[

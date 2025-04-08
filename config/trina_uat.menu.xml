@@ -115,7 +115,7 @@
             <item title="支架补差费用审核" link="/l/tm_zj_settlementQuerySearch"/>
             <item title="运费对账单" link="/l/tm_zj_checkbookQuerySearch"/>
             <item title="国际对账单" link="/l/tm_zj_oversea_checkbookQuerySearch"/>
-            <item title="国内对账单" link="/l/tm_zj_checkbookQuerySearch"/>
+            <item title="国内对账单" link="/l/tm_zj_inland_checkbookQuerySearch"/>
         </menu>
         <menu title="承运商协同" icon="list" order="10">
             <item title="订舱委托" link="/l/tm_tbu_booking_order_search_for_carrier"/>
