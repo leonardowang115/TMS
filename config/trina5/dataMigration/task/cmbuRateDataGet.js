@@ -442,10 +442,10 @@ tasks.getCmbuRateLine4Datas2MiddleTable = function($, taskContext, args){
     +"rgc.update_date as update_date, "//update_date
     +"rgc.insert_user as insert_user, "//insert_user
     +"rgc.update_user as update_user, "//update_user
-    +"rgc.insert_user as insert_user, "
-    +"rgc.update_user as update_user, "
-    +"rgc.insert_date as insert_date, "
-    +"rgc.update_date as update_date, "
+    // +"rgc.insert_user as insert_user, "
+    // +"rgc.update_user as update_user, "
+    // +"rgc.insert_date as insert_date, "
+    // +"rgc.update_date as update_date, "
     +"rgc.domain_name as domain_name "
     +"from rate_geo_cost@otmoldprod rgc "
     +"left join rate_geo_cost_group@otmoldprod rgcg "

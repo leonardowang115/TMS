@@ -1553,10 +1553,3 @@ tasks.getCmbuShipmentLines4Datas = function($, taskContext, args){
 
   logmsg("===============getCmbuShipmentLines4Datas===============end============")
 }
-
-
-//处理四期CMBU运单事件
-tasks.handleCmbuShipmenteventsId = function($, taskContext, args){
-  logmsg("===============handleCmbuShipmenteventsId==============start===========")
-  logmsg("===============handleCmbuShipmenteventsId===============end============")
-}
