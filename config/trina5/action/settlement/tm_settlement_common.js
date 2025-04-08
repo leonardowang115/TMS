@@ -203,7 +203,7 @@ actions.tm_log_audit = function($,namespace,request,response){
                     updateCusNoList.add(rows[i].shipment_no);
                 }else {
                     rows[i].audit_status = "TRINA.SH_LOG_APPROVED";
-                    rows[i].settlement_stage = "TRINA.FIN1_AUDIT";
+                    rows[i].settlement_stage = "TRINA.PUR_AUDIT";
                     rows[i].log_audit_user = user;
                     rows[i].log_audit_date = nowdate;
                     updateFin1NoList.add(rows[i].shipment_no);
@@ -232,7 +232,7 @@ actions.tm_log_audit = function($,namespace,request,response){
         if (updateFin1NoList.length > 0) {
             $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",updateFin1NoList)
                 .set("audit_status", "TRINA.SH_LOG_APPROVED")
-                .set("settlement_stage", "TRINA.FIN1_AUDIT")
+                .set("settlement_stage", "TRINA.PUR_AUDIT")
                 .set("log_audit_user",user)
                 .set("log_audit_time",nowdate)
                 .update()
