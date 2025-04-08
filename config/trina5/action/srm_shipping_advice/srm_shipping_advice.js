@@ -1985,35 +1985,3 @@ actions.srm_cancel_create_order_base = function($, namespace, request, response)
 }  
 
 
-/**
-* srm发货通知-编辑页面修改
-* 描述: 根据编辑页面就行修改srm发货通知头上信息。
-*      1、生成预配车次之前可以编辑修改, 生成预配之后不允许修改。
-*      2、针对调拨业务,无预配信息，托盘发放之前可以调整，发放之后不能调整。
-* @param $
-* @auth hss 20241202
-*/
-actions.srm_shipping_advice_update = function($, namespace, request, response) {
-    logger.info("===================开始执行》srm编辑页面修改========================");
-    var actionData = request.body;
-    var row = request.body.aux;//获取编辑页面数据
-    var list = common.arrayList();
-     //查询srm发货通知下托盘是否已经预配载
-    var dataList =$.queryService.select("tm_srm_packing").eq("sale_notices_id", row.id).eq("order_type",row.order_type)
-                                                            .eq("business_type",row.business_type).findAll();
-    dataList.forEach(function(aux){
-        if(aux.business_type=="调拨业务" && aux.grant_status=="已发放"){
-             throw "发货通知存在托盘["+aux.pallet_number+"]已经发放的托盘，无法修改！"
-        }
-        if(aux.business_type!="调拨业务" && !common.isNullOrEmptyNew(aux.srm_shipment_id)){
-            throw "发货通知存在托盘["+aux.pallet_number+"]已经预配载，请先取消配载！"
-        }
-    })
-    delete row['business_type_label']; // 从map中排除a,剩余属性存入newMap
-    logger.info("row===="+common.toJson(row))
-    //更新发货通知
-   $.queryService.createUpdate("tm_srm_shipping_advice").set(row).eq("id", row.id).update();
-     //返回信息
-     response.code = "none";
-     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
-}

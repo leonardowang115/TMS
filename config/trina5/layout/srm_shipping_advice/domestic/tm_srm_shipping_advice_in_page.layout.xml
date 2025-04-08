@@ -1,15 +1,6 @@
 <layout name="tm_srm_shipping_advice_in_page" title="国内支架发货通知" titleCode="layout.tm_srm_shipping_advice_in_page" use="lw-page-layout" query="tm_srm_shipping_advice_query" searchLayout="tm_srm_shipping_advice_in_search" >
     <lw-toolbar>
-        <button use="lw-button" title="保存"   event="action"  action="srm_shipping_advice_update" checkRequired="true" afterActionEvent="tm_srm_shipping_advice_in_page.refresh">
-            <attribute name="auxJs">
-                <![CDATA[
-                console.log("1111")
-                        console.log($)
-                    var aux=$;
-                        aux
-                  ]]>
-            </attribute>
-        </button>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/tm_srm_shipping_advice_query/save" />
         <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
  <lw-tabs>
