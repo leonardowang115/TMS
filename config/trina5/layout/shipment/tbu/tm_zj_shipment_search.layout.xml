@@ -473,7 +473,13 @@
               ]]> 
             </attribute>
           <lw-form datasetName="acSetData">
-             <field colspan="20" name="ac_set" title="账套" labelWidth="90px"  use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_shipment_search.field.ac_set" />
+              <field name="ac_set" title="账套" use="lw-auto" api="md_clearing_company/auto" colspan="20" labelWidth="90px" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_shipment_search.field.ac_set" dynamic="true" selectionOnly="true">
+                        <attribute name="template"><![CDATA[${code!}]]></attribute>
+                        <attribute name="matchFields" value="code"/>
+                        <attribute name="copyFrom" value="code"></attribute>
+                        <attribute name="copyTo" value="ac_set"></attribute>
+                    </field>
+             <!-- <field colspan="20" name="ac_set" title="账套" labelWidth="90px"  use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_shipment_search.field.ac_set" /> -->
           </lw-form>
         </button>
             </toolbar>
