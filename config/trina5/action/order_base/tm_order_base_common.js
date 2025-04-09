@@ -1017,21 +1017,39 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
         }
     }
     //国际支架：提单文件上传,查询提单下的对应的所有运单,对其运单的查找出库单,进行发放wms签收数据。如果没有出库单,上传报错。
-    if(row.order_type =="国际" && row.execute_bu=="TBU"){
+    logger.info("row.order_type=="+row.order_type+"==execute_bu=="+row.execute_bu)
+    if(row.order_type.indexOf("国际")>=0 && row.execute_bu=="TBU"){
         var sendList =common.arrayList(); 
        //根据提单号查询拖车段运单信息
        var shipments=$.queryService.select("tm_shipment").in("bl_no",row.bl_no).eq("shipment_type","2").findAll()
-       shipments.forEach(function (aux) {
+       shipments.forEach(function (st) {
         //查询出库单信息
-        var podList=$.queryService.select("tm_tbu_order_pod_query").eq("shipment_no",aux.shipment_no).findAll()
-         if(podList.size()){
+        var podList=$.queryService.select("tm_tbu_order_pod_query").eq("shipment_no",st.shipment_no).findAll()
+         if(podList.size()==0){
              throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.pod_empty")
-
          }
-         podList.forEach(function (pd) {
-            sendList.add(pd);
-         })
-         logger.info("sendList=============="+sendList.size())
+         //循环获参数
+         for(var i=0; i<podList.size(); i++) { 
+            var pd= podList[i]
+            logger.info("aux.image_group====="+aux.image_group)
+             var auxMap =common.hashMap();
+                auxMap.time=$.now();
+                auxMap.sign_status="正常签收";//签收状态
+                auxMap.files=aux.image_group;//文件
+                auxMap.sign_qty= pd.pod_count;//签收等于回单数量
+               //判断数量相等，且
+               if(pd.sign_qty==pd.pod_count && pd.push_wms_flag=="1") {
+                   continue;
+               }
+              //调用公共签收方法
+            var retuenMap = common.tub_pod_common_signs($, pd, auxMap);     
+             //发送wms签收数据
+            if(retuenMap.data_source!='input'){
+                sendList.add(retuenMap)
+            }
+         }
+        
+       });
         //===发送签收数据====
         try{  
             if(sendList.size()>0){
@@ -1041,8 +1059,6 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
                 logger.info("整单签收错误信息："+e)
          }
               
-       });
-
     }  
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.success");
 }

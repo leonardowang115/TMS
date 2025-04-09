@@ -77,6 +77,14 @@ actions.sign_result_to_wms_ac = function($, namespace, request, response) {
   var queryService = $.getQueryService()
   var actionData = request.body;
   var rows = actionData.selectedRows;
+  var sendList =common.arrayList();
   //===循环处理车次信息====
-  common.sign_result_to_wms($, rows, "I");
+  rows.forEach(function (row) {   
+     //发送wms签收数据
+    if(row.data_source!='input'){
+        sendList.add(row)
+    }
+ })
+  common.sign_result_to_wms($, sendList, "I", "整单签收", common.arrayList());
+  
 }

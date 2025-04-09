@@ -12,51 +12,51 @@ actions.tbu_pod_all_sign = function($, namespace, request, response) {
     var sign = actionData.aux;//获取弹出框数据
     var aux= sign.signDate
   var sendList =common.arrayList();
- 
     //===循环增加处理记录====
     rows.forEach(function(row){
         //如果状态等于处理驳回
         if(row.sign_status =="正常签收" || row.sign_status =="异常签收"){
-            var args= [row.pod_no];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_all_sign.sign", args, "默认内容"); 
-        }
-        if (common.isNullOrEmptyNew(aux.files)) {
-          throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.file")
-       } 
-        //var map=common.hashMap();
-        //处理时间为空，则为当前时间
-        if(aux.time==null || aux.time==''){
-          row.put("sign_time",$.now());
-        }else{
-          row.put("sign_time",aux.time) 
-        }
-        logger.info("aux.sign_status===="+aux.sign_status)
-        row.put("sign_qty",aux.sign_qty);//签收数量
-        row.put("sign_status",aux.sign_status);//签收状态
-        row.put("sign_remark",aux.remark);//备注
-        row.put("image_group",aux.files);//文件
-        
-        if(!common.isNullOrEmptyNew(aux.files)){
-          row.put("pod_status","uploaded");//回单状态-已上传
-        }
-        //====更新明细========
-        var detaileD=$.queryService.select("tm_loading_result_line").eq("lw_pod_id",row.id).findAll()
-        detaileD.forEach(function(aux){
-           $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",aux.qty).eq("id",aux.id).update();
-        })
+          var args= [row.pod_no];
+          throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_all_sign.sign", args, "默认内容"); 
+      }
+      if (common.isNullOrEmptyNew(aux.files)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.file")
+     } 
+      //var map=common.hashMap();
+      //处理时间为空，则为当前时间
+      if(aux.time==null || aux.time==''){
+        row.put("sign_time",$.now());
+      }else{
+        row.put("sign_time",aux.time) 
+      }
+      logger.info("aux.sign_status===="+aux.sign_status)
+      row.put("sign_qty",aux.sign_qty);//签收数量
+      row.put("sign_status",aux.sign_status);//签收状态
+      row.put("sign_remark",aux.remark);//备注
+      row.put("image_group",aux.files);//文件
+      
+      if(!common.isNullOrEmptyNew(aux.files)){
+        row.put("pod_status","uploaded");//回单状态-已上传
+      }
+      //====更新明细========
+      var detaileD=$.queryService.select("tm_loading_result_line").eq("lw_pod_id",row.id).findAll()
+      detaileD.forEach(function(aux){
+         $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",aux.qty).eq("id",aux.id).update();
+      })
 
-        //因createUpdate不能触发事件,必须使用update
-        $.queryService.update("tm_lw_pod", row);
-        //发送wms签收数据
-       if(row.data_source!='input'){
-          sendList.add(row)
-       }
-        
-        //====记录签收记录=========
-        row.put("pod_id",row.id);
-        row.put("event_qty",aux.sign_qty);
-        common.tbu_sign_event_log ($, row, "整单签收", common.arrayList());
+      //因createUpdate不能触发事件,必须使用update
+      $.queryService.update("tm_lw_pod", row);
+      //发送wms签收数据
+     if(row.data_source!='input'){
+        sendList.add(row)
+     }
+      
+      //====记录签收记录=========
+      row.put("pod_id",row.id);
+      row.put("event_qty",aux.sign_qty);
+      common.tbu_sign_event_log ($, row, "整单签收", common.arrayList());
     });
+   
     //===发送签收数据====
     try{  
       if(sendList.size()>0){
@@ -389,14 +389,40 @@ actions.tm_lw_pod_tub_confirm = function($,namespace, request, response) {
   var rows = request.body.selectedRows;
   //调用确认公共方法
   common.tub_pod_common_confirm($, rows);
-
-  //运单也进行确认
-  /*if(shipemnt_id_list.size()>0){
-      common.tm_generate_settlement($,rows[0].execute_bu,shipemnt_id_list)
-  }*/
 }
 
+//整单签收公共方法: rows回单list
+common.tub_pod_common_signs = function($, row, aux) {
+        //处理时间为空，则为当前时间
+        if(aux.time==null || aux.time==''){
+          row.put("sign_time",$.now());
+        }else{
+          row.put("sign_time",aux.time) 
+        }
+        logger.info("aux.sign_status===="+aux.sign_status)
+        row.put("sign_qty",aux.sign_qty);//签收数量
+        row.put("sign_status",aux.sign_status);//签收状态
+        row.put("sign_remark",aux.remark);//备注
+        row.put("image_group",aux.files);//文件
+        
+        if(!common.isNullOrEmptyNew(aux.files)){
+          row.put("pod_status","uploaded");//回单状态-已上传
+        }
+        //====更新明细========
+        var detaileD=$.queryService.select("tm_loading_result_line").eq("lw_pod_id",row.id).findAll()
+        detaileD.forEach(function(aux){
+          $.queryService.createUpdate("tm_loading_result_line").set("sign_qty",aux.qty).eq("id",aux.id).update();
+        })
 
+        //因createUpdate不能触发事件,必须使用update
+        $.queryService.update("tm_lw_pod", row);     
+        //====记录签收记录=========
+        row.put("pod_id",row.id);
+        row.put("event_qty",aux.sign_qty);
+        common.tbu_sign_event_log ($, row, "整单签收", common.arrayList());
+    
+    return row; 
+}
 
 //回单确认公共方法
 common.tub_pod_common_confirm = function($, podList) {
