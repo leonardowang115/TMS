@@ -167,16 +167,16 @@ httpHandlers.get_eu_shipment = {
                 insert_list.add(map)
             }else{
                 //表示需要删除
-                var sp_list=$.queryService.select("tm_shipment").eq("shipment_no",row.SHIPMENT_XID).findAll("id")
+                var sp_list=$.queryService.select("tm_trina4_shipment").eq("shipment_no",row.SHIPMENT_XID).findAll("id")
                 if (sp_list.size()>0){
-                    $.queryService.delete("tm_shipment").eq("shipment_no",row.SHIPMENT_XID).execute();
+                    $.queryService.delete("tm_trina4_shipment").eq("shipment_no",row.SHIPMENT_XID).execute();
                 }
             }
         })
         logmsg("========插入数量为"+insert_list.length)
         logmsg("========插入数据为"+common.toJson(insert_list))
         if (insert_list.length){
-            $.queryService.batchInsert("tm_shipment", insert_list);
+            $.queryService.batchInsert("tm_trina4_shipment", insert_list);
         }
         //定义返回数据参数
         respData.put("Result",'200');
@@ -229,7 +229,7 @@ httpHandlers.get_old_lw_pod = {
         })
         logmsg("========插入pod数量为"+insert_list.length)
         if (insert_list.length){
-           $.queryService.batchInsert("tm_lw_pod", insert_list);
+           $.queryService.batchInsert("tm_trina4_lw_pod", insert_list);
         }
         //定义返回数据参数
         respData.put("Result",'200');
@@ -375,7 +375,7 @@ httpHandlers.get_shipment_loadbox = {
         })
         logmsg("========插入装箱明细数量为"+insert_list.length)
         if (insert_list.length){
-            $.queryService.batchInsert("tm_shipment_loadbox", insert_list);
+            $.queryService.batchInsert("tm_trina4_shipment_loadbox", insert_list);
         }
         //定义返回数据参数
         respData.put("Result",'200');
