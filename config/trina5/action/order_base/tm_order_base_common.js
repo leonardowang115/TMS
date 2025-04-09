@@ -3305,7 +3305,6 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("lwh_per_pallets",tmOrderBaseDataBase.lwh_per_pallets);//单拖长宽高-支架
   order_release_map.put("vehicle_demand",tmOrderBaseDataBase.vehicle_demand);//车辆需求数-支架
   order_release_map.put("project_manager",tmOrderBaseDataBase.project_manager);//项目经理
-  order_release_map.put("module_type",tmOrderBaseDataBase.module_type);//产品型号-支架
   order_release_map.put("country_code",tmOrderBaseDataBase.country_code);//国家代码？-支架
   order_release_map.put("country_name",tmOrderBaseDataBase.country_name);//国家名称？-支架
   order_release_map.put("m_etd",tmOrderBaseDataBase.etd);//母船预计开船时间
