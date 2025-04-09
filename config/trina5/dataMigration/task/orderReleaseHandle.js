@@ -122,7 +122,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
         continue;
       }else {
         tmOrderReleaseInsertMap.put("equipment_id", equipmentDataMap.get(equipment));
-        tmOrderReleaseInsertMap.put("equipment_group", equipment);
+        tmOrderReleaseInsertMap.put("equipment", equipment);
       }
     }
 
@@ -248,7 +248,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     tmOrderReleaseInsertMap.put("volume", selectDatas[i].total_gross_volume);//货物总体积
     tmOrderReleaseInsertMap.put("vehicle_demand", selectDatas[i].vehicle_demand);//车辆需求数
     tmOrderReleaseInsertMap.put("order_remark", selectDatas[i].remark);//订单备注
-    tmOrderReleaseInsertMap.put("project_manager", selectDatas[i].project_manager);//项目经理
+    tmOrderReleaseInsertMap.put("project_manager", (!common.isNullOrEmpty(selectDatas[i].project_manager) ? selectDatas[i].project_manager.replace("TRINA","DEFAULT") : null));//项目经理
     tmOrderReleaseInsertMap.put("module_type", selectDatas[i].module_type);//产品型号
     tmOrderReleaseInsertMap.put("inco_term", selectDatas[i].inco_term_gid);//贸易条款
     tmOrderReleaseInsertMap.put("country_code", selectDatas[i].country_code);//国家代码
@@ -517,7 +517,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
           continue;
         }else {
           insertDataMap.put("equipment_id", equipmentDataMap.get(equipment));
-          insertDataMap.put("equipment_group", equipment);
+          insertDataMap.put("equipment", equipment);
         }
       }
 
@@ -629,8 +629,8 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
       insertDataMap.put("qty", selectDatas[i].total_item_package_count);//总片数
       insertDataMap.put("bulk_plan_gid", selectDatas[i].bulk_plan_gid);//批量调度任务号
       insertDataMap.put("pallets", selectDatas[i].total_ship_unit_count);//Number of ship units on this order.
-      insertDataMap.put("confirm_status", selectDatas[i].user_defined1_icon_gid);//Can store a user-defined icon that will appear within the user interface to help visually identify attributes of the order release.去除[TRINA.OR_]
-      insertDataMap.put("dispatch_status", selectDatas[i].user_defined2_icon_gid);//Can store a user-defined icon that will appear within the user interface to help visually identify attributes of the order release.去除[TRINA.]
+      insertDataMap.put("confirm_status", selectDatas[i].user_defined1_icon_gid.replace("TRINA.OR_",""));//Can store a user-defined icon that will appear within the user interface to help visually identify attributes of the order release.去除[TRINA.OR_]
+      insertDataMap.put("dispatch_status", selectDatas[i].user_defined2_icon_gid.replace("TRINA.",""));//Can store a user-defined icon that will appear within the user interface to help visually identify attributes of the order release.去除[TRINA.]
       insertDataMap.put("inco_term", selectDatas[i].inco_term_gid);//贸易条款
       insertDataMap.put("shipowner", selectDatas[i].inspection_number);//查询船公司基础数据[CODE]，获取对应ID
       insertDataMap.put("f_vsl_voy", selectDatas[i].loc_number);//驳船船名航次

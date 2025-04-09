@@ -135,9 +135,9 @@ tasks.getTbuInlandRate4Datas = function($, taskContext, args){
   $.queryService.batchInsert("tm_basic_rate", mdBasicRateInsertList);
 
   //更新时间
-  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国内陆运费率' and execute_bu = 'TBU'"
-  logmsg("===========updateDateSql============" + updateDateSql);
-  $.queryService.jdbcTemplate.update(updateDateSql);
+  // var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国内陆运费率' and execute_bu = 'TBU'"
+  // logmsg("===========updateDateSql============" + updateDateSql);
+  // $.queryService.jdbcTemplate.update(updateDateSql);
   logmsg("===============getTbuInlandRate4Datas===============end===========")
 }
 
@@ -390,9 +390,9 @@ tasks.getTbuOverseaInlandRate4Datas = function($, taskContext, args){
   $.queryService.batchInsert("tm_basic_rate", mdBasicRateInsertList);
 
   //更新时间
-  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国际拖车费率' and execute_bu = 'TBU'"
-  logmsg("===========updateDateSql============" + updateDateSql);
-  $.queryService.jdbcTemplate.update(updateDateSql);
+  // var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国际拖车费率' and execute_bu = 'TBU'"
+  // logmsg("===========updateDateSql============" + updateDateSql);
+  // $.queryService.jdbcTemplate.update(updateDateSql);
   logmsg("===============getTbuOverseaInlandRate4Datas===============end===========")
 }
 
@@ -646,9 +646,9 @@ tasks.getTbuLocalChargeRate4Datas = function($, taskContext, args){
   $.queryService.batchInsert("tm_basic_rate", mdBasicRateInsertList);
 
   //更新时间
-  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国际起运港港杂费' and execute_bu = 'TBU'"
-  logmsg("===========updateDateSql============" + updateDateSql);
-  $.queryService.jdbcTemplate.update(updateDateSql);
+  // var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国际起运港港杂费' and execute_bu = 'TBU'"
+  // logmsg("===========updateDateSql============" + updateDateSql);
+  // $.queryService.jdbcTemplate.update(updateDateSql);
   logmsg("===============getTbuLocalChargeRate4Datas===============end===========")
 }
 
@@ -900,9 +900,9 @@ tasks.getTbuOverseaRate4Datas = function($, taskContext, args){
   $.queryService.batchInsert("tm_basic_rate", mdBasicRateInsertList);
 
   //更新时间
-  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国际运费(海、陆、空)' and execute_bu = 'TBU'"
-  logmsg("===========updateDateSql============" + updateDateSql);
-  $.queryService.jdbcTemplate.update(updateDateSql);
+  // var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国际运费(海、陆、空)' and execute_bu = 'TBU'"
+  // logmsg("===========updateDateSql============" + updateDateSql);
+  // $.queryService.jdbcTemplate.update(updateDateSql);
   logmsg("===============getTbuOverseaRate4Datas===============end===========")
 }
 

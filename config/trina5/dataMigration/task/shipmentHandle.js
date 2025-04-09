@@ -130,7 +130,7 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
         continue;
       }else {
         tmShipmentInsertMap.put("equipment_id", equipmentDataMap.get(equipment));
-        tmShipmentInsertMap.put("equipment_group", equipment);
+        tmShipmentInsertMap.put("equipment", equipment);
       }
     }
 
@@ -221,10 +221,10 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
     tmShipmentInsertMap.put("order_no", selectDatas[i].order_no);//订单号
     tmShipmentInsertMap.put("shipment_no", selectDatas[i].shipment_xid);//支架运单XID
     tmShipmentInsertMap.put("confirm_status", selectDatas[i].user_defined1_icon_gid);//确认状态去除[TRINA.]
-    tmShipmentInsertMap.put("log_confirm_user", selectDatas[i].user_defined1_user);//物流确认人[TRINA]→[DEFAULT]
+    tmShipmentInsertMap.put("log_confirm_user", (!common.isNullOrEmpty(selectDatas[i].user_defined1_user) ? selectDatas[i].user_defined1_user.replace("TRINA","DEFAULT") : null));//物流确认人[TRINA]→[DEFAULT]
     tmShipmentInsertMap.put("log_confirm_time", selectDatas[i].user_defined1_time);//物流确认时间
     tmShipmentInsertMap.put("opr_confirm_status", selectDatas[i].user_defined2_icon_gid);//确认状态2去除[TRINA.]
-    tmShipmentInsertMap.put("opr_confirm_user", selectDatas[i].user_defined2_user);//项目经理/运营确认人[TRINA]→[DEFAULT]
+    tmShipmentInsertMap.put("opr_confirm_user", (!common.isNullOrEmpty(selectDatas[i].user_defined2_user) ? selectDatas[i].user_defined2_user.replace("TRINA","DEFAULT") : null));//项目经理/运营确认人[TRINA]→[DEFAULT]
     tmShipmentInsertMap.put("opr_confirm_time", selectDatas[i].user_defined2_time);//项目经理/运营确认时间
     tmShipmentInsertMap.put("current_node", selectDatas[i].current_node);//当前节点
     tmShipmentInsertMap.put("channel", selectDatas[i].channel);//销售类型
@@ -315,7 +315,7 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
     tmShipmentInsertMap.put("audit_status", selectDatas[i].user_defined4_icon_gid.replace("TRINA.",""));//审批状态
     tmShipmentInsertMap.put("settlement_stage", selectDatas[i].user_defined6_icon_gid.replace("TRINA.",""));//结算单处理阶段
     tmShipmentInsertMap.put("complete_status", selectDatas[i].user_defined3_icon_gid.replace("TRINA.BS_",""));//运单完成状态
-    tmShipmentInsertMap.put("project_manager", selectDatas[i].project_manager);//项目经理
+    tmShipmentInsertMap.put("project_manager", (!common.isNullOrEmpty(selectDatas[i].project_manager) ? selectDatas[i].project_manager.replace("TRINA","DEFAULT") : null));//项目经理
     tmShipmentInsertMap.put("econometric_factor", selectDatas[i].econometric_factor);//计量因子
     tmShipmentInsertMap.put("is_rate_bs", (selectDatas[i].is_rate_bs == '1' ? '1' : null));//是否按票计费单据
     tmShipmentInsertMap.put("seller", selectDatas[i].seller);//卖方
@@ -841,7 +841,7 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
           continue;
         }else {
           insertDataMap.put("equipment_id", equipmentDataMap.get(equipment));
-          insertDataMap.put("equipment_group", equipment);
+          insertDataMap.put("equipment", equipment);
         }
       }
 
@@ -1286,7 +1286,7 @@ tasks.getCmbuShipmentLines4Datas = function($, taskContext, args){
   var productDataSql = "select * from tri_md_product";
   logmsg("=========productDataSql=========" + productDataSql)
   var productDataList = $.queryService.jdbcTemplate.queryForList(productDataSql);
-  var productDataList = $.queryService.select("md_product").findAll();
+  // var productDataList = $.queryService.select("md_product").findAll();
   var productDataMap = common.hashMap();
   for (var i = 0; i < productDataList.length; i++) {
     productDataMap.put(productDataList[i].code, productDataList[i]);

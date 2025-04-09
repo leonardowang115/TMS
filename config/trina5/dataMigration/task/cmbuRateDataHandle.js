@@ -283,7 +283,7 @@ tasks.getCmbuInlandRate4DatasFromMiddle = function($, taskContext, args){
   }
 
   //更新时间
-  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国内陆运费率' and execute_bu = 'CMBU'"
+  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+2/3,expiration_date=expiration_date+2/3 where rate_name = '国内陆运费率' and execute_bu = 'CMBU'"
   logmsg("===========updateDateSql============" + updateDateSql);
   $.queryService.jdbcTemplate.update(updateDateSql);
   logmsg("===============getCmbuInlandRate4DatasFromMiddle===============end============")
@@ -594,11 +594,11 @@ tasks.getCmbuOverSeaInlandRate4DatasFromMiddle = function($, taskContext, args){
   }
 
   //更新时间
-  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国际拖车费率' and execute_bu = 'CMBU'"
+  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+2/3,expiration_date=expiration_date+2/3 where rate_name = '国际拖车费率' and execute_bu = 'CMBU'"
   logmsg("===========updateDateSql============" + updateDateSql);
   $.queryService.jdbcTemplate.update(updateDateSql);
 
-  var updateDateSql2 = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国际起运港港杂费' and execute_bu = 'CMBU'"
+  var updateDateSql2 = "update tri_tm_basic_rate set effective_date=effective_date+2/3,expiration_date=expiration_date+2/3 where rate_name = '国际起运港港杂费' and execute_bu = 'CMBU'"
   logmsg("===========updateDateSql2============" + updateDateSql2);
   $.queryService.jdbcTemplate.update(updateDateSql2);
   logmsg("===============getCmbuOverSeaInlandRate4DatasFromMiddle===============end============")
@@ -886,7 +886,7 @@ tasks.getCmbuOverSeaRate4DatasFromMiddle = function($, taskContext, args){
   }
 
   //更新时间
-  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+1/3,expiration_date=expiration_date+1/3 where rate_name = '国际运费(海、陆、空)' and execute_bu = 'CMBU'"
+  var updateDateSql = "update tri_tm_basic_rate set effective_date=effective_date+2/3,expiration_date=expiration_date+2/3 where rate_name = '国际运费(海、陆、空)' and execute_bu = 'CMBU'"
   logmsg("===========updateDateSql============" + updateDateSql);
   $.queryService.jdbcTemplate.update(updateDateSql);
   logmsg("===============getCmbuOverSeaRate4DatasFromMiddle===============end============")
