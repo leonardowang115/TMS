@@ -137,17 +137,17 @@ actions.tm_log_audit = function($,namespace,request,response){
     var reject_no_list = common.arrayList();
     var execute_bu=rows[0].execute_bu
     var shipment_no_ist = common.arrayList();
-    var inlandIdList = common.arrayList();
+    var settlement_id_list = common.arrayList();
     var overseaIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
         remark = _isNullOrEmpty(remark) ? remark : (user1+':'+remark);
         rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
         shipment_no_ist.add(rows[i].shipment_no);
-        if (rows[i].order_type == '国内支架') {
-            inlandIdList.add(rows[i].id)
+        if (rows[i].order_type.indexOf("国内")>=0) {
         }else {
             overseaIdList.add(rows[i].id)
         }
+        settlement_id_list.add(rows[i].id)
         if (status==1){
             //审核通过
             rows[i].audit_status = "TRINA.SH_LOG_APPROVED";
@@ -155,6 +155,18 @@ actions.tm_log_audit = function($,namespace,request,response){
             rows[i].log_audit_user = user;
             rows[i].log_audit_date = nowdate;
             updateCusNoList.add(rows[i].shipment_no);
+            var cost_share_list=$.queryService.select("tm_settlement_cost_share").eq("settlement_id",rows[i].id).findAll()
+            if(cost_share_list.size()<=0){
+                throw rows[i].shipment_no+'还没有生成分摊结果,请检查'
+            }else{
+                cost_share_list.forEach(function (cost_share){
+                    if(common.isNullOrEmpty(cost_share.clearing_company)){
+                        throw rows[i].shipment_no+'存在没有结算公司的分摊结果,请检查'
+                    }else if(common.isNullOrEmpty(cost_share.cost_center)){
+                        throw rows[i].shipment_no+'存在没有成本中心的分摊结果,请检查'
+                    }
+                })
+            }
         }else{
             // 3、审批驳回
             if (remark == null || remark == '' || remark == undefined) {
