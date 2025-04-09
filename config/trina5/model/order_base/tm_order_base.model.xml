@@ -140,7 +140,7 @@
         <string length="200" name="equipment_id" titleCode="model.tm_order_base.equipment_id" nullable="true" primaryKey="false" verboseName="运输工具ID"/>
         <string length="200" name="equipment_group" titleCode="model.tm_order_base.equipment_group" nullable="true" primaryKey="false" verboseName="车型厢型"/>
         <string length="200" name="booking_no" titleCode="model.tm_order_base.booking_no" nullable="true" primaryKey="false" verboseName="托书号/订舱号"/>
-        <choice choicesCategory="报价形式" decimalPlaces="0" length="150" name="quotation_form" titleCode="model.tm_order_base.quotation_form" nullable="true" primaryKey="false" verboseName="报价形式"/>
+        <choice choicesCategory="quotation_form" decimalPlaces="0" length="150" name="quotation_form" titleCode="model.tm_order_base.quotation_form" nullable="true" primaryKey="false" verboseName="报价形式"/>
         <choice choicesCategory="multimodal_transport" decimalPlaces="0" length="150" name="multimodal_transport" titleCode="model.tm_order_base.multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
         <string length="200" name="transifer_location_id" titleCode="model.tm_order_base.transifer_location_id" nullable="true" primaryKey="false" verboseName="多式联运中转地ID"/>
         <string length="200" name="transifer_location" titleCode="model.tm_order_base.transifer_location" nullable="true" primaryKey="false" verboseName="多式联运中转地"/>
