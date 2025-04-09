@@ -746,7 +746,10 @@ tasks.getCmbuOrderReleaseLines4Datas = function($, taskContext, args){
   checkLocDataMap = common.getMdLocationDataFrom4Sys($, locNameList);
 
   //预获取物料基础数据
-  var productDataList = $.queryService.select("md_product").findAll();
+  var productDataSql = "select * from tri_md_product";
+  logmsg("=========productDataSql=========" + productDataSql)
+  var productDataList = $.queryService.jdbcTemplate.queryForList(productDataSql);
+  // var productDataList = $.queryService.select("md_product").findAll();
   var productDataMap = common.hashMap();
   for (var i = 0; i < productDataList.length; i++) {
     productDataMap.put(productDataList[i].code, productDataList[i]);
