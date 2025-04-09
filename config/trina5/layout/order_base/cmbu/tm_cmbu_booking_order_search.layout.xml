@@ -107,6 +107,7 @@
         <field use="lw-list-label" width="100" name="portofl__name" title="起运港" />
         <field use="lw-list-label" width="100" name="portofd__name" title="目的港" />
         <field use="lw-list-label" width="100" name="saler" title="销售员"/>
+        <field use="lw-list-label" width="80" name="total_mw" title="兆瓦数"/>
         <field use="lw-list-label" width="80" name="power" title="总功率"/>
         <field use="lw-list-label" width="100" name="qty" title="总片数"/>
         <field use="lw-list-label" width="100" name="current_node_label" title="当前节点"/>

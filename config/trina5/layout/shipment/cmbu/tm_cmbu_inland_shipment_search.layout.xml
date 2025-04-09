@@ -687,6 +687,7 @@
         <field use="lw-list-label" width="120" name="equipment" title="运输工具"/>
         <field use="lw-list-label" width="120" name="bl_no" title="委托书号"/>
         <field use="lw-list-label" width="150" name="send_email_date" title="委托书发送时间" type="datetime"/>
+        <field use="lw-list-label" width="120" name="is_outgoing_label" title="WMS是否出库"/>
         <field use="lw-list-label" width="150" name="delivery_time" title="货好时间" type="datetime"/>
         <field use="lw-list-number" width="80" name="pallets" title="总托数" autoSave="true" />
         <field use="lw-list-number" width="80" name="qty" title="总片数" autoSave="true"/>
