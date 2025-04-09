@@ -103,9 +103,9 @@ httpHandlers.customer_basic= {
                  contactMap.put("party_id",customerId);//客户
                  contactMap.put("party_code",CcustomerCode);
                  contactMap.put("party_name",CcustomerName);
-                 contactMap.put("data_source","ERP");
+                 contactMap.put("data_source","MDM");
              //====删除参与者联系人数据，在重新新增。
-            $.queryService.delete('md_party_contact_query').eq("party_code",CcustomerCode).eq("data_source","ERP").execute();
+            $.queryService.delete('md_party_contact_query').eq("party_code",CcustomerCode).eq("data_source","MDM").execute();
 
              //判断是否更新
              if(!common.isNullOrEmptyNew(Cattr3) || !common.isNullOrEmptyNew(Cattr2)){
