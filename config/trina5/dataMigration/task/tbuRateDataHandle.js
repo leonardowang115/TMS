@@ -117,7 +117,7 @@ tasks.getTbuInlandRate4Datas = function($, taskContext, args){
     mdBasicRateInsertMap.put("goods_description", selectDatas[i].goods_description);//货物说明
     mdBasicRateInsertMap.put("goods_unit", selectDatas[i].goods_unit);//单位
     mdBasicRateInsertMap.put("number", selectDatas[i].number);//需求数量
-    mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_description);//报价说明
+    mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_escription);//报价说明
     mdBasicRateInsertMap.put("remark", selectDatas[i].remark);//备注
     mdBasicRateInsertMap.put("execute_bu", "TBU");//执行BU(事业部)
     mdBasicRateInsertMap.put("rate_name", "国内陆运费率");//费率大类
@@ -371,7 +371,7 @@ tasks.getTbuOverseaInlandRate4Datas = function($, taskContext, args){
     mdBasicRateInsertMap.put("goods_description", selectDatas[i].goods_description);//货物说明
     mdBasicRateInsertMap.put("goods_unit", selectDatas[i].goods_unit);//单位
     mdBasicRateInsertMap.put("number", selectDatas[i].number);//需求数量
-    mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_description);//报价说明
+    mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_escription);//报价说明
     mdBasicRateInsertMap.put("remark", selectDatas[i].remark);//备注
     mdBasicRateInsertMap.put("multimodal_transport", multimodal_transport);//多式联运
     mdBasicRateInsertMap.put("execute_bu", "TBU");//执行BU(事业部)
@@ -628,7 +628,7 @@ tasks.getTbuLocalChargeRate4Datas = function($, taskContext, args){
     mdBasicRateInsertMap.put("goods_description", selectDatas[i].goods_description);//货物说明
     mdBasicRateInsertMap.put("goods_unit", selectDatas[i].goods_unit);//单位
     mdBasicRateInsertMap.put("number", selectDatas[i].number);//需求数量
-    mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_description);//报价说明
+    mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_escription);//报价说明
     mdBasicRateInsertMap.put("remark", selectDatas[i].remark);//备注
     mdBasicRateInsertMap.put("execute_bu", "TBU");//执行BU(事业部)
     mdBasicRateInsertMap.put("rate_name", "国际起运港港杂费");//费率大类
@@ -882,7 +882,7 @@ tasks.getTbuOverseaRate4Datas = function($, taskContext, args){
     mdBasicRateInsertMap.put("goods_description", selectDatas[i].goods_description);//货物说明
     mdBasicRateInsertMap.put("goods_unit", selectDatas[i].goods_unit);//单位
     mdBasicRateInsertMap.put("number", selectDatas[i].number);//需求数量
-    mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_description);//报价说明
+    mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_escription);//报价说明
     mdBasicRateInsertMap.put("remark", selectDatas[i].remark);//备注
     mdBasicRateInsertMap.put("execute_bu", "TBU");//执行BU(事业部)
     mdBasicRateInsertMap.put("rate_name", "国际运费(海、陆、空)");//费率大类
@@ -1161,7 +1161,7 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
         mdBasicRateInsertMap.put("goods_description", selectDatas[i].goods_description);//货物说明
         mdBasicRateInsertMap.put("goods_unit", selectDatas[i].goods_unit);//单位
         mdBasicRateInsertMap.put("number", selectDatas[i].number);//需求数量
-        mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_description);//报价说明
+        mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_escription);//报价说明
         mdBasicRateInsertMap.put("remark", selectDatas[i].remark);//备注
         mdBasicRateInsertMap.put("multimodal_transport", "road");//多式联运-空运、拼柜直接全称陆运
         mdBasicRateInsertMap.put("execute_bu", "TBU");//执行BU(事业部)
@@ -1286,7 +1286,7 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
         mdBasicRateInsertMap.put("goods_description", selectDatas[i].goods_description);//货物说明
         mdBasicRateInsertMap.put("goods_unit", selectDatas[i].goods_unit);//单位
         mdBasicRateInsertMap.put("number", selectDatas[i].number);//需求数量
-        mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_description);//报价说明
+        mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_escription);//报价说明
         mdBasicRateInsertMap.put("remark", selectDatas[i].remark);//备注
         mdBasicRateInsertMap.put("execute_bu", "TBU");//执行BU(事业部)
         mdBasicRateInsertMap.put("rate_name", "国际起运港港杂费");//费率大类
@@ -1399,7 +1399,7 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
         mdBasicRateInsertMap.put("goods_description", selectDatas[i].goods_description);//货物说明
         mdBasicRateInsertMap.put("goods_unit", selectDatas[i].goods_unit);//单位
         mdBasicRateInsertMap.put("number", selectDatas[i].number);//需求数量
-        mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_description);//报价说明
+        mdBasicRateInsertMap.put("quotation_description", selectDatas[i].quotation_escription);//报价说明
         mdBasicRateInsertMap.put("remark", selectDatas[i].remark);//备注
         mdBasicRateInsertMap.put("execute_bu", "TBU");//执行BU(事业部)
         mdBasicRateInsertMap.put("rate_name", "国际目的港费用");//费率大类

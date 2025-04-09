@@ -204,6 +204,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     }
 
     tmOrderReleaseInsertMap.put("or_generate_source", "input");//运输订单生成来源
+    tmOrderReleaseInsertMap.put("data_source", "TMS4");//数据来源
     tmOrderReleaseInsertMap.put("order_no", selectDatas[i].order_release_xid);//支架运输订单XID
     tmOrderReleaseInsertMap.put("channel", selectDatas[i].channel);//销售类型
     tmOrderReleaseInsertMap.put("clearing_company", selectDatas[i].clearing_company);//天合结算公司
@@ -606,6 +607,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
         }
       }
       insertDataMap.put("or_generate_source", or_generate_source);//运输订单生成来源
+      insertDataMap.put("data_source", "TMS4");//数据来源
       insertDataMap.put("order_no", selectDatas[i].order_release_xid);//订单号
       if (!common.isNullOrEmpty(selectDatas[i].attribute10) && selectDatas[i].attribute10.indexOf("RMA")>=0) {
         insertDataMap.put("business_type", "RMA业务");//业务类型
@@ -660,7 +662,14 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
       insertDataMap.put("qty", selectDatas[i].attribute_number1);//总片数
       insertDataMap.put("power", selectDatas[i].attribute_number2*1000000);//总功率
       insertDataMap.put("total_mw", selectDatas[i].attribute_number2);//总兆瓦数据为兆瓦数
-      insertDataMap.put("quotation_form", selectDatas[i].attribute_number3);//报价方式
+
+      var quotation_form = selectDatas[i].attribute_number3 == 'null' ? null : selectDatas[i].attribute_number3;
+      if (quotation_form == '4') {
+        quotation_form = '6'
+      }else if (quotation_form == '5') {
+        quotation_form = '7'
+      }
+      insertDataMap.put("quotation_form", quotation_form);//报价方式(1-招标/2-询价/3-约价/4-大表格/5-指代/14/空)
       insertDataMap.put("transport_mode", selectDatas[i].attribute_number5);//运输方式
       insertDataMap.put("arrange_date", selectDatas[i].attribute_date1);//放货时间
       insertDataMap.put("f_etd", selectDatas[i].attribute_date2);//f_etd

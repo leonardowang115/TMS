@@ -1018,18 +1018,12 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("hq", selectDatas[i].attribute20);//HQ
 
       var quotation_form = selectDatas[i].attribute_number3 == 'null' ? null : selectDatas[i].attribute_number3;
-      if (quotation_form == '1') {
-        quotation_form = '招标'
-      }else if (quotation_form == '2') {
-        quotation_form = '询价'
-      }else if (quotation_form == '3') {
-        quotation_form = '约价'
-      }else if (quotation_form == '4') {
-        quotation_form = '大表格'
+      if (quotation_form == '4') {
+        quotation_form = '6'
       }else if (quotation_form == '5') {
-        quotation_form = '指代'
+        quotation_form = '7'
       }
-      insertDataMap.put("quotation_form", quotation_form);//报价方式（1/2/3/4/5/14/空)
+      insertDataMap.put("quotation_form", quotation_form);//报价方式(1-招标/2-询价/3-约价/4-大表格/5-指代/14/空)
 
 
       // 运输段类型(1/2/3/4/空)
