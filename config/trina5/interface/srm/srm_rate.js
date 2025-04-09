@@ -120,6 +120,8 @@ httpHandlers.srm_to_tms_rate= {
             if(row.quotationForm=="物流招标"){quotationForm="1"}
             else if(row.quotationForm=="物流询价"){quotationForm="2"}
             else if(row.quotationForm=="物流竞价"){quotationForm="6"}
+            else if(row.quotationForm=="船约"){quotationForm="3"}
+            else if(row.quotationForm=="商务谈判"){quotationForm="7"}
             gkMap.put("quotation_form",quotationForm);//报价方式
             gkMap.put("multimodal_transport",common.isNullOrEmptyNew(row.multimodalTransport)==true?"":row.multimodalTransport);//多式联运
             gkMap.put("source_location_id",common.isNullOrEmptyNew(row.sourceLocationId)==true?"":row.sourceLocationId);//始发地ID
