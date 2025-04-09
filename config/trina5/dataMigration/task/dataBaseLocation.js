@@ -220,7 +220,7 @@ tasks.getLocationPortFrom4Datas = function($, taskContext, args){
                             +"and loc.location_name not in "
                                   +"(select port.original_name "
                                     +"from tri_md_location port "
-                                  +"where port.type = 'port')";
+                                  +"where port.type = 'port' and port.original_name is not null)";
   logmsg("=========selectSql=========" + selectSql)
   var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
   logmsg("=========selectDatas.length=========" + selectDatas.length)
