@@ -19,6 +19,7 @@
         <field use="lw-list-label" width="150" name="code" title="承运商代码" titleCode="layout.md_carrier_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="承运商简称" titleCode="layout.md_carrier_search.field.name"/>
         <field use="lw-list-label" width="150" name="full_name" title="中文全称" titleCode="layout.md_carrier_search.field.full_name"/>
+        <field use="lw-list-label" width="150" name="refer_id" title="ERPID" titleCode="layout.md_carrier_search.field.refer_id"/>
         <field use="lw-list-label" width="150" name="english_name" title="英文全称" titleCode="layout.md_carrier_search.field.english_name"/>
         <field use="lw-list-label" width="150" name="business_area_label" title="业务区域" titleCode="layout.md_carrier_search.field.business_area"/> 
         <field use="lw-list-label" width="100" name="is_active_label" title="是否生效" titleCode="layout.md_carrier_search.field.is_active"/>
