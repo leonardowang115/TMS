@@ -258,3 +258,94 @@ common.get_erp_material_request = function ($, datas) {
     logmsg("====json转换=======" + json)
     return json;
 }
+
+
+/**临时获取MDM物料信息
+ **/
+tasks.get_mdm_product_temporary = function($){
+    //var dataList=$.queryService.select("test").isNull("status").findAll(0,2000);
+    var sql = "select * from test where status is null  and  rownum <= 2000";
+    var dataList = $.queryService.jdbcTemplate.queryForList(sql);
+    var list =common.arrayList();
+    var sendMap = common.hashMap();
+    logger.info("--1111----" + common.toJson(dataList));
+    dataList.forEach(function (row) {
+        list.add(row.code);
+    });
+    sendMap.put("ids",list);
+    //调用接口
+    var result = $.getSpringBean("AdapterProtocolService").output("", "material_batch_query_temporary", sendMap); 
+    //返回参数
+    result= JSON.parse(result);
+    var retList = result.Data;
+    retList.forEach(function (aux) {
+        try{
+            // 遍历物料数据
+                // 创建物料映射对象
+             var product_map  = common.hashMap();
+            // 填充物料数据
+            if (aux.M_Level1_ID!='MR' && aux.M_Level1!='非BOM类物料' ){
+                product_map.put('data_source',"MDM");//数据来源
+                product_map.put('refer_id',aux.M_ItemID);//外部系统CODE
+                product_map.put('code',aux.M_ItemCode);//代码
+                product_map.put('name',common.isNullOrEmpty(aux.M_ExternalChineseName) ? aux.M_ItemCode :aux.M_ExternalChineseName);//名称
+                product_map.put('is_active',"Y");//是否生效
+                product_map.put('type',"物料");//类型
+                product_map.put('category1',aux.M_Level1);//一级分类
+                product_map.put('category2',aux.M_Level2);//二级分类'
+                product_map.put('category3',aux.M_Level3);//三级分类
+                product_map.put('category4',aux.M_Level4);//四级分类
+                product_map.put('description',aux.M_ItemCategoryDesc);//
+                product_map.put('m_item_category_desc',aux.M_ItemCategoryDesc);//
+                product_map.put('m_external_japanese_name',aux.M_ExternalJapaneseName);//
+                product_map.put('m_external_english_name',aux.M_ExternalEnglishName);//
+                product_map.put('m_external_chinese_name',aux.M_ExternalChineseName);//
+                product_map.put('m_uom',aux.M_UOM);//
+                product_map.put('m_item_status',aux.M_ItemStatus);//
+                product_map.put('m_item_template',aux.M_ItemTemplate);//
+                product_map.put('m_whether_purchase',aux.M_WhetherPurchase);//
+                product_map.put('m_is_request_inspection',aux.M_IsRequestInspection);//
+                product_map.put('m_whether_enable_the_avl',aux.M_WhetherEnabletheAVL);//
+                product_map.put('m_whether_enable_lot_control',aux.M_WhetherEnableLotControl);//
+                product_map.put('m_exp_date',aux.M_Exp_Date);//
+                product_map.put('m_makeor_buy',aux.M_MakeorBuy);//
+                product_map.put('m_cost_category',aux.M_CostCategory);//
+                product_map.put('seg1',aux.Seg1);//
+                product_map.put('seg2',aux.Seg2);//
+                product_map.put('seg3',aux.Seg3);//
+                product_map.put('seg4',aux.Seg4);//
+                product_map.put('seg5',aux.Seg5);//
+                product_map.put('seg_num',common.isNullOrEmpty(aux.SegNum) ? null :aux.SegNum);//
+                // 根据操作类型进行新增或修改操作
+                // 查询物料代码是否存在
+                var product_code = $.queryService.select("md_product").eq("code", aux.M_ItemCode).find();
+                if (product_code == null) {
+                    // 新增物料
+                    $.queryService.insert("md_product", product_map);
+                    message = "新增成功";
+                    code = "200";
+                } else {
+                    // 修改物料
+                    $.queryService.createUpdate("md_product").set(product_map).eq("code", aux.M_ItemCode).update();
+                    message = "修改成功";
+                    code = "200";
+                }
+               // $.queryService.createUpdate("test").set("status","Y").eq("code", aux.M_ItemCode).update();
+                var sql = "update  test set status='Y' where code='" + aux.M_ItemCode + "'";
+                 $.queryService.jdbcTemplate.execute(sql);
+            }else{
+                code="200";
+                message="操作成功";
+            }
+             
+        }catch (e) {
+            // 异常处理
+           
+        }
+     // 插入接口日志
+    // common.insertInterfaceLogCommon ($,"tm_mdm_interface_log","material_distribution","MDM物料下发",jsonData,response,"MDM");
+    });
+        
+
+}
+
