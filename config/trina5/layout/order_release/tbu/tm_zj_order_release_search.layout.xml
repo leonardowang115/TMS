@@ -261,7 +261,7 @@
         <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" titleCode="layout.tm_zj_order_release_search.field.srm_box_no"/>
         <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_zj_order_release_search.field.project_code"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_zj_order_release_search.field.project_name"/>
-        <field use="lw-list-label" width="150" name="project_size" title="项目容量" titleCode="layout.tm_zj_order_release_search.field.project_size"/>
+        <field use="lw-list-label" width="120" name="project_size" title="项目容量" titleCode="layout.tm_zj_order_release_search.field.project_size"/>
         <field use="lw-list-label" width="150" name="pi_no" title="PI号" titleCode="layout.tm_zj_order_release_search.field.pi_no"/>
         <field use="lw-list-label" width="120" name="sub_pi" title="Sub-PI" titleCode="layout.tm_zj_order_release_search.field.sub_pi"/>
         <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_zj_order_release_search.field.is_free_label"/>
