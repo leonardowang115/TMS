@@ -20,7 +20,7 @@ httpHandlers.loading_results= {
                throw "报文信息为空";
             }
             var rows = JSON.parse(jsonText);         
-            rows.forEach(function(head){
+          rows.forEach(function(head){
             var hRepeatMap = {};
 
             //=========获取json中的参数============
@@ -65,6 +65,7 @@ httpHandlers.loading_results= {
             podMap.put("data_source","WMS");
             
           var DataList = head.data;//明细数据
+          var result =common.hashMap();
           DataList.forEach(function(row){
             var newHeadMap = common.hashMap();
             //无TMS运单号时,必填: 供应商包运;
@@ -181,11 +182,20 @@ httpHandlers.loading_results= {
              }else{
                 $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("line_id", row.lineId).eq("loading_result_id",loadingId).update(); 
              }   
-            //更新出库数量
-           if(pod_count>0){
-              $.queryService.createUpdate("tm_lw_pod").set("pod_count",pod_count).eq("pod_no", row.outNo).update(); 
+         
+            //===根据出库单分组求和====
+            var  wmwhOutNo = row.outNo;
+            if (!result[wmwhOutNo]) {
+                result[wmwhOutNo] = {pod_count: 0};
             }
+            // 累加体积和重量、塑料包材含量  
+            result[wmwhOutNo].pod_count +=row.qty;;
          })
+         //获取总签收数量
+         for (var key in result) {
+               $.queryService.createUpdate("tm_lw_pod").set("pod_count",result[key].pod_count).eq("pod_no", key).update(); 
+         }
+         
       })  
    });
           //定义返回数据参数
