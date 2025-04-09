@@ -116,7 +116,7 @@ httpHandlers.customer_basic= {
                   dataM = select.eq("phone",Cattr3).eq("email",Cattr2).eq("party_code",CcustomerCode).count();
              }
              //判断是否更新
-             if(dataM==0){
+             if(dataM==0 && (!common.isNullOrEmptyNew(Cattr3) || !common.isNullOrEmptyNew(Cattr2))){
                 $.queryService.insert("md_party_contact_query",contactMap);
 
              }else{
