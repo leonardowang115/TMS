@@ -275,17 +275,19 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         }else {
             throw '选择的承运商'+aux.carrier+'未维护邮箱地址'
         }
-        // 发送发货通知反馈接口
-        logmsg("====发货通知反馈前")
-        var task = $.newTaskContext('shipping_advice_transport_feedback_task')
-        var args=[]
-        args[0]=rows
-        args[1]=""
-        args[2]="booking_commission"
-        args[3]=""
-        args[4]=common.now()
-        $.task(task, args)
-        logmsg("====发货通知反馈后")
+        if(rows[0].execute_bu=='CMBU'){
+            // 发送发货通知反馈接口
+            logmsg("====发货通知反馈前")
+            var task = $.newTaskContext('shipping_advice_transport_feedback_task')
+            var args=[]
+            args[0]=rows
+            args[1]=""
+            args[2]="booking_commission"
+            args[3]=""
+            args[4]=common.now()
+            $.task(task, args)
+            logmsg("====发货通知反馈后")
+        }
     }
     //返回信息
     response.code = "none";
