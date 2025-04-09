@@ -916,52 +916,31 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     update_map.put("project_name",panel.project_name)
     update_map.put("project_code",panel.project_code)
     var shipment_no_list=common.arrayList()
-    var order_no_list=common.arrayList()
+    var re_share_settlement_list=common.arrayList()
     logmsg("=====rows的长度"+rows.length)
     rows.forEach(function (row){
-        logmsg("====改之前的成本中心属性为"+row.cost_center_attribute)
-        logmsg("成本中心属性是否一致:"+(cost_attribute==row.cost_center_attribute))
-        if (rows.length==1 || (rows.length>1 && !common.isNullOrEmpty(panel.cost_center) )){
-            if (cost_attribute!=row.cost_center_attribute){
-                //成本中心属性变了,费用类型需要重新匹配会计科目和erp类型
-                var shipment_cost_list=$.queryService.select("tm_settlement_cost").eq("shipment_no",row.shipment_no).findAll()
-                if (shipment_cost_list.length){
-                    shipment_cost_list.forEach(function (shipment_cost){
-                        var map=common.tm_get_cost_erp_type(shipment_cost.rate_item,cost_attribute,cost_attribute_basemodel_map)
-                        logmsg("====map为"+common.toJson(map))
-                        shipment_cost.put("accounting_subject",map.accounting_subject)
-                        shipment_cost.put("erp_cost_type",map.erp_cost_type)
-                    })
-                    $.queryService.batchUpdate("tm_settlement_cost", shipment_cost_list,"accounting_subject","erp_cost_type")
-                }
-            }
+        if((!common.isNullOrEmpty(panel.cost_center) && row.cost_center!=panel.cost_center) || (!common.isNullOrEmpty(panel.clearing_company_name) && row.clearing_company_name!=panel.clearing_company_name )){
+            //成本中心或者结算公司被更新 需要重新分摊
+            re_share_settlement_list.add(row)
         }
-        shipment_no_list.add(row.shipment_no)
-        order_no_list.add(row.order_no)
     })
+
     var update = $.queryService.createUpdate("tm_settlement").in("shipment_no",shipment_no_list)
     var update2 = $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
-    var update3 = $.queryService.createUpdate("tm_order_release").in("order_no",order_no_list)
     for (var key in update_map) {
         if (shipment_no_list.size() > 1) {
             if (!common.isNullOrEmpty(update_map[key])) {
                 update.set(key,update_map[key]);
                 update2.set(key,update_map[key]);
-                if(key!='clearing_company_erpid' && key!='clearing_company_name'){
-                    update3.set(key,update_map[key]);
-                }
             }
         }else {
             update.set(key,update_map[key]);
             update2.set(key,update_map[key]);
-            if(key!='clearing_company_erpid' && key!='clearing_company_name'){
-                update3.set(key,update_map[key]);
-            }
+
         }
     }
     update.update()
     update2.update()
-    update3.update()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
 

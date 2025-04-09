@@ -112,6 +112,7 @@ function scpCreateOrderBase($,head,line) {
     order_base_map.put("inco_term",line.inco_term);  //贸易条款
     order_base_map.put("customer_inco_term",line.customer_inco_term);  //客户贸易条款
     order_base_map.put("plan_arrange_date",head.plan_arrange_date); //计划放货日期
+    order_base_map.put("arrange_date",head.plan_arrange_date); //计划放货日期
     order_base_map.put("saler",head.saler);  //销售
     order_base_map.put("salesman_responsible_area",head.salesman_responsible_area);  //销售负责区域
     order_base_map.put("released_qty",0);  //已发放数量--0

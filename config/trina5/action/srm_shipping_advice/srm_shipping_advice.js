@@ -1454,6 +1454,7 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
         oreMap.put("inco_term",adviceDate.incoterm);//贸易条款
         oreMap.put("transport_mode",adviceDate.shipping_method);//运输方式
         oreMap.put("plan_arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
+        oreMap.put("arrange_date",adviceDate.start_shipping_time);//放货日期（发运开始日期）
         oreMap.put("delivery_time",adviceDate.start_shipping_time);//货好日期（发运开始日期）
         oreMap.put("shipping_advice_no",adviceDate.shipping_advice_no);
         oreMap.put("shipping_advice_id",adviceDate.id);//发货通知
@@ -1803,6 +1804,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("dest_location_id",adviceDate.dest_id);//目的地ID
         orbMap.put("dest_location_name",adviceDate.dest_name);//目的地名称
         orbMap.put("plan_arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
+        orbMap.put("arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
         orbMap.put("rr_quarter",adviceDate.rr_quarter);//销售确认季度
         orbMap.put("sales_area",adviceDate.sales_area);//销售区域
         orbMap.put("region",adviceDate.sales_area);//发货区域

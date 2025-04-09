@@ -272,7 +272,7 @@
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_zj_inland_order_release_search.field.clearing_company"/>
         <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式" titleCode="layout.tm_zj_inland_order_release_search.field.quotation_form_label"/>
         <field use="lw-list-label" width="80" name="quarter" title="Quarter" titleCode="layout.tm_zj_inland_order_release_search.field.quarter"/>
-        <field use="lw-list-label" width="130" name="plan_arrange_date" title="放货日期" titleCode="layout.tm_zj_inland_order_release_search.field.plan_arrange_date" type="date"/>
+        <field use="lw-list-label" width="130" name="arrange_date" title="放货日期" titleCode="layout.tm_zj_inland_order_release_search.field.plan_arrange_date" type="date"/>
         <field use="lw-list-label" width="130" name="delivery_time" title="货好日期" titleCode="layout.tm_zj_inland_order_release_search.field.delivery_time" type="date"/>
         <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_zj_inland_order_release_search.field.project_code"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_zj_inland_order_release_search.field.project_name"/>
