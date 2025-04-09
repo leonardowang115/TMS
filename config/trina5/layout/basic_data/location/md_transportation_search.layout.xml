@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_transportation_search" title="运输地点" titleCode="layout.md_transportation_search" use="lw-search-layout" query="md_transportation_query" pageLayout="md_transportation_page" keyFields="code,name" loadData="true">
+<layout name="md_transportation_search" title="运输地点" titleCode="layout.md_transportation_search" use="lw-search-layout" query="md_transportation_query" pageLayout="md_transportation_page" keyFields="code,name,description" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_transportation_query/new"/>
       <lw-button-group title="导入导出" >

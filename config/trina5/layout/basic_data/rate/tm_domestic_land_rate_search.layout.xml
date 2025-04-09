@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_domestic_land_rate_search" title="国内陆运费率" titleCode="layout.tm_domestic_land_rate_search" use="lw-search-layout" query="tm_basic_rate_query" pageLayout="tm_domestic_land_rate_page" keyFields="rate_mark,rate_geo_desc" loadData="true">
+<layout name="tm_domestic_land_rate_search" title="国内陆运费率" titleCode="layout.tm_domestic_land_rate_search" use="lw-search-layout" query="tm_basic_rate_query" pageLayout="tm_domestic_land_rate_page" keyFields="rate_mark,rate_geo_desc,source_location_name,source_location_city,dest_location_name,dest_location_city" loadData="true">
       <!-- 国内陆运费率条件 -->
      <dataset name="tm_domestic_land_rate_search" query="tm_basic_rate_query">
        <restriction rate_name.eq.1="\国内陆运费率" />
