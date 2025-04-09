@@ -26,6 +26,7 @@
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <!--个人信息-->
         <string length="200" name="id_card" titleCode="model.md_contact.id_card" nullable="true" primaryKey="false" verboseName="身份证号码"/>
         <string length="200" name="id_card_pic1" titleCode="model.md_contact.id_card_pic1" nullable="true" primaryKey="false" verboseName="身份证人像面"/>

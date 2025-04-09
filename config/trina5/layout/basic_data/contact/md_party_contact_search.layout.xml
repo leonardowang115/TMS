@@ -9,16 +9,17 @@
         <field use="lw-list-label" width="150" name="name" title="姓名" titleCode="layout.md_party_contact_search.field.name"/>
         <field use="lw-list-label" width="150" name="phone" title="手机号" titleCode="layout.md_party_contact_search.field.phone"/>
         <field use="lw-list-label" width="150" name="email" title="邮箱" titleCode="layout.md_party_contact_search.field.email"/>
-        <!-- <field use="lw-list-label" width="150" name="type_label" title="联系人类型" titleCode="layout.md_party_contact_search.field.type"/> -->
+        <field use="lw-list-label" width="120" name="data_source_label" title="来源" titleCode="layout.md_party_contact_search.field.data_source_label"/>
+        <field use="lw-list-label" width="120" name="type_label" title="联系人类型" titleCode="layout.md_party_contact_search.field.type_label"/>
         <field use="lw-list-label" width="150" name="user_xid" title="系统用户名" titleCode="layout.md_party_contact_search.field.user_xid"/>
         <field use="lw-list-label" width="150" name="role_xid" title="系统角色" titleCode="layout.md_party_contact_search.field.role_xid"/>
         <field use="lw-list-label" width="150" name="party_code" title="参与者代码" titleCode="layout.md_party_contact_search.field.party_code"/>
         <field use="lw-list-label" width="150" name="party_name" title="参与者名称" titleCode="layout.md_party_contact_search.field.party_name"/>
         <field use="lw-list-label" width="150" name="is_active_label" title="是否生效" titleCode="layout.md_party_contact_search.field.is_active"/>
-        <field use="lw-list-label" width="150" name="cmbu" title="是否组件联系人" titleCode="layout.md_party_contact_search.field.cmbu"/>
-        <field use="lw-list-label" width="150" name="tbu" title="是否支架联系人" titleCode="layout.md_party_contact_search.field.tbu"/>
-        <field use="lw-list-label" width="150" name="mmbu" title="是否主材联系人" titleCode="layout.md_party_contact_search.field.mmbu"/>
-        <field use="lw-list-label" width="150" name="esbu" title="是否储能联系人" titleCode="layout.md_party_contact_search.field.esbu"/>
+        <field use="lw-list-label" width="150" name="cmbu_label" title="是否组件联系人" titleCode="layout.md_party_contact_search.field.cmbu"/>
+        <field use="lw-list-label" width="150" name="tbu_label" title="是否支架联系人" titleCode="layout.md_party_contact_search.field.tbu"/>
+        <field use="lw-list-label" width="150" name="mmbu_label" title="是否主材联系人" titleCode="layout.md_party_contact_search.field.mmbu"/>
+        <field use="lw-list-label" width="150" name="esbu_label" title="是否储能联系人" titleCode="layout.md_party_contact_search.field.esbu"/>
 
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.md_party_contact_search.field.insert_date" type="datetime"/>

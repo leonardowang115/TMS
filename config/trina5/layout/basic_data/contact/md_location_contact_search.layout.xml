@@ -9,6 +9,7 @@
         <field use="lw-list-label" width="150" name="name" title="姓名" titleCode="layout.md_location_contact_search.field.name"/>
         <field use="lw-list-label" width="150" name="phone" title="手机号" titleCode="layout.md_location_contact_search.field.phone"/>
         <field use="lw-list-label" width="150" name="email" title="邮箱" titleCode="layout.md_location_contact_search.field.email"/>
+        <field use="lw-list-label" width="120" name="data_source_label" title="来源" titleCode="layout.md_location_contact_search.field.data_source_label"/>
         <field use="lw-list-label" width="120" name="type_label" title="联系人类型" titleCode="layout.md_location_contact_search.field.type_label"/>
         <field use="lw-list-label" width="150" name="user_xid" title="系统用户名" titleCode="layout.md_location_contact_search.field.user_xid"/>
         <field use="lw-list-label" width="150" name="role_xid" title="系统角色" titleCode="layout.md_location_contact_search.field.role_xid"/>

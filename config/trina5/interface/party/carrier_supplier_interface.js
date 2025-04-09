@@ -90,33 +90,15 @@ httpHandlers.customer_supplier_basic= {
                contactMap.put("party_id",carrierId);//承运商/供应商
                contactMap.put("party_code",erpCode);
                contactMap.put("party_name",locationId);
-             //====查询参与者联系人数据是否存在，根据手机号+承运商/供应商查询===
-             var dataM=0;
-             var select= $.queryService.select("md_party_contact_query");  
-             if(!common.isNullOrEmptyNew(tel) && common.isNullOrEmptyNew(email)){
-                  dataM = select.eq("phone",tel).isNull("email").eq("party_code",erpCode).count();
+               contactMap.put("data_source","ERP");
+               
+             //====每次新增或者修改时候，删除非人工新建的承运商或供应商的联系人。在进行插入===
+             $.queryService.delete('md_party_contact_query').eq("party_code",erpCode).eq("data_source","ERP").execute();
 
-             }else if(common.isNullOrEmptyNew(tel) && !common.isNullOrEmptyNew(email)){
-                  dataM = select.isNull("phone").eq("email",email).eq("party_code",erpCode).count();
-
-             }else if(!common.isNullOrEmptyNew(tel) && !common.isNullOrEmptyNew(email)){
-                  dataM = select.eq("phone",tel).eq("email",email).eq("party_code",erpCode).count();
-             }
               //判断更新或者新增
-             if(dataM==0 && (!common.isNullOrEmptyNew(tel) || !common.isNullOrEmptyNew(email))){
-                $.queryService.insert("md_party_contact_query",contactMap);
-
-             }else{
-                if(!common.isNullOrEmptyNew(tel) && common.isNullOrEmptyNew(email)){
-                  $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone",tel).isNull("email").eq("party_code",erpCode).update(); 
-
-                }else if(common.isNullOrEmptyNew(tel) && !common.isNullOrEmptyNew(email)){
-                      $.queryService.createUpdate("md_party_contact_query").set(contactMap).isNull("phone").eq("email",email).eq("party_code",erpCode).update(); 
-
-                }else if(!common.isNullOrEmptyNew(tel) && !common.isNullOrEmptyNew(email)){
-                    $.queryService.createUpdate("md_party_contact_query").set(contactMap).eq("phone",tel).eq("email",email).eq("party_code",erpCode).update(); 
-                }
-             }   
+             if((!common.isNullOrEmptyNew(tel) || !common.isNullOrEmptyNew(email))){
+                 $.queryService.insert("md_party_contact_query",contactMap);
+              }   
             });  
           //定义返回数据参数
           respData.put("code",'200');
