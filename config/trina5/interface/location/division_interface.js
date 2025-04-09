@@ -63,11 +63,11 @@ httpHandlers.china_district_division = {
             map.put("country",CountryNameCn);//国家中文名称
             map.put("iso1",CountryCode);//国家二字代码
             map.put("refer_id",Mdmid);//外部系统ID
-            map.put("is_active",1);//是否生效
             map.put("division_type","district");//行政区类型
             //==判断数据是否新增、修改等
-            var districtDate = $.queryService.select("md_division_query").eq("code", DistrictCode).eq("division_type","district").find();
+            var districtDate = $.queryService.select("md_division_query").eq("code", DistrictCode).eq("division_type","district").eq("type","division").find();
            if(districtDate == null){
+             map.put("is_active",1);//是否生效
                if(CountryOperationType == "新增"){
                   $.queryService.insert("md_division_query", map); 
                }else{
@@ -77,20 +77,19 @@ httpHandlers.china_district_division = {
             }else{
                 //是否修改和失效
                 if(CountryOperationType == "修改"){
-                    $.queryService.createUpdate("md_division_query").set(map).eq("code", DistrictCode).eq("division_type","district").update(); 
+                    $.queryService.createUpdate("md_division_query").set(map).eq("code", DistrictCode).eq("division_type","district").eq("type","division").update(); 
                 }else if(CountryOperationType == "失效"){
-                    $.queryService.createUpdate("md_division_query").set("is_active",0).eq("code", DistrictCode).eq("division_type","district").update(); 
+                    $.queryService.createUpdate("md_division_query").set("is_active",0).eq("code", DistrictCode).eq("division_type","district").eq("type","division").update(); 
                 }else{
                     throw "数据已经存在，状态错误。请发送修改或者失效状态" 
                 }
             }
             //=======根据发送的省市区，判断当前城市行政区域存在不，根据行政区编码判断，这个是唯一的========
-            var cityDate = $.queryService.select("md_division_query").eq("code", CityCode).eq("division_type","city").find();
+            var cityDate = $.queryService.select("md_division_query").eq("code", CityCode).eq("division_type","city").eq("type","division").find();
             logger.info("城市数据========"+cityDate)
             var cityMap =common.hashMap();
                 cityMap.put("data_source","MDM");//数据来源
                 cityMap.put("type","division");//默认行政区域
-                cityMap.put("is_active",1);//是否生效
                 cityMap.put("division_type","city");//行政区类型
                 cityMap.put("full_name",CountryNameCn+ProvinceNameCn+CityNameCn);//中文全称
                 cityMap.put("english_full_name",CountryNameEn+ProvinceNameEn+CityNameEn);//英文全称
@@ -105,13 +104,14 @@ httpHandlers.china_district_division = {
                 cityMap.put("country",CountryNameCn);//国家中文名称
                 cityMap.put("iso1",CountryCode);//国家二字代码
             if(cityDate==null){
+                 cityMap.put("is_active",1);//是否生效
                  if(CountryOperationType == "新增"){
                     $.queryService.insert("md_division_query", cityMap); 
                  }
             }else{
                 //是否修改和失效
                 if(CountryOperationType == "修改"){
-                    $.queryService.createUpdate("md_division_query").set(cityMap).eq("code", CityCode).eq("division_type","city").update(); 
+                    $.queryService.createUpdate("md_division_query").set(cityMap).eq("code", CityCode).eq("division_type","city").eq("type","division").update(); 
                 }
             }
          })
@@ -192,12 +192,11 @@ httpHandlers.province_division = {
             map.put("country_code",CountryCode);//国家中文名称
             map.put("country",CountryNameCn);//国家中文名称
             map.put("iso1",CountryCode);//国家二字代码
+            map.put("refer_id",Mdmid);//外部系统ID
             //==判断数据是否新增、修改等
-            var districtDate = $.queryService.select("md_division_query").eq("refer_id", Mdmid).find();
+            var districtDate = $.queryService.select("md_division_query").eq("code", ProvinceCode).eq("division_type","province").eq("type","division").find();
            if(districtDate==null){
-               map.put("refer_id",Mdmid);//外部系统ID
                map.put("is_active",1);//是否生效
-             
                if(CountryOperationType == "新增"){
                   $.queryService.insert("md_division_query", map);
                }else{
@@ -206,9 +205,9 @@ httpHandlers.province_division = {
             }else{
                 //是否修改和失效
                 if(CountryOperationType == "修改"){
-                    $.queryService.createUpdate("md_division_query").set(map).eq("refer_id", Mdmid).update(); 
+                    $.queryService.createUpdate("md_division_query").set(map).eq("code", ProvinceCode).eq("division_type","province").eq("type","division").update(); 
                 }else if(CountryOperationType == "失效"){
-                    $.queryService.createUpdate("md_division_query").set("is_active",0).eq("refer_id", Mdmid).update(); 
+                    $.queryService.createUpdate("md_division_query").set("is_active",0).eq("code", ProvinceCode).eq("division_type","province").eq("type","division").update(); 
                 }else{
                     throw "数据已经存在，状态错误。请发送修改或者失效状态" 
                 }
@@ -291,10 +290,10 @@ httpHandlers.country_division = {
             map.put("country_it",CountryNameIt);//国家意大利语名称
             map.put("iso1",CountryCode);//国家二字代码
             map.put("iso2",Countrycode3);//国家三字代码
+            map.put("refer_id",Mdmid);//外部系统ID
             //==判断数据是否新增、修改等
-            var districtDate = $.queryService.select("md_division_query").eq("refer_id", Mdmid).find();
+            var districtDate = $.queryService.select("md_division_query").eq("code", CountryCode).eq("division_type","country").eq("type","division").find();
            if(districtDate==null){
-               map.put("refer_id",Mdmid);//外部系统ID
                map.put("is_active",1);//是否生效
                if(CountryOperationType == "新增"){
                   $.queryService.insert("md_division_query", map); 
@@ -302,9 +301,9 @@ httpHandlers.country_division = {
             }else{
                 //是否修改和失效
                 if(CountryOperationType == "修改"){
-                    $.queryService.createUpdate("md_division_query").set(map).eq("refer_id", Mdmid).update(); 
+                    $.queryService.createUpdate("md_division_query").set(map).eq("code", CountryCode).eq("division_type","country").eq("type","division").update(); 
                 }else if(CountryOperationType == "失效"){
-                    $.queryService.createUpdate("md_division_query").set("is_active",0).eq("refer_id", Mdmid).update(); 
+                    $.queryService.createUpdate("md_division_query").set("is_active",0).eq("code", CountryCode).eq("division_type","country").eq("type","division").update(); 
                 }else{
                     throw "数据已经存在，状态错误。请发送修改或者失效状态"  
                 }
