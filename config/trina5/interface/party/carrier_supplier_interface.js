@@ -103,7 +103,7 @@ httpHandlers.customer_supplier_basic= {
                   dataM = select.eq("phone",tel).eq("email",email).eq("party_code",erpCode).count();
              }
               //判断更新或者新增
-             if(dataM==0){
+             if(dataM==0 && (!common.isNullOrEmptyNew(tel) || !common.isNullOrEmptyNew(email))){
                 $.queryService.insert("md_party_contact_query",contactMap);
 
              }else{
