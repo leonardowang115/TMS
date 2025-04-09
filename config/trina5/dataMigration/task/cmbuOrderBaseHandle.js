@@ -160,7 +160,7 @@ tasks.getCmbuOrderBase4Datas = function($, taskContext, args){
     }
 
     //数据构造
-    tmOrderBaseInsertMap.put("shipping_advice_id", (!common.isNullOrEmpty(selectDatas[i].shipping_advice_gid) ? selectDatas[i].shipping_advice_gid.replace("TRINA","") : null));//发货通知
+    tmOrderBaseInsertMap.put("shipping_advice_id", (!common.isNullOrEmpty(selectDatas[i].shipping_advice_gid) ? selectDatas[i].shipping_advice_gid.replace("TRINA.","") : null));//发货通知
     tmOrderBaseInsertMap.put("order_base_no", selectDatas[i].order_base_xid);//基础订单XID
     tmOrderBaseInsertMap.put("status", selectDatas[i].status);//状态
     tmOrderBaseInsertMap.put("data_source", "TMS4");//数据来源
