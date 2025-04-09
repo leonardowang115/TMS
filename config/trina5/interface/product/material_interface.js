@@ -264,7 +264,7 @@ common.get_erp_material_request = function ($, datas) {
  **/
 tasks.get_mdm_product_temporary = function($){
     //var dataList=$.queryService.select("test").isNull("status").findAll(0,2000);
-    var sql = "select * from test where status is null  and  rownum <= 2000";
+    var sql = "select * from test where status is null  and  rownum <= 1500";
     var dataList = $.queryService.jdbcTemplate.queryForList(sql);
     var list =common.arrayList();
     var sendMap = common.hashMap();
