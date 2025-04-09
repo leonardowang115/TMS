@@ -47,7 +47,7 @@ tasks.get_exchange_rate = function($) {
                         exchange_rate_map.put('effective_date',common.now().plusDays(1))
                         exchange_rate_map.put('expiration_date',common.now().plusDays(2))
                         exchange_rate_map.put('rate', data.conversion_rate);
-                        // 将税点添加到插入列表中
+                        // 将汇率添加到插入列表中
                         insert_exchange_rate_list.add(exchange_rate_map)
                     }
                     var currencyList= $.queryService.select("rate_currency").eq("code",data.from_currency).findAll()
@@ -97,7 +97,7 @@ tasks.get_exchange_rate = function($) {
                                 exchange_rate_map.put('effective_date', common.now().plusDays(1))
                                 exchange_rate_map.put('expiration_date', common.now().plusDays(2))
                                 exchange_rate_map.put('rate', data.conversion_rate);
-                                // 将税点添加到插入列表中
+                                // 将汇率添加到插入列表中
                                 insert_exchange_rate_list.add(exchange_rate_map)
                             }
                             var currencyList = $.queryService.select("rate_currency").eq("code", data.from_currency).findAll()
@@ -127,7 +127,7 @@ tasks.get_exchange_rate = function($) {
             logmsg("查询的总页数为" + totalPages);
         }
         logmsg("接口调用结束" +interface_log_map)
-        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","exchange_rate","获取税点",common.toJson(erp_data_map),JSON.parse(returnToken),"ERP")
+        common.insertInterfaceLogCommon ($,"tm_erp_interface_log","exchange_rate","获取汇率",common.toJson(erp_data_map),JSON.parse(returnToken),"ERP")
     } catch (error) {
         logmsg("Error in get_exchange_rate: " + error.message);
     }
