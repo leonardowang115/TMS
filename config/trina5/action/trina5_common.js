@@ -976,9 +976,14 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
             data[k].booking_remark = _isNullOrEmpty(data[k].booking_remark) ? '' : data[k].booking_remark;
             data[k].plan_arrange_date = _isNullOrEmpty(data[k].plan_arrange_date) ? '' : common.formatDateTime(common.parseDateTime(data[k].plan_arrange_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
             data[k].f_etd = _isNullOrEmpty(data[k].f_etd) ? '' : data[k].f_etd.toString().substring(0,10);
+            data[k].gpi_no = _isNullOrEmpty(data[k].gpi_no) ? '' : data[k].gpi_no;
+            data[k].bl_no = _isNullOrEmpty(data[k].bl_no) ? '' : data[k].bl_no;
+            data[k].destination_port_free_date = _isNullOrEmpty(data[k].destination_port_free_date) ? '' : data[k].destination_port_free_date;
+            data[k].head_terminal_customer = _isNullOrEmpty(data[k].head_terminal_customer) ? '' : data[k].head_terminal_customer;
+            data[k].CHANNEL = _isNullOrEmpty(data[k].CHANNEL) ? '' : data[k].CHANNEL;
 
 
-            content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].region +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].gpi_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].BL_NO +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].booking_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].new_ac_set +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].carrier +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ ((_isNullOrEmpty(data[k].require_etd) && _isNullOrEmpty(data[k].require_eta)) ? '' : (data[k].require_etd +"("+ data[k].port_of_load_location_gid +")/"+ data[k].require_eta+"("+ data[k].port_of_dis_location_gid +")"))+"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].f_etd +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].INCO_TERM +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].destination_port_free_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ user +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].head_terminal_customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].early_pickup_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].CHANNEL +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].plan_arrange_date +"</td></tr>";
+            content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].region +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].gpi_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].BL_NO +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].booking_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].new_ac_set +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].carrier +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ ((_isNullOrEmpty(data[k].require_etd) && _isNullOrEmpty(data[k].require_eta)) ? '' : (data[k].require_etd +"("+ data[k].port_of_source_location_name +")/"+ data[k].require_eta+"("+ data[k].port_of_dest_location_name +")"))+"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].f_etd +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].INCO_TERM +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].destination_port_free_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ user +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].head_terminal_customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].early_pickup_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].CHANNEL +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].plan_arrange_date +"</td></tr>";
         }
         content = content + "</table>"
 
@@ -991,53 +996,63 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
             box_data[b].order_base_no = _isNullOrEmpty(box_data[b].order_base_no) ? '' : box_data[b].order_base_no;
             box_data[b].container_mode = _isNullOrEmpty(box_data[b].container_mode) ? '' : box_data[b].container_mode;
             box_data[b].container_quantity = _isNullOrEmpty(box_data[b].container_quantity) ? '' : box_data[b].container_quantity;
-            content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ box_data[b].order_base_xid +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ box_data[b].container_mode +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ box_data[b].container_quantity +"</td></tr>";
+            content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ box_data[b].order_base_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ box_data[b].container_mode +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ box_data[b].container_quantity +"</td></tr>";
         }
         content = content + "</table>"
         content = content + "<h5>谢谢！</h5></body></html>"
         // 2.3、邮箱列表
         var emailList = common.arrayList();//接收邮箱列表
-        if (region_list.size() <= 0) {
-            throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
-        }else {
-            var log_work_group_list1 = common.arrayList();
-            region_list.forEach(function(setr){
-                log_work_group_list1.add(setr)
-            })
-            logmsg("======log_work_group_list====" + region_list);
-            logmsg("======log_work_group_list1====" + log_work_group_list1);
-            var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
-            if (basemodel_list.size() <= 0) {
-                throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+        if(rows[0].execute_bu=='TBU'){
+            //承运商邮箱添加
+            if (contact_list.size()>0) {
+                contact_list.forEach(function (contact){
+                    emailList.add(contact.email)
+                })
+            }
+        }else{
+            if (region_list.size() <= 0) {
+                throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
             }else {
-                for (var k = 0; k < basemodel_list.length; k++) {
-                    if (!common.isNullOrEmpty(basemodel_list[k].des)){
-                        emailList.add(basemodel_list[k].des);
+                var log_work_group_list1 = common.arrayList();
+                region_list.forEach(function(setr){
+                    log_work_group_list1.add(setr)
+                })
+                logmsg("======log_work_group_list====" + region_list);
+                logmsg("======log_work_group_list1====" + log_work_group_list1);
+                var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
+                if (basemodel_list.size() <= 0) {
+                    throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+                }else {
+                    for (var k = 0; k < basemodel_list.length; k++) {
+                        if (!common.isNullOrEmpty(basemodel_list[k].des)){
+                            emailList.add(basemodel_list[k].des);
+                        }
                     }
                 }
             }
-        }
-        //承运商邮箱添加
-        if (contact_list.size()>0) {
-            contact_list.forEach(function (contact){
-                emailList.add(contact.email)
-            })
-        }
-        //物流工作组邮件
-        if (work_group_list.size() <= 0){
-            throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
-        }else {
-            var work_group_list1=common.arrayList()
-            work_group_list.forEach(function (log_work_group) {
-                work_group_list1.add(log_work_group)
-            })
-            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
-            if(work_group_emails.size()>0){
-                work_group_emails.forEach(function (work_email){
-                    emailList.add(work_email.user__email);
+            //承运商邮箱添加
+            if (contact_list.size()>0) {
+                contact_list.forEach(function (contact){
+                    emailList.add(contact.email)
                 })
             }
+            //物流工作组邮件
+            if (work_group_list.size() <= 0){
+                throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
+            }else {
+                var work_group_list1=common.arrayList()
+                work_group_list.forEach(function (log_work_group) {
+                    work_group_list1.add(log_work_group)
+                })
+                var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+                if(work_group_emails.size()>0){
+                    work_group_emails.forEach(function (work_email){
+                        emailList.add(work_email.user__email);
+                    })
+                }
+            }
         }
+
         logmsg("最后的emailList=========="+emailList);
 
         var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
@@ -1440,48 +1455,58 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
 
     // 2.3、邮箱列表
     var emailList = common.arrayList();//接收邮箱列表
-
-    if (region_list.size() <= 0) {
-        throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
-    }else {
-        var log_work_group_list1 = common.arrayList();
-        region_list.forEach(function(setr){
-            log_work_group_list1.add(setr)
-        })
-        logmsg("======log_work_group_list====" + region_list);
-        logmsg("======log_work_group_list1====" + log_work_group_list1);
-        var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
-        if (basemodel_list.size() <= 0) {
-            throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+    if(rows[0].execute_bu=='TBU'){
+        //承运商邮箱添加
+        if (contact_cancel_list.size()>0) {
+            contact_cancel_list.forEach(function (contact){
+                emailList.add(contact.email)
+            })
+        }
+    }else{
+        //承运商邮箱添加
+        if (contact_cancel_list.size()>0) {
+            contact_cancel_list.forEach(function (contact){
+                emailList.add(contact.email)
+            })
+        }
+        if (region_list.size() <= 0) {
+            throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
         }else {
-            for (var k = 0; k < basemodel_list.length; k++) {
-                if (!common.isNullOrEmpty(basemodel_list[k].des)){
-                    emailList.add(basemodel_list[k].des);
+            var log_work_group_list1 = common.arrayList();
+            region_list.forEach(function(setr){
+                log_work_group_list1.add(setr)
+            })
+            logmsg("======log_work_group_list====" + region_list);
+            logmsg("======log_work_group_list1====" + log_work_group_list1);
+            var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
+            if (basemodel_list.size() <= 0) {
+                throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+            }else {
+                for (var k = 0; k < basemodel_list.length; k++) {
+                    if (!common.isNullOrEmpty(basemodel_list[k].des)){
+                        emailList.add(basemodel_list[k].des);
+                    }
                 }
             }
         }
-    }
-    //承运商邮箱添加
-    if (contact_cancel_list.size()>0) {
-        contact_cancel_list.forEach(function (contact){
-            emailList.add(contact.email)
-        })
-    }
-    //物流工作组邮件
-    if (work_group_list.size() <= 0){
-        throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
-    }else {
-        var work_group_list1=common.arrayList()
-        work_group_list.forEach(function (log_work_group) {
-            work_group_list1.add(log_work_group)
-        })
-        var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
-        if(work_group_emails.size()>0){
-            work_group_emails.forEach(function (work_email){
-                emailList.add(work_email.user__email);
+
+        //物流工作组邮件
+        if (work_group_list.size() <= 0){
+            throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
+        }else {
+            var work_group_list1=common.arrayList()
+            work_group_list.forEach(function (log_work_group) {
+                work_group_list1.add(log_work_group)
             })
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+            if(work_group_emails.size()>0){
+                work_group_emails.forEach(function (work_email){
+                    emailList.add(work_email.user__email);
+                })
+            }
         }
     }
+
     logmsg("emailList=========="+emailList);
 
     var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
