@@ -201,6 +201,8 @@ tasks.getCmbuOrderBase4Datas = function($, taskContext, args){
     tmOrderBaseInsertMap.put("customs_clearance_time", selectDatas[i].customs_clearance_time);//报关放行时间
     tmOrderBaseInsertMap.put("etd", selectDatas[i].etd);//预计开船时间
     tmOrderBaseInsertMap.put("eta", selectDatas[i].eta);//预计到港时间
+    // tmOrderBaseInsertMap.put("etd", selectDatas[i].m_etd);//M ETD-无数据，不处理
+    // tmOrderBaseInsertMap.put("eta", selectDatas[i].m_eta);//M ETA-无数据，不处理
     tmOrderBaseInsertMap.put("epo", selectDatas[i].epo);//预计开港时间(Estimated opening time)
     tmOrderBaseInsertMap.put("epc", selectDatas[i].epc);//预计截港时间(Estimated port closing time)
     tmOrderBaseInsertMap.put("early_pickup_date", selectDatas[i].early_pickup_date);//预计提货日期
@@ -216,8 +218,6 @@ tasks.getCmbuOrderBase4Datas = function($, taskContext, args){
     tmOrderBaseInsertMap.put("m_pol", selectDatas[i].m_pol);//M POL
     tmOrderBaseInsertMap.put("f_etd", selectDatas[i].f_etd);//F ETD
     tmOrderBaseInsertMap.put("f_eta", selectDatas[i].f_eta);//F ETA
-    tmOrderBaseInsertMap.put("etd", selectDatas[i].m_etd);//M ETD
-    tmOrderBaseInsertMap.put("eta", selectDatas[i].m_eta);//M ETA
     tmOrderBaseInsertMap.put("transport_mode", selectDatas[i].transport_mode);//运输方式
     tmOrderBaseInsertMap.put("arrange_date", selectDatas[i].arrange_date);//放货日期
     tmOrderBaseInsertMap.put("eflow", selectDatas[i].eflow);//EFLOW号

@@ -226,7 +226,9 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
     tmShipmentInsertMap.put("opr_confirm_status", selectDatas[i].user_defined2_icon_gid);//确认状态2去除[TRINA.]
     tmShipmentInsertMap.put("opr_confirm_user", (!common.isNullOrEmpty(selectDatas[i].user_defined2_user) ? selectDatas[i].user_defined2_user.replace("TRINA","DEFAULT") : null));//项目经理/运营确认人[TRINA]→[DEFAULT]
     tmShipmentInsertMap.put("opr_confirm_time", selectDatas[i].user_defined2_time);//项目经理/运营确认时间
-    tmShipmentInsertMap.put("current_node", selectDatas[i].current_node);//当前节点
+    var current_node = selectDatas[i].current_node;
+    current_node = current_node == 'sign' ? 'customer_sign' : current_node;
+    tmShipmentInsertMap.put("current_node", current_node);//当前节点
     tmShipmentInsertMap.put("channel", selectDatas[i].channel);//销售类型
     tmShipmentInsertMap.put("sales_area", selectDatas[i].sales_area);//销售区域
     tmShipmentInsertMap.put("project_id", selectDatas[i].mp_id);//项目编号
@@ -1136,6 +1138,8 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("is_outgoing", selectDatas[i].is_outgoing);//
       insertDataMap.put("item_goods", selectDatas[i].item_goods);//
       insertDataMap.put("total_outbound_power", selectDatas[i].total_outbound_power);//
+      insertDataMap.put("power", selectDatas[i].attribute_number7);//
+      insertDataMap.put("total_mw", selectDatas[i].attribute_number7/1000000);//
       insertDataMap.put("actual_eta_etd_time", selectDatas[i].actual_eta_etd_time);//
       insertDataMap.put("scp_onload_remark", selectDatas[i].scp_onload_remark);//
       insertDataMap.put("actual_clearance_time", selectDatas[i].actual_clearance_time);//

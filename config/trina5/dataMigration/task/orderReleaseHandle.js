@@ -211,6 +211,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     tmOrderReleaseInsertMap.put("quotation_form", selectDatas[i].quotation_form);//报价形式
     tmOrderReleaseInsertMap.put("quarter", selectDatas[i].rr_quarter);//销售确认季度
     tmOrderReleaseInsertMap.put("arrange_date", selectDatas[i].arrange_date);//放货日期
+    tmOrderReleaseInsertMap.put("plan_arrange_date", selectDatas[i].arrange_date);//放货日期
     tmOrderReleaseInsertMap.put("delivery_time", selectDatas[i].delivery_time);//货好时间
     tmOrderReleaseInsertMap.put("project_id", selectDatas[i].mp_id);//项目ID
     tmOrderReleaseInsertMap.put("project_code", selectDatas[i].mp_code);//项目编号
