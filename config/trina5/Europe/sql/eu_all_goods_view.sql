@@ -38,9 +38,9 @@ select
   io.lane_type as laneType,
   'Y' AS exist_shipment
   from tri_in_shipment_line ispl
-  left join tri_tm_shipment_loadbox bslb
+  left join tri_tm_trina4_shipment_loadbox bslb
     on ispl.lot_no = bslb.lot_no
-  left join tri_tm_shipment bs
+  left join tri_tm_trina4_shipment bs
     on bs.shipment_no = bslb.shipment_no
   left join tri_in_shipment ibs
     on ispl.shipment_no = ibs.shipment_no
@@ -90,9 +90,9 @@ select
   io.lane_type as laneType,
   'N' AS exist_shipment
   from tri_in_order_line iol
-  left join tri_tm_shipment_loadbox bslb
+  left join tri_tm_trina4_shipment_loadbox bslb
     on iol.lot_no = bslb.lot_no
-  left join tri_tm_shipment bs
+  left join tri_tm_trina4_shipment bs
     on bs.shipment_no = bslb.shipment_no
   left join tri_in_order io
     on iol.order_no = io.order_no

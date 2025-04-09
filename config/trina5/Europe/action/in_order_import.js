@@ -14,7 +14,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
     if (rows.size() < 0) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
-  
+
     // 先全部进行数据校验
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
@@ -515,7 +515,7 @@ common.order_import_check = function ($, import_data) {
         // 3.4、获取总部运单的航运信息：
         // 	3.4.1、在获取到所有订单行的信息后，依次使用batch字段去查询总部运单的出库数据、运单明细数据(先查出库，查不到查运单明细)【欧洲订单行.batch = 出库结果.lotNo；欧洲订单行.batch = 运单明细.lotNo;】【查到出库还要车运单明细吗？】
         // 	3.4.2、根据查到的总部运单出库结果或总部运单明细，获取对应运单的海运信息：提单号、订舱号、箱封号、船公司、船名、航次、中国港口、中国港口etd、中国港口ata等信息；【多个随机取】
-        var shipmentBoxArray = $.queryService.select("tm_shipment_loadbox").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
+        var shipmentBoxArray = $.queryService.select("tm_trina4_shipment_loadbox").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
         var shipment_no;
         if (shipmentBoxArray && shipmentBoxArray.size() > 0) {
             shipment_no = shipmentBoxArray[0].shipment_no;
@@ -526,7 +526,7 @@ common.order_import_check = function ($, import_data) {
             }
         }
         if (shipment_no) {
-            var shipmentrow = $.queryService.select("tm_shipment").eq("shipment_no", shipment_no).find(); // 查询数据
+            var shipmentrow = $.queryService.select("tm_trina4_shipment").eq("shipment_no", shipment_no).find(); // 查询数据
             if (shipmentrow) {
                 import_data.bl_no = shipmentrow.bl_no;
                 import_data.booking_no = shipmentrow.booking_no;
