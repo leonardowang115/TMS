@@ -327,7 +327,7 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
             throw "销售类型错误,必须是DISTRIBUTION、UTILITY、COMMON"
          }
       }else if(!common.isNullOrEmptyNew(map.quotationForm)){
-         if(map.quotationForm!="物流招标" && map.quotationForm!="物流询价" && map.quotationForm!="物流竞价" || map.quotationForm!="商务谈判" || map.quotationForm!="船约"){
+         if(map.quotationForm!="物流招标" && map.quotationForm!="物流询价" && map.quotationForm!="物流竞价" && map.quotationForm!="商务谈判" && map.quotationForm!="船约"){
             throw "报价方式错误,必须是物流招标、物流询价、物流竞价、商务谈判、船约"
          }
       }
