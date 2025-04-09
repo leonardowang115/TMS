@@ -18,7 +18,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
   var selectGroupSourceAndDestLocDatas = $.queryService.jdbcTemplate.queryForList(selectGroupSourceAndDestLocSql);
 
   //代理数据
-  var selectGroupServSql = "select * from ((select serv.attribute20 from tri_tms_order_release@otmoldprod orr left join location@otmoldprod serv on orr.servprov_gid = serv.location_gid) UNION (select serv.attribute20 from tri_tms_order_release@otmoldprod orr left join location@otmoldprod serv on orr.TC_SERVPROV_XID = serv.location_xid) UNION (select serv.attribute20 from tri_tms_order_release@otmoldprod orr left join location@otmoldprod serv on orr.SUPPLIER_GID = serv.location_gid))"
+  var selectGroupServSql = "select * from ((select serv.attribute20 from tri_tms_order_release@otmoldprod orr left join location@otmoldprod serv on orr.servprov_gid = serv.location_gid) UNION (select serv.attribute20 from tri_tms_order_release@otmoldprod orr left join location@otmoldprod serv on orr.TC_SERVPROV_XID = serv.location_xid) UNION (select serv.attribute20 from tri_tms_order_release@otmoldprod orr left join location@otmoldprod serv on regexp_replace(orr.SUPPLIER_GID,'2','') = serv.location_gid))"
   logmsg("=========selectGroupServSql=========" + selectGroupServSql)
   var selectGroupServDatas = $.queryService.jdbcTemplate.queryForList(selectGroupServSql);
 
