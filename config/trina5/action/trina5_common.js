@@ -997,47 +997,57 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         content = content + "<h5>谢谢！</h5></body></html>"
         // 2.3、邮箱列表
         var emailList = common.arrayList();//接收邮箱列表
-        if (region_list.size() <= 0) {
-            throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
-        }else {
-            var log_work_group_list1 = common.arrayList();
-            region_list.forEach(function(setr){
-                log_work_group_list1.add(setr)
-            })
-            logmsg("======log_work_group_list====" + region_list);
-            logmsg("======log_work_group_list1====" + log_work_group_list1);
-            var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
-            if (basemodel_list.size() <= 0) {
-                throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+        if(rows[0].execute_bu=='TBU'){
+            //承运商邮箱添加
+            if (contact_list.size()>0) {
+                contact_list.forEach(function (contact){
+                    emailList.add(contact.email)
+                })
+            }
+        }else{
+            if (region_list.size() <= 0) {
+                throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
             }else {
-                for (var k = 0; k < basemodel_list.length; k++) {
-                    if (!common.isNullOrEmpty(basemodel_list[k].des)){
-                        emailList.add(basemodel_list[k].des);
+                var log_work_group_list1 = common.arrayList();
+                region_list.forEach(function(setr){
+                    log_work_group_list1.add(setr)
+                })
+                logmsg("======log_work_group_list====" + region_list);
+                logmsg("======log_work_group_list1====" + log_work_group_list1);
+                var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
+                if (basemodel_list.size() <= 0) {
+                    throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+                }else {
+                    for (var k = 0; k < basemodel_list.length; k++) {
+                        if (!common.isNullOrEmpty(basemodel_list[k].des)){
+                            emailList.add(basemodel_list[k].des);
+                        }
                     }
                 }
             }
-        }
-        //承运商邮箱添加
-        if (contact_list.size()>0) {
-            contact_list.forEach(function (contact){
-                emailList.add(contact.email)
-            })
-        }
-        //物流工作组邮件
-        if (work_group_list.size() <= 0){
-            throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
-        }else {
-            var work_group_list1=common.arrayList()
-            work_group_list.forEach(function (log_work_group) {
-                work_group_list1.add(log_work_group)
-            })
-            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
-            if(work_group_emails.size()>0){
-                work_group_emails.forEach(function (work_email){
-                    emailList.add(work_email.user__email);
+            //承运商邮箱添加
+            if (contact_list.size()>0) {
+                contact_list.forEach(function (contact){
+                    emailList.add(contact.email)
                 })
             }
+            //物流工作组邮件
+            if (work_group_list.size() <= 0){
+                throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
+            }else {
+                var work_group_list1=common.arrayList()
+                work_group_list.forEach(function (log_work_group) {
+                    work_group_list1.add(log_work_group)
+                })
+                var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+                if(work_group_emails.size()>0){
+                    work_group_emails.forEach(function (work_email){
+                        emailList.add(work_email.user__email);
+                    })
+                }
+            }
         }
+
         logmsg("最后的emailList=========="+emailList);
 
         var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
@@ -1440,48 +1450,58 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
 
     // 2.3、邮箱列表
     var emailList = common.arrayList();//接收邮箱列表
-
-    if (region_list.size() <= 0) {
-        throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
-    }else {
-        var log_work_group_list1 = common.arrayList();
-        region_list.forEach(function(setr){
-            log_work_group_list1.add(setr)
-        })
-        logmsg("======log_work_group_list====" + region_list);
-        logmsg("======log_work_group_list1====" + log_work_group_list1);
-        var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
-        if (basemodel_list.size() <= 0) {
-            throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+    if(rows[0].execute_bu=='TBU'){
+        //承运商邮箱添加
+        if (contact_cancel_list.size()>0) {
+            contact_cancel_list.forEach(function (contact){
+                emailList.add(contact.email)
+            })
+        }
+    }else{
+        //承运商邮箱添加
+        if (contact_cancel_list.size()>0) {
+            contact_cancel_list.forEach(function (contact){
+                emailList.add(contact.email)
+            })
+        }
+        if (region_list.size() <= 0) {
+            throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
         }else {
-            for (var k = 0; k < basemodel_list.length; k++) {
-                if (!common.isNullOrEmpty(basemodel_list[k].des)){
-                    emailList.add(basemodel_list[k].des);
+            var log_work_group_list1 = common.arrayList();
+            region_list.forEach(function(setr){
+                log_work_group_list1.add(setr)
+            })
+            logmsg("======log_work_group_list====" + region_list);
+            logmsg("======log_work_group_list1====" + log_work_group_list1);
+            var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",log_work_group_list1).findAll();
+            if (basemodel_list.size() <= 0) {
+                throw '未查询到区域'+ log_work_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+            }else {
+                for (var k = 0; k < basemodel_list.length; k++) {
+                    if (!common.isNullOrEmpty(basemodel_list[k].des)){
+                        emailList.add(basemodel_list[k].des);
+                    }
                 }
             }
         }
-    }
-    //承运商邮箱添加
-    if (contact_cancel_list.size()>0) {
-        contact_cancel_list.forEach(function (contact){
-            emailList.add(contact.email)
-        })
-    }
-    //物流工作组邮件
-    if (work_group_list.size() <= 0){
-        throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
-    }else {
-        var work_group_list1=common.arrayList()
-        work_group_list.forEach(function (log_work_group) {
-            work_group_list1.add(log_work_group)
-        })
-        var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
-        if(work_group_emails.size()>0){
-            work_group_emails.forEach(function (work_email){
-                emailList.add(work_email.user__email);
+
+        //物流工作组邮件
+        if (work_group_list.size() <= 0){
+            throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
+        }else {
+            var work_group_list1=common.arrayList()
+            work_group_list.forEach(function (log_work_group) {
+                work_group_list1.add(log_work_group)
             })
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+            if(work_group_emails.size()>0){
+                work_group_emails.forEach(function (work_email){
+                    emailList.add(work_email.user__email);
+                })
+            }
         }
     }
+
     logmsg("emailList=========="+emailList);
 
     var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
