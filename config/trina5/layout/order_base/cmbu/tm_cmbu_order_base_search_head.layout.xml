@@ -551,7 +551,9 @@
         ]]>
         </attribute>
         <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号" titleCode="layout.tm_cmbu_order_base_search_head.field.order_base_no"/>
+<!--
         <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_cmbu_order_base_search_head.field.sa__shipping_advice_refer_id"/>
+-->
         <field use="lw-list-label" width="120" name="status_label" title="状态" titleCode="layout.tm_cmbu_order_base_search_head.field.status_label"/>
         <field use="lw-list-label" width="100" name="current_node_label" title="当前节点" titleCode="layout.tm_cmbu_order_base_search_head.field.current_node_label"/>
         <field use="lw-list-label" width="100" name="whether_subscribed_label" title="是否订阅" titleCode="layout.tm_cmbu_order_base_search_head.field.whether_subscribed_label"/>

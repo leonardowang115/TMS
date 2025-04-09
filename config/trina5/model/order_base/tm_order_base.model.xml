@@ -14,6 +14,7 @@
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
    <!-- 上游单据信息 -->
         <string length="200" name="shipping_advice_id" titleCode="model.tm_order_base.shipping_advice_id" nullable="true" primaryKey="false" verboseName="发货通知id"/>
+        <string length="200" name="shipping_advice_refer_id" titleCode="model.tm_order_base.shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知refer_id"/>
         <string length="200" name="delivery_plan_id" titleCode="model.tm_order_base.delivery_plan_id" nullable="true" primaryKey="false" verboseName="发货计划id"/>
    <!-- 业务信息 -->
         <choice choicesCategory="release_status" length="200" name="status" titleCode="model.tm_order_base.status" nullable="false" primaryKey="false" verboseName="发放状态" defaultValue="new"/>

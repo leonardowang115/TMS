@@ -97,11 +97,11 @@ function scpCreateOrderBase($,head,line) {
     var order_base_map = common.hashMap();
     order_base_map.put("order_base_no",order_base_no); //基础订单号
     order_base_map.put("delivery_plan_id",head.delivery_plan_id);
-    order_base_map.put("shipping_advice_id",head.id); //发货通知ID
+    order_base_map.put("shipping_advice_refer_id", head.shipping_advice_refer_id); //发货通知ID
 
-    order_base_map.put("order_type",head.order_type);  //订单类型
-    order_base_map.put("rr_quarter",head.rr_quarter);  //销售确认季度
-    order_base_map.put("channel",head.channel);  //销售类型
+    order_base_map.put("order_type", head.order_type);  //订单类型
+    order_base_map.put("rr_quarter", head.rr_quarter);  //销售确认季度
+    order_base_map.put("channel", head.channel);  //销售类型
     order_base_map.put("create_date",head.create_date);  //创建日期
     order_base_map.put("region",head.region); //Region
     order_base_map.put("sales_area",head.sales_area); //销售区域
