@@ -1467,6 +1467,7 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
   for (var i = 0; i < mdBasicRateLineInsertList.length; i++) {
     mdBasicRateLineInsertList[i].put("basic_rate_id", rateHeadIdMap.get(mdBasicRateLineInsertList[i].rate_mark))
   }
+  logmsg("===========mdBasicRateLineInsertList.length============" + mdBasicRateLineInsertList.length);
   $.queryService.batchInsert("tm_basic_line_rate", mdBasicRateLineInsertList);
   logmsg("===============getTbuSpecialRateLine4Datas===============end============")
 }

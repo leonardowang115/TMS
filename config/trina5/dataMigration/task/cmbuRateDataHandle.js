@@ -12,7 +12,7 @@ tasks.getCmbuInlandRate4DatasFromMiddle = function($, taskContext, args){
   var selectGroupServDatas = $.queryService.jdbcTemplate.queryForList(selectGroupServSql);
 
   //所有点到点的始发地目的地地点
-  var selectGroupSourceAndDestLocSql = "select * from (select replace(rate.source_location_gid,'TRINA.','') as loc_xid from tri_cmbu_inland_rate_middle rate where rate.source_geo_hierarchy_gid = 'LOCATION' group by replace(rate.source_location_gid,'TRINA.','') UNION select REPLACE(rate.dest_location_gid,'TRINA.','') as loc_xid from tri_cmbu_inland_rate_middle rate where rate.dest_geo_hierarchy_gid = 'LOCATION' group by REPLACE(rate.dest_location_gid,'TRINA.','')) order by loc_xid desc";
+  var selectGroupSourceAndDestLocSql = "select * from (select REGEXP_REPLACE(rate.source_location_gid,'TRINA.','', 1, 1) as loc_xid from tri_cmbu_inland_rate_middle rate where rate.source_geo_hierarchy_gid = 'LOCATION' group by REGEXP_REPLACE(rate.source_location_gid,'TRINA.','', 1, 1) UNION select REGEXP_REPLACE(rate.dest_location_gid,'TRINA.','', 1, 1) as loc_xid from tri_cmbu_inland_rate_middle rate where rate.dest_geo_hierarchy_gid = 'LOCATION' group by REGEXP_REPLACE(rate.dest_location_gid,'TRINA.','', 1, 1)) order by loc_xid desc";
   logmsg("=========selectGroupSourceAndDestLocSql=========" + selectGroupSourceAndDestLocSql)
   var selectGroupSourceAndDestLocDatas = $.queryService.jdbcTemplate.queryForList(selectGroupSourceAndDestLocSql);
 
