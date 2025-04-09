@@ -19,7 +19,7 @@ tasks.getTbuShipment4Datas = function($, taskContext, args){
   var selectGroupSourceAndDestLocDatas = $.queryService.jdbcTemplate.queryForList(selectGroupSourceAndDestLocSql);
 
   //代理数据
-  var selectGroupServSql = "select * from ((select serv.attribute20 from tri_tms_shipment@otmoldprod bs left join location@otmoldprod serv on bs.servprov_gid = serv.location_gid) UNION (select serv.attribute20 from tri_tms_shipment@otmoldprod bs left join location@otmoldprod serv on bs.SUPPLIER_GID = serv.location_gid))"
+  var selectGroupServSql = "select * from ((select serv.attribute20 from tri_tms_shipment@otmoldprod bs left join location@otmoldprod serv on bs.servprov_gid = serv.location_gid) UNION (select serv.attribute20 from tri_tms_shipment@otmoldprod bs left join location@otmoldprod serv on regexp_replace(bs.SUPPLIER_GID,'2','') = serv.location_gid))"
   logmsg("=========selectGroupServSql=========" + selectGroupServSql)
   var selectGroupServDatas = $.queryService.jdbcTemplate.queryForList(selectGroupServSql);
 
