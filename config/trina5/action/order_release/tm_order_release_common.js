@@ -440,7 +440,7 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_map.put("port_of_source_location_name",row.port_of_source_location_name)
     shipment_map.put("port_of_dest_location_id",row.port_of_dest_location_id)
     shipment_map.put("port_of_dest_location_name",row.port_of_dest_location_name)
-    shipment_map.put("or_remark",row.or_remark)
+    shipment_map.put("order_remark",row.order_remark)
     shipment_map.put("dest_location_description",row.dest_location_description);//新增详细地址
     shipment_map.put("is_cq_pq",row.is_cq_pq);//COPQ
     shipment_map.put("is_free",row.is_free);

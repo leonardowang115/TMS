@@ -457,18 +457,13 @@
             <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/>
         </lw-inner-search>
     </div>
-    <lw-panel name="SpBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新结算单" isPanel="true" isDialog="true" query="tm_cmbu_settlement_query" dialogSize="tiny" datasetName="SpBatchUpdatePanel">
+    <lw-panel name="SpBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新结算单" isPanel="true" isDialog="true" query="tm_cmbu_settlement_query" dialogSize="small" datasetName="SpBatchUpdatePanel">
         <dataset name="SpBatchUpdatePanel" create="true"/>
         <lw-form datasetName="SpBatchUpdatePanel" height="400" rowSpanNames="id">
-            <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" ignoreNameCheck="true" colspan="24" labelWidth="90px" api="tm_base_active_query/auto" dynamic="true" selectionOnly="true">
+            <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1"  required="true" ignoreNameCheck="true" colspan="24" labelWidth="90px" api="md_cost_center_query/auto" dynamic="true" selectionOnly="true">
                 <attribute name="matchFields" value="sou1"/>
                 <attribute name="copyFrom" value="sou1"/>
                 <attribute name="copyTo" value="cost_center"/>
-                <attribute name="restriction">
-                    <![CDATA[
-                        tm_base_active_query.query_type = 'COST_CENTER_TO_CC_TYPE'
-                    ]]>
-                </attribute>
             </field>
             <field use="lw-text" width="120" name="budget_number" title="预算号" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
             <field name="clearing_company" title="结算公司" use="lw-auto" valueField="code" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="md_clearing_company/auto" dynamic="true" selectionOnly="true">
@@ -477,7 +472,8 @@
                 <attribute name="copyTo" value="clearing_company,clearing_company_name,clearing_company_erp_id"/>
             </field>
             <field use="lw-text" width="120" name="clearing_company_name" title="结算公司名称" visibleJs="false"  colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
-            <field name="project_id" title="项目编码" use="lw-auto" valueField="project_code" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="md_project_query/auto" dynamic="true" selectionOnly="true">
+            <field use="lw-text" width="120" name="clearing_company_erp_id" title="结算公司erpid" visibleJs="false"  colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+            <field name="project_code" title="项目编码" use="lw-auto" valueField="project_code" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="md_project_query/auto" dynamic="true" selectionOnly="true">
                 <attribute name="matchFields" value="project_code"/>
                 <attribute name="copyFrom" value="id,project_code,project_name"/>
                 <attribute name="copyTo" value="project_id,project_code,project_name"/>
