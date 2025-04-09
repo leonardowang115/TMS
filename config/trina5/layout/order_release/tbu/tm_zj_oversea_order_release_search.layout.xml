@@ -275,7 +275,7 @@
         <field use="lw-list-label" width="120" name="country_code" title="国家代码" titleCode="layout.tm_zj_oversea_order_release_search.field.country_code"/>
         <field use="lw-list-label" width="120" name="country_name" title="国家名称" titleCode="layout.tm_zj_oversea_order_release_search.field.country_name"/>
         <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" titleCode="layout.tm_zj_oversea_order_release_search.field.transport_mode_label"/>
-        <field use="lw-list-label" width="120" name="multimodal_transport" title="MODE" titleCode="layout.tm_zj_oversea_order_release_search.field.multimodal_transport"/>
+        <field use="lw-list-label" width="120" name="multimodal_transport_label" title="MODE" titleCode="layout.tm_zj_oversea_order_release_search.field.multimodal_transport_label"/>
         <field use="lw-list-label" width="120" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_order_release_search.field.supplier_name"/>
         <field use="lw-list-label" width="120" name="supplier_full_name" title="产品供应商全称" titleCode="layout.tm_zj_oversea_order_release_search.field.supplier_full_name"/>
         <field use="lw-list-label" width="120" name="source_location_name" title="起始地" titleCode="layout.tm_zj_oversea_order_release_search.field.source_location_name"/>
