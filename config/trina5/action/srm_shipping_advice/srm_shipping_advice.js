@@ -1805,6 +1805,7 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
         orbMap.put("plan_arrange_date",adviceDate.arrange_date);//放货日期（发运开始日期）
         orbMap.put("rr_quarter",adviceDate.rr_quarter);//销售确认季度
         orbMap.put("sales_area",adviceDate.sales_area);//销售区域
+        orbMap.put("region",adviceDate.sales_area);//发货区域
         orbMap.put("is_cq_pq",adviceDate.is_cq_pq);//是否COPQ
         orbMap.put("is_free",adviceDate.is_free);//是否免费
         orbMap.put("shipping_advice_id",adviceDate.id);//发货通知
