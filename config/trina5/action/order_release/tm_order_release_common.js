@@ -477,7 +477,17 @@ common.tm_inland_generate_shipment=function ($,row) {
         common.generate_lw_pod($,shipment_list)
     }
     //生成运单明细shipment_no,shipment_map.id,row.dest_location_id
-    common.tm_generate_shipment_line($,row.id,shipment_map,or_line_list)
+    logger.info("======palletNumber========="+row.palletNumber)
+    if(!common.isNullOrEmptyNew(row.palletNumber)){
+         if(row.palletNumber==0){
+            //hss 20250410 按照托盘调度，只有第一个运单生成明细，其他的运单不生产运单明细。
+            common.tm_generate_shipment_line($,row.id,shipment_map,or_line_list);
+         }
+    }else{
+        //其他非情况按托的情况，直接走该方法
+        common.tm_generate_shipment_line($,row.id,shipment_map,or_line_list)
+    }
+   
     if(row.execute_bu=='CMBU'){
         try {
             var shipment_id_list = common.arrayList()
@@ -1398,6 +1408,7 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
         //校验字段信息
         common.tm_check_inland_batch_schedule($,row)
         for (var i = 0; i < number; i++) {
+            row.put("palletNumber",i);//当i等于0的时候,才会生成明细
             //分别生成运单以及明细
             common.tm_inland_generate_shipment($,row)
         }

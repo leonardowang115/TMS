@@ -268,14 +268,14 @@ tasks.get_mdm_product_temporary = function($){
     var dataList = $.queryService.jdbcTemplate.queryForList(sql);
     var list =common.arrayList();
     var sendMap = common.hashMap();
-    logger.info("--1111----" + common.toJson(dataList));
     dataList.forEach(function (row) {
         list.add(row.code);
     });
     sendMap.put("ids",list);
+   // logger.info("--sendMap----" + common.toJson(sendMap));
     //调用接口
     var result = $.getSpringBean("AdapterProtocolService").output("", "material_batch_query_temporary", sendMap); 
-    logger.info("result=="+result)
+    //logger.info("result=="+result)
     //返回参数
     result= JSON.parse(result);
     var retList = result.Data;
