@@ -254,7 +254,7 @@
                   }else{
                     rows.forEach(function(row) {
                       if (row.audit_status != null) {
-                          if (row.settlement_stage_label != '一级财务'){
+                          if (row.settlement_stage_label != '物流' && row.settlement_stage_label != '二级财务'){
                             ena = false
                           }
                           if(row.execute_bu != rows[0].execute_bu){

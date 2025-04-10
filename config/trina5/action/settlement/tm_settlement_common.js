@@ -901,13 +901,16 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     var panel=aux.SpBatchUpdatePanel
     logmsg("====panel为"+common.toJson(panel))
     logmsg("====rows为"+common.toJson(rows))
-    var cost_attribute_basemodel_map = common.tm_get_cost_attribute($)
-    logmsg("=====成本中心map为"+common.toJson(cost_attribute_basemodel_map))
-    var cost_attribute=cost_attribute_basemodel_map.cost_center_attribute_map.get(panel.cost_center)
-    logmsg("====要改的成本中心属性为"+cost_attribute)
+
     var update_map=common.hashMap()
     update_map.put("cost_center",panel.cost_center)
-    update_map.put("cost_center_attribute",cost_attribute)
+    if(rows[0].execute_bu=='TBU'){
+        var cost_attribute_basemodel_map = common.tm_get_cost_attribute($)
+        logmsg("=====成本中心map为"+common.toJson(cost_attribute_basemodel_map))
+        var cost_attribute=cost_attribute_basemodel_map.cost_center_attribute_map.get(panel.cost_center)
+        logmsg("====要改的成本中心属性为"+cost_attribute)
+        update_map.put("cost_center_attribute",cost_attribute)
+    }
     update_map.put("budget_number",panel.budget_number)
     update_map.put("clearing_company",panel.clearing_company)
     update_map.put("clearing_company_name",panel.clearing_company_name)
@@ -916,15 +919,15 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     update_map.put("project_name",panel.project_name)
     update_map.put("project_code",panel.project_code)
     var shipment_no_list=common.arrayList()
-    var re_share_settlement_list=common.arrayList()
+    var re_share_settlement_id_list=common.arrayList()
     logmsg("=====rows的长度"+rows.length)
     rows.forEach(function (row){
-        if((!common.isNullOrEmpty(panel.cost_center) && row.cost_center!=panel.cost_center) || (!common.isNullOrEmpty(panel.clearing_company_name) && row.clearing_company_name!=panel.clearing_company_name )){
+        if(row.cost_center!=panel.cost_center || row.clearing_company_name!=panel.clearing_company_name){
             //成本中心或者结算公司被更新 需要重新分摊
-            re_share_settlement_list.add(row)
+            re_share_settlement_id_list.add(row.id)
         }
+        shipment_no_list.add(row.shipment_no)
     })
-
     var update = $.queryService.createUpdate("tm_settlement").in("shipment_no",shipment_no_list)
     var update2 = $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
     for (var key in update_map) {
@@ -941,6 +944,22 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     }
     update.update()
     update2.update()
+    //重新进行分摊
+    if(re_share_settlement_id_list.size()>0){
+        try {
+            var re_share_list=$.queryService.select("tm_settlement").in("id",re_share_settlement_id_list).findAll()
+            common.shareTmSettlementCost($, re_share_list)
+        } catch (e) {
+            logmsg("====重新分摊报错:"+e)
+        }
+        //重新匹配明细税率 会计科目
+        var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",re_share_settlement_id_list).findAll()
+        if(settlement_cost_share_list.size()>0){
+            //匹配费用明细税率 会计科目等
+            common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
+        }
+
+    }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
 
