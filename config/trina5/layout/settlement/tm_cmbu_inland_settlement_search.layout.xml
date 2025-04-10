@@ -197,26 +197,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="手工生成对账单" use="lw-button" event="action" permission="" action="tmShipmentCheck" dialogSize="tiny" confirmMessage="是否生成对账单？" afterActionEvents="tm_cmbu_inland_settlement_search.refresh" >
-            <attribute name="enabledJs">
-                <![CDATA[
-              var ret = true
-              if ($.selection.length == 0) {
-                ret = false
-              }
-              var rows = $.selection;
-              rows.forEach(function(row){
-                if(row.settlement_stage!='TRINA.SH_FIN_APPROVED' && (row.settlement_stage!='' || row.settlement_stage!=null || row.settlement_stage!=undefined)){
-                  ret = false;
-                }
-                if(row.execute_bu!=rows[0].execute_bu){
-                  ret = false;
-                }
-              })
-              ret
-            ]]>
-            </attribute>
-        </button>
+        <button title="自动生成对账单" use="lw-button" event="action" action="cmbu_inland_generate_checkbook" noSelection="true"  afterActionEvents="tm_cmbu_oversea_settlement_search.refresh" dialogSize="tiny" confirmMessage="是否要将所有满足条件的结算单自动分组生成对账单?"/>
         <button title="费用录入" use="lw-button" event="action" action="tm_expense_entry" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_settlement_search.refresh" checkRequired="true" permission="">
             <attribute name="enabledJs">
                 <![CDATA[

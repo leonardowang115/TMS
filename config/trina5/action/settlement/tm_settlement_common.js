@@ -1532,3 +1532,101 @@ actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
+//组件国际自动生成对账单
+actions.cmbu_oversea_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国际', 'CMBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}
+//组件国内自动生成对账单
+actions.cmbu_inland_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国内', 'CMBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}
+
+//支架国内自动生成对账单
+actions.tbu_inland_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国内', 'TBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}
+
+//支架国际自动生成对账单
+actions.tbu_oversea_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国际', 'TBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}
+
+//主材国内自动生成对账单
+actions.mmbu_inland_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国内', 'MMBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}
