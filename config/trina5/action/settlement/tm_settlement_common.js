@@ -1485,3 +1485,148 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
     logmsg("====要更新的列表值为"+common.toJson(settlement_cost_list))
     $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject")
 }
+//结算单-打开修改明细账套的panel
+actions.tm_ac_Set_BatchUpdateOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    //构造panel的空数组数据
+    var list=$.queryService.select("tm_shipment_line").eq("shipment_no",row.shipment_no).orderBy("insert_date", "DESC").findAll();
+
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'ShipmentLineUpdatePanel',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'ShipmentLineUpdatePanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//结算单-批量更新-确认
+actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var shipment_line_list=aux.ShipmentLineUpdatePanel.rows
+    var rows=aux.rows
+    logmsg("====shipment_line_list为"+common.toJson(shipment_line_list))
+    logmsg("====rows为"+common.toJson(rows))
+    if(shipment_line_list.size()>0){
+        //先更新运单明细
+        shipment_line_list.forEach(function (shipment_line){
+            $.queryService.createUpdate("tm_shipment_line").eq("shipment_line_no",shipment_line.shipment_line_no).set("ac_set",shipment_line.ac_set).update()
+        })
+    }
+    try {
+        common.shareTmSettlementCost($, rows)
+    } catch (e) {
+        logmsg("====重新分摊报错:"+e)
+    }
+    //重新匹配明细税率 会计科目
+    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").eq("settlement_id",rows[0].id).findAll()
+    if(settlement_cost_share_list.size()>0){
+        //匹配费用明细税率 会计科目等
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
+    }
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
+}
+//组件国际自动生成对账单
+actions.cmbu_oversea_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国际', 'CMBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}
+//组件国内自动生成对账单
+actions.cmbu_inland_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国内', 'CMBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}
+
+//支架国内自动生成对账单
+actions.tbu_inland_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国内', 'TBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}
+
+//支架国际自动生成对账单
+actions.tbu_oversea_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国际', 'TBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}
+
+//主材国内自动生成对账单
+actions.mmbu_inland_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国内', 'MMBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+
+}

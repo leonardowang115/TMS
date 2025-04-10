@@ -197,26 +197,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="手工生成对账单" use="lw-button" event="action" permission="" action="tmShipmentCheck" dialogSize="tiny" confirmMessage="是否生成对账单？" afterActionEvents="tm_zj_inland_settlement_search.refresh" >
-            <attribute name="enabledJs">
-                <![CDATA[
-              var ret = true
-              if ($.selection.length == 0) {
-                ret = false
-              }
-              var rows = $.selection;
-              rows.forEach(function(row){
-                if(row.settlement_stage!='TRINA.SH_FIN_APPROVED' && (row.settlement_stage!='' || row.settlement_stage!=null || row.settlement_stage!=undefined)){
-                  ret = false;
-                }
-                if(row.execute_bu!=rows[0].execute_bu){
-                  ret = false;
-                }
-              })
-              ret
-            ]]>
-            </attribute>
-        </button>
+        <button title="自动生成对账单" use="lw-button" event="action" action="tbu_inland_generate_checkbook" noSelection="true"  afterActionEvents="tm_zj_inland_settlement_search.refresh" dialogSize="tiny" confirmMessage="是否要将所有满足条件的结算单自动分组生成对账单?"/>
         <button title="费用录入" use="lw-button" event="action" action="tm_expense_entry" dialogSize="tiny" afterActionEvents="tm_zj_inland_settlement_search.refresh" checkRequired="true" permission="">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -304,6 +285,29 @@
                     selectAll:$$.tm_zj_inland_settlement_search.selectAll
                 }
                 aux;
+                ]]>
+            </attribute>
+        </button>
+        <button title="修改明细账套" use="lw-button" event="action" action="tm_ac_Set_BatchUpdateOpenPanel" permission="" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  if(rows.length != 1){
+                    ena=false
+                  }else{
+                    rows.forEach(function(row) {
+                      if (row.audit_status != null) {
+                          if (row.settlement_stage_label != '物流' && row.settlement_stage_label != '二级财务'){
+                            ena = false
+                          }
+                          if(row.execute_bu != rows[0].execute_bu){
+                            ena = false
+                          }
+                      }
+                    })
+                  }
+                  ena;
                 ]]>
             </attribute>
         </button>
@@ -465,4 +469,36 @@
             <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/>
         </lw-inner-search>
     </div>
+    <lw-panel name="ShipmentLineUpdatePanel" use="lw-panel" dialogTitle="修改明细账套" isPanel="true" isDialog="true" query="tm_shipment_line" dialogSize="large" datasetName="ShipmentLineUpdatePanel">
+        <list datasetName="ShipmentLineUpdatePanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+            <field use="lw-list-label" width="110" name="shipment_no" title="运单号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="150" name="shipment_line_no" title="运单行号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="150" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
+            <field width="100" name="ac_set" title="账套" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="ac_set"  template="${code}"/>
+            <field use="lw-list-label" width="120" name="source_location_name" title="发货地" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="source_location_province" title="发货省份" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="source_location_city" title="发货城市" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="source_location_description" title="发货详细地址" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="dest_location_name" title="收货地" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="dest_location_province" title="收货省份" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="dest_location_city" title="收货城市" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="dest_location_description" title="收货详细地址" ignoreNameCheck="true"/>
+        </list>
+        <toolbar use="lw-toolbar">
+            <button name="SpBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmShipmentLineUpdateSubmit" afterActionEvents="ShipmentLineUpdatePanel.hidePanel,tm_zj_inland_settlement_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                         var aux = {
+                           ShipmentLineUpdatePanel:$$.ShipmentLineUpdatePanel,
+                           rows:$$.tm_zj_inland_settlement_search.selection
+                         }
+                         aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="SpBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="ShipmentLineUpdatePanel.hidePanel" fixed="right"/>
+        </toolbar>
+
+    </lw-panel>
+
 </layout>
