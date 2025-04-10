@@ -1196,6 +1196,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .set("log_confirm_status", "CONFIRMED")
             .set("log_confirm_user", $.userName)
             .set("log_confirm_time", common.now())
+            .set("confirm_time", common.now())
             .update()
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
 
