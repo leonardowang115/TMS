@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_cmbu_oversea_order_pod_search" title="国际回单管理" titleCode="layout.tm_cmbu_oversea_order_pod_search" use="lw-search-layout" pageLayout="tm_order_pod_page" query="tm_cmbu_order_pod_query" keyFields="pod_no,shipment_no">
     <dataset name="tm_cmbu_oversea_order_pod_search" query="tm_cmbu_order_pod_query">
-        <restriction sp__order_type.eq.1="\国际组件" />
+        <restriction order_type.eq.1="\国际组件" />
         <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
