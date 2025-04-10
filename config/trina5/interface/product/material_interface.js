@@ -275,6 +275,7 @@ tasks.get_mdm_product_temporary = function($){
     sendMap.put("ids",list);
     //调用接口
     var result = $.getSpringBean("AdapterProtocolService").output("", "material_batch_query_temporary", sendMap); 
+    logger.info("result=="+result)
     //返回参数
     result= JSON.parse(result);
     var retList = result.Data;
