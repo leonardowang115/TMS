@@ -129,7 +129,7 @@
         </attribute>
         <field name="pod_no" title="出库单号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.pod_no" use="lw-list-label" width="150"/>
         <field name="shipment_no" title="运单号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.shipment_no" use="lw-list-label" width="150"/>
-        <field name="servprov_name" title="承运商" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.servprov_name" use="lw-list-label"   required="true" width="100" />
+        <field name="sp__carrier" title="承运商" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sp__carrier" use="lw-list-label"   required="true" width="100" />
         <field name="local_ata" title="实际到达时间" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.local_ata" use="lw-list-label" width="137" type="datetime"/>
         <field name="distribution_mode" title="配送方式" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.distribution_mode" use="lw-list-label" width="100" />
         <field name="business_type_label" title="业务类型" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.business_type" use="lw-list-label" width="110" />
@@ -138,8 +138,8 @@
         <field name="batch_no" title="批次号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.batch_no" use="lw-list-label" width="110" />
         <field name="source_location_name" title="始发地" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.source_location_name" use="lw-list-label" width="110" />
         <field name="dest_location_name" title="目的地" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.dest_location_name" use="lw-list-label" width="110" />
-        <field name="booking_no" title="订舱号/托书号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.booking_no" use="lw-list-label" width="110" />
-        <field name="pi_no" title="PI" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.pi_no" use="lw-list-label" width="110" />
+        <field name="sp__bl_no" title="委托书号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sp__bl_no" use="lw-list-label" width="110" />
+        <field name="sp__pi_no" title="PI" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.sp__pi_no" use="lw-list-label" width="110" />
         <field name="truck_no" title="车牌号" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.truck_no" use="lw-list-label" width="110" />
         <field name="driver_name" title="司机姓名" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.driver_name" use="lw-list-label" width="110" />
         <field name="driver_tel" title="司机电话" titleCode="layout.tm_tbu_order_pod_search_for_carrier.field.driver_tel" use="lw-list-label" width="110" />

@@ -11,12 +11,12 @@
         <field name="sign_status" title="签收状态" titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.sign_status" use="lw-select" colspan="6" category="sign_status" enabled="false" />
         <field name="source_location_name" title="始发地" titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.source_location_name" use="lw-text" enabled="false" colspan="6"/>
         <field name="dest_location_name" title="目的地" titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.dest_location_name" use="lw-text" enabled="false" colspan="6"/>
-        <field name="servprov_name" title="承运商"  titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.carrier" use="lw-text" colspan="6"  enabled ="false" />
+        <field name="sp__carrier" title="承运商"  titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.sp__carrier" use="lw-text" colspan="6"  enabled ="false" />
     </form>
     <form use="lw-form-card" title="本地/拖车段" titleCode="layout.tm_tbu_order_pod_page_for_carrier.trailer_info" >
         <field name="shipment_no" title="国内运单号" titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.shipment_no" use="lw-text" enabled="false" colspan="6"/>
-        <field name="truck_no" title="车牌" titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.sp__truck_no" use="lw-text" enabled="false" colspan="6"/>
-        <field name="booking_no" title="托书号" titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.sp__booking_no" use="lw-text" enabled="false" colspan="6"/>
+        <field name="truck_no" title="车牌" titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.truck_no" use="lw-text" enabled="false" colspan="6"/>
+        <field name="sp__bl_no" title="托书号" titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.sp__bl_no" use="lw-text" enabled="false" colspan="6"/>
         <field name="driver_name" title="司机姓名"  titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.driver_name" use="lw-text" width="120"  colspan="6" enabled="false" />
         <field name="driver_tel" title="司机电话"  titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.driver_tel" use="lw-text" width="120"  colspan="6" enabled="false" />
         <field name="sign_time" title="签收时间"  titleCode="layout.tm_tbu_order_pod_page_for_carrier.field.sign_time" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />

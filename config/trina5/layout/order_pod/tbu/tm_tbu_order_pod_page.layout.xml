@@ -15,7 +15,7 @@
     </form>
     <form use="lw-form-card" title="本地/拖车段" titleCode="layout.tm_tbu_order_pod_page.trailer_info" >
         <field name="shipment_no" title="国内运单号" titleCode="layout.tm_tbu_order_pod_page.field.shipment_no" use="lw-text" enabled="false" colspan="6"/>
-        <field name="truck_no" title="车牌" titleCode="layout.tm_tbu_order_pod_page.field.sp__truck_no" use="lw-text" enabled="false" colspan="6"/>
+        <field name="truck_no" title="车牌" titleCode="layout.tm_tbu_order_pod_page.field.truck_no" use="lw-text" enabled="false" colspan="6"/>
         <field name="sp__bl_no" title="托书号" titleCode="layout.tm_tbu_order_pod_page.field.sp__bl_no" use="lw-text" enabled="false" colspan="6"/>
         <field name="driver_name" title="司机姓名"  titleCode="layout.tm_tbu_order_pod_page.field.driver_name" use="lw-text" width="120"  colspan="6" enabled="false" />
         <field name="driver_tel" title="司机电话"  titleCode="layout.tm_tbu_order_pod_page.field.driver_tel" use="lw-text" width="120"  colspan="6" enabled="false" />
