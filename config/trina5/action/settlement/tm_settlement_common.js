@@ -1354,7 +1354,11 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
         var settlement_cost_list=$.queryService.select("tm_settlement_cost_share_with_head").in("settlement_id",settle_id_list).findAll()
         if(settlement_cost_list.size()>0){
             var map = settlement_cost_list.stream().collect(Collectors.groupingBy(function (line) {
-                return line.st__carrier_id+"_"+line.st__order_type+"_"+line.st__pur_audit_user+"_"+line.clearing_company+"_"+line.currency+"_"+line.clearing_company_erpid+"_"+line.tax_rate
+                if(execute_bu=='TBU'){
+                    return line.st__carrier_id+"_"+line.st__order_type+"_"+line.st__pur_audit_user+"_"+line.clearing_company+"_"+line.currency+"_"+line.clearing_company_erpid+"_"+line.tax_rate
+                }else{
+                    return line.st__carrier_id+"_"+line.st__order_type+"_"+line.st__pur_audit_user+"_"+line.clearing_company+"_"+line.currency+"_"+line.clearing_company_erpid
+                }
             }));
             map.forEach(function (key,list){
                 logmsg("===本次分组的key为"+key)
