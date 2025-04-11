@@ -47,6 +47,7 @@
         <string decimalPlaces="0" length="200" name="cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string decimalPlaces="0" length="4000" name="cost_file" nullable="true" primaryKey="false" verboseName="上传文件"/>
         <dateTime name="cost_upload_time" nullable="true" primaryKey="false" verboseName="上传时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_hb" nullable="true" primaryKey="false" verboseName="是否为后补费用" />
 
     </fields>
 </model>
