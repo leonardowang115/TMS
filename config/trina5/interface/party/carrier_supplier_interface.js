@@ -52,6 +52,9 @@ httpHandlers.customer_supplier_basic= {
               gkMap.put("city_code",city); //城市
               gkMap.put("province",province);//省份
               gkMap.put("data_source","ERP");//数据来源
+              if(common.isNullOrEmptyNew(isActive)){
+                    isActive="1";
+              }
               gkMap.put("is_active",isActive);//是否生效
               gkMap.put("cmbu",1);//是否组件参与者
               gkMap.put("tbu",1);//是否支架参与者
