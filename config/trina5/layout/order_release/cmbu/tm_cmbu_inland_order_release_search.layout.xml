@@ -387,7 +387,7 @@
             <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计瓦数=${total_power},合计托盘数=${pallets}" summaryFields="qty,total_power,pallets" aggregationFields="qty||sum,total_power||sum,pallets||sum"/>
         </lw-inner-search>
 
-         <lw-inner-search name="line2" title="仓库功率分类" query="tm_cmbu_order_release_line_group" keyFields="" loadData="false" aggregationFields="qty||sum,total_power||sum,pallets||sum" >
+         <lw-inner-search name="line2" title="仓库功率" query="tm_cmbu_order_release_line_group" keyFields="" loadData="false" aggregationFields="qty||sum,total_power||sum,pallets||sum" >
             <dataset name="line2" query="tm_cmbu_order_release_line_group" master="true" dynamic="true">
                 <restriction order_release_id.in.1="!var a= $$.tm_cmbu_inland_order_release_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
             </dataset>
