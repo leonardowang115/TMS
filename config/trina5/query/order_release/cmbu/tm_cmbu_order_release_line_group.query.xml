@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<groupQuery xmlns="http://logwire.com/schema/query" model="tm_order_release_line" name="tm_cmbu_order_release_line_group" verboseName="tm_cmbu_order_release_line_group" sql="">
+       <!--根据运单号、物料、档位分组-->
+        <sum name="pallets" type="decimal" refer="pallets"/>
+        <sum name="qty" type="decimal" refer="qty"/>
+        <sum name="total_power" type="decimal" refer="total_power"/>
+        <group refer="power"/>
+        <group refer="current_grading"/>
+        <group refer="source_location_name"/>
+        <group refer="order_release_id"/>
+        <group refer="order_no"/>
+        <group refer="oreb__sumqty"/>
+        <group refer="oreb__sumpower"/>
+        <group refer="oreb__sumpallets"/>
+
+   <join fetch="order_release_id,sumpallets,sumqty,sumpower" model="tm_cmbu_order_release_line_sum" name="oreb" localKey="power" referKey="power">
+         <moreRelationKey   localKey="current_grading" referKey="current_grading" />
+         <moreRelationKey  localKey="order_release_id" referKey="order_release_id" /> 
+   </join>
+
+</groupQuery>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<groupQuery xmlns="http://logwire.com/schema/query" model="tm_order_release_line" name="tm_cmbu_order_release_line_sum" verboseName="tm_order_release_line_query" sql="">
+        <sum name="sumpallets" type="decimal" refer="pallets"/>
+        <sum name="sumqty" type="decimal" refer="qty"/>
+        <sum name="sumpower" type="decimal" refer="total_power"/>
+        <group refer="power"/>
+        <group refer="current_grading"/>
+        <group refer="order_release_id"/>
+</groupQuery>

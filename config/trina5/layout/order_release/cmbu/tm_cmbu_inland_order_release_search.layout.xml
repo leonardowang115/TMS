@@ -282,6 +282,7 @@
         <attribute name="selectedJs">
             <![CDATA[
                 EventBus.$emit('line.refresh');
+                EventBus.$emit('line2.refresh');
             ]]>
         </attribute>
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_no"/>
@@ -382,6 +383,27 @@
                 <field use="lw-list-label" name="volume_per_pallet" title="单托体积" titleCode="layout.tm_cmbu_inland_order_release_search.field.volume_per_pallet" width="100"/>
                 <field use="lw-list-label" name="weight_per_pallet" title="单托重量" titleCode="layout.tm_cmbu_inland_order_release_search.field.weight_per_pallet" width="100"/>
 
+            </list>
+            <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计瓦数=${total_power},合计托盘数=${pallets}" summaryFields="qty,total_power,pallets" aggregationFields="qty||sum,total_power||sum,pallets||sum"/>
+        </lw-inner-search>
+
+         <lw-inner-search name="line2" title="仓库功率分类" query="tm_cmbu_order_release_line_group" keyFields="" loadData="false" aggregationFields="qty||sum,total_power||sum,pallets||sum" >
+            <dataset name="line2" query="tm_cmbu_order_release_line_group" master="true" dynamic="true">
+                <restriction order_release_id.in.1="!var a= $$.tm_cmbu_inland_order_release_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_no,power,current_grading,oreb__sumpallets,oreb__sumqty,oreb__sumpower" >
+                <field use="lw-list-label" width="150" name="order_no" title="订单号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="110" name="power" title="单片功率" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="current_grading" title="档位" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="source_location_name" title="发货地" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="90" name="pallets" title="托数" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="90" name="qty" title="片数" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="90" name="total_power" title="功率" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="90" name="oreb__sumpallets" title="总托数" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="90" name="oreb__sumqty" title="总片数" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="90" name="oreb__sumpower" title="总功率" ignoreNameCheck="true"/>
             </list>
             <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计瓦数=${total_power},合计托盘数=${pallets}" summaryFields="qty,total_power,pallets" aggregationFields="qty||sum,total_power||sum,pallets||sum"/>
         </lw-inner-search>
