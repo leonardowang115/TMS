@@ -478,6 +478,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
                }  
                var lineMap = common.hashMap();//明细表信息
                     lineMap.put("rate_item",aux.rate_item);//费用项
+                    lineMap.put("cost_classification",aux.cost_classification);//费用大类
                     lineMap.put("money",aux.money);//金额
                     lineMap.put("currency",aux.currency);//币种
                     lineMap.put("remark",aux.remark);//备注

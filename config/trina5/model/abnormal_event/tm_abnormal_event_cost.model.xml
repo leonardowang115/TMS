@@ -10,6 +10,7 @@
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
      <!-- 费用信息 -->
+        <choice choicesCategory="cost_classification" titleCode="model.tm_abnormal_event_cost.cost_classification" length="100" name="cost_classification" nullable="true" primaryKey="false" verboseName="费用分类"/>
         <string length="200" name="rate_item" titleCode="model.tm_abnormal_event_cost.rate_item" nullable="true" primaryKey="false" verboseName="费用项"/>
         <decimal decimalPlaces="6" maxDigits="18" name="money" titleCode="model.tm_abnormal_event_cost.money" nullable="true" primaryKey="false" verboseName="金额"/>
         <string length="200" name="currency" titleCode="model.tm_abnormal_event_cost.currency" nullable="true" primaryKey="false" verboseName="币种"/>
