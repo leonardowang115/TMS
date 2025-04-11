@@ -921,7 +921,9 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
         response.messageType = "error"
         logger.debug('本次共导入'+rows.size()+'条数据，导入失败共'+wrong_delivery.length+'条，错误信息：'+msgs);
         //response.message = '本次共导入'+rows.size()+'条数据，导入失败共'+wrong_delivery.length+'条，错误信息：'+msgs
-        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_report",[rows.size(),wrong_delivery.length,msgs],'默认内容')
+        var args= [rows.size(),wrong_delivery.length,msgs];
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_report", args, "默认内容"); 
+        //response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_report",[rows.size(),wrong_delivery.length,msgs],'默认内容')
     }
 }
 
