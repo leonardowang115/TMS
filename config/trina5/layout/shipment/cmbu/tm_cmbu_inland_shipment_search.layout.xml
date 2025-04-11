@@ -819,7 +819,7 @@
 
 
     <div use="lw-tabs" colspan="24">
-        <lw-inner-search name="line" title="运单明细" query="tm_shipment_line_query" keyFields="shipment_no" loadData="true" aggregationFields="qty||sum,total_power||sum,pallets||sum">
+        <lw-inner-search name="line" title="运单明细" query="tm_shipment_line_query" keyFields="shipment_no" loadData="false" aggregationFields="qty||sum,total_power||sum,pallets||sum">
             <dataset name="line" query="tm_shipment_line_query" master="true" dynamic="true">
                 <restriction shipment_id.in.1="!var a= $$.tm_cmbu_inland_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
