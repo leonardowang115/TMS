@@ -1409,6 +1409,11 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
         common.tm_check_inland_batch_schedule($,row)
         for (var i = 0; i < number; i++) {
             row.put("palletNumber",i);//当i等于0的时候,才会生成明细
+            if(i!=0){
+               row.pallets=0;
+               row.qty=0;
+               row.power=0;
+            }
             //分别生成运单以及明细
             common.tm_inland_generate_shipment($,row)
         }
