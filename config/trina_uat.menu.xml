@@ -54,6 +54,7 @@
             <item title="运费结算单" link="/l/tm_cmbu_settlement_search"/>
             <item title="国际结算单" link="/l/tm_cmbu_oversea_settlement_search"/>
             <item title="国内结算单" link="/l/tm_cmbu_inland_settlement_search"/>
+            <item title="后补异常费用明细" link="/l/tm_cmbu_hb_settlement_cost_search"/>
             <item title="运费对账单" link="/l/tm_cmbu_checkbook_search"/>
             <item title="国际对账单" link="/l/tm_cmbu_oversea_checkbook_search"/>
             <item title="国内对账单" link="/l/tm_cmbu_inland_checkbook_search"/>
