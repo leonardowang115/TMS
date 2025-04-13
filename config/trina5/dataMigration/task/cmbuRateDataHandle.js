@@ -1274,13 +1274,23 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
         }else if (left_operand1 == 'SHIPMENT.EQUIPMENT.EQUIPMENT_GROUP_GID') {
           if (!common.isNullOrEmpty(low_value3)) {
             //low_value3不为空时，low_value1：TRINA.箱型--LOW_VALUE3:关联的操作费率标识
-            mdBasicLineRateInsertMap.put("pricing_method","按车");
-            mdBasicLineRateInsertMap.put("custom_arg1","按车");
+            if (selectDatas[i].cost_code_gid == 'TRINA.单车运费') {
+              mdBasicLineRateInsertMap.put("pricing_method","按车");
+              mdBasicLineRateInsertMap.put("custom_arg1","按车");
+            }else {
+              mdBasicLineRateInsertMap.put("pricing_method","按柜");
+              mdBasicLineRateInsertMap.put("custom_arg1","按柜");
+            }
           }else {
             //low_value3为空时，low_value1:TRINA.车型/TRINA.AIR/TRINA.LCL--看计价方式字段charge_multiplie：SHIPMENT=按车、SHIPMENT.VOLUME=按体积、SHIPMENT.WEIGHT=按重量、SHIPMENT.SHIPUNITS=按托
             if (charge_multiplier == 'SHIPMENT') {
-              mdBasicLineRateInsertMap.put("pricing_method","按车");
-              mdBasicLineRateInsertMap.put("custom_arg1","按车");
+              if (selectDatas[i].cost_code_gid == 'TRINA.单车运费') {
+                mdBasicLineRateInsertMap.put("pricing_method","按车");
+                mdBasicLineRateInsertMap.put("custom_arg1","按车");
+              }else {
+                mdBasicLineRateInsertMap.put("pricing_method","按柜");
+                mdBasicLineRateInsertMap.put("custom_arg1","按柜");
+              }
             }else if (charge_multiplier == 'SHIPMENT.VOLUME') {
               mdBasicLineRateInsertMap.put("pricing_method","按体积");
               mdBasicLineRateInsertMap.put("custom_arg1","按体积");

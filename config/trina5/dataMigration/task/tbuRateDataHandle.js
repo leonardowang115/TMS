@@ -481,8 +481,8 @@ tasks.getTbuOverseaInlandRateLine4Datas = function($, taskContext, args){
     mdBasicRateLineInsertMap.put("cost_type", "内陆运费");//费用类型
     mdBasicRateLineInsertMap.put("price", selectDatas[i].price);//价格
     mdBasicRateLineInsertMap.put("currency", (selectDatas[i].currency == 'CNY' ? 'RMB' : selectDatas[i].currency));//币种
-    mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式1
-    mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
+    mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式1
+    mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式
     mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
     mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
     mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
@@ -691,7 +691,11 @@ tasks.getTbuLocalChargeRateLine4Datas = function($, taskContext, args){
   // var newRateData = $.queryService.select("tm_basic_rate").in("rate_mark", rateMarkList).eq("rate_name", "国际起运港港杂费").eq("execute_bu", "TBU").findAll();
   var newRateIdMap = common.hashMap();
   for (var i = 0; i < newRateData.length; i++) {
-    newRateIdMap.put(newRateData[i].rate_mark, newRateData[i].id)
+    var map = common.hashMap();
+    map.put("id",newRateData[i].id);
+    map.put("equipment_id",newRateData[i].equipment_id);
+    map.put("equipment",newRateData[i].equipment);
+    newRateIdMap.put(newRateData[i].rate_mark, map)
   }
 
   //预获取运输工具基础数据
@@ -726,7 +730,9 @@ tasks.getTbuLocalChargeRateLine4Datas = function($, taskContext, args){
         errorList.add(selectDatas[i]);
         continue;
       }else {
-        mdBasicRateLineInsertMap.put("basic_rate_id", newRateIdMap.get(selectDatas[i].rate_geo_gid));
+        mdBasicRateLineInsertMap.put("basic_rate_id", newRateIdMap.get(selectDatas[i].rate_geo_gid).id);
+        mdBasicRateLineInsertMap.put("equipment_id", newRateIdMap.get(selectDatas[i].rate_geo_gid).equipment_id);
+        mdBasicRateLineInsertMap.put("equipment", newRateIdMap.get(selectDatas[i].rate_geo_gid).equipment);
       }
     }else {
       selectDatas[i].put("error_msg", "该明细数据的费率头GID信息丢失：["+ selectDatas[i].rate_geo_gid +"]");
@@ -737,8 +743,8 @@ tasks.getTbuLocalChargeRateLine4Datas = function($, taskContext, args){
     mdBasicRateLineInsertMap.put("cost_type", selectDatas[i].rate_item);//费用类型
     mdBasicRateLineInsertMap.put("price", selectDatas[i].price);//价格
     mdBasicRateLineInsertMap.put("currency", (selectDatas[i].currency == 'CNY' ? 'RMB' : selectDatas[i].currency));//币种
-    mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式1
-    mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
+    mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式1
+    mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式
     mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
     mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
     mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
@@ -945,7 +951,11 @@ tasks.getTbuOverseaRateLine4Datas = function($, taskContext, args){
   // var newRateData = $.queryService.select("tm_basic_rate").in("rate_mark", rateMarkList).eq("rate_name", "国际运费(海、陆、空)").eq("execute_bu", "TBU").findAll();
   var newRateIdMap = common.hashMap();
   for (var i = 0; i < newRateData.length; i++) {
-    newRateIdMap.put(newRateData[i].rate_mark, newRateData[i].id)
+    var map = common.hashMap();
+    map.put("id",newRateData[i].id);
+    map.put("equipment_id",newRateData[i].equipment_id);
+    map.put("equipment",newRateData[i].equipment);
+    newRateIdMap.put(newRateData[i].rate_mark, map)
   }
 
   //预获取运输工具基础数据
@@ -980,7 +990,9 @@ tasks.getTbuOverseaRateLine4Datas = function($, taskContext, args){
         errorList.add(selectDatas[i]);
         continue;
       }else {
-        mdBasicRateLineInsertMap.put("basic_rate_id", newRateIdMap.get(selectDatas[i].rate_geo_gid));
+        mdBasicRateLineInsertMap.put("basic_rate_id", newRateIdMap.get(selectDatas[i].rate_geo_gid).id);
+        mdBasicRateLineInsertMap.put("equipment_id", newRateIdMap.get(selectDatas[i].rate_geo_gid).equipment_id);
+        mdBasicRateLineInsertMap.put("equipment", newRateIdMap.get(selectDatas[i].rate_geo_gid).equipment);
       }
     }else {
       selectDatas[i].put("error_msg", "该明细数据的费率头GID信息丢失：["+ selectDatas[i].rate_geo_gid +"]");
@@ -1002,8 +1014,8 @@ tasks.getTbuOverseaRateLine4Datas = function($, taskContext, args){
     mdBasicRateLineInsertMap.put("old_sys_id", selectDatas[i].id);//ID
     mdBasicRateLineInsertMap.put("price", selectDatas[i].price);//价格
     mdBasicRateLineInsertMap.put("currency", (selectDatas[i].currency == 'CNY' ? 'RMB' : selectDatas[i].currency));//币种
-    mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式1
-    mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
+    mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式1
+    mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式
     mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
     mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
     mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
@@ -1093,47 +1105,39 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
             mdBasicRateInsertMap.put("carrier_code", checkServDataMap.get(selectDatas[i].attribute20).carrier_code);
           }
         }
-        //始发地数据检查
+        //始发地数据检查-赋值至起运港字段
         if (!common.isNullOrEmpty(selectDatas[i].source_name)) {
           if (!checkLocDataMap.get(selectDatas[i].source_name) || checkLocDataMap.get(selectDatas[i].source_name) == 'noMdLocData') {
             selectDatas[i].put("error_msg", "始发地无数据：["+ selectDatas[i].source_name +"]");
             errorList.add(selectDatas[i]);
             continue;
           }else {
-            mdBasicRateInsertMap.put("source_location_id", checkLocDataMap.get(selectDatas[i].source_name).md_location_id);
-            mdBasicRateInsertMap.put("source_location_name", checkLocDataMap.get(selectDatas[i].source_name).md_location_name);
-            mdBasicRateInsertMap.put("source_location_city", checkLocDataMap.get(selectDatas[i].source_name).md_location_city);
-            mdBasicRateInsertMap.put("source_location_district", checkLocDataMap.get(selectDatas[i].source_name).md_location_district);
-            mdBasicRateInsertMap.put("source_location_country", checkLocDataMap.get(selectDatas[i].source_name).md_location_country);
+            mdBasicRateInsertMap.put("port_of_source_location_id", checkLocDataMap.get(selectDatas[i].source_name).md_location_id);
+            mdBasicRateInsertMap.put("port_of_source_location_name", checkLocDataMap.get(selectDatas[i].source_name).md_location_name);
+            // mdBasicRateInsertMap.put("source_location_id", checkLocDataMap.get(selectDatas[i].source_name).md_location_id);
+            // mdBasicRateInsertMap.put("source_location_name", checkLocDataMap.get(selectDatas[i].source_name).md_location_name);
+            // mdBasicRateInsertMap.put("source_location_city", checkLocDataMap.get(selectDatas[i].source_name).md_location_city);
+            // mdBasicRateInsertMap.put("source_location_district", checkLocDataMap.get(selectDatas[i].source_name).md_location_district);
+            // mdBasicRateInsertMap.put("source_location_country", checkLocDataMap.get(selectDatas[i].source_name).md_location_country);
           }
         }
-        //目的地数据检查
-        if (!common.isNullOrEmpty(selectDatas[i].dest_name)) {
-          if (!checkLocDataMap.get(selectDatas[i].dest_name) || checkLocDataMap.get(selectDatas[i].dest_name) == 'noMdLocData') {
-            selectDatas[i].put("error_msg", "目的地无数据：["+ selectDatas[i].dest_name +"]");
-            errorList.add(selectDatas[i]);
-            continue;
-          }else {
-            mdBasicRateInsertMap.put("dest_location_id", checkLocDataMap.get(selectDatas[i].dest_name).md_location_id);
-            mdBasicRateInsertMap.put("dest_location_name", checkLocDataMap.get(selectDatas[i].dest_name).md_location_name);
-            mdBasicRateInsertMap.put("dest_location_city", checkLocDataMap.get(selectDatas[i].dest_name).md_location_city);
-            mdBasicRateInsertMap.put("dest_location_district", checkLocDataMap.get(selectDatas[i].dest_name).md_location_district);
-            mdBasicRateInsertMap.put("dest_location_country", checkLocDataMap.get(selectDatas[i].dest_name).md_location_country);
-            mdBasicRateInsertMap.put("port_of_source_location_id", checkLocDataMap.get(selectDatas[i].dest_name).md_location_id);
-            mdBasicRateInsertMap.put("port_of_source_location_name", checkLocDataMap.get(selectDatas[i].dest_name).md_location_name);
-          }
-        }
-        // //中转地数据检查---无中转地
-        // if (!common.isNullOrEmpty(selectDatas[i].transit_location_xid)) {
-        //   if (!checkLocDataMap.get(selectDatas[i].transit_location_xid)) {
-        //     selectDatas[i].put("error_msg", "始发地无数据：["+ selectDatas[i].transit_location_xid +"]");
+        // //目的地数据检查-海运费拆拖车费率，不处理目的港信息
+        // if (!common.isNullOrEmpty(selectDatas[i].dest_name)) {
+        //   if (!checkLocDataMap.get(selectDatas[i].dest_name) || checkLocDataMap.get(selectDatas[i].dest_name) == 'noMdLocData') {
+        //     selectDatas[i].put("error_msg", "目的地无数据：["+ selectDatas[i].dest_name +"]");
         //     errorList.add(selectDatas[i]);
         //     continue;
         //   }else {
-        //     mdBasicRateInsertMap.put("transifer_location_id", checkLocDataMap.get(selectDatas[i].transit_location_xid).md_location_id);
-        //     mdBasicRateInsertMap.put("transifer_location", checkLocDataMap.get(selectDatas[i].transit_location_xid).md_location_name);
+        //     mdBasicRateInsertMap.put("dest_location_id", checkLocDataMap.get(selectDatas[i].dest_name).md_location_id);
+        //     mdBasicRateInsertMap.put("dest_location_name", checkLocDataMap.get(selectDatas[i].dest_name).md_location_name);
+        //     mdBasicRateInsertMap.put("dest_location_city", checkLocDataMap.get(selectDatas[i].dest_name).md_location_city);
+        //     mdBasicRateInsertMap.put("dest_location_district", checkLocDataMap.get(selectDatas[i].dest_name).md_location_district);
+        //     mdBasicRateInsertMap.put("dest_location_country", checkLocDataMap.get(selectDatas[i].dest_name).md_location_country);
+        //     mdBasicRateInsertMap.put("port_of_source_location_id", checkLocDataMap.get(selectDatas[i].dest_name).md_location_id);
+        //     mdBasicRateInsertMap.put("port_of_source_location_name", checkLocDataMap.get(selectDatas[i].dest_name).md_location_name);
         //   }
         // }
+
         //多式联运转化
         mdBasicRateInsertMap.put("rate_mark", rate_mark);//标识
         mdBasicRateInsertMap.put("rate_geo_desc", selectDatas[i].rate_geo_desc);//编号
@@ -1306,8 +1310,8 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
       mdBasicRateLineInsertMap.put("cost_type", selectDatas[i].rate_item);//费用类型
       mdBasicRateLineInsertMap.put("price", selectDatas[i].price);//价格
       mdBasicRateLineInsertMap.put("currency", (selectDatas[i].currency == 'CNY' ? 'RMB' : selectDatas[i].currency));//币种
-      mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式1
-      mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
+      mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式1
+      mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式
       mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
       mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
       mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
@@ -1341,34 +1345,34 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
             mdBasicRateInsertMap.put("carrier_code", checkServDataMap.get(selectDatas[i].attribute20).carrier_code);
           }
         }
-        //始发地数据检查
-        if (!common.isNullOrEmpty(selectDatas[i].source_name)) {
-          if (!checkLocDataMap.get(selectDatas[i].source_name) || checkLocDataMap.get(selectDatas[i].source_name) == 'noMdLocData') {
-            selectDatas[i].put("error_msg", "始发地无数据：["+ selectDatas[i].source_name +"]");
-            errorList.add(selectDatas[i]);
-            continue;
-          }else {
-            mdBasicRateInsertMap.put("source_location_id", checkLocDataMap.get(selectDatas[i].source_name).md_location_id);
-            mdBasicRateInsertMap.put("source_location_name", checkLocDataMap.get(selectDatas[i].source_name).md_location_name);
-            mdBasicRateInsertMap.put("source_location_city", checkLocDataMap.get(selectDatas[i].source_name).md_location_city);
-            mdBasicRateInsertMap.put("source_location_district", checkLocDataMap.get(selectDatas[i].source_name).md_location_district);
-            mdBasicRateInsertMap.put("source_location_country", checkLocDataMap.get(selectDatas[i].source_name).md_location_country);
-            mdBasicRateInsertMap.put("port_of_dest_location_id", checkLocDataMap.get(selectDatas[i].source_name).md_location_id);
-            mdBasicRateInsertMap.put("port_of_dest_location_name", checkLocDataMap.get(selectDatas[i].source_name).md_location_name);
-          }
-        }
-        //目的地数据检查
+        // //始发地数据检查-海运拆目的段不处理始发地
+        // if (!common.isNullOrEmpty(selectDatas[i].source_name)) {
+        //   if (!checkLocDataMap.get(selectDatas[i].source_name) || checkLocDataMap.get(selectDatas[i].source_name) == 'noMdLocData') {
+        //     selectDatas[i].put("error_msg", "始发地无数据：["+ selectDatas[i].source_name +"]");
+        //     errorList.add(selectDatas[i]);
+        //     continue;
+        //   }else {
+        //     mdBasicRateInsertMap.put("source_location_id", checkLocDataMap.get(selectDatas[i].source_name).md_location_id);
+        //     mdBasicRateInsertMap.put("source_location_name", checkLocDataMap.get(selectDatas[i].source_name).md_location_name);
+        //     mdBasicRateInsertMap.put("source_location_city", checkLocDataMap.get(selectDatas[i].source_name).md_location_city);
+        //     mdBasicRateInsertMap.put("source_location_district", checkLocDataMap.get(selectDatas[i].source_name).md_location_district);
+        //     mdBasicRateInsertMap.put("source_location_country", checkLocDataMap.get(selectDatas[i].source_name).md_location_country);
+        //   }
+        // }
+        //目的地数据检查-目的港赋值目的港
         if (!common.isNullOrEmpty(selectDatas[i].dest_name)) {
           if (!checkLocDataMap.get(selectDatas[i].dest_name) || checkLocDataMap.get(selectDatas[i].dest_name) == 'noMdLocData') {
             selectDatas[i].put("error_msg", "目的地无数据：["+ selectDatas[i].dest_name +"]");
             errorList.add(selectDatas[i]);
             continue;
           }else {
-            mdBasicRateInsertMap.put("dest_location_id", checkLocDataMap.get(selectDatas[i].dest_name).md_location_id);
-            mdBasicRateInsertMap.put("dest_location_name", checkLocDataMap.get(selectDatas[i].dest_name).md_location_name);
-            mdBasicRateInsertMap.put("dest_location_city", checkLocDataMap.get(selectDatas[i].dest_name).md_location_city);
-            mdBasicRateInsertMap.put("dest_location_district", checkLocDataMap.get(selectDatas[i].dest_name).md_location_district);
-            mdBasicRateInsertMap.put("dest_location_country", checkLocDataMap.get(selectDatas[i].dest_name).md_location_country);
+            // mdBasicRateInsertMap.put("dest_location_id", checkLocDataMap.get(selectDatas[i].dest_name).md_location_id);
+            // mdBasicRateInsertMap.put("dest_location_name", checkLocDataMap.get(selectDatas[i].dest_name).md_location_name);
+            // mdBasicRateInsertMap.put("dest_location_city", checkLocDataMap.get(selectDatas[i].dest_name).md_location_city);
+            // mdBasicRateInsertMap.put("dest_location_district", checkLocDataMap.get(selectDatas[i].dest_name).md_location_district);
+            // mdBasicRateInsertMap.put("dest_location_country", checkLocDataMap.get(selectDatas[i].dest_name).md_location_country);
+            mdBasicRateInsertMap.put("port_of_dest_location_id", checkLocDataMap.get(selectDatas[i].dest_name).md_location_id);
+            mdBasicRateInsertMap.put("port_of_dest_location_name", checkLocDataMap.get(selectDatas[i].dest_name).md_location_name);
           }
         }
         //运输工具数据检查
@@ -1420,8 +1424,8 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
       mdBasicRateLineInsertMap.put("cost_type", selectDatas[i].rate_item);//费用类型
       mdBasicRateLineInsertMap.put("price", selectDatas[i].price);//价格
       mdBasicRateLineInsertMap.put("currency", (selectDatas[i].currency == 'CNY' ? 'RMB' : selectDatas[i].currency));//币种
-      mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式1
-      mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按车"));//计价方式
+      mdBasicRateLineInsertMap.put("custom_arg1", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式1
+      mdBasicRateLineInsertMap.put("pricing_method", (selectDatas[i].is_rate_bs == '1' ? '按票' : "按柜"));//计价方式
       mdBasicRateLineInsertMap.put("execute_bu", "TBU");//执行BU
       mdBasicRateLineInsertMap.put("data_source", "TMS4");//数据来源
       mdBasicRateLineInsertMap.put("insert_date4",selectDatas[i].insert_date);//创建日期
@@ -1462,10 +1466,18 @@ tasks.getTbuSpecialRateLine4Datas = function($, taskContext, args){
   //处理明细插表
   var rateHeadIdMap = common.hashMap();
   for (var i = 0; i < mdBasicRateInsertList1.length; i++) {
-    rateHeadIdMap.put(mdBasicRateInsertList1[i].rate_mark, mdBasicRateInsertList1[i].id);
+    var map = common.hashMap();
+    map.put("id",mdBasicRateInsertList1[i].id)
+    map.put("equipment_id",mdBasicRateInsertList1[i].equipment_id)
+    map.put("equipment",mdBasicRateInsertList1[i].equipment)
+    rateHeadIdMap.put(mdBasicRateInsertList1[i].rate_mark, map);
   }
   for (var i = 0; i < mdBasicRateLineInsertList.length; i++) {
-    mdBasicRateLineInsertList[i].put("basic_rate_id", rateHeadIdMap.get(mdBasicRateLineInsertList[i].rate_mark))
+    mdBasicRateLineInsertList[i].put("basic_rate_id", rateHeadIdMap.get(mdBasicRateLineInsertList[i].rate_mark).id);
+    if (!common.isNullOrEmpty(mdBasicRateLineInsertList[i].equipment_id) || !common.isNullOrEmpty(mdBasicRateLineInsertList[i].equipment)) {
+      mdBasicRateLineInsertList[i].put("equipment_id", rateHeadIdMap.get(mdBasicRateLineInsertList[i].rate_mark).equipment_id);
+      mdBasicRateLineInsertList[i].put("equipment", rateHeadIdMap.get(mdBasicRateLineInsertList[i].rate_mark).equipment);
+    }
   }
   logmsg("===========mdBasicRateLineInsertList.length============" + mdBasicRateLineInsertList.length);
   $.queryService.batchInsert("tm_basic_line_rate", mdBasicRateLineInsertList);
