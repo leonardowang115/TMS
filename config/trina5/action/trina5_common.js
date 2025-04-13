@@ -1009,6 +1009,12 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
                     emailList.add(contact.email)
                 })
             }
+            //生成订舱委托的人
+            var user = $.userName;
+            var user_num=$.queryService.select("user").eq("user_gid", user).findAll("email");
+            if(user_num.size()>0){
+                emailList.add(user_num[0].email)
+            }
         }else{
             if (region_list.size() <= 0) {
                 throw '未查询到销售区域，无法发送关务邮件，请检查基础订单销售区域数据是否完善'
