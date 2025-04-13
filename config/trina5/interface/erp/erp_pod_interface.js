@@ -686,7 +686,7 @@ tasks.tm_erppodtotmsinterface_task = function ($, taskContext, args) {
                         email_log_map.put("insert_user","TRINA.EDI")
                         $.queryService.insert("tm_email_log",email_log_map);
                         //common.sendEmailWithOutFile($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, "", title, content);
-                        messageEmailService.send(title, content, emailList, null, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
+                        messageEmailService.send(title, content, emailList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
 
                     }
                 } catch (e) {
