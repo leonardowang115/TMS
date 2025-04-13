@@ -278,6 +278,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .eq("equipment",order_release.equipment)
             .eq("head__rate_name","国内陆运费率")
             .eq("head__rate_status","1")
+            .ne("head__data_source","TMS4")
             .eq("head__source_location_name",order_release.source_location_name)
             .eq("head__dest_location_name",order_release.dest_location_name)
             .eq("head__execute_bu",order_release.execute_bu)
@@ -303,6 +304,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             var rate_list2=$.queryService.select("tm_basic_rate_line_with_head")
                 .eq("equipment",order_release.equipment)
                 .eq("head__rate_name","国内陆运费率")
+                .ne("head__data_source","TMS4")
                 .eq("head__rate_status","1")
                 .eq("head__source_location_city",common.get_real_city($,order_release.source_location_city))
                 .eq("head__dest_location_city",common.get_real_city($,order_release.dest_location_city))
@@ -335,6 +337,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             var rate_list3=$.queryService.select("tm_basic_rate_line_with_head")
                 .eq("equipment",order_release.equipment)
                 .eq("head__rate_name","国内陆运费率")
+                .ne("head__data_source","TMS4")
                 .eq("head__rate_status","1")
                 .eq("head__source_location_district",order_release.source_location_district)
                 .eq("head__dest_location_district",order_release.dest_location_district)
@@ -365,6 +368,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
         var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
             .eq("equipment",order_release.equipment)
             .eq("head__rate_name","国内陆运费率")
+            .ne("head__data_source","TMS4")
             .eq("head__source_location_name",order_release.source_location_name)
             .eq("head__dest_location_name",order_release.dest_location_name)
             .eq("head__execute_bu",order_release.execute_bu)
@@ -397,6 +401,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 rate_list=$.queryService.select("tm_basic_rate_line_with_head")
                     .eq("equipment",order_release.equipment)
                     .eq("head__rate_name","国内陆运费率")
+                    .ne("head__data_source","TMS4")
                     .eq("head__source_location_city",common.get_real_city($,order_release.source_location_city))
                     .eq("head__dest_location_city",common.get_real_city($,order_release.dest_location_city))
                     .eq("head__execute_bu",order_release.execute_bu)
@@ -430,6 +435,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                     rate_list=$.queryService.select("tm_basic_rate_line_with_head")
                         .eq("equipment",order_release.equipment)
                         .eq("head__rate_name","国内陆运费率")
+                        .ne("head__data_source","TMS4")
                         .eq("head__source_location_district",order_release.source_location_district)
                         .eq("head__dest_location_district",order_release.dest_location_district)
                         .eq("head__execute_bu",order_release.execute_bu)
@@ -1077,6 +1083,7 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
         var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
             .eq("equipment",order_release.equipment)
             .eq("head__rate_name","国际拖车费率")
+            .ne("head__data_source","TMS4")
             .eq("head__source_location_name",order_release.source_location_name)
             .eq("head__port_of_source_location_name",order_release.port_of_source_location_name)
             .eq("head__execute_bu",order_release.execute_bu)
@@ -1115,6 +1122,7 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
         var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
             .eq("equipment",order_release.equipment)
             .eq("head__rate_name","国际拖车费率")
+            .ne("head__data_source","TMS4")
             .eq("head__source_location_name",order_release.source_location_name)
             .eq("head__port_of_source_location_name",order_release.port_of_source_location_name)
             .eq("head__execute_bu",order_release.execute_bu)
@@ -1180,6 +1188,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
         var local_charge_rate_list1 = $.queryService.select("tm_basic_rate_line_with_head")
             .eq("head__rate_name","国际起运港港杂费")
             .eq("head__port_of_source_location_name",port_of_source_location_name) //始发地
+            .ne("head__data_source","TMS4")
             .eq("equipment",equipment)  //箱型
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
@@ -1222,6 +1231,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             //目的港为空
             var local_charge_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                 .eq("head__rate_name","国际起运港港杂费")
+                .ne("head__data_source","TMS4")
                 .eq("head__port_of_source_location_name",port_of_source_location_name) //始发港
                 .isNull("head__port_of_dest_location_name")
                 .eq("head__equipment",equipment)  //箱型
@@ -1260,6 +1270,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
                 .eq("equipment",equipment)  //箱型
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
+                .ne("head__data_source","TMS4")
                 .le('head__effective_date',m_etd)  ///预计提货时间
                 .ge('head__expiration_date',m_etd)  //预计提货时间
             if(order_release.execute_bu=='CMBU'){
@@ -1287,6 +1298,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
                 local_charge_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                     .eq("head__rate_name","国际起运港港杂费")
                     .eq("head__port_of_source_location_name",port_of_source_location_name) //始发港
+                    .ne("head__data_source","TMS4")
                     .isNull("head__port_of_dest_location_name")
                     .eq("head__equipment",equipment)  //箱型
                     .le('head__effective_date',m_etd)  ///预计提货时间
@@ -1391,6 +1403,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
             .eq("head__rate_name","国际运费(海、陆、空)")
             .eq("head__port_of_source_location_name",port_of_source_location_name) //起运港
             .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的地
+            .ne("head__data_source","TMS4")
             .eq("equipment",equipment)  //箱型
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
@@ -1444,6 +1457,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                 .eq("head__carrier",carrier)  //承运商
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
+                .ne("head__data_source","TMS4")
                 .le('head__effective_date',m_etd)  ///预计提货时间
                 .ge('head__expiration_date',m_etd)  //预计提货时间
             if(order_release.execute_bu=='CMBU'){
@@ -1481,6 +1495,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                 .eq("equipment",equipment)  //箱型
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
+                .ne("head__data_source","TMS4")
                 .le('head__effective_date',m_etd)  ///预计提货时间
                 .ge('head__expiration_date',m_etd)  //预计提货时间
             if(order_release.execute_bu=='CMBU'){
@@ -1551,6 +1566,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
             .eq("equipment",equipment)  //箱型
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
+            .ne("head__data_source","TMS4")
             .le('head__effective_date',m_eta)  ///预计提货时间
             .ge('head__expiration_date',m_eta)  //预计提货时间
         if(order_release.execute_bu=='CMBU'){
@@ -1600,6 +1616,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
                 .eq("head__carrier",carrier)  //承运商
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
+                .ne("head__data_source","TMS4")
                 .le('head__effective_date',m_eta)  ///预计提货时间
                 .ge('head__expiration_date',m_eta)  //预计提货时间
             if(order_release.execute_bu=='CMBU'){
@@ -1636,6 +1653,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
                 .eq("equipment",equipment)  //箱型
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
+                .ne("head__data_source","TMS4")
                 .le('head__effective_date',m_eta)  ///预计提货时间
                 .ge('head__expiration_date',m_eta)  //预计提货时间
             if(order_release.execute_bu=='CMBU'){
@@ -2525,6 +2543,7 @@ common.tm_city_to_city_rate_mate_line = function ($,order_release){
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
         .eq("head__rate_name","国内陆运费率")
         .eq("head__rate_type","国内大表格城市-城市")
+        .ne("head__data_source","TMS4")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -2547,6 +2566,7 @@ common.tm_city_to_city_zx_rate_mate_line = function ($,order_release){
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
         .eq("head__rate_name","国内陆运费率")
         .eq("head__rate_type","国内大表格城市-城市")
+        .ne("head__data_source","TMS4")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -2573,6 +2593,7 @@ common.tm_city_to_city_fx_rate_mate_line = function ($,order_release){
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
         .eq("head__rate_name","国内陆运费率")
         .eq("head__rate_type","国内大表格城市-城市")
+        .ne("head__data_source","TMS4")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -2595,6 +2616,7 @@ common.tm_city_to_city_zd_rate_mate_line = function ($,order_release){
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
         .eq("head__rate_name","国内陆运费率")
         .eq("head__rate_type","国内大表格点-点")
+        .ne("head__data_source","TMS4")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -2616,6 +2638,7 @@ common.tm_inland_zb_rate_mate_line = function ($,order_release){
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
         .eq("head__quotation_form","1")
         .eq("head__rate_name","国内陆运费率")
+        .ne("head__data_source","TMS4")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -2636,6 +2659,7 @@ common.tm_inland_xj_rate_mate_line = function ($,order_release){
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
         .eq("head__quotation_form","2")
         .eq("head__rate_name","国内陆运费率")
+        .ne("head__data_source","TMS4")
         .eq("equipment",order_release.equipment)
         .eq("head__execute_bu",order_release.execute_bu)
         .eq("head__rate_status","1")
@@ -2655,6 +2679,7 @@ common.tm_inland_dt_rate_mate_line = function ($,order_release){
     //匹配费率
     var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
         .in("head__quotation_form","1,2")
+        .ne("head__data_source","TMS4")
         .eq("equipment",order_release.equipment)
         .in("head__equipment","公路按托,公水按托,公铁按托")
         .eq("head__execute_bu",order_release.execute_bu)

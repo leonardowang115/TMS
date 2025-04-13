@@ -29,8 +29,8 @@
         <div use="lw-tabs">
             <layout subDatasetName="inland_city_to_city" name="inland_city_to_city" title="国内大表格城市-城市" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
                 <dataset name="inland_city_to_city" query="tm_basic_rate_line_with_head_city">
-                    <restriction head__rate_type.eq.1="\国内大表格城市-城市" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a"/>
-                    <restriction sql="1 and 2 and 3 and 4" />
+                    <restriction head__rate_type.eq.1="\国内大表格城市-城市" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.5="\TMS4"/>
+                    <restriction sql="1 and 2 and 3 and 4 and 5" />
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
@@ -70,8 +70,8 @@
             </layout>
             <layout subDatasetName="city_to_city_zx_list" name="city_to_city_zx_list" title="国内大表格城市-城市(直销)" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
                 <dataset name="city_to_city_zx_list" query="tm_basic_rate_line_with_head_city">
-                    <restriction head__rate_type.eq.1="\国内大表格城市-城市" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__channel.eq.4="\UTILITY" head__execute_bu.eq.5="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a"/>
-                    <restriction sql="1 and 2 and 3 and 4 and 5" />
+                    <restriction head__rate_type.eq.1="\国内大表格城市-城市" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__channel.eq.4="\UTILITY" head__execute_bu.eq.5="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.6="\TMS4"/>
+                    <restriction sql="1 and 2 and 3 and 4 and 5 and 6" />
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh" >
@@ -112,8 +112,8 @@
             </layout>
             <layout subDatasetName="city_to_city_fx_list" name="city_to_city_fx_list" title="国内大表格城市-城市(分销)" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
                 <dataset name="city_to_city_fx_list" query="tm_basic_rate_line_with_head_city">
-                    <restriction head__rate_type.eq.1="\国内大表格城市-城市" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__channel.eq.4="\DISTRIBUTION" head__execute_bu.eq.5="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a"/>
-                    <restriction sql="1 and 2 and 3 and 4 and 5" />
+                    <restriction head__rate_type.eq.1="\国内大表格城市-城市" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__channel.eq.4="\DISTRIBUTION" head__execute_bu.eq.5="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.6="\TMS4"/>
+                    <restriction sql="1 and 2 and 3 and 4 and 5 and 6" />
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_city_to_city_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
@@ -154,8 +154,8 @@
             </layout>
             <layout subDatasetName="city_to_city_zd_list" name="city_to_city_zd_list" title="国内大表格站点-站点" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
                 <dataset name="city_to_city_zd_list" query="tm_basic_rate_line_with_head_city">
-                    <restriction head__rate_type.eq.1="\国内大表格点-点" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a"/>
-                    <restriction sql="1 and 2 and 3 and 4" />
+                    <restriction head__rate_type.eq.1="\国内大表格点-点" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.5="\TMS4"/>
+                    <restriction sql="1 and 2 and 3 and 4 and 5" />
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_stop_to_stop_choose_contract_line"  actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
@@ -194,8 +194,8 @@
             </layout>
             <layout subDatasetName="inland_zb_list" name="inland_zb_list" title="国内招标" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
                 <dataset name="inland_zb_list" query="tm_basic_rate_line_with_head_city">
-                    <restriction head__quotation_form.eq.1="\1" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a"/>
-                    <restriction sql="1 and 2 and 3 and 4" />
+                    <restriction head__quotation_form.eq.1="\1" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.5="\TMS4"/>
+                    <restriction sql="1 and 2 and 3 and 4 and 5" />
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_zb_xj_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh" >
@@ -235,8 +235,8 @@
             </layout>
             <layout subDatasetName="inland_xj_list" name="inland_xj_list" title="国内询价" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
                 <dataset name="inland_xj_list" query="tm_basic_rate_line_with_head_city">
-                    <restriction head__quotation_form.eq.1="\2" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a"/>
-                    <restriction sql="1 and 2 and 3 and 4" />
+                    <restriction head__quotation_form.eq.1="\2" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.5="\TMS4"/>
+                    <restriction sql="1 and 2 and 3 and 4 and 5" />
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_zb_xj_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
@@ -276,8 +276,8 @@
             </layout>
             <layout subDatasetName="inland_dt_list" name="inland_dt_list" title="国内单托报价" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
                 <dataset name="inland_dt_list" query="tm_basic_rate_line_with_head_city">
-                    <restriction head__quotation_form.in.1="\1,2" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__equipment.eq.4="\公路按托,公水按托,公铁按托" head__execute_bu.eq.5="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a"/>
-                    <restriction sql="1 and 2 and 3 and 4 and 5" />
+                    <restriction head__quotation_form.in.1="\1,2" head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__equipment.eq.4="\公路按托,公水按托,公铁按托" head__execute_bu.eq.5="!var a=$$.tm_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.6="\TMS4"/>
+                    <restriction sql="1 and 2 and 3 and 4 and 5 and 6" />
                 </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_inland_dt_choose_contract_line"  actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_inland_or_rate_match_page.refresh">
