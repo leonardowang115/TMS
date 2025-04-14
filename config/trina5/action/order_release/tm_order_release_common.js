@@ -584,7 +584,8 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("data_source",row.data_source);//导入还是人工
     shipment_map.put("sales_area",row.sales_area);//销售区域
     shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
-    
+    shipment_map.put("consignee_name",row.consignee_name);//收货联系人备注
+    shipment_map.put("import_license_number",row.import_license_number);//提货联系人备注
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
      shipment_map.put("shipowner",row.shipowner);//船公司
@@ -838,6 +839,8 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("data_source",row.data_source) 
     shipment_map.put("sales_area",row.sales_area);//销售区域
     shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
+    shipment_map.put("consignee_name",row.consignee_name);//收货联系人备注
+    shipment_map.put("import_license_number",row.import_license_number);//提货联系人备注
     //srm新增字段
     shipment_map.put("shipper",row.shipper);
     shipment_map.put("consignee",row.consignee);

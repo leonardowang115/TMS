@@ -308,6 +308,7 @@
         <field use="lw-list-label" width="120" name="source_location_description" title="提货详细地址" titleCode="layout.tm_cmbu_inland_order_release_search.field.source_location_description"/>
         <field use="lw-list-label" width="120" name="source_location_contact" title="提货联系人" titleCode="layout.tm_cmbu_inland_order_release_search.field.source_location_contact"/>
         <field use="lw-list-label" width="120" name="source_location_contact_phone" title="提货联系人电话" titleCode="layout.tm_cmbu_inland_order_release_search.field.source_location_contact_phone"/>
+         <field use="lw-list-label" width="120" name="import_license_number" title="提货人信息备注" titleCode="layout.tm_cmbu_inland_order_release_search.field.import_license_number"/> 
         <field use="lw-list-label" width="120" name="early_pickup_date" title="要求提货时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.early_pickup_date" type="date"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="收货地点" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_name"/>
         <field use="lw-list-label" width="120" name="dest_location_province" title="收货地省份" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_province"/>
@@ -316,6 +317,7 @@
         <field use="lw-list-label" width="80" name="dest_location_description" title="收货地详细地址" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_description"/>
         <field use="lw-list-label" width="80" name="dest_location_contact" title="收货联系人" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_contact"/>
         <field use="lw-list-label" width="120" name="dest_location_contact_phone" title="收货联系人电话" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_contact_phone"/>
+        <field use="lw-list-label" width="120" name="consignee_name" title="收货人信息备注" titleCode="layout.tm_cmbu_inland_order_release_search.field.consignee_name"/> 
         <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_inland_order_release_search.field.cost_center"/>
         <field use="lw-list-label" width="150" name="release_batch" title="发货批次" titleCode="layout.tm_cmbu_inland_order_release_search.field.release_batch"/>
         <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_inland_order_release_search.field.budget_number"/>
