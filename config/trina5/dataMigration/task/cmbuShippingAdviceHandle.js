@@ -52,6 +52,7 @@ tasks.getCmbuShippingAdvice4Datas = function($, taskContext, args){
     tmScpShippingAdviceInsertMap.put("power",selectDatas[i].power);//总功率
     tmScpShippingAdviceInsertMap.put("qty",selectDatas[i].qty);//总片数
     tmScpShippingAdviceInsertMap.put("data_source",selectDatas[i].data_source);//数据来源
+    tmScpShippingAdviceInsertMap.put("is_old_system", '1');//
     tmScpShippingAdviceInsertMap.put("rr_quarter",selectDatas[i].rr_quarter);//销售确认季度
     tmScpShippingAdviceInsertMap.put("channel",selectDatas[i].channel);//销售类型
     tmScpShippingAdviceInsertMap.put("create_date",selectDatas[i].create_date);//创建日期

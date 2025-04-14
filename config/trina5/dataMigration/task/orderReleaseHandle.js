@@ -281,6 +281,7 @@ tasks.getTbuOrderRelease4Datas = function($, taskContext, args){
     tmOrderReleaseInsertMap.put("support_line", selectDatas[i].fixed_itinerary_gid);//线路
     tmOrderReleaseInsertMap.put("sales_area", selectDatas[i].sales_area);//销售区域
     tmOrderReleaseInsertMap.put("execute_bu", "TBU");//执行bu默认[TBU]
+    tmOrderReleaseInsertMap.put("is_old_system", '1');//
     tmOrderReleaseInsertMap.put("is_rate_bs", (selectDatas[i].is_rate_bs == '1') ? '1' : null);//是否按票计费单据
     tmOrderReleaseInsertMap.put("insert_date4", selectDatas[i].insert_date);//创建日期
     tmOrderReleaseInsertMap.put("update_date4", selectDatas[i].update_date);//更新日期
@@ -609,6 +610,7 @@ tasks.getCmbuOrderRelease4Datas = function($, taskContext, args){
       }
       insertDataMap.put("or_generate_source", or_generate_source);//运输订单生成来源
       insertDataMap.put("data_source", "TMS4");//数据来源
+      insertDataMap.put("is_old_system", '1');//
       insertDataMap.put("order_no", selectDatas[i].order_release_xid);//订单号
       if (!common.isNullOrEmpty(selectDatas[i].attribute10) && selectDatas[i].attribute10.indexOf("RMA")>=0) {
         insertDataMap.put("business_type", "RMA业务");//业务类型

@@ -164,6 +164,7 @@ tasks.getCmbuOrderBase4Datas = function($, taskContext, args){
     tmOrderBaseInsertMap.put("order_base_no", selectDatas[i].order_base_xid);//基础订单XID
     tmOrderBaseInsertMap.put("status", selectDatas[i].status);//状态
     tmOrderBaseInsertMap.put("data_source", "TMS4");//数据来源
+    tmOrderBaseInsertMap.put("is_old_system", '1');//
     tmOrderBaseInsertMap.put("order_type", selectDatas[i].order_type.replace("海外", "国际"));//订单类型
     tmOrderBaseInsertMap.put("rr_quarter", selectDatas[i].rr_quarter);//销售确认季度
     tmOrderBaseInsertMap.put("channel", selectDatas[i].channel);//销售类型
