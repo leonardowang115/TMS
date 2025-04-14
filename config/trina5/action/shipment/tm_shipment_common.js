@@ -2187,6 +2187,12 @@ actions.tm_batch_update_etd_and_remark = function($,namespace, request, response
     if(!common.isNullOrEmpty(aux.cost_center)) {
         update.set("cost_center",aux.cost_center)
     }
+    if(!common.isNullOrEmpty(aux.import_license_number)) {
+        update.set("import_license_number",aux.import_license_number)
+    }
+    if(!common.isNullOrEmpty(aux.consignee_name)) {
+        update.set("consignee_name",aux.consignee_name)
+    }
     update.update()
     response.code = "none";
     response.message = "更新成功";

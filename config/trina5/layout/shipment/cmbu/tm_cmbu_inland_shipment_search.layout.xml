@@ -268,11 +268,14 @@
                 <field name="combined_current_grading" title="档位" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
                 <field name="warehouse_remark" title="仓库备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
                 <field name="term_location_text" title="其他备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
-                <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" required="true" ignoreNameCheck="true" colspan="24" labelWidth="90px" api="md_cost_center_query/auto" dynamic="true" selectionOnly="true">
+                <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" required="true" ignoreNameCheck="true" colspan="24" api="md_cost_center_query/auto" dynamic="true" selectionOnly="true">
                     <attribute name="matchFields" value="sou1"/>
                     <attribute name="copyFrom" value="sou1"/>
                     <attribute name="copyTo" value="cost_center"/>
                 </field>
+                <field name="import_license_number" title="提货人信息备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+                <field name="consignee_name" title="收货人信息备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+
             </lw-form>
         </button>
       <button title="装车计划WMS" use="lw-button" event="action" permission="tm_loading_plan" action="tm_loading_plan" dialogSize="tiny"  afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
