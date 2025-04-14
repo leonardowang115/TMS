@@ -51,6 +51,14 @@ httpHandlers.srm_cabin_capacity= {
                throw "POD["+row.pod+"]基础数据不存在";
              }
           //===========更新标识信息，业务判断============
+          var startTime = row.startTime;
+          var endTime = row.endTime;
+          if(row.startTime.length<=10){
+            startTime = row.startTime+" 00:00:00";
+          }
+           if(row.endTime.length<=10){
+            endTime = row.endTime+" 00:00:00";
+          }
           var gkMap = common.hashMap();
               gkMap.put("srm_id",row.srmId); //SRM唯一标识
               gkMap.put("shipping_company",row.shippingCompany); //船公司
@@ -59,8 +67,8 @@ httpHandlers.srm_cabin_capacity= {
               gkMap.put("pol",row.pol); //POL
               gkMap.put("pod",row.pod); //POD
               gkMap.put("hold_capacity",row.holdCapacity); //舱保量
-              gkMap.put("start_time",row.startTime); //开始时间
-              gkMap.put("end_time",row.endTime);//结束时间
+              gkMap.put("start_time",common.parseDateTime(startTime,'yyyy-MM-dd HH:mm:ss')); //开始时间
+              gkMap.put("end_time",common.parseDateTime(endTime,'yyyy-MM-dd HH:mm:ss'));//结束时间
               gkMap.put("free_box_at_the_starting_port",common.isNullOrEmptyNew(row.freeBoxAtTheStartingPort)==true?"":row.freeBoxAtTheStartingPort); //起始港免用箱
               gkMap.put("free_box_at_destination_port",common.isNullOrEmptyNew(row.freeBoxAtDestinationPort)==true?"":row.freeBoxAtDestinationPort); //目的港免用箱
               gkMap.put("remark", common.isNullOrEmptyNew(row.remark)==true?"":row.remark); //备注

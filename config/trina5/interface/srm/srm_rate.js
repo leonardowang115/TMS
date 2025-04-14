@@ -97,8 +97,15 @@ httpHandlers.srm_to_tms_rate= {
                 //=====调用公共方法把明细价格，放入头表====
                common.srm_update_basic_rate($, lin, mjMap, row.rateName, gkMap, boxCar);
             });
-          var effectiveDate = row.effectiveDate+" 00:00:00";
-          var expirationDate = row.expirationDate+" 00:00:00";
+         //时间判断
+          var effectiveDate = row.effectiveDate;
+          var expirationDate = row.expirationDate;
+          if(row.effectiveDate.length<=10){
+             effectiveDate = row.effectiveDate+" 00:00:00";
+          }
+          if(row.expirationDate.length<=10){
+              expirationDate = row.expirationDate+" 00:00:00";
+          }
          //===========更新标识信息，业务判断============
             gkMap.put("srm_id",row.srmId);//SRM唯一标识
             gkMap.put("data_source","SRM");//数据来源
