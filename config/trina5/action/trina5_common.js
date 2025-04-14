@@ -99,7 +99,7 @@ common.tm_get_cost_attribute = function($){
     var cost_attribute_map = common.hashMap(); //费用类型
     var erp_type_map = common.hashMap();  //会计科目+ERP类型
     var cost_center_attribute_list = $.queryService.select("md_base_data").isNull("is_active").eq("query_type","COST_CENTER_TO_CC_TYPE").eq("execute_bu","TBU").findAll();
-    var cost_attribute_list = $.queryService.select("md_base_data").isNull("is_active").eq("query_type","COST_TYPE_FOR_ZHIJIA").eq("execute_bu","TBU").findAll();
+    var cost_attribute_list = $.queryService.select("md_base_data").isNull("is_active").eq("query_type","COST_TYPE").eq("execute_bu","TBU").findAll();
     var erp_type_base_list = $.queryService.select("md_base_data").isNull("is_active").eq("query_type","COST_TYPE_TO_ERP_TYPE").eq("execute_bu","TBU").findAll();
     for (var i = 0; i < cost_center_attribute_list.length; i++) {
         cost_center_attribute_map.put(cost_center_attribute_list[i].sou1,cost_center_attribute_list[i].des);
