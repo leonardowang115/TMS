@@ -185,7 +185,7 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
     }
     /*物流工作组邮箱查询*/
     if (work_group_list.size() <= 0){
-        throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
+        //throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
     }else {
         var work_group_list1=common.arrayList()
         work_group_list.forEach(function (log_work_group) {
