@@ -172,6 +172,10 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
     logmsg("====key====" + key);
 		var itemDataSql = "select t.* from (select item.product_name as GOODS_NAME,max(item.shipment_line_id) as GROUP_BY,count(item.id) as PACKING_NUM,max(item.gross_weight) as PACKING_WEIGHT,max(line.volume) as PACKING_VOLUME,max(line.length) as PACKING_LENGTH,max(line.width) as PACKING_WIDTH,max(line.height) as PACKING_HEIGHT,max(line.specification) as PACKING_UNIT from tri_tm_shipment_item item left join tri_tm_shipment_line line on item.shipment_line_id = line.id left join tri_tm_shipment ship on ship.id = item.shipment_id where ship.bl_no = '"+ key +"' group by item.product_name) t order by GROUP_BY";
 		var zhijiaLineData = queryService.jdbcTemplate.queryForList(itemDataSql);
+		if (zhijiaLineData.length <= 0) {
+			itemDataSql = "select bs.item_goods as GOODS_NAME,sum(bs.pallets) as PACKING_NUM, max(bs.weight_per_pallets) as PACKING_WEIGHT, max(bs.volume_per_pallets) as PACKING_VOLUME, max(bs.lwh_per_pallets) as PACKING_UNIT from tri_tm_shipment bs where bs.bl_no = '"+ key +"' group by bs.item_goods";
+			zhijiaLineData = queryService.jdbcTemplate.queryForList(itemDataSql);
+		}
 	  logmsg("====zhijiaLineData==111==" + zhijiaLineData);
 		var group_by_field;
 		for (var i = 0; i < zhijiaLineData.length; i++) {
