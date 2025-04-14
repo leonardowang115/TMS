@@ -713,6 +713,8 @@
         <field use="lw-list-label" width="120" name="combined_current_grading" title="档位"/>
         <field use="lw-list-text" width="200" name="warehouse_remark" title="仓库备注" autoSave="true"/>
         <field use="lw-list-text" width="100" name="term_location_text" title="其他备注" autoSave="true"/>
+        <field use="lw-list-text" width="100" name="import_license_number" title="提货人信息备注" autoSave="true"/>
+        <field use="lw-list-text" width="100" name="consignee_name" title="收货人信息备注" autoSave="true"/>
         <field use="lw-list-label" width="125" name="early_pickup_date" title="要求提货时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
 
