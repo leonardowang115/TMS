@@ -156,7 +156,7 @@ actions.tm_log_audit = function($,namespace,request,response){
             rows[i].log_audit_user = user;
             rows[i].log_audit_date = nowdate;
             updateCusNoList.add(rows[i].shipment_no);
-            var cost_share_list=$.queryService.select("tm_settlement_cost_share").eq("settlement_id",rows[i].id).ne("is_hb","1").findAll()
+            var cost_share_list=$.queryService.select("tm_settlement_cost_share").eq("settlement_id",rows[i].id).findAll()
             if(cost_share_list.size()<=0){
                 throw rows[i].shipment_no+'还没有生成分摊结果,请检查'
             }else{
