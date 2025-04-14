@@ -1260,7 +1260,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows){
 			logmsg("====key====" + key);
 			// 2.3.1、运单信息--运单号/车型/车号/司机/手机号/总片数/托数/档位/仓库备注/其他备注
 			// 230302 gaoyang 增加字段：单车片数/型号/功率
-			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '') AS STALL, SH.term_location_text AS OTHER_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text"
+			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '') AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark"
 			// var zujianShipLineSql = "SELECT SH.SHIPMENT_XID AS SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7) || ' ' || RG.ATTRIBUTE17 AS VEHICLE_TYPE, SH.ATTRIBUTE11 AS PLATE_NO, SH.ATTRIBUTE9 AS DRIVER_NO, SH.ATTRIBUTE10 AS MOBILE_NO, SH.ATTRIBUTE6 AS CUSTOMER,  SH.TOTAL_ITEM_PACKAGE_COUNT AS TOTAL_PCS,   SH.TOTAL_SHIP_UNIT_COUNT AS PALLET_NUM, 	NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '') AS STALL, 	SH.TERM_LOCATION_TEXT AS OTHER_REMARK, 	NVL((LISTAGG(PI.PACKAGED_ITEM_XID, '/') WITHIN GROUP(ORDER BY PI.PACKAGED_ITEM_XID)), '') AS PACKAGED_ITEM, 	NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER 	FROM SHIPMENT SH 	LEFT JOIN RATE_GEO RG ON SH.RATE_GEO_GID = RG.RATE_GEO_GID 	LEFT JOIN TRI_SHIPMENT_LINE SHL ON SHL.SHIPMENT_GID = SH.SHIPMENT_GID 	LEFT JOIN PACKAGED_ITEM PI ON PI.PACKAGED_ITEM_GID = SHL.PACKAGED_ITEM_GID 	WHERE SH.ATTRIBUTE_NUMBER4 IN ('1', '3') 	AND SH.ATTRIBUTE12 = '"+ key +"' 	AND PI.PACKAGED_ITEM_XID <> 'DEFAULT' 	AND SHL.SCP_DELETED <> 'Y' 	GROUP BY SH.SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7), SH.ATTRIBUTE11, SH.ATTRIBUTE9, SH.ATTRIBUTE10, SH.ATTRIBUTE6, SH.TOTAL_ITEM_PACKAGE_COUNT, SH.TOTAL_SHIP_UNIT_COUNT, SH.TERM_LOCATION_TEXT, RG.ATTRIBUTE17"
 			logmsg("====zujianShipLineSql==1==" + zujianShipLineSql);
 			var zujianShipLineData = queryService.jdbcTemplate.queryForList(zujianShipLineSql);
@@ -1268,18 +1268,21 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows){
 			for (var j = 0; j < zujianShipLineData.length; j++) {
 				// 去重
 				var shipment_no = zujianShipLineData[j].SHIPMENT_XID;
-				var distinct_store_sql = "select (source_location_name||'_'||sum(pallets)) as store from tri_tm_shipment_line where shipment_no = '"+ shipment_no +"' AND SCP_DELETED<>'Y' group by source_location_name";
-				var distinct_store_list = queryService.jdbcTemplate.queryForList(distinct_store_sql);
-				if (distinct_store_list.size() > 0) {
-					for (var k = 0; k < distinct_store_list.length; k++) {
-						if (k==0) {
-							zujianShipLineData[j].STORE_REMARK = distinct_store_list[k].store;
-						}else {
-							zujianShipLineData[j].STORE_REMARK = zujianShipLineData[j].STORE_REMARK + '/' + distinct_store_list[k].store;
+				var store_remark = zujianShipLineData[j].STORE_REMARK;
+				if (common.isNullOrEmpty(store_remark) || store_remark == 'null' || store_remark == 'NULL') {
+					var distinct_store_sql = "select (source_location_name||'_'||sum(pallets)) as store from tri_tm_shipment_line where shipment_no = '"+ shipment_no +"' AND SCP_DELETED<>'Y' group by source_location_name";
+					var distinct_store_list = queryService.jdbcTemplate.queryForList(distinct_store_sql);
+					if (distinct_store_list.size() > 0) {
+						for (var k = 0; k < distinct_store_list.length; k++) {
+							if (k==0) {
+								zujianShipLineData[j].STORE_REMARK = distinct_store_list[k].store;
+							}else {
+								zujianShipLineData[j].STORE_REMARK = zujianShipLineData[j].STORE_REMARK + '/' + distinct_store_list[k].store;
+							}
 						}
+					}else {
+						zujianShipLineData[j].STORE_REMARK = '';
 					}
-				}else {
-					zujianShipLineData[j].STORE_REMARK = '';
 				}
 				if (!common.isNullOrEmpty(zujianShipLineData[j].PACKAGED_ITEM)) {
 					var distinct_type_list = zujianShipLineData[j].PACKAGED_ITEM.toString().split('/');
@@ -1802,7 +1805,7 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows){
 			logmsg("====key====" + key);
 			// 2.3.1、运单信息--运单号/车型/车号/司机/手机号/总片数/托数/档位/仓库备注/其他备注
 			// 230302 gaoyang 增加字段：单车片数/型号/功率
-			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '') AS STALL, SH.term_location_text AS OTHER_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text"
+			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '') AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark"
 			// var zujianShipLineSql = "SELECT SH.SHIPMENT_XID AS SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7) || ' ' || RG.ATTRIBUTE17 AS VEHICLE_TYPE, SH.ATTRIBUTE11 AS PLATE_NO, SH.ATTRIBUTE9 AS DRIVER_NO, SH.ATTRIBUTE10 AS MOBILE_NO, SH.ATTRIBUTE6 AS CUSTOMER,  SH.TOTAL_ITEM_PACKAGE_COUNT AS TOTAL_PCS,   SH.TOTAL_SHIP_UNIT_COUNT AS PALLET_NUM, 	NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '') AS STALL, 	SH.TERM_LOCATION_TEXT AS OTHER_REMARK, 	NVL((LISTAGG(PI.PACKAGED_ITEM_XID, '/') WITHIN GROUP(ORDER BY PI.PACKAGED_ITEM_XID)), '') AS PACKAGED_ITEM, 	NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER 	FROM SHIPMENT SH 	LEFT JOIN RATE_GEO RG ON SH.RATE_GEO_GID = RG.RATE_GEO_GID 	LEFT JOIN TRI_SHIPMENT_LINE SHL ON SHL.SHIPMENT_GID = SH.SHIPMENT_GID 	LEFT JOIN PACKAGED_ITEM PI ON PI.PACKAGED_ITEM_GID = SHL.PACKAGED_ITEM_GID 	WHERE SH.ATTRIBUTE_NUMBER4 IN ('1', '3') 	AND SH.ATTRIBUTE12 = '"+ key +"' 	AND PI.PACKAGED_ITEM_XID <> 'DEFAULT' 	AND SHL.SCP_DELETED <> 'Y' 	GROUP BY SH.SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7), SH.ATTRIBUTE11, SH.ATTRIBUTE9, SH.ATTRIBUTE10, SH.ATTRIBUTE6, SH.TOTAL_ITEM_PACKAGE_COUNT, SH.TOTAL_SHIP_UNIT_COUNT, SH.TERM_LOCATION_TEXT, RG.ATTRIBUTE17"
 			logmsg("====zujianShipLineSql==1==" + zujianShipLineSql);
 			var zujianShipLineData = queryService.jdbcTemplate.queryForList(zujianShipLineSql);
@@ -1810,18 +1813,21 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows){
 			for (var j = 0; j < zujianShipLineData.length; j++) {
 				// 去重
 				var shipment_no = zujianShipLineData[j].SHIPMENT_XID;
-				var distinct_store_sql = "select (source_location_name||'_'||sum(pallets)) as store from tri_tm_shipment_line where shipment_no = '"+ shipment_no +"' AND SCP_DELETED<>'Y' group by source_location_name";
-				var distinct_store_list = queryService.jdbcTemplate.queryForList(distinct_store_sql);
-				if (distinct_store_list.size() > 0) {
-					for (var k = 0; k < distinct_store_list.length; k++) {
-						if (k==0) {
-							zujianShipLineData[j].STORE_REMARK = distinct_store_list[k].store;
-						}else {
-							zujianShipLineData[j].STORE_REMARK = zujianShipLineData[j].STORE_REMARK + '/' + distinct_store_list[k].store;
+				var store_remark = zujianShipLineData[j].STORE_REMARK;
+				if (common.isNullOrEmpty(store_remark) || store_remark == 'null' || store_remark == 'NULL') {
+					var distinct_store_sql = "select (source_location_name||'_'||sum(pallets)) as store from tri_tm_shipment_line where shipment_no = '"+ shipment_no +"' AND SCP_DELETED<>'Y' group by source_location_name";
+					var distinct_store_list = queryService.jdbcTemplate.queryForList(distinct_store_sql);
+					if (distinct_store_list.size() > 0) {
+						for (var k = 0; k < distinct_store_list.length; k++) {
+							if (k==0) {
+								zujianShipLineData[j].STORE_REMARK = distinct_store_list[k].store;
+							}else {
+								zujianShipLineData[j].STORE_REMARK = zujianShipLineData[j].STORE_REMARK + '/' + distinct_store_list[k].store;
+							}
 						}
+					}else {
+						zujianShipLineData[j].STORE_REMARK = '';
 					}
-				}else {
-					zujianShipLineData[j].STORE_REMARK = '';
 				}
 				if (!common.isNullOrEmpty(zujianShipLineData[j].PACKAGED_ITEM)) {
 					var distinct_type_list = zujianShipLineData[j].PACKAGED_ITEM.toString().split('/');
