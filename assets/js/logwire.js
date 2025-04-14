@@ -6,15 +6,15 @@ window.logwire = {
 	 login: {
      // 配置自定义登录页面的属性
     src: '/assets/login.html'
-		// title: '',
-		// headerLogoImage: "/assets/img/trina_dl.png",
-		// headerLogoStyle: {
-		// 	width: "100%",
-		// 	height: "100px",
-		// 	marginLeft: "58px",
-		// 	backgroundPosition: "left center",
-		// 	backgroundColor: "transparent",
-		// }
+		/* title: '',
+		 headerLogoImage: "/assets/img/trina_dl.png",
+		 headerLogoStyle: {
+		 	width: "100%",
+		 	height: "100px",
+		 	marginLeft: "58px",
+		 	backgroundPosition: "left center",
+			backgroundColor: "transparent",
+		 }*/
 	},
     console: {
         title: '',

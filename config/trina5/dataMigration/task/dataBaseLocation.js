@@ -148,6 +148,7 @@ tasks.getLocationFrom4Datas = function($, taskContext, args){
         mdContactMap.put("phone",selectDatas[i].attribute3);
         mdContactMap.put("email",selectDatas[i].attribute4);
         mdContactMap.put("type","location_contact");
+        mdContactMap.put("data_source","TMS4");
         mdContactInsertMap.put(selectDatas[i].location_gid, mdContactMap)
       }
 
@@ -165,6 +166,7 @@ tasks.getLocationFrom4Datas = function($, taskContext, args){
           mdContactMap.put("phone",selectDatas[i].attribute3);
           mdContactMap.put("email",selectDatas[i].attribute4);
           mdContactMap.put("type","location_contact");
+          mdContactMap.put("data_source","TMS4");
           mdContactInsertList.add(mdContactMap)
         }
       }
@@ -396,4 +398,58 @@ tasks.getLocationPortFrom4Datas = function($, taskContext, args){
   }
   logmsg("===============联系人插表-结束===============")
   logmsg("===============getLocationPortFrom4Datas===============end============")
+}
+
+//四期承运商联系人信息同步
+tasks.getLocationPartyContactFrom4Datas = function($, taskContext, args){
+  logmsg("===============getLocationPartyContactFrom4Datas==============start===========")
+  var selectSql = "select loc.location_gid as location_gid, "
+                          +"loc.location_xid as location_xid, "
+                          +"loc.location_name as location_name, "
+                          +"loc.zone1 as zone1, "
+                          +"loc.time_zone_gid as time_zone_gid, "
+                          +"loc.description as description, "
+                          +"loc.attribute5 as attribute5, "
+                          +"loc.attribute6 as attribute6, "
+                          +"loc.is_active as is_active, "
+                          +"loc.attribute20 as attribute20, "
+                          +"loc.city as city, "
+                          +"loc.attribute2 as attribute2, "
+                          +"loc.attribute3 as attribute3, "
+                          +"loc.attribute4 as attribute4, "
+                          +"party.id as party_id, "
+                          +"party.name as party_name, "
+                          +"party.code as party_code "
+                           +"from location@otmoldprod loc "
+                           +"left join tri_md_party party "
+                           +"on party.refer_id = loc.attribute20 and party.type in ('carrier', 'supplier')"
+                           +" where loc.attribute5 in ('承运商', '产品供应商') and loc.attribute5 is not null";
+  logmsg("=========selectSql=========" + selectSql)
+  var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
+
+  var mdPartyContactInsertList = common.arrayList();//承运商联系人同步
+  for (var i = 0; i < selectDatas.length; i++) {
+
+    //有数据，则处理参与者联系人信息
+    if (!common.isNullOrEmpty(selectDatas[i].attribute2) || !common.isNullOrEmpty(selectDatas[i].attribute3) || !common.isNullOrEmpty(selectDatas[i].attribute4)) {
+      if (!common.isNullOrEmpty(selectDatas[i].party_id)) {
+        var mdPartyContactMap = common.hashMap();
+        mdPartyContactMap.put("party_id",selectDatas[i].party_id);
+        mdPartyContactMap.put("party_name",selectDatas[i].party_name);
+        mdPartyContactMap.put("party_code",selectDatas[i].party_code);
+        mdPartyContactMap.put("name",selectDatas[i].attribute2);
+        mdPartyContactMap.put("phone",selectDatas[i].attribute3);
+        mdPartyContactMap.put("email",selectDatas[i].attribute4);
+        mdPartyContactMap.put("type","party_contact");
+        mdPartyContactMap.put("data_source","TMS4");
+        mdPartyContactInsertList.add(mdPartyContactMap)
+      }
+    }
+
+  }
+
+  if (mdPartyContactInsertList.length > 0) {
+    $.queryService.batchInsert("md_contact",mdPartyContactInsertList);
+  }
+  logmsg("===============getLocationPartyContactFrom4Datas===============end============")
 }
