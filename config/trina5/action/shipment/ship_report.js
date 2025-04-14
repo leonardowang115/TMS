@@ -196,7 +196,7 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
       zhijiaLineData[i].PACKING_UNIT = common.isNullOrEmpty(zhijiaLineData[i].PACKING_UNIT) ? '' : zhijiaLineData[i].PACKING_UNIT.toString();
 
 			var lwh_per_pallets = zhijiaLineData[i].PACKING_UNIT;
-			if (!_isNullOrEmpty(lwh_per_pallets)) {
+			if (!common.isNullOrEmpty(lwh_per_pallets)) {
 				var lwh_per_pallets_list = lwh_per_pallets.toString().split('*');
 				if (lwh_per_pallets_list.length <= 1) {
 					lwh_per_pallets_list = lwh_per_pallets.toString().split('X');
@@ -207,7 +207,7 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
 					zhijiaLineData[i].PACKING_HEIGHT = lwh_per_pallets_list[2];
 				}
 			}
-			
+
       zhijiaLineData[i].PACKING_LENGTH = common.isNullOrEmpty(zhijiaLineData[i].PACKING_LENGTH) ? '' : zhijiaLineData[i].PACKING_LENGTH.toString();
       zhijiaLineData[i].PACKING_WIDTH = common.isNullOrEmpty(zhijiaLineData[i].PACKING_WIDTH) ? '' : zhijiaLineData[i].PACKING_WIDTH.toString();
       zhijiaLineData[i].PACKING_HEIGHT = common.isNullOrEmpty(zhijiaLineData[i].PACKING_HEIGHT) ? '' : zhijiaLineData[i].PACKING_HEIGHT.toString();
