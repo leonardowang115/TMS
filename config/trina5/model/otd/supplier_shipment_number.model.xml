@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="supplier_shipment_number" managed="false" verboseName="supplier_shipment_number">
+    <fields>
+        <string length="200" name="supplier_name"  verboseName="供应商名称"/>
+        <string length="200" name="supplier_id"  primaryKey="true" verboseName="供应商id"/>
+        <string length="200" name="shipment_number" verboseName="运单数量"/>
+    </fields>
+</model>
