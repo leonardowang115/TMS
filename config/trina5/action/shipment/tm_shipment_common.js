@@ -1201,6 +1201,10 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .set("confirm_time", common.now())
             .update()
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
+        if(execute_bu=='CMBU' || execute_bu=='MMBU'){
+            //组件和主材,判断是否要新增或更新回单
+            common.check_pod_status($,rows,execute_bu)
+        }
 
     }
     //对应回单也进行确认
@@ -2186,4 +2190,33 @@ actions.tm_batch_update_etd_and_remark = function($,namespace, request, response
     update.update()
     response.code = "none";
     response.message = "更新成功";
+}
+//校验是否要新增或更新回单信息
+common.check_pod_status=function ($,rows,execute_bu){
+    var map = rows.stream().collect(Collectors.groupingBy(function (row) {
+        return row.bl_no==null?"":row.bl_no
+    }));
+    map.forEach(function (key,list){
+       var pod_list= $.queryService.select("tm_lw_pod").eq("pod_no",key).findAll()
+       if(pod_list.size==0){
+           //新增一条回单数据
+           var lw_pod_t = common.hashMap();
+           lw_pod_t.put("pod_no", key);
+           lw_pod_t.put("pod_type", "2");
+           lw_pod_t.put("servprov_name", list[0].carrier);
+           lw_pod_t.put("carrier_id", list[0].carrier_id);
+           lw_pod_t.put("source_location_name", list[0].source_location_name);
+           lw_pod_t.put("dest_location_name", list[0].dest_location_name);
+           lw_pod_t.put("execute_bu", execute_bu);
+           $.queryService.insert("tm_lw_pod", lw_pod_t);
+       }else{
+           //更新回单数据
+           $.queryService.createUpdate("tm_lw_pod")
+               .set("servprov_name", list[0].carrier)
+               .set("carrier_id", list[0].carrier_id)
+               .set("source_location_name", list[0].source_location_name)
+               .set("dest_location_name", list[0].dest_location_name)
+               .eq("pod_no", key).update();
+       }
+    })
 }
