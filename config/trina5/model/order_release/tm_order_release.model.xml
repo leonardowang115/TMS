@@ -150,6 +150,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="weight" titleCode="model.tm_order_release.weight" nullable="true" primaryKey="false" verboseName="总重量"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.tm_order_release.volume" nullable="true" primaryKey="false" verboseName="总体积"/>
         <decimal decimalPlaces="0" maxDigits="18" name="power" titleCode="model.tm_order_release.power" nullable="true" primaryKey="false" verboseName="总功率(W)"/>
+        <decimal decimalPlaces="0" maxDigits="18" name="single_power" titleCode="model.tm_order_release.single_power" nullable="true" primaryKey="false" verboseName="单片功率(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_mw" titleCode="model.tm_order_release.total_mw" nullable="true" primaryKey="false" verboseName="兆瓦数(MW)(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="ctr" titleCode="model.tm_order_release.ctr" nullable="true" primaryKey="false" verboseName="CTR"/>
         <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.tm_order_release.pallets" nullable="true" primaryKey="false" verboseName="总托数" defaultValue="0"/>
