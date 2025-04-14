@@ -556,12 +556,13 @@ actions.tm_add_to_order_base = function($,namespace, request, response) {
                 data.status='new'
             }
             data.total_mw = common.isNullOrEmpty(data.power) ? 0 : (data.power/1000000).toFixed(4);
+            data.total_count = data.qty;
             update_list.add(data)
         }
     })
     //没有被删除，统一更新状态、总功率和总数量
     if (update_list.length>0) {
-        $.queryService.batchUpdate("tm_order_base", update_list, "status", 'qty', 'total_mw', 'power', 'pallets', "free_qty");
+        $.queryService.batchUpdate("tm_order_base", update_list, "status", 'qty', 'total_mw', 'power', 'pallets', "free_qty","total_count");
     }
     update_list.clear()
     //发货通知头处理
