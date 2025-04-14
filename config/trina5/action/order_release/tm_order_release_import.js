@@ -38,7 +38,6 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             var args= [number,row.goods_info];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");                   
         }
-
          var cost_center = '';
          var sales_area_check_list = common.arrayList();
          if (!check_map.sales_area) {
@@ -124,6 +123,12 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
         if(linesM==0){
             var args= [number,row.goods_info];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");                   
+        }
+          //判断总功率
+         if(common.isNullOrEmptyNew(row.power) || row.power==0){
+            if(row.single_power>0 && row.qty>0){
+               row.power = row.single_power * row.qty;
+            }
         }
          var cost_center = '';
          var sales_area_check_list = common.arrayList();
