@@ -1132,7 +1132,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 		var zujianHeadData = common.arrayList();
 		// 2.1、查询主报表数据--提单号/运单号/承运商名称/提货地址/提货时间/提货联系人/送货地址/送货联系人
 		// TO_CHAR(MIN(BS.local_etd) + 1/3,'YYYY-mm-dd') AS PICKUP_DATE,
-		var zujianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.carrier) as SER_NAME, (MIN(BS.local_etd) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_zujian_str +") GROUP BY BS.BL_NO"
+		var zujianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, max(bs.carrier) as SER_NAME, (MIN(BS.local_etd) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_zujian_str +") GROUP BY BS.BL_NO"
 		zujianHeadData = queryService.jdbcTemplate.queryForList(zujianHeadDataSql);
 		logmsg("====zujianHeadData==1==" + zujianHeadData);
 		// 2.2、查询主报表其他数据--品名/托数/单托毛重/单托体积/总毛重/总体积/单托长/单托宽/单托高/包装单位--片数、托数取运单信息汇总
@@ -1194,7 +1194,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 	      if (pickup_addr != '') {
 	        zujianHeadData[i].PICKUP_ADDR = pickup_addr;
 	      }
-	      if (pickup_contact != '') {
+	      if (pickup_contact != '' && common.isNullOrEmpty(zujianHeadData[i].PICKUP_CONTACT)) {
 	        zujianHeadData[i].PICKUP_CONTACT = pickup_contact;
 	      }
 	    }
@@ -1245,7 +1245,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 	      if (delivery_addr != '') {
 	        zujianHeadData[i].DELIVERY_ADDR = delivery_addr;
 	      }
-	      if (delivery_contact != '') {
+	      if (delivery_contact != '' && common.isNullOrEmpty(zujianHeadData[i].DELIVERY_CONTACT)) {
 	        zujianHeadData[i].DELIVERY_CONTACT = delivery_contact;
 	      }
 	    }
@@ -1427,7 +1427,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 	var liaojianHeadData = common.arrayList();
 	// 2.1、查询主报表数据--提单号/运单号/承运商名称/提货地址/提货时间/提货联系人/送货地址/送货联系人
 	// 2023-03-02 gaoyang 料件-备注字段取订单导入时的订单备注信息--SPT.ATTRIBUTE14 AS REMARK
-	var liaojianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, bs.warehouse_remark as REMARK, max(bs.carrier) as SER_NAME, (MIN(BS.local_etd) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_liaojian_str +") GROUP BY BS.BL_NO"
+	var liaojianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, bs.warehouse_remark as REMARK, max(bs.carrier) as SER_NAME, (MIN(BS.local_etd) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_liaojian_str +") GROUP BY BS.BL_NO"
 
 	// var liaojianHeadDataSql = "SELECT SPT.ATTRIBUTE12,NVL(SPT.ATTRIBUTE14,' ') AS REMARK,SPT.SHIPMENT_GID,SER.LOCATION_NAME AS SER_NAME, DECODE(ODR.STUFF_LOCATION_GID,NULL,NVL(SL.DESCRIPTION, SL.LOCATION_XID),NVL(SLB.DESCRIPTION, SLB.LOCATION_XID)) AS PICKUP_ADDR, (SPT.ATTRIBUTE_DATE2 + TO_NUMBER(SYSDATE - VPD.GMT_SYSDATE)) AS PICKUP_DATE, NVl(ODR.IMPORT_LICENSE_NUMBER,DECODE(ODR.ORDER_RELEASE_TYPE_GID,'TRINA.国内料件',DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE12||'-'||SL.ATTRIBUTE13,SLB.ATTRIBUTE12||'-'||SLB.ATTRIBUTE13),DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE2||'-'||SL.ATTRIBUTE3,SLB.ATTRIBUTE2||'-'||SLB.ATTRIBUTE3)))  AS PICKUP_CONTACT, NVL(DL.DESCRIPTION, DL.LOCATION_XID) AS DELIVERY_ADDR, NVL(ODR.ATTRIBUTE14,DL.ATTRIBUTE2||'-'||DL.ATTRIBUTE3)  AS DELIVERY_CONTACT FROM SHIPMENT SPT LEFT JOIN LOCATION SL ON SL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.CONTAINER_PICKUP_LOC_GID, SPT.SOURCE_LOCATION_GID) LEFT JOIN LOCATION DL ON DL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.SOURCE_LOCATION_GID, SPT.DEST_LOCATION_GID) LEFT JOIN LOCATION SER ON SER.LOCATION_GID=SPT.SERVPROV_GID LEFT JOIN ORDER_MOVEMENT OM ON OM.SHIPMENT_GID = SPT.SHIPMENT_GID LEFT JOIN ORDER_RELEASE ODR ON ODR.ORDER_RELEASE_GID=OM.ORDER_RELEASE_GID LEFT JOIN LOCATION SLB ON SLB.LOCATION_GID=ODR.STUFF_LOCATION_GID LEFT JOIN LOCATION DLB ON DLB.LOCATION_GID=ODR.DESTUFF_LOCATION_GID WHERE SPT.ATTRIBUTE_NUMBER4 IN ('1', '3') AND SPT.ATTRIBUTE12 in ("+ attribute12_liaojian_str +") AND ROWNUM <= 1";
 	liaojianHeadData = queryService.jdbcTemplate.queryForList(liaojianHeadDataSql);
@@ -1491,7 +1491,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
       if (pickup_addr != '') {
         liaojianHeadData[i].PICKUP_ADDR = pickup_addr;
       }
-      if (pickup_contact != '') {
+      if (pickup_contact != '' && common.isNullOrEmpty(liaojianHeadData[i].PICKUP_CONTACT)) {
         liaojianHeadData[i].PICKUP_CONTACT = pickup_contact;
       }
     }
@@ -1542,7 +1542,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
       if (delivery_addr != '') {
         liaojianHeadData[i].DELIVERY_ADDR = delivery_addr;
       }
-      if (delivery_contact != '') {
+      if (delivery_contact != '' && common.isNullOrEmpty(liaojianHeadData[i].DELIVERY_CONTACT)) {
         liaojianHeadData[i].DELIVERY_CONTACT = delivery_contact;
       }
     }
@@ -2047,7 +2047,7 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,sh
       if (pickup_addr != '') {
         liaojianHeadData[i].PICKUP_ADDR = pickup_addr;
       }
-      if (pickup_contact != '' && common.isNullOrEmpty(zujianHeadData[i].PICKUP_CONTACT)) {
+      if (pickup_contact != '' && common.isNullOrEmpty(liaojianHeadData[i].PICKUP_CONTACT)) {
         liaojianHeadData[i].PICKUP_CONTACT = pickup_contact;
       }
     }
@@ -2098,7 +2098,7 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,sh
       if (delivery_addr != '') {
         liaojianHeadData[i].DELIVERY_ADDR = delivery_addr;
       }
-      if (delivery_contact != '' && common.isNullOrEmpty(zujianHeadData[i].DELIVERY_CONTACT)) {
+      if (delivery_contact != '' && common.isNullOrEmpty(liaojianHeadData[i].DELIVERY_CONTACT)) {
         liaojianHeadData[i].DELIVERY_CONTACT = delivery_contact;
       }
     }
