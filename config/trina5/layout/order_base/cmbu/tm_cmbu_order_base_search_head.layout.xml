@@ -519,7 +519,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="大屏地图" use="lw-button" event="action" permission="" action="tmGetElaneOceanMap">
+        <button title="大屏地图" use="lw-button" event="action" permission="" action="tmGetElaneDashBoardMap">
         <button title="获取交易路径" use="lw-button" event="action" action="tm_get_sales_path">
                <attribute name="enabledJs">
                     <![CDATA[
