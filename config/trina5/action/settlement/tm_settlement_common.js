@@ -87,6 +87,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
             .set("settlement_stage", "TRINA.LOG_AUDIT")
             .set("serv_audit_user",user)
             .set("serv_audit_time",nowdate)
+            .ne("is_hb","1")
             .update()
     }else {
         //throw '勾选的数据中，已被他人更新，请刷新后重试'
@@ -155,7 +156,7 @@ actions.tm_log_audit = function($,namespace,request,response){
             rows[i].log_audit_user = user;
             rows[i].log_audit_date = nowdate;
             updateCusNoList.add(rows[i].shipment_no);
-            var cost_share_list=$.queryService.select("tm_settlement_cost_share").eq("settlement_id",rows[i].id).findAll()
+            var cost_share_list=$.queryService.select("tm_settlement_cost_share").eq("settlement_id",rows[i].id).ne("is_hb","1").findAll()
             if(cost_share_list.size()<=0){
                 throw rows[i].shipment_no+'还没有生成分摊结果,请检查'
             }else{
@@ -196,7 +197,7 @@ actions.tm_log_audit = function($,namespace,request,response){
             }
             var customsUpdateIdList = common.arrayList();
             if (overseaIdList.length > 0) {
-                customsUpdateIdList = $.queryService.select("tm_settlement_cost").in("settlement_id",overseaIdList).in("rate_item",checkList).findAll("shipment_no");
+                customsUpdateIdList = $.queryService.select("tm_settlement_cost").in("settlement_id",overseaIdList).in("rate_item",checkList).ne("is_hb","1").findAll("shipment_no");
             }
             // 2.2、根据查询到的需要关务单证审批的shipment_gid，分别处理勾选数据
             for (var i = 0; i < rows.length; i++) {
@@ -239,6 +240,7 @@ actions.tm_log_audit = function($,namespace,request,response){
                 .set("settlement_stage", "TRINA.CUSTOMOS_AUDIT")
                 .set("log_audit_user",user)
                 .set("log_audit_time",nowdate)
+                .ne("is_hb","1")
                 .update()
         }
         if (updateFin1NoList.length > 0) {
@@ -247,6 +249,7 @@ actions.tm_log_audit = function($,namespace,request,response){
                 .set("settlement_stage", "TRINA.PUR_AUDIT")
                 .set("log_audit_user",user)
                 .set("log_audit_time",nowdate)
+                .ne("is_hb","1")
                 .update()
         }
         if(reject_no_list.length >0){
@@ -255,6 +258,7 @@ actions.tm_log_audit = function($,namespace,request,response){
                 .set("settlement_stage", "TRINA.SER_AUDIT")
                 .set("log_audit_user",user)
                 .set("log_audit_time",nowdate)
+                .ne("is_hb","1")
                 .update()
         }
     }else {
@@ -359,6 +363,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
                 .set("settlement_stage", "TRINA.PUR_AUDIT")
                 .set("customs_audit_user",user)
                 .set("customs_audit_time",nowdate)
+                .ne("is_hb","1")
                 .update()
         }else {
             $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_ist)
@@ -366,6 +371,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
                 .set("settlement_stage", reject)
                 .set("customs_audit_user",user)
                 .set("customs_audit_time",nowdate)
+                .ne("is_hb","1")
                 .update()
         }
     }else {
@@ -645,6 +651,7 @@ actions.tm_pur_audit = function($,namespace,request,response){
                 .set("settlement_stage", "TRINA.FIN_AUDIT")
                 .set("pur_audit_user",user)
                 .set("pur_audit_time",nowdate)
+                .ne("is_hb","1")
                 .update()
         }else {
             $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_list)
@@ -652,6 +659,7 @@ actions.tm_pur_audit = function($,namespace,request,response){
                 .set("settlement_stage", reject)
                 .set("pur_audit_user",user)
                 .set("pur_audit_time",nowdate)
+                .ne("is_hb","1")
                 .update()
         }
     }else {
@@ -717,13 +725,13 @@ actions.tm_fin_audit = function($,namespace,request,response){
         rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
         settlement_id_list.add(rows[i].id);
     }
+    if(status==1){
+        var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).ne("is_hb","1").findAll()
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+    }
     if (execute_bu=="CMBU"){
         //组件
         //费用明细匹配税率
-        if(status==1){
-            var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
-            common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
-        }
     }else if(execute_bu=='TBU'){
         //支架
     }else if(execute_bu=='MMBU'){
@@ -744,6 +752,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
                 .set("settlement_stage", "TRINA.SH_FIN_APPROVED")
                 .set("fin2_audit_user",user)
                 .set("fin2_audit_time",nowdate)
+                .ne("is_hb","1")
                 .update()
         }else {
             $.queryService.createUpdate("tm_settlement_cost").in("settlement_id",settlement_id_list)
@@ -751,6 +760,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
                 .set("settlement_stage", reject)
                 .set("fin2_audit_user",user)
                 .set("fin2_audit_time",nowdate)
+                .ne("is_hb","1")
                 .update()
         }
     }else {
@@ -1090,7 +1100,7 @@ common.shareTmSettlementCost = function($,settlementList){
   var shipmentLineSql = "select ac_set,shipment_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where shipment_no IN ("+ shipmentNoStr +") group by ac_set,shipment_no"
   logmsg("=========shipmentLineSql=========" + shipmentLineSql)
   var shipmentLineList = $.queryService.jdbcTemplate.queryForList(shipmentLineSql);
-  var settlementCostList = $.queryService.select("tm_settlement_cost").in("settlement_id",settlementIdList).findAll();
+  var settlementCostList = $.queryService.select("tm_settlement_cost").in("settlement_id",settlementIdList).ne("is_hb","1").findAll();
 
   for (var i = 0; i < shipmentLineList.length; i++) {
     if (!shipmentLineMapByBs.get(shipmentLineList[i].shipment_no)) {
@@ -1302,6 +1312,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
             $.queryService.createUpdate("tm_settlement_cost_share")
                 .in("settlement_id",settle_id_list)
                 .isNull("checkbook")
+                .eq("audit_status", "TRINA.SH_FIN_APPROVED")
                 .ne("cost",0)
                 .set("checkbook","2")
                 .update()
@@ -1341,6 +1352,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 .update()
             $.queryService.createUpdate("tm_settlement_cost_share")
                 .in("settlement_id",settle_id_list)
+                .eq("audit_status", "TRINA.SH_FIN_APPROVED")
                 .isNull("checkbook")
                 .ne("cost",0)
                 .set("checkbook","3")
@@ -1351,7 +1363,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
     //统计此次要生成对账单的数量
     if(settle_id_list.size()>0){
         //查询此次要生成对账单的费用明细
-        var settlement_cost_list=$.queryService.select("tm_settlement_cost_share_with_head").in("settlement_id",settle_id_list).findAll()
+        var settlement_cost_list=$.queryService.select("tm_settlement_cost_share_with_head").eq("audit_status", "TRINA.SH_FIN_APPROVED").in("settlement_id",settle_id_list).findAll()
         if(settlement_cost_list.size()>0){
             var map = settlement_cost_list.stream().collect(Collectors.groupingBy(function (line) {
                 if(execute_bu=='TBU'){
