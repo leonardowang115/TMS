@@ -2129,3 +2129,17 @@ common.shareTmSettlementCostForLine = function($,settlementCostList){
   }
   logmsg("========shareTmSettlementCostForLine=============end==========")
 }
+//后补费用明细-费用分摊
+actions.tm_settlement_cost_share_for_hb = function($,namespace,request,response){
+    logmsg("========tm_settlement_cost_share============start=========")
+    var rows = request.body.selectedRows;
+
+    if (rows.length <= 0) {
+        throw '请勾选结算单操作'
+    }else {
+        common.shareTmSettlementCostForLine($,rows);
+    }
+    response.code = 'none';
+    response.message = '操作成功';
+    logmsg("========tm_settlement_cost_share=============end==========")
+}
