@@ -44,6 +44,7 @@
             <item title="国内回单" link="/l/tm_cmbu_order_pod_search"/>
             <item title="国际回单" link="/l/tm_cmbu_oversea_order_pod_search"/>
             <item title="自提回单" link="/l/tm_cmbu_order_pod_self_pickup_search"/>
+            <item title="FCA回单" link="/l/tm_cmbu_order_pod_fca_search"/>
         </menu>
         <menu title="海外pod管理" icon="list" order="10">
             <item title="pod状态" link="/l/tm_lw_pod_lot_line_search"/>
@@ -54,6 +55,7 @@
             <item title="运费结算单" link="/l/tm_cmbu_settlement_search"/>
             <item title="国际结算单" link="/l/tm_cmbu_oversea_settlement_search"/>
             <item title="国内结算单" link="/l/tm_cmbu_inland_settlement_search"/>
+            <item title="后补异常费用明细" link="/l/tm_cmbu_hb_settlement_cost_search"/>
             <item title="运费对账单" link="/l/tm_cmbu_checkbook_search"/>
             <item title="国际对账单" link="/l/tm_cmbu_oversea_checkbook_search"/>
             <item title="国内对账单" link="/l/tm_cmbu_inland_checkbook_search"/>

@@ -30,8 +30,8 @@
         <div use="lw-tabs">
             <layout subDatasetName="inland_rate" name="inland_rate" title="费率列表" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
                 <dataset name="inland_rate" query="tm_basic_rate_line_with_head">
-                    <restriction head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_zj_inland_or_rate_match_page.execute_bu;a"/>
-                    <restriction sql="2 and 3 and 4" />
+                    <restriction head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_zj_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.5="\TMS4"/>
+                    <restriction sql="2 and 3 and 4 and 5" />
                 </dataset>
                 <button title="选定合同" use="lw-button" event="action" action="tm_inland_tbu_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_zj_inland_or_rate_match_page.refresh">
 

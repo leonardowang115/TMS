@@ -247,7 +247,7 @@ common.send_pod_not_upload_email=function ($,datas){
         }
         content = content + "</table>"
         content = content + "<h5>谢谢！</h5></body></html>"
-        messageEmailService.send(title, content, email_list, null, "eu_email_account");//标题、内容、收件人、附件、消息配置代码
+        messageEmailService.send(title, content, email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     })
 }
 

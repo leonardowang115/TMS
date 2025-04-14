@@ -1634,159 +1634,343 @@ actions.mmbu_inland_generate_checkbook = function($,namespace,request,response){
 
 
 }
+//后补费用明细-承运商审批
+actions.tm_ser_audit_for_hb = function($,namespace,request,response){
+    var rows = request.body.selectedRows;
+    logmsg('========选中的数据为=============' +common.toJson(rows))
+    var nowdate = $.now();
+    var user=$.userName
 
+    // 1、按订单类型分类，并记录gid
+    var shipment_no_list = common.arrayList();
 
-//结算单分摊公共方法-按费用明细纬度
-common.shareTmSettlementCostForLine = function($,settlementCostList){
-  logmsg("========shareTmSettlementCostForLine============start=========")
-
-  // 1、数据校验
-  if (common.isNullOrEmpty(settlementCostList)) {
-    throw '请选择结算单费用明细进行分摊'
-  }
-  if (settlementCostList.length <= 0) {
-      throw '请选择结算单费用明细进行分摊'
-  }
-
-  var settlementIdList = common.arrayList();//所有结算单ID
-  var shipmentNoList = common.arrayList();//所有运单号
-  var shipmentNoStr = '';
-  var shipmentLineMapByBs = common.hashMap();//按运单号为纬度的运单明细数据
-  var settlementCostMapByBs = common.hashMap();//按运单号为纬度的费用明细数据
-
-  for (var i = 0; i < settlementCostList.length; i++) {
-    settlementIdList.add(settlementCostList[i].settlement_id);
-    shipmentNoList.add(settlementCostList[i].shipment_no);
-    shipmentNoStr = getFieldStr(shipmentNoStr, settlementCostList[i].shipment_no)
-
-    if (!settlementCostMapByBs.get(settlementCostList[i].shipment_no)) {
-      var list = common.arrayList();
-      list.add(settlementCostList[i]);
-      settlementCostMapByBs.put(settlementCostList[i].shipment_no,list)
-    }else {
-      settlementCostMapByBs.get(settlementCostList[i].shipment_no).add(settlementCostList[i]);
+    var settlement_cost_id_list = common.arrayList();
+    var execute_bu=rows[0].execute_bu
+    logmsg("==========执行bu为"+execute_bu)
+    for(var i=0;i<rows.length;i++) {
+        settlement_cost_id_list.add(rows[i].id)
     }
-  }
+    /*var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_cost_id_list).findAll()
+    if(settlement_cost_share_list.size()>0){
+        //匹配费用明细税率 会计科目等
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+    }*/
+    if (execute_bu=="CMBU"){
+        logmsg("==========组件bu进来了"+execute_bu)
+    }else if(execute_bu=="TBU"){
 
-  var shipmentLineSql = "select ac_set,shipment_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where shipment_no IN ("+ shipmentNoStr +") group by ac_set,shipment_no"
-  logmsg("=========shipmentLineSql=========" + shipmentLineSql)
-  var shipmentLineList = $.queryService.jdbcTemplate.queryForList(shipmentLineSql);
+    }else if(execute_bu=="MMBU"){
 
-  for (var i = 0; i < shipmentLineList.length; i++) {
-    if (!shipmentLineMapByBs.get(shipmentLineList[i].shipment_no)) {
-      var list = common.arrayList();
-      list.add(shipmentLineList[i]);
-      shipmentLineMapByBs.put(shipmentLineList[i].shipment_no,list)
-    }else {
-      shipmentLineMapByBs.get(shipmentLineList[i].shipment_no).add(shipmentLineList[i]);
+    }else if(execute_bu=="ESBU"){
+
+    }else{
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
     }
-  }
+    $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id_list)
+        .set("audit_status", "TRINA.SH_SERV_APPROVED")
+        .set("settlement_stage", "TRINA.LOG_AUDIT")
+        .set("serv_audit_user",user)
+        .set("serv_audit_time",nowdate)
+        .update()
+    response.code = 'none'
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
 
-  var settlementList = $.queryService.select("tm_settlement").in("id", settlementIdList).findAll();
-
-
-  //3、循环结算单，分别处理分摊
-  var shipmentLineMapByBlNo = common.hashMap();
-  var checkMap4BlNo = common.hashMap();
-  for (var i = 0; i < settlementList.length; i++) {
-    var tm_settlement_cost_share_insert_data_list = common.arrayList();
-    var settlementData = settlementList[i];
-    var shipment_no = settlementList[i].shipment_no;
-    var bl_no = settlementList[i].bl_no;
-    var shipmentLineDataList = shipmentLineMapByBs.get(settlementData.shipment_no)
-    var settlementCostDataList = settlementCostMapByBs.get(settlementData.shipment_no)
-
-    // 3.1、判断本结算单是否具备分摊条件
-    var shareFlagMap = common.checkShareTmSettlementCost($, settlementData, shipmentLineDataList);
-    var shareFlag = shareFlagMap.shareFlag;//是否可分摊
-    var totalWeight = shareFlagMap.totalWeight;//运单明细的总净重
-    var shareProportionDataList = shareFlagMap.shareProportionDataList;//有加成比例的运单行数据
-    if (!shareFlag) {
-      checkMap4BlNo.put(settlementData.bl_no, "noShareData");
+}
+//后补费用明细-物流审批
+actions.tm_log_audit_for_hb = function($,namespace,request,response){
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg('========选中的数据为=============' +common.toJson(rows))
+    logmsg('========aux=============' + aux)
+    var nowdate = $.now();
+    var user=$.userName
+    var user_num = $.queryService.select("choice").eq("category","user_id").eq("value",user).findAll()
+    if(user_num.size()>0){
+        var user1  = user_num[0].label
+    }else{
+        var user1 = user
     }
+    var status = aux.status
+    var updateCusIdList = common.arrayList();
+    var reject_id_list = common.arrayList();
+    var execute_bu=rows[0].execute_bu
+    for (var i = 0; i < rows.length; i++) {
 
-    var shareDataCostIdDeleteList = common.arrayList();
-    for (var j = 0; j < settlementCostDataList.length; j++) {
-      var checkInsertList = common.arrayList();
-      var settlementCostData = settlementCostDataList[j];
-      //3.2、执行分摊
-      if (!shareFlag) {
-        //3.2.1、本结算单不具备分摊条件，则不区分费用类型，全部使用头上的账套信息
-        var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
-        tm_settlement_cost_share_insert_data_list.add(insertMap);
-        checkInsertList.add(insertMap);
-      }else {
-        //3.2.2、本结算单具备分摊条件，则区分费用类型(是否按票费用)，进行分摊
-        if (settlementCostData.pricing_method == '按票') {
-          //按票计价费用
-          if (checkMap4BlNo.get(settlementData.bl_no) == 'noShareData') {
-            //不可分摊，则直接处理
-            var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
-            tm_settlement_cost_share_insert_data_list.add(insertMap);
-            checkInsertList.add(insertMap);
-          }else {
-            if (!shipmentLineMapByBlNo.get(settlementData.bl_no)) {
-              //无分摊数据，则查询
-              var shipmentLineByBlNoSql = "select ac_set,bl_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where bl_no = '"+ settlementData.bl_no +"' group by ac_set,bl_no"
-              logmsg("=========shipmentLineByBlNoSql=========" + shipmentLineByBlNoSql)
-              var shipmentLineByBlNoList = $.queryService.jdbcTemplate.queryForList(shipmentLineByBlNoSql);
-              if (shipmentLineByBlNoList.length <= 0) {
-                //无分摊数据，则直接处理
-                checkMap4BlNo.put(settlementData.bl_no, 'noShareData');
-              }else {
-                //有分摊数据，则检查是否可分摊
-                var shareFlagMap1 = common.checkShareTmSettlementCost($, settlementData, shipmentLineByBlNoList);
-                if (!shareFlagMap1.shareFlag) {
-                  //不可分摊，则直接处理
-                  checkMap4BlNo.put(settlementData.bl_no, 'noShareData');
-                }else {
-                  //可分摊，则记录明细数据
-                  var shareProportionDataList1 = shareFlagMap1.shareProportionDataList;//有加成比例的运单行数据
-                  shipmentLineMapByBlNo.put(settlementData.bl_no, shareProportionDataList1);
-                }
-              }
+        if (status==1){
+            //审核通过
+            rows[i].audit_status = "TRINA.SH_LOG_APPROVED";
+            rows[i].settlement_stage = "TRINA.CUSTOMOS_AUDIT";
+            rows[i].log_audit_user = user;
+            rows[i].log_audit_date = nowdate;
+            updateCusIdList.add(rows[i].id)
+        }else{
+            // 3、审批驳回
+            if (common.isNullOrEmpty(aux.remark)) {
+                //throw '驳回时，请填写备注'
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.rehect_add_remark");
             }
-
-            if (checkMap4BlNo.get(settlementData.bl_no) == 'noShareData') {
-              //不可分摊，则直接处理
-              var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
-              tm_settlement_cost_share_insert_data_list.add(insertMap);
-              checkInsertList.add(insertMap);
-            }else {
-              //处理分摊
-              var shareProportionDataList1 = shipmentLineMapByBlNo.get(settlementData.bl_no);
-              for (var k = 0; k < shareProportionDataList1.length; k++) {
-                var ac_set = shareProportionDataList1[k].ac_set;
-                var sum_weight = shareProportionDataList1[k].sum_weight;
-                var share_proportion = shareProportionDataList1[k].share_proportion;
-                var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, share_proportion, ac_set);
-                tm_settlement_cost_share_insert_data_list.add(insertMap);
-                checkInsertList.add(insertMap);
-              }
-            }
-          }
-        }else {
-          //非按票费用的分摊处理
-          for (var k = 0; k < shareProportionDataList.length; k++) {
-            var ac_set = shareProportionDataList[k].ac_set;
-            var sum_weight = shareProportionDataList[k].sum_weight;
-            var share_proportion = shareProportionDataList[k].share_proportion;
-            var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, share_proportion, ac_set);
-            tm_settlement_cost_share_insert_data_list.add(insertMap);
-            checkInsertList.add(insertMap);
-          }
+            rows[i].audit_status = "TRINA.SH_LOG_REJECT";
+            rows[i].settlement_stage = "TRINA.SER_AUDIT";
+            rows[i].log_audit_user = user;
+            rows[i].log_audit_time = nowdate;
+            reject_id_list.add(rows[i].id)
         }
-      }
-      if (checkInsertList.length > 0) {
-        shareDataCostIdDeleteList.add(settlementCostData.id)
-      }
     }
-    if (shareDataCostIdDeleteList.length > 0) {
-      $.queryService.delete("tm_settlement_cost_share").in("settlement_cost_id", shareDataCostIdDeleteList).execute();
+
+    if (execute_bu=='CMBU'){
+        //组件
+    }else if(execute_bu=='TBU'){
+        //支架
+    }else if(execute_bu=='MMBU'){
+        //主材
+    }else if(execute_bu=='ESBU'){
+        //储能
+    }else{
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
     }
-    if (tm_settlement_cost_share_insert_data_list.length > 0) {
-      $.queryService.batchInsert("tm_settlement_cost_share", tm_settlement_cost_share_insert_data_list);
+    //更新
+    if (updateCusIdList.length > 0) {
+        $.queryService.createUpdate("tm_settlement_cost").in("id",updateCusIdList)
+            .set("audit_status", "TRINA.SH_LOG_APPROVED")
+            .set("settlement_stage", "TRINA.CUSTOMOS_AUDIT")
+            .set("log_audit_user",user)
+            .set("log_audit_time",nowdate)
+            .update()
     }
-  }
-  logmsg("========shareTmSettlementCostForLine=============end==========")
+    if(reject_id_list.length >0){
+        $.queryService.createUpdate("tm_settlement_cost").in("id",reject_id_list)
+            .set("audit_status", "TRINA.SH_LOG_REJECT")
+            .set("settlement_stage", "TRINA.SER_AUDIT")
+            .set("log_audit_user",user)
+            .set("log_audit_time",nowdate)
+            .update()
+    }
+    if (status == '1') {
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
+    }else {
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
+    }
+}
+//后补费用明细-单证/关务审核
+actions.tm_cus_audit_for_hb = function($,namespace,request,response){
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg('========选中的数据为=============' +common.toJson(rows))
+    logmsg('========aux=============' + aux)
+    var nowdate = $.now();
+    var user = $.userName
+    var status = aux.status
+    var reject=aux.reject;
+    var execute_bu=rows[0].execute_bu
+    // 1、数据状态校验
+    var settlement_cost_id_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        // 1.1、审批通过时构造通过数据
+        settlement_cost_id_list.add(rows[i].id)
+        if (status==1) {
+            rows[i].audit_status = "TRINA.SH_CUSTOMOS_APPROVED";
+            rows[i].settlement_stage = "TRINA.PUR_AUDIT";
+            rows[i].cus_doc_audit_user = user;
+            rows[i].cus_doc_audit_date = nowdate;
+        }else {
+            // 1.2、驳回时校验aux数据，并构造驳回数据
+            if (reject == null || reject == '' || reject == undefined) {
+                //throw '驳回时，请选择驳回对象'
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.choose_reject_object");
+            }
+            if (common.isNullOrEmptyNew(aux.remark)) {
+                //throw '驳回时，请填写备注'
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.reject_add_remark");
+            }
+            rows[i].audit_status = "TRINA.SH_CUSTOMOS_REJECT";
+            rows[i].settlement_stage = reject;
+            rows[i].cus_doc_audit_user = user;
+            rows[i].cus_doc_audit_date = nowdate;
+        }
+    }
+
+    if (execute_bu=='CMBU'){
+        //组件
+    }else if(execute_bu=='TBU'){
+        //支架
+    }else if(execute_bu=='MMBU'){
+        //主材
+    }else if(execute_bu=='ESBU'){
+        //储能
+    }else{
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
+    }
+    // 1.3、校验勾选数据是否全部为单证关务处理阶段
+    if (status==1) {
+        $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id_list)
+            .set("audit_status", "TRINA.SH_CUSTOMOS_APPROVED")
+            .set("settlement_stage", "TRINA.PUR_AUDIT")
+            .set("customs_audit_user",user)
+            .set("customs_audit_time",nowdate)
+            .update()
+    }else {
+        $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id_list)
+            .set("audit_status", "TRINA.SH_CUSTOMOS_REJECT")
+            .set("settlement_stage", reject)
+            .set("customs_audit_user",user)
+            .set("customs_audit_time",nowdate)
+            .update()
+    }
+    if (status == '1') {
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
+    }else {
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
+    }
+}
+
+//后补费用明细-采购审核
+actions.tm_pur_audit_for_hb = function($,namespace,request,response){
+    logmsg("========tms_pur_audit============start=========")
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg('========选中的数据为=============' +common.toJson(rows))
+    logmsg('========aux=============' + aux)
+    var nowdate = $.now();
+    var user=$.userName;
+    var status = aux.status;
+    var reject = aux.reject;
+    var execute_bu=rows[0].execute_bu
+    // 1、数据状态校验
+    var settlement_cost_id_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        if (status==1) {
+            // 1.1、审批通过时构造通过数据
+            rows[i].audit_status = "TRINA.SH_PUR_APPROVED";
+            rows[i].settlement_stage = "TRINA.FIN_AUDIT";
+            rows[i].pur_audit_user = user;
+            rows[i].pur_audit_date = nowdate;
+        }else {
+            // 1.2、驳回时校验aux数据，并构造驳回数据
+            if (reject == null || reject == '' || reject == undefined) {
+                //throw '驳回时，请选择驳回对象'
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.choose_reject_objec");
+            }
+            if (common.isNullOrEmpty(aux.remark)) {
+                //throw '驳回时，请填写备注'
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.reject_add_remark");
+            }
+            rows[i].audit_status = "TRINA.SH_PUR_REJECT";
+            rows[i].settlement_stage = reject;
+            rows[i].pur_audit_user = user;
+            rows[i].pur_audit_date = nowdate;
+        }
+        settlement_cost_id_list.add(rows[i].id);
+    }
+    if (execute_bu=="CMBU"){
+        //组件
+    }else if(execute_bu=='TBU'){
+        //支架
+    }else if(execute_bu=='MMBU'){
+        //主材
+    }else if(execute_bu=='ESBU'){
+        //储能
+    }else{
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
+    }
+    if (status==1) {
+        $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id_list)
+            .set("audit_status", "TRINA.SH_PUR_APPROVED")
+            .set("settlement_stage", "TRINA.FIN_AUDIT")
+            .set("pur_audit_user",user)
+            .set("pur_audit_time",nowdate)
+            .update()
+    }else {
+        $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id_list)
+            .set("audit_status", "TRINA.SH_PUR_REJECT")
+            .set("settlement_stage", reject)
+            .set("pur_audit_user",user)
+            .set("pur_audit_time",nowdate)
+            .update()
+    }
+    if (status == '1') {
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
+    }else {
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
+    }
+}
+
+//后补费用明细--二级财务审核
+actions.tm_fin_audit_for_hb = function($,namespace,request,response){
+    logmsg("========tms_fin_audit============start=========")
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg('========选中的数据为=============' +common.toJson(rows))
+    logmsg('========aux=============' + aux)
+    var nowdate = $.now();
+    var user = $.userName
+
+    var status = aux.status;
+    var reject = aux.reject;
+    var execute_bu=rows[0].execute_bu
+    // 1、数据状态校验
+    var settlement_cost_id_list = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        if (status==1) {
+            // 1.1、审批通过时构造通过数据
+            rows[i].audit_status = "TRINA.SH_FIN_APPROVED";
+            rows[i].settlement_stage = "TRINA.SH_FIN_APPROVED";
+            rows[i].fin_audit_user = user;
+            rows[i].fin_audit_date = nowdate;
+        }else {
+            // 1.2、驳回时校验aux数据，并构造驳回数据
+            if (reject == null || reject == '' || reject == undefined) {
+                //throw '驳回时，请选择驳回对象'
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.choose_reject_objec");
+            }
+            if (common.isNullOrEmptyNew(aux.remark)) {
+                //throw '驳回时，请填写备注'
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cus_audit.reject_add_remark");
+            }
+            rows[i].audit_status = "TRINA.SH_REJECT";
+            rows[i].settlement_stage = reject;
+            rows[i].fin_audit_user = user;
+            rows[i].fin_audit_date = nowdate;
+        }
+        settlement_cost_id_list.add(rows[i].id);
+    }
+    if (execute_bu=="CMBU"){
+        //组件
+    }else if(execute_bu=='TBU'){
+        //支架
+    }else if(execute_bu=='MMBU'){
+        //主材
+    }else if(execute_bu=='ESBU'){
+        //储能
+    }else{
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
+    }
+    // 1.3、校验勾选数据是否全部为二级财务处理阶段
+    if (status==1) {
+        $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id_list)
+            .set("audit_status", "TRINA.SH_FIN_APPROVED")
+            .set("settlement_stage", "TRINA.SH_FIN_APPROVED")
+            .set("fin2_audit_user",user)
+            .set("fin2_audit_time",nowdate)
+            .update()
+    }else {
+        $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id_list)
+            .set("audit_status", "TRINA.SH_REJECT")
+            .set("settlement_stage", reject)
+            .set("fin2_audit_user",user)
+            .set("fin2_audit_time",nowdate)
+            .update()
+    }
+    if (status == '1') {
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
+    }else {
+        response.code = 'none'
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
+    }
 }
