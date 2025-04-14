@@ -1152,6 +1152,8 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("bl_eta", selectDatas[i].bl_eta);//
       insertDataMap.put("bl_ata", selectDatas[i].bl_ata);//
       insertDataMap.put("bl_port_of_destination", selectDatas[i].bl_port_of_destination);//
+      insertDataMap.put("consignee_name", selectDatas[i].consignee_name);//
+      insertDataMap.put("import_license_number", selectDatas[i].import_license_number);//
 
 
       if (insertDataList.length <= 1999) {
