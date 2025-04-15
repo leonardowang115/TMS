@@ -202,6 +202,10 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                         //更新车牌号时,同时更新对应订单的车牌号
                         common.update_or_truck_no($,shipment_id_list_all,update_map[k])
                     }
+                    if(k=='m_atd' || k=='m_ata'){
+                        //更新对应的欧洲订单
+                        common.update_in_or_param($,shipment_id_list_all,k,update_map[k])
+                    }
                     update.set(k,update_map.get(k))
                 }
                 update.update();
@@ -211,6 +215,10 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 for (var k in update_map) {
                     if (!(k =='truck_no' || k =='container_no' || k =='seal_no')){
                         update_part.set(k,update_map.get(k))
+                    }
+                    if(k=='m_atd' || k=='m_ata'){
+                        //更新对应的欧洲订单
+                        common.update_in_or_param($,shipment_id_list_part,k,update_map[k])
                     }
                 }
                 update_part.update();
@@ -2225,4 +2233,28 @@ common.check_pod_status=function ($,rows,execute_bu){
                .eq("pod_no", key).update();
        }
     })
+}
+//更新对应欧洲订单的字段信息
+common.update_in_or_param=function ($,shipment_id_list,key,value,value2){
+    var compare_map=common.hashMap()
+    compare_map.put("m_etd","etd")
+    compare_map.put("m_atd","atd")
+    compare_map.put("m_eta","eta")
+    compare_map.put("m_ata","ata")
+    compare_map.put("bl_eta","bl_eta")
+    var in_order_no_item_list=$.queryService.select("tm_shipment").in("id",shipment_id_list).findAll("in_order_no")
+    var in_order_no_list=common.arrayList()
+    if(in_order_no_item_list.size()>0){
+        in_order_no_item_list.forEach(function (in_order){
+            in_order_no_list.add(in_order.in_order_no)
+        })
+    }
+    if(in_order_no_list.size()>0){
+        //更新对应in_order的字段
+        if(key=='bl_eta'){
+            $.queryService.createUpdate("in_order").in("order_no",in_order_no_list).set(compare_map.get(key),value).set("bl_port_of_destination",value2).update()
+        }else{
+            $.queryService.createUpdate("in_order").in("order_no",in_order_no_list).set(compare_map.get(key),value).update()
+        }
+    }
 }

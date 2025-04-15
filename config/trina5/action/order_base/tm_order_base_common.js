@@ -636,10 +636,21 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             for (var key in or_update_map) {
                 if (rows.length==1){
                     update.set(key,or_update_map[key]);
+                    if(key=='m_etd' || key=='m_eta'){
+                        var sp_list=common.arrayList()
+                        sp_list.add(ship.id)
+                        common.update_in_or_param($,sp_list,key,or_update_map[key])
+                    }
                 }else{
                     if (!common.isNullOrEmpty(or_update_map[key])){
                         update.set(key,or_update_map[key]);
+                        if(key=='m_etd' || key=='m_eta'){
+                            var sp_list=common.arrayList()
+                            sp_list.add(ship.id)
+                            common.update_in_or_param($,sp_list,key,or_update_map[key])
+                        }
                     }
+
                 }
             }
             update.update();
