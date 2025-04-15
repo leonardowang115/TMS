@@ -160,13 +160,18 @@ actions.tm_log_audit = function($,namespace,request,response){
             if(cost_share_list.size()<=0){
                 throw rows[i].shipment_no+'还没有生成分摊结果,请检查'
             }else{
-                cost_share_list.forEach(function (cost_share){
+               /* cost_share_list.forEach(function (cost_share){
                     if(common.isNullOrEmpty(cost_share.clearing_company)){
                         throw rows[i].shipment_no+'存在没有结算公司的分摊结果,请检查'
                     }else if(common.isNullOrEmpty(cost_share.cost_center)){
                         throw rows[i].shipment_no+'存在没有成本中心的分摊结果,请检查'
                     }
-                })
+                })*/
+                if(common.isNullOrEmpty(rows[i].clearing_company)){
+                    throw rows[i].shipment_no+'结算公司为空'
+                }else if(common.isNullOrEmpty(rows[i].cost_center)){
+                    throw rows[i].shipment_no+'成本中心为空'
+                }
             }
         }else{
             // 3、审批驳回
