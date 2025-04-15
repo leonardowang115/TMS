@@ -592,6 +592,7 @@ common.tm_generate_shipment_body=function($,row){
      shipment_map.put("shipowner",row.shipowner);//船公司
      shipment_map.put("shipowner_id",row.shipowner_id);//船公司
      shipment_map.put("srm_box_no",row.srm_box_no);
+     shipment_map.put("is_old_system",row.is_old_system);
     return shipment_map
 }
 
@@ -861,7 +862,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("m_eta",row.m_eta);
     shipment_map.put("m_vsl_voy",row.m_vsl_voy);
     shipment_map.put("s_vsl_voy",row.f_vsl_voy);
-
+    shipment_map.put("is_old_system",row.is_old_system);
     return shipment_map
 }
 //运输订单-取消调度

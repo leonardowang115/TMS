@@ -3312,6 +3312,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("equipment",tmOrderBaseDataBase.equipment_group);//车型箱型带入
   order_release_map.put("equipment_id",tmOrderBaseDataBase.equipment_id);//车型箱型带入
   order_release_map.put("or_generate_source","ob");//运输订单生成来源
+  order_release_map.put("is_old_system",tmOrderBaseDataBase.is_old_system);//是否来源老系统标识
   // order_release_map.put("support_line",tmOrderBaseDataBase.support_line);//线路-弃用
   $.queryService.insert("tm_order_release",order_release_map);
   if(tmOrderBaseDataBase.order_type.indexOf("国际")>=0){
