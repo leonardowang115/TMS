@@ -100,6 +100,7 @@
                 ]]>
             </attribute>
         </button>
+        <!--判断等于已确认、不等于调度成功的状态才可以选择筛选费率-->
         <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_order_release_filter_rate" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -123,7 +124,12 @@
                             }
                          }
                       }
-
+                     //判断费率条件:等于已确认、不等于调度成功
+                     if(row.confirm_status =="CONFIRMED" && row.dispatch_status!="OR_PLANNED"){
+                           ena = true;
+                     }else{
+                         ena = false;
+                     }
                   })
                   }
 

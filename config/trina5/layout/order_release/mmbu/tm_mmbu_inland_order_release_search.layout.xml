@@ -133,7 +133,12 @@
                             }
                          }
                       }
-
+                     //判断费率条件:等于已确认、不等于调度成功
+                     if(row.confirm_status =="CONFIRMED" && row.dispatch_status!="OR_PLANNED"){
+                           ena = true;
+                     }else{
+                         ena = false;
+                     }
                   })
                   }
 
