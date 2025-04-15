@@ -1498,40 +1498,67 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
 }
 /*匹配结算单明细的税率、会计科目、erp费用类型*/
 common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
-    var tax_rate_list= $.queryService.select("md_base_data").eq("query_type","EXPENSE_TAXRATE").findAll()
-    var cost_center_list= $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").findAll()
-    var accessorial_code_list= $.queryService.select("md_base_data").eq("query_type","COST_TYPE_TO_ACCESSORIAL_CODE").findAll()
-    var cost_erp_list= $.queryService.select("md_base_data").eq("query_type","COST_TYPE_TO_ERP_TYPE").findAll()
+    var tax_rate_list= $.queryService.select("md_base_data").eq("query_type","EXPENSE_TAXRATE").eq("execute_bu",execute_bu).findAll()
+    var cost_center_list= $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").eq("execute_bu",execute_bu).findAll()
+    var accessorial_code_list= $.queryService.select("md_base_data").eq("query_type","COST_TYPE_TO_ACCESSORIAL_CODE").eq("execute_bu",execute_bu).findAll()
+    var cost_erp_list= $.queryService.select("md_base_data").eq("query_type","COST_TYPE_TO_ERP_TYPE").eq("execute_bu",execute_bu).findAll()
+    var cost_attribute_list = $.queryService.select("md_base_data").eq("query_type","COST_TYPE").eq("execute_bu",execute_bu).findAll();
+    var cost_center_attribute_map = common.hashMap();  //成本中心属性
+    var cost_attribute_map = common.hashMap(); //费用类型
+    var erp_type_map = common.hashMap();  //会计科目+ERP类型
+    for (var i = 0; i < cost_center_list.length; i++) {
+        cost_center_attribute_map.put(cost_center_list[i].sou1,cost_center_list[i].des);
+    }
+    for (var i = 0; i < cost_attribute_list.length; i++) {
+        cost_attribute_map.put(cost_attribute_list[i].sou1,cost_attribute_list[i]);
+    }
+    for (var i = 0; i < cost_erp_list.length; i++) {
+        erp_type_map.put(cost_erp_list[i].sou1+cost_erp_list[i].sou2,cost_erp_list[i].sou3+'||'+cost_erp_list[i].des);
+    }
     settlement_cost_list.forEach(function (settlement_cost){
-        //匹配税率
-        tax_rate_list.forEach(function (tax){
-            if(tax.sou1==settlement_cost.rate_item && tax.sou2==settlement_cost.currency){
-                settlement_cost.tax_rate=tax.des
+        if(execute_bu=='CMBU'){
+            //匹配税率
+            tax_rate_list.forEach(function (tax){
+                if(tax.sou1==settlement_cost.rate_item && tax.sou2==settlement_cost.currency){
+                    settlement_cost.tax_rate=tax.des
+                }
+            })
+            var cost_center=settlement_cost.cost_center
+            if(settlement_cost.sp__inco_term=='FOB' && settlement_cost.sp__hainan_occupation_quota==1){
+                cost_center=settlement_cost.sp__cost_center
             }
-        })
-        var cost_center=settlement_cost.cost_center
-        if(settlement_cost.sp__inco_term=='FOB' && settlement_cost.sp__hainan_occupation_quota==1){
-            cost_center=settlement_cost.sp__cost_center
+            var cc_type=""
+            cost_center_list.forEach(function (cost_c){
+                if(cost_c.sou1==cost_center){
+                    cc_type=cost_c.des
+                }
+            })
+            logmsg("====成本中心属性为"+cc_type)
+            //匹配erp_type
+            cost_erp_list.forEach(function (cost_erp){
+                if(cost_erp.sou1==settlement_cost.rate_item && cost_erp.sou2==cc_type){
+                    settlement_cost.erp_cost_type=cost_erp.des
+                }
+            })
+            //匹配会计科目
+            accessorial_code_list.forEach(function (accessorial_code){
+                if(accessorial_code.sou1==settlement_cost.rate_item && accessorial_code.sou2==cc_type){
+                    settlement_cost.accounting_subject=accessorial_code.des
+                }
+            })
+        }else if(execute_bu=='TBU'){
+            var cost_center_attribute=cost_center_attribute_map.get(settlement_cost.cost_center)
+            var aaa=erp_type_map.get(cost_attribute_map.get(settlement_cost.rate_item).des+cost_center_attribute)
+            settlement_cost.accounting_subject=(_isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[0]);  //会计科目
+            settlement_cost.erp_cost_type = (_isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[1]);  //erp费用类型
+            var tax_rate =  cost_attribute_map.get(settlement_cost.rate_item).sou3;  //税率
+            tax_rate = _isNullOrEmpty(tax_rate) ? '0' : tax_rate;  //税率
+            if (settlement_cost.currency == 'CNY' || settlement_cost.currency == 'RMB') {
+                tax_rate = '0'
+            }
+            settlement_cost.tax_rate=tax_rate
         }
-        var cc_type=""
-        cost_center_list.forEach(function (cost_c){
-            if(cost_c.sou1==cost_center){
-                cc_type=cost_c.des
-            }
-        })
-        logmsg("====成本中心属性为"+cc_type)
-        //匹配erp_type
-        cost_erp_list.forEach(function (cost_erp){
-            if(cost_erp.sou1==settlement_cost.rate_item && cost_erp.sou2==cc_type){
-                settlement_cost.erp_cost_type=cost_erp.des
-            }
-        })
-        //匹配会计科目
-        accessorial_code_list.forEach(function (accessorial_code){
-            if(accessorial_code.sou1==settlement_cost.rate_item && accessorial_code.sou2==cc_type){
-                settlement_cost.accounting_subject=accessorial_code.des
-            }
-        })
+
     })
     logmsg("====要更新的列表值为"+common.toJson(settlement_cost_list))
     $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject")
