@@ -112,6 +112,7 @@
                 <![CDATA[
                   var ena = true;
                   var rows = $.selection;
+                   var totle=0
                   if(rows.length>0){
                   var first=rows[0];
                   rows.forEach(function(row){
@@ -132,13 +133,13 @@
                       }
                     //判断费率条件:等于已确认、不等于调度成功
                      if(row.confirm_status =="CONFIRMED" && row.dispatch_status!="OR_PLANNED"){
-                           ena = true;
+                           totle += 0;
                      }else{
-                         ena = false;
+                         totle +=1;
                      }
                   })
                   }
-
+                if(totle>=1){ ena=false;}
                   ena;
                 ]]>
             </attribute>
