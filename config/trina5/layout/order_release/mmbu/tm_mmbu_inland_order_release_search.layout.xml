@@ -155,6 +155,52 @@
                 ]]>
             </attribute>
         </button>
+         <!--判断等于调度成功才可以选择筛选费率-->
+        <button title="筛选费率并同步" use="lw-button" event="action" permission="" action="tm_order_release_filter_rate" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  var totle=0
+                  if(rows.length>0){
+                  var first=rows[0];
+                  rows.forEach(function(row){
+                      if(row.order_type!=first.order_type){
+                          ena=false;
+                      }else{
+                         if(first.order_type.indexOf('国内')>=0){
+                             if(row.source_location_id!=first.source_location_id  || row.dest_location_id!=first.dest_location_id ||
+                             row.source_location_city!=first.source_location_city || row.dest_location_city!=first.dest_location_city || row.equipment!=first.equipment || (row.early_pickup_date && first.early_pickup_date && row.early_pickup_date.toString().substring(0,10)!=first.early_pickup_date.toString().substring(0,10))){
+                                ena = false;
+                             }
+                         }else{
+                           if(row.source_location_id!=first.source_location_id || row.port_of_source_location_name!=first.port_of_source_location_name || row.multimodal_transport!=first.multimodal_transport ||
+                            row.inco_term!=first.inco_term || row.equipment!=first.equipment || row.port_of_dest_location_name!=first.port_of_dest_location_name || (row.early_pickup_date && first.early_pickup_date && row.early_pickup_date.toString().substring(0,10)!=first.early_pickup_date.toString().substring(0,10)) || (row.m_etd && first.m_etd && row.m_etd.toString().substring(0,10)!=first.m_etd.toString().substring(0,10)) || (row.m_eta && first.m_eta && row.m_eta.toString().substring(0,10)!=first.m_eta.toString().substring(0,10))){
+                                    ena = false;
+                            }
+                         }
+                      }
+                     //判断费率条件:等于调度成功
+                     if(row.dispatch_status=="OR_PLANNED"){
+                           totle += 0;
+                     }else{
+                         totle +=1;
+                     }
+                  })
+                  }
+                  if(totle>=1){ ena=false;}
+                  ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                var aux={
+                    selectAll:$$.tm_cmbu_oversea_order_release_search.selectAll
+                }
+                aux;
+                ]]>
+            </attribute>
+        </button>
         <button title="修改承运商" titleCode="button.tm_mmbu_inland_order_release_search.tm_fob_change_carrier" use="lw-button" event="action" permission="" action="tm_or_change_carrier" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_order_release_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
