@@ -87,6 +87,13 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
          for(var j=0 ;j < row.vehicle_demand; j++){
              var map = common.hashMap();
              map.putAll(row)
+             if(j!=0){
+                 map.put("pallets",0)
+                 map.put("qty",0)
+                 map.put("power",0)
+                 map.put("weight",0)
+                 map.put("volume",0)
+             }
              insertList.add(map)
          }
      }
@@ -179,6 +186,13 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
          for(var j=0 ;j < row.vehicle_demand; j++){
              var map = common.hashMap();
              map.putAll(row)
+             if(j!=0){
+                 map.put("pallets",0)
+                 map.put("qty",0)
+                 map.put("power",0)
+                 map.put("weight",0)
+                 map.put("volume",0)
+             }
              insertList.add(map)
          }
      }
