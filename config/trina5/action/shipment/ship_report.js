@@ -52,7 +52,7 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
 	var zhijiaShipLineMap = common.hashMap();
 	var zhijiaHeadData = common.arrayList();
   // 2.1、查询头数据
-  var zhijiaHeadDataSql = "SELECT BS.BL_NO AS BL_NO, TO_CHAR(MIN(BS.local_etd) + 1/3,'YYYY-mm-dd') AS PICKUP_DATE, SUM(BS.pallets) AS PACKING_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ blNoStr +") GROUP BY BS.BL_NO";
+  var zhijiaHeadDataSql = "SELECT BS.BL_NO AS BL_NO, TO_CHAR(MIN(BS.early_pickup_date) + 1/3,'YYYY-mm-dd') AS PICKUP_DATE, SUM(BS.pallets) AS PACKING_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ blNoStr +") GROUP BY BS.BL_NO";
   zhijiaHeadData = queryService.jdbcTemplate.queryForList(zhijiaHeadDataSql);
   logmsg("====zhijiaHeadData==1==" + zhijiaHeadData);
   for (var i = 0; i < zhijiaHeadData.length; i++) {
@@ -347,7 +347,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			// 4.1、主题
 			// 邮件主题：XX项目+提货日期+货代（最好是货代简称标识）+ 几车+车型
 			var title_project = common.isNullOrEmpty(map.project_id) ? '' : (map.project_id + '+');
-			var title_date = common.isNullOrEmpty(map.local_etd) ? '' : (new Date(map.local_etd).toLocaleDateString() + '+');
+			var title_date = common.isNullOrEmpty(map.early_pickup_date) ? '' : (new Date(map.early_pickup_date).toLocaleDateString() + '+');
 			var title_serv = common.isNullOrEmpty(map.carrier) ? '' : (map.carrier + '+');
 			var content_serv = common.isNullOrEmpty(map.carrier) ? '货代' : map.carrier;
 			var getTitleSql = "select equipment,count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' group by equipment";
@@ -542,7 +542,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		for (var i = 0; i < bs_xid_list.length; i++) {
 			bs_no_str = (bs_no_str == '') ? ("'" + bs_xid_list[i] + "'") : (bs_no_str + ",'" + bs_xid_list[i] + "'");
 		}
-		var select_sql = "select min(s.project_id) as project_id, min(s.local_etd)+1/3 as local_etd, min(carrier_id) as carrier_id ,min(carrier) as carrier ,s.equipment,count(1) as countt,s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description, min(s.insert_user) as insert_user from tri_tm_shipment s left join tri_md_location l1 on l1.id = s.source_location_id left join tri_md_location l2 on l2.id = s.dest_location_id where s.shipment_no in ("+ bs_no_str +") group by s.equipment,s.source_location_id,s.dest_location_id,l1.description,l2.description";
+		var select_sql = "select min(s.project_id) as project_id, min(s.early_pickup_date)+1/3 as early_pickup_date, min(carrier_id) as carrier_id ,min(carrier) as carrier ,s.equipment,count(1) as countt,s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description, min(s.insert_user) as insert_user from tri_tm_shipment s left join tri_md_location l1 on l1.id = s.source_location_id left join tri_md_location l2 on l2.id = s.dest_location_id where s.shipment_no in ("+ bs_no_str +") group by s.equipment,s.source_location_id,s.dest_location_id,l1.description,l2.description";
 		var email_data = $.queryService.jdbcTemplate.queryForList(select_sql);
 		// 2.1、将运单的委托书发送时间、物流邮件标记更新为空和N
 		queryService.createUpdate("tm_shipment").in("shipment_no",bs_xid_list)
@@ -563,7 +563,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 		// 2.2.1、主题
 		// 邮件主题：XX项目+提货日期+货代（最好是货代简称标识）+ 几车+车型
 		var title_project = common.isNullOrEmpty(email_data[0].project_id) ? '' : (email_data[0].project_id + '+');
-		var title_date = common.isNullOrEmpty(email_data[0].local_etd) ? '' : (new Date(email_data[0].local_etd).toLocaleDateString() + '+');
+		var title_date = common.isNullOrEmpty(email_data[0].early_pickup_date) ? '' : (new Date(email_data[0].early_pickup_date).toLocaleDateString() + '+');
 		var title_serv = common.isNullOrEmpty(email_data[0].carrier) ? '' : (email_data[0].carrier + '+');
 		var content_serv = common.isNullOrEmpty(email_data[0].carrier) ? '货代' : (email_data[0].carrier);
 		var title_count = 0;
@@ -1149,8 +1149,8 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 		var zujianShipLineMap = common.hashMap();
 		var zujianHeadData = common.arrayList();
 		// 2.1、查询主报表数据--提单号/运单号/承运商名称/提货地址/提货时间/提货联系人/送货地址/送货联系人
-		// TO_CHAR(MIN(BS.local_etd) + 1/3,'YYYY-mm-dd') AS PICKUP_DATE,
-		var zujianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, max(bs.carrier) as SER_NAME, (MIN(BS.local_etd) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_zujian_str +") GROUP BY BS.BL_NO"
+		// TO_CHAR(MIN(BS.early_pickup_date) + 1/3,'YYYY-mm-dd') AS PICKUP_DATE,
+		var zujianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, max(bs.carrier) as SER_NAME, (MIN(BS.early_pickup_date) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_zujian_str +") GROUP BY BS.BL_NO"
 		zujianHeadData = queryService.jdbcTemplate.queryForList(zujianHeadDataSql);
 		logmsg("====zujianHeadData==1==" + zujianHeadData);
 		// 2.2、查询主报表其他数据--品名/托数/单托毛重/单托体积/总毛重/总体积/单托长/单托宽/单托高/包装单位--片数、托数取运单信息汇总
@@ -1445,7 +1445,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 	var liaojianHeadData = common.arrayList();
 	// 2.1、查询主报表数据--提单号/运单号/承运商名称/提货地址/提货时间/提货联系人/送货地址/送货联系人
 	// 2023-03-02 gaoyang 料件-备注字段取订单导入时的订单备注信息--SPT.ATTRIBUTE14 AS REMARK
-	var liaojianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, bs.warehouse_remark as REMARK, max(bs.carrier) as SER_NAME, (MIN(BS.local_etd) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_liaojian_str +") GROUP BY BS.BL_NO"
+	var liaojianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, bs.warehouse_remark as REMARK, max(bs.carrier) as SER_NAME, (MIN(BS.early_pickup_date) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_liaojian_str +") GROUP BY BS.BL_NO"
 
 	// var liaojianHeadDataSql = "SELECT SPT.ATTRIBUTE12,NVL(SPT.ATTRIBUTE14,' ') AS REMARK,SPT.SHIPMENT_GID,SER.LOCATION_NAME AS SER_NAME, DECODE(ODR.STUFF_LOCATION_GID,NULL,NVL(SL.DESCRIPTION, SL.LOCATION_XID),NVL(SLB.DESCRIPTION, SLB.LOCATION_XID)) AS PICKUP_ADDR, (SPT.ATTRIBUTE_DATE2 + TO_NUMBER(SYSDATE - VPD.GMT_SYSDATE)) AS PICKUP_DATE, NVl(ODR.IMPORT_LICENSE_NUMBER,DECODE(ODR.ORDER_RELEASE_TYPE_GID,'TRINA.国内料件',DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE12||'-'||SL.ATTRIBUTE13,SLB.ATTRIBUTE12||'-'||SLB.ATTRIBUTE13),DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE2||'-'||SL.ATTRIBUTE3,SLB.ATTRIBUTE2||'-'||SLB.ATTRIBUTE3)))  AS PICKUP_CONTACT, NVL(DL.DESCRIPTION, DL.LOCATION_XID) AS DELIVERY_ADDR, NVL(ODR.ATTRIBUTE14,DL.ATTRIBUTE2||'-'||DL.ATTRIBUTE3)  AS DELIVERY_CONTACT FROM SHIPMENT SPT LEFT JOIN LOCATION SL ON SL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.CONTAINER_PICKUP_LOC_GID, SPT.SOURCE_LOCATION_GID) LEFT JOIN LOCATION DL ON DL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.SOURCE_LOCATION_GID, SPT.DEST_LOCATION_GID) LEFT JOIN LOCATION SER ON SER.LOCATION_GID=SPT.SERVPROV_GID LEFT JOIN ORDER_MOVEMENT OM ON OM.SHIPMENT_GID = SPT.SHIPMENT_GID LEFT JOIN ORDER_RELEASE ODR ON ODR.ORDER_RELEASE_GID=OM.ORDER_RELEASE_GID LEFT JOIN LOCATION SLB ON SLB.LOCATION_GID=ODR.STUFF_LOCATION_GID LEFT JOIN LOCATION DLB ON DLB.LOCATION_GID=ODR.DESTUFF_LOCATION_GID WHERE SPT.ATTRIBUTE_NUMBER4 IN ('1', '3') AND SPT.ATTRIBUTE12 in ("+ attribute12_liaojian_str +") AND ROWNUM <= 1";
 	liaojianHeadData = queryService.jdbcTemplate.queryForList(liaojianHeadDataSql);
@@ -1694,8 +1694,8 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,ship
 		var zujianShipLineMap = common.hashMap();
 		var zujianHeadData = common.arrayList();
 		// 2.1、查询主报表数据--提单号/运单号/承运商名称/提货地址/提货时间/提货联系人/送货地址/送货联系人
-		// TO_CHAR(MIN(BS.local_etd) + 1/3,'YYYY-mm-dd') AS PICKUP_DATE,
-		var zujianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, max(bs.carrier) as SER_NAME, (MIN(BS.local_etd) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_zujian_str +") GROUP BY BS.BL_NO"
+		// TO_CHAR(MIN(BS.early_pickup_date) + 1/3,'YYYY-mm-dd') AS PICKUP_DATE,
+		var zujianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, max(bs.carrier) as SER_NAME, (MIN(BS.early_pickup_date) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_zujian_str +") GROUP BY BS.BL_NO"
 		zujianHeadData = queryService.jdbcTemplate.queryForList(zujianHeadDataSql);
 		logmsg("====zujianHeadData==1==" + zujianHeadData);
 		// 2.2、查询主报表其他数据--品名/托数/单托毛重/单托体积/总毛重/总体积/单托长/单托宽/单托高/包装单位--片数、托数取运单信息汇总
@@ -2001,7 +2001,7 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,sh
 	var liaojianHeadData = common.arrayList();
 	// 2.1、查询主报表数据--提单号/运单号/承运商名称/提货地址/提货时间/提货联系人/送货地址/送货联系人
 	// 2023-03-02 gaoyang 料件-备注字段取订单导入时的订单备注信息--SPT.ATTRIBUTE14 AS REMARK
-	var liaojianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.warehouse_remark) as REMARK, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, max(bs.carrier) as SER_NAME, (MIN(BS.local_etd) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_liaojian_str +") GROUP BY BS.BL_NO"
+	var liaojianHeadDataSql = "SELECT BS.BL_NO AS ATTRIBUTE12, max(bs.warehouse_remark) as REMARK, max(bs.import_license_number) as PICKUP_CONTACT, max(bs.consignee_name) as DELIVERY_CONTACT, max(bs.carrier) as SER_NAME, (MIN(BS.early_pickup_date) + 1/3) AS PICKUP_DATE, SUM(BS.pallets) AS PALLET_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME, sum(bs.qty) as TOTAL_PCS FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ attribute12_liaojian_str +") GROUP BY BS.BL_NO"
 
 	// var liaojianHeadDataSql = "SELECT SPT.ATTRIBUTE12,NVL(SPT.ATTRIBUTE14,' ') AS REMARK,SPT.SHIPMENT_GID,SER.LOCATION_NAME AS SER_NAME, DECODE(ODR.STUFF_LOCATION_GID,NULL,NVL(SL.DESCRIPTION, SL.LOCATION_XID),NVL(SLB.DESCRIPTION, SLB.LOCATION_XID)) AS PICKUP_ADDR, (SPT.ATTRIBUTE_DATE2 + TO_NUMBER(SYSDATE - VPD.GMT_SYSDATE)) AS PICKUP_DATE, NVl(ODR.IMPORT_LICENSE_NUMBER,DECODE(ODR.ORDER_RELEASE_TYPE_GID,'TRINA.国内料件',DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE12||'-'||SL.ATTRIBUTE13,SLB.ATTRIBUTE12||'-'||SLB.ATTRIBUTE13),DECODE(ODR.STUFF_LOCATION_GID,NULL,SL.ATTRIBUTE2||'-'||SL.ATTRIBUTE3,SLB.ATTRIBUTE2||'-'||SLB.ATTRIBUTE3)))  AS PICKUP_CONTACT, NVL(DL.DESCRIPTION, DL.LOCATION_XID) AS DELIVERY_ADDR, NVL(ODR.ATTRIBUTE14,DL.ATTRIBUTE2||'-'||DL.ATTRIBUTE3)  AS DELIVERY_CONTACT FROM SHIPMENT SPT LEFT JOIN LOCATION SL ON SL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.CONTAINER_PICKUP_LOC_GID, SPT.SOURCE_LOCATION_GID) LEFT JOIN LOCATION DL ON DL.LOCATION_GID = DECODE(SPT.ATTRIBUTE_NUMBER4, '3', SPT.SOURCE_LOCATION_GID, SPT.DEST_LOCATION_GID) LEFT JOIN LOCATION SER ON SER.LOCATION_GID=SPT.SERVPROV_GID LEFT JOIN ORDER_MOVEMENT OM ON OM.SHIPMENT_GID = SPT.SHIPMENT_GID LEFT JOIN ORDER_RELEASE ODR ON ODR.ORDER_RELEASE_GID=OM.ORDER_RELEASE_GID LEFT JOIN LOCATION SLB ON SLB.LOCATION_GID=ODR.STUFF_LOCATION_GID LEFT JOIN LOCATION DLB ON DLB.LOCATION_GID=ODR.DESTUFF_LOCATION_GID WHERE SPT.ATTRIBUTE_NUMBER4 IN ('1', '3') AND SPT.ATTRIBUTE12 in ("+ attribute12_liaojian_str +") AND ROWNUM <= 1";
 	liaojianHeadData = queryService.jdbcTemplate.queryForList(liaojianHeadDataSql);
