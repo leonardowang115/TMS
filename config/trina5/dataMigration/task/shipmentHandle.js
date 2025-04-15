@@ -1056,9 +1056,16 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("local_eta", selectDatas[i].attribute_date4);//Local ETA
       insertDataMap.put("local_ata", selectDatas[i].attribute_date5);//Local ATA
       insertDataMap.put("f_etd", (common.isNullOrEmpty(selectDatas[i].f_etd) ? selectDatas[i].attribute_date6 : selectDatas[i].f_etd));//
-      insertDataMap.put("m_atd", selectDatas[i].attribute_date7);//Oversea ATD
       insertDataMap.put("m_eta", selectDatas[i].attribute_date8);//Oversea ETA
-      insertDataMap.put("m_ata", selectDatas[i].attribute_date9);//Oversea ATA
+
+      insertDataMap.put("m_atd", (common.isNullOrEmpty(selectDatas[i].m_atd) ? selectDatas[i].attribute_date7 : selectDatas[i].m_atd));//Oversea ATD
+      // insertDataMap.put("m_atd", selectDatas[i].attribute_date7);
+      // insertDataMap.put("m_atd", selectDatas[i].m_atd);//
+
+      insertDataMap.put("m_ata", (common.isNullOrEmpty(selectDatas[i].m_ata) ? selectDatas[i].attribute_date9 : selectDatas[i].m_ata));//Oversea ATA
+      // insertDataMap.put("m_ata", selectDatas[i].attribute_date9);//Oversea ATA
+      // insertDataMap.put("m_ata", selectDatas[i].m_ata);//
+
       insertDataMap.put("confirm_time", selectDatas[i].attribute_date10);//运单确认时间
       insertDataMap.put("total_adjustment_cost", selectDatas[i].attribute_currency1);//补差费用总和
       insertDataMap.put("total_base_cost", selectDatas[i].attribute_currency2);//基础费用总和
@@ -1082,8 +1089,6 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("approval_opinion", selectDatas[i].remark);//
       insertDataMap.put("cut_off_time", selectDatas[i].cy_exp_date);//截港时间-ie表
       insertDataMap.put("f_ata", selectDatas[i].f_ata);//
-      insertDataMap.put("m_atd", selectDatas[i].m_atd);//
-      insertDataMap.put("m_ata", selectDatas[i].m_ata);//
       insertDataMap.put("settlement_stage", selectDatas[i].user_defined6_icon_gid);//
       insertDataMap.put("cus_audit_user", selectDatas[i].cus_audit_user);//
       insertDataMap.put("cus_audit_date", selectDatas[i].cus_audit_date);//
