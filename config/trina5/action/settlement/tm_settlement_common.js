@@ -11,17 +11,17 @@ actions.tm_ser_audit = function($,namespace,request,response){
 
     // 1、按订单类型分类，并记录gid
     var shipment_no_list = common.arrayList();
-    var inlandIdList = common.arrayList();
-    var overseaIdList = common.arrayList();
+    var inlandSpNoList = common.arrayList();
+    var overseaSpNoList = common.arrayList();
     var settlement_id_list = common.arrayList();
     var execute_bu=rows[0].execute_bu
     logmsg("==========执行bu为"+execute_bu)
     for(var i=0;i<rows.length;i++) {
         shipment_no_list.add(rows[i].shipment_no);
-        if (rows[i].order_type == '国内支架') {
-            inlandIdList.add(rows[i].id)
+        if (rows[i].order_type.indexOf("国内")>=0) {
+            inlandSpNoList.add(rows[i].shipment_no)
         }else {
-            overseaIdList.add(rows[i].id)
+            overseaSpNoList.add(rows[i].shipment_no)
         }
         settlement_id_list.add(rows[i].id)
     }
@@ -40,8 +40,8 @@ actions.tm_ser_audit = function($,namespace,request,response){
         logmsg("==========组件bu进来了"+execute_bu)
     }else if(execute_bu=="TBU"){
         // 1.1、国内业务，校验POD是否上传
-        if (inlandIdList.length > 0) {
-            var inlandPodCheckList = $.queryService.select("tm_shipment").in("id",inlandIdList).isNull("pod_file").ne("complete_status","CLOSED").findAll("shipment_no");
+        if (inlandSpNoList.length > 0) {
+            var inlandPodCheckList = $.queryService.select("tm_lw_pod").in("shipment_no",inlandSpNoList).isNull("image_group").findAll("shipment_no");
             if (inlandPodCheckList.length > 0) {
                 var inlandErrorXidList = common.arrayList();
                 for (var i = 0; i < inlandPodCheckList.length; i++) {
@@ -52,8 +52,8 @@ actions.tm_ser_audit = function($,namespace,request,response){
             }
         }
         // 1.2、国际业务、D条款，校验POD是否上传
-        if (overseaIdList.length > 0) {
-            var overseaPodCheckList = $.queryService.select("tm_shipment").in("id",overseaIdList).isNull("pod_file").ne("complete_status","CLOSED").llike("inco_term","D").findAll("shipment_no");
+        if (overseaSpNoList.length > 0) {
+            var overseaPodCheckList = $.queryService.select("tm_lw_pod").in("shipment_no",overseaSpNoList).isNull("image_group").llike("inco_term","D").findAll("shipment_no");
             if (overseaPodCheckList.length > 0) {
                 var overseaErrorXidList = common.arrayList();
                 for (var i = 0; i < overseaPodCheckList.length; i++) {
