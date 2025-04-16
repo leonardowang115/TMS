@@ -67,7 +67,7 @@ httpHandlers.customer_supplier_basic= {
               }
               gkMap.put("type",type);
             //====查询承运商和供应商数据是否存在===
-            var data = $.queryService.select("md_party").eq("refer_id",erpId).eq("type",type).findAll("id");
+            var data = $.queryService.select("md_party").eq("refer_id",erpId).findAll("id");
             var carrierId;
              if(data.size()==0){
                 carrierId= gkMap.id;//获取id
@@ -75,7 +75,7 @@ httpHandlers.customer_supplier_basic= {
                 $.queryService.insert("md_party",gkMap);
              }else{
                gkMap.put("srm_status","U");//SRM状态
-               $.queryService.createUpdate("md_party").set(gkMap).eq("refer_id", erpId).eq("type",type).update(); 
+               $.queryService.createUpdate("md_party").set(gkMap).eq("refer_id", erpId).update(); 
                carrierId =data.get(0).id;
              }
              logger.info("carrierId=============="+carrierId)
