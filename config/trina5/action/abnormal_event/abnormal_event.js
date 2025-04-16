@@ -142,8 +142,8 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
              //在系统参数管理表中，查询单证/关无费用是否存在。
                var totleBill=0;
                 dates.forEach(function(bill){
-                    var billCount = $.queryService.select("md_base_data").eq("query_type", "EXPENSE_DETAILS").eq("des",bill.rate_item)
-                                           .eq("execute_bu",row.shipment__execute_bu).count();
+                    var billCount = $.queryService.select("md_base_data").eq("query_type", "expense_details").eq("des",bill.rate_item)
+                                           .eq("execute_bu",row.execute_bu).count();
                     totleBill =totleBill+billCount;
                 });
                 //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
@@ -215,8 +215,8 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
                     //在系统参数管理表中，查询单证/关无费用是否存在。
                     var totleBill=0;
                     dates.forEach(function(bill){
-                        var billCount = $.queryService.select("md_base_data").eq("query_type", "EXPENSE_DETAILS").eq("des",bill.rate_item)
-                                                .eq("execute_bu",row.shipment__execute_bu).count();
+                        var billCount = $.queryService.select("md_base_data").eq("query_type", "expense_details").eq("des",bill.rate_item)
+                                                .eq("execute_bu",row.execute_bu).count();
                         totleBill =totleBill+billCount;
                     });
                     logger.info("totleBill==="+totleBill)
