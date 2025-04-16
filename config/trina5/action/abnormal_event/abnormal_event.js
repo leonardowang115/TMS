@@ -375,8 +375,8 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     var hb_settlement_cost_id_list=common.arrayList()
     var not_hb_settlement_cost_id_list=common.arrayList()
     rows.forEach(function (row){
-        if(!common.isNullOrEmpty(row.order_base_no)){
-            var ob_list= $.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).findAll("shipment_no")
+        if(!common.isNullOrEmpty(row.order_base_no) && common.isNullOrEmpty(row.shipment_no)){
+            var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("shipment_no")
             if(ob_list.size()>0){
                 row.shipment_no=ob_list[0].shipment_no
             }
