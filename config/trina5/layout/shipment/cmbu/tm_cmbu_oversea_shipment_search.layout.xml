@@ -798,7 +798,7 @@
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line" title="运单明细" query="tm_shipment_line_query" keyFields="shipment_no" loadData="true">
             <dataset name="line" query="tm_shipment_line_query" master="true" dynamic="true">
-                <restriction shipment_id.in.1="!var a= $$.tm_cmbu_oversea_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+                <restriction shipment_id.in.1="!var a= $$.tm_cmbu_oversea_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
             </dataset>
             <toolbar use="lw-search-form">
             </toolbar>
