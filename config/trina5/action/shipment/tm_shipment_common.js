@@ -1210,6 +1210,14 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .update()
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
         if(execute_bu=='CMBU' || execute_bu=='MMBU'){
+            var image_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("image_group","shipment_no")
+            if(image_list.size()>0){
+                image_list.forEach(function (image_item){
+                    if(common.isNullOrEmpty(image_item.image_group)){
+                        throw image_item.shipment_no+"对应的回单未上传文件,不能确认"
+                    }
+                })
+            }
             //组件和主材,判断是否要新增或更新回单
             common.check_pod_status($,rows,execute_bu)
         }
