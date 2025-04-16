@@ -142,8 +142,8 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
              //在系统参数管理表中，查询单证/关无费用是否存在。
                var totleBill=0;
                 dates.forEach(function(bill){
-                    var billCount = $.queryService.select("md_base_data").eq("query_type", "EXPENSE_DETAILS").eq("des",bill.rate_item)
-                                           .eq("execute_bu",row.shipment__execute_bu).count();
+                    var billCount = $.queryService.select("md_base_data").eq("query_type", "expense_details").eq("des",bill.rate_item)
+                                           .eq("execute_bu",row.execute_bu).count();
                     totleBill =totleBill+billCount;
                 });
                 //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
@@ -215,8 +215,8 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
                     //在系统参数管理表中，查询单证/关无费用是否存在。
                     var totleBill=0;
                     dates.forEach(function(bill){
-                        var billCount = $.queryService.select("md_base_data").eq("query_type", "EXPENSE_DETAILS").eq("des",bill.rate_item)
-                                                .eq("execute_bu",row.shipment__execute_bu).count();
+                        var billCount = $.queryService.select("md_base_data").eq("query_type", "expense_details").eq("des",bill.rate_item)
+                                                .eq("execute_bu",row.execute_bu).count();
                         totleBill =totleBill+billCount;
                     });
                     logger.info("totleBill==="+totleBill)
@@ -375,8 +375,8 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     var hb_settlement_cost_id_list=common.arrayList()
     var not_hb_settlement_cost_id_list=common.arrayList()
     rows.forEach(function (row){
-        if(!common.isNullOrEmpty(row.order_base_no)){
-            var ob_list= $.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).findAll("shipment_no")
+        if(!common.isNullOrEmpty(row.order_base_no) && common.isNullOrEmpty(row.shipment_no)){
+            var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("shipment_no")
             if(ob_list.size()>0){
                 row.shipment_no=ob_list[0].shipment_no
             }
@@ -394,7 +394,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     })
     if(not_hb_settlement_cost_id_list.size()>0){
         //直接加到结算单明细上的费用
-        var ab_cost_event_list=$.queryService.select("tm_abnormal_event_cost_with_query").in("abnormal_event_id",not_hb_settlement_cost_id_list).findAll()
+        var ab_cost_event_list=$.queryService.select("tm_abnormal_event_cost_with_head").in("abnormal_event_id",not_hb_settlement_cost_id_list).findAll()
         logmsg("=====查询到的明细为"+common.toJson(ab_cost_event_list))
         ab_cost_event_list.forEach(function (ab_cost_event){
             var not_hb_settlement_cost_map=common.hashMap()

@@ -943,6 +943,39 @@
   <choice category="eu_email_group" seq="100" value="TSP" label="TSP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eu_email_group" seq="100" value="TLB" label="TLB" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eu_email_group" seq="100" value="TIL" label="TIL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <!-- ie_shipmentstatus事件类型 -->
+  <choice category="事件类型" seq="100" value="TRINA.ENROUTE_APP" label="ENROUTE_APP" uf1="在途跟踪" uf2="TRINA.ENROUTE_APP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.ARRIVED_APP" label="ARRIVED_APP" uf1="车辆到达(APP)" uf2="ARRIVED_APP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.ARRIVED_MANUAL" label="ARRIVED_MANUAL" uf1="车辆到达" uf2="ARRIVED_MANUAL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.CARGO_RECEIVED" label="CARGO RECEIVED" uf1="货物接收" uf2="CARGO RECEIVED" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.CONTAINER_TO_CONSIGNEE" label="CONTAINER TO CONSIGNEE" uf1="发货" uf2="CONTAINER TO CONSIGNEE" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.CUSTOMER_CLEARANCE" label="CUSTOMER CLEARANCE" uf1="清关" uf2="CUSTOMER CLEARANCE" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.DEPART_APP" label="DEPART_APP" uf1="车辆签发(APP)" uf2="DEPART_APP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.DEPART_MANUAL" label="DEPART_MANUAL" uf1="车辆签发" uf2="DEPART_MANUAL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.DISCHARGE_AT_LAST_POD" label="DISCHARGE AT LAST POD" uf1="目的港卸船" uf2="DISCHARGE AT LAST POD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.DISCHARGE_AT_TS_POD" label="DISCHARGE AT TS POD" uf1="中转港卸船" uf2="DISCHARGE AT T/S POD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.EMPTY_RELEASED" label="EMPTY RELEASED" uf1="放箱" uf2="EMPTY RELEASED" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.EMPTY_RETURNED" label="EMTPY RETURNED" uf1="空箱返场" uf2="EMTPY RETURNED" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.FAILURE_ACCIDENT" label="FAILURE_ACCIDENT" uf1="车辆故障/交通事故" uf2="FAILURE_ACCIDENT" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.FULL_IN_PORT" label="FULL IN PORT" uf1="重箱进场" uf2="FULL IN PORT" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.IN_GATE_FULL" label="IN GATE FULL" uf1="重箱进场" uf2="IN GATE FULL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.LOADED_AT_FIRST_POL" label="LOADED AT FIRST POL" uf1="装船" uf2="LOADED AT FIRST POL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.LOAD_AT_TS_POL" label="LOAD AT T/S POL" uf1="中转港装船" uf2="LOAD AT T/S POL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.OTHERS_REPORT" label="OTHERS" uf1="其他" uf2="OTHERS" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.OUT_GATE_FULL" label="OUT GATE FULL" uf1="重箱出场" uf2="OUT GATE FULL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.OVERSEA_ARRIVED_MANUAL" label="OVERSEA_ARRIVED_MANUAL" uf1="到港" uf2="OVERSEA_ARRIVED_MANUAL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.OVERSEA_DEPART_MANUAL" label="OVERSEA_DEPART_MANUAL" uf1="出港" uf2="OVERSEA_DEPART_MANUAL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.POD_APP" label="POD_APP" uf1="POD(APP)" uf2="POD_APP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.POD_MANUAL" label="POD_MANUAL" uf1="POD(人工)" uf2="POD_MANUAL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.READY TO BE LOADED" label="READY TO BE LOADED" uf1="准备装船" uf2="READY TO BE LOADED" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.TRAFFIC_JAM" label="TRAFFIC JAM" uf1="堵车" uf2="TRAFFIC JAM" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.UNLOAD_OVERTIME" label="UNLOAD_OVERTIME" uf1="卸货等待" uf2="UNLOAD_OVERTIME" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.VESSEL_ARRIVAL" label="VESSEL ARRIVAL" uf1="船舶抵港" uf2="VESSEL ARRIVAL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.VESSEL_BERTHING" label="VESSEL BERTHING" uf1="船舶靠泊" uf2="VESSEL BERTHING" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.VESSEL_DEPARTURE" label="VESSEL DEPARTURE" uf1="船舶离港" uf2="VESSEL DEPARTURE" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.WEATHER" label="WEATHER" uf1="天气原因" uf2="WEATHER" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="事件类型" seq="100" value="TRINA.提空箱" label="提空箱" uf1="" uf2="" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

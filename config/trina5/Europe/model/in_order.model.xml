@@ -52,6 +52,8 @@
         <dateTime name="etd" verboseName="计划发运日期" titleCode="model.in_order.etd" />
         <dateTime name="atd" verboseName="实际发运日期" titleCode="model.in_order.atd" />
         <dateTime name="original_eta" verboseName="原始计划到达时间" titleCode="model.in_order.original_eta" />
+        <dateTime name="bl_eta" verboseName="提单预计到港日期" titleCode="model.in_order.bl_eta" />
+        <dateTime name="bl_port_of_destination" verboseName="提单目的港" titleCode="model.in_order.bl_port_of_destination" />
         <dateTime name="eta" verboseName="计划到达日期" titleCode="model.in_order.eta" />
         <dateTime name="ata" verboseName="实际到达日期" titleCode="model.in_order.ata" />
         <decimal name="total_pallets" verboseName="总托数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_pallets" />

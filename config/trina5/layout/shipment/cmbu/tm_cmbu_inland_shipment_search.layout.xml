@@ -60,7 +60,7 @@
                 var rows = $$.tm_cmbu_inland_shipment_search.selection;
                 if(rows.length > 0){
                   rows.forEach(function(row) {
-                    if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                    if (row.order_type.indexOf('国内')<0){
                       ena = false;
                     }
                     if(row.order_type != rows[0].order_type){
@@ -82,7 +82,7 @@
                     if(row.order_type != rows[0].order_type){
                       ena = false;
                     }
-                    if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                    if (row.order_type.indexOf('国内')<0){
                       ena = false;
                     }
                   })
@@ -101,8 +101,8 @@
                   if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
                     ena = false;
                   }
-                  if (row.order_type != '国内组件' && row.order_type != '国内料件') {
-                    ena = false;
+                  if (row.order_type.indexOf('国内')<0){
+                      ena = false;
                   }
                 })
               }
@@ -120,8 +120,8 @@
                   if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
                     ena = false;
                   }
-                  if (row.order_type != '国内组件' && row.order_type != '国内料件') {
-                    ena = false;
+                  if (row.order_type.indexOf('国内')<0){
+                      ena = false;
                   }
                 })
               }
@@ -268,11 +268,14 @@
                 <field name="combined_current_grading" title="档位" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
                 <field name="warehouse_remark" title="仓库备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
                 <field name="term_location_text" title="其他备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
-                <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" required="true" ignoreNameCheck="true" colspan="24" labelWidth="90px" api="md_cost_center_query/auto" dynamic="true" selectionOnly="true">
+                <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" required="true" ignoreNameCheck="true" colspan="24" api="md_cost_center_query/auto" dynamic="true" selectionOnly="true">
                     <attribute name="matchFields" value="sou1"/>
                     <attribute name="copyFrom" value="sou1"/>
                     <attribute name="copyTo" value="cost_center"/>
                 </field>
+                <field name="import_license_number" title="提货人信息备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+                <field name="consignee_name" title="收货人信息备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+
             </lw-form>
         </button>
       <button title="装车计划WMS" use="lw-button" event="action" permission="tm_loading_plan" action="tm_loading_plan" dialogSize="tiny"  afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
@@ -446,6 +449,11 @@
                 <field name="billing_volume" title="计费体积" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
             </form>
         </button>
+      <button title="维护货单编号" titleCode="button.tm_cmbu_inland_shipment_search.tm_update_pod_no" use="lw-button" event="action" permission="" action="tm_update_pod_no" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" checkRequired="true">
+            <form use="lw-form">
+                <field name="pod_no" title="货单编号" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
+            </form>
+      </button>
       <button title="运单关闭" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -710,6 +718,8 @@
         <field use="lw-list-label" width="120" name="combined_current_grading" title="档位"/>
         <field use="lw-list-text" width="200" name="warehouse_remark" title="仓库备注" autoSave="true"/>
         <field use="lw-list-text" width="100" name="term_location_text" title="其他备注" autoSave="true"/>
+        <field use="lw-list-text" width="100" name="import_license_number" title="提货人信息备注" autoSave="true"/>
+        <field use="lw-list-text" width="100" name="consignee_name" title="收货人信息备注" autoSave="true"/>
         <field use="lw-list-label" width="125" name="early_pickup_date" title="要求提货时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
 
@@ -850,7 +860,7 @@
                 <field use="lw-list-label" name="net_weight" title="净重" titleCode="layout.tm_cmbu_inland_shipment_search.field.net_weight" width="100"/>
                 <field use="lw-list-label" name="ac_set" title="结算公司" titleCode="layout.tm_cmbu_inland_shipment_search.field.ac_set" width="100"/>
                 <field use="lw-list-label" name="new_ac_set" title="账套" titleCode="layout.tm_cmbu_inland_shipment_search.field.new_ac_set" width="100"/>
-                <field use="lw-list-label" name="gd_no" title="关单号" titleCode="layout.tm_cmbu_inland_shipment_search.field.gd_no" width="100"/>
+                <field use="lw-list-label" name="gd_no" title="加拼关单号" titleCode="layout.tm_cmbu_inland_shipment_search.field.gd_no" width="100"/>
                 <field use="lw-list-label" name="sales_route" title="交易路径" titleCode="layout.tm_cmbu_inland_shipment_search.field.sales_route" width="100"/>
             </list>
             <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计瓦数=${total_power},合计托盘数=${pallets}" summaryFields="qty,total_power,pallets" aggregationFields="qty||sum,total_power||sum,pallets||sum"/>

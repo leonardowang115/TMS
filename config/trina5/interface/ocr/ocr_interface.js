@@ -1,4 +1,5 @@
 var ByteArrayInputStream = Java.type("java.io.ByteArrayInputStream");
+var Base64 = Java.type("java.util.Base64");
 /**
 * OCR--TOKEN获取
 * 描述: TMS->OCR; 获取OCR接口的Token。
@@ -61,13 +62,10 @@ common.sign_image_to_ocr = function ($, row, response) {
     // 查询是否已经有token
     var pairs = row.image_group.split('|'); // 按照'|'拆分
     pairs.forEach(function(img) {
-        var url = logwireHost+'/handler/fileDownload?path=';;
         totle+=1;
          //获取回单信息
         var ocrMap = common.hashMap();
         var parts = img.split('='); // 按照'='拆分
-        url= url+ parts[1];
-        logger.info("url========="+url)
         //查询图片信息,将BLOB转换为字节数组
          logger.info("code===:"+parts[1]);
          var doc = $.documentService.get(parts[1]);
@@ -91,24 +89,28 @@ common.sign_image_to_ocr = function ($, row, response) {
          //================调用接口============
          ocrMap.put("appKey",appKey);//应用key,必填
          ocrMap.put("type","OutboundOrder");//成品出库单OutboundOrder
-         ocrMap.put("Content",out.toByteArray());//图片二进制流
+         //ocrMap.put("content",out.toByteArray());//图片二进制流
          //ocrMap.put("fileUrl",tets2);
          ocrMap.put("channelCode","custom");//渠道,固定custom
+        var base64Image = Base64.getEncoder().encodeToString(out.toByteArray())
+          ocrMap.put("base64Image",base64Image);
          var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "sign_image_to_ocr", ocrMap);
          //返回参数
          logger.info("result==:"+result);
          result= JSON.parse(result);
          if(result.bizmsg=="SUCCESS"){
             result.code=200; 
+           logger.info("返回图片单号："+result.data.apiData.podNo+"==tms回单号:"+row.pod_no)
+            if(row.push_ocr_flag =="0" && row.pod_no == result.data.apiData.podNo){
+                $.queryService.createUpdate("tm_lw_pod").set("push_ocr_flag","1").eq("id", row.id).update();     
+            }else{
+                throw "OCR无法识别图片!"
+            }
          }
         //调用过公共日志接口方法
       common.insertInterfaceLogCommon ($,"tm_interface_log","sign_image_to_ocr","签收图片下放OCR", common.toJson(ocrMap), result, "OCR")   
      //返回参数：{"bizcode":10000,"bizmsg":"SUCCESS","data":{"trackId":"c1c7056f-eea0-4173-ac55-7bc9756ad4ee","requestDate":"2024-12-05T01:20:39.052+00:00","responseDate":"2024-12-05T01:20:40.338+00:00","apiData":{"ocrType":"成品出库单","ocrTypeCode":"OutboundOrder"}}}
     });
-    /*logger.info("totle==="+totle+"===="+pairs.size())
-    if(totle==pairs.size()){
-        $.queryService.createUpdate("tm_lw_pod").set("push_ocr_flag","1").eq("id", row.id).update();  
-    }*/
 }
 
 /**
@@ -120,13 +122,13 @@ common.image_to_ocr_before = function ($, request, data) {
     var row = $.queryService.select("adapter_token").eq("title", "OCR获取Token").find();//查询token数据   
      request.form("appKey",data.appKey)
             .form("type",data.type)
-            .form("Content",data.Content)
             .form("channelCode",data.channelCode)
-            .form("source","api")
+            //.form("source","api")
             .form("verify",false)
             .form("async",false)
+            .form("base64Image",data.base64Image)
             .header("token", row.token)
-            .contentType("multipart/form-data", "UTF-8");  
+            .contentType("multipart/form-data", "UTF-8");    
 }
 
 

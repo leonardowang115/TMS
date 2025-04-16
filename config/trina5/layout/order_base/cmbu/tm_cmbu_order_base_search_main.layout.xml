@@ -921,10 +921,10 @@
     <lw-panel name="shipment_no_data" use="lw-panel" isDialog="true" dialogTitle="添加至运单" query="tm_shipment_query" dialogSize="tiny" datasetName="shipment_no_data">
         <dataset name="shipment_no_data" create="true"/>
         <lw-form title="运单号" colspan="24" >
-            <field width="100" name="shipment_no" title="运单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_shipment_query/auto" valueField="shipment_no" matchFields="shipment_no"  copyFrom="shipment_no" copyTo="shipment_no" template="${shipment_no}" dynamic="true">
+            <field width="100" name="shipment_no" title="运单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_tc_shipment_query/auto" valueField="shipment_no" matchFields="shipment_no"  copyFrom="shipment_no" copyTo="shipment_no" template="${shipment_no}" dynamic="true">
                 <attribute name="restriction">
                     <![CDATA[
-                        tm_shipment_query.order_base_id = '<%=$$.tm_cmbu_order_base_search_head.selection[0].id%>'
+                        tm_tc_shipment_query.order_base_id = '<%=$$.tm_cmbu_order_base_search_head.selection[0].id%>'
                     ]]>
                 </attribute>
             </field>

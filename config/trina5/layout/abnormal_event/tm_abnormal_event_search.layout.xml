@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_abnormal_event_search" title="异常管理" use="lw-search-layout" query="tm_abnormal_event_query" pageLayout="tm_abnormal_event_page"
  keyFields="code,shipment_no,order_base_no" loadData="true">
     <toolbar use="lw-search-form">

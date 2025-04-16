@@ -45,6 +45,7 @@
                                aux.dest_location_name=$$.tm_inland_or_rate_match_page.dest_location_name;
                                aux.equipment=$$.tm_inland_or_rate_match_page.equipment;
                                aux.early_pickup_date=$$.tm_inland_or_rate_match_page.early_pickup_date;
+                               aux.dispatch_status = $$.tm_inland_or_rate_match_page.dispatch_status;
                                aux.channel='';
                                aux
                              ]]>
@@ -86,6 +87,7 @@
                                aux.dest_location_name=$$.tm_inland_or_rate_match_page.dest_location_name;
                                aux.equipment=$$.tm_inland_or_rate_match_page.equipment;
                                aux.early_pickup_date=$$.tm_inland_or_rate_match_page.early_pickup_date;
+                               aux.dispatch_status = $$.tm_inland_or_rate_match_page.dispatch_status;
                                aux.channel='UTILITY';
                                aux
                              ]]>
@@ -128,6 +130,7 @@
                                aux.dest_location_name=$$.tm_inland_or_rate_match_page.dest_location_name;
                                aux.equipment=$$.tm_inland_or_rate_match_page.equipment;
                                aux.early_pickup_date=$$.tm_inland_or_rate_match_page.early_pickup_date;
+                               aux.dispatch_status = $$.tm_inland_or_rate_match_page.dispatch_status;
                                aux.channel='DISTRIBUTION';
                                aux
                              ]]>
@@ -170,6 +173,7 @@
                                aux.dest_location_name=$$.tm_inland_or_rate_match_page.dest_location_name;
                                aux.equipment=$$.tm_inland_or_rate_match_page.equipment;
                                aux.early_pickup_date=$$.tm_inland_or_rate_match_page.early_pickup_date;
+                                aux.dispatch_status = $$.tm_inland_or_rate_match_page.dispatch_status;
                                aux
                              ]]>
                         </attribute>
@@ -210,6 +214,7 @@
                                aux.dest_location_name=$$.tm_inland_or_rate_match_page.dest_location_name;
                                aux.equipment=$$.tm_inland_or_rate_match_page.equipment;
                                aux.early_pickup_date=$$.tm_inland_or_rate_match_page.early_pickup_date;
+                                aux.dispatch_status = $$.tm_inland_or_rate_match_page.dispatch_status;
                                aux
                              ]]>
                         </attribute>
@@ -251,6 +256,7 @@
                                    aux.dest_location_name=$$.tm_inland_or_rate_match_page.dest_location_name;
                                    aux.equipment=$$.tm_inland_or_rate_match_page.equipment;
                                    aux.early_pickup_date=$$.tm_inland_or_rate_match_page.early_pickup_date;
+                                    aux.dispatch_status = $$.tm_inland_or_rate_match_page.dispatch_status;
                                    aux
                                  ]]>
                         </attribute>
@@ -291,6 +297,7 @@
                                    aux.dest_location_name=$$.tm_inland_or_rate_match_page.dest_location_name;
                                    aux.equipment=$$.tm_inland_or_rate_match_page.equipment;
                                    aux.early_pickup_date=$$.tm_inland_or_rate_match_page.early_pickup_date;
+                                    aux.dispatch_status = $$.tm_inland_or_rate_match_page.dispatch_status;
                                    aux
                                  ]]>
                         </attribute>

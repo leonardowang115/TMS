@@ -34,7 +34,7 @@
         </attribute>
         <attribute name="template"><![CDATA[${name!}(${code!})]]></attribute>
         <attribute name="matchFields" value="code,name"/>
-        <attribute name="copyFrom" value="id,code,name,fullname"></attribute>
+        <attribute name="copyFrom" value="id,code,name,full_name"></attribute>
         <attribute name="copyTo" value="carrier,carrier_code,carrier_name,carrier_fullname"></attribute>
       </field>
       <field colspan="8" name="carrier_fullname" title="承运商全称" use="lw-text" enabled="false"/>

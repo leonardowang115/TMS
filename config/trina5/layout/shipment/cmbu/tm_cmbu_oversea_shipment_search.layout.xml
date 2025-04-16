@@ -702,6 +702,8 @@
         <field use="lw-list-label" width="250" name="actual_eta_etd_time" title="运输跟踪起止时间"/>
         <field use="lw-list-label" width="200" name="warehouse_remark" title="仓库备注"/>
         <field use="lw-list-label" width="100" name="term_location_text" title="其他备注"/>
+        <field use="lw-list-text" width="100" name="import_license_number" title="提货人信息备注"/>
+        <field use="lw-list-text" width="100" name="consignee_name" title="收货人信息备注"/>
         <field use="lw-list-label" width="100" name="channel" title="销售类型"/>
         <field use="lw-list-label" width="100" name="scp_onload_remark" title="换单备注"/>
         <field use="lw-list-label" width="100" name="m_vsl_voy" title="船名船次"/>
@@ -824,7 +826,7 @@
                 <field use="lw-list-label" name="net_weight" title="净重" titleCode="layout.tm_cmbu_oversea_shipment_search.field.net_weight" width="100"/>
                 <field use="lw-list-label" name="ac_set" title="结算公司" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ac_set" width="100"/>
                 <field use="lw-list-label" name="new_ac_set" title="账套" titleCode="layout.tm_cmbu_oversea_shipment_search.field.new_ac_set" width="100"/>
-                <field use="lw-list-label" name="gd_no" title="关单号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.gd_no" width="100"/>
+                <field use="lw-list-label" name="gd_no" title="加拼关单号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.gd_no" width="100"/>
                 <field use="lw-list-label" name="transaction_path" title="交易路径" titleCode="layout.tm_cmbu_oversea_shipment_search.field.sales_route" width="100"/>
                 <field use="lw-list-label" name="terminal_trade_terms" title="终端贸易条款" titleCode="layout.tm_cmbu_oversea_shipment_search.field.terminal_trade_terms" width="100"/>
                 <field use="lw-list-label" name="factory_trade_terms" title="工厂端贸易条款" titleCode="layout.tm_cmbu_oversea_shipment_search.field.factory_trade_terms" width="100"/>

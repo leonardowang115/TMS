@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_zj_oversea_settlement_search" title="国内支架结算单" titleCode="layout.tm_zj_oversea_settlement_search" use="lw-search-layout" query="tm_zj_oversea_settlement_query" pageLayout="tm_zj_oversea_settlement_page" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false">
+<layout name="tm_zj_oversea_settlement_search" title="国际支架结算单" titleCode="layout.tm_zj_oversea_settlement_search" use="lw-search-layout" query="tm_zj_oversea_settlement_query" pageLayout="tm_zj_oversea_settlement_page" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false">
     <toolbar use="lw-search-form">
         <button title="费用分摊" use="lw-button" event="action" permission="tm_settlement_cost_share" action="tm_settlement_cost_share" dialogSize="tiny" afterActionEvents="tm_zj_oversea_settlement_search.refresh" confirmMessage="确定操作费用分摊？"/>
         <button title="承运商确认" titleCode="button.tm_zj_oversea_settlement_search.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_zj_oversea_settlement_search.refresh">
@@ -470,6 +470,46 @@
             <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/>
         </lw-inner-search>
     </div>
+    <lw-panel name="SpBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新结算单" isPanel="true" isDialog="true" query="tm_cmbu_settlement_query" dialogSize="small" datasetName="SpBatchUpdatePanel">
+        <dataset name="SpBatchUpdatePanel" create="true"/>
+        <lw-form datasetName="SpBatchUpdatePanel" height="400" rowSpanNames="id">
+            <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1"  required="true" ignoreNameCheck="true" colspan="24" labelWidth="90px" api="md_cost_center_query/auto" dynamic="true" selectionOnly="true">
+                <attribute name="matchFields" value="sou1"/>
+                <attribute name="copyFrom" value="sou1"/>
+                <attribute name="copyTo" value="cost_center"/>
+            </field>
+            <field use="lw-text" width="120" name="budget_number" title="预算号" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+            <field name="clearing_company" title="结算公司" use="lw-auto" valueField="code" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="md_clearing_company/auto" dynamic="true" selectionOnly="true">
+                <attribute name="matchFields" value="code,name"/>
+                <attribute name="copyFrom" value="code,name,erp_id"/>
+                <attribute name="copyTo" value="clearing_company,clearing_company_name,clearing_company_erp_id"/>
+            </field>
+            <field use="lw-text" width="120" name="clearing_company_name" title="结算公司名称" visibleJs="false"  colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+            <field use="lw-text" width="120" name="clearing_company_erp_id" title="结算公司erpid" visibleJs="false"  colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+            <field name="project_code" title="项目编码" use="lw-auto" valueField="project_code" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="md_project_query/auto" dynamic="true" selectionOnly="true">
+                <attribute name="matchFields" value="project_code"/>
+                <attribute name="copyFrom" value="id,project_code,project_name"/>
+                <attribute name="copyTo" value="project_id,project_code,project_name"/>
+            </field>
+            <field use="lw-text" width="120" name="project_id" title="项目id" visibleJs="false"  colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+            <field use="lw-text" width="120" name="project_name" title="项目名称" visibleJs="false"  colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="SpBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmSettlementUpdateSubmit" afterActionEvents="SpBatchUpdatePanel.hidePanel,tm_zj_oversea_settlement_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                         var aux = {
+                           SpBatchUpdatePanel:$$.SpBatchUpdatePanel,
+                           rows:$$.tm_zj_oversea_settlement_search.selection
+                         }
+                         aux;
+                        ]]>
+                </attribute>
+            </button>
+            <button name="SpBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="SpBatchUpdatePanel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
     <lw-panel name="ShipmentLineUpdatePanel" use="lw-panel" dialogTitle="修改明细账套" isPanel="true" isDialog="true" query="tm_shipment_line" dialogSize="large" datasetName="ShipmentLineUpdatePanel">
         <list datasetName="ShipmentLineUpdatePanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
             <field use="lw-list-label" width="110" name="shipment_no" title="运单号" ignoreNameCheck="true"/>

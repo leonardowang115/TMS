@@ -38,30 +38,32 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             var args= [number,row.goods_info];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");                   
         }
-
-         var cost_center = '';
-         var sales_area_check_list = common.arrayList();
-         if (!check_map.sales_area) {
-             var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
-             check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
-         }
-         sales_area_check_list = check_map.sales_area;
-         for (var k = 0; k < sales_area_check_list.length; k++) {
-             if (sales_area_check_list[k].sou1 == row.sales_area) {
-                 if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
-                     cost_center = sales_area_check_list[k].des;
-                     logmsg("====成本中心为1"+cost_center)
-                 }else {
-                     if (sales_area_check_list[k].sou2 == row.channel) {
-                         // sou2不为空时
-                         cost_center = sales_area_check_list[k].des;
-                         break;
-                     }
-                 }
-             }
-         }
-         row.cost_center=cost_center
-         logmsg("====成本中心为2"+cost_center)
+     //如果成本中心等于空，才进行匹配
+     if(common.isNullOrEmptyNew(row.cost_center)){
+            var cost_center = '';
+            var sales_area_check_list = common.arrayList();
+            if (!check_map.sales_area) {
+                var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+                check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+            }
+            sales_area_check_list = check_map.sales_area;
+            for (var k = 0; k < sales_area_check_list.length; k++) {
+                if (sales_area_check_list[k].sou1 == row.sales_area) {
+                    if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
+                        cost_center = sales_area_check_list[k].des;
+                        logmsg("====成本中心为1"+cost_center)
+                    }else {
+                        if (sales_area_check_list[k].sou2 == row.channel) {
+                            // sou2不为空时
+                            cost_center = sales_area_check_list[k].des;
+                            break;
+                        }
+                    }
+                }
+            }
+            row.cost_center=cost_center
+            logmsg("====成本中心为2"+cost_center)
+        }
          //销售区域、销售类型为小写，需要转成大写并展示
          var channelStr = row.channel.toUpperCase();
          var salesArea = row.sales_area.toUpperCase();
@@ -85,6 +87,13 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
          for(var j=0 ;j < row.vehicle_demand; j++){
              var map = common.hashMap();
              map.putAll(row)
+             if(j!=0){
+                 map.put("pallets",0)
+                 map.put("qty",0)
+                 map.put("power",0)
+                 map.put("weight",0)
+                 map.put("volume",0)
+             }
              insertList.add(map)
          }
      }
@@ -114,7 +123,7 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
         }
         
         //当订单类型为国内组件时，物料编码需为具体的物料，当订单类型非国际组件时，物料编码为一级分类
-        var linesM;
+       /* var linesM;
         var selects = $.queryService.select("md_product_query");
          if(row.order_type!="国内组件"){
            linesM = selects.eq("category1",row.goods_info).count();   
@@ -124,28 +133,37 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
         if(linesM==0){
             var args= [number,row.goods_info];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");                   
+        }*/
+          //判断总功率
+         if(common.isNullOrEmptyNew(row.power) || row.power==0){
+            if(row.single_power>0 && row.qty>0){
+               row.power = row.single_power * row.qty;
+            }
         }
-         var cost_center = '';
-         var sales_area_check_list = common.arrayList();
-         if (!check_map.sales_area) {
-             var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
-             check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
-         }
-         sales_area_check_list = check_map.sales_area;
-         for (var k = 0; k < sales_area_check_list.length; k++) {
-             if (sales_area_check_list[k].sou1 == row.sales_area) {
-                 if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
-                     cost_center = sales_area_check_list[k].des;
-                 }else {
-                     if (sales_area_check_list[k].sou2 == row.channel) {
-                         // sou2不为空时
-                         cost_center = sales_area_check_list[k].des;
-                         break;
-                     }
-                 }
-             }
-         }
-         row.cost_center=cost_center
+        //如果成本中心等于空，才进行匹配
+        if(common.isNullOrEmptyNew(row.cost_center)){
+            var cost_center = '';
+            var sales_area_check_list = common.arrayList();
+            if (!check_map.sales_area) {
+                var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+                check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+            }
+            sales_area_check_list = check_map.sales_area;
+            for (var k = 0; k < sales_area_check_list.length; k++) {
+                if (sales_area_check_list[k].sou1 == row.sales_area) {
+                    if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
+                        cost_center = sales_area_check_list[k].des;
+                    }else {
+                        if (sales_area_check_list[k].sou2 == row.channel) {
+                            // sou2不为空时
+                            cost_center = sales_area_check_list[k].des;
+                            break;
+                        }
+                    }
+                }
+            }
+            row.cost_center=cost_center
+        }  
            //销售区域、销售类型为小写，需要转成大写并展示
            var channelStr = common.isNullOrEmpty(row.channel)?'':row.channel.toUpperCase();
            var salesArea = common.isNullOrEmpty(row.sales_area)?'':row.sales_area.toUpperCase();
@@ -168,6 +186,13 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
          for(var j=0 ;j < row.vehicle_demand; j++){
              var map = common.hashMap();
              map.putAll(row)
+             if(j!=0){
+                 map.put("pallets",0)
+                 map.put("qty",0)
+                 map.put("power",0)
+                 map.put("weight",0)
+                 map.put("volume",0)
+             }
              insertList.add(map)
          }
      }

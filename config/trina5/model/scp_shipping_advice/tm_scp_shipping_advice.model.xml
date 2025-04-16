@@ -79,5 +79,6 @@
         <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
         <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_old_system" titleCode="model.tm_scp_shipping_advice.is_old_system" nullable="true" primaryKey="false" verboseName="是否来源老系统" defaultValue="0"/>
     </fields>
 </model>

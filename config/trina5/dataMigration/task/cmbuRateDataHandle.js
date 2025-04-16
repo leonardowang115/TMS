@@ -232,23 +232,23 @@ tasks.getCmbuInlandRate4DatasFromMiddle = function($, taskContext, args){
         // mdBasicRateInsertMap.put("goods_description", selectDatas[i].goods_description);//货物说明
         // mdBasicRateInsertMap.put("goods_unit", selectDatas[i].goods_unit);//单位
         // mdBasicRateInsertMap.put("number", selectDatas[i].number);//需求数量
-        var quotation_description = '';
+        var quotation_form = '';
         var rate_type = ''
         if (selectDatas[i].attribute20 == '国内大表格点-点') {
-          quotation_description = '';
+          quotation_form = '';
           rate_type = '国内大表格点-点'
         }else if (selectDatas[i].attribute20 == '国内大表格城市-城市') {
-          quotation_description = '';
+          quotation_form = '';
           rate_type = '国内大表格城市-城市'
         }else if (selectDatas[i].attribute20 == '国内询价') {
-          quotation_description = '物流询价';
+          quotation_form = '物流询价';
           rate_type = ''
         }else if (selectDatas[i].attribute20 == '国内招标') {
-          quotation_description = '物流招标';
+          quotation_form = '物流招标';
           rate_type = ''
         }
         mdBasicRateInsertMap.put("rate_type", rate_type);//费率类型
-        mdBasicRateInsertMap.put("quotation_description", quotation_description);//报价说明
+        mdBasicRateInsertMap.put("quotation_form", quotation_form);//报价方式
         mdBasicRateInsertMap.put("remark", selectDatas[i].remark);//备注
         mdBasicRateInsertMap.put("execute_bu", "CMBU");//执行BU(事业部)
         mdBasicRateInsertMap.put("rate_name", "国内陆运费率");//费率大类
@@ -905,7 +905,7 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
   var flag = true;
   var overSeaToInlandRateIdList = common.arrayList();
   while (flag) {
-    var selectSql = "select line.*,rate1.id as rate1_id, rate2.id as rate2_id, rate3.id as rate3_id, rate4.id as rate4_id, rate5.id as rate5_id from tri_cmbu_rate_line_middle line left join tri_tm_basic_rate rate1 on rate1.rate_mark = line.rate_geo_gid and rate1.rate_name = '国内陆运费率' and rate1.execute_bu = 'CMBU' left join tri_tm_basic_rate rate2 on rate2.rate_mark = line.rate_geo_gid and rate2.rate_name = '国际拖车费率' and rate2.execute_bu = 'CMBU' left join tri_tm_basic_rate rate3 on rate3.rate_mark = 'localCharge-'||line.rate_geo_gid and rate3.rate_name = '国际起运港港杂费' and rate3.execute_bu = 'CMBU' left join tri_tm_basic_rate rate4 on rate4.rate_mark = line.rate_geo_gid and rate4.rate_name = '国际运费(海、陆、空)' and rate4.execute_bu = 'CMBU' left join tri_cmbu_oversea_rate_middle middle on middle.rate_geo_gid1 = line.rate_geo_gid left join tri_tm_basic_rate rate5 on rate5.rate_mark = middle.rate_geo_gid where line.handle_status is null and rownum <= 30000"
+    var selectSql = "select line.*,rate1.id as rate1_id, rate2.id as rate2_id, rate3.id as rate3_id, rate4.id as rate4_id, rate5.id as rate5_id, rate1.equipment_id as rate1_equipment_id, rate1.equipment as rate1_equipment, rate2.equipment_id as rate2_equipment_id, rate2.equipment as rate2_equipment, rate3.equipment_id as rate3_equipment_id, rate3.equipment as rate3_equipment, rate4.equipment_id as rate4_equipment_id, rate4.equipment as rate4_equipment, rate5.equipment_id as rate5_equipment_id, rate5.equipment as rate5_equipment, inlandMiddle.attribute12 as attribute12 from tri_cmbu_rate_line_middle line left join tri_tm_basic_rate rate1 on rate1.rate_mark = line.rate_geo_gid and rate1.rate_name = '国内陆运费率' and rate1.execute_bu = 'CMBU' left join tri_tm_basic_rate rate2 on rate2.rate_mark = line.rate_geo_gid and rate2.rate_name = '国际拖车费率' and rate2.execute_bu = 'CMBU' left join tri_tm_basic_rate rate3 on rate3.rate_mark = 'localCharge-'||line.rate_geo_gid and rate3.rate_name = '国际起运港港杂费' and rate3.execute_bu = 'CMBU' left join tri_tm_basic_rate rate4 on rate4.rate_mark = line.rate_geo_gid and rate4.rate_name = '国际运费(海、陆、空)' and rate4.execute_bu = 'CMBU' left join tri_cmbu_oversea_rate_middle middle on middle.rate_geo_gid1 = line.rate_geo_gid left join tri_tm_basic_rate rate5 on rate5.rate_mark = middle.rate_geo_gid left join tri_cmbu_inland_rate_middle inlandMiddle on inlandMiddle.rate_geo_gid = line.rate_geo_gid where line.handle_status is null and rownum <= 30000"
     logmsg("=========selectSql=========" + selectSql)
     var selectDatas = $.queryService.jdbcTemplate.queryForList(selectSql);
     logmsg("===========selectDatas.length============" + selectDatas.length);
@@ -950,6 +950,9 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
           var equipmentName = selectDatas[i].low_value1;
           if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
             equipmentName = selectDatas[i].low_value3;
+          }
+          if (common.isNullOrEmpty(selectDatas[i].low_value3)) {
+            equipmentName = selectDatas[i].attribute12;
           }
           if (common.isNullOrEmpty(equipmentName)) {
             selectDatas[i].put("handle_msg", "未找到对应运输工具-1["+ equipmentName +"]")
@@ -1051,6 +1054,9 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
           if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
             equipmentName = selectDatas[i].low_value3;
           }
+          if (common.isNullOrEmpty(selectDatas[i].low_value3)) {
+            equipmentName = selectDatas[i].attribute12;
+          }
           if (common.isNullOrEmpty(equipmentName)) {
             selectDatas[i].put("handle_msg", "未找到对应运输工具-3["+ equipmentName +"]")
             selectDatas[i].put("handle_status", "E");
@@ -1125,6 +1131,9 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
             continue;
           }else {
             mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate3_id);
+            mdBasicLineRateInsertMap.put("equipment_id",selectDatas[i].rate3_equipment_id);
+            mdBasicLineRateInsertMap.put("equipment",selectDatas[i].rate3_equipment);
+            mdBasicLineRateInsertMap.put("code",selectDatas[i].rate3_equipment);
           }
 
           //费率表头数据处理
@@ -1170,6 +1179,9 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
             continue;
           }else {
             mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate4_id);
+            mdBasicLineRateInsertMap.put("equipment_id",selectDatas[i].rate4_equipment_id);
+            mdBasicLineRateInsertMap.put("equipment",selectDatas[i].rate4_equipment);
+            mdBasicLineRateInsertMap.put("code",selectDatas[i].rate4_equipment);
           }
 
           //费率表头数据处理
@@ -1208,9 +1220,15 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
             }else {
               rate_id = selectDatas[i].rate4_id;
               mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate4_id);
+              mdBasicLineRateInsertMap.put("equipment_id",selectDatas[i].rate4_equipment_id);
+              mdBasicLineRateInsertMap.put("equipment",selectDatas[i].rate4_equipment);
+              mdBasicLineRateInsertMap.put("code",selectDatas[i].rate4_equipment);
             }
           }else {
             mdBasicLineRateInsertMap.put("basic_rate_id",selectDatas[i].rate5_id);
+            mdBasicLineRateInsertMap.put("equipment_id",selectDatas[i].rate5_equipment_id);
+            mdBasicLineRateInsertMap.put("equipment",selectDatas[i].rate5_equipment);
+            mdBasicLineRateInsertMap.put("code",selectDatas[i].rate5_equipment);
           }
 
           //费率表头数据处理

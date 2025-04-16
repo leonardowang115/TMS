@@ -584,12 +584,15 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("data_source",row.data_source);//导入还是人工
     shipment_map.put("sales_area",row.sales_area);//销售区域
     shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
-    
+    shipment_map.put("consignee_name",row.consignee_name);//收货联系人备注
+    shipment_map.put("import_license_number",row.import_license_number);//提货联系人备注
+    shipment_map.put("single_power",row.single_power);
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
      shipment_map.put("shipowner",row.shipowner);//船公司
      shipment_map.put("shipowner_id",row.shipowner_id);//船公司
      shipment_map.put("srm_box_no",row.srm_box_no);
+     shipment_map.put("is_old_system",row.is_old_system);
     return shipment_map
 }
 
@@ -631,11 +634,11 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
             }
         }*/
     }
-    if(((row.inco_term && (row.inco_term.indexOf("F")==0 || row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0))) && common.isNullOrEmpty(row.trailer_rate_id) ){
+    /*if(((row.inco_term && (row.inco_term.indexOf("F")==0 || row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0))) && common.isNullOrEmpty(row.trailer_rate_id) ){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.trailer_rate_not_empty", [row.order_no], "默认内容");
     }else if(((row.inco_term && (row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0)) && common.isNullOrEmpty(row.ocean_rate_id))){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.ocean_rate_not_empty", [row.order_no], "默认内容");
-    }
+    }*/
     //判断是否已调度生成运单
     var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
     if (shipment_list.length){
@@ -838,6 +841,9 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("data_source",row.data_source) 
     shipment_map.put("sales_area",row.sales_area);//销售区域
     shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
+    shipment_map.put("consignee_name",row.consignee_name);//收货联系人备注
+    shipment_map.put("import_license_number",row.import_license_number);//提货联系人备注
+    shipment_map.put("single_power",row.single_power);
     //srm新增字段
     shipment_map.put("shipper",row.shipper);
     shipment_map.put("consignee",row.consignee);
@@ -856,7 +862,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("m_eta",row.m_eta);
     shipment_map.put("m_vsl_voy",row.m_vsl_voy);
     shipment_map.put("s_vsl_voy",row.f_vsl_voy);
-
+    shipment_map.put("is_old_system",row.is_old_system);
     return shipment_map
 }
 //运输订单-取消调度

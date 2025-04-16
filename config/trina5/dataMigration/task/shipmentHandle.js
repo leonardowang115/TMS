@@ -1056,9 +1056,16 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("local_eta", selectDatas[i].attribute_date4);//Local ETA
       insertDataMap.put("local_ata", selectDatas[i].attribute_date5);//Local ATA
       insertDataMap.put("f_etd", (common.isNullOrEmpty(selectDatas[i].f_etd) ? selectDatas[i].attribute_date6 : selectDatas[i].f_etd));//
-      insertDataMap.put("m_atd", selectDatas[i].attribute_date7);//Oversea ATD
       insertDataMap.put("m_eta", selectDatas[i].attribute_date8);//Oversea ETA
-      insertDataMap.put("m_ata", selectDatas[i].attribute_date9);//Oversea ATA
+
+      insertDataMap.put("m_atd", (common.isNullOrEmpty(selectDatas[i].m_atd) ? selectDatas[i].attribute_date7 : selectDatas[i].m_atd));//Oversea ATD
+      // insertDataMap.put("m_atd", selectDatas[i].attribute_date7);
+      // insertDataMap.put("m_atd", selectDatas[i].m_atd);//
+
+      insertDataMap.put("m_ata", (common.isNullOrEmpty(selectDatas[i].m_ata) ? selectDatas[i].attribute_date9 : selectDatas[i].m_ata));//Oversea ATA
+      // insertDataMap.put("m_ata", selectDatas[i].attribute_date9);//Oversea ATA
+      // insertDataMap.put("m_ata", selectDatas[i].m_ata);//
+
       insertDataMap.put("confirm_time", selectDatas[i].attribute_date10);//运单确认时间
       insertDataMap.put("total_adjustment_cost", selectDatas[i].attribute_currency1);//补差费用总和
       insertDataMap.put("total_base_cost", selectDatas[i].attribute_currency2);//基础费用总和
@@ -1082,8 +1089,6 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("approval_opinion", selectDatas[i].remark);//
       insertDataMap.put("cut_off_time", selectDatas[i].cy_exp_date);//截港时间-ie表
       insertDataMap.put("f_ata", selectDatas[i].f_ata);//
-      insertDataMap.put("m_atd", selectDatas[i].m_atd);//
-      insertDataMap.put("m_ata", selectDatas[i].m_ata);//
       insertDataMap.put("settlement_stage", selectDatas[i].user_defined6_icon_gid);//
       insertDataMap.put("cus_audit_user", selectDatas[i].cus_audit_user);//
       insertDataMap.put("cus_audit_date", selectDatas[i].cus_audit_date);//
@@ -1152,6 +1157,10 @@ tasks.getCmbuShipment4Datas = function($, taskContext, args){
       insertDataMap.put("bl_eta", selectDatas[i].bl_eta);//
       insertDataMap.put("bl_ata", selectDatas[i].bl_ata);//
       insertDataMap.put("bl_port_of_destination", selectDatas[i].bl_port_of_destination);//
+      insertDataMap.put("consignee_name", selectDatas[i].consignee_name);//
+      insertDataMap.put("import_license_number", selectDatas[i].import_license_number);//
+      insertDataMap.put("is_old_system", '1');//
+
 
 
       if (insertDataList.length <= 1999) {
@@ -1194,7 +1203,7 @@ tasks.handleCmbuOrRatesId = function($, taskContext, args){
   //分批处理
   var flag = true;
   var countt = 0;
-  var errorcount = 0;
+  var errorCount = 0;
   var errorMap = common.hashMap();
   while (flag) {
     var selectSql = "select * from (select a.*, rownum rn from (select tor.*, bs.land_rate_id as bs_land_rate_id, bs.land_rate_name as bs_land_rate_name, bs.land_rate_label as bs_land_rate_label, bs.trailer_rate_id as bs_trailer_rate_id, bs.trailer_rate_name as bs_trailer_rate_name, bs.trailer_rate_label as bs_trailer_rate_label, bs.local_charge_rate_id as bs_local_charge_rate_id, bs.local_charge_rate_name as bs_local_charge_rate_name, bs.local_charge_rate_label as bs_local_charge_rate_label, bs.ocean_rate_id as bs_ocean_rate_id, bs.ocean_rate_name as bs_ocean_rate_name, bs.ocean_rate_label as bs_ocean_rate_label from tri_tm_order_release tor left join tri_tm_shipment bs on bs.order_release_id = tor.id where tor.execute_bu = 'CMBU') a "

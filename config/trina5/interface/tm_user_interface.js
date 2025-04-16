@@ -107,7 +107,7 @@ httpHandlers.tm_user_save = function($, httpRequest, httpResponse) {
     httpResponse.writer.print(response_data);
 }
 /*删除用户*/
-httpHandlers.tm_user_delete = function($, httpRequest, httpResponse) {
+httpHandlers.tm_user_delete  = function($, httpRequest, httpResponse) {
     logmsg("========tmUserDelete===开始====")
     //1、接收body
     var bodyJson = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8)

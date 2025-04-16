@@ -68,7 +68,8 @@
         <lw-list-text name="name" title="联系人姓名" titleCode="layout.md_warehouse_page.field.party_name" labelWidth="90px" colspan="6" required="false" />
         <lw-list-text name="phone" title="手机号" titleCode="layout.md_warehouse_page.field.phone" labelWidth="90px" colspan="6" required="false"/>
         <lw-list-text name="email" title="邮箱" titleCode="layout.md_warehouse_page.field.email" labelWidth="90px" colspan="6" required="false"/>
-        <lw-list-select name="type" title="联系人类型" titleCode="layout.md_warehouse_page.field.type" labelWidth="90px" colspan="6" category="contact_type" default="party_contact" required="true"  />
+         <lw-list-select name="data_source" title="来源" titleCode="layout.md_warehouse_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="\manual" required="false" enabledJs="false"/>
+        <lw-list-select name="type" title="联系人类型" titleCode="layout.md_warehouse_page.field.type" labelWidth="90px" colspan="6" category="contact_type" default="\location_contact" required="true" enabledJs="false" /> 
         <lw-list-label name="location_code" title="参与者代码" titleCode="layout.md_warehouse_page.field.location_code" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.md_warehouse_page.code" visibleJs="false"/>
         <lw-list-label name="location_name" title="参与者名称" titleCode="layout.md_warehouse_page.field.location_name" labelWidth="90px" colspan="6" required="false" dynamic="true" default="!$$.md_warehouse_page.name" visibleJs="false"/>
     </list>

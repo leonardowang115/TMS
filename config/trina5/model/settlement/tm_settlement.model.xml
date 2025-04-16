@@ -100,6 +100,7 @@
         <string length="200" name="source_location_contact_id" titleCode="model.tm_settlement.source_location_contact_id" nullable="true" primaryKey="false" verboseName="提货联系人ID"/>
         <string length="200" name="source_location_contact" titleCode="model.tm_settlement.source_location_contact" nullable="true" primaryKey="false" verboseName="提货联系人"/>
         <string length="200" name="source_location_contact_phone" titleCode="model.tm_settlement.source_location_contact_phone" nullable="true" primaryKey="false" verboseName="提货联系人手机"/>
+        <string length="2000" name="import_license_number" titleCode="model.tm_settlement.import_license_number" nullable="true" primaryKey="false" verboseName="提货人信息备注"/>
         <string length="200" name="dest_location_id" titleCode="model.tm_settlement.dest_location_id" nullable="true" primaryKey="false" verboseName="收货地点(目的地)ID"/>
         <string length="200" name="dest_location_name" titleCode="model.tm_settlement.dest_location_name" nullable="true" primaryKey="false" verboseName="收货地点(目的地)"/>
         <string length="200" name="dest_location_postal" titleCode="model.tm_settlement.dest_location_postal" nullable="true" primaryKey="false" verboseName="收货点邮编"/>
@@ -115,6 +116,7 @@
         <string length="200" name="dest_location_contact_id" titleCode="model.tm_settlement.dest_location_contact_id" nullable="true" primaryKey="false" verboseName="收货联系人ID"/>
         <string length="200" name="dest_location_contact" titleCode="model.tm_settlement.dest_location_contact" nullable="true" primaryKey="false" verboseName="收货联系人"/>
         <string length="200" name="dest_location_contact_phone" titleCode="model.tm_settlement.dest_location_contact_phone" nullable="true" primaryKey="false" verboseName="收货联系人电话"/>
+        <string length="2000" name="consignee_name" titleCode="model.tm_settlement.consignee_name" nullable="true" primaryKey="false" verboseName="收货人信息备注"/>
         <string length="200" name="port_of_source_location_id" titleCode="model.tm_settlement.port_of_source_location_id" nullable="true" primaryKey="false" verboseName="起运港ID"/>
         <string length="200" name="port_of_source_location_name" titleCode="model.tm_settlement.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港"/>
         <string length="200" name="port_of_dest_location_id" titleCode="model.tm_settlement.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="目的港ID"/>

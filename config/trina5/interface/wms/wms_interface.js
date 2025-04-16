@@ -1178,3 +1178,274 @@ function tm_create_shipment_lines($,lines) {
     })
     return list
 }
+
+
+// 每天定时获取发货日期为第二天的运单的库区
+tasks.spLineGetWhByLot = function($, taskContext, args) {
+    logmsg("============spLineGetWhByLot===========")
+    // 1、查询所有发货日期为第二天的运单及对应lotNo
+    var sql = "SELECT BS.shipment_no, BS.local_etd, BSL.product_code, BSL.SOURCE_LOCATION_name, BSL.DEST_LOCATION_name, BSL.LOT_NO FROM TRI_TM_SHIPMENT_LINE BSL LEFT JOIN TRI_TM_SHIPMENT BS ON BSL.SHIPMENT_ID = BS.id WHERE BSL.scp_deleted!='Y' and TO_DATE(TO_CHAR(BS.local_etd + 1 / 3, 'YYYY-MM-dd'), 'YYYY-MM-dd') > (TO_DATE(to_CHAR(sysdate, 'YYYY-MM-dd'), 'YYYY-MM-dd')) AND BS.local_etd IS NOT NULL AND BS.shipment_type IN ('1','2') AND BSL.LOT_NO IS NOT NULL AND BSL.LOT_NO <> 'null'";
+    logmsg("============更新库区sql===========" + sql);
+    var list = $.queryService.jdbcTemplate.queryForList(sql);
+    logmsg("============更新库区list===========" + common.toJson(list));
+    // 2、给数据按lotNo分组/给lot去重并构造接口数据
+    if (list.length > 0) {
+        var map_by_lot = common.hashMap();
+        var datas = common.arrayList();
+        var datas_set = new java.util.HashSet();
+        // 2.1、按lot分组
+        for (var i = 0; i < list.length; i++) {
+            if (!common.isNullOrEmpty(list[i].LOT_NO)) {
+                datas_set.add(list[i].LOT_NO);
+                if (!map_by_lot.get(list[i].LOT_NO)) {
+                    var list_group = common.arrayList();
+                    list_group.add(list[i].shipment_no);
+                    map_by_lot.put(list[i].LOT_NO,list_group);
+                }else {
+                    map_by_lot.get(list[i].LOT_NO).add(list[i].shipment_no);
+                }
+            }
+        }
+        logmsg("============map_by_lot===========" + map_by_lot);
+        // 2.2、构造接口请求数据
+        datas_set.forEach(function(datas_setr){
+            var map = common.hashMap();
+            map.put("pBatch",datas_setr);
+            map.put("shipment_gid",map_by_lot.get(datas_setr));
+            datas.add(map);
+        })
+        logmsg("============更新库区的datas===========" + datas);
+        // 3、调用wms库区接口，获取最新库区，并更新运单明细
+        var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+        var result=adapterProtocolService.outputs(null,"get_warehouse_info_by_lot", datas);
+        logmsg("=====更新库区返回结果为"+common.toJson(result))
+        var result_datas =JSON.parse(result).data
+        var interface_log_map = common.hashMap();
+        var error_message = '';
+        var success_message = '';
+        var check_map = common.hashMap(); //仓库校验map
+        var success_list=common.arrayList()
+        var shipment_no_list=common.arrayList()
+        result_datas.forEach(function (data) {
+            var success_map=common.hashMap()
+            try {
+                var o_warehouse = scpStrIsNullOrEmpty(JSON.parse(data.x_return_mesg).o_warehouse) ? null : JSON.parse(data.x_return_mesg).o_warehouse
+                var o_whseid = scpStrIsNullOrEmpty(JSON.parse(data.x_return_mesg).o_whseid) ? null : JSON.parse(data.x_return_mesg).o_whseid
+                var p_batch = scpStrIsNullOrEmpty(JSON.parse(data.x_return_mesg).p_batch) ? null : JSON.parse(data.x_return_mesg).p_batch
+                logmsg("==========仓库名称为"+o_warehouse+"===========仓库代码为"+o_whseid+"===========p_batch为"+p_batch)
+                if (o_warehouse != null) {
+                    var o_warehouse_list = o_warehouse.split('-');
+                    o_warehouse = o_warehouse_list[o_warehouse_list.length-1]
+                    if (!check_map.get(o_warehouse)) {
+                        var location_list = $.queryService.select("md_location").eq("name", o_warehouse).findAll("id")
+                        if (location_list.length <= 0) {
+                            // throw '返回的仓库'+ o_warehouse +'不正确'
+                            check_map.put(o_warehouse,'NONE');
+                        }else {
+                            check_map.put(o_warehouse,location_list[0].id);
+                        }
+                    }
+                    var location_id = check_map.get(o_warehouse)
+                    var lotNo = p_batch;
+                    var bs_gid_list = map_by_lot.get(p_batch);
+                    logmsg("============bs_gid_list===========" + bs_gid_list);
+                    if (location_id == 'NONE') {
+                        throw '运单'+ bs_gid_list +'对应lotNo['+ lotNo +']返回的仓库'+ o_warehouse +'不正确；\n\t'
+                    }else {
+                        var old_source_location_gids=$.queryService.select("tm_shipment_line").in("shipment_no",bs_gid_list).eq("lot_no",lotNo).findAll("source_location_id")
+                        var old_res=""
+                        if (old_source_location_gids.length){
+                            old_res=old_source_location_gids[0].source_location_gid.replace("TRINA.","")
+                        }
+                        var shipl_update = $.queryService.createUpdate("tm_shipment_line").in("shipment_no",bs_gid_list).eq("lot_no",lotNo).set("source_location_id",location_id)
+                        if (!common.isNullOrEmpty(o_whseid)) {
+                            var o_whseid_list = o_whseid.split('-');
+                            shipl_update.set("warehouse_refer_code",o_whseid_list[0]).set("reservoir_area",o_whseid_list[o_whseid_list.length-1]).set("warehouse",o_warehouse_list[0])
+                        }
+                        shipl_update.update();
+                        success_message = success_message + '运单'+ bs_gid_list +'对应lotNo['+ lotNo +']查询到有效仓库['+ o_warehouse +']并更新地点为['+ location_id +']；\n\t'
+                        success_map.put("shipment_no",bs_gid_list)
+                        success_map.put("lot_no",lotNo)
+                        success_map.put("old_res",old_res)
+                        success_map.put("o_warehouse",o_warehouse)
+                        if (old_res!=o_warehouse){
+                            //表示原仓库和现仓库不一致才更新
+                            success_list.add(success_map)
+                            shipment_no_list.addAll(bs_gid_list)
+                        }
+
+                    }
+                }else {
+                    var lotNo = p_batch;
+                    var bs_gid_list = map_by_lot.get(p_batch);
+                    throw '运单'+ bs_gid_list +'对应lotNo['+ lotNo +']未查询到有效仓库；\n\t'
+                }
+            } catch (e) {
+                error_message = error_message + e;
+            }
+        })
+        logmsg("======success_list为"+common.toJson(success_list))
+        logmsg("======shipment_gid_list为"+common.toJson(shipment_no_list))
+        //发送邮件给物流和承运商
+        if (shipment_no_list.length){
+            try {
+                common.tmSendUpdateReseEmail($, success_list, shipment_no_list)
+            } catch (e) {
+                logmsg("=========发送邮件报错"+e)
+            }
+        }
+        if (error_message != '') {
+            if (JSON.parse(result).bizcode=='10000') {
+                // 调用成功，但有处理有异常信息
+                interface_log_map.put("error_message",error_message+'\n\t'+success_message);	//异常信息
+                interface_log_map.put("interface_status","20");	//接口状态-异常
+            }else {
+                //调用失败
+                interface_log_map.put("error_message",JSON.parse(result).bizmsg);	//异常信息
+                interface_log_map.put("interface_status","20");	//接口状态-异常
+            }
+        }else {
+            if(JSON.parse(result).bizcode=='10000'){
+                //调用成功，无异常信息
+                interface_log_map.put("interface_status","10");	//接口状态-正常
+                interface_log_map.put("error_message",success_message);	//异常信息
+            }else{
+                //调用失败
+                interface_log_map.put("error_message",JSON.parse(result).bizmsg);	//异常信息
+                interface_log_map.put("interface_status","20");	//接口状态-异常
+            }
+        }
+        interface_log_map.put("interface_code","get_warehouse_info_by_lot");	//接口代码
+        interface_log_map.put("interface_name","根据lot号获取仓库信息接口-更新运单明细");	//接口描述
+        interface_log_map.put("interface_type","HTTP");	//接口类型
+        interface_log_map.put("external_system","WMS");	//外部系统
+        interface_log_map.put("interface_way","发起");	//接口方式
+        interface_log_map.put("request_data",common.toJson(datas));	//请求报文
+        interface_log_map.put("response_data",result);	//响应报文
+        $.queryService.insert("tm_interface_log",interface_log_map);
+    }else {
+        var interface_log_map = common.hashMap();
+        interface_log_map.put("interface_status","10");	//接口状态-正常
+        interface_log_map.put("error_message","无请求数据");	//异常信息
+        interface_log_map.put("interface_code","get_warehouse_info_by_lot");	//接口代码
+        interface_log_map.put("interface_name","根据lot号获取仓库信息接口-更新运单明细");	//接口描述
+        interface_log_map.put("interface_type","HTTP");	//接口类型
+        interface_log_map.put("external_system","WMS");	//外部系统
+        interface_log_map.put("interface_way","发起");	//接口方式
+        interface_log_map.put("request_data","[]");	//请求报文
+        interface_log_map.put("response_data","");	//响应报文
+        $.queryService.insert("tm_interface_log",interface_log_map);
+    }
+}
+//判断数字是否未填
+function scpStrIsNullOrEmpty(str) {
+    if (str == null || str == 'null' || str == 0 || str == '' || str == '0' || str == undefined) {
+        return true;
+    }else {
+        return false;
+    }
+}//更新库区功能发送邮件
+common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
+    var logwireHost = common.get_preference($,'LogwireHost', '');
+    logmsg("=======发送库区更新功能列表为"+common.toJson(success_list))
+    logmsg("=======发送库区更新运单列表为"+common.toJson(shipment_gid_list))
+    success_list.forEach(function (item) {
+        var serv_list= $.queryService.select("tm_shipment_query").in("shipment_no",item.shipment_no).findAll("carrier","insert_user")
+        item.put("carrier",serv_list[0].carrier)
+        item.put("insert_user",serv_list[0].insert_user)
+    })
+    logmsg("=========组装之后的列表为"+common.toJson(success_list))
+    var serv_map = success_list.stream().collect(Collectors.groupingBy(function (order_release) {
+        return (order_release.carrier==null?"":order_release.carrier)
+    }));
+    serv_map.forEach(function (key,list) {
+        logmsg("===承运商为"+key)
+        // 构造邮件
+        // 1、标题
+        var title="库区更新邮件";
+        if (common.isNullOrEmptyNew(logwireHost) || logwireHost.indexOf('172')>=0) {
+            title="库区更新邮件(测试)";
+        }
+        // 2.2、正文
+        var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>库区更新邮件提醒，具体信息如下：</h4>"
+
+        content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>运单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>lotNo</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>原仓库</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>新仓库</th></tr>"
+        for (var k = 0; k < list.length; k++) {
+            list[k].shipment_no = common.isNullOrEmpty(list[k].shipment_no) ? '' : list[k].shipment_no;
+            list[k].lot_no = common.isNullOrEmpty(list[k].lot_no) ? '' : list[k].lot_no;
+            list[k].old_res = common.isNullOrEmpty(list[k].old_res) ? '' : list[k].old_res;
+            list[k].o_warehouse = common.isNullOrEmpty(list[k].o_warehouse) ? '' : list[k].o_warehouse;
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ list[k].shipment_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ list[k].lot_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ list[k].old_res +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ list[k].o_warehouse +"</td></tr>";
+        }
+        content = content + "</table>"
+        content = content + "<h5>谢谢！</h5></body></html>"
+        var emailList = common.arrayList();//接收邮箱列表
+
+        // 2.3、邮箱列表
+        //查找所有的承运商
+        var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__name",key).findAll()
+        if(contact_cancel_list.size()>0){
+            contact_cancel_list.forEach(function (contact){
+                emailList.add(contact.email)
+            })
+        }
+        logmsg("承运商emailList=========="+emailList);
+        //记录邮件发送日志
+        var email_log_map=common.hashMap()
+        email_log_map.put("email_type","库区更新")
+        email_log_map.put("email_from","mail.trinasolar.com")
+        email_log_map.put("email_to",emailList)
+        email_log_map.put("email_title",title)
+        email_log_map.put("email_text",content)
+        email_log_map.put("insert_user",$.userName)
+        $.queryService.insert("tm_email_log",email_log_map);
+        var emials=common.arrayList()
+        emials.add("719603766@qq.com")
+        messageEmailService.send(title, content, emials, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    })
+    var insert_user_map = success_list.stream().collect(Collectors.groupingBy(function (order_release) {
+        return order_release.insert_user
+    }));
+    insert_user_map.forEach(function (key,list) {
+        logmsg("===运单创建人为"+key)
+        // 构造邮件
+        // 1、标题
+        var title="库区更新邮件";
+        if (otmHost.indexOf('otm.trinasolar')<0) {
+            title="库区更新邮件(测试)";
+        }
+        // 2.2、正文
+        var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>库区更新邮件提醒，具体信息如下：</h4>"
+
+        content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>运单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>lotNo</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>原仓库</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>新仓库</th></tr>"
+        for (var k = 0; k < list.length; k++) {
+            list[k].shipment_no = common.isNullOrEmpty(list[k].shipment_no) ? '' : list[k].shipment_no;
+            list[k].lot_no = common.isNullOrEmpty(list[k].lot_no) ? '' : list[k].lot_no;
+            list[k].old_res = common.isNullOrEmpty(list[k].old_res) ? '' : list[k].old_res;
+            list[k].o_warehouse = common.isNullOrEmpty(list[k].o_warehouse) ? '' : list[k].o_warehouse;
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ list[k].shipment_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ list[k].lot_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ list[k].old_res +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ list[k].o_warehouse +"</td></tr>";
+        }
+        content = content + "</table>"
+        content = content + "<h5>谢谢！</h5></body></html>"
+        // 2.3、邮箱列表
+        var emailList = common.arrayList();//接收邮箱列表
+        //查找插入用户邮箱
+        var user_email_list=$.queryService.select("user").eq("user_gid",key).findAll("email")
+        user_email_list.forEach(function (email) {
+            emailList.add(email.email)
+        })
+        logmsg("运单创建人emailList=========="+emailList);
+        //记录邮件发送日志
+        var email_log_map=common.hashMap()
+        email_log_map.put("email_type","库区更新")
+        email_log_map.put("email_from","mail.trinasolar.com")
+        email_log_map.put("email_to",emailList)
+        email_log_map.put("email_title",title)
+        email_log_map.put("email_text",content)
+        email_log_map.put("insert_user",$.userName)
+        $.queryService.insert("tm_email_log",email_log_map);
+        var emials=common.arrayList()
+        emials.add("719603766@qq.com")
+        messageEmailService.send(title, content, emials, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    })
+}

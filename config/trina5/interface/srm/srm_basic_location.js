@@ -128,7 +128,8 @@ tasks.tms_to_srm_basic_task = function ($, taskContext, args) {
      var lcoationList =$.queryService.select("md_location").ne("srm_status","Y")
            .in("type", "warehouse,warehouse_location,warehouse_area,port,transportation").find(1, 100);
      //查询承运商信息,不等于已推送的数据
-     var carrierList =$.queryService.select("md_party").ne("srm_status","Y").eq("type", "carrier").find(1, 100);
+     //var carrierList =$.queryService.select("md_party").ne("srm_status","Y").eq("type", "carrier").find(1, 100);
+     var carrierList=common.arrayList();//承运商list
     logger.info("lcoationList=="+lcoationList.size())
     logger.info("carrierList=="+carrierList.size())
      common.srm_all_basic_message($, lcoationList, carrierList);

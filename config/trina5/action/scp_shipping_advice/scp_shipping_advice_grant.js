@@ -125,6 +125,7 @@ function scpCreateOrderBase($,head,line) {
     order_base_map.put("release_batch",head.release_batch); //发货批次
     order_base_map.put("execute_bu",head.execute_bu); //执行bu
     order_base_map.put("ob_generate_source",'scp'); //基础订单生成来源
+    order_base_map.put("remark",head.remark); //备注
     if (line.inco_term != 'FCA') {
         order_base_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_base_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
@@ -150,7 +151,8 @@ function scpCreateOrderBase($,head,line) {
     order_base_map.put("max_model",line.max_model);  //车型-最大车型
     order_base_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_base_map.put("execute_bu",head.execute_bu);  //bu
-    order_base_map.put("data_source",head.data_source);  //bu
+    order_base_map.put("data_source",head.data_source);  //数据来源
+    order_base_map.put("is_old_system",head.is_old_system);  //是否来源老系统
     $.queryService.insert("tm_order_base",order_base_map);
     return order_base_no;
 }
@@ -711,6 +713,7 @@ function scpCreateOrderRelease($,head,line,equipment_id,equipment) {
     order_release_map.put("release_batch",head.release_batch); //发货批次
     order_release_map.put("or_generate_source","scp"); //运输订单生成来源
     order_release_map.put("arrange_date",head.plan_arrange_date); //放货时间
+    order_release_map.put("order_remark",head.remark); //备注
     if (line.inco_term != 'FCA') {
         order_release_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_release_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
@@ -782,7 +785,8 @@ function scpCreateOrderRelease($,head,line,equipment_id,equipment) {
     }
     order_release_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_release_map.put("execute_bu",head.execute_bu);  //bu
-    order_release_map.put("data_source",head.data_source);  //bu
+    order_release_map.put("data_source",head.data_source);  //数据来源
+    order_release_map.put("is_old_system",head.is_old_system);  //是否来源老系统
     if(!common.isNullOrEmpty(equipment)){
         order_release_map.put("equipment_id",equipment_id);  //车型id
         order_release_map.put("equipment",equipment);  //车型
@@ -835,6 +839,7 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         var order_release_line_map = common.hashMap();
         order_release_line_map.put("order_line_no",order_line_no); //运输订单明细行号
         var or=$.queryService.select("tm_order_release").eq("order_no",order_no).find();
+        order_release_line_map.put("order_no",order_no);//运输订单号
         order_release_line_map.put("order_release_id",or.id); //运输订单id
         order_release_line_map.put("shipping_advice_id",linesData[i].shipping_advice_id); //发货通知ID
         order_release_line_map.put("shipping_advice_refer_id",linesData[i].shipping_advice_refer_id); //发货通知行号

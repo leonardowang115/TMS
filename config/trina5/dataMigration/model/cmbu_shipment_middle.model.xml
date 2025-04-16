@@ -248,5 +248,7 @@
         <dateTime name="update_date4" titleCode="model.update_date4" nullable="true" primaryKey="false" verboseName="四期数据更新日期"/>
         <choice choicesCategory = "user_id" titleCode="model.insert_user4"  length="100" name="insert_user4" nullable="true" primaryKey="false" verboseName="四期数据创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user4" length="100" name="update_user4" nullable="true" primaryKey="false" verboseName="四期数据更新用户"/>
+        <string length="2000" name="consignee_name" titleCode="model.tm_shipment.consignee_name" nullable="true" primaryKey="false" verboseName="收货人信息备注"/>
+        <string length="2000" name="import_license_number" titleCode="model.tm_shipment.import_license_number" nullable="true" primaryKey="false" verboseName="提货人信息备注"/>
     </fields>
 </model>
