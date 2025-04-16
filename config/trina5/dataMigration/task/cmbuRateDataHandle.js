@@ -948,10 +948,10 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
           }
           //车型箱型处理
           var equipmentName = selectDatas[i].low_value1;
-          if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
+          if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].low_value3;
           }
-          if (common.isNullOrEmpty(selectDatas[i].low_value3)) {
+          if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].attribute12;
           }
           if (common.isNullOrEmpty(equipmentName)) {
@@ -1051,10 +1051,10 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
           }
           //车型箱型处理
           var equipmentName = selectDatas[i].low_value1;
-          if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
+          if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].low_value3;
           }
-          if (common.isNullOrEmpty(selectDatas[i].low_value3)) {
+          if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].attribute12;
           }
           if (common.isNullOrEmpty(equipmentName)) {
@@ -1331,15 +1331,20 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
             }
           }
         }else {
-          selectDatas[i].put("handle_msg", "未知计费方式-3["+ charge_multiplier +"]")
-          selectDatas[i].put("handle_status", "E");
-          // var errorMap = selectDatas[i]
-          // errorMap.remove("rate1_id");
-          // errorMap.remove("rate2_id");
-          // errorMap.remove("rate3_id");
-          // errorMap.remove("rate4_id");
-          errorList.add(selectDatas[i]);
-          continue;
+          if (charge_multiplier == 'SHIPMENT.SHIPUNITS') {
+            mdBasicLineRateInsertMap.put("pricing_method","按托");
+            mdBasicLineRateInsertMap.put("custom_arg1","按托");
+          }else {
+            selectDatas[i].put("handle_msg", "未知计费方式-3["+ charge_multiplier +"]")
+            selectDatas[i].put("handle_status", "E");
+            // var errorMap = selectDatas[i]
+            // errorMap.remove("rate1_id");
+            // errorMap.remove("rate2_id");
+            // errorMap.remove("rate3_id");
+            // errorMap.remove("rate4_id");
+            errorList.add(selectDatas[i]);
+            continue;
+          }
         }
 
 
