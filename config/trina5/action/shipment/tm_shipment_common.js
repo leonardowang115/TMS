@@ -2266,3 +2266,19 @@ common.update_in_or_param=function ($,shipment_id_list,key,value,value2){
         }
     }
 }
+//运单-维护货单编号
+actions.tm_update_pod_no = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("====rows为"+common.toJson(rows))
+    logmsg("====aux为"+common.toJson(aux))
+    if(common.isNullOrEmpty(aux.pod_no)){
+        throw '货单编号不能为空'
+    }
+    var pods=$.queryService.select("tm_lw_pod").eq("pod_no",aux.pod_no).findAll("id")
+    if(pods.size()>0){
+        throw aux.pod_no+"已存在该编号的回单,不能重复录入"
+    }
+    common.generate_lw_pod($,rows)
+    response.message='添加成功'
+}
