@@ -72,8 +72,8 @@ httpHandlers.srm_to_tms_rate= {
                }
             }
              //=====效验目的港，如果目的港不为空，就效验
-             if(!common.isNullOrEmptyNew(row.portOfSourceLocationId)){
-               var destPort = $.queryService.select("md_port_query").eq("id",row.portOfSourceLocationId).count();
+             if(!common.isNullOrEmptyNew(row.portOfDestLocationId)){
+               var destPort = $.queryService.select("md_port_query").eq("id",row.portOfDestLocationId).count();
                if(destPort==0){
                   throw "目的港["+row.portOfDestLocationName+"]基础数据不存在";
                }

@@ -7,8 +7,8 @@
             <attribute name="tmplJs">
                 <![CDATA[
 					<!-- TODO 正式环境path和accreditId与测试不一致，发布正式时请注意 -->
-					var path = "https://api-uat.cargogo.com/main/child/ordermanagement/#/ordermanagement/basic/door/embed?";
-					var accreditId = "1b0d017e-996e-4781-a2cd-d0ff8288537a";
+					var path = "https://api.cargogo.com/main/child/ordermanagement/#/ordermanagement/basic/door/embed?";
+					var accreditId = "0EB44FA7-93CD-43F4-A515-E7B59E5A9208";
 					var currentUrlSplit = window.location.href.split("?")[1];
 					var doorNo = currentUrlSplit.split("&")[1].split("=")[1];
 					var strs =

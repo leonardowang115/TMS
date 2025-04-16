@@ -1906,6 +1906,48 @@ common.generate_settlement_cost=function ($,settlement_list){
                 settlement_cost_list.add(sp_cost)
             })
         }
+        //查询异常费用里需要添加的费用
+        var ab_fees_list=$.queryService.select("tm_abnormal_event_cost_with_head").eq("ab__shipment_no",settlement.shipment_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
+        if(ab_fees_list.size()>0){
+            //使用运单号查询到审批完成的费用支架添加到结算单上
+            ab_fees_list.forEach(function (ab_cost_event){
+                var ab_settlement_cost_map=common.hashMap()
+                ab_settlement_cost_map.put("settlement_id",ab_cost_event.st__id)
+                ab_settlement_cost_map.put("shipment_no",ab_cost_event.ab__shipment_no)
+                ab_settlement_cost_map.put("execute_bu",ab_cost_event.ab__execute_bu)
+                ab_settlement_cost_map.put("rate_item",ab_cost_event.rate_item)
+                ab_settlement_cost_map.put("cost_classification",ab_cost_event.cost_classification)
+                ab_settlement_cost_map.put("cost",ab_cost_event.money)
+                ab_settlement_cost_map.put("currency",ab_cost_event.currency)
+                ab_settlement_cost_map.put("cost_file",ab_cost_event.files)
+                ab_settlement_cost_map.put("remark",ab_cost_event.remark)
+                ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
+                ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
+                settlement_cost_list.add(ab_settlement_cost_map)
+            })
+        }else{
+            //否则运单号是按票计费并且可以用基础订单号查询到审批完成的费用,同样添加到费用明细
+            if(settlement.is_rate_bs=='1'){
+                ab_fees_list=$.queryService.select("tm_abnormal_event_cost_with_head").eq("ab__order_base_no",settlement.order_base_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
+                if(ab_fees_list.size()>0){
+                    ab_fees_list.forEach(function (ab_cost_event){
+                        var ab_settlement_cost_map=common.hashMap()
+                        ab_settlement_cost_map.put("settlement_id",ab_cost_event.st__id)
+                        ab_settlement_cost_map.put("shipment_no",ab_cost_event.ab__shipment_no)
+                        ab_settlement_cost_map.put("execute_bu",ab_cost_event.ab__execute_bu)
+                        ab_settlement_cost_map.put("rate_item",ab_cost_event.rate_item)
+                        ab_settlement_cost_map.put("cost_classification",ab_cost_event.cost_classification)
+                        ab_settlement_cost_map.put("cost",ab_cost_event.money)
+                        ab_settlement_cost_map.put("currency",ab_cost_event.currency)
+                        ab_settlement_cost_map.put("cost_file",ab_cost_event.files)
+                        ab_settlement_cost_map.put("remark",ab_cost_event.remark)
+                        ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
+                        ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
+                        settlement_cost_list.add(ab_settlement_cost_map)
+                    })
+                }
+            }
+        }
         if(settlement_cost_list.length){
             //开始插入结算单明细
             logmsg("====要新增的结算单明细为"+common.toJson(settlement_cost_list))

@@ -918,6 +918,12 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
       var operationFeesMap = common.hashMap();
       for (var i = 0; i < selectDatas.length; i++) {
         var mdBasicLineRateInsertMap = common.hashMap();
+        if (common.isNullOrEmpty(selectDatas[i].cost_code_gid)) {
+          selectDatas[i].put("handle_msg", "脏数据["+ selectDatas[i].cost_code_gid +"]")
+          selectDatas[i].put("handle_status", "E");
+          errorList.add(selectDatas[i]);
+          continue;
+        }
         mdBasicLineRateInsertMap.put("cost_type",selectDatas[i].cost_code_gid.replaceAll("TRINA.",""));
         mdBasicLineRateInsertMap.put("old_sys_id",selectDatas[i].id);
         mdBasicLineRateInsertMap.put("insert_date4",selectDatas[i].insert_date4);//创建日期
@@ -948,11 +954,14 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
           }
           //车型箱型处理
           var equipmentName = selectDatas[i].low_value1;
-          if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
+          if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].low_value3;
           }
-          if (common.isNullOrEmpty(selectDatas[i].low_value3)) {
+          if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].attribute12;
+          }
+          if (equipmentName == '单托') {
+            equipmentName = '按托'
           }
           if (common.isNullOrEmpty(equipmentName)) {
             selectDatas[i].put("handle_msg", "未找到对应运输工具-1["+ equipmentName +"]")
@@ -1051,11 +1060,14 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
           }
           //车型箱型处理
           var equipmentName = selectDatas[i].low_value1;
-          if (common.isNullOrEmpty(selectDatas[i].low_value1)) {
+          if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].low_value3;
           }
-          if (common.isNullOrEmpty(selectDatas[i].low_value3)) {
+          if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].attribute12;
+          }
+          if (equipmentName == '单托') {
+            equipmentName = '按托'
           }
           if (common.isNullOrEmpty(equipmentName)) {
             selectDatas[i].put("handle_msg", "未找到对应运输工具-3["+ equipmentName +"]")
@@ -1331,15 +1343,20 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
             }
           }
         }else {
-          selectDatas[i].put("handle_msg", "未知计费方式-3["+ charge_multiplier +"]")
-          selectDatas[i].put("handle_status", "E");
-          // var errorMap = selectDatas[i]
-          // errorMap.remove("rate1_id");
-          // errorMap.remove("rate2_id");
-          // errorMap.remove("rate3_id");
-          // errorMap.remove("rate4_id");
-          errorList.add(selectDatas[i]);
-          continue;
+          if (charge_multiplier == 'SHIPMENT.SHIPUNITS') {
+            mdBasicLineRateInsertMap.put("pricing_method","按托");
+            mdBasicLineRateInsertMap.put("custom_arg1","按托");
+          }else {
+            selectDatas[i].put("handle_msg", "未知计费方式-3["+ charge_multiplier +"]")
+            selectDatas[i].put("handle_status", "E");
+            // var errorMap = selectDatas[i]
+            // errorMap.remove("rate1_id");
+            // errorMap.remove("rate2_id");
+            // errorMap.remove("rate3_id");
+            // errorMap.remove("rate4_id");
+            errorList.add(selectDatas[i]);
+            continue;
+          }
         }
 
 

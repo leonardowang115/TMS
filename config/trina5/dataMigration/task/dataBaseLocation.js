@@ -351,6 +351,7 @@ tasks.getLocationPortFrom4Datas = function($, taskContext, args){
         mdContactMap.put("phone",selectDatas[i].attribute3);
         mdContactMap.put("email",selectDatas[i].attribute4);
         mdContactMap.put("type","location_contact");
+        mdContactMap.put("data_source","TMS4");
         mdContactInsertMap.put(selectDatas[i].location_gid, mdContactMap)
       }
 
@@ -368,6 +369,7 @@ tasks.getLocationPortFrom4Datas = function($, taskContext, args){
           mdContactMap.put("phone",selectDatas[i].attribute3);
           mdContactMap.put("email",selectDatas[i].attribute4);
           mdContactMap.put("type","location_contact");
+          mdContactMap.put("data_source","TMS4");
           mdContactInsertList.add(mdContactMap)
         }
       }
