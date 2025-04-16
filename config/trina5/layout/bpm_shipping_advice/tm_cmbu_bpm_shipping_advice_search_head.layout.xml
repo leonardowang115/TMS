@@ -104,6 +104,8 @@
         <field use="lw-list-label" name="total_weight" title="总毛重" titleCode="layout.tm_cmbu_bpm_shipping_advice_search.total_weight" width="100"/>
         <field use="lw-list-label" name="total_pallets" title="总托数" titleCode="layout.tm_cmbu_bpm_shipping_advice_search.total_pallets" width="100"/>
         <field use="lw-list-label" name="total_volume" title="总体积" titleCode="layout.tm_cmbu_bpm_shipping_advice_search.total_volume" width="100"/>
+        <field use="lw-list-label" name="applicant" title="申请人" titleCode="layout.tm_cmbu_bpm_shipping_advice_search.applicant" width="100"/>
+        <field use="lw-list-label" name="business_entity" title="业务实体" titleCode="layout.tm_cmbu_bpm_shipping_advice_search.business_entity" width="100"/>
         <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_cmbu_bpm_shipping_advice_search.remark" width="100"/>
         <field use="lw-list-label" name="sales_quarter" title="销售季度" titleCode="layout.tm_cmbu_bpm_shipping_advice_search.sales_quarter" width="100"/>
         <field use="lw-list-label" name="log_work_group" title="物流工作组" titleCode="layout.tm_cmbu_bpm_shipping_advice_search.work_group" width="100"/>
