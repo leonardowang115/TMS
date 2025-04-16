@@ -32,6 +32,8 @@
         <decimal decimalPlaces="0" maxDigits="15" name="unreleased_qty" titleCode="model.tm_bpm_shipping_advice.unreleased_qty"  nullable="true" primaryKey="false" verboseName="未发放数量"/>
         <decimal decimalPlaces="0" maxDigits="15" name="released_pallets" titleCode="model.tm_bpm_shipping_advice.released_pallets" nullable="true" primaryKey="false" verboseName="已发放托数"/>
         <decimal decimalPlaces="0" maxDigits="15" name="unreleased_pallets" titleCode="model.tm_bpm_shipping_advice.unreleased_pallets" nullable="true" primaryKey="false" verboseName="未发放托数"/>
+        <string decimalPlaces="0" length="200" name="business_entity" titleCode="model.tm_bpm_shipping_advice.business_entity" nullable="true" primaryKey="false" verboseName="业务实体"/>
+
 
     </fields>
 </model>
