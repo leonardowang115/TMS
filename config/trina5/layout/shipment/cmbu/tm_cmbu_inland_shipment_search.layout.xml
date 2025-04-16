@@ -759,7 +759,7 @@
         <field use="lw-list-label" width="120" name="total_base_cost" title="基础费用总和"/>
         <field use="lw-list-label" width="120" name="basic__rate_type" title="费率类型"/>
         <field use="lw-list-label" width="100" name="release_batch" title="发货批次"/>
-        <field use="lw-list-label" width="100" name="order_remark" title="订单备注"/>
+        <field use="lw-list-label" width="100" name="order_remark" title="订单备注" autoSave="true"/>
         <field use="lw-list-label" width="120" name="insert_user" title="创建人"/>
         <field use="lw-list-label" width="150" name="insert_date" title="创建时间" type="datetime"/>
         <field use="lw-list-label" width="120" name="update_user" title="更新人"/>
