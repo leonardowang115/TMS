@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="tm_basic_rate_import" model="tm_basic_rate" verboseName="费率导入" >
-     <join fetch="id,code,name" name="carrier" model="md_party" localKey="carrier_id" referKey="id" title="承运商" />
+     <join fetch="id,code,name" name="carrier" model="md_carrier_query" localKey="carrier_id" referKey="id" title="承运商" />
      <join fetch="id,code,name" name="equipment" model="md_equipment" localKey="equipment_id" referKey="id" title="箱/车型" />
      <join fetch="id,name,country,city,district" name="org" model="md_location_all" localKey="source_location_id" referKey="id" title="始发地" />
      <join fetch="id,name,country,city,district" name="dest" model="md_location_all" localKey="dest_location_id" referKey="id" title="目的地" />
