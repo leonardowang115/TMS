@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tm_shipment_line" name="tm_shipment_line_query" verboseName="tm_shipment_line_query" sql="1=1 and order by tm_shipment_line_query.shipment_no desc">
+<query xmlns="http://logwire.com/schema/query" model="tm_shipment_line" name="tm_shipment_line_query" verboseName="tm_shipment_line_query" sql="">
     <join fetch="description,name,elane_code,port_code,province,city" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地"/>
     <join fetch="description,name,elane_code,port_code" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地"/>
 
