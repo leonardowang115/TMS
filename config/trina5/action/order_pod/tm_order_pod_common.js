@@ -1111,3 +1111,50 @@ actions.tm_update_shipment_no = function($,namespace, request, response) {
     response.code = "none";
     response.message = "更新成功";
 }
+//海外pod_查看上传文件
+actions.podLotLineViewPdf = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var rows = request.body.selectedRows;
+
+    var logwireHost = common.get_preference($,'LogwireHost', '');
+    var otmHost = common.get_preference($, "Phase5Host", "");
+
+    logmsg("============rows============" + rows)
+    logmsg("============aux============" + aux)
+
+    if (rows.length <= 0) {
+        // throw '出错，请刷新后重试'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_view_verify"))
+    }
+    var image_group = rows[0].image_group;
+    if (common.isNullOrEmptyNew(image_group)) {
+        // throw '出错，请刷新后重试'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_view_verify"))
+    }
+
+    var file_list = image_group.split('|');
+    logmsg("============image_group============" + image_group)
+    logmsg("============file_list============" + file_list)
+    var url_list = common.arrayList();
+    for (var i = 0; i < file_list.length; i++) {
+        var url = 'https://otms.trinasolar.com/api/doc/get/' + file_list[i].split("=")[1];
+        if (otmHost.indexOf('otms.trinasolar')<0) {
+            url = logwireHost + '/api/doc/get/' + file_list[i].split("=")[1]
+        }
+        logmsg("============url============" + url);
+
+        var url_map = common.hashMap();
+        url_map.put("url",url);
+        url_list.add(url_map);
+    }
+    logmsg("============url_list============" + url_list);
+    response.setCode('open')
+    if (url_list.length ==1) {
+        response.appendData(url_list[0])
+    }else if (url_list.length > 1) {
+        response.appendData(url_list)
+        for (var i = 0; i < url_list.length-1; i++) {
+            response.appendCode('open')
+        }
+    }
+}
