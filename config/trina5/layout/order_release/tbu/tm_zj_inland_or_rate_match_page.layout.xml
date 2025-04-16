@@ -45,6 +45,7 @@
                                aux.dest_location_name=$$.tm_zj_inland_or_rate_match_page.dest_location_name;
                                aux.equipment=$$.tm_zj_inland_or_rate_match_page.equipment;
                                aux.early_pickup_date=$$.tm_zj_inland_or_rate_match_page.early_pickup_date;
+                               aux.dispatch_status = $$.tm_zj_inland_or_rate_match_page.dispatch_status;
                                aux
                              ]]>
                     </attribute>

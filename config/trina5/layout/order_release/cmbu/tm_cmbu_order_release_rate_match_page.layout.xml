@@ -56,6 +56,7 @@
                                aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
                                aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                                aux.trailer_rate_label=$$.tm_cmbu_order_release_rate_match_page.trailer_rate_label;
+                               aux.dispatch_status = $$.tm_cmbu_order_release_rate_match_page.dispatch_status;
                                aux
                              ]]>
                         </attribute>
@@ -122,6 +123,7 @@
                                aux.m_etd=$$.tm_cmbu_order_release_rate_match_page.m_etd;
                                aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                                aux.local_charge_rate_label=$$.tm_cmbu_order_release_rate_match_page.local_charge_rate_label;
+                               aux.dispatch_status = $$.tm_cmbu_order_release_rate_match_page.dispatch_status;
                                aux
                              ]]>
                         </attribute>
@@ -183,6 +185,7 @@
                                aux.m_etd=$$.tm_cmbu_order_release_rate_match_page.m_etd;
                                aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                                aux.ocean_rate_label=$$.tm_cmbu_order_release_rate_match_page.ocean_rate_label;
+                               aux.dispatch_status = $$.tm_cmbu_order_release_rate_match_page.dispatch_status;
                                aux
                              ]]>
                         </attribute>
@@ -239,6 +242,7 @@
                            aux.m_eta=$$.tm_cmbu_order_release_rate_match_page.m_eta;
                            aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                            aux.ocean_dest_rate_label=$$.tm_cmbu_order_release_rate_match_page.ocean_dest_rate_label;
+                           aux.dispatch_status = $$.tm_cmbu_order_release_rate_match_page.dispatch_status;
                            aux
                          ]]>
                         </attribute>
