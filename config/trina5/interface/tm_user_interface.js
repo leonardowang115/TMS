@@ -2,7 +2,7 @@ function logmsg(msg) {
     common.getLogger("****************tm_user_interface.js****************").info(msg);
 }
 /*新增用户*/
-httpHandlers.otmGlUserSave = function($, httpRequest, httpResponse) {
+httpHandlers.tm_user_save = function($, httpRequest, httpResponse) {
     logmsg("========tm_user_save===开始====")
     //1、接收body
     var bodyJson = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8)
@@ -107,7 +107,7 @@ httpHandlers.otmGlUserSave = function($, httpRequest, httpResponse) {
     httpResponse.writer.print(response_data);
 }
 /*删除用户*/
-httpHandlers.otmGlUserDelete = function($, httpRequest, httpResponse) {
+httpHandlers.tm_user_delete  = function($, httpRequest, httpResponse) {
     logmsg("========tmUserDelete===开始====")
     //1、接收body
     var bodyJson = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8)

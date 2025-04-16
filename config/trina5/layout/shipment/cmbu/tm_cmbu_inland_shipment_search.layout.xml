@@ -60,7 +60,7 @@
                 var rows = $$.tm_cmbu_inland_shipment_search.selection;
                 if(rows.length > 0){
                   rows.forEach(function(row) {
-                    if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                    if (row.order_type.indexOf('国内')<0){
                       ena = false;
                     }
                     if(row.order_type != rows[0].order_type){
@@ -82,7 +82,7 @@
                     if(row.order_type != rows[0].order_type){
                       ena = false;
                     }
-                    if (row.order_type != '国内组件' && row.order_type != '国内料件') {
+                    if (row.order_type.indexOf('国内')<0){
                       ena = false;
                     }
                   })
@@ -101,8 +101,8 @@
                   if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
                     ena = false;
                   }
-                  if (row.order_type != '国内组件' && row.order_type != '国内料件') {
-                    ena = false;
+                  if (row.order_type.indexOf('国内')<0){
+                      ena = false;
                   }
                 })
               }
@@ -120,8 +120,8 @@
                   if(row.carrier_id == null || row.carrier_id == '' || row.carrier_id == undefined || row.carrier == null || row.carrier == '' || row.carrier == undefined){
                     ena = false;
                   }
-                  if (row.order_type != '国内组件' && row.order_type != '国内料件') {
-                    ena = false;
+                  if (row.order_type.indexOf('国内')<0){
+                      ena = false;
                   }
                 })
               }
@@ -449,6 +449,11 @@
                 <field name="billing_volume" title="计费体积" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
             </form>
         </button>
+      <button title="维护货单编号" titleCode="button.tm_cmbu_inland_shipment_search.tm_update_pod_no" use="lw-button" event="action" permission="" action="tm_update_pod_no" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" checkRequired="true">
+            <form use="lw-form">
+                <field name="pod_no" title="货单编号" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
+            </form>
+      </button>
       <button title="运单关闭" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[

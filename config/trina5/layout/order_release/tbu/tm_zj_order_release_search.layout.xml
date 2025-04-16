@@ -187,7 +187,7 @@
             <attribute name="auxJs">
                 <![CDATA[
                 var aux={
-                    selectAll:$$.tm_cmbu_oversea_order_release_search.selectAll
+                    selectAll:$$.tm_zj_order_release_search.selectAll
                 }
                 aux;
                 ]]>
