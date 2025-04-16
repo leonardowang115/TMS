@@ -16,7 +16,7 @@ actions.active_md_base_data = function($,namespace, request, response) {
         ids_list.add(row.id);
     }
 
-    if (!_isNullOrEmpty(rows[0].is_active)) {
+    if (!common.isNullOrEmpty(rows[0].is_active)) {
         // 启用
         $.queryService.createUpdate("md_base_data").in("id",ids_list).set("is_active",null).update();
     }else {
