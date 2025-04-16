@@ -1,4 +1,4 @@
-<query name="cn_shipment_query" model="tm_trina4_shipment" verboseName="国内运单">
+<query name="cn_shipment_query" model="tm_shipment" verboseName="国内运单">
     <string name="lane_type" isExp="true" dbColumn="''"/>
-    <string name="box_count" isExp="true" dbColumn="(select count(1) box_count from tri_tm_trina4_shipment_loadbox t3 where t3.shipment_no = cn_shipment_query.shipment_no)"/>
+    <string name="box_count" isExp="true" dbColumn="(select count(1) box_count from tri_tm_shipment_loadbox t3 where t3.shipment_no = cn_shipment_query.shipment_no)"/>
 </query>
