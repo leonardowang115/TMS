@@ -1,2 +1,2 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="md_location" name="md_port_query" verboseName="port" sql="type='port'" />
+<query xmlns="http://logwire.com/schema/query" model="md_location" name="md_port_query" verboseName="port" sql="type='port' and is_active='1'" />

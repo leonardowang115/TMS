@@ -1,6 +1,6 @@
-<layout name="md_port_page" title="交通港" titleCode="layout.md_port_page" use="lw-page-layout" query="md_port_query" searchLayout="md_port_search" >
+<layout name="md_port_page" title="交通港" titleCode="layout.md_port_page" use="lw-page-layout" query="md_port_all_query" searchLayout="md_port_search" >
     <lw-toolbar>
-        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_port_query/save" checkRequired="true"/>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_port_all_query/save" checkRequired="true"/>
         <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
     <lw-tabs>
