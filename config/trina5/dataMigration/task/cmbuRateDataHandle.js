@@ -918,6 +918,12 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
       var operationFeesMap = common.hashMap();
       for (var i = 0; i < selectDatas.length; i++) {
         var mdBasicLineRateInsertMap = common.hashMap();
+        if (common.isNullOrEmpty(selectDatas[i].cost_code_gid)) {
+          selectDatas[i].put("handle_msg", "脏数据["+ selectDatas[i].cost_code_gid +"]")
+          selectDatas[i].put("handle_status", "E");
+          errorList.add(selectDatas[i]);
+          continue;
+        }
         mdBasicLineRateInsertMap.put("cost_type",selectDatas[i].cost_code_gid.replaceAll("TRINA.",""));
         mdBasicLineRateInsertMap.put("old_sys_id",selectDatas[i].id);
         mdBasicLineRateInsertMap.put("insert_date4",selectDatas[i].insert_date4);//创建日期
@@ -953,6 +959,9 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
           }
           if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].attribute12;
+          }
+          if (equipmentName == '单托') {
+            equipmentName = '按托'
           }
           if (common.isNullOrEmpty(equipmentName)) {
             selectDatas[i].put("handle_msg", "未找到对应运输工具-1["+ equipmentName +"]")
@@ -1056,6 +1065,9 @@ tasks.getCmbuRateLine4DatasFromMiddle = function($, taskContext, args){
           }
           if (common.isNullOrEmpty(equipmentName)) {
             equipmentName = selectDatas[i].attribute12;
+          }
+          if (equipmentName == '单托') {
+            equipmentName = '按托'
           }
           if (common.isNullOrEmpty(equipmentName)) {
             selectDatas[i].put("handle_msg", "未找到对应运输工具-3["+ equipmentName +"]")
