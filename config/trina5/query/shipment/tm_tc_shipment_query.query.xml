@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tm_tc_shipment_query" model="tm_shipment" sql="tm_tc_shipment_query.is_old_system='0' and tm_tc_shipment_query.shipment_type='2'">
+<query  xmlns="http://logwire.com/schema/query" name="tm_tc_shipment_query" model="tm_shipment" sql=" tm_tc_shipment_query.shipment_type='2'">
 
 
     <item fetch="shipment_no" name="line" model="tm_shipment_line" localKey="id" referKey="shipment_id"/>

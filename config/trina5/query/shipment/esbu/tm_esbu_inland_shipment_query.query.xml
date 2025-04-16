@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tm_esbu_inland_shipment_query" model="tm_shipment" sql="tm_esbu_inland_shipment_query.is_old_system='0' and tm_esbu_inland_shipment_query.execute_bu='ESBU' and(tm_esbu_inland_shipment_query.order_type='国内储能' or tm_esbu_inland_shipment_query.order_type='国内料件' or tm_esbu_inland_shipment_query.order_type='国内杂项' )  ">
+<query  xmlns="http://logwire.com/schema/query" name="tm_esbu_inland_shipment_query" model="tm_shipment" sql=" tm_esbu_inland_shipment_query.execute_bu='ESBU' and(tm_esbu_inland_shipment_query.order_type='国内储能' or tm_esbu_inland_shipment_query.order_type='国内料件' or tm_esbu_inland_shipment_query.order_type='国内杂项' )  ">
 
     <item fetch="shipment_no" name="line" model="tm_shipment_line" localKey="id" referKey="shipment_id"/>
     <item fetch="shipment_no" name="line2" model="tm_shipment_loadbox" localKey="shipment_no" referKey="shipment_no"/>
