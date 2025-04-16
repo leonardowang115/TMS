@@ -1170,3 +1170,22 @@ actions.podLotLineViewPdf = function($,namespace, request, response) {
         }
     }
 }
+//海外pod-批量下载pod
+actions.oversea_pod_batch_download = function($, namespace, request, response){
+    var rows=request.body.selectedRows
+    var pod_no_str=""
+    rows.forEach(function (row){
+        pod_no_str+=row.pod_no+"|"
+    })
+    pod_no_str=pod_no_str.substring(0, pod_no_str.length-1)
+    logmsg("===回单列表"+pod_no_str)
+    var total=pod_no_str.split("|").length
+    for (var i = 0; i < total-1; i++) {
+        pod_no_str=pod_no_str.replace("|", "$")
+    }
+    var url = "/handler/oversea_pod_batch_download?"+pod_no_str;
+    response.code = "open";
+    response.data = {
+        url: url
+    }
+}

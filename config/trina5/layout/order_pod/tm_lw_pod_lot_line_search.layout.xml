@@ -67,6 +67,24 @@
                 </field>
             </form>
         </button>
+        <button title="POD批量下载" use="lw-button" titleCode="button.oversea_pod_batch_download" event="action" permission="oversea_pod_batch_download" action="oversea_pod_batch_download" dialogSize="small" afterDialogCloseEvents="lw_pod_lotlineQuerySearch.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_lw_pod_lot_line_search.selection;
+                  if( rows.length <= 0){
+                    ena = false;
+                  }
+                  rows.forEach(function(row) {
+                      if( row.image_group == null){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
         <button title="批量更新签收日期" use="lw-button" event="action" titleCode="" action="tmPodSignDateUpdatePanelSubmit" dialogSize="tiny" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
