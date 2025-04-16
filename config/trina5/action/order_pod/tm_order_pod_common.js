@@ -1113,6 +1113,16 @@ actions.tm_update_shipment_no = function($,namespace, request, response) {
 }
 //海外pod_查看上传文件
 actions.podLotLineViewPdf = function($,namespace, request, response) {
+  var cookies = request.getRequest().getCookies()
+  var csrf = ''
+  for (var i = 0; i < cookies.length; i++) {
+    if (cookies[i].getName() == 'XSRF-TOKEN') {
+      csrf = cookies[i].getValue();
+      break;
+    }
+  }
+  logmsg("============csrf============" + csrf)
+
     var aux = request.body.aux;
     var rows = request.body.selectedRows;
 
@@ -1141,7 +1151,9 @@ actions.podLotLineViewPdf = function($,namespace, request, response) {
         if (otmHost.indexOf('otms.trinasolar')<0) {
             url = logwireHost + '/api/doc/get/' + file_list[i].split("=")[1]
         }
-        logmsg("============url============" + url);
+        logmsg("============url=======1=====" + url);
+        url = url + '?_csrf=' + csrf;
+        logmsg("============url=======2=====" + url);
 
         var url_map = common.hashMap();
         url_map.put("url",url);
