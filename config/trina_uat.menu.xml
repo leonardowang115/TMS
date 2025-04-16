@@ -122,9 +122,9 @@
         </menu>
         <menu title="报表管理" icon="list" order="10">
         </menu>
-        <menu title="日志管理" icon="list" order="10">
+        <!-- <menu title="日志管理" icon="list" order="10">
             <item title="接口日志" link="/l/tm_zj_interface_log_search"/>
-        </menu>
+        </menu> -->
     </menu>
     <menu title="储能" icon="list" order="10">
         <menu title="发货通知" icon="list" order="10">
