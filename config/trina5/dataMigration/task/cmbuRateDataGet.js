@@ -452,7 +452,7 @@ tasks.getCmbuRateLine4Datas2MiddleTable = function($, taskContext, args){
     +"on rgc.rate_geo_cost_group_gid = rgcg.rate_geo_cost_group_gid "
     +"left join rate_geo@otmoldprod rg "
     +"on rg.rate_geo_gid = rgcg.rate_geo_gid "
-    +"where rgc.low_value1 <> 'DEFAULT' "
+    +"where (rgc.low_value1 <> 'DEFAULT' or rgc.low_value1 is null)"
     +"order by rgc.insert_date desc) a "
     +"where rownum <= "+ (countt+1)*200000 +")"
     +"where rn > "+ countt*200000
