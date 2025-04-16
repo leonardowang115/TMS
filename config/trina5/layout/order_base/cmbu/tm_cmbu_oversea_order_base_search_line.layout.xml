@@ -128,7 +128,7 @@
                 <field use="lw-list-label" width="120" name="supplier" title="供应商" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sizes" title="尺寸" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="net_weight" title="毛重" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="gd_no" title="关单号" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="gd_no" title="加拼关单号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="volume" title="体积" ignoreNameCheck="true"/>
 
             </list>
