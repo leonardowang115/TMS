@@ -1203,7 +1203,7 @@ tasks.handleCmbuOrRatesId = function($, taskContext, args){
   //分批处理
   var flag = true;
   var countt = 0;
-  var errorcount = 0;
+  var errorCount = 0;
   var errorMap = common.hashMap();
   while (flag) {
     var selectSql = "select * from (select a.*, rownum rn from (select tor.*, bs.land_rate_id as bs_land_rate_id, bs.land_rate_name as bs_land_rate_name, bs.land_rate_label as bs_land_rate_label, bs.trailer_rate_id as bs_trailer_rate_id, bs.trailer_rate_name as bs_trailer_rate_name, bs.trailer_rate_label as bs_trailer_rate_label, bs.local_charge_rate_id as bs_local_charge_rate_id, bs.local_charge_rate_name as bs_local_charge_rate_name, bs.local_charge_rate_label as bs_local_charge_rate_label, bs.ocean_rate_id as bs_ocean_rate_id, bs.ocean_rate_name as bs_ocean_rate_name, bs.ocean_rate_label as bs_ocean_rate_label from tri_tm_order_release tor left join tri_tm_shipment bs on bs.order_release_id = tor.id where tor.execute_bu = 'CMBU') a "

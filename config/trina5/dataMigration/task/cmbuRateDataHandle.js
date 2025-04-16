@@ -232,23 +232,23 @@ tasks.getCmbuInlandRate4DatasFromMiddle = function($, taskContext, args){
         // mdBasicRateInsertMap.put("goods_description", selectDatas[i].goods_description);//货物说明
         // mdBasicRateInsertMap.put("goods_unit", selectDatas[i].goods_unit);//单位
         // mdBasicRateInsertMap.put("number", selectDatas[i].number);//需求数量
-        var quotation_description = '';
+        var quotation_form = '';
         var rate_type = ''
         if (selectDatas[i].attribute20 == '国内大表格点-点') {
-          quotation_description = '';
+          quotation_form = '';
           rate_type = '国内大表格点-点'
         }else if (selectDatas[i].attribute20 == '国内大表格城市-城市') {
-          quotation_description = '';
+          quotation_form = '';
           rate_type = '国内大表格城市-城市'
         }else if (selectDatas[i].attribute20 == '国内询价') {
-          quotation_description = '物流询价';
+          quotation_form = '物流询价';
           rate_type = ''
         }else if (selectDatas[i].attribute20 == '国内招标') {
-          quotation_description = '物流招标';
+          quotation_form = '物流招标';
           rate_type = ''
         }
         mdBasicRateInsertMap.put("rate_type", rate_type);//费率类型
-        mdBasicRateInsertMap.put("quotation_description", quotation_description);//报价说明
+        mdBasicRateInsertMap.put("quotation_form", quotation_form);//报价方式
         mdBasicRateInsertMap.put("remark", selectDatas[i].remark);//备注
         mdBasicRateInsertMap.put("execute_bu", "CMBU");//执行BU(事业部)
         mdBasicRateInsertMap.put("rate_name", "国内陆运费率");//费率大类
