@@ -394,7 +394,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     })
     if(not_hb_settlement_cost_id_list.size()>0){
         //直接加到结算单明细上的费用
-        var ab_cost_event_list=$.queryService.select("tm_abnormal_event_cost_with_query").in("abnormal_event_id",not_hb_settlement_cost_id_list).findAll()
+        var ab_cost_event_list=$.queryService.select("tm_abnormal_event_cost_with_head").in("abnormal_event_id",not_hb_settlement_cost_id_list).findAll()
         logmsg("=====查询到的明细为"+common.toJson(ab_cost_event_list))
         ab_cost_event_list.forEach(function (ab_cost_event){
             var not_hb_settlement_cost_map=common.hashMap()
