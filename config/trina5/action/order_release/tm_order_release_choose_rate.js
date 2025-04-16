@@ -718,12 +718,11 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
        var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                              .eq("shipment_type","2").findAll();
        shipmentList.forEach(function (item){
-             $.queryService.createUpdate("tm_shipment").eq("id", item.id)
-                                .set("trailer_rate_id", rows[0].id)//海国际拖车费率
-                                .set("trailer_rate_name", rows[0].rate_mark)//海国际拖车费率
-                                .set("trailer_rate_label", rows[0].rate_geo_desc)//海国际拖车费率标号
-                                .update();
-       })
+            item.put("trailer_rate_id",rows[0].id)//海国际拖车费率
+            item.put("trailer_rate_name",rows[0].rate_mark)
+            item.put("trailer_rate_label",rows[0].rate_geo_desc)//海国际拖车费率标号
+        })
+     $.queryService.batchUpdate("tm_shipment",shipmentList,"trailer_rate_id","trailer_rate_name","trailer_rate_label")
        //调用重新计费
        try {
            //调用计费方法
@@ -839,12 +838,11 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","2").findAll();
         shipmentList.forEach(function (item){
-              $.queryService.createUpdate("tm_shipment").eq("id", item.id)
-                                 .set("local_charge_rate_id", rows[0].id)//local_charge费率
-                                 .set("local_charge_rate_name", rows[0].rate_mark)//local_charge费率
-                                 .set("local_charge_rate_label", rows[0].rate_geo_desc)//local_charge费率标号
-                                 .update();
+            item.put("local_charge_rate_id",rows[0].id)//local_charge费率
+            item.put("local_charge_rate_name",rows[0].rate_mark)
+            item.put("local_charge_rate_label",rows[0].rate_geo_desc)//local_charge费率标号
         })
+     $.queryService.batchUpdate("tm_shipment",shipmentList,"local_charge_rate_id","local_charge_rate_name","local_charge_rate_label") 
         //调用重新计费
         try {
             //调用计费方法
@@ -927,14 +925,13 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
         //如果调度成功，只更新费率，不更新承运商;海运费率
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                             .in("shipment_type","3,5,6,7").findAll();
-        shipmentList.forEach(function (item){
-            $.queryService.createUpdate("tm_shipment").eq("id", item.id)
-                                .set("ocean_rate_id", rows[0].id)//海运费率
-                                .set("ocean_rate_name", rows[0].rate_mark)//海运费率
-                                .set("ocean_rate_label", rows[0].rate_geo_desc)//海运费率标号
-                                .set("quotation_form", rows[0].quotation_form)//报价方式
-                                .update();
+      shipmentList.forEach(function (item){
+            item.put("ocean_rate_id",rows[0].id)//海运费率
+            item.put("ocean_rate_name",rows[0].rate_mark)
+            item.put("ocean_rate_label",rows[0].rate_geo_desc)//海运费率标号
+            item.put("quotation_form",rows[0].quotation_form)//报价方式
         })
+     $.queryService.batchUpdate("tm_shipment",shipmentList,"ocean_rate_id","ocean_rate_name","ocean_rate_label","quotation_form")         
         //调用重新计费
         try {
             //调用计费方法
@@ -1019,12 +1016,11 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","4").findAll();
         shipmentList.forEach(function (item){
-              $.queryService.createUpdate("tm_shipment").eq("id", item.id)
-                                .set("ocean_dest_rate_id", rows[0].id)//海运费率
-                                .set("ocean_dest_rate_name", rows[0].rate_mark)//海运费率
-                                .set("ocean_dest_rate_label", rows[0].rate_geo_desc)//海运费率标号
-                                 .update();
+            item.put("ocean_dest_rate_id",rows[0].id)//海运费率
+            item.put("ocean_dest_rate_name",rows[0].rate_mark)
+            item.put("ocean_dest_rate_label",rows[0].rate_geo_desc)//海运费率标号
         })
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"ocean_dest_rate_id","ocean_dest_rate_name","ocean_dest_rate_label")
         //调用重新计费
         try {
             //调用计费方法
@@ -2853,12 +2849,11 @@ actions.tm_inland_city_to_city_choose_contract_line = function ($, namespace, re
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","1").findAll();
         shipmentList.forEach(function (item){
-              $.queryService.createUpdate("tm_shipment").eq("id", item.id)
-                                    .set("land_rate_id", rows[0].head__id)//国内陆运费率
-                                    .set("land_rate_name", rows[0].head__rate_mark)
-                                    .set("land_rate_label", rows[0].head__rate_geo_desc)
-                                    .update();
+            item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+            item.put("land_rate_name",rows[0].head__rate_mark)
+            item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
         })
+  $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
         //调用重新计费
         try {
             //调用计费方法
@@ -2928,13 +2923,13 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
         //如果调度成功，只更新费率，不更新承运商;拖车费率
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                             .eq("shipment_type","1").findAll();
-        shipmentList.forEach(function (item){
-            $.queryService.createUpdate("tm_shipment").eq("id", item.id)
-                                .set("land_rate_id", rows[0].head__id)//国内陆运费率
-                                .set("land_rate_name", rows[0].head__rate_mark)
-                                .set("land_rate_label", rows[0].head__rate_geo_desc)
-                                .update();
-        })
+ 
+      shipmentList.forEach(function (item){
+                item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+                item.put("land_rate_name",rows[0].head__rate_mark)
+                item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
+            })
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")   
         //调用重新计费
         try {
             //调用计费方法
@@ -3005,12 +3000,11 @@ actions.tm_inland_zb_xj_choose_contract_line = function ($, namespace, request, 
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","1").findAll();
         shipmentList.forEach(function (item){
-              $.queryService.createUpdate("tm_shipment").eq("id", item.id)
-                                .set("land_rate_id", rows[0].head__id)//国内陆运费率
-                                .set("land_rate_name", rows[0].head__rate_mark)
-                                .set("land_rate_label", rows[0].head__rate_geo_desc)
-                                 .update();
+            item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+            item.put("land_rate_name",rows[0].head__rate_mark)
+            item.put("land_rate_label",rows[0].head__rate_geo_desc)
         })
+    $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
         //调用重新计费
         try {
             //调用计费方法
@@ -3080,12 +3074,11 @@ actions.tm_inland_dt_choose_contract_line = function ($, namespace, request, res
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","1").findAll();
         shipmentList.forEach(function (item){
-              $.queryService.createUpdate("tm_shipment").eq("id", item.id)
-                                    .set("land_rate_id", rows[0].head__id)//国内陆运费率
-                                    .set("land_rate_name", rows[0].head__rate_mark)
-                                    .set("land_rate_label", rows[0].head__rate_geo_desc)
-                                    .update();
+            item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+            item.put("land_rate_name",rows[0].head__rate_mark)
+            item.put("land_rate_label",rows[0].head__rate_geo_desc)
         })
+   $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
         //调用重新计费
         try {
             //调用计费方法
@@ -3167,12 +3160,11 @@ actions.tm_inland_tbu_choose_contract_line = function ($, namespace, request, re
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                             .eq("shipment_type","1").findAll();
         shipmentList.forEach(function (item){
-            $.queryService.createUpdate("tm_shipment").eq("id", item.id)
-                                .set("land_rate_id", rows[0].head__id)//国内陆运费率
-                                .set("land_rate_name", rows[0].head__rate_mark)
-                                .set("land_rate_label", rows[0].head__rate_geo_desc)
-                                .update();
-        })
+                item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+                item.put("land_rate_name",rows[0].head__rate_mark)
+                item.put("land_rate_label",rows[0].head__rate_geo_desc)
+            })
+    $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label") 
         //调用重新计费
         try {
             //调用计费方法
