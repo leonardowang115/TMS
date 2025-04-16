@@ -4899,6 +4899,8 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
     if (_isNullOrEmpty(rows)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.no_data");
     }
+    var ob_no_list=common.arrayList()
+    var ob_line_list=common.arrayList()
     for (var i = 0; i < rows.length; i++) {
         var header = rows[i].header;
         var order_base_line_no = header.order_base_line_no;
@@ -4910,7 +4912,13 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
             .set("net_weight",net_weight)
             .set("volume",volume)
             .update()
+        //添加基础订单号
+        ob_no_list.add(order_base_line_no.split("-")[0])
+        ob_line_list.add(header)
     }
+    //修改
+    var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll()
+    common.tmUpdateJmtSendEmailToGuAndWorkGroup($,ob_list,ob_line_list)
     // 返回信息
     if (wrong_delivery.length <= 0) {
         response.code = 'none';

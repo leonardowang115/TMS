@@ -631,7 +631,7 @@ common.getDayToDayStr = function(getDayStr){
     }
     return dayStr;
 }
-/*修改件毛体带附件*/
+/*报关同步接口带附件*/
 common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
     // 1、构造填入数据
 
@@ -1533,4 +1533,167 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     var email_list=common.arrayList()
     email_list.add('dade.dong@greaconsulting.com')
     messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+}
+//导入件毛体-发送邮件
+common.tmUpdateJmtSendEmailToGuAndWorkGroup = function($,rows,ob_line_list){
+    var logwireHost = common.get_preference($,'LogwireHost', '');
+    // 1、构造excel数据
+
+    var region_group_list = new java.util.HashSet();
+    var work_group_list = new java.util.HashSet();
+    var carrier_set_list = new java.util.HashSet();
+    if (rows.size() <= 0) {
+        throw '未查到基础订单数据，请刷新后重试'
+    }else {
+        for (var i = 0; i < rows.length; i++) {
+            region_group_list.add(rows[i].region);
+            work_group_list.add(rows[i].log_work_group);
+            carrier_set_list.add(rows[i].carrier);
+        }
+    }
+    var carrier_list=common.arrayList()
+    carrier_set_list.forEach(function (carrier_set) {
+        carrier_list.add(carrier_set)
+    })
+    var carrier_email_list=common.arrayList()
+    if(carrier_list.size()>0){
+       carrier_email_list=$.queryService.select("md_contact_with_carrier").in("party__name",carrier_list).findAll()
+    }
+
+    //添加装箱人员 订舱人员展示
+
+    // 2、构造邮件
+    // 2.1、标题
+    var carrier =common.isNullOrEmpty(rows[0].carrier)?"":rows[0].carrier;
+    var title="导入修改件毛体"+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")";
+
+    if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+        title="导入修改件毛体"+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")(测试)";
+    }
+    // 2.2、正文
+
+    var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>修改件毛体邮件提醒，具体信息看附件：</h4>"
+    content = content + "<h5>谢谢！</h5></body></html>"
+    // 2.3、邮箱列表
+    var emailList = common.arrayList();//接收邮箱列表
+
+    if (carrier_email_list.length){
+        carrier_email_list.forEach(function (carrier_email){
+            emailList.add(carrier_email.email)
+        })
+    }
+    if (region_group_list.size() <= 0) {
+        throw '未查询到所属区域，无法发送关务邮件，请检查基础订单区域数据是否完善'
+    }else {
+        logmsg("======region_group_list====" + region_group_list);
+        var region_group_list1=common.arrayList()
+        region_group_list.forEach(function (log_work_group) {
+            region_group_list1.add(log_work_group)
+        })
+        var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",region_group_list1).findAll();
+        if (basemodel_list.size() <= 0) {
+            throw '未查询到区域'+ region_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
+        }else {
+            for (var k = 0; k < basemodel_list.length; k++) {
+                emailList.add(basemodel_list[k].des);
+            }
+        }
+    }
+    if (work_group_list.size() <= 0){
+        throw '未查询到物流工作组，无法发送物流工作组邮件，请检查基础订单物流工作组数据是否完善'
+    }else {
+        var work_group_list1=common.arrayList()
+        work_group_list.forEach(function (log_work_group) {
+            work_group_list1.add(log_work_group)
+        })
+        var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+        if(work_group_emails.size()>0){
+            work_group_emails.forEach(function (work_email){
+                emailList.add(work_email.user__email);
+            })
+        }
+    }
+    logmsg("最后的emailList=========="+emailList);
+    //获取附件
+    var file_return2 = common.tm_construction_of_jmt_attachments($,ob_line_list);
+    var file_list=common.arrayList()
+    var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
+    var code1 = $.documentService.save(document)
+    file_list.add(code1)
+
+    //记录邮件发送日志
+    var email_log_map=common.hashMap()
+    email_log_map.put("email_type","导入修改件毛体")
+    email_log_map.put("email_from","mail.trinasolar.com")
+    email_log_map.put("email_to",emailList)
+    email_log_map.put("email_title",title)
+    email_log_map.put("email_text",content)
+    email_log_map.put("insert_user",$.userName)
+    $.queryService.insert("tm_email_log",email_log_map);
+    var email_list=common.arrayList()
+    email_list.add('dade.dong@greaconsulting.com')
+    email_list.add('719603766@qq.com')
+    messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+}
+/*修改件毛体带附件*/
+common.tm_construction_of_jmt_attachments = function($,data){
+    // 1、构造填入数据
+
+    // 2、构造excel
+    // 一、创建工作簿
+    var workbook = new HSSFWorkbook();  //创建工作簿
+    var sheet1 = workbook.createSheet('修改件毛体'); //创建sheet页
+    sheet1.setColumnWidth(0, 25*256);  //列宽
+    sheet1.setColumnWidth(1, 16*256);  //列宽
+    sheet1.setColumnWidth(2, 16*256);  //列宽
+    sheet1.setColumnWidth(3, 20*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+
+
+    // 二、创建合并单元格对象
+    // 三、设置style
+    // 四、填充数据
+    // a、首行数据订单类型
+    var row0 = sheet1.createRow(0);  //第一行
+    var cell0Value_list = ["基础订单行号","关单号","毛重","体积"];
+    var value_title_list = ["order_base_line_no","gd_no","net_weight","volume"];
+    var cell0Value_count = 0;
+    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style2 = createCellStyleFun(workbook,false,'tan','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list.forEach(function(cell0Value){
+        var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+        if(cell0Value_count>22){
+            row0_cell.setCellStyle(cell0Style2);
+        }else {
+            row0_cell.setCellStyle(cell0Style1);
+        }
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count++;
+    })
+    // b、数据行
+    var rowNum = 1;
+    var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+    for (var i = 0; i < data.length; i++) {
+        // 创建数据行对象
+        var rown = sheet1.createRow(rowNum);
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            rown_cellk.setCellStyle(cellStyle);
+            logmsg("=======value_title_list[k]========" + value_title_list[k])
+            logmsg("==========data[i]=========" + data[i])
+            logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
+            var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            logmsg("==========value=========" + value)
+            rown_cellk.setCellValue(value);
+        }
+        rowNum++;
+    }
+    // 返回文件信息
+    var outstream = new ByteArrayOutputStream();
+    workbook.write(outstream);
+    workbook.close();
+    var file_return = common.hashMap();
+    file_return.put("filename","修改毛件体.xls");
+    file_return.put("outstream",outstream);
+    return file_return;
 }
