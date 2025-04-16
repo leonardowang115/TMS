@@ -94,7 +94,7 @@
             var rows = $$.tm_zj_inland_shipment_search.selection;
             if(rows.length > 0){
               rows.forEach(function(row) {
-                if (row.order_type != '国内支架') {
+                if (row.order_type.indexOf('国际')>=0) {
                   ena = false;
                 }
                 if(row.complete_status == 'CLOSED'){
@@ -116,7 +116,7 @@
             var rows = $$.tm_zj_inland_shipment_search.selection;
             if(rows.length > 0){
               rows.forEach(function(row) {
-                if (row.order_type != '国内支架') {
+                if (row.order_type.indexOf('国际')>=0) {
                   ena = false;
                 }
                 if(row.complete_status == 'CLOSED'){
