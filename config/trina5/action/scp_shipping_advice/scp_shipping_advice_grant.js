@@ -577,7 +577,7 @@ actions.scpSaReleaseToObByQty = function($,namespace, request, response) {
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByLot.released_success")
 }
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
-var common.isNullOrEmpty = function(obj) {
+var isNullOrEmpty = function(obj) {
     if (typeof(obj) == "undefined") {
         return true
     }
