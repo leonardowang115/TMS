@@ -545,6 +545,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
         }
     }
     logmsg("最后的emailList=========="+emailList);
+    var emailFinalList = common.getFinalEmailList(emailList);
     //获取附件
     var file_return2 = common.tm_construction_of_customs_attachments($,data,ob_id_str);
     var file_list=common.arrayList()
@@ -571,14 +572,14 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     var email_log_map=common.hashMap()
     email_log_map.put("email_type",common.isNullOrEmpty(para_title)?(push_cms=='0'?"预配及装箱信息反馈":"修改件毛体"):para_title)
     email_log_map.put("email_from","mail.trinasolar.com")
-    email_log_map.put("email_to",emailList)
+    email_log_map.put("email_to",emailFinalList)
     email_log_map.put("email_title",title)
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
     /*var email_list=common.arrayList()
     email_list.add('dade.dong@greaconsulting.com')*/
-    messageEmailService.send(title, content, emailList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
 }
 // 校验是否存在特殊字符-不含有@和.号
 common.checkSpecialStr = function(str){
@@ -1515,7 +1516,7 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     }
 
     logmsg("emailList=========="+emailList);
-
+    var emailFinalList = common.getFinalEmailList(emailList);
     var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
     //var fileName = "订舱委托("+ aux.carrier +").xls"
     var file_list=common.arrayList()
@@ -1526,14 +1527,13 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     var email_log_map=common.hashMap()
     email_log_map.put("email_type","生成订舱委托")
     email_log_map.put("email_from","mail.trinasolar.com")
-    email_log_map.put("email_to",emailList)
+    email_log_map.put("email_to",emailFinalList)
     email_log_map.put("email_title",title)
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
-    var email_list=common.arrayList()
-    email_list.add('719603766@qq.com')
-    messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+
+    messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
 }
 //导入件毛体-发送邮件
 common.tmUpdateJmtSendEmailToGuAndWorkGroup = function($,rows,ob_line_list){
@@ -1615,6 +1615,7 @@ common.tmUpdateJmtSendEmailToGuAndWorkGroup = function($,rows,ob_line_list){
         }
     }
     logmsg("最后的emailList=========="+emailList);
+    var emailFinalList = common.getFinalEmailList(emailList);
     //获取附件
     var file_return2 = common.tm_construction_of_jmt_attachments($,ob_line_list);
     var file_list=common.arrayList()
@@ -1626,7 +1627,7 @@ common.tmUpdateJmtSendEmailToGuAndWorkGroup = function($,rows,ob_line_list){
     var email_log_map=common.hashMap()
     email_log_map.put("email_type","导入修改件毛体")
     email_log_map.put("email_from","mail.trinasolar.com")
-    email_log_map.put("email_to",emailList)
+    email_log_map.put("email_to",emailFinalList)
     email_log_map.put("email_title",title)
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
@@ -1634,7 +1635,7 @@ common.tmUpdateJmtSendEmailToGuAndWorkGroup = function($,rows,ob_line_list){
     /*var email_list=common.arrayList()
     email_list.add('dade.dong@greaconsulting.com')
     email_list.add('719603766@qq.com')*/
-    messageEmailService.send(title, content, emailList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
 }
 /*修改件毛体带附件*/
 common.tm_construction_of_jmt_attachments = function($,data){

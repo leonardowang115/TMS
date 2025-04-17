@@ -4846,7 +4846,7 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
             }
         }
         logmsg("emailList=============" + emailList);
-
+        var emailFinalList = common.getFinalEmailList(emailList);
         var file_return = common.tmOverseaEtaChangeEmail($,data);
         var file_list=common.arrayList()
         var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
@@ -4864,7 +4864,7 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
         }
        /* var email_list=common.arrayList()
         email_list.add('dade.dong@greaconsulting.com')*/
-        messageEmailService.send(title, content, emailList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     }
 }
 /*异步发货通知反馈接口*/

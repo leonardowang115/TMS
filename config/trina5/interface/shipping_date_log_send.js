@@ -202,6 +202,7 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
     }
 
     logmsg("emailList=========="+emailList);
+    var emailFinalList = common.getFinalEmailList(emailList);
 
 
     //获取附件
@@ -215,14 +216,14 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
     var email_log_map=common.hashMap()
     email_log_map.put("email_type","修改船期邮件")
     email_log_map.put("email_from","mail.trinasolar.com")
-    email_log_map.put("email_to",emailList)
+    email_log_map.put("email_to",emailFinalList)
     email_log_map.put("email_title",title)
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
     /*var email_list=common.arrayList()
     email_list.add('dade.dong@greaconsulting.com')*/
-    messageEmailService.send(title, content, emailList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
 
 }
 
