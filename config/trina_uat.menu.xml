@@ -38,9 +38,9 @@
             <item title="FCA回单" link="/l/tm_cmbu_order_pod_fca_search"/>
         </menu>
         <menu title="海外pod管理" icon="list" order="10">
-            <item title="pod状态" link="/l/tm_lw_pod_lot_line_search"/>
-            <item title="pod上传-承运商" link="/l/tm_lw_pod_lot_line_carrier_search"/>
-            <item title="pod关闭" link="/l/tm_lw_pod_lot_line_close_search"/>
+            <item title="pod状态" link="/l/tm_lw_pod_lot_line_search" titleCode="layout.lw_pod_lotlineQuerySearch"/>
+            <item title="pod上传-承运商" link="/l/tm_lw_pod_lot_line_carrier_search" titleCode="layout.lw_pod_lotlineQuerySearch_ser"/>
+            <item title="pod关闭" link="/l/tm_lw_pod_lot_line_close_search" titleCode="layout.lw_pod_lotline_closedSearch"/>
         </menu>
         <menu title="应付计费" icon="list" order="10">
             <item title="运费结算单" link="/l/tm_cmbu_settlement_search"/>
