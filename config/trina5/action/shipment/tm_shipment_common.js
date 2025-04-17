@@ -2296,7 +2296,9 @@ common.update_in_or_param=function ($,shipment_id_list,key,value,value2){
     var in_order_no_list=common.arrayList()
     if(in_order_no_item_list.size()>0){
         in_order_no_item_list.forEach(function (in_order){
-            in_order_no_list.add(in_order.in_order_no)
+            if(!common.isNullOrEmpty(in_order.in_order_no)){
+                in_order_no_list.add(in_order.in_order_no)
+            }
         })
     }
     if(in_order_no_list.size()>0){
