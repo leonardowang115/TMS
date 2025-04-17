@@ -728,6 +728,9 @@
         <field use="lw-list-label" width="120" name="pi_no" title="OPINO"/>
         <field use="lw-list-label" width="80" name="weight" title="总毛重"/>
         <field use="lw-list-number" width="80" name="volume" title="总体积" autoSave="true"/>
+        <field use="lw-list-label" width="120" name="total_outbound_pallets" title="出库总托数"/>
+        <field use="lw-list-label" width="120" name="total_outbound_qty" title="出库总片数"/>
+        <field use="lw-list-label" width="120" name="total_outbound_power" title="出库总功率"/>
         <field use="lw-list-label" width="120" name="source_location_name" title="始发地"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="目的地"/>
         <field use="lw-list-label" width="120" name="clearing_company" title="结算公司"/>
