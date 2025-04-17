@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_lw_pod_lot_line_search" title="海外回单" titleCode="layout.tm_lw_pod_lot_line_search" use="lw-search-layout"  query="tm_lw_pod_lotline" keyFields="lot_no,type,pod_no,wms_servprov,pi,so,container_no" pageLayout="">
+<layout name="tm_lw_pod_lot_line_search" title="POD审核" titleCode="layout.lw_pod_lotlineQuerySearch" use="lw-search-layout"  query="tm_lw_pod_lotline" keyFields="lot_no,type,pod_no,wms_servprov,pi,so,container_no" pageLayout="">
     <toolbar use="lw-search-form" keyPlaceholder="">
         <button title="审核POD"  titleCode="button.lw_pod_lotline_approvePOD" use="lw-button" event="action" action="tm_lw_pod_lotline_approve_pod" dialogSize="small" afterActionEvents="tm_lw_pod_lot_line_search.refresh" confirmMessage="Confirm Approve POD?">
             <attribute name="enabledJs">
@@ -37,7 +37,7 @@
         				]]>
             </attribute>
         </button>
-        <button title="承运商变更" titleCode="" use="lw-button" event="action" action="tm_lw_pod_lotline_changeServ" dialogSize="tiny" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
+        <button title="承运商变更" titleCode="button.lw_pod_lotline_changeServ" use="lw-button" event="action" action="tm_lw_pod_lotline_changeServ" dialogSize="tiny" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
           				var ena = true;
@@ -55,7 +55,7 @@
         				]]>
             </attribute>
             <form use="lw-form">
-                <field name="carrier" title="货代"  titleCode=""  use="lw-auto" valueField="name" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" dynamic="true">
+                <field name="carrier" title="货代"  titleCode="query.servprovQuery.servprov_xid"  use="lw-auto" valueField="name" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" dynamic="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="carrier_id,carrier"/>
@@ -85,7 +85,7 @@
             </attribute>
         </button>
 
-        <button title="批量更新签收日期" use="lw-button" event="action" titleCode="" action="tmPodSignDateUpdatePanelSubmit" dialogSize="tiny" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
+        <button title="批量更新签收日期" use="lw-button" event="action" titleCode="button.lw_pod_lotline_podSignDateUpdatePanel" action="tmPodSignDateUpdatePanelSubmit" dialogSize="tiny" afterActionEvents="tm_lw_pod_lot_line_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true ;
@@ -102,7 +102,7 @@
                 <field use="lw-date" width="120" name="sign_date" title="签收时间" type="datetime" titleCode="model.lw_pod_lotline.sign_date" required="true" ignoreNameCheck="true"/>
             </form>
         </button>
-        <button title="签收日期导入" event="action" action="adaptAction" titleCode="" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\tm_pod_lotline_import_sign,\tm_pod_lotline_import_action" dialogSize="small" use="lw-button" afterActionEvent="tm_lw_pod_lot_line_search.refresh">
+        <button title="签收日期导入" event="action" action="adaptAction" titleCode="button.pod_lotline_import_sign" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\tm_pod_lotline_import_sign,\tm_pod_lotline_import_action" dialogSize="small" use="lw-button" afterActionEvent="tm_lw_pod_lot_line_search.refresh">
             <form use="lw-form">
                 <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
             </form>
@@ -194,26 +194,26 @@
               style;
               ]]>
         </attribute>
-        <field use="lw-list-label" width="80" name="lot_no" title="柜号" titleCode="model.tm_lw_pod_lot_line_search.lot_no"/>
-        <field use="lw-list-label" width="120" name="type" title="销售料号-产品" titleCode="model.tm_lw_pod_lot_line_search.type"/>
-        <field use="lw-list-label" width="70" name="power" title="组件功率" titleCode="model.tm_lw_pod_lot_line_search.power"/>
-        <field use="lw-list-label" width="70" name="total_vol" title="瓦数" titleCode="model.tm_lw_pod_lot_line_search.total_vol"/>
-        <field use="lw-list-label" width="120" name="pi" title="合同号" titleCode="model.tm_lw_pod_lot_line_search.pi"/>
-        <field use="lw-list-label" width="120" name="so" title="SO" titleCode="model.tm_lw_pod_lot_line_search.so"/>
-        <field use="lw-list-label" width="100" name="carrier" title="物流承运商" titleCode="model.tm_lw_pod_lot_line_search.carrier"/>
-        <field use="lw-list-label" width="100" name="wms_servprov" title="仓储承运商" titleCode="model.tm_lw_pod_lot_line_search.wms_servprov"/>
+        <field use="lw-list-label" width="80" name="lot_no" title="柜号" titleCode="model.lw_pod_lotline.lotno"/>
+        <field use="lw-list-label" width="120" name="type" title="销售料号-产品" titleCode="model.lw_pod_lotline.type"/>
+        <field use="lw-list-label" width="70" name="power" title="组件功率" titleCode="model.lw_pod_lotline.power"/>
+        <field use="lw-list-label" width="70" name="total_vol" title="瓦数" titleCode="model.lw_pod_lotline.totalvol"/>
+        <field use="lw-list-label" width="120" name="pi" title="合同号" titleCode="model.lw_pod_lotline.pi"/>
+        <field use="lw-list-label" width="120" name="so" title="SO" titleCode="model.lw_pod_lotline.so"/>
+        <field use="lw-list-label" width="100" name="carrier" title="物流承运商" titleCode="model.lw_pod_lotline.servprov"/>
+        <field use="lw-list-label" width="100" name="wms_servprov" title="仓储承运商" titleCode="model.lw_pod_lotline.wms_servpro"/>
 
-        <field use="lw-list-label" width="70" name="pkgs" title="出库托数" titleCode="model.tm_lw_pod_lot_line_search.pkgs"/>
-        <field use="lw-list-label" width="120" name="leave_time" title="出库时间" type="datetime" titleCode="model.tm_lw_pod_lot_line_search.leave_time"/>
-        <field use="lw-list-label" width="120" name="lot_eta" title="预计到达时间" type="datetime" titleCode="model.tm_lw_pod_lot_line_search.lot_eta"/>
-        <field use="lw-list-label" width="120" name="pod_no" title="货单编号" titleCode="model.tm_lw_pod_lot_line_search.pod_no"/>
+        <field use="lw-list-label" width="70" name="pkgs" title="出库托数" titleCode="model.lw_pod_lotline.pkgs"/>
+        <field use="lw-list-label" width="120" name="leave_time" title="出库时间" type="datetime" titleCode="model.lw_pod_lotline.leavetime"/>
+        <field use="lw-list-label" width="120" name="lot_eta" title="预计到达时间" type="datetime" titleCode="model.lw_pod_lotline.lot_eta"/>
+        <field use="lw-list-label" width="120" name="pod_no" title="货单编号" titleCode="model.lw_pod_lotline.pod_no"/>
 
-        <field use="lw-list-label" width="70" name="qty" title="出库数量" titleCode="model.tm_lw_pod_lot_line_search.qty"/>
-        <field use="lw-list-label" width="80" name="sign_qty" title="签收数量" titleCode="model.tm_lw_pod_lot_line_search.sign_qty"/>
-        <field use="lw-list-label" width="80" name="pod_status_label" title="POD状态" titleCode="model.tm_lw_pod_lot_line_search.pod_status_label"/>
-        <field use="lw-list-label" width="120" name="pod_update" title="POD上传时间" type="datetime" titleCode="model.tm_lw_pod_lot_line_search.pod_update"/>
-        <field use="lw-list-label" width="120" name="sign_date" title="签收时间" type="datetime" titleCode="model.tm_lw_pod_lot_line_search.sign_date"/>
-        <field use="lw-list-button" width="100" name="image_group" title="查看POD" titleCode="model.tm_lw_pod_lot_line_search.image_group" event="action" action="podLotLineViewPdf">
+        <field use="lw-list-label" width="70" name="qty" title="出库数量" titleCode="model.lw_pod_lotline.item_number"/>
+        <field use="lw-list-label" width="80" name="sign_qty" title="签收数量" titleCode="model.lw_pod_lotline.sign_qty"/>
+        <field use="lw-list-label" width="80" name="pod_status_label" title="POD状态" titleCode="model.lw_pod_lotline.pod_status_label"/>
+        <field use="lw-list-label" width="120" name="pod_update" title="POD上传时间" type="datetime" titleCode="model.lw_pod_lotline.pod_update"/>
+        <field use="lw-list-label" width="120" name="sign_date" title="签收时间" type="datetime" titleCode="model.lw_pod_lotline.sign_date"/>
+        <field use="lw-list-button" width="100" name="image_group" title="查看POD" titleCode="model.lw_pod_lotline.image_group" event="action" action="podLotLineViewPdf">
             <attribute name="titleJs">
                 <![CDATA[
               var ss = $.image_group;
@@ -222,27 +222,27 @@
             </attribute>
         </field>
 
-        <field use="lw-list-label" width="120" name="so_line" title="销售订单号" titleCode="model.tm_lw_pod_lot_line_search.so_line"/>
-        <field use="lw-list-label" width="120" name="channel" title="销售类型" titleCode="model.tm_lw_pod_lot_line_search.channel"/>
-        <field use="lw-list-label" width="120" name="create_date" title="订单发布日期" type="date" titleCode="model.tm_lw_pod_lot_line_search.create_date"/>
-        <field use="lw-list-label" width="120" name="container_no" title="集装箱号" titleCode="model.tm_lw_pod_lot_line_search.container_no"/>
-        <field use="lw-list-label" width="120" name="seal_no" title="封号" titleCode="model.tm_lw_pod_lot_line_search.seal_no"/>
-        <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="model.tm_lw_pod_lot_line_search.bl_no"/>
-        <field use="lw-list-label" width="120" name="vessel" title="船名" titleCode="model.tm_lw_pod_lot_line_search.vessel"/>
-        <field use="lw-list-label" width="120" name="remark" title="备注" titleCode="model.tm_lw_pod_lot_line_search.remark"/>
+        <field use="lw-list-label" width="120" name="so_line" title="销售订单号" titleCode="model.lw_pod_lotline.so_line"/>
+        <field use="lw-list-label" width="120" name="channel" title="销售类型" titleCode="model.lw_pod_lotline.channel"/>
+        <field use="lw-list-label" width="120" name="create_date" title="订单发布日期" type="date" titleCode="model.lw_pod_lotline.create_date"/>
+        <field use="lw-list-label" width="120" name="container_no" title="集装箱号" titleCode="model.lw_pod_lotline.containerno"/>
+        <field use="lw-list-label" width="120" name="seal_no" title="封号" titleCode="model.lw_pod_lotline.sealno"/>
+        <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="model.lw_pod_lotline.bl"/>
+        <field use="lw-list-label" width="120" name="vessel" title="船名" titleCode="model.lw_pod_lotline.vessel"/>
+        <field use="lw-list-label" width="120" name="remark" title="备注" titleCode="model.lw_pod_lotline.remark"/>
 
-        <field use="lw-list-label" width="100" name="zone" title="所属区域" titleCode="model.tm_lw_pod_lot_line_search.zone"/>
-        <field use="lw-list-label" width="120" name="port" title="目的港" titleCode="model.tm_lw_pod_lot_line_search.port"/>
-        <field use="lw-list-label" width="120" name="customer" title="客户" titleCode="model.tm_lw_pod_lot_line_search.customer"/>
-        <field use="lw-list-label" width="120" name="reservation_number" title="商务预留号" titleCode="model.tm_lw_pod_lot_line_search.reservation_number"/>
-        <field use="lw-list-label" width="120" name="insert_date" title="创建日期" type="datetime" titleCode="model.tm_lw_pod_lot_line_search.insert_date"/>
-        <field use="lw-list-label" width="120" name="update_date" title="更新日期" type="datetime" titleCode="model.tm_lw_pod_lot_line_search.update_date"/>
-        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="model.tm_lw_pod_lot_line_search.insert_user"/>
-        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="model.tm_lw_pod_lot_line_search.update_user"/>
-        <field use="lw-list-label" width="100" name="upload_to_sign_time" title="上传时长" titleCode="model.tm_lw_pod_lot_line_search.upload_to_sign_time" />
-        <field use="lw-list-label" width="120" name="warehouse" title="发货仓库" ignoreNameCheck="true" titleCode="model.tm_lw_pod_lot_line_search.warehouse"/>
-        <field use="lw-list-label" width="100" name="pod_update_user_label" title="POD上传人" titleCode="model.tm_lw_pod_lot_line_search.pod_update_user"/>
-        <field use="lw-list-label" width="100" name="approved_user_label" title="审核人" titleCode="model.tm_lw_pod_lot_line_search.approved_user"/>
+        <field use="lw-list-label" width="100" name="zone" title="所属区域" titleCode="model.lw_pod_lotline.zone"/>
+        <field use="lw-list-label" width="120" name="port" title="目的港" titleCode="model.lw_pod_lotline.port"/>
+        <field use="lw-list-label" width="120" name="customer" title="客户" titleCode="model.lw_pod_lotline.customer"/>
+        <field use="lw-list-label" width="120" name="reservation_number" title="商务预留号" titleCode="model.lw_pod_lotline.reservation_number"/>
+        <field use="lw-list-label" width="120" name="insert_date" title="创建日期" type="datetime" titleCode="model.lw_pod_lotline.insert_date"/>
+        <field use="lw-list-label" width="120" name="update_date" title="更新日期" type="datetime" titleCode="model.lw_pod_lotline.update_date"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="model.lw_pod_lotline.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="model.lw_pod_lotline.update_user"/>
+        <field use="lw-list-label" width="100" name="upload_to_sign_time" title="上传时长" titleCode="model.lw_pod_lotline.upload_to_sign_time" />
+        <field use="lw-list-label" width="120" name="warehouse" title="发货仓库" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.warehouse"/>
+        <field use="lw-list-label" width="100" name="pod_update_user_label" title="POD上传人" titleCode="model.lw_pod_lotline.pod_update_user"/>
+        <field use="lw-list-label" width="100" name="approved_user_label" title="审核人" titleCode="model.lw_pod_lotline.approved_user"/>
     </list>
     <paging use="lw-paging" />
     <lw-panel name="testData" use="lw-panel" isDialog="true" query="node_lines" dialogSize="large" datasetName="testData">
