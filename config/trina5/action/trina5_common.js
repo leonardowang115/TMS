@@ -1060,19 +1060,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         }
 
         logmsg("最后的emailList=========="+emailList);
-        var sets = new java.util.HashSet();
-        for (var kkk = 0; kkk < emailList.length; kkk++) {
-          if (!common.isNullOrEmpty(emailList[kkk])) {
-            var emailSplitList = emailList[i].toString().split(',');
-            for (var nnn = 0; nnn < emailSplitList.length; nnn++) {
-              sets.add(emailSplitList[nnn]);
-            }
-          }
-        }
-        var emailFinalList = common.isNullOrEmpty();
-        sets.forEach(function (set) {
-          emailFinalList.add(set);
-        })
+        var emailFinalList = common.getFinalEmailList(emailList);
 
         var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
         //var fileName = "订舱委托("+ aux.carrier +").xls"
@@ -1709,4 +1697,22 @@ common.tm_construction_of_jmt_attachments = function($,data){
     file_return.put("filename","修改毛件体.xls");
     file_return.put("outstream",outstream);
     return file_return;
+}
+
+common.getFinalEmailList = function(emailList){
+  var sets = new java.util.HashSet();
+  for (var kkk = 0; kkk < emailList.length; kkk++) {
+    if (!common.isNullOrEmpty(emailList[kkk])) {
+      var emailSplitList = emailList[i].toString().split(',');
+      for (var nnn = 0; nnn < emailSplitList.length; nnn++) {
+        sets.add(emailSplitList[nnn]);
+      }
+    }
+  }
+  var emailFinalList = common.isNullOrEmpty();
+  sets.forEach(function (set) {
+    emailFinalList.add(set);
+  })
+
+  return emailFinalList;
 }
