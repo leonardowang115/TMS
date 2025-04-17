@@ -58,11 +58,13 @@ httpHandlers.srm_to_tms_rate= {
                  throw "箱/车型["+row.equipment+"]基础数据不存在";
              }
             //=====效验承运商，如果承运商不为空，就效验
+            var carrierJc="";
             if(!common.isNullOrEmptyNew(row.carrierCode)){
-               var carrierCount = $.queryService.select("md_carrier_query").eq("code",row.carrierCode).count();
-               if(carrierCount==0){
+               var carrierCount = $.queryService.select("md_carrier_query").eq("code",row.carrierCode).findAll("name");
+               if(carrierCount.size()==0){
                   throw "承运商["+row.carrier+"]基础数据不存在";
                }
+               carrierJc= carrierCount[0].name;
             }
              //=====效验起运港，如果起运港不为空，就效验
              if(!common.isNullOrEmptyNew(row.portOfSourceLocationId)){
@@ -168,7 +170,8 @@ httpHandlers.srm_to_tms_rate= {
             //头数据新增 
             if(dataM.size()==0){//==新增==
                 //====根据承运商新增费率标识===========
-                common.srm_rate_carrier_mark ($, row.carrierCode, gkMap);
+               
+                common.srm_rate_carrier_mark ($, row.carrierCode, carrierJc, gkMap);
 
                $.queryService.insert("tm_basic_rate",gkMap);
                mianId = gkMap.id              
@@ -269,29 +272,34 @@ httpHandlers.srm_to_tms_rate.user = "DEFAULT.ADMIN"
 httpHandlers.srm_to_tms_rate.transaction = true
 
 //====根据承运商新增费率标识=====
-common.srm_rate_carrier_mark =function ($, carrierCode, gkMap) {
+common.srm_rate_carrier_mark =function ($, carrierCode, carrierJcName, gkMap) {
    var rateMarkId
    if(carrierCode!=null){//判断是否有承运商
-      var markList=$.queryService.select("tm_basic_rate").eq("carrier_code",carrierCode).orderBy("rate_mark", "DESC").findAll("rate_mark");
+      var carrSql= "select rate_mark from tri_tm_basic_rate where carrier_code = '"+carrierCode+"' and rate_mark like '"+carrierCode+"-%' and  data_source!='TMS4' and rownum < 2 order by rate_mark desc"
+      var markList = $.queryService.jdbcTemplate.queryForList(carrSql);
+      //var markList=$.queryService.select("tm_basic_rate").eq("carrier_code",carrierCode).orderBy("rate_mark", "DESC").findAll("rate_mark");
       if (markList.length > 0) {
          var markDate = markList[0].rate_mark.toString().split('-');
          var markIndex = parseInt(markDate[markDate.length-1]) + 1;
-         rateMarkId = carrierCode + '-' + common.PrefixInteger(markIndex,6);
+         rateMarkId = carrierCode + '-' +carrierJcName +'-'+gkMap.currency+'-'+ common.PrefixInteger(markIndex,6);
          gkMap.put("rate_mark", rateMarkId)
       }else {
-         rateMarkId = carrierCode + '-000001';
+         rateMarkId = carrierCode + '-' +carrierJcName +'-'+gkMap.currency+'-' + '000001';
          gkMap.put("rate_mark", rateMarkId)
       }
    }else{//如果不存在承运商
-      var markList=$.queryService.select("tm_basic_rate").llike("rate_mark", "localCharge-").orderBy("rate_mark", "DESC").findAll("rate_mark");
+      var carrSql= "select rate_mark from tri_tm_basic_rate where  rate_mark like '"+localCharge+"-%' and  data_source!='TMS4' and rownum < 2 order by rate_mark desc"
+      var markList = $.queryService.jdbcTemplate.queryForList(carrSql);
+      //var markList=$.queryService.select("tm_basic_rate").llike("rate_mark", "localCharge-").orderBy("rate_mark", "DESC").findAll("rate_mark");
       if (markList.length > 0) {
        
         var markDate = markList[0].rate_mark.toString().split('-');
         var markIndex = parseInt(markDate[markDate.length-1]) + 1;
-            rateMarkId = 'localCharge-' + common.PrefixInteger(markIndex,6);
-            gkMap.put("rate_mark", rateMarkId)
+         rateMarkId = 'localCharge-' + gkMap.currency+'-' + common.PrefixInteger(markIndex,6);
+         gkMap.put("rate_mark", rateMarkId)
       }else {
-         gkMap.put("rate_mark", "localCharge-000001")
+         rateMarkId = 'localCharge-' + gkMap.currency+'-' + '000001';
+         gkMap.put("rate_mark", rateMarkId)
       }
    }
    
