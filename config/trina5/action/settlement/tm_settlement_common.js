@@ -141,8 +141,8 @@ actions.tm_log_audit = function($,namespace,request,response){
     var settlement_id_list = common.arrayList();
     var overseaIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
-        remark = _isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
         shipment_no_ist.add(rows[i].shipment_no);
         if (rows[i].order_type.indexOf("国内")>=0) {
         }else {
@@ -371,8 +371,8 @@ actions.tm_cus_audit = function($,namespace,request,response){
             rows[i].cus_doc_audit_user = user;
             rows[i].cus_doc_audit_date = nowdate;
         }
-        remark = _isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
         shipment_no_ist.add(rows[i].shipment_no);
     }
 
@@ -469,8 +469,8 @@ actions.tm_fin1_audit = function($,namespace,request,response){
             rows[i].fin1_audit_date = nowdate;
             reject_no_list.add(rows[i].shipment_no)
         }
-        remark = _isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
         shipment_no_list.add(rows[i].shipment_no);
     }
     if (execute_bu=="CMBU"){
@@ -496,16 +496,16 @@ actions.tm_fin1_audit = function($,namespace,request,response){
                 rows[i].settlement_stage = "TRINA.PUR_AUDIT";
                 rows[i].fin1_audit_user = user;
                 rows[i].fin1_audit_date = nowdate;
-                if (_isNullOrEmpty(rows[i].budget_number)) {
+                if (common.isNullOrEmpty(rows[i].budget_number)) {
                     //throw '运单['+ rows[i].shipment_xid +']的预算号为空，请先更新后再审批'
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.budget_number_empty", [rows[i].shipment_no], "默认内容");
                 }
-                if (_isNullOrEmpty(rows[i].cost_center)) {
+                if (common.isNullOrEmpty(rows[i].cost_center)) {
                     //throw '运单['+ rows[i].shipment_xid +']的成本中心为空，请先更新后再审批'
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_empty", [rows[i].shipment_no], "默认内容");
                 }
                 // 获取结算公司Id
-                if (_isNullOrEmpty(rows[i].clearing_company)) {
+                if (common.isNullOrEmpty(rows[i].clearing_company)) {
                     //throw '运单['+ rows[i].shipment_xid +']的结算公司为空，请先更新后再审批'
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_empty", [rows[i].shipment_no], "默认内容");
 
@@ -518,7 +518,7 @@ actions.tm_fin1_audit = function($,namespace,request,response){
                         rows[i].clearing_company_erpid = erpIdCheckMap.get(rows[i].clearing_company);
                     }
                 }
-                if (_isNullOrEmpty(rows[i].clearing_company_erpid)) {
+                if (common.isNullOrEmpty(rows[i].clearing_company_erpid)) {
                     //throw '根据运单['+ rows[i].shipment_xid +']的结算公司['+ rows[i].clearing_company +']，查询不到结算公司ERPID，请联系系统管理员处理'
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.clearing_company_no_erpid", [rows[i].shipment_no,rows[i].clearing_company], "默认内容");
                 }
@@ -551,15 +551,15 @@ actions.tm_fin1_audit = function($,namespace,request,response){
                         // 获取税率、会计科目、ERP费用类型
                         var map=common.tm_get_cost_erp_type(checkCostList[i].rate_item,cost_attribute,cost_attribute_basemodel_map,checkCostList[i].currency)
                         logmsg("====map为"+common.toJson(map))
-                        if (_isNullOrEmpty(map.accounting_subject)) {
+                        if (common.isNullOrEmpty(map.accounting_subject)) {
                             //throw '根据运单['+ checkCostList[i].shipment_gid +']的成本中心['+ cost_center +']，查询不到费用类型['+ checkCostList[i].rate_item +']的会计科目，请维护参数配置或更换费用类型或更换成本中心'
                             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_not_find_accounting_subject", [checkCostList[i].shipment_no,cost_center,checkCostList[i].rate_item], "默认内容");
                         }
-                        if (_isNullOrEmpty(map.erp_cost_type)) {
+                        if (common.isNullOrEmpty(map.erp_cost_type)) {
                             //throw '根据运单['+ checkCostList[i].shipment_gid +']的成本中心['+ cost_center +']，查询不到费用类型['+ checkCostList[i].rate_item +']的erp费用类型，请维护参数配置或更换费用类型或更换成本中心'
                             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_not_find_erp_cost_type", [checkCostList[i].shipment_no,cost_center,checkCostList[i].rate_item], "默认内容");
                         }
-                        if (_isNullOrEmpty(map.tax_rate)) {
+                        if (common.isNullOrEmpty(map.tax_rate)) {
                             //throw '根据运单['+ checkCostList[i].shipment_gid +']的费用类型['+ checkCostList[i].rate_item +']的查询不到税率，请维护参数配置'
                             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_fin1_audit.cost_center_not_find_tax_rate", [checkCostList[i].shipment_no,cost_center,checkCostList[i].rate_item], "默认内容");
                         }
@@ -660,8 +660,8 @@ actions.tm_pur_audit = function($,namespace,request,response){
             rows[i].pur_audit_user = user;
             rows[i].pur_audit_date = nowdate;
         }
-        remark = _isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
         shipment_no_list.add(rows[i].shipment_no);
     }
     if (execute_bu=="CMBU"){
@@ -756,8 +756,8 @@ actions.tm_fin_audit = function($,namespace,request,response){
             rows[i].fin_audit_user = user;
             rows[i].fin_audit_date = nowdate;
         }
-        remark = _isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = _isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
         settlement_id_list.add(rows[i].id);
     }
     if(status==1){
@@ -1549,10 +1549,10 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
         }else if(execute_bu=='TBU'){
             var cost_center_attribute=cost_center_attribute_map.get(settlement_cost.cost_center)
             var aaa=erp_type_map.get(cost_attribute_map.get(settlement_cost.rate_item).des+cost_center_attribute)
-            settlement_cost.accounting_subject=(_isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[0]);  //会计科目
-            settlement_cost.erp_cost_type = (_isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[1]);  //erp费用类型
+            settlement_cost.accounting_subject=(common.isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[0]);  //会计科目
+            settlement_cost.erp_cost_type = (common.isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[1]);  //erp费用类型
             var tax_rate =  cost_attribute_map.get(settlement_cost.rate_item).sou3;  //税率
-            tax_rate = _isNullOrEmpty(tax_rate) ? '0' : tax_rate;  //税率
+            tax_rate = common.isNullOrEmpty(tax_rate) ? '0' : tax_rate;  //税率
             if (settlement_cost.currency == 'CNY' || settlement_cost.currency == 'RMB') {
                 tax_rate = '0'
             }

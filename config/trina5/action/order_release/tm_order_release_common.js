@@ -41,11 +41,11 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
             continue;
         }
         // 2、车型/箱型、运输方式校验
-        if (_isNullOrEmpty(rows[i].equipment)) {
+        if (common.isNullOrEmpty(rows[i].equipment)) {
             error_message = error_message + '订单['+ rows[i].order_no +']的车型/箱型为空,无法确认;'
             continue;
         }
-        if (_isNullOrEmpty(rows[i].transport_mode)) {
+        if (common.isNullOrEmpty(rows[i].transport_mode)) {
             error_message = error_message + '订单['+ rows[i].order_no +']的运输方式为空，无法确认;'
             continue;
         }
@@ -58,7 +58,7 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
             update_list.add(rows[i]);
         }else if (rows[i].order_type.indexOf("国际")>=0){
             // 国际支架贸易条款非空校验
-            if (_isNullOrEmpty(rows[i].inco_term)) {
+            if (common.isNullOrEmpty(rows[i].inco_term)) {
                 //error_message = error_message + '订单['+ rows[i].order_no +']的贸易条款为空，无法确认;'
                 error_message += $.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm.inco_term_is_null", [rows[i].order_no], "默认内容");
                 continue;

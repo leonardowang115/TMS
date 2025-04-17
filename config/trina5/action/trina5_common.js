@@ -124,13 +124,13 @@ common.tm_get_cost_erp_type = function(rate_item,cost_center_attribute,cost_attr
 
     var cost_attribute =  cost_attribute_map.get(rate_item).des;  //费用类型属性
     var tax_rate =  cost_attribute_map.get(rate_item).sou3;  //税率
-    tax_rate = _isNullOrEmpty(tax_rate) ? '0' : tax_rate;  //税率
+    tax_rate = common.isNullOrEmpty(tax_rate) ? '0' : tax_rate;  //税率
     if (currency == 'CNY' || currency == 'RMB') {
         tax_rate = '0'
     }
     var aaa = erp_type_map.get(cost_attribute+cost_center_attribute);
-    var accounting_subject = (_isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[0]);  //会计科目
-    var erp_cost_type = (_isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[1]);  //erp费用类型
+    var accounting_subject = (common.isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[0]);  //会计科目
+    var erp_cost_type = (common.isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[1]);  //erp费用类型
 
     var map = common.hashMap();
     map.put("accounting_subject",accounting_subject);
@@ -148,12 +148,12 @@ common.tm_calculate_settlement_total_cost =function ($,shipment_no_list) {
         var total_basic_expenses = 0;
         var exchange_rate_map = common.hashMap();
         var tm_settlement = $.queryService.select("tm_settlement").eq("shipment_no",shipment_no).find();
-        if (_isNullOrEmpty(tm_settlement)) {
+        if (common.isNullOrEmpty(tm_settlement)) {
             //throw '根据运单号['+ shipment_no +']查询不到运单信息，请刷新后重试'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.shipment_no_no_data", [shipment_no], "默认内容");
         }else {
             var currency = tm_settlement.currency;
-            if (_isNullOrEmpty(currency)) {
+            if (common.isNullOrEmpty(currency)) {
                 //throw '根据运单号['+ shipment_no +']查询不到币种信息，请联系管理员处理'
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_expense_entry.shipment_no_no_currency", [shipment_no], "默认内容");
             }else {
@@ -170,7 +170,7 @@ common.tm_calculate_settlement_total_cost =function ($,shipment_no_list) {
                         if (!exchange_rate_map.get(costDatas[i].currency)) {
                             //查询正向汇率
                             var v_exchange_rate_p_sql = "SELECT EXCHANGE_RATE FROM (SELECT T.CURRENCY_EXCHANGE_RATE_ID, T.EFFECTIVE_DATE, T.EXCHANGE_RATE FROM TRI_TM_CURRENCY_EXCHANGE_RATE T WHERE TO_CURRENCY_GID = '"+ currency +"' AND FROM_CURRENCY_GID = '"+ costDatas[i].currency +"' AND EXCHANGE_RATE_GID = 'TRINA_DEFAULT' AND";
-                            if (!_isNullOrEmpty(tm_settlement.early_pickup_date)) {
+                            if (!common.isNullOrEmpty(tm_settlement.early_pickup_date)) {
                                 v_exchange_rate_p_sql = v_exchange_rate_p_sql + " to_date('"+ tm_settlement.early_pickup_date.toString().split('.')[0].replace('T','').replace('+08:00','') +"','yyyy-mm-dd hh24:mi:ss')";
                             }else {
                                 v_exchange_rate_p_sql = v_exchange_rate_p_sql + " sysdate";
@@ -476,21 +476,21 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     }
     content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>区域</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>OPI NO.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>shipper</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>提单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>订舱号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>箱量</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>船名航次</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>ETD</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>ETA</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起运港</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的港</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>船公司</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>提货时间</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>实际开船时间</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>驳船预计开船时间</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>驳船预计到港时间</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>驳船实际开船时间</th></tr>"
     for (var k = 0; k < data.length; k++) {
-        data[k].pi_number = _isNullOrEmpty(data[k].pi_number) ? '' : data[k].pi_number;
-        data[k].bl_no = _isNullOrEmpty(data[k].bl_no) ? '' : data[k].bl_no;
-        data[k].booking_no = _isNullOrEmpty(data[k].booking_no) ? '' : data[k].booking_no;
-        data[k].eta = _isNullOrEmpty(data[k].eta) ? '' : common.formatDateTime(common.parseDateTime(data[k].eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        data[k].etd = _isNullOrEmpty(data[k].etd) ? '' : common.formatDateTime(common.parseDateTime(data[k].etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        data[k].epo = _isNullOrEmpty(data[k].epo) ? '' : common.formatDateTime(common.parseDateTime(data[k].epo.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        data[k].epc = _isNullOrEmpty(data[k].epc) ? '' : common.formatDateTime(common.parseDateTime(data[k].epc.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        data[k].early_pickup_date = _isNullOrEmpty(data[k].early_pickup_date) ? '' : common.formatDateTime(common.parseDateTime(data[k].early_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        data[k].require_etd = _isNullOrEmpty(data[k].require_etd) ? '' : common.formatDateTime(common.parseDateTime(data[k].require_etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        data[k].require_eta = _isNullOrEmpty(data[k].require_eta) ? '' : common.formatDateTime(common.parseDateTime(data[k].require_eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].pi_number = common.isNullOrEmpty(data[k].pi_number) ? '' : data[k].pi_number;
+        data[k].bl_no = common.isNullOrEmpty(data[k].bl_no) ? '' : data[k].bl_no;
+        data[k].booking_no = common.isNullOrEmpty(data[k].booking_no) ? '' : data[k].booking_no;
+        data[k].eta = common.isNullOrEmpty(data[k].eta) ? '' : common.formatDateTime(common.parseDateTime(data[k].eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].etd = common.isNullOrEmpty(data[k].etd) ? '' : common.formatDateTime(common.parseDateTime(data[k].etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].epo = common.isNullOrEmpty(data[k].epo) ? '' : common.formatDateTime(common.parseDateTime(data[k].epo.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].epc = common.isNullOrEmpty(data[k].epc) ? '' : common.formatDateTime(common.parseDateTime(data[k].epc.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].early_pickup_date = common.isNullOrEmpty(data[k].early_pickup_date) ? '' : common.formatDateTime(common.parseDateTime(data[k].early_pickup_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].require_etd = common.isNullOrEmpty(data[k].require_etd) ? '' : common.formatDateTime(common.parseDateTime(data[k].require_etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].require_eta = common.isNullOrEmpty(data[k].require_eta) ? '' : common.formatDateTime(common.parseDateTime(data[k].require_eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
         data[k].event_date = common.formatDateTime(common.now().plusHours(8), 'yyyy-MM-dd')
-        data[k].actual_sail_time = _isNullOrEmpty(data[k].actual_sail_time) ? '' : common.formatDateTime(common.parseDateTime(data[k].actual_sail_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        data[k].f_eta = _isNullOrEmpty(data[k].f_eta) ? '' : common.formatDateTime(common.parseDateTime(data[k].f_eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        data[k].f_etd = _isNullOrEmpty(data[k].f_etd) ? '' : common.formatDateTime(common.parseDateTime(data[k].f_etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        data[k].f_atd = _isNullOrEmpty(data[k].f_atd) ? '' : common.formatDateTime(common.parseDateTime(data[k].f_atd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].actual_sail_time = common.isNullOrEmpty(data[k].actual_sail_time) ? '' : common.formatDateTime(common.parseDateTime(data[k].actual_sail_time.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].f_eta = common.isNullOrEmpty(data[k].f_eta) ? '' : common.formatDateTime(common.parseDateTime(data[k].f_eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].f_etd = common.isNullOrEmpty(data[k].f_etd) ? '' : common.formatDateTime(common.parseDateTime(data[k].f_etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        data[k].f_atd = common.isNullOrEmpty(data[k].f_atd) ? '' : common.formatDateTime(common.parseDateTime(data[k].f_atd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
 
     }
     content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].region +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].opi_number +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].new_ac_set +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].bl_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].booking_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].ctr +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].m_vsl_voy +"</td><td  style='border:0.5px solid #000000'>"+ data[0].etd  +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].eta +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].s_port +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].d_port +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].shipowner +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].early_pickup_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].actual_sail_time +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].f_etd +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].f_eta +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].f_atd +"</td></tr>";
@@ -498,7 +498,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     content = content + "<h5>谢谢！</h5></body></html>"
     // 2.3、邮箱列表
     var emailList = common.arrayList();//接收邮箱列表
-    if (!_isNullOrEmpty(serv_attribute4)) {
+    if (!common.isNullOrEmpty(serv_attribute4)) {
         var servprov_email_list = serv_attribute4.split(',');
         for (var m = 0; m < servprov_email_list.length; m++) {
             logmsg("servprov_email_list[m]=========="+servprov_email_list[m]);
@@ -711,7 +711,7 @@ common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
             logmsg("=======value_title_list[k]========" + value_title_list[k])
             logmsg("==========data[i]=========" + data[i])
             logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
-            var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            var value = common.isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
             logmsg("==========value=========" + value)
             rown_cellk.setCellValue(value);
         }
@@ -871,11 +871,11 @@ common.tmOverseaEtaChangeEmail = function($,data){
             logmsg("=======value_title_list[k]========" + value_title_list[k])
             logmsg("==========data[i]=========" + data[i])
             logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
-            var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            var value = common.isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
             logmsg("==========value=========" + value)
             // 230524 gaoyang 增加客户、起运港、目的港
             if (value_title_list[k] == 'customer' && value == '') {
-                value = _isNullOrEmpty(data[i].get("terminal_customer")) ? '' : data[i].get("terminal_customer").toString();
+                value = common.isNullOrEmpty(data[i].get("terminal_customer")) ? '' : data[i].get("terminal_customer").toString();
             }else if (value_title_list[k] == 'portofl' || value_title_list[k] == 'portofd') {
                 value = value.toString().replace('TRINA.','');
             }
@@ -895,8 +895,8 @@ common.tmOverseaEtaChangeEmail = function($,data){
 }
 // 发起订舱委托确认-自动发送邮件给货代和关务
 common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
-    var require_etd = _isNullOrEmpty(aux.require_etd) ? '' : common.getDateStr(aux.require_etd);
-    var require_eta = _isNullOrEmpty(aux.require_eta) ? '' : common.getDateStr(aux.require_eta);
+    var require_etd = common.isNullOrEmpty(aux.require_etd) ? '' : common.getDateStr(aux.require_etd);
+    var require_eta = common.isNullOrEmpty(aux.require_eta) ? '' : common.getDateStr(aux.require_eta);
     var logwireHost = common.get_preference($,'LogwireHost', '');    // 1、构造excel数据
     // 1、构造excel数据
     var ob_id_str = '';
@@ -966,24 +966,24 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
             }else {
                 user = user_map.get(data[k].update_user);
             }
-            data[k].early_pickup_date = _isNullOrEmpty(data[k].early_pickup_date) ? '' : data[k].early_pickup_date.toString().substring(0,10);
-            data[k].require_etd = _isNullOrEmpty(data[k].require_etd) ? '' : data[k].require_etd.toString().substring(0,10);
-            data[k].require_eta = _isNullOrEmpty(data[k].require_eta) ? '' : data[k].require_eta.toString().substring(0,10);
-            data[k].port_of_source_location_name = _isNullOrEmpty(data[k].port_of_source_location_name) ? '' : data[k].port_of_source_location_name;
-            data[k].port_of_dest_location_name = _isNullOrEmpty(data[k].port_of_dest_location_name) ? '' : data[k].port_of_dest_location_name;
-            data[k].customer = _isNullOrEmpty(data[k].customer) ? '' : data[k].customer;
-            data[k].booking_no = _isNullOrEmpty(data[k].booking_no) ? '' : data[k].booking_no;
-            data[k].booking_remark = _isNullOrEmpty(data[k].booking_remark) ? '' : data[k].booking_remark;
-            data[k].plan_arrange_date = _isNullOrEmpty(data[k].plan_arrange_date) ? '' : common.formatDateTime(common.parseDateTime(data[k].plan_arrange_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-            data[k].f_etd = _isNullOrEmpty(data[k].f_etd) ? '' : data[k].f_etd.toString().substring(0,10);
-            data[k].gpi_no = _isNullOrEmpty(data[k].gpi_no) ? '' : data[k].gpi_no;
-            data[k].bl_no = _isNullOrEmpty(data[k].bl_no) ? '' : data[k].bl_no;
-            data[k].destination_port_free_date = _isNullOrEmpty(data[k].destination_port_free_date) ? '' : data[k].destination_port_free_date;
-            data[k].head_terminal_customer = _isNullOrEmpty(data[k].head_terminal_customer) ? '' : data[k].head_terminal_customer;
-            data[k].CHANNEL = _isNullOrEmpty(data[k].CHANNEL) ? '' : data[k].CHANNEL;
+            data[k].early_pickup_date = common.isNullOrEmpty(data[k].early_pickup_date) ? '' : data[k].early_pickup_date.toString().substring(0,10);
+            data[k].require_etd = common.isNullOrEmpty(data[k].require_etd) ? '' : data[k].require_etd.toString().substring(0,10);
+            data[k].require_eta = common.isNullOrEmpty(data[k].require_eta) ? '' : data[k].require_eta.toString().substring(0,10);
+            data[k].port_of_source_location_name = common.isNullOrEmpty(data[k].port_of_source_location_name) ? '' : data[k].port_of_source_location_name;
+            data[k].port_of_dest_location_name = common.isNullOrEmpty(data[k].port_of_dest_location_name) ? '' : data[k].port_of_dest_location_name;
+            data[k].customer = common.isNullOrEmpty(data[k].customer) ? '' : data[k].customer;
+            data[k].booking_no = common.isNullOrEmpty(data[k].booking_no) ? '' : data[k].booking_no;
+            data[k].booking_remark = common.isNullOrEmpty(data[k].booking_remark) ? '' : data[k].booking_remark;
+            data[k].plan_arrange_date = common.isNullOrEmpty(data[k].plan_arrange_date) ? '' : common.formatDateTime(common.parseDateTime(data[k].plan_arrange_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+            data[k].f_etd = common.isNullOrEmpty(data[k].f_etd) ? '' : data[k].f_etd.toString().substring(0,10);
+            data[k].gpi_no = common.isNullOrEmpty(data[k].gpi_no) ? '' : data[k].gpi_no;
+            data[k].bl_no = common.isNullOrEmpty(data[k].bl_no) ? '' : data[k].bl_no;
+            data[k].destination_port_free_date = common.isNullOrEmpty(data[k].destination_port_free_date) ? '' : data[k].destination_port_free_date;
+            data[k].head_terminal_customer = common.isNullOrEmpty(data[k].head_terminal_customer) ? '' : data[k].head_terminal_customer;
+            data[k].CHANNEL = common.isNullOrEmpty(data[k].CHANNEL) ? '' : data[k].CHANNEL;
 
 
-            content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].region +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].gpi_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].BL_NO +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].booking_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].new_ac_set +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].carrier +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ ((_isNullOrEmpty(data[k].require_etd) && _isNullOrEmpty(data[k].require_eta)) ? '' : (data[k].require_etd +"("+ data[k].port_of_source_location_name +")/"+ data[k].require_eta+"("+ data[k].port_of_dest_location_name +")"))+"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].f_etd +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].INCO_TERM +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].destination_port_free_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ user +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].head_terminal_customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].early_pickup_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].CHANNEL +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].plan_arrange_date +"</td></tr>";
+            content = content + "<tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].region +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].gpi_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].BL_NO +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].booking_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].new_ac_set +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].carrier +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ ((common.isNullOrEmpty(data[k].require_etd) && _isNullOrEmpty(data[k].require_eta)) ? '' : (data[k].require_etd +"("+ data[k].port_of_source_location_name +")/"+ data[k].require_eta+"("+ data[k].port_of_dest_location_name +")"))+"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].f_etd +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].INCO_TERM +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].destination_port_free_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ user +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].head_terminal_customer +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].early_pickup_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].CHANNEL +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].plan_arrange_date +"</td></tr>";
         }
         content = content + "</table>"
 

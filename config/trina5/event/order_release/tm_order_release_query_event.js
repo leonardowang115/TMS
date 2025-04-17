@@ -11,7 +11,7 @@ eventHandlers.tmOrderReleaseQueryDeleteBefore = function ($, event) {
   logmsg("line==============" + line);
 
   var order_base_id = header.order_base_id;
-  if (!_isNullOrEmpty(order_base_id)) {
+  if (!common.isNullOrEmpty(order_base_id)) {
     //有对应基础订单，进行基础订单发放数量回退处理
     //1、查询运输订单对应订单明细信息
     var deleteLineDataSql = "SELECT order_base_line_id,SUM(qty) AS qty,SUM(pallets) AS pallets FROM TRI_TM_ORDER_RELEASE_LINE WHERE order_release_id = '"+ header.id +"' GROUP BY order_base_line_id";
@@ -21,7 +21,7 @@ eventHandlers.tmOrderReleaseQueryDeleteBefore = function ($, event) {
 
     for (var i = 0; i < deleteLineDataList.length; i++) {
       var oblId = deleteLineDataList[i].order_base_line_id;
-      if (!_isNullOrEmpty(oblId)) {
+      if (!common.isNullOrEmpty(oblId)) {
         //2、根据基础订单明细ID，获取所有运输订单明细的汇总情况
         var allLineDataSql = "SELECT nvl(SUM(orl.qty),0) as orl_qty, nvl(sum(orl.pallets),0) as orl_pallets FROM TRI_TM_ORDER_RELEASE_LINE orl WHERE order_base_line_id = '"+ oblId +"'";
         logmsg("allLineDataSql==============" + allLineDataSql);

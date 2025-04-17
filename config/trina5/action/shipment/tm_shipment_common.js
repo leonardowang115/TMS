@@ -747,7 +747,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
     logmsg("=======rows=======" + rows);
     var interface_list = common.arrayList();
 
-    if (_isNullOrEmpty(rows)) {
+    if (common.isNullOrEmpty(rows)) {
         //throw '系统未读取到数据，请将导入的文件和系统提供的模板保持一致，删除无用的行或列';
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.no_data");
     }
@@ -787,20 +787,20 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
 
         }
         // 车牌集装箱不能同时为空
-        if (_isNullOrEmpty(truck_no) && _isNullOrEmpty(container_no)) {
+        if (common.isNullOrEmpty(truck_no) && common.isNullOrEmpty(container_no)) {
             //msg.add("第" + (header._row_num+1) + "车牌号和集装箱号不能同时为空");
             msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.truck_container_no_both_empty", [header._row_num+1], "默认内容"));
             wrong_delivery.add(shipment_no);
             continue;
         }
-        if (_isNullOrEmpty(local_etd)) {
+        if (common.isNullOrEmpty(local_etd)) {
             //msg.add("第" + (header._row_num+1) + "预计提货时间不能为空");
             msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.local_etd_not_empty", [header._row_num+1], "默认内容"));
             wrong_delivery.add(shipment_no);
             continue;
         }
         // 1.2、司机
-        if (!_isNullOrEmpty(driver_name)) {
+        if (!common.isNullOrEmpty(driver_name)) {
             if (/\s/.test(driver_name.toString())) {
                 //msg.add("第" + (header._row_num+1) + "行的[司机姓名/驾驶证号]存在空字符，请检查内容！");
                 msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.driver_name_empty", [header._row_num+1], "默认内容"));
@@ -809,7 +809,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
             }
         }
         // 1.3、联系方式
-        if (!_isNullOrEmpty(driver_tel)) {
+        if (!common.isNullOrEmpty(driver_tel)) {
             if (/\s/.test(driver_tel.toString())) {
                 //msg.add("第" + (header._row_num+1) + "行的[手机号]存在空字符，请检查内容！");
                 msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.driver_tel_empty", [header._row_num+1], "默认内容"));
@@ -818,7 +818,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
             }
         }
         // 1.4、车牌
-        if (!_isNullOrEmpty(truck_no)) {
+        if (!common.isNullOrEmpty(truck_no)) {
             if (/\s/.test(truck_no.toString())) {
                 //msg.add("第" + (header._row_num+1) + "行的[车牌号]存在空字符，请检查内容！");
                 msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.truck_no_empty", [header._row_num+1], "默认内容"));
@@ -834,7 +834,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
 
         // 23-04-17 gaoyang 陆运调度导入更改为-派车、提空箱节点导入逻辑
         // 2、判断更新节点
-        if (!_isNullOrEmpty(truck_no) && _isNullOrEmpty(container_no)) {
+        if (!common.isNullOrEmpty(truck_no) && _isNullOrEmpty(container_no)) {
             // 有车牌无集装箱-派车
             if (check_ship_list[0].shipment_type == '3') {
                 //msg.add("第" + (header._row_num+1) + "行的运单["+ shipment_no +"]'为海运运单,不能更新公路节点");

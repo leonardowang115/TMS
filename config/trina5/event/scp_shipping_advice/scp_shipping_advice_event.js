@@ -30,7 +30,7 @@ eventHandlers.tm_scp_shipping_advice_query_insert_before = function ($, event) {
         line.shipping_advice_line_no=header.shipping_advice_refer_id + '-' + common.PrefixInteger((i+1),5);
         if (check_line_no_map[line.shipping_advice_line_no] == 1){
             var throw_map = common.hashMap();
-            if (_isNullOrEmpty(line._row_num)) {
+            if (common.isNullOrEmpty(line._row_num)) {
                 throw_map.put("_row_num",null);
             }else {
                 throw_map.put("_row_num",line._row_num + 1);
@@ -40,7 +40,7 @@ eventHandlers.tm_scp_shipping_advice_query_insert_before = function ($, event) {
             check_line_no_map.put(line.shipping_advice_line_no,1);
         }
         // 2023-01-17 gaoyang 导入前记录明细行数
-        if (!_isNullOrEmpty(line._row_num)) {
+        if (!common.isNullOrEmpty(line._row_num)) {
             if (_row_nums == null) {
                 _row_nums = (line._row_num + 1);
             }else {
@@ -89,7 +89,7 @@ eventHandlers.tm_scp_shipping_advice_query_insert_before = function ($, event) {
 }
 function throwMapLine(throw_map,msg) {
     throw_map.put("msg",msg);
-    if (!_isNullOrEmpty(throw_map._row_num)) {
+    if (!common.isNullOrEmpty(throw_map._row_num)) {
         throw throw_map;
     }else {
         throw msg
@@ -136,7 +136,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
         }
     }
     logmsg("=========line=======" + line);
-    if (_isNullOrEmpty(line._row_num)) {
+    if (common.isNullOrEmpty(line._row_num)) {
         throw_map.put("_row_num",null);
     }else {
         throw_map.put("_row_num",line._row_num + 1);

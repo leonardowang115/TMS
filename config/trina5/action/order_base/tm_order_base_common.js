@@ -403,8 +403,8 @@ actions.cancel_booking = function($,namespace, request, response) {
     // 1.2、分别发送取消邮件
     for (var key in map_by_serv) {
         var map = common.hashMap();
-        map_by_serv.get(key)[0].require_etd = _isNullOrEmpty(map_by_serv.get(key)[0].require_etd) ? map_by_serv.get(key)[0].require_etd : common.getDateStr(map_by_serv.get(key)[0].require_etd);
-        map_by_serv.get(key)[0].require_eta = _isNullOrEmpty(map_by_serv.get(key)[0].require_eta) ? map_by_serv.get(key)[0].require_eta : common.getDateStr(map_by_serv.get(key)[0].require_eta);
+        map_by_serv.get(key)[0].require_etd = common.isNullOrEmpty(map_by_serv.get(key)[0].require_etd) ? map_by_serv.get(key)[0].require_etd : common.getDateStr(map_by_serv.get(key)[0].require_etd);
+        map_by_serv.get(key)[0].require_eta = common.isNullOrEmpty(map_by_serv.get(key)[0].require_eta) ? map_by_serv.get(key)[0].require_eta : common.getDateStr(map_by_serv.get(key)[0].require_eta);
         map.put("carrier_id",map_by_serv.get(key)[0].carrier_id);
         map.put("carrier",map_by_serv.get(key)[0].carrier);
         map.put("require_etd",map_by_serv.get(key)[0].require_etd);
@@ -495,13 +495,13 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
 
 
     //23-03-15 gaoyang 增加校验-订舱提单号不能重复
-    if (!_isNullOrEmpty(changeShippingDatePanel.booking_no)) {
+    if (!common.isNullOrEmpty(changeShippingDatePanel.booking_no)) {
         var check_booking_no_list=$.queryService.select("tm_order_base").eq("booking_no",changeShippingDatePanel.booking_no).ne("id",rows[0].id).findAll("id")
         if (check_booking_no_list.size() > 0) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.booking_no_exist", [changeShippingDatePanel.booking_no], "默认内容");
         }
     }
-    if (!_isNullOrEmpty(changeShippingDatePanel.bl_no)) {
+    if (!common.isNullOrEmpty(changeShippingDatePanel.bl_no)) {
         var check_bl_no_list=$.queryService.select("tm_order_base").eq("bl_no",changeShippingDatePanel.bl_no).ne("id",rows[0].id).findAll("id")
         if (check_bl_no_list.size() > 0) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.bl_no_exist", [changeShippingDatePanel.bl_no], "默认内容");
@@ -518,7 +518,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
     var old_list=$.queryService.select("tm_order_base_query").in("id",ob_id_list).findAll()
     for (var key in update_map) {
         if (ob_id_list.size() > 1) {
-            if (!_isNullOrEmpty(update_map[key])) {
+            if (!common.isNullOrEmpty(update_map[key])) {
                 update.set(key,update_map[key]);
             }
         }else {
@@ -689,7 +689,7 @@ common.shedule_check_time_by_order=function ($,data) {
     list.add("etd")
     list.add("eta")
     for (var i = 0; i < list.length-1; i++) {
-        if(!_isNullOrEmpty(data[list[i]]) && !_isNullOrEmpty(data[list[i+1]])){
+        if(!common.isNullOrEmpty(data[list[i]]) && !common.isNullOrEmpty(data[list[i+1]])){
             if(data[list[i]].toString().substring(0,10) > data[list[i+1]].toString().substring(0,10)){
                 var para2=attribute_map[list[i+1]];
                 var args=[attribute_map[list[i]],para2];
@@ -833,13 +833,13 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
         update_map.put("booking_no",obBatchUpdatePanel.booking_no); //订舱号
         update_map.put("bl_no",obBatchUpdatePanel.bl_no); //提单号
         //增加校验-订舱提单号不能重复
-        if (!_isNullOrEmpty(obBatchUpdatePanel.booking_no)) {
+        if (!common.isNullOrEmpty(obBatchUpdatePanel.booking_no)) {
             var check_booking_no_list=$.queryService.select("tm_order_base").eq("booking_no",obBatchUpdatePanel.booking_no).ne("id",rows[0].id).findAll("id")
             if (check_booking_no_list.size() > 0) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.booking_no_exist", [obBatchUpdatePanel.booking_no], "默认内容");
             }
         }
-        if (!_isNullOrEmpty(obBatchUpdatePanel.bl_no)) {
+        if (!common.isNullOrEmpty(obBatchUpdatePanel.bl_no)) {
             var check_bl_no_list=$.queryService.select("tm_order_base").eq("bl_no",obBatchUpdatePanel.bl_no).ne("id",rows[0].id).findAll("id")
             if (check_bl_no_list.size() > 0) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.bl_no_exist", [obBatchUpdatePanel.bl_no], "默认内容");
@@ -909,7 +909,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     var old_list=$.queryService.select("tm_order_base").in("id",ob_id_list).findAll()
     for (var key in update_map) {
         if (ob_id_list.size() > 1) {
-            if (!_isNullOrEmpty(update_map[key])) {
+            if (!common.isNullOrEmpty(update_map[key])) {
                 update.set(key,update_map[key]);
                 if(key=="shipowner" || key=="shipowner_id"){
                     //更新对应订单和运单的船公司
@@ -1151,13 +1151,13 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
             throw $.getProject().getMessageSourceAccessor().getMessage("booking_confirmed_not_more_data");
         }
         //23-03-15 gaoyang 增加校验-订舱提单号不能重复
-        if (!_isNullOrEmpty(aux.booking_no)) {
+        if (!common.isNullOrEmpty(aux.booking_no)) {
             var check_booking_no_list=$.queryService.select("tm_order_base").eq("booking_no",aux.booking_no).ne("id",rows[0].id).findAll("id")
             if (check_booking_no_list.size() > 0) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.booking_no_exist", [aux.booking_no], "默认内容");
             }
         }
-        if (!_isNullOrEmpty(aux.bl_no)) {
+        if (!common.isNullOrEmpty(aux.bl_no)) {
             var check_bl_no_list=$.queryService.select("tm_order_base").eq("bl_no",aux.bl_no).ne("id",rows[0].id).findAll("id")
             if (check_bl_no_list.size() > 0) {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.bl_no_exist", [aux.bl_no], "默认内容");
@@ -1674,8 +1674,8 @@ actions.tm_update_fob = function($,namespace, request, response) {
         // 5.2.2、分别发送取消邮件
         for (var key in map_by_serv) {
             var map = common.hashMap();
-            map_by_serv.get(key)[0].require_etd = _isNullOrEmpty(map_by_serv.get(key)[0].require_etd) ? map_by_serv.get(key)[0].require_etd : common.getDateStr(map_by_serv.get(key)[0].require_etd);
-            map_by_serv.get(key)[0].require_eta = _isNullOrEmpty(map_by_serv.get(key)[0].require_eta) ? map_by_serv.get(key)[0].require_eta : common.getDateStr(map_by_serv.get(key)[0].require_eta);
+            map_by_serv.get(key)[0].require_etd = common.isNullOrEmpty(map_by_serv.get(key)[0].require_etd) ? map_by_serv.get(key)[0].require_etd : common.getDateStr(map_by_serv.get(key)[0].require_etd);
+            map_by_serv.get(key)[0].require_eta = common.isNullOrEmpty(map_by_serv.get(key)[0].require_eta) ? map_by_serv.get(key)[0].require_eta : common.getDateStr(map_by_serv.get(key)[0].require_eta);
             map.put("carrier",map_by_serv.get(key)[0].carrier);
             map.put("carrier_id",map_by_serv.get(key)[0].carrier_id);
 
@@ -2031,7 +2031,7 @@ actions.tm_back_shipment_advice_lines = function($,namespace, request, response)
 //         var msg = '';
 //         ob_id_hashSet.forEach(function (ob_id) {
 //             var ac_set = check_ob_map[ob_id].clearing_company;
-//             if (_isNullOrEmpty(ac_set)) {
+//             if (common.isNullOrEmpty(ac_set)) {
 //                 //查询已发放明细的结算公司信息
 //                 var select_acset_line_sql = "select ac_set from tri_tm_order_base_line where order_base_id = '"+ ob_id +"' and released_qty > 0 and ac_set is not null order by insert_date desc";
 //                 var select_acset_line = $.queryService.jdbcTemplate.queryForList(select_acset_line_sql);
