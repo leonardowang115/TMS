@@ -822,7 +822,7 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				fileCodeList.add(url_code);
 
 				var title = (common.isNullOrEmpty(map.customer_name)? '' : (map.customer_name + '+')) + map.bl_no + ' ' + '托运信息';
-				var content = "您好！您有以下委托书，请及时处理(处理地址:http://otm.trinasolar.com/)：\n\t";
+				var content = "您好！您有以下委托书，请及时处理(处理地址:https://otms.trinasolar.com/)：\n\t";
 				serv_emailList.forEach(function (item) {
 					// 检查承运商邮箱是否存在特殊字符
 					logmsg("===========item===========" + item);
@@ -908,7 +908,7 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				fileCodeList.add(url_code);
 
 				var title = (common.isNullOrEmpty(map.customer_name)? '' : (map.customer_name + '+')) + map.bl_no + ' ' + '托运信息';
-				var content = "您好！您有以下委托书，请及时处理(处理地址:http://otm.trinasolar.com/)：\n\t"
+				var content = "您好！您有以下委托书，请及时处理(处理地址:https://otms.trinasolar.com/)：\n\t"
 				serv_emailList.forEach(function (item) {
 					// 检查承运商邮箱是否存在特殊字符
 					logmsg("===========item===========" + item);

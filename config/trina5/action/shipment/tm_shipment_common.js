@@ -536,7 +536,10 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
     var order_base_item=common.hashMap()
     logmsg("======list为"+common.toJson(shipment_current_node_list))
 
-    var order_base_list=$.getQueryService().select("tm_order_base").eq("id",order_base_id).findAll("current_node","actual_sail_time","id","execute_bu")
+    /*var order_base_list=$.getQueryService().select("tm_order_base").eq("id",order_base_id).findAll("current_node","actual_sail_time","id","execute_bu")
+    */
+    var sql="select current_node,actual_sail_time,id,execute_bu from tri_tm_order_base where id= '"+order_base_id+"'";
+    var order_base_list=$.getQueryService().getJdbcTemplate().queryForList(sql)
     logmsg("======查到的基础订单为"+common.toJson(order_base_list))
     //更新节点对应基础订单要更新的字段map
     var update_sp_ob_map=common.hashMap()
