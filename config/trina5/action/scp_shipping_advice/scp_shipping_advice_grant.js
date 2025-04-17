@@ -706,6 +706,11 @@ function scpCreateOrderRelease($,head,line,equipment_id,equipment) {
     order_release_map.put("saler",head.saler);  //销售
     order_release_map.put("salesman_responsible_area",head.salesman_responsible_area);  //销售负责区域
     order_release_map.put("clearing_company",line.ac_set);  //账套
+    var index=common.isNullOrEmpty(line.gpi_no)?-1:line.gpi_no.indexOf("-")
+    if (index>0){
+        var ac_set=line.gpi_no.substring(0,index)
+        order_release_map.put("clearing_company",ac_set);  //账套
+    }
     order_release_map.put("arrange_date",head.arrange_date); //放货日期
     order_release_map.put("transport_mode",head.transport_mode); //运输方式
     order_release_map.put("business_type",head.business_type); //业务类型
@@ -1439,7 +1444,7 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
           }
           linesDataSplitListB.add(listb)
           last_unreleased_pallets = 0;
-          last_line.claer();
+          last_line.clear();
           continue;
         }else {
           //3.2.3、本次分组够拼一车，且有盈余，则拼车，并调整待拼车情况
@@ -1463,7 +1468,7 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
                 listb.add(lineList[j]);
                 linesDataSplitListB.add(listb)
                 last_unreleased_pallets = 0;
-                last_line.claer();
+                last_line.clear();
                 flag = true;
               }else {
                 //本行循环够拼一车，且有盈余
