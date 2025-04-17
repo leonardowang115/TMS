@@ -568,12 +568,13 @@ common.tm_common_check_or_import = function ($, row, check_map) {
     var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                              .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
         checkList.forEach(function(ck){ 
-              allCtMap.put(ck.sou1,ck.sou1)
+              allCtMap.put(ck.sou1,ck.des)
         })
         var costCenTer = allCtMap.get(row.cost_center);
         if(common.isNullOrEmpty(costCenTer)){
             throw '参数配置基础数据中, 暂无该['+row.cost_center+']成本中心, 请维护基础！'
         }
+        row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
         //查询预算号信息
        /* var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                              .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
