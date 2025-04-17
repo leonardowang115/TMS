@@ -14,15 +14,47 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
          cyNewlist.add(cy.code);
       });
     //对数据进行循环操作
+    var lineInsertL = common.arrayList();//插入数据
+    var lineUpdateL = common.arrayList();//更新数据
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
         var row=rows[i].header //头数据
         var lines=rows[i].cost.rows //明细数据  
+        logger.info("lines==="+common.toJson(row))
+        var insertMap = common.hashMap();
+        insertMap.put("rate_mark",row.rate_mark);//费率标记
+        insertMap.put("rate_type",row.rate_type);//费率类型
+        insertMap.put("execute_bu",row.execute_bu);//事业部
+        insertMap.put("rate_geo_desc",row.rate_geo_desc);//标号
+        insertMap.put("carrier_id",row.carrier_id);//承运商
+        insertMap.put("carrier_code",row.carrier_code);
+        insertMap.put("carrier",row.carrier);
+        insertMap.put("effective_date",row.effective_date);//生效时间
+        insertMap.put("expiration_date",row.expiration_date);//失效时间
+        insertMap.put("quotation_form",row.quotation_form);//报价方式
+        insertMap.put("equipment_id",row.equipment_id);//箱型
+        insertMap.put("equipment",row.equipment);
+        insertMap.put("port_of_dest_location_id",row.port_of_dest_location_id);//目的港
+        insertMap.put("port_of_dest_location_name",row.port_of_dest_location_name);
+        insertMap.put("dest_location_id",row.dest_location_id);//目的地
+        insertMap.put("dest_location_name",row.dest_location_name);
+        insertMap.put("dest_location_country",row.dest_location_country);
+        insertMap.put("dest_location_city",row.dest_location_city);
+        insertMap.put("dest_location_district",row.dest_location_district);
+        insertMap.put("rate_status",row.rate_status);//费率状态
+        insertMap.put("currency",row.currency);//总币种
+        insertMap.put("is_high_speed",row.is_high_speed);//是否高速
+        insertMap.put("is_transit",row.is_transit);//是否中转
+        insertMap.put("goods_description",row.goods_description);//货物说明
+        insertMap.put("number",row.number);//需求数量
+        insertMap.put("quotation_description",row.quotation_description);//报价说明
+        insertMap.put("remark",row.remark);//备注
+        insertMap.put("rate_name","国际目的港费用");
+
         if (new Date(row.effective_date).getTime() >= new Date(row.expiration_date).getTime()) {
             throw '生效日期不能晚于或等于失效日期'
           }   
-          var lineInsertL = common.arrayList();//插入数据
-          var lineUpdateL = common.arrayList();//更新数据
+         
           var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际目的港费用").ne("data_source","TMS4").find();
         if(rateList ==null){ 
             lines.forEach(function(aux){
@@ -35,7 +67,7 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
                     row.put("dest_trailer_per", aux.price)
                 }else if(aux.cost_type == "目的港拖车单价"){ 
                     row.put("dest_trailer_fees", aux.price)
-                }else if(aux.cost_type == "目的港单票费用"){ 
+                }else if(aux.cost_type == "目的港单票费用"){
                     row.put("dest_per_bl", aux.price)
                 }else if(aux.cost_type == "目的港单柜费用"){ 
                     row.put("dest_per_container", aux.price)
@@ -113,16 +145,17 @@ actions.tm_international_dest_port_rate_import_ac = function ($, namespace, requ
              }
              
           }) 
+            totleMap.putAll(insertMap);
             $.queryService.createUpdate("tm_basic_rate").set(totleMap).eq("id", rateList.id).update(); 
          }
-          //更新明细或者头
-          if (lineInsertL.length > 0) {
-            $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
-            }
-        if (lineUpdateL.length > 0) {
-            $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1","equipment","equipment_id");
-        }
       }
+       //更新明细或者头
+    if (lineInsertL.length > 0) {
+        $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
+     }
+    if (lineUpdateL.length > 0) {
+        $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1","equipment","equipment_id");
+    }
 }
 
 
@@ -141,16 +174,48 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
       cyList.forEach(function(cy){
          cyNewlist.add(cy.code);
       });
+      var lineInsertL = common.arrayList();//插入数据
+      var lineUpdateL = common.arrayList();//更新数据
     //对数据进行循环操作
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
         var row=rows[i].header //头数据
         var lines=rows[i].cost.rows //明细数据 
+        var insertMap = common.hashMap();
+        insertMap.put("rate_mark",row.rate_mark);//费率标记
+        insertMap.put("rate_type",row.rate_type);//费率类型
+        insertMap.put("execute_bu",row.execute_bu);//事业部
+        insertMap.put("rate_geo_desc",row.rate_geo_desc);//标号
+        insertMap.put("carrier_id",row.carrier_id);//承运商
+        insertMap.put("carrier_code",row.carrier_code);
+        insertMap.put("carrier",row.carrier);
+        insertMap.put("shipowner",row.shipowner);//船公司
+        insertMap.put("effective_date",row.effective_date);//生效时间
+        insertMap.put("expiration_date",row.expiration_date);//失效时间
+        insertMap.put("quotation_form",row.quotation_form);//报价方式
+        insertMap.put("equipment_id",row.equipment_id);//箱型
+        insertMap.put("equipment",row.equipment);
+        insertMap.put("port_of_source_location_id",row.port_of_source_location_id);//起运港
+        insertMap.put("port_of_source_location_name",row.port_of_source_location_name);
+        insertMap.put("port_of_dest_location_id",row.port_of_dest_location_id);//目的港
+        insertMap.put("port_of_dest_location_name",row.port_of_dest_location_name);
+        insertMap.put("source_location_country",row.source_location_country);//始发国
+        insertMap.put("source_location_city",row.source_location_city);
+        insertMap.put("dest_location_country",row.dest_location_country);//目的国
+        insertMap.put("dest_location_city",row.dest_location_city);
+        insertMap.put("rate_status",row.rate_status);//费率状态
+        insertMap.put("currency",row.currency);//总币种
+        insertMap.put("is_high_speed",row.is_high_speed);//是否高速
+        insertMap.put("is_transit",row.is_transit);//是否中转
+        insertMap.put("goods_description",row.goods_description);//货物说明
+        insertMap.put("number",row.number);//需求数量
+        insertMap.put("quotation_description",row.quotation_description);//报价说明
+        insertMap.put("remark",row.remark);//备注
+        insertMap.put("rate_name","国际运费(海、陆、空)");
         if (new Date(row.effective_date).getTime() >= new Date(row.expiration_date).getTime()) {
             throw '生效日期不能晚于或等于失效日期'
           }   
-          var lineInsertL = common.arrayList();//插入数据
-          var lineUpdateL = common.arrayList();//更新数据
+
           var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际运费(海、陆、空)").ne("data_source","TMS4").find();
         if(rateList ==null){ 
             lines.forEach(function(aux){
@@ -307,16 +372,17 @@ actions.tm_international_transport_rate_import_ac = function ($, namespace, requ
             }
            
           }) 
+            totleMap.putAll(insertMap);
             $.queryService.createUpdate("tm_basic_rate").set(totleMap).eq("id", rateList.id).update(); 
          }
-          //更新明细或者头
-          if (lineInsertL.length > 0) {
+      }
+        //更新明细或者头
+        if (lineInsertL.length > 0) {
             $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
             }
         if (lineUpdateL.length > 0) {
             $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1","equipment","equipment_id");
         }
-      }
 }
 
 
@@ -336,16 +402,39 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
       cyList.forEach(function(cy){
          cyNewlist.add(cy.code);
       });
+      var lineInsertL = common.arrayList();//插入数据
+      var lineUpdateL = common.arrayList();//更新数据
     //对数据进行循环操作
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
         var row=rows[i].header //头数据
         var lines=rows[i].cost.rows //明细数据  
+        var insertMap = common.hashMap();
+        insertMap.put("rate_mark",row.rate_mark);//费率标记
+        insertMap.put("rate_type",row.rate_type);//费率类型
+        insertMap.put("execute_bu",row.execute_bu);//事业部
+        insertMap.put("rate_geo_desc",row.rate_geo_desc);//标号
+        insertMap.put("effective_date",row.effective_date);//生效时间
+        insertMap.put("expiration_date",row.expiration_date);//失效时间
+        insertMap.put("quotation_form",row.quotation_form);//报价方式
+        insertMap.put("equipment_id",row.equipment_id);//箱型
+        insertMap.put("equipment",row.equipment);
+        insertMap.put("port_of_source_location_id",row.port_of_source_location_id);//起运港
+        insertMap.put("port_of_source_location_name",row.port_of_source_location_name);
+        insertMap.put("port_of_dest_location_id",row.port_of_dest_location_id);//目的港
+        insertMap.put("port_of_dest_location_name",row.port_of_dest_location_name);
+        insertMap.put("rate_status",row.rate_status);//费率状态
+        insertMap.put("currency",row.currency);//总币种
+        insertMap.put("is_high_speed",row.is_high_speed);//是否高速
+        insertMap.put("is_transit",row.is_transit);//是否中转
+        insertMap.put("goods_description",row.goods_description);//货物说明
+        insertMap.put("number",row.number);//需求数量
+        insertMap.put("quotation_description",row.quotation_description);//报价说明
+        insertMap.put("remark",row.remark);//备注
+        insertMap.put("rate_name","国际起运港港杂费");
         if (new Date(row.effective_date).getTime() >= new Date(row.expiration_date).getTime()) {
             throw '生效日期不能晚于或等于失效日期'
           }   
-          var lineInsertL = common.arrayList();//插入数据
-          var lineUpdateL = common.arrayList();//更新数据
           var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际起运港港杂费").ne("data_source","TMS4").find();
           if(rateList ==null){
                 lines.forEach(function(aux){
@@ -542,16 +631,18 @@ actions.tm_international_port_rate_search_ac = function ($, namespace, request, 
             }
            
           }) 
+            totleMap.putAll(insertMap);
             $.queryService.createUpdate("tm_basic_rate").set(totleMap).eq("id", rateList.id).update(); 
          }
-          //更新明细或者头
-          if (lineInsertL.length > 0) {
-            $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
-            }
-        if (lineUpdateL.length > 0) {
-            $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1","equipment","equipment_id");
-        }
       }
+
+     //更新明细或者头
+    if (lineInsertL.length > 0) {
+        $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
+        }
+    if (lineUpdateL.length > 0) {
+        $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1","equipment","equipment_id");
+    }
 }
 
 
@@ -571,16 +662,43 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
       cyList.forEach(function(cy){
          cyNewlist.add(cy.code);
       });
+      var lineInsertL = common.arrayList();//插入数据
+      var lineUpdateL = common.arrayList();//更新数据
     //对数据进行循环操作
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
         var row=rows[i].header //头数据
         var lines=rows[i].cost.rows //明细数据
+        var insertMap = common.hashMap();
+        insertMap.put("rate_mark",row.rate_mark);//费率标记
+        insertMap.put("rate_type",row.rate_type);//费率类型
+        insertMap.put("execute_bu",row.execute_bu);//事业部
+        insertMap.put("rate_geo_desc",row.rate_geo_desc);//标号
+        insertMap.put("carrier_id",row.carrier_id);//承运商
+        insertMap.put("carrier_code",row.carrier_code);
+        insertMap.put("carrier",row.carrier);
+        insertMap.put("effective_date",row.effective_date);//生效时间
+        insertMap.put("expiration_date",row.expiration_date);//失效时间
+        insertMap.put("quotation_form",row.quotation_form);//报价方式
+        insertMap.put("multimodal_transport",row.multimodal_transport);//多式联运
+        insertMap.put("source_location_id",row.source_location_id);//始发地
+        insertMap.put("source_location_name",row.source_location_name);
+        insertMap.put("source_location_city",row.source_location_city);
+        insertMap.put("port_of_source_location_id",row.port_of_source_location_id);//起运港
+        insertMap.put("port_of_source_location_name",row.port_of_source_location_name);
+        insertMap.put("transifer_location",row.transifer_location);//中转地
+        insertMap.put("rate_status",row.rate_status);//费率状态
+        insertMap.put("currency",row.currency);//总币种
+        insertMap.put("is_high_speed",row.is_high_speed);//是否高速
+        insertMap.put("is_transit",row.is_transit);//是否中转
+        insertMap.put("goods_description",row.goods_description);//货物说明
+        insertMap.put("number",row.number);//需求数量
+        insertMap.put("quotation_description",row.quotation_description);//报价说明
+        insertMap.put("remark",row.remark);//备注
+        insertMap.put("rate_name","国际拖车费率");
         if (new Date(row.effective_date).getTime() >= new Date(row.expiration_date).getTime()) {
             throw '生效日期不能晚于或等于失效日期'
           }   
-      var lineInsertL = common.arrayList();//插入数据
-      var lineUpdateL = common.arrayList();//更新数据
       var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国际拖车费率").ne("data_source","TMS4").find();
       if(rateList ==null){
         lines.forEach(function(aux){
@@ -879,16 +997,18 @@ actions.tm_international_trailer_rate_import_ac = function ($, namespace, reques
             }
         }
       }) 
+      totleMap.putAll(insertMap);
         $.queryService.createUpdate("tm_basic_rate").set(totleMap).eq("id", rateList.id).update(); 
      }
-      //更新明细或者头
-      if (lineInsertL.length > 0) {
-        $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
-        }
+     
+  }
+   //更新明细或者头
+   if (lineInsertL.length > 0) {
+    $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
+    }
     if (lineUpdateL.length > 0) {
         $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1");
     }
-  }
 }
 
 
@@ -907,16 +1027,47 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
       cyList.forEach(function(cy){
          cyNewlist.add(cy.code);
       });
+      var lineInsertL = common.arrayList();//插入数据
+      var lineUpdateL = common.arrayList();//更新数据
     //对数据进行循环操作
      for (var i = 0; i < rows.length; i++) {
         var totleMap = common.hashMap();
         var row=rows[i].header //头数据
         var lines=rows[i].cost.rows //明细数据
+        var insertMap = common.hashMap();
+        insertMap.put("rate_mark",row.rate_mark);//费率标记
+        insertMap.put("rate_type",row.rate_type);//费率类型
+        insertMap.put("execute_bu",row.execute_bu);//事业部
+        insertMap.put("rate_geo_desc",row.rate_geo_desc);//标号
+        insertMap.put("carrier_id",row.carrier_id);//承运商
+        insertMap.put("carrier_code",row.carrier_code);
+        insertMap.put("carrier",row.carrier);
+        insertMap.put("effective_date",row.effective_date);//生效时间
+        insertMap.put("expiration_date",row.expiration_date);//失效时间
+        insertMap.put("channel",row.channel);//销售类型
+        insertMap.put("quotation_form",row.quotation_form);//报价方式
+        insertMap.put("multimodal_transport",row.multimodal_transport);//多式联运
+        insertMap.put("source_location_id",row.source_location_id);//始发地
+        insertMap.put("source_location_name",row.source_location_name);
+        insertMap.put("source_location_city",row.source_location_city);
+        insertMap.put("source_location_district",row.source_location_district);
+        insertMap.put("dest_location_id",row.dest_location_id);//目的地
+        insertMap.put("dest_location_name",row.dest_location_name);
+        insertMap.put("dest_location_city",row.dest_location_city);
+        insertMap.put("dest_location_district",row.dest_location_district);
+        insertMap.put("transifer_location",row.transifer_location);//中转地
+        insertMap.put("rate_status",row.rate_status);//费率状态
+        insertMap.put("currency",row.currency);//总币种
+        insertMap.put("is_high_speed",row.is_high_speed);//是否高速
+        insertMap.put("is_transit",row.is_transit);//是否中转
+        insertMap.put("goods_description",row.goods_description);//货物说明
+        insertMap.put("number",row.number);//需求数量
+        insertMap.put("quotation_description",row.quotation_description);//报价说明
+        insertMap.put("remark",row.remark);//备注
+        insertMap.put("rate_name","国内陆运费率");
         if (new Date(row.effective_date).getTime() >= new Date(row.expiration_date).getTime()) {
             throw '生效日期不能晚于或等于失效日期'
           } 
-          var lineInsertL = common.arrayList();//插入数据
-          var lineUpdateL = common.arrayList();//更新数据
       var rateList = $.queryService.select("tm_basic_rate").eq("rate_mark",row.rate_mark).eq("rate_name","国内陆运费率").ne("data_source","TMS4").find();
        if(rateList ==null){
             lines.forEach(function(aux){
@@ -1287,15 +1438,16 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                 }
             }
           }) 
+          totleMap.putAll(insertMap);
             $.queryService.createUpdate("tm_basic_rate").set(totleMap).eq("id", rateList.id).update(); 
       }
-      //更新明细或者头
-      if (lineInsertL.length > 0) {
-          $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
-      }
-      if (lineUpdateL.length > 0) {
-          $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1");
-      }
  }
+     //更新明细或者头
+     if (lineInsertL.length > 0) {
+        $.queryService.batchInsert("tm_basic_line_rate",lineInsertL);
+    }
+    if (lineUpdateL.length > 0) {
+        $.queryService.batchUpdate("tm_basic_line_rate",lineUpdateL, "price","currency","custom_arg1");
+    }
   
 }
