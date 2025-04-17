@@ -201,11 +201,13 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         //更新完费率后备用
                         var lw_insert_user = shipment_num[0].insert_user
                         var podno_num;
-                        if(common.isNullOrEmpty(wms_unique_id)){
-                            podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
-                        }else{
-                            podno_num = $.queryService.select("tm_lw_pod").eq("wms_unique_id", wms_unique_id).findAll();
-                        }
+                        //pod表不以唯一标识字段作为唯一性校验，直接使用pod字段
+                        // if(common.isNullOrEmpty(wms_unique_id)){
+                        //     podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
+                        // }else{
+                        //     podno_num = $.queryService.select("tm_lw_pod").eq("wms_unique_id", wms_unique_id).findAll();
+                        // }
+                        podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
                         logmsg("========查询的pod数量为============"+podno_num.size())
                         if (podno_num.size() == 0) {
                             var lw_pod_t = common.hashMap();
@@ -271,6 +273,33 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                         .set("qty",qty+shipment_num[0].qty)
                                         .update();
                                 }
+                            }else {
+                              //国内业务更新运单上的-总托数、总片数、总功率字段
+                              var sm_loadbox = $.queryService.select("tm_shipment_loadbox")
+                                  .eq("shipment_no", shipment_no)
+                                  .ne("lot_no", lot_no)
+                                  .findAll()
+                              if (sm_loadbox.length == 0) {
+                                  /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = " + pkgs +
+                                       ", TOTAL_ITEM_PACKAGE_COUNT = " + qty +
+                                       " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
+                                  $.queryService.createUpdate("tm_shipment")
+                                      .eq("shipment_no",shipment_no)
+                                      .set("total_outbound_pallets",pkgs)
+                                      .set("total_outbound_qty",qty)
+                                      .set("total_outbound_power",power)
+                                      .update();
+                              } else {
+                                  /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = TOTAL_SHIP_UNIT_COUNT +" + pkgs +
+                                       ", TOTAL_ITEM_PACKAGE_COUNT = TOTAL_ITEM_PACKAGE_COUNT +" + qty +
+                                       " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
+                                  $.queryService.createUpdate("tm_shipment")
+                                      .eq("shipment_no",shipment_no)
+                                      .set("total_outbound_pallets",pkgs+shipment_num[0].total_outbound_pallets)
+                                      .set("total_outbound_qty",qty+shipment_num[0].total_outbound_qty)
+                                      .set("total_outbound_power",power+shipment_num[0].total_outbound_power)
+                                      .update();
+                              }
                             }
                         }
 
@@ -432,11 +461,13 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         //更新完费率后备用
                         var lw_insert_user = shipment_num[0].insert_user
                         var podno_num;
-                        if(common.isNullOrEmpty(wms_unique_id)){
-                            podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
-                        }else{
-                            podno_num = $.queryService.select("tm_lw_pod").eq("wms_unique_id", wms_unique_id).findAll();
-                        }
+                        //pod表不以唯一标识字段作为唯一性校验，直接使用pod字段
+                        // if(common.isNullOrEmpty(wms_unique_id)){
+                        //     podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
+                        // }else{
+                        //     podno_num = $.queryService.select("tm_lw_pod").eq("wms_unique_id", wms_unique_id).findAll();
+                        // }
+                        podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", pod_no).findAll();
                         logmsg("========查询的pod数量为============"+podno_num.size())
                         if (podno_num.size() == 0) {
                             var lw_pod_t = common.hashMap();
@@ -505,6 +536,33 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                         .set("qty",qty+shipment_num[0].qty)
                                         .update();
                                 }
+                            }else {
+                              //国内业务更新运单上的-总托数、总片数、总功率字段
+                              var sm_loadbox = $.queryService.select("tm_shipment_loadbox")
+                                  .eq("shipment_no", shipment_no)
+                                  .ne("lot_no", lot_no)
+                                  .findAll()
+                              if (sm_loadbox.length == 0) {
+                                  /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = " + pkgs +
+                                       ", TOTAL_ITEM_PACKAGE_COUNT = " + qty +
+                                       " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
+                                  $.queryService.createUpdate("tm_shipment")
+                                      .eq("shipment_no",shipment_no)
+                                      .set("total_outbound_pallets",pkgs)
+                                      .set("total_outbound_qty",qty)
+                                      .set("total_outbound_power",power)
+                                      .update();
+                              } else {
+                                  /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = TOTAL_SHIP_UNIT_COUNT +" + pkgs +
+                                       ", TOTAL_ITEM_PACKAGE_COUNT = TOTAL_ITEM_PACKAGE_COUNT +" + qty +
+                                       " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
+                                  $.queryService.createUpdate("tm_shipment")
+                                      .eq("shipment_no",shipment_no)
+                                      .set("total_outbound_pallets",pkgs+shipment_num[0].total_outbound_pallets)
+                                      .set("total_outbound_qty",qty+shipment_num[0].total_outbound_qty)
+                                      .set("total_outbound_power",power+shipment_num[0].total_outbound_power)
+                                      .update();
+                              }
                             }
                         }
                     } else {
@@ -515,11 +573,13 @@ actions.wmstms_action = function($, namespace, request, respones) {
                 }
             } else if (bill_type == '自提') {
                 var podno_num;
-                if(common.isNullOrEmpty(wms_unique_id)){
-                    podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", request.body.selectedRows[i].header.pod_no).findAll();
-                }else{
-                    podno_num = $.queryService.select("tm_lw_pod").eq("wms_unique_id", wms_unique_id).findAll();
-                }
+                //自提业务POD数据，不使用唯一标识
+                // if(common.isNullOrEmpty(wms_unique_id)){
+                //     podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", request.body.selectedRows[i].header.pod_no).findAll();
+                // }else{
+                //     podno_num = $.queryService.select("tm_lw_pod").eq("wms_unique_id", wms_unique_id).findAll();
+                // }
+                podno_num = $.queryService.select("tm_lw_pod").eq("pod_no", request.body.selectedRows[i].header.pod_no).findAll();
                 if (podno_num.size() == 0) {
                     var lw_pod_t = common.hashMap();
                     lw_pod_t.put("pod_no", request.body.selectedRows[i].header.pod_no);
