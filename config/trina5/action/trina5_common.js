@@ -1060,6 +1060,19 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         }
 
         logmsg("最后的emailList=========="+emailList);
+        var sets = new java.util.HashSet();
+        for (var kkk = 0; kkk < emailList.length; kkk++) {
+          if (!common.isNullOrEmpty(emailList[kkk])) {
+            var emailSplitList = emailList[i].toString().split(',');
+            for (var nnn = 0; nnn < emailSplitList.length; nnn++) {
+              sets.add(emailSplitList[nnn]);
+            }
+          }
+        }
+        var emailFinalList = common.isNullOrEmpty();
+        sets.forEach(function (set) {
+          emailFinalList.add(set);
+        })
 
         var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
         //var fileName = "订舱委托("+ aux.carrier +").xls"
@@ -1071,14 +1084,14 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         var email_log_map=common.hashMap()
         email_log_map.put("email_type","生成订舱委托")
         email_log_map.put("email_from","mail.trinasolar.com")
-        email_log_map.put("email_to",emailList)
+        email_log_map.put("email_to",emailFinalList)
         email_log_map.put("email_title",title)
         email_log_map.put("email_text",content)
         email_log_map.put("insert_user",$.userName)
         $.queryService.insert("tm_email_log",email_log_map);
         /*var email_list=common.arrayList()
         email_list.add('dade.dong@greaconsulting.com')*/
-        messageEmailService.send(title, content, emailList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     }
 
 }
