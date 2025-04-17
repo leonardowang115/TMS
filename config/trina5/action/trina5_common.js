@@ -1709,7 +1709,7 @@ common.getFinalEmailList = function(emailList){
       }
     }
   }
-  var emailFinalList = common.isNullOrEmpty();
+  var emailFinalList = common.arrayList();
   sets.forEach(function (set) {
     emailFinalList.add(set);
   })
