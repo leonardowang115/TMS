@@ -567,11 +567,15 @@ common.tm_common_check_or_import = function ($, row, check_map) {
       //查询枚举进行赋值成本中心map
     var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                              .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
-        checkList.forEach(function(ck){    
-              allCtMap.put(ck.sou1,ck.des)
+        checkList.forEach(function(ck){ 
+              allCtMap.put(ck.sou1,ck.sou1)
         })
+        var costCenTer = allCtMap.get(row.cost_center);
+        if(common.isNullOrEmpty(costCenTer)){
+            throw '参数配置基础数据中, 暂无该['+row.cost_center+']成本中心, 请维护基础！'
+        }
         //查询预算号信息
-        var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+       /* var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                              .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
         budgetNumber.forEach(function(bm){    
              if(bm.sou1!=null) {
@@ -586,8 +590,9 @@ common.tm_common_check_or_import = function ($, row, check_map) {
         dtCenter.forEach(function(dt){    
               dtMap.put(dt.sou1,dt.des);
         }) 
-     common.create_import_center_or_budget($, row, checkList, allCtMap, bmMap, dtMap)
-
+    common.create_import_center_or_budget($, row, checkList, allCtMap, bmMap, dtMap)
+    */
+    
     //承运商
     if (!common.isNullOrEmpty(row.carrier)) {
         var check_list = common.arrayList();
