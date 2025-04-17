@@ -1,33 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_order_pod_search_for_carrier" title="国内回单管理" titleCode="layout.tm_cmbu_order_pod_search_for_carrier" use="lw-search-layout" pageLayout="tm_order_pod_page_for_carrier" query="tm_cmbu_order_pod_query" keyFields="pod_no,shipment_no">
+<layout name="tm_cmbu_order_pod_search_for_carrier" title="国内回单管理" titleCode="layout.tm_cmbu_order_pod_search_for_carrier" use="lw-search-layout" pageLayout="tm_order_pod_page_for_carrier" query="tm_cmbu_order_pod_query" keyFields="pod_no,shipment_no,sp__bl_no">
     <dataset name="tm_cmbu_order_pod_search_for_carrier" query="tm_cmbu_order_pod_query">
         <restriction sp__order_type.in.1="!var a='国内组件,国内设备,国内料件,国内杂项';a" />
         <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
-        <!--
-                <button title="POD上传" use="lw-button" event="action" action="tm_upload_pod_file" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true" permission="upload_pod_file" afterActionEvents="tm_cmbu_order_pod_search_for_carrier.refresh">
-                    <attribute name="enabledJs">
-                        <![CDATA[
-                                  var ena = true;
-                                  var rows = $$.tm_cmbu_order_pod_search_for_carrier.selection;
-                                  if(rows.length <= 0){
-                                      ena = false;
-                                  }else{
-                                      rows.forEach(function(row){
-                                          if(row.pod_status != 'uploaded' && row.pod_status != 'unuploaded' && row.pod_status != 'returned'){
-                                              ena = false;
-                                          }
-                                      })
-                                  }
-                                  ena;
-                        ]]>
-                    </attribute>
-                    <lw-form>
-                        <field name="pod_file" title="文件" titleCode="" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
-                    </lw-form>
-                </button>
-        -->
         <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_cmbu_order_pod_search_for_carrier.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -114,6 +91,7 @@
     </lw-quick-filter-form>
     <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="true" enableSelectAll="true">
         <field name="pod_no" title="回单号" titleCode="layout.tm_cmbu_order_pod_search_for_carrier.field.pod_no" use="lw-list-label" width="160"/>
+        <field name="sp__bl_no" title="委托书号" titleCode="layout.tm_cmbu_order_pod_search_for_carrier.field.sp__bl_no" use="lw-list-label" width="120"/>
         <field name="pod_type_label" title="回单类型" titleCode="layout.tm_cmbu_order_pod_search_for_carrier.field.pod_type_label" use="lw-list-label" width="70" />
         <field name="servprov_name" title="承运商" titleCode="layout.tm_cmbu_order_pod_search_for_carrier.field.servprov_name" use="lw-list-label"   required="true" width="80" />
         <field name="source_location_name" title="起运地" titleCode="layout.tm_cmbu_order_pod_search_for_carrier.field.source_location_name" use="lw-list-label"   required="true" width="100" />
