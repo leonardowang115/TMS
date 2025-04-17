@@ -545,8 +545,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
                 if(common.isNullOrEmpty(wms_unique_id)){
                     weiyibiaoshi = wmsno + '-' + lotNo + '-' + so_line;
                 }else{
-                    weiyibiaoshi =wms_unique_id
+                    weiyibiaoshi =wms_unique_id + '+++' + wmsno + '-' + lotNo + '-' + so_line;
                 }
+                logmsg("======weiyibiaoshi=======" + weiyibiaoshi);
                 logmsg("======overSeaGroupMap=======" + overSeaGroupMap);
                 if (common.isNullOrEmpty(overSeaGroupMap.get(weiyibiaoshi))) {
                     var list = common.arrayList();
@@ -575,7 +576,20 @@ actions.wmstms_action = function($, namespace, request, respones) {
     try {
         for (var key in overSeaGroupMap) {
             var groupList = overSeaGroupMap.get(key);
-            var splitKeyList = key.toString().split('-');
+            logmsg("======key=======" + key);
+            var checkWmsUniqueIdList = key.toString().split('+++');
+            var splitKeyList = common.arrayList();
+            var wms_unique_id = '';
+
+            if (checkWmsUniqueIdList.length >= 2) {
+              splitKeyList = checkWmsUniqueIdList[length-1].toString().split('-');
+              wms_unique_id = checkWmsUniqueIdList[length-2];
+            }else {
+              splitKeyList = key.toString().split('-');
+            }
+            logmsg("======wms_unique_id===2====" + wms_unique_id);
+            logmsg("======splitKeyList===2====" + splitKeyList);
+
             if (splitKeyList.length >= 3) {
                 //构造汇总数据
                 var insert_map = common.hashMap();
@@ -585,7 +599,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                 var so_line =key.substring(key.lastIndexOf('-')+1,key.length);// splitKeyList[2];
                 var lotNo_num;
                 var lotLine_num;
-                if(common.isNullOrEmpty(wms_unique_id)){
+                if(wms_unique_id == ''){
                     lotNo_num = $.queryService.select("tm_shipment_loadbox").eq("lot_no", lot_no).eq("pod_no", pod_no).eq("so_line",so_line).findAll();
                     lotLine_num = $.queryService.select("tm_lw_pod_lotline").eq("lot_no", lot_no).eq("pod_no", pod_no).eq("so_line",so_line).findAll();
                 }else{
