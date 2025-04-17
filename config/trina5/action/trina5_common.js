@@ -1530,9 +1530,9 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
-   /* var email_list=common.arrayList()
-    email_list.add('dade.dong@greaconsulting.com')*/
-    messageEmailService.send(title, content, emailList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    var email_list=common.arrayList()
+    email_list.add('719603766@qq.com')
+    messageEmailService.send(title, content, email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
 }
 //导入件毛体-发送邮件
 common.tmUpdateJmtSendEmailToGuAndWorkGroup = function($,rows,ob_line_list){
