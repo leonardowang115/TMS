@@ -1097,7 +1097,8 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
         }else if (!common.isNullOrEmpty(line.dest_location_province)) {
           provinceCityDataMap = common.checkProvince($,line.dest_location_province);
         }
-        if (item.sales_area=='CHN' || item.sales_area=='CHINA'){
+        // if (item.sales_area=='CHN' || item.sales_area=='CHINA'){
+        if (item.order_type='国内组件'){
             if (common.isNullOrEmpty(line.dest_contact_name) || common.isNullOrEmpty(line.dest_contact_tel) || common.isNullOrEmpty(line.dest_location_province) || common.isNullOrEmpty(line.dest_location_city) || common.isNullOrEmpty(line.dest_location_detail)){
                 throw  "国内订单:签收人/联系方式/收货省份/收货城市/收货联系地址都不能为空！"
             }
@@ -1424,7 +1425,7 @@ function createShippingAdviceMap($,item) {
   map.put("business_type",item.business_type);//业务类型
   map.put("log_work_group",item.log_work_group);//物流工作组
   map.put("sales_area",item.sales_area);//销售区域
-  map.put("area_sub_no",item.area_sub_no);//区域细分
+  map.put("area_sub_no",common.isNullOrEmpty(item.area_sub_no)?null:item.area_sub_no);//区域细分
   map.put("power",common.isNullOrEmpty(item.power) ? 0 : item.power);//总功率
   map.put("total_mw",common.isNullOrEmpty(item.total_mw) ? 0 : item.total_mw);//总兆瓦
   map.put("free_qty",common.isNullOrEmpty(item.free_qty) ? 0 : item.free_qty);//免费片数
@@ -1488,6 +1489,8 @@ function createShippingAdviceLinesMap($,lines_date,shipping_advice_refer_id,regi
     map.put("pcs_source", common.isNullOrEmpty(line.pcs_source)?null:line.pcs_source); //片源
     map.put("remark", common.isNullOrEmpty(line.remark)?null:line.remark);
     map.put("inbound_pi", common.isNullOrEmpty(line.inbound_pi)?null:line.inbound_pi);
+    map.put("dest_contact_name", common.isNullOrEmpty(line.dest_contact_name)?null:line.dest_contact_name);
+    map.put("dest_contact_tel", common.isNullOrEmpty(line.dest_contact_tel)?null:line.dest_contact_tel);
     map.put("dest_location_province", common.isNullOrEmpty(line.dest_location_province)?null:line.dest_location_province);
     map.put("dest_location_city", common.isNullOrEmpty(line.dest_location_city)?null:line.dest_location_city);
     map.put("dest_location_district", common.isNullOrEmpty(line.dest_location_district)?null:line.dest_location_district);
