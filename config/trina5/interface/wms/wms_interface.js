@@ -1411,7 +1411,7 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
         // 构造邮件
         // 1、标题
         var title="库区更新邮件";
-        if (otmHost.indexOf('otm.trinasolar')<0) {
+        if (common.isNullOrEmptyNew(logwireHost) || logwireHost.indexOf('172')>=0) {
             title="库区更新邮件(测试)";
         }
         // 2.2、正文
