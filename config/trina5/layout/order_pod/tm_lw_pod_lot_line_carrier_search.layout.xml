@@ -87,48 +87,6 @@
                 <field name="file" use="lw-upload-file" title="Excel文件" titleCode="model.lw_pod_lotline.image_group" height="80" ignoreNameCheck="true" multiple="true"/>
             </form>
         </button>
-
-        <button title="View POD Picture"  titleCode="button.podLotLineBatchViewPdf" use="lw-button" dialogSize="small" afterActionEvents="tm_lw_pod_lot_line_carrier_search.refresh">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows = $$.tm_lw_pod_lot_line_carrier_search.selection;
-                  if(rows.length <= 0){
-                    ena = false;
-                  }else{
-                    rows.forEach(function(row){
-                      if(row.image_group == '' || row.pod_status == null || row.pod_status == undefined){
-                        ena = false;
-                      }
-                    })
-                  }
-                  ena;
-                ]]>
-            </attribute>
-            <attribute name="onClickJs">
-              <![CDATA[
-                var rows = $$.tm_lw_pod_lot_line_carrier_search.selection;
-                console.log('rows-----------',rows)
-                var href = window.location.href;
-                console.log('href-----------',href)
-                var host = 'http://otmlw.trinasolar.com/api/doc/get/';
-                if (href.indexOf('otmlw.trinasolar')<0) {
-                  host = 'http://otmlwuat.trinasolar.com/api/doc/get/';
-                }
-                rows.forEach(function(row){
-                  var image_group = row.image_group;
-                  if(image_group != null && image_group != '' && image_group != undefined){
-                    var file_list = image_group.split('|');
-                    for (var i = 0; i < file_list.length; i++) {
-                      var url = host + file_list[i].split("=")[1];
-                      console.log('url-----------',url)
-                      window.open(url)
-                    }
-                  }
-                })
-              ]]>
-            </attribute>
-        </button>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="Create Date" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
