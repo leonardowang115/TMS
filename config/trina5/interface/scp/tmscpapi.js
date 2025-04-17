@@ -807,10 +807,16 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
     }else{
       item.order_type='国际组件'
       item.business_type='销售业务'
+      
       if (item.sales_area.indexOf("RMA")>=0){
           item.business_type='RMA业务'
           if (common.isNullOrEmpty(item.area_sub_no)){
             throw '区域细分字段必填'
+          }else {
+            item.area_sub_no = item.area_sub_no.toString().replaceAll('[RMA]','')
+            if (item.area_sub_no == 'CHN' || item.area_sub_no=='CHINA') {
+              item.order_type='国内组件'
+            }
           }
       }else{
           item.business_type='销售业务'
