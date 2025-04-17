@@ -274,6 +274,7 @@
         <field use="lw-list-label" width="150" name="pi_number" title="合同PI" titleCode="layout.tm_scp_shipping_advice_search_head.field.pi_number"/>
         <field use="lw-list-label" width="90" name="create_date" title="通知创建日期" titleCode="layout.tm_scp_shipping_advice_search_head.field.create_date" type="date"/>
         <field use="lw-list-label" width="120" name="sales_area" title="销售区域" titleCode="layout.tm_scp_shipping_advice_search_head.field.sales_area"/>
+        <field use="lw-list-label" width="120" name="area_sub_no" title="区域细分" titleCode="layout.tm_scp_shipping_advice_search_head.field.area_sub_no"/>
         <field use="lw-list-label" width="120" name="salesman_responsible_area" title="销售员负责区域" titleCode="layout.tm_scp_shipping_advice_search_head.field.salesman_responsible_area"/>
         <field use="lw-list-label" width="150" name="customer" title="客户名称" titleCode="layout.tm_scp_shipping_advice_search_head.field.customer"/>
         <field use="lw-list-label" width="150" name="terminal_customer" title="终端客户" titleCode="layout.tm_scp_shipping_advice_search_head.field.terminal_customer"/>
