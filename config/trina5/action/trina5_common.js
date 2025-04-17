@@ -1704,7 +1704,7 @@ common.getFinalEmailList = function(emailList){
   var sets = new java.util.HashSet();
   for (var kkk = 0; kkk < emailList.length; kkk++) {
     if (!common.isNullOrEmpty(emailList[kkk])) {
-      var emailSplitList = emailList[i].toString().split(',');
+      var emailSplitList = emailList[kkk].toString().split(',');
       for (var nnn = 0; nnn < emailSplitList.length; nnn++) {
         sets.add(emailSplitList[nnn]);
       }
