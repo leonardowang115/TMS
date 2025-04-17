@@ -234,7 +234,7 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
       for (var j = 0; j < rateCostBillList.length; j++) {
         //a、获取计费结果信息
         var bill_rate_item_code = rateCostBillList[j].rate_item;//费用名称
-        var price = rateCostBillList[j].price;  //计费价格
+        var price = common.isNullOrEmpty(rateCostBillList[j].amount) ? rateCostBillList[j].price : rateCostBillList[j].amount;  //计费价格
         var rate_pricing = rateCostBillList[j].rate_pricing;  //费率ID
         // logmsg("======rate_pricing=========" + rate_pricing)
 
