@@ -80,6 +80,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
             shipping_advice_map.qty=shipping_advice_line_list[0].total_qty
             shipping_advice_map.ctr=shipping_advice_line_list[0].ctr
             //$.queryService.insert("shipping_advice", shipping_advice_map);
+            var head_destination_port_id = '';
             var head_destination_port = '';
             var head_customer_inco_term = '';
             var head_inco_term = '';
@@ -807,7 +808,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
     }else{
       item.order_type='国际组件'
       item.business_type='销售业务'
-      
+
       if (item.sales_area.indexOf("RMA")>=0){
           item.business_type='RMA业务'
           if (common.isNullOrEmpty(item.area_sub_no)){
