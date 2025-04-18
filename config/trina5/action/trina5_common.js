@@ -1787,7 +1787,7 @@ actions.re_send_email = function($,namespace, request, response) {
         sets.forEach(function (set) {
             emailFinalList.add(set);
         })
-        messageEmailService.send(row.email_title, row.email_text,email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码*/
+        messageEmailService.send(row.email_title, row.email_text,emailFinalList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码*/
     }
     response.code = 'none';
     response.message = '操作成功'
