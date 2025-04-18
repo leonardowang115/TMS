@@ -52,6 +52,10 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
     if(split_files.length>1){
         for (var i = 0; i < split_files.length; i++) {
             var name_code_list=split_files[i].split("=")
+            //校验文件不能带=号
+            if (name_code_list.length > 2) {
+              throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify1"))
+            }
             file_name+=pre_name+"_"+(parseInt(image_count)+(i+1))+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]+"|"
             $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+(parseInt(image_count)+(i+1))+"."+name_code_list[0].split(".")[1]).update()
         }
@@ -59,6 +63,10 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
         logmsg("===多file_name为"+file_name)
     }else{
         var name_code_list=file.split("=")
+        //校验文件不能带=号
+        if (name_code_list.length > 2) {
+          throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify1"))
+        }
         file_name=pre_name+"_"+(parseInt(image_count)+split_files.length)+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]
         $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+(parseInt(image_count)+split_files.length)+"."+name_code_list[0].split(".")[1]).update()
         logmsg("===file_name为"+file_name)
