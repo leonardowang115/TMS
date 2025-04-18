@@ -158,7 +158,9 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 shipment_id_list.add(shipment_list[i].id);
                 if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched'){
                     //更新节点为派车或者已提空箱时候其他段运单信息也进行同步
-                    common.sync_other_all_lane_shipment_info($,shipment_list[i].shipment_no,update_map)
+                    if(shipment_list[i].order_type && shipment_list[i].order_type.indexOf("国际")>=0){
+                        common.sync_other_all_lane_shipment_info($,shipment_list[i].shipment_no,update_map)
+                    }
                 }
             }
             //更新节点为派车或者已提空箱,记录更新日志
