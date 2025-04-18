@@ -4908,6 +4908,7 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.no_data");
     }
     var ob_no_list=common.arrayList()
+    var ob_no_set_list=new java.util.HashSet();
     var ob_line_list=common.arrayList()
     for (var i = 0; i < rows.length; i++) {
         var header = rows[i].header;
@@ -4921,12 +4922,63 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
             .set("volume",volume)
             .update()
         //添加基础订单号
-        ob_no_list.add(order_base_line_no.split("-")[0])
+        ob_no_set_list.add(order_base_line_no.split("-")[0])
         ob_line_list.add(header)
     }
+    ob_no_set_list.forEach(function (ob){
+        ob_no_list.add(ob)
+    })
     //修改
-    var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll()
-    common.tmUpdateJmtSendEmailToGuAndWorkGroup($,ob_list,ob_line_list)
+    var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id")
+    //重新计算基础订单上的总重量体积
+    common.calculateOrderBaseWeightVolume($,ob_list)
+    //触发接口
+    var satis_ob_list=$.queryService.select("tm_shipment").in("order_base_no",ob_no_list).findAll("order_base_no")
+    if(satis_ob_list.size()>0){
+        ob_no_list.clear()
+        satis_ob_list.forEach(function (satis){
+            ob_no_list.add(satis.order_base_no)
+        })
+    }
+    if(ob_no_list.size()>0){
+        //表示已经生成运单,可以报关同步
+        var push_ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll()
+        push_ob_list.forEach(function (row) {
+            var list=common.arrayList()
+            //校验必填项
+            var necessary=tm_check_customs_declaration_info($,row)
+            var flag=true
+            if (!common.isNullOrEmpty(necessary)){
+                flag=false
+            }
+            //校验是否有运单并且生成费用
+            list.add(row)
+            try {
+                if (flag){
+                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                    //调用报关信息同步接口
+                    var result=adapterProtocolService.outputs(null, "blInformationSync", list);
+                    if(JSON.parse(result).Success==false){
+                        //报关同步成功可以发送邮件
+
+                    }else{
+                        //报关同步成功可以发送邮件
+                        var updateMjtPanel=common.hashMap()
+                        updateMjtPanel.put("total_count",row.total_count)
+                        updateMjtPanel.put("total_weight",row.total_weight)
+                        updateMjtPanel.put("jmt_file",row.jmt_file)
+                        updateMjtPanel.put("total_volume",row.total_volume)
+                        common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,null,row.push_cms,true,null,null)
+                    }
+                }
+            } catch (e) {
+                logmsg("====导入件毛体报关同步报错为"+e)
+            }
+        })
+
+    }
+    //common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,remark)
+
     // 返回信息
     if (wrong_delivery.length <= 0) {
         response.code = 'none';
@@ -5016,4 +5068,32 @@ common.tmObSeaCheckToReleaseESbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     var returnMap = common.hashMap()
     returnMap.put("cost_center",cost_center)
     return returnMap;
+}
+//重新计算基础订单上的总重量体积
+common.calculateOrderBaseWeightVolume=function ($,ob_list){
+    var ob_id_list=common.arrayList()
+    if(ob_list.size()>0){
+        ob_list.forEach(function (ob_item){
+            ob_id_list.add(ob_item.id)
+        })
+        var obl_list= $.queryService.select("tm_order_base_line").in("order_base_id",ob_id_list).findAll("net_weight","volume","order_base_id")
+        logmsg("=====基础订单明细为"+common.toJson(obl_list))
+        var ob_map = obl_list.stream().collect(Collectors.groupingBy(function (item) {
+            return item.order_base_id==null?"":item.order_base_id
+        }));
+        ob_map.forEach(function (key,list){
+            logmsg("====分组的key为"+key)
+            //根据基础订单号分组,统计总重量总体积
+            var total_weight=0
+            var total_volume=0
+            list.forEach(function (item1){
+                total_weight+=common.isNullOrEmptyNew(item1.net_weight)?0:parseFloat(item1.net_weight)
+                total_volume+=common.isNullOrEmptyNew(item1.net_weight)?0:parseFloat(item1.volume)
+            })
+            $.queryService.createUpdate("tm_order_base").eq("id",key)
+                .set("total_weight",total_weight)
+                .set("total_volume",total_volume)
+                .update()
+        })
+    }
 }
