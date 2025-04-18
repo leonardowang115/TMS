@@ -1098,7 +1098,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
           provinceCityDataMap = common.checkProvince($,line.dest_location_province);
         }
         // if (item.sales_area=='CHN' || item.sales_area=='CHINA'){
-        if (item.order_type='国内组件'){
+        if (item.order_type=='国内组件'){
             if (common.isNullOrEmpty(line.dest_contact_name) || common.isNullOrEmpty(line.dest_contact_tel) || common.isNullOrEmpty(line.dest_location_province) || common.isNullOrEmpty(line.dest_location_city) || common.isNullOrEmpty(line.dest_location_detail)){
                 throw  "国内订单:签收人/联系方式/收货省份/收货城市/收货联系地址都不能为空！"
             }
