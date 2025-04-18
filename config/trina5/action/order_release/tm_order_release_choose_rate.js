@@ -2379,7 +2379,7 @@ common.get_other_rate=function ($,current_basic_rate,order_release){
 common.set_other_rate=function ($,current_basic_rate,order_release_id_list){
     var or_list=$.queryService.select("tm_order_release").in("id",order_release_id_list).findAll("early_pickup_date","m_etd","m_eta")
     var order_release=or_list[0]
-    if(current_basic_rate.rate_name='国际拖车费率'){
+    if(current_basic_rate.rate_name=='国际拖车费率'){
         //国际拖车查询
         var local_rate_list=$.queryService.select("tm_local_charge_basic_rate_query")
             .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
@@ -2428,7 +2428,7 @@ common.set_other_rate=function ($,current_basic_rate,order_release_id_list){
                 .set("abroad_carrier_id", ocean_dest_rate_list[0].carrier_id)
                 .update()
         }
-    }else if(current_basic_rate.rate_name='国际运费(海陆空)'){
+    }else if(current_basic_rate.rate_name=='国际运费(海、陆、空)'){
         var tralier_rate_list=$.queryService.select("tm_tralier_basic_rate_query")
             .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
             .eq("carrier_id",current_basic_rate.carrier_id)
@@ -2475,7 +2475,7 @@ common.set_other_rate=function ($,current_basic_rate,order_release_id_list){
                 .set("abroad_carrier_id", ocean_dest_rate_list[0].carrier_id)
                 .update()
         }
-    }else if(current_basic_rate.rate_name='国际目的港费用'){
+    }else if(current_basic_rate.rate_name=='国际目的港费用'){
         var tralier_rate_list=$.queryService.select("tm_tralier_basic_rate_query")
             .eq("rate_geo_desc",current_basic_rate.rate_geo_desc)
             .eq("carrier_id",current_basic_rate.carrier_id)
