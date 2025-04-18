@@ -1154,6 +1154,25 @@ common.tm_build_Loading_plan_information = function($,datas){
         var lines=$.queryService.select("tm_shipment_line_query").eq("shipment_id",data.id).findAll()
         if (lines.length>0){
             lines=tm_create_shipment_lines($,lines)
+        }else{
+            var product_code_list=$.queryService.select("tm_order_release_line").eq("order_release_id",data.order_release_id).findAll("product_code")
+            var type=""
+            if (product_code_list.length){
+                type=product_code_list[0].product_code
+            }
+            var map=common.hashMap(
+                "type",type,
+                "gpiNo",data.gpi_no,
+                "lineXid",data.shipment_no+"-001",
+                "receipt_address",data.dest_location_name,
+                "receiptDetailAddress",data.dest_location_description,
+                "contact",data.dest_location_contact,
+                "contactPhone",data.dest_location_contact_phone
+            )
+            logmsg("====map为"+common.toJson(map))
+            var tem_list=common.arrayList();
+            tem_list.add(map)
+            lines=tem_list
         }
         var c_map = common.hashMap(
             "syncIdentifier",data.push_wms_flag=='1'?"U":(data.push_wms_flag=='2'?'D':'I'),  //同步标识

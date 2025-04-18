@@ -60,7 +60,7 @@ httpHandlers.srm_to_tms_rate= {
             //=====效验承运商，如果承运商不为空，就效验
             var carrierJc="";
             if(!common.isNullOrEmptyNew(row.carrierCode)){
-               var carrierCount = $.queryService.select("md_carrier_query").eq("code",row.carrierCode).findAll("name");
+               var carrierCount = $.queryService.select("md_carrier_query").eq("code",row.carrierCode).findAll("name","id");
                if(carrierCount.size()==0){
                   throw "承运商["+row.carrier+"]基础数据不存在";
                }
@@ -115,6 +115,7 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("rate_geo_desc",row.rateGeoDesc);//标号
             gkMap.put("carrier_code",common.isNullOrEmptyNew(row.carrierCode)==true?"":row.carrierCode);//承运商code
             gkMap.put("carrier",common.isNullOrEmptyNew(row.carrier)==true?"":row.carrier);//承运商名称
+            gkMap.put("carrier_id",carrierCount.size()==0?"":carrierCount[0].id);
             gkMap.put("effective_date",row.effectiveDate==null?"":common.parseDateTime(effectiveDate, "yyyy/MM/dd HH:mm:ss"));//生效时间
             gkMap.put("expiration_date",row.expirationDate==null?"":common.parseDateTime(expirationDate, "yyyy/MM/dd HH:mm:ss"));//失效时间
             gkMap.put("shipowner",common.isNullOrEmptyNew(row.shipowner)==true?"":row.shipowner);//船公司
