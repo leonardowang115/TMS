@@ -368,7 +368,7 @@
         <field use="lw-list-label" width="120" name="equipment" title="车型" titleCode="layout.tm_zj_inland_order_release_search.field.equipment"/>
         <field use="lw-list-label" width="120" name="project_manager_label" title="项目经理" titleCode="layout.tm_zj_inland_order_release_search.field.project_manager_label"/>
         <field use="lw-list-label" width="150" name="order_remark" title="订单备注" titleCode="layout.tm_zj_inland_order_release_search.field.order_remark"/>
-        <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_zj_inland_order_release_search.field.land_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率标识" titleCode="layout.tm_zj_inland_order_release_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_zj_inland_order_release_search.field.land_rate_label"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_zj_inland_order_release_search.field.insert_date" type="datetime"/>
