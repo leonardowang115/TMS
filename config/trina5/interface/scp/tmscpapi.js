@@ -802,6 +802,8 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
     if (scpStrIsNullOrEmpty(item.pi_no)){
         throw 'PI No为空;'
     }
+    logmsg("===========item.sales_area====0=====" + item.sales_area);
+    logmsg("===========item.area_sub_no====0=====" + item.area_sub_no);
     if (item.sales_area=='CHN' || item.sales_area=='CHINA'){
       item.order_type='国内组件'
       item.business_type='销售业务'
@@ -814,7 +816,10 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
           if (common.isNullOrEmpty(item.area_sub_no)){
             throw '区域细分字段必填'
           }else {
-            item.area_sub_no = item.area_sub_no.toString().replaceAll('[RMA]','')
+            var area_sub_no1 = item.area_sub_no;
+            logmsg("===========item.area_sub_no====1=====" + item.area_sub_no);
+            item.area_sub_no = area_sub_no1.toString().replace('[RMA]','')
+            logmsg("===========item.area_sub_no====2=====" + item.area_sub_no);
             if (item.area_sub_no == 'CHN' || item.area_sub_no=='CHINA') {
               item.order_type='国内组件'
             }
