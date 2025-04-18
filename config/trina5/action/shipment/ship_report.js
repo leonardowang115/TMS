@@ -86,7 +86,7 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
         for (var j = 0; j < sourContactList.length; j++) {
           if(sourContactList[j].tbu){
             var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-            var sour_tel = common.isNullOrEmpty(sourContactList[j].tel) ? '' : sourContactList[j].tel;
+            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
             var sour_contact = '';
             if (sour_linkman != '' && sour_tel == '') {
@@ -137,7 +137,7 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
         for (var j = 0; j < destContactList.length; j++) {
           if(destContactList[j].tbu){
             var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-            var dest_tel = common.isNullOrEmpty(destContactList[j].tel) ? '' : destContactList[j].tel;
+            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
             var dest_contact = '';
             if (dest_linkman != '' && dest_tel == '') {
@@ -1127,6 +1127,7 @@ actions.deleteTmCmbuInlandMeandate = function($,namespace, request, response) {
 }
 
 common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,shipmentLineData){
+	logmsg("=============getTmInlandLiaojianMeandateScp============")
 // function getTmInlandZujianMeandate(queryService,reportService,rows) {
 	var inlandZujianMeandateData = common.hashMap();
 	// 1、区分去重提单号，并进行组件和料件分组
@@ -1187,7 +1188,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 	        for (var j = 0; j < sourContactList.length; j++) {
 	          if(sourContactList[j].tbu){
 	            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-	            var sour_tel = common.isNullOrEmpty(sourContactList[j].tel) ? '' : sourContactList[j].tel;
+	            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
 	            var sour_contact = '';
 	            if (sour_linkman != '' && sour_tel == '') {
@@ -1238,7 +1239,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 	        for (var j = 0; j < destContactList.length; j++) {
 	          if(destContactList[j].tbu){
 	            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-	            var dest_tel = common.isNullOrEmpty(destContactList[j].tel) ? '' : destContactList[j].tel;
+	            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
 	            var dest_contact = '';
 	            if (dest_linkman != '' && dest_tel == '') {
@@ -1422,6 +1423,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 }
 
 common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows,shipmentLineData){
+	logmsg("=============getTmInlandLiaojianMeandateScp============")
 // function getTmInlandLiaojianMeandate(queryService,reportService,rows) {
 	var inlandLiaojianMeandateData = common.hashMap();
 	// 1、区分去重提单号，并进行组件和料件分组
@@ -1484,7 +1486,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
         for (var j = 0; j < sourContactList.length; j++) {
           if(sourContactList[j].tbu){
             var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-            var sour_tel = common.isNullOrEmpty(sourContactList[j].tel) ? '' : sourContactList[j].tel;
+            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
             var sour_contact = '';
             if (sour_linkman != '' && sour_tel == '') {
@@ -1535,7 +1537,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
         for (var j = 0; j < destContactList.length; j++) {
           if(destContactList[j].tbu){
             var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-            var dest_tel = common.isNullOrEmpty(destContactList[j].tel) ? '' : destContactList[j].tel;
+            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
             var dest_contact = '';
             if (dest_linkman != '' && dest_tel == '') {
@@ -1672,6 +1674,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 }
 
 common.getTmInlandZujianMeandate = function(queryService,reportService,rows,shipmentLineData){
+	logmsg("=============getTmInlandZujianMeandate============")
 // function getTmInlandZujianMeandate(queryService,reportService,rows) {
 	var inlandZujianMeandateData = common.hashMap();
 	// 1、区分去重提单号，并进行组件和料件分组
@@ -1732,7 +1735,7 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,ship
 	        for (var j = 0; j < sourContactList.length; j++) {
 	          if(sourContactList[j].tbu){
 	            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-	            var sour_tel = common.isNullOrEmpty(sourContactList[j].tel) ? '' : sourContactList[j].tel;
+	            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
 	            var sour_contact = '';
 	            if (sour_linkman != '' && sour_tel == '') {
@@ -1783,7 +1786,7 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,ship
 	        for (var j = 0; j < destContactList.length; j++) {
 	          if(destContactList[j].tbu){
 	            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-	            var dest_tel = common.isNullOrEmpty(destContactList[j].tel) ? '' : destContactList[j].tel;
+	            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
 	            var dest_contact = '';
 	            if (dest_linkman != '' && dest_tel == '') {
@@ -1978,6 +1981,7 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,ship
 }
 
 common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,shipmentLineData){
+	logmsg("=============getTmInlandLiaojianMeandate============")
 // function getTmInlandLiaojianMeandate(queryService,reportService,rows) {
 	var inlandLiaojianMeandateData = common.hashMap();
 	// 1、区分去重提单号，并进行组件和料件分组
@@ -2040,7 +2044,7 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,sh
         for (var j = 0; j < sourContactList.length; j++) {
           if(sourContactList[j].tbu){
             var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-            var sour_tel = common.isNullOrEmpty(sourContactList[j].tel) ? '' : sourContactList[j].tel;
+            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
             var sour_contact = '';
             if (sour_linkman != '' && sour_tel == '') {
@@ -2091,7 +2095,7 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,sh
         for (var j = 0; j < destContactList.length; j++) {
           if(destContactList[j].tbu){
             var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-            var dest_tel = common.isNullOrEmpty(destContactList[j].tel) ? '' : destContactList[j].tel;
+            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
             var dest_contact = '';
             if (dest_linkman != '' && dest_tel == '') {
