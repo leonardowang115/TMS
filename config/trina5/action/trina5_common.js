@@ -1768,3 +1768,27 @@ common.getFinalEmailList = function(emailList){
 
   return emailFinalList;
 }
+//邮件日志-重新发送
+actions.re_send_email = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+
+    if (rows.length <= 0) {
+        throw '请勾选数据操作';
+    }
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var sets = new java.util.HashSet();
+        var emailSplitList = row.email_to.toString().replace("[","").replace("]","").split(',');
+        logmsg("====替换之后的结果为"+emailSplitList)
+        for (var nnn = 0; nnn < emailSplitList.length; nnn++) {
+            sets.add(emailSplitList[nnn]);
+        }
+        var emailFinalList = common.arrayList();
+        sets.forEach(function (set) {
+            emailFinalList.add(set);
+        })
+        messageEmailService.send(row.email_title, row.email_text,email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码*/
+    }
+    response.code = 'none';
+    response.message = '操作成功'
+}

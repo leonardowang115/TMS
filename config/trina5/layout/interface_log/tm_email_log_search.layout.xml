@@ -12,6 +12,8 @@
             </attribute>
         </button>
         <button title="导出Excel" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})"/>
+        <button title="重新发送" titleCode="button.tm_email_log_search.re_send_email"  use="lw-button" event="action" action="re_send_email" permission="" afterActionEvents="tm_email_log_search.refresh"/>
+
     </toolbar>
     <list use="lw-list" index="true" editColumn="false" height="600" multiple="true" viewColumn="true">
         <field name="email_type" title="邮件类型" use="lw-list-label" width="100"/>
