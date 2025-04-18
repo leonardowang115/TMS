@@ -186,8 +186,10 @@ common.check_bpm_shipping_advice_params=function($,item){
     if (common.isNullOrEmpty(item.applicant)){
         throw '申请人不能为空;'
     }
-    if (common.isNullOrEmpty(item.logWorkGroup)){
-        throw '物流工作组不能为空;'
+    if(item.executeBu=='CMBU'){
+        if (common.isNullOrEmpty(item.logWorkGroup)){
+            throw '物流工作组不能为空;'
+        }
     }
     var lines = item.detailInfo;
         logmsg("=====lines======"+ lines)
