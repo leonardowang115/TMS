@@ -1327,16 +1327,16 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
       if (type_of_release_by_mode == 'byCurrentGrading') {
         mapKey = surplusLinesData[i].current_grading;
       }
-      if (!map_by_wh_or_cg[mapKey]) {
+      if (!map_by_wh_or_cg.get(mapKey)) {
         var map = common.hashMap();
         var list = common.arrayList();
         list.add(surplusLinesData[i])
         map.put("unreleased_pallets",surplusLinesData[i].unreleased_pallets);
         map.put("list",list);
-        map_by_wh_or_cg[mapKey] = map
+        map_by_wh_or_cg.put(mapKey,map)
       }else {
-        map_by_wh_or_cg[mapKey].list.add(surplusLinesData[i]);
-        map_by_wh_or_cg[mapKey].unreleased_pallets = map_by_wh_or_cg[mapKey].unreleased_pallets + surplusLinesData[i].unreleased_pallets
+        map_by_wh_or_cg.get(mapKey).list.add(surplusLinesData[i]);
+        map_by_wh_or_cg.get(mapKey).unreleased_pallets = map_by_wh_or_cg.get(mapKey).unreleased_pallets + surplusLinesData[i].unreleased_pallets
       }
     }
     logmsg("==========map_by_wh_or_cg=====1===" + map_by_wh_or_cg);
@@ -1483,8 +1483,8 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
                 lineList[j].unreleased_qty = lineList[j].unreleased_qty - ((pallets_number - sum_unreleased_pallets)*line_split.qty_per_pallet);
                 var listb = common.arrayList();
                 listb.add(line_split);
-                for (var j = 0; j < last_line.length; j++) {
-                  listb.add(last_line[j]);
+                for (var jj = 0; jj < last_line.length; jj++) {
+                  listb.add(last_line[jj]);
                 }
                 linesDataSplitListB.add(listb)
                 last_line.clear();

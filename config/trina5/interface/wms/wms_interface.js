@@ -992,7 +992,7 @@ function tmCreateLoadBoxInsertMap(header) {
     var sealNo = header.seal_no;
     var tareweight = header.tare_weight;
     var truckno = header.truck_no;
-    var loadtime = header.load_start_time;
+    var load_start_time = header.load_start_time;
     var leavetime = header.leave_time;
     var pkgs = header.pkgs;
     var gw = header.gw;
