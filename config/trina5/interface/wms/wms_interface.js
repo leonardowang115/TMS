@@ -747,11 +747,11 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         var reservoir_area_check = warehouse_split[0];
                         var warehouse_check = (warehouse_split.length > 1) ? warehouse_split[1] : null;
 
-                        var zone_select = $.queryService.select("md_warehouse_all_query").eq("owner_location_code", reservoir_area_check)
+                        var zone_select = $.queryService.select("md_warehouse_all_query").eq("warehouse_code", reservoir_area_check)
                         if (warehouse_check) {
-                            zone_select.eq("port_code", warehouse_check)
+                            zone_select.eq("code", warehouse_check)
                         }else {
-                            zone_select.isNull("port_code")
+                            zone_select.isNull("code")
                         }
                         var zone_basemodel = zone_select.eq("is_active","1").isNotNull("country").findAll("name","zone");
                         if (zone_basemodel.length <= 0) {
