@@ -853,7 +853,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
             $.queryService.createUpdate("tm_order_base_line").eq("order_base_id",rows[i].id).set("dest_location_id",obBatchUpdatePanel.port_of_dest_location_id).ne("scp_deleted","Y").update()
         }
         //20230519 lwl 更新贸易条款更新到明细上的贸易条款
-        if(!common.isNullOrEmpty(obBatchUpdatePanel.inco_term_id)){
+        if(!common.isNullOrEmpty(obBatchUpdatePanel.inco_term)){
             $.queryService.createUpdate("tm_order_base_line").eq("order_base_id",rows[i].id).set("inco_term",obBatchUpdatePanel.inco_term).ne("scp_deleted","Y").update()
         }
     }
