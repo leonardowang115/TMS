@@ -273,10 +273,12 @@
     <lw-panel name="shipment_no_data" use="lw-panel" isDialog="true" dialogTitle="添加至运单" query="tm_shipment_query" dialogSize="tiny" datasetName="shipment_no_data">
         <dataset name="shipment_no_data" create="true"/>
         <lw-form title="运单号" colspan="24" >
-            <field width="100" name="shipment_no" title="运单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_shipment_query_with_or/auto" valueField="sp__shipment_no" matchFields="sp__shipment_no"  copyFrom="sp__shipment_no" copyTo="sp__shipment_no" template="${sp__shipment_no}" dynamic="true">
+            <field width="100" name="shipment_no" title="运单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_scp_bs_no/auto" valueField="shipment_no" matchFields="shipment_no"  copyFrom="shipment_no" copyTo="shipment_no" template="${shipment_no}" dynamic="true">
+              <!-- tm_shipment_query_with_or.shipping_advice_id like '<%=$$.tm_scp_shipping_advice_search_head.selection[0].id%>' -->
+              <!-- console.log('userName====', $$.shipment_no_data.currentData.userName) -->
                 <attribute name="restriction">
                     <![CDATA[
-                        tm_shipment_query_with_or.shipping_advice_id like '<%=$$.tm_scp_shipping_advice_search_head.selection[0].id%>'
+                        tm_scp_bs_no.user_gid in ('<%=$$.shipment_no_data.currentData.user_name%>')
                     ]]>
                 </attribute>
             </field>

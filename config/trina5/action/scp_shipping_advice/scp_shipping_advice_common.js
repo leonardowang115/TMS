@@ -36,7 +36,7 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
     var pickup_vehicle_data = aux.pickup_vehicle_data.rows;
     var pickup_vehicle_list = common.arrayList();
     logger.info("rows===="+common.toJson(pickup_vehicle_data))
-    
+
     pickup_vehicle_data.forEach(function(line){
         if (common.isNullOrEmpty(line.truck_no)) {
             throw '车牌号不能为空'
@@ -72,7 +72,7 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
                     truckMap.put("is_active","1");
                     truckMap.put("data_source","TMS");
                     truckList.add(truckMap)
-            }  
+            }
         var driverCount = $.queryService.select("md_driver_query").eq("tel",line.driver_tel).eq("party_name",line.carrier_name).count();
         if(driverCount==0){
             var driverMap = common.hashMap();
@@ -115,7 +115,7 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
 // 发货通知-自提车辆登记导入
 actions.scp_exw_truck_query_import = function($,namespace, request, response) {
     var rows = request.body.selectedRows
-    var error_msg = '';   
+    var error_msg = '';
     if (common.isNullOrEmpty(rows)) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.scp_exw_truck_query_import.import_no_data");
     }
@@ -123,7 +123,7 @@ actions.scp_exw_truck_query_import = function($,namespace, request, response) {
     for (var i = 0; i < rows.length; i++) {
         var header = rows[i].header;
         sd_refer_id_list.add(header.shipping_advice_refer_id);
-        var lineLists=rows[i].line.rows //明细数据 
+        var lineLists=rows[i].line.rows //明细数据
         //司机新增方法
         common.creat_driver_vehicle_import($, lineLists)
     }
@@ -388,8 +388,8 @@ common.creat_driver_vehicle_import=function ($, lineList) {
                     truckMap.put("is_active","1");
                     truckMap.put("data_source","TMS");
                     truckList.add(truckMap)
-            }  
-       
+            }
+
         var driverCount = $.queryService.select("md_driver_query").eq("tel",line.driver_tel).eq("party_name",line.carrier_name).count();
         if(driverCount==0){
             var driverMap = common.hashMap();
@@ -406,7 +406,7 @@ common.creat_driver_vehicle_import=function ($, lineList) {
             driverMap.put("data_source","TMS");
             driverList.add(driverMap);
         }
-       
+
     }
     logger.info("truckList==="+truckList.size())
    if(truckList.size()>0){
@@ -414,7 +414,7 @@ common.creat_driver_vehicle_import=function ($, lineList) {
     }
     if(driverList.size()>0){
         $.queryService.batchInsert('md_player', driverList);//司机
-    }   
+    }
 }
 // 添加至基础订单-打开panel
 actions.tm_add_to_order_base_open_panel = function($,namespace, request, response) {
@@ -631,11 +631,22 @@ actions.tm_scp_add_to_shipment_open = function($,namespace, request, response) {
         //throw '只能勾选一条基础订单的明细'
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_open.only_one_scp_data");
     }
-    var shipping_advice_refer_id_list=$.queryService.select("tm_scp_shipping_advice").in("id",shipping_advice_id_list).findAll("shipping_advice_refer_id")
-    var or_list=$.queryService.select("tm_order_release").like("shipping_advice_refer_id",shipping_advice_refer_id_list[0].shipping_advice_refer_id).findAll("id","order_no")
+    var shipping_advice_refer_id_list=$.queryService.select("tm_scp_shipping_advice").in("id",shipping_advice_id_list).findAll("shipping_advice_refer_id", "id", "is_old_system")
+
+    var or_list = common.arrayList();
+    if (shipping_advice_refer_id_list[0].is_old_system == '1') {
+      //适配老系统数据
+      var sql = "select toor.id as id, toor.order_no as order_no from tri_tm_order_release toor where toor.id in (select bs.order_release_id from tri_tm_shipment bs where bs.id in (select bsl.shipment_id from tri_tm_shipment_line bsl where bsl.shipping_advice_id = '"+  shipping_advice_refer_id_list[0].id +"') and bs.is_old_system = '1') and toor.is_old_system = '1'"
+      logmsg("=====sql====" + sql);
+      or_list = $.queryService.jdbcTemplate.queryForList(sql)
+    }else {
+      or_list=$.queryService.select("tm_order_release").like("shipping_advice_refer_id",shipping_advice_refer_id_list[0].shipping_advice_refer_id).findAll("id","order_no")
+    }
+
     if(or_list.size()<=0){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_open.scp_no_order_release");
     }
+    logmsg("=====or_list====" + or_list);
     var or_id_list=common.arrayList()
     or_list.forEach(function (or){
         or_id_list.add(or.id)
@@ -646,11 +657,27 @@ actions.tm_scp_add_to_shipment_open = function($,namespace, request, response) {
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_open.select_scp_no_shipment");
     }
 
+    //插入中间表
+    var user=$.userName
+    logmsg("=====user====" + user);
+    var insertList = common.arrayList();
+    for (var i = 0; i < datas.length; i++) {
+      var insertMap = common.hashMap();
+      insertMap.put("user_gid", user)
+      insertMap.put("shipment_no", datas[i].shipment_no)
+      insertList.add(insertMap)
+    }
+    $.queryService.delete("tm_scp_bs_no").eq("user_gid", user).execute()
+    $.queryService.batchInsert("tm_scp_bs_no", insertList);
+
+    var valueMap = common.hashMap();
+    valueMap.put("user_name", user);
+
     response.setCode('dataset')
     response.appendCode('raw_event')
     response.appendData({
         name: "shipment_no_data",
-        value: null
+        value: valueMap
     });
     response.appendData(common.arrayList({
         'rawEventName': 'shipment_no_data.showDialog',
@@ -751,7 +778,7 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         }else{
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_scp_add_to_shipment_line.scp_no_order_release", [scp_shipping_advice.shipping_advice_refer_id], "默认内容");
         }
-       
+
         //发放数量计算
         var qty_item=$.queryService.select("tm_scp_shipping_advice_line").eq("id",row.id).find()
         /*构造运单明细*/
@@ -917,4 +944,14 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_line.add_success");
 
 
+}
+
+
+common.getMontageStr = function(str1,str2) {
+	if (str1 == '') {
+		str1 = "'" + str2 + "'";
+	}else {
+		str1 = str1 + ",'" + str2 + "'";
+	}
+	return str1;
 }
