@@ -84,25 +84,23 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
       if (sourLocIdList.length > 0) {
         var sourContactList = queryService.select("md_contact").in("location_id",sourLocIdList).findAll();
         for (var j = 0; j < sourContactList.length; j++) {
-          if(sourContactList[j].tbu){
-            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
+          var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
+          var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
-            var sour_contact = '';
-            if (sour_linkman != '' && sour_tel == '') {
-              sour_contact = sour_linkman;
-            }else if (sour_linkman == '' && sour_tel != '') {
-              sour_contact = sour_tel;
-            }else if (sour_linkman != '' && sour_tel != '') {
-              sour_contact = sour_linkman + '-' +sour_tel;
-            }
+          var sour_contact = '';
+          if (sour_linkman != '' && sour_tel == '') {
+            sour_contact = sour_linkman;
+          }else if (sour_linkman == '' && sour_tel != '') {
+            sour_contact = sour_tel;
+          }else if (sour_linkman != '' && sour_tel != '') {
+            sour_contact = sour_linkman + '-' +sour_tel;
+          }
 
-            if (sour_contact != '') {
-              if (pickup_contact == '') {
-                pickup_contact = sour_contact
-              }else {
-                pickup_contact = pickup_contact + '\t\n' + sour_contact
-              }
+          if (sour_contact != '') {
+            if (pickup_contact == '') {
+              pickup_contact = sour_contact
+            }else {
+              pickup_contact = pickup_contact + '\t\n' + sour_contact
             }
           }
         }
@@ -135,25 +133,23 @@ common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
       if (destLocIdList.length > 0) {
         var destContactList = queryService.select("md_contact").in("location_id",destLocIdList).findAll();
         for (var j = 0; j < destContactList.length; j++) {
-          if(destContactList[j].tbu){
-            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
+          var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
+          var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
-            var dest_contact = '';
-            if (dest_linkman != '' && dest_tel == '') {
-              dest_contact = dest_linkman;
-            }else if (dest_linkman == '' && dest_tel != '') {
-              dest_contact = dest_tel;
-            }else if (dest_linkman != '' && dest_tel != '') {
-              dest_contact = dest_linkman + '-' +dest_tel;
-            }
+          var dest_contact = '';
+          if (dest_linkman != '' && dest_tel == '') {
+            dest_contact = dest_linkman;
+          }else if (dest_linkman == '' && dest_tel != '') {
+            dest_contact = dest_tel;
+          }else if (dest_linkman != '' && dest_tel != '') {
+            dest_contact = dest_linkman + '-' +dest_tel;
+          }
 
-            if (dest_contact != '') {
-              if (delivery_contact == '') {
-                delivery_contact = dest_contact
-              }else {
-                delivery_contact = delivery_contact + '\t\n' + dest_contact
-              }
+          if (dest_contact != '') {
+            if (delivery_contact == '') {
+              delivery_contact = dest_contact
+            }else {
+              delivery_contact = delivery_contact + '\t\n' + dest_contact
             }
           }
         }
@@ -1186,27 +1182,25 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 	      if (sourLocIdList.length > 0) {
 	        var sourContactList = queryService.select("md_contact").in("location_id",sourLocIdList).findAll();
 	        for (var j = 0; j < sourContactList.length; j++) {
-	          if(sourContactList[j].tbu){
-	            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-	            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
+            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
+            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
-	            var sour_contact = '';
-	            if (sour_linkman != '' && sour_tel == '') {
-	              sour_contact = sour_linkman;
-	            }else if (sour_linkman == '' && sour_tel != '') {
-	              sour_contact = sour_tel;
-	            }else if (sour_linkman != '' && sour_tel != '') {
-	              sour_contact = sour_linkman + '-' +sour_tel;
-	            }
+            var sour_contact = '';
+            if (sour_linkman != '' && sour_tel == '') {
+              sour_contact = sour_linkman;
+            }else if (sour_linkman == '' && sour_tel != '') {
+              sour_contact = sour_tel;
+            }else if (sour_linkman != '' && sour_tel != '') {
+              sour_contact = sour_linkman + '-' +sour_tel;
+            }
 
-	            if (sour_contact != '') {
-	              if (pickup_contact == '') {
-	                pickup_contact = sour_contact
-	              }else {
-	                pickup_contact = pickup_contact + '\t\n' + sour_contact
-	              }
-	            }
-	          }
+            if (sour_contact != '') {
+              if (pickup_contact == '') {
+                pickup_contact = sour_contact
+              }else {
+                pickup_contact = pickup_contact + '\t\n' + sour_contact
+              }
+            }
 	        }
 	      }
 
@@ -1237,27 +1231,25 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 	      if (destLocIdList.length > 0) {
 	        var destContactList = queryService.select("md_contact").in("location_id",destLocIdList).findAll();
 	        for (var j = 0; j < destContactList.length; j++) {
-	          if(destContactList[j].tbu){
-	            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-	            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
+            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
+            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
-	            var dest_contact = '';
-	            if (dest_linkman != '' && dest_tel == '') {
-	              dest_contact = dest_linkman;
-	            }else if (dest_linkman == '' && dest_tel != '') {
-	              dest_contact = dest_tel;
-	            }else if (dest_linkman != '' && dest_tel != '') {
-	              dest_contact = dest_linkman + '-' +dest_tel;
-	            }
+            var dest_contact = '';
+            if (dest_linkman != '' && dest_tel == '') {
+              dest_contact = dest_linkman;
+            }else if (dest_linkman == '' && dest_tel != '') {
+              dest_contact = dest_tel;
+            }else if (dest_linkman != '' && dest_tel != '') {
+              dest_contact = dest_linkman + '-' +dest_tel;
+            }
 
-	            if (dest_contact != '') {
-	              if (delivery_contact == '') {
-	                delivery_contact = dest_contact
-	              }else {
-	                delivery_contact = delivery_contact + '\t\n' + dest_contact
-	              }
-	            }
-	          }
+            if (dest_contact != '') {
+              if (delivery_contact == '') {
+                delivery_contact = dest_contact
+              }else {
+                delivery_contact = delivery_contact + '\t\n' + dest_contact
+              }
+            }
 	        }
 	      }
 
@@ -1484,25 +1476,23 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
       if (sourLocIdList.length > 0) {
         var sourContactList = queryService.select("md_contact").in("location_id",sourLocIdList).findAll();
         for (var j = 0; j < sourContactList.length; j++) {
-          if(sourContactList[j].tbu){
-            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
+          var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
+          var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
-            var sour_contact = '';
-            if (sour_linkman != '' && sour_tel == '') {
-              sour_contact = sour_linkman;
-            }else if (sour_linkman == '' && sour_tel != '') {
-              sour_contact = sour_tel;
-            }else if (sour_linkman != '' && sour_tel != '') {
-              sour_contact = sour_linkman + '-' +sour_tel;
-            }
+          var sour_contact = '';
+          if (sour_linkman != '' && sour_tel == '') {
+            sour_contact = sour_linkman;
+          }else if (sour_linkman == '' && sour_tel != '') {
+            sour_contact = sour_tel;
+          }else if (sour_linkman != '' && sour_tel != '') {
+            sour_contact = sour_linkman + '-' +sour_tel;
+          }
 
-            if (sour_contact != '') {
-              if (pickup_contact == '') {
-                pickup_contact = sour_contact
-              }else {
-                pickup_contact = pickup_contact + '\t\n' + sour_contact
-              }
+          if (sour_contact != '') {
+            if (pickup_contact == '') {
+              pickup_contact = sour_contact
+            }else {
+              pickup_contact = pickup_contact + '\t\n' + sour_contact
             }
           }
         }
@@ -1535,25 +1525,23 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
       if (destLocIdList.length > 0) {
         var destContactList = queryService.select("md_contact").in("location_id",destLocIdList).findAll();
         for (var j = 0; j < destContactList.length; j++) {
-          if(destContactList[j].tbu){
-            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
+          var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
+          var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
-            var dest_contact = '';
-            if (dest_linkman != '' && dest_tel == '') {
-              dest_contact = dest_linkman;
-            }else if (dest_linkman == '' && dest_tel != '') {
-              dest_contact = dest_tel;
-            }else if (dest_linkman != '' && dest_tel != '') {
-              dest_contact = dest_linkman + '-' +dest_tel;
-            }
+          var dest_contact = '';
+          if (dest_linkman != '' && dest_tel == '') {
+            dest_contact = dest_linkman;
+          }else if (dest_linkman == '' && dest_tel != '') {
+            dest_contact = dest_tel;
+          }else if (dest_linkman != '' && dest_tel != '') {
+            dest_contact = dest_linkman + '-' +dest_tel;
+          }
 
-            if (dest_contact != '') {
-              if (delivery_contact == '') {
-                delivery_contact = dest_contact
-              }else {
-                delivery_contact = delivery_contact + '\t\n' + dest_contact
-              }
+          if (dest_contact != '') {
+            if (delivery_contact == '') {
+              delivery_contact = dest_contact
+            }else {
+              delivery_contact = delivery_contact + '\t\n' + dest_contact
             }
           }
         }
@@ -1733,27 +1721,25 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,ship
 	      if (sourLocIdList.length > 0) {
 	        var sourContactList = queryService.select("md_contact").in("location_id",sourLocIdList).findAll();
 	        for (var j = 0; j < sourContactList.length; j++) {
-	          if(sourContactList[j].tbu){
-	            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-	            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
+            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
+            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
-	            var sour_contact = '';
-	            if (sour_linkman != '' && sour_tel == '') {
-	              sour_contact = sour_linkman;
-	            }else if (sour_linkman == '' && sour_tel != '') {
-	              sour_contact = sour_tel;
-	            }else if (sour_linkman != '' && sour_tel != '') {
-	              sour_contact = sour_linkman + '-' +sour_tel;
-	            }
+            var sour_contact = '';
+            if (sour_linkman != '' && sour_tel == '') {
+              sour_contact = sour_linkman;
+            }else if (sour_linkman == '' && sour_tel != '') {
+              sour_contact = sour_tel;
+            }else if (sour_linkman != '' && sour_tel != '') {
+              sour_contact = sour_linkman + '-' +sour_tel;
+            }
 
-	            if (sour_contact != '') {
-	              if (pickup_contact == '') {
-	                pickup_contact = sour_contact
-	              }else {
-	                pickup_contact = pickup_contact + '\t\n' + sour_contact
-	              }
-	            }
-	          }
+            if (sour_contact != '') {
+              if (pickup_contact == '') {
+                pickup_contact = sour_contact
+              }else {
+                pickup_contact = pickup_contact + '\t\n' + sour_contact
+              }
+            }
 	        }
 	      }
 
@@ -1784,27 +1770,25 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,ship
 	      if (destLocIdList.length > 0) {
 	        var destContactList = queryService.select("md_contact").in("location_id",destLocIdList).findAll();
 	        for (var j = 0; j < destContactList.length; j++) {
-	          if(destContactList[j].tbu){
-	            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-	            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
+            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
+            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
-	            var dest_contact = '';
-	            if (dest_linkman != '' && dest_tel == '') {
-	              dest_contact = dest_linkman;
-	            }else if (dest_linkman == '' && dest_tel != '') {
-	              dest_contact = dest_tel;
-	            }else if (dest_linkman != '' && dest_tel != '') {
-	              dest_contact = dest_linkman + '-' +dest_tel;
-	            }
+            var dest_contact = '';
+            if (dest_linkman != '' && dest_tel == '') {
+              dest_contact = dest_linkman;
+            }else if (dest_linkman == '' && dest_tel != '') {
+              dest_contact = dest_tel;
+            }else if (dest_linkman != '' && dest_tel != '') {
+              dest_contact = dest_linkman + '-' +dest_tel;
+            }
 
-	            if (dest_contact != '') {
-	              if (delivery_contact == '') {
-	                delivery_contact = dest_contact
-	              }else {
-	                delivery_contact = delivery_contact + '\t\n' + dest_contact
-	              }
-	            }
-	          }
+            if (dest_contact != '') {
+              if (delivery_contact == '') {
+                delivery_contact = dest_contact
+              }else {
+                delivery_contact = delivery_contact + '\t\n' + dest_contact
+              }
+            }
 	        }
 	      }
 
@@ -2042,25 +2026,23 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,sh
       if (sourLocIdList.length > 0) {
         var sourContactList = queryService.select("md_contact").in("location_id",sourLocIdList).findAll();
         for (var j = 0; j < sourContactList.length; j++) {
-          if(sourContactList[j].tbu){
-            var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
-            var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
+          var sour_linkman = common.isNullOrEmpty(sourContactList[j].name) ? '' : sourContactList[j].name;
+          var sour_tel = common.isNullOrEmpty(sourContactList[j].phone) ? '' : sourContactList[j].phone;
 
-            var sour_contact = '';
-            if (sour_linkman != '' && sour_tel == '') {
-              sour_contact = sour_linkman;
-            }else if (sour_linkman == '' && sour_tel != '') {
-              sour_contact = sour_tel;
-            }else if (sour_linkman != '' && sour_tel != '') {
-              sour_contact = sour_linkman + '-' +sour_tel;
-            }
+          var sour_contact = '';
+          if (sour_linkman != '' && sour_tel == '') {
+            sour_contact = sour_linkman;
+          }else if (sour_linkman == '' && sour_tel != '') {
+            sour_contact = sour_tel;
+          }else if (sour_linkman != '' && sour_tel != '') {
+            sour_contact = sour_linkman + '-' +sour_tel;
+          }
 
-            if (sour_contact != '') {
-              if (pickup_contact == '') {
-                pickup_contact = sour_contact
-              }else {
-                pickup_contact = pickup_contact + '\t\n' + sour_contact
-              }
+          if (sour_contact != '') {
+            if (pickup_contact == '') {
+              pickup_contact = sour_contact
+            }else {
+              pickup_contact = pickup_contact + '\t\n' + sour_contact
             }
           }
         }
@@ -2093,25 +2075,23 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,sh
       if (destLocIdList.length > 0) {
         var destContactList = queryService.select("md_contact").in("location_id",destLocIdList).findAll();
         for (var j = 0; j < destContactList.length; j++) {
-          if(destContactList[j].tbu){
-            var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
-            var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
+          var dest_linkman = common.isNullOrEmpty(destContactList[j].name) ? '' : destContactList[j].name;
+          var dest_tel = common.isNullOrEmpty(destContactList[j].phone) ? '' : destContactList[j].phone;
 
-            var dest_contact = '';
-            if (dest_linkman != '' && dest_tel == '') {
-              dest_contact = dest_linkman;
-            }else if (dest_linkman == '' && dest_tel != '') {
-              dest_contact = dest_tel;
-            }else if (dest_linkman != '' && dest_tel != '') {
-              dest_contact = dest_linkman + '-' +dest_tel;
-            }
+          var dest_contact = '';
+          if (dest_linkman != '' && dest_tel == '') {
+            dest_contact = dest_linkman;
+          }else if (dest_linkman == '' && dest_tel != '') {
+            dest_contact = dest_tel;
+          }else if (dest_linkman != '' && dest_tel != '') {
+            dest_contact = dest_linkman + '-' +dest_tel;
+          }
 
-            if (dest_contact != '') {
-              if (delivery_contact == '') {
-                delivery_contact = dest_contact
-              }else {
-                delivery_contact = delivery_contact + '\t\n' + dest_contact
-              }
+          if (dest_contact != '') {
+            if (delivery_contact == '') {
+              delivery_contact = dest_contact
+            }else {
+              delivery_contact = delivery_contact + '\t\n' + dest_contact
             }
           }
         }
