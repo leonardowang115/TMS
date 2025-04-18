@@ -642,8 +642,8 @@ actions.wmstms_action = function($, namespace, request, respones) {
             var wms_unique_id = '';
 
             if (checkWmsUniqueIdList.length >= 2) {
-              splitKeyList = checkWmsUniqueIdList[length-1].toString().split('-');
-              wms_unique_id = checkWmsUniqueIdList[length-2];
+              splitKeyList = checkWmsUniqueIdList[checkWmsUniqueIdList.length-1].toString().split('-');
+              wms_unique_id = checkWmsUniqueIdList[checkWmsUniqueIdList.length-2];
             }else {
               splitKeyList = key.toString().split('-');
             }
