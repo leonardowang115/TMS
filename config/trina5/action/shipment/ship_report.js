@@ -34,6 +34,7 @@ reports.tmTbuInlandMeandate = function (actionContext, actionData) {
 }
 
 common.getTmTbuInlandZhijiaMeandate = function(queryService,reportService,rows){
+logmsg("===========getTmTbuInlandZhijiaMeandate=========");
   var tmTbuInlandMeandateData = common.hashMap();
 
   // 1、按提单号去重、分组
