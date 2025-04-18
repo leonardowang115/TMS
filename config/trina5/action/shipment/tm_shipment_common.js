@@ -1037,7 +1037,12 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
          }
          common.creat_driver_vehicle($, update_dispatcher_info, rows);
          logmsg("===更新的map为"+common.toJson(update_map))
-         var update = $.queryService.createUpdate("tm_shipment").eq("order_release_id",rows[0].order_release_id);
+         var update;
+         if(rows[0].order_type.indexOf("国际")>=0){
+             update = $.queryService.createUpdate("tm_shipment").eq("order_release_id",rows[0].order_release_id);
+         }else{
+             update = $.queryService.createUpdate("tm_shipment").eq("shipment_no",rows[0].shipment_no);
+         }
          for (var key in update_map) {
                 if (key=="truck_no"){
                     //更新车牌号时更新对应的订单

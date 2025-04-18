@@ -1232,6 +1232,8 @@ function spInlandReleaseToOrByModel($,row,linesDataMap,equipment_id,equipment) {
   logmsg("==========spInlandReleaseToOrByModel========")
   var linesDataSplitListA = linesDataMap.linesDataSplitListA; //分别发放
   var linesDataSplitListB = linesDataMap.linesDataSplitListB; //合并发放
+  logmsg("==========linesDataSplitListA========" + linesDataSplitListA);
+  logmsg("==========linesDataSplitListB========" + linesDataSplitListB);
   logmsg("==========linesDataSplitListA.length========" + linesDataSplitListA.length);
   logmsg("==========linesDataSplitListB.length========" + linesDataSplitListB.length);
 
@@ -1327,16 +1329,16 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
       if (type_of_release_by_mode == 'byCurrentGrading') {
         mapKey = surplusLinesData[i].current_grading;
       }
-      if (!map_by_wh_or_cg[mapKey]) {
+      if (!map_by_wh_or_cg.get(mapKey)) {
         var map = common.hashMap();
         var list = common.arrayList();
         list.add(surplusLinesData[i])
         map.put("unreleased_pallets",surplusLinesData[i].unreleased_pallets);
         map.put("list",list);
-        map_by_wh_or_cg[mapKey] = map
+        map_by_wh_or_cg.put(mapKey,map)
       }else {
-        map_by_wh_or_cg[mapKey].list.add(surplusLinesData[i]);
-        map_by_wh_or_cg[mapKey].unreleased_pallets = map_by_wh_or_cg[mapKey].unreleased_pallets + surplusLinesData[i].unreleased_pallets
+        map_by_wh_or_cg.get(mapKey).list.add(surplusLinesData[i]);
+        map_by_wh_or_cg.get(mapKey).unreleased_pallets = map_by_wh_or_cg.get(mapKey).unreleased_pallets + surplusLinesData[i].unreleased_pallets
       }
     }
     logmsg("==========map_by_wh_or_cg=====1===" + map_by_wh_or_cg);
@@ -1380,6 +1382,7 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
               for (var j = 0; j < last_line.length; j++) {
                 listb.add(last_line[j]);
               }
+              logmsg("======linesDataSplitListB====listb=====1===" + listb);
               linesDataSplitListB.add(listb)
               last_line.clear();
               continue;
@@ -1398,6 +1401,7 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
               for (var j = 0; j < last_line.length; j++) {
                 listb.add(last_line[j]);
               }
+              logmsg("======linesDataSplitListB====listb=====2===" + listb);
               linesDataSplitListB.add(listb)
               last_line.clear();
               last_line.add(line);
@@ -1442,6 +1446,7 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
           for (var j = 0; j < last_line.length; j++) {
             listb.add(last_line[j]);
           }
+          logmsg("======linesDataSplitListB====listb=====3===" + listb);
           linesDataSplitListB.add(listb)
           last_unreleased_pallets = 0;
           last_line.clear();
@@ -1451,9 +1456,13 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
           var lineList = line.list;
           sortDesc(lineList);//从大到小排序
           var flag = false;
+          logmsg("=====lineList=======" + lineList);
+          logmsg("=====last_unreleased_pallets===111====" + last_unreleased_pallets);
           for (var j = lineList.length-1; j >= 0; j--) {
+            logmsg("=====lineList[j]=======" + lineList[j]);
             //从小到大循环
             if (flag) {
+              logmsg("=====last_unreleased_pallets===222====" + last_unreleased_pallets);
               last_unreleased_pallets = last_unreleased_pallets + lineList[j].unreleased_pallets
               last_line.add(lineList[j]);
             }else {
@@ -1461,34 +1470,39 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
                 //本行循环累加后小于标准托盘数，则继续循环
                 last_line.add(lineList[j]);
                 last_unreleased_pallets = last_unreleased_pallets + lineList[j].unreleased_pallets;
+                logmsg("=====last_unreleased_pallets===333====" + last_unreleased_pallets);
               }else if (lineList[j].unreleased_pallets + last_unreleased_pallets == pallets_number) {
                 //本行循环刚好拼成一车
                 var listb = common.arrayList();
                 listb.addAll(last_line);
                 listb.add(lineList[j]);
+                logmsg("======linesDataSplitListB====listb=====4===" + listb);
                 linesDataSplitListB.add(listb)
                 last_unreleased_pallets = 0;
                 last_line.clear();
                 flag = true;
               }else {
                 //本行循环够拼一车，且有盈余
+                logmsg("=====last_unreleased_pallets===444====" + last_unreleased_pallets);
                 var sum_unreleased_pallets = lineList[j].unreleased_pallets + last_unreleased_pallets;
                 var line_split = common.hashMap();
                 for (var key in lineList[j]) {
                   line_split.put(key,lineList[j].get(key))
                 }
-                line_split.unreleased_pallets = (pallets_number - sum_unreleased_pallets);
-                line_split.unreleased_qty = (pallets_number - sum_unreleased_pallets)*line_split.qty_per_pallet;
-                lineList[j].unreleased_pallets = lineList[j].unreleased_pallets - (pallets_number - sum_unreleased_pallets);
-                lineList[j].unreleased_qty = lineList[j].unreleased_qty - ((pallets_number - sum_unreleased_pallets)*line_split.qty_per_pallet);
+                line_split.unreleased_pallets = (sum_unreleased_pallets - pallets_number);
+                line_split.unreleased_qty = (sum_unreleased_pallets - pallets_number)*line_split.qty_per_pallet;
+                lineList[j].unreleased_pallets = lineList[j].unreleased_pallets - (sum_unreleased_pallets - pallets_number);
+                lineList[j].unreleased_qty = lineList[j].unreleased_qty - ((sum_unreleased_pallets - pallets_number)*line_split.qty_per_pallet);
                 var listb = common.arrayList();
                 listb.add(line_split);
-                for (var j = 0; j < last_line.length; j++) {
-                  listb.add(last_line[j]);
+                for (var jj = 0; jj < last_line.length; jj++) {
+                  listb.add(last_line[jj]);
                 }
+                logmsg("======linesDataSplitListB====listb=====5===" + listb);
                 linesDataSplitListB.add(listb)
                 last_line.clear();
                 last_unreleased_pallets = lineList[j].unreleased_pallets
+                logmsg("=====last_unreleased_pallets===555====" + last_unreleased_pallets);
                 last_line.add(lineList[j]);
                 flag = true;
               }
@@ -1504,6 +1518,7 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
       for (var j = 0; j < last_line.length; j++) {
         listb.add(last_line[j]);
       }
+      logmsg("======linesDataSplitListB====listb=====6===" + listb);
       linesDataSplitListB.add(listb)
       last_line.clear();
     }

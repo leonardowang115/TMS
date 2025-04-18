@@ -1363,10 +1363,10 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
     }
     if(shipment.execute_bu=='CMBU' && shipment.order_type.indexOf("国际")>=0){
         //组件国际业务,运单明细要获取交易路径并且更新账套
-        var task = $.newTaskContext('get_transpath_and_ac_set_task')
+        /*var task = $.newTaskContext('get_transpath_and_ac_set_task')
         var args=[]
         args[0]=shipment
-        $.task(task, args)
+        $.task(task, args)*/
     }
      
 }

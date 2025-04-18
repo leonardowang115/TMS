@@ -204,6 +204,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         var source_location_name = shipment_num[0].source_location_name
                         var dest_location_name = shipment_num[0].dest_location_name
                         var servprov_name = shipment_num[0].carrier
+                        var carrier_id = shipment_num[0].carrier_id
                         //更新完费率后备用
                         var lw_insert_user = shipment_num[0].insert_user
                         var podno_num;
@@ -223,6 +224,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("source_location_name", source_location_name);
                             lw_pod_t.put("dest_location_name", dest_location_name);
                             lw_pod_t.put("servprov_name", servprov_name);
+                            lw_pod_t.put("carrier_id", carrier_id);
                             lw_pod_t.put("pod_type", "1");
                             lw_pod_t.put("insert_user", lw_insert_user);
                             lw_pod_t.put("wms_unique_id", wms_unique_id);
@@ -239,6 +241,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             podno_num[0].put("source_location_name", source_location_name);
                             podno_num[0].put("dest_location_name", dest_location_name);
                             podno_num[0].put("servprov_name", servprov_name);
+                            podno_num[0].put("carrier_id", carrier_id);
                             podno_num[0].put("pod_type", "1");
                             podno_num[0].put("insert_user", lw_insert_user);
                             $.queryService.update("tm_lw_pod", podno_num[0]);
@@ -443,6 +446,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         var source_location_name = shipment_num[0].source_location_name
                         var dest_location_name = shipment_num[0].dest_location_name
                         var servprov_name = shipment_num[0].carrier
+                        var carrier_id = shipment_num[0].carrier_id
                         //更新完费率后备用
                         var lw_insert_user = shipment_num[0].insert_user
                         var podno_num;
@@ -462,6 +466,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("source_location_name", source_location_name);
                             lw_pod_t.put("dest_location_name", dest_location_name);
                             lw_pod_t.put("servprov_name", servprov_name);
+                            lw_pod_t.put("carrier_id", carrier_id);
                             lw_pod_t.put("pod_type", "1");
                             lw_pod_t.put("insert_user", lw_insert_user);
                             lw_pod_t.put("wms_unique_id", wms_unique_id);
@@ -478,6 +483,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             podno_num[0].put("source_location_name", source_location_name);
                             podno_num[0].put("dest_location_name", dest_location_name);
                             podno_num[0].put("servprov_name", servprov_name);
+                            podno_num[0].put("carrier_id", carrier_id);
                             podno_num[0].put("pod_type", "1");
                             podno_num[0].put("insert_user", lw_insert_user);
                             $.queryService.update("tm_lw_pod", podno_num[0]);
@@ -745,11 +751,15 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             header.servprov = serv_num[0].name;
                             header.servprov_gid = serv_num[0].id;
                             header.wms_servprov = serv_num[0].name;
+                            header.wms_servprov_name = serv_num[0].full_name;
                         }
                     }
                     if (!common.isNullOrEmpty(header.servprov_gid)) {
                         if (common.isNullOrEmpty(insert_map.servprov_gid)) {
-                            insert_map.carrier = header.servprov;
+                          insert_map.carrier = header.servprov;
+                          insert_map.carrier_id = header.servprov_gid;
+                          insert_map.wms_servprov = header.wms_servprov;
+                          insert_map.wms_servprov_name = header.wms_servprov_name;
                         }
                     }
                     //汇总数据
@@ -777,9 +787,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         insert_map.qty = parseFloat(insert_map.qty) + (common.isNullOrEmpty(qty) ? 0 : parseFloat(qty));
                     }
                     if (common.isNullOrEmpty(insert_map.totalvol)) {
-                        insert_map.totalvol = total_vol;
+                        insert_map.total_vol = total_vol;
                     }else {
-                        insert_map.totalvol = parseFloat(insert_map.totalvol) + (common.isNullOrEmpty(total_vol) ? 0 : parseFloat(total_vol));
+                        insert_map.total_vol = parseFloat(insert_map.total_vol) + (common.isNullOrEmpty(total_vol) ? 0 : parseFloat(total_vol));
                     }
                     if (common.isNullOrEmpty(insert_map.tare_weight)) {
                         insert_map.tare_weight = tare_weight;
@@ -931,10 +941,11 @@ function tmCreateLoadPortLineUpdateMap(lotLine_num,header) {
     var clearing_company_name = header.clearing_company_name;
     var so = header.so;
     var so_line = header.so_line;
-    var servprov = header.servprov; //物流供应商
-    var servprov_name = header.servprov_name; //物流供应商
+    var carrier = header.carrier; //物流供应商
+    var carrier_id = header.carrier_id; //物流供应商ID
     var wms_servprov = header.wms_servprov; //仓储供应商
     var wms_servprov_name = header.wms_servprov_name; //仓储供应商
+
     var bill_type = header.bill_type; //bill_type
 
     lotLine_num.put("pod_no", wms_no);
@@ -965,11 +976,12 @@ function tmCreateLoadPortLineUpdateMap(lotLine_num,header) {
     lotLine_num.put("so_line", so_line);
     lotLine_num.put("bill_type", bill_type);
 
-    if (!common.isNullOrEpty(header.servprov)) {
-        if (lotLine_num.servprov == lotLine_num.wms_servprov) {
-            lotLine_num.put("carrier", servprov);
-            lotLine_num.put("wms_servprov", wms_servprov);
-            lotLine_num.put("wms_servprov_name", wms_servprov_name);
+    if (!common.isNullOrEpty(header.carrier_id)) {
+        if (lotLine_num.carrier == lotLine_num.wms_servprov) {
+          lotLine_num.put("carrier", carrier);
+          lotLine_num.put("carrier_id", carrier_id);
+          lotLine_num.put("wms_servprov", wms_servprov);
+          lotLine_num.put("wms_servprov_name", wms_servprov_name);
         }
     }
     return lotLine_num;
@@ -992,7 +1004,7 @@ function tmCreateLoadBoxInsertMap(header) {
     var sealNo = header.seal_no;
     var tareweight = header.tare_weight;
     var truckno = header.truck_no;
-    var loadtime = header.load_start_time;
+    var load_start_time = header.load_start_time;
     var leavetime = header.leave_time;
     var pkgs = header.pkgs;
     var gw = header.gw;

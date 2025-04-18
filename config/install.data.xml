@@ -1029,6 +1029,8 @@
   <!--车辆基础信息：承运商+车牌-->
   <event_handler namespace="md_vehicle_query" event_name="QUERY_INSERT_BEFORE" handler="md_vehicle_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="md_vehicle_query" event_name="QUERY_UPDATE_BEFORE" handler="md_vehicle_update_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+ <!--运单事件：国内组件修改托数，执行异步计费事件-->
+   <event_handler namespace="tm_shipment" event_name="MODEL_UPDATE_BEFORE" handler="tm_shipment_update_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!-- 定时任务 -->
   <task_schedule code="定时标记总部运单对应海外业务类型" schedule="0 0 0/1 * * ?" task_user="DEFAULT.EDI" task_handler="tagBsToInboundOrDirectTasks" queue_name="bs_to_oversea_order" retry="true" max_retry_count="" retry_interval="" />
