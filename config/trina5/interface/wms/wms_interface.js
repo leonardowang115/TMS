@@ -139,6 +139,8 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         type=common.isNullOrEmpty(type)?"":type
                         truck_no=common.isNullOrEmpty(truck_no)?"":truck_no
                         total_vol=common.isNullOrEmpty(total_vol)?0:parseFloat(total_vol)
+                        pkgs=common.isNullOrEmpty(pkgs)?0:parseFloat(pkgs)
+                        qty=common.isNullOrEmpty(qty)?0:parseFloat(qty)
                         var load_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",shipment_no).findAll()
                         logmsg("====================查询到的数据为" + common.toJson(load_list))
                         if (load_list.length){
@@ -160,8 +162,10 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                     if (!common.isNullOrEmpty(load.type)){
                                         type_set.add(load.type)
                                     }
-                                    if (load.lot_no!=lot_no || load.pod_no!=pod_no){
-                                        total_vol+=parseFloat(load.totalvol)
+                                    if (load.wms_unique_id != wms_unique_id || load.lot_no!=lot_no || load.pod_no!=pod_no || load.reservation_number != reservation_number){
+                                        total_vol+=parseFloat(load.total_vol)
+                                        pkgs+=parseFloat(load.pkgs)
+                                        qty+=parseFloat(load.qty)
                                     }
                                 })
                                 containerno_set.add(container_no)
@@ -187,6 +191,8 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             .set("container_no",container_no)
                             .set("seal_no",seal_no)
                             .set("total_outbound_power",total_vol)
+                            .set("total_outbound_pallets",pkgs)
+                            .set("total_outbound_qty",qty)
                             .set("item_goods",type)
                             .set("truck_no",truck_no)
                             .update();
@@ -273,33 +279,6 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                         .set("qty",qty+shipment_num[0].qty)
                                         .update();
                                 }
-                            }else {
-                              //国内业务更新运单上的-总托数、总片数、总功率字段
-                              var sm_loadbox = $.queryService.select("tm_shipment_loadbox")
-                                  .eq("shipment_no", shipment_no)
-                                  .ne("lot_no", lot_no)
-                                  .findAll()
-                              if (sm_loadbox.length == 0) {
-                                  /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = " + pkgs +
-                                       ", TOTAL_ITEM_PACKAGE_COUNT = " + qty +
-                                       " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
-                                  $.queryService.createUpdate("tm_shipment")
-                                      .eq("shipment_no",shipment_no)
-                                      .set("total_outbound_pallets",pkgs)
-                                      .set("total_outbound_qty",qty)
-                                      .set("total_outbound_power",power)
-                                      .update();
-                              } else {
-                                  /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = TOTAL_SHIP_UNIT_COUNT +" + pkgs +
-                                       ", TOTAL_ITEM_PACKAGE_COUNT = TOTAL_ITEM_PACKAGE_COUNT +" + qty +
-                                       " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
-                                  $.queryService.createUpdate("tm_shipment")
-                                      .eq("shipment_no",shipment_no)
-                                      .set("total_outbound_pallets",pkgs+shipment_num[0].total_outbound_pallets)
-                                      .set("total_outbound_qty",qty+shipment_num[0].total_outbound_qty)
-                                      .set("total_outbound_power",power+shipment_num[0].total_outbound_power)
-                                      .update();
-                              }
                             }
                         }
 
@@ -401,6 +380,8 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         truck_no=common.isNullOrEmpty(truck_no)?"":truck_no
                         type=common.isNullOrEmpty(type)?"":type
                         total_vol=common.isNullOrEmpty(total_vol)?0:parseFloat(total_vol)
+                        pkgs=common.isNullOrEmpty(pkgs)?0:parseFloat(pkgs)
+                        qty=common.isNullOrEmpty(qty)?0:parseFloat(qty)
                         var load_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",shipment_no).findAll()
                         logmsg("====================查询到的数据为" + common.toJson(load_list))
                         if (load_list.length){
@@ -422,8 +403,10 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                     if (!common.isNullOrEmpty(load.type)){
                                         type_set.add(load.type)
                                     }
-                                    if (load.lot_no!=lot_no || load.pod_no!=pod_no){
-                                        total_vol+=parseFloat(load.totalvol)
+                                    if (load.wms_unique_id != wms_unique_id || load.lot_no!=lot_no || load.pod_no!=pod_no || load.reservation_number != reservation_number){
+                                        total_vol+=parseFloat(load.total_vol)
+                                        pkgs+=parseFloat(load.pkgs)
+                                        qty+=parseFloat(load.qty)
                                     }
                                 })
                                 containerno_set.add(container_no)
@@ -449,6 +432,8 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             .set("container_no",container_no)
                             .set("seal_no",seal_no)
                             .set("total_outbound_power",total_vol)
+                            .set("total_outbound_pallets",pkgs)
+                            .set("total_outbound_qty",qty)
                             .set("item_goods",type)
                             .set("truck_no",truck_no)
                             .update();
@@ -536,33 +521,6 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                         .set("qty",qty+shipment_num[0].qty)
                                         .update();
                                 }
-                            }else {
-                              //国内业务更新运单上的-总托数、总片数、总功率字段
-                              var sm_loadbox = $.queryService.select("tm_shipment_loadbox")
-                                  .eq("shipment_no", shipment_no)
-                                  .ne("lot_no", lot_no)
-                                  .findAll()
-                              if (sm_loadbox.length == 0) {
-                                  /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = " + pkgs +
-                                       ", TOTAL_ITEM_PACKAGE_COUNT = " + qty +
-                                       " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
-                                  $.queryService.createUpdate("tm_shipment")
-                                      .eq("shipment_no",shipment_no)
-                                      .set("total_outbound_pallets",pkgs)
-                                      .set("total_outbound_qty",qty)
-                                      .set("total_outbound_power",power)
-                                      .update();
-                              } else {
-                                  /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = TOTAL_SHIP_UNIT_COUNT +" + pkgs +
-                                       ", TOTAL_ITEM_PACKAGE_COUNT = TOTAL_ITEM_PACKAGE_COUNT +" + qty +
-                                       " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
-                                  $.queryService.createUpdate("tm_shipment")
-                                      .eq("shipment_no",shipment_no)
-                                      .set("total_outbound_pallets",pkgs+shipment_num[0].total_outbound_pallets)
-                                      .set("total_outbound_qty",qty+shipment_num[0].total_outbound_qty)
-                                      .set("total_outbound_power",power+shipment_num[0].total_outbound_power)
-                                      .update();
-                              }
                             }
                         }
                     } else {
