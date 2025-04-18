@@ -229,6 +229,9 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
       // 2.1、计费失败，记录单号;
       errorShipmentIdList.add(id);
       errorShipmentNoList.add(shipment_no);
+      //hss 处理失败也删除原计费
+      $.queryService.delete("tm_shipment_cost").eq("shipment_id",shipmentList[i].id).execute();
+      $.queryService.delete("tm_settlement_cost").eq("shipment_no",shipmentList[i].shipment_no).eq("cost_classification","basic").execute();
     }else {
       //2.2、计费成功，处理插表数据数据-币种
       for (var j = 0; j < rateCostBillList.length; j++) {
@@ -487,9 +490,16 @@ common.tm_shipment_billing=function ($,rows){
     responseMessage = '操作成功，其中成功['+successShipmentNoList.length+']条，失败['+ errorShipmentNoList.length +']条;失败运单号为'+errorShipmentNoList;
   }
   logmsg("=======responseMessage111=======" + responseMessage)
+  var totleList = common.arrayList();
+  if(successShipmentNoList.size()>0){
+    totleList.addAll(successShipmentNoList);
 
+  }else{
+    totleList.addAll(errorShipmentNoList);
+  }
+  
   // 2、更新运单金额数据
-  var map = common.calculateTotalCost($,successShipmentNoList,'shipment');
+  var map = common.calculateTotalCost($,totleList,'shipment');
   for (var key1 in map) {
     logmsg("=========key1=======" + key1);
     var exchange_rate_map = map.get(key1).exchange_rate_map
@@ -523,5 +533,6 @@ common.tm_shipment_billing=function ($,rows){
           .update();
     }
   }
+
   return responseMessage
 }
