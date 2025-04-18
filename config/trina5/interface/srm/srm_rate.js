@@ -59,8 +59,9 @@ httpHandlers.srm_to_tms_rate= {
              }
             //=====效验承运商，如果承运商不为空，就效验
             var carrierJc="";
+            var carrierCount =common.arrayList();
             if(!common.isNullOrEmptyNew(row.carrierCode)){
-               var carrierCount = $.queryService.select("md_carrier_query").eq("code",row.carrierCode).findAll("name","id");
+                carrierCount = $.queryService.select("md_carrier_query").eq("code",row.carrierCode).findAll("name","id");
                if(carrierCount.size()==0){
                   throw "承运商["+row.carrier+"]基础数据不存在";
                }
