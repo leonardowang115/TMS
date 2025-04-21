@@ -52,6 +52,7 @@
                 <field use="lw-list-label" width="120" name="shipping_advice_line_no" title="柜明细行号" titleCode="layout.tm_scp_shipping_advice_search_line.field.shipping_advice_line_no" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="scp_deleted_label" title="改单标识" titleCode="layout.tm_scp_shipping_advice_search_line.field.scp_deleted_label" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="reservoir_area" title="库区" titleCode="layout.tm_scp_shipping_advice_search_line.field.reservoir_area" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="scp_reservoir_area" title="scp接口库区" titleCode="layout.tm_scp_shipping_advice_search_line.field.scp_reservoir_area" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="product_name" title="产品" titleCode="layout.tm_scp_shipping_advice_search_line.field.type" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="power" title="功率" titleCode="layout.tm_scp_shipping_advice_search_line.field.power" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="lot_no" title="柜号" titleCode="layout.tm_scp_shipping_advice_search_line.field.lot_no" ignoreNameCheck="true"/>

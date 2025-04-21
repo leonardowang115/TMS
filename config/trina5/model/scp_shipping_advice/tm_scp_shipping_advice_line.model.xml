@@ -81,6 +81,10 @@
         <string decimalPlaces="0" length="200" name="reservoir_area_code" titleCode="model.tm_scp_shipping_advice_line.reservoir_area_code" nullable="true" primaryKey="false" verboseName="库区编码"/>
         <string decimalPlaces="0" length="200" name="reservoir_area_id" titleCode="model.tm_scp_shipping_advice_line.reservoir_area_id" nullable="true" primaryKey="false" verboseName="库区ID"/>
 
+        <string decimalPlaces="0" length="200" name="scp_reservoir_area" titleCode="model.tm_scp_shipping_advice_line.scp_reservoir_area" nullable="true" primaryKey="false" verboseName="发货通知接口库区"/>
+        <string decimalPlaces="0" length="200" name="scp_reservoir_area_code" titleCode="model.tm_scp_shipping_advice_line.scp_reservoir_area_code" nullable="true" primaryKey="false" verboseName="发货通知接口库区编码"/>
+        <string decimalPlaces="0" length="200" name="scp_reservoir_area_id" titleCode="model.tm_scp_shipping_advice_line.scp_reservoir_area_id" nullable="true" primaryKey="false" verboseName="发货通知接口库区ID"/>
+
         <string decimalPlaces="0" length="200" name="dest_location_id" titleCode="model.tm_scp_shipping_advice_line.dest_location_id" nullable="true" primaryKey="false" verboseName="目的地ID"/>
 
         <string decimalPlaces="0" length="200" name="dest_location_name" titleCode="model.tm_scp_shipping_advice_line.dest_location_name" nullable="true" primaryKey="false" verboseName="目的地名称"/>

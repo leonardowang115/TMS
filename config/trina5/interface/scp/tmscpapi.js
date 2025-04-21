@@ -890,6 +890,9 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
                 if (check_list[j].name.toUpperCase() == line.reservoir_area.toUpperCase()) {
                   line.reservoir_area_id = check_list[j].id;
                   line.reservoir_area_code = check_list[j].code;
+                  line.scp_reservoir_area=check_list[j].name
+                  line.scp_reservoir_area_id=check_list[j].id
+                  line.scp_reservoir_area_code=check_list[j].code;
                   check = false;
                   break;
                 }
@@ -898,6 +901,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
                 throw '根据发货通知单号为['+item.shipping_advice_id+']的库区['+line.reservoir_area+']查不到数据，请联系业务人员处理'
               }
             }
+
           }
 
           //账套校验
@@ -1473,6 +1477,10 @@ function createShippingAdviceLinesMap($,lines_date,shipping_advice_refer_id,regi
     map.put("reservoir_area", common.isNullOrEmpty(line.reservoir_area)?null:line.reservoir_area); //库区
     map.put("reservoir_area_code", line.reservoir_area_code); //库区CODE
     map.put("reservoir_area_id", common.isNullOrEmpty(line.reservoir_area_id)?null:line.reservoir_area_id); //库区ID
+
+    map.put("scp_reservoir_area", common.isNullOrEmpty(line.reservoir_area)?null:line.reservoir_area); //库区
+    map.put("scp_reservoir_area_code", line.reservoir_area_code); //库区CODE
+    map.put("scp_reservoir_area_id", common.isNullOrEmpty(line.reservoir_area_id)?null:line.reservoir_area_id); //库区ID
     map.put("ac_set", common.isNullOrEmpty(line.ac_set) ? null : line.ac_set);
     map.put("bonded_status", common.isNullOrEmpty(line.bonded_status)?null:line.bonded_status);
     map.put("gpi_no", common.isNullOrEmpty(line.gpi_no) ? null : line.gpi_no);
