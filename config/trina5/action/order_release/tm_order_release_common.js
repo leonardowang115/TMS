@@ -768,7 +768,9 @@ common.tm_oversea_generate_shipment=function ($,row) {
         }
     }else if(row.execute_bu=='TBU'){
         if( row.data_source =="input" ){
-            common.generate_lw_pod($,shipment_list);//支架来源是人工导入的时候自动生成回单数据
+            if(shipment.shipment_type=='2'){
+               common.generate_lw_pod($,shipment_list);//支架来源是人工导入的时候自动生成回单数据
+            }
         }else{
             //国际支架-国际只推拖车段。
             try {
