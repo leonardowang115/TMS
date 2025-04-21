@@ -40,8 +40,8 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
                          .eq("shipment_no", ob.srm_shipment_no).eq("order_type", row.order_type).update();
                  });
               //删除料号明细
-              $.queryService.delete('tm_order_base_item').eq("order_base_id", row.id).execute();    
-              
+              $.queryService.delete('tm_order_base_item').eq("order_base_id", row.id).execute();
+
             }else{
                // 3、循环基础订单明细(非srm删除)
                 for (var j = 0; j < linesData.length; j++) {
@@ -60,7 +60,7 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
                     }
                 }
             }
-            
+
         }else {
             throw row.order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tmObReturnToSa.no_line_data");
         }
@@ -605,6 +605,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             or_update_map.put("booking_no",changeShippingDatePanel.booking_no);
             or_update_map.put("early_pickup_date",changeShippingDatePanel.early_pickup_date);
             or_update_map.put("m_etd",changeShippingDatePanel.etd); //预计开船时间
+            or_update_map.put("m_eta",changeShippingDatePanel.eta); //预计到港时间
             var update = $.queryService.createUpdate("tm_order_release").eq("order_base_id",order.order_base_id);
             for (var key in or_update_map) {
                 if (rows.length==1){
@@ -1030,7 +1031,7 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
     //国际支架：提单文件上传,查询提单下的对应的所有运单,对其运单的查找出库单,进行发放wms签收数据。如果没有出库单,上传报错。
     logger.info("row.order_type=="+row.order_type+"==execute_bu=="+row.execute_bu)
     if(row.order_type.indexOf("国际")>=0 && row.execute_bu=="TBU"){
-        var sendList =common.arrayList(); 
+        var sendList =common.arrayList();
        //根据提单号查询拖车段运单信息
        var shipments=$.queryService.select("tm_shipment").in("bl_no",row.bl_no).eq("shipment_type","2").findAll()
        shipments.forEach(function (st) {
@@ -1040,7 +1041,7 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
              throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.pod_empty")
          }
          //循环获参数
-         for(var i=0; i<podList.size(); i++) { 
+         for(var i=0; i<podList.size(); i++) {
             var pd= podList[i]
             logger.info("aux.image_group====="+aux.image_group)
              var auxMap =common.hashMap();
@@ -1053,24 +1054,24 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
                    continue;
                }
               //调用公共签收方法
-            var retuenMap = common.tub_pod_common_signs($, pd, auxMap);     
+            var retuenMap = common.tub_pod_common_signs($, pd, auxMap);
              //发送wms签收数据
             if(retuenMap.data_source!='input'){
                 sendList.add(retuenMap)
             }
          }
-        
+
        });
         //===发送签收数据====
-        try{  
+        try{
             if(sendList.size()>0){
                common.sign_result_to_wms($, sendList, "I", "整单签收", common.arrayList());
             }
         }catch(e){
                 logger.info("整单签收错误信息："+e)
          }
-              
-    }  
+
+    }
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.success");
 }
 //基础订单-运单查询--打开panel
@@ -2421,7 +2422,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         }else{
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_line.ob_no_order_release", [ob.order_base_no], "默认内容");
         }
-     
+
         //发放数量计算
         var qty_item=$.queryService.select("tm_order_base_line").eq("id",row.id).find()
         /*构造运单明细*/
@@ -3400,7 +3401,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     order_release_line_map.put("qty",line.unreleased_qty);//数量(片数)
     order_release_line_map.put("power",line.power);//单片功率(W)
     order_release_line_map.put("pallets",line.unreleased_pallets);//托数
-    
+
     //总量计算
     total_qty = total_qty + line.unreleased_qty;
     line_total_w = line.unreleased_qty * line.power;
