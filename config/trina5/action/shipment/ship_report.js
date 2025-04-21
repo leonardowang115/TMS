@@ -1949,6 +1949,16 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,ship
 					zujianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
 					total_pallet_weight = total_pallet_weight + zujianLineData[j].PALLET_WEIGHT*zujianLineData[j].PALLET_NUM;
 					total_pallet_volume = total_pallet_volume + zujianLineData[j].PALLET_VOLUME*zujianLineData[j].PALLET_NUM;
+				}else {
+					//检查是否运单上是否存在长宽高
+					if (!common.isNullOrEmpty(zujianLineData[j].PACKING_UNIT)) {
+						var lwh_per_pallets_list = zujianLineData[j].PACKING_UNIT.toString().split('*');
+						if (lwh_per_pallets_list.length == 3) {
+							zujianLineData[j].PACKING_LENGTH = lwh_per_pallets_list[0];
+							zujianLineData[j].PACKING_WIDTH = lwh_per_pallets_list[1];
+							zujianLineData[j].PACKING_HEIGHT = lwh_per_pallets_list[2];
+						}
+					}
 				}
 			}
 			zujianHeadData[0].TOTAL_WEIGHT = new BigDecimal(common.isNullOrEmpty(total_pallet_weight) ? 0 : total_pallet_weight);
@@ -2203,6 +2213,16 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,sh
 				liaojianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
 				total_pallet_weight = total_pallet_weight + liaojianLineData[j].PALLET_WEIGHT*liaojianLineData[j].PALLET_NUM;
 				total_pallet_volume = total_pallet_volume + liaojianLineData[j].PALLET_VOLUME*liaojianLineData[j].PALLET_NUM;
+			}else {
+				//检查是否运单上是否存在长宽高
+				if (!common.isNullOrEmpty(liaojianLineData[j].PACKING_UNIT)) {
+					var lwh_per_pallets_list = liaojianLineData[j].PACKING_UNIT.toString().split('*');
+					if (lwh_per_pallets_list.length == 3) {
+						liaojianLineData[j].PACKING_LENGTH = lwh_per_pallets_list[0];
+						liaojianLineData[j].PACKING_WIDTH = lwh_per_pallets_list[1];
+						liaojianLineData[j].PACKING_HEIGHT = lwh_per_pallets_list[2];
+					}
+				}
 			}
 		}
 		liaojianHeadData[0].TOTAL_WEIGHT = new BigDecimal(common.isNullOrEmpty(total_pallet_weight) ? 0 : total_pallet_weight);
