@@ -767,21 +767,25 @@ common.tm_oversea_generate_shipment=function ($,row) {
             logmsg("====调用装车计划接口或计费报错为"+e)
         }
     }else if(row.execute_bu=='TBU'){
-        //国际支架-国际只推拖车段。
-        try {
-            var shipmentZjListId = common.arrayList()
-            shipment_list.forEach(function (shipment) {
-                if(shipment.shipment_type=='2'){
-                    shipmentZjListId.add(shipment.id)
-                }
-            })
-            var shipmentZjInterface = $.queryService.select("tm_shipment").in("id", shipmentZjListId).findAll()
-             //===循环处理车次信息====
-             common.loading_plan_to_wms ($,  shipmentZjInterface, "I");
-        } catch (e) {
-            logmsg("====支架调用装车计划接口报错为"+e)
+        if( row.data_source =="input" ){
+            common.generate_lw_pod($,shipment_list);//支架来源是人工导入的时候自动生成回单数据
+        }else{
+            //国际支架-国际只推拖车段。
+            try {
+                var shipmentZjListId = common.arrayList()
+                shipment_list.forEach(function (shipment) {
+                    if(shipment.shipment_type=='2'){
+                        shipmentZjListId.add(shipment.id)
+                    }
+                })
+                var shipmentZjInterface = $.queryService.select("tm_shipment").in("id", shipmentZjListId).findAll()
+                //===循环处理车次信息====
+                common.loading_plan_to_wms ($,  shipmentZjInterface, "I");
+            } catch (e) {
+                logmsg("====支架调用装车计划接口报错为"+e)
+            }
         }
-
+      
     }else if(row.execute_bu=='ESBU'){
         //储能的生成运单之后直接生成回单
         common.generate_lw_pod($,shipment_list)
