@@ -342,8 +342,6 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
                 throw '填写了无效的收货地点:' + row.dest_location_name
             }
 
-        } else {
-            throw '收货地点为空'
         }
         //委托书号
         if (common.isNullOrEmpty(row.bl_no)) {
