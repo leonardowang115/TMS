@@ -229,6 +229,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("insert_user", lw_insert_user);
                             lw_pod_t.put("wms_unique_id", wms_unique_id);
                             lw_pod_t.put("execute_bu", "CMBU");
+                            lw_pod_t.put("data_source", "WMS");
                             lw_pod_t.put("order_type", shipment_num[0].order_type);
                             $.queryService.insert("tm_lw_pod", lw_pod_t);
                             logmsg("========更新运单的正向汇率============")
@@ -243,7 +244,11 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             podno_num[0].put("servprov_name", servprov_name);
                             podno_num[0].put("carrier_id", carrier_id);
                             podno_num[0].put("pod_type", "1");
+                            podno_num[0].put("wms_unique_id", wms_unique_id);
+                            podno_num[0].put("execute_bu", "CMBU");
+                            podno_num[0].put("data_source", "WMS");
                             podno_num[0].put("insert_user", lw_insert_user);
+                            podno_num[0].put("order_type", shipment_num[0].order_type);
                             $.queryService.update("tm_lw_pod", podno_num[0]);
                             logmsg("========更新运单的正向汇率============")
                             var sm_sql = "update tri_tm_shipment set s_no_count=(select count(1) cou from tri_tm_lw_pod where shipment_no='"+shipment_no+"') where shipment_no='" + shipment_no + "'"
@@ -471,6 +476,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("insert_user", lw_insert_user);
                             lw_pod_t.put("wms_unique_id", wms_unique_id);
                             lw_pod_t.put("execute_bu", "CMBU");
+                            lw_pod_t.put("data_source", "WMS");
                             lw_pod_t.put("order_type", shipment_num[0].order_type);
                             $.queryService.insert("tm_lw_pod", lw_pod_t);
                             logmsg("========更新运单的正向汇率============")
@@ -486,6 +492,10 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             podno_num[0].put("carrier_id", carrier_id);
                             podno_num[0].put("pod_type", "1");
                             podno_num[0].put("insert_user", lw_insert_user);
+                            podno_num[0].put("wms_unique_id", wms_unique_id);
+                            podno_num[0].put("execute_bu", "CMBU");
+                            podno_num[0].put("data_source", "WMS");
+                            podno_num[0].put("order_type", shipment_num[0].order_type);
                             $.queryService.update("tm_lw_pod", podno_num[0]);
                             logmsg("========更新运单的正向汇率============")
                             var sm_sql = "update tri_tm_shipment set s_no_count=(select count(1) cou from tri_tm_lw_pod where shipment_no='"+shipment_no+"') where shipment_no='" + shipment_no + "'"
@@ -554,6 +564,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                     lw_pod_t.put("create_user", request.body.selectedRows[i].header.insert_user);
                     lw_pod_t.put("wms_unique_id", wms_unique_id);
                     lw_pod_t.put("execute_bu", "CMBU");
+                    lw_pod_t.put("data_source", "WMS");
                     $.queryService.insert("tm_lw_pod", lw_pod_t);
                 } else {
                     logmsg("===error:货单编号" + request.body.selectedRows[i].header.pod_no + "已存在===")
@@ -819,7 +830,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                 //海外回单表
                 if (lotLine_num.size() <= 0) {
                     //数据来源仅为wms，则无需继续匹配，直接插表
-                    insert_map.put("data_source", "interface");
+                    insert_map.put("data_source", "WMS");
                     insert_map.put("execute_bu", "CMBU");
                     $.queryService.insert("tm_lw_pod_lotline", insert_map);
                     var update_sql = "update tri_tm_lw_pod_lotline set lot_eta = (case when leave_time is not null then leave_time+3 else null end) where id = '" + insert_map.id + "'"
@@ -834,7 +845,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                     // 2、新数据有供应商数据，判断原数据的仓储/物流供应商是否一致，一致则更新两个供应商，不一致则不更新；
                     lotLine_num[0] = tmCreateLoadPortLineUpdateMap(lotLine_num[0],insert_map);
                     lotLine_num[0].put("zone", insert_map.zone);
-                    lotLine_num[0].put("data_source", "interface");
+                    lotLine_num[0].put("data_source", "WMS");
                     $.queryService.update("tm_lw_pod_lotline", lotLine_num[0]);
                     var update_sql = "update tri_tm_lw_pod_lotline set lot_eta = (case when leave_time is not null then leave_time+3 else null end) where id = '" + insert_map.id + "'"
                     if (zone == 'JPN') {
