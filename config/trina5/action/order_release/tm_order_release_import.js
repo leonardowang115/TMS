@@ -122,18 +122,6 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.vehicle_demand", args, "默认内容");                   
         }
         
-        //当订单类型为国内组件时，物料编码需为具体的物料，当订单类型非国际组件时，物料编码为一级分类
-       /* var linesM;
-        var selects = $.queryService.select("md_product_query");
-         if(row.order_type!="国内组件"){
-           linesM = selects.eq("category1",row.goods_info).count();   
-         }else{
-           linesM = selects.eq("code",row.goods_info).count();
-         }
-        if(linesM==0){
-            var args= [number,row.goods_info];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");                   
-        }*/
           //判断总功率
          if(common.isNullOrEmptyNew(row.power) || row.power==0){
             if(row.single_power>0 && row.qty>0){
@@ -575,24 +563,6 @@ common.tm_common_check_or_import = function ($, row, check_map) {
             throw '参数配置基础数据中, 暂无该['+row.cost_center+']成本中心, 请维护基础！'
         }
         row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
-        //查询预算号信息
-       /* var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
-                                                             .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
-        budgetNumber.forEach(function(bm){    
-             if(bm.sou1!=null) {
-                bmMap.put(bm.sou1+bm.sou3,bm.des);
-            }else{
-                bmMap.put(bm.sou3,bm.des);
-            }
-        }) 
-        //查询默认成本中心
-        var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
-                                                             .eq("query_type", "DEFAULT_COST_CENTER").findAll();  
-        dtCenter.forEach(function(dt){    
-              dtMap.put(dt.sou1,dt.des);
-        }) 
-    common.create_import_center_or_budget($, row, checkList, allCtMap, bmMap, dtMap)
-    */
     
     //承运商
     if (!common.isNullOrEmpty(row.carrier)) {
