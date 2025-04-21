@@ -186,3 +186,24 @@ common.tmGetElaneLocationInfo = function($, data){
         $.queryService.update("md_location", data);
     }
 }
+
+
+/*
+*运输地点复制新增
+*/
+actions.transporTationLayoutCopyNew = function($, namespace, request, response) {
+    var aux = request.body.aux
+    if (aux && aux.refId && aux.datasetName) {//复制新增
+        response.code = 'dataset_set'
+        response.data = []
+        var queryData = $.queryService.get(namespace, aux.refId)
+        var query = $.query(namespace)
+        common.prepareQueryDataForInsert($, query, queryData)
+        response.data = common.queryDataToActionDatasetSet(aux.datasetName, queryData)
+        return
+    }
+  }
+  actions.transporTationLayoutCopyNew.namespace = 'md_transportation_query'
+  actions.transporTationLayoutCopyNew.action = 'transporTationLayoutCopyNew'
+
+  

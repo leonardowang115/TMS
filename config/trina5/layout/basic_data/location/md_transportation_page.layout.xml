@@ -1,7 +1,12 @@
-<layout name="md_transportation_page" title="运输地点" titleCode="layout.md_transportation_page" use="lw-page-layout" query="md_transportation_query" searchLayout="md_transportation_search" >
+<layout name="md_transportation_page" title="运输地点" titleCode="layout.md_transportation_page" use="lw-page-layout" query="md_transportation_query" searchLayout="md_transportation_search"
+  newDataAction="transporTationLayoutCopyNew">
     <lw-toolbar>
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_transportation_query/save"/>
+        <button title="复制新增" titleCode="layout.copynew" event="new" use="lw-button" enabledByStatus="edit" 
+            url="/l/md_transportation_page/new" queryFields="refId" queryFieldsFrom="id" permission="query/md_transportation_query/new" >   
+      </button>         
         <lw-button title="返回" titleCode="layout.back" event="back" />
+        
     </lw-toolbar>
   <lw-tabs>
      <lw-form labelWidth="100px" title="基本信息">
