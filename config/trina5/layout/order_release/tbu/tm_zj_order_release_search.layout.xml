@@ -69,7 +69,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="批量调度" titleCode="button.tm_zj_order_release_search.tm_order_release_batch_scheduling" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_zj_order_release_search.refresh" confirmMessage="是否确认调度?">
+        <button title="批量调度" titleCode="button.tm_zj_order_release_search.tm_order_release_batch_scheduling" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_billing_by_or.click" confirmMessage="是否确认调度?">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -274,6 +274,8 @@
                 ]]>
             </attribute>
         </button>
+        <button title="给运单计费" use="lw-button" event="action" action="tm_billing_by_or" name="tm_billing_by_or" dialogSize="small" afterActionEvents="tm_zj_order_release_search.refresh" showJs="false"/>
+
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
