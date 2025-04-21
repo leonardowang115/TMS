@@ -554,21 +554,21 @@ common.tm_common_check_or_import = function ($, row, check_map) {
         throw '提货地点为空'
     }
 
-    if(!common.isNullOrEmpty(row.cost_center) || row.order_type.indexOf("国内")>=0){
-        //成本中心、eflow号
-        var allCtMap = common.hashMap();//成本中心map
-        //查询枚举进行赋值成本中心map
-        var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
-                                                            .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
-        checkList.forEach(function(ck){ 
-                allCtMap.put(ck.sou1,ck.des)
-        })
-        var costCenTer = allCtMap.get(row.cost_center);
-        if(common.isNullOrEmpty(costCenTer)){
-            throw '参数配置基础数据中, 暂无该['+row.cost_center+']成本中心, 请维护基础！'
-        }
-        row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
+   
+    //成本中心、eflow号
+    var allCtMap = common.hashMap();//成本中心map
+    //查询枚举进行赋值成本中心map
+    var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                        .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
+    checkList.forEach(function(ck){ 
+            allCtMap.put(ck.sou1,ck.des)
+    })
+    var costCenTer = allCtMap.get(row.cost_center);
+    if(common.isNullOrEmpty(costCenTer)){
+        throw '参数配置基础数据中, 暂无该['+row.cost_center+']成本中心, 请维护基础！'
     }
+    row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
+    
    
     
     //承运商
@@ -782,7 +782,7 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                 throw '提单号为空'
             }
             //放货时间
-            if (common.isNullOrEmpty(row.plan_arrange_date)) {
+            if (common.isNullOrEmpty(row.arrange_date)) {
                 throw '要求放货日期不能为空'
             }
             //业务类型
@@ -892,6 +892,7 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                     if (check_list[n].name == row.port_of_dest_location_name) {
                         row.port_of_dest_location_id = check_list[n].id
                         row.port_of_dest_location_name = check_list[n].name
+                        row.route = check_list[n].route
                         check_flag = false;
                         break;
                     }
