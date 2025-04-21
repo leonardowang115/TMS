@@ -17,7 +17,7 @@
                 if(row.pod_status != 'unuploaded' && row.pod_status != 'uploaded'){
                   ena = false;
                 }
-                if( row.insert_user != row.user_name && row.data_source != 'manual'){
+                if( row.insert_user != row.user_name || row.data_source != 'manual'){
                   ena = false;
                 }
               })

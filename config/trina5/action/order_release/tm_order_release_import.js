@@ -342,6 +342,8 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
                 throw '填写了无效的收货地点:' + row.dest_location_name
             }
 
+        } else {
+            throw '收货地点为空'
         }
         //委托书号
         if (common.isNullOrEmpty(row.bl_no)) {
@@ -797,8 +799,6 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                     throw '填写了无效的收货地点:' + row.dest_location_name
                 }
     
-            } else {
-                throw '收货地点为空'
             }
             //委托书号
             if (common.isNullOrEmpty(row.bl_no)) {
@@ -928,7 +928,7 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                 throw '目的港为空'
             }
             //国内费率匹配
-            common.tm_inland_rate_mate($,row,check_map,false)
+           // common.tm_inland_rate_mate($,row,check_map,false)
         
         } else {
              throw '非国际支架订单'
