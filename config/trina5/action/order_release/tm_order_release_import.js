@@ -554,21 +554,46 @@ common.tm_common_check_or_import = function ($, row, check_map) {
         throw '提货地点为空'
     }
 
-   
-    //成本中心、eflow号
-    var allCtMap = common.hashMap();//成本中心map
-    //查询枚举进行赋值成本中心map
-    var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
-                                                        .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
-    checkList.forEach(function(ck){ 
-            allCtMap.put(ck.sou1,ck.des)
-    })
-    var costCenTer = allCtMap.get(row.cost_center);
-    if(common.isNullOrEmpty(costCenTer)){
-        throw '参数配置基础数据中, 暂无该['+row.cost_center+']成本中心, 请维护基础！'
+    if(row.order_type.indexOf("国内")>=0){
+        //成本中心、eflow号
+        var allCtMap = common.hashMap();//成本中心map
+        //查询枚举进行赋值成本中心map
+        var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                            .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
+        checkList.forEach(function(ck){ 
+                allCtMap.put(ck.sou1,ck.des)
+        })
+        var costCenTer = allCtMap.get(row.cost_center);
+        if(common.isNullOrEmpty(costCenTer)){
+            throw '参数配置基础数据中, 暂无该['+row.cost_center+']成本中心, 请维护基础！'
+        }
+        row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
+    }else if(row.order_type.indexOf("国际")>=0){
+        //成本中心、eflow号
+        var allCtMap = common.hashMap();//成本中心map
+        var bmMap = common.hashMap();//成本中心map
+        var dtMap = common.hashMap();//默认成本中心
+        //查询枚举进行赋值成本中心map
+        var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                                .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
+            checkList.forEach(function(ck){    
+                allCtMap.put(ck.sou1,ck.des)
+            })
+            //查询预算号信息
+            var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                                .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
+            budgetNumber.forEach(function(bm){    
+                bmMap.put(bm.sou1+bm.sou3,bm.des);
+            }) 
+            //查询默认成本中心
+            var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                                .eq("query_type", "DEFAULT_COST_CENTER").findAll();  
+            dtCenter.forEach(function(dt){    
+                dtMap.put(dt.sou1,dt.des);
+            }) 
+        common.create_import_center_or_budget($, row, checkList, allCtMap, bmMap, dtMap);
+
     }
-    row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
-    
    
     
     //承运商
@@ -774,8 +799,6 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                     throw '填写了无效的收货地点:' + row.dest_location_name
                 }
     
-            } else {
-                throw '收货地点为空'
             }
             //委托书号
             if (common.isNullOrEmpty(row.bl_no)) {
@@ -892,7 +915,7 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                     if (check_list[n].name == row.port_of_dest_location_name) {
                         row.port_of_dest_location_id = check_list[n].id
                         row.port_of_dest_location_name = check_list[n].name
-                        row.route = check_list[n].route
+                        row.route = check_list[n].route;//航线
                         check_flag = false;
                         break;
                     }
@@ -905,7 +928,7 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                 throw '目的港为空'
             }
             //国内费率匹配
-            common.tm_inland_rate_mate($,row,check_map,false)
+           // common.tm_inland_rate_mate($,row,check_map,false)
         
         } else {
              throw '非国际支架订单'
