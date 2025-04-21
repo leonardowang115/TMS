@@ -1326,8 +1326,13 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,s
 							power = power + '/' + setr
 						}
 					})
-					zujianShipLineData[j].POWER = (power == '') ? zujianShipLineData[j].POWER : power;
-					logmsg("power===========" + power);
+					// zujianShipLineData[j].POWER = (power == '') ? zujianShipLineData[j].POWER : power;
+					// logmsg("power===========" + power);
+					zujianShipLineData[j].POWER = (power == '') ? zujianShipLineData[j].POWER.toString() : power.toString();
+					logmsg("power=======1====" + power);
+				}else {
+					zujianShipLineData[j].POWER = ''
+					logmsg("power=======2====" + power);
 				}
 				if (!common.isNullOrEmpty(zujianShipLineData[j].STALL)) {
 					var distinct_stall_list = zujianShipLineData[j].STALL.toString().split('/');
@@ -1873,8 +1878,11 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,ship
 							power = power + '/' + setr
 						}
 					})
-					zujianShipLineData[j].POWER = (power == '') ? zujianShipLineData[j].POWER : power;
-					logmsg("power===========" + power);
+					zujianShipLineData[j].POWER = (power == '') ? zujianShipLineData[j].POWER.toString() : power.toString();
+					logmsg("power=======1====" + power);
+				}else {
+					zujianShipLineData[j].POWER = ''
+					logmsg("power=======2====" + power);
 				}
 				if (!common.isNullOrEmpty(zujianShipLineData[j].STALL)) {
 					var distinct_stall_list = zujianShipLineData[j].STALL.toString().split('/');
