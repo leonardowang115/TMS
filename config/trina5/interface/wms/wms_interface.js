@@ -987,7 +987,7 @@ function tmCreateLoadPortLineUpdateMap(lotLine_num,header) {
     lotLine_num.put("so_line", so_line);
     lotLine_num.put("bill_type", bill_type);
 
-    if (!common.isNullOrEpty(header.carrier_id)) {
+    if (!common.isNullOrEmpty(header.carrier_id)) {
         if (lotLine_num.carrier == lotLine_num.wms_servprov) {
           lotLine_num.put("carrier", carrier);
           lotLine_num.put("carrier_id", carrier_id);
