@@ -908,19 +908,26 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
         var maps = common.hashMap();
         if(!common.isNullOrEmptyNew(header.qty)){
             maps.put("qty",header.qty);
+            check_ship_list[0].put("qty",header.qty);
         }
          if(!common.isNullOrEmptyNew(header.power)){
             maps.put("power",header.power);
+            check_ship_list[0].put("power",header.power);
         }
          if(!common.isNullOrEmptyNew(header.warehouse_remark)){
             maps.put("warehouse_remark",header.warehouse_remark);
+            check_ship_list[0].put("warehouse_remark",header.warehouse_remark);
         }
          if(!common.isNullOrEmptyNew(pallets)){
             maps.put("pallets",pallets);
+            check_ship_list[0].put("pallets",pallets);
         }
-        logger.info("maps====="+common.toJson(maps)+"==="+maps.size())
+
         if (maps.size()>0){
-            $.queryService.createUpdate("tm_shipment").eq("shipment_no",shipment_no).eq("order_type","国内组件").set(maps).update();
+            if(check_ship_list[0].order_type.indexOf("国内")>=0 && check_ship_list[0].execute_bu=="CMBU"){
+                $.queryService.update('tm_shipment', check_ship_list[0]);
+            }
+            //$.queryService.createUpdate("tm_shipment").eq("shipment_no",shipment_no).eq("order_type","国内组件").set(maps).update();
         }
 
     }
@@ -2220,9 +2227,52 @@ actions.tm_batch_update_etd_and_remark = function($,namespace, request, response
     var rows = request.body.selectedRows;
     var sp_id_list=common.arrayList()
     rows.forEach(function (row) {
-        sp_id_list.add(row.id)
+        if(!common.isNullOrEmpty(aux.local_etd)) {
+            row.put("local_etd",aux.local_etd)
+        }
+        if(!common.isNullOrEmpty(aux.warehouse_remark)) {
+            row.put("warehouse_remark",aux.warehouse_remark)
+        }
+        if(!common.isNullOrEmpty(aux.term_location_text)) {
+            row.put("term_location_text",aux.term_location_text)
+        }
+        if(!common.isNullOrEmpty(aux.s_vsl_voy)) {
+            row.put("s_vsl_voy",aux.s_vsl_voy)
+        }
+        if(!common.isNullOrEmpty(aux.transit_port_name)) {
+            row.put("transit_port_name",aux.transit_port_name)
+        }
+        if(!common.isNullOrEmpty(aux.transit_port_id)) {
+            row.put("transit_port_id",aux.transit_port_id)
+        }
+        if(!common.isNullOrEmpty(aux.pallets)) {
+            row.put("pallets",aux.pallets)
+        }
+        if(!common.isNullOrEmpty(aux.qty)) {
+            row.put("qty",aux.qty)
+        }
+        if(!common.isNullOrEmpty(aux.power)) {
+            row.put("power",aux.power)
+        }
+        if(!common.isNullOrEmpty(aux.early_pickup_date)) {
+            row.put("early_pickup_date",aux.early_pickup_date)
+        }
+        if(!common.isNullOrEmpty(aux.combined_current_grading)) {
+            row.put("combined_current_grading",aux.combined_current_grading)
+        }
+        if(!common.isNullOrEmpty(aux.cost_center)) {
+            row.put("cost_center",aux.cost_center)
+        }
+        if(!common.isNullOrEmpty(aux.import_license_number)) {
+            row.put("import_license_number",aux.import_license_number)
+        }
+        if(!common.isNullOrEmpty(aux.consignee_name)) {
+            row.put("consignee_name",aux.consignee_name)
+        }
+        //sp_id_list.add(row.id);
+        $.queryService.update("tm_shipment",row);
     })
-    var update=$.queryService.createUpdate("tm_shipment").in("id", sp_id_list)
+   /* var update=$.queryService.createUpdate("tm_shipment").in("id", sp_id_list)
     if(!common.isNullOrEmpty(aux.local_etd)) {
         update.set("local_etd",aux.local_etd)
     }
@@ -2266,6 +2316,7 @@ actions.tm_batch_update_etd_and_remark = function($,namespace, request, response
         update.set("consignee_name",aux.consignee_name)
     }
     update.update()
+ */
     response.code = "none";
     response.message = "更新成功";
 }

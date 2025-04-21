@@ -9,7 +9,7 @@ eventHandlers.tm_shipment_update_before = function ($, event) {
     logger.info("===================开始执行》获取运单信息========================")
     var origData = event.data.originalData;//原始数据
     var data = event.data.data;//更新数据
-    var sendList=[];//定义object数组
+    var sendList=[];//定义object数组    
     //判断国内、组件
     if(data.execute_bu=="CMBU" && data.order_type.indexOf("国内")>=0){
         logger.info("222=="+data.pallets+"=="+origData.pallets)
