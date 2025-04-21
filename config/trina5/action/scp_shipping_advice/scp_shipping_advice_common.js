@@ -696,6 +696,15 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
     var orl_list=common.arrayList()
     var shipment=$.queryService.select("tm_shipment_query").eq("shipment_no",shipment_no).find()
     logmsg("=======添加至运单的运单信息为"+common.toJson(shipment))
+
+    var acset_check_map = common.hashMap();  //账套基础数据
+    var acset_list=$.queryService.select("md_clearing_company_query").findAll("code")//账套基础数据
+    if(acset_list.length){
+        acset_list.forEach(function (ac) {
+            acset_check_map.put(ac.code,"1")
+        })
+    }
+
     var scp_shipping_id_set = new java.util.HashSet()
     var index_i=0
     var selectAll=aux.selectAll
@@ -742,10 +751,22 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
             //throw  '基础订单行号为'+row.order_base_line_xid+'的贸易条款['+row.inco_term_gid+']和要添加运单的贸易条款['+shipment.inco_term_gid+']不一致,请检查'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_scp_add_to_shipment_line.different_inco_term", [row.shipping_advice_line_no,row.inco_term,shipment.inco_term], "默认内容");
         }
-        if (row.ac_set!=shipment.clearing_company){
-            //throw  '基础订单行号为'+row.order_base_line_xid+'账套['+row.ac_set+']和要添加运单的结算公司['+shipment.attribute3+']不一致,请检查'
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_scp_add_to_shipment_line.different_clearing_company", [row.shipping_advice_line_no,row.ac_set,shipment.clearing_company], "默认内容");
+        //250421 gaoyang 账套不校验，并按照GPI第一段
+        var acIndex=common.isNullOrEmpty(row.gpi_no)?-1:row.gpi_no.indexOf("-")
+        if (acIndex>0){
+            var ac_set=row.gpi_no.substring(0,acIndex)
+            if (!common.isNullOrEmpty(acset_check_map.get(ac_set))){
+                row.put("ac_set",ac_set) //结算公司
+            }else{
+                row.put("ac_set",null) //结算公司
+            }
+        }else{
+            row.put("ac_set",null) //结算公司
         }
+        // if (row.ac_set!=shipment.clearing_company){
+        //     //throw  '基础订单行号为'+row.order_base_line_xid+'账套['+row.ac_set+']和要添加运单的结算公司['+shipment.attribute3+']不一致,请检查'
+        //     throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_scp_add_to_shipment_line.different_clearing_company", [row.shipping_advice_line_no,row.ac_set,shipment.clearing_company], "默认内容");
+        // }
         //如果功率大于0,更新运输订单和运单上的总功率
         var total_power=0
         if (row.power>0){
@@ -767,7 +788,10 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
             }
         }
         //运输订单信息
-        var orrs=$.queryService.select("tm_order_release").eq("shipping_advice_id",row.shipping_advice_id)
+        // var orrs=$.queryService.select("tm_order_release").eq("shipping_advice_id",row.shipping_advice_id)
+        //             .findAll("total_mw","qty","customer_name","pi_no","early_pickup_date","order_no","id","power","pallets")
+        //运单信息调整为按运单上的订单ID查询
+        var orrs = $.queryService.select("tm_order_release").eq("id",shipment.order_release_id)
                     .findAll("total_mw","qty","customer_name","pi_no","early_pickup_date","order_no","id","power","pallets")
         if (orrs.length){
             $.queryService.createUpdate("tm_order_release").eq("shipping_advice_id",row.shipping_advice_id)
