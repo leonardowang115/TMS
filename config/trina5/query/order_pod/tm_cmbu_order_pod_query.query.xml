@@ -5,4 +5,5 @@
 
     <string name="shipment_loadbox_qty" dbColumn="(select sum(shipmlo.qty) shipment_loadbox_qty from tri_tm_shipment_loadbox shipmlo left join tri_tm_shipment ship on ship.shipment_no = shipmlo.shipment_no WHERE ship.shipment_no = tm_cmbu_order_pod_query.shipment_no and shipmlo.pod_no = tm_cmbu_order_pod_query.pod_no) "/>
 
+    <string name="user_name" dbColumn="(${user}) "/>
 </query>
