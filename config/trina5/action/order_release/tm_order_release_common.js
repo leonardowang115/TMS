@@ -767,20 +767,19 @@ common.tm_oversea_generate_shipment=function ($,row) {
             logmsg("====调用装车计划接口或计费报错为"+e)
         }
     }else if(row.execute_bu=='TBU'){
-        if( row.data_source =="input" ){
+        var shipmentZjListId = common.arrayList()
+        shipment_list.forEach(function (shipment) {
             if(shipment.shipment_type=='2'){
-               common.generate_lw_pod($,shipment_list);//支架来源是人工导入的时候自动生成回单数据
+                shipmentZjListId.add(shipment.id)
             }
+        })
+        var shipmentZjInterface = $.queryService.select("tm_shipment").in("id", shipmentZjListId).findAll()
+        if( row.data_source =="input" ){
+            common.generate_lw_pod($,shipmentZjInterface);//支架来源是人工导入的时候自动生成回单数据
         }else{
             //国际支架-国际只推拖车段。
             try {
-                var shipmentZjListId = common.arrayList()
-                shipment_list.forEach(function (shipment) {
-                    if(shipment.shipment_type=='2'){
-                        shipmentZjListId.add(shipment.id)
-                    }
-                })
-                var shipmentZjInterface = $.queryService.select("tm_shipment").in("id", shipmentZjListId).findAll()
+              
                 //===循环处理车次信息====
                 common.loading_plan_to_wms ($,  shipmentZjInterface, "I");
             } catch (e) {
@@ -898,11 +897,14 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
             if(shipment.wms_status=="1"){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.wms_status");
             }
-             if(shipment.order_type=='国内支架'){
+             if(shipment.order_type.indexOf("国内")>=0){
                 deleteTbushipment.add(shipment)
 
-             }else if(shipment.order_type=='国际支架' && shipment.shipment_type=='2'){//国际拖车段才会传输wms
-                deleteTbushipment.add(shipment)
+             }else if(shipment.order_type.indexOf("国际")>=0 && shipment.shipment_type=='2'){//国际拖车段才会传输wms
+                if(shipment.data_source !="input"){
+                    deleteTbushipment.add(shipment)
+                }
+              
              }
         }
         //删除回单：组件 hhs20250317
