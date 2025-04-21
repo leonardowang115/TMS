@@ -1328,6 +1328,8 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
     }
     //删除运单
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
+    //添加删除运单明细
+    $.queryService.delete("tm_shipment_line").in("shipment_id",shipment_id_list).execute();
     //更新订单状态为取消调度
     $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
         .set("dispatch_status", "OR_PLANNED_CANCEL").update()
@@ -2055,6 +2057,8 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
         }
     }
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
+    //添加删除运单明细
+    $.queryService.delete("tm_shipment_line").in("shipment_id",shipment_id_list).execute();
     //更新订单状态为取消调度
     var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",rows[0].order_release_id).findAll("id")
     if(shipment_list.length<=0){

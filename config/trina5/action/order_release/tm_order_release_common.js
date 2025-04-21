@@ -950,6 +950,8 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
         $.queryService.delete("tm_lw_pod").in("shipment_id",podList).execute()
     }
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
+    //添加删除运单明细
+    $.queryService.delete("tm_shipment_line").in("shipment_id",shipment_id_list).execute();
     //更新订单状态为取消调度
     $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
         .set("dispatch_status", "OR_PLANNED_CANCEL").update()
