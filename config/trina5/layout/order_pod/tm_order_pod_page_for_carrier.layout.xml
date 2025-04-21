@@ -23,16 +23,13 @@
         <field name="sp__local_ata" title="实际到达"  titleCode="layout.tm_order_pod_page_for_carrier.field.sp__local_ata" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
     </form>
     <form use="lw-form" visibleJs="$.pod_type == '2'" >
-        <list name="shipment"  use="lw-item-list" height="100" multiple="false" index="true" title="集装箱信息" titleCode="layout.tm_order_pod_page_for_carrier.Container_info"  addJs="false" removeJs="false" >
-            <field name="bl_no" title="B/L"  titleCode="layout.tm_order_pod_page_for_carrier.field.bl_no" use="lw-list-label" width="150" />
-            <field name="booking_no" title="订舱号"  titleCode="layout.tm_order_pod_page_for_carrier.field.booking_no" use="lw-list-label" width="150" />
-            <field name="shipment_no" title="运单号" titleCode="layout.tm_order_pod_page_for_carrier.field.shipment_no" use="lw-list-label" width="150"/>
-            <field name="truck_no" title="拖车车牌"  titleCode="layout.tm_order_pod_page_for_carrier.field.truck_no" use="lw-list-label" width="150"/>
-            <field name="container_no" title="集装箱号"  titleCode="layout.tm_order_pod_page_for_carrier.field.container_no" use="lw-list-label" width="150" />
-            <field name="m_vsl_voy" title="船名航次"  titleCode="layout.tm_order_pod_page_for_carrier.field.m_vsl_voy" use="lw-list-label" width="150"/>
-            <field name="shipowner" title="船公司"  titleCode="layout.tm_order_pod_page_for_carrier.field.shipowner" use="lw-list-label" width="150" />
-
-        </list>
+        <field name="sp__bl_no" title="B/L"  titleCode="layout.tm_order_pod_page_for_carrier.field.bl_no" use="lw-text" width="150" />
+        <field name="sp__booking_no" title="订舱号"  titleCode="layout.tm_order_pod_page_for_carrier.field.booking_no" use="lw-text" width="150" />
+        <field name="shipment_no" title="运单号" titleCode="layout.tm_order_pod_page_for_carrier.field.shipment_no" use="lw-text" width="150"/>
+        <field name="sp__truck_no" title="拖车车牌"  titleCode="layout.tm_order_pod_page_for_carrier.field.truck_no" use="lw-text" width="150"/>
+        <field name="sp__container_no" title="集装箱号"  titleCode="layout.tm_order_pod_page_for_carrier.field.container_no" use="lw-text" width="150" />
+        <field name="sp__m_vsl_voy" title="船名航次"  titleCode="layout.tm_order_pod_page_for_carrier.field.m_vsl_voy" use="lw-text" width="150"/>
+        <field name="sp__shipowner" title="船公司"  titleCode="layout.tm_order_pod_page_for_carrier.field.shipowner" use="lw-text" width="150" />
     </form>
 
     <div use="lw-tabs" >
