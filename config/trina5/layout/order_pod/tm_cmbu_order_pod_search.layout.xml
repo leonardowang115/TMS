@@ -149,6 +149,7 @@
         <field name="sp__bl_no" title="委托书号" titleCode="layout.tm_cmbu_order_pod_search.field.sp__bl_no" use="lw-list-label" width="100"/>
         <field name="pod_type_label" title="回单类型" titleCode="layout.tm_cmbu_order_pod_search.field.pod_type_label" use="lw-list-label" width="70" />
         <field name="servprov_name" title="承运商" titleCode="layout.tm_cmbu_order_pod_search.field.servprov_name" use="lw-list-label"   required="true" width="80" />
+        <field name="sp__truck_no" title="车牌号" titleCode="layout.tm_cmbu_order_pod_search.field.sp__truck_no" use="lw-list-label"  width="80" />
         <field name="source_location_name" title="起运地" titleCode="layout.tm_cmbu_order_pod_search.field.source_location_name" use="lw-list-label"   required="true" width="100" />
         <field name="dest_location_name" title="目的地" titleCode="layout.tm_cmbu_order_pod_search.field.dest_location_name" use="lw-list-label"   required="true" width="140" />
         <field name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_order_pod_search.field.shipment_no" use="lw-list-label" width="150"/>
