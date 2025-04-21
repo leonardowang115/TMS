@@ -374,6 +374,10 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
         if (common.isNullOrEmpty(row.goods_info)) {
             throw '货物信息为空'
         }
+         //放货时间
+        if (common.isNullOrEmpty(row.arrange_date)) {
+            throw '放货时间不能为空'
+        }
         //车型
         if (common.isNullOrEmpty(row.equipment)) {
             throw '车型为空'
@@ -484,16 +488,17 @@ common.tm_common_check_or_import = function ($, row, check_map) {
             throw '填写了无效的结算公司:' + row.clearing_company
         }
     }
-    //放货时间
-    if (common.isNullOrEmpty(row.arrange_date)) {
-        throw '放货时间不能为空'
-    }
+   
     //预计提货时间
     if (common.isNullOrEmpty(row.early_pickup_date)) {
         throw '预计提货时间不能为空'
     }
-    //项目容量
+    //项目容量total_mw
     if (!common.isNullOrEmpty(row.total_mw) && isNaN(row.total_mw)) {
+        throw '项目容量必须为数字'
+    }
+    //项目容量project_size
+    if (!common.isNullOrEmpty(row.project_size) && isNaN(row.project_size)) {
         throw '项目容量必须为数字'
     }
     //项目编号
@@ -548,21 +553,23 @@ common.tm_common_check_or_import = function ($, row, check_map) {
     } else {
         throw '提货地点为空'
     }
-    //成本中心、eflow号
-    var allCtMap = common.hashMap();//成本中心map
-    var bmMap = common.hashMap();//成本中心map
-    var dtMap = common.hashMap();//默认成本中心
-      //查询枚举进行赋值成本中心map
-    var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
-                                                             .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
+
+    if(!common.isNullOrEmpty(row.cost_center) || row.order_type.indexOf("国内")>=0){
+        //成本中心、eflow号
+        var allCtMap = common.hashMap();//成本中心map
+        //查询枚举进行赋值成本中心map
+        var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                            .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
         checkList.forEach(function(ck){ 
-              allCtMap.put(ck.sou1,ck.des)
+                allCtMap.put(ck.sou1,ck.des)
         })
         var costCenTer = allCtMap.get(row.cost_center);
         if(common.isNullOrEmpty(costCenTer)){
             throw '参数配置基础数据中, 暂无该['+row.cost_center+']成本中心, 请维护基础！'
         }
         row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
+    }
+   
     
     //承运商
     if (!common.isNullOrEmpty(row.carrier)) {
@@ -689,4 +696,223 @@ common.create_import_center_or_budget=function($, row, checkList, allCtMap, bmMa
               //===结束
             }
         }
+}
+
+
+
+
+/**
+* 国际支架运输订单导入
+* 描述: 1、国际支架运输订单导入, 导入是多少数据就生成多少条运输订单
+* @param $
+* @auth hss 20250421
+*/
+actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request, response) {
+    logger.info("===================开始执行》国际支架运输订单导入=======================")
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    var check_map=common.hashMap()
+    var insertList = common.arrayList()
+    //对数据进行循环操作
+    var insertList = common.arrayList();//插入数据
+     for (var i = 0; i < rows.length; i++) {
+        var map = common.hashMap();
+        var number = i+2;
+        var row=rows[i].header //头数据
+     
+        //共同校验
+        common.tm_common_check_or_import($, row, check_map)
+      
+        if (row.order_type.indexOf("国际支架")>=0) {
+            //报价方式
+            if (!common.isNullOrEmpty(row.quotation_form)) {
+                if (row.quotation_form == '物流招标' || row.quotation_form == '物流询价' || row.quotation_form == '船约'
+                    || row.quotation_form == '物流竞价' || row.quotation_form == '商务谈判'
+                ) {
+                    if(row.quotation_form == '物流招标'){
+                         row.quotation_form="1"
+                    }else if(row.quotation_form == '物流询价'){
+                         row.quotation_form="2"
+                    }else if(row.quotation_form == '船约'){
+                         row.quotation_form="3"
+                    }else if(row.quotation_form == '物流竞价'){
+                         row.quotation_form="6"
+                    }else if(row.quotation_form == '商务谈判'){
+                         row.quotation_form="7"
+                    }
+                } else {
+                    throw '报价形式错误:'+row.quotation_form;
+                }
+            }
+    
+            //收货地点
+            if (!common.isNullOrEmpty(row.dest_location_name)) {
+                var check_list = common.arrayList();
+                if (!check_map[row.dest_location_name]) {
+                    //没有此类数据
+                    check_map[row.dest_location_name] = $.queryService.select("md_location_with_contact_query").eq("name", row.dest_location_name).findAll();
+                }
+                check_list = check_map[row.dest_location_name];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == row.dest_location_name) {
+                        row.dest_location_id = check_list[n].id
+                        row.dest_location_postal = check_list[n].postal_code
+                        row.dest_location_country = check_list[n].country
+                        row.dest_location_province = check_list[n].province
+                        row.dest_location_city = check_list[n].city
+                        row.dest_location_district = check_list[n].district
+                        row.dest_location_description = check_list[n].description
+                        row.dest_location_contact_id=check_list[n].contact__id
+                        row.dest_location_contact=check_list[n].contact__name
+                        row.dest_location_contact_phone=check_list[n].contact__phone
+                        check_flag = false;
+                        
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '填写了无效的收货地点:' + row.dest_location_name
+                }
+    
+            } else {
+                throw '收货地点为空'
+            }
+            //委托书号
+            if (common.isNullOrEmpty(row.bl_no)) {
+                throw '提单号为空'
+            }
+            //放货时间
+            if (common.isNullOrEmpty(row.plan_arrange_date)) {
+                throw '要求放货日期不能为空'
+            }
+            //业务类型
+            if (common.isNullOrEmpty(row.business_type)) {
+                throw '业务类型为空'
+            } else {
+                var check_list = common.arrayList();
+                if (!check_map.inland_business_type) {
+                    //没有此类数据
+                    check_map.inland_business_type = $.queryService.select("md_base_data").eq("query_type", "tm_inland_business_type").findAll();
+                }
+                check_list = check_map.inland_business_type;
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].sou1 == row.business_type) {
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '业务类型填写错误:' + row.business_type
+                }
+            }
+
+            //车型
+            if (common.isNullOrEmpty(row.equipment)) {
+                throw '箱型为空'
+            } else {
+                //基础数据校验
+                var check_list = common.arrayList();
+                if (!check_map[row.equipment]) {
+                    //没有此类数据
+                    check_map[row.equipment] = $.queryService.select("md_equipment_box_query").eq("name", row.equipment).findAll();
+                }
+                check_list = check_map[row.equipment];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == row.equipment) {
+                        row.equipment_id = check_list[n].id
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '填写了无效的箱型:' + row.equipment
+                }
+            }
+            //运输方式
+            if (!common.isNullOrEmpty(row.transport_mode)) {
+                var check_list = common.arrayList();
+                if (!check_map.transport_mode) {
+                    //没有此类数据
+                    check_map.transport_mode = $.queryService.select("choice").eq("category", "transport_mode").findAll();
+                }
+                check_list = check_map.transport_mode;
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].label == row.transport_mode) {
+                        row.transport_mode=check_list[n].value
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '运输方式填写错误:' + row.transport_mode
+                }
+            } else {
+                throw '运输方式为空'
+            }
+
+            //====起运港====
+            if (!common.isNullOrEmpty(row.port_of_source_location_name)) {
+                var check_list = common.arrayList();
+                    //没有此类数据)
+                if (!check_map[row.port_of_source_location_name]) {
+                    //没有此类数据
+                    check_map[row.port_of_source_location_name] = $.queryService.select("md_port_query").eq("name", row.port_of_source_location_name).findAll();
+                }
+                check_list = check_map[row.port_of_source_location_name];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == row.port_of_source_location_name) {
+                        row.port_of_source_location_id = check_list[n].id
+                        row.port_of_source_location_name = check_list[n].name
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '填写了无效的起运港:' + row.port_of_source_location_name
+                }
+    
+            } else {
+                throw '起运港为空'
+            }
+
+            //====目的港====
+            if (!common.isNullOrEmpty(row.port_of_dest_location_name)) {
+                var check_list = common.arrayList();
+                if (!check_map[row.port_of_dest_location_name]) {
+                    //没有此类数据
+                    check_map[row.port_of_dest_location_name] = $.queryService.select("md_port_query").eq("name", row.port_of_dest_location_name).findAll();
+                }
+                check_list = check_map[row.port_of_dest_location_name];
+                var check_flag = true;
+                for (var n = 0; n < check_list.length; n++) {
+                    if (check_list[n].name == row.port_of_dest_location_name) {
+                        row.port_of_dest_location_id = check_list[n].id
+                        row.port_of_dest_location_name = check_list[n].name
+                        check_flag = false;
+                        break;
+                    }
+                }
+                if (check_flag) {
+                    throw '填写了无效的目的港:' + row.port_of_dest_location_name
+                }
+    
+            } else {
+                throw '目的港为空'
+            }
+            //国内费率匹配
+            common.tm_inland_rate_mate($,row,check_map,false)
+        
+        } else {
+             throw '非国际支架订单'
+        }
+        row.execute_bu = 'TBU'
+        map.putAll(row)
+        insertList.add(map)
+     }
+          
+     $.queryService.batchInsert("tm_order_release",insertList);  
 }
