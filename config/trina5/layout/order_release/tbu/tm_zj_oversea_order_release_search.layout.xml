@@ -350,7 +350,7 @@
         <field use="lw-list-label" width="120" name="dest_location_contact" title="目的地联系人" titleCode="layout.tm_zj_oversea_order_release_search.field.dest_location_contact"/>
         <field use="lw-list-label" width="120" name="dest_location_contact_phone" title="目的地联系人电话" titleCode="layout.tm_zj_oversea_order_release_search.field.dest_location_contact_phone"/>
         <field use="lw-list-label" width="120" name="equipment" title="箱型" titleCode="layout.tm_zj_oversea_order_release_search.field.equipment"/>
-        <!-- <field use="lw-list-label" width="120" name="vehicle_demand" title="箱量" titleCode="layout.tm_zj_oversea_order_release_search.field.vehicle_demand"/> -->
+         <field use="lw-list-label" width="120" name="module_type" title="产品型号" titleCode="layout.tm_zj_oversea_order_release_search.field.vehicle_demand"/>
         <field use="lw-list-label" width="120" name="carrier" title="操作代理" titleCode="layout.tm_zj_oversea_order_release_search.field.carrier"/>
         <field use="lw-list-label" width="120" name="tc_carrier" title="拖车承运商" titleCode="layout.tm_zj_oversea_order_release_search.field.tc_carrier"/>
         <field use="lw-list-label" width="120" name="abroad_carrier" title="海外承运商" titleCode="layout.tm_zj_oversea_order_release_search.field.abroad_carrier"/>
