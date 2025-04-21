@@ -847,9 +847,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
                     lotLine_num[0].put("zone", insert_map.zone);
                     lotLine_num[0].put("data_source", "WMS");
                     $.queryService.update("tm_lw_pod_lotline", lotLine_num[0]);
-                    var update_sql = "update tri_tm_lw_pod_lotline set lot_eta = (case when leave_time is not null then leave_time+3 else null end) where id = '" + insert_map.id + "'"
+                    var update_sql = "update tri_tm_lw_pod_lotline set lot_eta = (case when leave_time is not null then leave_time+3 else null end) where id = '" + lotLine_num[0].id + "'"
                     if (zone == 'JPN') {
-                        update_sql = "update tri_tm_lw_pod_lotline set lot_eta = (case when leave_time is not null then leave_time+5 else null end) where id = '" + insert_map.id + "'"
+                        update_sql = "update tri_tm_lw_pod_lotline set lot_eta = (case when leave_time is not null then leave_time+5 else null end) where id = '" + lotLine_num[0].id + "'"
                     }
                     logmsg("======update_sql===3====" + update_sql);
                     $.queryService.jdbcTemplate.update(update_sql);
