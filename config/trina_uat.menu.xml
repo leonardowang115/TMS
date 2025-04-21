@@ -292,6 +292,7 @@
         <item title="邮件日志" link="/l/tm_email_log_search"/>
         <item title="SRM系统相关接口日志" link="/l/tm_srm_interface_log_search"/>
         <item title="ERP系统相关接口日志" link="/l/tm_erp_interface_log_search"/>
+        <item title="WMS系统相关接口日志" link="/l/tm_wms_interface_log_search"/>
         <item title="MDM系统相关接口日志" link="/l/tm_mdm_interface_log_search"/>
         <item title="BPM系统相关接口日志" link="/l/tm_bpm_interface_log_search"/>
     </menu>
