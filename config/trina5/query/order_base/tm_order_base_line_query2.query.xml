@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tm_order_base_line" name="tm_order_base_line_query2" verboseName="tm_order_base_line_query2" sql="tm_order_base_line_query2.domain_name = 'TRINA' and tm_order_base_line_query2.scp_deleted='Y' " orderBy="released_qty">
+<query xmlns="http://logwire.com/schema/query" model="tm_order_base_line" name="tm_order_base_line_query2" verboseName="tm_order_base_line_query2" sql="tm_order_base_line_query2.scp_deleted='Y' " orderBy="released_qty">
     <join fetch="status,order_base_no" localKey="order_base_id" model="tm_order_base" name="ob" referKey="id" title="基础订单"/>
     <join fetch="id,shipping_advice_refer_id" localKey="shipping_advice_id" model="tm_scp_shipping_advice" name="sa" referKey="id" />
     <join fetch="id,shipping_advice_line_no" localKey="id" model="tm_scp_shipping_advice_line" name="sal" referKey="id"/>

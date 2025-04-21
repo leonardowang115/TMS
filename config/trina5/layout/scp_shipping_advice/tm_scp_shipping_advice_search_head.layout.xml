@@ -225,6 +225,19 @@
             ]]>
           </attribute>
         </button>
+        <button title="获取所属仓库" titleCode="button.tm_scp_shipping_advice_search_head.tm_get_warehouse_info_for_scp"  use="lw-button" event="action" action="tm_get_warehouse_info_for_scp" permission=""  dialogSize="tiny" afterActionEvents="line1.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_scp_shipping_advice_search_head.selection;
+                  if(rows.length != 1){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
