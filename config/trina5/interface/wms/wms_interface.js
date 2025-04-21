@@ -295,7 +295,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
 
                     var warehouse = warehouse_s.split("-")[1]
                     logmsg("====出库结果没查到的仓库为=" + warehouse)
-                    var warehouse_num= $.queryService.select("md_location").eq("port_code",warehouse).findAll("name")
+                    var warehouse_num= $.queryService.select("md_location").eq("code",warehouse).findAll("name")
                     var shipment_num = $.queryService.select("tm_shipment")
                         .eq("shipment_no", shipment_no)
                         .findAll();

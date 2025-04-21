@@ -196,20 +196,20 @@ common.check_bpm_shipping_advice_params=function($,item){
     // if (common.isNullOrEmpty(lines[0].lineSyncIdentifier)){
     //     throw '明细同步标识不能为空;'
     // }
-    if (common.isNullOrEmpty(lines[0].product)){
-        throw '料号不能为空;'
-    }else{
-        var product=$.queryService.select("md_product").eq("code",lines[0].product).findAll();
-        if (product.length<=0){
-            throw '料号'+lines[0].product+'不存在;'
-        }
-    }
-    if (common.isNullOrEmpty(lines[0].productName)){
-        throw '货物名称不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].description)){
-        throw '货物描述不能为空;'
-    }
+    // if (common.isNullOrEmpty(lines[0].product)){
+    //     throw '料号不能为空;'
+    // }else{
+    //     var product=$.queryService.select("md_product").eq("code",lines[0].product).findAll();
+    //     if (product.length<=0){
+    //         throw '料号'+lines[0].product+'不存在;'
+    //     }
+    // }
+    // if (common.isNullOrEmpty(lines[0].productName)){
+    //     throw '货物名称不能为空;'
+    // }
+    // if (common.isNullOrEmpty(lines[0].description)){
+    //     throw '货物描述不能为空;'
+    // }
     if (common.isNullOrEmpty(lines[0].length)){
         throw '长度不能为空'
     }
