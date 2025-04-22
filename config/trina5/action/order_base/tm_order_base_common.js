@@ -2882,7 +2882,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
   // }
 
   //1.9、始发地/目的地/起运港/目的港
-  if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_source_location_id)) {
+ /* if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_source_location_id)) {
     //起运港为空
     if (tmOrderBaseDataBase.inco_term != 'FOB' && tmOrderBaseDataBase.inco_term != 'FCA' && tmOrderBaseDataBase.inco_term != 'FAS' ) {
       //F条款起运港不能为空
@@ -2910,8 +2910,8 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     // if(common.is_field_exist($,tmOrderBaseDataBase.port_of_source_location_id,"起运港")){
     //   throw '起运港'+tmOrderBaseDataBase.port_of_source_location_id+'不存在'
     // }
-  }
-  if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_dest_location_id)) {
+  }*/
+  /*if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_dest_location_id)) {
     if (tmOrderBaseDataBase.inco_term != 'FCA') {
       //基础订单[{0}]的目的港不能为空
       var args=[tmOrderBaseDataBase.order_base_no]
@@ -2926,7 +2926,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     // if(common.is_field_exist($,tmOrderBaseDataBase.port_of_dest_location_id,"目的港")){
     //   throw '目的港'+tmOrderBaseDataBase.port_of_dest_location_id+'不存在'
     // }
-  }
+  }*/
 
   //1.10、车型厢型
   /*if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_group)) {
@@ -3225,7 +3225,12 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("dest_location_district_code",line0.dest_location_district_code);//收货地点(目的地)区县代码
   order_release_map.put("dest_location_description",line0.dest_location_detail);//收货地点(目的地)详细地址
   order_release_map.put("dest_location_contact_id",line0.dest_contact_id);//收货地点(目的地)联系人ID
-  contacts_list=$.queryService.select("md_location_with_contact_query").eq("id",line0.dest_location_id).findAll()
+  if(tmOrderBaseDataBase.inco_term.indexOf("F")==0 && !common.isNullOrEmpty(tmOrderBaseDataBase.port_of_source_location_id)){
+      //F条款并且起运港不为空,订单目的地使用起运港的值
+      order_release_map.put("dest_location_id",tmOrderBaseDataBase.port_of_source_location_id);
+      order_release_map.put("dest_location_name",tmOrderBaseDataBase.port_of_source_location_name);
+  }
+  contacts_list=$.queryService.select("md_location_with_contact_query").eq("id",order_release_map.dest_location_id).findAll()
   if(contacts_list.size()>0){
         order_release_map.put("dest_location_contact",contacts_list[0].contact__name);//提货地联系人
         order_release_map.put("dest_location_contact_phone",contacts_list[0].contact__phone);//提货地联系人电话
