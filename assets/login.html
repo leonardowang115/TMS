@@ -5,7 +5,7 @@
   <body>
     <!--<div class="login-section-header">
        <div class="login-header-logo" style="width: 100%; height: 100px; background-image: url(&quot;/assets/img/trina_dl.png&quot;); background-repeat: no-repeat; background-position: left center; background-size: contain; background-color: transparent; margin-left: 58px;">
-      </div> 
+      </div>
     </div>-->
     <div class="container">
       <img class="container-header" src="/assets/img/trina_dl.png"/>
@@ -69,6 +69,7 @@
       <!-- <div class="bottom-info">
         <span></span>
       </div> -->
+      <div id="alertBox" class="alertBox"></div>
     </div>
   </body>
   <script>
@@ -100,7 +101,32 @@
       vm.username = username
       vm.password = password
       vm.captcha.captcha = captcha
-      vm.login()
+      // vm.login()
+
+      parent.Auth.login(username, password, function (authed, msg, error) {
+        if (authed) {
+          console.log('authed')
+          var to = { path: '/' }
+          if (parent.$route.query.redirect) {
+            to = { path: parent.$route.query.redirect }
+          }
+          parent.$router.replace(to)
+        } else {
+          console.log('error-message:', msg)
+          console.log('error:', error)
+          showAlert(msg);
+        }
+      })
+    }
+
+    function showAlert(msg) {
+      console.log("==========msg==========", msg);
+      document.getElementById('alertBox').textContent = msg;
+      var alertBox = document.getElementById('alertBox');
+      alertBox.style.display = 'block';
+      setTimeout(function() {
+        alertBox.style.display = 'none';
+      }, 3000); // 5秒后隐藏提示框
     }
 
     function checkErrorInfo (vm) {
@@ -216,7 +242,22 @@
       margin: 0;
       padding: 0;
     }
-  
+
+    .alertBox {
+        display: none;
+        position: fixed;
+        left: 50%;
+        top: 5%;
+        transform: translate(-50%, -50%);
+        /* background-color: #f44336; */
+        background: rgba(254, 240, 240, 1);
+        /* color: white; */
+        color: rgba(254, 73, 73, 1);
+        padding: 10px;
+        border-radius: 2px;
+        z-index: 1000;
+      }
+
     .container{
       width: 100%;
       height: 100%;
