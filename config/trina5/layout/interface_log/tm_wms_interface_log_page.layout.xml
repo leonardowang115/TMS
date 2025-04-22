@@ -1,4 +1,4 @@
-<layout name="tm_wms_interface_log_page" title="接口日志" titleCode="layout.tm_wms_interface_log_page" use="lw-page-layout" query="tm_wms_interface_log" searchLayout="tm_wms_interface_log" >
+<layout name="tm_wms_interface_log_page" title="接口日志" titleCode="layout.tm_wms_interface_log_page" use="lw-page-layout" query="tm_wms_interface_log" searchLayout="tm_wms_interface_log_search" >
     <lw-toolbar>
         <lw-button title="返回" titleCode="layout.back" event="back" />
     </lw-toolbar>
