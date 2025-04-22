@@ -505,7 +505,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
             if (common.checkSpecialStr(servprov_email_list[m].toString())) {
                 throw '承运商['+ carrier +']维护的邮箱数据['+servprov_email_list[m]+']存在特殊字符，请重新维护'
             }
-            if (!common.isNullOrEmpty(servprov_email_list[m])){
+            if (!common.isNullOrEmpty(servprov_email_list[m]) && servprov_email_list[m]!='null'){
                 logmsg("===要添加承运商邮箱为"+servprov_email_list[m])
                 emailList.add(servprov_email_list[m])
             }
@@ -1763,7 +1763,9 @@ common.getFinalEmailList = function(emailList){
   }
   var emailFinalList = common.arrayList();
   sets.forEach(function (set) {
-    emailFinalList.add(set);
+      if(!common.isNullOrEmpty(set)){
+          emailFinalList.add(set);
+      }
   })
 
   return emailFinalList;
