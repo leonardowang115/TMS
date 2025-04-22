@@ -51,3 +51,14 @@ eventHandlers.tm_lw_pod_update_after = function ($, event) {
        }
     }
 }
+
+
+// 删除回单时候，统计回单数量
+eventHandlers.tm_lw_pod_delete_after = function ($, event) {
+    var header = event.data.data;
+   //只处理TBU直接的回单信息
+   if (header.execute_bu == 'CMBU') {
+        //调用生成回单个数方法
+        common.updateShipmentPodNumber($, header.shipment_no, null);
+   }
+}
