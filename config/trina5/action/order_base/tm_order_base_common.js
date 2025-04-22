@@ -269,7 +269,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
 
     if(rows && (rows[0].execute_bu=='CMBU' || rows[0].execute_bu=='TBU')){
         //增加发送订舱委托邮件功能
-        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__name",aux.carrier).findAll()
+        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",aux.carrier).findAll()
         if (contact_list.size()>0) {
             common.tmDesignateServprovCreateEmailFunc($,rows,aux,contact_list);
         }else {
@@ -412,7 +412,7 @@ actions.cancel_booking = function($,namespace, request, response) {
         map.put("destination_port_free_date",map_by_serv.get(key)[0].destination_port_free_date);
         map.put("booking_remark",map_by_serv.get(key)[0].booking_remark);
         var cancel_reason = aux.cancel_reason;
-        var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__name",map_by_serv.get(key)[0].carrier).findAll()
+        var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",map_by_serv.get(key)[0].carrier).findAll()
         common.tmDesignateServprovCancelEmailFunc($,map_by_serv.get(key),map,cancel_reason,contact_cancel_list);
     }
 
@@ -1655,7 +1655,7 @@ actions.tm_update_fob = function($,namespace, request, response) {
     //5、发送邮件
     // 5.1、构造新货代邮件数据
     if(rows[0].execute_bu=='CMBU' || rows[0].execute_bu=='TBU'){
-        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__name",aux.carrier).findAll()
+        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",aux.carrier).findAll()
         if (contact_list.size()>0) {
             common.tmDesignateServprovCreateEmailFunc($,rows,aux,contact_list);
         }else {
@@ -1681,7 +1681,7 @@ actions.tm_update_fob = function($,namespace, request, response) {
             map.put("carrier",map_by_serv.get(key)[0].carrier);
             map.put("carrier_id",map_by_serv.get(key)[0].carrier_id);
 
-            var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__name",map_by_serv.get(key)[0].carrier).findAll()
+            var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",map_by_serv.get(key)[0].carrier).findAll()
 
             map.put("require_etd",map_by_serv.get(key)[0].require_etd);
             map.put("require_eta",map_by_serv.get(key)[0].require_eta);
