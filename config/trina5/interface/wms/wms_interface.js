@@ -615,23 +615,27 @@ actions.wmstms_action = function($, namespace, request, respones) {
             var checkWmsUniqueIdList = key.toString().split('+++');
             var splitKeyList = common.arrayList();
             var wms_unique_id = '';
+            var splitStr = '';
 
             if (checkWmsUniqueIdList.length >= 2) {
               splitKeyList = checkWmsUniqueIdList[checkWmsUniqueIdList.length-1].toString().split('-');
               wms_unique_id = checkWmsUniqueIdList[checkWmsUniqueIdList.length-2];
+              splitStr = checkWmsUniqueIdList[checkWmsUniqueIdList.length-1].toString();
             }else {
               splitKeyList = key.toString().split('-');
+              splitStr = key;
             }
             logmsg("======wms_unique_id===2====" + wms_unique_id);
             logmsg("======splitKeyList===2====" + splitKeyList);
+            logmsg("======splitStr===2====" + splitStr);
 
             if (splitKeyList.length >= 3) {
                 //构造汇总数据
                 var insert_map = common.hashMap();
                 //20240531 根据“-”取值
-                var pod_no = key.substring(0, key.indexOf('-'));//splitKeyList[0];
-                var lot_no = key.substring(key.indexOf('-') + 1, key.lastIndexOf('-'));//splitKeyList[1];
-                var so_line =key.substring(key.lastIndexOf('-')+1,key.length);// splitKeyList[2];
+                var pod_no = splitStr.substring(0, splitStr.indexOf('-'));//splitKeyList[0];
+                var lot_no = splitStr.substring(splitStr.indexOf('-') + 1, splitStr.lastIndexOf('-'));//splitKeyList[1];
+                var so_line =splitStr.substring(splitStr.lastIndexOf('-')+1,splitStr.length);// splitKeyList[2];
                 var lotNo_num;
                 var lotLine_num;
                 if(wms_unique_id == ''){
