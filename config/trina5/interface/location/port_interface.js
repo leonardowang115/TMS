@@ -70,7 +70,7 @@ httpHandlers.port_address = {
               gkMap.put("data_source","MDM");//数据来源
               gkMap.put("original_name",Originalnameofport);//港口原名称
             //====查询港口数据是否存在===
-            var data = $.queryService.select("md_location").eq("refer_id",MdMid).count();
+            var data = $.queryService.select("md_port_query").eq("refer_id",MdMid).count();
              if(data==0){
                 gkMap.put("srm_status","I");//SRM状态,
                 $.queryService.insert("md_port_query",gkMap);
