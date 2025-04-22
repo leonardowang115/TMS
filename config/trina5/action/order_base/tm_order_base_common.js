@@ -893,8 +893,8 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("port_of_source_location_id",obBatchUpdatePanel.port_of_source_location_id); //起运港id
     update_map.put("port_of_dest_location_id",obBatchUpdatePanel.port_of_dest_location_id); //到货港
     update_map.put("port_of_dest_location_name",obBatchUpdatePanel.port_of_dest_location_name); //到货港
-    update_map.put("equipment_group",obBatchUpdatePanel.equipment_group); //车厢车型
-    update_map.put("equipment_id",obBatchUpdatePanel.equipment_id); //
+    // update_map.put("equipment_group",obBatchUpdatePanel.equipment_group); //车厢车型
+    // update_map.put("equipment_id",obBatchUpdatePanel.equipment_id); //
     update_map.put("quotation_form",obBatchUpdatePanel.quotation_form); //报价方式
     update_map.put("business_type",obBatchUpdatePanel.business_type); //业务类型
     update_map.put("multimodal_transport",obBatchUpdatePanel.multimodal_transport); //MODE(多式联运)
@@ -3140,7 +3140,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
 }
 
 // 创建运输订单头及明细-国际
-function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,booking_no_str,is_rate_bs_flag) {
+function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,booking_no_str,is_rate_bs_flag,check_map) {
   var order_release_no = $.businessNumberService.generateByCode("order_release_no");
   var line0 = lines[0];
   var order_release_map = common.hashMap();
@@ -3263,7 +3263,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("carrier",tmOrderBaseDataBase.carrier);//承运商
   order_release_map.put("transport_mode",tmOrderBaseDataBase.transport_mode);//运输方式
   // order_release_map.put("equipment_id",tmOrderBaseDataBase.equipment_id);//运输工具ID
-  order_release_map.put("equipment",tmOrderBaseDataBase.equipment_group);//运输工具
+  // order_release_map.put("equipment",tmOrderBaseDataBase.equipment_group);//运输工具
   order_release_map.put("bl_no",_isNullOrEmpty(tmOrderBaseDataBase.bl_no) ? booking_no_str : tmOrderBaseDataBase.bl_no);//提单/托书号
   order_release_map.put("booking_no",_isNullOrEmpty(tmOrderBaseDataBase.booking_no) ? booking_no_str : tmOrderBaseDataBase.booking_no);//订舱号
   order_release_map.put("entry_ship_no",tmOrderBaseDataBase.entry_ship_no);//进仓编号
@@ -3330,8 +3330,18 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("m_eta",tmOrderBaseDataBase.eta);//母船预计到港时间
   order_release_map.put("f_etd",tmOrderBaseDataBase.f_etd);//驳船预计开船时间
   order_release_map.put("f_eta",tmOrderBaseDataBase.f_eta);//驳船预计到港时间
-  order_release_map.put("equipment",tmOrderBaseDataBase.equipment_group);//车型箱型带入
-  order_release_map.put("equipment_id",tmOrderBaseDataBase.equipment_id);//车型箱型带入
+  //250422 gaoyang 国际业务车型箱型取箱型箱量
+  // order_release_map.put("equipment",tmOrderBaseDataBase.equipment_group);//车型箱型带入
+  // order_release_map.put("equipment_id",tmOrderBaseDataBase.equipment_id);//车型箱型带入
+  var boxLineCheckDataMap = check_map.box_line;
+  logmsg("=============boxLineCheckDataMap===========" + boxLineCheckDataMap);
+  if (boxLineCheckDataMap) {
+    if (!common.isNullOrEmpty(boxLineCheckDataMap.get(tmOrderBaseDataBase.id))) {
+      order_release_map.put("equipment",boxLineCheckDataMap.get(tmOrderBaseDataBase.id).equipment);//车型箱型带入
+      order_release_map.put("equipment_id",boxLineCheckDataMap.get(tmOrderBaseDataBase.id).equipment_id);//车型箱型带入
+    }
+  }
+
   order_release_map.put("or_generate_source","ob");//运输订单生成来源
   order_release_map.put("is_old_system",tmOrderBaseDataBase.is_old_system);//是否来源老系统标识
   // order_release_map.put("support_line",tmOrderBaseDataBase.support_line);//线路-弃用
@@ -3439,6 +3449,32 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
   logmsg("=====tmObSeaReleaseToOrByLines-selectAll=====" + selectAll);
   var check_map = common.hashMap();
   var type_check_map = common.hashMap();
+
+  //250422 gaoyang 获取基础订单的箱型箱量信息
+  var boxLineIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    boxLineIdList.add(rows[i].id)
+  }
+  var boxLineList = $.queryService.select("tm_box_volume_line").in("order_base_id", boxLineIdList).findAll();
+  var boxLineByObIdMap = common.hashMap();
+
+  //获取运输工具基础数据
+  var equipmentDataList = $.queryService.select("md_equipment").findAll();
+  var equipmentDataMap = common.hashMap();
+  for (var i = 0; i < equipmentDataList.length; i++) {
+    equipmentDataMap.put(equipmentDataList[i].code, equipmentDataList[i].id);
+  }
+
+  for (var i = 0; i < boxLineList.length; i++) {
+    if (equipmentDataMap.get(boxLineList[i].container_mode)) {
+      var map = common.hashMap();
+      map.put("equipment_id", equipmentDataMap.get(boxLineList[i].container_mode));
+      map.put("equipment", boxLineList[i].container_mode);
+      boxLineByObIdMap.put(boxLineList[i].order_base_id, map)
+    }
+  }
+  check_map.put("box_line", boxLineByObIdMap);
+
 
   // 二、按明细发放时，判断是否勾选明细数据行，否则全部发放，是则按勾选的明细数据发放
   logmsg("(linesData.size() <= 0 || selectAll)============" + (linesData.size() <= 0 || selectAll));
@@ -3654,6 +3690,32 @@ actions.tmObSeaReleaseToOrByQty = function($,namespace, request, response) {
     var args=[tmOrderBaseDataBase.order_base_no]
     throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBVersion", args, "默认内容");
   }
+
+  //250422 gaoyang 获取基础订单的箱型箱量信息
+  var boxLineIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    boxLineIdList.add(rows[i].id)
+  }
+  var boxLineList = $.queryService.select("tm_box_volume_line").in("order_base_id", boxLineIdList).findAll();
+  var boxLineByObIdMap = common.hashMap();
+
+  //获取运输工具基础数据
+  var equipmentDataList = $.queryService.select("md_equipment").findAll();
+  var equipmentDataMap = common.hashMap();
+  for (var i = 0; i < equipmentDataList.length; i++) {
+    equipmentDataMap.put(equipmentDataList[i].code, equipmentDataList[i].id);
+  }
+
+  for (var i = 0; i < boxLineList.length; i++) {
+    if (equipmentDataMap.get(boxLineList[i].container_mode)) {
+      var map = common.hashMap();
+      map.put("equipment_id", equipmentDataMap.get(boxLineList[i].container_mode));
+      map.put("equipment", boxLineList[i].container_mode);
+      boxLineByObIdMap.put(boxLineList[i].order_base_id, map)
+    }
+  }
+  check_map.put("box_line", boxLineByObIdMap);
+
 
   // 1.3、若勾选了全部明细，则重新获取明细数据
   if (selectAll) {
