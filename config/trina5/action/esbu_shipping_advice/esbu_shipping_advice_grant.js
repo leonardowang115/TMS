@@ -126,7 +126,7 @@ common.esbuCreateOrderBaseLine = function($,linesData,order_base_no,order_type,c
         if(common.isNullOrEmpty(shipping_advice_line_length)){
             var order_base_line_no = order_base_no + '-' + common.PrefixInteger((i+1),5);
         }else{
-            var order_base_line_no = order_base_no + '-' + $.businessNumberService.generateByCode("order_base_line_no");
+            var order_base_line_no = order_base_no + '-' + common.PrefixInteger(shipping_advice_line_length+1,5);
         }
         logmsg("===========传进来的长度为"+shipping_advice_line_length)
         logmsg("===========生成的order_base_line_no为"+order_base_line_no)

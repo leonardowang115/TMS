@@ -196,10 +196,10 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.scpCreateOrderBaseLine.different_inco_term");
             }
         }
-        if(common.isNullOrEmpty(shipping_advice_line_length)){
-            var order_base_line_no = order_base_no + '-' + common.PrefixInteger((i+1),5);
+        if(!common.isNullOrEmpty(shipping_advice_line_length)){
+            var order_base_line_no = order_base_no + '-' + common.PrefixInteger(shipping_advice_line_length+1,5);
         }else{
-            var order_base_line_no = order_base_no + '-' + $.businessNumberService.generateByCode("order_base_line_no");
+            var order_base_line_no = order_base_no + '-' + common.PrefixInteger((i+1),5);
         }
         logmsg("===========传进来的长度为"+shipping_advice_line_length)
         logmsg("===========生成的order_base_line_no为"+order_base_line_no)
@@ -332,8 +332,10 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
 
             var dest_location_return_map = common.get_dest_location_id($,linesData[i].dest_contact_name,linesData[i].dest_contact_tel,linesData[i].dest_location_detail,customer);
             order_base_line_map.put("dest_location_id",dest_location_return_map.id)  //目的地gid--目的地
-            linesData[i].dest_location_id = dest_location_return_map.id;
-            updateSdlList.add(linesData[i]);
+            //linesData[i].dest_location_id = dest_location_return_map.id;
+            //updateSdlList.add(linesData[i]);
+            $.queryService.createUpdate("tm_scp_shipping_advice_line").eq("id",linesData[i].id )
+                .set("dest_location_id", dest_location_return_map.id).update();
         }
         logmsg("========linesData[i].dest_location_id======" + linesData[i].dest_location_id);
         logmsg("========dest_location_id是否为空======" + common.isNullOrEmpty(linesData[i].dest_location_id));
@@ -366,9 +368,10 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         logmsg("===========插入之后的line_map方法为"+order_base_line_map)
     }
     // 批量更新发货通知明细始发地gid
-    if (updateSdlList.size() > 0) {
+    /*if (updateSdlList.size() > 0) {
+        logmsg("====更新目的地的的id")
         $.queryService.batchUpdate("tm_scp_shipping_advice_line", updateSdlList,"dest_location_id")
-    }
+    }*/
     //根据基础订单明细的产品获取总重量和总体积
     var weight_volume_map=common.scp_shipping_advice_get_total_weight_and_volume($,type_list)
     map.put("total_power_count",total_power_count);
@@ -663,8 +666,8 @@ actions.scpSaReleaseCancel = function($,namespace, request, response) {
 
         // 3、删除基础订单及明细
         if(is_oversea){
-            $.queryService.delete("tm_order_base").eq("shipping_advice_id",row.id).execute();
-            $.queryService.delete("tm_order_base_line").eq("shipping_advice_id",row.id).execute();
+            $.queryService.delete("tm_order_base").eq("shipping_advice_refer_id",row.shipping_advice_refer_id).execute();
+            $.queryService.delete("tm_order_base_line").eq("shipping_advice_refer_id",row.shipping_advice_refer_id).execute();
         }else{
             $.queryService.delete("tm_order_release").eq("shipping_advice_id",row.id).execute();
             $.queryService.delete("tm_order_release_line").eq("shipping_advice_id",row.id).execute();
