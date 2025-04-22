@@ -86,7 +86,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
     var map = rows.stream().collect(Collectors.groupingBy(function (row) {
         return row.order_base_id==null?"":row.order_base_id
     }));
-  
+
     var interface_list=common.arrayList();
     var deleteTbushipment=common.arrayList()
     map.forEach(function (key,shipment_list) {
@@ -180,7 +180,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 $.queryService.insert("md_dispatch_change_log",insert_log_map);
             }
         }
-     
+
         logmsg("=====运单id列表为"+shipment_id_list)
         if (shipment_id_list.length>0){
             //要更新节点的运单列表
@@ -239,13 +239,13 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                     if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ){
                         if(item.order_type=='国内支架'){
                             deleteTbushipment.add(item)
-            
+
                         }else if(item.order_type=='国际支架' && item.shipment_type=='2'){//国际拖车段才会传输wms
                             deleteTbushipment.add(item)
                         }
-                    } 
+                    }
                }
-                
+
             })
             //判断是否要更新基础订单,如果基础订单为空直接跳过
             if(!common.isNullOrEmpty(key)){
@@ -349,7 +349,7 @@ function tm_ship_event_check_for_layout($,aux,code,rows) {
         })
       //新增车辆和司机信息
      common.creat_driver_vehicle($, aux, rows)
-       
+
     }else if(code=='empty_equipment_dispatched'){ //已提空箱
         //已提空箱校验
         if (common.isNullOrEmpty(aux.container_no)){
@@ -942,7 +942,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
         logger.debug('本次共导入'+rows.size()+'条数据，导入失败共'+wrong_delivery.length+'条，错误信息：'+msgs);
         //response.message = '本次共导入'+rows.size()+'条数据，导入失败共'+wrong_delivery.length+'条，错误信息：'+msgs
         var args= [rows.size(),wrong_delivery.length,msgs];
-        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_report", args, "默认内容"); 
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_report", args, "默认内容");
         //response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_report",[rows.size(),wrong_delivery.length,msgs],'默认内容')
     }
 }
@@ -1009,7 +1009,7 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
     var aux = request.body.aux;
     var update_dispatcher_info=aux.update_dispatcher_info
     logmsg("=====填写的信息为"+common.toJson(update_dispatcher_info))
-    
+
     //运单信息
     var rows=aux.rows
     //非海运段
@@ -1074,7 +1074,7 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
                 if(item.execute_bu=="TBU"){
                     if(item.order_type=='国内支架'){
                         deleteTbushipment.add(item)
-        
+
                     }else if(item.order_type=='国际支架' && item.shipment_type=='2'){//国际拖车段才会传输wms
                         deleteTbushipment.add(item)
                     }
@@ -1183,7 +1183,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             //调用确认公共方法
             common.tub_pod_common_confirm($, podConfirmL);
         }
-       
+
         //都更新为确认状态
         $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
             .set("confirm_status", "CONFIRMED")
@@ -1289,12 +1289,12 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
             if(shipment.push_wms_flag!="0"){
                 if(shipment.order_type=='国内支架'){
                     deleteTbushipment.add(shipment)
-     
+
                  }else if(shipment.order_type=='国际支架' && shipment.shipment_type=='2'){//国际拖车段才会传输wms
                     deleteTbushipment.add(shipment)
                  }
             }
-           
+
        }
        //删除回单：组件 hhs20250317
        if((shipment.execute_bu=='CMBU' || shipment.execute_bu=='MMBU') && shipment.order_type.indexOf("国内")>=0){
@@ -1305,7 +1305,7 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
         }
       }else if(shipment.execute_bu=='TBU' &&  shipment.data_source=='input'){
              podList.add(shipment.id)
-      } 
+      }
         shipment_id_list.add(shipment.id)
         if (shipment.confirm_status=='CONFIRMED'){
             //throw "运单["+shipment.shipment_xid+"]已确认,不能退回"
@@ -1911,7 +1911,7 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
         //修改账套
         $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).eq("id", row.id).update();
      });
-     
+
    //返回信息
    response.code = "none";
    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
@@ -2015,7 +2015,7 @@ actions.project_manager_confirm = function($,namespace, request, response) {
     common.tm_generate_settlement($,"TBU",shipment_gid_list,base_manage_list)
      //返回信息
      response.code = "none";
-     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
 }
 
 
@@ -2037,7 +2037,7 @@ actions.change_project_manager = function($,namespace, request, response) {
 
      //返回信息
      response.code = "none";
-     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");  
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
 }
 //运单-运单删除(目前仅承运商调度使用)
 actions.tm_delete_shipment = function($,namespace, request, response) {
@@ -2133,8 +2133,8 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
                     truckMap.put("is_active","1");
                     truckMap.put("data_source","TMS");
                     truckList.add(truckMap)
-            }  
-       
+            }
+
         var driverCount = $.queryService.select("md_driver_query").eq("tel",line.driver_tel).eq("party_name",shipment.carrier).count();
         if(driverCount==0){
             var driverMap = common.hashMap();
@@ -2151,7 +2151,7 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
             driverMap.put("data_source","TMS");
             driverList.add(driverMap);
         }
-       
+
     }
     logger.info("truckList==="+truckList.size())
    if(truckList.size()>0){
@@ -2159,7 +2159,7 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
     }
     if(driverList.size()>0){
         $.queryService.batchInsert('md_player', driverList);//司机
-    }   
+    }
 }
 //运单-获取交易路径
 actions.tm_get_sales_path = function($,namespace, request, response) {
@@ -2234,6 +2234,12 @@ actions.tm_batch_update_etd_and_remark = function($,namespace, request, response
     var rows = request.body.selectedRows;
     var sp_id_list=common.arrayList()
     rows.forEach(function (row) {
+        if(!common.isNullOrEmpty(aux.pi_no)) {
+            row.put("pi_no",aux.pi_no)
+        }
+        if(!common.isNullOrEmpty(aux.customer_name)) {
+            row.put("customer_name",aux.customer_name)
+        }
         if(!common.isNullOrEmpty(aux.local_etd)) {
             row.put("local_etd",aux.local_etd)
         }

@@ -206,7 +206,7 @@
                      <attribute name="copyTo" value="truck_no,truck_id"/>
                       <attribute name="restriction">
                       <![CDATA[
-                        md_vehicle_query.party_name = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].carrier%>' 
+                        md_vehicle_query.party_name = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].carrier%>'
                       ]]>
                   </attribute>
                 </field>
@@ -216,7 +216,7 @@
                      <attribute name="copyTo" value="driver_name,driver_tel,driver_id"/>
                      <attribute name="restriction">
                       <![CDATA[
-                        md_driver_query.party_name = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].carrier%>' 
+                        md_driver_query.party_name = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].carrier%>'
                       ]]>
                    </attribute>
                 </field>
@@ -263,6 +263,8 @@
                 <field name="pallets" title="总托数" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
                 <field name="qty" title="总片数" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
                 <field name="power" title="总功率" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+                <field name="pi_no" title="OPINO" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+                <field name="customer_name" title="客户" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
                 <field name="early_pickup_date" title="要求提货时间" titleCode="" use="lw-date" colspan="24"   ignoreNameCheck="true" enabledJs="true" type="date"/>
                 <field name="local_etd" title="预计提货时间" titleCode="" use="lw-date" colspan="24"   ignoreNameCheck="true" enabledJs="true" type="date"/>
                 <field name="combined_current_grading" title="档位" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
@@ -781,7 +783,7 @@
               <attribute name="copyTo" value="truck_id,truck_no"/>
                 <attribute name="restriction">
                     <![CDATA[
-                      md_vehicle_query.party_name = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].carrier%>' 
+                      md_vehicle_query.party_name = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].carrier%>'
                     ]]>
                 </attribute>
           </field>
@@ -791,7 +793,7 @@
               <attribute name="copyTo" value="driver_id,driver_name,driver_tel"/>
                 <attribute name="restriction">
                 <![CDATA[
-                  md_driver_query.party_name = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].carrier%>' 
+                  md_driver_query.party_name = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].carrier%>'
                 ]]>
             </attribute>
           </field>
