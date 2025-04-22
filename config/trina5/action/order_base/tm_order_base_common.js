@@ -2882,51 +2882,22 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
   // }
 
   //1.9、始发地/目的地/起运港/目的港
- /* if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_source_location_id)) {
+  if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_source_location_id)) {
     //起运港为空
-    if (tmOrderBaseDataBase.inco_term != 'FOB' && tmOrderBaseDataBase.inco_term != 'FCA' && tmOrderBaseDataBase.inco_term != 'FAS' ) {
+    if (tmOrderBaseDataBase.inco_term != 'FCA' ) {
       //F条款起运港不能为空
       //基础订单[{0}]的起运港不能为空
       var args=[tmOrderBaseDataBase.order_base_no]
       throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoSourcePort", args, "默认内容");
     }
-  }else {
-    //起运港不为空
-    if (tmOrderBaseDataBase.inco_term == 'FOB') {
-      //基础订单[{0}]的贸易条款为FOB，起运港应为空
-      var args=[tmOrderBaseDataBase.order_base_no]
-      throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBFOBNoSourcePort", args, "默认内容");
-    }
-    if (tmOrderBaseDataBase.inco_term == 'FCA') {
-      //基础订单[{0}]的贸易条款为FCA，起运港应为空
-      var args=[tmOrderBaseDataBase.order_base_no]
-      throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBFCANoSourcePort", args, "默认内容");
-    }
-    if (tmOrderBaseDataBase.inco_term == 'FAS') {
-      //基础订单[{0}]的贸易条款为FAS，起运港应为空
-      var args=[tmOrderBaseDataBase.order_base_no]
-      throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBFASNoSourcePort", args, "默认内容");
-    }
-    // if(common.is_field_exist($,tmOrderBaseDataBase.port_of_source_location_id,"起运港")){
-    //   throw '起运港'+tmOrderBaseDataBase.port_of_source_location_id+'不存在'
-    // }
-  }*/
-  /*if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_dest_location_id)) {
-    if (tmOrderBaseDataBase.inco_term != 'FCA') {
+  }
+  if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_dest_location_id)) {
+    if (tmOrderBaseDataBase.inco_term != 'FCA' || tmOrderBaseDataBase.inco_term != 'FOB' || tmOrderBaseDataBase.inco_term != 'FAS') {
       //基础订单[{0}]的目的港不能为空
       var args=[tmOrderBaseDataBase.order_base_no]
       throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoDestPort", args, "默认内容");
     }
-  }else {
-    if (tmOrderBaseDataBase.inco_term == 'FCA') {
-        //基础订单[{0}]的贸易条款为FCA，目的港应为空
-        var args=[tmOrderBaseDataBase.order_base_no]
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBFCANoDestPort", args, "默认内容");
-    }
-    // if(common.is_field_exist($,tmOrderBaseDataBase.port_of_dest_location_id,"目的港")){
-    //   throw '目的港'+tmOrderBaseDataBase.port_of_dest_location_id+'不存在'
-    // }
-  }*/
+  }
 
   //1.10、车型厢型
   /*if (!_isNullOrEmpty(tmOrderBaseDataBase.equipment_group)) {

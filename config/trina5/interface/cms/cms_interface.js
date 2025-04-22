@@ -116,7 +116,7 @@ common.tmBuildBlInformationSyncJsonObject = function($,datas){
         var destination_port=data.portofd__port_code
         if (data.inco_term=='FOB'){
             //如果该基础订单贸易条款为FOB,那么接口中起运港传目的港的值,目的港传空
-            source_port=data.portofd__port_code
+            source_port=data.portofl__port_code
             destination_port=null
         }
         var c_map = common.hashMap(
