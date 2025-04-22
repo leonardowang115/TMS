@@ -982,10 +982,13 @@ common.getMontageStr = function(str1,str2) {
 //发货通知-获取仓库信息
 actions.tm_get_warehouse_info_for_scp = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
-    var row=rows[0]
-    var line_list=$.queryService.select("tm_scp_shipping_advice_line_query").eq("shipping_advice_id",row.id).findAll("shipping_advice_line_no","lot_no","id","scp_deleted","version")
+    var shipping_advice_id_list=common.arrayList()
+    rows.forEach(function (row){
+        shipping_advice_id_list.add(row.id)
+    })
+    var line_list=$.queryService.select("tm_scp_shipping_advice_line_query").in("shipping_advice_id",shipping_advice_id_list).findAll("shipping_advice_line_no","lot_no","id","scp_deleted","version")
     line_list.forEach(function (line) {
-        line.put("pBatch",line.lot_no)
+        line.put("pBatch",line.lot_no.replaceAll("[‘’]", ""))
     })
     //调用柜号获取仓库信息接口
     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
@@ -1010,7 +1013,7 @@ actions.tm_get_warehouse_info_for_scp = function($,namespace, request, response)
                 } else {
                     //更新的发货通知明细字段
                     line_list.forEach(function (line){
-                        if (line.lot_no==p_batch){
+                        if (line.lot_no==p_batch || line.lot_no.replaceAll("[‘’]", "")==p_batch){
                             line.put("reservoir_area",o_warehouse)
                             line.put("reservoir_area_id",location_list[0].id)
                             line.put("reservoir_area_code",location_list[0].code)
