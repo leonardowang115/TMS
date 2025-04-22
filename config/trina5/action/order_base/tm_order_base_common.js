@@ -1132,6 +1132,7 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         update_map.put("current_node",aux.bl_event_code); //基础订单-当前节点-订舱确认
         update_map.put("shipowner",aux.shipowner); //船公司
         update_map.put("shipowner_id",aux.shipowner_id); //船公司
+        update_map.put("multimodal_transport",aux.multimodal_transport); //多式联运
         if(!common.isNullOrEmpty(aux.free_days)){
             update_map.put("free_days",aux.free_days); //目的港免用--TBU支架
         }

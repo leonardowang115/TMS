@@ -9,7 +9,7 @@
                     $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
                     $$.addEvent.person_liable=""; $$.addEvent.occur_location="";
                     $$.addEvent.occur_time="";$$.addEvent.abnormal_reason="";
-                    $$.addEvent.abnormal_file="";$$.addEvent.pass=0; 
+                    $$.addEvent.abnormal_file="";$$.addEvent.pass=0;
                     $$.addEvent.event_id="";
                 ]]>
             </attribute>
@@ -271,6 +271,7 @@
                 <field use="lw-date" type="date" name="epc" title="预计截港日期" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="f_etd" title="驳船ETD" labelWidth="90px"   ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="f_eta" title="驳船ETA" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <lw-select name="multimodal_transport" title="拖车运输方式(多式联运)" ignoreNameCheck="true" category="multimodal_transport" labelWidth="90px"  visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-text" name="remark" title="备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="actual_clearance_time" title="清关完成时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='customs_clearance'"/>
             </form>
@@ -564,7 +565,7 @@
                         <attribute name="copyTo" value="one_level_abnormal,approveruser"></attribute>
                         <attribute name="restriction">
                             <![CDATA[
-                                    tm_level_abnorma_query.execute_bu = '<%=$$.tm_cmbu_oversea_order_base_search_head.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_cmbu_oversea_order_base_search_head.selection[0].order_type.substr(0,2) %>' 
+                                    tm_level_abnorma_query.execute_bu = '<%=$$.tm_cmbu_oversea_order_base_search_head.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_cmbu_oversea_order_base_search_head.selection[0].order_type.substr(0,2) %>'
                                 ]]>
                         </attribute>
                         <attribute name="enabledJs">
@@ -620,7 +621,7 @@
                          <button name='defaultCurrency' title="默认获取" use="lw-button" event="action" action="default_currency"  showJs="true" visibleJs="false" >
                           <attribute name="auxJs">
                                 <![CDATA[
-                                var curr = $$.tm_cmbu_oversea_order_base_search_head.selection[0].currency; 
+                                var curr = $$.tm_cmbu_oversea_order_base_search_head.selection[0].currency;
                                   var aux={
                                     currency: curr,
                                     costList:$$.tm_abnormal_event_page__cost.rows,

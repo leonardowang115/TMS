@@ -1452,14 +1452,14 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
     response.code = "none";
 }
 //生成回单数据
-common.generate_lw_pod=function ($,shipmen_list){
+common.generate_lw_pod=function ($,shipmen_list,pod_no){
     logmsg("===进来的运单列表为"+common.toJson(shipmen_list))
     var lw_pod_list=common.arrayList()
     shipmen_list.forEach(function (shipment){
         var lw_pod_map=common.hashMap()
         lw_pod_map.put("shipment_id",shipment.id)
         lw_pod_map.put("shipment_no",shipment.shipment_no)
-        lw_pod_map.put("pod_no",shipment.shipment_no)
+        lw_pod_map.put("pod_no",common.isNullOrEmpty(pod_no)?shipment.shipment_no:pod_no)
         lw_pod_map.put("execute_bu",shipment.execute_bu)
         lw_pod_map.put("pod_type","1")
         lw_pod_map.put("source_location_name",shipment.source_location_name)

@@ -427,7 +427,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
             work_group_list.add(data[i].log_work_group);
         }
     }
-    var serv_attribute4=null
+    var serv_attribute4=""
     var carrier_email_list=$.queryService.select("md_contact_with_carrier").eq("party__name",data[0].carrier).findAll()
     if (carrier_email_list.length){
         carrier_email_list.forEach(function (carrier_email){
