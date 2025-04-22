@@ -794,7 +794,7 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         var orrs = $.queryService.select("tm_order_release").eq("id",shipment.order_release_id)
                     .findAll("total_mw","qty","customer_name","pi_no","early_pickup_date","order_no","id","power","pallets")
         if (orrs.length){
-            $.queryService.createUpdate("tm_order_release").eq("shipping_advice_id",row.shipping_advice_id)
+            $.queryService.createUpdate("tm_order_release").eq("id",shipment.order_release_id)
                                                                 .set("total_mw",orrs[0].total_mw+total_power)
                                                                 .set("power",orrs[0].power+total_power)
                                                                 .set("qty",orrs[0].qty+row.unreleased_qty)
