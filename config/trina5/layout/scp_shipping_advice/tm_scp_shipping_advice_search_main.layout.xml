@@ -245,7 +245,7 @@
                 <attribute name="copyFrom" value="order_base_no,booking_no"/>
                 <attribute name="copyTo" value="order_base_no,booking_no"/>
             </field>
-            <field name="booking_no" title="托书/订舱号" use="lw-text" colspan="12" labelWidth="90px" ignoreNameCheck="true" enabled="false" required="true"/>
+            <field name="booking_no" title="托书/订舱号" use="lw-text" colspan="12" labelWidth="90px" ignoreNameCheck="true" enabled="false"/>
             <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="12" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" template="${name!}-${full_name!}" caseSensitive="false">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="id,name"/>
@@ -255,7 +255,7 @@
         </lw-form>
         <lw-form title="确认取消" colspan="24">
             <toolbar use="lw-toolbar">
-                <button name="add_to_order_base" title="确认" use="lw-button" event="action" action="tm_add_to_order_base" afterActionEvents="add_to_order_base_panel.hidePanel,tm_scp_shipping_advice_search_head.refresh,line1.refresh" fixed="right" noSelection="true" checkRequired="true">
+                <button name="add_to_order_base" title="确认" use="lw-button" event="action" action="tm_add_to_order_base" afterActionEvents="add_to_order_base_panel.hidePanel,tm_scp_shipping_advice_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
                     <attribute name="auxJs">
                         <![CDATA[
                         var aux = {
