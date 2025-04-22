@@ -1479,7 +1479,7 @@ common.generate_lw_pod=function ($,shipmen_list,pod_no){
     if(lw_pod_list.size()>0){
         $.queryService.batchInsert("tm_lw_pod",lw_pod_list)
     }
-    if(lw_pod_list.size()>0){
+    if(podNumberL.size()>0){
         //调用生成回单个数方法
         common.updateShipmentPodNumber($, podNumberL, null);
     }
