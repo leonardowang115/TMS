@@ -705,7 +705,7 @@
         <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
         <field use="lw-list-label" width="120" name="current_node_label" title="当前节点"/>
         <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态"/>
-        <!-- <field use="lw-list-label" width="120" name="pod_count" title="货单编号数量"/> -->
+         <field use="lw-list-label" width="120" name="pod_number" title="货单编号数量"/>
         <field use="lw-list-label" width="150" name="combined_location" title="线路"/>
         <field use="lw-list-label" width="100" name="total_actual_cost" title="运费总额"/>
         <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_cmbu_inland_shipment_search.field.land_rate_name"/>
