@@ -18,10 +18,6 @@ actions.tm_lw_pod_confirm = function($,namespace, request, response) {
         .in("id",pod_id_list)
         .set("confirm_status","CONFIRMED")
         .update();
-    //运单也进行确认
-    if(shipemnt_id_list.size()>0){
-        common.tm_generate_settlement($,rows[0].execute_bu,shipemnt_id_list)
-    }
 }
 
 //国内回单-上传pod

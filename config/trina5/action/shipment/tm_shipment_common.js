@@ -2224,6 +2224,7 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
     }
     $.queryService.delete("tm_settlement").in("id",settlement_id_list).execute()
     $.queryService.delete("tm_settlement_cost").in("settlement_id",settlement_id_list).execute()
+    $.queryService.delete("tm_settlement_cost_share").in("settlement_id",settlement_id_list).execute()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.cancel_success");
 }
 
