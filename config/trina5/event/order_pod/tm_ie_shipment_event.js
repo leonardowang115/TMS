@@ -172,23 +172,26 @@ eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
         .findAll()
     logger.debug("*************** existingIeRows *******************"+existingIeRows)
     var image_group = ""
-
+    var pod_count = 0
     existingIeRows.forEach(function(existingIeRow){
         //图片链接合并，POD数量合计，状态更新
         if (!common.isNullOrEmpty((existingIeRow.get("image_address")))) {
             image_group += existingIeRow.get("image_address") + "|"
         }
+        pod_count++
     })
     if(image_group) image_group = image_group.substring(0,image_group.length-1)
     if(sign_status_count==ie_list.size()){
         $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
             .set("sign_qty", count)
+            .set("pod_count", pod_count)
             .set("sign_status", "正常签收")
             .set("image_group", image_group)
             .update()
     }else{
         $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
             .set("sign_qty", count)
+            .set("pod_count", pod_count)
             .set("image_group", image_group)
             .update()
     }
