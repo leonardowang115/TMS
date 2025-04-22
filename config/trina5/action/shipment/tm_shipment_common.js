@@ -2388,6 +2388,6 @@ actions.tm_update_pod_no = function($,namespace, request, response) {
     if(pods.size()>0){
         throw aux.pod_no+"已存在该编号的回单,不能重复录入"
     }
-    common.generate_lw_pod($,rows)
+    common.generate_lw_pod($,rows,aux.pod_no)
     response.message='添加成功'
 }
