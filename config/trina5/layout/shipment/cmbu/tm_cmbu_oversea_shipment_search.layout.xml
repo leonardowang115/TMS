@@ -311,6 +311,9 @@
                   if(row.confirm_status != 'CONFIRMED'){
                       ena = false;
                   }
+                  if(row.data_source=='TMS4'){
+                     ena = false;
+                  }
                 })
               }
               ena;
