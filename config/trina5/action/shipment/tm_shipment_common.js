@@ -1211,10 +1211,16 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         }
         rows.forEach(function (row) {
             shipment_id_list.add(row.id)
-            if(rows[0].order_type.indexOf("国内")>=0 && execute_bu=='CMBU'){
-                var pod_list=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll("id")
+            if(rows[0].order_type.indexOf("国内")>=0 && (execute_bu=='CMBU' || execute_bu=='MMBU')){
+                var pod_list=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll("id","confirm_status")
                 if(pod_list.size()<=0){
                     throw row.shipment_no+'未生成回单,不能确认,请检查'
+                }else{
+                    pod_list.forEach(function (pod){
+                        if(pod.confirm_status!='CONFIRMED'){
+                            throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
+                        }
+                    })
                 }
             }
         })
