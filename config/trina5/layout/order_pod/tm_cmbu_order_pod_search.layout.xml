@@ -153,6 +153,7 @@
         <field name="source_location_name" title="起运地" titleCode="layout.tm_cmbu_order_pod_search.field.source_location_name" use="lw-list-label"   required="true" width="100" />
         <field name="dest_location_name" title="目的地" titleCode="layout.tm_cmbu_order_pod_search.field.dest_location_name" use="lw-list-label"   required="true" width="140" />
         <field name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_order_pod_search.field.shipment_no" use="lw-list-label" width="150"/>
+        <field name="sp__confirm_status_label" title="运单确认状态" titleCode="layout.tm_cmbu_order_pod_search.field.sp__confirm_status_label" use="lw-list-label" width="150"/>
         <field name="sp__pi_no" title="OPI NO." titleCode="layout.tm_cmbu_order_pod_search.field.sp__pi_no" use="lw-list-label" width="150"/>
         <field name="pod_count" title="回单数量" titleCode="layout.tm_cmbu_order_pod_search.field.pod_count" use="lw-list-label" width="80"/>
         <field name="confirm_status_label" title="确认状态" titleCode="layout.tm_cmbu_order_pod_search.field.confirm_status_label" use="lw-list-label" width="80"/>
