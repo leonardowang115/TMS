@@ -4980,10 +4980,12 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
         var gd_no = header.gd_no;
         var net_weight = header.net_weight;
         var volume = header.volume;
+        var quantity = header.quantity;
         $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
             .set("gd_no",gd_no)
             .set("net_weight",net_weight)
             .set("volume",volume)
+            .set("quantity",quantity)
             .update()
         //添加基础订单号
         ob_no_set_list.add(order_base_line_no.split("-")[0])
@@ -5140,7 +5142,7 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list){
         ob_list.forEach(function (ob_item){
             ob_id_list.add(ob_item.id)
         })
-        var obl_list= $.queryService.select("tm_order_base_line").in("order_base_id",ob_id_list).findAll("net_weight","volume","order_base_id")
+        var obl_list= $.queryService.select("tm_order_base_line").in("order_base_id",ob_id_list).findAll("net_weight","volume","order_base_id","quantity")
         logmsg("=====基础订单明细为"+common.toJson(obl_list))
         var ob_map = obl_list.stream().collect(Collectors.groupingBy(function (item) {
             return item.order_base_id==null?"":item.order_base_id
@@ -5150,13 +5152,16 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list){
             //根据基础订单号分组,统计总重量总体积
             var total_weight=0
             var total_volume=0
+            var total_count=0
             list.forEach(function (item1){
                 total_weight+=common.isNullOrEmptyNew(item1.net_weight)?0:parseFloat(item1.net_weight)
                 total_volume+=common.isNullOrEmptyNew(item1.net_weight)?0:parseFloat(item1.volume)
+                total_count+=common.isNullOrEmptyNew(item1.quantity)?0:parseFloat(item1.quantity)
             })
             $.queryService.createUpdate("tm_order_base").eq("id",key)
                 .set("total_weight",total_weight)
                 .set("total_volume",total_volume)
+                .set("total_count",total_count)
                 .update()
         })
     }
