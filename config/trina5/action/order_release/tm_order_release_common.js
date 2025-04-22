@@ -1455,6 +1455,7 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
 common.generate_lw_pod=function ($,shipmen_list,pod_no){
     logmsg("===进来的运单列表为"+common.toJson(shipmen_list))
     var lw_pod_list=common.arrayList()
+    var podNumberL = common.arrayList();
     shipmen_list.forEach(function (shipment){
         var lw_pod_map=common.hashMap()
         lw_pod_map.put("shipment_id",shipment.id)
@@ -1473,11 +1474,15 @@ common.generate_lw_pod=function ($,shipmen_list,pod_no){
         //先取委托书号，再取订舱号
         lw_pod_map.put("booking_no",common.isNullOrEmptyNew(shipment.bl_no)==true?shipment.booking_no:shipment.bl_no)
         lw_pod_list.add(lw_pod_map)
+        podNumberL.add(shipment.shipment_no)
     })
     if(lw_pod_list.size()>0){
         $.queryService.batchInsert("tm_lw_pod",lw_pod_list)
     }
-
+    if(lw_pod_list.size()>0){
+        //调用生成回单个数方法
+        common.updateShipmentPodNumber($, podNumberL, null);
+    }
 }
 
 //运输订单页面-批量调度之后给运单计费

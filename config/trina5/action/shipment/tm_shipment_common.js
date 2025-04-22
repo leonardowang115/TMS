@@ -2351,6 +2351,10 @@ common.check_pod_status=function ($,rows,execute_bu){
            lw_pod_t.put("dest_location_name", list[0].dest_location_name);
            lw_pod_t.put("execute_bu", execute_bu);
            $.queryService.insert("tm_lw_pod", lw_pod_t);
+           if(common.isNullOrEmpty(list[0].shipment_no)){
+            //调用生成回单个数方法
+             common.updateShipmentPodNumber($, list[0].shipment_no, null);
+        } 
        }else{
            //更新回单数据
            $.queryService.createUpdate("tm_lw_pod")

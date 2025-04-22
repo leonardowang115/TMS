@@ -289,7 +289,8 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 }
                             }
                         }
-
+                         //调用生成回单个数方法
+                         common.updateShipmentPodNumber($, shipment_no, null);
                         //190904 增加发出事件插入
                         //_EdiEventUpdate($, shipment_num[0], 'attribute_date3', 'TRINA.DEPART_MANUAL', leave_time)
                     } else {
@@ -539,6 +540,8 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 }
                             }
                         }
+                        //调用生成回单个数方法
+                        common.updateShipmentPodNumber($, shipment_no, null);
                     } else {
                         logmsg("====error:仓库对应不正确，或者shipmentID错误。=====")
                         throw "====error:仓库对应不正确，或者shipmentID错误。====="+warehouse
@@ -1526,4 +1529,24 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
         emials.add("719603766@qq.com")*/
         messageEmailService.send(title, content, emailList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     })
+}
+
+
+//运单表的回单数量：即一个运单对应的回单个数。
+common.updateShipmentPodNumber = function($, shipmentNo, shipmentId){
+   try{
+      //查询回单数量，更新运单信息
+     var podList = $.queryService.select("tm_lw_pod").eq("shipment_no",shipmentNo).count();
+     logger.info("podList====="+podList)
+     if(common.isNullOrEmpty(shipmentNo)) {
+         //更新运单信息
+         $.queryService.createUpdate("tm_shipment").in("id",shipmentId).set("pod_number",podList).update();
+     }else{
+         $.queryService.createUpdate("tm_shipment").in("shipment_no",shipmentNo).set("pod_number",podList).update();
+     }
+   
+   }catch(e){
+      logger.info("更新回单数量错误====================:"+e);
+   }
+   
 }
