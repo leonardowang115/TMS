@@ -502,7 +502,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
                 }
                 var updateListUQtySmlSql = "update tri_tm_shipment_line set scp_deleted = 'Y' where order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +"))";
-                var updateListUQtyOrlSql = "update tri_tm_order_release_line set scp_deleted = 'Y' where OBL_GID in (select id from tri_tm_order_base_line where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +"))";
+                var updateListUQtyOrlSql = "update tri_tm_order_release_line set scp_deleted = 'Y' where order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +"))";
                 var updateListUQtyOblSql = "update tri_tm_order_base_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
                 var updateListUQtySql = "update tri_tm_scp_shipping_advice_line set shipping_advice_line_no = '作废'||shipping_advice_line_no,scp_deleted = 'Y' where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")"
                 logmsg("====fahuotongzhi-tongbu===updateListUQtySmlSql====" + updateListUQtySmlSql);
