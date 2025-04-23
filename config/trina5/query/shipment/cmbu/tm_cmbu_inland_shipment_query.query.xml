@@ -6,7 +6,7 @@
 
     <join fetch="code,name,province,city,district,description,route" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
     <join fetch="code,name,province,city,district,description,route" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
-    <join fetch="rate_type" localKey="land_rate_id" model="tm_basic_rate" name="basic" referKey="id"/>
+    <join fetch="rate_type,rate_geo_desc" localKey="land_rate_id" model="tm_basic_rate" name="basic" referKey="id"/>
 
     <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
     <!-- <string name="pod_count" dbColumn="select count(1) from tri_tm_lw_pod tlw where tlw.shipment_id = tm_cmbu_inland_shipment_query.id"/> -->
