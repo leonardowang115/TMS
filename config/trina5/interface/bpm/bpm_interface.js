@@ -210,21 +210,21 @@ common.check_bpm_shipping_advice_params=function($,item){
     // if (common.isNullOrEmpty(lines[0].description)){
     //     throw '货物描述不能为空;'
     // }
-    if (common.isNullOrEmpty(lines[0].length)){
-        throw '长度不能为空'
-    }
-    if (common.isNullOrEmpty(lines[0].width)){
-        throw '宽度不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].height)){
-        throw '高度不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].deliveryTime)){
-        throw '货好时间不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].transportMode)){
-        throw '运输方式不能为空;'
-    }
+    // if (common.isNullOrEmpty(lines[0].length)){
+    //     throw '长度不能为空'
+    // }
+    // if (common.isNullOrEmpty(lines[0].width)){
+    //     throw '宽度不能为空;'
+    // }
+    // if (common.isNullOrEmpty(lines[0].height)){
+    //     throw '高度不能为空;'
+    // }
+    // if (common.isNullOrEmpty(lines[0].deliveryTime)){
+    //     throw '货好时间不能为空;'
+    // }
+    // if (common.isNullOrEmpty(lines[0].transportMode)){
+    //     throw '运输方式不能为空;'
+    // }
 //     if (common.isNullOrEmpty(lines[0].sourceLocationName)){
 //         throw '提货地名称不能为空;'
 //     }
