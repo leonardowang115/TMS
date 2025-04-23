@@ -4969,7 +4969,7 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
         ob_no_list.add(ob)
     })
     //修改
-    var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id")
+    var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
     //重新计算基础订单上的总重量体积
     common.calculateOrderBaseWeightVolume($,ob_list)
     //触发接口
@@ -5115,6 +5115,9 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list){
     if(ob_list.size()>0){
         ob_list.forEach(function (ob_item){
             ob_id_list.add(ob_item.id)
+            if(ob_item.feedback_status=='已使用台账' || ob_item.feedback_status=='放行' || ob_item.feedback_status=='查验'){
+                throw "该订单"+ob_item.order_base_no+"处于"+ob_item.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
+            }
         })
         var obl_list= $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll("net_weight","volume","order_base_id","quantity")
         logmsg("=====基础订单明细为"+common.toJson(obl_list))
