@@ -36,7 +36,11 @@
 
     <form use="lw-form" title="">
         <div use="lw-tabs">
-            <layout subDatasetName="road_rate_search" name="road_rate_search" title="国际拖车费率" use="lw-inner-search" query="tm_tralier_basic_rate_query" keyFields="">
+            <layout subDatasetName="road_rate_search" name="road_rate_search" title="国际拖车费率" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="">
+                <dataset name="road_rate_search" query="tm_basic_rate_line_with_head">
+                    <restriction  head__rate_name.eq.2="\国际拖车费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_cmbu_order_release_rate_match_page.execute_bu;a" head__data_source.ne.5="\TMS4"/>
+                    <restriction sql=" 2 and 3 and 4 and 5" />
+                </dataset>
                 <toolbar use="lw-search-form" keyPlaceholder="">
                     <button title="选定合同" use="lw-button" event="action" action="tm_road_rate_choose_contract" actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_cmbu_order_release_rate_match_page.refresh">
                         <attribute name="enabledJs">
@@ -63,42 +67,22 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field use="lw-list-label" width="135" name="rate_mark" title="费率标识"/>
-                    <field use="lw-list-label" width="80" name="carrier" title="承运商标识"/>
-                    <field use="lw-list-label" width="80" name="rate_geo_desc" title="标号"/>
-                    <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
-                    <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
-
-                    <field use="lw-list-label" width="100" name="source_location_name" title="始发地"/>
-                    <field use="lw-list-label" width="100" name="port_of_source_location_name" title="起运港"/>
-
-                    <field use="lw-list-label" width="60" name="20gp" title="20GP"/>
-                    <field use="lw-list-label" width="60" name="20dc" title="20DC"/>
-                    <field use="lw-list-label" width="60" name="20rf" title="20RF"/>
-                    <field use="lw-list-label" width="60" name="20ot" title="20OT"/>
-                    <field use="lw-list-label" width="60" name="20fr" title="20FR"/>
-                    <field use="lw-list-label" width="60" name="40gp" title="40GP"/>
-                    <field use="lw-list-label" width="60" name="40dc" title="40DC"/>
-                    <field use="lw-list-label" width="60" name="40rf" title="40RF"/>
-                    <field use="lw-list-label" width="60" name="40rh" title="40HR"/>
-                    <field use="lw-list-label" width="60" name="40ot" title="40OT"/>
-                    <field use="lw-list-label" width="60" name="40fr" title="40FR"/>
-                    <field use="lw-list-label" width="60" name="40rf" title="40RF"/>
-                    <field use="lw-list-label" width="60" name="45gp" title="45GP"/>
-                    <field use="lw-list-label" width="60" name="45hc" title="45HC"/>
-                    <field use="lw-list-label" width="60" name="45rf" title="45RF"/>
-                    <field use="lw-list-label" width="60" name="45rh" title="45RH"/>
-                    <field use="lw-list-label" width="60" name="lcl" title="LCL"/>
-                    <field use="lw-list-label" width="60" name="air" title="AIR"/>
-                    <field use="lw-list-label" width="60" name="large" title="框架箱"/>
-
-                    <field use="lw-list-label" width="80" name="is_high_speed_label" title="是否高速"/>
-                    <field use="lw-list-label" width="80" name="is_transit_label" title="是否中转"/>
-                    <field use="lw-list-label" width="100" name="goods_description" title="货物说明"/>
-                    <field use="lw-list-label" width="100" name="number" title="需求数量"/>
-                    <field use="lw-list-label" width="100" name="quotation_description" title="报价说明"/>
-                    <field use="lw-list-label" width="135" name="remark" title="备注"/>
-
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__is_high_speed_label" title="是否高速" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="equipment" title="箱型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__port_of_source_location_name" title="起运港" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__quotation_form_label" title="多式联运" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__transifer_location" title="中转地" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
                 <paging use="lw-paging" />
             </layout>
@@ -124,6 +108,7 @@
                                aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                                aux.local_charge_rate_label=$$.tm_cmbu_order_release_rate_match_page.local_charge_rate_label;
                                aux.dispatch_status = $$.tm_cmbu_order_release_rate_match_page.dispatch_status;
+                               aux.inco_term = $$.tm_cmbu_order_release_rate_match_page.inco_term;
                                aux
                              ]]>
                         </attribute>
@@ -186,6 +171,7 @@
                                aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                                aux.ocean_rate_label=$$.tm_cmbu_order_release_rate_match_page.ocean_rate_label;
                                aux.dispatch_status = $$.tm_cmbu_order_release_rate_match_page.dispatch_status;
+                               aux.inco_term = $$.tm_cmbu_order_release_rate_match_page.inco_term;
                                aux
                              ]]>
                         </attribute>
@@ -243,6 +229,7 @@
                            aux.execute_bu=$$.tm_cmbu_order_release_rate_match_page.execute_bu;
                            aux.ocean_dest_rate_label=$$.tm_cmbu_order_release_rate_match_page.ocean_dest_rate_label;
                            aux.dispatch_status = $$.tm_cmbu_order_release_rate_match_page.dispatch_status;
+                           aux.inco_term = $$.tm_cmbu_order_release_rate_match_page.inco_term;
                            aux
                          ]]>
                         </attribute>

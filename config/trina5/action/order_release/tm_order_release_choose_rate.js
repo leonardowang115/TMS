@@ -668,26 +668,26 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
         }
     }
     logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
-    logmsg("======生效期的时间戳为"+new Date(rows[0].effective_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].head__effective_date).getTime())
     logmsg("======勾选费率为"+common.toJson(rows))
     //var attribute=common.tm_get_box_type_para_name($,equipment)
     if (rows.size()!=1){
         throw '请勾选一条费率进行选择!'
     }else{
-        if (rows[0].source_location_name!=source_location_name){
+        if (rows[0].head__source_location_name!=source_location_name){
             throw '始发地不匹配,不能选择此费率'
-        }else if(rows[0].port_of_source_location_name!=port_of_source_location_name){
-            throw '目的地不匹配,不能选择此费率'
+        }else if(rows[0].head__port_of_source_location_name!=port_of_source_location_name){
+            throw '起运港不匹配,不能选择此费率'
         }/*else if(rows[0][attribute]<=0){
             throw '箱型费用小于0,请检查'
-        }*/else if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+        }*/else if(new Date(rows[0].head__effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].head__expiration_date).getTime() < new Date(early_pickup_date).getTime()){
             throw '预计提货时间不在费率有效期内,不能选择此费率'
         }
         if (execute_bu=='CMBU'){
 
         }else{
             //其他bu暂时和支架一致
-            if(!common.isNullOrEmpty(trailer_rate_label) && rows[0].rate_geo_desc!=trailer_rate_label){
+            if(!common.isNullOrEmpty(trailer_rate_label) && rows[0].head__rate_geo_desc!=trailer_rate_label){
                 throw '标号不匹配,不能选择此费率'
             }
         }
@@ -695,21 +695,21 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
     //更新此费率和承运商
     if (!common.isNullOrEmpty(rows[0].carrier)){
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
-            .set("trailer_rate_id", rows[0].id)//海国际拖车费率
-            .set("trailer_rate_name", rows[0].rate_mark)//海国际拖车费率
-            .set("trailer_rate_label", rows[0].rate_geo_desc)//海国际拖车费率标号
-            .set("tc_carrier",rows[0].carrier)//承运商
-            .set("tc_carrier_id",rows[0].carrier_id)
-            .set("multimodal_transport",rows[0].multimodal_transport)
+            .set("trailer_rate_id", rows[0].head__id)//海国际拖车费率
+            .set("trailer_rate_name", rows[0].head__rate_mark)//海国际拖车费率
+            .set("trailer_rate_label", rows[0].head__rate_geo_desc)//海国际拖车费率标号
+            .set("tc_carrier",rows[0].head__carrier)//承运商
+            .set("tc_carrier_id",rows[0].head__carrier_id)
+            .set("multimodal_transport",rows[0].head__multimodal_transport)
             .update()
         //查询其他关联费率进行更新
         common.set_other_rate($,rows[0],order_release_id_list)
     }else{
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
-            .set("trailer_rate_id", rows[0].id)//海国际拖车费率
-            .set("trailer_rate_name", rows[0].rate_mark)//海国际拖车费率
-            .set("trailer_rate_label", rows[0].rate_geo_desc)//海国际拖车费率标号
-            .set("multimodal_transport",rows[0].multimodal_transport)
+            .set("trailer_rate_id", rows[0].head__id)//海国际拖车费率
+            .set("trailer_rate_name", rows[0].head__rate_mark)//海国际拖车费率
+            .set("trailer_rate_label", rows[0].head__rate_geo_desc)//海国际拖车费率标号
+            .set("multimodal_transport",rows[0].head__multimodal_transport)
             .update()
     }
     //========判断是否调度成功============
@@ -718,9 +718,9 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
        var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                              .eq("shipment_type","2").findAll();
        shipmentList.forEach(function (item){
-            item.put("trailer_rate_id",rows[0].id)//海国际拖车费率
-            item.put("trailer_rate_name",rows[0].rate_mark)
-            item.put("trailer_rate_label",rows[0].rate_geo_desc)//海国际拖车费率标号
+            item.put("trailer_rate_id",rows[0].head__id)//海国际拖车费率
+            item.put("trailer_rate_name",rows[0].head__rate_mark)
+            item.put("trailer_rate_label",rows[0].head__rate_geo_desc)//海国际拖车费率标号
         })
      $.queryService.batchUpdate("tm_shipment",shipmentList,"trailer_rate_id","trailer_rate_name","trailer_rate_label")
        //调用重新计费
@@ -1201,8 +1201,8 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             order_release.multimodal_transport=rate_list[0].head__multimodal_transport
 
         }
-        var  show_rate_list=common.get_tm_basic_rate($,rate_list)
-        return show_rate_list
+        //var  show_rate_list=common.get_tm_basic_rate($,rate_list)
+        return rate_list
     }else{
         //订单有承运商
         var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
@@ -1240,8 +1240,8 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 common.get_other_rate($,rate_list[0],order_release)
             }
         }
-        var  show_rate_list=common.get_tm_basic_rate($,rate_list)
-        return show_rate_list
+        //var  show_rate_list=common.get_tm_basic_rate($,rate_list)
+        return rate_list
     }
 
 }
@@ -1462,6 +1462,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
     var equipment = order_release.equipment;  //箱型
     var m_etd = order_release.m_etd;  //预计开船
     var carrier = order_release.carrier;  //承运商
+    var inco_term = order_release.inco_term;  //贸易条款
 
     // 1、数据校验
 
@@ -1471,7 +1472,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
         throw '起运港为空'
     }
     // 1.2、目的港非空、基础数据校验
-    if(common.isNullOrEmpty(port_of_dest_location_name)){
+    if(common.isNullOrEmpty(port_of_dest_location_name) && inco_term && inco_term.indexOf("F")!=0){
         throw '目的港为空'
     }
     // 1.3、箱型非空、基础数据校验
@@ -1624,11 +1625,11 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
     var equipment = order_release.equipment;  //箱型
     var m_eta = order_release.m_eta;  //预计到港时间
     var carrier = order_release.carrier;  //承运商
-
+    var inco_term = order_release.inco_term;  //贸易条款
     // 1、数据校验
 
 
-    if(common.isNullOrEmpty(port_of_dest_location_name)){
+    if(common.isNullOrEmpty(port_of_dest_location_name) && inco_term && inco_term.indexOf("F")!=0){
         throw '目的港为空'
     }
     /*if(common.isNullOrEmpty(dest_location_name)){
