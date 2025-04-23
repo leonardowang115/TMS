@@ -365,7 +365,7 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
     httpResponse.writer.print(response_data);
     logmsg("==========报关结果反馈接口====结束====")
 }
-httpHandlers.CustomsDeclarationResultFeedback.user = 'TRINA.EDI'
+httpHandlers.CustomsDeclarationResultFeedback.user = 'DEFAULT.EDI'
 
 /*定时任务获取cms的提单文件*/
 //TMS-CMS-BLfiles-TASK

@@ -683,7 +683,7 @@ tasks.tm_erppodtotmsinterface_task = function ($, taskContext, args) {
                         email_log_map.put("email_to",emailList.toString())
                         email_log_map.put("email_title",title)
                         email_log_map.put("email_text",content)
-                        email_log_map.put("insert_user","TRINA.EDI")
+                        email_log_map.put("insert_user","DEFAULT.EDI")
                         $.queryService.insert("tm_email_log",email_log_map);
                         if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
                             //测试环境
