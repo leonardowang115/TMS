@@ -834,6 +834,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                     insert_map.put('customer', customer);
                     insert_map.put('reservation_number', reservation_number);
                 }
+                logmsg("======insert_map=======" + insert_map);
                 //海外回单表
                 if (lotLine_num.size() <= 0) {
                     //数据来源仅为wms，则无需继续匹配，直接插表
@@ -932,7 +933,7 @@ function tmCreateLoadPortLineUpdateMap(lotLine_num,header) {
     var wms_no = header.pod_no;
     var tms_warehouse = header.warehouse
     var bl_no = header.bl_no;
-    var pi_number = header.pi_number;
+    var pi_number = header.pi;
     logmsg("-------------pi-------" + pi_number)
     var type = header.type;
     var power_s = header.power;
@@ -1557,9 +1558,9 @@ common.updateShipmentPodNumber = function($, shipmentNo, shipmentId){
      }else{
          $.queryService.createUpdate("tm_shipment").in("shipment_no",shipmentNo).set("pod_number",podList).update();
      }
-   
+
    }catch(e){
       logger.info("更新回单数量错误====================:"+e);
    }
-   
+
 }
