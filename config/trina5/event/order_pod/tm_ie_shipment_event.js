@@ -56,6 +56,10 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
             if (name_code_list.length > 2) {
               throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify1"))
             }
+            var checkFileNamePoint = split_files[i].split(".")
+            if (checkFileNamePoint.length > 3) {
+              throw '文件名除后缀外禁止使用[.]符号'
+            }
             file_name+=pre_name+"_"+(parseInt(image_count)+(i+1))+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]+"|"
             $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+(parseInt(image_count)+(i+1))+"."+name_code_list[0].split(".")[1]).update()
         }
@@ -66,6 +70,10 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
         //校验文件不能带=号
         if (name_code_list.length > 2) {
           throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_name_verify1"))
+        }
+        var checkFileNamePoint = file.split(".")
+        if (checkFileNamePoint.length > 3) {
+          throw '文件名除后缀外禁止使用[.]符号'
         }
         file_name=pre_name+"_"+(parseInt(image_count)+split_files.length)+"."+name_code_list[0].split(".")[1]+"="+name_code_list[1]
         $.queryService.createUpdate("document").eq("code",name_code_list[1]).set("filename",pre_name+"_"+(parseInt(image_count)+split_files.length)+"."+name_code_list[0].split(".")[1]).update()
