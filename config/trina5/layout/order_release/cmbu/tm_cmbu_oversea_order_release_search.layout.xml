@@ -407,6 +407,7 @@
                 <field use="lw-list-label" name="shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_cmbu_order_release_search.field.shipping_advice_refer_id" width="100"/>
                 <field use="lw-list-label" name="shipping_advice_line_no" title="发货通知明细行号" titleCode="layout.tm_cmbu_order_release_search.field.order_base_line_no" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_cmbu_oversea_order_release_search.field.product_name" width="100"/>
+                <field use="lw-list-label" name="scp_deleted" title="改单标识" titleCode="layout.tm_cmbu_oversea_order_release_search.field.scp_deleted" width="100"/>
                 <field use="lw-list-label" name="source_location_name" title="提货地" titleCode="layout.tm_cmbu_oversea_order_release_search.field.source_location_name" width="100"/>
                 <field use="lw-list-label" name="reservoir_area_code" title="库区编码" titleCode="layout.tm_cmbu_oversea_order_release_search.field.reservoir_area_code" width="100"/>
                 <field use="lw-list-label" name="warehouse_refer_code" title="仓库编码" titleCode="layout.tm_cmbu_oversea_order_release_search.field.warehouse_code" width="100"/>
