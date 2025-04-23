@@ -111,6 +111,7 @@
                 <field use="lw-list-label" name="power" title="单片功率" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.power" width="100"/>
 
                 <field use="lw-list-label" name="total_power" title="总功率" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.total_power" width="100"/>
+                <field use="lw-list-label" name="current_grading" title="电流分档" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.current_grading" width="70"/>
                 <field use="lw-list-label" name="volume" title="单个体积" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.volume" width="100"/>
                 <field use="lw-list-label" name="weight" title="单个重量" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.weight" width="100"/>
                 <field use="lw-list-label" name="net_weight" title="净重" titleCode="layout.tm_cmbu_inland_order_release_search_for_carrier.field.net_weight" width="100"/>

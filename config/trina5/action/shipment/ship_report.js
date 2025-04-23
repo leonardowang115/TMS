@@ -53,7 +53,7 @@ logmsg("===========getTmTbuInlandZhijiaMeandate=========");
 	var zhijiaShipLineMap = common.hashMap();
 	var zhijiaHeadData = common.arrayList();
   // 2.1、查询头数据
-  var zhijiaHeadDataSql = "SELECT BS.BL_NO AS BL_NO, TO_CHAR(MIN(BS.early_pickup_date) + 1/3,'YYYY-mm-dd') AS PICKUP_DATE, SUM(BS.pallets) AS PACKING_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ blNoStr +") GROUP BY BS.BL_NO";
+  var zhijiaHeadDataSql = "SELECT BS.BL_NO AS BL_NO, TO_CHAR(MIN(BS.early_pickup_date) + 1/3,'YYYY-mm-dd') AS PICKUP_DATE, SUM(BS.pallets) AS PACKING_NUM, SUM(BS.weight) as TOTAL_WEIGHT, SUM(BS.volume) as TOTAL_VOLUME FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO IN ("+ blNoStr +") and bs.execute_bu = 'TBU' and bs.complete_status <> 'CLOSED' GROUP BY BS.BL_NO";
   zhijiaHeadData = queryService.jdbcTemplate.queryForList(zhijiaHeadDataSql);
   logmsg("====zhijiaHeadData==1==" + zhijiaHeadData);
   for (var i = 0; i < zhijiaHeadData.length; i++) {
@@ -62,9 +62,9 @@ logmsg("===========getTmTbuInlandZhijiaMeandate=========");
 		zhijiaHeadData[i].TOTAL_VOLUME = common.isNullOrEmpty(zhijiaHeadData[i].TOTAL_VOLUME) ? new BigDecimal(0) : zhijiaHeadData[i].TOTAL_VOLUME;
 		zhijiaHeadData[i].REMARK = '';
 
-    var sourLocListSql = "select loc1.id,loc1.description from tri_tm_shipment bs left join tri_md_location loc1 on loc1.id = bs.source_location_id where bs.bl_no = '"+ zhijiaHeadData[i].bl_no +"' group by loc1.id,loc1.description";
+    var sourLocListSql = "select loc1.id,loc1.description from tri_tm_shipment bs left join tri_md_location loc1 on loc1.id = bs.source_location_id where bs.bl_no = '"+ zhijiaHeadData[i].bl_no +"' and bs.execute_bu = 'TBU' and bs.complete_status <> 'CLOSED' group by loc1.id,loc1.description";
     var sourLocList = queryService.jdbcTemplate.queryForList(sourLocListSql);
-		var destLocListSql = "select loc2.id,loc2.description from tri_tm_shipment bs left join tri_md_location loc2 on loc2.id = bs.dest_location_id where bs.bl_no = '"+ zhijiaHeadData[i].bl_no +"' group by loc2.id,loc2.description";
+		var destLocListSql = "select loc2.id,loc2.description from tri_tm_shipment bs left join tri_md_location loc2 on loc2.id = bs.dest_location_id where bs.bl_no = '"+ zhijiaHeadData[i].bl_no +"' and bs.execute_bu = 'TBU' and bs.complete_status <> 'CLOSED' group by loc2.id,loc2.description";
     var destLocList = queryService.jdbcTemplate.queryForList(destLocListSql);
     if (sourLocList.length > 0) {
       var pickup_addr = '';
@@ -167,10 +167,10 @@ logmsg("===========getTmTbuInlandZhijiaMeandate=========");
   // 2.2、查询货品明细数据
   for (var key in blNoMap) {
     logmsg("====key====" + key);
-		var itemDataSql = "select t.* from (select item.product_name as GOODS_NAME,max(item.shipment_line_id) as GROUP_BY,count(item.id) as PACKING_NUM,max(item.gross_weight) as PACKING_WEIGHT,max(line.volume) as PACKING_VOLUME,max(line.length) as PACKING_LENGTH,max(line.width) as PACKING_WIDTH,max(line.height) as PACKING_HEIGHT,max(line.specification) as PACKING_UNIT from tri_tm_shipment_item item left join tri_tm_shipment_line line on item.shipment_line_id = line.id left join tri_tm_shipment ship on ship.id = item.shipment_id where ship.bl_no = '"+ key +"' group by item.product_name) t order by GROUP_BY";
+		var itemDataSql = "select t.* from (select item.product_name as GOODS_NAME,max(item.shipment_line_id) as GROUP_BY,count(item.id) as PACKING_NUM,max(item.gross_weight) as PACKING_WEIGHT,max(line.volume) as PACKING_VOLUME,max(line.length) as PACKING_LENGTH,max(line.width) as PACKING_WIDTH,max(line.height) as PACKING_HEIGHT,max(line.specification) as PACKING_UNIT from tri_tm_shipment_item item left join tri_tm_shipment_line line on item.shipment_line_id = line.id left join tri_tm_shipment ship on ship.id = item.shipment_id where ship.bl_no = '"+ key +"' and ship.execute_bu = 'TBU' and ship.complete_status <> 'CLOSED' group by item.product_name) t order by GROUP_BY";
 		var zhijiaLineData = queryService.jdbcTemplate.queryForList(itemDataSql);
 		if (zhijiaLineData.length <= 0) {
-			itemDataSql = "select bs.item_goods as GOODS_NAME,sum(bs.pallets) as PACKING_NUM, max(bs.weight_per_pallets) as PACKING_WEIGHT, max(bs.volume_per_pallets) as PACKING_VOLUME, max(bs.lwh_per_pallets) as PACKING_UNIT from tri_tm_shipment bs where bs.bl_no = '"+ key +"' group by bs.item_goods";
+			itemDataSql = "select bs.item_goods as GOODS_NAME,sum(bs.pallets) as PACKING_NUM, max(bs.weight_per_pallets) as PACKING_WEIGHT, max(bs.volume_per_pallets) as PACKING_VOLUME, max(bs.lwh_per_pallets) as PACKING_UNIT from tri_tm_shipment bs where bs.bl_no = '"+ key +"' and bs.execute_bu = 'TBU' and bs.complete_status <> 'CLOSED' group by bs.item_goods";
 			zhijiaLineData = queryService.jdbcTemplate.queryForList(itemDataSql);
 		}
 	  logmsg("====zhijiaLineData==111==" + zhijiaLineData);
@@ -213,7 +213,7 @@ logmsg("===========getTmTbuInlandZhijiaMeandate=========");
     var zhijiaLineDataSource = new ListMapDataSource(zhijiaLineData);
     zhijiaLineMap.put(key, zhijiaLineDataSource);
 
-    var zhijiaShipLineDataSql = "SELECT BS.shipment_no AS SHIPMENT_XID, BS.equipment AS VEHICLE_TYPE, BS.truck_no AS PLATE_NO, BS.driver_name AS DRIVER_NO, BS.driver_tel AS MOBILE_NO, BS.order_remark AS OTHER_REMARK, BS.pallets as PALLET_NUM FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO = '"+ key +"'";
+    var zhijiaShipLineDataSql = "SELECT BS.shipment_no AS SHIPMENT_XID, BS.equipment AS VEHICLE_TYPE, BS.truck_no AS PLATE_NO, BS.driver_name AS DRIVER_NO, BS.driver_tel AS MOBILE_NO, BS.order_remark AS OTHER_REMARK, BS.pallets as PALLET_NUM FROM TRI_TM_SHIPMENT BS WHERE BS.BL_NO = '"+ key +"' and bs.execute_bu = 'TBU' and bs.complete_status <> 'CLOSED'";
     var zhijiaShipLineData = queryService.jdbcTemplate.queryForList(zhijiaShipLineDataSql);
     for (var i = 0; i < zhijiaShipLineData.length; i++) {
 			zhijiaShipLineData[i].PALLET_NUM = common.isNullOrEmpty(zhijiaShipLineData[i].PALLET_NUM) ? new BigDecimal(0) : zhijiaShipLineData[i].PALLET_NUM;
@@ -284,7 +284,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 		var emailCCList = common.arrayList();	//抄送人
 
 		// 2.1、校验是否已发送委托书--是否全部运单都发送，不是全部，则发送，是全部则报错
-		var check_bs_senddate_sql = "select count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' and (send_email_date is null or serv_email is null)";
+		var check_bs_senddate_sql = "select count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' and (send_email_date is null or serv_email is null) and execute_bu = 'TBU' and complete_status <> 'CLOSED'";
 		logmsg("========check_bs_senddate_sql========" + check_bs_senddate_sql);
 		var check_bs_senddate = queryService.jdbcTemplate.queryForList(check_bs_senddate_sql);
 		logmsg("========check_bs_senddate========" + check_bs_senddate);
@@ -347,7 +347,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			var title_date = common.isNullOrEmpty(map.early_pickup_date) ? '' : (new Date(map.early_pickup_date).toLocaleDateString() + '+');
 			var title_serv = common.isNullOrEmpty(map.carrier) ? '' : (map.carrier + '+');
 			var content_serv = common.isNullOrEmpty(map.carrier) ? '货代' : map.carrier;
-			var getTitleSql = "select equipment,count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' group by equipment";
+			var getTitleSql = "select equipment,count(1) as countt from tri_tm_shipment where bl_no = '"+ key +"' and execute_bu = 'TBU' and complete_status <> 'CLOSED' group by equipment";
 			var getTitleData = $.queryService.jdbcTemplate.queryForList(getTitleSql);
 			var title_count = 0;
 			var title_equipment = '';
@@ -364,7 +364,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 				title = '【测试】' + title;
 			}
 			// 4.2、正文
-			var getContentSql = "select s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description,count(1) as countt,s.equipment from tri_tm_shipment s left join tri_md_location l1 on l1.id = s.source_location_id left join tri_md_location l2 on l2.id = s.dest_location_id where s.bl_no = '"+ key +"' group by s.source_location_id,s.dest_location_id,l1.description,l2.description,s.equipment";
+			var getContentSql = "select s.source_location_id,s.dest_location_id,l1.description as l1_description,l2.description as l2_description,count(1) as countt,s.equipment from tri_tm_shipment s left join tri_md_location l1 on l1.id = s.source_location_id left join tri_md_location l2 on l2.id = s.dest_location_id where s.bl_no = '"+ key +"' and s.execute_bu = 'TBU' and s.complete_status <> 'CLOSED' group by s.source_location_id,s.dest_location_id,l1.description,l2.description,s.equipment";
 			var getContentData = $.queryService.jdbcTemplate.queryForList(getContentSql);
 
 	    var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"

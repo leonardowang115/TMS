@@ -1203,7 +1203,7 @@ actions.order_release_delete = function($,namespace, request, response) {
             }
           
               
-        }else if(row.data_source=='input'){
+        }else if(row.data_source=='input' || row.data_source=='TMS4'){
             //人工录入直接删除
         }else{
             //报错未知的数据来源

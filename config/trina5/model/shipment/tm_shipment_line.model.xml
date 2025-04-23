@@ -72,6 +72,7 @@
         <string length="200" name="dest_location_description" titleCode="model.tm_shipment_line.dest_location_description" nullable="true" primaryKey="false" verboseName="目的地详细地址"/>
         <string length="200" name="lot_no" titleCode="model.tm_shipment_line.lot_no" nullable="true" primaryKey="false" verboseName="柜号"/>
         <decimal decimalPlaces="6" maxDigits="18" name="free_qty" titleCode="model.tm_shipment_line.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free_qty" titleCode="model.tm_shipment_line.is_free_qty" nullable="true" primaryKey="false" verboseName="免费片数标记"/>
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_shipment_line.qty" nullable="true" primaryKey="false" verboseName="数量(片数)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.tm_shipment_line.power" nullable="true" primaryKey="false" verboseName="单片功率(W)"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_power" titleCode="model.tm_shipment_line.total_power" nullable="true" primaryKey="false" verboseName="行总兆瓦(MW)"/>

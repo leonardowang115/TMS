@@ -225,28 +225,28 @@ common.check_bpm_shipping_advice_params=function($,item){
     if (common.isNullOrEmpty(lines[0].transportMode)){
         throw '运输方式不能为空;'
     }
-    if (common.isNullOrEmpty(lines[0].sourceLocationName)){
-        throw '提货地名称不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].sourceLocationDetail)){
-        throw '提货地详细地址不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].sourceLocationContact)){
-        throw '提货联系人姓名不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].sourceLocationContactPhone)){
-        throw '提货联系人电话不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].destLocationName)){
-        throw '送货地名称不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].destLocationDetail)){
-        throw '送货地详细地址不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].destLocationContact)){
-        throw '送货联系人姓名不能为空;'
-    }
-    if (common.isNullOrEmpty(lines[0].destLocationContactPhone)){
-        throw '送货联系人电话不能为空;'
-    }
+//     if (common.isNullOrEmpty(lines[0].sourceLocationName)){
+//         throw '提货地名称不能为空;'
+//     }
+//     if (common.isNullOrEmpty(lines[0].sourceLocationDetail)){
+//         throw '提货地详细地址不能为空;'
+//     }
+//     if (common.isNullOrEmpty(lines[0].sourceLocationContact)){
+//         throw '提货联系人姓名不能为空;'
+//     }
+//     if (common.isNullOrEmpty(lines[0].sourceLocationContactPhone)){
+//         throw '提货联系人电话不能为空;'
+//     }
+//     if (common.isNullOrEmpty(lines[0].destLocationName)){
+//         throw '送货地名称不能为空;'
+//     }
+//     if (common.isNullOrEmpty(lines[0].destLocationDetail)){
+//         throw '送货地详细地址不能为空;'
+//     }
+//     if (common.isNullOrEmpty(lines[0].destLocationContact)){
+//         throw '送货联系人姓名不能为空;'
+//     }
+//     if (common.isNullOrEmpty(lines[0].destLocationContactPhone)){
+//         throw '送货联系人电话不能为空;'
+//     }
 }
