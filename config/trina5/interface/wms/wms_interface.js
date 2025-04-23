@@ -239,6 +239,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         }else {
                             podno_num[0].put("pod_no", pod_no);
                             podno_num[0].put("shipment_no", shipment_no);
+                            podno_num[0].put("shipment_id", shipment_num[0].id);
                             podno_num[0].put("source_location_name", source_location_name);
                             podno_num[0].put("dest_location_name", dest_location_name);
                             podno_num[0].put("servprov_name", servprov_name);
@@ -487,6 +488,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         }else {
                             podno_num[0].put("pod_no", pod_no);
                             podno_num[0].put("shipment_no", shipment_no);
+                            podno_num[0].put("shipment_id", shipment_num[0].id);
                             podno_num[0].put("source_location_name", source_location_name);
                             podno_num[0].put("dest_location_name", dest_location_name);
                             podno_num[0].put("servprov_name", servprov_name);
