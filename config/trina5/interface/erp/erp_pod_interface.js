@@ -685,8 +685,15 @@ tasks.tm_erppodtotmsinterface_task = function ($, taskContext, args) {
                         email_log_map.put("email_text",content)
                         email_log_map.put("insert_user","TRINA.EDI")
                         $.queryService.insert("tm_email_log",email_log_map);
-                        //common.sendEmailWithOutFile($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, "", title, content);
-                        messageEmailService.send(title, content, emailList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+                        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+                            //测试环境
+                            var email_list=common.arrayList()
+                            email_list.add('dade.dong@greaconsulting.com')
+                            messageEmailService.send(title, content,email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+                        }else{
+                            //生产
+                            messageEmailService.send(title, content, emailList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+                        }
 
                     }
                 } catch (e) {

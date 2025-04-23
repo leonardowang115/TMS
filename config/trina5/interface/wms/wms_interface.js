@@ -1481,9 +1481,16 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
         email_log_map.put("email_text",content)
         email_log_map.put("insert_user",$.userName)
         $.queryService.insert("tm_email_log",email_log_map);
-        /*var emials=common.arrayList()
-        emials.add("719603766@qq.com")*/
-        messageEmailService.send(title, content, emailList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+            //测试环境
+            var email_list=common.arrayList()
+            email_list.add('dade.dong@greaconsulting.com')
+            messageEmailService.send(title, content,email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }else{
+            //生产
+            messageEmailService.send(title, content, emailList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }
+
     })
     var insert_user_map = success_list.stream().collect(Collectors.groupingBy(function (order_release) {
         return order_release.insert_user
@@ -1526,9 +1533,15 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
         email_log_map.put("email_text",content)
         email_log_map.put("insert_user",$.userName)
         $.queryService.insert("tm_email_log",email_log_map);
-        /*var emials=common.arrayList()
-        emials.add("719603766@qq.com")*/
-        messageEmailService.send(title, content, emailList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+            //测试环境
+            var email_list=common.arrayList()
+            email_list.add('dade.dong@greaconsulting.com')
+            messageEmailService.send(title, content,email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }else{
+            //生产
+            messageEmailService.send(title, content, emailList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }
     })
 }
 

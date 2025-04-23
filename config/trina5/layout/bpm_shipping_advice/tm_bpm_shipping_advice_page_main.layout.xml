@@ -46,6 +46,11 @@
             <attribute name="matchFields" value="des"/>
             <attribute name="copyFrom" value="des"/>
             <attribute name="copyTo" value="sales_area"/>
+             <attribute name="restriction">
+                <![CDATA[
+                    md_sale_zone_query.execute_bu = '<%=$.execute_bu%>'
+                ]]>
+            </attribute>
         </field>
         <lw-number name="total_power" title="总功率" titleCode="layout.tm_bpm_shipping_advice_page_main.total_power" colspan="6" dynamic="true" enabled="true"/>
         <lw-number name="ctr" title="CTR" titleCode="layout.tm_bpm_shipping_advice_page_main.ctr" colspan="6" enabled="true"/>

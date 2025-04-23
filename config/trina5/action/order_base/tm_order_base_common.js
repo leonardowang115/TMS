@@ -2892,7 +2892,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     }
   }
   if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_dest_location_id)) {
-    if (tmOrderBaseDataBase.inco_term != 'FCA' || tmOrderBaseDataBase.inco_term != 'FOB' || tmOrderBaseDataBase.inco_term != 'FAS') {
+    if (tmOrderBaseDataBase.inco_term != 'FCA' && tmOrderBaseDataBase.inco_term != 'FOB' && tmOrderBaseDataBase.inco_term != 'FAS') {
       //基础订单[{0}]的目的港不能为空
       var args=[tmOrderBaseDataBase.order_base_no]
       throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoDestPort", args, "默认内容");
@@ -4896,10 +4896,13 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
             title = title + "(测试)";
             //fileName=((customer_name == '') ? "船期延迟提醒邮件.xls" : ("船期延迟提醒邮件-"+customer_name+"(测试).xls"));
             fileName=((customer_name == '') ? "船期延迟提醒邮件.xls" : ("船期延迟提醒邮件-"+common.formatDateTime(common.now(), "yyyy-MM-dd")+"(测试).xls"));
+            var email_list=common.arrayList()
+            email_list.add('dade.dong@greaconsulting.com')
+            messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }else{
+            messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
         }
-       /* var email_list=common.arrayList()
-        email_list.add('dade.dong@greaconsulting.com')*/
-        messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+
     }
 }
 /*异步发货通知反馈接口*/
