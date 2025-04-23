@@ -583,8 +583,14 @@ common.tm_common_check_or_import = function ($, row, check_map) {
             var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                                 .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
             budgetNumber.forEach(function(bm){    
-                bmMap.put(bm.sou1+bm.sou3,bm.des);
+                if(bm.sou1!=null) {
+                    bmMap.put(bm.sou1+bm.sou3,bm.des);
+                }else{
+                    bmMap.put(bm.sou3,bm.des);
+                }
             }) 
+
+            
             //查询默认成本中心
             var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                                 .eq("query_type", "DEFAULT_COST_CENTER").findAll();  
@@ -718,6 +724,7 @@ common.create_import_center_or_budget=function($, row, checkList, allCtMap, bmMa
                 if(!common.isNullOrEmptyNew(row.clearing_company) && !common.isNullOrEmptyNew(row.project_code)){
                     row.budget_number=row.clearing_company+"_"+row.project_code+bmMap.get(row.cost_center);
                 }
+            
               //===结束
             }
         }

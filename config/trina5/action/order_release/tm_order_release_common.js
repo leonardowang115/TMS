@@ -702,12 +702,15 @@ common.tm_oversea_generate_shipment=function ($,row) {
         if(row.transport_mode=='2'){
             //海运
             shipment_map2.put("shipment_type","3")
+            shipment_map2.put("budget_number",row.budget_number+"_Sea")
         }else if(row.transport_mode=='3'){
             //空运
             shipment_map2.put("shipment_type","5")
+            shipment_map2.put("budget_number",row.budget_number+"_Sea")
         }else if(row.transport_mode=='4'){
             //铁运
             shipment_map2.put("shipment_type","6")
+            shipment_map2.put("budget_number",row.budget_number+"_Sea")
         }
         shipment_map2.put("source_location_id",row.port_of_source_location_id)
         shipment_map2.put("source_location_name",row.port_of_source_location_name)
