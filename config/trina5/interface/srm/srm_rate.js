@@ -73,12 +73,26 @@ httpHandlers.srm_to_tms_rate= {
                if(sourePort==0){
                   throw "起运港["+row.portOfSourceLocationName+"]基础数据不存在";
                }
+            }else{
+               if(!common.isNullOrEmptyNew(row.portOfSourceLocationName)){
+                  var sourePort = $.queryService.select("md_port_query").eq("name",row.portOfSourceLocationName).count();
+                  if(sourePort==0){
+                     throw "起运港["+row.portOfSourceLocationName+"]基础数据不存在";
+                  }
+               }
             }
              //=====效验目的港，如果目的港不为空，就效验
              if(!common.isNullOrEmptyNew(row.portOfDestLocationId)){
                var destPort = $.queryService.select("md_port_query").eq("id",row.portOfDestLocationId).count();
                if(destPort==0){
                   throw "目的港["+row.portOfDestLocationName+"]基础数据不存在";
+               }
+            }else{
+               if(!common.isNullOrEmptyNew(row.portOfDestLocationName)){
+                  var destPort = $.queryService.select("md_port_query").eq("name",row.portOfDestLocationName).count();
+                  if(destPort==0){
+                     throw "目的港["+row.portOfDestLocationName+"]基础数据不存在";
+                  }
                }
             }
              //=====效验始发地，如果始发地不为空，就效验
@@ -87,12 +101,26 @@ httpHandlers.srm_to_tms_rate= {
                if(orgAddress==0){
                   throw "始发地["+row.sourceLocationName+"]基础数据不存在";
                }
+            }else{
+               if(!common.isNullOrEmptyNew(row.sourceLocationName)){
+                  var destAddressN = $.queryService.select("md_location_all").eq("name",row.sourceLocationName).count();
+                  if(destAddressN==0){
+                     throw "目的地["+row.sourceLocationName+"]基础数据不存在";
+                  }
+               }
             }
              //=====效验目的地，如果目的地不为空，就效验
              if(!common.isNullOrEmptyNew(row.destLocationId)){
                var destAddress = $.queryService.select("md_location_all").eq("id",row.destLocationId).count();
                if(destAddress==0){
                   throw "目的地["+row.destLocationName+"]基础数据不存在";
+               }
+            }else{
+               if(!common.isNullOrEmptyNew(row.destLocationName)){
+                  var destAddressN = $.queryService.select("md_location_all").eq("name",row.destLocationName).count();
+                  if(destAddressN==0){
+                     throw "目的地["+row.destLocationName+"]基础数据不存在";
+                  }
                }
             }
             //====明细数据=====
