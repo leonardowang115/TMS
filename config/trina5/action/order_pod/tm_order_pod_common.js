@@ -243,7 +243,17 @@ common.send_pod_not_upload_email=function ($,datas){
         }
         content = content + "</table>"
         content = content + "<h5>谢谢！</h5></body></html>"
-        messageEmailService.send(title, content, email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        var logwireHost = common.get_preference($,'LogwireHost', '');
+        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+            //测试环境
+            var email_list=common.arrayList()
+            email_list.add('dade.dong@greaconsulting.com')
+            messageEmailService.send(title, content,email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }else{
+            //生产
+            messageEmailService.send(title, content, email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }
+
     })
 }
 

@@ -577,9 +577,15 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
-    /*var email_list=common.arrayList()
-    email_list.add('719603766@qq.com')*/
-    messageEmailService.send(title, content,emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+        //测试环境
+        var email_list=common.arrayList()
+        email_list.add('dade.dong@greaconsulting.com')
+        messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }else{
+        //生产
+        messageEmailService.send(title, content,emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }
 }
 // 校验是否存在特殊字符-不含有@和.号
 common.checkSpecialStr = function(str){
@@ -1082,9 +1088,15 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         email_log_map.put("email_text",content)
         email_log_map.put("insert_user",$.userName)
         $.queryService.insert("tm_email_log",email_log_map);
-        /*var email_list=common.arrayList()
-        email_list.add('dade.dong@greaconsulting.com')*/
-        messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+            //测试环境
+            var email_list=common.arrayList()
+            email_list.add('dade.dong@greaconsulting.com')
+            messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }else{
+            //生产
+            messageEmailService.send(title, content,emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }
     }
 
 }
@@ -1536,8 +1548,15 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
-
-    messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+        //测试环境
+        var email_list=common.arrayList()
+        email_list.add('dade.dong@greaconsulting.com')
+        messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }else{
+        //生产
+        messageEmailService.send(title, content,emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }
 }
 //导入件毛体-发送邮件
 common.tmUpdateJmtSendEmailToGuAndWorkGroup = function($,rows,ob_line_list){
