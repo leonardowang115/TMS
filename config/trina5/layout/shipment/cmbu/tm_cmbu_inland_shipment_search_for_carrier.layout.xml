@@ -474,7 +474,7 @@
                 <field use="lw-list-label" width="70" name="pallets" title="托盘数" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="70" name="power" title="功率" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="70" name="current_grading" title="电流分档" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="70" name="scp_deleted" title="改单标识" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="70" name="scp_deleted_label" title="改单标识" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_name" title="发货地" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_province" title="发货省份" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_city" title="发货城市" ignoreNameCheck="true"/>
