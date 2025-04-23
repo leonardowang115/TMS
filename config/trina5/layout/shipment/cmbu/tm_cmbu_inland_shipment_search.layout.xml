@@ -766,6 +766,7 @@
         <field use="lw-list-label" width="120" name="dest__description" title="目的地详细地址"/>
         <field use="lw-list-label" width="180" name="transaction_path" title="交易路径"/>
         <field use="lw-list-label" width="120" name="total_base_cost" title="基础费用总和"/>
+        <field use="lw-list-label" width="130" name="basic__rate_geo_desc" title="费率标号"/>
         <field use="lw-list-label" width="120" name="basic__rate_type" title="费率类型"/>
         <field use="lw-list-label" width="100" name="release_batch" title="发货批次"/>
         <field use="lw-list-text" width="100" name="order_remark" title="订单备注" autoSave="true"/>
