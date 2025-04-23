@@ -283,7 +283,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
 
         //23-04-10 gaoyang 免费片数数据调整
         if (!is_inner) {
-            var check_is_free_qty_length=$.queryService.select("tm_order_base_line").eq("is_free_qty","1").eq("id",linesData[i].id).count();
+            var check_is_free_qty_length=$.queryService.select("tm_order_base_line").eq("is_free_qty","1").eq("shipping_advice_line_id",linesData[i].id).count();
             if (check_is_free_qty_length <= 0) {
                 if (((linesData[i].unreleased_qty + linesData[i].released_qty) == linesData[i].qty) && !common.isNullOrEmpty(linesData[i].free_qty) && linesData[i].free_qty > 0) {
                     total_free_qty_count = total_free_qty_count + parseInt(linesData[i].free_qty);
@@ -874,9 +874,23 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("power",linesData[i].power)  //功率
         order_release_line_map.put("qty",linesData[i].unreleased_qty)  //Qty
 
-        total_free_qty_count = total_free_qty_count + parseInt(common.isNullOrEmpty(linesData[i].free_qty)?0:linesData[i].free_qty);
-        order_release_line_map.put("free_qty",linesData[i].free_qty)  //free_qty
-        order_release_line_map.put("is_free_qty",'1')  //is_free_qty
+        if (!is_inner) {
+            var check_is_free_qty_length=$.queryService.select("tm_order_release_line").eq("is_free_qty","1").eq("shipping_advice_line_id",linesData[i].id).count();
+            if (check_is_free_qty_length <= 0) {
+                if (((linesData[i].unreleased_qty + linesData[i].released_qty) == linesData[i].qty) && !common.isNullOrEmpty(linesData[i].free_qty) && linesData[i].free_qty > 0) {
+                    total_free_qty_count = total_free_qty_count + parseInt(common.isNullOrEmpty(linesData[i].free_qty)?0:linesData[i].free_qty);
+                    order_release_line_map.put("free_qty",linesData[i].free_qty)  //free_qty
+                    order_release_line_map.put("is_free_qty",'1')  //is_free_qty
+                }else {
+                    order_release_line_map.put("free_qty",0)  //free_qty
+                    order_release_line_map.put("is_free_qty",'0')  //is_free_qty
+                }
+            }
+        }else {
+            total_free_qty_count = total_free_qty_count + parseInt(common.isNullOrEmpty(linesData[i].free_qty)?0:linesData[i].free_qty);
+            order_release_line_map.put("free_qty",linesData[i].free_qty)  //free_qty
+            order_release_line_map.put("is_free_qty",'1')  //is_free_qty
+        }
 
         order_release_line_map.put("pallets",linesData[i].unreleased_pallets)  //托盘数-发放托盘数
       //hss 20250328 增加托盘数量
