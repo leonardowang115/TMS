@@ -47,7 +47,7 @@
             ]]>
             </attribute>
         </button>
-         <button title="账套批量更新" use="lw-button"  dialogSize="tiny" event="action" action="shipment_batch_update_account_set"  afterActionEvents="tm_zj_oversea_shipment_search.refresh">
+         <button title="账套批量更新" use="lw-button"  dialogSize="tiny" event="action" action="shipment_batch_update_account_set"  afterActionEvents="tm_zj_oversea_shipment_search.refresh,line.refresh">
                 <attribute name="onClickJs">
                     <![CDATA[
                       $$.acSetData.ac_set="";

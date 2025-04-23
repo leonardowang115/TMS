@@ -1925,7 +1925,7 @@ actions.shipment_batch_update_account_set = function($, namespace, request, resp
       }
       //==更新运单明细
       if (lineList.size()>0){
-        $.queryService.batchUpdate("tm_shipment_line",shipmentList,"ac_set");
+        $.queryService.batchUpdate("tm_shipment_line",lineList,"ac_set");
       }
    //返回信息
    response.code = "none";
