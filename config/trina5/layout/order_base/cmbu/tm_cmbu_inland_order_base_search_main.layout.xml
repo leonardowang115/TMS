@@ -504,6 +504,11 @@
                             ena;
                        ]]>
                     </attribute>
+                     <attribute name="restriction">
+                        <![CDATA[
+                          md_sale_zone_query.execute_bu = '<%=$$.tm_cmbu_inland_order_base_search_head.selection[0].execute_bu%>'
+                        ]]>
+                    </attribute>
                 </field>
 <!--
                 <field use="lw-text" width="120" name="eflow" title="eflow" colspan="6" labelWidth="90px" ignoreNameCheck="true">
