@@ -1894,8 +1894,47 @@ actions.shipment_item_pallet = function($, namespace, request, response) {
  }
 
 
+  /**
+* 运单头调整账套
+* 描述: 点击运单，调整账套信息。同时批量更新运单明细账套。
+* @param $
+* @auth hss 20250423
+*/
+actions.shipment_batch_update_account_set = function($, namespace, request, response) {
+    logger.info("===================开始执行》修改账套数据========================")
+    var actionData = request.body;
+    var rows = actionData.selectedRows;//获取勾选数据
+    var aux = actionData.aux;//获取弹出框数据
+    var shipmentList =common.arrayList();
+    var lineList = common.arrayList();
+     //循环获取数据
+     rows.forEach(function(row){
+
+        row.put("clearing_company",aux.ac_set);
+        shipmentList.add(row);
+        //查询明细数据
+        var dataList=$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
+        dataList.forEach(function(lns){
+            lns.put("ac_set",aux.ac_set);
+            lineList.add(lns)
+        });
+     });
+      //==更新运单头
+      if (shipmentList.size()>0){
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"clearing_company");
+      }
+      //==更新运单明细
+      if (lineList.size()>0){
+        $.queryService.batchUpdate("tm_shipment_line",shipmentList,"ac_set");
+      }
+   //返回信息
+   response.code = "none";
+   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+ }
+
+
  /**
-* 调整账套
+* 运单明细调整账套
 * 描述: 点击托盘信息，调整账套
 * @param $
 * @auth hss 20250220
@@ -1916,6 +1955,8 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
    response.code = "none";
    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
  }
+
+
 common.generate_settlement_cost=function ($,settlement_list){
     logmsg("===生成的结算单列表为"+common.toJson(settlement_list))
     //结算单列表循环

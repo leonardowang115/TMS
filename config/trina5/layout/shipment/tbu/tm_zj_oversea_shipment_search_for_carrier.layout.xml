@@ -47,24 +47,43 @@
             ]]>
             </attribute>
         </button>
-        <button title="装车计划下发WMS" use="lw-button" event="action" action="loading_plan_interface_test" dialogSize="tiny"  checkRequired="true"  afterActionEvents="tm_zj_oversea_shipment_search_for_carrier.refresh" >
-            <attribute name="enabledJs">
+          <button title="账套批量更新" use="lw-button"  dialogSize="tiny" event="action" action="shipment_batch_update_account_set"  afterActionEvents="tm_zj_oversea_shipment_search_for_carrier.refresh">
+                <attribute name="onClickJs">
+                    <![CDATA[
+                      $$.acSetData.ac_set="";
+                    ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+                        var aux = $$.acSetData
+                        aux;
+                    ]]>
+                </attribute>
+                <attribute name="enabledJs">
                 <![CDATA[
-                  var ret = false, totle=0;
-                  if ($.selection.length >=1){
-                      $.selection.forEach(function(row) {
-                          if (row.wms_status=='1') {
-                            totle += 1;
-                          }else{
-                            totle +=0;
-                          }
-                        })
-                      }
-                   if(totle==0){ret=true}
-                  ret
-                ]]>
-            </attribute>
-        </button>
+                    var flag = true;
+                      var rows = $$.tm_zj_oversea_shipment_search_for_carrier.selection;
+                      var totle=0;
+                      rows.forEach(function(row){
+                        if(row.complete_status == 'COMPLETED'){
+                            totle+=1
+                        }else{
+                            totle+=0
+                        }
+                      });
+                  if(totle>=1){flag = false}
+                    flag
+                ]]> 
+              </attribute>
+              <lw-form datasetName="acSetData">
+                  <field name="ac_set" title="账套" use="lw-auto" api="md_clearing_company/auto" colspan="20" labelWidth="90px" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_oversea_shipment_search.field.ac_set" dynamic="true" selectionOnly="true">
+                        <attribute name="template"><![CDATA[${code!}]]></attribute>
+                        <attribute name="matchFields" value="code"/>
+                        <attribute name="copyFrom" value="code"></attribute>
+                        <attribute name="copyTo" value="ac_set"></attribute>
+                    </field>
+              </lw-form>
+            </button>
         <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_oversea_shipment_search_for_carrier.new_shipment_abnormal_event" rawEvent="newPanel.showDialog" permission="tm_zj_oversea_new_shipment_abnormal_event">
             <attribute name="onClickJs">
@@ -331,6 +350,24 @@
             <form use="lw-form">
                 <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
             </form>
+        </button>
+         <button title="装车计划下发WMS" use="lw-button" event="action" action="loading_plan_interface_test" dialogSize="tiny"  checkRequired="true"  afterActionEvents="tm_zj_oversea_shipment_search_for_carrier.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = false, totle=0;
+                  if ($.selection.length >=1){
+                      $.selection.forEach(function(row) {
+                          if (row.wms_status=='1') {
+                            totle += 1;
+                          }else{
+                            totle +=0;
+                          }
+                        })
+                      }
+                   if(totle==0){ret=true}
+                  ret
+                ]]>
+            </attribute>
         </button>
     </toolbar>
     <lw-quick-filter-form expand="true">
