@@ -481,6 +481,7 @@ actions.tm_add_to_order_base = function($,namespace, request, response) {
             row.port_of_dest_location_name = port_of_dest_location_name;
             row.port_of_dest_location_id = port_of_dest_location_id;
         }
+        number=$.queryService.select("tm_order_base_line").eq("order_base_id",ob.id).count()
         //1.校验发货通知明细是否可以发放
         //基础订单及其明细信息
         if (row.scp_deleted=='Y'){
