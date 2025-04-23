@@ -228,7 +228,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("pod_type", "1");
                             lw_pod_t.put("insert_user", lw_insert_user);
                             lw_pod_t.put("wms_unique_id", wms_unique_id);
-                            lw_pod_t.put("execute_bu", "CMBU");
+                            lw_pod_t.put("execute_bu", shipment_num[0].execute_bu);
                             lw_pod_t.put("data_source", "WMS");
                             lw_pod_t.put("order_type", shipment_num[0].order_type);
                             $.queryService.insert("tm_lw_pod", lw_pod_t);
@@ -245,7 +245,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             podno_num[0].put("carrier_id", carrier_id);
                             podno_num[0].put("pod_type", "1");
                             podno_num[0].put("wms_unique_id", wms_unique_id);
-                            podno_num[0].put("execute_bu", "CMBU");
+                            podno_num[0].put("execute_bu", shipment_num[0].execute_bu);
                             podno_num[0].put("data_source", "WMS");
                             podno_num[0].put("insert_user", lw_insert_user);
                             podno_num[0].put("order_type", shipment_num[0].order_type);
@@ -476,7 +476,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("pod_type", "1");
                             lw_pod_t.put("insert_user", lw_insert_user);
                             lw_pod_t.put("wms_unique_id", wms_unique_id);
-                            lw_pod_t.put("execute_bu", "CMBU");
+                            lw_pod_t.put("execute_bu", shipment_num[0].execute_bu);
                             lw_pod_t.put("data_source", "WMS");
                             lw_pod_t.put("order_type", shipment_num[0].order_type);
                             $.queryService.insert("tm_lw_pod", lw_pod_t);
@@ -494,7 +494,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             podno_num[0].put("pod_type", "1");
                             podno_num[0].put("insert_user", lw_insert_user);
                             podno_num[0].put("wms_unique_id", wms_unique_id);
-                            podno_num[0].put("execute_bu", "CMBU");
+                            podno_num[0].put("execute_bu", shipment_num[0].execute_bu);
                             podno_num[0].put("data_source", "WMS");
                             podno_num[0].put("order_type", shipment_num[0].order_type);
                             $.queryService.update("tm_lw_pod", podno_num[0]);
