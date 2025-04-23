@@ -1911,21 +1911,31 @@ actions.shipment_batch_update_account_set = function($, namespace, request, resp
      rows.forEach(function(row){
 
         row.put("clearing_company",aux.ac_set);
+      //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
+        var index = row.budget_number.indexOf('_');
+        var budgetNumber = index !== -1 ? row.budget_number.substring(index + 1) : '';
+        var budgetNo =aux.ac_set+"_"+budgetNumber
+        row.put("budget_number",budgetNo);//头上预算号 
         shipmentList.add(row);
         //查询明细数据
         var dataList=$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
         dataList.forEach(function(lns){
             lns.put("ac_set",aux.ac_set);
+            //更新明细预算号
+            var index = lns.budget_number.indexOf('_');
+            var budgetNumber = index !== -1 ? lns.budget_number.substring(index + 1) : '';
+            var budgetNo =aux.ac_set+"_"+budgetNumber
+            lns.put("budget_number",budgetNo);//明细预算号 
             lineList.add(lns)
         });
      });
       //==更新运单头
       if (shipmentList.size()>0){
-        $.queryService.batchUpdate("tm_shipment",shipmentList,"clearing_company");
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"clearing_company","budget_number");
       }
       //==更新运单明细
       if (lineList.size()>0){
-        $.queryService.batchUpdate("tm_shipment_line",lineList,"ac_set");
+        $.queryService.batchUpdate("tm_shipment_line",lineList,"ac_set","budget_number");
       }
    //返回信息
    response.code = "none";
@@ -1947,8 +1957,12 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
     var aux = actionData.aux;//获取弹出框数据
      //循环获取数据
      rows.forEach(function(row){
+         //更新明细预算号
+         var index = row.budget_number.indexOf('-');
+         var budgetNumber = index !== -1 ? row.budget_number.substring(index + 1) : '';
+         var budgetNo =aux.ac_set+"_"+budgetNumber
         //修改账套
-        $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).eq("id", row.id).update();
+        $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).set("budget_number",budgetNo).eq("id", row.id).update();
      });
 
    //返回信息
