@@ -5116,7 +5116,7 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list){
         ob_list.forEach(function (ob_item){
             ob_id_list.add(ob_item.id)
         })
-        var obl_list= $.queryService.select("tm_order_base_line").in("order_base_id",ob_id_list).findAll("net_weight","volume","order_base_id","quantity")
+        var obl_list= $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll("net_weight","volume","order_base_id","quantity")
         logmsg("=====基础订单明细为"+common.toJson(obl_list))
         var ob_map = obl_list.stream().collect(Collectors.groupingBy(function (item) {
             return item.order_base_id==null?"":item.order_base_id
