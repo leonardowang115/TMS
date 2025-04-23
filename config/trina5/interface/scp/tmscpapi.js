@@ -226,18 +226,24 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
             if (list_d.length > 0) {
               // 有明细删除，接打上取消标记
               $.queryService.createUpdate("tm_scp_shipping_advice_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").set("is_scp_update","1").update();
-              var obl_gid = $.queryService.select("tm_order_base_line").in("shipping_advice_line_no",list_d).findAll("id","order_base_id");
-              var ob_gid_list=common.arrayList()
-              if (obl_gid.length > 0) {
-                var obl_gid_list = common.arrayList();
-                for (var i = 0; i < obl_gid.length; i++) {
-                  obl_gid_list.add(obl_gid[i].id);
-                  ob_gid_list.add(obl_gid[i].order_base_id)
-                }
-                order_base_gid_list.addAll(ob_gid_list);
-                $.queryService.createUpdate("tm_order_base_line").in("id",obl_gid_list).set("scp_deleted","Y").update();
-                $.queryService.createUpdate("tm_order_release_line").in("order_base_line_id",obl_gid_list).set("scp_deleted","Y").update();
-                $.queryService.createUpdate("tm_shipment_line").in("order_base_line_id",obl_gid_list).set("scp_deleted","Y").update();
+              //250423 gaoyang 删除标识更新处理调整
+              // var obl_gid = $.queryService.select("tm_order_base_line").in("shipping_advice_line_no",list_d).findAll("id","order_base_id");
+              // var ob_gid_list=common.arrayList()
+              // if (obl_gid.length > 0) {
+              //   var obl_gid_list = common.arrayList();
+              //   for (var i = 0; i < obl_gid.length; i++) {
+              //     obl_gid_list.add(obl_gid[i].id);
+              //     ob_gid_list.add(obl_gid[i].order_base_id)
+              //   }
+              //   order_base_gid_list.addAll(ob_gid_list);
+              //   $.queryService.createUpdate("tm_order_base_line").in("id",obl_gid_list).set("scp_deleted","Y").update();
+              //   $.queryService.createUpdate("tm_order_release_line").in("order_base_line_id",obl_gid_list).set("scp_deleted","Y").update();
+              //   $.queryService.createUpdate("tm_shipment_line").in("order_base_line_id",obl_gid_list).set("scp_deleted","Y").update();
+                $.queryService.createUpdate("tm_order_base_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").update();
+                $.queryService.createUpdate("tm_order_release_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").update();
+                $.queryService.createUpdate("tm_shipment_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").update();
+
+
                 // //更新运单明细之后重新调用wms装车计划接口
                 // var shipments=$.queryService.select("tm_shipment").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6").eq("is_outgoing","0").findAll()
                 // if (shipments.length){
@@ -248,7 +254,6 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                 //     }
                 // }
               }
-            }
 
             if (list_u.length > 0) {
               // 有明细更新
@@ -403,7 +408,9 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
 
                   // 更新运单明细-始发地信息
                   if (!common.isNullOrEmpty(newSdlLine.reservoir_area_id)) {
-                    var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"' where sml.order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"') and exists(select 'Y' from tri_tm_shipment where shipment_id = sml.shipment_id and shipment_type in (1,2))"
+                    //250423 gaoyang 更新逻辑处理调整
+                    // var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"' where sml.order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"') and exists(select 'Y' from tri_tm_shipment where shipment_id = sml.shipment_id and shipment_type in (1,2))"
+                    var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"', sml.source_location_name = '"+ newSdlLine.reservoir_area +"' where sml.shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"'"
                     logmsg("====fahuotongzhi-tongbu===smlSourUpdateServiceSql====" + smlSourUpdateServiceSql);
                     $.queryService.jdbcTemplate.update(smlSourUpdateServiceSql)
                   }
@@ -421,64 +428,95 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                 logmsg("==========batch_update_totalmw_ob_sql==========" + batch_update_totalmw_ob_sql);
                 $.queryService.jdbcTemplate.update(batch_update_totalmw_ob_sql)
                 // 处理运输订单及明细
-                var batch_orlUpdateServiceSql = "update tri_tm_order_release_line a set a.scp_deleted = 'U',"+
-                "a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
+
+                //250423 gaoyang 更新逻辑处理调整
+                // var batch_orlUpdateServiceSql = "update tri_tm_order_release_line a set a.scp_deleted = 'U',"+
                 // "a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
-                "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
-                "a.power = (select b.power from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
-                "a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"+
-                " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
+                // "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
+                // "a.power = (select b.power from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
+                // "a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"+
+                // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
+                var batch_orlUpdateServiceSql = "update tri_tm_order_release_line a set a.scp_deleted = 'U',"+
+                "a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                "a.power = (select b.power from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                "a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no)"+
+                " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
                 logmsg("====fahuotongzhi-tongbu===batch_orlUpdateServiceSql====" + batch_orlUpdateServiceSql);
                 $.queryService.jdbcTemplate.update(batch_orlUpdateServiceSql)
                 // 更新免费片数
-                // var batch_orlFreeUpdateServiceSql = "merge into tri_tm_order_release_line a using (select b.free_qty,c.id from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_id where b.id in ("+ list_u_no_qty_str +")) t on (t.id = a.order_base_line_id and a.is_free_qty = '1' and a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_id in ("+ list_u_no_qty_str +"))) when matched then update set a.free_qty = t.free_qty"
-                // logmsg("====fahuotongzhi-tongbu===batch_orlFreeUpdateServiceSql====" + batch_orlFreeUpdateServiceSql);
-                // $.queryService.jdbcTemplate.update(batch_orlFreeUpdateServiceSql)
+                //250423 gaoyang 更新逻辑处理调整
+                // var batch_orlFreeUpdateServiceSql = "update tri_tm_order_release_line a set"+
+                // " a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"+
+                // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
                 var batch_orlFreeUpdateServiceSql = "update tri_tm_order_release_line a set"+
-                " a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"+
-                " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
+                " a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no)"+
+                " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.is_free_qty = '1'"
                 logmsg("====fahuotongzhi-tongbu===batch_orlFreeUpdateServiceSql====" + batch_orlFreeUpdateServiceSql);
                 $.queryService.jdbcTemplate.update(batch_orlFreeUpdateServiceSql)
                 // 处理运单及明细
-                // var batch_smlUpdateServiceSql = "merge into tri_tm_shipment_line a using (select d.tri_md_product_gid,b.type,b.lot_no,b.reservoir_area,b.power,b.current_grading,b.so,b.so_line_no,b.gpi_no,b.customer_pi_number,'U' as scp_deleted,c.id from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.id in ("+ list_u_no_qty_str +")) t on (t.id = a.order_release_line_id and a.order_release_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_id in ("+ list_u_no_qty_str +"))) when matched then update set a.packaged_item_gid = t.packaged_item_gid,a.packaged_item_xid = t.type,a.lot_no = t.lot_no,a.power = t.power,a.current_grading = t.current_grading,a.so = t.so,a.so_line_no = t.so_line_no,a.gpi_no = t.gpi_no,a.customer_pi_number = t.customer_pi_number,a.put_away_zone = t.reservoir_area,a.scp_deleted = t.scp_deleted"
-                // logmsg("====fahuotongzhi-tongbu===batch_smlUpdateServiceSql====" + batch_smlUpdateServiceSql);
-                // $.queryService.jdbcTemplate.update(batch_smlUpdateServiceSql)
+                //250423 gaoyang 更新逻辑处理调整
+                // var batch_smlUpdateServiceSql = "update tri_tm_shipment_line a set "+
+                // " a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                // " a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                // " a.power = (select b.power from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                // " a.current_grading = (select b.current_grading from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                // " a.so = (select b.so from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                // " a.so_line_no = (select b.so_line_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                // " a.gpi = (select b.gpi_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                // " a.customer_pi = (select b.customer_pi_number from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                // " a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                // " a.scp_deleted = 'U'"+
+                // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
                 var batch_smlUpdateServiceSql = "update tri_tm_shipment_line a set "+
-                " a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.product_code = (select b.product_code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                " a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                " a.power = (select b.power from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                " a.current_grading = (select b.current_grading from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                " a.so = (select b.so from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                " a.so_line_no = (select b.so_line_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                " a.gpi = (select b.gpi_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                " a.customer_pi = (select b.customer_pi_number from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                " a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                " a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                " a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                " a.power = (select b.power from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                " a.current_grading = (select b.current_grading from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                " a.so = (select b.so from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                " a.so_line_no = (select b.so_line_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                " a.gpi = (select b.gpi_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                " a.customer_pi = (select b.customer_pi_number from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                " a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                 " a.scp_deleted = 'U'"+
-                " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
+                " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
                 logmsg("====fahuotongzhi-tongbu===batch_smlUpdateServiceSql====" + batch_smlUpdateServiceSql);
                 $.queryService.jdbcTemplate.update(batch_smlUpdateServiceSql)
                 // 更新免费片数
-                var batch_smlFreeUpdateServiceSql = "update tri_tm_shipment_line sml set sml.free_qty = (select free_qty from tri_tm_order_release_line where id = sml.order_release_line_id and scp_deleted <> 'Y') where sml.order_base_line_id in (select order_base_line_id from tri_tm_order_base_line where shipping_advice_line_no in ("+ list_u_no_qty_str +"))"
+                // var batch_smlFreeUpdateServiceSql = "update tri_tm_shipment_line sml set sml.free_qty = (select b.free_qty from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no) where sml.shipping_advice_line_no in ("+ list_u_no_qty_str +") and sml.is_free_qty = '1'"
+                var batch_smlFreeUpdateServiceSql = "update tri_tm_shipment_line sml set sml.free_qty = (select b.free_qty from tri_tm_order_release_line b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and sml.order_release_line_id = b.id) where sml.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
                 logmsg("====fahuotongzhi-tongbu===batch_smlFreeUpdateServiceSql====" + batch_smlFreeUpdateServiceSql);
                 $.queryService.jdbcTemplate.update(batch_smlFreeUpdateServiceSql)
                 //240319 END
 
                 //使用发货通知明细行号查询对应的基础订单号
                 if (sal_gids.length){
-                    var ob_gids=$.queryService.select("tm_order_base_line").in("shipping_advice_line_no",sal_gids).findAll("id")
-                    if(ob_gids.length){
-                        var ob_gid_list=common.arrayList()
-                        ob_gids.forEach(function (ob) {
-                            ob_gid_list.add(ob.id)
-                        })
-                        order_base_gid_list.addAll(ob_gid_list);
-                        //使用对应的基础订单号查询对应的运单信息
-                        var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
-                        if (shipments.length){
-                            //重新调用装车计划接口
-                            common.tm_resolve_loading_plan_result($,shipments)
-                        }
+                  //250423 gaoyang 更新逻辑处理调整
+                  var tmBsLines = $.queryService.select("tm_shipment_line").in("shipping_advice_line_no",sal_gids).findAll("shipment_id");
+                  if (tmBsLines.length) {
+                    var bsIdList = common.arrayList();
+                    tmBsLines.forEach(function (bsId) {
+                        bsIdList.add(bsId.shipment_id)
+                    })
+                    var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("id",bsIdList).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
+                    if (shipments.length){
+                        //重新调用装车计划接口
+                        common.tm_resolve_loading_plan_result($,shipments)
+                    }
+                  }
+                    // var ob_gids=$.queryService.select("tm_order_base_line").in("shipping_advice_line_no",sal_gids).findAll("id")
+                    // if(ob_gids.length){
+                    //     var ob_gid_list=common.arrayList()
+                    //     ob_gids.forEach(function (ob) {
+                    //         ob_gid_list.add(ob.id)
+                    //     })
+                    //     order_base_gid_list.addAll(ob_gid_list);
+                    //     //使用对应的基础订单号查询对应的运单信息
+                    //     var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
+                    //     if (shipments.length){
+                    //         //重新调用装车计划接口
+                    //         common.tm_resolve_loading_plan_result($,shipments)
+                    //     }
                     }
                 }
               }
@@ -500,9 +538,15 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   var deleteListUQtyOblSql = "update tri_tm_order_base_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
                   logmsg("====fahuotongzhi-tongbu===deleteListUQtyOblSql====" + deleteListUQtyOblSql);
                   $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
+                  var deleteListUQtyOblSql = "update tri_tm_order_release_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
+                  logmsg("====fahuotongzhi-tongbu===deleteListUQtyOblSql====" + deleteListUQtyOblSql);
+                  $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
+                  var deleteListUQtyOblSql = "update tri_tm_shipment_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
+                  logmsg("====fahuotongzhi-tongbu===deleteListUQtyOblSql====" + deleteListUQtyOblSql);
+                  $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
                 }
-                var updateListUQtySmlSql = "update tri_tm_shipment_line set scp_deleted = 'Y' where order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +"))";
-                var updateListUQtyOrlSql = "update tri_tm_order_release_line set scp_deleted = 'Y' where order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +"))";
+                var updateListUQtySmlSql = "update tri_tm_shipment_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
+                var updateListUQtyOrlSql = "update tri_tm_order_release_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
                 var updateListUQtyOblSql = "update tri_tm_order_base_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
                 var updateListUQtySql = "update tri_tm_scp_shipping_advice_line set shipping_advice_line_no = '作废'||shipping_advice_line_no,scp_deleted = 'Y' where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")"
                 logmsg("====fahuotongzhi-tongbu===updateListUQtySmlSql====" + updateListUQtySmlSql);
@@ -519,23 +563,36 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                 }
                 //使用发货通知明细行号查询对应的基础订单号
                 if (sal_gids.length){
-                      var ob_gids=$.queryService.select("tm_order_base_line").in("shipping_advice_line_no",sal_gids).findAll("id")
-                      if(ob_gids.length){
-                          var ob_gid_list=common.arrayList()
-                          ob_gids.forEach(function (ob) {
-                              ob_gid_list.add(ob.id)
-                          })
-                          order_base_gid_list.addAll(ob_gid_list);
-                          //使用对应的基础订单号查询对应的运单信息
-                          var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
-                          if (shipments.length){
-                              //重新调用装车计划接口
-                              common.tm_resolve_loading_plan_result($,shipments)
-                          }
-                      }
+                  //250423 gaoyang 更新逻辑处理调整
+                  var tmBsLines = $.queryService.select("tm_shipment_line").in("shipping_advice_line_no",sal_gids).findAll("shipment_id");
+                  if (tmBsLines.length) {
+                    var bsIdList = common.arrayList();
+                    tmBsLines.forEach(function (bsId) {
+                        bsIdList.add(bsId.shipment_id)
+                    })
+                    var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("id",bsIdList).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
+                    if (shipments.length){
+                        //重新调用装车计划接口
+                        common.tm_resolve_loading_plan_result($,shipments)
+                    }
+                  }
+
+                      // var ob_gids=$.queryService.select("tm_order_base_line").in("shipping_advice_line_no",sal_gids).findAll("id")
+                      // if(ob_gids.length){
+                      //     var ob_gid_list=common.arrayList()
+                      //     ob_gids.forEach(function (ob) {
+                      //         ob_gid_list.add(ob.id)
+                      //     })
+                      //     order_base_gid_list.addAll(ob_gid_list);
+                      //     //使用对应的基础订单号查询对应的运单信息
+                      //     var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
+                      //     if (shipments.length){
+                      //         //重新调用装车计划接口
+                      //         common.tm_resolve_loading_plan_result($,shipments)
+                      //     }
+                      // }
                   }
               }
-            }
             //更新基础订单状态
             if (order_base_gid_list.length > 0) {
               var order_base_gid_str = '';
