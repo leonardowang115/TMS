@@ -971,15 +971,27 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
                                                 .set("power",shipment.power+shipment_total_power)
                                                 .set("qty",shipment.qty+shipment_unreleased_qty)
                                                 .set("pallets",shipment.pallets+shipment_pallets).update()
-    //插入运单明细
-    if (shipment_line_list.length){
-        logmsg("======运单明细为"+common.toJson(shipment_line_list))
-        $.queryService.batchInsert("tm_shipment_line", shipment_line_list);
-    }
+
     //插入订单明细
     if (orl_list.length){
         logmsg("======订单明细为"+common.toJson(orl_list))
         $.queryService.batchInsert("tm_order_release_line", orl_list);
+    }
+    //插入运单明细
+    if (shipment_line_list.length){
+        shipment_line_list.forEach(function (shipment_line){
+            if(orl_list.size()>0){
+                orl_list.forEach(function (orl){
+                    if(shipment_line.shipping_advice_line_id==orl.shipping_advice_line_id){
+                        //根据发货通知明细id找到对应的订单
+                        shipment_line.put("order_release_line_id",orl.id)
+                        shipment_line.put("order_release_line_no",orl.order_line_no)
+                    }
+                })
+            }
+        })
+        logmsg("======运单明细为"+common.toJson(shipment_line_list))
+        $.queryService.batchInsert("tm_shipment_line", shipment_line_list);
     }
 
     //更新运输订单明细的发放数量
