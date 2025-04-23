@@ -2892,7 +2892,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     }
   }
   if (common.scpStrIsNullOrEmpty(tmOrderBaseDataBase.port_of_dest_location_id)) {
-    if (tmOrderBaseDataBase.inco_term != 'FCA' || tmOrderBaseDataBase.inco_term != 'FOB' || tmOrderBaseDataBase.inco_term != 'FAS') {
+    if (tmOrderBaseDataBase.inco_term != 'FCA' && tmOrderBaseDataBase.inco_term != 'FOB' && tmOrderBaseDataBase.inco_term != 'FAS') {
       //基础订单[{0}]的目的港不能为空
       var args=[tmOrderBaseDataBase.order_base_no]
       throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBNoDestPort", args, "默认内容");
