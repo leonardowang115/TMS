@@ -122,7 +122,7 @@ common.tmBuildBlInformationSyncJsonObject = function($,datas){
         var c_map = common.hashMap(
             "sync_identifier",(data.push_cms=="1" || data.push_cms=="4")?"U":(data.push_cms=="2"?"D":"I"),  //同步标识
             "bl_no",data.booking_no, //传cms以订舱号维度传
-            "servprov_gid",data.carrier, //承运商
+            "servprov_gid",common.isNullOrEmpty(data.carrier_id)?data.carrier:($.queryService.select("md_party").eq("id",data.carrier_id).findAll("full_name")[0].full_name), //承运商传全称
             "m_vsl_voy",common.isNullOrEmpty(data.f_vsl_voy)?data.m_vsl_voy:data.f_vsl_voy, //船名船次
             "estimated_pack_time",data.early_pickup_date==null?null:common.formatDateTime(data.early_pickup_date, 'yyyy-MM-dd HH:mm:ss'), //预计提货日期
             "etd",common.isNullOrEmpty(data.f_vsl_voy)?(data.etd==null?null:common.formatDateTime(data.etd, 'yyyy-MM-dd HH:mm:ss')):(data.f_etd==null?null:common.formatDateTime(data.f_etd, 'yyyy-MM-dd HH:mm:ss')),
