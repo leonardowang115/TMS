@@ -2360,10 +2360,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
     logmsg("====rows的长度为"+rows.length)
     //根据勾选的基础订单明细生成对应的运单明细
     var count=0
-    var shipment_total_power=0
-    var shipment_unreleased_qty=0
-    var shipment_pallets=0
-    var shipment_qtys=0
+    var shipment_no_list=common.arrayList()
     rows.forEach(function (row) {
         //更新基础订单发放状态时用
         ob_gid_set.add(row.order_base_id)
@@ -2396,12 +2393,10 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         if (row.power>0){
             total_power=row.power * row.unreleased_qty
         }
-        shipment_total_power+=total_power
-        shipment_unreleased_qty+=row.unreleased_qty
-        shipment_qtys +=row.qty;
+
         logmsg("====明细总功率为"+total_power)
          //每托片数大于0时,计算总托盘数
-           if (row.qty_per_pallet>0){
+        if (row.qty_per_pallet>0){
             //每托片数大于0
             var multiple = Math.ceil(parseInt(row.unreleased_qty.toString())/parseInt(row.qty_per_pallet.toString())) //倍数-向上取整
             if (multiple >= row.unreleased_pallets) {
@@ -2414,15 +2409,6 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         //运输订单信息
         var orrs=$.queryService.select("tm_order_release").eq("order_base_id",row.order_base_id)
                     .findAll("total_mw","qty","customer_name","pi_no","early_pickup_date","order_no","id","power","pallets")
-        if (orrs.length){
-            $.queryService.createUpdate("tm_order_release").eq("order_base_id",row.order_base_id)
-                                                            .set("total_mw",orrs[0].total_mw+total_power)
-                                                            .set("power",orrs[0].power+total_power)
-                                                            .set("qty",orrs[0].qty+row.unreleased_qty)
-                                                            .set("pallets",orrs[0].pallets+row.unreleased_pallets).update()
-        }else{
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_line.ob_no_order_release", [ob.order_base_no], "默认内容");
-        }
 
         //发放数量计算
         var qty_item=$.queryService.select("tm_order_base_line").eq("id",row.id).find()
@@ -2441,7 +2427,6 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("product_name",row.product_name)
         insert_map.put("product_code",row.product_code)
         insert_map.put("product_type",row.product_type)
-        shipment_pallets+=row.unreleased_pallets;
         if (shipment.shipment_type=='3'){
             insert_map.put("source_location_id",ob.port_of_source_location_id)
             insert_map.put("dest_location_id",ob.port_of_dest_location_id)
@@ -2475,9 +2460,18 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         }
         insert_map.put("insert_date",$.now())
         insert_map.put("insert_user",$.userName)
-        insert_map.put("free_qty",row.free_qty)
+        var check_is_free_qty_length=$.queryService.select("tm_shipment_line").eq("is_free_qty","1").eq("order_base_line_id",row.id).count();
+        if (check_is_free_qty_length <= 0) {
+            if (((row.unreleased_qty + row.released_qty) == row.qty) && !common.isNullOrEmpty(row.free_qty) && row.free_qty > 0) {
+                insert_map.put("free_qty",row.free_qty)  //free_qty
+                insert_map.put("is_free_qty",'1')  //is_free_qty
+            }else {
+                insert_map.put("free_qty",0)  //free_qty
+                insert_map.put("is_free_qty",'0')  //is_free_qty
+            }
+        }
         insert_map.put("power",row.power)
-        insert_map.put("total_qty",(common.isNullOrEmpty(row.power)?0:row.power)*(common.isNullOrEmpty(row.unreleased_qty)?0:row.unreleased_qty))
+        insert_map.put("total_power",(common.isNullOrEmpty(row.power)?0:row.power)*(common.isNullOrEmpty(row.unreleased_qty)?0:row.unreleased_qty))
         insert_map.put("current_grading",row.current_grading)
         insert_map.put("so",row.so)
         insert_map.put("so_line_no",row.so_line_no)
@@ -2496,6 +2490,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
                 other_lane_type_map.putAll(insert_map)
                 other_lane_type_map.put("shipment_id",other_lane.id)
                 other_lane_type_map.put("shipment_no",other_lane.shipment_no)
+                shipment_no_list.add(other_lane.shipment_no)
                 if (other_lane.shipment_type=='3'){
                     other_lane_type_map.put("source_location_id",ob.port_of_source_location_id)
                     other_lane_type_map.put("dest_location_id",ob.port_of_dest_location_id)
@@ -2534,14 +2529,8 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
                 }
                 other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(numbers+1,5))
                 shipment_line_list.add(other_lane_type_map)
-                //更新运单的总功率和qty
-                $.queryService.createUpdate("tm_shipment").eq("id",other_lane.id)
-                                            .set("power",other_lane.power+shipment_total_power)
-                                            .set("qty",other_lane.qty+shipment_unreleased_qty)
-                                            .set("pallets",other_lane.pallets+shipment_pallets).update()
             })
         }
-        //shipment_line_list.add(insert_map)
         logger.info("shipment_line_list======:"+shipment_line_list.size())
         //添加订单明细
         var orl_map=common.hashMap()
@@ -2560,7 +2549,16 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         orl_map.put("order_base_line_no",row.order_base_line_no)
         orl_map.put("shipping_advice_refer_id",row.shipping_advice_refer_id)
         orl_map.put("shipping_advice_line_no",row.shipping_advice_line_no)
-        orl_map.put("free_qty",row.free_qty)
+        var check_is_free_qty_length=$.queryService.select("tm_order_release_line").eq("is_free_qty","1").eq("order_base_line_id",row.id).count();
+        if (check_is_free_qty_length <= 0) {
+            if (((row.unreleased_qty + row.released_qty) == row.qty) && !common.isNullOrEmpty(row.free_qty) && row.free_qty > 0) {
+                insert_map.put("free_qty",row.free_qty)  //free_qty
+                insert_map.put("is_free_qty",'1')  //is_free_qty
+            }else {
+                insert_map.put("free_qty",0)  //free_qty
+                insert_map.put("is_free_qty",'0')  //is_free_qty
+            }
+        }
         orl_map.put("weight",row.weight_per_pallet)
         orl_map.put("volume",row.volume_per_pallet)
         orl_map.put("pallets",row.unreleased_pallets)
@@ -2623,6 +2621,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
     })
 
     //插入运单明细
+
     if (shipment_line_list.length){
         logmsg("======运单明细为"+common.toJson(shipment_line_list))
         $.queryService.batchInsert("tm_shipment_line", shipment_line_list);
@@ -2654,6 +2653,53 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
             }
         }
     })
+
+    var sp_list=$.queryService.select("tm_shipment_line").ne("scp_deleted","Y").in("shipment_no",shipment_no_list).findAll("pallets","qty","power","shipment_no")
+    var sp_map = sp_list.stream().collect(Collectors.groupingBy(function (row) {
+        return row.shipment_no
+    }));
+    sp_map.forEach(function (key,list){
+        var ck_power=""
+        var shipment_loadbox_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",key).findAll("power")
+        if(shipment_loadbox_list.size()>0){
+            ck_power=shipment_loadbox_list[0].power
+        }
+        if(list.size()>0){
+            var power=0
+            var qty=0
+            var pallets=0
+            list.forEach(function (sp){
+                qty+=sp.qty
+                pallets+=sp.pallets
+                if(common.isNullOrEmpty(ck_power)){
+                    power+=sp.power*sp.qty
+                }else{
+                    power+=ck_power*sp.qty
+                }
+            })
+            $.queryService.createUpdate("tm_shipment").eq("shipment_no",key)
+                .set("power",power)
+                .set("total_mw",power/1000000)
+                .set("qty",qty)
+                .set("pallets",pallets).update()
+        }
+    })
+    var orl_count_list=$.queryService.select("tm_order_release_line").ne("scp_deleted","Y").eq("order_release_id",shipment.order_release_id).findAll("pallets","qty","power")
+    if(orl_count_list.size()>0){
+        var power=0
+        var qty=0
+        var pallets=0
+        orl_count_list.forEach(function (orl){
+            qty+=orl.qty
+            pallets+=orl.pallets
+            power+=orl.power*orl.qty
+        })
+        $.queryService.createUpdate("tm_order_release").eq("id",shipment.order_release_id)
+            .set("power",power)
+            .set("total_mw",power/1000000)
+            .set("qty",qty)
+            .set("pallets",pallets).update()
+    }
     logmsg("=======添加至运单结束")
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_line.add_success");
