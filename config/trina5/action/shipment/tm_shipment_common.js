@@ -2463,3 +2463,18 @@ actions.tm_update_pod_no = function($,namespace, request, response) {
     common.generate_lw_pod($,rows,aux.pod_no)
     response.message='添加成功'
 }
+
+
+//国内支架生成回单
+actions.hand_create_pod = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    rows.forEach(function (row){
+        var pods=$.queryService.select("tm_lw_pod").eq("shipment_no",row.shipment_no).findAll("id");
+        if(pods.size()>0){
+            throw row.shipment_no+"已经生成回单,不能重复生成"
+        }
+    })
+    //调用生成回单方法
+    common.generate_lw_pod($, rows, null);
+    response.message='操作成功'
+}
