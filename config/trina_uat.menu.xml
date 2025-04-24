@@ -295,6 +295,7 @@
         <item title="WMS系统相关接口日志" link="/l/tm_wms_interface_log_search"/>
         <item title="MDM系统相关接口日志" link="/l/tm_mdm_interface_log_search"/>
         <item title="BPM系统相关接口日志" link="/l/tm_bpm_interface_log_search"/>
+        <item title="CMS接口日志" link="/l/tm_cms_interface_log_search"/>
     </menu>
     <menu title="报表" icon="list" order="10">
         <item title="异常费用报表" link="/l/report_unnormal_cost_search"/>
