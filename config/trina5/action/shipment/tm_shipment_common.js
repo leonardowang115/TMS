@@ -1217,9 +1217,9 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
                     throw row.shipment_no+'未生成回单,不能确认,请检查'
                 }else{
                     pod_list.forEach(function (pod){
-                        if(pod.confirm_status!='CONFIRMED'){
+                        /*if(pod.confirm_status!='CONFIRMED'){
                             throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
-                        }
+                        }*/
                         //hss 检查回单是否上传,上传了pod文件就可以确认;
                         if(pod.pod_status=="unuploaded" || common.isNullOrEmpty(pod.image_group)){
                               throw row.shipment_no+'的回单未上传文件,不能进行确认,请检查'
