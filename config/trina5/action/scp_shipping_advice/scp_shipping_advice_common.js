@@ -1055,6 +1055,9 @@ actions.tm_get_warehouse_info_for_scp = function($,namespace, request, response)
     })
     var line_list=$.queryService.select("tm_scp_shipping_advice_line_query").in("shipping_advice_id",shipping_advice_id_list).findAll("shipping_advice_line_no","lot_no","id","scp_deleted","version")
     line_list.forEach(function (line) {
+        if(common.isNullOrEmpty(line.lot_no)){
+            throw line.shipping_advice_line_no+'的柜号为空,请检查'
+        }
         line.put("pBatch",line.lot_no.replaceAll("[‘’]", ""))
     })
     //调用柜号获取仓库信息接口
