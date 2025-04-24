@@ -1435,26 +1435,28 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,i
 				// logmsg("==========zujianLineData[j].TOTAL_PCS=====2===" + zujianLineData[j].TOTAL_PCS);
 				zujianLineData[j].put("attribute12",key);
 				//查询长宽高、大小包装
-				var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_md_sku_package_v PKG where sku = '"+ zujianLineData[j].GOODS_NAME +"'";
-				var hwl_list = queryService.jdbcTemplate.queryForList(hwl_sql);
-				if (hwl_list.length > 0) {
-					var max_weight = 0;
-					var max_length = 0;
-					var max_width = 0;
-					var max_height = 0;
-					for (var i = 0; i < hwl_list.length; i++) {
-						max_weight = (max_weight < hwl_list[i].PKG_WEIGHT) ? hwl_list[i].PKG_WEIGHT : max_weight;
-						max_length = (max_length < hwl_list[i].PKG_LENGTH) ? hwl_list[i].PKG_LENGTH : max_length;
-						max_width = (max_width < hwl_list[i].PKG_WIDTH) ? hwl_list[i].PKG_WIDTH : max_width;
-						max_height = (max_height < hwl_list[i].PKG_HEIGHT) ? hwl_list[i].PKG_HEIGHT : max_height;
+				if (rows[0].business_type != 'RMA业务') {
+					var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_md_sku_package_v PKG where sku = '"+ zujianLineData[j].GOODS_NAME +"'";
+					var hwl_list = queryService.jdbcTemplate.queryForList(hwl_sql);
+					if (hwl_list.length > 0) {
+						var max_weight = 0;
+						var max_length = 0;
+						var max_width = 0;
+						var max_height = 0;
+						for (var i = 0; i < hwl_list.length; i++) {
+							max_weight = (max_weight < hwl_list[i].PKG_WEIGHT) ? hwl_list[i].PKG_WEIGHT : max_weight;
+							max_length = (max_length < hwl_list[i].PKG_LENGTH) ? hwl_list[i].PKG_LENGTH : max_length;
+							max_width = (max_width < hwl_list[i].PKG_WIDTH) ? hwl_list[i].PKG_WIDTH : max_width;
+							max_height = (max_height < hwl_list[i].PKG_HEIGHT) ? hwl_list[i].PKG_HEIGHT : max_height;
+						}
+						zujianLineData[j].PALLET_WEIGHT = new BigDecimal(max_weight);
+						zujianLineData[j].PALLET_LENGTH = new BigDecimal(max_length);
+						zujianLineData[j].PALLET_WIDTH = new BigDecimal(max_width);
+						zujianLineData[j].PALLET_HEIGHT = new BigDecimal(max_height);
+						zujianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
+						total_pallet_weight = total_pallet_weight + zujianLineData[j].PALLET_WEIGHT*zujianLineData[j].PALLET_NUM;
+						total_pallet_volume = total_pallet_volume + zujianLineData[j].PALLET_VOLUME*zujianLineData[j].PALLET_NUM;
 					}
-					zujianLineData[j].PALLET_WEIGHT = new BigDecimal(max_weight);
-					zujianLineData[j].PALLET_LENGTH = new BigDecimal(max_length);
-					zujianLineData[j].PALLET_WIDTH = new BigDecimal(max_width);
-					zujianLineData[j].PALLET_HEIGHT = new BigDecimal(max_height);
-					zujianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
-					total_pallet_weight = total_pallet_weight + zujianLineData[j].PALLET_WEIGHT*zujianLineData[j].PALLET_NUM;
-					total_pallet_volume = total_pallet_volume + zujianLineData[j].PALLET_VOLUME*zujianLineData[j].PALLET_NUM;
 				}
 			}
 			zujianHeadData[0].TOTAL_WEIGHT = new BigDecimal(common.isNullOrEmpty(total_pallet_weight) ? 0 : total_pallet_weight);
@@ -1683,26 +1685,28 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 			// liaojianLineData[j].FREE_PCS = common.isNullOrEmpty(liaojianLineData[j].FREE_PCS) ? '0' : liaojianLineData[j].FREE_PCS.toString();
 			liaojianLineData[j].put("attribute12",key);
 			//查询长宽高、大小包装
-			var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_md_sku_package_v PKG where sku = '"+ liaojianLineData[j].GOODS_NAME +"'";
-			var hwl_list = queryService.jdbcTemplate.queryForList(hwl_sql);
-			if (hwl_list.length > 0) {
-				var max_weight = 0;
-				var max_length = 0;
-				var max_width = 0;
-				var max_height = 0;
-				for (var i = 0; i < hwl_list.length; i++) {
-					max_weight = (max_weight < hwl_list[i].PKG_WEIGHT) ? hwl_list[i].PKG_WEIGHT : max_weight;
-					max_length = (max_length < hwl_list[i].PKG_LENGTH) ? hwl_list[i].PKG_LENGTH : max_length;
-					max_width = (max_width < hwl_list[i].PKG_WIDTH) ? hwl_list[i].PKG_WIDTH : max_width;
-					max_height = (max_height < hwl_list[i].PKG_HEIGHT) ? hwl_list[i].PKG_HEIGHT : max_height;
+			if (rows[0].business_type != 'RMA业务') {
+				var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_md_sku_package_v PKG where sku = '"+ liaojianLineData[j].GOODS_NAME +"'";
+				var hwl_list = queryService.jdbcTemplate.queryForList(hwl_sql);
+				if (hwl_list.length > 0) {
+					var max_weight = 0;
+					var max_length = 0;
+					var max_width = 0;
+					var max_height = 0;
+					for (var i = 0; i < hwl_list.length; i++) {
+						max_weight = (max_weight < hwl_list[i].PKG_WEIGHT) ? hwl_list[i].PKG_WEIGHT : max_weight;
+						max_length = (max_length < hwl_list[i].PKG_LENGTH) ? hwl_list[i].PKG_LENGTH : max_length;
+						max_width = (max_width < hwl_list[i].PKG_WIDTH) ? hwl_list[i].PKG_WIDTH : max_width;
+						max_height = (max_height < hwl_list[i].PKG_HEIGHT) ? hwl_list[i].PKG_HEIGHT : max_height;
+					}
+					liaojianLineData[j].PALLET_WEIGHT = new BigDecimal(max_weight);
+					liaojianLineData[j].PALLET_LENGTH = new BigDecimal(max_length);
+					liaojianLineData[j].PALLET_WIDTH = new BigDecimal(max_width);
+					liaojianLineData[j].PALLET_HEIGHT = new BigDecimal(max_height);
+					liaojianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
+					total_pallet_weight = total_pallet_weight + liaojianLineData[j].PALLET_WEIGHT*liaojianLineData[j].PALLET_NUM;
+					total_pallet_volume = total_pallet_volume + liaojianLineData[j].PALLET_VOLUME*liaojianLineData[j].PALLET_NUM;
 				}
-				liaojianLineData[j].PALLET_WEIGHT = new BigDecimal(max_weight);
-				liaojianLineData[j].PALLET_LENGTH = new BigDecimal(max_length);
-				liaojianLineData[j].PALLET_WIDTH = new BigDecimal(max_width);
-				liaojianLineData[j].PALLET_HEIGHT = new BigDecimal(max_height);
-				liaojianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
-				total_pallet_weight = total_pallet_weight + liaojianLineData[j].PALLET_WEIGHT*liaojianLineData[j].PALLET_NUM;
-				total_pallet_volume = total_pallet_volume + liaojianLineData[j].PALLET_VOLUME*liaojianLineData[j].PALLET_NUM;
 			}
 		}
 		liaojianHeadData[0].TOTAL_WEIGHT = new BigDecimal(common.isNullOrEmpty(total_pallet_weight) ? 0 : total_pallet_weight);
@@ -2004,34 +2008,36 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,isCa
 				// logmsg("==========zujianLineData[j].TOTAL_PCS=====2===" + zujianLineData[j].TOTAL_PCS);
 				zujianLineData[j].put("attribute12",key);
 				//查询长宽高、大小包装
-				var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_md_sku_package_v PKG where sku = '"+ zujianLineData[j].GOODS_NAME +"'";
-				var hwl_list = queryService.jdbcTemplate.queryForList(hwl_sql);
-				if (hwl_list.length > 0) {
-					var max_weight = 0;
-					var max_length = 0;
-					var max_width = 0;
-					var max_height = 0;
-					for (var i = 0; i < hwl_list.length; i++) {
-						max_weight = (max_weight < hwl_list[i].PKG_WEIGHT) ? hwl_list[i].PKG_WEIGHT : max_weight;
-						max_length = (max_length < hwl_list[i].PKG_LENGTH) ? hwl_list[i].PKG_LENGTH : max_length;
-						max_width = (max_width < hwl_list[i].PKG_WIDTH) ? hwl_list[i].PKG_WIDTH : max_width;
-						max_height = (max_height < hwl_list[i].PKG_HEIGHT) ? hwl_list[i].PKG_HEIGHT : max_height;
-					}
-					zujianLineData[j].PALLET_WEIGHT = new BigDecimal(max_weight);
-					zujianLineData[j].PALLET_LENGTH = new BigDecimal(max_length);
-					zujianLineData[j].PALLET_WIDTH = new BigDecimal(max_width);
-					zujianLineData[j].PALLET_HEIGHT = new BigDecimal(max_height);
-					zujianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
-					total_pallet_weight = total_pallet_weight + zujianLineData[j].PALLET_WEIGHT*zujianLineData[j].PALLET_NUM;
-					total_pallet_volume = total_pallet_volume + zujianLineData[j].PALLET_VOLUME*zujianLineData[j].PALLET_NUM;
-				}else {
-					//检查是否运单上是否存在长宽高
-					if (!common.isNullOrEmpty(zujianLineData[j].PACKING_UNIT)) {
-						var lwh_per_pallets_list = zujianLineData[j].PACKING_UNIT.toString().split('*');
-						if (lwh_per_pallets_list.length == 3) {
-							zujianLineData[j].PACKING_LENGTH = lwh_per_pallets_list[0];
-							zujianLineData[j].PACKING_WIDTH = lwh_per_pallets_list[1];
-							zujianLineData[j].PACKING_HEIGHT = lwh_per_pallets_list[2];
+				if (rows[0].business_type != 'RMA业务') {
+					var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_md_sku_package_v PKG where sku = '"+ zujianLineData[j].GOODS_NAME +"'";
+					var hwl_list = queryService.jdbcTemplate.queryForList(hwl_sql);
+					if (hwl_list.length > 0) {
+						var max_weight = 0;
+						var max_length = 0;
+						var max_width = 0;
+						var max_height = 0;
+						for (var i = 0; i < hwl_list.length; i++) {
+							max_weight = (max_weight < hwl_list[i].PKG_WEIGHT) ? hwl_list[i].PKG_WEIGHT : max_weight;
+							max_length = (max_length < hwl_list[i].PKG_LENGTH) ? hwl_list[i].PKG_LENGTH : max_length;
+							max_width = (max_width < hwl_list[i].PKG_WIDTH) ? hwl_list[i].PKG_WIDTH : max_width;
+							max_height = (max_height < hwl_list[i].PKG_HEIGHT) ? hwl_list[i].PKG_HEIGHT : max_height;
+						}
+						zujianLineData[j].PALLET_WEIGHT = new BigDecimal(max_weight);
+						zujianLineData[j].PALLET_LENGTH = new BigDecimal(max_length);
+						zujianLineData[j].PALLET_WIDTH = new BigDecimal(max_width);
+						zujianLineData[j].PALLET_HEIGHT = new BigDecimal(max_height);
+						zujianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
+						total_pallet_weight = total_pallet_weight + zujianLineData[j].PALLET_WEIGHT*zujianLineData[j].PALLET_NUM;
+						total_pallet_volume = total_pallet_volume + zujianLineData[j].PALLET_VOLUME*zujianLineData[j].PALLET_NUM;
+					}else {
+						//检查是否运单上是否存在长宽高
+						if (!common.isNullOrEmpty(zujianLineData[j].PACKING_UNIT)) {
+							var lwh_per_pallets_list = zujianLineData[j].PACKING_UNIT.toString().split('*');
+							if (lwh_per_pallets_list.length == 3) {
+								zujianLineData[j].PACKING_LENGTH = lwh_per_pallets_list[0];
+								zujianLineData[j].PACKING_WIDTH = lwh_per_pallets_list[1];
+								zujianLineData[j].PACKING_HEIGHT = lwh_per_pallets_list[2];
+							}
 						}
 					}
 				}
@@ -2268,34 +2274,36 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,is
 			// liaojianLineData[j].FREE_PCS = common.isNullOrEmpty(liaojianLineData[j].FREE_PCS) ? '0' : liaojianLineData[j].FREE_PCS.toString();
 			liaojianLineData[j].put("attribute12",key);
 			//查询长宽高、大小包装
-			var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_md_sku_package_v PKG where sku = '"+ liaojianLineData[j].GOODS_NAME +"'";
-			var hwl_list = queryService.jdbcTemplate.queryForList(hwl_sql);
-			if (hwl_list.length > 0) {
-				var max_weight = 0;
-				var max_length = 0;
-				var max_width = 0;
-				var max_height = 0;
-				for (var i = 0; i < hwl_list.length; i++) {
-					max_weight = (max_weight < hwl_list[i].PKG_WEIGHT) ? hwl_list[i].PKG_WEIGHT : max_weight;
-					max_length = (max_length < hwl_list[i].PKG_LENGTH) ? hwl_list[i].PKG_LENGTH : max_length;
-					max_width = (max_width < hwl_list[i].PKG_WIDTH) ? hwl_list[i].PKG_WIDTH : max_width;
-					max_height = (max_height < hwl_list[i].PKG_HEIGHT) ? hwl_list[i].PKG_HEIGHT : max_height;
-				}
-				liaojianLineData[j].PALLET_WEIGHT = new BigDecimal(max_weight);
-				liaojianLineData[j].PALLET_LENGTH = new BigDecimal(max_length);
-				liaojianLineData[j].PALLET_WIDTH = new BigDecimal(max_width);
-				liaojianLineData[j].PALLET_HEIGHT = new BigDecimal(max_height);
-				liaojianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
-				total_pallet_weight = total_pallet_weight + liaojianLineData[j].PALLET_WEIGHT*liaojianLineData[j].PALLET_NUM;
-				total_pallet_volume = total_pallet_volume + liaojianLineData[j].PALLET_VOLUME*liaojianLineData[j].PALLET_NUM;
-			}else {
-				//检查是否运单上是否存在长宽高
-				if (!common.isNullOrEmpty(liaojianLineData[j].PACKING_UNIT)) {
-					var lwh_per_pallets_list = liaojianLineData[j].PACKING_UNIT.toString().split('*');
-					if (lwh_per_pallets_list.length == 3) {
-						liaojianLineData[j].PACKING_LENGTH = lwh_per_pallets_list[0];
-						liaojianLineData[j].PACKING_WIDTH = lwh_per_pallets_list[1];
-						liaojianLineData[j].PACKING_HEIGHT = lwh_per_pallets_list[2];
+			if (rows[0].business_type != 'RMA业务') {
+				var hwl_sql = "select PKG.PKG_LENGTH, PKG.PKG_WIDTH, PKG.PKG_HEIGHT, PKG.PKG_WEIGHT from tri_md_sku_package_v PKG where sku = '"+ liaojianLineData[j].GOODS_NAME +"'";
+				var hwl_list = queryService.jdbcTemplate.queryForList(hwl_sql);
+				if (hwl_list.length > 0) {
+					var max_weight = 0;
+					var max_length = 0;
+					var max_width = 0;
+					var max_height = 0;
+					for (var i = 0; i < hwl_list.length; i++) {
+						max_weight = (max_weight < hwl_list[i].PKG_WEIGHT) ? hwl_list[i].PKG_WEIGHT : max_weight;
+						max_length = (max_length < hwl_list[i].PKG_LENGTH) ? hwl_list[i].PKG_LENGTH : max_length;
+						max_width = (max_width < hwl_list[i].PKG_WIDTH) ? hwl_list[i].PKG_WIDTH : max_width;
+						max_height = (max_height < hwl_list[i].PKG_HEIGHT) ? hwl_list[i].PKG_HEIGHT : max_height;
+					}
+					liaojianLineData[j].PALLET_WEIGHT = new BigDecimal(max_weight);
+					liaojianLineData[j].PALLET_LENGTH = new BigDecimal(max_length);
+					liaojianLineData[j].PALLET_WIDTH = new BigDecimal(max_width);
+					liaojianLineData[j].PALLET_HEIGHT = new BigDecimal(max_height);
+					liaojianLineData[j].PALLET_VOLUME = new BigDecimal((parseFloat(max_length * max_width * max_height)/1000000000).toFixed(4));
+					total_pallet_weight = total_pallet_weight + liaojianLineData[j].PALLET_WEIGHT*liaojianLineData[j].PALLET_NUM;
+					total_pallet_volume = total_pallet_volume + liaojianLineData[j].PALLET_VOLUME*liaojianLineData[j].PALLET_NUM;
+				}else {
+					//检查是否运单上是否存在长宽高
+					if (!common.isNullOrEmpty(liaojianLineData[j].PACKING_UNIT)) {
+						var lwh_per_pallets_list = liaojianLineData[j].PACKING_UNIT.toString().split('*');
+						if (lwh_per_pallets_list.length == 3) {
+							liaojianLineData[j].PACKING_LENGTH = lwh_per_pallets_list[0];
+							liaojianLineData[j].PACKING_WIDTH = lwh_per_pallets_list[1];
+							liaojianLineData[j].PACKING_HEIGHT = lwh_per_pallets_list[2];
+						}
 					}
 				}
 			}
