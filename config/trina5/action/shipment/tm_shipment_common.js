@@ -1220,6 +1220,10 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
                         if(pod.confirm_status!='CONFIRMED'){
                             throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
                         }
+                        //hss 检查回单是否上传,上传了pod文件就可以确认;
+                        if(pod.pod_status=="unuploaded" || common.isNullOrEmpty(pod.image_group)){
+                              throw row.shipment_no+'的回单未上传文件,不能进行确认,请检查'
+                        }
                     })
                 }
             }
@@ -1233,21 +1237,13 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .update()
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
         if(execute_bu=='CMBU' || execute_bu=='MMBU'){
-            /*var image_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("image_group","shipment_no")
-            if(image_list.size()>0){
-                image_list.forEach(function (image_item){
-                    if(common.isNullOrEmpty(image_item.image_group)){
-                        throw image_item.shipment_no+"对应的回单未上传文件,不能确认"
-                    }
-                })
-            }*/
             //组件和主材,判断是否要新增或更新回单
             common.check_pod_status($,rows,execute_bu)
         }
 
     }
-    //对应回单也进行确认
-    var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
+    //对应回单也进行确认; hss 运单确认和取消确认不要联动回单，只是检查回单；
+    /*var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
     if(pod_list.size()>0){
         var pod_id_list=common.arrayList()
         pod_list.forEach(function (item){
@@ -1257,7 +1253,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .in("id",pod_id_list)
             .set("confirm_status","CONFIRMED")
             .update();
-    }
+    }*/
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
 }
 //运单-退回到订单
@@ -2261,6 +2257,7 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
     }else{
        //
         settlement_list.forEach(function (settlement){
+            //处理阶段不等于承运商，就不能删除。
             if(settlement.settlement_stage && settlement.settlement_stage!='TRINA.SER_AUDIT'){
                 throw settlement.shipment_no+'已经审核,不能取消确认'
             }
@@ -2273,8 +2270,8 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
         .set("log_confirm_user", null)
         .set("log_confirm_time", null)
         .update()
-    //对应回单也取消确认
-    var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
+    //取消运单确认时，只更新运单确认状态，不要更新回单状态
+    /*var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
     if(pod_list.size()>0){
         var pod_id_list=common.arrayList()
         pod_list.forEach(function (item){
@@ -2284,7 +2281,7 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
             .in("id",pod_id_list)
             .set("confirm_status","CANCEL")
             .update();
-    }
+    }*/
     $.queryService.delete("tm_settlement").in("id",settlement_id_list).execute()
     $.queryService.delete("tm_settlement_cost").in("settlement_id",settlement_id_list).execute()
     $.queryService.delete("tm_settlement_cost_share").in("settlement_id",settlement_id_list).execute()
