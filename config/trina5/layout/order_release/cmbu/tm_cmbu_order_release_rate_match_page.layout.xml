@@ -55,6 +55,7 @@
                                aux.query=this.$route.query
                                aux.source_location_name=$$.tm_cmbu_order_release_rate_match_page.source_location_name;
                                aux.port_of_source_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_source_location_name;
+                               aux.port_of_source_location_id=$$.tm_cmbu_order_release_rate_match_page.port_of_source_location_id;
                                aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
                                aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
                                aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
@@ -100,7 +101,9 @@
                                var aux={};
                                aux.query=this.$route.query
                                aux.port_of_dest_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_dest_location_name;
+                               aux.port_of_dest_location_id=$$.tm_cmbu_order_release_rate_match_page.port_of_dest_location_id;
                                aux.port_of_source_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_source_location_name;
+                               aux.port_of_source_location_id=$$.tm_cmbu_order_release_rate_match_page.port_of_source_location_id;
                                aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
                                aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
                                aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
@@ -163,7 +166,9 @@
                                var aux={};
                                aux.query=this.$route.query
                                aux.port_of_dest_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_dest_location_name;
+                               aux.port_of_dest_location_id=$$.tm_cmbu_order_release_rate_match_page.port_of_dest_location_id;
                                aux.port_of_source_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_source_location_name;
+                               aux.port_of_source_location_id=$$.tm_cmbu_order_release_rate_match_page.port_of_source_location_id;
                                aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
                                aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
                                aux.early_pickup_date=$$.tm_cmbu_order_release_rate_match_page.early_pickup_date;
@@ -221,6 +226,7 @@
                            var aux={};
                            aux.query=this.$route.query
                            aux.port_of_dest_location_name=$$.tm_cmbu_order_release_rate_match_page.port_of_dest_location_name;
+                           aux.port_of_dest_location_id=$$.tm_cmbu_order_release_rate_match_page.port_of_dest_location_id;
                            aux.dest_location_name=$$.tm_cmbu_order_release_rate_match_page.dest_location_name;
                            aux.equipment=$$.tm_cmbu_order_release_rate_match_page.equipment;
                            aux.carrier=$$.tm_cmbu_order_release_rate_match_page.carrier;
