@@ -38,6 +38,29 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             var args= [number,row.goods_info];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");                   
         }
+        //箱型
+        if (common.isNullOrEmpty(row.equipment)) {
+            throw '箱型为空'
+        } else {
+            //基础数据校验
+            var check_list = common.arrayList();
+            if (!check_map[row.equipment]) {
+                //没有此类数据
+                check_map[row.equipment] = $.queryService.select("md_equipment_box_query").eq("name", row.equipment).findAll();
+            }
+            check_list = check_map[row.equipment];
+            var check_flag = true;
+            for (var n = 0; n < check_list.length; n++) {
+                if (check_list[n].name == row.equipment) {
+                    row.equipment_id = check_list[n].id
+                    check_flag = false;
+                    break;
+                }
+            }
+            if (check_flag) {
+                throw '填写了无效的箱型:' + row.equipment
+            }
+        }
      //如果成本中心等于空，才进行匹配
      if(common.isNullOrEmptyNew(row.cost_center)){
             var cost_center = '';
