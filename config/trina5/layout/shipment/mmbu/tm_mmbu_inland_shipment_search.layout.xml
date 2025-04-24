@@ -612,6 +612,7 @@
 
         <field use="lw-list-label" width="180" name="transaction_path" title="交易路径"/>
         <field use="lw-list-label" width="180" name="project_name" title="项目名称"/>
+        <field use="lw-list-label" width="120" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_mmbu_inland_shipment_search.field.total_base_cost"/>
         <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_mmbu_inland_shipment_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_mmbu_inland_shipment_search.field.land_rate_label"/>
         <field use="lw-list-label" width="80" name="weight" title="总毛重"/>
