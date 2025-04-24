@@ -22,6 +22,9 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
     var check_map = common.hashMap();
     var type_check_map = common.hashMap();
     var error=""
+
+    var insert_sp_list=common.arrayList()
+    var insert_spl_map=common.hashMap();
     try {
       $.doInNewTransaction(function (status) {
         // 校验接收的数据的条数
@@ -29,8 +32,6 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
           throw '未接收到数据'
         }
 
-        var insert_sp_list=common.arrayList()
-        var insert_spl_map=common.hashMap();
         //2、从body中获取字段{
         json_list.forEach(function (item) {
           item = JSON.parse(item)
