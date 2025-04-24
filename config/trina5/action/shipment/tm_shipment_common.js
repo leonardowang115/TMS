@@ -804,10 +804,9 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
             wrong_delivery.add(shipment_no);
             continue;
         }
-        logger.info("driver_name========="+driver_name)
+       
         // 1.2、司机
         if (common.isNullOrEmpty(driver_name)) {
-            logger.info("1111=========")
                 //msg.add("第" + (header._row_num+1) + "行的[司机姓名/驾驶证号]存在空字符，请检查内容！");
                 msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.driver_name_empty", [header._row_num+1], "默认内容"));
                 wrong_delivery.add(shipment_no);
