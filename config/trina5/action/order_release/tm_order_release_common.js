@@ -1542,14 +1542,19 @@ common.generate_lw_pod=function ($,shipmen_list,pod_no){
 actions.tm_billing_by_or = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     logmsg("===勾选的运输订单为"+common.toJson(rows))
-    var id_list=common.arrayList()
-    rows.forEach(function (row){
-        id_list.add(row.id)
-    })
-    var shipment_list=$.queryService.select("tm_shipment_query").in("order_release_id",id_list).findAll()
-    var message=common.tm_shipment_billing($,shipment_list)
-    response.code = "none";
-    response.message=message
+   try{
+        var id_list=common.arrayList()
+        rows.forEach(function (row){
+            id_list.add(row.id)
+        })
+        var shipment_list=$.queryService.select("tm_shipment_query").in("order_release_id",id_list).findAll();
+        var message=common.tm_shipment_billing($,shipment_list)
+        //response.code = "none";
+        //response.message=message
+   } catch(e){
+     logger.info("批量调度之后计费失败："+e)
+   }
+   
 }
 //更新运单明细的交易路径/贸易条款/账套
 common.get_transpath_and_ac_set=function ($,shipment){
