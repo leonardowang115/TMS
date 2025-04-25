@@ -292,6 +292,16 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("project_id",null);
         map.put("supplier_id",null);
         map.put("supplier_name",null);
+        map.put("project_code",null);
+        map.put("carrier",null);
+        map.put("port_of_source_location_name",null);
+        map.put("port_of_dest_location_name",null);
+        map.put("equipment",null);
+        map.put("early_pickup_date",null);
+        map.put("arrange_date",null);
+        map.put("goods_info",null);
+        map.put("pi_no",null);
+        map.put("tc_carrier",null);
     }else {
         map = rows[0];
     }

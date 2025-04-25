@@ -113,8 +113,11 @@ actions.tm_ob_open_booking_order = function($,namespace, request, response) {
         "carrier",null,
         "require_etd",null,
         "require_eta",null,
+        "f_etd",null,
+        "f_eta",null,
         "destination_port_free_date",null,
         "booking_remark",null,
+        "carrier_full_name",null,
         "_TX_CODE","I"
     )
     var ob_id_list=common.arrayList()
