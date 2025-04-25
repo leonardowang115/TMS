@@ -1368,7 +1368,7 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         var bsXidList = common.arrayList();
         for (var i = 0; i < settlementList.length; i++) {
             shipment_noList.add(settlementList[i].shipment_no);
-            if (settlementList[i].settlement_stage != 'SER_AUDIT') {
+            if (settlementList[i].settlement_stage != 'TRINA.SER_AUDIT') {
                 bsXidList.add(settlementList[i].shipment_xid);
             }
         }
