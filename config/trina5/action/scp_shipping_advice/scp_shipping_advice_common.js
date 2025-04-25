@@ -481,6 +481,7 @@ actions.tm_add_to_order_base = function($,namespace, request, response) {
             row.port_of_dest_location_name = port_of_dest_location_name;
             row.port_of_dest_location_id = port_of_dest_location_id;
         }
+        number=$.queryService.select("tm_order_base_line").eq("order_base_id",ob.id).count()
         //1.校验发货通知明细是否可以发放
         //基础订单及其明细信息
         if (row.scp_deleted=='Y'){
@@ -631,7 +632,7 @@ function check_shipping_advice_to_order_base($,row,order_base_and_lines,shipping
     logmsg("=========row.destination_port_gid=======" + row.port_of_dest_location_name);
     logmsg("=========order_base_and_lines=======" + order_base_and_lines);
     logmsg("=========order_base_and_lines.port_of_dis_location_gid=======" + order_base_and_lines.port_of_dest_location_name);
-    if (shipping_advice_and_lines.order_type.indexOf("国际")>=0 && row.port_of_dest_location_name!=order_base_and_lines.port_of_dest_location_name){
+    if (shipping_advice_and_lines.order_type.indexOf("国际")>=0 && (row.port_of_dest_location_name!=order_base_and_lines.port_of_dest_location_name || (common.isNullOrEmpty(row.port_of_dest_location_name) && common.isNullOrEmpty(order_base_and_lines.port_of_dest_location_name)))){
         throw '发货通知订单类型为国际,发货通知明细和基础订单的目的港不一致;'
     }
     if (common.isNullOrEmpty(row.unreleased_qty) ||row.unreleased_qty<=0){
@@ -720,7 +721,11 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
     var orl_list=common.arrayList()
     var shipment=$.queryService.select("tm_shipment_query").eq("shipment_no",shipment_no).find()
     logmsg("=======添加至运单的运单信息为"+common.toJson(shipment))
-
+    var ck_power=""
+    var shipment_loadbox_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",shipment_no).findAll("power")
+    if(shipment_loadbox_list.size()>0){
+        ck_power=shipment_loadbox_list[0].power
+    }
     var acset_check_map = common.hashMap();  //账套基础数据
     var acset_list=$.queryService.select("md_clearing_company_query").findAll("code")//账套基础数据
     if(acset_list.length){
@@ -748,12 +753,8 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         rows.addAll(other_obl_list)
     }
     logmsg("====rows的长度为"+rows.length)
-    //根据勾选的发货通知明细生成对应的运单明细
     var count=0
-    var shipment_total_power=0
-    var shipment_unreleased_qty=0
-    var shipment_pallets=0
-    var shipment_qtys=0
+    //根据勾选的发货通知明细生成对应的运单明细
     rows.forEach(function (row) {
         //更新基础订单发放状态时用
         scp_shipping_id_set.add(row.shipping_advice_id)
@@ -787,21 +788,15 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         }else{
             row.put("ac_set",null) //结算公司
         }
-        // if (row.ac_set!=shipment.clearing_company){
-        //     //throw  '基础订单行号为'+row.order_base_line_xid+'账套['+row.ac_set+']和要添加运单的结算公司['+shipment.attribute3+']不一致,请检查'
-        //     throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_scp_add_to_shipment_line.different_clearing_company", [row.shipping_advice_line_no,row.ac_set,shipment.clearing_company], "默认内容");
-        // }
+
         //如果功率大于0,更新运输订单和运单上的总功率
         var total_power=0
         if (row.power>0){
             total_power=row.power * row.unreleased_qty
         }
-        shipment_total_power+=total_power
-        shipment_unreleased_qty+=row.unreleased_qty
-        shipment_qtys +=row.qty;
         logmsg("====明细总功率为"+total_power)
-         //每托片数大于0时,计算总托盘数
-         if (row.qty_per_pallet>0){
+        //每托片数大于0时,计算总托盘数
+        if (row.qty_per_pallet>0){
             //每托片数大于0
             var multiple = Math.ceil(parseInt(row.unreleased_qty.toString())/parseInt(row.qty_per_pallet.toString())) //倍数-向上取整
             if (multiple >= row.unreleased_pallets) {
@@ -810,21 +805,6 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
             }else {
                 row.packaging_unit_count=multiple
             }
-        }
-        //运输订单信息
-        // var orrs=$.queryService.select("tm_order_release").eq("shipping_advice_id",row.shipping_advice_id)
-        //             .findAll("total_mw","qty","customer_name","pi_no","early_pickup_date","order_no","id","power","pallets")
-        //运单信息调整为按运单上的订单ID查询
-        var orrs = $.queryService.select("tm_order_release").eq("id",shipment.order_release_id)
-                    .findAll("total_mw","qty","customer_name","pi_no","early_pickup_date","order_no","id","power","pallets")
-        if (orrs.length){
-            $.queryService.createUpdate("tm_order_release").eq("id",shipment.order_release_id)
-                                                                .set("total_mw",orrs[0].total_mw+total_power)
-                                                                .set("power",orrs[0].power+total_power)
-                                                                .set("qty",orrs[0].qty+row.unreleased_qty)
-                                                                .set("pallets",orrs[0].pallets+row.unreleased_pallets).update()
-        }else{
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_scp_add_to_shipment_line.scp_no_order_release", [scp_shipping_advice.shipping_advice_refer_id], "默认内容");
         }
 
         //发放数量计算
@@ -848,7 +828,6 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("product_type",row.product_type)
         insert_map.put("source_location_id",row.reservoir_area_id)
         insert_map.put("dest_location_id",row.dest_location_id)
-        shipment_pallets+=row.unreleased_pallets;
         if(!common.isNullOrEmpty(insert_map.source_location_id)){
             var location_list=$.queryService.select("md_location").eq("id",insert_map.source_location_id).findAll();
             insert_map.put("source_location_country",location_list[0].country)
@@ -880,7 +859,7 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
             }
         }
         insert_map.put("power",row.power)
-        insert_map.put("total_qty",(common.isNullOrEmpty(row.power)?0:row.power)*(common.isNullOrEmpty(row.unreleased_qty)?0:row.unreleased_qty))
+        insert_map.put("total_power",(common.isNullOrEmpty(row.power)?0:row.power)*(common.isNullOrEmpty(row.unreleased_qty)?0:row.unreleased_qty))
         insert_map.put("current_grading",row.current_grading)
         insert_map.put("so",row.so)
         insert_map.put("so_line_no",row.so_line_no)
@@ -897,11 +876,12 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         var orl_map=common.hashMap()
         logmsg("=====此时row为"+common.toJson(row))
         var length=0
-        var lengths=$.queryService.select("tm_order_release_line").eq("order_release_id",orrs[0].id).findAll("id")
+        var lengths=$.queryService.select("tm_order_release_line").eq("order_release_id",shipment.order_release_id).findAll("id")
         if (lengths.length){
             length=lengths.length
         }
         length+=count
+        var orrs=$.queryService.select("tm_order_release").eq("id",shipment.order_release_id).findAll("id","order_no")
         var order_release_line_no = orrs[0].order_no + '-' + common.PrefixInteger(length+1,5);
         orl_map.put("order_line_no",order_release_line_no)
         insert_map.put("shipment_line_no",shipment.shipment_no+"-"+common.PrefixInteger(length+1,5))
@@ -966,12 +946,6 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         row.released_qty=qty_item.released_qty+row.unreleased_qty
         row.unreleased_qty=qty_item.unreleased_qty-row.unreleased_qty
     })
-    //更新运单的总功率和qty
-    $.queryService.createUpdate("tm_shipment").eq("id",shipment.id)
-                                                .set("power",shipment.power+shipment_total_power)
-                                                .set("qty",shipment.qty+shipment_unreleased_qty)
-                                                .set("pallets",shipment.pallets+shipment_pallets).update()
-
     //插入订单明细
     if (orl_list.length){
         logmsg("======订单明细为"+common.toJson(orl_list))
@@ -993,6 +967,7 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         logmsg("======运单明细为"+common.toJson(shipment_line_list))
         $.queryService.batchInsert("tm_shipment_line", shipment_line_list);
     }
+
 
     //更新运输订单明细的发放数量
     logmsg("=====row为"+common.toJson(rows))
@@ -1016,6 +991,43 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
             }
         }
     })
+    //更新对应订单运单的总功率和qty/pallets
+    var sp_list=$.queryService.select("tm_shipment_line").ne("scp_deleted","Y").eq("shipment_no",shipment.shipment_no).findAll("pallets","qty","power")
+    if(sp_list.size()>0){
+        var power=0
+        var qty=0
+        var pallets=0
+        sp_list.forEach(function (sp){
+            qty+=sp.qty
+            pallets+=sp.pallets
+            if(common.isNullOrEmpty(ck_power)){
+                power+=sp.power*sp.qty
+            }else{
+                power+=ck_power*sp.qty
+            }
+        })
+        $.queryService.createUpdate("tm_shipment").eq("id",shipment.id)
+            .set("power",power)
+            .set("total_mw",power/1000000)
+            .set("qty",qty)
+            .set("pallets",pallets).update()
+    }
+    var orl_count_list=$.queryService.select("tm_order_release_line").ne("scp_deleted","Y").eq("order_release_id",shipment.order_release_id).findAll("pallets","qty","power")
+    if(orl_count_list.size()>0){
+        var power=0
+        var qty=0
+        var pallets=0
+        orl_count_list.forEach(function (orl){
+            qty+=orl.qty
+            pallets+=orl.pallets
+            power+=orl.power*orl.qty
+        })
+        $.queryService.createUpdate("tm_order_release").eq("id",shipment.order_release_id)
+            .set("power",power)
+            .set("total_mw",power/1000000)
+            .set("qty",qty)
+            .set("pallets",pallets).update()
+    }
 
 
     logmsg("=======添加至运单结束")
@@ -1043,6 +1055,9 @@ actions.tm_get_warehouse_info_for_scp = function($,namespace, request, response)
     })
     var line_list=$.queryService.select("tm_scp_shipping_advice_line_query").in("shipping_advice_id",shipping_advice_id_list).findAll("shipping_advice_line_no","lot_no","id","scp_deleted","version")
     line_list.forEach(function (line) {
+        if(common.isNullOrEmpty(line.lot_no)){
+            throw line.shipping_advice_line_no+'的柜号为空,请检查'
+        }
         line.put("pBatch",line.lot_no.replaceAll("[‘’]", ""))
     })
     //调用柜号获取仓库信息接口

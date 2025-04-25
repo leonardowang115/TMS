@@ -804,14 +804,13 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
             wrong_delivery.add(shipment_no);
             continue;
         }
+
         // 1.2、司机
-        if (!common.isNullOrEmpty(driver_name)) {
-            if (/\s/.test(driver_name.toString())) {
+        if (common.isNullOrEmpty(driver_name)) {
                 //msg.add("第" + (header._row_num+1) + "行的[司机姓名/驾驶证号]存在空字符，请检查内容！");
                 msg.add($.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.driver_name_empty", [header._row_num+1], "默认内容"));
                 wrong_delivery.add(shipment_no);
                 continue;
-            }
         }
         // 1.3、联系方式
         if (!common.isNullOrEmpty(driver_tel)) {
@@ -1212,13 +1211,17 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         rows.forEach(function (row) {
             shipment_id_list.add(row.id)
             if(rows[0].order_type.indexOf("国内")>=0 && (execute_bu=='CMBU' || execute_bu=='MMBU')){
-                var pod_list=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll("id","confirm_status")
+                var pod_list=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll("id","confirm_status","pod_status","image_group")
                 if(pod_list.size()<=0){
                     throw row.shipment_no+'未生成回单,不能确认,请检查'
                 }else{
                     pod_list.forEach(function (pod){
-                        if(pod.confirm_status!='CONFIRMED'){
+                        /*if(pod.confirm_status!='CONFIRMED'){
                             throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
+                        }*/
+                        //hss 检查回单是否上传,上传了pod文件就可以确认;
+                        if(pod.pod_status=="unuploaded" || common.isNullOrEmpty(pod.image_group)){
+                              throw row.shipment_no+'的回单未上传文件,不能进行确认,请检查'
                         }
                     })
                 }
@@ -1233,21 +1236,13 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .update()
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
         if(execute_bu=='CMBU' || execute_bu=='MMBU'){
-            /*var image_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("image_group","shipment_no")
-            if(image_list.size()>0){
-                image_list.forEach(function (image_item){
-                    if(common.isNullOrEmpty(image_item.image_group)){
-                        throw image_item.shipment_no+"对应的回单未上传文件,不能确认"
-                    }
-                })
-            }*/
             //组件和主材,判断是否要新增或更新回单
             common.check_pod_status($,rows,execute_bu)
         }
 
     }
-    //对应回单也进行确认
-    var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
+    //对应回单也进行确认; hss 运单确认和取消确认不要联动回单，只是检查回单；
+    /*var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
     if(pod_list.size()>0){
         var pod_id_list=common.arrayList()
         pod_list.forEach(function (item){
@@ -1257,7 +1252,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .in("id",pod_id_list)
             .set("confirm_status","CONFIRMED")
             .update();
-    }
+    }*/
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
 }
 //运单-退回到订单
@@ -1373,7 +1368,7 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         var bsXidList = common.arrayList();
         for (var i = 0; i < settlementList.length; i++) {
             shipment_noList.add(settlementList[i].shipment_no);
-            if (settlementList[i].settlement_stage != 'SER_AUDIT') {
+            if (settlementList[i].settlement_stage != 'TRINA.SER_AUDIT') {
                 bsXidList.add(settlementList[i].shipment_xid);
             }
         }
@@ -1385,9 +1380,20 @@ actions.tm_close_shipment = function($,namespace, request, response) {
     // 2、删除结算单
     if (shipment_noList.length > 0) {
         $.queryService.delete("tm_settlement_cost").in("shipment_no",shipment_noList).execute();
-        $.queryService.delete("tm_settlement").in("shipment_no",shipment_noList).execute();
+        $.queryService.delete("tm_settlement_cost_share").in("shipment_no",shipment_noList).execute();
+        if (rows[0].execute_bu == 'TBU') {
+          //仅TBU需要删除结算单，其他BU保留
+          $.queryService.delete("tm_settlement").in("shipment_no",shipment_noList).execute();
+        }
     }
     // 3、更新状态，记录关闭处理人、处理时间、关闭原因
+    $.queryService.createUpdate("tm_settlement").in("order_release_id",orIdList)
+        .set("complete_status","CLOSED")
+        .set("bs_close_reason",close_reason)
+        .set("bs_close_user",$.userName)
+        .set("bs_close_time",common.now())
+        .set("is_rate_bs",null)
+        .update();
     $.queryService.createUpdate("tm_shipment").in("order_release_id",orIdList)
         .set("complete_status","CLOSED")
         .set("bs_close_reason",close_reason)
@@ -1404,7 +1410,7 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         var check1 = $.queryService.select("tm_order_release").eq("bl_no",bl_no).eq("is_rate_bs","1").findAll();
         if (check1.length <= 0) {
             // 4.2、检查是否存在未生成结算单的订单，无则退出，有则更新
-            var check2_sql = "select id from tri_tm_order_release s where not exists(select 'Y' from tri_tm_settlement se where se.order_release_id = s.id) and not exists(select 'Y' from tri_tm_shipment bs where bs.order_release_id = s.id and bs.confirm_status = 'CLOSED') and s.bl_no = '"+ bl_no +"'";
+            var check2_sql = "select id from tri_tm_order_release s where not exists(select 'Y' from tri_tm_settlement se where se.order_release_id = s.id) and not exists(select 'Y' from tri_tm_shipment bs where bs.order_release_id = s.id and bs.complete_status = 'CLOSED') and s.bl_no = '"+ bl_no +"'";
             var check2 = $.queryService.jdbcTemplate.queryForList(check2_sql);
             if (check2.length > 0) {
                 $.queryService.createUpdate("tm_order_release").eq("id",check2[0].id)
@@ -1911,21 +1917,36 @@ actions.shipment_batch_update_account_set = function($, namespace, request, resp
      rows.forEach(function(row){
 
         row.put("clearing_company",aux.ac_set);
+      //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
+      if(row.business_type!="杂项业务" || row.is_cq_pq == "1"){
+        var index = row.budget_number.indexOf('_');
+        var budgetNumber = index !== -1 ? row.budget_number.substring(index + 1) : '';
+        var budgetNo =aux.ac_set+"_"+budgetNumber
+         row.put("budget_number",budgetNo);//头上预算号
+      }
+
         shipmentList.add(row);
         //查询明细数据
         var dataList=$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
         dataList.forEach(function(lns){
             lns.put("ac_set",aux.ac_set);
+            //更新明细预算号
+            if(lns.business_type!="杂项业务" || row.is_cq_pq == "1"){
+                var index = lns.budget_number.indexOf('_');
+                var budgetNumber = index !== -1 ? lns.budget_number.substring(index + 1) : '';
+                var budgetNo =aux.ac_set+"_"+budgetNumber
+                lns.put("budget_number",budgetNo);//明细预算号
+            }
             lineList.add(lns)
         });
      });
       //==更新运单头
       if (shipmentList.size()>0){
-        $.queryService.batchUpdate("tm_shipment",shipmentList,"clearing_company");
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"clearing_company","budget_number");
       }
       //==更新运单明细
       if (lineList.size()>0){
-        $.queryService.batchUpdate("tm_shipment_line",lineList,"ac_set");
+        $.queryService.batchUpdate("tm_shipment_line",lineList,"ac_set","budget_number");
       }
    //返回信息
    response.code = "none";
@@ -1947,8 +1968,15 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
     var aux = actionData.aux;//获取弹出框数据
      //循环获取数据
      rows.forEach(function(row){
+        var budgetNo= row.budget_number;
+        if(row.business_type!="杂项业务"){
+            //更新明细预算号
+            var index = row.budget_number.indexOf('-');
+            var budgetNumber = index !== -1 ? row.budget_number.substring(index + 1) : '';
+             budgetNo =aux.ac_set+"_"+budgetNumber
+        }
         //修改账套
-        $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).eq("id", row.id).update();
+        $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).set("budget_number",budgetNo).eq("id", row.id).update();
      });
 
    //返回信息
@@ -2239,6 +2267,7 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
     }else{
        //
         settlement_list.forEach(function (settlement){
+            //处理阶段不等于承运商，就不能删除。
             if(settlement.settlement_stage && settlement.settlement_stage!='TRINA.SER_AUDIT'){
                 throw settlement.shipment_no+'已经审核,不能取消确认'
             }
@@ -2251,8 +2280,8 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
         .set("log_confirm_user", null)
         .set("log_confirm_time", null)
         .update()
-    //对应回单也取消确认
-    var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
+    //取消运单确认时，只更新运单确认状态，不要更新回单状态
+    /*var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
     if(pod_list.size()>0){
         var pod_id_list=common.arrayList()
         pod_list.forEach(function (item){
@@ -2262,7 +2291,7 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
             .in("id",pod_id_list)
             .set("confirm_status","CANCEL")
             .update();
-    }
+    }*/
     $.queryService.delete("tm_settlement").in("id",settlement_id_list).execute()
     $.queryService.delete("tm_settlement_cost").in("settlement_id",settlement_id_list).execute()
     $.queryService.delete("tm_settlement_cost_share").in("settlement_id",settlement_id_list).execute()
@@ -2391,7 +2420,7 @@ common.check_pod_status=function ($,rows,execute_bu){
            lw_pod_t.put("source_location_name", list[0].source_location_name);
            lw_pod_t.put("dest_location_name", list[0].dest_location_name);
            lw_pod_t.put("execute_bu", execute_bu);
-           $.queryService.insert("tm_lw_pod", lw_pod_t); 
+           $.queryService.insert("tm_lw_pod", lw_pod_t);
        }else{
            //更新回单数据
            $.queryService.createUpdate("tm_lw_pod")
@@ -2444,4 +2473,19 @@ actions.tm_update_pod_no = function($,namespace, request, response) {
     }
     common.generate_lw_pod($,rows,aux.pod_no)
     response.message='添加成功'
+}
+
+
+//国内支架生成回单
+actions.hand_create_pod = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    rows.forEach(function (row){
+        var pods=$.queryService.select("tm_lw_pod").eq("shipment_no",row.shipment_no).findAll("id");
+        if(pods.size()>0){
+            throw row.shipment_no+"已经生成回单,不能重复生成"
+        }
+    })
+    //调用生成回单方法
+    common.generate_lw_pod($, rows, null);
+    response.message='操作成功'
 }

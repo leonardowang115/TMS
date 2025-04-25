@@ -143,7 +143,7 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("execute_bu",row.executeBu);//执行BU(事业部)
             gkMap.put("rate_geo_desc",row.rateGeoDesc);//标号
             gkMap.put("carrier_code",common.isNullOrEmptyNew(row.carrierCode)==true?"":row.carrierCode);//承运商code
-            gkMap.put("carrier",common.isNullOrEmptyNew(row.carrier)==true?"":row.carrier);//承运商名称
+            gkMap.put("carrier",common.isNullOrEmptyNew(carrierJc)==true?"":carrierJc);//承运商名称
             gkMap.put("carrier_id",carrierCount.size()==0?"":carrierCount[0].id);
             gkMap.put("effective_date",row.effectiveDate==null?"":common.parseDateTime(effectiveDate, "yyyy/MM/dd HH:mm:ss"));//生效时间
             gkMap.put("expiration_date",row.expirationDate==null?"":common.parseDateTime(expirationDate, "yyyy/MM/dd HH:mm:ss"));//失效时间

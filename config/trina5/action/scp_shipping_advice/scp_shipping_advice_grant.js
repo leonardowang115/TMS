@@ -240,6 +240,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("supplier",linesData[i].supplier_name) //供应商
         order_base_line_map.put("sizes",linesData[i].sizes);  //尺寸
         order_base_line_map.put("weight",linesData[i].weight) //重量
+        order_base_line_map.put("cell_supplier",linesData[i].cell_supplier) //电池供应商
         order_base_line_map.put("execute_bu",linesData[i].execute_bu)
         if (order_type == '国际料件' || order_type == '国际组件') {
             order_base_line_map.put("ac_set",linesData[i].ac_set)

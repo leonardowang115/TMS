@@ -336,6 +336,7 @@
                       if(row.complete_status == 'CLOSED'){
                         ena = false;
                       }
+    
                   }else{
                     if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
                       ena = false;
@@ -525,6 +526,7 @@
                 ]]>
             </attribute>
         </button>
+        <button title="生成回单" use="lw-button" event="action" action="hand_create_pod" dialogSize="tiny" confirmMessage="确认生成回单？"  checkRequired="true"  afterActionEvents="tm_zj_inland_shipment_search.refresh" />
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -581,7 +583,6 @@
         <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_zj_inland_shipment_search.field.is_free_label"/>
         <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否COPQ" titleCode="layout.tm_zj_inland_shipment_search.field.is_cq_pq_label"/>
         <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_inland_shipment_search.field.total_actual_cost"/>
-        <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_inland_shipment_search.field.total_base_cost"/>
         <!-- <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_zj_inland_shipment_search.field.currency"/> -->
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_inland_shipment_search.field.supplier"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_inland_shipment_search.field.carrier"/>
@@ -605,6 +606,7 @@
         <field use="lw-list-label" width="135" name="local_eta" title="预计到达时间" titleCode="layout.tm_zj_inland_shipment_search.field.local_eta" type="datetime"/>
         <field use="lw-list-label" width="135" name="report_location" title="上报地点" titleCode="layout.tm_zj_inland_shipment_search.field.report_location"/>
         <field use="lw-list-label" width="135" name="local_ata" title="实际到达时间" titleCode="layout.tm_zj_inland_shipment_search.field.local_ata" type="datetime"/>
+        <field use="lw-list-label" width="120" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_inland_shipment_search.field.total_base_cost"/>
         <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_zj_inland_shipment_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_zj_inland_shipment_search.field.land_rate_label"/>
         <field use="lw-list-label" width="135" name="customer_sign_time" title="签收时间" titleCode="layout.tm_zj_inland_shipment_search.field.customer_sign_time" type="datetime"/>

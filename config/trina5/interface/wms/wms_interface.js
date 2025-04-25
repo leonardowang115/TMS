@@ -186,16 +186,31 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         } catch (e) {
                             logmsg("===调用更新订单车牌号报错")
                         }
-                        $.queryService.createUpdate("tm_shipment")
-                            .eq("shipment_no",shipment_no)
-                            .set("container_no",container_no)
-                            .set("seal_no",seal_no)
-                            .set("total_outbound_power",total_vol)
-                            .set("total_outbound_pallets",pkgs)
-                            .set("total_outbound_qty",qty)
-                            .set("item_goods",type)
-                            .set("truck_no",truck_no)
-                            .update();
+                        if(load_list.size()>0){
+                            $.queryService.createUpdate("tm_shipment")
+                                .eq("shipment_no",shipment_no)
+                                .set("container_no",container_no)
+                                .set("seal_no",seal_no)
+                                .set("total_outbound_power",total_vol)
+                                .set("power",shipment_num[0].qty * load_list[0].power)
+                                .set("total_outbound_pallets",pkgs)
+                                .set("total_outbound_qty",qty)
+                                .set("item_goods",type)
+                                .set("truck_no",truck_no)
+                                .update();
+                        }else{
+                            $.queryService.createUpdate("tm_shipment")
+                                .eq("shipment_no",shipment_no)
+                                .set("container_no",container_no)
+                                .set("seal_no",seal_no)
+                                .set("total_outbound_power",total_vol)
+                                .set("total_outbound_pallets",pkgs)
+                                .set("total_outbound_qty",qty)
+                                .set("item_goods",type)
+                                .set("truck_no",truck_no)
+                                .update();
+                        }
+
                         logmsg("====================更新啦")
                         //2、修改lw_pod
                         if (common.isNullOrEmpty(shipment_num[0].carrier) && (shipment_num[0].inco_term == 'FOB')) {
@@ -228,7 +243,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("pod_type", "1");
                             lw_pod_t.put("insert_user", lw_insert_user);
                             lw_pod_t.put("wms_unique_id", wms_unique_id);
-                            lw_pod_t.put("execute_bu", "CMBU");
+                            lw_pod_t.put("execute_bu", shipment_num[0].execute_bu);
                             lw_pod_t.put("data_source", "WMS");
                             lw_pod_t.put("order_type", shipment_num[0].order_type);
                             $.queryService.insert("tm_lw_pod", lw_pod_t);
@@ -239,13 +254,14 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         }else {
                             podno_num[0].put("pod_no", pod_no);
                             podno_num[0].put("shipment_no", shipment_no);
+                            podno_num[0].put("shipment_id", shipment_num[0].id);
                             podno_num[0].put("source_location_name", source_location_name);
                             podno_num[0].put("dest_location_name", dest_location_name);
                             podno_num[0].put("servprov_name", servprov_name);
                             podno_num[0].put("carrier_id", carrier_id);
                             podno_num[0].put("pod_type", "1");
                             podno_num[0].put("wms_unique_id", wms_unique_id);
-                            podno_num[0].put("execute_bu", "CMBU");
+                            podno_num[0].put("execute_bu", shipment_num[0].execute_bu);
                             podno_num[0].put("data_source", "WMS");
                             podno_num[0].put("insert_user", lw_insert_user);
                             podno_num[0].put("order_type", shipment_num[0].order_type);
@@ -436,16 +452,30 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         } catch (e) {
                             logmsg("===调用更新订单车牌号报错")
                         }
-                        $.queryService.createUpdate("tm_shipment")
-                            .eq("shipment_no",shipment_no)
-                            .set("container_no",container_no)
-                            .set("seal_no",seal_no)
-                            .set("total_outbound_power",total_vol)
-                            .set("total_outbound_pallets",pkgs)
-                            .set("total_outbound_qty",qty)
-                            .set("item_goods",type)
-                            .set("truck_no",truck_no)
-                            .update();
+                        if(load_list.size()>0){
+                            $.queryService.createUpdate("tm_shipment")
+                                .eq("shipment_no",shipment_no)
+                                .set("container_no",container_no)
+                                .set("seal_no",seal_no)
+                                .set("total_outbound_power",total_vol)
+                                .set("power",shipment_num[0].qty * load_list[0].power)
+                                .set("total_outbound_pallets",pkgs)
+                                .set("total_outbound_qty",qty)
+                                .set("item_goods",type)
+                                .set("truck_no",truck_no)
+                                .update();
+                        }else{
+                            $.queryService.createUpdate("tm_shipment")
+                                .eq("shipment_no",shipment_no)
+                                .set("container_no",container_no)
+                                .set("seal_no",seal_no)
+                                .set("total_outbound_power",total_vol)
+                                .set("total_outbound_pallets",pkgs)
+                                .set("total_outbound_qty",qty)
+                                .set("item_goods",type)
+                                .set("truck_no",truck_no)
+                                .update();
+                        }
                         logmsg("====================更新啦2")
                         //2、修改lw_pod
                         // logmsg("--------------------shipmenti22222222222211"+shipmentid_num[0]);
@@ -476,7 +506,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("pod_type", "1");
                             lw_pod_t.put("insert_user", lw_insert_user);
                             lw_pod_t.put("wms_unique_id", wms_unique_id);
-                            lw_pod_t.put("execute_bu", "CMBU");
+                            lw_pod_t.put("execute_bu", shipment_num[0].execute_bu);
                             lw_pod_t.put("data_source", "WMS");
                             lw_pod_t.put("order_type", shipment_num[0].order_type);
                             $.queryService.insert("tm_lw_pod", lw_pod_t);
@@ -487,6 +517,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         }else {
                             podno_num[0].put("pod_no", pod_no);
                             podno_num[0].put("shipment_no", shipment_no);
+                            podno_num[0].put("shipment_id", shipment_num[0].id);
                             podno_num[0].put("source_location_name", source_location_name);
                             podno_num[0].put("dest_location_name", dest_location_name);
                             podno_num[0].put("servprov_name", servprov_name);
@@ -494,7 +525,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             podno_num[0].put("pod_type", "1");
                             podno_num[0].put("insert_user", lw_insert_user);
                             podno_num[0].put("wms_unique_id", wms_unique_id);
-                            podno_num[0].put("execute_bu", "CMBU");
+                            podno_num[0].put("execute_bu", shipment_num[0].execute_bu);
                             podno_num[0].put("data_source", "WMS");
                             podno_num[0].put("order_type", shipment_num[0].order_type);
                             $.queryService.update("tm_lw_pod", podno_num[0]);
@@ -889,9 +920,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
     args[2]=update_list
     $.task(task, args)
     logmsg("执行异步之后代码")
-    if(!common.isNullOrEmpty(message)){
-        throw message
-    }
+    respones.message=message
 }
 //根据运单号查询对应海运公路段运单
 common.get_other_lane_shipment_no = function ($,shipment_no) {
@@ -1193,7 +1222,7 @@ common.tm_build_Loading_plan_information = function($,datas){
             }
             var map=common.hashMap(
                 "type",type,
-                "gpiNo",data.gpi_no,
+                "gpiNo",data.pi_no,
                 "lineXid",data.shipment_no+"-001",
                 "receipt_address",data.dest_location_name,
                 "receiptDetailAddress",data.dest_location_description,

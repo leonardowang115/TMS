@@ -290,6 +290,13 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
         update_map.put("source_location_city",location_list[0].city)
         update_map.put("source_location_district",location_list[0].district)
         update_map.put("source_location_description",location_list[0].description)
+        if (location_list[0].name != panel.source_location_name) {
+          throw '提货地出错，请重新在输入栏的下拉框中选择正确的提货地'
+        }
+    }else {
+      if (!common.isNullOrEmpty(panel.source_location_name)) {
+        throw '提货地出错，请重新在输入栏的下拉框中选择正确的提货地'
+      }
     }
     update_map.put("source_location_name",panel.source_location_name)
     update_map.put("dest_location_id",panel.dest_location_id)
@@ -300,18 +307,61 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
         update_map.put("dest_location_city",location_list[0].city)
         update_map.put("dest_location_district",location_list[0].district)
         update_map.put("dest_location_description",location_list[0].description)
+        if (location_list[0].name != panel.dest_location_name) {
+          throw '收货地出错，请重新在输入栏的下拉框中选择正确的收货地'
+        }
+    }else {
+      if (!common.isNullOrEmpty(panel.dest_location_name)) {
+        throw '收货地出错，请重新在输入栏的下拉框中选择正确的收货地'
+      }
     }
     update_map.put("dest_location_name",panel.dest_location_name)
     update_map.put("transport_mode",panel.transport_mode)
     if (rows[0].order_type.indexOf("国际")>=0){
         update_map.put("port_of_source_location_id",panel.port_of_source_location_id)
+        if (!common.isNullOrEmpty(panel.port_of_source_location_id)) {
+          var location_list=$.queryService.select("md_location").eq("id",panel.port_of_source_location_id).eq("type","port").findAll();
+          if (location_list[0].name != panel.port_of_source_location_name) {
+            throw '起运港出错，请重新在输入栏的下拉框中选择正确的起运港'
+          }
+        }else {
+          if (!common.isNullOrEmpty(panel.port_of_source_location_name)) {
+            throw '起运港出错，请重新在输入栏的下拉框中选择正确的起运港'
+          }
+        }
         update_map.put("port_of_source_location_name",panel.port_of_source_location_name)
+
+
         update_map.put("port_of_dest_location_id",panel.port_of_dest_location_id)
+        if (!common.isNullOrEmpty(panel.port_of_dest_location_id)) {
+          var location_list=$.queryService.select("md_location").eq("id",panel.port_of_dest_location_id).eq("type","port").findAll();
+          if (location_list[0].name != panel.port_of_dest_location_name) {
+            throw '目的港出错，请重新在输入栏的下拉框中选择正确的目的港'
+          }
+        }else {
+          if (!common.isNullOrEmpty(panel.port_of_dest_location_name)) {
+            throw '目的港出错，请重新在输入栏的下拉框中选择正确的目的港'
+          }
+        }
         update_map.put("port_of_dest_location_name",panel.port_of_dest_location_name)
     }
     update_map.put("order_remark",panel.remark)
-    update_map.put("equipment_id",panel.equipment_id)
-    update_map.put("equipment",panel.equipment)
+    if (!common.isNullOrEmpty(panel.equipment_id)) {
+      var equipmentDataCheck = $.queryService.select("md_equipment").eq("id", panel.equipment_id).find();
+      if (common.isNullOrEmpty(equipmentDataCheck)) {
+        throw '车型/箱型出错，请重新在输入栏的下拉框中选择正确的车型'
+      }else {
+        if (equipmentDataCheck.code != panel.equipment) {
+          throw '车型/箱型出错，请重新在输入栏的下拉框中选择正确的车型'
+        }
+      }
+      update_map.put("equipment_id",panel.equipment_id)
+      update_map.put("equipment",panel.equipment)
+    }else {
+      if (!common.isNullOrEmpty(panel.equipment)) {
+        throw '车型/箱型出错，请重新在输入栏的下拉框中选择正确的车型'
+      }
+    }
     update_map.put("early_pickup_date",panel.early_pickup_date)
     update_map.put("arrange_date",panel.arrange_date)
     update_map.put("plan_arrange_date",panel.arrange_date)
@@ -392,7 +442,7 @@ common.tm_check_inland_batch_schedule=function ($,row) {
             //"land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id"),
             "source_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.source_location_name"),
             "dest_location_name",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.dest_location_name"),
-            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"), 
+            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier"),
             "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.transport_mode"),
             "cost_center",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.cost_center"),
             "order_type",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.order_type"),
@@ -453,7 +503,7 @@ common.tm_inland_generate_shipment=function ($,row) {
                 //combined_current_grading+=or.current_grading+","
                 gradingSet.add(or.current_grading);
             }
-                
+
         })
         /*if(!common.isNullOrEmptyNew(combined_current_grading)){
             combined_current_grading=combined_current_grading.substring(0,combined_current_grading.lastIndexOf(","))
@@ -487,7 +537,7 @@ common.tm_inland_generate_shipment=function ($,row) {
         //其他非情况按托的情况，直接走该方法
         common.tm_generate_shipment_line($,row.id,shipment_map,or_line_list)
     }
-   
+
     if(row.execute_bu=='CMBU'){
         try {
             var shipment_id_list = common.arrayList()
@@ -518,7 +568,7 @@ common.tm_inland_generate_shipment=function ($,row) {
                 logmsg("====支架调用装车计划接口报错为"+e)
             }
         }
-    
+
     }
 
 }
@@ -671,7 +721,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
     shipment_map.put("is_cq_pq",row.is_cq_pq);//COPQ
     shipment_map.put("is_free",row.is_free);
     shipment_map.put("shipment_name",row.source_location_name+"-"+row.port_of_source_location_name)
-    
+
     if (!common.isNullOrEmpty(row.tc_carrier_id)){
         //订单拖车段承运商不为空时,拖车段运单承运商使用拖车承运商
         shipment_map.put("carrier_id",row.tc_carrier_id)
@@ -702,12 +752,15 @@ common.tm_oversea_generate_shipment=function ($,row) {
         if(row.transport_mode=='2'){
             //海运
             shipment_map2.put("shipment_type","3")
+            shipment_map2.put("budget_number",row.budget_number+"_Sea")
         }else if(row.transport_mode=='3'){
             //空运
             shipment_map2.put("shipment_type","5")
+            shipment_map2.put("budget_number",row.budget_number+"_Sea")
         }else if(row.transport_mode=='4'){
             //铁运
             shipment_map2.put("shipment_type","6")
+            shipment_map2.put("budget_number",row.budget_number+"_Sea")
         }
         shipment_map2.put("source_location_id",row.port_of_source_location_id)
         shipment_map2.put("source_location_name",row.port_of_source_location_name)
@@ -779,14 +832,14 @@ common.tm_oversea_generate_shipment=function ($,row) {
         }else{
             //国际支架-国际只推拖车段。
             try {
-              
+
                 //===循环处理车次信息====
                 common.loading_plan_to_wms ($,  shipmentZjInterface, "I");
             } catch (e) {
                 logmsg("====支架调用装车计划接口报错为"+e)
             }
         }
-      
+
     }else if(row.execute_bu=='ESBU'){
         //储能的生成运单之后直接生成回单
         common.generate_lw_pod($,shipment_list)
@@ -845,7 +898,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("log_work_group",row.log_work_group) //物流工作组
     shipment_map.put("cms_work_group",row.cms_work_group) //单证关务工作组
     shipment_map.put("multimodal_transport",row.multimodal_transport) //多式联运
-    shipment_map.put("data_source",row.data_source) 
+    shipment_map.put("data_source",row.data_source)
     shipment_map.put("sales_area",row.sales_area);//销售区域
     shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
     shipment_map.put("consignee_name",row.consignee_name);//收货联系人备注
@@ -904,7 +957,7 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
                 if(shipment.data_source !="input"){
                     deleteTbushipment.add(shipment)
                 }
-              
+
              }
         }
         //删除回单：组件 hhs20250317
@@ -916,7 +969,7 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
         }
       }else if(shipment.execute_bu=='TBU' &&  shipment.data_source=='input'){
              podList.add(shipment.id)
-      } 
+      }
         shipment_id_list.add(shipment.id)
         if (shipment.confirm_status=='CONFIRMED'){
             //throw "订单["+ shipment.order_release_gid.toString().replace("TRINA","") +"]对应的运单["+shipment.shipment_xid+"]物流已确认,不能取消调度"
@@ -1139,7 +1192,7 @@ actions.order_release_delete = function($,namespace, request, response) {
                     $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("status","release_cancel").update();
                 }else{
                     $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("status","partial_released").update();
-                    
+
                 }
                 linesCount.forEach(function(aux){
                     //已发放数量调整为零
@@ -1177,7 +1230,7 @@ actions.order_release_delete = function($,namespace, request, response) {
                         $.queryService.jdbcTemplate.update(updateSql);
                     }
                 }
-               
+
                 //4、回滚基础订单
                 var select_obl_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id = '"+ order_base_id +"'";
                 logmsg("======select_obl_sql======" + select_obl_sql);
@@ -1198,8 +1251,8 @@ actions.order_release_delete = function($,namespace, request, response) {
                     }
                 }
             }
-          
-              
+
+
         }else if(row.data_source=='input' || row.data_source=='TMS4'){
             //人工录入直接删除
         }else{
@@ -1313,7 +1366,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
                     if(shipment.is_cq_pq == "1" ){
                         budgetNumber=budgetNumber+"_Sea"
                       }else{
-                         if(shipment.business_type=="销售业务" || shipment.business_type=="增补业务" 
+                         if(shipment.business_type=="销售业务" || shipment.business_type=="增补业务"
                             || shipment.business_type=="备货业务" || shipment.business_type=="退货业务"){
                                 budgetNumber=budgetNumber+"_Sea"
                         }
@@ -1360,7 +1413,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
                     siMap.put("gross_weight",item.gross_weight);//毛重
                     shipmentItemList.add(siMap)
                 });
-            }  
+            }
             //插入item
             if(shipmentItemList.size()>0){
                 $.queryService.batchInsert("tm_shipment_item", shipmentItemList);
@@ -1379,7 +1432,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
         args[0]=shipment
         $.task(task, args)*/
     }
-     
+
 }
 
 
@@ -1489,15 +1542,40 @@ common.generate_lw_pod=function ($,shipmen_list,pod_no){
 actions.tm_billing_by_or = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     logmsg("===勾选的运输订单为"+common.toJson(rows))
-    var id_list=common.arrayList()
-    rows.forEach(function (row){
-        id_list.add(row.id)
-    })
-    var shipment_list=$.queryService.select("tm_shipment_query").in("order_release_id",id_list).findAll()
-    var message=common.tm_shipment_billing($,shipment_list)
-    response.code = "none";
-    response.message=message
+    var sendList=[];//定义object数组
+   try{
+        var id_list=common.arrayList()
+        rows.forEach(function (row){
+            id_list.add(row.id)
+        })
+        var shipment_list=$.queryService.select("tm_shipment_query").in("order_release_id",id_list).findAll();
+        shipment_list.forEach(function (st){
+            sendList.push(st);
+        })
+         //异步调用费率方法
+         $.createTaskExecutor('tm_billing_by_or_asyn').execute(sendList);
+   } catch(e){
+     logger.info("批量调度之后计费失败："+e)
+   }
+   
 }
+
+/**
+ * 批量调度之后异步执行计费任务。
+ * @param {*} $
+ * @auth hss 20250418
+ */
+tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
+	logger.info("====执行异步定时定时任务=====")
+    var shipmentList = common.arrayList();
+        for (var i = 0; i < args.length; i++) {
+            shipmentList.add(args[i]);
+        }
+    //调用计费方法
+    common.tm_shipment_billing($, shipmentList);
+    
+}
+
 //更新运单明细的交易路径/贸易条款/账套
 common.get_transpath_and_ac_set=function ($,shipment){
     var sl_list=$.queryService.select("tm_shipment_line").eq("shipment_id",shipment.id).findAll()

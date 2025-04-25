@@ -38,6 +38,29 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             var args= [number,row.goods_info];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");                   
         }
+        //箱型
+        if (common.isNullOrEmpty(row.equipment)) {
+            throw '箱型为空'
+        } else {
+            //基础数据校验
+            var check_list = common.arrayList();
+            if (!check_map[row.equipment]) {
+                //没有此类数据
+                check_map[row.equipment] = $.queryService.select("md_equipment_box_query").eq("name", row.equipment).findAll();
+            }
+            check_list = check_map[row.equipment];
+            var check_flag = true;
+            for (var n = 0; n < check_list.length; n++) {
+                if (check_list[n].name == row.equipment) {
+                    row.equipment_id = check_list[n].id
+                    check_flag = false;
+                    break;
+                }
+            }
+            if (check_flag) {
+                throw '填写了无效的箱型:' + row.equipment
+            }
+        }
      //如果成本中心等于空，才进行匹配
      if(common.isNullOrEmptyNew(row.cost_center)){
             var cost_center = '';
@@ -583,8 +606,14 @@ common.tm_common_check_or_import = function ($, row, check_map) {
             var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                                 .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
             budgetNumber.forEach(function(bm){    
-                bmMap.put(bm.sou1+bm.sou3,bm.des);
+                if(bm.sou1!=null) {
+                    bmMap.put(bm.sou1+bm.sou3,bm.des);
+                }else{
+                    bmMap.put(bm.sou3,bm.des);
+                }
             }) 
+
+            
             //查询默认成本中心
             var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                                 .eq("query_type", "DEFAULT_COST_CENTER").findAll();  
@@ -718,6 +747,7 @@ common.create_import_center_or_budget=function($, row, checkList, allCtMap, bmMa
                 if(!common.isNullOrEmptyNew(row.clearing_company) && !common.isNullOrEmptyNew(row.project_code)){
                     row.budget_number=row.clearing_company+"_"+row.project_code+bmMap.get(row.cost_center);
                 }
+            
               //===结束
             }
         }
@@ -939,4 +969,31 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
      }
           
      $.queryService.batchInsert("tm_order_release",insertList);  
+
+      //按照提单号分组
+      var bl_no_map = insertList.stream().collect(Collectors.groupingBy(function (row) {
+        return row.bl_no
+     }));
+    bl_no_map.forEach(function (key, list) {
+        var order_release_id_list = common.arrayList()
+        list.forEach(function (item) {
+            order_release_id_list.add(item.id)
+        })
+        var is_rate_bs_list = $.queryService.select("tm_order_release").eq("bl_no", key).notIn("id", order_release_id_list).findAll("is_rate_bs")
+        if (is_rate_bs_list.length <= 0) {
+            $.queryService.createUpdate("tm_order_release").eq("id", list[0].id)
+                .set("is_rate_bs", "1").update()
+        } else {
+            var flag = true
+            is_rate_bs_list.forEach(function (rate_bs) {
+                if (rate_bs.is_rate_bs == "1") {
+                    flag = false
+                }
+            })
+            if (flag) {
+                $.queryService.createUpdate("tm_order_release").eq("id", list[0].id)
+                    .set("is_rate_bs", "1").update()
+            }
+        }
+    })
 }

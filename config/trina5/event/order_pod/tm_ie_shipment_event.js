@@ -5,21 +5,30 @@ function logmsg(msg) {
 eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
     var header = event.data.data.header;
     logmsg("进入回单签收数据之前的方法了--")
-    var ie_list=$.queryService.select("tm_ie_shipmentstatus").eq('pod_no',header.pod_no).findAll("sign_qty","image_address")
+    var ie_list=$.queryService.select("tm_ie_shipmentstatus").eq('pod_no',header.pod_no).findAll("sign_qty","image_address","sign_status")
     var count=0
     var image_count=0
+    var abnormal=0;
     if (ie_list.length){
         ie_list.forEach(function (ie) {
             count+=parseInt(ie.sign_qty)
             var image_number = ie.image_address.split("|").length
             image_count+=image_number
+            //多次签收，判断是否有异常
+            if(ie.sign_status=="异常签收"){
+                abnormal+=1;
+            }
         })
-
+       
     }
+  
     count+=parseInt(header.sign_qty)
-    //更新到头上的签收数量
-    $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
-        .set("sign_qty", count).update()
+    //更新到头上的签收数量; hss 签收状态必须显示
+    var update= $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no) .set("sign_qty", count)
+    if(abnormal==0){
+        update.set("sign_status", header.sign_status);
+    }
+    update.update();
     if (common.isNullOrEmpty(header.status_code_gid)) {
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.status_code_verify"))
     }
@@ -29,10 +38,10 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
     if(common.isNullOrEmpty(header.remark) && header.sign_status=='异常签收'){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.remark_verify")
     }
-    if(header.sign_status=='异常签收'){
+   /* if(header.sign_status=='异常签收'){
         $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
-            .set("sign_status", '异常签收').update()
-    }
+            .set("sign_status", header.sign_status).update()
+    }*/
 
     if (common.isNullOrEmpty(header.sign_time)) {
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.eventdate_verify"))

@@ -131,6 +131,7 @@
                 <field use="lw-list-label" width="120" name="gd_no" title="加拼关单号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="volume" title="体积" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="quantity" title="件数" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="cell_supplier" title="电池供应商" ignoreNameCheck="true"/>
 
             </list>
             <lw-list-footer selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计发放数量=${unreleased_qty},合计托盘数=${pallets}" summaryFields="qty,unreleased_qty,pallets" aggregationFields="qty||sum,unreleased_qty||sum,pallets||sum"/>

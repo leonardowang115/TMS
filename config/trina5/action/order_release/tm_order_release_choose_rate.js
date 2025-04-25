@@ -653,6 +653,7 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
     var query=request.body.aux.query
     var source_location_name=request.body.aux.source_location_name
     var port_of_source_location_name=request.body.aux.port_of_source_location_name
+    var port_of_source_location_id=request.body.aux.port_of_source_location_id
     var equipment=request.body.aux.equipment
     var early_pickup_date=request.body.aux.early_pickup_date
     var execute_bu=request.body.aux.execute_bu
@@ -676,7 +677,7 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
     }else{
         if (rows[0].head__source_location_name!=source_location_name){
             throw '始发地不匹配,不能选择此费率'
-        }else if(rows[0].head__port_of_source_location_name!=port_of_source_location_name){
+        }else if(rows[0].head__port_of_source_location_id!=port_of_source_location_id){
             throw '起运港不匹配,不能选择此费率'
         }/*else if(rows[0][attribute]<=0){
             throw '箱型费用小于0,请检查'
@@ -785,8 +786,7 @@ common.tm_get_box_type_para_name=function ($,equipment) {
 actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, response) {
 
     var query=request.body.aux.query
-    var port_of_source_location_name=request.body.aux.port_of_source_location_name
-    var port_of_dest_location_name=request.body.aux.port_of_dest_location_name
+    var port_of_source_location_id=request.body.aux.port_of_source_location_id
     var equipment=request.body.aux.equipment
     var m_etd=request.body.aux.m_etd
     var execute_bu=request.body.aux.execute_bu
@@ -808,13 +808,13 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
     if (rows.size()!=1){
         throw '请勾选一条费率进行选择!'
     }else{
-        if (rows[0].port_of_source_location_name!=port_of_source_location_name){
+        if (rows[0].port_of_source_location_id!=port_of_source_location_id){
             throw '起运港不匹配,不能选择此费率'
         }/*else if(rows[0].port_of_dest_location_name && rows[0].port_of_dest_location_name!=port_of_dest_location_name){
             throw '目的港不匹配,不能选择此费率'
-        }*/else if(rows[0].equipment!=equipment){
+        }*//*else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
-        }else if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
+        }*/else if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
             throw '预计开船时间不在费率有效期内,不能选择此费率'
         }
         if(execute_bu=='CMBU'){
@@ -859,7 +859,9 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
 
     var query=request.body.aux.query
     var port_of_dest_location_name=request.body.aux.port_of_dest_location_name
+    var port_of_dest_location_id=request.body.aux.port_of_dest_location_id
     var port_of_source_location_name=request.body.aux.port_of_source_location_name
+    var port_of_source_location_id=request.body.aux.port_of_source_location_id
     var equipment=request.body.aux.equipment
     var m_etd=request.body.aux.m_etd
     var execute_bu=request.body.aux.execute_bu
@@ -881,13 +883,13 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
     if (rows.size()!=1){
         throw '请勾选一条费率进行选择!'
     }else{
-        if (rows[0].port_of_dest_location_name!=port_of_dest_location_name){
+        if (rows[0].port_of_dest_location_id!=port_of_dest_location_id){
             throw '目的港不匹配,不能选择此费率'
-        }else if(rows[0].port_of_source_location_name!=port_of_source_location_name){
+        }else if(rows[0].port_of_source_location_id!=port_of_source_location_id){
             throw '起运港不匹配,不能选择此费率'
-        }else if(rows[0].equipment!=equipment){
+        }/*else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
-        }else if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
+        }*/else if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
             throw '预计开船时间不在费率有效期内,不能选择此费率'
         }
         if(execute_bu=='CMBU'){
@@ -947,6 +949,7 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
 
     var query=request.body.aux.query
     var port_of_dest_location_name=request.body.aux.port_of_dest_location_name
+    var port_of_dest_location_id=request.body.aux.port_of_dest_location_id
     var dest_location_name=request.body.aux.dest_location_name
     var equipment=request.body.aux.equipment
     var m_eta=request.body.aux.m_eta
@@ -971,15 +974,15 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
     if (rows.size()!=1){
         throw '请勾选一条费率进行选择!'
     }else{
-        if (rows[0].port_of_dest_location_name!=port_of_dest_location_name){
+        if (rows[0].port_of_dest_location_id!=port_of_dest_location_id){
             throw '目的港不匹配,不能选择此费率'
         }else if(!common.isNullOrEmpty(dest_location_name) && !common.isNullOrEmpty(rows[0].dest_location_name) && rows[0].dest_location_name!=dest_location_name){
             throw '目的地不匹配,不能选择此费率'
         }else if((!common.isNullOrEmpty(dest_location_name) && common.isNullOrEmpty(rows[0].dest_location_name)) || (common.isNullOrEmpty(dest_location_name) && !common.isNullOrEmpty(rows[0].dest_location_name))){
             throw '目的地不匹配存在一方为空,不能选择此费率'
-        }else if(rows[0].equipment!=equipment){
+        }/*else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
-        }else if(new Date(rows[0].effective_date).getTime() > new Date(m_eta).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_eta).getTime()){
+        }*/else if(new Date(rows[0].effective_date).getTime() > new Date(m_eta).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_eta).getTime()){
             throw '预计到港时间不在费率有效期内,不能选择此费率'
         }
         if(execute_bu=='CMBU'){
@@ -1171,7 +1174,7 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .eq("head__rate_name","国际拖车费率")
             .ne("head__data_source","TMS4")
             .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__port_of_source_location_name",order_release.port_of_source_location_name)
+            .eq("head__port_of_source_location_id",order_release.port_of_source_location_id)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
             .le("head__effective_date",order_release.early_pickup_date)
@@ -1210,7 +1213,7 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .eq("head__rate_name","国际拖车费率")
             .ne("head__data_source","TMS4")
             .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__port_of_source_location_name",order_release.port_of_source_location_name)
+            .eq("head__port_of_source_location_id",order_release.port_of_source_location_id)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
             .le("head__effective_date",order_release.early_pickup_date)
@@ -1251,7 +1254,9 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
     logmsg("==========local_charge_rate_mate========start=======");
     var return_list = common.arrayList();
     var port_of_source_location_name = order_release.port_of_source_location_name;  //起运港
+    var port_of_source_location_id= order_release.port_of_source_location_id;  //起运港
     var port_of_dest_location_name = order_release.port_of_dest_location_name;  //目的港
+    var port_of_dest_location_id = order_release.port_of_dest_location_id;  //目的港
     var equipment = order_release.equipment;  //箱型
     var m_etd = order_release.m_etd;  //预计开船时间
 
@@ -1273,7 +1278,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
         var local_charge_rate_list2=common.arrayList()
         var local_charge_rate_list1 = $.queryService.select("tm_basic_rate_line_with_head")
             .eq("head__rate_name","国际起运港港杂费")
-            .eq("head__port_of_source_location_name",port_of_source_location_name) //始发地
+            .eq("head__port_of_source_location_id",port_of_source_location_id) //始发地
             .ne("head__data_source","TMS4")
             .eq("equipment",equipment)  //箱型
             .eq("head__execute_bu",order_release.execute_bu)
@@ -1290,11 +1295,11 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
                 local_charge_rate_list1=local_charge_rate_list1
             }
             //目的港为空
-            if(common.isNullOrEmpty(order_release.port_of_dest_location_name)){
-                local_charge_rate_list1=local_charge_rate_list1.isNull("head__port_of_dest_location_name").findAll()
+            if(common.isNullOrEmpty(order_release.port_of_dest_location_id)){
+                local_charge_rate_list1=local_charge_rate_list1.isNull("head__port_of_dest_location_id").findAll()
             }else{
-                local_charge_rate_list2=local_charge_rate_list1.isNull("head__port_of_dest_location_name").findAll()
-                local_charge_rate_list1=local_charge_rate_list1.eq("head__port_of_dest_location_name",order_release.port_of_dest_location_name).findAll()
+                local_charge_rate_list2=local_charge_rate_list1.isNull("head__port_of_dest_location_id").findAll()
+                local_charge_rate_list1=local_charge_rate_list1.eq("head__port_of_dest_location_id",order_release.port_of_dest_location_id).findAll()
                 if(local_charge_rate_list1.size()<=0){
                     local_charge_rate_list.addAll(local_charge_rate_list2)
                 }
@@ -1311,15 +1316,15 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
         return show_rate_list
     }else {
         // 2.2、订单导入逻辑
-        logmsg("===目的港是否为空"+common.isNullOrEmpty(port_of_dest_location_name))
-        if(common.isNullOrEmpty(port_of_dest_location_name)){
+        logmsg("===目的港是否为空"+common.isNullOrEmpty(port_of_dest_location_id))
+        if(common.isNullOrEmpty(port_of_dest_location_id)){
             logmsg("目的港为空")
             //目的港为空
             var local_charge_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                 .eq("head__rate_name","国际起运港港杂费")
                 .ne("head__data_source","TMS4")
-                .eq("head__port_of_source_location_name",port_of_source_location_name) //始发港
-                .isNull("head__port_of_dest_location_name")
+                .eq("head__port_of_source_location_id",port_of_source_location_id) //始发港
+                .isNull("head__port_of_dest_location_id")
                 .eq("head__equipment",equipment)  //箱型
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
@@ -1351,8 +1356,8 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             logmsg("===目的港不为空")
             var local_charge_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                 .eq("head__rate_name","国际起运港港杂费")
-                .eq("head__port_of_source_location_name",port_of_source_location_name) //始发港
-                .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的港
+                .eq("head__port_of_source_location_id",port_of_source_location_id) //始发港
+                .eq("head__port_of_dest_location_id",port_of_dest_location_id) //目的港
                 .eq("equipment",equipment)  //箱型
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
@@ -1383,9 +1388,9 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
                 //使用目的港匹配不到则使用目的港为null的进行匹配
                 local_charge_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                     .eq("head__rate_name","国际起运港港杂费")
-                    .eq("head__port_of_source_location_name",port_of_source_location_name) //始发港
+                    .eq("head__port_of_source_location_id",port_of_source_location_id) //始发港
                     .ne("head__data_source","TMS4")
-                    .isNull("head__port_of_dest_location_name")
+                    .isNull("head__port_of_dest_location_id")
                     .eq("head__equipment",equipment)  //箱型
                     .le('head__effective_date',m_etd)  ///预计提货时间
                     .ge('head__expiration_date',m_etd)  //预计提货时间
@@ -1458,7 +1463,9 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
     logmsg("==========tm_ocean_rate_mate========start=======");
     var return_list = common.arrayList(); //空数组返回
     var port_of_source_location_name = order_release.port_of_source_location_name;  //起运港
+    var port_of_source_location_id = order_release.port_of_source_location_id;  //起运港
     var port_of_dest_location_name = order_release.port_of_dest_location_name;  //目的港
+    var port_of_dest_location_id = order_release.port_of_dest_location_id;  //目的港
     var equipment = order_release.equipment;  //箱型
     var m_etd = order_release.m_etd;  //预计开船
     var carrier = order_release.carrier;  //承运商
@@ -1488,8 +1495,8 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
         // 2.1、忽略承运商匹配条件
         var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
             .eq("head__rate_name","国际运费(海、陆、空)")
-            .eq("head__port_of_source_location_name",port_of_source_location_name) //起运港
-            .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的地
+            .eq("head__port_of_source_location_id",port_of_source_location_id) //起运港
+            .eq("head__port_of_dest_location_id",port_of_dest_location_id) //目的地
             .ne("head__data_source","TMS4")
             .eq("equipment",equipment)  //箱型
             .eq("head__execute_bu",order_release.execute_bu)
@@ -1538,8 +1545,8 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
             // 2.2.2、按承运商匹配费率
             var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                 .eq("head__rate_name","国际运费(海、陆、空)")
-                .eq("head__port_of_source_location_name",port_of_source_location_name) //起运港
-                .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的地
+                .eq("head__port_of_source_location_id",port_of_source_location_id) //起运港
+                .eq("head__port_of_dest_location_id",port_of_dest_location_id) //目的港
                 .eq("equipment",equipment)  //箱型
                 .eq("head__carrier",carrier)  //承运商
                 .eq("head__execute_bu",order_release.execute_bu)
@@ -1577,8 +1584,8 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
             // 2.2.3、不按承运商匹配费率
             var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                 .eq("head__rate_name","国际运费(海、陆、空)")
-                .eq("head__port_of_source_location_name",port_of_source_location_name) //起运港
-                .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的地
+                .eq("head__port_of_source_location_id",port_of_source_location_id) //起运港
+                .eq("head__port_of_dest_location_id",port_of_dest_location_id) //目的地
                 .eq("equipment",equipment)  //箱型
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
@@ -1621,6 +1628,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
     logmsg("==========tm_ocean_dest_rate_mate========start=======");
     var return_list = common.arrayList(); //空数组返回
     var port_of_dest_location_name = order_release.port_of_dest_location_name;  //目的港
+    var port_of_dest_location_id = order_release.port_of_dest_location_id;  //目的港
     var dest_location_name = order_release.dest_location_name;  //目的港
     var equipment = order_release.equipment;  //箱型
     var m_eta = order_release.m_eta;  //预计到港时间
@@ -1648,7 +1656,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
         // 2.1、忽略承运商匹配条件
         var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
             .eq("head__rate_name","国际目的港费用")
-            .eq("head__port_of_dest_location_name",port_of_dest_location_name) //目的港
+            .eq("head__port_of_dest_location_id",port_of_dest_location_id) //目的港
             .eq("head__dest_location_name",dest_location_name) //目的地
             .eq("equipment",equipment)  //箱型
             .eq("head__execute_bu",order_release.execute_bu)
@@ -1697,7 +1705,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
             // 2.2.2、按承运商匹配费率
             var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                 .eq("head__rate_name","国际目的港费用")
-                .eq("head__port_of_dest_location_name",port_of_dest_location_name) //起运港
+                .eq("head__port_of_dest_location_id",port_of_dest_location_id) //目的港
                 .eq("head__dest_location_name",dest_location_name) //目的地
                 .eq("equipment",equipment)  //箱型
                 .eq("head__carrier",carrier)  //承运商
@@ -1735,7 +1743,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
             // 2.2.3、不按承运商匹配费率
             var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                 .eq("head__rate_name","国际目的港费用")
-                .eq("head__port_of_dest_location_name",port_of_dest_location_name) //起运港
+                .eq("head__port_of_dest_location_id",port_of_dest_location_id) //起运港
                 .eq("head__dest_location_name",dest_location_name) //目的地
                 .eq("equipment",equipment)  //箱型
                 .eq("head__execute_bu",order_release.execute_bu)

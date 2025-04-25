@@ -22,561 +22,490 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
     var check_map = common.hashMap();
     var type_check_map = common.hashMap();
     var error=""
-    try {
-      // 校验接收的数据的条数
-      if (scpapiListIsNullOrEmpty(json_list)) {
-        throw '未接收到数据'
-      }
 
-      var insert_sp_list=common.arrayList()
-      var insert_spl_map=common.hashMap();
-      //2、从body中获取字段{
-      json_list.forEach(function (item) {
-        item = JSON.parse(item)
-        //大写处理
-        check_shipping_advice_params_to_uppercase(item)
-        var sync_identifier = item.sync_identifier
-        if ("D".equals(sync_identifier)) {
-          logmsg("=======取消不校验======")
-        }else {
-          //发货通知数据校验
-          common.check_scpz_shipping_advice_params($,item,check_map,type_check_map)
+    var insert_sp_list=common.arrayList()
+    var insert_spl_map=common.hashMap();
+    try {
+      $.doInNewTransaction(function (status) {
+        // 校验接收的数据的条数
+        if (scpapiListIsNullOrEmpty(json_list)) {
+          throw '未接收到数据'
         }
-        var shipping_advice_refer_id = item.shipping_advice_line_id
-        var shipping_advice_lines = item.lines;
-        logmsg("====校验之后的item"+common.toJson(item))
-        var shipping_advice_map = createShippingAdviceMap($, item);
-        logmsg("=========头数据=========" + shipping_advice_map);
-        var shipping_advice_line_list = createShippingAdviceLinesMap($,shipping_advice_lines, shipping_advice_refer_id, item.region, item.customer, sync_identifier, item);
-        logmsg("=========明细数据=========" + common.toJson(shipping_advice_line_list));
-        // 校验是否已存在
-        var check_list = $.queryService.select("tm_scp_shipping_advice").eq("shipping_advice_refer_id", shipping_advice_refer_id).findAll();
-        logmsg("=========查询数据=========" + common.toJson(check_list));
-        if ("I".equals(sync_identifier)) {
-          // 校验是否存在
-          if (check_list.size() > 0) {
-            if (!common.isNullOrEmpty(check_list[0].scp_change_status)) {
-              if (check_list[0].scp_change_status.toString().indexOf('DELETE') >= 0) {
-                throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知已被删除，无法新增'
+
+        //2、从body中获取字段{
+        json_list.forEach(function (item) {
+          item = JSON.parse(item)
+          //大写处理
+          check_shipping_advice_params_to_uppercase(item)
+          var sync_identifier = item.sync_identifier
+          if ("D".equals(sync_identifier)) {
+            logmsg("=======取消不校验======")
+          }else {
+            //发货通知数据校验
+            common.check_scpz_shipping_advice_params($,item,check_map,type_check_map)
+          }
+          var shipping_advice_refer_id = item.shipping_advice_line_id
+          var shipping_advice_lines = item.lines;
+          logmsg("====校验之后的item"+common.toJson(item))
+          var shipping_advice_map = createShippingAdviceMap($, item);
+          logmsg("=========头数据=========" + shipping_advice_map);
+          var shipping_advice_line_list = createShippingAdviceLinesMap($,shipping_advice_lines, shipping_advice_refer_id, item.region, item.customer, sync_identifier, item);
+          logmsg("=========明细数据=========" + common.toJson(shipping_advice_line_list));
+          // 校验是否已存在
+          var check_list = $.queryService.select("tm_scp_shipping_advice").eq("shipping_advice_refer_id", shipping_advice_refer_id).findAll();
+          logmsg("=========查询数据=========" + common.toJson(check_list));
+          if ("I".equals(sync_identifier)) {
+            // 校验是否存在
+            if (check_list.size() > 0) {
+              if (!common.isNullOrEmpty(check_list[0].scp_change_status)) {
+                if (check_list[0].scp_change_status.toString().indexOf('DELETE') >= 0) {
+                  throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知已被删除，无法新增'
+                }else {
+                  throw '发货通知id为[' + shipping_advice_refer_id + ']的通知已存在'
+                }
               }else {
                 throw '发货通知id为[' + shipping_advice_refer_id + ']的通知已存在'
               }
-            }else {
-              throw '发货通知id为[' + shipping_advice_refer_id + ']的通知已存在'
-            }
-          } else {
-            // 230706 gaoyang 新增时判断明细的同步标识，并去除同步标识为D的数据
-            for (var i = 0; i < shipping_advice_line_list.length; i++) {
-              if (shipping_advice_line_list[i].lineSyncIdentifier == 'D') {
-                shipping_advice_line_list.remove(i);
-                i--;
-              }
-            }
-            //校验是否存在重复明细
-            var repeat=check_exist_repeat_lot_line($,shipping_advice_line_list,sync_identifier)
-            if (repeat){
-                throw '发货通知id为[' + shipping_advice_refer_id + ']的明细存在lot_line_id重复,请检查'
-            }
-            shipping_advice_map.qty=shipping_advice_line_list[0].total_qty
-            shipping_advice_map.ctr=shipping_advice_line_list[0].ctr
-            //$.queryService.insert("shipping_advice", shipping_advice_map);
-            var head_destination_port_id = '';
-            var head_destination_port = '';
-            var head_customer_inco_term = '';
-            var head_inco_term = '';
-            for (var i = 0; i < shipping_advice_line_list.length; i++) {
-                // 230719 gaoyang 更新头上的目的港、贸易条款信息
-                if (!common.isNullOrEmpty(shipping_advice_line_list[i].port_of_dest_location_name)) {
-                  head_destination_port = shipping_advice_line_list[i].port_of_dest_location_name
-                  head_destination_port_id = shipping_advice_line_list[i].port_of_dest_location_id
-                  shipping_advice_map.put("destination_port_id",head_destination_port_id)
-                  shipping_advice_map.put("destination_port",head_destination_port)
-                }
-                if (!common.isNullOrEmpty(shipping_advice_line_list[i].customer_inco_term)) {
-                  head_customer_inco_term = shipping_advice_line_list[i].customer_inco_term
-                  shipping_advice_map.put("customer_inco_term",head_customer_inco_term)
-
-                }
-                if (!common.isNullOrEmpty(shipping_advice_line_list[i].inco_term)) {
-                  head_inco_term = shipping_advice_line_list[i].inco_term
-                  shipping_advice_map.put("inco_term",head_inco_term)
-
-                }
-                shipping_advice_line_list[i].unreleased_qty=shipping_advice_line_list[i].qty
-                shipping_advice_line_list[i].released_qty=0
-                if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].pallets)&&!scpStrIsNullOrEmpty(shipping_advice_line_list[i].qty_per_pallet)&&shipping_advice_line_list[i].pallets>0&&shipping_advice_line_list[i].qty_per_pallet>0){
-                    shipping_advice_line_list[i].unreleased_pallets=shipping_advice_line_list[i].pallets
-                    shipping_advice_line_list[i].released_pallets=0
-                }else{
-                    shipping_advice_line_list[i].unreleased_pallets=0
-                    shipping_advice_line_list[i].released_pallets=0
-                }
-                //$.queryService.insert("tm_scp_shipping_advice_line", shipping_advice_line_list[i]);
-
-                if (!insert_spl_map.get(shipping_advice_map.shipping_advice_refer_id)) {
-                  var insert_spl_list=common.arrayList()
-                  insert_spl_list.add(shipping_advice_line_list[i]);
-                  insert_spl_map.put(shipping_advice_map.shipping_advice_refer_id,insert_spl_list);
-                }else {
-                  insert_spl_map.get(shipping_advice_map.shipping_advice_refer_id).add(shipping_advice_line_list[i]);
-                }
-            }
-            insert_sp_list.add(shipping_advice_map)
-          }
-        }else if ("U".equals(sync_identifier)) {
-          // 校验是否存在
-          if (check_list.size() <= 0) {
-              throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知不存在'
-          } else if (check_list.size() > 1) {
-              throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知多条重复数据'
-          } else if (check_list[0].status == 'delete') {
-              throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知已作废'
-          }else {
-            var order_base_gid_list = common.arrayList();
-            if (!common.isNullOrEmpty(check_list[0].scp_change_status)) {
-              if (check_list[0].scp_change_status.toString().indexOf('DELETE') >= 0) {
-                throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知已被删除，无法更新'
-              }
-            }
-            //执行更新操作
-            var bu_ac_set_check_map = common.hashMap();  //账套对应BU
-            var acset_check_map = common.hashMap();  //账套基础数据
-            var acset_list=$.queryService.select("md_clearing_company_query").findAll("code")//账套基础数据
-            if(acset_list.length){
-              acset_list.forEach(function (ac) {
-                acset_check_map.put(ac.code,"1")
-              })
-            }
-            var type_check_map = common.hashMap();  //产品类型
-            var location_map = common.hashMap();  //用于记录始发目的地的省市区联系人等信息；
-            logmsg("============更新之前的头数据为"+common.toJson(shipping_advice_map))
-            var shipping_advice_map1 = common.hashMap();
-            shipping_advice_map1.putAll(check_list[0]);
-            shipping_advice_map1.putAll(shipping_advice_map);
-            logmsg("============更新之前的明细数据为"+common.toJson(shipping_advice_line_list))
-            var exist_list=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).ne("scp_deleted","Y").findAll();
-            var exist_list_deleted=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).eq("scp_deleted","Y").findAll();
-            if (exist_list.size() <= 0) {
-              throw "根据发货通知行号["+ shipping_advice_refer_id +"]查询不到发货通知行数据，请联系业务人员处理";
-            }
-            // 230706 gaoyang 改单-重写逻辑-初始化发货通知头改单状态字段值
-            var scp_change_status = 'UPDATED_HEAD'  //表头有更新，柜明细无更新
-
-            //校验是否存在重复明细
-            var repeat=check_exist_repeat_lot_line($,shipping_advice_line_list,sync_identifier)
-            if (repeat){
-                throw '发货通知id为[' + shipping_advice_refer_id + ']的明细存在柜信息行号重复,请检查'
-            }
-            // 230706 gaoyang 改单-重写逻辑
-            // 1、明细按照同步标识进行分组
-            var list_i = common.arrayList();
-            var list_d = common.arrayList();
-            var list_u = common.arrayList();
-            var interfaceLineIdList = common.arrayList(); //适配初始无柜信息行的更新
-            // var list_empty = common.arrayList();  //无明细同步标识的数据--SCP第二层可能有更新
-            for (var i = 0; i < shipping_advice_line_list.length; i++) {
-              interfaceLineIdList.add(shipping_advice_line_list[i].shipping_advice_line_no)
-              shipping_advice_line_list[i].shipping_advice_id = check_list[0].id
-              if (shipping_advice_line_list[i].lineSyncIdentifier == 'I') {
-                scp_change_status = 'UPDATED_HEAD_LINES';
-                list_i.add(shipping_advice_line_list[i]);
-                // 1.1、有明细新增，校验是否已存在
-                for (var j = 0; j < exist_list.length; j++) {
-                  if ((shipping_advice_line_list[i].shipping_advice_line_no == exist_list[j].shipping_advice_line_no) && (shipping_advice_line_list[i].shipping_advice_refer_id == exist_list[j].shipping_advice_refer_id)) {
-                    throw '柜信息行ID：[' + shipping_advice_line_list[i].shipping_advice_line_no + ']已存在，无法新增'
-                  }
-                }
-                for (var j = 0; j < exist_list_deleted.length; j++) {
-                  if ((shipping_advice_line_list[i].shipping_advice_line_no == exist_list_deleted[j].shipping_advice_line_no) && (shipping_advice_line_list[i].shipping_advice_refer_id == exist_list_deleted[j].shipping_advice_refer_id)) {
-                    throw '柜信息行ID：[' + shipping_advice_line_list[i].shipping_advice_line_no + ']已删除，无法新增'
-                  }
-                }
-                // 1.2、插表
-                shipping_advice_line_list[i].shipping_advice_id = check_list[0].id
-                shipping_advice_line_list[i].unreleased_qty = shipping_advice_line_list[i].qty
-                shipping_advice_line_list[i].released_qty = 0
-                shipping_advice_line_list[i].unreleased_pallets = shipping_advice_line_list[i].pallets
-                shipping_advice_line_list[i].released_pallets = 0
-                shipping_advice_line_list[i].is_scp_update = "1"
-                $.queryService.insert("tm_scp_shipping_advice_line", shipping_advice_line_list[i]);
-              }else if (shipping_advice_line_list[i].lineSyncIdentifier == 'D') {
-                scp_change_status = 'UPDATED_HEAD_LINES';
-                list_d.add(shipping_advice_line_list[i].shipping_advice_line_no);
-              }else if (shipping_advice_line_list[i].lineSyncIdentifier == 'U') {
-                scp_change_status = 'UPDATED_HEAD_LINES';
-                list_u.add(shipping_advice_line_list[i]);
-              }else if (common.isNullOrEmpty(shipping_advice_line_list[i].lineSyncIdentifier)) {
-                logmsg("==========无处理==========" + shipping_advice_line_list[i]);
-                //240319 START GAOYANG 未标记的明细不处理，注释U处理代码
-                // // 标记为空，直接视作有更新
-                // scp_change_status = 'UPDATED_HEAD_LINES';
-                // list_u.add(shipping_advice_line_list[i]);
-                //240319 END
-              }
-            }
-            //适配初始无柜信息行的更新-查询是否有原始信息行的数据保留，有且有一条，并且id同发货通知头ID相同，则打上删除标识
-            var interfaceOrgLineDataList=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).notIn("shipping_advice_line_no",interfaceLineIdList).eq("scp_deleted","Y").findAll();
-            if (interfaceOrgLineDataList.length == 1 && interfaceOrgLineDataList[0].shipping_advice_line_no == check_list[0].shipping_advice_refer_id) {
-              list_d.add(interfaceOrgLineDataList[0].shipping_advice_line_no);
-            }
-            logmsg("==========list_i==========" + list_i)
-            logmsg("==========list_d==========" + list_d)
-            logmsg("==========list_u==========" + list_u)
-            // 2、分别处理
-            if (list_d.length > 0) {
-              // 有明细删除，接打上取消标记
-              $.queryService.createUpdate("tm_scp_shipping_advice_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").set("is_scp_update","1").update();
-              //250423 gaoyang 删除标识更新处理调整
-              // var obl_gid = $.queryService.select("tm_order_base_line").in("shipping_advice_line_no",list_d).findAll("id","order_base_id");
-              // var ob_gid_list=common.arrayList()
-              // if (obl_gid.length > 0) {
-              //   var obl_gid_list = common.arrayList();
-              //   for (var i = 0; i < obl_gid.length; i++) {
-              //     obl_gid_list.add(obl_gid[i].id);
-              //     ob_gid_list.add(obl_gid[i].order_base_id)
-              //   }
-              //   order_base_gid_list.addAll(ob_gid_list);
-              //   $.queryService.createUpdate("tm_order_base_line").in("id",obl_gid_list).set("scp_deleted","Y").update();
-              //   $.queryService.createUpdate("tm_order_release_line").in("order_base_line_id",obl_gid_list).set("scp_deleted","Y").update();
-              //   $.queryService.createUpdate("tm_shipment_line").in("order_base_line_id",obl_gid_list).set("scp_deleted","Y").update();
-                $.queryService.createUpdate("tm_order_base_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").update();
-                $.queryService.createUpdate("tm_order_release_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").update();
-                $.queryService.createUpdate("tm_shipment_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").update();
-
-
-                // //更新运单明细之后重新调用wms装车计划接口
-                // var shipments=$.queryService.select("tm_shipment").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6").eq("is_outgoing","0").findAll()
-                // if (shipments.length){
-                //     try {
-                //         common.tm_resolve_loading_plan_result($, shipments)
-                //     } catch (e) {
-                //         logmsg("======调用装车计划接口报错"+e)
-                //     }
-                // }
-              }
-
-            if (list_u.length > 0) {
-              // 有明细更新
-              // a、存在性校验、数量变更校验分组
-              var list_u_qty = common.arrayList();  //有数量变更
-              var list_u_qty_gid = common.arrayList();  //有数量变更
-              var list_u_qty_str = "";  //有数量变更
-              var list_u_no_qty = common.arrayList(); //无数量变更
-              var list_u_no_qty_gid = common.arrayList(); //无数量变更
-              var list_u_no_qty_str = ""; //无数量变更
-              for (var i = 0; i < list_u.length; i++) {
-                var check_u_exist_flag = false; //存在性校验flag
-                // 双循环判断存在性校验和数量变更校验
-                for (var j = 0; j < exist_list.length; j++) {
-                  if ((list_u[i].shipping_advice_line_no == exist_list[j].shipping_advice_line_no) && (list_u[i].shipping_advice_refer_id == exist_list[j].shipping_advice_refer_id)) {
-                    check_u_exist_flag = true;  //存在则标记为true
-                    if (parseInt(list_u[i].qty) == parseInt(exist_list[j].qty)) {
-                      // 数量未变更，则同步原始发放数量、发放托盘数
-                      list_u[i].unreleased_qty = exist_list[j].unreleased_qty
-                      list_u[i].released_qty = exist_list[j].released_qty
-                      list_u[i].unreleased_pallets = exist_list[j].unreleased_pallets
-                      list_u[i].released_pallets = exist_list[j].released_pallets
-                      list_u[i].is_scp_update = "1"
-                      list_u_no_qty.add(list_u[i]);
-                      list_u_no_qty_gid.add(list_u[i].shipping_advice_line_no);
-                      if (list_u_no_qty_str == "") {
-                        list_u_no_qty_str = "'" + list_u[i].shipping_advice_line_no + "'";
-                      }else {
-                        list_u_no_qty_str = list_u_no_qty_str + ",'" + list_u[i].shipping_advice_line_no + "'";
-                      }
-                    }else {
-                      list_u[i].unreleased_qty = list_u[i].qty
-                      list_u[i].released_qty = 0
-                      list_u[i].unreleased_pallets = list_u[i].pallets
-                      list_u[i].released_pallets = 0
-                      list_u[i].is_scp_update = "1"
-                      list_u_qty.add(list_u[i]);
-                      list_u_qty_gid.add(list_u[i].shipping_advice_line_no);
-                      if (list_u_qty_str == "") {
-                        list_u_qty_str = "'" + list_u[i].shipping_advice_line_no + "'";
-                      }else {
-                        list_u_qty_str = list_u_qty_str + ",'" + list_u[i].shipping_advice_line_no + "'";
-                      }
-                    }
-                    break;
-                  }
-                }
-                for (var j = 0; j < exist_list_deleted.length; j++) {
-                  if ((list_u[i].shipping_advice_line_no == exist_list_deleted[j].shipping_advice_line_no) && (list_u[i].shipping_advice_refer_id == exist_list_deleted[j].shipping_advice_refer_id)) {
-                    throw '柜信息行ID：[' + list_u[i].shipping_advice_line_no + ']已删除，无法更新'
-                  }
-                }
-                if (!check_u_exist_flag) {
-                  //匹配不到原明细数据，则报错
-                  throw '根据柜信息行ID：[' + list_u[i].shipping_advice_line_no + ']匹配不到原明细数据，无法更新，请调整为新增或删除'
-                }
-
-              }
-              logmsg("list_u_qty================" + list_u_qty);
-              logmsg("list_u_no_qty================" + list_u_no_qty);
-              // b、无数量变更--直接更新并更新后续单据
-              if (list_u_no_qty.length > 0) {
-                //240319 START GAOYANG 插入中间表数据，做后续批处理
-                var delete_tm_scp_spl_api_sql1 = "delete from tri_tm_scp_spl_api where shipping_advice_line_no in ("+ list_u_no_qty_str +")";
-                logmsg("========delete_tm_scp_spl_api_sql1=========" + delete_tm_scp_spl_api_sql1);
-                $.queryService.jdbcTemplate.update(delete_tm_scp_spl_api_sql1);
-                $.queryService.batchInsert("tm_scp_spl_api", list_u_no_qty);
-                var delete_shipping_advice_line_sql1 = "delete from tri_tm_scp_shipping_advice_line where shipping_advice_line_no in ("+ list_u_no_qty_str +")";
-                logmsg("========delete_shipping_advice_line_sql1=========" + delete_shipping_advice_line_sql1);
-                $.queryService.jdbcTemplate.update(delete_shipping_advice_line_sql1);
-                //240319 END
-                $.queryService.batchInsert("tm_scp_shipping_advice_line",list_u_no_qty);
-                // 同步后续单据--OBL/ORL/SML
-                var obl_update = getOblUpdateField();
-                // var orl_update = getOrlUpdateField();
-                var sml_update = getSmlUpdateField();
-                //存放发货通知明细行号
-                var sal_gids=common.arrayList()
-                for (var i = 0; i < list_u_no_qty.length; i++) {
-                  var newSdlLine = list_u_no_qty[i];
-                  sal_gids.add(newSdlLine.shipping_advice_line_no)
-                  // 处理基础订单及明细
-                  var oblUpdateSrvice = $.queryService.createUpdate("tm_order_base_line").eq("shipping_advice_line_no",newSdlLine.shipping_advice_line_no)
-                  oblUpdateSrvice.set("scp_deleted","U")
-                  for (var j = 0; j < obl_update.length; j++) {
-                    var oblColumn = obl_update[j];
-                    var oblValue = newSdlLine.get(oblColumn);
-                    if (oblColumn == 'source_location_id') {
-                      oblValue = newSdlLine.reservoir_area_id
-                      // 库区gid是否存在，存在则记录地点信息，并发放至基础订单
-                      if (!common.isNullOrEmpty(oblValue)) {
-                        if (common.isNullOrEmpty(location_map[oblValue])) {
-                          var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",oblValue).eq("is_active","1").findAll();
-                          if (location_check_list.size() > 0) {
-                            location_map[oblValue] = location_check_list[0];
-                          }
-                        }
-                        if(!common.isNullOrEmpty(location_map[oblValue])){
-                          oblUpdateSrvice.set("source_location_name",location_map[oblValue].name);  //发货地名称
-                          oblUpdateSrvice.set("source_location_country",location_map[oblValue].country);  //发货国家
-                          oblUpdateSrvice.set("source_location_country_code",location_map[oblValue].country_code);  //发货国家code
-                          oblUpdateSrvice.set("source_location_province",location_map[oblValue].province);  //发货省份
-                          oblUpdateSrvice.set("source_location_province_code",location_map[oblValue].province_code);  //发货省份code
-                          oblUpdateSrvice.set("source_location_city",location_map[oblValue].city);  //发货城市
-                          oblUpdateSrvice.set("source_location_city_code",location_map[oblValue].city_code);  //发货城市code
-                          oblUpdateSrvice.set("source_destination",location_map[oblValue].description);  //发货详细地址
-                          oblUpdateSrvice.set("source_contact_id",location_map[oblValue].contact__id);  //发货联系人ID
-                          oblUpdateSrvice.set("source_contact_name",location_map[oblValue].contact__name);  //发货联系人
-                          oblUpdateSrvice.set("source_contact_tel",location_map[oblValue].contact__phone);  //发货联系方式
-                        }
-                      }
-                    }else if (oblColumn == 'sales_route') {
-                      oblValue = newSdlLine.sales_path;
-                    }else if (oblColumn == 'dest_location_id') {
-                      // 如果目的地不存在，则匹配
-                      if (common.isNullOrEmpty(oblValue)) {
-                        /*if (!common.isNullOrEmpty(newSdlLine.receiving_province)) {
-                          if (newSdlLine.receiving_province.length >= 6) {
-                            throw '收货省份过长'
-                          }
-                        }*/
-                        dest_location_return_map= common.get_dest_location_id($,newSdlLine.dest_contact_name,newSdlLine.dest_contact_tel,newSdlLine.dest_location_detail,item.customer,newSdlLine.dest_location_province,newSdlLine.dest_location_city);
-                        oblValue = dest_location_return_map.id;
-                      }
-                      if (!common.isNullOrEmpty(oblValue)) {
-                        if (common.isNullOrEmpty(location_map[oblValue])) {
-                          var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",oblValue).findAll();
-                          logmsg("========location_check_list=======" + location_check_list);
-                          if (location_check_list.size() > 0) {
-                            location_map[oblValue] = location_check_list[0];
-                          }
-                        }
-
-                        if (!location_map[oblValue]) {
-                          oblUpdateSrvice.set("dest_location_name",location_map[oblValue].name);  //目的地名称
-                          oblUpdateSrvice.set("dest_location_country",location_map[oblValue].country);  //收货国家
-                          oblUpdateSrvice.set("dest_location_country_code",location_map[oblValue].country_code);  //收货国家code
-                          oblUpdateSrvice.set("dest_location_province",location_map[oblValue].province);  //收货省份
-                          oblUpdateSrvice.set("dest_location_province_code",location_map[oblValue].province_code);  //收货省份code
-                          oblUpdateSrvice.set("dest_location_city",location_map[oblValue].city);  //收货城市
-                          oblUpdateSrvice.set("dest_location_city_code",location_map[oblValue].city_code);  //收货城市code
-                          oblUpdateSrvice.set("dest_location_detail",location_map[oblValue].description);  //收货详细地址
-                          oblUpdateSrvice.set("dest_contact_id",location_map[oblValue].contact__id);  //收货联系人ID
-                          oblUpdateSrvice.set("dest_contact_name",location_map[oblValue].contact__name);  //收货联系人
-                          oblUpdateSrvice.set("dest_contact_tel",location_map[oblValue].contact__phone);  //收货联系方式
-                        }
-                      }
-                    }
-                    oblUpdateSrvice.set(oblColumn,oblValue)
-                  }
-                  oblUpdateSrvice.update();
-
-                  // 更新运单明细-始发地信息
-                  if (!common.isNullOrEmpty(newSdlLine.reservoir_area_id)) {
-                    //250423 gaoyang 更新逻辑处理调整
-                    // var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"' where sml.order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"') and exists(select 'Y' from tri_tm_shipment where shipment_id = sml.shipment_id and shipment_type in (1,2))"
-                    var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"', sml.source_location_name = '"+ newSdlLine.reservoir_area +"' where sml.shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"'"
-                    logmsg("====fahuotongzhi-tongbu===smlSourUpdateServiceSql====" + smlSourUpdateServiceSql);
-                    $.queryService.jdbcTemplate.update(smlSourUpdateServiceSql)
-                  }
-                }
-                //240319 START GAOYANG 批处理上方循环内更新语句
-                // 更新免费片数和总功率
-                var batch_update_free_obl_sql = "update tri_tm_order_base_line a set a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b where a.shipping_advice_line_no = b.shipping_advice_line_no and rownum < 2) where a.is_free_qty = '1' and a.shipping_advice_line_no in ("+ list_u_no_qty_str +") and EXISTS (SELECT 1 FROM tri_tm_scp_spl_api b WHERE b.shipping_advice_line_no = a.shipping_advice_line_no)";
-                logmsg("==========batch_update_free_obl_sql==========" + batch_update_free_obl_sql);
-                $.queryService.jdbcTemplate.update(batch_update_free_obl_sql)
-                // 更新obl/ob总功率
-                var batch_update_totalmw_obl_sql = "update tri_tm_order_base_line set total_w = power*qty where shipping_advice_line_no in ("+ list_u_no_qty_str +")";
-                logmsg("==========batch_update_totalmw_obl_sql==========" + batch_update_totalmw_obl_sql);
-                $.queryService.jdbcTemplate.update(batch_update_totalmw_obl_sql)
-                var batch_update_totalmw_ob_sql = "update tri_tm_order_base ob set ob.free_qty = (select sum(free_qty) from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y'), ob.power = (select sum(total_w) from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y'), ob.total_mw = (select sum(total_w)/1000000 from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y'), ob.qty = (select sum(qty) from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y'), ob.pallets = (select sum(pallets) from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y') where ob.id in (select order_base_id from tri_tm_order_base_line where shipping_advice_line_no in ("+ list_u_no_qty_str +"))";
-                logmsg("==========batch_update_totalmw_ob_sql==========" + batch_update_totalmw_ob_sql);
-                $.queryService.jdbcTemplate.update(batch_update_totalmw_ob_sql)
-                // 处理运输订单及明细
-
-                //250423 gaoyang 更新逻辑处理调整
-                // var batch_orlUpdateServiceSql = "update tri_tm_order_release_line a set a.scp_deleted = 'U',"+
-                // "a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
-                // "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
-                // "a.power = (select b.power from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
-                // "a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"+
-                // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
-                var batch_orlUpdateServiceSql = "update tri_tm_order_release_line a set a.scp_deleted = 'U',"+
-                "a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                "a.power = (select b.power from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                "a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no)"+
-                " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
-                logmsg("====fahuotongzhi-tongbu===batch_orlUpdateServiceSql====" + batch_orlUpdateServiceSql);
-                $.queryService.jdbcTemplate.update(batch_orlUpdateServiceSql)
-                // 更新免费片数
-                //250423 gaoyang 更新逻辑处理调整
-                // var batch_orlFreeUpdateServiceSql = "update tri_tm_order_release_line a set"+
-                // " a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"+
-                // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
-                var batch_orlFreeUpdateServiceSql = "update tri_tm_order_release_line a set"+
-                " a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no)"+
-                " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.is_free_qty = '1'"
-                logmsg("====fahuotongzhi-tongbu===batch_orlFreeUpdateServiceSql====" + batch_orlFreeUpdateServiceSql);
-                $.queryService.jdbcTemplate.update(batch_orlFreeUpdateServiceSql)
-                // 处理运单及明细
-                //250423 gaoyang 更新逻辑处理调整
-                // var batch_smlUpdateServiceSql = "update tri_tm_shipment_line a set "+
-                // " a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.power = (select b.power from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.current_grading = (select b.current_grading from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.so = (select b.so from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.so_line_no = (select b.so_line_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.gpi = (select b.gpi_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.customer_pi = (select b.customer_pi_number from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
-                // " a.scp_deleted = 'U'"+
-                // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
-                var batch_smlUpdateServiceSql = "update tri_tm_shipment_line a set "+
-                " a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                " a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                " a.power = (select b.power from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                " a.current_grading = (select b.current_grading from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                " a.so = (select b.so from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                " a.so_line_no = (select b.so_line_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                " a.gpi = (select b.gpi_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                " a.customer_pi = (select b.customer_pi_number from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                " a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                " a.scp_deleted = 'U'"+
-                " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
-                logmsg("====fahuotongzhi-tongbu===batch_smlUpdateServiceSql====" + batch_smlUpdateServiceSql);
-                $.queryService.jdbcTemplate.update(batch_smlUpdateServiceSql)
-                // 更新免费片数
-                // var batch_smlFreeUpdateServiceSql = "update tri_tm_shipment_line sml set sml.free_qty = (select b.free_qty from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no) where sml.shipping_advice_line_no in ("+ list_u_no_qty_str +") and sml.is_free_qty = '1'"
-                var batch_smlFreeUpdateServiceSql = "update tri_tm_shipment_line sml set sml.free_qty = (select b.free_qty from tri_tm_order_release_line b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and sml.order_release_line_id = b.id) where sml.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
-                logmsg("====fahuotongzhi-tongbu===batch_smlFreeUpdateServiceSql====" + batch_smlFreeUpdateServiceSql);
-                $.queryService.jdbcTemplate.update(batch_smlFreeUpdateServiceSql)
-                //240319 END
-
-                //使用发货通知明细行号查询对应的基础订单号
-                if (sal_gids.length){
-                  //250423 gaoyang 更新逻辑处理调整
-                  var tmBsLines = $.queryService.select("tm_shipment_line").in("shipping_advice_line_no",sal_gids).findAll("shipment_id");
-                  if (tmBsLines.length) {
-                    var bsIdList = common.arrayList();
-                    tmBsLines.forEach(function (bsId) {
-                        bsIdList.add(bsId.shipment_id)
-                    })
-                    var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("id",bsIdList).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
-                    if (shipments.length){
-                        //重新调用装车计划接口
-                        common.tm_resolve_loading_plan_result($,shipments)
-                    }
-                  }
-                    // var ob_gids=$.queryService.select("tm_order_base_line").in("shipping_advice_line_no",sal_gids).findAll("id")
-                    // if(ob_gids.length){
-                    //     var ob_gid_list=common.arrayList()
-                    //     ob_gids.forEach(function (ob) {
-                    //         ob_gid_list.add(ob.id)
-                    //     })
-                    //     order_base_gid_list.addAll(ob_gid_list);
-                    //     //使用对应的基础订单号查询对应的运单信息
-                    //     var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
-                    //     if (shipments.length){
-                    //         //重新调用装车计划接口
-                    //         common.tm_resolve_loading_plan_result($,shipments)
-                    //     }
-                    }
+            } else {
+              // 230706 gaoyang 新增时判断明细的同步标识，并去除同步标识为D的数据
+              for (var i = 0; i < shipping_advice_line_list.length; i++) {
+                if (shipping_advice_line_list[i].lineSyncIdentifier == 'D') {
+                  shipping_advice_line_list.remove(i);
+                  i--;
                 }
               }
-              // c、有数量变更--原单据打上删除标记，柜信息行id更新为取消+原id，并更新后续单据的关联id和打上删除标记；新增插表
-              if (list_u_qty.length > 0) {
-                var sal_gids=common.arrayList()
-                var updateListUQtySdlGidStr = ''
-                for (var i = 0; i < list_u_qty.length; i++) {
-                  sal_gids.add(list_u_qty[i].shipping_advice_line_no)
-                  if (updateListUQtySdlGidStr == '') {
-                    updateListUQtySdlGidStr = "'" + list_u_qty[i].shipping_advice_line_no + "'";
+              //校验是否存在重复明细
+              var repeat=check_exist_repeat_lot_line($,shipping_advice_line_list,sync_identifier)
+              if (repeat){
+                  throw '发货通知id为[' + shipping_advice_refer_id + ']的明细存在lot_line_id重复,请检查'
+              }
+              shipping_advice_map.qty=shipping_advice_line_list[0].total_qty
+              shipping_advice_map.ctr=shipping_advice_line_list[0].ctr
+              //$.queryService.insert("shipping_advice", shipping_advice_map);
+              var head_destination_port_id = '';
+              var head_destination_port = '';
+              var head_customer_inco_term = '';
+              var head_inco_term = '';
+              for (var i = 0; i < shipping_advice_line_list.length; i++) {
+                  // 230719 gaoyang 更新头上的目的港、贸易条款信息
+                  if (!common.isNullOrEmpty(shipping_advice_line_list[i].port_of_dest_location_name)) {
+                    head_destination_port = shipping_advice_line_list[i].port_of_dest_location_name
+                    head_destination_port_id = shipping_advice_line_list[i].port_of_dest_location_id
+                    shipping_advice_map.put("destination_port_id",head_destination_port_id)
+                    shipping_advice_map.put("destination_port",head_destination_port)
+                  }
+                  if (!common.isNullOrEmpty(shipping_advice_line_list[i].customer_inco_term)) {
+                    head_customer_inco_term = shipping_advice_line_list[i].customer_inco_term
+                    shipping_advice_map.put("customer_inco_term",head_customer_inco_term)
+
+                  }
+                  if (!common.isNullOrEmpty(shipping_advice_line_list[i].inco_term)) {
+                    head_inco_term = shipping_advice_line_list[i].inco_term
+                    shipping_advice_map.put("inco_term",head_inco_term)
+
+                  }
+                  shipping_advice_line_list[i].unreleased_qty=shipping_advice_line_list[i].qty
+                  shipping_advice_line_list[i].released_qty=0
+                  if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].pallets)&&!scpStrIsNullOrEmpty(shipping_advice_line_list[i].qty_per_pallet)&&shipping_advice_line_list[i].pallets>0&&shipping_advice_line_list[i].qty_per_pallet>0){
+                      shipping_advice_line_list[i].unreleased_pallets=shipping_advice_line_list[i].pallets
+                      shipping_advice_line_list[i].released_pallets=0
+                  }else{
+                      shipping_advice_line_list[i].unreleased_pallets=0
+                      shipping_advice_line_list[i].released_pallets=0
+                  }
+                  //$.queryService.insert("tm_scp_shipping_advice_line", shipping_advice_line_list[i]);
+
+                  if (!insert_spl_map.get(shipping_advice_map.shipping_advice_refer_id)) {
+                    var insert_spl_list=common.arrayList()
+                    insert_spl_list.add(shipping_advice_line_list[i]);
+                    insert_spl_map.put(shipping_advice_map.shipping_advice_refer_id,insert_spl_list);
                   }else {
-                    updateListUQtySdlGidStr = updateListUQtySdlGidStr + ",'" + list_u_qty[i].shipping_advice_line_no + "'";
+                    insert_spl_map.get(shipping_advice_map.shipping_advice_refer_id).add(shipping_advice_line_list[i]);
                   }
-                  var shipping_advice_line_no_delete_id=$.businessNumberService.generateByCode("shipping_advice_line_no_delete")
-                  var deleteListUQtySql = "update tri_tm_scp_shipping_advice_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
-                  logmsg("====fahuotongzhi-tongbu===deleteListUQtySql====" + deleteListUQtySql);
-                  $.queryService.jdbcTemplate.update(deleteListUQtySql)
-                  var deleteListUQtyOblSql = "update tri_tm_order_base_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
-                  logmsg("====fahuotongzhi-tongbu===deleteListUQtyOblSql====" + deleteListUQtyOblSql);
-                  $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
-                  var deleteListUQtyOblSql = "update tri_tm_order_release_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
-                  logmsg("====fahuotongzhi-tongbu===deleteListUQtyOblSql====" + deleteListUQtyOblSql);
-                  $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
-                  var deleteListUQtyOblSql = "update tri_tm_shipment_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
-                  logmsg("====fahuotongzhi-tongbu===deleteListUQtyOblSql====" + deleteListUQtyOblSql);
-                  $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
+              }
+              insert_sp_list.add(shipping_advice_map)
+            }
+          }else if ("U".equals(sync_identifier)) {
+            // 校验是否存在
+            if (check_list.size() <= 0) {
+                throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知不存在'
+            } else if (check_list.size() > 1) {
+                throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知多条重复数据'
+            } else if (check_list[0].status == 'delete') {
+                throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知已作废'
+            }else {
+              var order_base_gid_list = common.arrayList();
+              if (!common.isNullOrEmpty(check_list[0].scp_change_status)) {
+                if (check_list[0].scp_change_status.toString().indexOf('DELETE') >= 0) {
+                  throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知已被删除，无法更新'
                 }
-                var updateListUQtySmlSql = "update tri_tm_shipment_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
-                var updateListUQtyOrlSql = "update tri_tm_order_release_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
-                var updateListUQtyOblSql = "update tri_tm_order_base_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
-                var updateListUQtySql = "update tri_tm_scp_shipping_advice_line set shipping_advice_line_no = '作废'||shipping_advice_line_no,scp_deleted = 'Y' where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")"
-                logmsg("====fahuotongzhi-tongbu===updateListUQtySmlSql====" + updateListUQtySmlSql);
-                logmsg("====fahuotongzhi-tongbu===updateListUQtyOrlSql====" + updateListUQtyOrlSql);
-                logmsg("====fahuotongzhi-tongbu===updateListUQtyOblSql====" + updateListUQtyOblSql);
-                logmsg("====fahuotongzhi-tongbu===updateListUQtySql====" + updateListUQtySql);
-                $.queryService.jdbcTemplate.update(updateListUQtySmlSql)
-                $.queryService.jdbcTemplate.update(updateListUQtyOrlSql)
-                $.queryService.jdbcTemplate.update(updateListUQtyOblSql)
-                $.queryService.jdbcTemplate.update(updateListUQtySql)
+              }
+              //执行更新操作
+              var bu_ac_set_check_map = common.hashMap();  //账套对应BU
+              var acset_check_map = common.hashMap();  //账套基础数据
+              var acset_list=$.queryService.select("md_clearing_company_query").findAll("code")//账套基础数据
+              if(acset_list.length){
+                acset_list.forEach(function (ac) {
+                  acset_check_map.put(ac.code,"1")
+                })
+              }
+              var type_check_map = common.hashMap();  //产品类型
+              var location_map = common.hashMap();  //用于记录始发目的地的省市区联系人等信息；
+              logmsg("============更新之前的头数据为"+common.toJson(shipping_advice_map))
+              var shipping_advice_map1 = common.hashMap();
+              shipping_advice_map1.putAll(check_list[0]);
+              shipping_advice_map1.putAll(shipping_advice_map);
+              logmsg("============更新之前的明细数据为"+common.toJson(shipping_advice_line_list))
+              var exist_list=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).ne("scp_deleted","Y").findAll();
+              var exist_list_deleted=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).eq("scp_deleted","Y").findAll();
+              if (exist_list.size() <= 0) {
+                throw "根据发货通知行号["+ shipping_advice_refer_id +"]查询不到发货通知行数据，请联系业务人员处理";
+              }
+              // 230706 gaoyang 改单-重写逻辑-初始化发货通知头改单状态字段值
+              var scp_change_status = 'UPDATED_HEAD'  //表头有更新，柜明细无更新
 
-                for (var i = 0; i < list_u_qty.length; i++) {
-                  $.queryService.insert("tm_scp_shipping_advice_line", list_u_qty[i]);
-                }
-                //使用发货通知明细行号查询对应的基础订单号
-                if (sal_gids.length){
-                  //250423 gaoyang 更新逻辑处理调整
-                  var tmBsLines = $.queryService.select("tm_shipment_line").in("shipping_advice_line_no",sal_gids).findAll("shipment_id");
-                  if (tmBsLines.length) {
-                    var bsIdList = common.arrayList();
-                    tmBsLines.forEach(function (bsId) {
-                        bsIdList.add(bsId.shipment_id)
-                    })
-                    var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("id",bsIdList).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
-                    if (shipments.length){
-                        //重新调用装车计划接口
-                        common.tm_resolve_loading_plan_result($,shipments)
+              //校验是否存在重复明细
+              var repeat=check_exist_repeat_lot_line($,shipping_advice_line_list,sync_identifier)
+              if (repeat){
+                  throw '发货通知id为[' + shipping_advice_refer_id + ']的明细存在柜信息行号重复,请检查'
+              }
+              // 230706 gaoyang 改单-重写逻辑
+              // 1、明细按照同步标识进行分组
+              var list_i = common.arrayList();
+              var list_d = common.arrayList();
+              var list_u = common.arrayList();
+              var interfaceLineIdList = common.arrayList(); //适配初始无柜信息行的更新
+              // var list_empty = common.arrayList();  //无明细同步标识的数据--SCP第二层可能有更新
+              for (var i = 0; i < shipping_advice_line_list.length; i++) {
+                interfaceLineIdList.add(shipping_advice_line_list[i].shipping_advice_line_no)
+                shipping_advice_line_list[i].shipping_advice_id = check_list[0].id
+                if (shipping_advice_line_list[i].lineSyncIdentifier == 'I') {
+                  scp_change_status = 'UPDATED_HEAD_LINES';
+                  list_i.add(shipping_advice_line_list[i]);
+                  // 1.1、有明细新增，校验是否已存在
+                  for (var j = 0; j < exist_list.length; j++) {
+                    if ((shipping_advice_line_list[i].shipping_advice_line_no == exist_list[j].shipping_advice_line_no) && (shipping_advice_line_list[i].shipping_advice_refer_id == exist_list[j].shipping_advice_refer_id)) {
+                      throw '柜信息行ID：[' + shipping_advice_line_list[i].shipping_advice_line_no + ']已存在，无法新增'
                     }
                   }
+                  for (var j = 0; j < exist_list_deleted.length; j++) {
+                    if ((shipping_advice_line_list[i].shipping_advice_line_no == exist_list_deleted[j].shipping_advice_line_no) && (shipping_advice_line_list[i].shipping_advice_refer_id == exist_list_deleted[j].shipping_advice_refer_id)) {
+                      throw '柜信息行ID：[' + shipping_advice_line_list[i].shipping_advice_line_no + ']已删除，无法新增'
+                    }
+                  }
+                  // 1.2、插表
+                  shipping_advice_line_list[i].shipping_advice_id = check_list[0].id
+                  shipping_advice_line_list[i].unreleased_qty = shipping_advice_line_list[i].qty
+                  shipping_advice_line_list[i].released_qty = 0
+                  shipping_advice_line_list[i].unreleased_pallets = shipping_advice_line_list[i].pallets
+                  shipping_advice_line_list[i].released_pallets = 0
+                  shipping_advice_line_list[i].is_scp_update = "1"
+                  $.queryService.insert("tm_scp_shipping_advice_line", shipping_advice_line_list[i]);
+                }else if (shipping_advice_line_list[i].lineSyncIdentifier == 'D') {
+                  scp_change_status = 'UPDATED_HEAD_LINES';
+                  list_d.add(shipping_advice_line_list[i].shipping_advice_line_no);
+                }else if (shipping_advice_line_list[i].lineSyncIdentifier == 'U') {
+                  scp_change_status = 'UPDATED_HEAD_LINES';
+                  list_u.add(shipping_advice_line_list[i]);
+                }else if (common.isNullOrEmpty(shipping_advice_line_list[i].lineSyncIdentifier)) {
+                  logmsg("==========无处理==========" + shipping_advice_line_list[i]);
+                  //240319 START GAOYANG 未标记的明细不处理，注释U处理代码
+                  // // 标记为空，直接视作有更新
+                  // scp_change_status = 'UPDATED_HEAD_LINES';
+                  // list_u.add(shipping_advice_line_list[i]);
+                  //240319 END
+                }
+              }
+              //适配初始无柜信息行的更新-查询是否有原始信息行的数据保留，有且有一条，并且id同发货通知头ID相同，则打上删除标识
+              var interfaceOrgLineDataList=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).notIn("shipping_advice_line_no",interfaceLineIdList).eq("scp_deleted","Y").findAll();
+              if (interfaceOrgLineDataList.length == 1 && interfaceOrgLineDataList[0].shipping_advice_line_no == check_list[0].shipping_advice_refer_id) {
+                list_d.add(interfaceOrgLineDataList[0].shipping_advice_line_no);
+              }
+              logmsg("==========list_i==========" + list_i)
+              logmsg("==========list_d==========" + list_d)
+              logmsg("==========list_u==========" + list_u)
+              // 2、分别处理
+              if (list_d.length > 0) {
+                // 有明细删除，接打上取消标记
+                $.queryService.createUpdate("tm_scp_shipping_advice_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").set("is_scp_update","1").update();
+                //250423 gaoyang 删除标识更新处理调整
+                // var obl_gid = $.queryService.select("tm_order_base_line").in("shipping_advice_line_no",list_d).findAll("id","order_base_id");
+                // var ob_gid_list=common.arrayList()
+                // if (obl_gid.length > 0) {
+                //   var obl_gid_list = common.arrayList();
+                //   for (var i = 0; i < obl_gid.length; i++) {
+                //     obl_gid_list.add(obl_gid[i].id);
+                //     ob_gid_list.add(obl_gid[i].order_base_id)
+                //   }
+                //   order_base_gid_list.addAll(ob_gid_list);
+                //   $.queryService.createUpdate("tm_order_base_line").in("id",obl_gid_list).set("scp_deleted","Y").update();
+                //   $.queryService.createUpdate("tm_order_release_line").in("order_base_line_id",obl_gid_list).set("scp_deleted","Y").update();
+                //   $.queryService.createUpdate("tm_shipment_line").in("order_base_line_id",obl_gid_list).set("scp_deleted","Y").update();
+                  $.queryService.createUpdate("tm_order_base_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").update();
+                  $.queryService.createUpdate("tm_order_release_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").update();
+                  $.queryService.createUpdate("tm_shipment_line").in("shipping_advice_line_no",list_d).set("scp_deleted","Y").update();
 
+
+                  // //更新运单明细之后重新调用wms装车计划接口
+                  // var shipments=$.queryService.select("tm_shipment").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6").eq("is_outgoing","0").findAll()
+                  // if (shipments.length){
+                  //     try {
+                  //         common.tm_resolve_loading_plan_result($, shipments)
+                  //     } catch (e) {
+                  //         logmsg("======调用装车计划接口报错"+e)
+                  //     }
+                  // }
+                }
+
+              if (list_u.length > 0) {
+                // 有明细更新
+                // a、存在性校验、数量变更校验分组
+                var list_u_qty = common.arrayList();  //有数量变更
+                var list_u_qty_gid = common.arrayList();  //有数量变更
+                var list_u_qty_str = "";  //有数量变更
+                var list_u_no_qty = common.arrayList(); //无数量变更
+                var list_u_no_qty_gid = common.arrayList(); //无数量变更
+                var list_u_no_qty_str = ""; //无数量变更
+                for (var i = 0; i < list_u.length; i++) {
+                  var check_u_exist_flag = false; //存在性校验flag
+                  // 双循环判断存在性校验和数量变更校验
+                  for (var j = 0; j < exist_list.length; j++) {
+                    if ((list_u[i].shipping_advice_line_no == exist_list[j].shipping_advice_line_no) && (list_u[i].shipping_advice_refer_id == exist_list[j].shipping_advice_refer_id)) {
+                      check_u_exist_flag = true;  //存在则标记为true
+                      if (parseInt(list_u[i].qty) == parseInt(exist_list[j].qty)) {
+                        // 数量未变更，则同步原始发放数量、发放托盘数
+                        list_u[i].unreleased_qty = exist_list[j].unreleased_qty
+                        list_u[i].released_qty = exist_list[j].released_qty
+                        list_u[i].unreleased_pallets = exist_list[j].unreleased_pallets
+                        list_u[i].released_pallets = exist_list[j].released_pallets
+                        list_u[i].is_scp_update = "1"
+                        list_u_no_qty.add(list_u[i]);
+                        list_u_no_qty_gid.add(list_u[i].shipping_advice_line_no);
+                        if (list_u_no_qty_str == "") {
+                          list_u_no_qty_str = "'" + list_u[i].shipping_advice_line_no + "'";
+                        }else {
+                          list_u_no_qty_str = list_u_no_qty_str + ",'" + list_u[i].shipping_advice_line_no + "'";
+                        }
+                      }else {
+                        list_u[i].unreleased_qty = list_u[i].qty
+                        list_u[i].released_qty = 0
+                        list_u[i].unreleased_pallets = list_u[i].pallets
+                        list_u[i].released_pallets = 0
+                        list_u[i].is_scp_update = "1"
+                        list_u_qty.add(list_u[i]);
+                        list_u_qty_gid.add(list_u[i].shipping_advice_line_no);
+                        if (list_u_qty_str == "") {
+                          list_u_qty_str = "'" + list_u[i].shipping_advice_line_no + "'";
+                        }else {
+                          list_u_qty_str = list_u_qty_str + ",'" + list_u[i].shipping_advice_line_no + "'";
+                        }
+                      }
+                      break;
+                    }
+                  }
+                  for (var j = 0; j < exist_list_deleted.length; j++) {
+                    if ((list_u[i].shipping_advice_line_no == exist_list_deleted[j].shipping_advice_line_no) && (list_u[i].shipping_advice_refer_id == exist_list_deleted[j].shipping_advice_refer_id)) {
+                      throw '柜信息行ID：[' + list_u[i].shipping_advice_line_no + ']已删除，无法更新'
+                    }
+                  }
+                  if (!check_u_exist_flag) {
+                    //匹配不到原明细数据，则报错
+                    throw '根据柜信息行ID：[' + list_u[i].shipping_advice_line_no + ']匹配不到原明细数据，无法更新，请调整为新增或删除'
+                  }
+
+                }
+                logmsg("list_u_qty================" + list_u_qty);
+                logmsg("list_u_no_qty================" + list_u_no_qty);
+                // b、无数量变更--直接更新并更新后续单据
+                if (list_u_no_qty.length > 0) {
+                  //240319 START GAOYANG 插入中间表数据，做后续批处理
+                  var delete_tm_scp_spl_api_sql1 = "delete from tri_tm_scp_spl_api where shipping_advice_line_no in ("+ list_u_no_qty_str +")";
+                  logmsg("========delete_tm_scp_spl_api_sql1=========" + delete_tm_scp_spl_api_sql1);
+                  $.queryService.jdbcTemplate.update(delete_tm_scp_spl_api_sql1);
+                  $.queryService.batchInsert("tm_scp_spl_api", list_u_no_qty);
+                  var delete_shipping_advice_line_sql1 = "delete from tri_tm_scp_shipping_advice_line where shipping_advice_line_no in ("+ list_u_no_qty_str +")";
+                  logmsg("========delete_shipping_advice_line_sql1=========" + delete_shipping_advice_line_sql1);
+                  $.queryService.jdbcTemplate.update(delete_shipping_advice_line_sql1);
+                  //240319 END
+                  $.queryService.batchInsert("tm_scp_shipping_advice_line",list_u_no_qty);
+                  // 同步后续单据--OBL/ORL/SML
+                  var obl_update = getOblUpdateField();
+                  // var orl_update = getOrlUpdateField();
+                  var sml_update = getSmlUpdateField();
+                  //存放发货通知明细行号
+                  var sal_gids=common.arrayList()
+                  for (var i = 0; i < list_u_no_qty.length; i++) {
+                    var newSdlLine = list_u_no_qty[i];
+                    sal_gids.add(newSdlLine.shipping_advice_line_no)
+                    // 处理基础订单及明细
+                    var oblUpdateSrvice = $.queryService.createUpdate("tm_order_base_line").eq("shipping_advice_line_no",newSdlLine.shipping_advice_line_no)
+                    oblUpdateSrvice.set("scp_deleted","U")
+                    for (var j = 0; j < obl_update.length; j++) {
+                      var oblColumn = obl_update[j];
+                      var oblValue = newSdlLine.get(oblColumn);
+                      if (oblColumn == 'source_location_id') {
+                        oblValue = newSdlLine.reservoir_area_id
+                        // 库区gid是否存在，存在则记录地点信息，并发放至基础订单
+                        if (!common.isNullOrEmpty(oblValue)) {
+                          if (common.isNullOrEmpty(location_map[oblValue])) {
+                            var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",oblValue).eq("is_active","1").findAll();
+                            if (location_check_list.size() > 0) {
+                              location_map[oblValue] = location_check_list[0];
+                            }
+                          }
+                          if(!common.isNullOrEmpty(location_map[oblValue])){
+                            oblUpdateSrvice.set("source_location_name",location_map[oblValue].name);  //发货地名称
+                            oblUpdateSrvice.set("source_location_country",location_map[oblValue].country);  //发货国家
+                            oblUpdateSrvice.set("source_location_country_code",location_map[oblValue].country_code);  //发货国家code
+                            oblUpdateSrvice.set("source_location_province",location_map[oblValue].province);  //发货省份
+                            oblUpdateSrvice.set("source_location_province_code",location_map[oblValue].province_code);  //发货省份code
+                            oblUpdateSrvice.set("source_location_city",location_map[oblValue].city);  //发货城市
+                            oblUpdateSrvice.set("source_location_city_code",location_map[oblValue].city_code);  //发货城市code
+                            oblUpdateSrvice.set("source_destination",location_map[oblValue].description);  //发货详细地址
+                            oblUpdateSrvice.set("source_contact_id",location_map[oblValue].contact__id);  //发货联系人ID
+                            oblUpdateSrvice.set("source_contact_name",location_map[oblValue].contact__name);  //发货联系人
+                            oblUpdateSrvice.set("source_contact_tel",location_map[oblValue].contact__phone);  //发货联系方式
+                          }
+                        }
+                      }else if (oblColumn == 'sales_route') {
+                        oblValue = newSdlLine.sales_path;
+                      }else if (oblColumn == 'dest_location_id') {
+                        // 如果目的地不存在，则匹配
+                        if (common.isNullOrEmpty(oblValue)) {
+                          /*if (!common.isNullOrEmpty(newSdlLine.receiving_province)) {
+                            if (newSdlLine.receiving_province.length >= 6) {
+                              throw '收货省份过长'
+                            }
+                          }*/
+                          dest_location_return_map= common.get_dest_location_id($,newSdlLine.dest_contact_name,newSdlLine.dest_contact_tel,newSdlLine.dest_location_detail,item.customer,newSdlLine.dest_location_province,newSdlLine.dest_location_city);
+                          oblValue = dest_location_return_map.id;
+                        }
+                        if (!common.isNullOrEmpty(oblValue)) {
+                          if (common.isNullOrEmpty(location_map[oblValue])) {
+                            var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",oblValue).findAll();
+                            logmsg("========location_check_list=======" + location_check_list);
+                            if (location_check_list.size() > 0) {
+                              location_map[oblValue] = location_check_list[0];
+                            }
+                          }
+
+                          if (!location_map[oblValue]) {
+                            oblUpdateSrvice.set("dest_location_name",location_map[oblValue].name);  //目的地名称
+                            oblUpdateSrvice.set("dest_location_country",location_map[oblValue].country);  //收货国家
+                            oblUpdateSrvice.set("dest_location_country_code",location_map[oblValue].country_code);  //收货国家code
+                            oblUpdateSrvice.set("dest_location_province",location_map[oblValue].province);  //收货省份
+                            oblUpdateSrvice.set("dest_location_province_code",location_map[oblValue].province_code);  //收货省份code
+                            oblUpdateSrvice.set("dest_location_city",location_map[oblValue].city);  //收货城市
+                            oblUpdateSrvice.set("dest_location_city_code",location_map[oblValue].city_code);  //收货城市code
+                            oblUpdateSrvice.set("dest_location_detail",location_map[oblValue].description);  //收货详细地址
+                            oblUpdateSrvice.set("dest_contact_id",location_map[oblValue].contact__id);  //收货联系人ID
+                            oblUpdateSrvice.set("dest_contact_name",location_map[oblValue].contact__name);  //收货联系人
+                            oblUpdateSrvice.set("dest_contact_tel",location_map[oblValue].contact__phone);  //收货联系方式
+                          }
+                        }
+                      }
+                      oblUpdateSrvice.set(oblColumn,oblValue)
+                    }
+                    oblUpdateSrvice.update();
+
+                    // 更新运单明细-始发地信息
+                    if (!common.isNullOrEmpty(newSdlLine.reservoir_area_id)) {
+                      //250423 gaoyang 更新逻辑处理调整
+                      // var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"' where sml.order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"') and exists(select 'Y' from tri_tm_shipment where shipment_id = sml.shipment_id and shipment_type in (1,2))"
+                      var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"', sml.source_location_name = '"+ newSdlLine.reservoir_area +"' where sml.shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"'"
+                      logmsg("====fahuotongzhi-tongbu===smlSourUpdateServiceSql====" + smlSourUpdateServiceSql);
+                      $.queryService.jdbcTemplate.update(smlSourUpdateServiceSql)
+                    }
+                  }
+                  //240319 START GAOYANG 批处理上方循环内更新语句
+                  // 更新免费片数和总功率
+                  var batch_update_free_obl_sql = "update tri_tm_order_base_line a set a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b where a.shipping_advice_line_no = b.shipping_advice_line_no and rownum < 2) where a.is_free_qty = '1' and a.shipping_advice_line_no in ("+ list_u_no_qty_str +") and EXISTS (SELECT 1 FROM tri_tm_scp_spl_api b WHERE b.shipping_advice_line_no = a.shipping_advice_line_no)";
+                  logmsg("==========batch_update_free_obl_sql==========" + batch_update_free_obl_sql);
+                  $.queryService.jdbcTemplate.update(batch_update_free_obl_sql)
+                  // 更新obl/ob总功率
+                  var batch_update_totalmw_obl_sql = "update tri_tm_order_base_line set total_w = power*qty where shipping_advice_line_no in ("+ list_u_no_qty_str +")";
+                  logmsg("==========batch_update_totalmw_obl_sql==========" + batch_update_totalmw_obl_sql);
+                  $.queryService.jdbcTemplate.update(batch_update_totalmw_obl_sql)
+                  var batch_update_totalmw_ob_sql = "update tri_tm_order_base ob set ob.free_qty = (select sum(free_qty) from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y'), ob.power = (select sum(total_w) from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y'), ob.total_mw = (select sum(total_w)/1000000 from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y'), ob.qty = (select sum(qty) from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y'), ob.pallets = (select sum(pallets) from tri_tm_order_base_line where order_base_id = ob.id and scp_deleted <> 'Y') where ob.id in (select order_base_id from tri_tm_order_base_line where shipping_advice_line_no in ("+ list_u_no_qty_str +"))";
+                  logmsg("==========batch_update_totalmw_ob_sql==========" + batch_update_totalmw_ob_sql);
+                  $.queryService.jdbcTemplate.update(batch_update_totalmw_ob_sql)
+                  // 处理运输订单及明细
+
+                  //250423 gaoyang 更新逻辑处理调整
+                  // var batch_orlUpdateServiceSql = "update tri_tm_order_release_line a set a.scp_deleted = 'U',"+
+                  // "a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
+                  // "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
+                  // "a.power = (select b.power from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id),"+
+                  // "a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"+
+                  // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
+                  var batch_orlUpdateServiceSql = "update tri_tm_order_release_line a set a.scp_deleted = 'U',"+
+                  "a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  "a.power = (select b.power from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  "a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no)"+
+                  " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
+                  logmsg("====fahuotongzhi-tongbu===batch_orlUpdateServiceSql====" + batch_orlUpdateServiceSql);
+                  $.queryService.jdbcTemplate.update(batch_orlUpdateServiceSql)
+                  // 更新免费片数
+                  //250423 gaoyang 更新逻辑处理调整
+                  // var batch_orlFreeUpdateServiceSql = "update tri_tm_order_release_line a set"+
+                  // " a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"+
+                  // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
+                  var batch_orlFreeUpdateServiceSql = "update tri_tm_order_release_line a set"+
+                  " a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no)"+
+                  " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.is_free_qty = '1'"
+                  logmsg("====fahuotongzhi-tongbu===batch_orlFreeUpdateServiceSql====" + batch_orlFreeUpdateServiceSql);
+                  $.queryService.jdbcTemplate.update(batch_orlFreeUpdateServiceSql)
+                  // 处理运单及明细
+                  //250423 gaoyang 更新逻辑处理调整
+                  // var batch_smlUpdateServiceSql = "update tri_tm_shipment_line a set "+
+                  // " a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                  // " a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                  // " a.power = (select b.power from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                  // " a.current_grading = (select b.current_grading from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                  // " a.so = (select b.so from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                  // " a.so_line_no = (select b.so_line_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                  // " a.gpi = (select b.gpi_no from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                  // " a.customer_pi = (select b.customer_pi_number from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                  // " a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.id = c.id),"+
+                  // " a.scp_deleted = 'U'"+
+                  // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
+                  var batch_smlUpdateServiceSql = "update tri_tm_shipment_line a set "+
+                  " a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.power = (select b.power from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.current_grading = (select b.current_grading from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.so = (select b.so from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.so_line_no = (select b.so_line_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.gpi = (select b.gpi_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.customer_pi = (select b.customer_pi_number from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.scp_deleted = 'U'"+
+                  " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
+                  logmsg("====fahuotongzhi-tongbu===batch_smlUpdateServiceSql====" + batch_smlUpdateServiceSql);
+                  $.queryService.jdbcTemplate.update(batch_smlUpdateServiceSql)
+                  // 更新免费片数
+                  // var batch_smlFreeUpdateServiceSql = "update tri_tm_shipment_line sml set sml.free_qty = (select b.free_qty from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no) where sml.shipping_advice_line_no in ("+ list_u_no_qty_str +") and sml.is_free_qty = '1'"
+                  var batch_smlFreeUpdateServiceSql = "update tri_tm_shipment_line sml set sml.free_qty = (select b.free_qty from tri_tm_order_release_line b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and sml.order_release_line_id = b.id) where sml.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
+                  logmsg("====fahuotongzhi-tongbu===batch_smlFreeUpdateServiceSql====" + batch_smlFreeUpdateServiceSql);
+                  $.queryService.jdbcTemplate.update(batch_smlFreeUpdateServiceSql)
+                  //240319 END
+
+                  //使用发货通知明细行号查询对应的基础订单号
+                  if (sal_gids.length){
+                    //250423 gaoyang 更新逻辑处理调整
+                    var tmBsLines = $.queryService.select("tm_shipment_line").in("shipping_advice_line_no",sal_gids).findAll("shipment_id");
+                    if (tmBsLines.length) {
+                      var bsIdList = common.arrayList();
+                      tmBsLines.forEach(function (bsId) {
+                          bsIdList.add(bsId.shipment_id)
+                      })
+                      var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("id",bsIdList).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
+                      if (shipments.length){
+                          //重新调用装车计划接口
+                          common.tm_resolve_loading_plan_result($,shipments)
+                      }
+                    }
                       // var ob_gids=$.queryService.select("tm_order_base_line").in("shipping_advice_line_no",sal_gids).findAll("id")
                       // if(ob_gids.length){
                       //     var ob_gid_list=common.arrayList()
@@ -590,112 +519,186 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                       //         //重新调用装车计划接口
                       //         common.tm_resolve_loading_plan_result($,shipments)
                       //     }
-                      // }
+                      }
                   }
-              }
-            //更新基础订单状态
-            if (order_base_gid_list.length > 0) {
-              var order_base_gid_str = '';
-              for (var ii = 0; ii < order_base_gid_list.length; ii++) {
-                if (ii == 0) {
-                  order_base_gid_str = "'" + order_base_gid_list[0] + "'";
-                }else {
-                  order_base_gid_str = order_base_gid_str + ",'" + order_base_gid_list[ii] + "'";
+                // c、有数量变更--原单据打上删除标记，柜信息行id更新为取消+原id，并更新后续单据的关联id和打上删除标记；新增插表
+                if (list_u_qty.length > 0) {
+                  var sal_gids=common.arrayList()
+                  var updateListUQtySdlGidStr = ''
+                  for (var i = 0; i < list_u_qty.length; i++) {
+                    sal_gids.add(list_u_qty[i].shipping_advice_line_no)
+                    if (updateListUQtySdlGidStr == '') {
+                      updateListUQtySdlGidStr = "'" + list_u_qty[i].shipping_advice_line_no + "'";
+                    }else {
+                      updateListUQtySdlGidStr = updateListUQtySdlGidStr + ",'" + list_u_qty[i].shipping_advice_line_no + "'";
+                    }
+                    var shipping_advice_line_no_delete_id=$.businessNumberService.generateByCode("shipping_advice_line_no_delete")
+                    var deleteListUQtySql = "update tri_tm_scp_shipping_advice_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
+                    logmsg("====fahuotongzhi-tongbu===deleteListUQtySql====" + deleteListUQtySql);
+                    $.queryService.jdbcTemplate.update(deleteListUQtySql)
+                    var deleteListUQtyOblSql = "update tri_tm_order_base_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
+                    logmsg("====fahuotongzhi-tongbu===deleteListUQtyOblSql====" + deleteListUQtyOblSql);
+                    $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
+                    var deleteListUQtyOblSql = "update tri_tm_order_release_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
+                    logmsg("====fahuotongzhi-tongbu===deleteListUQtyOblSql====" + deleteListUQtyOblSql);
+                    $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
+                    var deleteListUQtyOblSql = "update tri_tm_shipment_line set shipping_advice_line_no = '作废"+ shipping_advice_line_no_delete_id + '-' + list_u_qty[i].shipping_advice_line_no +"' where shipping_advice_line_no = '作废"+ list_u_qty[i].shipping_advice_line_no +"'"
+                    logmsg("====fahuotongzhi-tongbu===deleteListUQtyOblSql====" + deleteListUQtyOblSql);
+                    $.queryService.jdbcTemplate.update(deleteListUQtyOblSql)
+                  }
+                  var updateListUQtySmlSql = "update tri_tm_shipment_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
+                  var updateListUQtyOrlSql = "update tri_tm_order_release_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
+                  var updateListUQtyOblSql = "update tri_tm_order_base_line set scp_deleted = 'Y',shipping_advice_line_no = '作废'||replace(shipping_advice_line_no,'TRINA.') where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")";
+                  var updateListUQtySql = "update tri_tm_scp_shipping_advice_line set shipping_advice_line_no = '作废'||shipping_advice_line_no,scp_deleted = 'Y' where shipping_advice_line_no in ("+ updateListUQtySdlGidStr +")"
+                  logmsg("====fahuotongzhi-tongbu===updateListUQtySmlSql====" + updateListUQtySmlSql);
+                  logmsg("====fahuotongzhi-tongbu===updateListUQtyOrlSql====" + updateListUQtyOrlSql);
+                  logmsg("====fahuotongzhi-tongbu===updateListUQtyOblSql====" + updateListUQtyOblSql);
+                  logmsg("====fahuotongzhi-tongbu===updateListUQtySql====" + updateListUQtySql);
+                  $.queryService.jdbcTemplate.update(updateListUQtySmlSql)
+                  $.queryService.jdbcTemplate.update(updateListUQtyOrlSql)
+                  $.queryService.jdbcTemplate.update(updateListUQtyOblSql)
+                  $.queryService.jdbcTemplate.update(updateListUQtySql)
+
+                  for (var i = 0; i < list_u_qty.length; i++) {
+                    $.queryService.insert("tm_scp_shipping_advice_line", list_u_qty[i]);
+                  }
+                  //使用发货通知明细行号查询对应的基础订单号
+                  if (sal_gids.length){
+                    //250423 gaoyang 更新逻辑处理调整
+                    var tmBsLines = $.queryService.select("tm_shipment_line").in("shipping_advice_line_no",sal_gids).findAll("shipment_id");
+                    if (tmBsLines.length) {
+                      var bsIdList = common.arrayList();
+                      tmBsLines.forEach(function (bsId) {
+                          bsIdList.add(bsId.shipment_id)
+                      })
+                      var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("id",bsIdList).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
+                      if (shipments.length){
+                          //重新调用装车计划接口
+                          common.tm_resolve_loading_plan_result($,shipments)
+                      }
+                    }
+
+                        // var ob_gids=$.queryService.select("tm_order_base_line").in("shipping_advice_line_no",sal_gids).findAll("id")
+                        // if(ob_gids.length){
+                        //     var ob_gid_list=common.arrayList()
+                        //     ob_gids.forEach(function (ob) {
+                        //         ob_gid_list.add(ob.id)
+                        //     })
+                        //     order_base_gid_list.addAll(ob_gid_list);
+                        //     //使用对应的基础订单号查询对应的运单信息
+                        //     var shipments= $.queryService.select("tm_shipment").eq("execute_bu","CMBU").in("order_base_id",ob_gid_list).in("shipment_type","1,3,5,6,7").eq("is_outgoing","0").findAll()
+                        //     if (shipments.length){
+                        //         //重新调用装车计划接口
+                        //         common.tm_resolve_loading_plan_result($,shipments)
+                        //     }
+                        // }
+                    }
                 }
               }
-              if (order_base_gid_str != '') {
-                var select_obl_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum,order_base_id from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id in ("+ order_base_gid_str +") group by order_base_id";
-                logmsg("======select_obl_sql======" + select_obl_sql);
-                var select_obl_list = $.queryService.jdbcTemplate.queryForList(select_obl_sql);
-                logmsg("======select_obl_list======" + select_obl_list);
-                for (var iii = 0; iii < select_obl_list.length; iii++) {
-                  if (select_obl_list[iii].unreleased_sum == 0) {
-                    // 全部发放
-                    $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","released").update();
-                  }else if (parseFloat(select_obl_list[iii].qty_sum.toString()) > parseFloat(select_obl_list[iii].unreleased_sum.toString())) {
-                    // 部分发放
-                    $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","partial_released").update();
+              //更新基础订单状态
+              if (order_base_gid_list.length > 0) {
+                var order_base_gid_str = '';
+                for (var ii = 0; ii < order_base_gid_list.length; ii++) {
+                  if (ii == 0) {
+                    order_base_gid_str = "'" + order_base_gid_list[0] + "'";
                   }else {
-                    // 取消发放
-                    $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","release_cancel").update();
+                    order_base_gid_str = order_base_gid_str + ",'" + order_base_gid_list[ii] + "'";
+                  }
+                }
+                if (order_base_gid_str != '') {
+                  var select_obl_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum,order_base_id from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id in ("+ order_base_gid_str +") group by order_base_id";
+                  logmsg("======select_obl_sql======" + select_obl_sql);
+                  var select_obl_list = $.queryService.jdbcTemplate.queryForList(select_obl_sql);
+                  logmsg("======select_obl_list======" + select_obl_list);
+                  for (var iii = 0; iii < select_obl_list.length; iii++) {
+                    if (select_obl_list[iii].unreleased_sum == 0) {
+                      // 全部发放
+                      $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","released").update();
+                    }else if (parseFloat(select_obl_list[iii].qty_sum.toString()) > parseFloat(select_obl_list[iii].unreleased_sum.toString())) {
+                      // 部分发放
+                      $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","partial_released").update();
+                    }else {
+                      // 取消发放
+                      $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","release_cancel").update();
+                    }
                   }
                 }
               }
-            }
-            //更新发货通知头状态
-            if (check_list[0].status != 'new') {
-              var select_sd_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum,sum(released_pallets) as released_sum1,sum(unreleased_pallets) as unreleased_sum1,sum(pallets) as pallets_sum from tri_tm_scp_shipping_advice_line where shipping_advice_refer_id = '"+ check_list[0].shipping_advice_refer_id +"' and scp_deleted <> 'Y'";
-              logmsg("======select_sd_sql======" + select_sd_sql);
-              var select_sd_list = $.queryService.jdbcTemplate.queryForList(select_sd_sql);
-              logmsg("======select_sd_list======" + select_sd_list);
-              if (scpStrIsNullOrEmpty(select_sd_list[0].released_sum.toString())) {
-                //发放总数为0或为空-取消发放/未发放
-                shipping_advice_map1.status="release_cancel";
-              }else if (scpStrIsNullOrEmpty(select_sd_list[0].unreleased_sum.toString())) {
-                //未发放总数为0或为空-全部发放
-                shipping_advice_map1.status="released";
-              }else {
-                //发放总数不为0或不为空，且，未发放总数不为0或不为空--部分发放
-                shipping_advice_map1.status="partial_released";
-              }
-            }
-
-            if(shipping_advice_line_list.length){
-                shipping_advice_map1.total_qty=shipping_advice_line_list[0].total_qty
-                shipping_advice_map1.qty=shipping_advice_line_list[0].total_qty
-                shipping_advice_map1.ctr=shipping_advice_line_list[0].ctr
-                shipping_advice_map1.scp_change_status=scp_change_status
-            }
-            shipping_advice_map1.put("is_scp_update","1")
-            for (var i = 0; i < shipping_advice_line_list.length; i++) {
-                // 230719 gaoyang 更新头上的目的港、贸易条款信息
-                if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].port_of_dest_location_name) && !scpStrIsNullOrEmpty(shipping_advice_line_list[i].port_of_dest_location_id)) {
-                    shipping_advice_map1.put("destination_port",shipping_advice_line_list[i].port_of_dest_location_name)
-                    shipping_advice_map1.put("destination_port_id",shipping_advice_line_list[i].port_of_dest_location_id)
+              //更新发货通知头状态
+              if (check_list[0].status != 'new') {
+                var select_sd_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum,sum(released_pallets) as released_sum1,sum(unreleased_pallets) as unreleased_sum1,sum(pallets) as pallets_sum from tri_tm_scp_shipping_advice_line where shipping_advice_refer_id = '"+ check_list[0].shipping_advice_refer_id +"' and scp_deleted <> 'Y'";
+                logmsg("======select_sd_sql======" + select_sd_sql);
+                var select_sd_list = $.queryService.jdbcTemplate.queryForList(select_sd_sql);
+                logmsg("======select_sd_list======" + select_sd_list);
+                if (scpStrIsNullOrEmpty(select_sd_list[0].released_sum.toString())) {
+                  //发放总数为0或为空-取消发放/未发放
+                  shipping_advice_map1.status="release_cancel";
+                }else if (scpStrIsNullOrEmpty(select_sd_list[0].unreleased_sum.toString())) {
+                  //未发放总数为0或为空-全部发放
+                  shipping_advice_map1.status="released";
                 }else {
-                  shipping_advice_map1.put("destination_port",null)
+                  //发放总数不为0或不为空，且，未发放总数不为0或不为空--部分发放
+                  shipping_advice_map1.status="partial_released";
                 }
-                if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].customer_inco_term_gid)) {
-                    shipping_advice_map1.put("customer_inco_term_gid",shipping_advice_line_list[i].customer_inco_term_gid)
+              }
 
-                }
-                if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].inco_term_gid)) {
-                    shipping_advice_map1.put("inco_term_gid",shipping_advice_line_list[i].inco_term_gid)
-                }
+              if(shipping_advice_line_list.length){
+                  shipping_advice_map1.total_qty=shipping_advice_line_list[0].total_qty
+                  shipping_advice_map1.qty=shipping_advice_line_list[0].total_qty
+                  shipping_advice_map1.ctr=shipping_advice_line_list[0].ctr
+                  shipping_advice_map1.scp_change_status=scp_change_status
+              }
+              shipping_advice_map1.put("is_scp_update","1")
+              for (var i = 0; i < shipping_advice_line_list.length; i++) {
+                  // 230719 gaoyang 更新头上的目的港、贸易条款信息
+                  if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].port_of_dest_location_name) && !scpStrIsNullOrEmpty(shipping_advice_line_list[i].port_of_dest_location_id)) {
+                      shipping_advice_map1.put("destination_port",shipping_advice_line_list[i].port_of_dest_location_name)
+                      shipping_advice_map1.put("destination_port_id",shipping_advice_line_list[i].port_of_dest_location_id)
+                  }else {
+                    shipping_advice_map1.put("destination_port",null)
+                  }
+                  if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].customer_inco_term_gid)) {
+                      shipping_advice_map1.put("customer_inco_term_gid",shipping_advice_line_list[i].customer_inco_term_gid)
+
+                  }
+                  if (!scpStrIsNullOrEmpty(shipping_advice_line_list[i].inco_term_gid)) {
+                      shipping_advice_map1.put("inco_term_gid",shipping_advice_line_list[i].inco_term_gid)
+                  }
+              }
+              $.queryService.update("tm_scp_shipping_advice", shipping_advice_map1);
             }
-            $.queryService.update("tm_scp_shipping_advice", shipping_advice_map1);
-          }
-        }else if ("D".equals(sync_identifier)) {
-          // 230706 gaoyang 更改接口删除逻辑，非物理删除，检查是否存在后续单据，而更新不同状态
-          if (check_list.size() <= 0) {
-              throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知不存在'
-          } else if (check_list.size() > 1) {
-              throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知多条重复数据'
-          }else {
-            if (!scpStrIsNullOrEmpty(check_list[0].scp_change_status)) {
-              if (check_list[0].scp_change_status.toString().indexOf('DELETE') >= 0) {
-                throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知已被删除，无法重复删除'
+          }else if ("D".equals(sync_identifier)) {
+            // 230706 gaoyang 更改接口删除逻辑，非物理删除，检查是否存在后续单据，而更新不同状态
+            if (check_list.size() <= 0) {
+                throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知不存在'
+            } else if (check_list.size() > 1) {
+                throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知多条重复数据'
+            }else {
+              if (!scpStrIsNullOrEmpty(check_list[0].scp_change_status)) {
+                if (check_list[0].scp_change_status.toString().indexOf('DELETE') >= 0) {
+                  throw '发货通知行id为[' + shipping_advice_refer_id + ']的通知已被删除，无法重复删除'
+                }
+              }
+              // 检查是否存在后续单据-基础订单
+              var check_ob_line_sql = "select count(1) as countt from tri_tm_order_base_line where shipping_advice_refer_id = '"+ check_list[0].shipping_advice_refer_id +"'";
+              logmsg("====check_ob_line_sql====" + check_ob_line_sql);
+              var check_ob_line_list = $.queryService.jdbcTemplate.queryForList(check_ob_line_sql);
+              logmsg("====check_ob_line_list====" + check_ob_line_list);
+              if (check_ob_line_list[0].countt <= 0) {
+                // 无后续单据--SCP取消
+                $.queryService.createUpdate("tm_scp_shipping_advice").eq("shipping_advice_refer_id",check_list[0].shipping_advice_refer_id).set("scp_change_status","DELETED_SCP").update();
+                // 发货通知明细打上删除标记
+                $.queryService.createUpdate("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",check_list[0].shipping_advice_refer_id).set("scp_deleted","Y").update();
+              }else {
+                // 有后续单据--取消(待处理)
+                $.queryService.createUpdate("tm_scp_shipping_advice").eq("shipping_advice_refer_id",check_list[0].shipping_advice_refer_id).set("scp_change_status","DELETED_PENDING").update();
               }
             }
-            // 检查是否存在后续单据-基础订单
-            var check_ob_line_sql = "select count(1) as countt from tri_tm_order_base_line where shipping_advice_refer_id = '"+ check_list[0].shipping_advice_refer_id +"'";
-            logmsg("====check_ob_line_sql====" + check_ob_line_sql);
-            var check_ob_line_list = $.queryService.jdbcTemplate.queryForList(check_ob_line_sql);
-            logmsg("====check_ob_line_list====" + check_ob_line_list);
-            if (check_ob_line_list[0].countt <= 0) {
-              // 无后续单据--SCP取消
-              $.queryService.createUpdate("tm_scp_shipping_advice").eq("shipping_advice_refer_id",check_list[0].shipping_advice_refer_id).set("scp_change_status","DELETED_SCP").update();
-              // 发货通知明细打上删除标记
-              $.queryService.createUpdate("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",check_list[0].shipping_advice_refer_id).set("scp_deleted","Y").update();
-            }else {
-              // 有后续单据--取消(待处理)
-              $.queryService.createUpdate("tm_scp_shipping_advice").eq("shipping_advice_refer_id",check_list[0].shipping_advice_refer_id).set("scp_change_status","DELETED_PENDING").update();
-            }
+          }else {
+            throw '无法识别的同步标识['+ sync_identifier +']';
           }
-        }else {
-          throw '无法识别的同步标识['+ sync_identifier +']';
-        }
-      })
+        })
+      });
       responseData.setCode("200");
       responseData.setMessageType("success");
       responseData.setMessage("调用成功");

@@ -97,7 +97,7 @@
                   }
                   for(var i = 0; i < $.selection.length; i++){
                         var row = $.selection[i];
-                        if(row.shipment_type ==4 || row.shipment_type ==5 || row.shipment_type ==6 || row.shipment_type ==7){
+                        if(row.shipment_type ==4){
                             ena = false;
                             break;
                         }
@@ -661,7 +661,9 @@
         <field use="lw-list-label" width="120" name="dest__city" title="目的地城市"/>
         <field use="lw-list-label" width="120" name="dest__district" title="目的地区县"/>
         <field use="lw-list-label" width="120" name="dest__description" title="目的地详细地址"/>
+<!--
         <field use="lw-list-label" width="120" name="rate__rate_geo_xid" title="运输价格标识"/>
+-->
         <field use="lw-list-label" width="120" name="equipment" title="运输工具"/>
         <field use="lw-list-label" width="80" name="shipowner" title="船公司"/>
         <field use="lw-list-label" width="100" name="route" title="航线"/>
@@ -717,6 +719,7 @@
         <field use="lw-list-label" width="180" name="transaction_path" title="交易路径"/>
         <field use="lw-list-label" width="100" name="terminal_trade_terms" title="终端贸易条款"/>
         <field use="lw-list-label" width="100" name="factory_trade_terms" title="工厂端贸易条款"/>
+        <field use="lw-list-label" width="120" name="total_base_cost" title="基础费用总和"/>
         <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率" titleCode="layout.tm_cmbu_oversea_shipment_search.field.trailer_rate_name"/>
         <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.trailer_rate_label"/>
         <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率" titleCode="layout.tm_cmbu_oversea_shipment_search.field.local_charge_rate_name"/>
@@ -816,7 +819,7 @@
                 <field use="lw-list-label" width="70" name="qty" title="QTY" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="70" name="pallets" title="托盘数" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="70" name="power" title="功率" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="70" name="scp_deleted" title="改单标识" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="70" name="scp_deleted_label" title="改单标识" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_name" title="发货地" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_province" title="发货省份" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_city" title="发货城市" ignoreNameCheck="true"/>
