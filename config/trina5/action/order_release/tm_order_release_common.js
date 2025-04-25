@@ -225,15 +225,73 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
     }
     var map = common.hashMap();
     if (rows.length > 1) {
+      var clearing_company_flag = true;
+      var cost_center_flag = true;
+      var source_location_name_flag = true;
+      var dest_location_name_flag = true;
+      var transport_mode_flag = true;
+      var remark_flag = true;
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].clearing_company != rows[0].clearing_company) {
+          clearing_company_flag = false;
+        }
+        if (rows[i].cost_center != rows[0].cost_center) {
+          cost_center_flag = false;
+        }
+        if (rows[i].source_location_id != rows[0].source_location_id) {
+          source_location_name_flag = false;
+        }
+        if (rows[i].dest_location_id != rows[0].dest_location_id) {
+          dest_location_name_flag = false;
+        }
+        if (rows[i].transport_mode != rows[0].transport_mode) {
+          transport_mode_flag = false;
+        }
+        if (rows[i].remark != rows[0].remark) {
+          remark_flag = false;
+        }
+      }
+
+      if (clearing_company_flag) {
+        map.put("clearing_company",rows[0].clearing_company);
+      }else {
         map.put("clearing_company",null);
+      }
+
+      if (cost_center_flag) {
+        map.put("cost_center",rows[0].cost_center);
+      }else {
         map.put("cost_center",null);
+      }
+
+      if (source_location_name_flag) {
+        map.put("source_location_id",rows[0].source_location_id);
+        map.put("source_location_name",rows[0].source_location_name);
+      }else {
+        map.put("source_location_name",null);
+      }
+
+      if (dest_location_name_flag) {
+        map.put("dest_location_id",rows[0].dest_location_id);
+        map.put("dest_location_name",rows[0].dest_location_name);
+      }else {
+        map.put("dest_location_name",null);
+      }
+
+      if (transport_mode_flag) {
+        map.put("transport_mode",rows[0].transport_mode);
+      }else {
+        map.put("transport_mode",null);
+      }
+
+      if (remark_flag) {
+        map.put("remark",rows[0].remark);
+      }else {
+        map.put("remark",null);
+      }
         map.put("project_id",null);
         map.put("supplier_id",null);
         map.put("supplier_name",null);
-        map.put("source_location_name",null);
-        map.put("dest_location_name",null);
-        map.put("transport_mode",null);
-        map.put("remark",null);
     }else {
         map = rows[0];
     }
@@ -1557,7 +1615,7 @@ actions.tm_billing_by_or = function($,namespace, request, response) {
    } catch(e){
      logger.info("批量调度之后计费失败："+e)
    }
-   
+
 }
 
 /**
@@ -1573,7 +1631,7 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
         }
     //调用计费方法
     common.tm_shipment_billing($, shipmentList);
-    
+
 }
 
 //更新运单明细的交易路径/贸易条款/账套
