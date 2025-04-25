@@ -302,6 +302,11 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("goods_info",null);
         map.put("pi_no",null);
         map.put("tc_carrier",null);
+        map.put("order_type",null);
+        map.put("channel",null);
+        map.put("sales_area",null);
+        map.put("bl_no",null);
+        map.put("quotation_form",null);
     }else {
         map = rows[0];
     }
