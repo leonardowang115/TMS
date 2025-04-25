@@ -19,9 +19,9 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
                 abnormal+=1;
             }
         })
-       
+
     }
-  
+
     count+=parseInt(header.sign_qty)
     //更新到头上的签收数量; hss 签收状态必须显示
     var update= $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no) .set("sign_qty", count)
@@ -135,6 +135,7 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
                 .set("pod_status",pod_status)
                 .set("image_group",image_group)
                 .set("erp_status","未提交")
+                .set("confirm_status",null)
                 .update();
         }else{
             $.queryService.createUpdate("tm_lw_pod")
@@ -142,6 +143,7 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
                 .set("pod_count",pod_count)
                 .set("pod_status",pod_status)
                 .set("image_group",image_group)
+                .set("confirm_status",null)
                 .update();
         }
         /*if (!$.queryService.update("lw_pod",lw_pod,"pod_count","pod_status","image_group","erp_status")) {

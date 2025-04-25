@@ -18,6 +18,25 @@ actions.tm_lw_pod_confirm = function($,namespace, request, response) {
         .in("id",pod_id_list)
         .set("confirm_status","CONFIRMED")
         .update();
+  response.code = 'none';
+  response.message = 'success';
+}
+
+//国内回单-回单驳回按钮
+actions.tm_lw_pod_reject = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var pod_id_list=common.arrayList()
+    var shipemnt_id_list=common.arrayList()
+    rows.forEach(function (item){
+        pod_id_list.add(item.id)
+        shipemnt_id_list.add(item.sp__id)
+    })
+    $.queryService.createUpdate("tm_lw_pod")
+        .in("id",pod_id_list)
+        .set("confirm_status","REJECT")
+        .update();
+  response.code = 'none';
+  response.message = 'success';
 }
 
 //国内回单-上传pod
